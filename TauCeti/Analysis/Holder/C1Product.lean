@@ -10,16 +10,22 @@ public import TauCeti.Analysis.Holder.Product
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import TauCeti.Topology.Instances.RealVectorSpace
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear products of bounded first-order Hölder maps
 
-`ContinuousLinearMap.compC1Holder₂` transports `ContinuousLinearMap.compCkHolder₂` to the
-bounded `C^{1,α}` space `C1HolderSpace` (max norm) for `α ≤ 1`. For `1 < α` all maps are constant.
-The lifted bilinear map satisfies `ContinuousLinearMap.norm_compC1Holder₂_le` and has
-derivative `ContinuousLinearMap.fderiv_compC1Holder₂`.
-Pointwise multiplication gives `C1HolderSpace` a nonunital ring structure compatible with
-real scaling, with Leibniz rule `C1HolderSpace.fderiv_mul` and bound `C1HolderSpace.norm_mul_le`.
+{forward}`ContinuousLinearMap.compC1Holder₂` transports {name}`ContinuousLinearMap.compCkHolder₂` to
+the bounded $`C^{1,\alpha}` space {forward_lean (ns := TauCeti.C1HolderSpace)}`C1HolderSpace` (max
+norm) for $`\alpha \le 1`. For $`1 < \alpha` all maps are constant. The lifted bilinear map
+satisfies {forward}`ContinuousLinearMap.norm_compC1Holder₂_le` and has derivative
+{forward}`ContinuousLinearMap.fderiv_compC1Holder₂`. Pointwise multiplication gives
+{forward_lean (ns := TauCeti.C1HolderSpace)}`C1HolderSpace` a nonunital ring structure compatible
+with real scaling, with Leibniz rule
+{forward (full := TauCeti.C1HolderSpace.fderiv_mul)}`C1HolderSpace.fderiv_mul` and bound
+{forward (full := TauCeti.C1HolderSpace.norm_mul_le)}`C1HolderSpace.norm_mul_le`.
 -/
 
 public section
@@ -90,17 +96,17 @@ private noncomputable def c1HolderBilinearLinear (B : F →L[ℝ] G →L[ℝ] H)
       simp only [c1HolderBilinear_apply, C1HolderSpace.smul_apply, map_smul])
 
 /-- Pointwise application of a continuous bilinear map, bundled as a continuous bilinear
-map on bounded `C^{1,α}` spaces. -/
+map on bounded $`C^{1,\alpha}` spaces. -/
 noncomputable def compC1Holder₂ (B : F →L[ℝ] G →L[ℝ] H) :
     C1HolderSpace α E F →L[ℝ] C1HolderSpace α E G →L[ℝ] C1HolderSpace α E H :=
   (c1HolderBilinearLinear B).mkContinuous₂ (64 * ‖B‖) (norm_c1HolderBilinear_le B)
 
-/-- The lifted bilinear map has operator norm at most `64 * ‖B‖` in the max norms. -/
+/-- The lifted bilinear map has operator norm at most $`64 \cdot \|B\|` in the max norms. -/
 theorem norm_compC1Holder₂_le (B : F →L[ℝ] G →L[ℝ] H) :
     ‖B.compC1Holder₂ (α := α) (E := E)‖ ≤ 64 * ‖B‖ :=
   LinearMap.mkContinuous₂_norm_le _ (by positivity) _
 
-/-- For `α ≤ 1`, the bilinear operation is transported from the order-one sum-norm space. -/
+/-- For $`\alpha \le 1`, the bilinear operation is transported from the order-one sum-norm space. -/
 theorem compC1Holder₂_eq_of_le_one (B : F →L[ℝ] G →L[ℝ] H) (hα : α ≤ 1)
     (f : C1HolderSpace α E F) (g : C1HolderSpace α E G) :
     B.compC1Holder₂ f g = CkHolderSpace.equivC1HolderSpace
@@ -108,13 +114,14 @@ theorem compC1Holder₂_eq_of_le_one (B : F →L[ℝ] G →L[ℝ] H) (hα : α �
         (CkHolderSpace.equivC1HolderSpace.symm g)) :=
   dite_eq_left hα
 
-/-- For `1 < α`, the bilinear operation returns the constant determined by evaluation at zero. -/
+/-- For $`1 < \alpha`, the bilinear operation returns the constant determined by evaluation at zero.
+-/
 theorem compC1Holder₂_eq_const_of_one_lt (B : F →L[ℝ] G →L[ℝ] H) (hα : 1 < α)
     (f : C1HolderSpace α E F) (g : C1HolderSpace α E G) :
     B.compC1Holder₂ f g = C1HolderSpace.const (B (f 0) (g 0)) :=
   dite_eq_right hα.not_ge
 
-/-- The bilinear operation on bounded `C^{1,α}` maps is pointwise. -/
+/-- The bilinear operation on bounded $`C^{1,\alpha}` maps is pointwise. -/
 @[simp]
 theorem compC1Holder₂_apply (B : F →L[ℝ] G →L[ℝ] H)
     (f : C1HolderSpace α E F) (g : C1HolderSpace α E G) (x : E) :
@@ -154,16 +161,16 @@ variable {A : Type*} [NonUnitalNormedRing A] [NormedSpace ℝ A]
 attribute [local instance] NonUnitalNonAssocRing.isScalarTower_real
   NonUnitalNonAssocRing.smulCommClass_real
 
-/-- Pointwise multiplication on the bounded `C^{1,α}` space. -/
+/-- Pointwise multiplication on the bounded $`C^{1,\alpha}` space. -/
 noncomputable instance instMul : Mul (C1HolderSpace α E A) :=
   ⟨fun f g ↦ (ContinuousLinearMap.mul ℝ A).compC1Holder₂ f g⟩
 
-/-- Multiplication of bounded `C^{1,α}` maps is pointwise multiplication. -/
+/-- Multiplication of bounded $`C^{1,\alpha}` maps is pointwise multiplication. -/
 @[simp]
 theorem mul_apply (f g : C1HolderSpace α E A) (x : E) : (f * g) x = f x * g x :=
   (ContinuousLinearMap.mul ℝ A).compC1Holder₂_apply f g x
 
-/-- Coercion of a product of bounded `C^{1,α}` maps is pointwise multiplication. -/
+/-- Coercion of a product of bounded $`C^{1,\alpha}` maps is pointwise multiplication. -/
 @[simp]
 theorem coe_mul (f g : C1HolderSpace α E A) : ⇑(f * g) = ⇑f * ⇑g :=
   funext (mul_apply f g)
@@ -193,7 +200,7 @@ instance : IsScalarTower ℝ (C1HolderSpace α E A) (C1HolderSpace α E A) where
 instance : SMulCommClass ℝ (C1HolderSpace α E A) (C1HolderSpace α E A) where
   smul_comm c f g := ext fun x ↦ by simp only [smul_eq_mul, mul_apply, smul_apply, mul_smul_comm]
 
-/-- The derivative of a product of bounded `C^{1,α}` maps satisfies the Leibniz rule. -/
+/-- The derivative of a product of bounded $`C^{1,\alpha}` maps satisfies the Leibniz rule. -/
 @[simp]
 theorem fderiv_mul (f g : C1HolderSpace α E A) (x : E) :
     fderiv (f * g) x = (ContinuousLinearMap.mul ℝ A (f x)).comp (fderiv g x) +
@@ -205,7 +212,7 @@ theorem fderiv_mul (f g : C1HolderSpace α E A) (x : E) :
   rw [← C1HolderSpace.fderiv_eq (f * g) x, hcoe, C1HolderSpace.fderiv_eq]
   exact (ContinuousLinearMap.mul ℝ A).fderiv_compC1Holder₂ f g x
 
-/-- The max norm of a product of bounded `C^{1,α}` maps is bounded by a universal constant
+/-- The max norm of a product of bounded $`C^{1,\alpha}` maps is bounded by a universal constant
 times the product of the input norms. -/
 theorem norm_mul_le (f g : C1HolderSpace α E A) : ‖f * g‖ ≤ 64 * ‖f‖ * ‖g‖ := by
   calc

@@ -10,42 +10,49 @@ import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Analysis.InnerProductSpace.Complexification
 import TauCeti.Analysis.InnerProductSpace.OrthogonalSpanSingleton
 import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PIC2 as nonnegative complex sectional curvature
 
-Let `r` be an algebraic curvature tensor on a real inner product space `V` of dimension at least
-four. The real four-frame condition `TauCeti.FourTensor.IsPIC2FourFrame r` asks
-`pic2Expression r f l m ≥ 0` for orthonormal four-frames `f` and `l, m ∈ [-1, 1]`. This file proves
-that it is **nonnegative complex sectional curvature**: `r_ℂ(ζ, η, conj ζ, conj η) ≥ 0` for all
-`ζ, η` in the complexification of `V`, that is `isotropicExpression r f ≥ 0` for every four-tuple
-`f` of vectors, orthonormal or not. As a consequence, PIC2 is preserved by pullback along any
-continuous linear map.
+Let $`r` be an algebraic curvature tensor on a real inner product space $`V` of dimension at least
+four. The real four-frame condition {name}`TauCeti.FourTensor.IsPIC2FourFrame` $`r` asks
+$`\operatorname{pic2Expression}(r, f, l, m) \ge 0` for orthonormal four-frames $`f` and
+$`l, m \in [-1, 1]`. This file proves that it is *nonnegative complex sectional curvature*:
+$`r_{\mathbb{C}}(\zeta, \eta, \operatorname{conj}(\zeta), \operatorname{conj}(\eta)) \ge 0` for all
+$`\zeta, \eta` in the complexification of $`V`, that is
+$`\operatorname{isotropicExpression}(r, f) \ge 0` for every four-tuple $`f` of vectors, orthonormal
+or not. As a consequence, PIC2 is preserved by pullback along any continuous linear map.
 
 The substantial implication is from PIC2 to nonnegative complex sectional curvature. Under a change
-of basis of the complex plane `P` spanned by `ζ` and `η`, `r_ℂ(ζ, η, conj ζ, conj η)` is multiplied
-by `|a d - b c|²` (`TauCeti.FourTensor.IsAlgebraicCurvature.isotropicExpression_smul_add_smul`), so
-it suffices to find a basis `x + i y`, `u + i v` of `P` with `x, y, u, v` pairwise orthogonal,
-`‖y‖ ≤ ‖x‖` and `‖v‖ ≤ ‖u‖`; there the expression is a positive multiple of a PIC2 expression with
-parameters `‖v‖ / ‖u‖` and `‖y‖ / ‖x‖`. The first vector maximizes
-`(‖x‖² - ‖y‖²) / (‖x‖² + ‖y‖²)`, the real part of the complex bilinear square of `x + i y` over its
-squared norm in the Hilbert complexification `WithLp 2 (TauCeti.Complexification V)`, on `P`. The
-first variation at this maximum makes every vector of `P` that is Hermitian-orthogonal to it
-orthogonal to it in real terms, and a phase
-(`TauCeti.Complexification.exists_norm_eq_one_inner_smul_re_smul_im_eq_zero`) normalizes the second
-vector.
+of basis of the complex plane $`P` spanned by $`\zeta` and $`\eta`,
+$`r_{\mathbb{C}}(\zeta, \eta, \operatorname{conj}(\zeta), \operatorname{conj}(\eta))` is multiplied
+by $`|a d - b c|^2`
+({name}`TauCeti.FourTensor.IsAlgebraicCurvature.isotropicExpression_smul_add_smul`), so it suffices
+to find a basis $`x + i y`, $`u + i v` of $`P` with $`x, y, u, v` pairwise orthogonal,
+$`\|y\| \le \|x\|` and $`\|v\| \le \|u\|`; there the expression is a positive multiple of a PIC2
+expression with parameters $`\|v\| / \|u\|` and $`\|y\| / \|x\|`. The first vector maximizes
+$`(\|x\|^2 - \|y\|^2) / (\|x\|^2 + \|y\|^2)`, the real part of the complex bilinear square of
+$`x + i y` over its squared norm in the Hilbert complexification
+{forward_lean}`WithLp 2 (TauCeti.Complexification V)`, on $`P`. The first variation at this maximum
+makes every vector of $`P` that is Hermitian-orthogonal to it orthogonal to it in real terms, and a
+phase ({name}`TauCeti.Complexification.exists_norm_eq_one_inner_smul_re_smul_im_eq_zero`) normalizes
+the second vector.
 
 ## Main results
 
-* `TauCeti.FourTensor.IsPIC2FourFrame.isotropicExpression_nonneg`: PIC2 implies nonnegative
+* {forward}`TauCeti.FourTensor.IsPIC2FourFrame.isotropicExpression_nonneg`: PIC2 implies nonnegative
   complex sectional curvature, in dimension at least four.
-* `TauCeti.FourTensor.isPIC2FourFrame_iff_forall_isotropicExpression_nonneg`: the equivalence.
-* `TauCeti.FourTensor.IsPIC2FourFrame.compContinuousLinearMap`: PIC2 is preserved by pullback
-  along continuous linear maps.
+* {forward}`TauCeti.FourTensor.isPIC2FourFrame_iff_forall_isotropicExpression_nonneg`: the
+  equivalence.
+* {forward}`TauCeti.FourTensor.IsPIC2FourFrame.compContinuousLinearMap`: PIC2 is preserved by
+  pullback along continuous linear maps.
 
 ## References
 
-* S. Brendle and R. Schoen, *Manifolds with 1/4-pinched curvature are space forms*,
+* S. Brendle and R. Schoen, _Manifolds with 1/4-pinched curvature are space forms_,
   J. Amer. Math. Soc. 22 (2009), 287–307, Section 3.
 -/
 
@@ -60,8 +67,8 @@ namespace TauCeti.FourTensor
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- On a frame `(a e₀, b e₁, c e₂, d e₃)` the isotropic expression is the PIC2 expression of the
-frame `e` with parameters `d / c` and `b / a`, scaled by `(a c)²`. -/
+/-- On a frame $`(a e_0, b e_1, c e_2, d e_3)` the isotropic expression is the PIC2 expression of
+the frame $`e` with parameters $`d / c` and $`b / a`, scaled by $`(a c)^2`. -/
 private theorem isotropicExpression_smul_vec {r : FourTensor V} (e₀ e₁ e₂ e₃ : V) {a c : ℝ}
     (ha : a ≠ 0) (hc : c ≠ 0) (b d : ℝ) :
     isotropicExpression r ![a • e₀, b • e₁, c • e₂, d • e₃] =
@@ -81,9 +88,10 @@ private theorem isotropicExpression_vec_zero_zero_right (r : FourTensor V) (x y 
   have h2 (a b c : V) : r ![a, b, 0, c] = 0 := r.map_coord_zero 2 rfl
   simp [isotropicExpression_apply, h1, h2]
 
-/-- **PIC2 on orthogonal frames.** If `r` satisfies PIC2 and `x, y, u, v` are pairwise orthogonal
-with `‖y‖ ≤ ‖x‖` and `‖v‖ ≤ ‖u‖`, the isotropic expression of `(x, y, u, v)` is nonnegative: it is
-a positive multiple of a PIC2 expression with parameters `‖v‖ / ‖u‖` and `‖y‖ / ‖x‖` in `[0, 1]`. -/
+/-- *PIC2 on orthogonal frames.* If {lean}`r` satisfies PIC2 and $`x, y, u, v` are pairwise
+orthogonal with $`\|y\| \le \|x\|` and $`\|v\| \le \|u\|`, the isotropic expression of
+$`(x, y, u, v)` is nonnegative: it is a positive multiple of a PIC2 expression with parameters
+$`\|v\| / \|u\|` and $`\|y\| / \|x\|` in $`[0, 1]`. -/
 private theorem IsPIC2FourFrame.isotropicExpression_nonneg_of_inner_eq_zero {r : FourTensor V}
     (h : IsPIC2FourFrame r) (hn : 4 ≤ Module.finrank ℝ V) {x y u v : V} (hxy : ⟪x, y⟫_ℝ = 0)
     (huv : ⟪u, v⟫_ℝ = 0) (hxu : ⟪x, u⟫_ℝ = 0) (hxv : ⟪x, v⟫_ℝ = 0) (hyu : ⟪y, u⟫_ℝ = 0)
@@ -127,7 +135,9 @@ private theorem IsPIC2FourFrame.isotropicExpression_nonneg_of_inner_eq_zero {r :
   rw [hxe, hye₁, hue, hve₃, isotropicExpression_smul_vec e₀ e₁ e₂ e₃ hx' hu']
   exact mul_nonneg (sq_nonneg _) ((isPIC2FourFrame_def r).1 h _ hf _ hl _ hm)
 
-/-- `‖ξ.re‖² - ‖ξ.im‖²`, the real part of the complex bilinear square `g(ξ, ξ)` of `ξ`. -/
+/-- $`\|\operatorname{re}(\xi)\|^2 - \|\operatorname{im}(\xi)\|^2`, the real part of the complex
+bilinear square $`g(\xi, \xi)` of {lean}`ξ`.
+-/
 private def bilinSq (ξ : Complexification V) : ℝ := ‖ξ.re‖ ^ 2 - ‖ξ.im‖ ^ 2
 
 private theorem bilinSq_ofReal_smul (t : ℝ) (ξ : Complexification V) :
@@ -135,7 +145,7 @@ private theorem bilinSq_ofReal_smul (t : ℝ) (ξ : Complexification V) :
   simp [bilinSq, norm_smul, mul_pow]
   ring
 
-/-- The ratio of `bilinSq` to the squared Hermitian norm is unchanged under nonzero real
+/-- The ratio of {name}`bilinSq` to the squared Hermitian norm is unchanged under nonzero real
 scaling. -/
 private theorem bilinSq_div_norm_sq_ofReal_smul {t : ℝ} (ht : t ≠ 0) (ξ : Complexification V) :
     bilinSq ((t : ℂ) • ξ) / ‖toLp 2 ((t : ℂ) • ξ)‖ ^ 2 = bilinSq ξ / ‖toLp 2 ξ‖ ^ 2 := by
@@ -143,7 +153,8 @@ private theorem bilinSq_div_norm_sq_ofReal_smul {t : ℝ} (ht : t ≠ 0) (ξ : C
     mul_pow, sq_abs]
   exact mul_div_mul_left _ _ (pow_ne_zero 2 ht)
 
-/-- The coefficient map `q ↦ q₁ z + q₂ w` of the complex plane spanned by `z` and `w`. -/
+/-- The coefficient map $`q \mapsto q_1 z + q_2 w` of the complex plane spanned by {lean}`z` and
+{lean}`w`. -/
 private def coeffMap (z w : Complexification V) : ℂ × ℂ →ₗ[ℂ] Complexification V :=
   (LinearMap.toSpanSingleton ℂ _ z).coprod (LinearMap.toSpanSingleton ℂ _ w)
 
@@ -151,9 +162,10 @@ private theorem coeffMap_apply (z w : Complexification V) (q : ℂ × ℂ) :
     coeffMap z w q = q.1 • z + q.2 • w := by
   simp [coeffMap]
 
-/-- **First variation at a maximum.** If `ξ` maximizes the ratio of `bilinSq` to the squared
-Hermitian norm `‖ξ‖² = ‖ξ.re‖² + ‖ξ.im‖²` on the real line through it in direction `η`, with
-maximal value `M`, then the polarization of `M ‖·‖² - bilinSq` vanishes on `(ξ, η)`. -/
+/-- *First variation at a maximum.* If {lean}`ξ` maximizes the ratio of {name}`bilinSq` to the
+squared Hermitian norm $`\|\xi\|^2 = \|\operatorname{re}(\xi)\|^2 + \|\operatorname{im}(\xi)\|^2` on
+the real line through it in direction {lean}`η`, with maximal value {lean}`M`, then the polarization
+of $`M \|\cdot\|^2 -` {name}`bilinSq` vanishes on $`(\xi, \eta)`. -/
 private theorem polar_eq_zero {M : ℝ} {ξ η : Complexification V}
     (h0 : bilinSq ξ = M * ‖toLp 2 ξ‖ ^ 2)
     (h : ∀ t : ℝ, bilinSq (ξ + (t : ℂ) • η) ≤ M * ‖toLp 2 (ξ + (t : ℂ) • η)‖ ^ 2) :
@@ -172,9 +184,9 @@ private theorem polar_eq_zero {M : ℝ} {ξ η : Complexification V}
   rw [discrim] at hdisc
   nlinarith [sq_nonneg B]
 
-/-- **Existence of a maximizing direction.** On the complex plane spanned by linearly independent
-`z, w`, the ratio of `bilinSq` to the squared Hermitian norm attains its maximum `M` at some
-`p₁ z + p₂ w`. -/
+/-- *Existence of a maximizing direction.* On the complex plane spanned by linearly independent
+$`z, w`, the ratio of {name}`bilinSq` to the squared Hermitian norm attains its maximum $`M` at some
+$`p_1 z + p_2 w`. -/
 private theorem exists_bilinSq_eq_mul_norm_sq (z w : Complexification V)
     (hind : ∀ q : ℂ × ℂ, coeffMap z w q = 0 → q = 0) :
     ∃ p : ℂ × ℂ, 0 < ‖toLp 2 (coeffMap z w p)‖ ^ 2 ∧ ∃ M : ℝ,
@@ -211,9 +223,9 @@ private theorem exists_bilinSq_eq_mul_norm_sq (z w : Complexification V)
   rw [map_smul, bilinSq_div_norm_sq_ofReal_smul (by positivity)] at hmax
   exact (div_le_iff₀ (hpos q hq)).1 hmax
 
-/-- At a maximum `ξ` of the ratio of `bilinSq` to the squared Hermitian norm on a complex subspace,
-with value `M`, the vector `ξ` is already phase-normalized: `ξ.re ⊥ ξ.im` and
-`‖ξ.im‖ ≤ ‖ξ.re‖`. -/
+/-- At a maximum {lean}`ξ` of the ratio of {name}`bilinSq` to the squared Hermitian norm on a
+complex subspace, with value {lean}`M`, the vector {lean}`ξ` is already phase-normalized:
+{lean}`⟪ξ.re, ξ.im⟫_ℝ = 0` and {lean}`‖ξ.im‖ ≤ ‖ξ.re‖`. -/
 private theorem inner_re_im_eq_zero_of_isMax {M : ℝ} {ξ : Complexification V}
     (hpos : 0 < ‖toLp 2 ξ‖ ^ 2) (h0 : bilinSq ξ = M * ‖toLp 2 ξ‖ ^ 2)
     (hI : bilinSq (Complex.I • ξ) ≤ M * ‖toLp 2 (Complex.I • ξ)‖ ^ 2)
@@ -230,8 +242,9 @@ private theorem inner_re_im_eq_zero_of_isMax {M : ℝ} {ξ : Complexification V}
     linarith
   nlinarith [norm_nonneg ξ.re, norm_nonneg ξ.im, mul_nonneg hM hpos.le]
 
-/-- If `η` is Hermitian-orthogonal to `ξ` and the polarization of `M ‖·‖² - bilinSq` vanishes on
-`(ξ, η)` and `(ξ, I η)`, then the real and imaginary parts of `ξ` are orthogonal to those of `η`. -/
+/-- If {lean}`η` is Hermitian-orthogonal to {lean}`ξ` and the polarization of $`M \|\cdot\|^2 -`
+{name}`bilinSq` vanishes on $`(\xi, \eta)` and $`(\xi, I \eta)`, then the real and imaginary parts
+of {lean}`ξ` are orthogonal to those of {lean}`η`. -/
 private theorem inner_eq_zero_of_polar {M : ℝ} {ξ η : Complexification V}
     (horth : ⟪toLp 2 ξ, toLp 2 η⟫_ℂ = 0)
     (hp : (M - 1) * ⟪ξ.re, η.re⟫_ℝ + (M + 1) * ⟪ξ.im, η.im⟫_ℝ = 0)
@@ -250,8 +263,9 @@ private theorem inner_eq_zero_of_polar {M : ℝ} {ξ η : Complexification V}
   · linear_combination (hpI + (M - 1) * h₂) / 2
   · linear_combination (hp - (M - 1) * h₁) / 2
 
-/-- The determinant of `p` and `ω ((-conj p₂, conj p₁) - c p)` is `ω (|p₁|² + |p₂|²)`, nonzero for
-`p ≠ 0` and `ω ≠ 0`. -/
+/-- The determinant of {lean}`p` and
+$`\omega((-\operatorname{conj}(p_2), \operatorname{conj}(p_1)) - c(p))` is
+$`\omega (|p_1|^2 + |p_2|^2)`, nonzero for $`p \ne 0` and $`\omega \ne 0`. -/
 private theorem det_smul_sub_smul_ne_zero {p : ℂ × ℂ} (hp : p ≠ 0) (c : ℂ) {ω : ℂ} (hω : ω ≠ 0) :
     p.1 * (ω • ((-conj p.2, conj p.1) - c • p)).2 -
       p.2 * (ω • ((-conj p.2, conj p.1) - c • p)).1 ≠ 0 := by
@@ -268,12 +282,15 @@ private theorem det_smul_sub_smul_ne_zero {p : ℂ × ℂ} (hp : p ≠ 0) (c : �
   · exact add_pos_of_nonneg_of_pos (Complex.normSq_nonneg _)
       (Complex.normSq_pos.2 fun h2 ↦ hp (Prod.ext h1 h2))
 
-/-- **Normal form of a complex plane.** If `z, w` are linearly independent, some basis
-`ζ = p₁ z + p₂ w`, `η = q₁ z + q₂ w` of their span has pairwise orthogonal real and imaginary parts
-with `‖ζ.im‖ ≤ ‖ζ.re‖` and `‖η.im‖ ≤ ‖η.re‖`; for `r` satisfying PIC2 the isotropic expression of
-`(ζ.re, ζ.im, η.re, η.im)` is therefore nonnegative. The vector `ζ` maximizes the ratio of
-`bilinSq` to the squared Hermitian norm on the plane, `η` is Hermitian-orthogonal to it, and the
-phase of `η` is then normalized. -/
+/-- *Normal form of a complex plane.* If $`z, w` are linearly independent, some basis
+$`\zeta = p_1 z + p_2 w`, $`\eta = q_1 z + q_2 w` of their span has pairwise orthogonal real and
+imaginary parts with $`\|\operatorname{im}(\zeta)\| \le \|\operatorname{re}(\zeta)\|` and
+$`\|\operatorname{im}(\eta)\| \le \|\operatorname{re}(\eta)\|`; for {lean}`r` satisfying PIC2 the
+isotropic expression of
+$`(\operatorname{re}(\zeta), \operatorname{im}(\zeta), \operatorname{re}(\eta), \operatorname{im}(\eta))`
+is therefore nonnegative. The vector $`\zeta` maximizes the ratio of {name}`bilinSq` to the squared
+Hermitian norm on the plane, $`\eta` is Hermitian-orthogonal to it, and the phase of $`\eta` is then
+normalized. -/
 private theorem exists_det_ne_zero_isotropicExpression_nonneg {r : FourTensor V}
     (h : IsPIC2FourFrame r) (hn : 4 ≤ Module.finrank ℝ V) (z w : Complexification V)
     (hind : ∀ q : ℂ × ℂ, coeffMap z w q = 0 → q = 0) :
@@ -307,8 +324,8 @@ private theorem exists_det_ne_zero_isotropicExpression_nonneg {r : FourTensor V}
   refine h.isotropicExpression_nonneg_of_inner_eq_zero hn hxy huv ?_ ?_ ?_ ?_ hyx hvu <;>
     simp [inner_sub_right, inner_add_right, inner_smul_right, hxu, hxv, hyu, hyv]
 
-/-- A nontrivial linear relation `q₁ z + q₂ w = 0` makes the isotropic expression of
-`(z.re, z.im, w.re, w.im)` vanish. -/
+/-- A nontrivial linear relation $`q_1 z + q_2 w = 0` makes the isotropic expression of
+{lean}`(z.re, z.im, w.re, w.im)` vanish. -/
 private theorem IsAlgebraicCurvature.isotropicExpression_eq_zero_of_coeffMap_eq_zero
     {r : FourTensor V} (hr : IsAlgebraicCurvature r) {z w : Complexification V} {q : ℂ × ℂ}
     (hq : coeffMap z w q = 0) (hq0 : q ≠ 0) :
@@ -327,10 +344,11 @@ private theorem IsAlgebraicCurvature.isotropicExpression_eq_zero_of_coeffMap_eq_
       add_zero, one_mul, zero_mul, sub_zero, isotropicExpression_vec_zero_zero_right] at this
     exact (mul_eq_zero.1 this.symm).resolve_left (Complex.normSq_pos.2 h2).ne'
 
-/-- **PIC2 implies nonnegative complex sectional curvature.** In dimension at least four, an
-algebraic curvature tensor satisfying PIC2 has `r_ℂ(ζ, η, conj ζ, conj η) ≥ 0` for all complex
-vectors `ζ = f₀ + i f₁` and `η = f₂ + i f₃`: its isotropic expression is nonnegative on every
-four-tuple of vectors, orthonormal or not. -/
+/-- *PIC2 implies nonnegative complex sectional curvature.* In dimension at least four, an algebraic
+curvature tensor satisfying PIC2 has
+$`r_{\mathbb{C}}(\zeta, \eta, \operatorname{conj}(\zeta), \operatorname{conj}(\eta)) \ge 0` for all
+complex vectors $`\zeta = f_0 + i f_1` and $`\eta = f_2 + i f_3`: its isotropic expression is
+nonnegative on every four-tuple of vectors, orthonormal or not. -/
 theorem IsPIC2FourFrame.isotropicExpression_nonneg {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (h : IsPIC2FourFrame r) (hn : 4 ≤ Module.finrank ℝ V)
     (f : Fin 4 → V) : 0 ≤ isotropicExpression r f := by
@@ -347,22 +365,24 @@ theorem IsPIC2FourFrame.isotropicExpression_nonneg {r : FourTensor V}
   obtain ⟨q, hq, hq0⟩ := hind
   exact (hr.isotropicExpression_eq_zero_of_coeffMap_eq_zero hq hq0).ge
 
-/-- If the isotropic expression of `r` is nonnegative on every four-tuple of vectors, then `r`
-satisfies PIC2. -/
+/-- If the isotropic expression of {lean}`r` is nonnegative on every four-tuple of vectors, then
+{lean}`r` satisfies PIC2. -/
 theorem isPIC2FourFrame_of_forall_isotropicExpression_nonneg {r : FourTensor V}
     (h : ∀ f : Fin 4 → V, 0 ≤ isotropicExpression r f) : IsPIC2FourFrame r :=
   (isPIC2FourFrame_def r).2 fun f _ l _ m _ ↦ pic2Expression_eq_isotropicExpression r f l m ▸ h _
 
-/-- **PIC2 is nonnegative complex sectional curvature.** In dimension at least four, an algebraic
+/-- *PIC2 is nonnegative complex sectional curvature.* In dimension at least four, an algebraic
 curvature tensor satisfies PIC2 exactly when its isotropic expression is nonnegative on every
-four-tuple of vectors, that is `r_ℂ(ζ, η, conj ζ, conj η) ≥ 0` for all complex vectors `ζ, η`. -/
+four-tuple of vectors, that is
+$`r_{\mathbb{C}}(\zeta, \eta, \operatorname{conj}(\zeta), \operatorname{conj}(\eta)) \ge 0` for all
+complex vectors $`\zeta, \eta`. -/
 theorem isPIC2FourFrame_iff_forall_isotropicExpression_nonneg {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hn : 4 ≤ Module.finrank ℝ V) :
     IsPIC2FourFrame r ↔ ∀ f : Fin 4 → V, 0 ≤ isotropicExpression r f :=
   ⟨fun h ↦ h.isotropicExpression_nonneg hr hn, isPIC2FourFrame_of_forall_isotropicExpression_nonneg⟩
 
-/-- For an algebraic curvature tensor `r` in dimension at least four, PIC2 is preserved by pullback
-along any continuous linear map. -/
+/-- For an algebraic curvature tensor {lean}`r` in dimension at least four, PIC2 is preserved by
+pullback along any continuous linear map. -/
 theorem IsPIC2FourFrame.compContinuousLinearMap {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] {r : FourTensor V} (hr : IsAlgebraicCurvature r)
     (h : IsPIC2FourFrame r) (hn : 4 ≤ Module.finrank ℝ V) (L : W →L[ℝ] V) :

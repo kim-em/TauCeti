@@ -8,20 +8,25 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.LinearAlgebra.Trace
 import TauCeti.LinearAlgebra.Trace.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetric real-linear maps of `ℂ` and trace-free generators
+# Symmetric real-linear maps of $`\mathbb{C}` and trace-free generators
 
-A real-linear map `S` of `ℂ` is symmetric for the real inner product exactly when its matrix in the
-basis `(1, I)` is symmetric, that is when `(S I).re = (S 1).im`. The real trace of `i S` is
-`(S I).re - (S 1).im` (`LinearMap.trace_complex_apply`), so `S` is symmetric exactly when `i S` is
-trace-free (`ContinuousLinearMap.isSymmetric_iff_trace_I_smul_comp_eq_zero`). This identifies the
-symmetric loops `S` with the trace-free generators `i S` of the linear equations `w' = i S w`.
+A real-linear map $`S` of $`\mathbb{C}` is symmetric for the real inner product exactly when its
+matrix in the basis $`(1, I)` is symmetric, that is when
+$`\operatorname{Re}(S(I)) = \operatorname{Im}(S(1))`. The real trace of $`i S` is
+$`\operatorname{Re}(S(I)) - \operatorname{Im}(S(1))` ({name}`LinearMap.trace_complex_apply`), so
+$`S` is symmetric exactly when $`i S` is trace-free
+({forward}`ContinuousLinearMap.isSymmetric_iff_trace_I_smul_comp_eq_zero`). This identifies the
+symmetric loops $`S` with the trace-free generators $`i S` of the linear equations $`w' = i S w`.
 
 ## Main results
 
-* `ContinuousLinearMap.isSymmetric_iff_trace_I_smul_comp_eq_zero`: `S` is symmetric exactly when
-  `i S` is trace-free.
+* {forward}`ContinuousLinearMap.isSymmetric_iff_trace_I_smul_comp_eq_zero`: $`S` is symmetric
+  exactly when $`i S` is trace-free.
 -/
 
 public section
@@ -31,9 +36,9 @@ open scoped RealInnerProductSpace
 
 namespace ContinuousLinearMap
 
-/-- **A real-linear map of `ℂ` is symmetric exactly when `i S` is trace-free.** A real-linear map
-`S` of `ℂ` is symmetric for the real inner product exactly when `i S`, the generator of the linear
-equation `w' = i S w`, has trace zero. -/
+/-- *A real-linear map of $`\mathbb{C}` is symmetric exactly when $`i S` is trace-free.* A
+real-linear map {lean}`S` of $`\mathbb{C}` is symmetric for the real inner product exactly when
+$`i S`, the generator of the linear equation $`w' = i S w`, has trace zero. -/
 theorem isSymmetric_iff_trace_I_smul_comp_eq_zero (S : ℂ →L[ℝ] ℂ) :
     (S : ℂ →ₗ[ℝ] ℂ).IsSymmetric ↔
       LinearMap.trace ℝ ℂ ((I • ContinuousLinearMap.id ℝ ℂ) ∘L S : ℂ →L[ℝ] ℂ) = 0 := by

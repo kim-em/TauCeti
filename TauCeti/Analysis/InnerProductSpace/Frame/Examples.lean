@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Frame.Function
 import TauCeti.Analysis.InnerProductSpace.Projection.Trace
 
+set_option doc.verso true
+
 /-!
 # Frame functions on complex three-space
 
 On the unit sphere, the shifted squared norm of the first coordinate has weight
-and lower bound `-1/2`. Adding `1/2` gives the quadratic frame function of the first-coordinate
-projection, of weight `1`. Subtracting half the identity from the projection recovers the
-original function and gives an operator of trace `-1/2`. This example illustrates the passage
+and lower bound $`-1/2`. Adding $`1/2` gives the quadratic frame function of the first-coordinate
+projection, of weight $`1`. Subtracting half the identity from the projection recovers the
+original function and gives an operator of trace $`-1/2`. This example illustrates the passage
 between bounded signed and nonnegative frame functions. The diagonal operator with
 entries two, one, and zero gives a second example, of weight three.
 
@@ -32,7 +34,7 @@ open LinearMap (quadraticFrameFunction isFrameFunction_quadratic)
 
 namespace TauCeti
 
-/-- The shifted squared norm of the first coordinate `‖v 0‖² - 1/2` on complex three-space. -/
+/-- The shifted squared norm of the first coordinate $`\|v(0)\|^2 - 1/2` on complex three-space. -/
 noncomputable def firstCoordinateNormSqSubHalf (v : EuclideanSpace ℂ (Fin 3)) : ℝ :=
   ‖v 0‖ ^ 2 - 1 / 2
 
@@ -40,7 +42,7 @@ noncomputable def firstCoordinateNormSqSubHalf (v : EuclideanSpace ℂ (Fin 3)) 
 @[simp] theorem firstCoordinateNormSqSubHalf_apply (v : EuclideanSpace ℂ (Fin 3)) :
     firstCoordinateNormSqSubHalf v = ‖v 0‖ ^ 2 - 1 / 2 := (rfl)
 
-/-- The shifted squared norm of the first coordinate is bounded below by `-1/2`. -/
+/-- The shifted squared norm of the first coordinate is bounded below by $`-1/2`. -/
 theorem neg_half_le_firstCoordinateNormSqSubHalf (v : EuclideanSpace ℂ (Fin 3)) :
     -(1 / 2) ≤ firstCoordinateNormSqSubHalf v := by
   simpa only [firstCoordinateNormSqSubHalf_apply, zero_sub] using
@@ -78,7 +80,7 @@ theorem firstCoordinateNormSqSubHalf_eq_quadraticFrameFunction
     mul_one, quadraticFrameFunction_firstCoordinateProjection_apply,
     firstCoordinateNormSqSubHalf_apply]
 
-/-- The shifted first-coordinate projection has trace `-1/2`. -/
+/-- The shifted first-coordinate projection has trace $`-1/2`. -/
 theorem trace_firstCoordinateProjection_sub_half_id :
     LinearMap.trace ℂ (EuclideanSpace ℂ (Fin 3))
       ((Submodule.span ℂ
@@ -86,7 +88,7 @@ theorem trace_firstCoordinateProjection_sub_half_id :
         (1 / 2 : ℂ) • LinearMap.id) = -(1 / 2) := by
   norm_num [trace_firstCoordinateProjection, LinearMap.trace_id, -Submodule.trace_starProjection]
 
-/-- The shifted squared norm of the first coordinate has frame weight `-1/2`. -/
+/-- The shifted squared norm of the first coordinate has frame weight $`-1/2`. -/
 theorem isFrameFunction_firstCoordinateNormSqSubHalf :
     IsFrameFunction (fun v : {x : EuclideanSpace ℂ (Fin 3) // ‖x‖ = 1} =>
       firstCoordinateNormSqSubHalf v.val) (-(1 / 2)) := by
@@ -99,14 +101,14 @@ theorem isFrameFunction_firstCoordinateNormSqSubHalf :
       firstCoordinateNormSqSubHalf_apply, sub_eq_add_neg]
   · norm_num
 
-/-- Adding `1/2` to the shifted squared norm of the first coordinate gives frame weight `1`. -/
+/-- Adding $`1/2` to the shifted squared norm of the first coordinate gives frame weight $`1`. -/
 theorem isFrameFunction_firstCoordinateNormSqSubHalf_add_half :
     IsFrameFunction (fun v : {x : EuclideanSpace ℂ (Fin 3) // ‖x‖ = 1} =>
       firstCoordinateNormSqSubHalf v.val + 1 / 2) 1 := by
   convert isFrameFunction_firstCoordinateNormSqSubHalf.add_const (1 / 2) using 1
   norm_num
 
-/-- The weight-three function is induced by the Hermitian matrix `diag(2, 1, 0)`. -/
+/-- The weight-three function is induced by the Hermitian matrix $`\operatorname{diag}(2, 1, 0)`. -/
 private theorem quadraticFrameFunction_diagonal_two_one_zero
     (v : {v : EuclideanSpace ℂ (Fin 3) // ‖v‖ = 1}) :
     quadraticFrameFunction (Matrix.diagonal (![2, 1, 0] : Fin 3 → ℂ)).toEuclideanLin v =

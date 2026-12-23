@@ -11,46 +11,55 @@ public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 public import TauCeti.Analysis.InnerProductSpace.Trace.Projection
 import TauCeti.Data.Fin.StrictMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wielandt's minimax principle
 
-Let `T` be a symmetric operator on an inner product space of finite dimension `n`, with
-eigenvalues `λ₀ ≥ ⋯ ≥ λ_{n-1}`, and let `i₀ < ⋯ < i_{k-1}` be indices in `Fin n`. Wielandt's
-minimax principle states that `∑ⱼ λ_{iⱼ}` is the maximum, over increasing flags `M` with
-`dim Mⱼ = iⱼ + 1`, of the minimum of `∑ⱼ re ⟪T xⱼ, xⱼ⟫` over orthonormal families with
-`xⱼ ∈ Mⱼ`.
+Let $`T` be a symmetric operator on an inner product space of finite dimension $`n`, with
+eigenvalues $`\lambda_0 \ge \cdots \ge \lambda_{n-1}`, and let $`i_0 < \cdots < i_{k-1}` be indices
+in {forward_lean}`Fin n`. Wielandt's minimax principle states that $`\sum_j \lambda_{i_j}` is the
+maximum, over increasing flags $`M` with $`\dim M_j = i_j + 1`, of the minimum of
+$`\sum_j \operatorname{re} \langle T x_j, x_j \rangle` over orthonormal families with
+$`x_j \in M_j`.
 
-The proof rests on a lemma about flags of complementary dimensions: an increasing flag `V` with
-`dim Vⱼ = iⱼ + 1` and a decreasing flag `W` with `dim Wⱼ = n - iⱼ` carry orthonormal families
-`vⱼ ∈ Vⱼ` and `wⱼ ∈ Wⱼ` with the same span. We prove it in a subspace form: a `k`-dimensional
-subspace `U` meets `Vⱼ` in dimension at least `j + 1` and `Wⱼ` in dimension at least `k - j`
-(`TauCeti.exists_submodule_le_finrank_inf`), and orthonormal families are then chosen inside `U`,
-one vector at a time (`TauCeti.exists_orthonormal_mem_span_eq`). Two orthonormal families with
-the same span give the same sum `∑ ⟪T x, x⟫` (`Orthonormal.sum_inner_apply_self_eq_of_span_eq`),
-which transfers the eigenvalue bounds from one family to the other.
+The proof rests on a lemma about flags of complementary dimensions: an increasing flag $`V` with
+$`\dim V_j = i_j + 1` and a decreasing flag $`W` with $`\dim W_j = n - i_j` carry orthonormal
+families $`v_j \in V_j` and $`w_j \in W_j` with the same span. We prove it in a subspace form: a
+$`k`-dimensional subspace $`U` meets $`V_j` in dimension at least $`j + 1` and $`W_j` in dimension
+at least $`k - j` ({name}`TauCeti.exists_submodule_le_finrank_inf`), and orthonormal families are
+then chosen inside $`U`, one vector at a time ({name}`TauCeti.exists_orthonormal_mem_span_eq`). Two
+orthonormal families with the same span give the same sum $`\sum \langle T x, x \rangle`
+({name}`Orthonormal.sum_inner_apply_self_eq_of_span_eq`), which transfers the eigenvalue bounds from
+one family to the other.
 
-Wielandt's principle for compressions replaces `∑ⱼ re ⟪T xⱼ, xⱼ⟫` by `Φ (μ₀, …, μ_{k-1})`, where
-`μ₀ ≥ ⋯ ≥ μ_{k-1}` are the eigenvalues of a compression `S` of `T` along a linear isometry
-`ι : G → E` onto the span of the `xⱼ` (so `⟪S y, y⟫ = ⟪T (ι y), ι y⟫`), and `Φ` is monotone on
-the `k`-tuples from an order-connected set `I` that contains the eigenvalues of `T`. The same two
-flags work. For the eigenvector flag, `x₀, …, xⱼ` lie in `Mⱼ`, so `λ_{iⱼ}(T) ≤ μⱼ`; for an
-arbitrary flag, the family `w` of the flag lemma has `wⱼ, …, w_{k-1}` in `Wⱼ`, so
-`μⱼ ≤ λ_{iⱼ}(T)`. Both bounds are compression bounds of `CourantFischer.lean`
-(`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Iic` and
-`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Ici`).
+Wielandt's principle for compressions replaces
+$`\sum_j \operatorname{re} \langle T x_j, x_j \rangle` by $`\Phi (\mu_0, \ldots, \mu_{k-1})`, where
+$`\mu_0 \ge \cdots \ge \mu_{k-1}` are the eigenvalues of a compression $`S` of $`T` along a linear
+isometry $`\iota : G \to E` onto the span of the $`x_j` (so
+$`\langle S y, y \rangle = \langle T(\iota(y)), \iota(y) \rangle`), and $`\Phi` is monotone on the
+$`k`-tuples from an order-connected set $`I` that contains the eigenvalues of $`T`. The same two
+flags work. For the eigenvector flag, $`x_0, \ldots, x_j` lie in $`M_j`, so
+$`\lambda_{i_j}(T) \le \mu_j`; for an arbitrary flag, the family $`w` of the flag lemma has
+$`w_j, \ldots, w_{k-1}` in $`W_j`, so $`\mu_j \le \lambda_{i_j}(T)`. Both bounds are compression
+bounds of the Courant–Fischer file
+({name}`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Iic` and
+{name}`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Ici`).
 
 ## Main statements
 
-* `TauCeti.exists_orthonormal_span_eq`: the flag lemma.
-* `LinearMap.IsSymmetric.wielandt_minimax`: Wielandt's minimax principle. The eigenvector flag
-  attains the value, and every flag carries an orthonormal family at which the sum is at most
+* {forward}`TauCeti.exists_orthonormal_span_eq`: the flag lemma.
+* {forward}`LinearMap.IsSymmetric.wielandt_minimax`: Wielandt's minimax principle. The eigenvector
+  flag attains the value, and every flag carries an orthonormal family at which the sum is at most
   the value.
-* `LinearMap.IsSymmetric.wielandt_minimax_compression`: Wielandt's principle for compressions.
+* {forward}`LinearMap.IsSymmetric.wielandt_minimax_compression`: Wielandt's principle for
+  compressions.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Springer GTM 169 (1997), Thm III.3.2, p. 66,
+* R. Bhatia, _Matrix Analysis_, Springer GTM 169 (1997), Thm III.3.2, p. 66,
   Thm III.3.5, p. 67, and Ex III.3.7, p. 68.
 -/
 
@@ -65,9 +74,9 @@ section Orthonormal
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- **Flags of complementary dimensions.** If `V` is an increasing flag with
-`dim V j = i j + 1` and `W` a decreasing flag with `dim W j = n - i j`, there are orthonormal
-families `v j ∈ V j` and `w j ∈ W j` spanning the same subspace. -/
+/-- *Flags of complementary dimensions.* If {lean}`V` is an increasing flag with
+$`\dim V(j) = i(j) + 1` and {lean}`W` a decreasing flag with $`\dim W(j) = n - i(j)`, there are
+orthonormal families $`v j \in V j` and $`w j \in W j` spanning the same subspace. -/
 theorem exists_orthonormal_span_eq {n k : ℕ} (hn : finrank 𝕜 E = n) {i : Fin k → Fin n}
     (hi : StrictMono i) {V W : Fin k → Submodule 𝕜 E} (hV : Monotone V) (hW : Antitone W)
     (hVd : ∀ j, finrank 𝕜 (V j) = i j + 1) (hWd : ∀ j, finrank 𝕜 (W j) = n - i j) :
@@ -105,10 +114,11 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E]
 
-/-- **Wielandt's minimax principle.** For indices `i 0 < ⋯ < i (k-1)`, the sum
-`∑ⱼ λ_{i j}(T)` is the maximum over increasing flags `M` with `dim M j = i j + 1` of the minimum
-of `∑ⱼ re ⟪T xⱼ, xⱼ⟫` over orthonormal `xⱼ ∈ M j`: the eigenvector flag attains it, and every
-flag carries an orthonormal family at which the sum is at most it. -/
+/-- *Wielandt's minimax principle.* For indices $`i 0 < \cdots < i (k-1)`, the sum
+$`\sum_j \lambda_{i(j)}(T)` is the maximum over increasing flags $`M` with $`\dim M(j) = i(j) + 1`
+of the minimum of $`\sum_j \operatorname{re} \langle T x_j, x_j \rangle` over orthonormal
+$`x_j \in M j`: the eigenvector flag attains it, and every flag carries an orthonormal family at
+which the sum is at most it. -/
 theorem wielandt_minimax {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric) {n k : ℕ}
     (hn : finrank 𝕜 E = n) {i : Fin k → Fin n} (hi : StrictMono i) :
     (∃ M : Fin k → Submodule 𝕜 E, Monotone M ∧ (∀ j, finrank 𝕜 (M j) = i j + 1) ∧
@@ -152,16 +162,17 @@ universe u
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {n k : ℕ} {T : E →ₗ[𝕜] E}
 
-/-- **Wielandt's principle for compressions.** Let `Φ` be monotone on the `k`-tuples from an
-order-connected set `I` that contains the eigenvalues of `T`. For indices `i 0 < ⋯ < i (k-1)`,
-`Φ (λ_{i 0}(T), …, λ_{i (k-1)}(T))` is the maximum over increasing flags `M` with
-`dim M j = i j + 1` of the infimum of `Φ (μ 0, …, μ (k-1))` over orthonormal `xⱼ ∈ M j`, where
-`μ` lists the eigenvalues, in decreasing order, of a compression `S` of `T` along a linear
-isometry `ι` onto the span of the `xⱼ`. The eigenvector flag attains the value: `Φ (μ)` is at
-least it for every linearly independent family `xⱼ ∈ M j`. Every flag carries an orthonormal
-family at which `Φ (μ)` is at most it.
+/-- *Wielandt's principle for compressions.* Let {lean}`Φ` be monotone on the {lean}`k`-tuples from
+an order-connected set {lean}`I` that contains the eigenvalues of {lean}`T`. For indices
+$`i 0 < \cdots < i (k-1)`, $`\Phi(\lambda_{i(0)}(T), \ldots, \lambda_{i(k-1)}(T))` is the maximum
+over increasing flags $`M` with $`\dim M(j) = i(j) + 1` of the infimum of
+$`\Phi (\mu 0, \ldots, \mu (k-1))` over orthonormal $`x_j \in M j`, where $`\mu` lists the
+eigenvalues, in decreasing order, of a compression $`S` of {lean}`T` along a linear isometry
+$`\iota` onto the span of the $`x_j`. The eigenvector flag attains the value: $`\Phi (\mu)` is at
+least it for every linearly independent family $`x_j \in M j`. Every flag carries an orthonormal
+family at which $`\Phi (\mu)` is at most it.
 
-The eigenvalues `μ` are sorted, so `Φ` need not be invariant under permutations. -/
+The eigenvalues $`\mu` are sorted, so {lean}`Φ` need not be invariant under permutations. -/
 theorem wielandt_minimax_compression (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n)
     {i : Fin k → Fin n} (hi : StrictMono i) {I : Set ℝ} [I.OrdConnected]
     (hI : ∀ l, hT.eigenvalues hn l ∈ I) {Φ : (Fin k → ℝ) → ℝ}

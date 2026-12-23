@@ -10,41 +10,45 @@ public import TauCeti.LinearAlgebra.Charpoly.EigenvalueModuli
 import TauCeti.Analysis.Normed.Algebra.GelfandRadius
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Yamamoto's theorem
 
-For an endomorphism `T` of a finite-dimensional complex inner product space, the `m`-th roots
-of the singular values of the powers `Tᵐ` converge to the eigenvalue moduli of `T`:
-`sᵢ(Tᵐ)^(1/m) → |λ|ᵢ(T)` as `m → ∞`, for every `i`. For `i = 0` this is Gelfand's spectral radius
-formula `‖Tᵐ‖^(1/m) → ρ(T)`; for general `i` the singular values `sᵢ(Tᵐ)` are compared with norms
-of powers of the restrictions of `T` to invariant subspaces.
+For an endomorphism $`T` of a finite-dimensional complex inner product space, the $`m`-th roots of
+the singular values of the powers $`T^m` converge to the eigenvalue moduli of $`T`:
+$`s_i(T^m)^{1/m} \to |\lambda|_i(T)` as $`m \to \infty`, for every $`i`. For $`i = 0` this is
+Gelfand's spectral radius formula $`\|T^m\|^{1/m} \to \rho(T)`; for general $`i` the singular values
+$`s_i(T^m)` are compared with norms of powers of the restrictions of $`T` to invariant subspaces.
 
-Order the eigenvalues of `T` by decreasing modulus. Schur triangularization gives an invariant
-subspace `W` of codimension `i` carrying the eigenvalues `λᵢ, …, λ_{n-1}`, and an invariant
-subspace `V` of dimension `i + 1` carrying `λ₀, …, λᵢ`.
+Order the eigenvalues of $`T` by decreasing modulus. Schur triangularization gives an invariant
+subspace $`W` of codimension $`i` carrying the eigenvalues $`\lambda_i, \ldots, \lambda_{n-1}`, and
+an invariant subspace $`V` of dimension $`i + 1` carrying $`\lambda_0, \ldots, \lambda_i`.
 
-* Upper bound: every subspace of codimension `i` bounds `sᵢ(Tᵐ)` by the norm of `Tᵐ` on it
-  (the orthogonal-tail bound for approximation numbers), so `sᵢ(Tᵐ) ≤ ‖(T|_W)ᵐ‖`. The spectral
-  radius of `T|_W` is at most `|λ|ᵢ(T)`, and Gelfand's formula for `T|_W` bounds the `m`-th roots
-  from above in the limit.
-* Lower bound: if `|λ|ᵢ(T) > 0`, then `T|_V` is invertible, `‖x‖ ≤ ‖(T|_V)⁻ᵐ‖ ‖Tᵐ x‖` on `V`, and
-  Courant–Fischer for singular values gives `1 ≤ ‖(T|_V)⁻ᵐ‖ sᵢ(Tᵐ)`. The spectral radius of
-  `(T|_V)⁻¹` is at most `|λ|ᵢ(T)⁻¹`, and Gelfand's formula for it bounds the `m`-th roots from
-  below in the limit.
+* Upper bound: every subspace of codimension $`i` bounds $`s_i(T^m)` by the norm of $`T^m` on it
+  (the orthogonal-tail bound for approximation numbers), so $`s_i(T^m) \le \|(T|_W)^m\|`. The
+  spectral radius of $`T|_W` is at most $`|\lambda|_i(T)`, and Gelfand's formula for $`T|_W` bounds
+  the $`m`-th roots from above in the limit.
+* Lower bound: if $`|\lambda|_i(T) > 0`, then $`T|_V` is invertible,
+  $`\|x\| \le \|(T|_V)^{-m}\| \|T^m x\|` on $`V`, and Courant–Fischer for singular values gives
+  $`1 \le \|(T|_V)^{-m}\| s_i(T^m)`. The spectral radius of $`(T|_V)^{-1}` is at most
+  $`|\lambda|_i(T)^{-1}`, and Gelfand's formula for it bounds the $`m`-th roots from below in the
+  limit.
 
 Horn and Johnson argue through compound matrices instead; the argument here needs only the
 invariant subspaces and Gelfand's formula.
 
 ## Main results
 
-* `LinearMap.tendsto_singularValues_pow_rpow`: **Yamamoto's theorem**.
+* {forward}`LinearMap.tendsto_singularValues_pow_rpow`: *Yamamoto's theorem*.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press (1991),
+* R. A. Horn and C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press (1991),
   Theorem 3.3.21, p. 180.
-* T. Yamamoto, *On the extreme values of the roots of matrices*, J. Math. Soc. Japan 19 (1967),
+* T. Yamamoto, _On the extreme values of the roots of matrices_, J. Math. Soc. Japan 19 (1967),
   173–178.
 -/
 
@@ -57,7 +61,8 @@ namespace LinearMap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
   (T : E →ₗ[ℂ] E)
 
-/-- The upper half of Yamamoto's theorem: for `a > |λ|ᵢ(T)`, eventually `sᵢ(Tᵐ)^(1/m) < a`. -/
+/-- The upper half of Yamamoto's theorem: for $`a > |\lambda|_i(T)`, eventually
+$`s_i(T^m)^{1/m} < a`. -/
 private theorem eventually_singularValues_pow_rpow_lt {i : ℕ} {a : ℝ}
     (ha : T.eigenvalueModuli i < a) :
     ∀ᶠ m : ℕ in atTop, (T ^ m).singularValues i ^ (1 / (m : ℝ)) < a := by
@@ -90,7 +95,9 @@ private theorem eventually_singularValues_pow_rpow_lt {i : ℕ} {a : ℝ}
     _ ≤ ‖S ^ m‖ * ‖(⟨y, hy⟩ : W)‖ := (S ^ m).le_opNorm _
     _ = ‖S ^ m‖ * ‖y‖ := by simp
 
-/-- The lower half of Yamamoto's theorem: for `0 < a < |λ|ᵢ(T)`, eventually `a < sᵢ(Tᵐ)^(1/m)`. -/
+/-- The lower half of Yamamoto's theorem: for $`0 < a < |\lambda|_i(T)`, eventually
+$`a < s_i(T^m)^{1/m}`.
+-/
 private theorem eventually_lt_singularValues_pow_rpow {i : ℕ} (hi : i < finrank ℂ E) {a : ℝ}
     (ha₀ : 0 < a) (ha : a < T.eigenvalueModuli i) :
     ∀ᶠ m : ℕ in atTop, a < (T ^ m).singularValues i ^ (1 / (m : ℝ)) := by
@@ -137,8 +144,8 @@ private theorem eventually_lt_singularValues_pow_rpow {i : ℕ} (hi : i < finran
     _ < a⁻¹ * a := mul_lt_mul_of_pos_right hm ha₀
     _ = 1 := inv_mul_cancel₀ ha₀.ne'
 
-/-- **Yamamoto's theorem.** For every `i`, `sᵢ(Tᵐ)^(1/m)` tends to the `i`-th eigenvalue modulus
-`|λ|ᵢ(T)` as `m → ∞`. -/
+/-- *Yamamoto's theorem.* For every {lean}`i`, $`s_i(T^m)^{1/m}` tends to the {lean}`i`-th
+eigenvalue modulus $`|\lambda|_i(T)` as $`m \to \infty`. -/
 theorem tendsto_singularValues_pow_rpow (i : ℕ) :
     Tendsto (fun m : ℕ ↦ (T ^ m).singularValues i ^ (1 / (m : ℝ))) atTop
       (𝓝 (T.eigenvalueModuli i)) := by

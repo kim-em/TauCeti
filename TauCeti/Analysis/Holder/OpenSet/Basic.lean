@@ -17,87 +17,102 @@ import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Topology.ContinuousMap.Bounded.Normed
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hölder spaces `C^{k,α}(Ω)` on an open set
+# The Hölder spaces $`C^{k,\alpha}(\Omega)` on an open set
 
-For an open set `Ω` of a real normed space `E`, this file constructs the normed space
-`C^{k,α}(Ω, F)` of `C^k` maps on `Ω` whose iterated Fréchet derivatives through order `k` are
-bounded on `Ω` and whose `k`-th iterated derivative has finite `α`-Hölder seminorm over `Ω`, and
-proves that it is Banach when the codomain is Banach. Its norm is
+For an open set $`\Omega` of a real normed space $`E`, this file constructs the normed space
+$`C^{k,\alpha}(\Omega, F)` of $`C^k` maps on $`\Omega` whose iterated Fréchet derivatives through
+order $`k` are bounded on $`\Omega` and whose $`k`-th iterated derivative has finite
+$`\alpha`-Hölder seminorm over $`\Omega`, and proves that it is Banach when the codomain is Banach.
+Its norm is
 
-`‖f‖ = ∑_{i ≤ k} sup_{x ∈ Ω} ‖D^i f(x)‖ + [D^k f]_{α, Ω}`,
+$`\|f\| = \sum_{i \le k} \sup_{x \in \Omega} \|D^i f(x)\| + [D^k f]_{\alpha, \Omega}`,
 
 where the suprema use the operator norm of continuous multilinear maps and the Hölder seminorm is
-taken over all pairs of points of `Ω`. These are the spaces of the global Schauder theory on a
-domain. The seminorm is global on `Ω`, not a supremum of local seminorms: on
-`Ω = (-1, 0) ∪ (0, 1)` the sign function is smooth with vanishing derivatives, but for `α > 0` it
-is not in `C^{0,α}(Ω)` because its Hölder quotient across the gap is unbounded.
+taken over all pairs of points of $`\Omega`. These are the spaces of the global Schauder theory on a
+domain. The seminorm is global on $`\Omega`, not a supremum of local seminorms: on
+$`\Omega = (-1, 0) \cup (0, 1)` the sign function is smooth with vanishing derivatives, but for
+$`\alpha > 0` it is not in $`C^{0,\alpha}(\Omega)` because its Hölder quotient across the gap is
+unbounded.
 
-An element is a function on the subtype `Ω`, represented, as for the whole-space spaces
-`TauCeti.CkHolderSpace`, by its family of iterated derivative fields: bounded continuous fields
-`Ω →ᵇ (E [×i]→L[ℝ] F)` for `i < k` and a bounded Hölder field of order `k`, such that each field,
-extended by zero outside `Ω`, has the next field, curried on the left, as its Fréchet derivative
-at every point of `Ω`. Since `Ω` is open, the fields are then the iterated derivatives of every
-function on `E` that agrees with the element on `Ω`, so an element is determined by its values.
-The derivative identities are closed under uniform convergence of the fields, which gives
-completeness. The fields form an element of the jet space `TauCeti.CkHolderJet` with field
-domain `Ω`, shared with `TauCeti.CkHolderSpace`.
+An element is a function on the subtype $`\Omega`, represented, as for the whole-space spaces
+{name}`TauCeti.CkHolderSpace`, by its family of iterated derivative fields: bounded continuous
+fields bounded continuous maps from $`\Omega` to the continuous $`i`-multilinear maps from $`E` to
+$`F` for $`i < k` and a bounded Hölder field of order $`k`, such that each field, extended by zero
+outside $`\Omega`, has the next field, curried on the left, as its Fréchet derivative at every point
+of $`\Omega`. Since $`\Omega` is open, the fields are then the iterated derivatives of every
+function on $`E` that agrees with the element on $`\Omega`, so an element is determined by its
+values. The derivative identities are closed under uniform convergence of the fields, which gives
+completeness. The fields form an element of the jet space {name}`TauCeti.CkHolderJet` with field
+domain $`\Omega`, shared with {name}`TauCeti.CkHolderSpace`.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn k α Ω F`: the space `C^{k,α}(Ω, F)` for `Ω : Opens E`.
-* `TauCeti.CkHolderSpaceOn.iteratedFDeriv`: the bounded continuous `i`-th derivative field on `Ω`
-  for `i ≤ k`. `TauCeti.CkHolderSpaceOn.iteratedFDeriv_eq` identifies it with Mathlib's
-  `iteratedFDeriv` of any function on `E` that agrees with the element on `Ω`, and
-  `TauCeti.CkHolderSpaceOn.contDiffOn` says that such a function is `C^k` on `Ω`.
-* `TauCeti.CkHolderSpaceOn.ofContDiffOn`: the element defined by a function that is `C^k` on `Ω`,
-  with bounded derivatives through order `k` on `Ω` and `α`-Hölder `k`-th derivative on `Ω`.
-* `TauCeti.CkHolderSpaceOn.norm_eq`: the norm is the sum of the supremum norms of the
-  derivative fields through order `k` and the `α`-Hölder seminorm of the `k`-th field.
-* `TauCeti.CkHolderSpaceOn.extend`: the extension by zero of an element, a canonical function on
-  `E` agreeing with it on `Ω`; `TauCeti.CkHolderSpaceOn.toBoundedContinuousFunctionCLM`: forgetting
-  the derivatives, a continuous linear map of norm at most one to `Ω →ᵇ F`.
-* `TauCeti.CkHolderSpaceOn.holderOnWith_extend`: an element of `C^{0,α}(Ω)` is `α`-Hölder on `Ω`.
-* `TauCeti.CkHolderSpaceOn.iteratedFDeriv_last_apply_eq_apply_of_one_lt` and
-  `TauCeti.CkHolderSpaceOn.apply_eq_apply_of_one_lt`: for `α > 1` on a preconnected `Ω`, the
-  derivative field of order `k` is constant, and `C^{0,α}(Ω)` consists of constants. The space is
-  not wrong for `α > 1` but degenerate, which is why the exponents of interest lie in `(0, 1]`.
-* `TauCeti.CkHolderSpaceOn.instCompleteSpace`: completeness when the codomain is complete.
-* `TauCeti.CkHolderSpaceOn.exists_apply_eq_of_contDiffOn_of_isCompact`: for `α ≤ 1`, a function
-  that is `C^{k+1}` on a neighbourhood of a compact set containing `Ω` defines an element of
-  `C^{k,α}(Ω)`, and
-  `TauCeti.CkHolderSpaceOn.exists_exponent_zero_apply_eq_of_contDiffOn_of_isCompact`: a function
-  that is only `Cᵏ` there defines an element of `C^{k,0}(Ω)`.
-  `TauCeti.CkHolderSpaceOn.exists_apply_eq_of_differentiableOn_of_holderOnWith`:
-  for `α > 0` and bounded `Ω`, a bounded function that is differentiable on `Ω` with an `α`-Hölder
-  derivative on `Ω` defines an element of `C^{1,α}(Ω)`.
-* `TauCeti.CkHolderSpaceOn.restrictL`: restriction to a smaller open set, of operator norm at
-  most one, and `TauCeti.CkHolderSpace.restrictOnL`: restriction of a bounded `C^{k,α}` map on the
-  whole space to an open set, also of operator norm at most one.
-* `TauCeti.CkHolderSpaceOn.holderOnWith_iteratedFDeriv_of_le`: on a convex open set and for
-  `α ≤ 1`, every derivative field through order `k` is `α`-Hölder on `Ω`, with constant `3 ‖f‖`.
-  Below order `k`, `TauCeti.CkHolderSpaceOn.holderOnWith_iteratedFDeriv_of_lt` gives the sharper
-  constant from the supremum norms of the field and the next one. Products and multiplication by
-  coefficients are built on these in `TauCeti.Analysis.Holder.Product`.
-* `TauCeti.CkHolderSpaceOn.inclusionSuccL`: on a convex open set and for `α ≤ 1`, the inclusion
-  `C^{k+1,α}(Ω) → C^{k,α}(Ω)`, of operator norm at most `3`. On non-convex open sets the
-  inclusion can fail: across a slit, the global Hölder seminorm of the `k`-th derivative is not
-  controlled by the bound on the next derivative.
-  `TauCeti.CkHolderSpaceOn.inclusionSuccLOfHolderOnWith` builds the inclusion on any open set from
-  a uniform Hölder bound on the `k`-th derivative field of the elements of `C^{k+1,α}(Ω)`.
-* `TauCeti.CkHolderSpaceOn.iteratedFDerivHolderOfConvexL`: on a convex open set and for `α ≤ 1`,
-  the `i`-th derivative field for any `i ≤ k`, as a bounded map to the Hölder space `C^{0,α}(Ω)`
-  of bounded functions.
+* {forward_lean (ns := TauCeti)}`CkHolderSpaceOn k α Ω F`: the space $`C^{k,\alpha}(\Omega, F)`
+  for $`\Omega` an open subset of $`E`.
+* {forward}`TauCeti.CkHolderSpaceOn.iteratedFDeriv`: the bounded continuous $`i`-th derivative field
+  on $`\Omega` for $`i \le k`. {forward}`TauCeti.CkHolderSpaceOn.iteratedFDeriv_eq` identifies it
+  with Mathlib's {name}`iteratedFDeriv` of any function on $`E` that agrees with the element on
+  $`\Omega`, and {forward}`TauCeti.CkHolderSpaceOn.contDiffOn` says that such a function is $`C^k`
+  on $`\Omega`.
+* {forward}`TauCeti.CkHolderSpaceOn.ofContDiffOn`: the element defined by a function that is $`C^k`
+  on $`\Omega`, with bounded derivatives through order $`k` on $`\Omega` and $`\alpha`-Hölder
+  $`k`-th derivative on $`\Omega`.
+* {forward}`TauCeti.CkHolderSpaceOn.norm_eq`: the norm is the sum of the supremum norms of the
+  derivative fields through order $`k` and the $`\alpha`-Hölder seminorm of the $`k`-th field.
+* {forward}`TauCeti.CkHolderSpaceOn.extend`: the extension by zero of an element, a canonical
+  function on $`E` agreeing with it on $`\Omega`;
+  {forward}`TauCeti.CkHolderSpaceOn.toBoundedContinuousFunctionCLM`: forgetting the derivatives, a
+  continuous linear map of norm at most one to {forward_lean}`BoundedContinuousFunction Ω F`.
+* {forward}`TauCeti.CkHolderSpaceOn.holderOnWith_extend`: an element of $`C^{0,\alpha}(\Omega)` is
+  $`\alpha`-Hölder on $`\Omega`.
+* {forward}`TauCeti.CkHolderSpaceOn.iteratedFDeriv_last_apply_eq_apply_of_one_lt` and
+  {forward}`TauCeti.CkHolderSpaceOn.apply_eq_apply_of_one_lt`: for $`\alpha > 1` on a preconnected
+  $`\Omega`, the derivative field of order $`k` is constant, and $`C^{0,\alpha}(\Omega)` consists of
+  constants. The space is not wrong for $`\alpha > 1` but degenerate, which is why the exponents of
+  interest lie in $`(0, 1]`.
+* {forward}`TauCeti.CkHolderSpaceOn.instCompleteSpace`: completeness when the codomain is complete.
+* {forward}`TauCeti.CkHolderSpaceOn.exists_apply_eq_of_contDiffOn_of_isCompact`: for
+  $`\alpha \le 1`, a function that is $`C^{k+1}` on a neighbourhood of a compact set containing
+  $`\Omega` defines an element of $`C^{k,\alpha}(\Omega)`, and
+  {forward}`TauCeti.CkHolderSpaceOn.exists_exponent_zero_apply_eq_of_contDiffOn_of_isCompact`: a
+  function that is only $`C^k` there defines an element of $`C^{k,0}(\Omega)`.
+  {forward}`TauCeti.CkHolderSpaceOn.exists_apply_eq_of_differentiableOn_of_holderOnWith`: for
+  $`\alpha > 0` and bounded $`\Omega`, a bounded function that is differentiable on $`\Omega` with
+  an $`\alpha`-Hölder derivative on $`\Omega` defines an element of $`C^{1,\alpha}(\Omega)`.
+* {forward}`TauCeti.CkHolderSpaceOn.restrictL`: restriction to a smaller open set, of operator norm
+  at most one, and {forward}`TauCeti.CkHolderSpace.restrictOnL`: restriction of a bounded
+  $`C^{k,\alpha}` map on the whole space to an open set, also of operator norm at most one.
+* {forward}`TauCeti.CkHolderSpaceOn.holderOnWith_iteratedFDeriv_of_le`: on a convex open set and for
+  $`\alpha \le 1`, every derivative field through order $`k` is $`\alpha`-Hölder on $`\Omega`, with
+  constant $`3 \|f\|`. Below order $`k`,
+  {forward}`TauCeti.CkHolderSpaceOn.holderOnWith_iteratedFDeriv_of_lt` gives the sharper constant
+  from the supremum norms of the field and the next one. Products and multiplication by coefficients
+  are built on these in {module -checked}`TauCeti.Analysis.Holder.Product`.
+* {forward}`TauCeti.CkHolderSpaceOn.inclusionSuccL`: on a convex open set and for $`\alpha \le 1`,
+  the inclusion $`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)`, of operator norm at most $`3`.
+  On non-convex open sets the inclusion can fail: across a slit, the global Hölder seminorm of the
+  $`k`-th derivative is not controlled by the bound on the next derivative.
+  {forward}`TauCeti.CkHolderSpaceOn.inclusionSuccLOfHolderOnWith` builds the inclusion on any open
+  set from a uniform Hölder bound on the $`k`-th derivative field of the elements of
+  $`C^{k+1,\alpha}(\Omega)`.
+* {forward}`TauCeti.CkHolderSpaceOn.iteratedFDerivHolderOfConvexL`: on a convex open set and for
+  $`\alpha \le 1`, the $`i`-th derivative field for any $`i \le k`, as a bounded map to the Hölder
+  space $`C^{0,\alpha}(\Omega)` of bounded functions.
 
-* `TauCeti.CkHolderSpaceOn.topEquiv`: linear isometry identifying `C^{k,α}(⊤)` with
-  `CkHolderSpace k α E F`.
-* `ContDiffOn.exists_ckHolderSpaceOn_ball`: local `C^{n,α}` data define an element on a positive
-  ball with the original pointwise values, without an extra derivative or compactness assumption.
+* {forward}`TauCeti.CkHolderSpaceOn.topEquiv`: linear isometry identifying $`C^{k,\alpha}(\top)`
+  with {forward_lean (ns := TauCeti)}`CkHolderSpace k α E F`.
+* {forward}`ContDiffOn.exists_ckHolderSpaceOn_ball`: local $`C^{n,\alpha}` data define an element on
+  a positive ball with the original pointwise values, without an extra derivative or compactness
+  assumption.
 
 ## References
 
-D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
 Section 4.1.
 -/
 
@@ -115,25 +130,25 @@ universe u v
 variable (k : ℕ) (α : ℝ≥0) {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (Ω : Opens E) (F : Type v) [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on `Ω`, for the same
-reason as the corresponding local instance for `TauCeti.CkHolderSpace`: without it, instance
-search for the module structure of `ℓ¹` products of these fields indexed by the order `n` exceeds
-the default synthesis depth. No public statement below mentions it. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on {lean}`Ω`, for
+the same reason as the corresponding local instance for {name}`TauCeti.CkHolderSpace`: without it,
+instance search for the module structure of $`\mathcal{l}^1` products of these fields indexed by the
+order {lean}`n` exceeds the default synthesis depth. No public statement below mentions it. -/
 local instance CkHolderSpaceOn.instNormedAddCommGroupBoundedContinuousFunction (n : ℕ) :
     NormedAddCommGroup (Ω →ᵇ (E [×n]→L[ℝ] F)) :=
   inferInstance
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on `Ω`. It is local
-for the same reason. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on {lean}`Ω`. It
+is local for the same reason. -/
 local instance CkHolderSpaceOn.instNormedSpaceBoundedContinuousFunction (n : ℕ) :
     NormedSpace ℝ (Ω →ᵇ (E [×n]→L[ℝ] F)) :=
   inferInstance
 
-/-- The space `C^{k,α}(Ω, F)` of maps on an open set `Ω` that are `C^k` on `Ω`, with iterated
-Fréchet derivatives through order `k` bounded on `Ω` and `k`-th iterated derivative globally
-`α`-Hölder on `Ω`. Its norm is
+/-- The space $`C^{k,\alpha}(\Omega, F)` of maps on an open set {lean}`Ω` that are $`C^k` on
+{lean}`Ω`, with iterated Fréchet derivatives through order {lean}`k` bounded on {lean}`Ω` and
+{lean}`k`-th iterated derivative globally {lean}`α`-Hölder on {lean}`Ω`. Its norm is
 
-`∑_{i ≤ k} sup_{x ∈ Ω} ‖D^i f(x)‖ + [D^k f]_{α, Ω}`.
+$`\sum_{i \le k} \sup_{x \in \Omega} \|D^i f(x)\| + [D^k f]_{\alpha, \Omega}`.
 -/
 -- The module system requires exposure while the declarations below construct and project through
 -- this graph alias. The final `irreducible` attribute restores the abstraction boundary.
@@ -172,7 +187,7 @@ open CkHolderJet
 
 variable {k α Ω F}
 
-/-- The extension by zero of a field on `Ω` to the whole space. -/
+/-- The extension by zero of a field on {lean}`Ω` to the whole space. -/
 private def extendZero {G : Type*} [Zero G] (g : Ω → G) : E → G :=
   Function.extend Subtype.val g 0
 
@@ -181,16 +196,17 @@ private theorem extendZero_coe {G : Type*} [Zero G] (g : Ω → G) (x : Ω) :
     extendZero g (x : E) = g x :=
   Subtype.val_injective.extend_apply g 0 x
 
-/-- The derivative identities of a jet: each field below order `k`, extended by zero, has the
-next field, curried on the left, as its Fréchet derivative at every point of `Ω`. -/
+/-- The derivative identities of a jet: each field below order {lean}`k`, extended by zero, has the
+next field, curried on the left, as its Fréchet derivative at every point of {lean}`Ω`. -/
 private def IsJetGraph (J : CkHolderJet k α Ω E F) : Prop :=
   ∀ (j : Fin k) (x : Ω), HasFDerivAt (extendZero (fieldL j.castSucc J : Ω → E [×j]→L[ℝ] F))
     (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j + 1) ↦ E) F (fieldL j.succ J x)) x
 
 /-- Elements are the jets satisfying the derivative identities. This is the identity map: the
-carrier of `CkHolderSpaceOn` is the set of jets satisfying `IsJetGraph`. Besides this map, the
-carrier is unfolded only by `toJetL`, the two norm instances, `norm_toJet` and
-`instCompleteSpace`, which use that it is a submodule of the jet space. -/
+carrier of {name}`CkHolderSpaceOn` is the set of jets satisfying {name}`IsJetGraph`. Besides this
+map, the carrier is unfolded only by {forward}`TauCeti.CkHolderSpaceOn.toJetL`, the two norm
+instances, {forward}`TauCeti.CkHolderSpaceOn.norm_toJet` and {forward}`instCompleteSpace`, which use
+that it is a submodule of the jet space. -/
 private def equivSubtype : CkHolderSpaceOn k α Ω F ≃ {J : CkHolderJet k α Ω E F // IsJetGraph J} :=
   Equiv.refl _
 
@@ -214,12 +230,12 @@ private theorem hasFDerivAt_fieldL (f : CkHolderSpaceOn k α Ω F) (j : Fin k) (
         (fieldL j.succ (toJet f) x)) x :=
   (equivSubtype f).property j x
 
-/-- The `C^{k,α}(Ω)` norm makes the space a normed additive group. -/
+/-- The $`C^{k,\alpha}(\Omega)` norm makes the space a normed additive group. -/
 instance instNormedAddCommGroup : NormedAddCommGroup (CkHolderSpaceOn k α Ω F) := by
   unfold CkHolderSpaceOn
   infer_instance
 
-/-- The space `C^{k,α}(Ω)` is a real normed space. -/
+/-- The space $`C^{k,\alpha}(\Omega)` is a real normed space. -/
 instance instNormedSpace : NormedSpace ℝ (CkHolderSpaceOn k α Ω F) := by
   unfold CkHolderSpaceOn
   infer_instance
@@ -228,33 +244,34 @@ private theorem norm_toJet (f : CkHolderSpaceOn k α Ω F) : ‖toJet f‖ = ‖
   Submodule.norm_coe f
 
 /-- The underlying jet, as a continuous linear map: the inclusion of the submodule
-`CkHolderSpaceOn` into the jet space. -/
+{name}`CkHolderSpaceOn` into the jet space. -/
 private def toJetL : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderJet k α Ω E F := by
   unfold CkHolderSpaceOn
   exact Submodule.subtypeL _
 
-/-- The inclusion `toJetL` is `toJet`; both are the coercion of the submodule. -/
+/-- The inclusion {name}`toJetL` is {name}`toJet`; both are the coercion of the submodule. -/
 private theorem toJetL_apply (f : CkHolderSpaceOn k α Ω F) : toJetL f = toJet f :=
   rfl
 
-/-- The bounded continuous `i`-th derivative field on `Ω` of an element of `C^{k,α}(Ω)`, for
-`i ≤ k`. It agrees with Mathlib's `iteratedFDeriv` of any function on the whole space that agrees
-with the element on `Ω`, by `CkHolderSpaceOn.iteratedFDeriv_eq`. -/
+/-- The bounded continuous {lean}`i`-th derivative field on {lean}`Ω` of an element of
+$`C^{k,\alpha}(\Omega)`, for $`i \le k`. It agrees with Mathlib's {name}`iteratedFDeriv` of any
+function on the whole space that agrees with the element on {lean}`Ω`, by
+{forward}`CkHolderSpaceOn.iteratedFDeriv_eq`. -/
 def iteratedFDeriv (f : CkHolderSpaceOn k α Ω F) (i : Fin (k + 1)) : Ω →ᵇ (E [×i]→L[ℝ] F) :=
   fieldL i (toJet f)
 
-/-- The `k`-th derivative field of an element of `C^{k,α}(Ω)`, as an element of the bounded
-Hölder space on `Ω`. -/
+/-- The {lean}`k`-th derivative field of an element of $`C^{k,\alpha}(\Omega)`, as an element of the
+bounded Hölder space on {lean}`Ω`. -/
 def iteratedFDerivHolder (f : CkHolderSpaceOn k α Ω F) : HolderSpace α Ω (E [×k]→L[ℝ] F) :=
   holderFieldL (toJet f)
 
-/-- The underlying function on `Ω` of an element of `C^{k,α}(Ω)`: its order-zero derivative
-field, evaluated on the empty tuple. Use the coercion `⇑f` instead. -/
+/-- The underlying function on {lean}`Ω` of an element of $`C^{k,\alpha}(\Omega)`: its order-zero
+derivative field, evaluated on the empty tuple. Use the coercion {lean}`⇑f` instead. -/
 def toFun (f : CkHolderSpaceOn k α Ω F) (x : Ω) : F :=
   (f.iteratedFDeriv ⟨0, k.succ_pos⟩ x).curry0
 
-/-- The formal Taylor series recorded by an element on `Ω`, extended by zero outside `Ω` and
-truncated after order `k`. -/
+/-- The formal Taylor series recorded by an element on {lean}`Ω`, extended by zero outside {lean}`Ω`
+and truncated after order {lean}`k`. -/
 private def series (f : CkHolderSpaceOn k α Ω F) (x : E) : FormalMultilinearSeries ℝ E F :=
   fun m ↦ if h : m < k + 1 then extendZero (f.iteratedFDeriv ⟨m, h⟩ : Ω → E [×m]→L[ℝ] F) x
     else 0
@@ -263,7 +280,7 @@ private theorem series_of_lt (f : CkHolderSpaceOn k α Ω F) (x : E) {m : ℕ} (
     series f x m = extendZero (f.iteratedFDeriv ⟨m, h⟩ : Ω → E [×m]→L[ℝ] F) x := by
   simp [series, h]
 
-/-- On `Ω`, the recorded derivative fields form a Taylor series up to order `k` for the
+/-- On {lean}`Ω`, the recorded derivative fields form a Taylor series up to order {lean}`k` for the
 underlying function extended by zero. -/
 private theorem hasFTaylorSeriesUpToOn (f : CkHolderSpaceOn k α Ω F) :
     HasFTaylorSeriesUpToOn k (extendZero f.toFun) (series f) Ω where
@@ -290,7 +307,7 @@ private theorem hasFTaylorSeriesUpToOn (f : CkHolderSpaceOn k α Ω F) :
     rw [hfun]
     exact (f.iteratedFDeriv ⟨m, hmk⟩).continuous
 
-/-- The recorded fields are the iterated derivatives, on `Ω`, of the extension by zero. -/
+/-- The recorded fields are the iterated derivatives, on {lean}`Ω`, of the extension by zero. -/
 private theorem iteratedFDeriv_extendZero (f : CkHolderSpaceOn k α Ω F) (i : Fin (k + 1))
     (x : Ω) : _root_.iteratedFDeriv ℝ i (extendZero f.toFun) x = f.iteratedFDeriv i x := by
   rw [← iteratedFDerivWithin_of_isOpen i Ω.isOpen x.property,
@@ -298,7 +315,7 @@ private theorem iteratedFDeriv_extendZero (f : CkHolderSpaceOn k α Ω F) (i : F
       (by exact_mod_cast i.is_le) Ω.isOpen.uniqueDiffOn x.property,
     series_of_lt f x i.isLt, extendZero_coe]
 
-/-- An element of `C^{k,α}(Ω)` is determined by its underlying function on `Ω`. -/
+/-- An element of $`C^{k,\alpha}(\Omega)` is determined by its underlying function on {lean}`Ω`. -/
 theorem toFun_injective :
     Function.Injective (toFun (k := k) (α := α) (Ω := Ω) (F := F)) := by
   intro f g hfg
@@ -307,31 +324,33 @@ theorem toFun_injective :
     rw [← iteratedFDeriv_extendZero, ← iteratedFDeriv_extendZero, hfg]
   exact toJet_injective (CkHolderJet.ext fun i ↦ by simpa only [iteratedFDeriv] using hfield i)
 
-/-- An element of `C^{k,α}(Ω)` is coerced to its underlying function on `Ω`. -/
+/-- An element of $`C^{k,\alpha}(\Omega)` is coerced to its underlying function on {lean}`Ω`. -/
 instance instFunLike : FunLike (CkHolderSpaceOn k α Ω F) Ω F where
   coe := toFun
   coe_injective := toFun_injective
 
-/-- `CkHolderSpaceOn.toFun f` is equal to the coercion `⇑f` of `f` to a function. -/
+/-- {lean}`CkHolderSpaceOn.toFun f` is equal to the coercion {lean}`⇑f` of {lean}`f` to a function.
+-/
 @[simp]
 theorem toFun_eq_coe (f : CkHolderSpaceOn k α Ω F) : f.toFun = ⇑f :=
   (rfl)
 
-/-- Two elements of `C^{k,α}(Ω)` are equal when their underlying functions agree on `Ω`. -/
+/-- Two elements of $`C^{k,\alpha}(\Omega)` are equal when their underlying functions agree on
+{lean}`Ω`. -/
 @[ext]
 theorem ext {f g : CkHolderSpaceOn k α Ω F} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext f g h
 
-/-- A function on the whole space that agrees with an element of `C^{k,α}(Ω)` on `Ω` is `C^k`
-on `Ω`. -/
+/-- A function on the whole space that agrees with an element of $`C^{k,\alpha}(\Omega)` on
+{lean}`Ω` is $`C^k` on {lean}`Ω`. -/
 theorem contDiffOn (f : CkHolderSpaceOn k α Ω F) {g : E → F} (hg : ∀ x : Ω, g x = f x) :
     ContDiffOn ℝ k g Ω :=
   ((hasFTaylorSeriesUpToOn f).congr fun x hx ↦ by
     lift x to Ω using hx
     rw [hg, extendZero_coe, toFun_eq_coe]).contDiffOn
 
-/-- The recorded derivative fields are the iterated Fréchet derivatives, at points of `Ω`, of
-every function on the whole space that agrees with the element on `Ω`. -/
+/-- The recorded derivative fields are the iterated Fréchet derivatives, at points of {lean}`Ω`, of
+every function on the whole space that agrees with the element on {lean}`Ω`. -/
 theorem iteratedFDeriv_eq (f : CkHolderSpaceOn k α Ω F) {g : E → F} (hg : ∀ x : Ω, g x = f x)
     (i : Fin (k + 1)) (x : Ω) :
     _root_.iteratedFDeriv ℝ i g x = f.iteratedFDeriv i x := by
@@ -342,27 +361,28 @@ theorem iteratedFDeriv_eq (f : CkHolderSpaceOn k α Ω F) {g : E → F} (hg : �
       x.property,
     iteratedFDerivWithin_of_isOpen i Ω.isOpen x.property, iteratedFDeriv_extendZero]
 
-/-- The Hölder field, as a bounded continuous field, is the derivative field of order `k`. -/
+/-- The Hölder field, as a bounded continuous field, is the derivative field of order {lean}`k`. -/
 @[simp]
 theorem toBoundedContinuousFunction_iteratedFDerivHolder (f : CkHolderSpaceOn k α Ω F) :
     f.iteratedFDerivHolder.toBoundedContinuousFunction = f.iteratedFDeriv (Fin.last k) := by
   rw [iteratedFDeriv, iteratedFDerivHolder, toBoundedContinuousFunction_holderFieldL]
 
-/-- The Hölder field is the derivative field of order `k`. -/
+/-- The Hölder field is the derivative field of order {lean}`k`. -/
 @[simp]
 theorem coe_iteratedFDerivHolder (f : CkHolderSpaceOn k α Ω F) :
     (f.iteratedFDerivHolder : Ω → E [×k]→L[ℝ] F) = f.iteratedFDeriv (Fin.last k) := by
   rw [← HolderSpace.coe_toBoundedContinuousFunction,
     toBoundedContinuousFunction_iteratedFDerivHolder]
 
-/-- The derivative field of order `k` is globally `α`-Hölder on `Ω`. -/
+/-- The derivative field of order {lean}`k` is globally {lean}`α`-Hölder on {lean}`Ω`. -/
 theorem memHolder_iteratedFDeriv (f : CkHolderSpaceOn k α Ω F) :
     MemHolder α (f.iteratedFDeriv (Fin.last k) : Ω → E [×k]→L[ℝ] F) := by
   rw [← coe_iteratedFDerivHolder, ← HolderSpace.coe_toBoundedContinuousFunction]
   exact f.iteratedFDerivHolder.memHolder
 
-/-- The `k`-th iterated Fréchet derivative of a function agreeing with an element of `C^{k,α}(Ω)`
-on `Ω` is `α`-Hölder on `Ω`, with constant the Hölder seminorm of the `k`-th field. -/
+/-- The {lean}`k`-th iterated Fréchet derivative of a function agreeing with an element of
+$`C^{k,\alpha}(\Omega)` on {lean}`Ω` is {lean}`α`-Hölder on {lean}`Ω`, with constant the Hölder
+seminorm of the {lean}`k`-th field. -/
 theorem holderOnWith_iteratedFDeriv (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) :
     HolderOnWith (nnHolderNorm α (f.iteratedFDeriv (Fin.last k) : Ω → E [×k]→L[ℝ] F)) α
@@ -374,28 +394,29 @@ theorem holderOnWith_iteratedFDeriv (f : CkHolderSpaceOn k α Ω F) {g : E → F
   rw [he]
   exact f.memHolder_iteratedFDeriv.holderWith
 
-/-- The `C^{k,α}(Ω)` norm is the sum of the supremum norms on `Ω` of the derivative fields
-through order `k` and the `α`-Hölder seminorm on `Ω` of the `k`-th field. -/
+/-- The $`C^{k,\alpha}(\Omega)` norm is the sum of the supremum norms on {lean}`Ω` of the derivative
+fields through order {lean}`k` and the {lean}`α`-Hölder seminorm on {lean}`Ω` of the {lean}`k`-th
+field. -/
 theorem norm_eq (f : CkHolderSpaceOn k α Ω F) :
     ‖f‖ = ∑ i : Fin (k + 1), ‖f.iteratedFDeriv i‖ +
       nnHolderNorm α (f.iteratedFDeriv (Fin.last k) : Ω → E [×k]→L[ℝ] F) := by
   rw [← norm_toJet, CkHolderJet.norm_eq]
   simp only [iteratedFDeriv]
 
-/-- The sum of the supremum norms of the derivative fields is controlled by the `C^{k,α}(Ω)`
-norm. -/
+/-- The sum of the supremum norms of the derivative fields is controlled by the
+$`C^{k,\alpha}(\Omega)` norm. -/
 theorem sum_norm_iteratedFDeriv_le (f : CkHolderSpaceOn k α Ω F) :
     ∑ i : Fin (k + 1), ‖f.iteratedFDeriv i‖ ≤ ‖f‖ := by
   rw [norm_eq]
   exact le_add_of_nonneg_right (NNReal.coe_nonneg _)
 
-/-- The supremum norm of each derivative field is controlled by the `C^{k,α}(Ω)` norm. -/
+/-- The supremum norm of each derivative field is controlled by the $`C^{k,\alpha}(\Omega)` norm. -/
 theorem norm_iteratedFDeriv_le (f : CkHolderSpaceOn k α Ω F) (i : Fin (k + 1)) :
     ‖f.iteratedFDeriv i‖ ≤ ‖f‖ :=
   (Finset.single_le_sum (fun j _ ↦ norm_nonneg (f.iteratedFDeriv j))
     (Finset.mem_univ i)).trans f.sum_norm_iteratedFDeriv_le
 
-/-- The values of an element of `C^{k,α}(Ω)` are controlled by its norm. -/
+/-- The values of an element of $`C^{k,\alpha}(\Omega)` are controlled by its norm. -/
 theorem norm_apply_le (f : CkHolderSpaceOn k α Ω F) (x : Ω) : ‖f x‖ ≤ ‖f‖ := by
   calc ‖f x‖ = ‖f.iteratedFDeriv 0 x‖ := by
         rw [← f.iteratedFDeriv_eq (fun y ↦ extendZero_coe f y), Fin.val_zero,
@@ -403,23 +424,25 @@ theorem norm_apply_le (f : CkHolderSpaceOn k α Ω F) (x : Ω) : ‖f x‖ ≤ �
     _ ≤ ‖f.iteratedFDeriv 0‖ := (f.iteratedFDeriv 0).norm_coe_le_norm x
     _ ≤ ‖f‖ := norm_iteratedFDeriv_le f 0
 
-/-- The `α`-Hölder seminorm on `Ω` of the `k`-th field is controlled by the `C^{k,α}(Ω)`
-norm. -/
+/-- The {lean}`α`-Hölder seminorm on {lean}`Ω` of the {lean}`k`-th field is controlled by the
+$`C^{k,\alpha}(\Omega)` norm. -/
 theorem nnHolderNorm_iteratedFDeriv_le (f : CkHolderSpaceOn k α Ω F) :
     (nnHolderNorm α (f.iteratedFDeriv (Fin.last k) : Ω → E [×k]→L[ℝ] F) : ℝ) ≤ ‖f‖ := by
   rw [norm_eq]
   exact le_add_of_nonneg_left (Finset.sum_nonneg fun j _ ↦ norm_nonneg _)
 
-/-- At points of `Ω`, each iterated derivative through order `k` of a function agreeing with an
-element of `C^{k,α}(Ω)` on `Ω` is bounded by the supremum norm of the corresponding field. -/
+/-- At points of {lean}`Ω`, each iterated derivative through order {lean}`k` of a function agreeing
+with an element of $`C^{k,\alpha}(\Omega)` on {lean}`Ω` is bounded by the supremum norm of the
+corresponding field. -/
 theorem norm_iteratedFDeriv_apply_le_norm_iteratedFDeriv (f : CkHolderSpaceOn k α Ω F)
     {g : E → F} (hg : ∀ x : Ω, g x = f x) (i : Fin (k + 1)) (x : Ω) :
     ‖_root_.iteratedFDeriv ℝ i g x‖ ≤ ‖f.iteratedFDeriv i‖ :=
   (congrArg norm (f.iteratedFDeriv_eq hg i x)).trans_le ((f.iteratedFDeriv i).norm_coe_le_norm x)
 
-/-- On a convex open set and for `α ≤ 1`, every iterated derivative below order `k` of a function
-agreeing with an element of `C^{k,α}(Ω)` on `Ω` is `α`-Hölder on `Ω`, with constant controlled by
-the supremum norms of the fields of that order and the next. -/
+/-- On a convex open set and for $`\alpha \le 1`, every iterated derivative below order {lean}`k` of
+a function agreeing with an element of $`C^{k,\alpha}(\Omega)` on {lean}`Ω` is {lean}`α`-Hölder on
+{lean}`Ω`, with constant controlled by the supremum norms of the fields of that order and the next.
+-/
 theorem holderOnWith_iteratedFDeriv_of_lt (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1) {j : ℕ}
     (hj : j < k) :
@@ -429,11 +452,11 @@ theorem holderOnWith_iteratedFDeriv_of_lt (f : CkHolderSpaceOn k α Ω F) {g : E
     (fun x hx ↦ f.norm_iteratedFDeriv_apply_le_norm_iteratedFDeriv hg ⟨j, by omega⟩ ⟨x, hx⟩)
     (fun x hx ↦ f.norm_iteratedFDeriv_apply_le_norm_iteratedFDeriv hg ⟨j + 1, by omega⟩ ⟨x, hx⟩)
 
-/-- On a convex open set and for `α ≤ 1`, every iterated derivative through order `k` of a
-function agreeing with an element of `C^{k,α}(Ω)` on `Ω` is `α`-Hölder on `Ω`, with constant
-`3 ‖f‖`. Below the top order some geometric condition on `Ω` is needed: on the slit annulus
-described at `TauCeti.CkHolderSpaceOn.inclusionSuccL` the angle function lies in `C^{1,α}(Ω)` but
-is not `α`-Hölder on `Ω`. -/
+/-- On a convex open set and for $`\alpha \le 1`, every iterated derivative through order {lean}`k`
+of a function agreeing with an element of $`C^{k,\alpha}(\Omega)` on {lean}`Ω` is {lean}`α`-Hölder
+on {lean}`Ω`, with constant $`3 \|f\|`. Below the top order some geometric condition on {lean}`Ω` is
+needed: on the slit annulus described at {forward}`TauCeti.CkHolderSpaceOn.inclusionSuccL` the angle
+function lies in $`C^{1,\alpha}(\Omega)` but is not {lean}`α`-Hölder on {lean}`Ω`. -/
 theorem holderOnWith_iteratedFDeriv_of_le (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1) {j : ℕ}
     (hj : j ≤ k) :
@@ -448,8 +471,9 @@ theorem holderOnWith_iteratedFDeriv_of_le (f : CkHolderSpaceOn k α Ω F) {g : E
     push_cast
     linarith [norm_iteratedFDeriv_le f ⟨j + 1, by omega⟩, norm_iteratedFDeriv_le f ⟨j, by omega⟩]
 
-/-- The `C^{k,α}(Ω)` norm is at most `∑ᵢ Mᵢ + K` when the `i`-th derivative field is bounded by
-`Mᵢ ≥ 0` on `Ω` and the `k`-th field is `α`-Hölder with constant `K`. -/
+/-- The $`C^{k,\alpha}(\Omega)` norm is at most $`\sum_i M_i + K` when the $`i`-th derivative field
+is bounded by $`M_i \ge 0` on {lean}`Ω` and the {lean}`k`-th field is {lean}`α`-Hölder with constant
+{lean}`K`. -/
 theorem norm_le_sum_add_of_norm_iteratedFDeriv_le_of_holderWith {f : CkHolderSpaceOn k α Ω F}
     {M : Fin (k + 1) → ℝ} (hM0 : ∀ i, 0 ≤ M i) (hM : ∀ i x, ‖f.iteratedFDeriv i x‖ ≤ M i)
     {K : ℝ≥0} (hK : HolderWith K α (f.iteratedFDeriv (Fin.last k) : Ω → E [×k]→L[ℝ] F)) :
@@ -459,9 +483,10 @@ theorem norm_le_sum_add_of_norm_iteratedFDeriv_le_of_holderWith {f : CkHolderSpa
   · exact (BoundedContinuousFunction.norm_le (hM0 i)).2 (hM i)
   · exact_mod_cast hK.nnholderNorm_le
 
-/-- An element `f` of `C^{k,α}(Ω)` agreeing on `Ω` with a function `g` whose derivatives of order at
-most `k` are bounded by `N` on `Ω`, and whose `k`-th derivative is `α`-Hölder on `Ω` with constant
-`N`, has norm at most `(k + 2) N`. -/
+/-- An element {lean}`f` of $`C^{k,\alpha}(\Omega)` agreeing on {lean}`Ω` with a function {lean}`g`
+whose derivatives of order at most {lean}`k` are bounded by {lean}`N` on {lean}`Ω`, and whose
+{lean}`k`-th derivative is {lean}`α`-Hölder on {lean}`Ω` with constant {lean}`N`, has norm at most
+{lean}`(k + 2) * N`. -/
 theorem norm_le_of_forall_norm_iteratedFDeriv_le {f : CkHolderSpaceOn k α Ω F} {g : E → F}
     (hg : ∀ x : Ω, g x = f x) {N : ℝ≥0}
     (hN : ∀ i ≤ k, ∀ x : Ω, ‖_root_.iteratedFDeriv ℝ i g x‖ ≤ N)
@@ -479,38 +504,40 @@ theorem norm_le_of_forall_norm_iteratedFDeriv_le {f : CkHolderSpaceOn k α Ω F}
     push_cast
     ring
 
-/-- The `i`-th derivative field, as a continuous linear map to bounded continuous fields on `Ω`.
-It is bounded by the `C^{k,α}(Ω)` norm pointwise, by `CkHolderSpaceOn.norm_iteratedFDeriv_le`. -/
+/-- The {lean}`i`-th derivative field, as a continuous linear map to bounded continuous fields on
+{lean}`Ω`. It is bounded by the $`C^{k,\alpha}(\Omega)` norm pointwise, by
+{name}`CkHolderSpaceOn.norm_iteratedFDeriv_le`. -/
 def iteratedFDerivL (i : Fin (k + 1)) :
     CkHolderSpaceOn k α Ω F →L[ℝ] (Ω →ᵇ (E [×i]→L[ℝ] F)) :=
   (fieldL i).comp toJetL
 
-/-- The linear map `iteratedFDerivL i` sends an element to its `i`-th derivative field. -/
+/-- The linear map {name}`iteratedFDerivL` at {lean}`i` sends an element to its {lean}`i`-th
+derivative field. -/
 @[simp]
 theorem iteratedFDerivL_apply (i : Fin (k + 1)) (f : CkHolderSpaceOn k α Ω F) :
     iteratedFDerivL i f = f.iteratedFDeriv i := by
   rw [iteratedFDerivL, ContinuousLinearMap.comp_apply, toJetL_apply, iteratedFDeriv]
 
-/-- The `k`-th derivative field, as a continuous linear map to the bounded Hölder space on
-`Ω`. -/
+/-- The {lean}`k`-th derivative field, as a continuous linear map to the bounded Hölder space on
+{lean}`Ω`. -/
 def iteratedFDerivHolderL : CkHolderSpaceOn k α Ω F →L[ℝ] HolderSpace α Ω (E [×k]→L[ℝ] F) :=
   holderFieldL.comp toJetL
 
-/-- The linear map `iteratedFDerivHolderL` sends an element to its `k`-th derivative field in the
-bounded Hölder space. -/
+/-- The linear map {name}`iteratedFDerivHolderL` sends an element to its {lean}`k`-th derivative
+field in the bounded Hölder space. -/
 @[simp]
 theorem iteratedFDerivHolderL_apply (f : CkHolderSpaceOn k α Ω F) :
     iteratedFDerivHolderL f = f.iteratedFDerivHolder := by
   rw [iteratedFDerivHolderL, ContinuousLinearMap.comp_apply, toJetL_apply, iteratedFDerivHolder]
 
-/-- The Hölder-space norm of the `k`-th derivative field is controlled by the `C^{k,α}(Ω)`
-norm. -/
+/-- The Hölder-space norm of the {lean}`k`-th derivative field is controlled by the
+$`C^{k,\alpha}(\Omega)` norm. -/
 theorem norm_iteratedFDerivHolder_le (f : CkHolderSpaceOn k α Ω F) :
     ‖f.iteratedFDerivHolder‖ ≤ ‖f‖ := by
   rw [← norm_toJet, WithLp.prod_norm_eq_of_L1, iteratedFDerivHolder, holderFieldL_apply]
   exact le_add_of_nonneg_left (norm_nonneg _)
 
-/-- The `k`-th derivative map to the bounded Hölder space has operator norm at most one. -/
+/-- The {lean}`k`-th derivative map to the bounded Hölder space has operator norm at most one. -/
 theorem norm_iteratedFDerivHolderL_le_one :
     ‖iteratedFDerivHolderL (k := k) (α := α) (Ω := Ω) (F := F)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
@@ -535,20 +562,20 @@ theorem iteratedFDeriv_smul (c : ℝ) (f : CkHolderSpaceOn k α Ω F) (i : Fin (
     (c • f).iteratedFDeriv i = c • f.iteratedFDeriv i := by
   simpa only [iteratedFDerivL_apply] using (iteratedFDerivL i).map_smul c f
 
-/-- The `k`-th derivative field of the zero element, in the bounded Hölder space, is zero. -/
+/-- The {lean}`k`-th derivative field of the zero element, in the bounded Hölder space, is zero. -/
 @[simp]
 theorem iteratedFDerivHolder_zero :
     (0 : CkHolderSpaceOn k α Ω F).iteratedFDerivHolder = 0 := by
   simpa only [iteratedFDerivHolderL_apply] using
     (iteratedFDerivHolderL (k := k) (α := α) (Ω := Ω) (F := F)).map_zero
 
-/-- The `k`-th derivative field, in the bounded Hölder space, is additive. -/
+/-- The {lean}`k`-th derivative field, in the bounded Hölder space, is additive. -/
 @[simp]
 theorem iteratedFDerivHolder_add (f g : CkHolderSpaceOn k α Ω F) :
     (f + g).iteratedFDerivHolder = f.iteratedFDerivHolder + g.iteratedFDerivHolder := by
   simpa only [iteratedFDerivHolderL_apply] using iteratedFDerivHolderL.map_add f g
 
-/-- The `k`-th derivative field, in the bounded Hölder space, commutes with scalar
+/-- The {lean}`k`-th derivative field, in the bounded Hölder space, commutes with scalar
 multiplication. -/
 @[simp]
 theorem iteratedFDerivHolder_smul (c : ℝ) (f : CkHolderSpaceOn k α Ω F) :
@@ -603,16 +630,16 @@ theorem norm_iteratedFDeriv_zero (f : CkHolderSpaceOn k α Ω F) (x : Ω) :
   rw [← toFun_eq_coe, toFun]
   exact ((continuousMultilinearCurryFin0 ℝ E F).norm_map _).symm
 
-/-- The values of an element of `C^{k,α}(Ω)` are controlled by the supremum norm of its order-zero
-field. -/
+/-- The values of an element of $`C^{k,\alpha}(\Omega)` are controlled by the supremum norm of its
+order-zero field. -/
 theorem norm_apply_le_iteratedFDeriv_zero (f : CkHolderSpaceOn k α Ω F) (x : Ω) :
     ‖f x‖ ≤ ‖f.iteratedFDeriv 0‖ := by
   rw [← norm_iteratedFDeriv_zero]
   exact (f.iteratedFDeriv 0).norm_coe_le_norm x
 
-/-- **The norm of a constant.** On a nonempty open set, an element of `C^{k,α}(Ω)` with constant
-value `c` has norm `‖c‖`: its value field has supremum norm `‖c‖`, its higher derivative fields
-vanish, and the Hölder seminorm of its `k`-th field is `0`. -/
+/-- *The norm of a constant.* On a nonempty open set, an element of $`C^{k,\alpha}(\Omega)` with
+constant value {lean}`c` has norm $`\|c\|`: its value field has supremum norm $`\|c\|`, its higher
+derivative fields vanish, and the Hölder seminorm of its {lean}`k`-th field is $`0`. -/
 theorem norm_eq_norm_of_forall_apply_eq [Nonempty Ω] {f : CkHolderSpaceOn k α Ω F} {c : F}
     (hf : ∀ x, f x = c) : ‖f‖ = ‖c‖ := by
   have hfield (i : Fin (k + 1)) (x : Ω) :
@@ -637,31 +664,33 @@ theorem norm_eq_norm_of_forall_apply_eq [Nonempty Ω] {f : CkHolderSpaceOn k α 
   simp only [norm_eq, hsemi, NNReal.coe_zero, add_zero, Fin.sum_univ_succ, hzero, norm_zero,
     Finset.sum_const_zero, h0]
 
-/-- The iterated derivatives through order `k` of a function that agrees with an element of
-`C^{k,α}(Ω)` on `Ω` are controlled on `Ω` by the `C^{k,α}(Ω)` norm. -/
+/-- The iterated derivatives through order {lean}`k` of a function that agrees with an element of
+$`C^{k,\alpha}(\Omega)` on {lean}`Ω` are controlled on {lean}`Ω` by the $`C^{k,\alpha}(\Omega)`
+norm. -/
 theorem norm_iteratedFDeriv_apply_le (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) {i : ℕ} (hi : i ≤ k) (x : Ω) :
     ‖_root_.iteratedFDeriv ℝ i g x‖ ≤ ‖f‖ := by
   rw [f.iteratedFDeriv_eq hg ⟨i, Nat.lt_succ_of_le hi⟩]
   exact ((f.iteratedFDeriv _).norm_coe_le_norm x).trans (norm_iteratedFDeriv_le f _)
 
-/-- The extension by zero of an element of `C^{k,α}(Ω)` to a function on `E`. It agrees with the
-element on `Ω`, so it is a representative to which `CkHolderSpaceOn.iteratedFDeriv_eq`,
-`CkHolderSpaceOn.contDiffOn` and `CkHolderSpaceOn.holderOnWith_iteratedFDeriv` apply. -/
+/-- The extension by zero of an element of $`C^{k,\alpha}(\Omega)` to a function on {lean}`E`. It
+agrees with the element on {lean}`Ω`, so it is a representative to which
+{name}`CkHolderSpaceOn.iteratedFDeriv_eq`, {name}`CkHolderSpaceOn.contDiffOn` and
+{name}`CkHolderSpaceOn.holderOnWith_iteratedFDeriv` apply. -/
 def extend (f : CkHolderSpaceOn k α Ω F) : E → F :=
   Function.extend Subtype.val f 0
 
-/-- The extension by zero agrees with the element on `Ω`. -/
+/-- The extension by zero agrees with the element on {lean}`Ω`. -/
 @[simp]
 theorem extend_apply (f : CkHolderSpaceOn k α Ω F) (x : Ω) : f.extend x = f x :=
   Subtype.val_injective.extend_apply _ _ x
 
-/-- The extension by zero agrees with the element at each point of `Ω`. -/
+/-- The extension by zero agrees with the element at each point of {lean}`Ω`. -/
 theorem extend_apply_of_mem (f : CkHolderSpaceOn k α Ω F) {x : E} (hx : x ∈ Ω) :
     f.extend x = f ⟨x, hx⟩ :=
   f.extend_apply ⟨x, hx⟩
 
-/-- The extension by zero vanishes outside `Ω`. -/
+/-- The extension by zero vanishes outside {lean}`Ω`. -/
 theorem extend_apply_of_notMem (f : CkHolderSpaceOn k α Ω F) {x : E} (hx : x ∉ Ω) :
     f.extend x = 0 :=
   Function.extend_apply' _ _ _ fun ⟨y, hy⟩ ↦ hx (hy ▸ y.property)
@@ -691,72 +720,76 @@ theorem extend_neg (f : CkHolderSpaceOn k α Ω F) : (-f).extend = -f.extend := 
 theorem extend_smul (c : ℝ) (f : CkHolderSpaceOn k α Ω F) : (c • f).extend = c • f.extend := by
   rw [extend, extend, coe_smul, ← Function.extend_smul, smul_zero]
 
-/-- The extension by zero of an element of `C^{k,α}(Ω)` is `k` times continuously differentiable
-on `Ω`. -/
+/-- The extension by zero of an element of $`C^{k,\alpha}(\Omega)` is {lean}`k` times continuously
+differentiable on {lean}`Ω`. -/
 theorem contDiffOn_extend (f : CkHolderSpaceOn k α Ω F) : ContDiffOn ℝ k f.extend Ω :=
   f.contDiffOn f.extend_apply
 
-/-- From order one on, the extension by zero is differentiable at each point of `Ω`. -/
+/-- From order one on, the extension by zero is differentiable at each point of {lean}`Ω`. -/
 theorem differentiableAt_extend (f : CkHolderSpaceOn (k + 1) α Ω F) {x : E} (hx : x ∈ Ω) :
     DifferentiableAt ℝ f.extend x :=
   (f.contDiffOn_extend.differentiableOn (by simp)).differentiableAt (Ω.isOpen.mem_nhds hx)
 
-/-- The iterated derivatives of the extension by zero at points of `Ω` are the derivative fields. -/
+/-- The iterated derivatives of the extension by zero at points of {lean}`Ω` are the derivative
+fields. -/
 theorem iteratedFDeriv_extend (f : CkHolderSpaceOn k α Ω F) (i : Fin (k + 1)) (x : Ω) :
     _root_.iteratedFDeriv ℝ i f.extend x = f.iteratedFDeriv i x :=
   f.iteratedFDeriv_eq f.extend_apply i x
 
-/-- Elements of `C^{k,α}(Ω)` and `C^{k,β}(Ω)` that agree pointwise have the same derivative
-fields: both are the iterated derivatives of any common representative on the whole space. -/
+/-- Elements of $`C^{k,\alpha}(\Omega)` and $`C^{k,\beta}(\Omega)` that agree pointwise have the
+same derivative fields: both are the iterated derivatives of any common representative on the whole
+space. -/
 theorem iteratedFDeriv_eq_of_coe_eq {β : ℝ≥0} {f : CkHolderSpaceOn k α Ω F}
     {g : CkHolderSpaceOn k β Ω F} (h : ∀ x, f x = g x) (i : Fin (k + 1)) :
     f.iteratedFDeriv i = g.iteratedFDeriv i := by
   ext1 x
   rw [← g.iteratedFDeriv_extend, f.iteratedFDeriv_eq fun y ↦ by rw [g.extend_apply, h]]
 
-/-- The `k`-th iterated derivative of the extension by zero is `α`-Hölder on `Ω`, with constant the
-Hölder seminorm of the derivative field of order `k`. -/
+/-- The {lean}`k`-th iterated derivative of the extension by zero is {lean}`α`-Hölder on {lean}`Ω`,
+with constant the Hölder seminorm of the derivative field of order {lean}`k`. -/
 theorem holderOnWith_iteratedFDeriv_extend (f : CkHolderSpaceOn k α Ω F) :
     HolderOnWith (nnHolderNorm α (f.iteratedFDeriv (Fin.last k) : Ω → E [×k]→L[ℝ] F)) α
       (_root_.iteratedFDeriv ℝ k f.extend) Ω :=
   f.holderOnWith_iteratedFDeriv f.extend_apply
 
-/-- An element of `C^{0,α}(Ω)` is `α`-Hölder on `Ω`: its extension by zero is `α`-Hölder on `Ω`,
-with constant the Hölder seminorm of the derivative field of order zero. -/
+/-- An element of $`C^{0,\alpha}(\Omega)` is {lean}`α`-Hölder on {lean}`Ω`: its extension by zero is
+{lean}`α`-Hölder on {lean}`Ω`, with constant the Hölder seminorm of the derivative field of order
+zero. -/
 theorem holderOnWith_extend (f : CkHolderSpaceOn 0 α Ω F) :
     HolderOnWith (nnHolderNorm α (f.iteratedFDeriv (Fin.last 0) : Ω → E [×0]→L[ℝ] F)) α
       f.extend Ω :=
   holderOnWith_iteratedFDeriv_zero_iff.1 f.holderOnWith_iteratedFDeriv_extend
 
-/-- **Hölder exponents above one.** For `α > 1` and a preconnected `Ω`, the derivative field of
-order `k` of an element of `C^{k,α}(Ω)` is constant on `Ω`. -/
+/-- *Hölder exponents above one.* For $`\alpha > 1` and a preconnected {lean}`Ω`, the derivative
+field of order {lean}`k` of an element of $`C^{k,\alpha}(\Omega)` is constant on {lean}`Ω`. -/
 theorem iteratedFDeriv_last_apply_eq_apply_of_one_lt (hα : 1 < α)
     (hΩ : IsPreconnected (Ω : Set E)) (f : CkHolderSpaceOn k α Ω F) (x y : Ω) :
     f.iteratedFDeriv (Fin.last k) x = f.iteratedFDeriv (Fin.last k) y := by
   rw [← f.iteratedFDeriv_extend, ← f.iteratedFDeriv_extend]
   exact f.holderOnWith_iteratedFDeriv_extend.eq_of_one_lt hα Ω.isOpen hΩ x.property y.property
 
-/-- For `α > 1` and a preconnected `Ω`, the space `C^{0,α}(Ω)` consists of constant functions. -/
+/-- For $`\alpha > 1` and a preconnected {lean}`Ω`, the space $`C^{0,\alpha}(\Omega)` consists of
+constant functions. -/
 theorem apply_eq_apply_of_one_lt (hα : 1 < α) (hΩ : IsPreconnected (Ω : Set E))
     (f : CkHolderSpaceOn 0 α Ω F) (x y : Ω) : f x = f y := by
   rw [← f.extend_apply, ← f.extend_apply]
   exact f.holderOnWith_extend.eq_of_one_lt hα Ω.isOpen hΩ x.property y.property
 
-/-- The iterated derivatives through order `k` of the extension by zero are controlled on `Ω` by
-the `C^{k,α}(Ω)` norm. -/
+/-- The iterated derivatives through order {lean}`k` of the extension by zero are controlled on
+{lean}`Ω` by the $`C^{k,\alpha}(\Omega)` norm. -/
 theorem norm_iteratedFDeriv_extend_le (f : CkHolderSpaceOn k α Ω F) {i : ℕ} (hi : i ≤ k)
     (x : Ω) : ‖_root_.iteratedFDeriv ℝ i f.extend x‖ ≤ ‖f‖ :=
   f.norm_iteratedFDeriv_apply_le f.extend_apply hi x
 
-/-- The underlying function on `Ω` of an element of `C^{k,α}(Ω)` is continuous. -/
+/-- The underlying function on {lean}`Ω` of an element of $`C^{k,\alpha}(\Omega)` is continuous. -/
 theorem continuous (f : CkHolderSpaceOn k α Ω F) : Continuous f := by
   have h := continuousOn_iff_continuous_domRestrict.1 f.contDiffOn_extend.continuousOn
   convert h using 1
   funext x
   exact (f.extend_apply x).symm
 
-/-- The underlying function on `Ω` of an element of `C^{k,α}(Ω)`, as a bounded continuous
-function. -/
+/-- The underlying function on {lean}`Ω` of an element of $`C^{k,\alpha}(\Omega)`, as a bounded
+continuous function. -/
 def toBoundedContinuousFunction (f : CkHolderSpaceOn k α Ω F) : Ω →ᵇ F :=
   BoundedContinuousFunction.ofNormedAddCommGroup f f.continuous ‖f‖ f.norm_apply_le
 
@@ -765,12 +798,13 @@ theorem coe_toBoundedContinuousFunction (f : CkHolderSpaceOn k α Ω F) :
     ⇑f.toBoundedContinuousFunction = f :=
   BoundedContinuousFunction.coe_ofNormedAddCommGroup ..
 
-/-- The underlying bounded continuous function has norm at most the `C^{k,α}(Ω)` norm. -/
+/-- The underlying bounded continuous function has norm at most the $`C^{k,\alpha}(\Omega)` norm. -/
 theorem norm_toBoundedContinuousFunction_le (f : CkHolderSpaceOn k α Ω F) :
     ‖f.toBoundedContinuousFunction‖ ≤ ‖f‖ :=
   BoundedContinuousFunction.norm_ofNormedAddCommGroup_le _ (norm_nonneg f) _
 
-/-- An element of `C^{k,α}(Ω)` is determined by its underlying bounded continuous function. -/
+/-- An element of $`C^{k,\alpha}(\Omega)` is determined by its underlying bounded continuous
+function. -/
 theorem toBoundedContinuousFunction_injective :
     Function.Injective (toBoundedContinuousFunction : CkHolderSpaceOn k α Ω F → Ω →ᵇ F) :=
   fun _ _ h ↦ ext fun x ↦ by simpa using DFunLike.congr_fun h x
@@ -799,7 +833,8 @@ theorem toBoundedContinuousFunction_smul (c : ℝ) (f : CkHolderSpaceOn k α Ω 
   ext x
   simp
 
-/-- Forgetting the derivatives is a continuous linear map to bounded continuous functions on `Ω`.
+/-- Forgetting the derivatives is a continuous linear map to bounded continuous functions on
+{lean}`Ω`.
 -/
 def toBoundedContinuousFunctionCLM : CkHolderSpaceOn k α Ω F →L[ℝ] (Ω →ᵇ F) :=
   LinearMap.mkContinuous
@@ -813,8 +848,8 @@ def toBoundedContinuousFunctionCLM : CkHolderSpaceOn k α Ω F →L[ℝ] (Ω →
 theorem toBoundedContinuousFunctionCLM_apply (f : CkHolderSpaceOn k α Ω F) :
     toBoundedContinuousFunctionCLM f = f.toBoundedContinuousFunction := (rfl)
 
-/-- Evaluating the extension by zero at a point of `E` is continuous on `C^{k,α}(Ω)`: at a point
-outside `Ω` it is the constant `0`. -/
+/-- Evaluating the extension by zero at a point of {lean}`E` is continuous on
+$`C^{k,\alpha}(\Omega)`: at a point outside {lean}`Ω` it is the constant $`0`. -/
 theorem continuous_extend_apply (x : E) :
     Continuous fun f : CkHolderSpaceOn k α Ω F ↦ f.extend x := by
   by_cases hx : x ∈ Ω
@@ -832,8 +867,9 @@ theorem norm_toBoundedContinuousFunctionCLM_le_one :
     ‖toBoundedContinuousFunctionCLM (k := k) (α := α) (Ω := Ω) (F := F)‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- The jet of iterated derivatives on `Ω` of a function that is `C^k` on `Ω`, with bounded
-derivatives through order `k` on `Ω` and `α`-Hölder `k`-th derivative on `Ω`. -/
+/-- The jet of iterated derivatives on {lean}`Ω` of a function that is $`C^k` on {lean}`Ω`, with
+bounded derivatives through order {lean}`k` on {lean}`Ω` and {lean}`α`-Hölder {lean}`k`-th
+derivative on {lean}`Ω`. -/
 private def jetOf (g : E → F) (hg : ContDiffOn ℝ k g Ω)
     (hbdd : ∀ i ≤ k, ∃ C, ∀ x : Ω, ‖_root_.iteratedFDeriv ℝ i g x‖ ≤ C)
     (hholder : MemHolder α fun x : Ω ↦ _root_.iteratedFDeriv ℝ k g x) : CkHolderJet k α Ω E F :=
@@ -879,16 +915,17 @@ private theorem isJetGraph_jetOf (g : E → F) (hg : ContDiffOn ℝ k g Ω)
   -- `continuousMultilinearCurryLeftEquiv` applies `curryLeft`.
   exact h.congr_of_eventuallyEq hEq
 
-/-- The element of `C^{k,α}(Ω)` defined by a function on the whole space that is `C^k` on `Ω`,
-whose iterated derivatives through order `k` are bounded on `Ω`, and whose `k`-th iterated
-derivative is globally `α`-Hölder on `Ω`. -/
+/-- The element of $`C^{k,\alpha}(\Omega)` defined by a function on the whole space that is $`C^k`
+on {lean}`Ω`, whose iterated derivatives through order {lean}`k` are bounded on {lean}`Ω`, and whose
+{lean}`k`-th iterated derivative is globally {lean}`α`-Hölder on {lean}`Ω`. -/
 def ofContDiffOn (g : E → F) (hg : ContDiffOn ℝ k g Ω)
     (hbdd : ∀ i ≤ k, ∃ C, ∀ x : Ω, ‖_root_.iteratedFDeriv ℝ i g x‖ ≤ C)
     (hholder : MemHolder α fun x : Ω ↦ _root_.iteratedFDeriv ℝ k g x) :
     CkHolderSpaceOn k α Ω F :=
   mk (jetOf g hg hbdd hholder) (isJetGraph_jetOf g hg hbdd hholder)
 
-/-- The derivative fields of `ofContDiffOn g` are the iterated derivatives of `g` on `Ω`. -/
+/-- The derivative fields of {lean}`ofContDiffOn g` are the iterated derivatives of {lean}`g` on
+{lean}`Ω`. -/
 @[simp]
 theorem iteratedFDeriv_ofContDiffOn (g : E → F) (hg : ContDiffOn ℝ k g Ω)
     (hbdd : ∀ i ≤ k, ∃ C, ∀ x : Ω, ‖_root_.iteratedFDeriv ℝ i g x‖ ≤ C)
@@ -897,7 +934,8 @@ theorem iteratedFDeriv_ofContDiffOn (g : E → F) (hg : ContDiffOn ℝ k g Ω)
     (ofContDiffOn g hg hbdd hholder).iteratedFDeriv i x = _root_.iteratedFDeriv ℝ i g x := by
   rw [iteratedFDeriv, ofContDiffOn, toJet_mk, fieldL_jetOf]
 
-/-- The underlying function of `ofContDiffOn g` is the restriction of `g` to `Ω`. -/
+/-- The underlying function of {lean}`ofContDiffOn g` is the restriction of {lean}`g` to {lean}`Ω`.
+-/
 @[simp]
 theorem ofContDiffOn_apply (g : E → F) (hg : ContDiffOn ℝ k g Ω)
     (hbdd : ∀ i ≤ k, ∃ C, ∀ x : Ω, ‖_root_.iteratedFDeriv ℝ i g x‖ ≤ C)
@@ -922,18 +960,18 @@ private theorem isClosed_isJetGraph : IsClosed {J : CkHolderJet k α Ω E F | Is
       ((fieldL (k := k) (α := α) (X := Ω) (E := E) (F := F) _).continuous.prodMk
         (fieldL (k := k) (α := α) (X := Ω) (E := E) (F := F) _).continuous)
 
-/-- The space `C^{k,α}(Ω)` with values in a Banach space is a Banach space. -/
+/-- The space $`C^{k,\alpha}(\Omega)` with values in a Banach space is a Banach space. -/
 instance instCompleteSpace [CompleteSpace F] : CompleteSpace (CkHolderSpaceOn k α Ω F) := by
   unfold CkHolderSpaceOn
   exact isClosed_isJetGraph.completeSpace_coe
 
 attribute [irreducible] instNormedAddCommGroup instNormedSpace _root_.TauCeti.CkHolderSpaceOn
 
-/-- If the derivative fields of an element of `C^{k,α}(Ω)` are the pullbacks of bounded
-continuous fields `D i` on a metric space `X` along a `1`-Lipschitz map `Ω → X`, and the top field
-`D k` is `α`-Hölder, then the norm is at most the sum of the supremum norms of the `D i` and the
-Hölder seminorm of `D k`. This bounds restrictions from a larger open set or from the whole
-space. -/
+/-- If the derivative fields of an element of $`C^{k,\alpha}(\Omega)` are the pullbacks of bounded
+continuous fields $`D(i)` on a metric space {lean}`X` along a $`1`-Lipschitz map $`\Omega \to X`,
+and the top field {lean}`D (Fin.last k)` is {lean}`α`-Hölder, then the norm is at most the sum of
+the supremum norms of the $`D(i)` and the Hölder seminorm of {lean}`D (Fin.last k)`. This bounds
+restrictions from a larger open set or from the whole space. -/
 private theorem norm_le_of_iteratedFDeriv_eq {X : Type*} [MetricSpace X] {ι : Ω → X}
     (hι : LipschitzWith 1 ι) (f : CkHolderSpaceOn k α Ω F)
     (D : ∀ i : Fin (k + 1), X →ᵇ (E [×i]→L[ℝ] F))
@@ -961,8 +999,8 @@ private theorem iteratedFDeriv_extendZero_of_le (h : Ω' ≤ Ω) (f : CkHolderSp
     _root_.iteratedFDeriv ℝ i (extendZero f) x = f.iteratedFDeriv i ⟨x, h x.property⟩ :=
   f.iteratedFDeriv_eq (fun y ↦ extendZero_coe f y) i ⟨x, h x.property⟩
 
-/-- Restriction of an element of `C^{k,α}(Ω)` to a smaller open set `Ω' ≤ Ω`, as a continuous
-linear map. -/
+/-- Restriction of an element of $`C^{k,\alpha}(\Omega)` to a smaller open set
+$`\Omega' \le \Omega`, as a continuous linear map. -/
 def restrictL (h : Ω' ≤ Ω) : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderSpaceOn k α Ω' F :=
   LinearMap.mkContinuous
     { toFun f := ofContDiffOn (extendZero f) ((f.contDiffOn fun x ↦ extendZero_coe f x).mono h)
@@ -1000,7 +1038,7 @@ theorem iteratedFDeriv_restrictL (h : Ω' ≤ Ω) (f : CkHolderSpaceOn k α Ω F
       rw [restrictL_apply, extendZero_of_le h])]
   exact iteratedFDeriv_extendZero_of_le h f i x
 
-/-- Restriction to a smaller open set does not increase the `C^{k,α}` norm. -/
+/-- Restriction to a smaller open set does not increase the $`C^{k,\alpha}` norm. -/
 theorem norm_restrictL_le_one (h : Ω' ≤ Ω) :
     ‖restrictL (k := k) (α := α) (F := F) h‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
@@ -1009,7 +1047,8 @@ theorem norm_restrictL_le_one (h : Ω' ≤ Ω) :
 @[simp] theorem restrictL_self (f : CkHolderSpaceOn k α Ω F) :
     restrictL le_rfl f = f := ext fun x ↦ by simp
 
-/-- Restricting twice along `Ω'' ≤ Ω' ≤ Ω` agrees with restricting directly to `Ω''`. -/
+/-- Restricting twice along $`\Omega'' \le \Omega' \le \Omega` agrees with restricting directly to
+{lean}`Ω''`. -/
 @[simp] theorem restrictL_restrictL {Ω'' : Opens E} (h₁ : Ω'' ≤ Ω') (h₂ : Ω' ≤ Ω)
     (f : CkHolderSpaceOn k α Ω F) :
     restrictL h₁ (restrictL h₂ f) = restrictL (h₁.trans h₂) f := by ext x; simp
@@ -1018,10 +1057,11 @@ end restrict
 
 section inclusionSucc
 
-/-- The inclusion `C^{k+1,α}(Ω) → C^{k,α}(Ω)`, as a continuous linear map of operator norm at most
-`1 + C`, given a constant `C` such that the `k`-th iterated derivative of the extension by zero of
-every `f ∈ C^{k+1,α}(Ω)` is `α`-Hölder on `Ω` with constant `C ‖f‖`. Such a bound depends on the
-geometry of `Ω`: `TauCeti.CkHolderSpaceOn.inclusionSuccL` supplies it on convex open sets. -/
+/-- The inclusion $`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)`, as a continuous linear map of
+operator norm at most $`1 + C`, given a constant {lean}`C` such that the {lean}`k`-th iterated
+derivative of the extension by zero of every $`f \in C^{k+1,\alpha}(\Omega)` is {lean}`α`-Hölder on
+{lean}`Ω` with constant $`C \|f\|`. Such a bound depends on the geometry of {lean}`Ω`:
+{forward}`TauCeti.CkHolderSpaceOn.inclusionSuccL` supplies it on convex open sets. -/
 def inclusionSuccLOfHolderOnWith (C : ℝ≥0)
     (hC : ∀ f : CkHolderSpaceOn (k + 1) α Ω F,
       HolderOnWith (C * ‖f‖₊) α (_root_.iteratedFDeriv ℝ k f.extend) Ω) :
@@ -1055,7 +1095,7 @@ theorem inclusionSuccLOfHolderOnWith_apply (C : ℝ≥0)
     (f : CkHolderSpaceOn (k + 1) α Ω F) (x : Ω) : inclusionSuccLOfHolderOnWith C hC f x = f x := by
   simp [inclusionSuccLOfHolderOnWith]
 
-/-- The inclusion built from a Hölder bound keeps the derivative fields through order `k`. -/
+/-- The inclusion built from a Hölder bound keeps the derivative fields through order {lean}`k`. -/
 @[simp]
 theorem iteratedFDeriv_inclusionSuccLOfHolderOnWith (C : ℝ≥0)
     (hC : ∀ f : CkHolderSpaceOn (k + 1) α Ω F,
@@ -1066,16 +1106,17 @@ theorem iteratedFDeriv_inclusionSuccLOfHolderOnWith (C : ℝ≥0)
     AddHom.coe_mk, iteratedFDeriv_ofContDiffOn]
   exact f.iteratedFDeriv_extend i.castSucc x
 
-/-- The inclusion built from a Hölder bound with constant `C ‖f‖` has operator norm at most
-`1 + C`. -/
+/-- The inclusion built from a Hölder bound with constant $`C \|f\|` has operator norm at most
+$`1 + C`. -/
 theorem norm_inclusionSuccLOfHolderOnWith_le (C : ℝ≥0)
     (hC : ∀ f : CkHolderSpaceOn (k + 1) α Ω F,
       HolderOnWith (C * ‖f‖₊) α (_root_.iteratedFDeriv ℝ k f.extend) Ω) :
     ‖inclusionSuccLOfHolderOnWith C hC‖ ≤ 1 + C :=
   LinearMap.mkContinuous_norm_le _ (by positivity) _
 
-/-- On a convex open set and for `α ≤ 1`, the `k`-th derivative field of `f ∈ C^{k+1,α}(Ω)` is
-`α`-Hölder on `Ω` with constant `2 ‖f‖`, the bound behind `TauCeti.CkHolderSpaceOn.inclusionSuccL`.
+/-- On a convex open set and for $`\alpha \le 1`, the {lean}`k`-th derivative field of
+$`f \in C^{k+1,\alpha}(\Omega)` is {lean}`α`-Hölder on {lean}`Ω` with constant $`2 \|f\|`, the bound
+behind {forward}`TauCeti.CkHolderSpaceOn.inclusionSuccL`.
 -/
 private theorem holderOnWith_iteratedFDeriv_extend_succ (hconv : Convex ℝ (Ω : Set E))
     (hα : α ≤ 1) (f : CkHolderSpaceOn (k + 1) α Ω F) :
@@ -1089,47 +1130,52 @@ private theorem holderOnWith_iteratedFDeriv_extend_succ (hconv : Convex ℝ (Ω 
   push_cast
   linarith
 
-/-- On a convex open set `Ω` and for `α ≤ 1`, the inclusion `C^{k+1,α}(Ω) → C^{k,α}(Ω)`, as a
-continuous linear map. Some geometric condition on `Ω` is needed, and this map assumes convexity:
-for `0 < α ≤ 1`, on a slit annulus in the plane the angle function is in `C^{1,α}`, since its
-gradient is the restriction of a smooth field on the full annulus, but it is not in `C^{0,α}`,
-since it jumps across the slit, so the inclusion fails there. -/
+/-- On a convex open set {lean}`Ω` and for $`\alpha \le 1`, the inclusion
+$`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)`, as a continuous linear map. Some geometric
+condition on {lean}`Ω` is needed, and this map assumes convexity: for $`0 < \alpha \le 1`, on a slit
+annulus in the plane the angle function is in $`C^{1,\alpha}`, since its gradient is the restriction
+of a smooth field on the full annulus, but it is not in $`C^{0,\alpha}`, since it jumps across the
+slit, so the inclusion fails there. -/
 def inclusionSuccL (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1) :
     CkHolderSpaceOn (k + 1) α Ω F →L[ℝ] CkHolderSpaceOn k α Ω F :=
   inclusionSuccLOfHolderOnWith 2 (holderOnWith_iteratedFDeriv_extend_succ hconv hα)
 
-/-- The inclusion `C^{k+1,α}(Ω) → C^{k,α}(Ω)` does not change values. -/
+/-- The inclusion $`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)` does not change values. -/
 @[simp]
 theorem inclusionSuccL_apply (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1)
     (f : CkHolderSpaceOn (k + 1) α Ω F) (x : Ω) : inclusionSuccL hconv hα f x = f x :=
   inclusionSuccLOfHolderOnWith_apply _ _ f x
 
-/-- The inclusion `C^{k+1,α}(Ω) → C^{k,α}(Ω)` keeps the derivative fields through order `k`. -/
+/-- The inclusion $`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)` keeps the derivative fields
+through order {lean}`k`. -/
 @[simp]
 theorem iteratedFDeriv_inclusionSuccL (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1)
     (f : CkHolderSpaceOn (k + 1) α Ω F) (i : Fin (k + 1)) (x : Ω) :
     (inclusionSuccL hconv hα f).iteratedFDeriv i x = f.iteratedFDeriv i.castSucc x :=
   iteratedFDeriv_inclusionSuccLOfHolderOnWith _ _ f i x
 
-/-- The inclusion `C^{k+1,α}(Ω) → C^{k,α}(Ω)` has operator norm at most `3`. -/
+/-- The inclusion $`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)` has operator norm at most $`3`.
+-/
 theorem norm_inclusionSuccL_le (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1) :
     ‖inclusionSuccL (k := k) (F := F) hconv hα‖ ≤ 3 :=
   (norm_inclusionSuccLOfHolderOnWith_le _ _).trans_eq (by norm_num)
 
 end inclusionSucc
 
-/-- On a convex open set and for `α ≤ 1`, the `i`-th derivative field of an element `f` of
-`C^{k,α}(Ω)` is `α`-Hölder on `Ω`, with constant `3 ‖f‖`. -/
+/-- On a convex open set and for $`\alpha \le 1`, the {lean}`i`-th derivative field of an element
+{lean}`f` of $`C^{k,\alpha}(\Omega)` is {lean}`α`-Hölder on {lean}`Ω`, with constant $`3 \|f\|`. -/
 private theorem holderWith_iteratedFDeriv_of_convex (hconv : Convex ℝ (Ω : Set E))
     (hα : α ≤ 1) (f : CkHolderSpaceOn k α Ω F) (i : Fin (k + 1)) :
     HolderWith (3 * ‖f‖₊) α (f.iteratedFDeriv i : Ω → E [×i]→L[ℝ] F) := fun x y ↦ by
   simpa [f.iteratedFDeriv_extend] using (f.holderOnWith_iteratedFDeriv_of_le f.extend_apply hconv
     hα (Nat.lt_succ_iff.1 i.isLt)).holderWith x y
 
-/-- On a convex open set and for `α ≤ 1`, the `i`-th derivative field, for any `i ≤ k`, as a
-continuous linear map to the bounded Hölder space `C^{0,α}(Ω)`, of operator norm at most `4`
-(`TauCeti.CkHolderSpaceOn.norm_iteratedFDerivHolderOfConvexL_le`). For the top order `i = k` and
-any open set, `TauCeti.CkHolderSpaceOn.iteratedFDerivHolderL` is the corresponding map. -/
+/-- On a convex open set and for $`\alpha \le 1`, the {lean}`i`-th derivative field, for any
+$`i \le k`, as a continuous linear map to the bounded Hölder space $`C^{0,\alpha}(\Omega)`, of
+operator norm at most $`4`
+({forward}`TauCeti.CkHolderSpaceOn.norm_iteratedFDerivHolderOfConvexL_le`). For the top order
+$`i = k` and any open set, {name}`TauCeti.CkHolderSpaceOn.iteratedFDerivHolderL` is the
+corresponding map. -/
 def iteratedFDerivHolderOfConvexL (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1)
     (i : Fin (k + 1)) : CkHolderSpaceOn k α Ω F →L[ℝ] HolderSpace α Ω (E [×i]→L[ℝ] F) :=
   LinearMap.mkContinuous
@@ -1149,26 +1195,27 @@ def iteratedFDerivHolderOfConvexL (hconv : Convex ℝ (Ω : Set E)) (hα : α �
       · push_cast
         ring
 
-/-- The map `iteratedFDerivHolderOfConvexL hconv hα i` sends an element to its `i`-th derivative
-field. -/
+/-- The map {name}`iteratedFDerivHolderOfConvexL` applied to {lean}`hconv`, {lean}`hα` and {lean}`i`
+sends an element to its {lean}`i`-th derivative field. -/
 @[simp]
 theorem iteratedFDerivHolderOfConvexL_apply (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1)
     (i : Fin (k + 1)) (f : CkHolderSpaceOn k α Ω F) (x : Ω) :
     iteratedFDerivHolderOfConvexL hconv hα i f x = f.iteratedFDeriv i x := by
   simp [iteratedFDerivHolderOfConvexL, HolderSpace.ofBoundedContinuousFunction_apply]
 
-/-- The `i`-th derivative map to the bounded Hölder space on a convex open set has operator norm at
-most `4`. -/
+/-- The {lean}`i`-th derivative map to the bounded Hölder space on a convex open set has operator
+norm at most $`4`. -/
 theorem norm_iteratedFDerivHolderOfConvexL_le (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1)
     (i : Fin (k + 1)) : ‖iteratedFDerivHolderOfConvexL (F := F) hconv hα i‖ ≤ 4 :=
   LinearMap.mkContinuous_norm_le _ (by norm_num) _
 
 section isCompact
 
-/-- **`C^{k+1}` functions near a compact set are `C^{k,α}`.** For `α ≤ 1`, a function that is
-`C^{k+1}` on an open set `U` containing a compact set `K` defines an element of `C^{k,α}(Ω)` for
-every open `Ω ⊆ K`: its derivatives through order `k` are bounded on `K`, and its `k`-th
-derivative is `α`-Hölder on `K`. -/
+/-- *$`C^{k+1}` functions near a compact set are $`C^{k,\alpha}`.* For $`\alpha \le 1`, a function
+that is $`C^{k+1}` on an open set {lean}`U` containing a compact set {lean}`K` defines an element of
+$`C^{k,\alpha}(\Omega)` for every open $`\Omega \subseteq K`: its derivatives through order
+{lean}`k` are bounded on {lean}`K`, and its {lean}`k`-th derivative is {lean}`α`-Hölder on
+{lean}`K`. -/
 theorem exists_apply_eq_of_contDiffOn_of_isCompact {g : E → F} {U K : Set E} (hU : IsOpen U)
     (hg : ContDiffOn ℝ (k + 1) g U) (hK : IsCompact K) (hKU : K ⊆ U) (hΩK : (Ω : Set E) ⊆ K)
     (hα : α ≤ 1) : ∃ f : CkHolderSpaceOn k α Ω F, ∀ x : Ω, f x = g x := by
@@ -1185,10 +1232,11 @@ theorem exists_apply_eq_of_contDiffOn_of_isCompact {g : E → F} {U K : Set E} (
   exact ⟨ofContDiffOn g ((hg.mono (hΩK.trans hKU)).of_le (by exact_mod_cast k.le_succ)) hbdd
     hholder, ofContDiffOn_apply g _ hbdd hholder⟩
 
-/-- **`Cᵏ` functions near a compact set are `C^{k,0}`.** A function that is `Cᵏ` on an open set
-`U` containing a compact set `K` defines an element of `C^{k,0}(Ω)` for every open `Ω ⊆ K`: its
-derivatives through order `k` are bounded on `K`, and a bound `C` on the `k`-th derivative bounds
-its oscillation, its Hölder seminorm of exponent `0`, by `2 C`. -/
+/-- *$`C^k` functions near a compact set are $`C^{k,0}`.* A function that is $`C^k` on an open set
+{lean}`U` containing a compact set {lean}`K` defines an element of $`C^{k,0}(\Omega)` for every open
+$`\Omega \subseteq K`: its derivatives through order {lean}`k` are bounded on {lean}`K`, and a bound
+$`C` on the {lean}`k`-th derivative bounds its oscillation, its Hölder seminorm of exponent $`0`, by
+$`2 C`. -/
 theorem exists_exponent_zero_apply_eq_of_contDiffOn_of_isCompact {g : E → F} {U K : Set E}
     (hU : IsOpen U) (hg : ContDiffOn ℝ k g U) (hK : IsCompact K) (hKU : K ⊆ U)
     (hΩK : (Ω : Set E) ⊆ K) : ∃ f : CkHolderSpaceOn k 0 Ω F, ∀ x : Ω, f x = g x := by
@@ -1204,9 +1252,10 @@ theorem exists_exponent_zero_apply_eq_of_contDiffOn_of_isCompact {g : E → F} {
 
 end isCompact
 
-/-- **A criterion for `C^{1,α}(Ω)`.** Let `α > 0`. On a bounded open set `Ω`, a function that is
-differentiable and bounded on `Ω`, with derivative equal on `Ω` to a map `g'` which is `α`-Hölder
-on `Ω`, defines an element of `C^{1,α}(Ω)`. -/
+/-- *A criterion for $`C^{1,\alpha}(\Omega)`.* Let $`\alpha > 0`. On a bounded open set {lean}`Ω`, a
+function that is differentiable and bounded on {lean}`Ω`, with derivative equal on {lean}`Ω` to a
+map {lean}`g'` which is {lean}`α`-Hölder on {lean}`Ω`, defines an element of
+$`C^{1,\alpha}(\Omega)`. -/
 theorem exists_apply_eq_of_differentiableOn_of_holderOnWith (hα : 0 < α) {g : E → F}
     {g' : E → E →L[ℝ] F} {K : ℝ≥0} (hΩ : Bornology.IsBounded (Ω : Set E))
     (hg : DifferentiableOn ℝ g Ω) (hgb : ∃ C, ∀ x ∈ Ω, ‖g x‖ ≤ C) (hg' : HolderOnWith K α g' Ω)
@@ -1241,8 +1290,8 @@ namespace CkHolderSpace
 variable {k α F}
 
 open CkHolderSpaceOn in
-/-- Restriction of a bounded `C^{k,α}` map on the whole space to an open set `Ω`, as a continuous
-linear map to `C^{k,α}(Ω)`. -/
+/-- Restriction of a bounded $`C^{k,\alpha}` map on the whole space to an open set {lean}`Ω`, as a
+continuous linear map to $`C^{k,\alpha}(\Omega)`. -/
 def restrictOnL : CkHolderSpace k α E F →L[ℝ] CkHolderSpaceOn k α Ω F :=
   LinearMap.mkContinuous
     { toFun f := ofContDiffOn f f.contDiff.contDiffOn
@@ -1259,22 +1308,25 @@ def restrictOnL : CkHolderSpace k α E F →L[ℝ] CkHolderSpaceOn k α Ω F :=
         (by rw [CkHolderSpace.coe_iteratedFDeriv]; exact f.memHolder_iteratedFDeriv)).trans_eq ?_
       rw [CkHolderSpace.norm_eq f, CkHolderSpace.coe_iteratedFDeriv, Fin.val_last]
 
-/-- The restriction to `Ω` of a bounded `C^{k,α}` map has the same values on `Ω`. -/
+/-- The restriction to {lean}`Ω` of a bounded $`C^{k,\alpha}` map has the same values on {lean}`Ω`.
+-/
 @[simp]
 theorem restrictOnL_apply (f : CkHolderSpace k α E F) (x : Ω) : restrictOnL Ω f x = f x := by
   simp [restrictOnL]
 
-/-- The derivative fields of the restriction to `Ω` are the iterated derivatives on `Ω`. -/
+/-- The derivative fields of the restriction to {lean}`Ω` are the iterated derivatives on {lean}`Ω`.
+-/
 @[simp]
 theorem iteratedFDeriv_restrictOnL (f : CkHolderSpace k α E F) (i : Fin (k + 1)) (x : Ω) :
     (restrictOnL Ω f).iteratedFDeriv i x = _root_.iteratedFDeriv ℝ i f x := by
   simp [restrictOnL]
 
-/-- Restriction to an open set does not increase the `C^{k,α}` norm. -/
+/-- Restriction to an open set does not increase the $`C^{k,\alpha}` norm. -/
 theorem norm_restrictOnL_le_one : ‖restrictOnL (k := k) (α := α) (F := F) Ω‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- Restricting from `E` to `Ω` and then to `Ω' ≤ Ω` agrees with restricting directly to `Ω'`. -/
+/-- Restricting from {lean}`E` to {lean}`Ω` and then to $`\Omega' \le \Omega` agrees with
+restricting directly to {lean}`Ω'`. -/
 @[simp]
 theorem restrictL_comp_restrictOnL {Ω' : Opens E} (h : Ω' ≤ Ω) :
     (CkHolderSpaceOn.restrictL (k := k) (α := α) (F := F) h).comp (restrictOnL Ω) =
@@ -1282,8 +1334,8 @@ theorem restrictL_comp_restrictOnL {Ω' : Opens E} (h : Ω' ≤ Ω) :
   ext g x
   simp
 
-/-- Restricting a whole-space function to `Ω` and then to `Ω' ≤ Ω` agrees with restricting
-directly to `Ω'`. -/
+/-- Restricting a whole-space function to {lean}`Ω` and then to $`\Omega' \le \Omega` agrees with
+restricting directly to {lean}`Ω'`. -/
 @[simp]
 theorem restrictL_restrictOnL {Ω' : Opens E} (h : Ω' ≤ Ω) (g : CkHolderSpace k α E F) :
     CkHolderSpaceOn.restrictL h (restrictOnL Ω g) = restrictOnL Ω' g := by
@@ -1325,7 +1377,8 @@ private theorem norm_toTop_le (f : CkHolderSpaceOn k α (⊤ : Opens E) F) :
   rw [CkHolderSpace.norm_eq, norm_eq]
   exact add_le_add (Finset.sum_le_sum fun i _ ↦ hfield i) htop
 
-/-- On `⊤ : Opens E`, `CkHolderSpaceOn k α ⊤ F ≃ₗᵢ[ℝ] CkHolderSpace k α E F`. -/
+/-- On {lean}`⊤ : Opens E`,
+{lean}`CkHolderSpaceOn k α (⊤ : Opens E) F ≃ₗᵢ[ℝ] CkHolderSpace k α E F`. -/
 def topEquiv :
     CkHolderSpaceOn k α (⊤ : Opens E) F ≃ₗᵢ[ℝ] CkHolderSpace k α E F :=
   LinearIsometryEquiv.ofBounds
@@ -1342,17 +1395,17 @@ def topEquiv :
     fun g ↦ ((CkHolderSpace.restrictOnL (⊤ : Opens E)).le_of_opNorm_le
       (CkHolderSpace.norm_restrictOnL_le_one _) g).trans_eq (one_mul _)
 
-/-- The linear isometry `topEquiv` preserves pointwise values on `E`. -/
+/-- The linear isometry {name}`topEquiv` preserves pointwise values on {lean}`E`. -/
 @[simp] theorem topEquiv_apply (f : CkHolderSpaceOn k α (⊤ : Opens E) F) (x : E) :
     topEquiv f x = f ⟨x, trivial⟩ := toTop_apply f x
 
-/-- The inverse of `topEquiv` is restriction to `⊤`. -/
+/-- The inverse of {name}`topEquiv` is restriction to {lean}`(⊤ : Opens E)`. -/
 @[simp] theorem topEquiv_symm_eq_restrictOnL (g : CkHolderSpace k α E F) :
     topEquiv.symm g = CkHolderSpace.restrictOnL (⊤ : Opens E) g :=
   topEquiv.symm_apply_eq.mpr <| CkHolderSpace.ext fun x ↦ by
     rw [topEquiv_apply, CkHolderSpace.restrictOnL_apply]
 
-/-- The derivative fields of `topEquiv f` agree with those of `f`. -/
+/-- The derivative fields of {lean}`topEquiv f` agree with those of {lean}`f`. -/
 @[simp] theorem iteratedFDeriv_topEquiv (f : CkHolderSpaceOn k α (⊤ : Opens E) F)
     (i : Fin (k + 1)) (x : E) :
     (topEquiv f).iteratedFDeriv i x = f.iteratedFDeriv i ⟨x, trivial⟩ := by
@@ -1365,7 +1418,7 @@ end CkHolderSpaceOn
 
 open scoped Topology in
 open Metric Filter in
-/-- A function of class `C^{n,α}` on a neighbourhood has a bounded-open Hölder reading on a
+/-- A function of class $`C^{n,\alpha}` on a neighbourhood has a bounded-open Hölder reading on a
 positive ball, agreeing pointwise with the original function. -/
 theorem _root_.ContDiffOn.exists_ckHolderSpaceOn_ball
     {P : Type uP} {V : Type uV} [NormedAddCommGroup P] [NormedSpace ℝ P]

@@ -12,54 +12,63 @@ public import TauCeti.Analysis.Complex.Compacts
 import TauCeti.Topology.Sets.Closeds
 import TauCeti.Topology.Sets.Compacts
 import TauCeti.Analysis.Complex.SeparationOfSingularities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic functions vanishing at infinity and hyperfunctions with compact support
 
-Let `K` be a compact subset of `ℂ`. A holomorphic function on `V ∖ K`, for an open `V ⊇ K`,
-determines a class in `O(V ∖ K) / O(V)`, its singular part along `K`. By the separation of
-singularities (`IsCompact.exists_eqOn_add_tendsto_cocompact`), every such class has exactly one
-representative that is holomorphic on all of `ℂ ∖ K` and tends to `0` at infinity. This file
-records this in the ambient-function encoding of
-`TauCeti/Analysis/Hyperfunction/OneDimensional.lean`, as two complex-linear isomorphisms.
+Let $`K` be a compact subset of $`\mathbb{C}`. A holomorphic function on $`V \setminus K`, for an
+open $`V \supseteq K`, determines a class in $`O(V \setminus K) / O(V)`, its singular part along
+$`K`. By the separation of singularities ({name}`IsCompact.exists_eqOn_add_tendsto_cocompact`),
+every such class has exactly one representative that is holomorphic on all of
+$`\mathbb{C} \setminus K` and tends to $`0` at infinity. This file records this in the
+ambient-function encoding of {module}`TauCeti.Analysis.Hyperfunction.OneDimensional`, as two
+complex-linear isomorphisms.
 
-* For compact `K ⊆ V ⊆ ℂ`, the space `O₀(ℂ ∖ K)` of holomorphic functions on `ℂ ∖ K` vanishing at
-  infinity is isomorphic to `O(V ∖ K) / O(V)`, by restricting to `V ∖ K`
-  (`TauCeti.Hyperfunction.zeroAtInftyEquiv`). The isomorphisms for different `V` are
-  compatible with restriction, so the quotient does not depend on `V`.
-* For a compact set `K` of the real line and an open set `U ⊆ ℝ` containing it, the
-  one-dimensional hyperfunctions on `U` supported in `K`, the classes in `O(ℂ ∖ ℝ) / O(W(U))`
-  whose restriction to `U ∖ K` vanishes, are isomorphic to `O₀(ℂ ∖ K)`
-  (`TauCeti.Hyperfunction.zeroAtInftyEquivSupported`). A hyperfunction supported in `K`
-  thus has a canonical representative holomorphic on `ℂ ∖ K` and vanishing at infinity, and the
-  space of such hyperfunctions does not depend on `U`.
+* For compact $`K \subseteq V \subseteq \mathbb{C}`, the space $`O_0(\mathbb{C} \setminus K)` of
+  holomorphic functions on $`\mathbb{C} \setminus K` vanishing at infinity is isomorphic to
+  $`O(V \setminus K) / O(V)`, by restricting to $`V \setminus K`
+  ({forward}`TauCeti.Hyperfunction.zeroAtInftyEquiv`). The isomorphisms for different $`V` are
+  compatible with restriction, so the quotient does not depend on $`V`.
+* For a compact set $`K` of the real line and an open set $`U \subseteq \mathbb{R}` containing it,
+  the one-dimensional hyperfunctions on $`U` supported in $`K`, the classes in
+  $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))` whose restriction to $`U \setminus K` vanishes,
+  are isomorphic to $`O_0(\mathbb{C} \setminus K)`
+  ({forward}`TauCeti.Hyperfunction.zeroAtInftyEquivSupported`). A hyperfunction supported in $`K`
+  thus has a canonical representative holomorphic on $`\mathbb{C} \setminus K` and vanishing at
+  infinity, and the space of such hyperfunctions does not depend on $`U`.
 
-The representative in `O₀(ℂ ∖ K)` of the class of `f ∈ O(V ∖ K)` is the Cauchy integral
-`w ↦ -(2πi)⁻¹ ∮_Γ f(z)/(z - w) dz` over a cycle `Γ` around `K` in `V ∖ K`
-(`TauCeti.Hyperfunction.zeroAtInftyEquiv_symm_mk_apply`).
+The representative in $`O_0(\mathbb{C} \setminus K)` of the class of $`f \in O(V \setminus K)` is
+the Cauchy integral $`w \mapsto -(2\pi i)^{-1} \oint_\Gamma \frac{f(z)}{z - w} \, dz` over a cycle
+$`\Gamma` around $`K` in $`V \setminus K`
+({forward}`TauCeti.Hyperfunction.zeroAtInftyEquiv_symm_mk_apply`).
 
 ## Main declarations
 
-* `TauCeti.Hyperfunction.zeroAtInftyHolomorphicSections K`: the holomorphic functions on `ℂ ∖ K`
-  tending to `0` at infinity.
-* `TauCeti.Hyperfunction.throughCompact K V`: the holomorphic functions on `V ∖ K` extending
-  holomorphically across `K`.
-* `TauCeti.Hyperfunction.zeroAtInftyEquiv`: the isomorphism
-  `O₀(ℂ ∖ K) ≃ O(V ∖ K) / O(V)`, with its naturality in `V`
-  (`TauCeti.Hyperfunction.mapQ_zeroAtInftyEquiv`) and the Cauchy integral formula for its
-  inverse (`TauCeti.Hyperfunction.zeroAtInftyEquiv_symm_mk_apply`).
-* `TauCeti.Hyperfunction.zeroAtInftyToHyperfunction`: the class in `O(ℂ ∖ ℝ) / O(W(U))` of
-  a function in `O₀(ℂ ∖ K)` for compact `K ⊆ ℝ`, with
-  `TauCeti.Hyperfunction.zeroAtInftyToHyperfunction_injective` and
-  `TauCeti.Hyperfunction.range_zeroAtInftyToHyperfunction` (its range is the kernel of the
-  restriction to `U ∖ K`), packaged as `TauCeti.Hyperfunction.zeroAtInftyEquivSupported`.
+* {forward_lean}`TauCeti.Hyperfunction.zeroAtInftyHolomorphicSections K`: the holomorphic functions
+  on $`\mathbb{C} \setminus K` tending to $`0` at infinity.
+* {forward_lean}`TauCeti.Hyperfunction.throughCompact K V`: the holomorphic functions on
+  $`V \setminus K` extending holomorphically across $`K`.
+* {forward}`TauCeti.Hyperfunction.zeroAtInftyEquiv`: the isomorphism
+  $`O_0(\mathbb{C} \setminus K) \simeq O(V \setminus K) / O(V)`, with its naturality in $`V`
+  ({forward}`TauCeti.Hyperfunction.mapQ_zeroAtInftyEquiv`) and the Cauchy integral formula for its
+  inverse ({forward}`TauCeti.Hyperfunction.zeroAtInftyEquiv_symm_mk_apply`).
+* {forward}`TauCeti.Hyperfunction.zeroAtInftyToHyperfunction`: the class in
+  $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))` of a function in $`O_0(\mathbb{C} \setminus K)`
+  for compact $`K \subseteq \mathbb{R}`, with
+  {forward}`TauCeti.Hyperfunction.zeroAtInftyToHyperfunction_injective` and
+  {forward}`TauCeti.Hyperfunction.range_zeroAtInftyToHyperfunction` (its range is the kernel of the
+  restriction to $`U \setminus K`), packaged as
+  {forward}`TauCeti.Hyperfunction.zeroAtInftyEquivSupported`.
 
 ## References
 
-* H. Komatsu, *An introduction to the theory of hyperfunctions*, in *Hyperfunctions and
+* H. Komatsu, _An introduction to the theory of hyperfunctions_, in *Hyperfunctions and
   pseudo-differential equations*, Lecture Notes in Mathematics 287 (1973), 3–40, §1.
-* A. Kaneko, *Introduction to hyperfunctions*, Chapter 1.
-* L. Hörmander, *The analysis of linear partial differential operators I*, §9.1.
+* A. Kaneko, _Introduction to hyperfunctions_, Chapter 1.
+* L. Hörmander, _The analysis of linear partial differential operators I_, §9.1.
 -/
 
 public section
@@ -74,8 +83,9 @@ namespace TauCeti.Hyperfunction
 
 /-! ### Holomorphic functions vanishing at infinity -/
 
-/-- The holomorphic functions on `ℂ ∖ K` that tend to `0` at infinity, for a compact set
-`K ⊆ ℂ`, in the ambient-function encoding of `holomorphicSections`. -/
+/-- The holomorphic functions on $`\mathbb{C} \setminus K` that tend to $`0` at infinity, for a
+compact set $`K \subseteq \mathbb{C}`, in the ambient-function encoding of
+{name}`holomorphicSections`. -/
 def zeroAtInftyHolomorphicSections (K : Compacts ℂ) : Submodule ℂ (ℂ → ℂ) where
   carrier := {h | h ∈ holomorphicSections K.toCloseds.compl ∧ Tendsto h (cocompact ℂ) (𝓝 0)}
   zero_mem' := ⟨zero_mem _, tendsto_const_nhds⟩
@@ -91,8 +101,8 @@ theorem zeroAtInftyHolomorphicSections_le_holomorphicSections (K : Compacts ℂ)
     zeroAtInftyHolomorphicSections K ≤ holomorphicSections K.toCloseds.compl :=
   fun _ hh => (mem_zeroAtInftyHolomorphicSections_iff.mp hh).1
 
-/-- A function lies in `O₀(ℂ ∖ K)` exactly when it is holomorphic off `K`, zero on `K`, and
-vanishes at infinity. -/
+/-- A function lies in $`O_0(\mathbb{C} \setminus K)` exactly when it is holomorphic off {lean}`K`,
+zero on {lean}`K`, and vanishes at infinity. -/
 theorem mem_zeroAtInftyHolomorphicSections_iff_differentiableOn {K : Compacts ℂ} {h : ℂ → ℂ} :
     h ∈ zeroAtInftyHolomorphicSections K ↔ DifferentiableOn ℂ h (K : Set ℂ)ᶜ ∧
       (∀ z ∈ (K : Set ℂ), h z = 0) ∧ Tendsto h (cocompact ℂ) (𝓝 0) := by
@@ -100,8 +110,8 @@ theorem mem_zeroAtInftyHolomorphicSections_iff_differentiableOn {K : Compacts �
     Closeds.coe_compl, Compacts.coe_toCloseds, Closeds.mem_compl, Compacts.mem_toCloseds, not_not,
     SetLike.mem_coe, and_assoc]
 
-/-- A function holomorphic off `K` and vanishing at infinity, made zero on `K`, lies in
-`O₀(ℂ ∖ K)`. -/
+/-- A function holomorphic off {lean}`K` and vanishing at infinity, made zero on {lean}`K`, lies in
+$`O_0(\mathbb{C} \setminus K)`. -/
 theorem indicator_mem_zeroAtInftyHolomorphicSections {K : Compacts ℂ} {h : ℂ → ℂ}
     (hh : DifferentiableOn ℂ h (K : Set ℂ)ᶜ) (hlim : Tendsto h (cocompact ℂ) (𝓝 0)) :
     (K : Set ℂ)ᶜ.indicator h ∈ zeroAtInftyHolomorphicSections K :=
@@ -109,18 +119,18 @@ theorem indicator_mem_zeroAtInftyHolomorphicSections {K : Compacts ℂ} {h : ℂ
     hlim.congr' (eventuallyEq_of_mem K.isCompact.compl_mem_cocompact fun _ hz =>
       (indicator_of_mem hz h).symm)⟩
 
-/-- At a point of `V ∖ K` where `f = g + h`, the singular part `h` made zero on `K`, minus `f`, is
-minus the regular part `g` made zero off `V`. -/
+/-- At a point of $`V \setminus K` where $`f = g + h`, the singular part {lean}`h` made zero on
+{lean}`K`, minus {lean}`f`, is minus the regular part {lean}`g` made zero off {lean}`V`. -/
 private theorem neg_indicator_eq_indicator_sub {V K : Set ℂ} {f g h : ℂ → ℂ} {z : ℂ}
     (hzV : z ∈ V) (hzK : z ∉ K) (hfgh : f z = g z + h z) :
     -V.indicator g z = Kᶜ.indicator h z - f z := by
   rw [indicator_of_mem hzV, indicator_of_mem (mem_compl hzK), hfgh]
   ring
 
-/-! ### The quotient `O(V ∖ K) / O(V)` -/
+/-! ### The quotient $`O(V \setminus K) / O(V)` -/
 
-/-- The holomorphic functions on `V ∖ K` that extend holomorphically across the compact set `K`,
-that is, that are restrictions of holomorphic functions on `V`. -/
+/-- The holomorphic functions on $`V \setminus K` that extend holomorphically across the compact set
+{lean}`K`, that is, that are restrictions of holomorphic functions on {lean}`V`. -/
 def throughCompact (K : Compacts ℂ) (V : Opens ℂ) :
     Submodule ℂ (holomorphicSections (V ⊓ K.toCloseds.compl)) :=
   LinearMap.range (holomorphicRestrict inf_le_left)
@@ -129,15 +139,16 @@ theorem throughCompact_def (K : Compacts ℂ) (V : Opens ℂ) :
     throughCompact K V = LinearMap.range (holomorphicRestrict inf_le_left) :=
   (rfl)
 
-/-- A holomorphic function on `V ∖ K` extends across `K` exactly when it agrees on `V ∖ K` with a
-holomorphic function on `V`. -/
+/-- A holomorphic function on $`V \setminus K` extends across {lean}`K` exactly when it agrees on
+$`V \setminus K` with a holomorphic function on {lean}`V`. -/
 theorem mem_throughCompact_iff {K : Compacts ℂ} {V : Opens ℂ}
     {f : holomorphicSections (V ⊓ K.toCloseds.compl)} :
     f ∈ throughCompact K V ↔ ∃ g ∈ holomorphicSections V, EqOn g f ((V : Set ℂ) \ K) := by
   rw [throughCompact_def, mem_range_holomorphicRestrict_iff, Opens.coe_inf, Closeds.coe_compl,
     Compacts.coe_toCloseds, ← sdiff_eq]
 
-/-- The map `O₀(ℂ ∖ K) → O(V ∖ K) / O(V)` sending a function to the class of its restriction. -/
+/-- The map $`O_0(\mathbb{C} \setminus K) \to O(V \setminus K) / O(V)` sending a function to the
+class of its restriction. -/
 def zeroAtInftyToQuotient (K : Compacts ℂ) (V : Opens ℂ) :
     zeroAtInftyHolomorphicSections K →ₗ[ℂ]
       holomorphicSections (V ⊓ K.toCloseds.compl) ⧸ throughCompact K V :=
@@ -151,7 +162,8 @@ theorem zeroAtInftyToQuotient_apply (K : Compacts ℂ) (V : Opens ℂ)
       ⟨h, zeroAtInftyHolomorphicSections_le_holomorphicSections K h.property⟩) :=
   (rfl)
 
-/-- A function in `O₀(ℂ ∖ K)` whose restriction to `V ∖ K` extends across `K` is zero. -/
+/-- A function in $`O_0(\mathbb{C} \setminus K)` whose restriction to $`V \setminus K` extends
+across {lean}`K` is zero. -/
 theorem zeroAtInftyToQuotient_injective {K : Compacts ℂ} {V : Opens ℂ}
     (hKV : (K : Set ℂ) ⊆ V) : Function.Injective (zeroAtInftyToQuotient K V) := by
   refine (injective_iff_map_eq_zero _).mpr fun h hh => ?_
@@ -166,8 +178,8 @@ theorem zeroAtInftyToQuotient_injective {K : Compacts ℂ} {V : Opens ℂ}
   by_cases hzK : z ∈ (K : Set ℂ)
   exacts [hK z hzK, hzero.2 hzK]
 
-/-- Every class in `O(V ∖ K) / O(V)` is represented by a function in `O₀(ℂ ∖ K)`, by the
-separation of singularities along `K`. -/
+/-- Every class in $`O(V \setminus K) / O(V)` is represented by a function in
+$`O_0(\mathbb{C} \setminus K)`, by the separation of singularities along {lean}`K`. -/
 theorem zeroAtInftyToQuotient_surjective {K : Compacts ℂ} {V : Opens ℂ}
     (hKV : (K : Set ℂ) ⊆ V) : Function.Surjective (zeroAtInftyToQuotient K V) := by
   intro q
@@ -186,9 +198,10 @@ theorem zeroAtInftyToQuotient_surjective {K : Compacts ℂ} {V : Opens ℂ}
       Submodule.coe_mk, Submodule.coe_mk]
     exact neg_indicator_eq_indicator_sub hz.1 hz.2 (hfgh hz)
 
-/-- **The quotient `O(V ∖ K) / O(V)` is the space of holomorphic functions on `ℂ ∖ K` vanishing at
-infinity.** For a compact set `K` contained in an open set `V ⊆ ℂ`, restriction to `V ∖ K` induces
-a complex-linear isomorphism `O₀(ℂ ∖ K) ≃ O(V ∖ K) / O(V)`. -/
+/-- *The quotient $`O(V \setminus K) / O(V)` is the space of holomorphic functions on
+$`\mathbb{C} \setminus K` vanishing at infinity.* For a compact set {lean}`K` contained in an open
+set $`V \subseteq \mathbb{C}`, restriction to $`V \setminus K` induces a complex-linear isomorphism
+$`O_0(\mathbb{C} \setminus K) \simeq O(V \setminus K) / O(V)`. -/
 def zeroAtInftyEquiv {K : Compacts ℂ} {V : Opens ℂ} (hKV : (K : Set ℂ) ⊆ V) :
     zeroAtInftyHolomorphicSections K ≃ₗ[ℂ]
       holomorphicSections (V ⊓ K.toCloseds.compl) ⧸ throughCompact K V :=
@@ -201,10 +214,11 @@ theorem zeroAtInftyEquiv_apply {K : Compacts ℂ} {V : Opens ℂ} (hKV : (K : Se
     zeroAtInftyEquiv hKV h = zeroAtInftyToQuotient K V h :=
   (rfl)
 
-/-- **The inverse of `zeroAtInftyEquiv` is a Cauchy integral.** The function in
-`O₀(ℂ ∖ K)` representing the class of `f ∈ O(V ∖ K)` is `w ↦ -(2πi)⁻¹ ∮_Γ f(z)/(z - w) dz`, for a
-cycle `Γ` in `V ∖ K`, null-homologous in `V` and winding once around every point of `K`, at every
-point `w` off `Γ` around which `Γ` winds zero times. -/
+/-- *The inverse of {name}`zeroAtInftyEquiv` is a Cauchy integral.* The function in
+$`O_0(\mathbb{C} \setminus K)` representing the class of $`f \in O(V \setminus K)` is
+$`w \mapsto -(2\pi i)^{-1} \oint_\Gamma \frac{f(z)}{z - w} \, dz`, for a cycle {lean}`Γ` in
+$`V \setminus K`, null-homologous in {lean}`V` and winding once around every point of {lean}`K`, at
+every point {lean}`w` off {lean}`Γ` around which {lean}`Γ` winds zero times. -/
 theorem zeroAtInftyEquiv_symm_mk_apply {K : Compacts ℂ} {V : Opens ℂ}
     (hKV : (K : Set ℂ) ⊆ V) (f : holomorphicSections (V ⊓ K.toCloseds.compl))
     {Γ : Contour.Cycle} (hΓ : Γ.IsIn ((V : Set ℂ) \ K)) (hΓV : Γ.IsNullHomologous V)
@@ -230,16 +244,18 @@ theorem zeroAtInftyEquiv_symm_mk_apply {K : Compacts ℂ} {V : Opens ℂ}
   rw [hint]
   field_simp [Real.pi_ne_zero, Complex.I_ne_zero]
 
-/-- Restriction maps functions on `V ∖ K` extending across `K` to functions on `V' ∖ K` extending
-across `K`. -/
+/-- Restriction maps functions on $`V \setminus K` extending across {lean}`K` to functions on
+$`V' \setminus K` extending across {lean}`K`. -/
 theorem throughCompact_le_comap {K : Compacts ℂ} {V' V : Opens ℂ} (h : V' ≤ V) :
     throughCompact K V ≤
       (throughCompact K V').comap (holomorphicRestrict (inf_le_inf_right _ h)) :=
   range_holomorphicRestrict_le_comap _ _ _ h
 
-/-- **Naturality in `V`.** For compact `K ⊆ V' ⊆ V`, restricting classes from `V ∖ K` to `V' ∖ K`
-intertwines the isomorphisms `O₀(ℂ ∖ K) ≃ O(V ∖ K) / O(V)` and `O₀(ℂ ∖ K) ≃ O(V' ∖ K) / O(V')`.
-In particular the restriction `O(V ∖ K) / O(V) → O(V' ∖ K) / O(V')` is an isomorphism. -/
+/-- *Naturality in {lean}`V`.* For compact $`K \subseteq V' \subseteq V`, restricting classes from
+$`V \setminus K` to $`V' \setminus K` intertwines the isomorphisms
+$`O_0(\mathbb{C} \setminus K) \simeq O(V \setminus K) / O(V)` and
+$`O_0(\mathbb{C} \setminus K) \simeq O(V' \setminus K) / O(V')`. In particular the restriction
+$`O(V \setminus K) / O(V) \to O(V' \setminus K) / O(V')` is an isomorphism. -/
 theorem mapQ_zeroAtInftyEquiv {K : Compacts ℂ} {V' V : Opens ℂ}
     (hKV' : (K : Set ℂ) ⊆ V') (h : V' ≤ V) (q : zeroAtInftyHolomorphicSections K) :
     (throughCompact K V).mapQ (throughCompact K V')
@@ -256,12 +272,12 @@ theorem nonRealOpen_le_compl_ofReal (K : Compacts ℝ) :
     nonRealOpen ≤ K.ofReal.toCloseds.compl := fun _ hz hzK =>
   mem_nonRealOpen_iff.mp hz (Compacts.mem_ofReal_iff.mp hzK).1
 
-/-- A compact set of an open set `U ⊆ ℝ` lies in `W(U)`. -/
+/-- A compact set of an open set $`U \subseteq \mathbb{R}` lies in $`W(U)`. -/
 theorem ofReal_subset_complexNeighborhood {K : Compacts ℝ} {U : Opens ℝ}
     (hKU : (K : Set ℝ) ⊆ U) : (K.ofReal : Set ℂ) ⊆ complexNeighborhood U :=
   fun _ hz => mem_complexNeighborhood_iff.mpr (Or.inr (hKU (Compacts.mem_ofReal_iff.mp hz).2))
 
-/-- The open set `W(U ∖ K)` is `W(U) ∖ K`. -/
+/-- The open set $`W(U \setminus K)` is $`W(U) \setminus K`. -/
 theorem complexNeighborhood_inf_compl (U : Opens ℝ) (K : Compacts ℝ) :
     complexNeighborhood (U ⊓ K.toCloseds.compl) =
       complexNeighborhood U ⊓ K.ofReal.toCloseds.compl := by
@@ -270,9 +286,9 @@ theorem complexNeighborhood_inf_compl (U : Opens ℝ) (K : Compacts ℝ) :
     Closeds.mem_compl, Compacts.mem_toCloseds, Compacts.mem_ofReal_iff]
   by_cases him : z.im = 0 <;> simp [him]
 
-/-- The class in `O(ℂ ∖ ℝ) / O(W(U))` of a holomorphic function on `ℂ ∖ K` vanishing at infinity,
-for a compact set `K` of the real line: the hyperfunction on `U` represented by its restriction to
-`ℂ ∖ ℝ`. -/
+/-- The class in $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))` of a holomorphic function on
+$`\mathbb{C} \setminus K` vanishing at infinity, for a compact set {lean}`K` of the real line: the
+hyperfunction on {lean}`U` represented by its restriction to $`\mathbb{C} \setminus \mathbb{R}`. -/
 def zeroAtInftyToHyperfunction (K : Compacts ℝ) (U : Opens ℝ) :
     zeroAtInftyHolomorphicSections K.ofReal →ₗ[ℂ] OneDimBoundaryQuotient U :=
   (throughReal U).mkQ ∘ₗ holomorphicRestrict (nonRealOpen_le_compl_ofReal K) ∘ₗ
@@ -286,7 +302,8 @@ theorem zeroAtInftyToHyperfunction_apply (K : Compacts ℝ) (U : Opens ℝ)
         ⟨h, zeroAtInftyHolomorphicSections_le_holomorphicSections _ h.property⟩) :=
   (rfl)
 
-/-- The hyperfunction class of a function in `O₀(ℂ ∖ K)` is compatible with restriction. -/
+/-- The hyperfunction class of a function in $`O_0(\mathbb{C} \setminus K)` is compatible with
+restriction. -/
 theorem oneDimBoundaryRestrict_zeroAtInftyToHyperfunction (K : Compacts ℝ)
     {U' U : Opens ℝ} (h : U' ≤ U) (q : zeroAtInftyHolomorphicSections K.ofReal) :
     oneDimBoundaryRestrict h (zeroAtInftyToHyperfunction K U q) =
@@ -294,8 +311,9 @@ theorem oneDimBoundaryRestrict_zeroAtInftyToHyperfunction (K : Compacts ℝ)
   rw [zeroAtInftyToHyperfunction_apply, zeroAtInftyToHyperfunction_apply,
     oneDimBoundaryRestrict_mk]
 
-/-- **Injectivity.** For a compact set `K` contained in an open set `U ⊆ ℝ`, a holomorphic
-function on `ℂ ∖ K` vanishing at infinity whose hyperfunction class on `U` is zero is zero. -/
+/-- *Injectivity.* For a compact set {lean}`K` contained in an open set $`U \subseteq \mathbb{R}`, a
+holomorphic function on $`\mathbb{C} \setminus K` vanishing at infinity whose hyperfunction class on
+{lean}`U` is zero is zero. -/
 theorem zeroAtInftyToHyperfunction_injective {K : Compacts ℝ} {U : Opens ℝ}
     (hKU : (K : Set ℝ) ⊆ U) : Function.Injective (zeroAtInftyToHyperfunction K U) := by
   refine (injective_iff_map_eq_zero _).mpr fun h hh => ?_
@@ -315,9 +333,10 @@ theorem zeroAtInftyToHyperfunction_injective {K : Compacts ℝ} {U : Opens ℝ}
   by_cases hzK : z ∈ (K.ofReal : Set ℂ)
   exacts [hK z hzK, hzero.2 hzK]
 
-/-- **The hyperfunctions supported in `K`.** For a compact set `K` contained in an open set
-`U ⊆ ℝ`, the hyperfunctions on `U` whose restriction to `U ∖ K` vanishes are exactly the classes of
-holomorphic functions on `ℂ ∖ K` vanishing at infinity. -/
+/-- *The hyperfunctions supported in {lean}`K`.* For a compact set {lean}`K` contained in an open
+set $`U \subseteq \mathbb{R}`, the hyperfunctions on {lean}`U` whose restriction to $`U \setminus K`
+vanishes are exactly the classes of holomorphic functions on $`\mathbb{C} \setminus K` vanishing at
+infinity. -/
 theorem range_zeroAtInftyToHyperfunction {K : Compacts ℝ} {U : Opens ℝ}
     (hKU : (K : Set ℝ) ⊆ U) :
     LinearMap.range (zeroAtInftyToHyperfunction K U) =
@@ -355,10 +374,11 @@ theorem range_zeroAtInftyToHyperfunction {K : Compacts ℝ} {U : Opens ℝ}
         Pi.neg_apply, Submodule.coe_mk, Submodule.coe_mk]
       exact neg_indicator_eq_indicator_sub hzW hzK (hFgh ⟨hzW, hzK⟩)
 
-/-- **Hyperfunctions with compact support.** For a compact set `K` contained in an open set
-`U ⊆ ℝ`, the space of one-dimensional hyperfunctions on `U` supported in `K`, the classes in
-`O(ℂ ∖ ℝ) / O(W(U))` whose restriction to `U ∖ K` vanishes, is isomorphic to the space of
-holomorphic functions on `ℂ ∖ K` vanishing at infinity. -/
+/-- *Hyperfunctions with compact support.* For a compact set {lean}`K` contained in an open set
+$`U \subseteq \mathbb{R}`, the space of one-dimensional hyperfunctions on {lean}`U` supported in
+{lean}`K`, the classes in $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))` whose restriction to
+$`U \setminus K` vanishes, is isomorphic to the space of holomorphic functions on
+$`\mathbb{C} \setminus K` vanishing at infinity. -/
 def zeroAtInftyEquivSupported {K : Compacts ℝ} {U : Opens ℝ} (hKU : (K : Set ℝ) ⊆ U) :
     zeroAtInftyHolomorphicSections K.ofReal ≃ₗ[ℂ]
       LinearMap.ker (oneDimBoundaryRestrict (inf_le_left : U ⊓ K.toCloseds.compl ≤ U)) :=

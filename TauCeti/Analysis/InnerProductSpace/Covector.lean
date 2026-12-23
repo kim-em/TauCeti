@@ -9,16 +9,18 @@ public import TauCeti.Analysis.InnerProductSpace.AlternatingForm
 import TauCeti.Analysis.InnerProductSpace.Comass
 import Mathlib.Algebra.Module.TransferInstance
 
+set_option doc.verso true
+
 /-!
 # Covectors with the Gram norm
 
-`TauCeti.Covector V k` wraps continuous alternating real-valued forms. On a finite-dimensional
-real inner product space it carries the Hilbert norm transported from the exterior power via
-`TauCeti.alternatingFormEquiv`. Its native-form equivalence compares this norm with the operator
-norm, while its musical isometry identifies it with the exterior power. This supplies Hilbert
-fibres for spaces of square-integrable differential forms.
+{forward}`TauCeti.Covector` of $`V` and $`k` wraps continuous alternating real-valued forms. On a
+finite-dimensional real inner product space it carries the Hilbert norm transported from the
+exterior power via {name}`TauCeti.alternatingFormEquiv`. Its native-form equivalence compares this
+norm with the operator norm, while its musical isometry identifies it with the exterior power. This
+supplies Hilbert fibres for spaces of square-integrable differential forms.
 
-The wrapper and algebraic transport follow Mathlib's `WithLp` construction.
+The wrapper and algebraic transport follow Mathlib's {name}`WithLp` construction.
 -/
 
 public section
@@ -181,7 +183,7 @@ theorem norm_ofCovector_le (α : Covector V k) : ‖α.ofCovector‖ ≤ ‖α�
   rw [norm_eq_sqrt_alternatingFormInner]
   exact α.ofCovector.norm_le_sqrt_alternatingFormInner_self
 
-/-- The Hilbert norm is bounded by `√(dim V choose k)` times the operator norm. -/
+/-- The Hilbert norm is bounded by $`\sqrt{\binom{\dim V}{k}}` times the operator norm. -/
 theorem norm_le_sqrt_choose_mul_norm_ofCovector (α : Covector V k) :
     ‖α‖ ≤ √((finrank ℝ V).choose k) * ‖α.ofCovector‖ := by
   rw [norm_eq_sqrt_alternatingFormInner]
@@ -222,7 +224,7 @@ theorem inner_eq_sum {ι : Type*} [Fintype ι] [LinearOrder ι]
   rw [inner_eq_alternatingFormInner]
   exact alternatingFormInner_eq_sum b _ _
 
-/-- A covector of degree zero, the constant `c`, has Gram norm `|c|`. -/
+/-- A covector of degree zero, the constant {lean}`c`, has Gram norm $`|c|`. -/
 @[simp]
 theorem norm_toCovector_constOfIsEmpty (c : ℝ) :
     ‖toCovector (ContinuousAlternatingMap.constOfIsEmpty ℝ V (Fin 0) c)‖ = |c| := by

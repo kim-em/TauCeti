@@ -11,54 +11,65 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Precomposition by `C^{k+1,α}` maps in bounded Hölder spaces
+# Precomposition by $`C^{k+1,\alpha}` maps in bounded Hölder spaces
 
-Let `φ : E → E'` be differentiable, with derivative `Dφ` a bounded `C^{k,α}` map,
-`Dφ ∈ C_b^{k,α}(E, E →L[ℝ] E')`, and `0 ≤ α ≤ 1`. The map `φ` itself need not be bounded: for
-instance a boundary-flattening map `(x', xₙ) ↦ (x', xₙ - γ(x'))` with `γ ∈ C_b^{k+1,α}` qualifies.
-This file proves the chain rule in bounded Hölder spaces: precomposition `g ↦ g ∘ φ` maps
-`C_b^{k+1,α}(E', F)` into `C_b^{k+1,α}(E, F)` with
+Let $`\varphi : E \to E'` be differentiable, with derivative $`D\varphi` a bounded $`C^{k,\alpha}`
+map, $`D\varphi \in C_b^{k,\alpha}`, with values in the continuous $`\mathbb{R}`-linear maps from
+$`E` to $`E'`, and $`0 \le \alpha \le 1`. The map $`\varphi` itself need not be bounded: for
+instance a boundary-flattening map $`(x', x_n) \mapsto (x', x_n - \gamma(x'))` with
+$`\gamma \in C_b^{k+1,\alpha}` qualifies. This file proves the chain rule in bounded Hölder spaces:
+precomposition $`g \mapsto g \circ \varphi` maps $`C_b^{k+1,\alpha}(E', F)` into
+$`C_b^{k+1,\alpha}(E, F)` with
 
-`‖g ∘ φ‖ ≤ ((k + 2)! + 3 (k + 2) N) max(1, ‖Dφ‖)^(k + 2) ‖g‖`,
+$`\|g \circ \varphi\| \le ((k + 2)! + 3 (k + 2) N) \max(1, \|D\varphi\|)^{k + 2} \|g\|`,
 
-where `N` is the number of ordered partitions of a set of `k + 1` elements
-(`Fintype.card (OrderedFinpartition (k + 1))`, a Bell number) and `‖Dφ‖` is the `C^{k,α}` norm
-of the derivative. The constant depends only on `k` and `‖Dφ‖`. This is the change-of-variables
-rule needed to transport Hölder norms through boundary charts, and, with `φ x = (x, u x)` for
-`u ∈ C_b^{k+1,α}`, to control coefficients `A(x, u(x))` in terms of `u`. At order zero,
-precomposition of `C^{0,α}` maps by a Lipschitz map is `TauCeti.HolderSpace.compLipschitzL`.
+where $`N` is the number of ordered partitions of a set of $`k + 1` elements
+({forward_lean}`Fintype.card (OrderedFinpartition (k + 1))`, a Bell number) and $`\|D\varphi\|` is
+the $`C^{k,\alpha}` norm of the derivative. The constant depends only on $`k` and $`\|D\varphi\|`.
+This is the change-of-variables rule needed to transport Hölder norms through boundary charts, and,
+with $`\varphi x = (x, u x)` for $`u \in C_b^{k+1,\alpha}`, to control coefficients $`A(x, u(x))` in
+terms of $`u`. At order zero, precomposition of $`C^{0,\alpha}` maps by a Lipschitz map is
+{name}`TauCeti.HolderSpace.compLipschitzL`.
 
 ## The argument
 
-The supremum norms of the derivatives of `g ∘ φ` through order `k + 1` are bounded by Mathlib's
-`norm_iteratedFDeriv_comp_le`. For the Hölder seminorm of the top derivative, the Faà di Bruno
-formula (`iteratedFDeriv_comp`) writes `D^{k+1}(g ∘ φ)(x)` as a sum over the ordered partitions
-`c` of `{0, …, k}` of the multilinear compositions of `D^{ℓ} g(φ x)`, `ℓ` the number of parts, with
-the derivatives `D^{s}φ(x)` along the parts, `1 ≤ s ≤ k + 1`. Each factor is bounded and
-`α`-Hölder: `D^{s}φ = D^{s-1}(Dφ)` is controlled by `‖Dφ‖`, every derivative of `g` through
-order `k + 1` is `α`-Hölder (`CkHolderSpace.holderWith_iteratedFDeriv_of_le`, this is where
-`α ≤ 1` enters), and `φ` is `‖Dφ‖`-Lipschitz. The difference of two such compositions is
-estimated term by term by
-`OrderedFinpartition.norm_compAlongOrderedFinpartition_sub_compAlongOrderedFinpartition_le`.
+The supremum norms of the derivatives of $`g \circ \varphi` through order $`k + 1` are bounded by
+Mathlib's {name}`norm_iteratedFDeriv_comp_le`. For the Hölder seminorm of the top derivative, the
+Faà di Bruno formula ({name}`iteratedFDeriv_comp`) writes $`D^{k+1}(g \circ \varphi)(x)` as a sum
+over the ordered partitions $`c` of $`\{0, \ldots, k\}` of the multilinear compositions of
+$`D^{\mathcal{l}} g(\varphi x)`, $`\mathcal{l}` the number of parts, with the derivatives
+$`D^s\varphi(x)` along the parts, $`1 \le s \le k + 1`. Each factor is bounded and $`\alpha`-Hölder:
+$`D^{s}\varphi = D^{s-1}(D\varphi)` is controlled by $`\|D\varphi\|`, every derivative of $`g`
+through order $`k + 1` is $`\alpha`-Hölder
+({name (full := TauCeti.CkHolderSpace.holderWith_iteratedFDeriv_of_le)}`CkHolderSpace.holderWith_iteratedFDeriv_of_le`,
+this is where $`\alpha \le 1` enters), and $`\varphi` is $`\|D\varphi\|`-Lipschitz. The difference
+of two such compositions is estimated term by term by
+{name}`OrderedFinpartition.norm_compAlongOrderedFinpartition_sub_compAlongOrderedFinpartition_le`.
 This estimate is a quantitative, uniform version of Mathlib's
-`FormalMultilinearSeries.taylorComp_sub_taylorComp_isBigO`, which follows the same steps to give
-the pointwise asymptotic bound used in `ContDiffPointwiseHolderAt.comp_of_differentiableAt`.
+{name}`FormalMultilinearSeries.taylorComp_sub_taylorComp_isBigO`, which follows the same steps to
+give the pointwise asymptotic bound used in
+{name (scope := "Mathlib.Analysis.Calculus.ContDiffHolder.Pointwise")}`ContDiffPointwiseHolderAt.comp_of_differentiableAt`.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpace.compOfFDerivL`: precomposition by `φ` as a bounded linear operator
-  `C_b^{k+1,α}(E', F) →L[ℝ] C_b^{k+1,α}(E, F)`.
-* `TauCeti.CkHolderSpace.compOfFDerivL_apply`: its values are `g (φ x)`.
-* `TauCeti.CkHolderSpace.norm_compOfFDerivL_le`: the operator norm bound.
-* `TauCeti.CkHolderSpace.compOfFDerivCLE`: precomposition by a bijection `φ` such that `φ` and
-  `φ⁻¹` both have derivatives in `C_b^{k,α}`, as an isomorphism of bounded Hölder spaces.
+* {forward}`TauCeti.CkHolderSpace.compOfFDerivL`: precomposition by $`\varphi` as a bounded linear
+  operator from $`C_b^{k+1,\alpha}(E', F)` to $`C_b^{k+1,\alpha}(E, F)` (a continuous
+  $`\mathbb{R}`-linear map).
+* {forward}`TauCeti.CkHolderSpace.compOfFDerivL_apply`: its values are $`g(\varphi(x))`.
+* {forward}`TauCeti.CkHolderSpace.norm_compOfFDerivL_le`: the operator norm bound.
+* {forward}`TauCeti.CkHolderSpace.compOfFDerivCLE`: precomposition by a bijection $`\varphi` such
+  that $`\varphi` and $`\varphi^{-1}` both have derivatives in $`C_b^{k,\alpha}`, as an isomorphism
+  of bounded Hölder spaces.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 6.2 (Hölder norms under the boundary-flattening maps of `C^{k,α}` domains).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Section 6.2 (Hölder norms under the boundary-flattening maps of $`C^{k,\alpha}` domains).
 -/
 
 public section
@@ -74,23 +85,25 @@ variable {k : ℕ} {α : ℝ≥0} {E E' F : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {φ : E → E'} {ψ : CkHolderSpace k α E (E →L[ℝ] E')}
 
-/-! ### Bounds on the derivatives of `φ` -/
+/-! ### Bounds on the derivatives of $`\varphi` -/
 
-/-- A map whose derivative is a bounded `C^{k,α}` map is `C^{k+1}`. -/
+/-- A map whose derivative is a bounded $`C^{k,\alpha}` map is $`C^{k+1}`. -/
 private theorem contDiff_of_fderiv_eq (hφ : Differentiable ℝ φ) (hψ : fderiv ℝ φ = ψ) :
     ContDiff ℝ (k + 1 : ℕ) φ := by
   have h : ContDiff ℝ ((k : WithTop ℕ∞) + 1) φ :=
     contDiff_succ_iff_fderiv.2 ⟨hφ, fun h ↦ absurd h (by simp), hψ ▸ ψ.contDiff⟩
   exact_mod_cast h
 
-/-- The derivatives of orders `1, …, k + 1` of `φ` are bounded by the norm of `Dφ`. -/
+/-- The derivatives of orders $`1, \ldots, k + 1` of {lean}`φ` are bounded by the norm of
+$`D\varphi`. -/
 private theorem norm_iteratedFDeriv_le_of_fderiv_eq (hψ : fderiv ℝ φ = ψ) {s : ℕ} (hs₁ : 1 ≤ s)
     (hs : s ≤ k + 1) (x : E) : ‖_root_.iteratedFDeriv ℝ s φ x‖ ≤ ‖ψ‖ := by
   obtain ⟨j, rfl⟩ : ∃ j, s = j + 1 := ⟨s - 1, by omega⟩
   rw [← norm_iteratedFDeriv_fderiv, hψ]
   exact ψ.norm_iteratedFDeriv_apply_le (by omega) x
 
-/-- The derivatives of orders `1, …, k + 1` of `φ` are `α`-Hölder with constant `3 ‖Dφ‖`. -/
+/-- The derivatives of orders $`1, \ldots, k + 1` of {lean}`φ` are {lean}`α`-Hölder with constant
+$`3 \|D\varphi\|`. -/
 private theorem dist_iteratedFDeriv_le_of_fderiv_eq (hα : α ≤ 1) (hψ : fderiv ℝ φ = ψ)
     {s : ℕ} (hs₁ : 1 ≤ s) (hs : s ≤ k + 1) (x y : E) :
     dist (_root_.iteratedFDeriv ℝ s φ x) (_root_.iteratedFDeriv ℝ s φ y) ≤
@@ -102,7 +115,7 @@ private theorem dist_iteratedFDeriv_le_of_fderiv_eq (hα : α ≤ 1) (hψ : fder
   push_cast at h
   exact h
 
-/-- The map `φ` is `‖Dφ‖`-Lipschitz. -/
+/-- The map {lean}`φ` is $`\|D\varphi\|`-Lipschitz. -/
 private theorem lipschitzWith_of_fderiv_eq (hφ : Differentiable ℝ φ) (hψ : fderiv ℝ φ = ψ) :
     LipschitzWith ‖ψ‖₊ φ :=
   lipschitzWith_of_nnNorm_fderiv_le hφ fun x ↦ by
@@ -111,15 +124,16 @@ private theorem lipschitzWith_of_fderiv_eq (hφ : Differentiable ℝ φ) (hψ : 
 
 /-! ### The Hölder estimate for the top derivative -/
 
-/-- One term of the Faà di Bruno formula for `D^{k+1}(g ∘ φ)`, at the ordered partition `c`: the
-composition of `D^{ℓ} g (φ x)` with the derivatives of `φ` at `x` along the parts of `c`. -/
+/-- One term of the Faà di Bruno formula for $`D^{k+1}(g \circ \varphi)`, at the ordered partition
+{lean}`c`: the composition of $`D^{\ell} g(\varphi(x))` with the derivatives of {lean}`φ` at
+{lean}`x` along the parts of {lean}`c`. -/
 private abbrev faaDiBrunoTerm (g : E' → F) (φ : E → E') (c : OrderedFinpartition (k + 1))
     (x : E) : E [×k + 1]→L[ℝ] F :=
   c.compAlongOrderedFinpartition (_root_.iteratedFDeriv ℝ c.length g (φ x))
     fun i ↦ _root_.iteratedFDeriv ℝ (c.partSize i) φ x
 
-/-- The derivatives of `g` through order `k + 1`, evaluated along `φ`, are `α`-Hölder with
-constant `3 ‖g‖ max(1, ‖Dφ‖)`. -/
+/-- The derivatives of {lean}`g` through order $`k + 1`, evaluated along {lean}`φ`, are
+{lean}`α`-Hölder with constant $`3 \|g\| \max(1, \|D\varphi\|)`. -/
 private theorem dist_iteratedFDeriv_apply_le_of_fderiv_eq (hα : α ≤ 1) (hφ : Differentiable ℝ φ)
     (hψ : fderiv ℝ φ = ψ) (g : CkHolderSpace (k + 1) α E' F) {ℓ : ℕ} (hℓ : ℓ ≤ k + 1)
     (x y : E) :
@@ -140,8 +154,9 @@ private theorem dist_iteratedFDeriv_apply_le_of_fderiv_eq (hα : α ≤ 1) (hφ 
       ≤ 3 * ‖g‖ * ‖ψ‖ ^ (α : ℝ) * dist x y ^ (α : ℝ) := h
     _ ≤ 3 * ‖g‖ * max 1 ‖ψ‖ * dist x y ^ (α : ℝ) := by gcongr
 
-/-- The power bookkeeping of one Faà di Bruno term: for `0 ≤ a ≤ A`, `1 ≤ A` and `ℓ ≤ n`,
-`ℓ a^(ℓ - 1) a + a^ℓ A ≤ (n + 1) A^(n + 1)`. -/
+/-- The power bookkeeping of one Faà di Bruno term: for $`0 \le a \le A`, $`1 \le A` and
+$`\mathcal{l} \le n`,
+$`\mathcal{l} a^{\mathcal{l} - 1} a + a^{\mathcal{l}} A \le (n + 1) A^{n + 1}`. -/
 private theorem natCast_mul_pow_mul_add_pow_mul_le {a A : ℝ} {ℓ n : ℕ} (ha : 0 ≤ a)
     (haA : a ≤ A) (hA : 1 ≤ A) (hℓ : ℓ ≤ n) :
     ℓ * a ^ (ℓ - 1) * a + a ^ ℓ * A ≤ (n + 1) * A ^ (n + 1) := by
@@ -160,8 +175,8 @@ private theorem natCast_mul_pow_mul_add_pow_mul_le {a A : ℝ} {ℓ n : ℕ} (ha
       _ ≤ A ^ (n + 1) := pow_le_pow_right₀ hA (by omega)
   linarith
 
-/-- Each term of the Faà di Bruno formula for `D^{k+1}(g ∘ φ)` is `α`-Hölder with constant
-`3 (k + 2) ‖g‖ max(1, ‖Dφ‖)^(k + 2)`. -/
+/-- Each term of the Faà di Bruno formula for $`D^{k+1}(g \circ \varphi)` is {lean}`α`-Hölder with
+constant $`3 (k + 2) \|g\| \max(1, \|D\varphi\|)^{k + 2}`. -/
 private theorem dist_faaDiBrunoTerm_le (hα : α ≤ 1) (hφ : Differentiable ℝ φ)
     (hψ : fderiv ℝ φ = ψ) (g : CkHolderSpace (k + 1) α E' F) (c : OrderedFinpartition (k + 1))
     (x y : E) :
@@ -201,8 +216,9 @@ private theorem dist_faaDiBrunoTerm_le (hα : α ≤ 1) (hφ : Differentiable �
           c.length_le
     _ = 3 * (k + 2) * ‖g‖ * max 1 a ^ (k + 2) * d := by ring
 
-/-- The top derivative `D^{k+1}(g ∘ φ)` is `α`-Hölder with constant
-`3 (k + 2) N ‖g‖ max(1, ‖Dφ‖)^(k + 2)`, `N` the number of ordered partitions of `k + 1`. -/
+/-- The top derivative $`D^{k+1}(g \circ \varphi)` is {lean}`α`-Hölder with constant
+$`3 (k + 2) N \|g\| \max(1, \|D\varphi\|)^{k + 2}`, $`N` the number of ordered partitions of
+$`k + 1`. -/
 private theorem holderWith_iteratedFDeriv_comp (hα : α ≤ 1) (hφ : Differentiable ℝ φ)
     (hψ : fderiv ℝ φ = ψ) (g : CkHolderSpace (k + 1) α E' F) :
     HolderWith (3 * (k + 2) * Fintype.card (OrderedFinpartition (k + 1)) * ‖g‖₊ *
@@ -229,8 +245,8 @@ private theorem holderWith_iteratedFDeriv_comp (hα : α ≤ 1) (hφ : Different
 
 /-! ### The precomposition operator -/
 
-/-- The derivatives of `g ∘ φ` through order `k + 1` are bounded by
-`(k + 1)! ‖g‖ max(1, ‖Dφ‖)^(k + 2)`. -/
+/-- The derivatives of $`g \circ \varphi` through order $`k + 1` are bounded by
+$`(k + 1)! \|g\| \max(1, \|D\varphi\|)^{k + 2}`. -/
 private theorem norm_iteratedFDeriv_comp_le_of_fderiv_eq (hφ : Differentiable ℝ φ)
     (hψ : fderiv ℝ φ = ψ) (g : CkHolderSpace (k + 1) α E' F) {i : ℕ} (hi : i ≤ k + 1) (x : E) :
     ‖_root_.iteratedFDeriv ℝ i (g ∘ φ) x‖ ≤ (k + 1).factorial * ‖g‖ * max 1 ‖ψ‖ ^ (k + 2) := by
@@ -245,7 +261,7 @@ private theorem norm_iteratedFDeriv_comp_le_of_fderiv_eq (hφ : Differentiable �
     exact mul_le_mul (mul_le_mul_of_nonneg_right hfac (norm_nonneg g)) hpow (by positivity)
       (by positivity)
 
-/-- Precomposition of a bounded `C^{k+1,α}` map by `φ`. -/
+/-- Precomposition of a bounded $`C^{k+1,\alpha}` map by {lean}`φ`. -/
 private def comp (hα : α ≤ 1) (φ : E → E') (ψ : CkHolderSpace k α E (E →L[ℝ] E'))
     (hφ : Differentiable ℝ φ) (hψ : fderiv ℝ φ = ψ) (g : CkHolderSpace (k + 1) α E' F) :
     CkHolderSpace (k + 1) α E F :=
@@ -257,7 +273,7 @@ private theorem coe_comp (hα : α ≤ 1) (hφ : Differentiable ℝ φ) (hψ : f
     (g : CkHolderSpace (k + 1) α E' F) : ⇑(comp hα φ ψ hφ hψ g) = g ∘ φ :=
   coe_ofContDiff ..
 
-/-- The norm bound for precomposition by `φ`. -/
+/-- The norm bound for precomposition by {lean}`φ`. -/
 private theorem norm_comp_le (hα : α ≤ 1) (hφ : Differentiable ℝ φ) (hψ : fderiv ℝ φ = ψ)
     (g : CkHolderSpace (k + 1) α E' F) :
     ‖comp hα φ ψ hφ hψ g‖ ≤
@@ -273,10 +289,11 @@ private theorem norm_comp_le (hα : α ≤ 1) (hφ : Differentiable ℝ φ) (hψ
   push_cast
   ring
 
-/-- **Precomposition by a `C^{k+1,α}` map.** Let `0 ≤ α ≤ 1` and let `φ : E → E'` be
-differentiable with derivative `Dφ = ψ` a bounded `C^{k,α}` map. Then `g ↦ g ∘ φ` is a bounded
-linear operator from `C_b^{k+1,α}(E', F)` to `C_b^{k+1,α}(E, F)`; its norm is bounded in
-`norm_compOfFDerivL_le`. The map `φ` need not be bounded. -/
+/-- *Precomposition by a $`C^{k+1,\alpha}` map.* Let $`0 \le \alpha \le 1` and let
+$`\varphi : E \to E'` be differentiable with derivative $`D\varphi = \psi` a bounded $`C^{k,\alpha}`
+map. Then $`g \mapsto g \circ \varphi` is a bounded linear operator from $`C_b^{k+1,\alpha}(E', F)`
+to $`C_b^{k+1,\alpha}(E, F)`; its norm is bounded in {forward}`norm_compOfFDerivL_le`. The map
+{lean}`φ` need not be bounded. -/
 def compOfFDerivL (hα : α ≤ 1) (φ : E → E') (ψ : CkHolderSpace k α E (E →L[ℝ] E'))
     (hφ : Differentiable ℝ φ) (hψ : fderiv ℝ φ = ψ) :
     CkHolderSpace (k + 1) α E' F →L[ℝ] CkHolderSpace (k + 1) α E F :=
@@ -286,7 +303,7 @@ def compOfFDerivL (hα : α ≤ 1) (φ : E → E') (ψ : CkHolderSpace k α E (E
       map_smul' c g := ext fun x ↦ by simp [coe_comp, coe_smul] }
     _ (norm_comp_le hα hφ hψ)
 
-/-- The values of the precomposition `compOfFDerivL … g` are `g (φ x)`. -/
+/-- The values of the precomposition {lean}`compOfFDerivL hα φ ψ hφ hψ g` are {lean}`g (φ x)`. -/
 @[simp]
 theorem compOfFDerivL_apply (hα : α ≤ 1) (hφ : Differentiable ℝ φ) (hψ : fderiv ℝ φ = ψ)
     (g : CkHolderSpace (k + 1) α E' F) (x : E) : compOfFDerivL hα φ ψ hφ hψ g x = g (φ x) :=
@@ -297,20 +314,21 @@ theorem coe_compOfFDerivL (hα : α ≤ 1) (hφ : Differentiable ℝ φ) (hψ : 
     (g : CkHolderSpace (k + 1) α E' F) : ⇑(compOfFDerivL hα φ ψ hφ hψ g) = g ∘ φ :=
   funext (compOfFDerivL_apply hα hφ hψ g)
 
-/-- **The chain rule bound in bounded Hölder spaces.** Precomposition by `φ` multiplies the
-`C^{k+1,α}` norm by at most `((k + 2)! + 3 (k + 2) N) max(1, ‖Dφ‖)^(k + 2)`, where `N` is the
-number of ordered partitions of a set of `k + 1` elements and `‖Dφ‖` is the `C^{k,α}` norm of the
-derivative `Dφ = ψ`. -/
+/-- *The chain rule bound in bounded Hölder spaces.* Precomposition by {lean}`φ` multiplies the
+$`C^{k+1,\alpha}` norm by at most $`((k + 2)! + 3 (k + 2) N) \max(1, \|D\varphi\|)^{k + 2}`, where
+$`N` is the number of ordered partitions of a set of $`k + 1` elements and $`\|D\varphi\|` is the
+$`C^{k,\alpha}` norm of the derivative $`D\varphi = \psi`. -/
 theorem norm_compOfFDerivL_le (hα : α ≤ 1) (hφ : Differentiable ℝ φ) (hψ : fderiv ℝ φ = ψ) :
     ‖compOfFDerivL (F := F) hα φ ψ hφ hψ‖ ≤
       ((k + 2).factorial + 3 * (k + 2) * Fintype.card (OrderedFinpartition (k + 1))) *
         max 1 ‖ψ‖ ^ (k + 2) :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) (norm_comp_le hα hφ hψ)
 
-/-- **Change of variables by a `C^{k+1,α}` diffeomorphism.** Let `0 ≤ α ≤ 1` and let `φ : E ≃ E'`
-be a bijection such that `φ` and `φ.symm` are differentiable with derivatives `ψ` and `ψ'` that
-are bounded `C^{k,α}` maps. Then precomposition by `φ` is an isomorphism
-`C_b^{k+1,α}(E', F) ≃L[ℝ] C_b^{k+1,α}(E, F)`, with inverse precomposition by `φ.symm`. -/
+/-- *Change of variables by a $`C^{k+1,\alpha}` diffeomorphism.* Let $`0 \le \alpha \le 1` and let
+$`\varphi : E \simeq E'` be a bijection such that {lean}`φ` and {lean}`φ.symm` are differentiable
+with derivatives {lean}`ψ` and {lean}`ψ'` that are bounded $`C^{k,\alpha}` maps. Then precomposition
+by {lean}`φ` is an isomorphism from $`C_b^{k+1,\alpha}(E', F)` to $`C_b^{k+1,\alpha}(E, F)` (a
+continuous $`\mathbb{R}`-linear equivalence), with inverse precomposition by {lean}`φ.symm`. -/
 def compOfFDerivCLE (hα : α ≤ 1) (φ : E ≃ E') (ψ : CkHolderSpace k α E (E →L[ℝ] E'))
     (ψ' : CkHolderSpace k α E' (E' →L[ℝ] E)) (hφ : Differentiable ℝ φ) (hψ : fderiv ℝ φ = ψ)
     (hφ' : Differentiable ℝ φ.symm) (hψ' : fderiv ℝ φ.symm = ψ') :

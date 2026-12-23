@@ -6,41 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.SchurHorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Davis's lower bound on the change of eigenvalues
 
-Let `T` and `S` be symmetric endomorphisms of an `n`-dimensional inner product space over `ℝ` or
-`ℂ`, with eigenvalues `λ₀ ≥ ⋯ ≥ λₙ₋₁` and `μ₀ ≥ ⋯ ≥ μₙ₋₁` listed in decreasing order, and let
-`(vᵢ)` be the orthonormal eigenbasis of `T` with `T vᵢ = λᵢ vᵢ`. Read in this basis, the
-perturbation `H = S - T` has diagonal entries `hᵢ = Re⟪vᵢ, H vᵢ⟫`, and `S` has diagonal entries
-`dᵢ = Re⟪vᵢ, S vᵢ⟫ = λᵢ + hᵢ`.
+Let $`T` and $`S` be symmetric endomorphisms of an $`n`-dimensional inner product space over
+$`\mathbb{R}` or $`\mathbb{C}`, with eigenvalues $`\lambda_0 \ge \cdots \ge \lambda_{n-1}` and
+$`\mu_0 \ge \cdots \ge \mu_{n-1}` listed in decreasing order, and let $`(v_i)` be the orthonormal
+eigenbasis of $`T` with $`T v_i = \lambda_i v_i`. Read in this basis, the perturbation $`H = S - T`
+has diagonal entries $`h_i = \operatorname{Re}\langle v_i, H v_i \rangle`, and $`S` has diagonal
+entries $`d_i = \operatorname{Re}\langle v_i, S v_i \rangle = \lambda_i + h_i`.
 
-The Hoffman–Wielandt inequality bounds `∑ᵢ (μᵢ - λᵢ)²` from above by the squared Frobenius norm of
-`H`. Davis's theorem is a matching lower bound: if the eigenvalues of `S` are pairwise at distance
-at least `γ ≥ 0` and the diagonal part of `H` is small, `∑ᵢ hᵢ² ≤ (γ / √2)²`, then
+The Hoffman–Wielandt inequality bounds $`\sum_i (\mu_i - \lambda_i)^2` from above by the squared
+Frobenius norm of $`H`. Davis's theorem is a matching lower bound: if the eigenvalues of $`S` are
+pairwise at distance at least $`\gamma \ge 0` and the diagonal part of $`H` is small,
+$`\sum_i h_i^2 \le (\gamma / \sqrt{2})^2`, then
 
-`∑ᵢ hᵢ² - (∑ᵢ μᵢ² - ∑ᵢ dᵢ²) ≤ ∑ᵢ (μᵢ - λᵢ)²`.
+$`\sum_i h_i^2 - \left(\sum_i \mu_i^2 - \sum_i d_i^2\right) \le \sum_i (\mu_i - \lambda_i)^2`.
 
-The first sum on the left is the squared Frobenius norm of the diagonal part of `H` in the basis
-`(vᵢ)`, and `∑ᵢ μᵢ² - ∑ᵢ dᵢ²` is the squared Frobenius norm of the off-diagonal part of `S`, which
-is also the off-diagonal part of `H` since `T` is diagonal in this basis. So the spectrum moves by
-at least the excess of the diagonal energy of the perturbation over its off-diagonal energy.
+The first sum on the left is the squared Frobenius norm of the diagonal part of $`H` in the basis
+$`(v_i)`, and $`\sum_i \mu_i^2 - \sum_i d_i^2` is the squared Frobenius norm of the off-diagonal
+part of $`S`, which is also the off-diagonal part of $`H` since $`T` is diagonal in this basis. So
+the spectrum moves by at least the excess of the diagonal energy of the perturbation over its
+off-diagonal energy.
 
-The proof combines two facts about the permutohedron of `μ`, the convex hull of the rearrangements
-of `μ`. The diagonal `d` of `S` lies in it, by Birkhoff's theorem applied to the doubly stochastic
-Schur weight matrix. And since `μ` has `γ`-separated coordinates, every point `c` of it satisfies
-`(γ / √2) ‖μ - c‖ ≤ ⟪μ - c, μ⟫`. With `c = d` and the Cauchy–Schwarz inequality
-`|⟪μ - d, h⟫| ≤ ‖μ - d‖ ‖h‖ ≤ (γ / √2) ‖μ - d‖`, this gives `⟪μ - d, μ + h⟫ ≥ 0`, which is the
-bound after expanding `μ - λ = (μ - d) + h`.
+The proof combines two facts about the permutohedron of $`\mu`, the convex hull of the
+rearrangements of $`\mu`. The diagonal $`d` of $`S` lies in it, by Birkhoff's theorem applied to the
+doubly stochastic Schur weight matrix. And since $`\mu` has $`\gamma`-separated coordinates, every
+point $`c` of it satisfies $`(\gamma / \sqrt{2}) \|\mu - c\| \le \langle \mu - c, \mu \rangle`. With
+$`c = d` and the Cauchy–Schwarz inequality
+$`|\langle \mu - d, h \rangle| \le \|\mu - d\| \|h\| \le (\gamma / \sqrt{2}) \|\mu - d\|`, this
+gives $`\langle \mu - d, \mu + h \rangle \ge 0`, which is the bound after expanding
+$`\mu - \lambda = (\mu - d) + h`.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.le_sum_sq_eigenvalues_sub`: Davis's eigenvalue-change lower bound.
+* {forward}`LinearMap.IsSymmetric.le_sum_sq_eigenvalues_sub`: Davis's eigenvalue-change lower bound.
 
 ## References
 
-* C. Davis, *The rotation of eigenvectors by a perturbation*, J. Math. Anal. Appl. **6** (1963),
+* C. Davis, _The rotation of eigenvectors by a perturbation_, J. Math. Anal. Appl. *6* (1963),
   159–173, Theorem 4.1.
 -/
 
@@ -54,15 +62,17 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {T S : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- **Davis's eigenvalue-change lower bound.** Let `T` and `S` be symmetric, let `(vᵢ)` be the
-eigenbasis of `T`, and suppose the eigenvalues `μᵢ` of `S` are pairwise at distance at least
-`γ ≥ 0`. If the diagonal entries `hᵢ = Re⟪vᵢ, (S - T) vᵢ⟫` of the perturbation satisfy
-`∑ᵢ hᵢ² ≤ (γ / √2)²`, then the sorted spectra satisfy
+/-- *Davis's eigenvalue-change lower bound.* Let {lean}`T` and {lean}`S` be symmetric, let $`(v_i)`
+be the eigenbasis of {lean}`T`, and suppose the eigenvalues $`\mu_i` of {lean}`S` are pairwise at
+distance at least $`\gamma \ge 0`. If the diagonal entries
+$`h_i = \operatorname{Re}\langle v_i, (S - T) v_i \rangle` of the perturbation satisfy
+$`\sum_i h_i^2 \le (\gamma / \sqrt{2})^2`, then the sorted spectra satisfy
 
-`∑ᵢ hᵢ² - (∑ᵢ μᵢ² - ∑ᵢ Re⟪vᵢ, S vᵢ⟫²) ≤ ∑ᵢ (μᵢ - λᵢ)²`,
+$`\sum_i h_i^2 - \left(\sum_i \mu_i^2 - \sum_i \operatorname{Re}\langle v_i, S v_i \rangle^2\right) \le \sum_i (\mu_i - \lambda_i)^2`,
 
-where `λᵢ` are the eigenvalues of `T`. Here `∑ᵢ μᵢ² - ∑ᵢ Re⟪vᵢ, S vᵢ⟫²` is the squared Frobenius
-norm of the off-diagonal part of `S - T` in the basis `(vᵢ)`. -/
+where $`\lambda_i` are the eigenvalues of {lean}`T`. Here
+$`\sum_i \mu_i^2 - \sum_i \operatorname{Re}\langle v_i, S v_i \rangle^2` is the squared Frobenius
+norm of the off-diagonal part of $`S - T` in the basis $`(v_i)`. -/
 theorem le_sum_sq_eigenvalues_sub (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) {γ : ℝ} (hγ : 0 ≤ γ)
     (hsep : Pairwise fun i j ↦ γ ≤ |hS.eigenvalues hn i - hS.eigenvalues hn j|)

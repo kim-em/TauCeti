@@ -14,55 +14,69 @@ public import TauCeti.Algebra.Lie.Orthogonal.CrossProduct
 public import TauCeti.Algebra.Lie.SkewAdjoint
 public import TauCeti.Analysis.InnerProductSpace.Gram.Basic
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cross product of Euclidean three-space
 
-For the standard orientation of `ℝ³ = EuclideanSpace ℝ (Fin 3)`, given by its standard basis, the
-oriented volume form is the triple product `vol(u, v, w) = u ⬝ (v × w)`
-(`EuclideanSpace.volumeForm_basisFun_orientation_three`). This expresses volume forms built from an
-orientation of `ℝ³`, such as the area form of the unit sphere, through Mathlib's cross product.
+For the standard orientation of $`\mathbb{R}^3`, i.e. {lean}`EuclideanSpace ℝ (Fin 3)`, given by its
+standard basis, the oriented volume form is the triple product
+$`\operatorname{vol}(u, v, w) = u \cdot (v \times w)`
+({forward}`EuclideanSpace.volumeForm_basisFun_orientation_three`). This expresses volume forms built
+from an orientation of $`\mathbb{R}^3`, such as the area form of the unit sphere, through Mathlib's
+cross product.
 
-The cross product also describes the infinitesimal rotations of `ℝ³`. The endomorphism
-`v ↦ u ⨯₃ v` (`TauCeti.euclideanCrossProduct u`) is skew-adjoint,
-`⟪u ⨯₃ v, w⟫ = -⟪v, u ⨯₃ w⟫` (`TauCeti.inner_euclideanCrossProduct_left`), and every
-skew-adjoint endomorphism of `ℝ³` is of this form for a
-unique axis `u`, read off its coordinates.
-This is the **hat map**, a linear isomorphism `TauCeti.euclideanSoThreeEquiv` from `ℝ³` onto the
-orthogonal Lie algebra `so(3) = skewAdjointLieSubalgebra (innerₗ ℝ³)`. It carries the cross
-product to the commutator, `⁅û, v̂⁆ = (u ⨯₃ v)^` (`TauCeti.lie_euclideanSoThreeEquiv`). The matrix
-version, onto the skew-symmetric matrices `LieAlgebra.Orthogonal.so (Fin 3) R`, is
-`TauCeti.soThreeEquiv`; the version here is its transport along the standard basis of `ℝ³`
-(`TauCeti.skewAdjointLieEquivOfBasis`, the standard basis being orthonormal), and acts on the
-inner product space `ℝ³`, as the Lie algebra of its orthogonal group does
-(`TauCeti.orthogonalLieAlgebraEquiv`).
+The cross product also describes the infinitesimal rotations of $`\mathbb{R}^3`. The endomorphism
+$`v \mapsto u \times_3 v` ({forward_lean}`TauCeti.euclideanCrossProduct u`) is skew-adjoint,
+$`\langle u \times_3 v, w\rangle = -\langle v, u \times_3 w\rangle`
+({forward}`TauCeti.inner_euclideanCrossProduct_left`), and every skew-adjoint endomorphism of
+$`\mathbb{R}^3` is of this form for a unique axis $`u`, read off its coordinates. This is the *hat
+map*, a linear isomorphism {forward}`TauCeti.euclideanSoThreeEquiv` from $`\mathbb{R}^3` onto the
+orthogonal Lie algebra $`\operatorname{so}(3)`, i.e.
+{lean}`skewAdjointLieSubalgebra (innerₗ (EuclideanSpace ℝ (Fin 3)))`. It carries the cross product
+to the commutator, $`[\hat{u}, \hat{v}] = \widehat{u \times_3 v}`
+({forward}`TauCeti.lie_euclideanSoThreeEquiv`). The matrix version, onto the skew-symmetric matrices
+{name}`LieAlgebra.Orthogonal.so` of $`\operatorname{Fin}(3)` over $`R`, is
+{name}`TauCeti.soThreeEquiv`; the version here is its transport along the standard basis of
+$`\mathbb{R}^3` ({name}`TauCeti.skewAdjointLieEquivOfBasis`, the standard basis being orthonormal),
+and acts on the inner product space $`\mathbb{R}^3`, as the Lie algebra of its orthogonal group does
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.Orthogonal")}`TauCeti.orthogonalLieAlgebraEquiv`).
 
 ## Main declarations
 
-* `EuclideanSpace.volumeForm_basisFun_orientation_three`: the volume form is the triple product.
-* `TauCeti.euclideanCrossProduct`: the infinitesimal rotation `v ↦ u ⨯₃ v`, linear in `u`.
-* `TauCeti.euclideanCrossProductCLM` and `Continuous.euclideanCrossProduct`: the cross product is
-  a continuous bilinear map.
-* `TauCeti.inner_self_euclideanCrossProduct`, `TauCeti.inner_euclideanCrossProduct_self` and
-  `TauCeti.norm_euclideanCrossProduct_le`: `u ⨯₃ v` is orthogonal to `u` and to `v`, and
-  `‖u ⨯₃ v‖ ≤ ‖u‖ ‖v‖`.
-* `TauCeti.inner_euclideanCrossProduct_map_map`: a linear map multiplies the triple product by its
-  determinant.
-* `TauCeti.euclideanSoThreeEquiv`: the hat map `ℝ³ ≃ₗ[ℝ] so(3)`.
-* `TauCeti.coe_euclideanSoThreeEquiv`: the hat map sends `u` to the infinitesimal rotation
-  `TauCeti.euclideanCrossProduct u`.
-* `TauCeti.sub_adjoint_apply_eq_euclideanCrossProduct`: for an operator `A` on `ℝ³`, the operator
-  `A - A†` is an explicit cross product, the pointwise form of the curl.
-* `TauCeti.sub_adjoint_apply_eq_euclideanCrossProduct_sum`: the same axis as `∑ⱼ eⱼ × A eⱼ`.
-* `TauCeti.lie_euclideanSoThreeEquiv`: the hat map carries the cross product to the commutator.
+* {forward}`EuclideanSpace.volumeForm_basisFun_orientation_three`: the volume form is the triple
+  product.
+* {forward}`TauCeti.euclideanCrossProduct`: the infinitesimal rotation $`v \mapsto u \times_3 v`,
+  linear in $`u`.
+* {forward}`TauCeti.euclideanCrossProductCLM` and {forward}`Continuous.euclideanCrossProduct`: the
+  cross product is a continuous bilinear map.
+* {forward}`TauCeti.inner_self_euclideanCrossProduct`,
+  {forward}`TauCeti.inner_euclideanCrossProduct_self` and
+  {forward}`TauCeti.norm_euclideanCrossProduct_le`: $`u \times_3 v` is orthogonal to $`u` and to
+  $`v`, and $`\|u \times_3 v\| \le \|u\| \|v\|`.
+* {forward}`TauCeti.inner_euclideanCrossProduct_map_map`: a linear map multiplies the triple product
+  by its determinant.
+* {forward}`TauCeti.euclideanSoThreeEquiv`: the hat map from $`\mathbb{R}^3` onto
+  $`\operatorname{so}(3)`, an $`\mathbb{R}`-linear isomorphism.
+* {forward}`TauCeti.coe_euclideanSoThreeEquiv`: the hat map sends $`u` to the infinitesimal rotation
+  {forward_lean}`TauCeti.euclideanCrossProduct u`.
+* {forward}`TauCeti.sub_adjoint_apply_eq_euclideanCrossProduct`: for an operator $`A` on
+  $`\mathbb{R}^3`, the operator $`A - A^\dagger` is an explicit cross product, the pointwise form of
+  the curl.
+* {forward}`TauCeti.sub_adjoint_apply_eq_euclideanCrossProduct_sum`: the same axis as
+  $`\sum_j e_j \times A(e_j)`.
+* {forward}`TauCeti.lie_euclideanSoThreeEquiv`: the hat map carries the cross product to the
+  commutator.
 -/
 
 public section
 
 open Matrix WithLp
 
-/-- The volume form of the standard orientation of `ℝ³` is the triple product:
-`vol(u, v, w) = u ⬝ (v × w)`. -/
+/-- The volume form of the standard orientation of $`\mathbb{R}^3` is the triple product:
+$`\operatorname{vol}(u, v, w) = u \cdot (v \times w)`. -/
 theorem EuclideanSpace.volumeForm_basisFun_orientation_three
     (u v w : EuclideanSpace ℝ (Fin 3)) :
     (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation.volumeForm ![u, v, w] =
@@ -73,39 +87,39 @@ theorem EuclideanSpace.volumeForm_basisFun_orientation_three
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Module.Basis.toMatrix_apply]
 
-/-! ### The hat map of `ℝ³` -/
+/-! ### The hat map of $`\mathbb{R}^3` -/
 
 namespace TauCeti
 
 open scoped InnerProductSpace
 
-/-- The **infinitesimal rotations** of Euclidean three-space: the axis `u` gives the endomorphism
-`v ↦ u ⨯₃ v`, linearly in `u`. -/
+/-- The *infinitesimal rotations* of Euclidean three-space: the axis $`u` gives the endomorphism
+$`v \mapsto u \times_3 v`, linearly in $`u`. -/
 noncomputable def euclideanCrossProduct :
     EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] Module.End ℝ (EuclideanSpace ℝ (Fin 3)) :=
   LinearMap.mk₂ ℝ (fun u v ↦ toLp 2 (ofLp u ⨯₃ ofLp v))
     (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
 
-/-- The infinitesimal rotation about `u` sends `v` to `u ⨯₃ v`. -/
+/-- The infinitesimal rotation about {lean}`u` sends {lean}`v` to {lean}`u ⨯₃ v`. -/
 @[simp]
 theorem euclideanCrossProduct_apply (u v : EuclideanSpace ℝ (Fin 3)) :
     euclideanCrossProduct u v = toLp 2 (ofLp u ⨯₃ ofLp v) :=
   (rfl)
 
-/-- The cross product of `ℝ³` as a continuous bilinear map. -/
+/-- The cross product of $`\mathbb{R}^3` as a continuous bilinear map. -/
 noncomputable def euclideanCrossProductCLM :
     EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
   LinearMap.toContinuousLinearMap
     (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ euclideanCrossProduct)
 
-/-- The continuous bilinear cross product sends `u, v` to `u ⨯₃ v`. -/
+/-- The continuous bilinear cross product sends $`u, v` to {lean}`u ⨯₃ v`. -/
 @[simp]
 theorem euclideanCrossProductCLM_apply (u v : EuclideanSpace ℝ (Fin 3)) :
     euclideanCrossProductCLM u v = euclideanCrossProduct u v := by
   simp only [euclideanCrossProductCLM, LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply,
     LinearEquiv.coe_toLinearMap]
 
-/-- The cross product of continuous maps into `ℝ³` is continuous. -/
+/-- The cross product of continuous maps into $`\mathbb{R}^3` is continuous. -/
 @[fun_prop]
 theorem _root_.Continuous.euclideanCrossProduct {X : Type*} [TopologicalSpace X]
     {f g : X → EuclideanSpace ℝ (Fin 3)} (hf : Continuous f) (hg : Continuous g) :
@@ -113,30 +127,32 @@ theorem _root_.Continuous.euclideanCrossProduct {X : Type*} [TopologicalSpace X]
   simp_rw [← euclideanCrossProductCLM_apply]
   exact euclideanCrossProductCLM.continuous₂.comp (hf.prodMk hg)
 
-/-- The axis `u` is orthogonal to the rotated vector `u ⨯₃ v`. -/
+/-- The axis {lean}`u` is orthogonal to the rotated vector {lean}`u ⨯₃ v`. -/
 theorem inner_self_euclideanCrossProduct (u v : EuclideanSpace ℝ (Fin 3)) :
     ⟪u, euclideanCrossProduct u v⟫_ℝ = 0 := by
   simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm, dot_self_cross]
 
-/-- The vector `v` is orthogonal to its rotation `u ⨯₃ v`. -/
+/-- The vector {lean}`v` is orthogonal to its rotation {lean}`u ⨯₃ v`. -/
 theorem inner_euclideanCrossProduct_self (u v : EuclideanSpace ℝ (Fin 3)) :
     ⟪v, euclideanCrossProduct u v⟫_ℝ = 0 := by
   simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm, dot_cross_self]
 
-/-- The cross product is bounded by the product of the norms: `‖u ⨯₃ v‖ ≤ ‖u‖ ‖v‖`. -/
+/-- The cross product is bounded by the product of the norms: $`\|u \times_3 v\| \le \|u\| \|v\|`.
+-/
 theorem norm_euclideanCrossProduct_le (u v : EuclideanSpace ℝ (Fin 3)) :
     ‖euclideanCrossProduct u v‖ ≤ ‖u‖ * ‖v‖ := by
   rw [euclideanCrossProduct_apply, InnerProductGeometry.norm_ofLp_crossProduct]
   exact mul_le_of_le_one_right (by positivity) (Real.sin_le_one _)
 
-/-- The infinitesimal rotation `v ↦ u ⨯₃ v` is skew-adjoint: `⟪u ⨯₃ v, w⟫ = -⟪v, u ⨯₃ w⟫`. -/
+/-- The infinitesimal rotation $`v \mapsto u \times_3 v` is skew-adjoint:
+$`\langle u \times_3 v, w\rangle = -\langle v, u \times_3 w\rangle`. -/
 theorem inner_euclideanCrossProduct_left (u v w : EuclideanSpace ℝ (Fin 3)) :
     ⟪euclideanCrossProduct u v, w⟫_ℝ = -⟪v, euclideanCrossProduct u w⟫_ℝ := by
   simp [EuclideanSpace.inner_eq_star_dotProduct, cross_apply, dotProduct, Fin.sum_univ_three]
   ring
 
-/-- **A linear map multiplies the triple product by its determinant**:
-`⟪T u × T v, T w⟫ = det T ⟪u × v, w⟫`. -/
+/-- *A linear map multiplies the triple product by its determinant*:
+$`\langle T(u) \times T(v), T(w)\rangle = \det(T) \langle u \times v, w\rangle`. -/
 theorem inner_euclideanCrossProduct_map_map
     (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
     (u v w : EuclideanSpace ℝ (Fin 3)) :
@@ -154,10 +170,11 @@ theorem inner_euclideanCrossProduct_map_map
     fin_cases i <;> rfl
   rw [hdet, hdet, h, Module.Basis.det_comp]
 
-/-- The **hat map** of Euclidean three-space: the linear isomorphism from `ℝ³` onto the orthogonal
-Lie algebra `so(3)` of skew-adjoint endomorphisms sending the axis `u` to the infinitesimal
-rotation `v ↦ u ⨯₃ v`. It is the matrix hat map `TauCeti.soThreeEquiv` transported along the
-standard basis by `TauCeti.skewAdjointLieEquivOfBasis`. -/
+/-- The *hat map* of Euclidean three-space: the linear isomorphism from $`\mathbb{R}^3` onto the
+orthogonal Lie algebra $`\operatorname{so}(3)` of skew-adjoint endomorphisms sending the axis $`u`
+to the infinitesimal rotation $`v \mapsto u \times_3 v`. It is the matrix hat map
+{name}`TauCeti.soThreeEquiv` transported along the standard basis by
+{name}`TauCeti.skewAdjointLieEquivOfBasis`. -/
 noncomputable def euclideanSoThreeEquiv :
     EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ]
       skewAdjointLieSubalgebra (innerₗ (EuclideanSpace ℝ (Fin 3))) :=
@@ -168,8 +185,8 @@ noncomputable def euclideanSoThreeEquiv :
     (skewAdjointLieEquivOfBasis (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis _
       (LinearMap.BilinForm.toMatrix_innerₗ_orthonormalBasis _)).toLinearEquiv)
 
-/-- The hat map is the matrix hat map `TauCeti.soThreeEquiv` of the coordinates of `u`, transported
-along the standard basis by `TauCeti.skewAdjointLieEquivOfBasis`. -/
+/-- The hat map is the matrix hat map {name}`TauCeti.soThreeEquiv` of the coordinates of {lean}`u`,
+transported along the standard basis by {name}`TauCeti.skewAdjointLieEquivOfBasis`. -/
 theorem euclideanSoThreeEquiv_apply (u : EuclideanSpace ℝ (Fin 3)) :
     euclideanSoThreeEquiv u =
       skewAdjointLieEquivOfBasis (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis _
@@ -177,7 +194,7 @@ theorem euclideanSoThreeEquiv_apply (u : EuclideanSpace ℝ (Fin 3)) :
   -- `LinearEquiv.trans` applies its factors in turn, and `WithLp.linearEquiv 2 ℝ _ u` is `ofLp u`.
   (rfl)
 
-/-- The hat map sends the axis `u` to the infinitesimal rotation `v ↦ u ⨯₃ v`. -/
+/-- The hat map sends the axis {lean}`u` to the infinitesimal rotation $`v \mapsto u \times_3 v`. -/
 theorem coe_euclideanSoThreeEquiv_apply (u v : EuclideanSpace ℝ (Fin 3)) :
     (euclideanSoThreeEquiv u : Module.End ℝ (EuclideanSpace ℝ (Fin 3))) v =
       toLp 2 (ofLp u ⨯₃ ofLp v) := by
@@ -188,8 +205,8 @@ theorem coe_euclideanSoThreeEquiv_apply (u v : EuclideanSpace ℝ (Fin 3)) :
   ext i
   simp [← crossProductMatrix_mulVec, Matrix.mulVec, dotProduct, Pi.single_apply]
 
-/-- The hat map sends the axis `u` to the infinitesimal rotation `TauCeti.euclideanCrossProduct u`
-about it. -/
+/-- The hat map sends the axis {lean}`u` to the infinitesimal rotation
+{lean}`TauCeti.euclideanCrossProduct u` about it. -/
 @[simp]
 theorem coe_euclideanSoThreeEquiv (u : EuclideanSpace ℝ (Fin 3)) :
     (euclideanSoThreeEquiv u : Module.End ℝ (EuclideanSpace ℝ (Fin 3))) =
@@ -200,8 +217,8 @@ theorem coe_euclideanSoThreeEquiv (u : EuclideanSpace ℝ (Fin 3)) :
 theorem euclideanCrossProduct_injective : Function.Injective euclideanCrossProduct := fun u v h ↦
   euclideanSoThreeEquiv.injective (Subtype.ext (by simp [h]))
 
-/-- The inverse of the hat map reads the axis of `A` off the coordinates of `A e₁`, `A e₂` and
-`A e₀`. -/
+/-- The inverse of the hat map reads the axis of {lean}`A` off the coordinates of $`A e_1`, $`A e_2`
+and $`A e_0`. -/
 theorem euclideanSoThreeEquiv_symm_apply
     (A : skewAdjointLieSubalgebra (innerₗ (EuclideanSpace ℝ (Fin 3)))) :
     euclideanSoThreeEquiv.symm A = toLp 2
@@ -212,9 +229,11 @@ theorem euclideanSoThreeEquiv_symm_apply
   ext i
   fin_cases i <;> simp [cross_apply]
 
-/-- **For an operator `A` on `ℝ³`, the operator `A - A†` is a cross product**: it is the cross
-product with the vector of differences of opposite entries of `A`. For the derivative `A = Du` of
-a vector field this vector is the curl `(∂₁u₂ - ∂₂u₁, ∂₂u₀ - ∂₀u₂, ∂₀u₁ - ∂₁u₀)`. -/
+/-- *For an operator {lean}`A` on $`\mathbb{R}^3`, the operator $`A - A^\dagger` is a cross
+product*: it is the cross product with the vector of differences of opposite entries of {lean}`A`.
+For the derivative $`A = Du` of a vector field this vector is the curl
+$`(\partial_1 u_2 - \partial_2 u_1, \partial_2 u_0 - \partial_0 u_2, \partial_0 u_1 - \partial_1 u_0)`.
+-/
 theorem sub_adjoint_apply_eq_euclideanCrossProduct
     (A : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)) (v : EuclideanSpace ℝ (Fin 3)) :
     (A - ContinuousLinearMap.adjoint A) v = euclideanCrossProduct (toLp 2
@@ -232,9 +251,10 @@ theorem sub_adjoint_apply_eq_euclideanCrossProduct
   rw [sub_apply, PiLp.sub_apply, hA, hA']
   fin_cases i <;> simp [cross_apply, Fin.sum_univ_three] <;> ring
 
-/-- **The axis of `A - A†` in the standard basis.** For an operator `A` on `ℝ³`, the operator
-`A - A†` is the cross product with `∑ⱼ eⱼ × A eⱼ`. For the derivative `A = Du` of a vector field
-this is the formula `curl u = ∑ⱼ eⱼ × ∂ⱼu`. -/
+/-- *The axis of $`A - A^\dagger` in the standard basis.* For an operator {lean}`A` on
+$`\mathbb{R}^3`, the operator $`A - A^\dagger` is the cross product with
+$`\sum_j e_j \times A(e_j)`. For the derivative $`A = Du` of a vector field this is the formula
+$`\operatorname{curl} u = \sum_j e_j \times \partial_j u`. -/
 theorem sub_adjoint_apply_eq_euclideanCrossProduct_sum
     (A : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)) (v : EuclideanSpace ℝ (Fin 3)) :
     (A - ContinuousLinearMap.adjoint A) v = euclideanCrossProduct
@@ -245,8 +265,9 @@ theorem sub_adjoint_apply_eq_euclideanCrossProduct_sum
   ext i
   fin_cases i <;> simp [Fin.sum_univ_three, cross_apply] <;> ring
 
-/-- **The hat map carries the cross product to the commutator**: `⁅û, v̂⁆ = (u ⨯₃ v)^`. This is
-the matrix identity `TauCeti.lie_soThreeEquiv` transported along the standard basis. -/
+/-- *The hat map carries the cross product to the commutator*:
+$`[\hat{u}, \hat{v}] = \widehat{u \times_3 v}`. This is the matrix identity
+{name}`TauCeti.lie_soThreeEquiv` transported along the standard basis. -/
 @[simp]
 theorem lie_euclideanSoThreeEquiv (u v : EuclideanSpace ℝ (Fin 3)) :
     ⁅euclideanSoThreeEquiv u, euclideanSoThreeEquiv v⁆ =

@@ -10,6 +10,8 @@ public import TauCeti.Analysis.InnerProductSpace.ArrowTriangle.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.Analysis.InnerProductSpace.Adjoint.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Surjectivity of reverse chains of arrows
 
@@ -17,10 +19,12 @@ A weighted reverse chain of adjoint arrows maps a terminal submodule onto the fi
 base of an arrow triangle if the forward chain maps the base into that terminal submodule and the
 reverse chain maps back into the base.
 
-This is the linear-algebra step for `New.Data.gridLevelForms_eq_map_transposedChain` in
-[lsernau/grh-lean, `New/Determinant/AuxiliaryForms/FirstPath.lean` at `72fead1`][short-proof].
+This is the linear-algebra step for
+[New.Data.gridLevelForms\_eq\_map\_transposedChain][FirstPath-231] in
+[lsernau/grh-lean, New/Determinant/AuxiliaryForms/FirstPath.lean at 72fead1][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/FirstPath.lean
+[FirstPath-231]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/FirstPath.lean#L231
 -/
 
 public section

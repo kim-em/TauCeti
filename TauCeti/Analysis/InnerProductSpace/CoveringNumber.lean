@@ -10,6 +10,8 @@ public import Mathlib.Topology.MetricSpace.Cover
 import TauCeti.Analysis.InnerProductSpace.BasisSpan
 import TauCeti.Analysis.Normed.Module.CoveringNumber
 
+set_option doc.verso true
+
 /-!
 # Covering coordinate spheres
 
@@ -26,8 +28,8 @@ namespace TauCeti
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι]
 
-/-- The unit sphere supported on `s` has an `η`-net of points on that sphere, with at
-most `(1 + 2 / η) ^ (dim_ℝ 𝕜 * s.card)` points. -/
+/-- The unit sphere supported on {lean}`s` has an {lean}`η`-net of points on that sphere, with at
+most $`(1 + 2 / \eta)^{\dim_{\mathbb{R}} \Bbbk \cdot \operatorname{card}(s)}` points. -/
 theorem exists_finset_isCover_coordinateSphere (s : Finset ι) {η : ℝ≥0} (hη : η ≠ 0) :
     ∃ N : Finset (EuclideanSpace 𝕜 ι),
       (↑N : Set (EuclideanSpace 𝕜 ι)) ⊆ {x : EuclideanSpace 𝕜 ι | ‖x‖ = 1 ∧ ∀ i ∉ s, x i = 0} ∧

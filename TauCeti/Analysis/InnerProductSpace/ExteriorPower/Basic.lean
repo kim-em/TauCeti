@@ -23,87 +23,113 @@ import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.LinearAlgebra.ExteriorPower.Square
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms and linear isometries of exterior powers
 
-The exterior powers `⋀[ℝ]^n E` of a finite-dimensional real inner product space carry Mathlib's
-induced inner product, with `⟪v₁ ∧ ⋯ ∧ vₙ, w₁ ∧ ⋯ ∧ wₙ⟫ = det ⟪vⱼ, wᵢ⟫`. This file identifies that
-inner product with `(innerₗ E).sesqExteriorPower n` and proves that the
-map `⋀ⁿ f` induced by a linear isometry `f` preserves it, so that rotations of an oriented space
-act isometrically on its forms, and that infinitesimal rotations, the skew-adjoint endomorphisms,
-act skew-adjointly on forms of every degree. It also records that the norm of a wedge
-`v₁ ∧ ⋯ ∧ vₙ` is the volume of the parallelepiped spanned by the `vᵢ`, bounded by Hadamard's
-inequality. For a real-linear `P : E → ℂ`, it names the two-vector `p₁ ∧ p₂` of the gradients of
-`Re P` and `Im P`, which represents the two-form `Im (conj (P u) P w)`. Finally, it packages the
-skew endomorphism `u ↦ u ⌟ F` of a two-vector `F`, the operator that represents the two-form
-`ω(u, w) = ⟪F, u ∧ w⟫` through the inner product.
+The exterior powers $`\bigwedge^n E` of a finite-dimensional real inner product space carry
+Mathlib's induced inner product, with
+$`\langle v_1 \land \cdots \land v_n, w_1 \land \cdots \land w_n \rangle = \det \langle v_j, w_i \rangle`.
+This file identifies that inner product with {name}`LinearMap.sesqExteriorPower` of {name}`innerₗ`
+for $`E` in degree $`n` and proves that the map $`\bigwedge^n f` induced by a linear isometry $`f`
+preserves it, so that rotations of an oriented space act isometrically on its forms, and that
+infinitesimal rotations, the skew-adjoint endomorphisms, act skew-adjointly on forms of every
+degree. It also records that the norm of a wedge $`v_1 \land \cdots \land v_n` is the volume of the
+parallelepiped spanned by the $`v_i`, bounded by Hadamard's inequality. For a real-linear
+$`P : E \to \mathbb{C}`, it names the two-vector $`p_1 \land p_2` of the gradients of
+$`\operatorname{Re} P` and $`\operatorname{Im} P`, which represents the two-form
+$`\operatorname{Im}(\operatorname{conj}(P(u), P, w))`. Finally, it packages the skew endomorphism
+$`u \mapsto u \lrcorner F` of a two-vector $`F`, the operator that represents the two-form
+$`\omega(u, w) = \langle F, u \land w \rangle` through the inner product.
 
 ## Main definitions
 
-* `ContinuousLinearMap.gradientWedge P`: the wedge `p₁ ∧ p₂` of the vectors representing the
-  real and imaginary parts of a complex-valued covector `P`.
-* `TauCeti.twoVectorContraction F`: the skew endomorphism `u ↦ u ⌟ F` of a two-vector, with
-  `⟪u ⌟ F, w⟫ = ⟪F, u ∧ w⟫`.
-* `TauCeti.twoVectorAlternatingSum θ a b c`: the alternating sum
-  `θ(a)(b, c) - θ(b)(a, c) + θ(c)(a, b)` of a map with values in two-vectors, which is
-  `dω(a, b, c)` for `θ v = ∇_v ω` and a torsion-free connection. It is linear in `θ` and
-  alternating in `a`, `b`, `c` (`TauCeti.twoVectorAlternatingSum_swap₁₂`,
-  `TauCeti.twoVectorAlternatingSum_swap₂₃`).
+* {forward}`ContinuousLinearMap.gradientWedge` $`P`: the wedge $`p_1 \land p_2` of the vectors
+  representing the real and imaginary parts of a complex-valued covector $`P`.
+* {forward}`TauCeti.twoVectorContraction` $`F`: the skew endomorphism $`u \mapsto u \lrcorner F` of
+  a two-vector, with $`\langle u \lrcorner F, w \rangle = \langle F, u \land w \rangle`.
+* $`\operatorname{twoVectorAlternatingSum}(\theta, a, b, c)`: the alternating sum
+  $`\theta(a)(b, c) - \theta(b)(a, c) + \theta(c)(a, b)` of a map with values in two-vectors, which
+  is $`d\omega(a, b, c)` for $`\theta(v) = \nabla_v \omega` and a torsion-free connection. It is
+  linear in $`\theta` and alternating in $`a`, $`b`, $`c`
+  ({forward}`TauCeti.twoVectorAlternatingSum_swap₁₂`,
+  {forward}`TauCeti.twoVectorAlternatingSum_swap₂₃`).
 
 ## Main results
 
-* `exteriorPower.sesqExteriorPower_innerₗ`: `(innerₗ E).sesqExteriorPower n = innerₗ (⋀[ℝ]^n E)`.
-* `exteriorPower.inner_map_map`: `⟪⋀ⁿ f x, ⋀ⁿ f y⟫ = ⟪x, y⟫` for a linear isometry `f`.
-* `exteriorPower.norm_map`, `exteriorPower.norm_map_linearIsometryEquiv`: `‖⋀ⁿ f x‖ = ‖x‖` for a
-  linear isometry `f`.
-* `LinearMap.norm_exteriorPower_map_comp_le`: submultiplicativity of the operator norms of exterior
-  powers, `‖⋀ⁿ(A B)‖ ≤ ‖⋀ⁿA‖ ‖⋀ⁿB‖`.
-* `exteriorPower.inner_ιMulti_two`: `⟪a ∧ b, u ∧ w⟫ = ⟪a, u⟫ ⟪b, w⟫ - ⟪a, w⟫ ⟪b, u⟫`, and
-  `exteriorPower.orthonormal_ιMulti_two_of_orthonormal`: for an orthonormal triple `e, x, y`, the
-  wedges `e ∧ x` and `e ∧ y` are orthonormal.
-* `Orthonormal.orthonormal_ιMulti_two_add_one_add_two`: for an orthonormal triple `v`, the wedges
-  `v 1 ∧ v 2`, `v 2 ∧ v 0`, `v 0 ∧ v 1` are orthonormal.
-* `exteriorPower.ext_inner_ιMulti`: elements of `⋀ⁿ E` with the same inner products against all
-  wedges of vectors are equal, and `exteriorPower.linearMap_ext_inner_ιMulti` is the
-  corresponding extensionality principle for linear maps between exterior powers;
-  `exteriorPower.ext_inner_ιMulti_two` and `exteriorPower.linearMap_ext_inner_ιMulti_two` test
-  only against wedges `u ∧ w` of two vectors.
-* `exteriorPower.inner_lieMap_left`: the derivation action `D_A` of a skew-adjoint `A` on
-  `⋀ⁿ E` is skew-adjoint, `⟪D_A x, y⟫ = -⟪x, D_A y⟫`.
-* `OrthonormalBasis.sum_norm_sq_ιMulti_two`: contraction of squared wedge norms in a basis.
-* `OrthonormalBasis.inner_toBasis_exteriorPower`: the induced basis of `⋀ⁿ E` is orthonormal.
-* `OrthonormalBasis.ιMulti_two_eq_sum`, `OrthonormalBasis.inner_ιMulti_two_eq_sum`,
-  `OrthonormalBasis.eq_sum_inner_smul_ιMulti_two`,
-  `OrthonormalBasis.norm_sq_eq_sum_sq_inner_ιMulti_two`: the coordinates of two-vectors in the
-  basis `bᵢ ∧ bⱼ` induced by an orthonormal basis `b` of a four-dimensional space.
-* `OrthonormalBasis.wedgeTwoBasis`: the orthonormal basis `bᵢ ∧ bⱼ`, `i < j`, of `⋀² E` indexed
-  by `Fin 6`.
-* `exteriorPower.norm_ιMulti_sq`: `‖v₁ ∧ ⋯ ∧ vₙ‖ ^ 2` is the Gram determinant of `v`.
-* `exteriorPower.norm_ιMulti_le_prod_norm`: Hadamard's inequality `‖v₁ ∧ ⋯ ∧ vₙ‖ ≤ ∏ ‖vᵢ‖`, and
-  `exteriorPower.norm_ιMulti_two_le`: its case `‖u ∧ w‖ ≤ ‖u‖ ‖w‖` of two vectors.
-* `exteriorPower.norm_ιMulti_comp_linearIsometry`, `exteriorPower.norm_ιMulti_comp_perm`,
-  `exteriorPower.norm_ιMulti_update_smul`: the volume of a frame is invariant under linear
-  isometries and reorderings, and scales by `|c|` when one vector is multiplied by `c`.
-* `Orthonormal.norm_ιMulti`: orthonormal frames, the empty frame among them, have volume one.
-* `Orthonormal.ιMulti_eq_ιMulti_iff`: two orthonormal frames have the same wedge exactly when they
-  differ by a special orthogonal change of frame.
-* `exteriorPower.ιMulti_eq_norm_smul_gramSchmidtNormed`: for every `n`-frame `v` with normalized
-  Gram-Schmidt frame `u`, `v₁ ∧ ⋯ ∧ vₙ = ‖v₁ ∧ ⋯ ∧ vₙ‖ • (u₁ ∧ ⋯ ∧ uₙ)`. Its corollary
-  `exteriorPower.exists_orthonormal_span_eq_and_ιMulti_eq_norm_smul`: every linearly independent
-  `n`-frame admits an orthonormal `n`-frame with the same span and this wedge identity.
-* `ContinuousLinearMap.inner_gradientWedge_ιMulti`: for a real-linear `P : E → ℂ`, the two-form
-  `Im (conj (P u) P w)` is represented by `p₁ ∧ p₂`, `⟪p₁ ∧ p₂, u ∧ w⟫ = Im (conj (P u) P w)`,
-  and `ContinuousLinearMap.norm_gradientWedge_le`: `‖p₁ ∧ p₂‖ ≤ ‖P‖ ^ 2`.
-* `TauCeti.inner_twoVectorContraction_apply`: the contraction `u ⌟ F` of a two-vector
-  `F ∈ ⋀² V` by `⟪u, ·⟫` (`TauCeti.twoVectorContraction`) represents the two-form of `F`,
-  `⟪u ⌟ F, w⟫ = ⟪F, u ∧ w⟫`: on two-forms, wedging with `u` is adjoint to contracting with
-  `⟪u, ·⟫`. So `u ↦ u ⌟ F` is skew-adjoint (`TauCeti.inner_twoVectorContraction_apply_left`).
-* `TauCeti.twoVectorContraction_eq_neg_exteriorSquareEquivSkewAdjoint`: in finite dimension, up to
-  sign `F ↦ (u ↦ u ⌟ F)` is the identification
-  `LinearMap.BilinForm.exteriorSquareEquivSkewAdjoint` of `⋀² V` with the skew-adjoint
-  endomorphisms for the inner product; on any real inner product space (finite-dimensional or not),
-  `F ↦ (u ↦ u ⌟ F)` is injective (`TauCeti.twoVectorContraction_injective`).
+* {forward}`exteriorPower.sesqExteriorPower_innerₗ`:
+  $`\operatorname{sesqExteriorPower}_n(\operatorname{inner}_\ell(E)) = \operatorname{inner}_\ell(\bigwedge^n E)`.
+* {forward}`exteriorPower.inner_map_map`:
+  $`\langle (\bigwedge^n f)(x), (\bigwedge^n f)(y) \rangle = \langle x, y \rangle` for a linear
+  isometry $`f`.
+* {forward}`exteriorPower.norm_map`, {forward}`exteriorPower.norm_map_linearIsometryEquiv`:
+  $`\|(\bigwedge^n f)(x)\| = \|x\|` for a linear isometry $`f`.
+* {forward}`LinearMap.norm_exteriorPower_map_comp_le`: submultiplicativity of the operator norms of
+  exterior powers, $`\|\bigwedge^n(A B)\| \le \|\bigwedge^n A\| \, \|\bigwedge^n B\|`.
+* {forward}`exteriorPower.inner_ιMulti_two`:
+  $`\langle a \land b, u \land w \rangle = \langle a, u \rangle \langle b, w \rangle - \langle a, w \rangle \langle b, u \rangle`,
+  and {forward}`exteriorPower.orthonormal_ιMulti_two_of_orthonormal`: for an orthonormal triple
+  $`e, x, y`, the wedges $`e \land x` and $`e \land y` are orthonormal.
+* {forward}`Orthonormal.orthonormal_ιMulti_two_add_one_add_two`: for an orthonormal triple $`v`, the
+  wedges $`v 1 \land v 2`, $`v 2 \land v 0`, $`v 0 \land v 1` are orthonormal.
+* {forward}`exteriorPower.ext_inner_ιMulti`: elements of $`\bigwedge^n E` with the same inner
+  products against all wedges of vectors are equal, and
+  {forward}`exteriorPower.linearMap_ext_inner_ιMulti` is the corresponding extensionality principle
+  for linear maps between exterior powers; {forward}`exteriorPower.ext_inner_ιMulti_two` and
+  {forward}`exteriorPower.linearMap_ext_inner_ιMulti_two` test only against wedges $`u \land w` of
+  two vectors.
+* {forward}`exteriorPower.inner_lieMap_left`: the derivation action $`D_A` of a skew-adjoint $`A` on
+  $`\bigwedge^n E` is skew-adjoint, $`\langle D_A x, y \rangle = -\langle x, D_A y \rangle`.
+* {forward}`OrthonormalBasis.sum_norm_sq_ιMulti_two`: contraction of squared wedge norms in a basis.
+* {forward}`OrthonormalBasis.inner_toBasis_exteriorPower`: the induced basis of $`\bigwedge^n E` is
+  orthonormal.
+* {forward}`OrthonormalBasis.ιMulti_two_eq_sum`,
+  {forward}`OrthonormalBasis.inner_ιMulti_two_eq_sum`,
+  {forward}`OrthonormalBasis.eq_sum_inner_smul_ιMulti_two`,
+  {forward}`OrthonormalBasis.norm_sq_eq_sum_sq_inner_ιMulti_two`: the coordinates of two-vectors in
+  the basis $`b_i \land b_j` induced by an orthonormal basis $`b` of a four-dimensional space.
+* {forward}`OrthonormalBasis.wedgeTwoBasis`: the orthonormal basis $`b_i \land b_j`, $`i < j`, of
+  $`\bigwedge^2 E` indexed by {lean}`Fin 6`.
+* {forward}`exteriorPower.norm_ιMulti_sq`: $`\|v_1 \land \cdots \land v_n\|^2` is the Gram
+  determinant of $`v`.
+* {forward}`exteriorPower.norm_ιMulti_le_prod_norm`: Hadamard's inequality
+  $`\|v_1 \land \cdots \land v_n\| \le \prod_i \|v_i\|`, and
+  {forward}`exteriorPower.norm_ιMulti_two_le`: its case $`\|u \land w\| \le \|u\| \|w\|` of two
+  vectors.
+* {forward}`exteriorPower.norm_ιMulti_comp_linearIsometry`,
+  {forward}`exteriorPower.norm_ιMulti_comp_perm`, {forward}`exteriorPower.norm_ιMulti_update_smul`:
+  the volume of a frame is invariant under linear isometries and reorderings, and scales by $`|c|`
+  when one vector is multiplied by $`c`.
+* {forward}`Orthonormal.norm_ιMulti`: orthonormal frames, the empty frame among them, have volume
+  one.
+* {forward}`Orthonormal.ιMulti_eq_ιMulti_iff`: two orthonormal frames have the same wedge exactly
+  when they differ by a special orthogonal change of frame.
+* {forward}`exteriorPower.ιMulti_eq_norm_smul_gramSchmidtNormed`: for every $`n`-frame $`v` with
+  normalized Gram-Schmidt frame $`u`,
+  $`v_1 \land \cdots \land v_n = \|v_1 \land \cdots \land v_n\| \cdot (u_1 \land \cdots \land u_n)`.
+  Its corollary {forward}`exteriorPower.exists_orthonormal_span_eq_and_ιMulti_eq_norm_smul`: every
+  linearly independent $`n`-frame admits an orthonormal $`n`-frame with the same span and this wedge
+  identity.
+* {forward}`ContinuousLinearMap.inner_gradientWedge_ιMulti`: for a real-linear
+  $`P : E \to \mathbb{C}`, the two-form $`\operatorname{Im}(\operatorname{conj}(P(u), P, w))` is
+  represented by $`p_1 \land p_2`,
+  $`\langle p_1 \land p_2, u \land w \rangle = \operatorname{Im}(\operatorname{conj}(P(u)) \, P(w))`,
+  and {forward}`ContinuousLinearMap.norm_gradientWedge_le`: $`\|p_1 \land p_2\| \le \|P\|^2`.
+* {forward}`TauCeti.inner_twoVectorContraction_apply`: the contraction $`u \lrcorner F` of a
+  two-vector $`F \in \bigwedge^2 V` by $`\langle u, \cdot \rangle`
+  ({forward}`TauCeti.twoVectorContraction`) represents the two-form of $`F`,
+  $`\langle u \lrcorner F, w \rangle = \langle F, u \land w \rangle`: on two-forms, wedging with
+  $`u` is adjoint to contracting with $`\langle u, \cdot \rangle`. So $`u \mapsto u \lrcorner F` is
+  skew-adjoint ({forward}`TauCeti.inner_twoVectorContraction_apply_left`).
+* {forward}`TauCeti.twoVectorContraction_eq_neg_exteriorSquareEquivSkewAdjoint`: in finite
+  dimension, up to sign $`F \mapsto (u \mapsto u \lrcorner F)` is the identification
+  {name}`LinearMap.BilinForm.exteriorSquareEquivSkewAdjoint` of $`\bigwedge^2 V` with the
+  skew-adjoint endomorphisms for the inner product; on any real inner product space
+  (finite-dimensional or not), $`F \mapsto (u \mapsto u \lrcorner F)` is injective
+  ({forward}`TauCeti.twoVectorContraction_injective`).
 -/
 
 public section
@@ -140,13 +166,14 @@ theorem norm_map_linearIsometryEquiv (f : E ≃ₗᵢ[ℝ] F) (x : ⋀[ℝ]^n E)
     ‖map n f.toLinearMap x‖ = ‖x‖ :=
   norm_map f.toLinearIsometry x
 
-/-- The inner product of two wedges of two vectors is their `2 × 2` Gram determinant. -/
+/-- The inner product of two wedges of two vectors is their $`2 \times 2` Gram determinant. -/
 theorem inner_ιMulti_two (a b u w : E) :
     ⟪ιMulti ℝ 2 ![a, b], ιMulti ℝ 2 ![u, w]⟫ = ⟪a, u⟫ * ⟪b, w⟫ - ⟪a, w⟫ * ⟪b, u⟫ := by
   simp [inner_ιMulti_ιMulti, Matrix.det_fin_two]
   ring
 
-/-- For an orthonormal triple `e, x, y`, the wedges `e ∧ x` and `e ∧ y` are orthonormal. -/
+/-- For an orthonormal triple $`e, x, y`, the wedges $`e \land x` and $`e \land y` are orthonormal.
+-/
 theorem orthonormal_ιMulti_two_of_orthonormal {e x y : E} (h : Orthonormal ℝ ![e, x, y]) :
     Orthonormal ℝ ![ιMulti ℝ 2 ![e, x], ιMulti ℝ 2 ![e, y]] := by
   let v : Fin 3 → E := ![e, x, y]
@@ -160,8 +187,8 @@ theorem orthonormal_ιMulti_two_of_orthonormal {e x y : E} (h : Orthonormal ℝ 
     rw [inner_ιMulti_two] <;>
     simp [hv, hv₁]
 
-/-- Elements of `⋀ⁿ E` are determined by their inner products with wedges of vectors, since these
-wedges span `⋀ⁿ E`. -/
+/-- Elements of $`\bigwedge^n E` are determined by their inner products with wedges of vectors,
+since these wedges span $`\bigwedge^n E`. -/
 theorem ext_inner_ιMulti {x y : ⋀[ℝ]^n E} (h : ∀ v, ⟪x, ιMulti ℝ n v⟫ = ⟪y, ιMulti ℝ n v⟫) :
     x = y := by
   rw [← sub_eq_zero, ← inner_self_eq_zero (𝕜 := ℝ)]
@@ -171,18 +198,19 @@ theorem ext_inner_ιMulti {x y : ⋀[ℝ]^n E} (h : ∀ v, ⟪x, ιMulti ℝ n v
     simp [h]
   simpa only [innerₗ_apply_apply, LinearMap.zero_apply] using LinearMap.congr_fun this (x - y)
 
-/-- Two-vectors are determined by their inner products with the wedges `u ∧ w` of two vectors:
-the form of `ext_inner_ιMulti` whose hypothesis matches the lemmas stated for `ιMulti ℝ 2 ![u, w]`,
-such as `inner_ιMulti_two`. -/
+/-- Two-vectors are determined by their inner products with the wedges $`u \land w` of two vectors:
+the form of {name}`ext_inner_ιMulti` whose hypothesis matches the lemmas stated for
+{lean}`fun u w : E => ιMulti ℝ 2 ![u, w]`, such as {name}`inner_ιMulti_two`. -/
 theorem ext_inner_ιMulti_two {x y : ⋀[ℝ]^2 E}
     (h : ∀ u w, ⟪x, ιMulti ℝ 2 ![u, w]⟫ = ⟪y, ιMulti ℝ 2 ![u, w]⟫) : x = y :=
   ext_inner_ιMulti fun v ↦ by
     rw [← FinVec.etaExpand_eq v]
     exact h (v 0) (v 1)
 
-/-- **Skew-adjoint endomorphisms act skew-adjointly on exterior powers**: if
-`⟪A u, w⟫ = -⟪u, A w⟫` for all `u, w`, then the derivation action `D_A` on `⋀ⁿ E`, which applies
-`A` to one factor of a wedge at a time, satisfies `⟪D_A x, y⟫ = -⟪x, D_A y⟫`. -/
+/-- *Skew-adjoint endomorphisms act skew-adjointly on exterior powers*: if
+{lean}`∀ u w, ⟪A u, w⟫ = -⟪u, A w⟫` for all $`u, w`, then the derivation action $`D_A` on
+$`\bigwedge^n E`, which applies {lean}`A` to one factor of a wedge at a time, satisfies
+$`\langle D_A x, y \rangle = -\langle x, D_A y \rangle`. -/
 theorem inner_lieMap_left {A : E →ₗ[ℝ] E}
     (hA : ∀ u w, ⟪A u, w⟫ = -⟪u, A w⟫) (x y : ⋀[ℝ]^n E) :
     ⟪lieMap n A x, y⟫ = -⟪x, lieMap n A y⟫ := by
@@ -222,13 +250,14 @@ theorem inner_lieMap_left {A : E →ₗ[ℝ] E}
 theorem norm_ιMulti_sq (v : Fin n → E) : ‖ιMulti ℝ n v‖ ^ 2 = (Matrix.gram ℝ v).det := by
   rw [← real_inner_self_eq_norm_sq, inner_ιMulti_self]
 
-/-- **Hadamard's inequality** for wedges: `‖v₁ ∧ ⋯ ∧ vₙ‖ ≤ ‖v₁‖ ⋯ ‖vₙ‖`. -/
+/-- *Hadamard's inequality* for wedges:
+$`\|v_1 \land \cdots \land v_n\| \le \|v_1\| \cdots \|v_n\|`. -/
 theorem norm_ιMulti_le_prod_norm (v : Fin n → E) : ‖ιMulti ℝ n v‖ ≤ ∏ i, ‖v i‖ := by
   refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 ?_
   rw [norm_ιMulti_sq, ← Finset.prod_pow]
   simpa using Matrix.re_det_gram_le_prod_norm_sq (𝕜 := ℝ) v
 
-/-- **Hadamard's inequality** for two vectors: `‖u ∧ w‖ ≤ ‖u‖ ‖w‖`. -/
+/-- *Hadamard's inequality* for two vectors: $`\|u \land w\| \le \|u\| \|w\|`. -/
 theorem norm_ιMulti_two_le (u w : E) : ‖ιMulti ℝ 2 ![u, w]‖ ≤ ‖u‖ * ‖w‖ := by
   simpa [Fin.prod_univ_two] using norm_ιMulti_le_prod_norm ![u, w]
 
@@ -249,13 +278,13 @@ theorem norm_ιMulti_comp_perm (v : Fin n → E) (σ : Equiv.Perm (Fin n)) :
   rw [(ιMulti ℝ n).map_perm]
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
 
-/-- Multiplying one vector of a frame by `c` multiplies its volume by `|c|`. -/
+/-- Multiplying one vector of a frame by {lean}`c` multiplies its volume by $`|c|`. -/
 theorem norm_ιMulti_update_smul (v : Fin n → E) (i : Fin n) (c : ℝ) :
     ‖ιMulti ℝ n (Function.update v i (c • v i))‖ = |c| * ‖ιMulti ℝ n v‖ := by
   rw [AlternatingMap.map_update_smul, Function.update_eq_self, norm_smul, Real.norm_eq_abs]
 
-/-- On a finite-dimensional real inner product space `E`, the `k`-th exterior Gram form of
-`innerₗ E` is `innerₗ (⋀[ℝ]^k E)`. -/
+/-- On a finite-dimensional real inner product space {lean}`E`, the {lean}`k`-th exterior Gram form
+of {lean}`innerₗ E` is {lean}`innerₗ (⋀[ℝ]^k E)`. -/
 @[simp]
 theorem sesqExteriorPower_innerₗ (k : ℕ) :
     (innerₗ E).sesqExteriorPower k = innerₗ (⋀[ℝ]^k E) := by
@@ -296,7 +325,7 @@ theorem ιMulti_eq_norm_smul_gramSchmidtNormed (v : Fin n → E) :
     ((ιMulti ℝ n).compLinearMap W.subtype)) w)
   simpa [w, ← hu, hdet_eq, e.coe_toBasis, Function.comp_def] using h
 
-/-- Every linearly independent `n`-frame admits a positively oriented orthonormal frame on
+/-- Every linearly independent {lean}`n`-frame admits a positively oriented orthonormal frame on
 the same span. The exterior product scales by the parallelepiped volume. -/
 theorem exists_orthonormal_span_eq_and_ιMulti_eq_norm_smul {v : Fin n → E}
     (hv : LinearIndependent ℝ v) :
@@ -317,15 +346,16 @@ section LinearMapExt
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {n : ℕ}
 
-/-- Linear maps `⋀ⁿ E → ⋀ᵐ F` agree when their values on wedges of vectors have the same inner
-products with all wedges of vectors. -/
+/-- Linear maps $`\bigwedge^n E \to \bigwedge^m F` agree when their values on wedges of vectors have
+the same inner products with all wedges of vectors. -/
 theorem linearMap_ext_inner_ιMulti {m : ℕ} {f g : ⋀[ℝ]^n E →ₗ[ℝ] ⋀[ℝ]^m F}
     (h : ∀ v w, ⟪f (ιMulti ℝ n v), ιMulti ℝ m w⟫ = ⟪g (ιMulti ℝ n v), ιMulti ℝ m w⟫) :
     f = g :=
   linearMap_ext (AlternatingMap.ext fun v ↦ ext_inner_ιMulti (h v))
 
-/-- Linear maps `⋀² E → ⋀² F` agree when their values on wedges `a ∧ b` have the same inner
-products with all wedges `u ∧ w`: the two-vector form of `linearMap_ext_inner_ιMulti`. -/
+/-- Linear maps $`\bigwedge^2 E \to \bigwedge^2 F` agree when their values on wedges $`a \land b`
+have the same inner products with all wedges $`u \land w`: the two-vector form of
+{name}`linearMap_ext_inner_ιMulti`. -/
 theorem linearMap_ext_inner_ιMulti_two {f g : ⋀[ℝ]^2 E →ₗ[ℝ] ⋀[ℝ]^2 F}
     (h : ∀ a b u w, ⟪f (ιMulti ℝ 2 ![a, b]), ιMulti ℝ 2 ![u, w]⟫ =
       ⟪g (ιMulti ℝ 2 ![a, b]), ιMulti ℝ 2 ![u, w]⟫) :
@@ -344,8 +374,8 @@ open exteriorPower
 open scoped RealInnerProductSpace
 
 /-- Two orthonormal frames have the same wedge exactly when one is obtained from the other by a
-special orthogonal change of frame, `vⱼ = ∑ i, A j i • eᵢ` with `A ∈ SO(n)`: they span the same
-subspace and induce the same orientation on it. -/
+special orthogonal change of frame, $`v_j = \sum_i A_{j i} e_i` with $`A \in \operatorname{SO}(n)`:
+they span the same subspace and induce the same orientation on it. -/
 theorem ιMulti_eq_ιMulti_iff {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
     {e v : Fin n → E} (he : Orthonormal ℝ e) (hv : Orthonormal ℝ v) :
     ιMulti ℝ n v = ιMulti ℝ n e ↔
@@ -376,9 +406,9 @@ section FiniteDimensional
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
 
-/-- For an orthonormal family `v` indexed by `Fin 3`, the wedges `v (k + 1) ∧ v (k + 2)` of
-cyclically consecutive vectors, namely `v 1 ∧ v 2`, `v 2 ∧ v 0` and `v 0 ∧ v 1`, are
-orthonormal. -/
+/-- For an orthonormal family {lean}`v` indexed by {lean}`Fin 3`, the wedges
+$`v (k + 1) \land v (k + 2)` of cyclically consecutive vectors, namely $`v 1 \land v 2`,
+$`v 2 \land v 0` and $`v 0 \land v 1`, are orthonormal. -/
 theorem orthonormal_ιMulti_two_add_one_add_two {v : Fin 3 → E} (hv : Orthonormal ℝ v) :
     Orthonormal ℝ fun k : Fin 3 ↦ ιMulti ℝ 2 ![v (k + 1), v (k + 2)] := by
   have hv' := orthonormal_iff_ite.mp hv
@@ -387,7 +417,8 @@ theorem orthonormal_ιMulti_two_add_one_add_two {v : Fin 3 → E} (hv : Orthonor
   rw [inner_ιMulti_two]
   fin_cases i <;> fin_cases j <;> simp [hv', hv.1]
 
-/-- An orthonormal frame spans a parallelepiped of volume one: `‖v₁ ∧ ⋯ ∧ vₙ‖ = 1`. -/
+/-- An orthonormal frame spans a parallelepiped of volume one:
+$`\|v_1 \land \cdots \land v_n\| = 1`. -/
 @[simp]
 theorem norm_ιMulti {v : Fin n → E} (hv : Orthonormal ℝ v) :
     ‖ιMulti ℝ n v‖ = 1 := by
@@ -405,9 +436,10 @@ open scoped RealInnerProductSpace ComplexConjugate
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The two-vector `p₁ ∧ p₂` of the gradients of the real and imaginary parts of a
-complex-valued covector `P = p₁ + i p₂`. On a finite-dimensional space it represents the two-form
-`Im (conj (P u) P w)` (`ContinuousLinearMap.inner_gradientWedge_ιMulti`). -/
+/-- The two-vector $`p_1 \land p_2` of the gradients of the real and imaginary parts of a
+complex-valued covector $`P = p_1 + i p_2`. On a finite-dimensional space it represents the two-form
+$`\operatorname{Im}(\operatorname{conj}(P(u), P, w))`
+({forward}`ContinuousLinearMap.inner_gradientWedge_ιMulti`). -/
 noncomputable def gradientWedge [CompleteSpace E] (P : E →L[ℝ] ℂ) : ⋀[ℝ]^2 E :=
   ιMulti ℝ 2 ![P.reGradient, P.imGradient]
 
@@ -421,8 +453,8 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The two-form `Im (conj (P u) P w)` is represented by the two-vector `p₁ ∧ p₂`** of the
-gradients of the real and imaginary parts of `P`. -/
+/-- *The two-form $`\operatorname{Im}(\operatorname{conj}(P(u), P, w))` is represented by the
+two-vector $`p_1 \land p_2`* of the gradients of the real and imaginary parts of {lean}`P`. -/
 @[simp]
 theorem inner_gradientWedge_ιMulti (P : E →L[ℝ] ℂ) (u w : E) :
     ⟪P.gradientWedge, ιMulti ℝ 2 ![u, w]⟫ = (conj (P u) * P w).im := by
@@ -430,7 +462,8 @@ theorem inner_gradientWedge_ιMulti (P : E →L[ℝ] ℂ) (u w : E) :
     inner_imGradient, Complex.mul_im, Complex.conj_re, Complex.conj_im]
   ring
 
-/-- The two-vector `p₁ ∧ p₂` of a complex-valued covector `P` has norm at most `‖P‖ ^ 2`. -/
+/-- The two-vector $`p_1 \land p_2` of a complex-valued covector {lean}`P` has norm at most
+$`\|P\|^2`. -/
 theorem norm_gradientWedge_le (P : E →L[ℝ] ℂ) : ‖P.gradientWedge‖ ≤ ‖P‖ ^ 2 :=
   (norm_ιMulti_two_le _ _).trans <| by
     rw [sq]
@@ -449,7 +482,8 @@ variable {E F G : Type*}
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
 
-/-- **Submultiplicativity of exterior powers.** `‖⋀ⁿ(A B)‖ ≤ ‖⋀ⁿA‖ ‖⋀ⁿB‖`. -/
+/-- *Submultiplicativity of exterior powers.*
+$`\|\bigwedge^n(A B)\| \le \|\bigwedge^n A\| \, \|\bigwedge^n B\|`. -/
 theorem norm_exteriorPower_map_comp_le (A : F →ₗ[ℝ] G) (B : E →ₗ[ℝ] F) (n : ℕ) :
     ‖toContinuousLinearMap (map n (A ∘ₗ B))‖ ≤
       ‖toContinuousLinearMap (map n A)‖ * ‖toContinuousLinearMap (map n B)‖ := by
@@ -467,8 +501,8 @@ section General
 variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [Fintype ι]
 
-/-- Contracting the squared norms of `eᵢ ∧ u` in an orthonormal basis gives
-`(dim E - 1) |u|²`. This includes dimensions zero and one. -/
+/-- Contracting the squared norms of $`e_i \land u` in an orthonormal basis gives
+$`(\dim E - 1) |u|^2`. This includes dimensions zero and one. -/
 theorem sum_norm_sq_ιMulti_two (b : OrthonormalBasis ι ℝ E) (u : E) :
     ∑ i, ‖exteriorPower.ιMulti ℝ 2 ![b i, u]‖ ^ 2 =
       ((Fintype.card ι : ℝ) - 1) * ‖u‖ ^ 2 := by
@@ -480,7 +514,8 @@ theorem sum_norm_sq_ιMulti_two (b : OrthonormalBasis ι ℝ E) (u : E) :
     nsmul_eq_mul, b.sum_sq_inner_right]
   ring
 
-/-- The basis of `⋀ⁿ E` induced by an orthonormal basis `b` of `E` is orthonormal. -/
+/-- The basis of $`\bigwedge^n E` induced by an orthonormal basis {lean}`b` of {lean}`E` is
+orthonormal. -/
 theorem inner_toBasis_exteriorPower [LinearOrder ι] (b : OrthonormalBasis ι ℝ E) (n : ℕ)
     (u v : Set.powersetCard ι n) :
     ⟪b.toBasis.exteriorPower n u, b.toBasis.exteriorPower n v⟫ = if u = v then 1 else 0 := by
@@ -497,8 +532,8 @@ open exteriorPower
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- A wedge of two vectors in the basis `bᵢ ∧ bⱼ`, `i < j`, of `⋀² E` induced by an orthonormal
-basis `b` indexed by `Fin 4`. -/
+/-- A wedge of two vectors in the basis $`b_i \land b_j`, $`i < j`, of $`\bigwedge^2 E` induced by
+an orthonormal basis {lean}`b` indexed by {lean}`Fin 4`. -/
 theorem ιMulti_two_eq_sum (b : OrthonormalBasis (Fin 4) ℝ E) (u w : E) :
     ιMulti ℝ 2 ![u, w] =
       (b.repr u 0 * b.repr w 1 - b.repr u 1 * b.repr w 0) • ιMulti ℝ 2 ![b 0, b 1] +
@@ -513,13 +548,14 @@ theorem ιMulti_two_eq_sum (b : OrthonormalBasis (Fin 4) ℝ E) (u w : E) :
   simp only [b.inner_eq_sum_repr, conj_trivial, Fin.sum_univ_four]
   ring
 
-/-- The six wedges `bᵢ ∧ bⱼ`, `i < j`, of an orthonormal basis `b` indexed by `Fin 4`, in
-lexicographic order. -/
+/-- The six wedges $`b_i \land b_j`, $`i < j`, of an orthonormal basis {lean}`b` indexed by
+{lean}`Fin 4`, in lexicographic order. -/
 private noncomputable def wedgeTwoFamily (b : OrthonormalBasis (Fin 4) ℝ E) : Fin 6 → ⋀[ℝ]^2 E :=
   ![ιMulti ℝ 2 ![b 0, b 1], ιMulti ℝ 2 ![b 0, b 2], ιMulti ℝ 2 ![b 0, b 3],
     ιMulti ℝ 2 ![b 1, b 2], ιMulti ℝ 2 ![b 1, b 3], ιMulti ℝ 2 ![b 2, b 3]]
 
-/-- The wedges `bᵢ ∧ bⱼ`, `i < j`, of an orthonormal basis `b` indexed by `Fin 4` span `⋀² E`. -/
+/-- The wedges $`b_i \land b_j`, $`i < j`, of an orthonormal basis {lean}`b` indexed by
+{lean}`Fin 4` span $`\bigwedge^2 E`. -/
 private theorem top_le_span_wedgeTwoFamily (b : OrthonormalBasis (Fin 4) ℝ E) :
     ⊤ ≤ Submodule.span ℝ (Set.range b.wedgeTwoFamily) := by
   rw [← ιMulti_span ℝ 2 E, Submodule.span_le]
@@ -538,7 +574,7 @@ section FiniteDimensional
 variable [FiniteDimensional ℝ E]
 
 /-- The pairing of a two-vector with a wedge of two vectors, in the coordinates of an orthonormal
-basis `b` indexed by `Fin 4`. -/
+basis {lean}`b` indexed by {lean}`Fin 4`. -/
 theorem inner_ιMulti_two_eq_sum (b : OrthonormalBasis (Fin 4) ℝ E) (x : ⋀[ℝ]^2 E) (u w : E) :
     ⟪x, ιMulti ℝ 2 ![u, w]⟫ =
       (b.repr u 0 * b.repr w 1 - b.repr u 1 * b.repr w 0) * ⟪x, ιMulti ℝ 2 ![b 0, b 1]⟫ +
@@ -550,8 +586,8 @@ theorem inner_ιMulti_two_eq_sum (b : OrthonormalBasis (Fin 4) ℝ E) (x : ⋀[�
   conv_lhs => rw [b.ιMulti_two_eq_sum u w]
   simp only [inner_add_right, real_inner_smul_right]
 
-/-- A two-vector is the sum of its coordinates times the basis vectors `bᵢ ∧ bⱼ`, `i < j`, of
-`⋀² E` induced by an orthonormal basis `b` indexed by `Fin 4`. -/
+/-- A two-vector is the sum of its coordinates times the basis vectors $`b_i \land b_j`, $`i < j`,
+of $`\bigwedge^2 E` induced by an orthonormal basis {lean}`b` indexed by {lean}`Fin 4`. -/
 theorem eq_sum_inner_smul_ιMulti_two (b : OrthonormalBasis (Fin 4) ℝ E) (x : ⋀[ℝ]^2 E) :
     x = ⟪x, ιMulti ℝ 2 ![b 0, b 1]⟫ • ιMulti ℝ 2 ![b 0, b 1] +
       ⟪x, ιMulti ℝ 2 ![b 0, b 2]⟫ • ιMulti ℝ 2 ![b 0, b 2] +
@@ -564,29 +600,29 @@ theorem eq_sum_inner_smul_ιMulti_two (b : OrthonormalBasis (Fin 4) ℝ E) (x : 
   simp only [inner_add_left, real_inner_smul_left, inner_ιMulti_two, ← b.repr_apply_apply]
   ring
 
-/-- The wedges `bᵢ ∧ bⱼ`, `i < j`, of an orthonormal basis `b` indexed by `Fin 4` are
-orthonormal. -/
+/-- The wedges $`b_i \land b_j`, $`i < j`, of an orthonormal basis {lean}`b` indexed by
+{lean}`Fin 4` are orthonormal. -/
 private theorem orthonormal_wedgeTwoFamily (b : OrthonormalBasis (Fin 4) ℝ E) :
     Orthonormal ℝ b.wedgeTwoFamily := by
   rw [orthonormal_iff_ite]
   intro i j
   fin_cases i <;> fin_cases j <;> simp [wedgeTwoFamily, inner_ιMulti_two, b.inner_eq_ite]
 
-/-- The orthonormal basis `bᵢ ∧ bⱼ`, `i < j`, of `⋀² E` induced by an orthonormal basis `b`
-indexed by `Fin 4`, indexed by `Fin 6` in lexicographic order. -/
+/-- The orthonormal basis $`b_i \land b_j`, $`i < j`, of $`\bigwedge^2 E` induced by an orthonormal
+basis {lean}`b` indexed by {lean}`Fin 4`, indexed by {lean}`Fin 6` in lexicographic order. -/
 noncomputable def wedgeTwoBasis (b : OrthonormalBasis (Fin 4) ℝ E) :
     OrthonormalBasis (Fin 6) ℝ (⋀[ℝ]^2 E) :=
   OrthonormalBasis.mk b.orthonormal_wedgeTwoFamily b.top_le_span_wedgeTwoFamily
 
-/-- The vectors of `b.wedgeTwoBasis` are the wedges `bᵢ ∧ bⱼ`, `i < j`. -/
+/-- The vectors of {lean}`b.wedgeTwoBasis` are the wedges $`b_i \land b_j`, $`i < j`. -/
 @[simp]
 theorem coe_wedgeTwoBasis (b : OrthonormalBasis (Fin 4) ℝ E) :
     ⇑b.wedgeTwoBasis = ![ιMulti ℝ 2 ![b 0, b 1], ιMulti ℝ 2 ![b 0, b 2], ιMulti ℝ 2 ![b 0, b 3],
       ιMulti ℝ 2 ![b 1, b 2], ιMulti ℝ 2 ![b 1, b 3], ιMulti ℝ 2 ![b 2, b 3]] :=
   OrthonormalBasis.coe_mk _ _
 
-/-- The squared norm of a two-vector is the sum of the squares of its coordinates in the
-basis `bᵢ ∧ bⱼ`, `i < j`, induced by an orthonormal basis `b` indexed by `Fin 4`. -/
+/-- The squared norm of a two-vector is the sum of the squares of its coordinates in the basis
+$`b_i \land b_j`, $`i < j`, induced by an orthonormal basis {lean}`b` indexed by {lean}`Fin 4`. -/
 theorem norm_sq_eq_sum_sq_inner_ιMulti_two (b : OrthonormalBasis (Fin 4) ℝ E)
     (x : ⋀[ℝ]^2 E) :
     ‖x‖ ^ 2 = ⟪x, ιMulti ℝ 2 ![b 0, b 1]⟫ ^ 2 +
@@ -622,10 +658,12 @@ section Seminormed
 
 variable {V : Type*} [SeminormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The **skew endomorphism of a two-vector** `F ∈ ⋀² V`: the contraction `u ↦ u ⌟ F` of `F` by
-the functional `⟪u, ·⟫`, read as a vector of `V` with `ExteriorAlgebra.ιInv`. On a
-finite-dimensional space it is the operator `A` with `⟪A u, w⟫ = ω(u, w)` for the two-form
-`ω(u, w) = ⟪F, u ∧ w⟫` that `F` represents (`TauCeti.inner_twoVectorContraction_apply`). -/
+/-- The *skew endomorphism of a two-vector* $`F \in \bigwedge^2 V`: the contraction
+$`u \mapsto u \lrcorner F` of {lean}`F` by the functional $`\langle u, \cdot \rangle`, read as a
+vector of {lean}`V` with {name}`ExteriorAlgebra.ιInv`. On a finite-dimensional space it is the
+operator $`A` with $`\langle A u, w \rangle = \omega(u, w)` for the two-form
+$`\omega(u, w) = \langle F, u \land w \rangle` that {lean}`F` represents
+({forward}`TauCeti.inner_twoVectorContraction_apply`). -/
 noncomputable def twoVectorContraction (F : ⋀[ℝ]^2 V) : V →ₗ[ℝ] V where
   toFun u := ExteriorAlgebra.ιInv (contractLeft (innerₗ V u) (F : ExteriorAlgebra ℝ V))
   map_add' u v := by simp
@@ -659,8 +697,8 @@ theorem twoVectorContraction_neg (F : ⋀[ℝ]^2 V) :
   ext u
   simp [twoVectorContraction_apply]
 
-/-- The contraction `(F, u) ↦ u ⌟ F` as a bilinear map, linear in the two-vector `F` as well as in
-`u`. -/
+/-- The contraction $`(F, u) \mapsto u \lrcorner F` as a bilinear map, linear in the two-vector $`F`
+as well as in $`u`. -/
 noncomputable def twoVectorContractionₗ : ⋀[ℝ]^2 V →ₗ[ℝ] V →ₗ[ℝ] V where
   toFun := twoVectorContraction
   map_add' := twoVectorContraction_add
@@ -671,8 +709,8 @@ theorem twoVectorContractionₗ_apply (F : ⋀[ℝ]^2 V) :
     twoVectorContractionₗ F = twoVectorContraction F :=
   (rfl)
 
-/-- The contraction `u ⌟ F`, read back in the exterior algebra, is the contraction of `F` by the
-functional `⟪u, ·⟫`. -/
+/-- The contraction $`u \lrcorner F`, read back in the exterior algebra, is the contraction of
+{lean}`F` by the functional $`\langle u, \cdot \rangle`. -/
 @[simp]
 theorem ι_twoVectorContraction (F : ⋀[ℝ]^2 V) (u : V) :
     ExteriorAlgebra.ι ℝ (twoVectorContraction F u) =
@@ -680,7 +718,8 @@ theorem ι_twoVectorContraction (F : ⋀[ℝ]^2 V) (u : V) :
   ExteriorAlgebra.ι_ιInv_of_mem_exteriorPower_one
     (ExteriorAlgebra.contractLeft_mem_exteriorPower (innerₗ V u) (n := 1) F.property)
 
-/-- **The contraction of a simple two-vector**: `u ⌟ (a ∧ b) = ⟪u, a⟫ b - ⟪u, b⟫ a`. -/
+/-- *The contraction of a simple two-vector*:
+$`u \lrcorner (a \land b) = \langle u, a \rangle b - \langle u, b \rangle a`. -/
 @[simp]
 theorem twoVectorContraction_ιMulti (w : Fin 2 → V) (u : V) :
     twoVectorContraction (ιMulti ℝ 2 w) u = ⟪u, w 0⟫ • w 1 - ⟪u, w 1⟫ • w 0 := by
@@ -688,7 +727,8 @@ theorem twoVectorContraction_ιMulti (w : Fin 2 → V) (u : V) :
   rw [ι_twoVectorContraction, ιMulti_apply_coe, ExteriorAlgebra.contractLeft_ιMulti]
   simp [Fin.sum_univ_two, Fin.removeNth, ExteriorAlgebra.ιMulti_apply, sub_eq_add_neg]
 
-/-- The contraction by a two-vector is orthogonal to its argument, `⟪u ⌟ F, u⟫ = 0`. -/
+/-- The contraction by a two-vector is orthogonal to its argument,
+$`\langle u \lrcorner F, u \rangle = 0`. -/
 theorem inner_twoVectorContraction_apply_self (F : ⋀[ℝ]^2 V) (u : V) :
     ⟪twoVectorContraction F u, u⟫ = 0 := by
   -- The contraction `u ⌟ F` is a one-form, the image of the vector `u ⌟ F`, and contracting by
@@ -698,7 +738,8 @@ theorem inner_twoVectorContraction_apply_self (F : ⋀[ℝ]^2 V) (u : V) :
   rw [real_inner_comm]
   exact h0
 
-/-- **The contraction by a two-vector is skew-adjoint**: `⟪u ⌟ F, w⟫ = -⟪u, w ⌟ F⟫`. -/
+/-- *The contraction by a two-vector is skew-adjoint*:
+$`\langle u \lrcorner F, w \rangle = -\langle u, w \lrcorner F \rangle`. -/
 theorem inner_twoVectorContraction_apply_left (F : ⋀[ℝ]^2 V) (u w : V) :
     ⟪twoVectorContraction F u, w⟫ = -⟪u, twoVectorContraction F w⟫ := by
   have h := inner_twoVectorContraction_apply_self F (u + w)
@@ -707,8 +748,8 @@ theorem inner_twoVectorContraction_apply_left (F : ⋀[ℝ]^2 V) (u w : V) :
   rw [real_inner_comm _ u]
   linarith
 
-/-- Contracting a two-vector coming from a subspace `W ≤ V` against a vector of `W` agrees with
-contracting inside `W`. -/
+/-- Contracting a two-vector coming from a subspace $`W \le V` against a vector of {lean}`W` agrees
+with contracting inside {lean}`W`. -/
 theorem _root_.Submodule.twoVectorContraction_map_subtype (W : Submodule ℝ V)
     (X : ⋀[ℝ]^2 W) (w : W) :
     twoVectorContraction (map 2 W.subtype X) (W.subtype w) =
@@ -729,8 +770,9 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The contraction represents the two-form of `F`**: `⟪u ⌟ F, w⟫ = ⟪F, u ∧ w⟫`. Equivalently,
-on two-forms, wedging with `u` is adjoint to contracting with `⟪u, ·⟫`. -/
+/-- *The contraction represents the two-form of {lean}`F`*:
+$`\langle u \lrcorner F, w \rangle = \langle F, u \land w \rangle`. Equivalently, on two-forms,
+wedging with {lean}`u` is adjoint to contracting with $`\langle u, \cdot \rangle`. -/
 @[simp]
 theorem inner_twoVectorContraction_apply (F : ⋀[ℝ]^2 V) (u w : V) :
     ⟪twoVectorContraction F u, w⟫ = ⟪F, ιMulti ℝ 2 ![u, w]⟫ := by
@@ -743,9 +785,10 @@ theorem inner_twoVectorContraction_apply (F : ⋀[ℝ]^2 V) (u w : V) :
   rw [real_inner_comm w, real_inner_comm _ F]
   simpa using (LinearMap.congr_fun key F).symm
 
-/-- The skew endomorphism `u ↦ u ⌟ F` is the negative of the image of `F` under the
-identification `LinearMap.BilinForm.exteriorSquareEquivSkewAdjoint` of `⋀² V` with the skew-adjoint
-endomorphisms for the inner product, whose sign is chosen to match the Clifford bivector action. -/
+/-- The skew endomorphism $`u \mapsto u \lrcorner F` is the negative of the image of {lean}`F` under
+the identification {name}`LinearMap.BilinForm.exteriorSquareEquivSkewAdjoint` of $`\bigwedge^2 V`
+with the skew-adjoint endomorphisms for the inner product, whose sign is chosen to match the
+Clifford bivector action. -/
 theorem twoVectorContraction_eq_neg_exteriorSquareEquivSkewAdjoint (F : ⋀[ℝ]^2 V) :
     twoVectorContraction F =
       -(LinearMap.BilinForm.exteriorSquareEquivSkewAdjoint (innerₗ V) bijective_innerₗ
@@ -764,7 +807,7 @@ theorem twoVectorContraction_eq_neg_exteriorSquareEquivSkewAdjoint (F : ⋀[ℝ]
 
 end FiniteDimensional
 
-/-- A two-vector is determined by its skew endomorphism `u ↦ u ⌟ X`. -/
+/-- A two-vector is determined by its skew endomorphism $`u \mapsto u \lrcorner X`. -/
 theorem twoVectorContraction_injective :
     Function.Injective (twoVectorContraction : ⋀[ℝ]^2 V → Module.End ℝ V) := by
   refine (injective_iff_map_eq_zero twoVectorContractionₗ).2 fun X hX ↦ ?_
@@ -791,10 +834,11 @@ section TwoVectorAlternatingSum
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The **alternating sum** `θ(a)(b, c) - θ(b)(a, c) + θ(c)(a, b)` of a map `θ` from `V` to
-two-vectors, each two-vector `η` read as the two-form `(u, w) ↦ ⟪η, u ∧ w⟫`. When `θ v = ∇_v ω`
-is the covariant derivative of a two-form `ω` for a torsion-free connection, it is the exterior
-derivative `dω(a, b, c)`. -/
+/-- The *alternating sum* $`\theta(a)(b, c) - \theta(b)(a, c) + \theta(c)(a, b)` of a map {lean}`θ`
+from {lean}`V` to two-vectors, each two-vector $`\eta` read as the two-form
+$`(u, w) \mapsto \langle \eta, u \land w \rangle`. When $`\theta(v) = \nabla_v \omega` is the
+covariant derivative of a two-form $`\omega` for a torsion-free connection, it is the exterior
+derivative $`d\omega(a, b, c)`. -/
 noncomputable def twoVectorAlternatingSum (θ : V → ⋀[ℝ]^2 V) (a b c : V) : ℝ :=
   ⟪θ a, ιMulti ℝ 2 ![b, c]⟫ - ⟪θ b, ιMulti ℝ 2 ![a, c]⟫ + ⟪θ c, ιMulti ℝ 2 ![a, b]⟫
 

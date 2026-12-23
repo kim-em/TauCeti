@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import TauCeti.Analysis.InnerProductSpace.BorelCalculus.Basic
 
+set_option doc.verso true
+
 /-!
 # Spectral cutoffs of bounded normal operators
 
@@ -39,8 +41,8 @@ two-sided ideal `I`, some spectral cutoff `a.spectralCutoff ε` (`ε > 0`) also 
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer (1990), §IX.2.
-* G. J. Murphy, *C*-Algebras and Operator Theory*, Academic Press (1990), Theorem 2.4.9.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer (1990), §IX.2.
+* G. J. Murphy, _$`C^*`-Algebras and Operator Theory_, Academic Press (1990), Theorem 2.4.9.
 -/
 
 public noncomputable section
@@ -52,22 +54,24 @@ namespace ContinuousLinearMap
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 omit [CompleteSpace H] in
-/-- The closed spectral tail `{z : spectrum ℂ a | ε ≤ ‖(z : ℂ)‖}`. -/
+/-- The closed spectral tail {lean}`{z : spectrum ℂ a | ε ≤ ‖(z : ℂ)‖}`. -/
 private abbrev spectralCutoffSet (a : H →L[ℂ] H) (ε : ℝ) : Set (spectrum ℂ a) :=
   {z : spectrum ℂ a | ε ≤ ‖(z : ℂ)‖}
 
 omit [CompleteSpace H] in
-/-- Measurability of the closed spectral tail `{z : spectrum ℂ a | ε ≤ ‖(z : ℂ)‖}`. -/
+/-- Measurability of the closed spectral tail {lean}`{z : spectrum ℂ a | ε ≤ ‖(z : ℂ)‖}`. -/
 private theorem measurableSet_spectralCutoffSet (a : H →L[ℂ] H) (ε : ℝ) :
     MeasurableSet (spectralCutoffSet a ε) :=
   (isClosed_le continuous_const (continuous_norm.comp continuous_subtypeVal)).measurableSet
 
-/-- For a normal operator `a : H →L[ℂ] H` and `ε : ℝ`, `a.spectralCutoff ε` is the spectral
-projection of `a` onto `{z ∈ spectrum ℂ a | ε ≤ ‖z‖}`. -/
+/-- For a normal operator {lean}`a : H →L[ℂ] H` and $`\varepsilon : \mathbb{R}`,
+{lean}`a.spectralCutoff ε` is the spectral projection of {lean}`a` onto
+{lean}`{z ∈ spectrum ℂ a | ε ≤ ‖z‖}`. -/
 def spectralCutoff (a : H →L[ℂ] H) [IsStarNormal a] (ε : ℝ) : H →L[ℂ] H :=
   a.spectralPVM.proj (spectralCutoffSet a ε) (measurableSet_spectralCutoffSet a ε)
 
-/-- Defining formula for `spectralCutoff` in terms of `spectralPVM.proj`. -/
+/-- Defining formula for {name}`spectralCutoff` in terms of the projection
+{name}`ProjValMeasure.proj` of {name}`spectralPVM`. -/
 theorem spectralCutoff_eq_spectralPVM_proj (a : H →L[ℂ] H) [IsStarNormal a] (ε : ℝ)
     (h : MeasurableSet {z : spectrum ℂ a | ε ≤ ‖(z : ℂ)‖}) :
     a.spectralCutoff ε = a.spectralPVM.proj {z : spectrum ℂ a | ε ≤ ‖(z : ℂ)‖} h :=
@@ -78,12 +82,13 @@ theorem isStarProjection_spectralCutoff (a : H →L[ℂ] H) [IsStarNormal a] (ε
     IsStarProjection (a.spectralCutoff ε) :=
   a.spectralPVM.isStarProjection_proj _ _
 
-/-- Every spectral cutoff of a normal operator `a` commutes with `a`. -/
+/-- Every spectral cutoff of a normal operator {lean}`a` commutes with {lean}`a`. -/
 theorem commute_spectralCutoff (a : H →L[ℂ] H) [IsStarNormal a] (ε : ℝ) :
     Commute a (a.spectralCutoff ε) :=
   (a.forall_commute_spectralPVM_proj_iff a).mpr (Commute.refl a) _ _
 
-/-- For `ε ≤ 0`, the spectral cutoff `a.spectralCutoff ε` is the identity operator. -/
+/-- For $`\varepsilon \le 0`, the spectral cutoff {lean}`a.spectralCutoff ε` is the identity
+operator. -/
 theorem spectralCutoff_of_nonpos (a : H →L[ℂ] H) [IsStarNormal a] {ε : ℝ} (hε : ε ≤ 0) :
     a.spectralCutoff ε = 1 := by
   have huniv : spectralCutoffSet a ε = Set.univ :=
@@ -91,13 +96,14 @@ theorem spectralCutoff_of_nonpos (a : H →L[ℂ] H) [IsStarNormal a] {ε : ℝ}
   rw [spectralCutoff_eq_spectralPVM_proj a ε (measurableSet_spectralCutoffSet a ε),
     a.spectralPVM.proj_congr huniv _ MeasurableSet.univ, a.spectralPVM.proj_univ, ← one_def]
 
-/-- The spectral cutoff at threshold `0` is the identity operator. -/
+/-- The spectral cutoff at threshold $`0` is the identity operator. -/
 @[simp]
 theorem spectralCutoff_zero (a : H →L[ℂ] H) [IsStarNormal a] :
     a.spectralCutoff 0 = 1 :=
   a.spectralCutoff_of_nonpos le_rfl
 
-/-- For `ε > 0`, `a.spectralCutoff ε` belongs to every two-sided ideal containing `a`. -/
+/-- For $`\varepsilon > 0`, {lean}`a.spectralCutoff ε` belongs to every two-sided ideal containing
+{lean}`a`. -/
 theorem spectralCutoff_mem_twoSidedIdeal (a : H →L[ℂ] H) [IsStarNormal a]
     {I : TwoSidedIdeal (H →L[ℂ] H)} (ha : a ∈ I) {ε : ℝ} (hε : 0 < ε) :
     a.spectralCutoff ε ∈ I := by
@@ -132,8 +138,8 @@ theorem spectralCutoff_mem_twoSidedIdeal (a : H →L[ℂ] H) [IsStarNormal a]
   rw [heq]
   exact I.mul_mem_right a _ ha
 
-/-- Truncating the spectrum of a normal operator `a` below radius `ε ≥ 0` changes `a` by at most
-`ε` in operator norm. -/
+/-- Truncating the spectrum of a normal operator {lean}`a` below radius $`\varepsilon \ge 0` changes
+{lean}`a` by at most {lean}`ε` in operator norm. -/
 theorem norm_sub_mul_spectralCutoff_le (a : H →L[ℂ] H) [IsStarNormal a] {ε : ℝ} (hε : 0 ≤ ε) :
     ‖a - a * a.spectralCutoff ε‖ ≤ ε := by
   have hB : MeasurableSet (spectralCutoffSet a ε) := measurableSet_spectralCutoffSet a ε
@@ -149,7 +155,8 @@ theorem norm_sub_mul_spectralCutoff_le (a : H →L[ℂ] H) [IsStarNormal a] {ε 
   · have hlt : ‖(z : ℂ)‖ < ε := not_le.mp hz
     simpa [hz] using hlt.le
 
-/-- As `ε → 0⁺`, `a * a.spectralCutoff ε` converges to `a` in operator norm. -/
+/-- As $`\varepsilon \to 0^+`, $`a \cdot \operatorname{spectralCutoff}(a, \varepsilon)` converges to
+{lean}`a` in operator norm. -/
 theorem tendsto_mul_spectralCutoff (a : H →L[ℂ] H) [IsStarNormal a] :
     Tendsto (fun ε : ℝ ↦ a * a.spectralCutoff ε) (𝓝[≥] 0) (𝓝 a) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
@@ -159,8 +166,9 @@ theorem tendsto_mul_spectralCutoff (a : H →L[ℂ] H) [IsStarNormal a] :
   rw [norm_sub_rev]
   exact a.norm_sub_mul_spectralCutoff_le hε
 
-/-- If a normal operator `a` avoids a closed two-sided ideal `I`, then some spectral cutoff
-`a.spectralCutoff ε` (`ε > 0`) also avoids `I`. -/
+/-- If a normal operator {lean}`a` avoids a closed two-sided ideal {lean}`I`, then some spectral
+cutoff $`\operatorname{spectralCutoff}(a, \varepsilon)` ($`\varepsilon > 0`) also avoids {lean}`I`.
+-/
 theorem exists_spectralCutoff_notMem_of_isClosed (a : H →L[ℂ] H) [IsStarNormal a]
     {I : TwoSidedIdeal (H →L[ℂ] H)} (hI : IsClosed (I : Set (H →L[ℂ] H))) (ha : a ∉ I) :
     ∃ ε > 0, a.spectralCutoff ε ∉ I := by

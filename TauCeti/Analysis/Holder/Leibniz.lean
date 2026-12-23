@@ -12,30 +12,35 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import TauCeti.Analysis.Holder.CompLinear
 import TauCeti.Analysis.Holder.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher Hölder bounds for bilinear products
 
-Leibniz differentiation preserves Hölder bounds at every finite order. If two maps are `C^k` on
-a set `s` with unique derivatives and all their derivative fields within `s` up to order `k` are
-bounded and `α`-Hölder on `s`, then the `k`-th derivative within `s` of their pointwise bilinear
-product is `α`-Hölder on `s`, with constant `2 ^ k ‖L‖ (M K + N H)`
-(`ContinuousLinearMap.holderOnWith_iteratedFDerivWithin_comp₂`). The set need not be open, e.g.
-a relative ball `Set.range I ∩ Metric.ball z r` of a model with corners. On an open set this is
-`ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp₂`, with derivatives `iteratedFDeriv`. On a
-bounded convex set and for `α ≤ 1`, the lower-order hypotheses follow from a Hölder bound on the
-top derivatives by the mean value inequality
-(`ContinuousLinearMap.exists_holderOnWith_iteratedFDerivWithin_comp₂_of_convex`). Only local
-bounds on the first factor are needed for a global bound when the second factor has topological
-support inside that open set
-(`ContinuousLinearMap.holderWith_iteratedFDeriv_of_tsupport_subset_right`).
+Leibniz differentiation preserves Hölder bounds at every finite order. If two maps are $`C^k` on a
+set $`s` with unique derivatives and all their derivative fields within $`s` up to order $`k` are
+bounded and $`\alpha`-Hölder on $`s`, then the $`k`-th derivative within $`s` of their pointwise
+bilinear product is $`\alpha`-Hölder on $`s`, with constant $`2^k \|L\| (M K + N H)`
+({forward}`ContinuousLinearMap.holderOnWith_iteratedFDerivWithin_comp₂`). The set need not be open,
+e.g. a relative ball $`\operatorname{range}(I) \cap \operatorname{ball}(z, r)` of a model with
+corners. On an open set this is {forward}`ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp₂`,
+with derivatives {name}`iteratedFDeriv`. On a bounded convex set and for $`\alpha \le 1`, the
+lower-order hypotheses follow from a Hölder bound on the top derivatives by the mean value
+inequality
+({forward}`ContinuousLinearMap.exists_holderOnWith_iteratedFDerivWithin_comp₂_of_convex`). Only
+local bounds on the first factor are needed for a global bound when the second factor has
+topological support inside that open set
+({forward}`ContinuousLinearMap.holderWith_iteratedFDeriv_of_tsupport_subset_right`).
 
-For two local `C^{n,α}` maps, `ContinuousLinearMap.exists_holderOnWith_iteratedFDeriv_comp₂`
-gives a common positive ball on which their bilinear product is `C^n` and its top derivative is
-`α`-Hölder, deriving the required lower-jet bounds locally.
-In particular, if a `C²` function multiplies a function that is `C¹` with `β`-Hölder derivative on
-an open set, then every small enough ball around a point of that set lies in the set, and the
-derivative of the product is `β`-Hölder on it (`ContDiff.eventually_holderOnWith_fderiv_smul`).
+For two local $`C^{n,\alpha}` maps,
+{forward}`ContinuousLinearMap.exists_holderOnWith_iteratedFDeriv_comp₂` gives a common positive ball
+on which their bilinear product is $`C^n` and its top derivative is $`\alpha`-Hölder, deriving the
+required lower-jet bounds locally. In particular, if a $`C^2` function multiplies a function that is
+$`C^1` with $`\beta`-Hölder derivative on an open set, then every small enough ball around a point
+of that set lies in the set, and the derivative of the product is $`\beta`-Hölder on it
+({forward}`ContDiff.eventually_holderOnWith_fderiv_smul`).
 -/
 
 public section
@@ -45,8 +50,10 @@ open scoped NNReal Topology
 
 namespace ContinuousLinearMap
 
-/-- The order-zero case of `holderWith_iteratedFDeriv_bilinear_aux`: a bilinear product whose
-second factor is supported inside `s` is Hölder with constant `‖L‖ * (M * K + N * H)`. -/
+/-- The order-zero case of {forward}`ContinuousLinearMap.holderWith_iteratedFDeriv_bilinear_aux`: a
+bilinear product whose second factor is supported inside {lean}`s` is Hölder with constant
+$`\|L\| \cdot (M \cdot K + N \cdot H)`.
+-/
 private theorem holderWith_iteratedFDeriv_zero_bilinear {E A B G : Type u}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -131,8 +138,9 @@ private theorem holderWith_iteratedFDeriv_bilinear_aux {E A B G : Type u}
         · exact_mod_cast L.norm_precompL_le E
       _ = _ := by ring
 
-/-- A continuous bilinear map `L` induces a continuous bilinear map between `ULift` copies of its
-spaces in a common universe, of norm at most `‖L‖`, that agrees with `L` through the lifts. -/
+/-- A continuous bilinear map {lean}`L` induces a continuous bilinear map between {name}`ULift`
+copies of its spaces in a common universe, of norm at most $`\|L\|`, that agrees with {lean}`L`
+through the lifts. -/
 private theorem exists_uLift_comp₂ {A : Type uA} {B : Type uB} {G : Type uG}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (L : A →L[ℝ] B →L[ℝ] G) :
@@ -153,9 +161,10 @@ private theorem exists_uLift_comp₂ {A : Type uA} {B : Type uB} {G : Type uG}
     simpa [Lu, Lu₀] using L.le_opNorm₂ (a v) (b w)
   exact ⟨Lu, by exact_mod_cast hnorm, fun v w => by simp [Lu, Lu₀, a, b, c]⟩
 
-/-- Composing a factor with linear isometry equivalences on both sides transfers smoothness on `s`,
-bounds on the derivative fields through order `k` and their Hölder bounds on `s` to the preimage
-of `s`. This is the per-factor step of the universe reduction for Leibniz Hölder bounds. -/
+/-- Composing a factor with linear isometry equivalences on both sides transfers smoothness on
+{lean}`s`, bounds on the derivative fields through order {lean}`k` and their Hölder bounds on
+{lean}`s` to the preimage of {lean}`s`. This is the per-factor step of the universe reduction for
+Leibniz Hölder bounds. -/
 private theorem contDiffOn_bounds_comp_linearIsometryEquiv
     {E E' A A' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup A']
@@ -172,9 +181,9 @@ private theorem contDiffOn_bounds_comp_linearIsometryEquiv
       exact hfb j hj (e x) hx,
     fun j hj => e.holderOnWith_iteratedFDeriv_comp a.symm f j (hfH j hj)⟩
 
-/-- Transfers a Hölder bound for the `k`-th derivative of a bilinear product from `ULift` copies
-of the spaces in a common universe back to the original spaces. The lifted bound is required for
-every bilinear map between the lifted spaces of norm at most `‖L‖`. -/
+/-- Transfers a Hölder bound for the {lean}`k`-th derivative of a bilinear product from
+{name}`ULift` copies of the spaces in a common universe back to the original spaces. The lifted
+bound is required for every bilinear map between the lifted spaces of norm at most $`\|L\|`. -/
 private theorem holderOnWith_iteratedFDeriv_comp₂_of_uLift
     {E : Type uE} {A : Type uA} {B : Type uB} {G : Type uG}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -206,7 +215,7 @@ private theorem holderOnWith_iteratedFDeriv_comp₂_of_uLift
   simpa only [LinearIsometryEquiv.apply_symm_apply, LinearIsometryEquiv.dist_map,
     dist_eq_norm] using hxy
 
-/-- A supported bilinear product has a global Hölder bound for its order-`k` derivative from
+/-- A supported bilinear product has a global Hölder bound for its order-{lean}`k` derivative from
 uniform local bounds on all source jets and global bounds on all supported-factor jets. -/
 theorem holderWith_iteratedFDeriv_of_tsupport_subset_right
     {E : Type uE} {A : Type uA} {B : Type uB} {G : Type uG}
@@ -243,10 +252,10 @@ theorem holderWith_iteratedFDeriv_of_tsupport_subset_right
       simpa using e.holderOnWith_iteratedFDeriv_comp b.symm g j ((hgH j hj).holderOnWith univ)))
   exact (h.mono (by gcongr)).holderOnWith _
 
-/-- Single-universe form of `holderOnWith_iteratedFDerivWithin_comp₂`, for spaces of values in a
-universe containing the source, proved by induction on the order: the derivative within `s` of
-`x ↦ L (f x) (g x)` is the sum of two bilinear products of the same kind, with one factor
-differentiated. -/
+/-- Single-universe form of {forward}`holderOnWith_iteratedFDerivWithin_comp₂`, for spaces of values
+in a universe containing the source, proved by induction on the order: the derivative within
+{lean}`s` of {lean}`fun x => L (f x) (g x)` is the sum of two bilinear products of the same kind,
+with one factor differentiated. -/
 private theorem holderOnWith_iteratedFDerivWithin_comp₂_aux {E : Type uE}
     {A B G : Type (max uE w)} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -306,11 +315,13 @@ private theorem holderOnWith_iteratedFDerivWithin_comp₂_aux {E : Type uE}
         (hf.differentiableOn (by simp) y hy) (hg.differentiableOn (by simp) y hy) (hs y hy)) hx,
       fun_iteratedFDerivWithin_add_apply (hRdiff x hx) (hLdiff x hx) hs hx, Pi.add_apply]
 
-/-- **Leibniz's rule preserves Hölder bounds within a set.** If `f` and `g` are `C^k` on a set
-`s` with unique derivatives, with all derivative fields within `s` through order `k` bounded by
-`M` and `N` and `α`-Hölder with constants `H` and `K` on `s`, then the `k`-th derivative within
-`s` of `x ↦ L (f x) (g x)` is `α`-Hölder on `s` with constant `2 ^ k * ‖L‖ * (M * K + N * H)`.
-The set need not be open, e.g. a relative ball of a model with corners. -/
+/-- *Leibniz's rule preserves Hölder bounds within a set.* If {lean}`f` and {lean}`g` are $`C^k` on
+a set {lean}`s` with unique derivatives, with all derivative fields within {lean}`s` through order
+{lean}`k` bounded by {lean}`M` and {lean}`N` and {lean}`α`-Hölder with constants {lean}`H` and
+{lean}`K` on {lean}`s`, then the {lean}`k`-th derivative within {lean}`s` of
+{lean}`fun x => L (f x) (g x)` is {lean}`α`-Hölder on {lean}`s` with constant
+$`2^k \cdot \|L\| \cdot (M \cdot K + N \cdot H)`. The set need not be open, e.g. a relative ball of
+a model with corners. -/
 theorem holderOnWith_iteratedFDerivWithin_comp₂
     {E : Type uE} {A : Type uA} {B : Type uB} {G : Type uG}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -359,10 +370,11 @@ theorem holderOnWith_iteratedFDerivWithin_comp₂
     _ ≤ 1 * ((2 : ℝ≥0)^k * ‖L‖₊ * (M * (1 * K) + N * (1 * H))) := by gcongr
     _ = _ := by ring
 
-/-- **Leibniz's rule preserves Hölder bounds on an open set.** If `f` and `g` are `C^k` on an open
-set `s`, with all derivative fields through order `k` bounded by `M` and `N` and `α`-Hölder with
-constants `H` and `K` on `s`, then the `k`-th derivative of `x ↦ L (f x) (g x)` is `α`-Hölder on
-`s` with constant `2 ^ k * ‖L‖ * (M * K + N * H)`. -/
+/-- *Leibniz's rule preserves Hölder bounds on an open set.* If {lean}`f` and {lean}`g` are $`C^k`
+on an open set {lean}`s`, with all derivative fields through order {lean}`k` bounded by {lean}`M`
+and {lean}`N` and {lean}`α`-Hölder with constants {lean}`H` and {lean}`K` on {lean}`s`, then the
+{lean}`k`-th derivative of {lean}`fun x => L (f x) (g x)` is {lean}`α`-Hölder on {lean}`s` with
+constant $`2^k \cdot \|L\| \cdot (M \cdot K + N \cdot H)`. -/
 theorem holderOnWith_iteratedFDeriv_comp₂
     {E : Type uE} {A : Type uA} {B : Type uB} {G : Type uG}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -385,10 +397,11 @@ theorem holderOnWith_iteratedFDeriv_comp₂
     (fun j hj => (hgH j hj).congr (iteratedFDerivWithin_of_isOpen j hs).symm)).congr
     (iteratedFDerivWithin_of_isOpen k hs)
 
-/-- **Leibniz's rule preserves Hölder bounds on a bounded convex set.** For `α ≤ 1`, if `f` and `g`
-are `C^k` on a bounded convex set `s` with unique derivatives and their `k`-th derivatives within
-`s` are `α`-Hölder on `s`, so is the `k`-th derivative within `s` of `x ↦ L (f x) (g x)`: by the
-mean value inequality, the lower derivatives within `s` are bounded and `α`-Hölder on `s`. -/
+/-- *Leibniz's rule preserves Hölder bounds on a bounded convex set.* For $`\alpha \le 1`, if
+{lean}`f` and {lean}`g` are $`C^k` on a bounded convex set {lean}`s` with unique derivatives and
+their {lean}`k`-th derivatives within {lean}`s` are {lean}`α`-Hölder on {lean}`s`, so is the
+{lean}`k`-th derivative within {lean}`s` of {lean}`fun x => L (f x) (g x)`: by the mean value
+inequality, the lower derivatives within {lean}`s` are bounded and {lean}`α`-Hölder on {lean}`s`. -/
 theorem exists_holderOnWith_iteratedFDerivWithin_comp₂_of_convex
     {E : Type uE} {A : Type uA} {B : Type uB} {G : Type uG}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -406,7 +419,7 @@ theorem exists_holderOnWith_iteratedFDerivWithin_comp₂_of_convex
     (fun j hj => hf.holderOnWith_iteratedFDerivWithin_of_le hs hconv hj hα hM hfH)
     (fun j hj => hg.holderOnWith_iteratedFDerivWithin_of_le hs hconv hj hα hN hgH)⟩
 
-/-- Two local `C^{n,α}` maps have a local `C^{n,α}` bilinear product, without an extra
+/-- Two local $`C^{n,\alpha}` maps have a local $`C^{n,\alpha}` bilinear product, without an extra
 derivative or finite-dimensional parameter assumption. -/
 theorem exists_holderOnWith_iteratedFDeriv_comp₂
     {P : Type uP} {A : Type uA} {B : Type uB} {G : Type uG}
@@ -439,10 +452,11 @@ theorem exists_holderOnWith_iteratedFDeriv_comp₂
 
 end ContinuousLinearMap
 
-/-- **Leibniz rule for `C^{1,β}` functions.** The product of a `C²` function `ρ` with a function
-`g` that is `C¹` on an open set `U` with `β`-Hölder derivative there, `β ≤ 1`, has `β`-Hölder
-derivative near each point `x₀ ∈ U`: every small enough ball around `x₀` lies in `U`, and the
-derivative of `ρ • g` is `β`-Hölder on it. -/
+/-- *Leibniz rule for $`C^{1,\beta}` functions.* The product of a $`C^2` function {lean}`ρ` with a
+function {lean}`g` that is $`C^1` on an open set {lean}`U` with {lean}`β`-Hölder derivative there,
+$`\beta \le 1`, has {lean}`β`-Hölder derivative near each point $`x_0 \in U`: every small enough
+ball around {lean}`x₀` lies in {lean}`U`, and the derivative of $`\rho \cdot g` is {lean}`β`-Hölder
+on it. -/
 theorem ContDiff.eventually_holderOnWith_fderiv_smul {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ProperSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] {ρ : E → ℝ}
     (hρ : ContDiff ℝ 2 ρ) {β : ℝ≥0} (hβ : β ≤ 1) {U : Set E} (hU : IsOpen U) {x₀ : E}

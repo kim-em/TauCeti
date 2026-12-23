@@ -13,48 +13,54 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Holder.Little.Cutoff
 import TauCeti.Analysis.Holder.Zygmund.Little
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Distributions that are little `C^{k,α}` near a point
+# Distributions that are little $`C^{k,\alpha}` near a point
 
-Let `T` be a complex distribution on an open subset `Ω` of a finite-dimensional real inner product
-space `E`, let `k : ℕ` and `0 < α < 1`. The little Hölder–Zygmund space `c^{k+α} = b^{k+α}_{∞,∞}`
-is the closure of the Schwartz functions in the Hölder–Zygmund space `𝒞^{k+α} = B^{k+α}_{∞,∞}`,
-and `T` is `c^{k+α}` near `x` (`Distribution.IsLocallyMemLittleBesovAt`) when its cut-offs by test
-functions supported near `x` lie in `c^{k+α}`. This file identifies this local regularity with
-local membership in the little Hölder space `h^{k,α}`
-(`TauCeti.CkHolderSpace.littleHolder`): the elements of `C_b^{k,α}` whose `k`-th derivative has
-`α`-Hölder difference quotients tending to zero at small scales. It is the little counterpart of
-`Distribution.isLocallyMemBesovAt_iff_isLocallyCkHolderAt`, and the local form of the
-characterization `TauCeti.BesovSpace.mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact` of
-`c^{k+α}`, in which vanishing at infinity no longer enters.
+Let $`T` be a complex distribution on an open subset $`\Omega` of a finite-dimensional real inner
+product space $`E`, let $`k : \mathbb{N}` and $`0 < \alpha < 1`. The little Hölder–Zygmund space
+$`c^{k+\alpha} = b^{k+\alpha}_{\infty,\infty}` is the closure of the Schwartz functions in the
+Hölder–Zygmund space $`\mathcal{C}^{k+\alpha} = B^{k+\alpha}_{\infty,\infty}`, and $`T` is
+$`c^{k+\alpha}` near $`x` ({name}`Distribution.IsLocallyMemLittleBesovAt`) when its cut-offs by test
+functions supported near $`x` lie in $`c^{k+\alpha}`. This file identifies this local regularity
+with local membership in the little Hölder space $`h^{k,\alpha}`
+({name}`TauCeti.CkHolderSpace.littleHolder`): the elements of $`C_b^{k,\alpha}` whose $`k`-th
+derivative has $`\alpha`-Hölder difference quotients tending to zero at small scales. It is the
+little counterpart of {name}`Distribution.isLocallyMemBesovAt_iff_isLocallyCkHolderAt`, and the
+local form of the characterization
+{name}`TauCeti.BesovSpace.mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact` of
+$`c^{k+\alpha}`, in which vanishing at infinity no longer enters.
 
-* `T` is `c^{k+α}` near `x` exactly when, near `x`, it is integration against an element of
-  `h^{k,α}` (`Distribution.isLocallyMemLittleBesovAt_iff_exists_mem_littleHolder`).
-* Local data suffice: if `T` is integration on an open convex neighbourhood `s` of `x` against a
-  function that is `C^k` on `s` with bounded derivatives there and whose `k`-th derivative has
-  vanishing small-scale `α`-Hölder quotients on `s`, then `T` is `c^{k+α}` near `x`
-  (`Distribution.isLocallyMemLittleBesovAt_of_contDiffOn`).
-* A function with values in a finite-dimensional space, continuous near `x`, has all its real
-  components `c^{k+α}` near `x`, as distributions, exactly when it is `C^k` on a neighbourhood of
-  `x` on which its `k`-th derivative is little `α`-Hölder
-  (`Distribution.forall_isLocallyMemLittleBesovAt_ofFun_iff`). This reads local little
+* $`T` is $`c^{k+\alpha}` near $`x` exactly when, near $`x`, it is integration against an element of
+  $`h^{k,\alpha}` ({forward}`Distribution.isLocallyMemLittleBesovAt_iff_exists_mem_littleHolder`).
+* Local data suffice: if $`T` is integration on an open convex neighbourhood $`s` of $`x` against a
+  function that is $`C^k` on $`s` with bounded derivatives there and whose $`k`-th derivative has
+  vanishing small-scale $`\alpha`-Hölder quotients on $`s`, then $`T` is $`c^{k+\alpha}` near $`x`
+  ({forward}`Distribution.isLocallyMemLittleBesovAt_of_contDiffOn`).
+* A function with values in a finite-dimensional space, continuous near $`x`, has all its real
+  components $`c^{k+\alpha}` near $`x`, as distributions, exactly when it is $`C^k` on a
+  neighbourhood of $`x` on which its $`k`-th derivative is little $`\alpha`-Hölder
+  ({forward}`Distribution.forall_isLocallyMemLittleBesovAt_ofFun_iff`). This reads local little
   Hölder–Zygmund regularity off the function itself, as needed for sections of vector bundles read
   in charts.
 
-The arguments are those of the `C^{k,α}` case. If `χ T ∈ c^{k+α}` for a test function `χ` equal
-to one near `x`, then `T` agrees near `x` with the `C^{k,α}` representative of `χ T`
-(`Distribution.apply_eq_integral_toCkHolderSpace_of_memBesov_cutoffTempered`), whose `k`-th
-derivative is little `α`-Hölder. Conversely, a compactly supported element of `h^{k,α}` vanishes at
-infinity, so it lies in `c^{k+α}`; a local function is turned into one by a smooth cutoff, which
-keeps the `k`-th derivative little Hölder
-(`TauCeti.memLittleHolder_iteratedFDeriv_cutoff_smul_of_thickening_subset`).
+The arguments are those of the $`C^{k,\alpha}` case. If $`\chi T \in c^{k+\alpha}` for a test
+function $`\chi` equal to one near $`x`, then $`T` agrees near $`x` with the $`C^{k,\alpha}`
+representative of $`\chi T`
+({name}`Distribution.apply_eq_integral_toCkHolderSpace_of_memBesov_cutoffTempered`), whose $`k`-th
+derivative is little $`\alpha`-Hölder. Conversely, a compactly supported element of $`h^{k,\alpha}`
+vanishes at infinity, so it lies in $`c^{k+\alpha}`; a local function is turned into one by a smooth
+cutoff, which keeps the $`k`-th derivative little Hölder
+({name}`TauCeti.memLittleHolder_iteratedFDeriv_cutoff_smul_of_thickening_subset`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (3.32)–(3.34) (the Zygmund spaces and the Hölder spaces).
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser
   (1995), Chapter 0 (little Hölder spaces).
 -/
 
@@ -71,9 +77,10 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {k : ℕ} {α : ℝ≥0} {T : 𝓓'(Ω, ℂ)} {x : E}
 
-/-- **Local little Hölder–Zygmund regularity gives a little Hölder representative.** For
-`0 < α < 1`, a complex distribution that is `c^{k+α} = b^{k+α}_{∞,∞}` near `x` is, near `x`,
-integration against an element of the little Hölder space `h^{k,α}`. -/
+/-- *Local little Hölder–Zygmund regularity gives a little Hölder representative.* For
+$`0 < \alpha < 1`, a complex distribution that is $`c^{k+\alpha} = b^{k+\alpha}_{\infty,\infty}`
+near {lean}`x` is, near {lean}`x`, integration against an element of the little Hölder space
+$`h^{k,\alpha}`. -/
 theorem IsLocallyMemLittleBesovAt.exists_mem_littleHolder {φ : ContDiffBump (0 : E)}
     (hα0 : 0 < α) (hα1 : α < 1) (h : T.IsLocallyMemLittleBesovAt φ (k + α) ∞ x) :
     ∃ U ∈ 𝓝 x, U ⊆ Ω ∧ ∃ f ∈ CkHolderSpace.littleHolder k α E ℂ,
@@ -87,8 +94,9 @@ theorem IsLocallyMemLittleBesovAt.exists_mem_littleHolder {φ : ContDiffBump (0 
   exact ((BesovSpace.mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact φ k hα0 hα1).1
     (hχT.memBesov.toBesovSpace_mem_littleBesov_iff.2 hχT)).1
 
-/-- A distribution that agrees near `x` with a compactly supported element of `h^{k,α}` is
-`c^{k+α}` near `x`: such an element vanishes at infinity, so it lies in `c^{k+α}`. -/
+/-- A distribution that agrees near {lean}`x` with a compactly supported element of $`h^{k,\alpha}`
+is $`c^{k+\alpha}` near {lean}`x`: such an element vanishes at infinity, so it lies in
+$`c^{k+\alpha}`. -/
 private theorem isLocallyMemLittleBesovAt_of_hasCompactSupport (φ : ContDiffBump (0 : E))
     (hα0 : 0 < α) (hα1 : α < 1) {U : Set E} (hU : U ∈ 𝓝 x) (hUΩ : U ⊆ Ω)
     {f : CkHolderSpace k α E ℂ} (hf : f ∈ CkHolderSpace.littleHolder k α E ℂ)
@@ -108,10 +116,11 @@ private theorem isLocallyMemLittleBesovAt_of_hasCompactSupport (φ : ContDiffBum
   rw [cutoffTempered_eq_smulLeftCLM_toLpTop hT hχU]
   exact hu.smulLeftCLM_testFunction χ
 
-/-- **Local data suffice.** Let `0 < α < 1` and let `s ⊆ Ω` be an open convex neighbourhood of
-`x`. If `T` is integration on `s` against a function `f` that is `C^k` on `s`, with derivatives
-through order `k` bounded on `s` and with `k`-th derivative whose `α`-Hölder quotients on `s`
-tend to zero at small scales, then `T` is `c^{k+α} = b^{k+α}_{∞,∞}` near `x`. -/
+/-- *Local data suffice.* Let $`0 < \alpha < 1` and let $`s \subseteq \Omega` be an open convex
+neighbourhood of {lean}`x`. If {lean}`T` is integration on {lean}`s` against a function {lean}`f`
+that is $`C^k` on {lean}`s`, with derivatives through order {lean}`k` bounded on {lean}`s` and with
+{lean}`k`-th derivative whose {lean}`α`-Hölder quotients on {lean}`s` tend to zero at small scales,
+then {lean}`T` is $`c^{k+\alpha} = b^{k+\alpha}_{\infty,\infty}` near {lean}`x`. -/
 theorem isLocallyMemLittleBesovAt_of_contDiffOn (φ : ContDiffBump (0 : E)) (hα0 : 0 < α)
     (hα1 : α < 1) {s : Set E} {f : E → ℂ} {M : ℝ≥0} (hs : IsOpen s) (hc : Convex ℝ s)
     (hxs : x ∈ s) (hsΩ : s ⊆ Ω) (hf : ContDiffOn ℝ k f s)
@@ -151,9 +160,9 @@ theorem isLocallyMemLittleBesovAt_of_contDiffOn (φ : ContDiffBump (0 : E)) (hα
     (Metric.ball_mem_nhds x (by positivity : 0 < r / 4))
     ((Metric.ball_subset_ball (by linarith)).trans (hrs.trans hsΩ)) hgl hgc hgT
 
-/-- **A little Hölder function is little Hölder–Zygmund.** For `0 < α < 1`, a complex
-distribution that is, near `x`, integration against an element of the little Hölder space
-`h^{k,α}` is `c^{k+α} = b^{k+α}_{∞,∞}` near `x`. -/
+/-- *A little Hölder function is little Hölder–Zygmund.* For $`0 < \alpha < 1`, a complex
+distribution that is, near {lean}`x`, integration against an element of the little Hölder space
+$`h^{k,\alpha}` is $`c^{k+\alpha} = b^{k+\alpha}_{\infty,\infty}` near {lean}`x`. -/
 theorem isLocallyMemLittleBesovAt_of_mem_littleHolder (φ : ContDiffBump (0 : E)) (hα0 : 0 < α)
     (hα1 : α < 1) {U : Set E} (hU : U ∈ 𝓝 x) (hUΩ : U ⊆ Ω) {f : CkHolderSpace k α E ℂ}
     (hf : f ∈ CkHolderSpace.littleHolder k α E ℂ)
@@ -166,9 +175,10 @@ theorem isLocallyMemLittleBesovAt_of_mem_littleHolder (φ : ContDiffBump (0 : E)
     (fun i hi y _ ↦ f.norm_iteratedFDeriv_apply_le hi y)
     (hf.comp_lipschitzWith (LipschitzWith.subtypeVal _)) fun ψ hψ ↦ hT ψ (hψ.trans hrU)
 
-/-- **Local little Hölder–Zygmund regularity is local little Hölder regularity.** For
-`0 < α < 1`, a complex distribution is `c^{k+α} = b^{k+α}_{∞,∞}` near `x` exactly when, near
-`x`, it is integration against an element of the little Hölder space `h^{k,α}`. -/
+/-- *Local little Hölder–Zygmund regularity is local little Hölder regularity.* For
+$`0 < \alpha < 1`, a complex distribution is $`c^{k+\alpha} = b^{k+\alpha}_{\infty,\infty}` near
+{lean}`x` exactly when, near {lean}`x`, it is integration against an element of the little Hölder
+space $`h^{k,\alpha}`. -/
 theorem isLocallyMemLittleBesovAt_iff_exists_mem_littleHolder (φ : ContDiffBump (0 : E))
     (hα0 : 0 < α) (hα1 : α < 1) :
     T.IsLocallyMemLittleBesovAt φ (k + α) ∞ x ↔
@@ -184,7 +194,7 @@ section Components
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The direction of `Distribution.forall_isLocallyMemLittleBesovAt_ofFun_iff` from the
+/-- The direction of {forward}`Distribution.forall_isLocallyMemLittleBesovAt_ofFun_iff` from the
 components to the function. -/
 private theorem exists_contDiffOn_memLittleHolder_of_forall_isLocallyMemLittleBesovAt
     [FiniteDimensional ℝ F] (hα0 : 0 < α) (hα1 : α < 1) {φ : ContDiffBump (0 : E)} {g : E → F}
@@ -214,8 +224,8 @@ private theorem exists_contDiffOn_memLittleHolder_of_forall_isLocallyMemLittleBe
     fun j ↦ (CkHolderSpace.mem_littleHolder_iff.1 (hfl j)).comp_lipschitzWith
       (LipschitzWith.subtypeVal _)
 
-/-- The direction of `Distribution.forall_isLocallyMemLittleBesovAt_ofFun_iff` from the function
-to the components. -/
+/-- The direction of {forward}`Distribution.forall_isLocallyMemLittleBesovAt_ofFun_iff` from the
+function to the components. -/
 private theorem isLocallyMemLittleBesovAt_ofFun_of_contDiffOn
     (φ : ContDiffBump (0 : E)) (hα0 : 0 < α) (hα1 : α < 1) {g : E → F}
     (hg : LocallyIntegrableOn g Ω) (hx : x ∈ Ω) {N : Set E} (hN : N ∈ 𝓝 x)
@@ -244,12 +254,13 @@ private theorem isLocallyMemLittleBesovAt_ofFun_of_contDiffOn
   rw [ofFun_apply hTg]
   simp [T]
 
-/-- **Local little Hölder–Zygmund regularity through the components.** Let `g` be a function with
-values in a finite-dimensional space `F`, locally integrable on `Ω` and continuous on a
-neighbourhood of `x ∈ Ω`, and let `0 < α < 1`. Every real component `y ↦ v (g y)` of `g`, as a
-complex distribution on `Ω`, is `c^{k+α} = b^{k+α}_{∞,∞}` near `x` exactly when `g` is `C^k` on a
-neighbourhood `N` of `x` on which its `k`-th derivative has `α`-Hölder quotients tending to zero at
-small scales. -/
+/-- *Local little Hölder–Zygmund regularity through the components.* Let {lean}`g` be a function
+with values in a finite-dimensional space {lean}`F`, locally integrable on {lean}`Ω` and continuous
+on a neighbourhood of $`x \in \Omega`, and let $`0 < \alpha < 1`. Every real component
+$`y \mapsto v(g(y))` of {lean}`g`, as a complex distribution on {lean}`Ω`, is
+$`c^{k+\alpha} = b^{k+\alpha}_{\infty,\infty}` near {lean}`x` exactly when {lean}`g` is $`C^k` on a
+neighbourhood $`N` of {lean}`x` on which its {lean}`k`-th derivative has {lean}`α`-Hölder quotients
+tending to zero at small scales. -/
 theorem forall_isLocallyMemLittleBesovAt_ofFun_iff [FiniteDimensional ℝ F]
     (φ : ContDiffBump (0 : E)) (hα0 : 0 < α) (hα1 : α < 1) {g : E → F}
     (hg : LocallyIntegrableOn g Ω) {U : Set E} (hU : U ∈ 𝓝 x) (hgU : ContinuousOn g U)

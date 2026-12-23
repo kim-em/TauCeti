@@ -11,50 +11,56 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Analysis.Normed.Module.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition with linear maps in bounded Hölder spaces
 
-Precomposition by a continuous linear map acts boundedly on `CkHolderSpace`. The derivative
-of order `i` is pulled back in all `i` arguments, and the top Hölder seminorm acquires the
-additional factor `‖e‖^α`. The Hölder part needs no bounds on `f`: precomposing any `Cᵏ` map
-whose `k`-th derivative is `α`-Hölder with constant `C` gives one whose `k`-th derivative is
-`α`-Hölder with constant `‖e‖^k C ‖e‖^α`
-(`ContinuousLinearMap.holderWith_iteratedFDeriv_comp_right`). Invertible linear coordinate
+Precomposition by a continuous linear map acts boundedly on
+{forward_lean (ns := TauCeti.CkHolderSpace)}`CkHolderSpace`. The derivative of order $`i` is pulled
+back in all $`i` arguments, and the top Hölder seminorm acquires the additional factor
+$`\|e\|^{\alpha}`. The Hölder part needs no bounds on $`f`: precomposing any $`C^k` map whose
+$`k`-th derivative is $`\alpha`-Hölder with constant $`C` gives one whose $`k`-th derivative is
+$`\alpha`-Hölder with constant $`\|e\|^k C \|e\|^{\alpha}`
+({forward}`ContinuousLinearMap.holderWith_iteratedFDeriv_comp_right`). Invertible linear coordinate
 changes therefore give continuous linear equivalences, and linear isometric equivalences induce
-linear isometric equivalences.
-These maps transport spatial initial data together with parabolic changes of coordinates.
+linear isometric equivalences. These maps transport spatial initial data together with parabolic
+changes of coordinates.
 
-Postcomposition by a continuous linear map `g : F →L[ℝ] G` of the values also acts boundedly
-(`TauCeti.CkHolderSpace.compLeftL`), with operator norm at most `‖g‖`: every derivative of `g ∘ f`
-is `g` applied to the corresponding derivative of `f`. For instance, the real part of a
-complex-valued bounded `C^{k,α}` map is a real-valued one. The same holds locally: on an open set,
-postcomposition by `T` multiplies the Hölder constant of the top derivative by `‖T‖`
-(`ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp_left`), and this also holds on a set that
-need not be open, at each point of which the map is `Cⁿ`
-(`ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp_left_of_contDiffAt`), for derivatives
-within a set with unique derivatives
-(`ContinuousLinearMap.holderOnWith_iteratedFDerivWithin_comp_left`), and for finite sums
-`x ↦ ∑ₗ A l (g l x)` on such a set (`TauCeti.holderOnWith_iteratedFDeriv_sum_comp_left`), in
-particular for combinations `x ↦ ∑ₗ g l x • v l` of fixed vectors
-(`TauCeti.holderOnWith_iteratedFDeriv_sum_smul_const`). Bounds in norm and Hölder bounds of the
-components `g l` combine into such bounds for the sum
-(`TauCeti.norm_iteratedFDeriv_le_and_holderOnWith_sum_comp_left`), which assembles a map with
-finite-dimensional values from its coordinates in a basis.
+Postcomposition by a continuous linear map $`g : F \to G` over $`\mathbb{R}` of the values also acts
+boundedly ({forward}`TauCeti.CkHolderSpace.compLeftL`), with operator norm at most $`\|g\|`: every
+derivative of $`g \circ f` is $`g` applied to the corresponding derivative of $`f`. For instance,
+the real part of a complex-valued bounded $`C^{k,\alpha}` map is a real-valued one. The same holds
+locally: on an open set, postcomposition by $`T` multiplies the Hölder constant of the top
+derivative by $`\|T\|` ({forward}`ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp_left`), and
+this also holds on a set that need not be open, at each point of which the map is $`C^n`
+({forward}`ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp_left_of_contDiffAt`), for
+derivatives within a set with unique derivatives
+({forward}`ContinuousLinearMap.holderOnWith_iteratedFDerivWithin_comp_left`), and for finite sums
+$`x \mapsto \sum_{l} A(l)(g(l, x))` on such a set
+({forward}`TauCeti.holderOnWith_iteratedFDeriv_sum_comp_left`), in particular for combinations
+$`x \mapsto \sum_{l} g(l, x) \cdot v(l)` of fixed vectors
+({forward}`TauCeti.holderOnWith_iteratedFDeriv_sum_smul_const`). Bounds in norm and Hölder bounds of
+the components $`g(l)` combine into such bounds for the sum
+({forward}`TauCeti.norm_iteratedFDeriv_le_and_holderOnWith_sum_comp_left`), which assembles a map
+with finite-dimensional values from its coordinates in a basis.
 
-The constructions use Mathlib's `ContinuousLinearMap.iteratedFDeriv_comp_right`,
-`ContinuousMultilinearMap.compContinuousLinearMapL`,
-`ContinuousLinearMap.iteratedFDeriv_comp_left` and
-`ContinuousLinearMap.compContinuousMultilinearMapL`.
+The constructions use Mathlib's {name}`ContinuousLinearMap.iteratedFDeriv_comp_right`,
+{name}`ContinuousMultilinearMap.compContinuousLinearMapL`,
+{name}`ContinuousLinearMap.iteratedFDeriv_comp_left` and
+{name}`ContinuousLinearMap.compContinuousMultilinearMapL`.
 -/
 
 public section
 noncomputable section
 
-/-- Composing on the right with a continuous linear map `e` keeps a global Hölder bound on the
-`k`-th derivative field of a `Cᵏ` map, multiplying its constant by `‖e‖ ^ k ‖e‖ ^ α`: the
-`k`-th derivative of `f ∘ e` at `x` is that of `f` at `e x` pulled back by `e` in each of its `k`
-arguments, an operation of norm at most `‖e‖ ^ k`, and `e` is `‖e‖`-Lipschitz. -/
+/-- Composing on the right with a continuous linear map {lean}`e` keeps a global Hölder bound on the
+{lean}`k`-th derivative field of a $`C^k` map, multiplying its constant by
+$`\|e\|^k \|e\|^{\alpha}`: the {lean}`k`-th derivative of $`f \circ e` at {lean}`x` is that of
+{lean}`f` at {lean}`e x` pulled back by {lean}`e` in each of its {lean}`k` arguments, an operation
+of norm at most $`\|e\|^k`, and {lean}`e` is $`\|e\|`-Lipschitz. -/
 theorem ContinuousLinearMap.holderWith_iteratedFDeriv_comp_right {𝕜 X Y Z : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y]
     [NormedSpace 𝕜 Y] [NormedAddCommGroup Z] [NormedSpace 𝕜 Z] (e : X →L[𝕜] Y) {f : Y → Z}
@@ -73,11 +79,11 @@ theorem ContinuousLinearMap.holderWith_iteratedFDeriv_comp_right {𝕜 X Y Z : T
   · simp [mul_assoc]
   · rfl
 
-/-- Composing on the left with a continuous linear map `T` keeps a Hölder bound on the top
-derivative field over a set `s` at each point of which `f` is `Cⁿ`, multiplying its constant by
-`‖T‖`: on `s`, the top derivative of `T ∘ f` is that of `f` followed by `A ↦ T ∘ A`, an operator
-of norm at most `‖T‖`. The set `s` need not be open, e.g. a closed half-disc inside an open set
-on which `f` is `Cⁿ`. -/
+/-- Composing on the left with a continuous linear map {lean}`T` keeps a Hölder bound on the top
+derivative field over a set {lean}`s` at each point of which {lean}`f` is $`C^n`, multiplying its
+constant by $`\|T\|`: on {lean}`s`, the top derivative of $`T \circ f` is that of {lean}`f` followed
+by $`A \mapsto T \circ A`, an operator of norm at most $`\|T\|`. The set {lean}`s` need not be open,
+e.g. a closed half-disc inside an open set on which {lean}`f` is $`C^n`. -/
 theorem ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp_left_of_contDiffAt {X Y Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] (T : Y →L[ℝ] Z) {f : X → Y} {s : Set X} {n : ℕ}
@@ -96,9 +102,10 @@ theorem ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp_left_of_contDiffAt 
   rw [hd x hx, hd y hy]
   exact hLf.mono_const (mul_le_mul_of_nonneg_right hL zero_le) x hx y hy
 
-/-- Composing on the left with a continuous linear map `T` keeps a Hölder bound on the top
-derivative field over an open set, multiplying its constant by `‖T‖`: on the set, the top
-derivative of `T ∘ f` is that of `f` followed by `A ↦ T ∘ A`, an operator of norm at most `‖T‖`. -/
+/-- Composing on the left with a continuous linear map {lean}`T` keeps a Hölder bound on the top
+derivative field over an open set, multiplying its constant by $`\|T\|`: on the set, the top
+derivative of $`T \circ f` is that of {lean}`f` followed by $`A \mapsto T \circ A`, an operator of
+norm at most $`\|T\|`. -/
 theorem ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp_left {X Y Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] (T : Y →L[ℝ] Z) {f : X → Y} {s : Set X} {n : ℕ}
@@ -108,9 +115,10 @@ theorem ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp_left {X Y Z : Type*
   T.holderOnWith_iteratedFDeriv_comp_left_of_contDiffAt
     (fun _ hz ↦ hf.contDiffAt (hs.mem_nhds hz)) h
 
-/-- Composing on the left with a continuous linear map `T` keeps a Hölder bound on the derivative
-field within a set `s` with unique derivatives on which `f` is `Cⁿ`, multiplying its constant by
-`‖T‖`. The set need not be open, e.g. a relative ball of a model with corners. -/
+/-- Composing on the left with a continuous linear map {lean}`T` keeps a Hölder bound on the
+derivative field within a set {lean}`s` with unique derivatives on which {lean}`f` is $`C^n`,
+multiplying its constant by $`\|T\|`. The set need not be open, e.g. a relative ball of a model with
+corners. -/
 theorem ContinuousLinearMap.holderOnWith_iteratedFDerivWithin_comp_left {X Y Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] (T : Y →L[ℝ] Z) {f : X → Y} {s : Set X} {n : ℕ}
@@ -125,11 +133,11 @@ theorem ContinuousLinearMap.holderOnWith_iteratedFDerivWithin_comp_left {X Y Z :
 
 namespace TauCeti
 
-/-- **Hölder bounds for finite sums of postcompositions, on any set.** If each `g l` is `Cⁿ` at
-every point of `s` and its `n`-th derivative is `α`-Hölder on `s` with constant `C l`, then the
-`n`-th derivative of `x ↦ ∑ₗ A l (g l x)` is `α`-Hölder on `s` with constant `∑ₗ ‖A l‖ C l`. The
-set `s` need not be open, e.g. a closed half-disc inside an open set on which each `g l` is
-`Cⁿ`. -/
+/-- *Hölder bounds for finite sums of postcompositions, on any set.* If each $`g(l)` is $`C^n` at
+every point of {lean}`s` and its {lean}`n`-th derivative is {lean}`α`-Hölder on {lean}`s` with
+constant $`C(l)`, then the {lean}`n`-th derivative of $`x \mapsto \sum_{l} A(l)(g(l, x))` is
+{lean}`α`-Hölder on {lean}`s` with constant $`\sum_{l} \|A(l)\| \, C(l)`. The set {lean}`s` need not
+be open, e.g. a closed half-disc inside an open set on which each $`g(l)` is $`C^n`. -/
 theorem holderOnWith_iteratedFDeriv_sum_comp_left {ι X Y Z : Type*} [Fintype ι]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] (A : ι → Y →L[ℝ] Z) {g : ι → X → Y} {s : Set X}
@@ -141,11 +149,12 @@ theorem holderOnWith_iteratedFDeriv_sum_comp_left {ι X Y Z : Type*} [Fintype ι
       (iteratedFDeriv_fun_sum_apply (f := fun l x ↦ A l (g l x)) fun l _ ↦
         (A l).contDiff.contDiffAt.comp z (hg l z hz)).symm
 
-/-- **Hölder bounds for combinations of fixed vectors, on any set.** If each scalar function
-`g l` is `Cⁿ` at every point of `s` and its `n`-th derivative is `α`-Hölder on `s` with constant
-`C l`, then the `n`-th derivative of `x ↦ ∑ₗ g l x • v l` is `α`-Hölder on `s` with constant
-`∑ₗ ‖v l‖ C l`. This is `TauCeti.holderOnWith_iteratedFDeriv_sum_comp_left` for
-`A l t = t • v l`. -/
+/-- *Hölder bounds for combinations of fixed vectors, on any set.* If each scalar function $`g(l)`
+is $`C^n` at every point of {lean}`s` and its {lean}`n`-th derivative is {lean}`α`-Hölder on
+{lean}`s` with constant $`C(l)`, then the {lean}`n`-th derivative of
+$`x \mapsto \sum_{l} g(l, x) \cdot v(l)` is {lean}`α`-Hölder on {lean}`s` with constant
+$`\sum_{l} \|v(l)\| \, C(l)`. This is {name}`TauCeti.holderOnWith_iteratedFDeriv_sum_comp_left` for
+$`A l t = t \cdot v l`. -/
 theorem holderOnWith_iteratedFDeriv_sum_smul_const {ι X Y : Type*} [Fintype ι]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (v : ι → Y) {g : ι → X → ℝ} {s : Set X} {n : ℕ} {α : NNReal} {C : ι → NNReal}
@@ -157,12 +166,13 @@ theorem holderOnWith_iteratedFDeriv_sum_smul_const {ι X Y : Type*} [Fintype ι]
     holderOnWith_iteratedFDeriv_sum_comp_left
       (fun l ↦ ContinuousLinearMap.toSpanSingleton ℝ (v l)) hg h
 
-/-- **Assembling `Cⁿ` and Hölder bounds of finitely many components.** Let each `g l` be `Cⁿ` at
-every point of a set `s`, with `n`-th derivative bounded in norm by `K c l` and `α`-Hölder on `s`
-with constant `K c l`. Then the `n`-th derivative of `x ↦ ∑ₗ A l (g l x)` is bounded in norm by
-`(∑ₗ ‖A l‖) K ∑ₗ c l` and `α`-Hölder on `s` with that constant. For the coordinates `g l` of a map
-in a finite basis `b` and `A l t = t • b l`, this turns coordinatewise bounds into bounds for the
-map. -/
+/-- *Assembling $`C^n` and Hölder bounds of finitely many components.* Let each $`g(l)` be $`C^n` at
+every point of a set {lean}`s`, with {lean}`n`-th derivative bounded in norm by $`K \, c(l)` and
+{lean}`α`-Hölder on {lean}`s` with constant $`K \, c(l)`. Then the {lean}`n`-th derivative of
+$`x \mapsto \sum_{l} A(l)(g(l, x))` is bounded in norm by
+$`\left(\sum_{l} \|A(l)\|\right) K \sum_{l} c(l)` and {lean}`α`-Hölder on {lean}`s` with that
+constant. For the coordinates $`g(l)` of a map in a finite basis $`b` and $`A l t = t \cdot b l`,
+this turns coordinatewise bounds into bounds for the map. -/
 theorem norm_iteratedFDeriv_le_and_holderOnWith_sum_comp_left {ι X Y Z : Type*} [Fintype ι]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] (A : ι → Y →L[ℝ] Z) {g : ι → X → Y} {s : Set X}
@@ -208,7 +218,7 @@ variable {k : ℕ} {α : ℝ≥0} {E E' E'' F : Type*}
 
 section compLinear
 
-/-- Precomposition of a bounded `C^{k,α}` function by a continuous linear map. -/
+/-- Precomposition of a bounded $`C^{k,\alpha}` function by a continuous linear map. -/
 private def compLinear (e : E →L[ℝ] E') (f : CkHolderSpace k α E' F) : CkHolderSpace k α E F :=
   ofContDiff (f ∘ e) (f.contDiff.comp e.contDiff)
     (fun i hi ↦ ⟨‖f.iteratedFDeriv ⟨i, by omega⟩‖ * ‖e‖ ^ i, fun x ↦ by
@@ -238,7 +248,7 @@ private theorem iteratedFDeriv_compLinear (e : E →L[ℝ] E') (f : CkHolderSpac
   exact e.iteratedFDeriv_comp_right f.contDiff x (by exact_mod_cast Nat.le_of_lt_succ i.isLt)
 
 /-- A linear change of coordinates multiplies the norm by at most
-`max(1, ‖e‖)^k max(1, ‖e‖^α)`. -/
+$`\max(1, \|e\|)^k \max(1, \|e\|^{\alpha})`. -/
 private theorem norm_compLinear_le (e : E →L[ℝ] E') (f : CkHolderSpace k α E' F) :
     ‖compLinear e f‖ ≤ (max 1 ‖e‖) ^ k * max 1 (‖e‖ ^ (α : ℝ)) * ‖f‖ := by
   let C := (max 1 ‖e‖) ^ k * max 1 (‖e‖ ^ (α : ℝ))
@@ -311,7 +321,7 @@ theorem norm_compLinearL_le (e : E →L[ℝ] E') :
       (max 1 ‖e‖) ^ k * max 1 (‖e‖ ^ (α : ℝ)) :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) (norm_compLinear_le e)
 
-/-- Linear precomposition by a contraction (`‖e‖ ≤ 1`) has operator norm at most `1`. -/
+/-- Linear precomposition by a contraction ($`\|e\| \le 1`) has operator norm at most $`1`. -/
 theorem norm_compLinearL_le_one {e : E →L[ℝ] E'} (he : ‖e‖ ≤ 1) :
     ‖compLinearL (k := k) (α := α) (F := F) e‖ ≤ 1 := by
   refine (norm_compLinearL_le (k := k) (α := α) (F := F) e).trans ?_
@@ -324,8 +334,8 @@ theorem norm_compLinearL_le_one {e : E →L[ℝ] E'} (he : ‖e‖ ≤ 1) :
         (by positivity) (by positivity)
     _ = 1 := by simp
 
-/-- Precomposing a `C^{k,α}` function with a linear map of norm at most `1` does not increase its
-norm. -/
+/-- Precomposing a $`C^{k,\alpha}` function with a linear map of norm at most $`1` does not increase
+its norm. -/
 theorem norm_compLinearL_apply_le_of_norm_le_one {e : E →L[ℝ] E'} (he : ‖e‖ ≤ 1)
     (f : CkHolderSpace k α E' F) :
     ‖compLinearL e f‖ ≤ ‖f‖ :=
@@ -341,7 +351,7 @@ theorem compLinearL_compLinearL (e : E →L[ℝ] E') (e' : E' →L[ℝ] E'')
     compLinearL e (compLinearL e' f) = compLinearL (e'.comp e) f :=
   ext fun _ ↦ by simp
 
-/-- Invertible linear coordinate changes on bounded `C^{k,α}` functions. -/
+/-- Invertible linear coordinate changes on bounded $`C^{k,\alpha}` functions. -/
 def compLinearCLE (e : E ≃L[ℝ] E') : CkHolderSpace k α E' F ≃L[ℝ] CkHolderSpace k α E F :=
   { compLinearL (k := k) (α := α) (F := F) (e : E →L[ℝ] E') with
     invFun := compLinearL (e.symm : E' →L[ℝ] E)
@@ -360,7 +370,7 @@ theorem compLinearCLE_symm_apply (e : E ≃L[ℝ] E') (f : CkHolderSpace k α E 
     (compLinearCLE e).symm f = compLinearL (e.symm : E' →L[ℝ] E) f :=
   (rfl)
 
-/-- Isometric linear coordinate changes on bounded `C^{k,α}` functions, as a linear isometric
+/-- Isometric linear coordinate changes on bounded $`C^{k,\alpha}` functions, as a linear isometric
 equivalence. -/
 def compLinearLIE (e : E ≃ₗᵢ[ℝ] E') : CkHolderSpace k α E' F ≃ₗᵢ[ℝ] CkHolderSpace k α E F :=
   LinearIsometryEquiv.ofBounds
@@ -369,13 +379,15 @@ def compLinearLIE (e : E ≃ₗᵢ[ℝ] E') : CkHolderSpace k α E' F ≃ₗᵢ[
     (norm_compLinearL_apply_le_of_norm_le_one
       e.symm.toLinearIsometry.norm_toContinuousLinearMap_le)
 
-/-- Applying `compLinearLIE` agrees with `compLinearL` on the underlying continuous linear map. -/
+/-- Applying {name}`compLinearLIE` agrees with {name}`compLinearL` on the underlying continuous
+linear map. -/
 @[simp]
 theorem compLinearLIE_apply (e : E ≃ₗᵢ[ℝ] E') (f : CkHolderSpace k α E' F) :
     compLinearLIE e f = compLinearL e.toLinearIsometry.toContinuousLinearMap f :=
   (rfl)
 
-/-- The inverse of `compLinearLIE e` is `compLinearLIE e.symm`. -/
+/-- The inverse of {lean}`compLinearLIE (k := k) (α := α) (F := F) e` is
+{lean}`compLinearLIE (k := k) (α := α) (F := F) e.symm`. -/
 @[simp]
 theorem compLinearLIE_symm (e : E ≃ₗᵢ[ℝ] E') :
     (compLinearLIE (k := k) (α := α) (F := F) e).symm = compLinearLIE e.symm := by
@@ -402,7 +414,7 @@ private theorem holderWith_iteratedFDeriv_comp_left (g : F →L[ℝ] G)
   holderOnWith_univ.mp (g.holderOnWith_iteratedFDeriv_comp_left isOpen_univ
     f.contDiff.contDiffOn (holderOnWith_univ.mpr f.memHolder_iteratedFDeriv.holderWith))
 
-/-- Postcomposition of a bounded `C^{k,α}` map with a continuous linear map. -/
+/-- Postcomposition of a bounded $`C^{k,\alpha}` map with a continuous linear map. -/
 private def compLeft (g : F →L[ℝ] G) (f : CkHolderSpace k α E F) : CkHolderSpace k α E G :=
   ofContDiff (g ∘ f) (g.contDiff.comp f.contDiff)
     (fun i hi ↦ ⟨‖g‖ * ‖f‖, fun x ↦ by
@@ -415,7 +427,7 @@ private theorem coe_compLeft (g : F →L[ℝ] G) (f : CkHolderSpace k α E F) :
     ⇑(compLeft g f) = g ∘ f := by
   simp [compLeft]
 
-/-- Postcomposition with `g` multiplies the norm by at most `‖g‖`. -/
+/-- Postcomposition with {lean}`g` multiplies the norm by at most $`\|g\|`. -/
 private theorem norm_compLeft_le (g : F →L[ℝ] G) (f : CkHolderSpace k α E F) :
     ‖compLeft g f‖ ≤ ‖g‖ * ‖f‖ := by
   have hfield (i : Fin (k + 1)) :
@@ -432,8 +444,8 @@ private theorem norm_compLeft_le (g : F →L[ℝ] G) (f : CkHolderSpace k α E F
   rw [norm_eq, norm_eq, mul_add, Finset.mul_sum]
   exact add_le_add (Finset.sum_le_sum fun i _ ↦ hfield i) htop
 
-/-- Postcomposition with a continuous linear map `g` of the values, as a bounded linear operator
-between spaces of bounded `C^{k,α}` maps. -/
+/-- Postcomposition with a continuous linear map {lean}`g` of the values, as a bounded linear
+operator between spaces of bounded $`C^{k,\alpha}` maps. -/
 def compLeftL (g : F →L[ℝ] G) : CkHolderSpace k α E F →L[ℝ] CkHolderSpace k α E G :=
   LinearMap.mkContinuous
     { toFun := compLeft g
@@ -454,7 +466,7 @@ theorem coe_compLeftL (g : F →L[ℝ] G) (f : CkHolderSpace k α E F) :
     ⇑(compLeftL g f) = g ∘ f :=
   funext (compLeftL_apply g f)
 
-/-- The derivative fields of `g ∘ f` are those of `f` followed by `g`. -/
+/-- The derivative fields of $`g \circ f` are those of {lean}`f` followed by {lean}`g`. -/
 @[simp]
 theorem iteratedFDeriv_compLeftL (g : F →L[ℝ] G) (f : CkHolderSpace k α E F)
     (i : Fin (k + 1)) (x : E) :
@@ -462,7 +474,7 @@ theorem iteratedFDeriv_compLeftL (g : F →L[ℝ] G) (f : CkHolderSpace k α E F
   rw [← iteratedFDeriv_eq, ← iteratedFDeriv_eq, coe_compLeftL]
   exact iteratedFDeriv_comp_left g f (Nat.lt_succ_iff.1 i.isLt) x
 
-/-- The operator norm of postcomposition with `g` is at most `‖g‖`. -/
+/-- The operator norm of postcomposition with {lean}`g` is at most $`\|g\|`. -/
 theorem norm_compLeftL_le (g : F →L[ℝ] G) :
     ‖compLeftL (k := k) (α := α) (E := E) g‖ ≤ ‖g‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg g) _

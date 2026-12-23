@@ -16,35 +16,38 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder bounds for local derivative fields
 
 On an open convex set, a bound on the next derivative makes a derivative field Lipschitz
-(`ContDiffOn.lipschitzOnWith_iteratedFDeriv`), so bounds for a derivative field and its next
-derivative give a Hölder bound for every exponent at most one. Thus local `C^{k,α}` data need a
-separate Hölder hypothesis only at their top derivative
-(`ContDiffOn.holderOnWith_iteratedFDeriv_of_le`); on a convex set of small diameter `r` the
-Hölder constant of a lower derivative field is `O(r^(1-α))`
-(`ContDiffOn.holderOnWith_iteratedFDeriv_of_lt_of_dist_le`), and on a bounded convex open set a
-Hölder top derivative bounds every derivative field through its order
-(`ContDiffOn.exists_norm_iteratedFDeriv_le_of_holderOnWith`). On the whole space, a uniform bound
-on the next derivative makes a derivative field Lipschitz
-(`ContDiff.lipschitzWith_iteratedFDeriv`).
-The same holds for derivatives within a convex set with unique derivatives, which need not be
-open, such as a relative ball of a model with corners
-(`ContDiffOn.lipschitzOnWith_iteratedFDerivWithin`,
-`ContDiffOn.holderOnWith_iteratedFDerivWithin_of_le` and
-`ContDiffOn.exists_norm_iteratedFDerivWithin_le_of_holderOnWith`); the open-set versions are
-their special case. Currying preserves these bounds exactly. On an open set that need not be
-convex, a `C^1` map is locally Lipschitz, hence Hölder on every compact subset, so one more
+({forward}`ContDiffOn.lipschitzOnWith_iteratedFDeriv`), so bounds for a derivative field and its
+next derivative give a Hölder bound for every exponent at most one. Thus local $`C^{k,\alpha}` data
+need a separate Hölder hypothesis only at their top derivative
+({forward}`ContDiffOn.holderOnWith_iteratedFDeriv_of_le`); on a convex set of small diameter $`r`
+the Hölder constant of a lower derivative field is $`O(r^{1-\alpha})`
+({forward}`ContDiffOn.holderOnWith_iteratedFDeriv_of_lt_of_dist_le`), and on a bounded convex open
+set a Hölder top derivative bounds every derivative field through its order
+({forward}`ContDiffOn.exists_norm_iteratedFDeriv_le_of_holderOnWith`). On the whole space, a uniform
+bound on the next derivative makes a derivative field Lipschitz
+({forward}`ContDiff.lipschitzWith_iteratedFDeriv`). The same holds for derivatives within a convex
+set with unique derivatives, which need not be open, such as a relative ball of a model with corners
+({forward}`ContDiffOn.lipschitzOnWith_iteratedFDerivWithin`,
+{forward}`ContDiffOn.holderOnWith_iteratedFDerivWithin_of_le` and
+{forward}`ContDiffOn.exists_norm_iteratedFDerivWithin_le_of_holderOnWith`); the open-set versions
+are their special case. Currying preserves these bounds exactly. On an open set that need not be
+convex, a $`C^1` map is locally Lipschitz, hence Hölder on every compact subset, so one more
 derivative makes the top derivative Hölder there.
 
-`ContDiffOn.exists_ball_bounds_and_holderOnWith_iteratedFDeriv` gives common bounds and Hölder
-constants for every derivative field of local `C^{n,α}` data on a positive ball, without an extra
-derivative or finite-dimensional parameter assumption. Constant maps have zero Hölder constant at
-every derivative order (`TauCeti.holderWith_iteratedFDeriv_const`), and adding a constant keeps
-the Hölder constant (`TauCeti.holderOnWith_iteratedFDeriv_add_const`).
+{forward}`ContDiffOn.exists_ball_bounds_and_holderOnWith_iteratedFDeriv` gives common bounds and
+Hölder constants for every derivative field of local $`C^{n,\alpha}` data on a positive ball,
+without an extra derivative or finite-dimensional parameter assumption. Constant maps have zero
+Hölder constant at every derivative order ({forward}`TauCeti.holderWith_iteratedFDeriv_const`), and
+adding a constant keeps the Hölder constant
+({forward}`TauCeti.holderOnWith_iteratedFDeriv_add_const`).
 -/
 
 public section
@@ -77,8 +80,8 @@ theorem holderOnWith_iteratedFDeriv_one_iff {f : E → F} {s : Set E} {H α : �
     HolderOnWith H α (iteratedFDeriv ℝ 1 f) s ↔ HolderOnWith H α (fderiv ℝ f) s :=
   holderOnWith_iteratedFDeriv_succ_iff.trans holderOnWith_iteratedFDeriv_zero_iff
 
-/-- Within a set `s` with unique derivatives, currying preserves the Hölder bound of the top
-derivative exactly, on every subset `u` of `s`. -/
+/-- Within a set {lean}`s` with unique derivatives, currying preserves the Hölder bound of the top
+derivative exactly, on every subset {lean}`u` of {lean}`s`. -/
 theorem holderOnWith_iteratedFDerivWithin_succ_iff {f : E → F} {s u : Set E} {j : ℕ}
     {H α : ℝ≥0} (hs : UniqueDiffOn ℝ s) (hu : u ⊆ s) :
     HolderOnWith H α (iteratedFDerivWithin ℝ (j + 1) f s) u ↔
@@ -89,15 +92,15 @@ theorem holderOnWith_iteratedFDerivWithin_succ_iff {f : E → F} {s u : Set E} {
     iteratedFDerivWithin_succ_eq_comp_right hs (hu hy), Function.comp_apply, Function.comp_apply,
     LinearIsometryEquiv.dist_map]
 
-/-- The order-zero derivative field within a set has the same Hölder constant on any set `u` as
-the original function. -/
+/-- The order-zero derivative field within a set has the same Hölder constant on any set {lean}`u`
+as the original function. -/
 theorem holderOnWith_iteratedFDerivWithin_zero_iff {f : E → F} {s u : Set E} {H α : ℝ≥0} :
     HolderOnWith H α (iteratedFDerivWithin ℝ 0 f s) u ↔ HolderOnWith H α f u := by
   simp only [holderOnWith_iff_dist_le, iteratedFDerivWithin_zero_eq_comp,
     Function.comp_apply, LinearIsometryEquiv.dist_map]
 
 /-- On a convex set with unique derivatives, a derivative field within the set below the top
-order whose next derivative within the set is bounded by `L` is `L`-Lipschitz. -/
+order whose next derivative within the set is bounded by {lean}`L` is {lean}`L`-Lipschitz. -/
 theorem _root_.ContDiffOn.lipschitzOnWith_iteratedFDerivWithin {k j : ℕ} {s : Set E}
     {f : E → F} {L : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hs : UniqueDiffOn ℝ s)
     (hconv : Convex ℝ s) (hj : j < k)
@@ -109,7 +112,7 @@ theorem _root_.ContDiffOn.lipschitzOnWith_iteratedFDerivWithin {k j : ℕ} {s : 
       exact hnext x hx
 
 /-- On a convex open set, a derivative field below the top order whose next derivative is
-bounded by `L` is `L`-Lipschitz. -/
+bounded by {lean}`L` is {lean}`L`-Lipschitz. -/
 theorem _root_.ContDiffOn.lipschitzOnWith_iteratedFDeriv {k j : ℕ} {s : Set E} {f : E → F}
     {L : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hs : IsOpen s) (hconv : Convex ℝ s) (hj : j < k)
     (hnext : ∀ x ∈ s, ‖iteratedFDeriv ℝ (j + 1) f x‖ ≤ L) :
@@ -131,9 +134,10 @@ theorem _root_.ContDiffOn.holderOnWith_iteratedFDeriv_of_lt {k j : ℕ} {s : Set
     HolderOnWith (L + 2 * M) α (iteratedFDeriv ℝ j f) s :=
   (hf.lipschitzOnWith_iteratedFDeriv hs hconv hj hnext).holderOnWith_of_norm_le hb hα
 
-/-- On a convex open set `s` whose points are at distance at most `r` from each other, a
-derivative field below the top order whose next derivative is bounded by `L` is `α`-Hölder with
-constant `L r ^ (1 - α)`, for `α ≤ 1`. For `α < 1` this constant tends to zero with `r`. -/
+/-- On a convex open set {lean}`s` whose points are at distance at most {lean}`r` from each other, a
+derivative field below the top order whose next derivative is bounded by {lean}`L` is
+{lean}`α`-Hölder with constant $`L r^{1 - \alpha}`, for $`\alpha \le 1`. For $`\alpha < 1` this
+constant tends to zero with {lean}`r`. -/
 theorem _root_.ContDiffOn.holderOnWith_iteratedFDeriv_of_lt_of_dist_le {k j : ℕ} {s : Set E}
     {f : E → F} {L α r : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hs : IsOpen s)
     (hconv : Convex ℝ s) (hj : j < k) (hα : α ≤ 1) (hr : ∀ x ∈ s, ∀ y ∈ s, dist x y ≤ r)
@@ -143,8 +147,9 @@ theorem _root_.ContDiffOn.holderOnWith_iteratedFDeriv_of_lt_of_dist_le {k j : �
     (fun x hx y hy ↦ edist_le_coe.2 (hr x hx y hy)) hα
 
 /-- On a convex set with unique derivatives, every derivative field within the set through order
-`k` of a `C^k` map with such derivatives bounded by `M` and `k`-th derivative within the set
-`α`-Hölder with constant `H` is `α`-Hölder with constant `H + 3 M`, for `α ≤ 1`. -/
+{lean}`k` of a $`C^k` map with such derivatives bounded by {lean}`M` and {lean}`k`-th derivative
+within the set {lean}`α`-Hölder with constant {lean}`H` is {lean}`α`-Hölder with constant
+{lean}`H + 3 * M`, for $`\alpha \le 1`. -/
 theorem _root_.ContDiffOn.holderOnWith_iteratedFDerivWithin_of_le {k j : ℕ} {s : Set E}
     {f : E → F} {M H α : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hs : UniqueDiffOn ℝ s)
     (hconv : Convex ℝ s) (hj : j ≤ k) (hα : α ≤ 1)
@@ -159,9 +164,9 @@ theorem _root_.ContDiffOn.holderOnWith_iteratedFDerivWithin_of_le {k j : ℕ} {s
     rw [hconstant] at hlow
     exact hlow.mono_const le_add_self
 
-/-- On a convex open set, every derivative field through order `k` of a `C^k` map with
-derivatives bounded by `M` and `k`-th derivative `α`-Hölder with constant `H` is `α`-Hölder with
-constant `H + 3 M`. -/
+/-- On a convex open set, every derivative field through order {lean}`k` of a $`C^k` map with
+derivatives bounded by {lean}`M` and {lean}`k`-th derivative {lean}`α`-Hölder with constant
+{lean}`H` is {lean}`α`-Hölder with constant {lean}`H + 3 * M`. -/
 theorem _root_.ContDiffOn.holderOnWith_iteratedFDeriv_of_le {k j : ℕ} {s : Set E}
     {f : E → F} {M H α : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hs : IsOpen s)
     (hconv : Convex ℝ s) (hj : j ≤ k) (hα : α ≤ 1)
@@ -173,9 +178,9 @@ theorem _root_.ContDiffOn.holderOnWith_iteratedFDeriv_of_le {k j : ℕ} {s : Set
     (hH.congr (iteratedFDerivWithin_of_isOpen k hs).symm)).congr
     (iteratedFDerivWithin_of_isOpen j hs)
 
-/-- On a bounded convex set with unique derivatives, a `C^k` map whose `k`-th derivative within
-the set is `α`-Hölder has all its derivatives within the set through order `k` bounded by one
-constant. -/
+/-- On a bounded convex set with unique derivatives, a $`C^k` map whose {lean}`k`-th derivative
+within the set is {lean}`α`-Hölder has all its derivatives within the set through order {lean}`k`
+bounded by one constant. -/
 theorem _root_.ContDiffOn.exists_norm_iteratedFDerivWithin_le_of_holderOnWith {k : ℕ}
     {s : Set E} {f : E → F} {H α : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hs : UniqueDiffOn ℝ s)
     (hconv : Convex ℝ s) (hsb : Bornology.IsBounded s)
@@ -198,8 +203,8 @@ theorem _root_.ContDiffOn.exists_norm_iteratedFDerivWithin_le_of_holderOnWith {k
   refine ⟨∑ i ∈ Finset.range (k + 1), M i, fun i hi x hx ↦ (hM i hi x hx).trans ?_⟩
   exact_mod_cast Finset.single_le_sum (fun _ _ ↦ zero_le) (Finset.mem_range.2 (by omega))
 
-/-- On a bounded convex open set, a `C^k` map whose `k`-th derivative is `α`-Hölder has all its
-derivatives through order `k` bounded by one constant. -/
+/-- On a bounded convex open set, a $`C^k` map whose {lean}`k`-th derivative is {lean}`α`-Hölder has
+all its derivatives through order {lean}`k` bounded by one constant. -/
 theorem _root_.ContDiffOn.exists_norm_iteratedFDeriv_le_of_holderOnWith {k : ℕ} {s : Set E}
     {f : E → F} {H α : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hs : IsOpen s) (hconv : Convex ℝ s)
     (hsb : Bornology.IsBounded s) (hH : HolderOnWith H α (iteratedFDeriv ℝ k f) s) :
@@ -210,8 +215,9 @@ theorem _root_.ContDiffOn.exists_norm_iteratedFDeriv_le_of_holderOnWith {k : ℕ
   rw [← iteratedFDerivWithin_of_isOpen i hs hx]
   exact hM i hi x hx
 
-/-- Every derivative field through order `k` of a `C^{k+1}` map whose derivatives through order
-`k + 1` are bounded by `N` everywhere is `α`-Hölder with constant `3 N`. -/
+/-- Every derivative field through order {lean}`k` of a $`C^{k+1}` map whose derivatives through
+order $`k + 1` are bounded by {lean}`N` everywhere is {lean}`α`-Hölder with constant {lean}`3 * N`.
+-/
 theorem _root_.ContDiff.holderWith_iteratedFDeriv_of_le {k j : ℕ} {f : E → F} {N α : ℝ≥0}
     (hf : ContDiff ℝ (k + 1) f) (hj : j ≤ k) (hα : α ≤ 1)
     (hb : ∀ i ≤ k + 1, ∀ x, ‖iteratedFDeriv ℝ i f x‖ ≤ N) :
@@ -222,8 +228,8 @@ theorem _root_.ContDiff.holderWith_iteratedFDeriv_of_le {k j : ℕ} {f : E → F
   convert holderOnWith_univ.mp hlow using 1
   ring
 
-/-- A derivative field below the top order whose next derivative is bounded by `L` everywhere is
-`L`-Lipschitz. -/
+/-- A derivative field below the top order whose next derivative is bounded by {lean}`L` everywhere
+is {lean}`L`-Lipschitz. -/
 theorem _root_.ContDiff.lipschitzWith_iteratedFDeriv {k j : ℕ} {f : E → F} {L : ℝ≥0}
     (hf : ContDiff ℝ k f) (hj : j < k) (hnext : ∀ x, ‖iteratedFDeriv ℝ (j + 1) f x‖ ≤ L) :
     LipschitzWith L (iteratedFDeriv ℝ j f) :=
@@ -233,8 +239,8 @@ theorem _root_.ContDiff.lipschitzWith_iteratedFDeriv {k j : ℕ} {f : E → F} {
       rw [← norm_fderiv_iteratedFDeriv] at h
       exact_mod_cast h
 
-/-- A map of class `C^1` on an open set `s` is locally Lipschitz on `s`. Compare Mathlib's
-`ContDiffOn.locallyLipschitzOn`, which assumes `s` convex instead of open. -/
+/-- A map of class $`C^1` on an open set {lean}`s` is locally Lipschitz on {lean}`s`. Compare
+Mathlib's {name}`ContDiffOn.locallyLipschitzOn`, which assumes {lean}`s` convex instead of open. -/
 theorem _root_.ContDiffOn.locallyLipschitzOn_of_isOpen {𝕂 E' F' : Type*} [RCLike 𝕂]
     [NormedAddCommGroup E'] [NormedSpace 𝕂 E'] [NormedAddCommGroup F'] [NormedSpace 𝕂 F']
     {s : Set E'} {g : E' → F'} (hg : ContDiffOn 𝕂 1 g s) (hs : IsOpen s) :
@@ -243,16 +249,18 @@ theorem _root_.ContDiffOn.locallyLipschitzOn_of_isOpen {𝕂 E' F' : Type*} [RCL
   obtain ⟨L, t, ht, hLt⟩ := (hg.contDiffAt (hs.mem_nhds hx)).exists_lipschitzOnWith
   exact ⟨L, t, mem_nhdsWithin_of_mem_nhds ht, hLt⟩
 
-/-- A map of class `C^1` on an open set `s` is `α`-Hölder on each compact subset of `s`, for every
-`α ≤ 1`. Compare `ContDiffOn.exists_holderOnWith`, for a compact convex set. -/
+/-- A map of class $`C^1` on an open set {lean}`s` is {lean}`α`-Hölder on each compact subset of
+{lean}`s`, for every $`\alpha \le 1`. Compare
+{name (scope := "TauCeti.Analysis.Holder.MeanValue")}`ContDiffOn.exists_holderOnWith`, for a compact
+convex set. -/
 theorem _root_.ContDiffOn.exists_holderOnWith_of_isOpen {𝕂 E' F' : Type*} [RCLike 𝕂]
     [NormedAddCommGroup E'] [NormedSpace 𝕂 E'] [NormedAddCommGroup F'] [NormedSpace 𝕂 F']
     {s K : Set E'} {g : E' → F'} {α : ℝ≥0} (hg : ContDiffOn 𝕂 1 g s) (hs : IsOpen s)
     (hα : α ≤ 1) (hK : IsCompact K) (hKs : K ⊆ s) : ∃ C, HolderOnWith C α g K :=
   (hg.locallyLipschitzOn_of_isOpen hs).exists_holderOnWith_of_isCompact hα hK hKs
 
-/-- For a map of class `C^{k+1}` on an open set `s`, the `k`-th derivative is `α`-Hölder on each
-compact subset of `s`, for every `α ≤ 1`. -/
+/-- For a map of class $`C^{k+1}` on an open set {lean}`s`, the {lean}`k`-th derivative is
+{lean}`α`-Hölder on each compact subset of {lean}`s`, for every $`\alpha \le 1`. -/
 theorem _root_.ContDiffOn.exists_holderOnWith_iteratedFDeriv {𝕂 E' F' : Type*} [RCLike 𝕂]
     [NormedAddCommGroup E'] [NormedSpace 𝕂 E'] [NormedAddCommGroup F'] [NormedSpace 𝕂 F']
     {k : ℕ} {s K : Set E'} {f : E' → F'} {α : ℝ≥0} (hf : ContDiffOn 𝕂 (k + 1) f s)
@@ -277,8 +285,9 @@ theorem holderWith_iteratedFDeriv_const {𝕜 : Type u𝕜} {E' : Type uE} {F' :
     rw [iteratedFDeriv_succ_const]
     exact HolderWith.zero
 
-/-- Local `C^{n,α}` data have common bounded and Hölder derivative fields through order `n`
-on a positive ball. No compactness of the parameter space or extra derivative is required. -/
+/-- Local $`C^{n,\alpha}` data have common bounded and Hölder derivative fields through order
+{lean}`n` on a positive ball. No compactness of the parameter space or extra derivative is required.
+-/
 theorem _root_.ContDiffOn.exists_ball_bounds_and_holderOnWith_iteratedFDeriv
     {P : Type uP} {V : Type uV} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup V] [NormedSpace ℝ V] {f : P → V} {s : Set P} {a : P}

@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Analysis.Holder.Iterated
 public import TauCeti.Topology.ContinuousMap.Bounded.UniformContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded `C^{k+1,α}` maps are bounded and uniformly continuous
+# Bounded $`C^{k+1,\alpha}` maps are bounded and uniformly continuous
 
-A bounded `C^{k+1,α}` map is Lipschitz (`TauCeti.CkHolderSpace.lipschitzWith`), so forgetting its
-derivatives lands in the closed subspace `BUC(E, F)` of bounded uniformly continuous functions.
-This file records that inclusion as the continuous linear map `TauCeti.CkHolderSpace.toBUC`.
-Its density on finite-dimensional real inner product spaces,
-`TauCeti.CkHolderSpace.denseRange_toBUC`, is proved by heat regularization in
-`TauCeti.Analysis.PDE.HeatKernel.UniformContinuous`.
+A bounded $`C^{k+1,\alpha}` map is Lipschitz ({name}`TauCeti.CkHolderSpace.lipschitzWith`), so
+forgetting its derivatives lands in the closed subspace $`\operatorname{BUC}(E, F)` of bounded
+uniformly continuous functions. This file records that inclusion as the continuous linear map
+{forward}`TauCeti.CkHolderSpace.toBUC`. Its density on finite-dimensional real inner product spaces,
+{name (scope := "TauCeti.Analysis.PDE.HeatKernel.UniformContinuous")}`TauCeti.CkHolderSpace.denseRange_toBUC`,
+is proved by heat regularization in
+{module -checked}`TauCeti.Analysis.PDE.HeatKernel.UniformContinuous`.
 -/
 
 public section
@@ -30,14 +34,14 @@ open scoped NNReal ContDiff
 variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The inclusion of `C_b^{k+1,α}(E, F)` in the bounded uniformly continuous functions
-`BUC(E, F)`, forgetting the derivatives. -/
+/-- The inclusion of $`C_b^{k+1,\alpha}(E, F)` in the bounded uniformly continuous functions
+$`\operatorname{BUC}(E, F)`, forgetting the derivatives. -/
 def toBUC : CkHolderSpace (k + 1) α E F →L[ℝ] uniformContinuousSubmodule ℝ E F :=
   toBoundedContinuousFunctionCLM.codRestrict (uniformContinuousSubmodule ℝ E F).toSubmodule
     fun f ↦ (mem_uniformContinuousSubmodule _).2 <| by
       simpa using f.lipschitzWith.uniformContinuous
 
-/-- The inclusion `toBUC` does not change values. -/
+/-- The inclusion {name}`toBUC` does not change values. -/
 @[simp]
 theorem toBUC_apply (f : CkHolderSpace (k + 1) α E F) (x : E) :
     ((toBUC f : uniformContinuousSubmodule ℝ E F) : E →ᵇ F) x = f x := by

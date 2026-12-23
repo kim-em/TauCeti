@@ -9,14 +9,18 @@ public import Mathlib.Analysis.Convex.Function
 public import TauCeti.Analysis.SpecialFunctions.Integrals.Osekowski
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Osękowski's radial kernels
 
-The two piecewise quadratic kernels `osekKernel` admit supporting affine bounds along
-increments `(v, w)` with `‖w‖ ≤ ‖v‖`. The variables may belong to different real inner product
-spaces; completeness and finite dimension are unnecessary. The explicit `osekSlope` chooses
-a support also at zero radii and on the interface `‖x‖ + ‖y‖ = 1`.
+The two piecewise quadratic kernels {forward_lean (ns := TauCeti)}`osekKernel` admit supporting
+affine bounds along increments $`(v, w)` with $`\|w\| \le \|v\|`. The variables may belong to
+different real inner product spaces; completeness and finite dimension are unnecessary. The explicit
+{forward (full := TauCeti.osekSlope)}`osekSlope` chooses a support also at zero radii and on the
+interface $`\|x\| + \|y\| = 1`.
 
 These pointwise bounds are the geometric input to Burkholder's method for differentially
 subordinate Hilbert-valued martingales. Integrating rescaled kernels produces the radial
@@ -25,9 +29,9 @@ before taking any such integrals.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, Propositions 4.5.19–4.5.22.
-* A. Osękowski, *Sharp Martingale and Semimartingale Inequalities*, Birkhäuser, 2012.
+* A. Osękowski, _Sharp Martingale and Semimartingale Inequalities_, Birkhäuser, 2012.
 -/
 
 public section
@@ -140,7 +144,7 @@ private theorem upperKernel_support_outside (x v : H) (y w : K) (hw : ‖w‖ �
 
 /-- The radial kernel has a supporting affine upper bound for every subordinate increment.
 This includes both interfaces and zero radii, and the two spaces need not coincide. The
-exponent merely selects a kernel, so no restriction on `p` is necessary. -/
+exponent merely selects a kernel, so no restriction on {lean}`p` is necessary. -/
 theorem osekKernel_add_le (p : ℝ) (x v : H) (y w : K) (hw : ‖w‖ ≤ ‖v‖) :
     osekKernel p ‖x + v‖ ‖y + w‖ ≤ osekKernel p ‖x‖ ‖y‖ +
       ⟪(osekSlope p x y).1, v⟫ + ⟪(osekSlope p x y).2, w⟫ := by

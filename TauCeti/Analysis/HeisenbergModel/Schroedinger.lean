@@ -8,42 +8,52 @@ module
 public import Mathlib.Topology.Algebra.PontryaginDual
 public import TauCeti.Analysis.HeisenbergModel.Unitary
 public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schrödinger model of a Lagrangian decomposition
 
-Let `β` be a Heisenberg datum on an abelian topological group `W`. A *Lagrangian decomposition*
-of `W` is a decomposition `W = X ⊕ Y`, given as an isomorphism of topological groups
-`X × Y ≃ₜ+ W`, such that `β` is `1` on `X × X` and on `Y × Y`, and `t ↦ β(·, t) ^ 2` is an
-isomorphism of topological groups from `Y` onto the Pontryagin dual of `X`.
+Let $`\beta` be a Heisenberg datum on an abelian topological group $`W`. A _Lagrangian
+decomposition_ of $`W` is a decomposition $`W = X \oplus Y`, given as an isomorphism of topological
+groups $`X \times Y \simeq_{\mathrm{t}+} W`, such that $`\beta` is $`1` on $`X \times X` and on
+$`Y \times Y`, and $`t \mapsto \beta(\cdot, t)^2` is an isomorphism of topological groups from $`Y`
+onto the Pontryagin dual of $`X`.
 
-For a translation-invariant measure `μ` on `X`, the *Schrödinger operators* on `Lᵖ(X, μ)` are
+For a translation-invariant measure $`\mu` on $`X`, the _Schrödinger operators_ on $`L^p(X, \mu)`
+are
 
-`(ϱ(s + t) φ)(u) = β(s, t) * β(u, t) ^ 2 * φ(u + s)` for `s, u ∈ X` and `t ∈ Y`.
+$`(\varrho(s + t)\varphi)(u) = \beta(s, t) \cdot \beta(u, t)^2 \cdot \varphi(u + s)` for
+$`s, u \in X` and $`t \in Y`.
 
-For `p < ∞`, `μ` locally finite and inner regular for sets of finite measure, `X` an `R₁` space
-and `Y` first countable (for instance a Haar measure on a second countable locally compact group),
-they form a representation of `β` in the sense of `TauCeti.HeisenbergDatum.Representation`: the
-operators are isometries, `ϱ(x) ϱ(y) = β(x, y) ϱ(x + y)`, and `(x, φ) ↦ ϱ(x) φ` is jointly
-continuous. On `L²(X, μ)` the operators are unitary, as are those of every representation of `β`
-on a Hilbert space (`TauCeti.HeisenbergDatum.Representation.apply_mem_unitary`).
+For $`p < \infty`, $`\mu` locally finite and inner regular for sets of finite measure, $`X` an
+$`R_1` space and $`Y` first countable (for instance a Haar measure on a second countable locally
+compact group), they form a representation of $`\beta` in the sense of
+{name}`TauCeti.HeisenbergDatum.Representation`: the operators are isometries,
+$`\varrho(x) \varrho(y) = \beta(x, y) \varrho(x + y)`, and
+$`(x, \varphi) \mapsto \varrho(x) \varphi` is jointly continuous. On $`L^2(X, \mu)` the operators
+are unitary, as are those of every representation of $`\beta` on a Hilbert space
+({name}`TauCeti.HeisenbergDatum.Representation.apply_mem_unitary`).
 
-The operator `ϱ(s + t)` is `β(s, t)` times the polarized Schrödinger operator of `(s, t)`
-(`LinearMap.polarizedSchroedingerLp`) for the circle-valued pairing `(u, t) ↦ β(u, t) ^ 2`; that
-operator is an isometry and strongly continuous in `(s, t)`. The law
-`ϱ(x) ϱ(y) = β(x, y) ϱ(x + y)` follows from the isotropy of `X` and `Y`.
+The operator $`\varrho(s + t)` is $`\beta(s, t)` times the polarized Schrödinger operator of
+$`(s, t)` ({name}`LinearMap.polarizedSchroedingerLp`) for the circle-valued pairing
+$`(u, t) \mapsto \beta(u, t)^2`; that operator is an isometry and strongly continuous in $`(s, t)`.
+The law $`\varrho(x) \varrho(y) = \beta(x, y) \varrho(x + y)` follows from the isotropy of $`X` and
+$`Y`.
 
 ## Main definitions
 
-* `TauCeti.HeisenbergDatum.LagrangianDecomposition β X Y`: a Lagrangian decomposition
-  `X × Y ≃ₜ+ W` of a Heisenberg datum `β` on `W`.
-* `TauCeti.HeisenbergDatum.LagrangianDecomposition.schroedinger`: the Schrödinger representation
-  of `β` on `Lᵖ(X, μ)` for `p < ∞`.
+* {forward}`TauCeti.HeisenbergDatum.LagrangianDecomposition` β X Y: a Lagrangian decomposition
+  $`X \times Y \simeq_{\mathrm{t}+} W` of a Heisenberg datum $`\beta` on $`W`.
+* {forward}`TauCeti.HeisenbergDatum.LagrangianDecomposition.schroedinger`: the Schrödinger
+  representation of $`\beta` on $`L^p(X, \mu)` for $`p < \infty`.
 
 ## Main results
 
-* `TauCeti.HeisenbergDatum.LagrangianDecomposition.coeFn_schroedinger`: the operator of
-  `s + t` is almost everywhere `φ ↦ (u ↦ β(s, t) * β(u, t) ^ 2 * φ(u + s))`.
+* {forward}`TauCeti.HeisenbergDatum.LagrangianDecomposition.coeFn_schroedinger`: the operator of
+  $`s + t` is almost everywhere
+  $`\varphi \mapsto (u \mapsto \beta(s, t) \cdot \beta(u, t)^2 \cdot \varphi(u + s))`.
 -/
 
 public section
@@ -61,20 +71,21 @@ namespace TauCeti.HeisenbergDatum
 
 variable {W : Type*} [AddCommGroup W] [TopologicalSpace W] (β : HeisenbergDatum W)
 
-/-- A *Lagrangian decomposition* of a Heisenberg datum `β` on `W`: an isomorphism of topological
-groups `X × Y ≃ₜ+ W` such that `β` is `1` on the images of `X × X` and of `Y × Y`, and such that
-`t ↦ (u ↦ β(u, t) ^ 2)` is an isomorphism of topological groups from `Y` onto the Pontryagin
-dual of `X`. The images of `X` and `Y` in `W` are closed subgroups when `X` and `Y` are `T₁`. -/
+/-- A _Lagrangian decomposition_ of a Heisenberg datum {lean}`β` on {lean}`W`: an isomorphism of
+topological groups {lean}`X × Y ≃ₜ+ W` such that {lean}`β` is $`1` on the images of $`X \times X`
+and of $`Y \times Y`, and such that $`t \mapsto (u \mapsto \beta(u, t)^2)` is an isomorphism of
+topological groups from {lean}`Y` onto the Pontryagin dual of {lean}`X`. The images of {lean}`X` and
+{lean}`Y` in {lean}`W` are closed subgroups when {lean}`X` and {lean}`Y` are $`T_1`. -/
 structure LagrangianDecomposition (X Y : Type*) [AddCommGroup X] [TopologicalSpace X]
     [AddCommGroup Y] [TopologicalSpace Y] where
-  /-- The decomposition `X × Y ≃ₜ+ W`. -/
+  /-- The decomposition {lean}`X × Y ≃ₜ+ W`. -/
   equiv : X × Y ≃ₜ+ W
-  /-- `β` is `1` on `X × X`. -/
+  /-- {lean}`β` is $`1` on $`X \times X`. -/
   apply_inl_inl (u u' : X) : β (equiv (u, 0)) (equiv (u', 0)) = 1
-  /-- `β` is `1` on `Y × Y`. -/
+  /-- {lean}`β` is $`1` on $`Y \times Y`. -/
   apply_inr_inr (t t' : Y) : β (equiv (0, t)) (equiv (0, t')) = 1
-  /-- `t ↦ (u ↦ β(u, t) ^ 2)` is an isomorphism of topological groups from `Y` onto the
-  Pontryagin dual of `X`. -/
+  /-- $`t \mapsto (u \mapsto \beta(u, t)^2)` is an isomorphism of topological groups from {lean}`Y`
+  onto the Pontryagin dual of {lean}`X`. -/
   exists_continuousMulEquiv_pontryaginDual :
     ∃ d : Multiplicative Y ≃ₜ* PontryaginDual (Multiplicative X),
       ∀ t u, (d (ofAdd t) (ofAdd u) : ℂ) = β (equiv (u, 0)) (equiv (0, t)) ^ 2
@@ -94,9 +105,10 @@ private theorem equiv_inr_add (t t' : Y) :
     L.equiv (0, t + t') = L.equiv (0, t) + L.equiv (0, t') := by
   rw [← map_add, Prod.mk_add_mk, add_zero]
 
-/-- The phases of the Schrödinger operators satisfy the law of a representation of `β`: for
-`w = (s, t)` and `w' = (s', t')`,
-`β(s, t) β(s', t') β(s, t') ^ 2 = β(s + t, s' + t') β(s + s', t + t')`, by isotropy. -/
+/-- The phases of the Schrödinger operators satisfy the law of a representation of {lean}`β`: for
+$`w = (s, t)` and $`w' = (s', t')`,
+$`\beta(s, t) \beta(s', t') \beta(s, t')^2 = \beta(s + t, s' + t') \beta(s + s', t + t')`, by
+isotropy. -/
 private theorem phase_mul_phase (w w' : X × Y) :
     β (L.equiv (w.1, 0)) (L.equiv (0, w.2)) * β (L.equiv (w'.1, 0)) (L.equiv (0, w'.2)) *
         β (L.equiv (w.1, 0)) (L.equiv (0, w'.2)) ^ 2 =
@@ -114,7 +126,7 @@ private theorem phase_mul_phase (w w' : X × Y) :
       β (L.equiv (s, 0)) (L.equiv (0, t')) ^ 2)) *
       β.apply_mul_apply_swap (L.equiv (0, t)) (L.equiv (s', 0))
 
-/-- The value `β(u, t) ^ 2` as a point of the circle. -/
+/-- The value $`\beta(u, t)^2` as a point of the circle. -/
 private def phase (u : X) (t : Y) : Circle :=
   ⟨β (L.equiv (u, 0)) (L.equiv (0, t)) ^ 2, by simp [Submonoid.unitSphere]⟩
 
@@ -138,7 +150,7 @@ private theorem continuous_phase (u : X) : Continuous (L.phase u) := by
     fun_prop
   exact continuous_induced_rng.2 h
 
-/-- `t ↦ β(u, t) ^ 2`, written additively in the circle, as a `ℤ`-linear map. -/
+/-- $`t \mapsto \beta(u, t)^2`, written additively in the circle, as a $`\mathbb{Z}`-linear map. -/
 private def phaseRight (u : X) : Y →ₗ[ℤ] Additive Circle :=
   (AddMonoidHom.mk' (fun t ↦ Additive.ofMul (L.phase u t)) fun t t' ↦ by
     rw [phase_add_right, ofMul_mul]).toIntLinearMap
@@ -147,8 +159,8 @@ private theorem phaseRight_apply (u : X) (t : Y) :
     L.phaseRight u t = Additive.ofMul (L.phase u t) := by
   simp [phaseRight]
 
-/-- The pairing `(u, t) ↦ β(u, t) ^ 2`, written additively in the circle, as a `ℤ`-bilinear
-map. -/
+/-- The pairing $`(u, t) \mapsto \beta(u, t)^2`, written additively in the circle, as a
+$`\mathbb{Z}`-bilinear map. -/
 private def pairing : X →ₗ[ℤ] Y →ₗ[ℤ] Additive Circle :=
   (AddMonoidHom.mk' L.phaseRight fun u u' ↦ LinearMap.ext fun t ↦ by
     rw [LinearMap.add_apply, phaseRight_apply, phaseRight_apply, phaseRight_apply,
@@ -158,7 +170,8 @@ private theorem pairing_apply (u : X) (t : Y) :
     L.pairing u t = Additive.ofMul (L.phase u t) := by
   simp [pairing, phaseRight_apply]
 
-/-- The inclusion of the circle into `ℂ`, as an additive character of `Additive Circle`. -/
+/-- The inclusion of the circle into $`\mathbb{C}`, as an additive character of
+{lean}`Additive Circle`. -/
 private def circleChar : AddChar (Additive Circle) ℂ where
   toFun c := (Additive.toMul c : Circle)
   map_zero_eq_one' := by rw [toMul_zero, Circle.coe_one]
@@ -186,8 +199,8 @@ private theorem aestronglyMeasurable_circleChar_pairing (t : Y) :
   simp only [circleChar_pairing]
   exact Continuous.aestronglyMeasurable (by fun_prop)
 
-/-- The operator `φ ↦ (u ↦ β(u, t) ^ 2 * φ(u + s))` on `Lᵖ(X, μ)`, for `w = (s, t)`: the polarized
-Schrödinger operator of `(0, w)`. -/
+/-- The operator $`\varphi \mapsto (u \mapsto \beta(u, t)^2 \cdot \varphi(u + s))` on
+$`L^p(X, \mu)`, for $`w = (s, t)`: the polarized Schrödinger operator of $`(0, w)`. -/
 private def modTrans (w : X × Y) : Lp ℂ p μ →ₗᵢ[ℂ] Lp ℂ p μ where
   toLinearMap := L.pairing.polarizedSchroedingerLp circleChar ℂ μ p norm_circleChar
     (L.aestronglyMeasurable_circleChar_pairing μ)
@@ -211,8 +224,8 @@ private theorem coeFn_modTrans (w : X × Y) (f : Lp ℂ p μ) :
   simp only [modTrans, LinearIsometry.coe_mk, hu]
   simp [circleChar_pairing]
 
-/-- The Schrödinger operator of `L.equiv w`, for `w = (s, t)`:
-`φ ↦ (u ↦ β(s, t) * β(u, t) ^ 2 * φ(u + s))`. -/
+/-- The Schrödinger operator of {lean}`L.equiv w`, for $`w = (s, t)`:
+$`\varphi \mapsto (u \mapsto \beta(s, t) \cdot \beta(u, t)^2 \cdot \varphi(u + s))`. -/
 private def op (w : X × Y) : Lp ℂ p μ →L[ℂ] Lp ℂ p μ :=
   β (L.equiv (w.1, 0)) (L.equiv (0, w.2)) • (L.modTrans μ p w).toContinuousLinearMap
 
@@ -254,12 +267,14 @@ private theorem continuous_op_uncurry (hp : p ≠ ∞) :
   have hc : Continuous fun w : X × Y ↦ β (L.equiv (w.1, 0)) (L.equiv (0, w.2)) := by fun_prop
   exact (hc.smul (L.continuous_modTrans_apply μ p hp f)).comp L.equiv.symm.continuous
 
-/-- **The Schrödinger representation** of `β` on `Lᵖ(X, μ)`, `p < ∞`, attached to a Lagrangian
-decomposition `L` and a translation-invariant measure `μ` on `X` that is locally finite and inner
-regular for sets of finite measure (for instance a Haar measure on a second countable locally
-compact group): `(ϱ(s + t) φ)(u) = β(s, t) * β(u, t) ^ 2 * φ(u + s)` for `s, u ∈ X` and `t ∈ Y`
-(`TauCeti.HeisenbergDatum.LagrangianDecomposition.coeFn_schroedinger`). For `p = 2` the operators
-are unitary (`TauCeti.HeisenbergDatum.Representation.apply_mem_unitary`). -/
+/-- *The Schrödinger representation* of {lean}`β` on $`L^p(X, \mu)`, $`p < \infty`, attached to a
+Lagrangian decomposition {lean}`L` and a translation-invariant measure {lean}`μ` on {lean}`X` that
+is locally finite and inner regular for sets of finite measure (for instance a Haar measure on a
+second countable locally compact group):
+$`(\varrho(s + t)\varphi)(u) = \beta(s, t) \cdot \beta(u, t)^2 \cdot \varphi(u + s)` for
+$`s, u \in X` and $`t \in Y`
+({forward}`TauCeti.HeisenbergDatum.LagrangianDecomposition.coeFn_schroedinger`). For $`p = 2` the
+operators are unitary ({name}`TauCeti.HeisenbergDatum.Representation.apply_mem_unitary`). -/
 def schroedinger (hp : p ≠ ∞) : β.Representation (Lp ℂ p μ) where
   toFun z := L.op μ p (L.equiv.symm z)
   apply_apply' z z' f := by
@@ -274,8 +289,8 @@ private theorem schroedinger_apply_eq_op (hp : p ≠ ∞) (z : W) :
     L.schroedinger μ p hp z = L.op μ p (L.equiv.symm z) :=
   (rfl)
 
-/-- The Schrödinger operator of `s + t` is almost everywhere
-`φ ↦ (u ↦ β(s, t) * β(u, t) ^ 2 * φ(u + s))`. -/
+/-- The Schrödinger operator of $`s + t` is almost everywhere
+$`\varphi \mapsto (u \mapsto \beta(s, t) \cdot \beta(u, t)^2 \cdot \varphi(u + s))`. -/
 theorem coeFn_schroedinger (hp : p ≠ ∞) (s : X) (t : Y) (f : Lp ℂ p μ) :
     L.schroedinger μ p hp (L.equiv (s, t)) f =ᵐ[μ] fun u ↦
       β (L.equiv (s, 0)) (L.equiv (0, t)) * β (L.equiv (u, 0)) (L.equiv (0, t)) ^ 2 *

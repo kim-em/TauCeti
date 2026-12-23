@@ -8,66 +8,73 @@ module
 public import Mathlib.Analysis.Hofer
 public import TauCeti.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hofer's lemma on a ball and rescaling where derivatives blow up
 
-Hofer's lemma (`hofer` in Mathlib) moves a point `x` of a complete metric space, by at most `2 ε`,
-to a point `x'` at which a continuous nonnegative function `ϕ` controls itself on a whole ball:
-`ϕ ≤ 2 ϕ(x')` on the ball of radius `ε' ≤ ε` about `x'`, while `ε ϕ(x) ≤ ε' ϕ(x')`. It is the
-device that turns blow-up of the derivatives of a sequence of maps into a rescaled sequence with
-uniformly bounded derivatives, the first step in extracting bubbles in Gromov compactness.
+Hofer's lemma ({name}`hofer` in Mathlib) moves a point $`x` of a complete metric space, by at most
+$`2 \varepsilon`, to a point $`x'` at which a continuous nonnegative function $`\phi` controls
+itself on a whole ball: $`\phi \le 2 \phi(x')` on the ball of radius $`\varepsilon' \le \varepsilon`
+about $`x'`, while $`\varepsilon \phi(x) \le \varepsilon' \phi(x')`. It is the device that turns
+blow-up of the derivatives of a sequence of maps into a rescaled sequence with uniformly bounded
+derivatives, the first step in extracting bubbles in Gromov compactness.
 
-The maps arising there are only defined, or only `C¹`, near the point of blow-up, so this file
-first localizes the lemma: `ϕ` only needs to be continuous and nonnegative on the closed ball of
-radius `3 ε` about `x`, which contains every point the lemma looks at
-(`TauCeti.hofer_of_continuousOn_closedBall`).
+The maps arising there are only defined, or only $`C^1`, near the point of blow-up, so this file
+first localizes the lemma: $`\phi` only needs to be continuous and nonnegative on the closed ball of
+radius $`3 \varepsilon` about $`x`, which contains every point the lemma looks at
+({forward}`TauCeti.hofer_of_continuousOn_closedBall`).
 
-Applied along a sequence of functions `ϕ i`, continuous and nonnegative on a closed ball about
-`x₀`, with `ϕ i (x i) → ∞` at points `x i → x₀`, it gives centres `c i → x₀` and radii `ρ i → 0`
-with `ρ i * ϕ i (c i) → ∞` and `ϕ i ≤ 2 ϕ i (c i)` on the ball of radius `ρ i` about `c i`
-(`TauCeti.exists_tendsto_hofer`).
+Applied along a sequence of functions $`\phi i`, continuous and nonnegative on a closed ball about
+$`x_0`, with $`\phi(i, x(i)) \to \infty` at points $`x i \to x_0`, it gives centres $`c i \to x_0`
+and radii $`\rho i \to 0` with $`\rho(i) \cdot \phi(i, c(i)) \to \infty` and
+$`\phi(i) \le 2 \phi(i, c(i))` on the ball of radius $`\rho i` about $`c(i)`
+({forward}`TauCeti.exists_tendsto_hofer`).
 
 Bubbling at the boundary of a domain needs the same lemma for functions that are only defined, or
-only continuous, on a complete subset `S`, such as the norms of the derivatives within the closed
-upper half-plane of maps that are only `C¹` up to its boundary. Hofer's lemma applies on `S`
-itself, and gives centres `c i ∈ S → x₀` and scales `ε i → 0` with `ε i * ϕ i (c i) = 1` and
-`ε i * ϕ i ≤ 2` at the points of `S` within `ε i * R i` of `c i`, where `R i → ∞` and
-`ε i * R i → 0` (`TauCeti.exists_tendsto_mul_rescale_le_of_isComplete`).
+only continuous, on a complete subset $`S`, such as the norms of the derivatives within the closed
+upper half-plane of maps that are only $`C^1` up to its boundary. Hofer's lemma applies on $`S`
+itself, and gives centres $`c i \in S \to x_0` and scales $`\varepsilon i \to 0` with
+$`\varepsilon(i) \cdot \phi(i, c(i)) = 1` and $`\varepsilon(i) \cdot \phi(i) \le 2` at the points of
+$`S` within $`\varepsilon(i) \cdot R(i)` of $`c(i)`, where $`R i \to \infty` and
+$`\varepsilon(i) \cdot R(i) \to 0` ({forward}`TauCeti.exists_tendsto_mul_rescale_le_of_isComplete`).
 
-For the derivatives `ϕ i = ‖du i‖` of maps `u i` from a complete real normed space to a real
-normed space, rescaling by `ε i = 1 / ‖du i (c i)‖` gives maps `v i (w) = u i (c i + ε i w)` whose
-derivatives have norm one at the origin and norm at most two on balls of radii `R i → ∞`, while the
-rescaled balls `c i + ε i • closedBall 0 (R i)` shrink to the point of blow-up
-(`TauCeti.exists_tendsto_norm_fderiv_rescale_le`). This is the normalization of
-McDuff–Salamon, Section 4.2. Extracting a convergent subsequence of the rescaled maps needs
-elliptic estimates for the equation they solve and is not part of this file.
+For the derivatives $`\phi i = \|du i\|` of maps $`u(i)` from a complete real normed space to a real
+normed space, rescaling by $`\varepsilon i = 1 / \|du i (c i)\|` gives maps
+$`v(i, w) = u(i, c(i) + \varepsilon(i) w)` whose derivatives have norm one at the origin and norm at
+most two on balls of radii $`R i \to \infty`, while the rescaled balls
+$`c(i) + \varepsilon(i) \cdot \operatorname{closedBall}(0, R(i))` shrink to the point of blow-up
+({forward}`TauCeti.exists_tendsto_norm_fderiv_rescale_le`). This is the normalization of
+McDuff–Salamon, Section 4.2. Extracting a convergent subsequence of the rescaled maps needs elliptic
+estimates for the equation they solve and is not part of this file.
 
-The same rescaling applies to any function `e i` that scales by `ε ^ 2` under `w ↦ c + ε • w`,
-such as the energy density of a map into a manifold, which needs no norm on the target. Applying
-this normalization to `√(e i)` gives centres and scales for which `ε i ^ 2 * e i (c i) = 1` and
-`ε i ^ 2 * e i ≤ 4` on the rescaled balls of radii `R i → ∞`
-(`TauCeti.exists_tendsto_sq_mul_rescale_le`).
+The same rescaling applies to any function $`e(i)` that scales by $`\varepsilon^2` under
+$`w \mapsto c + \varepsilon \cdot w`, such as the energy density of a map into a manifold, which
+needs no norm on the target. Applying this normalization to $`\sqrt{e i}` gives centres and scales
+for which $`\varepsilon(i)^2 \cdot e(i, c(i)) = 1` and $`\varepsilon(i)^2 \cdot e(i) \le 4` on the
+rescaled balls of radii $`R i \to \infty` ({forward}`TauCeti.exists_tendsto_sq_mul_rescale_le`).
 
 ## Main results
 
-* `TauCeti.hofer_of_continuousOn_closedBall`: Hofer's lemma for a function continuous on a closed
-  ball.
-* `TauCeti.exists_tendsto_hofer`: Hofer's lemma along a sequence of functions blowing up at a
-  point.
-* `TauCeti.exists_tendsto_mul_rescale_le_of_isComplete`: Hofer's rescaling for functions blowing
-  up at a point of a complete set, with centres in the set.
-* `TauCeti.exists_tendsto_norm_fderiv_rescale_le`: rescaling maps whose derivatives blow up at a
-  point to maps with derivatives of norm one at the origin and at most two on growing balls.
-* `TauCeti.exists_tendsto_sq_mul_rescale_le`: the same normalization for a function blowing up at
-  a point, read as a density scaling by `ε ^ 2`.
+* {forward}`TauCeti.hofer_of_continuousOn_closedBall`: Hofer's lemma for a function continuous on a
+  closed ball.
+* {forward}`TauCeti.exists_tendsto_hofer`: Hofer's lemma along a sequence of functions blowing up at
+  a point.
+* {forward}`TauCeti.exists_tendsto_mul_rescale_le_of_isComplete`: Hofer's rescaling for functions
+  blowing up at a point of a complete set, with centres in the set.
+* {forward}`TauCeti.exists_tendsto_norm_fderiv_rescale_le`: rescaling maps whose derivatives blow up
+  at a point to maps with derivatives of norm one at the origin and at most two on growing balls.
+* {forward}`TauCeti.exists_tendsto_sq_mul_rescale_le`: the same normalization for a function blowing
+  up at a point, read as a density scaling by $`\varepsilon^2`.
 
 ## References
 
-* H. Hofer and C. Viterbo, *The Weinstein conjecture in the presence of holomorphic spheres*,
+* H. Hofer and C. Viterbo, _The Weinstein conjecture in the presence of holomorphic spheres_,
   Comm. Pure Appl. Math. 45 (1992), 583–622.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.2 (rescaling at a point where the derivatives
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.2 (rescaling at a point where the derivatives
   blow up) and Section 4.6 (Hofer's lemma).
 -/
 
@@ -81,9 +88,11 @@ section Hofer
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 
-/-- **Hofer's lemma on a closed ball.** Let `ϕ` be continuous and nonnegative on the closed ball
-of radius `3 ε` about `x`. Then there are `0 < ε' ≤ ε` and a point `x'` within `2 ε` of `x` with
-`ε ϕ(x) ≤ ε' ϕ(x')` and `ϕ ≤ 2 ϕ(x')` on the closed ball of radius `ε'` about `x'`. -/
+/-- *Hofer's lemma on a closed ball.* Let {lean}`ϕ` be continuous and nonnegative on the closed ball
+of radius $`3 \varepsilon` about {lean}`x`. Then there are $`0 < \varepsilon' \le \varepsilon` and a
+point $`x'` within $`2 \varepsilon` of {lean}`x` with
+$`\varepsilon \phi(x) \le \varepsilon' \phi(x')` and $`\phi \le 2 \phi(x')` on the closed ball of
+radius $`\varepsilon'` about $`x'`. -/
 theorem hofer_of_continuousOn_closedBall (x : X) {ε : ℝ} (hε : 0 < ε) {ϕ : X → ℝ}
     (hϕ : ContinuousOn ϕ (closedBall x (3 * ε))) (hϕ₀ : ∀ y ∈ closedBall x (3 * ε), 0 ≤ ϕ y) :
     ∃ ε' > 0, ∃ x' : X, ε' ≤ ε ∧ dist x' x ≤ 2 * ε ∧ ε * ϕ x ≤ ε' * ϕ x' ∧
@@ -104,11 +113,12 @@ theorem hofer_of_continuousOn_closedBall (x : X) {ε : ℝ} (hε : 0 < ε) {ϕ :
 
 variable {ι : Type*} {l : Filter ι}
 
-/-- **Hofer's lemma along a sequence blowing up at a point.** Let the functions `ϕ i` be continuous
-and nonnegative on a closed ball about `x₀`, and let `ϕ i (x i) → ∞` along points `x i → x₀`.
-Then there are centres `c i → x₀` and radii `ρ i > 0` with `ρ i → 0` and `ρ i * ϕ i (c i) → ∞`,
-such that eventually `ϕ i (x i) ≤ ϕ i (c i)` and `ϕ i ≤ 2 ϕ i (c i)` on the closed ball of radius
-`ρ i` about `c i`. -/
+/-- *Hofer's lemma along a sequence blowing up at a point.* Let the functions $`\phi i` be
+continuous and nonnegative on a closed ball about {lean}`x₀`, and let $`\phi(i, x(i)) \to \infty`
+along points $`x i \to x_0`. Then there are centres $`c i \to x_0` and radii $`\rho i > 0` with
+$`\rho i \to 0` and $`\rho(i) \cdot \phi(i, c(i)) \to \infty`, such that eventually
+$`\phi(i, x(i)) \le \phi(i, c(i))` and $`\phi(i) \le 2 \phi(i, c(i))` on the closed ball of radius
+$`\rho i` about $`c(i)`. -/
 theorem exists_tendsto_hofer {ϕ : ι → X → ℝ} {x : ι → X} {x₀ : X} {r : ℝ} (hr : 0 < r)
     (hϕ : ∀ i, ContinuousOn (ϕ i) (closedBall x₀ r)) (hϕ₀ : ∀ i, ∀ y ∈ closedBall x₀ r, 0 ≤ ϕ i y)
     (hx : Tendsto x l (𝓝 x₀)) (hϕx : Tendsto (fun i ↦ ϕ i (x i)) l atTop) :
@@ -166,16 +176,18 @@ section CompleteSet
 
 variable {X : Type*} [MetricSpace X] {ι : Type*} {l : Filter ι}
 
-/-- **Rescaling within a complete set where a function blows up.** Let `S` be a complete subset of
-a metric space, let the functions `ϕ i` be continuous and nonnegative on `S ∩ closedBall x₀ r` for
-some `r > 0`, and let `ϕ i (x i) → ∞` along points `x i ∈ S` tending to `x₀ ∈ S`. Then there are
-centres `c i ∈ S` with `c i → x₀`, scales `ε i > 0` with `ε i → 0` and radii `R i → ∞` with
-`ε i * R i → 0`, such that eventually `ε i * ϕ i (c i) = 1` and `ε i * ϕ i y ≤ 2` at every `y ∈ S`
-within `ε i * R i` of `c i`.
+/-- *Rescaling within a complete set where a function blows up.* Let {lean}`S` be a complete subset
+of a metric space, let the functions $`\phi i` be continuous and nonnegative on
+{lean}`S ∩ closedBall x₀ r` for some $`r > 0`, and let $`\phi(i, x(i)) \to \infty` along points
+$`x i \in S` tending to $`x_0 \in S`. Then there are centres $`c i \in S` with $`c i \to x_0`,
+scales $`\varepsilon i > 0` with $`\varepsilon i \to 0` and radii $`R i \to \infty` with
+$`\varepsilon(i) \cdot R(i) \to 0`, such that eventually $`\varepsilon(i) \cdot \phi(i, c(i)) = 1`
+and $`\varepsilon(i) \cdot \phi(i, y) \le 2` at every $`y \in S` within $`\varepsilon(i) \cdot R(i)`
+of $`c(i)`.
 
-For instance, `S` may be a closed subset of a complete space, such as the closed upper half-plane,
-where the norms of the derivatives within `S` of maps that are only `C¹` up to its boundary are
-continuous. -/
+For instance, {lean}`S` may be a closed subset of a complete space, such as the closed upper
+half-plane, where the norms of the derivatives within {lean}`S` of maps that are only $`C^1` up to
+its boundary are continuous. -/
 theorem exists_tendsto_mul_rescale_le_of_isComplete {S : Set X} (hS : IsComplete S)
     {ϕ : ι → X → ℝ} {x : ι → X} {x₀ : X} {r : ℝ} (hr : 0 < r) (hx₀ : x₀ ∈ S)
     (hϕ : ∀ i, ContinuousOn (ϕ i) (S ∩ closedBall x₀ r))
@@ -221,15 +233,17 @@ section Rescale
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {ι : Type*} {l : Filter ι}
 
-/-- **Rescaling where a quadratic density blows up.** Let the functions `e i` be continuous on a
-closed ball about `z₀`, and let `e i (z i) → ∞` along points `z i → z₀`. Then there are centres
-`c i → z₀`, scales `ε i > 0` with `ε i → 0` and radii `R i → ∞` with `ε i * R i → 0`, such that
-eventually `ε i ^ 2 * e i (c i) = 1` and `ε i ^ 2 * e i (c i + ε i • w) ≤ 4` whenever
-`‖w‖ ≤ R i`.
+/-- *Rescaling where a quadratic density blows up.* Let the functions $`e(i)` be continuous on a
+closed ball about {lean}`z₀`, and let $`e(i, z(i)) \to \infty` along points $`z i \to z_0`. Then
+there are centres $`c i \to z_0`, scales $`\varepsilon i > 0` with $`\varepsilon i \to 0` and radii
+$`R i \to \infty` with $`\varepsilon(i) \cdot R(i) \to 0`, such that eventually
+$`\varepsilon(i)^2 \cdot e(i, c(i)) = 1` and
+$`\varepsilon(i)^2 \cdot e(i, c(i) + \varepsilon(i) \cdot w) \le 4` whenever $`\|w\| \le R i`.
 
-A density which scales by `ε ^ 2` under the rescaling `w ↦ c + ε • w`, such as the energy density
-of a map from the plane, is therefore equal to one at the origin for the rescaled maps and at most
-four on the closed balls of radius `R i`. No sign condition on `e i` is needed. -/
+A density which scales by $`\varepsilon^2` under the rescaling $`w \mapsto c + \varepsilon \cdot w`,
+such as the energy density of a map from the plane, is therefore equal to one at the origin for the
+rescaled maps and at most four on the closed balls of radius $`R(i)`. No sign condition on $`e(i)`
+is needed. -/
 theorem exists_tendsto_sq_mul_rescale_le {e : ι → E → ℝ} {z : ι → E} {z₀ : E} {r : ℝ}
     (hr : 0 < r) (he : ∀ i, ContinuousOn (e i) (closedBall z₀ r))
     (hz : Tendsto z l (𝓝 z₀)) (hblow : Tendsto (fun i ↦ e i (z i)) l atTop) :
@@ -258,11 +272,12 @@ theorem exists_tendsto_sq_mul_rescale_le {e : ι → E → ℝ} {z : ι → E} {
       nlinarith [mul_nonneg (hε i).le (Real.sqrt_nonneg (e i (c i + ε i • w)))]
     · nlinarith [sq_nonneg (ε i)]
 
-/-- **Rescaling where derivatives blow up.** Let the derivatives of maps `u i` be continuous on a
-closed ball about `z₀`, and let `‖du i (z i)‖ → ∞` along points `z i → z₀`. Then there are centres
-`c i → z₀`, scales `ε i > 0` with `ε i → 0` and radii `R i → ∞` with `ε i * R i → 0`, such that
-eventually the rescaled maps `w ↦ u i (c i + ε i • w)` have derivative of norm one at the origin
-and derivatives of norm at most two on the closed ball of radius `R i`. -/
+/-- *Rescaling where derivatives blow up.* Let the derivatives of maps $`u(i)` be continuous on a
+closed ball about {lean}`z₀`, and let $`\|du i (z i)\| \to \infty` along points $`z i \to z_0`. Then
+there are centres $`c i \to z_0`, scales $`\varepsilon i > 0` with $`\varepsilon i \to 0` and radii
+$`R i \to \infty` with $`\varepsilon(i) \cdot R(i) \to 0`, such that eventually the rescaled maps
+$`w \mapsto u(i, c(i) + \varepsilon(i) \cdot w)` have derivative of norm one at the origin and
+derivatives of norm at most two on the closed ball of radius $`R(i)`. -/
 theorem exists_tendsto_norm_fderiv_rescale_le {u : ι → E → F} {z : ι → E} {z₀ : E} {r : ℝ}
     (hr : 0 < r) (hu : ∀ i, ContinuousOn (fderiv ℝ (u i)) (closedBall z₀ r))
     (hz : Tendsto z l (𝓝 z₀)) (hblow : Tendsto (fun i ↦ ‖fderiv ℝ (u i) (z i)‖) l atTop) :

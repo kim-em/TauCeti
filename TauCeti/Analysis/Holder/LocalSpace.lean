@@ -12,83 +12,102 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Topology.Compactness.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The local Hölder spaces `C^{k,α}_loc(Ω)`
+# The local Hölder spaces $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`
 
-For an open set `Ω` of a real normed space `E`, this file constructs the space
-`C^{k,α}_loc(Ω, F)` of maps `Ω → F` that are `C^{k,α}` near every compact subset of `Ω`, with its
-compact-exhaustion topology. An element is a function `f` on `Ω` such that every compact `K ⊆ Ω`
-has an open neighbourhood `U ⊆ Ω` on which `f` lies in the Banach space `C^{k,α}(U)` of
-`TauCeti.CkHolderSpaceOn`. On a finite-dimensional `E` these are exactly the functions that are
-`C^k` on `Ω` and whose `k`-th derivative is `α`-Hölder on every compact subset of `Ω`
-(`TauCeti.CkHolderSpaceLoc.ofContDiffOn`, `TauCeti.CkHolderSpaceLoc.contDiffOn` and
-`TauCeti.CkHolderSpaceLoc.exists_holderOnWith_iteratedFDeriv`; a real normed space is locally
-compact exactly when it is finite dimensional): this is the space written
-`C^{k,α}(Ω)` in Gilbarg–Trudinger, Section 4.1. For `α ≤ 1` it contains every function of class
-`C^{k+1}` on `Ω` (`TauCeti.CkHolderSpaceLoc.exists_eq_of_contDiffOn`), and for every `α` every
-function that is constant near each point of `Ω`
-(`TauCeti.CkHolderSpaceLoc.exists_eq_of_eventuallyEq`).
+For an open set $`\Omega` of a real normed space $`E`, this file constructs the space
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)` of maps $`\Omega \to F` that are $`C^{k,\alpha}` near
+every compact subset of $`\Omega`, with its compact-exhaustion topology. An element is a function
+$`f` on $`\Omega` such that every compact $`K \subseteq \Omega` has an open neighbourhood
+$`U \subseteq \Omega` on which $`f` lies in the Banach space $`C^{k,\alpha}(U)` of
+{name}`TauCeti.CkHolderSpaceOn`. On a finite-dimensional $`E` these are exactly the functions that
+are $`C^k` on $`\Omega` and whose $`k`-th derivative is $`\alpha`-Hölder on every compact subset of
+$`\Omega` ({forward}`TauCeti.CkHolderSpaceLoc.ofContDiffOn`,
+{forward}`TauCeti.CkHolderSpaceLoc.contDiffOn` and
+{forward}`TauCeti.CkHolderSpaceLoc.exists_holderOnWith_iteratedFDeriv`; a real normed space is
+locally compact exactly when it is finite dimensional): this is the space written
+$`C^{k,\alpha}(\Omega)` in Gilbarg–Trudinger, Section 4.1. For $`\alpha \le 1` it contains every
+function of class $`C^{k+1}` on $`\Omega`
+({forward}`TauCeti.CkHolderSpaceLoc.exists_eq_of_contDiffOn`), and for every $`\alpha` every
+function that is constant near each point of $`\Omega`
+({forward}`TauCeti.CkHolderSpaceLoc.exists_eq_of_eventuallyEq`).
 
 The topology is the coarsest one making every restriction map
-`C^{k,α}_loc(Ω) → C^{k,α}(U)` continuous, where `U` runs over the open sets with compact closure
-contained in `Ω`. Since the `C^{k,α}(U)` norm is the sum of the supremum norms over `U` of the
-derivatives through order `k` and the Hölder seminorm over `U` of the `k`-th derivative, this is
-the locally convex topology of these seminorms on the relatively compact open subsets of `Ω`. When
-`E` is finite dimensional, a countable compact exhaustion of `Ω` already generates it, so the space
-is metrizable; with a Banach codomain it is complete, hence a Fréchet space. When `E` is not
-locally compact, that is infinite dimensional, the empty set is the only open set with compact
-closure, so the topology is indiscrete: the construction is meaningful only for
-finite-dimensional `E`.
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega) \to C^{k,\alpha}(U)` continuous, where $`U` runs over the open
+sets with compact closure contained in $`\Omega`. Since the $`C^{k,\alpha}(U)` norm is the sum of
+the supremum norms over $`U` of the derivatives through order $`k` and the Hölder seminorm over $`U`
+of the $`k`-th derivative, this is the locally convex topology of these seminorms on the relatively
+compact open subsets of $`\Omega`. When $`E` is finite dimensional, a countable compact exhaustion
+of $`\Omega` already generates it, so the space is metrizable; with a Banach codomain it is
+complete, hence a Fréchet space. When $`E` is not locally compact, that is infinite dimensional, the
+empty set is the only open set with compact closure, so the topology is indiscrete: the construction
+is meaningful only for finite-dimensional $`E`.
 
-`C^{k,α}_loc(Ω)` is not the Banach space `C^{k,α}(Ω)` of `TauCeti.CkHolderSpaceOn`, which asks
-for bounded derivatives and a global Hölder seminorm over all of `Ω`; the latter includes
-continuously into the former (`TauCeti.CkHolderSpaceOn.toLocL`). On `Ω = (-1, 0) ∪ (0, 1)` the
-sign function lies in `C^{0,α}_loc(Ω)` but not in `C^{0,α}(Ω)`, and on `(0, 1)` the function
-`x ↦ 1 / x` lies in every `C^{k,α}_loc` with `α ≤ 1` but is unbounded
-(`TauCeti.exists_ckHolderSpaceLoc_eq_sign`, `TauCeti.exists_ckHolderSpaceLoc_eq_inv`). Nor is
-`C^{k,α}_loc(Ω)` a Banach space under some other norm: for `α ≤ 1`, nonempty `Ω` in a nontrivial
-finite-dimensional space and a nontrivial codomain `F`, no neighbourhood of zero is bounded
-(`TauCeti.CkHolderSpaceLoc.not_exists_isVonNBounded_mem_nhds_zero`), so no norm induces its
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is not the Banach space $`C^{k,\alpha}(\Omega)` of
+{name}`TauCeti.CkHolderSpaceOn`, which asks for bounded derivatives and a global Hölder seminorm
+over all of $`\Omega`; the latter includes continuously into the former
+({forward}`TauCeti.CkHolderSpaceOn.toLocL`). On $`\Omega = (-1, 0) \cup (0, 1)` the sign function
+lies in $`C^{0,\alpha}_{\mathrm{loc}}(\Omega)` but not in $`C^{0,\alpha}(\Omega)`, and on $`(0, 1)`
+the function $`x \mapsto 1 / x` lies in every $`C^{k,\alpha}_{\mathrm{loc}}` with $`\alpha \le 1`
+but is unbounded
+({name (scope := "TauCeti.Analysis.Holder.Examples")}`TauCeti.exists_ckHolderSpaceLoc_eq_sign`,
+{name (scope := "TauCeti.Analysis.Holder.Examples")}`TauCeti.exists_ckHolderSpaceLoc_eq_inv`). Nor
+is $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` a Banach space under some other norm: for $`\alpha \le 1`,
+nonempty $`\Omega` in a nontrivial finite-dimensional space and a nontrivial codomain $`F`, no
+neighbourhood of zero is bounded
+({forward}`TauCeti.CkHolderSpaceLoc.not_exists_isVonNBounded_mem_nhds_zero`), so no norm induces its
 topology.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceLoc k α Ω F`: the space `C^{k,α}_loc(Ω, F)` for `Ω : Opens E`.
-* `TauCeti.CkHolderSpaceLoc.IsLoc`: the defining property of an element of `C^{k,α}_loc(Ω, F)`.
-* `TauCeti.CkHolderSpaceLoc.mk`: the element defined by a function on `Ω` that lies in `C^{k,α}`
-  on an open neighbourhood in `Ω` of every compact subset of `Ω`.
-* `TauCeti.CkHolderSpaceLoc.exists_ckHolderSpaceOn`: every compact subset of `Ω` has an open
-  neighbourhood in `Ω` on which an element lies in `C^{k,α}`.
-* `TauCeti.CkHolderSpaceLoc.restrictL`: the continuous linear restriction map to `C^{k,α}(U)` for
-  an open `U` with compact closure contained in `Ω`; these maps define the topology
-  (`TauCeti.CkHolderSpaceLoc.continuous_iff`, `TauCeti.CkHolderSpaceLoc.tendsto_nhds_iff`).
-* `TauCeti.CkHolderSpaceLoc.ofContDiffOn`: on a finite-dimensional space, the element defined by
-  a function that is `C^k` on `Ω` with `k`-th derivative `α`-Hölder on every compact subset of `Ω`.
-* `TauCeti.CkHolderSpaceLoc.exists_eq_of_contDiffOn` and
-  `TauCeti.CkHolderSpaceLoc.exists_eq_of_eventuallyEq`: on a finite-dimensional space, functions
-  of class `C^{k+1}` on `Ω` (for `α ≤ 1`) and functions constant near each point of `Ω` (for every
-  `α`) lie in `C^{k,α}_loc(Ω)`.
-* `TauCeti.CkHolderSpaceLoc.instLocallyConvexSpace`, `TauCeti.CkHolderSpaceLoc.instT2Space`,
-  `TauCeti.CkHolderSpaceLoc.instCompleteSpace` and
-  `TauCeti.CkHolderSpaceLoc.instMetrizableSpace`: together with the topological vector space
-  structure, these make `C^{k,α}_loc(Ω, F)` a Fréchet space when `E` is finite dimensional and `F`
-  is complete.
-* `TauCeti.CkHolderSpaceLoc.not_exists_isVonNBounded_mem_nhds_zero`: for `α ≤ 1`, nonempty `Ω`,
-  `E` nontrivial and finite dimensional, and `F` nontrivial, `C^{k,α}_loc(Ω)` has no bounded
-  neighbourhood of zero, so it is not normable.
-* `TauCeti.CkHolderSpaceOn.toLocL`: the continuous inclusion `C^{k,α}(Ω) → C^{k,α}_loc(Ω)`.
+* {forward_lean}`TauCeti.CkHolderSpaceLoc k α Ω F`: the space
+  $`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)` for $`\Omega` an element of
+  {name}`TopologicalSpace.Opens` $`E`.
+* {forward}`TauCeti.CkHolderSpaceLoc.IsLoc`: the defining property of an element of
+  $`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)`.
+* {forward}`TauCeti.CkHolderSpaceLoc.mk`: the element defined by a function on $`\Omega` that lies
+  in $`C^{k,\alpha}` on an open neighbourhood in $`\Omega` of every compact subset of $`\Omega`.
+* {forward}`TauCeti.CkHolderSpaceLoc.exists_ckHolderSpaceOn`: every compact subset of $`\Omega` has
+  an open neighbourhood in $`\Omega` on which an element lies in $`C^{k,\alpha}`.
+* {forward}`TauCeti.CkHolderSpaceLoc.restrictL`: the continuous linear restriction map to
+  $`C^{k,\alpha}(U)` for an open $`U` with compact closure contained in $`\Omega`; these maps define
+  the topology ({forward}`TauCeti.CkHolderSpaceLoc.continuous_iff`,
+  {forward}`TauCeti.CkHolderSpaceLoc.tendsto_nhds_iff`).
+* {forward}`TauCeti.CkHolderSpaceLoc.ofContDiffOn`: on a finite-dimensional space, the element
+  defined by a function that is $`C^k` on $`\Omega` with $`k`-th derivative $`\alpha`-Hölder on
+  every compact subset of $`\Omega`.
+* {forward}`TauCeti.CkHolderSpaceLoc.exists_eq_of_contDiffOn` and
+  {forward}`TauCeti.CkHolderSpaceLoc.exists_eq_of_eventuallyEq`: on a finite-dimensional space,
+  functions of class $`C^{k+1}` on $`\Omega` (for $`\alpha \le 1`) and functions constant near each
+  point of $`\Omega` (for every $`\alpha`) lie in $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`.
+* {forward}`TauCeti.CkHolderSpaceLoc.instLocallyConvexSpace`,
+  {forward}`TauCeti.CkHolderSpaceLoc.instT2Space`,
+  {forward}`TauCeti.CkHolderSpaceLoc.instCompleteSpace` and
+  {forward}`TauCeti.CkHolderSpaceLoc.instMetrizableSpace`: together with the topological vector
+  space structure, these make $`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)` a Fréchet space when $`E` is
+  finite dimensional and $`F` is complete.
+* {forward}`TauCeti.CkHolderSpaceLoc.not_exists_isVonNBounded_mem_nhds_zero`: for $`\alpha \le 1`,
+  nonempty $`\Omega`, $`E` nontrivial and finite dimensional, and $`F` nontrivial,
+  $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` has no bounded neighbourhood of zero, so it is not
+  normable.
+* {forward}`TauCeti.CkHolderSpaceOn.toLocL`: the continuous inclusion
+  $`C^{k,\alpha}(\Omega) \to C^{k,\alpha}_{\mathrm{loc}}(\Omega)`.
 
 ## Implementation notes
 
 The topology, the uniform structure, the topological vector space and local convexity instances,
-`TauCeti.CkHolderSpaceLoc.continuous_iff` and the completeness argument through the uniform
-embedding into the product of the spaces `C^{k,α}(U)` follow Mathlib's `ContDiffMapSupportedIn`
-(`Mathlib/Analysis/Distribution/ContDiffMapSupportedIn.lean`).
+{forward}`TauCeti.CkHolderSpaceLoc.continuous_iff` and the completeness argument through the uniform
+embedding into the product of the spaces $`C^{k,\alpha}(U)` follow Mathlib's
+{name (scope := "Mathlib.Analysis.Distribution.ContDiffMapSupportedIn")}`ContDiffMapSupportedIn`
+({module -checked}`Mathlib.Analysis.Distribution.ContDiffMapSupportedIn`).
 
 ## References
 
-D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
 Section 4.1.
 -/
 
@@ -107,18 +126,19 @@ variable (k : ℕ) (α : ℝ≥0) {E : Type u} [NormedAddCommGroup E] [NormedSpa
   (Ω : Opens E) (F : Type v) [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 variable {Ω F} in
-/-- The defining property of an element of `C^{k,α}_loc(Ω, F)`: every compact subset of `Ω` has an
-open neighbourhood `U ⊆ Ω` on which `f` agrees with an element of `C^{k,α}(U, F)`. -/
+/-- The defining property of an element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)`: every compact
+subset of {lean}`Ω` has an open neighbourhood $`U \subseteq \Omega` on which {lean}`f` agrees with
+an element of $`C^{k,\alpha}(U, F)`. -/
 @[expose] def CkHolderSpaceLoc.IsLoc (f : Ω → F) : Prop :=
   ∀ K ⊆ (Ω : Set E), IsCompact K → ∃ U : Opens E, K ⊆ U ∧
     ∃ hU : U ≤ Ω, ∃ g : CkHolderSpaceOn k α U F, ∀ x : U, g x = f ⟨x, hU x.property⟩
 
-/-- The space `C^{k,α}_loc(Ω, F)` of maps `f : Ω → F` such that every compact subset of `Ω` has an
-open neighbourhood `U ⊆ Ω` on which `f` lies in `C^{k,α}(U, F)`. Its topology is the coarsest one
-making the restrictions to the open sets with compact closure in `Ω` continuous into
-`C^{k,α}(U, F)`. When `E` is not locally compact, that is infinite dimensional, the only such open
-set is empty and the topology is indiscrete, so the construction is meaningful only for
-finite-dimensional `E`. -/
+/-- The space $`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)` of maps $`f : \Omega \to F` such that every
+compact subset of {lean}`Ω` has an open neighbourhood $`U \subseteq \Omega` on which $`f` lies in
+$`C^{k,\alpha}(U, F)`. Its topology is the coarsest one making the restrictions to the open sets
+with compact closure in {lean}`Ω` continuous into $`C^{k,\alpha}(U, F)`. When {lean}`E` is not
+locally compact, that is infinite dimensional, the only such open set is empty and the topology is
+indiscrete, so the construction is meaningful only for finite-dimensional {lean}`E`. -/
 -- The module system requires exposure while the declarations below construct and project through
 -- this submodule alias. The `irreducible` attribute after the basic API restores the abstraction
 -- boundary.
@@ -144,37 +164,42 @@ variable {k α Ω F}
 private def equivSubtype : CkHolderSpaceLoc k α Ω F ≃ {f : Ω → F // IsLoc k α f} :=
   Equiv.refl _
 
-/-- `C^{k,α}_loc(Ω)` is an additive group under pointwise addition. -/
+/-- $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is an additive group under pointwise addition. -/
 instance instAddCommGroup : AddCommGroup (CkHolderSpaceLoc k α Ω F) := by
   unfold CkHolderSpaceLoc
   infer_instance
 
-/-- `C^{k,α}_loc(Ω)` is a real vector space under pointwise operations. -/
+/-- $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is a real vector space under pointwise operations. -/
 instance instModule : Module ℝ (CkHolderSpaceLoc k α Ω F) := by
   unfold CkHolderSpaceLoc
   infer_instance
 
-/-- The underlying function on `Ω` of an element of `C^{k,α}_loc(Ω)`. Use the coercion `⇑f`
-instead. -/
+/-- The underlying function on {lean}`Ω` of an element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`.
+Use the coercion {lean}`⇑f` instead. -/
 def toFun (f : CkHolderSpaceLoc k α Ω F) : Ω → F :=
   (equivSubtype f).val
 
-/-- An element of `C^{k,α}_loc(Ω)` is determined by its values on `Ω`. -/
+/-- An element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is determined by its values on {lean}`Ω`.
+-/
 theorem toFun_injective :
     Function.Injective (toFun (k := k) (α := α) (Ω := Ω) (F := F)) :=
   fun _ _ h ↦ equivSubtype.injective (Subtype.ext h)
 
-/-- An element of `C^{k,α}_loc(Ω)` is coerced to its underlying function on `Ω`. -/
+/-- An element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is coerced to its underlying function on
+{lean}`Ω`. -/
 instance instFunLike : FunLike (CkHolderSpaceLoc k α Ω F) Ω F where
   coe := toFun
   coe_injective := toFun_injective
 
-/-- `CkHolderSpaceLoc.toFun f` is equal to the coercion `⇑f` of `f` to a function. -/
+/-- {lean}`CkHolderSpaceLoc.toFun f` is equal to the coercion {lean}`⇑f` of {lean}`f` to a function.
+-/
 @[simp]
 theorem toFun_eq_coe (f : CkHolderSpaceLoc k α Ω F) : f.toFun = ⇑f :=
   (rfl)
 
-/-- Two elements of `C^{k,α}_loc(Ω)` are equal when their underlying functions agree on `Ω`. -/
+/-- Two elements of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` are equal when their underlying functions
+agree on {lean}`Ω`.
+-/
 @[ext]
 theorem ext {f g : CkHolderSpaceLoc k α Ω F} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext f g h
@@ -196,28 +221,28 @@ theorem coe_smul (c : ℝ) (f : CkHolderSpaceLoc k α Ω F) : ⇑(c • f) = c �
 
 attribute [irreducible] instAddCommGroup instModule _root_.TauCeti.CkHolderSpaceLoc
 
-/-- Every compact subset of `Ω` has an open neighbourhood `U ⊆ Ω` on which an element of
-`C^{k,α}_loc(Ω)` agrees with an element of `C^{k,α}(U)`. -/
+/-- Every compact subset of {lean}`Ω` has an open neighbourhood $`U \subseteq \Omega` on which an
+element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` agrees with an element of $`C^{k,\alpha}(U)`. -/
 theorem exists_ckHolderSpaceOn (f : CkHolderSpaceLoc k α Ω F) {K : Set E}
     (hKΩ : K ⊆ Ω) (hK : IsCompact K) :
     ∃ U : Opens E, K ⊆ U ∧ ∃ hU : U ≤ Ω, ∃ g : CkHolderSpaceOn k α U F,
       ∀ x : U, g x = f ⟨x, hU x.property⟩ :=
   (equivSubtype f).property K hKΩ hK
 
-/-- The element of `C^{k,α}_loc(Ω)` defined by a function `f` on `Ω` such that every compact
-subset of `Ω` has an open neighbourhood `U ⊆ Ω` on which `f` agrees with an element of
-`C^{k,α}(U)`. -/
+/-- The element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` defined by a function {lean}`f` on
+{lean}`Ω` such that every compact subset of {lean}`Ω` has an open neighbourhood
+$`U \subseteq \Omega` on which {lean}`f` agrees with an element of $`C^{k,\alpha}(U)`. -/
 def mk (f : Ω → F) (hf : IsLoc k α f) : CkHolderSpaceLoc k α Ω F :=
   equivSubtype.symm ⟨f, hf⟩
 
-/-- The underlying function of `mk f hf` is `f`. -/
+/-- The underlying function of {lean}`mk f hf` is {lean}`f`. -/
 @[simp]
 theorem mk_apply (f : Ω → F) (hf : IsLoc k α f) (x : Ω) :
     mk f hf x = f x :=
   (rfl)
 
-/-- On an open set whose closure is compact and contained in `Ω`, an element of `C^{k,α}_loc(Ω)`
-agrees with an element of `C^{k,α}(U)`. -/
+/-- On an open set whose closure is compact and contained in {lean}`Ω`, an element of
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` agrees with an element of $`C^{k,\alpha}(U)`. -/
 private theorem exists_restrict (f : CkHolderSpaceLoc k α Ω F) {U : Opens E}
     (hU : IsCompact (closure (U : Set E))) (hUΩ : closure (U : Set E) ⊆ Ω) :
     ∃ g : CkHolderSpaceOn k α U F, ∀ x : U, g x = f ⟨x, hUΩ (subset_closure x.property)⟩ := by
@@ -225,22 +250,22 @@ private theorem exists_restrict (f : CkHolderSpaceLoc k α Ω F) {U : Opens E}
   have hUV' : U ≤ V := fun x hx ↦ hUV (subset_closure hx)
   exact ⟨CkHolderSpaceOn.restrictL hUV' g, fun x ↦ by simp [hg]⟩
 
-/-- The restriction of an element of `C^{k,α}_loc(Ω)` to an open set with compact closure in `Ω`,
-as a function to `C^{k,α}(U)`. -/
+/-- The restriction of an element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` to an open set with
+compact closure in {lean}`Ω`, as a function to $`C^{k,\alpha}(U)`. -/
 private def restrictFun (U : Opens E) (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) (f : CkHolderSpaceLoc k α Ω F) : CkHolderSpaceOn k α U F :=
   (f.exists_restrict hU hUΩ).choose
 
-/-- The restriction to `U` has the same values on `U`. -/
+/-- The restriction to {lean}`U` has the same values on {lean}`U`. -/
 @[simp]
 private theorem restrictFun_apply (U : Opens E) (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) (f : CkHolderSpaceLoc k α Ω F) (x : U) :
     restrictFun U hU hUΩ f x = f ⟨x, hUΩ (subset_closure x.property)⟩ :=
   (f.exists_restrict hU hUΩ).choose_spec x
 
-/-- The restriction of an element of `C^{k,α}_loc(Ω)` to an open set with compact closure in `Ω`,
-as a linear map to `C^{k,α}(U)`. Use its continuous version `CkHolderSpaceLoc.restrictL` instead;
-this linear map only defines the topology. -/
+/-- The restriction of an element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` to an open set with
+compact closure in {lean}`Ω`, as a linear map to $`C^{k,\alpha}(U)`. Use its continuous version
+{forward}`CkHolderSpaceLoc.restrictL` instead; this linear map only defines the topology. -/
 def restrictLM (U : Opens E) (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) : CkHolderSpaceLoc k α Ω F →ₗ[ℝ] CkHolderSpaceOn k α U F where
   toFun := restrictFun U hU hUΩ
@@ -251,15 +276,15 @@ def restrictLM (U : Opens E) (hU : IsCompact (closure (U : Set E)))
     ext x
     simp
 
-/-- The linear restriction to `U` has the same values on `U`. -/
+/-- The linear restriction to {lean}`U` has the same values on {lean}`U`. -/
 private theorem restrictLM_apply (U : Opens E) (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) (f : CkHolderSpaceLoc k α Ω F) (x : U) :
     restrictLM U hU hUΩ f x = f ⟨x, hUΩ (subset_closure x.property)⟩ :=
   restrictFun_apply U hU hUΩ f x
 
 variable (Ω) in
-/-- The open sets whose closure is compact and contained in `Ω`; they index the restriction maps
-defining the topology. -/
+/-- The open sets whose closure is compact and contained in {lean}`Ω`; they index the restriction
+maps defining the topology. -/
 private abbrev Idx : Type u :=
   {U : Opens E // IsCompact (closure (U : Set E)) ∧ closure (U : Set E) ⊆ Ω}
 
@@ -268,7 +293,7 @@ private abbrev res (i : Idx Ω) : CkHolderSpaceLoc k α Ω F →ₗ[ℝ] CkHolde
   restrictLM i.val i.property.1 i.property.2
 
 /-- The compact-exhaustion topology: the coarsest topology making every restriction to an open
-set with compact closure in `Ω` continuous into `C^{k,α}(U)`. -/
+set with compact closure in {lean}`Ω` continuous into $`C^{k,\alpha}(U)`. -/
 -- The index type is spelled out here and in `instUniformSpace` rather than written as `Idx Ω`, and
 -- the maps as `restrictLM` rather than `res`, because a public instance body cannot mention the
 -- private abbreviations `Idx` and `res`.
@@ -288,40 +313,41 @@ private theorem uniformSpace_eq_iInf :
       ⨅ i : Idx Ω, UniformSpace.comap (res i) inferInstance :=
   UniformSpace.replaceTopology_eq _ UniformSpace.toTopologicalSpace_iInf.symm
 
-/-- `C^{k,α}_loc(Ω)` is a topological additive group. -/
+/-- $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is a topological additive group. -/
 instance instIsTopologicalAddGroup : IsTopologicalAddGroup (CkHolderSpaceLoc k α Ω F) :=
   isTopologicalAddGroup_iInf fun _ ↦ isTopologicalAddGroup_induced _
 
-/-- `C^{k,α}_loc(Ω)` is a uniform additive group. -/
+/-- $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is a uniform additive group. -/
 instance instIsUniformAddGroup : IsUniformAddGroup (CkHolderSpaceLoc k α Ω F) := by
   rw [uniformSpace_eq_iInf]
   exact isUniformAddGroup_iInf fun _ ↦ IsUniformAddGroup.comap _
 
-/-- Scalar multiplication on `C^{k,α}_loc(Ω)` is continuous. -/
+/-- Scalar multiplication on $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is continuous. -/
 instance instContinuousSMul : ContinuousSMul ℝ (CkHolderSpaceLoc k α Ω F) :=
   continuousSMul_iInf fun i ↦ continuousSMul_induced
     (restrictLM (k := k) (α := α) (F := F) i.val i.property.1 i.property.2)
 
-/-- `C^{k,α}_loc(Ω)` is locally convex: its topology is induced by the restriction maps to the
-normed spaces `C^{k,α}(U)`. -/
+/-- $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is locally convex: its topology is induced by the
+restriction maps to the normed spaces $`C^{k,\alpha}(U)`. -/
 instance instLocallyConvexSpace : LocallyConvexSpace ℝ (CkHolderSpaceLoc k α Ω F) :=
   LocallyConvexSpace.iInf fun _ ↦ LocallyConvexSpace.induced _
 
-/-- Restriction of an element of `C^{k,α}_loc(Ω)` to an open set `U` whose closure is compact and
-contained in `Ω`, as a continuous linear map to `C^{k,α}(U)`. -/
+/-- Restriction of an element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` to an open set {lean}`U`
+whose closure is compact and contained in {lean}`Ω`, as a continuous linear map to
+$`C^{k,\alpha}(U)`. -/
 def restrictL (U : Opens E) (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) : CkHolderSpaceLoc k α Ω F →L[ℝ] CkHolderSpaceOn k α U F where
   toLinearMap := restrictLM U hU hUΩ
   cont := continuous_iInf_dom (i := ⟨U, ⟨hU, hUΩ⟩⟩) continuous_induced_dom
 
-/-- The restriction to `U` has the same values on `U`. -/
+/-- The restriction to {lean}`U` has the same values on {lean}`U`. -/
 @[simp]
 theorem restrictL_apply (U : Opens E) (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) (f : CkHolderSpaceLoc k α Ω F) (x : U) :
     restrictL U hU hUΩ f x = f ⟨x, hUΩ (subset_closure x.property)⟩ :=
   restrictLM_apply U hU hUΩ f x
 
-/-- Restricting to `U` and then to a smaller `V` is restricting to `V`. -/
+/-- Restricting to {lean}`U` and then to a smaller {lean}`V` is restricting to {lean}`V`. -/
 @[simp]
 theorem restrictL_restrictL {U V : Opens E} (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) (h : V ≤ U) (f : CkHolderSpaceLoc k α Ω F) :
@@ -331,17 +357,17 @@ theorem restrictL_restrictL {U V : Opens E} (hU : IsCompact (closure (U : Set E)
   ext x
   simp
 
-/-- The universal property of the topology of `C^{k,α}_loc(Ω)`: a map into it is continuous if
-and only if its restrictions to the open sets with compact closure in `Ω` are continuous into
-`C^{k,α}(U)`. -/
+/-- The universal property of the topology of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`: a map into it
+is continuous if and only if its restrictions to the open sets with compact closure in {lean}`Ω` are
+continuous into $`C^{k,\alpha}(U)`. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X] (φ : X → CkHolderSpaceLoc k α Ω F) :
     Continuous φ ↔ ∀ (U : Opens E) (hU : IsCompact (closure (U : Set E)))
       (hUΩ : closure (U : Set E) ⊆ Ω), Continuous (restrictL U hU hUΩ ∘ φ) := by
   simp only [continuous_iInf_rng, continuous_induced_rng, Subtype.forall]
   exact ⟨fun h U hU hUΩ ↦ h U ⟨hU, hUΩ⟩, fun h U hU ↦ h U hU.1 hU.2⟩
 
-/-- Convergence in `C^{k,α}_loc(Ω)` is convergence in `C^{k,α}(U)` of the restrictions to every
-open set `U` with compact closure in `Ω`. -/
+/-- Convergence in $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is convergence in $`C^{k,\alpha}(U)` of
+the restrictions to every open set $`U` with compact closure in {lean}`Ω`. -/
 theorem tendsto_nhds_iff {ι : Type*} {l : Filter ι} {φ : ι → CkHolderSpaceLoc k α Ω F}
     {f : CkHolderSpaceLoc k α Ω F} :
     Tendsto φ l (𝓝 f) ↔ ∀ (U : Opens E) (hU : IsCompact (closure (U : Set E)))
@@ -350,8 +376,8 @@ theorem tendsto_nhds_iff {ι : Type*} {l : Filter ι} {φ : ι → CkHolderSpace
   simp only [nhds_iInf, nhds_induced, tendsto_iInf, tendsto_comap_iff, Subtype.forall]
   exact ⟨fun h U hU hUΩ ↦ h U ⟨hU, hUΩ⟩, fun h U hU ↦ h U hU.1 hU.2⟩
 
-/-- A function on the whole space that agrees with an element of `C^{k,α}_loc(Ω)` on `Ω` is `C^k`
-on `Ω`. -/
+/-- A function on the whole space that agrees with an element of
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` on {lean}`Ω` is $`C^k` on {lean}`Ω`. -/
 theorem contDiffOn (f : CkHolderSpaceLoc k α Ω F) {g : E → F} (hg : ∀ x : Ω, g x = f x) :
     ContDiffOn ℝ k g Ω := by
   refine contDiffOn_of_locally_contDiffOn fun x hx ↦ ?_
@@ -360,8 +386,10 @@ theorem contDiffOn (f : CkHolderSpaceLoc k α Ω F) {g : E → F} (hg : ∀ x : 
   exact ⟨U, U.isOpen, singleton_subset_iff.1 hxU,
     (g'.contDiffOn fun y ↦ (hg ⟨y, hU y.property⟩).trans (hg' y).symm).mono inter_subset_right⟩
 
-/-- The `k`-th iterated derivative of a function on the whole space that agrees with an element of
-`C^{k,α}_loc(Ω)` on `Ω` is `α`-Hölder on every compact subset of `Ω`. -/
+/-- The {lean}`k`-th iterated derivative of a function on the whole space that agrees with an
+element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` on {lean}`Ω` is {lean}`α`-Hölder on every compact
+subset of {lean}`Ω`.
+-/
 theorem exists_holderOnWith_iteratedFDeriv (f : CkHolderSpaceLoc k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) {K : Set E} (hKΩ : K ⊆ Ω) (hK : IsCompact K) :
     ∃ C, HolderOnWith C α (iteratedFDeriv ℝ k g) K := by
@@ -371,26 +399,27 @@ theorem exists_holderOnWith_iteratedFDeriv (f : CkHolderSpaceLoc k α Ω F) {g :
 
 omit [NormedSpace ℝ E] in
 variable (Ω) in
-/-- In a locally compact space, every compact subset of `Ω` lies in an open set whose closure is
-compact and contained in `Ω`. -/
+/-- In a locally compact space, every compact subset of {lean}`Ω` lies in an open set whose closure
+is compact and contained in {lean}`Ω`. -/
 private theorem exists_idx_superset [LocallyCompactSpace E] {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) : ∃ i : Idx Ω, K ⊆ i.val := by
   obtain ⟨V, hVo, hKV, hVΩ, hVc⟩ := exists_open_between_and_isCompact_closure hK Ω.isOpen hKΩ
   exact ⟨⟨⟨V, hVo⟩, hVc, hVΩ⟩, hKV⟩
 
 omit [NormedSpace ℝ E] in
-/-- In a locally compact space, every point of `Ω` lies in an open set whose closure is compact and
-contained in `Ω`. -/
+/-- In a locally compact space, every point of {lean}`Ω` lies in an open set whose closure is
+compact and contained in {lean}`Ω`. -/
 private theorem exists_idx_mem [LocallyCompactSpace E] {x : E} (hx : x ∈ Ω) :
     ∃ i : Idx Ω, x ∈ i.val := by
   obtain ⟨i, hi⟩ := exists_idx_superset Ω isCompact_singleton (singleton_subset_iff.2 hx)
   exact ⟨i, singleton_subset_iff.1 hi⟩
 
-/-- On a locally compact, that is finite-dimensional, space, the element of `C^{k,α}_loc(Ω)`
-defined by a function on the whole space that is `C^k` on `Ω` and whose `k`-th iterated
-derivative is `α`-Hölder on every compact subset of `Ω`. Local compactness of `E` is what makes
-every compact subset of `Ω` lie in an open set with compact closure in `Ω`, on which the
-derivatives through order `k` are bounded. -/
+/-- On a locally compact, that is finite-dimensional, space, the element of
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` defined by a function on the whole space that is $`C^k` on
+{lean}`Ω` and whose {lean}`k`-th iterated derivative is {lean}`α`-Hölder on every compact subset of
+{lean}`Ω`. Local compactness of {lean}`E` is what makes every compact subset of {lean}`Ω` lie in an
+open set with compact closure in {lean}`Ω`, on which the derivatives through order {lean}`k` are
+bounded. -/
 def ofContDiffOn [LocallyCompactSpace E] (g : E → F) (hg : ContDiffOn ℝ k g Ω)
     (hH : ∀ K ⊆ (Ω : Set E), IsCompact K → ∃ C, HolderOnWith C α (iteratedFDeriv ℝ k g) K) :
     CkHolderSpaceLoc k α Ω F :=
@@ -406,34 +435,37 @@ def ofContDiffOn [LocallyCompactSpace E] (g : E → F) (hg : ContDiffOn ℝ k g 
     obtain ⟨M, hM⟩ := hUc.exists_bound_of_continuousOn (hcont.mono hUΩ)
     exact ⟨M, fun x ↦ hM x (subset_closure x.property)⟩
 
-/-- The underlying function of `ofContDiffOn g` is the restriction of `g` to `Ω`. -/
+/-- The underlying function of {lean}`ofContDiffOn g` is the restriction of {lean}`g` to {lean}`Ω`.
+-/
 @[simp]
 theorem ofContDiffOn_apply [LocallyCompactSpace E] (g : E → F) (hg : ContDiffOn ℝ k g Ω)
     (hH : ∀ K ⊆ (Ω : Set E), IsCompact K → ∃ C, HolderOnWith C α (iteratedFDeriv ℝ k g) K)
     (x : Ω) : ofContDiffOn g hg hH x = g x :=
   (rfl)
 
-/-- On a locally compact, that is finite-dimensional, space, a function on the whole space agrees
-on `Ω` with an element of `C^{k,α}_loc(Ω)` exactly when it is `C^k` on `Ω` and its `k`-th iterated
-derivative is `α`-Hölder on every compact subset of `Ω`. -/
+/-- On a locally compact, that is finite-dimensional, space, a function on the whole space agrees on
+{lean}`Ω` with an element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` exactly when it is $`C^k` on
+{lean}`Ω` and its {lean}`k`-th iterated derivative is {lean}`α`-Hölder on every compact subset of
+{lean}`Ω`. -/
 theorem exists_eq_iff [LocallyCompactSpace E] {g : E → F} :
     (∃ f : CkHolderSpaceLoc k α Ω F, ∀ x : Ω, g x = f x) ↔ ContDiffOn ℝ k g Ω ∧
       ∀ K ⊆ (Ω : Set E), IsCompact K → ∃ C, HolderOnWith C α (iteratedFDeriv ℝ k g) K :=
   ⟨fun ⟨f, hf⟩ ↦ ⟨f.contDiffOn hf, fun _ hKΩ hK ↦ f.exists_holderOnWith_iteratedFDeriv hf hKΩ hK⟩,
     fun ⟨hg, hH⟩ ↦ ⟨ofContDiffOn g hg hH, fun x ↦ (ofContDiffOn_apply g hg hH x).symm⟩⟩
 
-/-- On a locally compact, that is finite-dimensional, space and for `α ≤ 1`, a function of class
-`C^{k+1}` on `Ω` agrees on `Ω` with an element of `C^{k,α}_loc(Ω)`. The bound `α ≤ 1` is needed:
-for `α > 1` a `k`-th derivative that is `α`-Hölder near each point is locally constant. -/
+/-- On a locally compact, that is finite-dimensional, space and for $`\alpha \le 1`, a function of
+class $`C^{k+1}` on {lean}`Ω` agrees on {lean}`Ω` with an element of
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`. The bound $`\alpha \le 1` is needed: for $`\alpha > 1` a
+{lean}`k`-th derivative that is {lean}`α`-Hölder near each point is locally constant. -/
 theorem exists_eq_of_contDiffOn [LocallyCompactSpace E] (hα : α ≤ 1) {g : E → F}
     (hg : ContDiffOn ℝ (k + 1) g Ω) : ∃ f : CkHolderSpaceLoc k α Ω F, ∀ x : Ω, g x = f x :=
   exists_eq_iff.2 ⟨hg.of_le (by exact_mod_cast k.le_succ),
     fun _ hKΩ hK ↦ hg.exists_holderOnWith_iteratedFDeriv Ω.isOpen hα hK hKΩ⟩
 
 /-- On a locally compact, that is finite-dimensional, space, a function that is constant near each
-point of `Ω` agrees on `Ω` with an element of `C^{k,α}_loc(Ω)` for every order `k` and every
-exponent `α`. Such a function need not be globally Hölder on `Ω`: the sign function on
-`(-1, 0) ∪ (0, 1)` is not. -/
+point of {lean}`Ω` agrees on {lean}`Ω` with an element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` for
+every order {lean}`k` and every exponent {lean}`α`. Such a function need not be globally Hölder on
+{lean}`Ω`: the sign function on $`(-1, 0) \cup (0, 1)` is not. -/
 theorem exists_eq_of_eventuallyEq [LocallyCompactSpace E] {g : E → F}
     (hg : ∀ x ∈ Ω, g =ᶠ[𝓝 x] fun _ ↦ g x) :
     ∃ f : CkHolderSpaceLoc k α Ω F, ∀ x : Ω, g x = f x := by
@@ -447,8 +479,8 @@ theorem exists_eq_of_eventuallyEq [LocallyCompactSpace E] {g : E → F}
     dist_le_zero.1 (by simpa using (holderWith_iteratedFDeriv_const k 1 (g x)).dist_le y x)
   exact h.trans (Eventually.of_forall fun y ↦ (hc y).trans h.eq_of_nhds.symm)
 
-/-- On a locally compact space, `C^{k,α}_loc(Ω)` is Hausdorff: the restrictions to the open sets
-with compact closure in `Ω` separate points. -/
+/-- On a locally compact space, $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is Hausdorff: the
+restrictions to the open sets with compact closure in {lean}`Ω` separate points. -/
 instance instT2Space [LocallyCompactSpace E] : T2Space (CkHolderSpaceLoc k α Ω F) := by
   refine T2Space.of_injective_continuous
     (f := fun f (i : Idx Ω) ↦ restrictL i.val i.property.1 i.property.2 f)
@@ -463,7 +495,7 @@ private theorem res_eq_comp {i j : Idx Ω} (h : i.val ≤ j.val) :
   funext fun f ↦ (restrictL_restrictL j.property.1 j.property.2 h f).symm
 
 /-- The family of all restrictions is a uniform inducing map into the product of the spaces
-`C^{k,α}(U)`. -/
+$`C^{k,\alpha}(U)`. -/
 private theorem isUniformInducing_pi_res :
     IsUniformInducing (fun f (i : Idx Ω) ↦ res (k := k) (α := α) (F := F) i f) := by
   simp_rw [isUniformInducing_iff_uniformSpace, uniformSpace_eq_iInf, Pi.uniformSpace_eq,
@@ -473,15 +505,15 @@ private theorem isUniformInducing_pi_res :
   rfl
 
 omit [NormedSpace ℝ E] in
-/-- The intersection of two open sets with compact closure in `Ω` is another one. -/
+/-- The intersection of two open sets with compact closure in {lean}`Ω` is another one. -/
 private theorem Idx.exists_coe_eq_inter (i j : Idx Ω) :
     ∃ m : Idx Ω, (m.val : Set E) = (i.val : Set E) ∩ j.val :=
   ⟨⟨i.val ⊓ j.val, i.property.1.of_isClosed_subset isClosed_closure
       (closure_mono inter_subset_left),
     (closure_mono inter_subset_left).trans i.property.2⟩, rfl⟩
 
-/-- A family of elements of the spaces `C^{k,α}(U)` that is compatible under restriction comes from
-an element of `C^{k,α}_loc(Ω)`, when `E` is locally compact. -/
+/-- A family of elements of the spaces $`C^{k,\alpha}(U)` that is compatible under restriction comes
+from an element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`, when {lean}`E` is locally compact. -/
 private theorem range_pi_res [LocallyCompactSpace E] :
     range (fun f (i : Idx Ω) ↦ res (k := k) (α := α) (F := F) i f) =
       {G | ∀ (i j : Idx Ω) (h : i.val ≤ j.val), CkHolderSpaceOn.restrictL h (G j) = G i} := by
@@ -510,7 +542,8 @@ private theorem range_pi_res [LocallyCompactSpace E] :
       rw [restrictLM_apply]
       exact key _ _ _ _ _
 
-/-- On a locally compact space and with a Banach codomain, `C^{k,α}_loc(Ω)` is complete. -/
+/-- On a locally compact space and with a Banach codomain, $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is
+complete. -/
 instance instCompleteSpace [LocallyCompactSpace E] [CompleteSpace F] :
     CompleteSpace (CkHolderSpaceLoc k α Ω F) := by
   rw [completeSpace_iff_isComplete_range isUniformInducing_pi_res, range_pi_res]
@@ -521,8 +554,8 @@ instance instCompleteSpace [LocallyCompactSpace E] [CompleteSpace F] :
       (continuous_apply i)
 
 /-- On a locally compact space, the restrictions to a countable family of open sets with compact
-closure in `Ω`, cofinal among all of them, already generate the uniformity of `C^{k,α}_loc(Ω)`;
-so the uniformity is countably generated. -/
+closure in {lean}`Ω`, cofinal among all of them, already generate the uniformity of
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`; so the uniformity is countably generated. -/
 private theorem isCountablyGenerated_uniformity [LocallyCompactSpace E] :
     IsCountablyGenerated (𝓤 (CkHolderSpaceLoc k α Ω F)) := by
   have : ProperSpace E := ProperSpace.of_locallyCompactSpace ℝ
@@ -548,23 +581,24 @@ private theorem isCountablyGenerated_uniformity [LocallyCompactSpace E] :
   rw [hU, hA]
   infer_instance
 
-/-- On a locally compact space, `C^{k,α}_loc(Ω)` is metrizable: a countable compact exhaustion of
-`Ω` generates its topology. With a Banach codomain it is therefore a Fréchet space. -/
+/-- On a locally compact space, $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is metrizable: a countable
+compact exhaustion of {lean}`Ω` generates its topology. With a Banach codomain it is therefore a
+Fréchet space. -/
 instance instMetrizableSpace [LocallyCompactSpace E] :
     MetrizableSpace (CkHolderSpaceLoc k α Ω F) :=
   haveI := isCountablyGenerated_uniformity (k := k) (α := α) (Ω := Ω) (F := F)
   UniformSpace.metrizableSpace
 
 omit [NormedSpace ℝ E] in
-/-- Two open sets with compact closure in `Ω` lie in a third one, their union. -/
+/-- Two open sets with compact closure in {lean}`Ω` lie in a third one, their union. -/
 private theorem Idx.exists_le_and_le (i j : Idx Ω) : ∃ m : Idx Ω, i.val ≤ m.val ∧ j.val ≤ m.val :=
   ⟨⟨i.val ⊔ j.val, by simpa [closure_union] using i.property.1.union j.property.1,
     by simpa [closure_union] using union_subset i.property.2 j.property.2⟩,
     le_sup_left, le_sup_right⟩
 
-/-- In a nontrivial space, a nonempty open set `Ω` is never covered by the closure of an open set
-with compact closure in `Ω`: otherwise `Ω` would be clopen, hence the whole space, hence
-compact. -/
+/-- In a nontrivial space, a nonempty open set {lean}`Ω` is never covered by the closure of an open
+set with compact closure in {lean}`Ω`: otherwise {lean}`Ω` would be clopen, hence the whole space,
+hence compact. -/
 private theorem exists_mem_notMem_closure [Nontrivial E] (hΩ : (Ω : Set E).Nonempty)
     (i : Idx Ω) : ∃ x ∈ (Ω : Set E), x ∉ closure (i.val : Set E) := by
   by_contra! h
@@ -578,8 +612,8 @@ private theorem exists_mem_notMem_closure [Nontrivial E] (hΩ : (Ω : Set E).Non
     exact i.property.1
   exact noncompact_univ E hcompact
 
-/-- Every neighbourhood of zero in `C^{k,α}_loc(Ω)` contains the preimage of a neighbourhood of
-zero under a single restriction: the restrictions form a directed family. -/
+/-- Every neighbourhood of zero in $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` contains the preimage of a
+neighbourhood of zero under a single restriction: the restrictions form a directed family. -/
 private theorem exists_res_preimage_subset {s : Set (CkHolderSpaceLoc k α Ω F)}
     (hs : s ∈ 𝓝 0) : ∃ i : Idx Ω, ∃ t ∈ 𝓝 (0 : CkHolderSpaceOn k α i.val F), res i ⁻¹' t ⊆ s := by
   have hdir : Directed (· ≥ ·)
@@ -597,9 +631,9 @@ private theorem exists_res_preimage_subset {s : Set (CkHolderSpaceLoc k α Ω F)
   obtain ⟨i, hi⟩ := (mem_iInf_of_directed hdir s).1 hs
   exact ⟨i, mem_comap.1 hi⟩
 
-/-- A bump function: for `x ∈ Ω` outside the closure of an open set `U` with compact closure in
-`Ω`, and `α ≤ 1`, some element of `C^{k,α}_loc(Ω)` takes the value `v` at `x` and vanishes on
-`U`. -/
+/-- A bump function: for $`x \in \Omega` outside the closure of an open set $`U` with compact
+closure in {lean}`Ω`, and $`\alpha \le 1`, some element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`
+takes the value {lean}`v` at {lean}`x` and vanishes on $`U`. -/
 private theorem exists_res_eq_zero_apply_eq [LocallyCompactSpace E] (hα : α ≤ 1) (i : Idx Ω)
     {x : E} (hxΩ : x ∈ Ω) (hxi : x ∉ closure (i.val : Set E)) (v : F) :
     ∃ f : CkHolderSpaceLoc k α Ω F, res i f = 0 ∧ f ⟨x, hxΩ⟩ = v := by
@@ -616,13 +650,14 @@ private theorem exists_res_eq_zero_apply_eq [LocallyCompactSpace E] (hα : α �
     simp [restrictLM_apply, ← hf, hby]
   · rw [← hf, b.one_of_mem_closedBall (Metric.mem_closedBall_self (half_pos hr).le), one_smul]
 
-/-- `C^{k,α}_loc(Ω)` is not normable: no neighbourhood of zero is von Neumann bounded, which by
-Kolmogorov's criterion rules out any norm inducing its topology.
+/-- $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is not normable: no neighbourhood of zero is von Neumann
+bounded, which by Kolmogorov's criterion rules out any norm inducing its topology.
 
-Each hypothesis is necessary: for `α > 1` and connected `Ω` the space consists of polynomials of
-degree at most `k` and is normable (a finite product of spaces of symmetric multilinear maps into
-`F`); for `E` not locally compact the topology is indiscrete, so every set is bounded; for `E`
-trivial `Ω` is a point and the space is `F`; for `F` trivial or `Ω` empty the space is zero. -/
+Each hypothesis is necessary: for $`\alpha > 1` and connected {lean}`Ω` the space consists of
+polynomials of degree at most {lean}`k` and is normable (a finite product of spaces of symmetric
+multilinear maps into {lean}`F`); for {lean}`E` not locally compact the topology is indiscrete, so
+every set is bounded; for {lean}`E` trivial {lean}`Ω` is a point and the space is {lean}`F`; for
+{lean}`F` trivial or {lean}`Ω` empty the space is zero. -/
 theorem not_exists_isVonNBounded_mem_nhds_zero [LocallyCompactSpace E] [Nontrivial E]
     [Nontrivial F] (hα : α ≤ 1) (hΩ : (Ω : Set E).Nonempty) :
     ¬ ∃ s ∈ 𝓝 (0 : CkHolderSpaceLoc k α Ω F), Bornology.IsVonNBounded ℝ s := by
@@ -659,14 +694,14 @@ namespace CkHolderSpaceOn
 
 variable {k α Ω F}
 
-/-- An element of `C^{k,α}(Ω)` has the defining property of `C^{k,α}_loc(Ω)`, with `U = Ω` for
-every compact set. -/
+/-- An element of $`C^{k,\alpha}(\Omega)` has the defining property of
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`, with $`U = \Omega` for every compact set. -/
 private theorem isLoc (f : CkHolderSpaceOn k α Ω F) :
     CkHolderSpaceLoc.IsLoc k α (⇑f) :=
   fun _ hKΩ _ ↦ ⟨Ω, hKΩ, le_rfl, f, fun _ ↦ rfl⟩
 
-/-- Restricting the element of `C^{k,α}_loc(Ω)` defined by `f ∈ C^{k,α}(Ω)` to `U` is restricting
-`f` to `U`. -/
+/-- Restricting the element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` defined by
+$`f \in C^{k,\alpha}(\Omega)` to {lean}`U` is restricting {lean}`f` to {lean}`U`. -/
 private theorem restrictL_mk {U : Opens E} (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) (f : CkHolderSpaceOn k α Ω F) :
     CkHolderSpaceLoc.restrictL U hU hUΩ (CkHolderSpaceLoc.mk f f.isLoc) =
@@ -674,7 +709,8 @@ private theorem restrictL_mk {U : Opens E} (hU : IsCompact (closure (U : Set E))
   ext
   simp
 
-/-- The inclusion `C^{k,α}(Ω) → C^{k,α}_loc(Ω)`, as a continuous linear map. -/
+/-- The inclusion $`C^{k,\alpha}(\Omega) \to C^{k,\alpha}_{\mathrm{loc}}(\Omega)`, as a continuous
+linear map. -/
 def toLocL : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderSpaceLoc k α Ω F where
   toFun f := CkHolderSpaceLoc.mk f f.isLoc
   map_add' f g := by
@@ -687,7 +723,8 @@ def toLocL : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderSpaceLoc k α Ω F wher
     (restrictL fun _ hx ↦ hUΩ (subset_closure hx)).continuous.congr fun f ↦
       (restrictL_mk hU hUΩ f).symm
 
-/-- Restricting the inclusion of `f ∈ C^{k,α}(Ω)` to `U` is restricting `f` to `U`. -/
+/-- Restricting the inclusion of $`f \in C^{k,\alpha}(\Omega)` to {lean}`U` is restricting {lean}`f`
+to {lean}`U`. -/
 @[simp]
 theorem restrictL_toLocL {U : Opens E} (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) (f : CkHolderSpaceOn k α Ω F) :
@@ -695,7 +732,8 @@ theorem restrictL_toLocL {U : Opens E} (hU : IsCompact (closure (U : Set E)))
       restrictL (fun _ hx ↦ hUΩ (subset_closure hx)) f :=
   restrictL_mk hU hUΩ f
 
-/-- The inclusion `C^{k,α}(Ω) → C^{k,α}_loc(Ω)` does not change the underlying function. -/
+/-- The inclusion $`C^{k,\alpha}(\Omega) \to C^{k,\alpha}_{\mathrm{loc}}(\Omega)` does not change
+the underlying function. -/
 @[simp]
 theorem toLocL_apply (f : CkHolderSpaceOn k α Ω F) (x : Ω) : toLocL f x = f x :=
   CkHolderSpaceLoc.mk_apply _ f.isLoc x

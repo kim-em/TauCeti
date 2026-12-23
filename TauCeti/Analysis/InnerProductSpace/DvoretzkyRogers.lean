@@ -10,54 +10,62 @@ public import TauCeti.Analysis.InnerProductSpace.JohnEllipsoid
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Snoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dvoretzky–Rogers lemma
 
-Let `T : E ≃L[𝕜] F` be a maximal-volume ellipsoid from an `n`-dimensional inner product space `E`
-into a normed space `F`, so that the norm `x ↦ ‖T x‖` on `E` is in John's position: it is at most
-the Euclidean norm, and the Euclidean unit ball is the inscribed ellipsoid of maximal volume. The
-**Dvoretzky–Rogers lemma** says that this norm cannot be small on a large subspace: there is an
-orthonormal basis `e₀, …, eₙ₋₁` of `E` with
+Let $`T`, a continuous $`\Bbbk`-linear equivalence from $`E` to $`F`, be a maximal-volume ellipsoid
+from an $`n`-dimensional inner product space $`E` into a normed space $`F`, so that the norm
+$`x \mapsto \|T x\|` on $`E` is in John's position: it is at most the Euclidean norm, and the
+Euclidean unit ball is the inscribed ellipsoid of maximal volume. The *Dvoretzky–Rogers lemma* says
+that this norm cannot be small on a large subspace: there is an orthonormal basis
+$`e_0, \ldots, e_{n-1}` of $`E` with
 
-`2 ^ (-n / (2 (n - j))) ≤ ‖T eⱼ‖`
+$`2^{-n / (2 (n - j))} \le \|T e_j\|`
 
-for every `j`. In particular `‖T eⱼ‖ ≥ 1 / 2` whenever `2 j ≤ n`, so about half of the vectors of
-this Euclidean basis have norm bounded below independently of the dimension. This is the
+for every $`j`. In particular $`\|T e_j\| \ge 1 / 2` whenever $`2 j \le n`, so about half of the
+vectors of this Euclidean basis have norm bounded below independently of the dimension. This is the
 dimension-growth step of Dvoretzky's theorem: the norm on the span of these vectors has a large mean
 on the Euclidean sphere.
 
-The proof bounds the norm on the orthogonal complement of any subspace `K` of dimension `k < n`.
-Let `a` be the largest value of `‖T z‖` on the unit sphere of `Kᗮ`. Writing `x = p + q` with
-`p ∈ K` and `q ∈ Kᗮ`, the map `x ↦ T (p / √2 + q / (√2 a))` is still a contraction, because
-`‖T p‖ ≤ ‖p‖`, `‖T q‖ ≤ a ‖q‖` and, by Pythagoras, `‖p‖ + ‖q‖ ≤ √2 ‖p + q‖`. Its determinant
-relative to `T` is `√2⁻ⁿ a⁻⁽ⁿ⁻ᵏ⁾`, which by maximality of the volume of `T` has norm at most one, so
-`√2⁻ⁿ ≤ aⁿ⁻ᵏ`, that is `2⁻ⁿ ≤ a²⁽ⁿ⁻ᵏ⁾`. Choosing the basis vectors one at a time in the orthogonal
-complement of the previous ones gives the lemma.
+The proof bounds the norm on the orthogonal complement of any subspace $`K` of dimension $`k < n`.
+Let $`a` be the largest value of $`\|T z\|` on the unit sphere of $`K^\perp`. Writing $`x = p + q`
+with $`p \in K` and $`q \in K^\perp`, the map $`x \mapsto T (p / \sqrt{2} + q / (\sqrt{2} a))` is
+still a contraction, because $`\|T p\| \le \|p\|`, $`\|T q\| \le a \|q\|` and, by Pythagoras,
+$`\|p\| + \|q\| \le \sqrt{2} \|p + q\|`. Its determinant relative to $`T` is
+$`\sqrt{2}^{-n} a^{-(n-k)}`, which by maximality of the volume of $`T` has norm at most one, so
+$`\sqrt{2}^{-n} \le a^{n-k}`, that is $`2^{-n} \le a^{2(n-k)}`. Choosing the basis vectors one at a
+time in the orthogonal complement of the previous ones gives the lemma.
 
-The bound `2 ^ (-n / (n - j))` often stated instead comes from the cruder estimate
-`‖p‖ + ‖q‖ ≤ 2 ‖p + q‖`; the Pythagorean bound doubles the exponent's denominator.
+The bound $`2^{-n / (n - j)}` often stated instead comes from the cruder estimate
+$`\|p\| + \|q\| \le 2 \|p + q\|`; the Pythagorean bound doubles the exponent's denominator.
 
 ## Main declarations
 
-All in the namespace `ContinuousLinearEquiv.IsMaxVolumeEllipsoid`:
+All in the namespace {name}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid`:
 
-* `inv_two_pow_le_pow_of_forall_mem_orthogonal`: if `‖T q‖ ≤ a ‖q‖` for every `q` orthogonal to a
-  `k`-dimensional subspace `K`, then `2⁻ⁿ ≤ a ^ (2 (n - k))`.
-* `exists_mem_orthogonal_inv_two_pow_le_norm_apply_pow`: for every subspace `K` of dimension
-  `k < n` there is a unit vector `z ⊥ K` with `2⁻ⁿ ≤ ‖T z‖ ^ (2 (n - k))`.
-* `exists_orthonormalBasis_inv_two_pow_le_norm_apply_pow`: **the Dvoretzky–Rogers lemma**, an
-  orthonormal basis `b` with `2⁻ⁿ ≤ ‖T (b j)‖ ^ (2 (n - j))`.
-* `exists_orthonormalBasis_two_rpow_le_norm_apply`: the same bound in the form
-  `2 ^ (-n / (2 (n - j))) ≤ ‖T (b j)‖`.
-* `exists_orthonormalBasis_forall_le_norm_apply`: the same basis has `1 / 2 ≤ ‖T (b j)‖` whenever
-  `2 j ≤ n`.
+* {forward (full := ContinuousLinearEquiv.IsMaxVolumeEllipsoid.inv_two_pow_le_pow_of_forall_mem_orthogonal)}`inv_two_pow_le_pow_of_forall_mem_orthogonal`:
+  if $`\|T q\| \le a \|q\|` for every $`q` orthogonal to a $`k`-dimensional subspace $`K`, then
+  $`2^{-n} \le a^{2 (n - k)}`.
+* {forward (full := ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_mem_orthogonal_inv_two_pow_le_norm_apply_pow)}`exists_mem_orthogonal_inv_two_pow_le_norm_apply_pow`:
+  for every subspace $`K` of dimension $`k < n` there is a unit vector $`z \bot K` with
+  $`2^{-n} \le \|T z\|^{2 (n - k)}`.
+* {forward (full := ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_orthonormalBasis_inv_two_pow_le_norm_apply_pow)}`exists_orthonormalBasis_inv_two_pow_le_norm_apply_pow`:
+  *the Dvoretzky–Rogers lemma*, an orthonormal basis $`b` with
+  $`2^{-n} \le \|T (b j)\|^{2 (n - j)}`.
+* {forward (full := ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_orthonormalBasis_two_rpow_le_norm_apply)}`exists_orthonormalBasis_two_rpow_le_norm_apply`:
+  the same bound in the form $`2^{-n / (2 (n - j))} \le \|T (b j)\|`.
+* {forward (full := ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_orthonormalBasis_forall_le_norm_apply)}`exists_orthonormalBasis_forall_le_norm_apply`:
+  the same basis has $`1 / 2 \le \|T (b j)\|` whenever $`2 j \le n`.
 
 ## References
 
-* A. Dvoretzky and C. A. Rogers, *Absolute and unconditional convergence in normed linear spaces*,
-  Proc. Nat. Acad. Sci. U.S.A. **36** (1950), 192–197.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Lemma 13.3.5.
+* A. Dvoretzky and C. A. Rogers, _Absolute and unconditional convergence in normed linear spaces_,
+  Proc. Nat. Acad. Sci. U.S.A. *36* (1950), 192–197.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Lemma 13.3.5.
 -/
 
 public section
@@ -71,8 +79,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 E] {T : E ≃L[𝕜] F}
 
 omit [FiniteDimensional 𝕜 E] in
-/-- The contraction estimate behind `inv_two_pow_le_pow_of_forall_mem_orthogonal`: if `p` and `q`
-are orthogonal, `‖u‖ ≤ ‖p‖` and `‖v‖ ≤ a ‖q‖`, then `‖u / √2 + v / (√2 a)‖ ≤ ‖p + q‖`. -/
+/-- The contraction estimate behind {forward}`inv_two_pow_le_pow_of_forall_mem_orthogonal`: if
+{lean}`p` and {lean}`q` are orthogonal, $`\|u\| \le \|p\|` and $`\|v\| \le a \|q\|`, then
+$`\|u / \sqrt{2} + v / (\sqrt{2} a)\| \le \|p + q\|`. -/
 private theorem norm_smul_add_smul_le {p q : E} (hpq : ⟪p, q⟫_𝕜 = 0) {u v : F} {a : ℝ}
     (hu : ‖u‖ ≤ ‖p‖) (hv : ‖v‖ ≤ a * ‖q‖) :
     ‖(((√2)⁻¹ : ℝ) : 𝕜) • u + (((√2 * a)⁻¹ : ℝ) : 𝕜) • v‖ ≤ ‖p + q‖ := by
@@ -99,9 +108,9 @@ private theorem norm_smul_add_smul_le {p q : E} (hpq : ⟪p, q⟫_𝕜 = 0) {u v
           norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero p q hpq, ← sq, ← sq]
         exact add_sq_le
 
-/-- **Volume bound for the norm on an orthogonal complement.** Let `T` be a maximal-volume
-ellipsoid on an `n`-dimensional inner product space `E` and `K` a subspace of dimension `k`. If
-`‖T q‖ ≤ a ‖q‖` for every `q ⊥ K`, then `2⁻ⁿ ≤ a ^ (2 (n - k))`. -/
+/-- *Volume bound for the norm on an orthogonal complement.* Let {lean}`T` be a maximal-volume
+ellipsoid on an $`n`-dimensional inner product space {lean}`E` and {lean}`K` a subspace of dimension
+$`k`. If $`\|T q\| \le a \|q\|` for every $`q \bot K`, then $`2^{-n} \le a^{2 (n - k)}`. -/
 theorem inv_two_pow_le_pow_of_forall_mem_orthogonal (hT : T.IsMaxVolumeEllipsoid)
     (K : Submodule 𝕜 E) {a : ℝ} (h : ∀ q ∈ Kᗮ, ‖T q‖ ≤ a * ‖q‖) :
     (2⁻¹ : ℝ) ^ finrank 𝕜 E ≤ a ^ (2 * (finrank 𝕜 E - finrank 𝕜 K)) := by
@@ -156,9 +165,10 @@ theorem inv_two_pow_le_pow_of_forall_mem_orthogonal (hT : T.IsMaxVolumeEllipsoid
     _ ≤ (a ^ (n - k)) ^ 2 := pow_le_pow_left₀ (by positivity) hroot 2
     _ = a ^ (2 * (n - k)) := by rw [← pow_mul, mul_comm]
 
-/-- **The norm in John's position is large on orthogonal complements.** If `T` is a maximal-volume
-ellipsoid on an `n`-dimensional inner product space `E` and `K` is a subspace of dimension `k < n`,
-then some unit vector `z` orthogonal to `K` has `2⁻ⁿ ≤ ‖T z‖ ^ (2 (n - k))`. -/
+/-- *The norm in John's position is large on orthogonal complements.* If {lean}`T` is a
+maximal-volume ellipsoid on an $`n`-dimensional inner product space {lean}`E` and {lean}`K` is a
+subspace of dimension $`k < n`, then some unit vector $`z` orthogonal to {lean}`K` has
+$`2^{-n} \le \|T z\|^{2 (n - k)}`. -/
 theorem exists_mem_orthogonal_inv_two_pow_le_norm_apply_pow (hT : T.IsMaxVolumeEllipsoid)
     (K : Submodule 𝕜 E) (hK : finrank 𝕜 K < finrank 𝕜 E) :
     ∃ z ∈ Kᗮ, ‖z‖ = 1 ∧
@@ -185,8 +195,9 @@ theorem exists_mem_orthogonal_inv_two_pow_le_norm_apply_pow (hT : T.IsMaxVolumeE
     abs_norm] at this
   rwa [inv_mul_le_iff₀ (norm_pos_iff.2 hq₀), mul_comm] at this
 
-/-- An orthonormal family `v₀, …, vₖ₋₁` with `2⁻ⁿ ≤ ‖T vⱼ‖ ^ (2 (n - j))`, for every `k ≤ n`,
-obtained by choosing each vector in the orthogonal complement of the previous ones. -/
+/-- An orthonormal family $`v_0, \ldots, v_{k-1}` with $`2^{-n} \le \|T v_j\|^{2 (n - j)}`, for
+every $`k \le n`, obtained by choosing each vector in the orthogonal complement of the previous
+ones. -/
 private theorem exists_orthonormal_inv_two_pow_le_norm_apply_pow (hT : T.IsMaxVolumeEllipsoid)
     {k : ℕ} (hk : k ≤ finrank 𝕜 E) :
     ∃ v : Fin k → E, Orthonormal 𝕜 v ∧
@@ -206,9 +217,10 @@ private theorem exists_orthonormal_inv_two_pow_le_norm_apply_pow (hT : T.IsMaxVo
     | last => simpa [hK] using hzT
     | cast j => simpa using hvT j
 
-/-- **The Dvoretzky–Rogers lemma.** If `T` is a maximal-volume ellipsoid on an `n`-dimensional inner
-product space `E`, then `E` has an orthonormal basis `b` with `2⁻ⁿ ≤ ‖T (b j)‖ ^ (2 (n - j))` for
-every `j`, that is, `2 ^ (-n / (2 (n - j))) ≤ ‖T (b j)‖`. -/
+/-- *The Dvoretzky–Rogers lemma.* If {lean}`T` is a maximal-volume ellipsoid on an $`n`-dimensional
+inner product space {lean}`E`, then {lean}`E` has an orthonormal basis $`b` with
+$`2^{-n} \le \|T (b j)\|^{2 (n - j)}` for every $`j`, that is,
+$`2^{-n / (2 (n - j))} \le \|T (b j)\|`. -/
 theorem exists_orthonormalBasis_inv_two_pow_le_norm_apply_pow (hT : T.IsMaxVolumeEllipsoid) :
     ∃ b : OrthonormalBasis (Fin (finrank 𝕜 E)) 𝕜 E,
       ∀ j, (2⁻¹ : ℝ) ^ finrank 𝕜 E ≤ ‖T (b j)‖ ^ (2 * (finrank 𝕜 E - j)) := by
@@ -217,9 +229,9 @@ theorem exists_orthonormalBasis_inv_two_pow_le_norm_apply_pow (hT : T.IsMaxVolum
     (Fintype.card_fin _)).ge, fun j ↦ ?_⟩
   simpa using hvT j
 
-/-- **The Dvoretzky–Rogers lemma**, in the form `2 ^ (-n / (2 (n - j))) ≤ ‖T (b j)‖` for an
-orthonormal basis `b` of the `n`-dimensional inner product space `E`, when `T` is a maximal-volume
-ellipsoid. -/
+/-- *The Dvoretzky–Rogers lemma*, in the form $`2^{-n / (2 (n - j))} \le \|T (b j)\|` for an
+orthonormal basis $`b` of the $`n`-dimensional inner product space {lean}`E`, when {lean}`T` is a
+maximal-volume ellipsoid. -/
 theorem exists_orthonormalBasis_two_rpow_le_norm_apply (hT : T.IsMaxVolumeEllipsoid) :
     ∃ b : OrthonormalBasis (Fin (finrank 𝕜 E)) 𝕜 E,
       ∀ j : Fin (finrank 𝕜 E),
@@ -234,9 +246,9 @@ theorem exists_orthonormalBasis_two_rpow_le_norm_apply (hT : T.IsMaxVolumeEllips
     Real.rpow_inv_le_iff_of_pos (by positivity) (norm_nonneg _) hm, Real.rpow_natCast]
   exact hb j
 
-/-- **The Dvoretzky–Rogers lemma**, half-dimensional form: if `T` is a maximal-volume ellipsoid on
-an `n`-dimensional inner product space `E`, then `E` has an orthonormal basis `b` with
-`1 / 2 ≤ ‖T (b j)‖` whenever `2 j ≤ n`. -/
+/-- *The Dvoretzky–Rogers lemma*, half-dimensional form: if {lean}`T` is a maximal-volume ellipsoid
+on an $`n`-dimensional inner product space {lean}`E`, then {lean}`E` has an orthonormal basis $`b`
+with $`1 / 2 \le \|T (b j)\|` whenever $`2 j \le n`. -/
 theorem exists_orthonormalBasis_forall_le_norm_apply (hT : T.IsMaxVolumeEllipsoid) :
     ∃ b : OrthonormalBasis (Fin (finrank 𝕜 E)) 𝕜 E,
       ∀ j : Fin (finrank 𝕜 E), 2 * (j : ℕ) ≤ finrank 𝕜 E → 1 / 2 ≤ ‖T (b j)‖ := by

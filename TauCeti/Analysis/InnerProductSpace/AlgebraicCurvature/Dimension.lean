@@ -15,42 +15,50 @@ import Mathlib.Tactic.Ring
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.LinearAlgebra.Multilinear.SectionalPolarization
 import TauCeti.LinearAlgebra.SesquilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarization and dimension of algebraic curvature tensors
 
-Through `toLinearMap₄`, sectional polarization transfers to `FourTensor V`: an algebraic curvature
-tensor is uniquely determined by its sectional values `r(u, v, u, v)` on linearly independent pairs.
-In dimension at most `1`, every first-pair antisymmetric four-tensor vanishes.
+Through {name}`TauCeti.FourTensor.toLinearMap₄`, sectional polarization transfers to
+{name}`TauCeti.FourTensor` of $`V`: an algebraic curvature tensor is uniquely determined by its
+sectional values $`r(u, v, u, v)` on linearly independent pairs. In dimension at most $`1`, every
+first-pair antisymmetric four-tensor vanishes.
 
-On an `n`-dimensional real normed space `V`, algebraic curvature tensors fit into the short exact
-sequence (`Besse, Section 1.G`)
+On an $`n`-dimensional real normed space $`V`, algebraic curvature tensors fit into the short exact
+sequence (Besse, Section 1.G)
 
-`0 → algebraicCurvatureSubmodule V → bivectorSymmetricSubmodule V → V [⋀^Fin 4]→ₗ[ℝ] ℝ → 0`,
+$`0 \to \operatorname{algebraicCurvatureSubmodule}(V) \to \operatorname{bivectorSymmetricSubmodule}(V) \to A \to 0`,
+where $`A` is the space of real-valued alternating $`4`-linear maps on $`V`,
 
-identifying `bivectorSymmetricSubmodule V` with symmetric bilinear forms on `⋀[ℝ]^2 V` and yielding
-`Module.finrank ℝ (algebraicCurvatureSubmodule V) = n ^ 2 * (n ^ 2 - 1) / 12` (`1, 6, 20` for
-`n = 2, 3, 4`). When `V` is a `2`-dimensional real inner product space, every pair-antisymmetric
-four-tensor equals `(Scal / 2) • constantCurvature V` and satisfies `Ric = (Scal / 2) g`.
+identifying $`\operatorname{bivectorSymmetricSubmodule}(V)` with symmetric bilinear forms on
+$`{\textstyle\bigwedge}^2_{\mathbb{R}} V` and yielding
+$`\operatorname{finrank}_{\mathbb{R}}(\operatorname{algebraicCurvatureSubmodule}(V)) = n^2 (n^2 - 1) / 12`
+($`1, 6, 20` for $`n = 2, 3, 4`). When $`V` is a $`2`-dimensional real inner product space, every
+pair-antisymmetric four-tensor equals
+$`(\operatorname{Scal} / 2) \cdot \operatorname{constantCurvature}(V)` and satisfies
+$`\operatorname{Ric} = (\operatorname{Scal} / 2)\, g`.
 
 ## Main definitions
 
-* `TauCeti.FourTensor.bianchiAlternatingMap`.
+* {forward}`TauCeti.FourTensor.bianchiAlternatingMap`.
 
 ## Main results
 
-* `TauCeti.FourTensor.IsAlgebraicCurvature.eq_of_apply_self_eq`,
-  `TauCeti.FourTensor.IsAlgebraicCurvature.eq_of_apply_self_eq_of_linearIndependent`,
-  `TauCeti.FourTensor.eq_zero_of_finrank_le_one_of_antisymm_first`,
-  `TauCeti.FourTensor.kulkarniNomizu_eq_zero_of_finrank_le_one`,
-  `TauCeti.FourTensor.IsBivectorSymmetric.isAlgebraicCurvature_of_finrank_lt_four`,
-  `TauCeti.FourTensor.finrank_algebraicCurvatureSubmodule`, and
-  `TauCeti.FourTensor.eq_smul_constantCurvature_of_finrank_eq_two_of_antisymm`.
+* {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.eq_of_apply_self_eq`,
+  {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.eq_of_apply_self_eq_of_linearIndependent`,
+  {forward}`TauCeti.FourTensor.eq_zero_of_finrank_le_one_of_antisymm_first`,
+  {forward}`TauCeti.FourTensor.kulkarniNomizu_eq_zero_of_finrank_le_one`,
+  {forward}`TauCeti.FourTensor.IsBivectorSymmetric.isAlgebraicCurvature_of_finrank_lt_four`,
+  {forward}`TauCeti.FourTensor.finrank_algebraicCurvatureSubmodule`, and
+  {forward}`TauCeti.FourTensor.eq_smul_constantCurvature_of_finrank_eq_two_of_antisymm`.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 7 and 8.
 -/
 
@@ -79,14 +87,14 @@ theorem apply_eq_zero_of_not_linearIndependent_of_antisymm_first {r : FourTensor
   simpa using congr($(hAlt.eq_zero_of_not_linearIndependent
     (fun _ ↦ smul_left_injective ℝ (M := V →ₗ[ℝ] V →ₗ[ℝ] ℝ)) huv) z w)
 
-/-- An algebraic curvature tensor vanishes on `(u, v, u, v)` for linearly dependent `u, v`. -/
+/-- An algebraic curvature tensor vanishes on $`(u, v, u, v)` for linearly dependent $`u, v`. -/
 theorem IsAlgebraicCurvature.apply_self_eq_zero_of_not_linearIndependent {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {u v : V} (huv : ¬LinearIndependent ℝ ![u, v]) :
     r ![u, v, u, v] = 0 :=
   apply_eq_zero_of_not_linearIndependent_of_antisymm_first huv hr.antisymm_first u v
 
-/-- **Sectional polarization**: algebraic curvature tensors agreeing on `(u, v, u, v)` for every
-linearly independent pair `u, v` agree. -/
+/-- *Sectional polarization*: algebraic curvature tensors agreeing on $`(u, v, u, v)` for every
+linearly independent pair $`u, v` agree. -/
 theorem IsAlgebraicCurvature.eq_of_apply_self_eq_of_linearIndependent {r₁ r₂ : FourTensor V}
     (hr₁ : IsAlgebraicCurvature r₁) (hr₂ : IsAlgebraicCurvature r₂)
     (h : ∀ u v, LinearIndependent ℝ ![u, v] → r₁ ![u, v, u, v] = r₂ ![u, v, u, v]) : r₁ = r₂ :=
@@ -101,7 +109,7 @@ theorem IsAlgebraicCurvature.eq_of_apply_self_eq_of_linearIndependent {r₁ r₂
     fun u v huv ↦ by
       simp only [toLinearMap₄_apply]; rw [hr₁.antisymm_last, hr₂.antisymm_last, h u v huv]
 
-/-- **Sectional polarization**: algebraic curvature tensors agreeing on all `(u, v, u, v)` agree. -/
+/-- *Sectional polarization*: algebraic curvature tensors agreeing on all $`(u, v, u, v)` agree. -/
 theorem IsAlgebraicCurvature.eq_of_apply_self_eq {r₁ r₂ : FourTensor V}
     (hr₁ : IsAlgebraicCurvature r₁) (hr₂ : IsAlgebraicCurvature r₂)
     (h : ∀ u v, r₁ ![u, v, u, v] = r₂ ![u, v, u, v]) : r₁ = r₂ :=
@@ -130,7 +138,8 @@ private theorem bianchiMultilinear_map_eq_zero_of_lt {r : FourTensor V}
   · rw [hl, hr.swap_pairs (m 0) (m 3), hr.antisymm_first (m 3) (m 2)]; ring
   · rw [hl, hr.swap_pairs (m 3) (m 0), hr.antisymm_last (m 1) (m 3)]; ring
 
-/-- The Bianchi cyclic sum as a linear map from `bivectorSymmetricSubmodule V` to four-forms. -/
+/-- The Bianchi cyclic sum as a linear map from {lean}`bivectorSymmetricSubmodule V` to four-forms.
+-/
 def bianchiAlternatingMap : bivectorSymmetricSubmodule V →ₗ[ℝ] V [⋀^Fin 4]→ₗ[ℝ] ℝ where
   toFun r :=
     { toMultilinearMap := bianchiMultilinear r.val
@@ -141,13 +150,13 @@ def bianchiAlternatingMap : bivectorSymmetricSubmodule V →ₗ[ℝ] V [⋀^Fin 
   map_add' _ _ := AlternatingMap.ext fun _ ↦ by simp [bianchiMultilinear]; ring
   map_smul' _ _ := AlternatingMap.ext fun _ ↦ by simp [bianchiMultilinear]; ring
 
-/-- Evaluation of `bianchiAlternatingMap`. -/
+/-- Evaluation of {name}`bianchiAlternatingMap`. -/
 @[simp] theorem bianchiAlternatingMap_apply (r : bivectorSymmetricSubmodule V) (m : Fin 4 → V) :
     bianchiAlternatingMap r m =
       r.val ![m 0, m 1, m 2, m 3] + r.val ![m 1, m 2, m 0, m 3] + r.val ![m 2, m 0, m 1, m 3] :=
           (rfl)
 
-/-- The kernel of `bianchiAlternatingMap` is `algebraicCurvatureSubmodule V`. -/
+/-- The kernel of {name}`bianchiAlternatingMap` is {lean}`algebraicCurvatureSubmodule V`. -/
 theorem ker_bianchiAlternatingMap :
     LinearMap.ker (bianchiAlternatingMap (V := V)) =
       (algebraicCurvatureSubmodule V).comap (bivectorSymmetricSubmodule V).subtype := by
@@ -177,7 +186,7 @@ theorem IsBivectorSymmetric.isAlgebraicCurvature_of_finrank_lt_four {r : FourTen
     _ = bianchiAlternatingMap x ![u, v, z, w] := (bianchiAlternatingMap_apply x _).symm
     _ = 0 := (bianchiAlternatingMap x).map_linearDependent ![u, v, z, w] hdep
 
-/-- On a space of dimension at most `1`, every first-pair antisymmetric four-tensor is zero. -/
+/-- On a space of dimension at most $`1`, every first-pair antisymmetric four-tensor is zero. -/
 theorem eq_zero_of_finrank_le_one_of_antisymm_first {r : FourTensor V}
     (hdim : Module.finrank ℝ V ≤ 1)
     (h₁ : ∀ u v z w, r ![u, v, z, w] = -r ![v, u, z, w]) : r = 0 :=
@@ -186,23 +195,23 @@ theorem eq_zero_of_finrank_le_one_of_antisymm_first {r : FourTensor V}
     exact apply_eq_zero_of_not_linearIndependent_of_antisymm_first
       (fun h ↦ by simpa using h.fintype_card_le_finrank.trans hdim) h₁ z w
 
-/-- On a space of dimension at most `1`, every algebraic curvature tensor is zero. -/
+/-- On a space of dimension at most $`1`, every algebraic curvature tensor is zero. -/
 theorem IsAlgebraicCurvature.eq_zero_of_finrank_le_one {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hdim : Module.finrank ℝ V ≤ 1) : r = 0 :=
   eq_zero_of_finrank_le_one_of_antisymm_first hdim hr.antisymm_first
 
-/-- On a space of dimension at most `1`, `algebraicCurvatureSubmodule V` is trivial. -/
+/-- On a space of dimension at most $`1`, {lean}`algebraicCurvatureSubmodule V` is trivial. -/
 theorem algebraicCurvatureSubmodule_eq_bot_of_finrank_le_one (hdim : Module.finrank ℝ V ≤ 1) :
     algebraicCurvatureSubmodule V = ⊥ :=
   (Submodule.eq_bot_iff _).mpr fun _ hr ↦
     (mem_algebraicCurvatureSubmodule.mp hr).eq_zero_of_finrank_le_one hdim
 
-/-- On a space of dimension at most `1`, every Kulkarni–Nomizu four-tensor vanishes. -/
+/-- On a space of dimension at most $`1`, every Kulkarni–Nomizu four-tensor vanishes. -/
 theorem kulkarniNomizu_eq_zero_of_finrank_le_one (hdim : Module.finrank ℝ V ≤ 1)
     (h k : BilinForm ℝ V) : kulkarniNomizu h k = 0 :=
   eq_zero_of_finrank_le_one_of_antisymm_first hdim (kulkarniNomizu_antisymm_first h k)
 
-/-- `bianchiAlternatingMap` is surjective onto alternating four-forms. -/
+/-- {name}`bianchiAlternatingMap` is surjective onto alternating four-forms. -/
 theorem bianchiAlternatingMap_surjective :
     Function.Surjective (bianchiAlternatingMap (V := V)) := fun ω ↦ by
   let rω : FourTensor V := (1 / 3 : ℝ) •
@@ -249,7 +258,7 @@ private theorem choose_symm_sub_choose_four {n d : ℕ}
         (m + 4) * (m + 3) * (m + 2) * (m + 1) + 2 * ((m + 4) ^ 2 * ((m + 3) * (m + 5))) := by ring
     rw [show (m + 4) ^ 2 - 1 = (m + 3) * (m + 5) from Nat.sub_eq_of_eq_add (by ring)]; omega
 
-/-- **Dimension of `algebraicCurvatureSubmodule V`**: `n ^ 2 * (n ^ 2 - 1) / 12`. -/
+/-- *Dimension of {lean}`algebraicCurvatureSubmodule V`*: $`n^2 \cdot (n^2 - 1) / 12`. -/
 theorem finrank_algebraicCurvatureSubmodule :
     Module.finrank ℝ (algebraicCurvatureSubmodule V) =
       Module.finrank ℝ V ^ 2 * (Module.finrank ℝ V ^ 2 - 1) / 12 := by
@@ -265,17 +274,17 @@ theorem finrank_algebraicCurvatureSubmodule :
     LinearMap.BilinForm.finrank_symmSubmodule, exteriorPower.finrank_eq] at hrk
   exact choose_symm_sub_choose_four hrk
 
-/-- For `dim V = 2`, the space of algebraic curvature tensors is `1`-dimensional. -/
+/-- For $`\dim V = 2`, the space of algebraic curvature tensors is $`1`-dimensional. -/
 theorem finrank_algebraicCurvatureSubmodule_of_finrank_eq_two (hdim : Module.finrank ℝ V = 2) :
     Module.finrank ℝ (algebraicCurvatureSubmodule V) = 1 := by
   rw [finrank_algebraicCurvatureSubmodule, hdim]; norm_num
 
-/-- For `dim V = 3`, the space of algebraic curvature tensors is `6`-dimensional. -/
+/-- For $`\dim V = 3`, the space of algebraic curvature tensors is $`6`-dimensional. -/
 theorem finrank_algebraicCurvatureSubmodule_of_finrank_eq_three (hdim : Module.finrank ℝ V = 3) :
     Module.finrank ℝ (algebraicCurvatureSubmodule V) = 6 := by
   rw [finrank_algebraicCurvatureSubmodule, hdim]; norm_num
 
-/-- For `dim V = 4`, the space of algebraic curvature tensors is `20`-dimensional. -/
+/-- For $`\dim V = 4`, the space of algebraic curvature tensors is $`20`-dimensional. -/
 theorem finrank_algebraicCurvatureSubmodule_of_finrank_eq_four (hdim : Module.finrank ℝ V = 4) :
     Module.finrank ℝ (algebraicCurvatureSubmodule V) = 20 := by
   rw [finrank_algebraicCurvatureSubmodule, hdim]; norm_num
@@ -286,7 +295,8 @@ section InnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- In dimension `2`, every pair-antisymmetric `r` is `(scalar r / 2) • constantCurvature V`. -/
+/-- In dimension $`2`, every pair-antisymmetric {lean}`r` is
+{lean}`(scalar r / 2) • constantCurvature V`. -/
 theorem eq_smul_constantCurvature_of_finrank_eq_two_of_antisymm {r : FourTensor V}
     (hdim : Module.finrank ℝ V = 2)
     (h₁ : ∀ u v z w, r ![u, v, z, w] = -r ![v, u, z, w])
@@ -306,13 +316,15 @@ theorem eq_smul_constantCurvature_of_finrank_eq_two_of_antisymm {r : FourTensor 
     simp only [h1s, h2s, h₁ (b 1) (b 0), h₂ _ _ (b 1) (b 0), hscal, ↓reduceIte, Fin.zero_eta,
       Fin.mk_one, Fin.reduceEq] <;> ring
 
-/-- In dimension `2`, every algebraic curvature `r` is `(scalar r / 2) • constantCurvature V`. -/
+/-- In dimension $`2`, every algebraic curvature {lean}`r` is
+{lean}`(scalar r / 2) • constantCurvature V`. -/
 theorem IsAlgebraicCurvature.eq_smul_constantCurvature_of_finrank_eq_two {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hdim : Module.finrank ℝ V = 2) :
     r = (scalar r / 2) • constantCurvature V :=
   eq_smul_constantCurvature_of_finrank_eq_two_of_antisymm hdim hr.antisymm_first hr.antisymm_last
 
-/-- In dimension `2`, every pair-antisymmetric four-tensor satisfies `Ric = (Scal / 2) g`. -/
+/-- In dimension $`2`, every pair-antisymmetric four-tensor satisfies
+$`\operatorname{Ric} = (\operatorname{Scal} / 2)\, g`. -/
 theorem ricci_eq_half_scalar_smul_innerₗ_of_finrank_eq_two_of_antisymm {r : FourTensor V}
     (hdim : Module.finrank ℝ V = 2)
     (h₁ : ∀ u v z w, r ![u, v, z, w] = -r ![v, u, z, w])
@@ -321,7 +333,8 @@ theorem ricci_eq_half_scalar_smul_innerₗ_of_finrank_eq_two_of_antisymm {r : Fo
   conv_lhs => rw [eq_smul_constantCurvature_of_finrank_eq_two_of_antisymm hdim h₁ h₂]
   rw [map_smul, ricci_constantCurvature, hdim]; norm_num
 
-/-- In dimension `2`, every algebraic curvature tensor satisfies `Ric = (Scal / 2) g`. -/
+/-- In dimension $`2`, every algebraic curvature tensor satisfies
+$`\operatorname{Ric} = (\operatorname{Scal} / 2)\, g`. -/
 theorem IsAlgebraicCurvature.ricci_eq_half_scalar_smul_innerₗ_of_finrank_eq_two {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hdim : Module.finrank ℝ V = 2) :
     ricci r = (scalar r / 2) • innerₗ V :=

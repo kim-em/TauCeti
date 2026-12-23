@@ -9,64 +9,72 @@ public import Mathlib.Data.Matrix.Block
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Isotropic.Basic
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Reaction.Basic
 import TauCeti.LinearAlgebra.Matrix.Vec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complement block of the isotropic expression of the reaction
 
-Let `r` be a four-tensor on a real inner product space `V` and `e` a four-frame. Writing the
-reaction tensor `Q(r)` as a contraction over an orthonormal basis `b`
-(`TauCeti.FourTensor.reactionTensor_apply_orthonormalBasis`), the isotropic expression
-`Q(r)₀₂₀₂ + Q(r)₀₃₀₃ + Q(r)₁₂₁₂ + Q(r)₁₃₁₃ - 2 Q(r)₀₁₂₃` of `Q(r)` at `e` is a double sum, over the
-basis indices `p, q`, of a quantity `reactionIsotropicTerm r e (b p) (b q)`
-(`TauCeti.FourTensor.isotropicExpression_reactionTensor`).
+Let $`r` be a four-tensor on a real inner product space $`V` and $`e` a four-frame. Writing the
+reaction tensor $`Q(r)` as a contraction over an orthonormal basis $`b`
+({name}`TauCeti.FourTensor.reactionTensor_apply_orthonormalBasis`), the isotropic expression
+$`Q(r)_{0202} + Q(r)_{0303} + Q(r)_{1212} + Q(r)_{1313} - 2 Q(r)_{0123}` of $`Q(r)` at $`e` is a
+double sum, over the basis indices $`p, q`, of a quantity
+$`\operatorname{reactionIsotropicTerm}(r, e, b(p), b(q))`
+({forward}`TauCeti.FourTensor.isotropicExpression_reactionTensor`).
 
-When `e` extends to an orthonormal basis `(e, f)`, this double sum splits into a frame block, two
-mixed blocks and the complement block over pairs of vectors of `f`. Brendle and Schoen show that
+When $`e` extends to an orthonormal basis $`(e, f)`, this double sum splits into a frame block, two
+mixed blocks and the complement block over pairs of vectors of $`f`. Brendle and Schoen show that
 nonnegative isotropic curvature is preserved by the reaction by treating these blocks separately.
-For the complement block they introduce the matrices, indexed by the vectors of `f`,
+For the complement block they introduce the matrices, indexed by the vectors of $`f`,
 
-* `A_pq = r(e₀, f_p, e₀, f_q) + r(e₁, f_p, e₁, f_q)`,
-* `B_pq = r(e₂, f_p, e₂, f_q) + r(e₃, f_p, e₃, f_q)`,
-* `C_pq = r(e₂, f_p, e₀, f_q) + r(e₃, f_p, e₁, f_q)`,
-* `D_pq = r(e₃, f_p, e₀, f_q) - r(e₂, f_p, e₁, f_q)`,
-* `E_pq = r(e₀, e₁, f_p, f_q)`, `F_pq = r(e₂, e₃, f_p, f_q)`
+* $`A_{pq} = r(e_0, f_p, e_0, f_q) + r(e_1, f_p, e_1, f_q)`,
+* $`B_{pq} = r(e_2, f_p, e_2, f_q) + r(e_3, f_p, e_3, f_q)`,
+* $`C_{pq} = r(e_2, f_p, e_0, f_q) + r(e_3, f_p, e_1, f_q)`,
+* $`D_{pq} = r(e_3, f_p, e_0, f_q) - r(e_2, f_p, e_1, f_q)`,
+* $`E_{pq} = r(e_0, e_1, f_p, f_q)`, $`F_{pq} = r(e_2, e_3, f_p, f_q)`
 
-(`TauCeti.FourTensor.isotropicComplementA`, …, `TauCeti.FourTensor.isotropicComplementF`), and
-the block matrix `L = [[B, -F, -C, -D], [F, B, D, -C], [-Cᵀ, Dᵀ, A, -E], [-Dᵀ, -Cᵀ, E, A]]`
-(`TauCeti.FourTensor.isotropicComplementMatrix`). At an orthonormal four-frame where a tensor
-with nonnegative isotropic curvature has vanishing isotropic expression, Brendle and Schoen deduce
-from the second variation of the isotropic expression that `L` is positive semidefinite; that
-deduction is not part of this file, which takes positive semidefiniteness as a hypothesis.
+({forward}`TauCeti.FourTensor.isotropicComplementA`, …,
+{forward}`TauCeti.FourTensor.isotropicComplementF`), and the block matrix
+$`L = [[B, -F, -C, -D], [F, B, D, -C], [-C^T, D^T, A, -E], [-D^T, -C^T, E, A]]`
+({forward}`TauCeti.FourTensor.isotropicComplementMatrix`). At an orthonormal four-frame where a
+tensor with nonnegative isotropic curvature has vanishing isotropic expression, Brendle and Schoen
+deduce from the second variation of the isotropic expression that $`L` is positive semidefinite;
+that deduction is not part of this file, which takes positive semidefiniteness as a hypothesis.
 
 For an algebraic curvature tensor, the first Bianchi identity rewrites the complement block as
-`2 (tr(AB) + tr(EF) - tr(C²) - tr(D²))` plus a sum of squares, and with the signed block
-permutation `U = [[0, 0, 1, 0], [0, 0, 0, -1], [-1, 0, 0, 0], [0, 1, 0, 0]]` the trace expression
-is `tr(L U L Uᵀ) / 4`, the trace pairing of the two positive semidefinite matrices `L` and
-`U L Uᵀ` (`TauCeti.FourTensor.trace_pairing_isotropicComplementMatrix`). So the complement block
-is nonnegative whenever `L` is positive semidefinite
-(`TauCeti.FourTensor.IsAlgebraicCurvature.sum_reactionIsotropicTerm_nonneg`). The family `f` need
-not be orthonormal here, and an empty family (dimension four) gives an empty block.
+$`2 (\operatorname{tr}(AB) + \operatorname{tr}(EF) - \operatorname{tr}(C^2) - \operatorname{tr}(D^2))`
+plus a sum of squares, and with the signed block permutation
+$`U = [[0, 0, 1, 0], [0, 0, 0, -1], [-1, 0, 0, 0], [0, 1, 0, 0]]` the trace expression is
+$`tr(L U L U^T) / 4`, the trace pairing of the two positive semidefinite matrices $`L` and
+$`U L U^T` ({forward}`TauCeti.FourTensor.trace_pairing_isotropicComplementMatrix`). So the
+complement block is nonnegative whenever $`L` is positive semidefinite
+({forward}`TauCeti.FourTensor.IsAlgebraicCurvature.sum_reactionIsotropicTerm_nonneg`). The family
+$`f` need not be orthonormal here, and an empty family (dimension four) gives an empty block.
 
 ## Main definitions
 
-* `TauCeti.FourTensor.reactionIsotropicTerm`: the contribution of a pair of basis vectors to the
-  isotropic expression of the reaction tensor.
-* `TauCeti.FourTensor.isotropicComplementA`, …, `TauCeti.FourTensor.isotropicComplementF`: the
-  Brendle–Schoen blocks `A`, …, `F`.
-* `TauCeti.FourTensor.isotropicComplementMatrix`: the Brendle–Schoen block matrix `L`.
+* {forward}`TauCeti.FourTensor.reactionIsotropicTerm`: the contribution of a pair of basis vectors
+  to the isotropic expression of the reaction tensor.
+* {forward}`TauCeti.FourTensor.isotropicComplementA`, …,
+  {forward}`TauCeti.FourTensor.isotropicComplementF`: the Brendle–Schoen blocks $`A`, …, $`F`.
+* {forward}`TauCeti.FourTensor.isotropicComplementMatrix`: the Brendle–Schoen block matrix $`L`.
 
 ## Main statements
 
-* `TauCeti.FourTensor.isotropicExpression_reactionTensor`: the isotropic expression of `Q(r)` as a
-  double sum of `reactionIsotropicTerm` over any orthonormal basis.
-* `TauCeti.FourTensor.trace_pairing_isotropicComplementMatrix`: the trace pairing
-  `tr(Uᵀ L U L) = 4 (tr(AB) + tr(EF) - tr(C²) - tr(D²))`.
-* `TauCeti.FourTensor.IsAlgebraicCurvature.sum_reactionIsotropicTerm_nonneg`: the complement block
-  is nonnegative when `L` is positive semidefinite.
+* {forward}`TauCeti.FourTensor.isotropicExpression_reactionTensor`: the isotropic expression of
+  $`Q(r)` as a double sum of
+  {forward (full := TauCeti.FourTensor.reactionIsotropicTerm)}`reactionIsotropicTerm` over any
+  orthonormal basis.
+* {forward}`TauCeti.FourTensor.trace_pairing_isotropicComplementMatrix`: the trace pairing
+  $`\operatorname{tr}(U^T L U L) = 4 (\operatorname{tr}(AB) + \operatorname{tr}(EF) - \operatorname{tr}(C^2) - \operatorname{tr}(D^2))`.
+* {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.sum_reactionIsotropicTerm_nonneg`: the
+  complement block is nonnegative when $`L` is positive semidefinite.
 
 ## References
 
-* S. Brendle and R. Schoen, *Manifolds with 1/4-pinched curvature are space forms*,
+* S. Brendle and R. Schoen, _Manifolds with 1/4-pinched curvature are space forms_,
   J. Amer. Math. Soc. 22 (2009), 287–307, Section 2.
 -/
 
@@ -82,10 +90,11 @@ section Term
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The contribution of the pair `(x, y)` to the isotropic expression of the reaction tensor at the
-four-frame `e`: the `(x, y)`-summand of the contractions defining `Q(r)₀₂₀₂ + Q(r)₀₃₀₃ + Q(r)₁₂₁₂
-+ Q(r)₁₃₁₃ - 2 Q(r)₀₁₂₃`, where
-`Q(r)_ijkl = ∑_pq r_ijpq r_klpq + 2 ∑_pq r_ipkq r_jplq - 2 ∑_pq r_iplq r_jpkq`. -/
+/-- The contribution of the pair $`(x, y)` to the isotropic expression of the reaction tensor at the
+four-frame {lean}`e`: the $`(x, y)`-summand of the contractions defining
+$`Q(r)_{0202} + Q(r)_{0303} + Q(r)_{1212} + Q(r)_{1313} - 2 Q(r)_{0123}`, where
+$`Q(r)_{ijkl} = \sum_{pq} r_{ijpq} r_{klpq} + 2 \sum_{pq} r_{ipkq} r_{jplq} - 2 \sum_{pq} r_{iplq} r_{jpkq}`.
+-/
 def reactionIsotropicTerm (r : FourTensor V) (e : Fin 4 → V) (x y : V) : ℝ :=
   (r ![e 0, e 2, x, y] * r ![e 0, e 2, x, y] + 2 * (r ![e 0, x, e 0, y] * r ![e 2, x, e 2, y]) -
       2 * (r ![e 0, x, e 2, y] * r ![e 2, x, e 0, y])) +
@@ -99,7 +108,7 @@ def reactionIsotropicTerm (r : FourTensor V) (e : Fin 4 → V) (x y : V) : ℝ :
       2 * (r ![e 0, x, e 2, y] * r ![e 1, x, e 3, y]) -
       2 * (r ![e 0, x, e 3, y] * r ![e 1, x, e 2, y]))
 
-/-- Defining formula for `reactionIsotropicTerm`. -/
+/-- Defining formula for {name}`reactionIsotropicTerm`. -/
 theorem reactionIsotropicTerm_def (r : FourTensor V) (e : Fin 4 → V) (x y : V) :
     reactionIsotropicTerm r e x y =
       (r ![e 0, e 2, x, y] * r ![e 0, e 2, x, y] +
@@ -123,7 +132,7 @@ section Blocks
 
 variable {κ : Type*} (r : FourTensor V) (e : Fin 4 → V) (f : κ → V)
 
-/-- The Brendle–Schoen block `A_pq = r(e₀, f_p, e₀, f_q) + r(e₁, f_p, e₁, f_q)`. -/
+/-- The Brendle–Schoen block $`A_{pq} = r(e_0, f_p, e_0, f_q) + r(e_1, f_p, e_1, f_q)`. -/
 def isotropicComplementA : Matrix κ κ ℝ :=
   of fun p q ↦ r ![e 0, f p, e 0, f q] + r ![e 1, f p, e 1, f q]
 
@@ -132,7 +141,7 @@ theorem isotropicComplementA_apply (p q : κ) :
     isotropicComplementA r e f p q = r ![e 0, f p, e 0, f q] + r ![e 1, f p, e 1, f q] :=
   (rfl)
 
-/-- The Brendle–Schoen block `B_pq = r(e₂, f_p, e₂, f_q) + r(e₃, f_p, e₃, f_q)`. -/
+/-- The Brendle–Schoen block $`B_{pq} = r(e_2, f_p, e_2, f_q) + r(e_3, f_p, e_3, f_q)`. -/
 def isotropicComplementB : Matrix κ κ ℝ :=
   of fun p q ↦ r ![e 2, f p, e 2, f q] + r ![e 3, f p, e 3, f q]
 
@@ -141,7 +150,7 @@ theorem isotropicComplementB_apply (p q : κ) :
     isotropicComplementB r e f p q = r ![e 2, f p, e 2, f q] + r ![e 3, f p, e 3, f q] :=
   (rfl)
 
-/-- The Brendle–Schoen block `C_pq = r(e₂, f_p, e₀, f_q) + r(e₃, f_p, e₁, f_q)`. -/
+/-- The Brendle–Schoen block $`C_{pq} = r(e_2, f_p, e_0, f_q) + r(e_3, f_p, e_1, f_q)`. -/
 def isotropicComplementC : Matrix κ κ ℝ :=
   of fun p q ↦ r ![e 2, f p, e 0, f q] + r ![e 3, f p, e 1, f q]
 
@@ -150,7 +159,7 @@ theorem isotropicComplementC_apply (p q : κ) :
     isotropicComplementC r e f p q = r ![e 2, f p, e 0, f q] + r ![e 3, f p, e 1, f q] :=
   (rfl)
 
-/-- The Brendle–Schoen block `D_pq = r(e₃, f_p, e₀, f_q) - r(e₂, f_p, e₁, f_q)`. -/
+/-- The Brendle–Schoen block $`D_{pq} = r(e_3, f_p, e_0, f_q) - r(e_2, f_p, e_1, f_q)`. -/
 def isotropicComplementD : Matrix κ κ ℝ :=
   of fun p q ↦ r ![e 3, f p, e 0, f q] - r ![e 2, f p, e 1, f q]
 
@@ -159,7 +168,7 @@ theorem isotropicComplementD_apply (p q : κ) :
     isotropicComplementD r e f p q = r ![e 3, f p, e 0, f q] - r ![e 2, f p, e 1, f q] :=
   (rfl)
 
-/-- The Brendle–Schoen block `E_pq = r(e₀, e₁, f_p, f_q)`. -/
+/-- The Brendle–Schoen block $`E_{pq} = r(e_0, e_1, f_p, f_q)`. -/
 def isotropicComplementE : Matrix κ κ ℝ :=
   of fun p q ↦ r ![e 0, e 1, f p, f q]
 
@@ -168,7 +177,7 @@ theorem isotropicComplementE_apply (p q : κ) :
     isotropicComplementE r e f p q = r ![e 0, e 1, f p, f q] :=
   (rfl)
 
-/-- The Brendle–Schoen block `F_pq = r(e₂, e₃, f_p, f_q)`. -/
+/-- The Brendle–Schoen block $`F_{pq} = r(e_2, e_3, f_p, f_q)`. -/
 def isotropicComplementF : Matrix κ κ ℝ :=
   of fun p q ↦ r ![e 2, e 3, f p, f q]
 
@@ -177,9 +186,10 @@ theorem isotropicComplementF_apply (p q : κ) :
     isotropicComplementF r e f p q = r ![e 2, e 3, f p, f q] :=
   (rfl)
 
-/-- The Brendle–Schoen block matrix of `r` at the four-frame `e` and the family `f`:
-`[[B, -F, -C, -D], [F, B, D, -C], [-Cᵀ, Dᵀ, A, -E], [-Dᵀ, -Cᵀ, E, A]]`, with the blocks
-`A = isotropicComplementA r e f`, …, `F = isotropicComplementF r e f`. -/
+/-- The Brendle–Schoen block matrix of {lean}`r` at the four-frame {lean}`e` and the family
+{lean}`f`: $`[[B, -F, -C, -D], [F, B, D, -C], [-C^T, D^T, A, -E], [-D^T, -C^T, E, A]]`, with the
+blocks $`A = \operatorname{isotropicComplementA}(r, e, f)`, …,
+$`F = \operatorname{isotropicComplementF}(r, e, f)`. -/
 def isotropicComplementMatrix : Matrix ((κ ⊕ κ) ⊕ (κ ⊕ κ)) ((κ ⊕ κ) ⊕ (κ ⊕ κ)) ℝ :=
   fromBlocks
     (fromBlocks (isotropicComplementB r e f) (-isotropicComplementF r e f)
@@ -191,7 +201,7 @@ def isotropicComplementMatrix : Matrix ((κ ⊕ κ) ⊕ (κ ⊕ κ)) ((κ ⊕ κ
     (fromBlocks (isotropicComplementA r e f) (-isotropicComplementE r e f)
       (isotropicComplementE r e f) (isotropicComplementA r e f))
 
-/-- Defining formula for `isotropicComplementMatrix` as a block matrix. -/
+/-- Defining formula for {name}`isotropicComplementMatrix` as a block matrix. -/
 theorem isotropicComplementMatrix_def :
     isotropicComplementMatrix r e f =
       fromBlocks
@@ -205,7 +215,7 @@ theorem isotropicComplementMatrix_def :
           (isotropicComplementE r e f) (isotropicComplementA r e f)) :=
   (rfl)
 
-/-- For a bivector-symmetric `r` the blocks `A` and `B` are symmetric and `E` and `F` are
+/-- For a bivector-symmetric {lean}`r` the blocks $`A` and $`B` are symmetric and $`E` and $`F` are
 antisymmetric, so the Brendle–Schoen block matrix is symmetric. -/
 theorem IsBivectorSymmetric.isHermitian_isotropicComplementMatrix {r : FourTensor V}
     (hr : IsBivectorSymmetric r) : (isotropicComplementMatrix r e f).IsHermitian := by
@@ -213,9 +223,11 @@ theorem IsBivectorSymmetric.isHermitian_isotropicComplementMatrix {r : FourTenso
     simp [isotropicComplementMatrix_def, hr.swap_pairs _ (f q) _ (f p),
       hr.antisymm_last _ _ (f q) (f p)]
 
-/-- **The trace pairing of the Brendle–Schoen block matrix.** With the signed block permutation
-`U = [[0, 0, 1, 0], [0, 0, 0, -1], [-1, 0, 0, 0], [0, 1, 0, 0]]` and
-`L = isotropicComplementMatrix r e f`, `tr(Uᵀ L U L) = 4 (tr(AB) + tr(EF) - tr(C²) - tr(D²))`. -/
+/-- *The trace pairing of the Brendle–Schoen block matrix.* With the signed block permutation
+$`U = [[0, 0, 1, 0], [0, 0, 0, -1], [-1, 0, 0, 0], [0, 1, 0, 0]]` and
+$`L = \operatorname{isotropicComplementMatrix}(r, e, f)`,
+$`\operatorname{tr}(U^T L U L) = 4 (\operatorname{tr}(AB) + \operatorname{tr}(EF) - \operatorname{tr}(C^2) - \operatorname{tr}(D^2))`.
+-/
 theorem trace_pairing_isotropicComplementMatrix [Fintype κ] [DecidableEq κ] :
     letI U : Matrix ((κ ⊕ κ) ⊕ (κ ⊕ κ)) ((κ ⊕ κ) ⊕ (κ ⊕ κ)) ℝ :=
       fromBlocks 0 (fromBlocks 1 0 0 (-1)) (fromBlocks (-1) 0 0 1) 0
@@ -233,15 +245,18 @@ theorem trace_pairing_isotropicComplementMatrix [Fintype κ] [DecidableEq κ] :
 
 end Blocks
 
-/-- The quantity whose antisymmetrisation in `(x, y)` is the remainder of the complement-block
-identity `IsAlgebraicCurvature.reactionIsotropicTerm_eq`; it cancels from the double sum. -/
+/-- The quantity whose antisymmetrisation in $`(x, y)` is the remainder of the complement-block
+identity {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.reactionIsotropicTerm_eq`; it cancels
+from the double sum. -/
 private def reactionIsotropicSkew (r : FourTensor V) (e : Fin 4 → V) (x y : V) : ℝ :=
   2 * (r ![e 2, x, e 0, y] * r ![e 3, x, e 1, y] - r ![e 3, x, e 0, y] * r ![e 2, x, e 1, y])
 
 /-- Pointwise form of the complement-block identity: up to the term
-`reactionIsotropicSkew r e x y - reactionIsotropicSkew r e y x`, antisymmetric under exchanging
-`x` and `y`, `reactionIsotropicTerm r e x y` is twice the `(x, y)`-summand of
-`tr(AB) + tr(EF) - tr(C²) - tr(D²)` plus two squares. -/
+{lean}`reactionIsotropicSkew r e x y - reactionIsotropicSkew r e y x`, antisymmetric under
+exchanging {lean}`x` and {lean}`y`, {lean}`reactionIsotropicTerm r e x y` is twice the
+$`(x, y)`-summand of
+$`\operatorname{tr}(AB) + \operatorname{tr}(EF) - \operatorname{tr}(C^2) - \operatorname{tr}(D^2)`
+plus two squares. -/
 private theorem IsAlgebraicCurvature.reactionIsotropicTerm_eq {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (e : Fin 4 → V) (x y : V) :
     reactionIsotropicTerm r e x y =
@@ -267,10 +282,12 @@ private theorem IsAlgebraicCurvature.reactionIsotropicTerm_eq {r : FourTensor V}
 
 variable {κ : Type*} [Fintype κ]
 
-/-- **The complement block of the isotropic expression of the reaction is nonnegative** when the
-Brendle–Schoen block matrix `L = isotropicComplementMatrix r e f` is positive semidefinite. The
-block is `2 (tr(AB) + tr(EF) - tr(C²) - tr(D²))` plus a sum of squares, and the trace expression is
-`tr(Uᵀ L U L) / 4` (`trace_pairing_isotropicComplementMatrix`). -/
+/-- *The complement block of the isotropic expression of the reaction is nonnegative* when the
+Brendle–Schoen block matrix $`L = \operatorname{isotropicComplementMatrix}(r, e, f)` is positive
+semidefinite. The block is
+$`2 (\operatorname{tr}(AB) + \operatorname{tr}(EF) - \operatorname{tr}(C^2) - \operatorname{tr}(D^2))`
+plus a sum of squares, and the trace expression is $`tr(U^T L U L) / 4`
+({name}`trace_pairing_isotropicComplementMatrix`). -/
 theorem IsAlgebraicCurvature.sum_reactionIsotropicTerm_nonneg {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (e : Fin 4 → V) (f : κ → V)
     (hL : (isotropicComplementMatrix r e f).PosSemidef) :
@@ -308,8 +325,8 @@ section Reaction
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The isotropic expression of the reaction tensor** at a four-frame `e` is the double sum of
-`reactionIsotropicTerm r e` over the vectors of any orthonormal basis `b`. -/
+/-- *The isotropic expression of the reaction tensor* at a four-frame {lean}`e` is the double sum of
+{lean}`reactionIsotropicTerm r e` over the vectors of any orthonormal basis {lean}`b`. -/
 theorem isotropicExpression_reactionTensor {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     (r : FourTensor V) (e : Fin 4 → V) :
     isotropicExpression (reactionTensor r) e = ∑ p, ∑ q, reactionIsotropicTerm r e (b p) (b q) := by

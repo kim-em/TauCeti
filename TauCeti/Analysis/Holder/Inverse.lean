@@ -16,43 +16,52 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder regularity of local inverses
 
-Inversion preserves local `C^{n,α}` regularity for every finite order `n` and `α ≤ 1`.
-Operator families may take values in maps over a normed real algebra, for example complex-linear
-maps differentiated over the reals. The estimate within a set assumes the family is invertible at
-every point of the set; the estimates on a neighbourhood of a base point require invertibility only
-at that point.
+Inversion preserves local $`C^{n,\alpha}` regularity for every finite order $`n` and
+$`\alpha \le 1`. Operator families may take values in maps over a normed real algebra, for example
+complex-linear maps differentiated over the reals. The estimate within a set assumes the family is
+invertible at every point of the set; the estimates on a neighbourhood of a base point require
+invertibility only at that point.
 
 The basic estimate works within a bounded convex set with unique derivatives, which need not be
-open: if the inverse family is `C^n` and bounded there, two bilinear Leibniz estimates applied to
-`D(H⁻¹) = -H⁻¹ (DH) H⁻¹` control the inverse jets order by order, with no completeness needed.
-Near an invertible member of a family into a Banach space, the inverse family is `C^n` and bounded
-on a small ball, so the estimate applies there. For an open partial homeomorphism, the inverse
-function theorem and composition with its inverse then give the Hölder bound for the inverse chart.
+open: if the inverse family is $`C^n` and bounded there, two bilinear Leibniz estimates applied to
+$`D(H^{-1}) = -H^{-1} (DH) H^{-1}` control the inverse jets order by order, with no completeness
+needed. Near an invertible member of a family into a Banach space, the inverse family is $`C^n` and
+bounded on a small ball, so the estimate applies there. For an open partial homeomorphism, the
+inverse function theorem and composition with its inverse then give the Hölder bound for the inverse
+chart.
 
-Within sets that need not be open, such as relative balls `Set.range I ∩ ball z r` of a model with
-corners, the same holds for mutually inverse `C^k` maps between sets with unique derivatives, with
-derivatives taken within the sets. Here both maps are assumed `C^k`, so no inverse function theorem
-and no completeness are needed: the derivative of the inverse `G` of `F` is `(DF ∘ G)⁻¹`, the
-Hölder chain rule within a convex set bounds `DF ∘ G`, and the inversion estimate within a bounded
-convex set applies. This is the local estimate behind the Hölder regularity of the inverse of a
-`C^{k,α}` diffeomorphism between manifolds with corners.
+Within sets that need not be open, such as relative balls
+$`\operatorname{range}(I) \cap \operatorname{ball}(z, r)` of a model with corners, the same holds
+for mutually inverse $`C^k` maps between sets with unique derivatives, with derivatives taken within
+the sets. Here both maps are assumed $`C^k`, so no inverse function theorem and no completeness are
+needed: the derivative of the inverse $`G` of $`F` is $`(DF \circ G)^{-1}`, the Hölder chain rule
+within a convex set bounds $`DF \circ G`, and the inversion estimate within a bounded convex set
+applies. This is the local estimate behind the Hölder regularity of the inverse of a $`C^{k,\alpha}`
+diffeomorphism between manifolds with corners.
 
 ## Main results
 
-* `ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_clm_inverse`: inversion of operator families
-  within a bounded convex set.
-* `ContDiffOn.exists_holderOnWith_iteratedFDeriv_clm_inverse`: inverse-family estimates on a ball.
-* `ContDiffOn.exists_ckHolderSpaceOn_clm_inverse`: the inverse family in `CkHolderSpaceOn`.
-* `OpenPartialHomeomorph.exists_holderOnWith_iteratedFDeriv_symm`: the inverse-chart estimate.
-* `OpenPartialHomeomorph.exists_restr_holderOnWith_iteratedFDeriv_symm`: a restriction whose
-  inverse is `C^{m+1,α}` on its whole target.
-* `OpenPartialHomeomorph.exists_ckHolderSpaceOn_symm`: the inverse chart in `CkHolderSpaceOn`.
-* `ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_of_invOn`: the inverse estimate for mutually
-  inverse maps between sets with unique derivatives.
+* {forward}`ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_clm_inverse`: inversion of operator
+  families within a bounded convex set.
+* {forward}`ContDiffOn.exists_holderOnWith_iteratedFDeriv_clm_inverse`: inverse-family estimates on
+  a ball.
+* {forward}`ContDiffOn.exists_ckHolderSpaceOn_clm_inverse`: the inverse family in
+  {name (full := TauCeti.CkHolderSpaceOn)}`CkHolderSpaceOn`.
+* {forward}`OpenPartialHomeomorph.exists_holderOnWith_iteratedFDeriv_symm`: the inverse-chart
+  estimate.
+* {forward}`OpenPartialHomeomorph.exists_restr_holderOnWith_iteratedFDeriv_symm`: a restriction
+  whose inverse is $`C^{m+1,\alpha}` on its whole target.
+* {forward}`OpenPartialHomeomorph.exists_ckHolderSpaceOn_symm`: the inverse chart in
+  {name (full := TauCeti.CkHolderSpaceOn)}`CkHolderSpaceOn`.
+* {forward}`ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_of_invOn`: the inverse estimate for
+  mutually inverse maps between sets with unique derivatives.
 -/
 
 public section
@@ -64,8 +73,9 @@ open scoped NNReal Topology ContDiff
 
 universe uP uV uW u𝕜 uE uF
 
-/-- An invertible family that is `α`-Hölder with constant `C`, with inverse norms bounded by
-`M`, has inverse `α`-Hölder constant `M * C * M`. No completeness is needed. -/
+/-- An invertible family that is {lean}`α`-Hölder with constant {lean}`C`, with inverse norms
+bounded by {lean}`M`, has inverse {lean}`α`-Hölder constant $`M \cdot C \cdot M`. No completeness is
+needed. -/
 theorem HolderOnWith.clm_inverse_of_norm_le
     {𝕜 : Type u𝕜} [NontriviallyNormedField 𝕜] {P : Type uP} [PseudoMetricSpace P]
     {V : Type uV} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
@@ -96,10 +106,11 @@ variable {𝕜 : Type u𝕜} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ �
   [IsScalarTower ℝ 𝕜 W]
 
 omit [CompleteSpace V] in
-/-- **Inversion within a set.** On a bounded convex set `t` with unique derivatives, let `B` be
-an invertible operator family whose `m`th derivative within `t` is `α`-Hölder, `α ≤ 1`. If the
-inverse family is `C^m` on `t` and bounded there, its `m`th derivative within `t` is `α`-Hölder on
-`t`. The set need not be open, and no completeness is needed. -/
+/-- *Inversion within a set.* On a bounded convex set {lean}`t` with unique derivatives, let
+{lean}`B` be an invertible operator family whose {lean}`m`th derivative within {lean}`t` is
+{lean}`α`-Hölder, $`\alpha \le 1`. If the inverse family is $`C^m` on {lean}`t` and bounded there,
+its {lean}`m`th derivative within {lean}`t` is {lean}`α`-Hölder on {lean}`t`. The set need not be
+open, and no completeness is needed. -/
 theorem ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_clm_inverse
     {B : P → V →L[𝕜] W} {t : Set P} {m : ℕ} {α C M : ℝ≥0}
     (hB : ContDiffOn ℝ m B t) (ht : UniqueDiffOn ℝ t) (hconv : Convex ℝ t)
@@ -196,8 +207,9 @@ theorem ContDiffOn.exists_holderOnWith_iteratedFDeriv_clm_inverse
 
 end OperatorFamily
 
-/-- The inverse family lies in `CkHolderSpaceOn n α` on a ball about the base point, with
-values `(H x).inverse`. -/
+/-- The inverse family lies in {name (full := TauCeti.CkHolderSpaceOn)}`CkHolderSpaceOn` with order
+{lean}`n` and exponent {lean}`α` on a ball about the base point, with values
+{lean}`fun x => (H x).inverse`. -/
 theorem ContDiffOn.exists_ckHolderSpaceOn_clm_inverse
     {𝕜 : Type u𝕜} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -269,10 +281,10 @@ theorem OpenPartialHomeomorph.exists_holderOnWith_iteratedFDeriv_symm
   exact ⟨ρ, hρ, fun y hy ↦ (hρU hy).1, hg.mono hρU, N,
     TauCeti.holderOnWith_iteratedFDeriv_succ_iff.mpr htop⟩
 
-/-- An open partial homeomorphism that is `C^{m+1}` on a neighbourhood `s` of `a`, with
-`α`-Hölder `(m+1)`-th derivative there and invertible derivative at `a`, restricts around `a` to an
-open partial homeomorphism with the same values whose inverse is `C^{m+1}` on its target, with
-`α`-Hölder `(m+1)`-th derivative there. -/
+/-- An open partial homeomorphism that is $`C^{m+1}` on a neighbourhood {lean}`s` of {lean}`a`, with
+{lean}`α`-Hölder $`(m+1)`-th derivative there and invertible derivative at {lean}`a`, restricts
+around {lean}`a` to an open partial homeomorphism with the same values whose inverse is $`C^{m+1}`
+on its target, with {lean}`α`-Hölder $`(m+1)`-th derivative there. -/
 theorem OpenPartialHomeomorph.exists_restr_holderOnWith_iteratedFDeriv_symm
     {E : Type uE} {F : Type uF} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace E]
@@ -292,8 +304,9 @@ theorem OpenPartialHomeomorph.exists_restr_holderOnWith_iteratedFDeriv_symm
     rwa [show e (e'.symm w) = w from e'.right_inv hw] at h
   exact ⟨e', rfl, ⟨ha, ha, mem_ball_self hr⟩, fun z hz ↦ hz.1, hsymm.mono ht, K, hK.mono ht⟩
 
-/-- The inverse chart lies in `CkHolderSpaceOn (m + 1) α` on a ball about the image point,
-with values `e.symm x`. -/
+/-- The inverse chart lies in {name (full := TauCeti.CkHolderSpaceOn)}`CkHolderSpaceOn` with order
+$`m + 1` and exponent {lean}`α` on a ball about the image point, with values
+{lean}`fun x => e.symm x`. -/
 theorem OpenPartialHomeomorph.exists_ckHolderSpaceOn_symm
     {E : Type uE} {F : Type uF} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace E]
@@ -311,9 +324,9 @@ theorem OpenPartialHomeomorph.exists_ckHolderSpaceOn_symm
 
 section WithinSet
 
-/-- Under the hypotheses of `ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_of_invOn`, with
-`k = m + 1`, the family `DF ∘ G` of derivatives within `s` has `α`-Hölder `m`th derivative within
-`t` near `w₀`. -/
+/-- Under the hypotheses of {forward}`ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_of_invOn`,
+with $`k = m + 1`, the family $`DF \circ G` of derivatives within {lean}`s` has {lean}`α`-Hölder
+{lean}`m`th derivative within {lean}`t` near {lean}`w₀`. -/
 private theorem exists_holderOnWith_iteratedFDerivWithin_fderivWithin_comp
     {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {F : E → E'} {G : E' → E} {s : Set E} {t : Set E'} {m : ℕ}
@@ -347,13 +360,15 @@ private theorem exists_holderOnWith_iteratedFDerivWithin_fderivWithin_comp
     exact TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp_of_convex hm hα hconv hw₀ hut hus
       hGm hDF hGts (inter_mem_nhdsWithin t (ball_mem_nhds w₀ hr₁)) hVs hC₁ hDFH
 
-/-- **Hölder regularity of an inverse within sets.** Let `F` be `C^k` on `s` and `G` be `C^k` on
-a convex set `t`, `1 ≤ k`, with `s` and `t` sets with unique derivatives, and let `F` and `G` be
-mutually inverse bijections between `s` and `t`. If the `k`th derivative of `F` within `s` is
-`α`-Hölder near `G w₀`, `α ≤ 1`, then the `k`th derivative of `G` within `t` is `α`-Hölder on a
-relative ball of `t` around `w₀`. This applies with `s` of the form `Set.range I ∩ U` for a model
-with corners `I` and an open set `U`, and with a convex `t` such as a relative ball
-`Set.range J ∩ ball w r`, at boundary and corner points alike. -/
+/-- *Hölder regularity of an inverse within sets.* Let {lean}`F` be $`C^k` on {lean}`s` and
+{lean}`G` be $`C^k` on a convex set {lean}`t`, $`1 \le k`, with {lean}`s` and {lean}`t` sets with
+unique derivatives, and let {lean}`F` and {lean}`G` be mutually inverse bijections between {lean}`s`
+and {lean}`t`. If the {lean}`k`th derivative of {lean}`F` within {lean}`s` is {lean}`α`-Hölder near
+{lean}`G w₀`, $`\alpha \le 1`, then the {lean}`k`th derivative of {lean}`G` within {lean}`t` is
+{lean}`α`-Hölder on a relative ball of {lean}`t` around {lean}`w₀`. This applies with {lean}`s` of
+the form {forward_lean}`Set.range I ∩ U` for a model with corners $`I` and an open set $`U`, and
+with a convex {lean}`t` such as a relative ball
+$`\operatorname{range}(J) \cap \operatorname{ball}(w, r)`, at boundary and corner points alike. -/
 theorem ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_of_invOn
     {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {F : E → E'} {G : E' → E} {s : Set E} {t : Set E'} {k : ℕ}

@@ -15,68 +15,76 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import TauCeti.Analysis.InnerProductSpace.Gram.Rank
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.LinearAlgebra.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equiangular families of vectors and their Seidel matrices
 
-A system of lines through the origin of an inner product space is given by a family `x : ι → E`
-of unit vectors, one on each line. The family is equiangular with angle `α` over `𝕜`,
-`TauCeti.IsEquiangular 𝕜 x α`, when `‖⟪x i, x j⟫_𝕜‖ = α` for all `i ≠ j`; the lines are then
-pairwise at the angle `arccos α`.
+A system of lines through the origin of an inner product space is given by a family
+$`x : \iota \to E` of unit vectors, one on each line. The family is equiangular with angle $`\alpha`
+over $`\mathbb{k}`, {forward}`TauCeti.IsEquiangular`, when
+$`\|\langle x(i), x(j)\rangle_{\mathbb{k}}\| = \alpha` for all $`i \ne j`; the lines are then
+pairwise at the angle $`\operatorname{arccos}(\alpha)`.
 
-For a family of a real inner product space, the sign graph `TauCeti.signGraph x` joins `i ≠ j`
-when `⟪x i, x j⟫ < 0`. For an equiangular real family, the Gram matrix is `I + α S`, where `S` is
-the Seidel matrix of the sign graph (`TauCeti.IsEquiangular.gram_eq`). When `α > 0` this has two
-consequences: `S + α⁻¹ I` is a positive multiple of a Gram matrix, hence positive semidefinite, so
-every Seidel eigenvalue is at least `-1/α`
-(`TauCeti.IsEquiangular.posSemidef_seidelMatrix_add_inv_smul_one`); and the eigenspace of `-1/α`
-is the kernel of the Gram matrix, of dimension `n - r` for `n` vectors spanning a subspace of
-dimension `r` (`TauCeti.IsEquiangular.finrank_eigenspace_seidelMatrix`). The space need not be
-finite-dimensional.
+For a family of a real inner product space, the sign graph {forward}`TauCeti.signGraph` of $`x`
+joins $`i \ne j` when $`\langle x(i), x(j)\rangle < 0`. For an equiangular real family, the Gram
+matrix is $`I + \alpha S`, where $`S` is the Seidel matrix of the sign graph
+({forward}`TauCeti.IsEquiangular.gram_eq`). When $`\alpha > 0` this has two consequences:
+$`S + \alpha^{-1} I` is a positive multiple of a Gram matrix, hence positive semidefinite, so every
+Seidel eigenvalue is at least $`-1/\alpha`
+({forward}`TauCeti.IsEquiangular.posSemidef_seidelMatrix_add_inv_smul_one`); and the eigenspace of
+$`-1/\alpha` is the kernel of the Gram matrix, of dimension $`n - r` for $`n` vectors spanning a
+subspace of dimension $`r` ({forward}`TauCeti.IsEquiangular.finrank_eigenspace_seidelMatrix`). The
+space need not be finite-dimensional.
 
-When the family has more members than the dimension `r` of its span and `S` has exactly two
-distinct eigenvalues, the Gram matrix is a multiple of an idempotent of rank `r`, and comparing
-the traces of the Gram matrix and of its square gives equality in the relative bound,
-`n (1 - r α ^ 2) = r (1 - α ^ 2)`
-(`TauCeti.IsEquiangular.card_mul_eq_finrank_span_mul_of_ncard_eigenvalues_seidelMatrix_eq_two`).
+When the family has more members than the dimension $`r` of its span and $`S` has exactly two
+distinct eigenvalues, the Gram matrix is a multiple of an idempotent of rank $`r`, and comparing the
+traces of the Gram matrix and of its square gives equality in the relative bound,
+$`n(1 - r\alpha^2) = r(1 - \alpha^2)`
+({forward}`TauCeti.IsEquiangular.card_mul_eq_finrank_span_mul_of_ncard_eigenvalues_seidelMatrix_eq_two`).
 
-Changing the signs of the vectors indexed by a set `U` changes the sign graph by Seidel switching
-with respect to `U` as soon as no inner product between distinct members vanishes
-(`TauCeti.signGraph_piecewise_neg`), so the Seidel matrix of a system of lines is determined up to
-switching, and its spectrum is determined (`SimpleGraph.charpoly_seidelMatrix_switch`).
+Changing the signs of the vectors indexed by a set $`U` changes the sign graph by Seidel switching
+with respect to $`U` as soon as no inner product between distinct members vanishes
+({forward}`TauCeti.signGraph_piecewise_neg`), so the Seidel matrix of a system of lines is
+determined up to switching, and its spectrum is determined
+({name}`SimpleGraph.charpoly_seidelMatrix_switch`).
 
 ## Main definitions
 
-* `TauCeti.IsEquiangular`: a family of unit vectors with all mutual inner products of norm `α`.
-* `TauCeti.signGraph`: the graph of negative inner products of a real family.
+* {forward}`TauCeti.IsEquiangular`: a family of unit vectors with all mutual inner products of norm
+  $`\alpha`.
+* {forward}`TauCeti.signGraph`: the graph of negative inner products of a real family.
 
 ## Main results
 
-* `TauCeti.IsEquiangular.ne_zero`: a family with more members than the dimension of the space
-  has nonzero angle.
-* `TauCeti.IsEquiangular.gram_eq`: the Gram matrix of a real equiangular family is `I + α S`.
-* `TauCeti.IsEquiangular.posSemidef_seidelMatrix_add_inv_smul_one`: `S + α⁻¹ I` is positive
-  semidefinite when `α > 0`.
-* `TauCeti.IsEquiangular.finrank_eigenspace_seidelMatrix`: the eigenvalue `-1/α` of `S` has
-  multiplicity `n - r`.
-* `TauCeti.signGraph_piecewise_neg`: changing signs switches the sign graph.
-* `TauCeti.IsEquiangular.linearIndependent_norm_inner_sq`: for `α < 1`, the rows of the real
-  matrix `(‖⟪x i, x j⟫‖ ^ 2)` are linearly independent, for any index type.
-* `TauCeti.IsEquiangular.trace_gram` and `TauCeti.IsEquiangular.trace_gram_mul_gram`: the Gram
-  matrix of an equiangular family of `n` vectors has trace `n`, and its square has trace
-  `n + n (n - 1) α ^ 2`.
-* `TauCeti.IsEquiangular.ne_zero_of_finrank_span_lt_card` and
-  `TauCeti.IsEquiangular.hasEigenvalue_seidelMatrix_neg_inv`: a family with more members than
-  the dimension of its span has `α ≠ 0`, and `-1/α` is an eigenvalue of `S`.
-* `TauCeti.IsEquiangular.card_mul_eq_finrank_span_mul_of_ncard_eigenvalues_seidelMatrix_eq_two`
-  and `TauCeti.IsEquiangular.card_mul_eq_of_ncard_eigenvalues_seidelMatrix_eq_two`: two Seidel
-  eigenvalues give equality in the relative bound.
+* {forward}`TauCeti.IsEquiangular.ne_zero`: a family with more members than the dimension of the
+  space has nonzero angle.
+* {forward}`TauCeti.IsEquiangular.gram_eq`: the Gram matrix of a real equiangular family is
+  $`I + \alpha S`.
+* {forward}`TauCeti.IsEquiangular.posSemidef_seidelMatrix_add_inv_smul_one`: $`S + \alpha^{-1} I` is
+  positive semidefinite when $`\alpha > 0`.
+* {forward}`TauCeti.IsEquiangular.finrank_eigenspace_seidelMatrix`: the eigenvalue $`-1/\alpha` of
+  $`S` has multiplicity $`n - r`.
+* {forward}`TauCeti.signGraph_piecewise_neg`: changing signs switches the sign graph.
+* {forward}`TauCeti.IsEquiangular.linearIndependent_norm_inner_sq`: for $`\alpha < 1`, the rows of
+  the real matrix $`(\|\langle x(i), x(j)\rangle\|^2)` are linearly independent, for any index type.
+* {forward}`TauCeti.IsEquiangular.trace_gram` and
+  {forward}`TauCeti.IsEquiangular.trace_gram_mul_gram`: the Gram matrix of an equiangular family of
+  $`n` vectors has trace $`n`, and its square has trace $`n + n (n - 1) \alpha^2`.
+* {forward}`TauCeti.IsEquiangular.ne_zero_of_finrank_span_lt_card` and
+  {forward}`TauCeti.IsEquiangular.hasEigenvalue_seidelMatrix_neg_inv`: a family with more members
+  than the dimension of its span has $`\alpha \ne 0`, and $`-1/\alpha` is an eigenvalue of $`S`.
+* {forward}`TauCeti.IsEquiangular.card_mul_eq_finrank_span_mul_of_ncard_eigenvalues_seidelMatrix_eq_two`
+  and {forward}`TauCeti.IsEquiangular.card_mul_eq_of_ncard_eigenvalues_seidelMatrix_eq_two`: two
+  Seidel eigenvalues give equality in the relative bound.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of graphs*, Springer, 2012, §10.6.1, and
+* A. E. Brouwer, W. H. Haemers, _Spectra of graphs_, Springer, 2012, §10.6.1, and
   Proposition 10.6.4, p. 163, for the relative bound.
-* P. W. H. Lemmens, J. J. Seidel, *Equiangular lines*, J. Algebra 24 (1973), 494–512.
+* P. W. H. Lemmens, J. J. Seidel, _Equiangular lines_, J. Algebra 24 (1973), 494–512.
 -/
 
 public section
@@ -93,27 +101,27 @@ section Equiangular
 
 variable [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- A family `x` of vectors is equiangular with angle `α` over `𝕜` when its members are unit
-vectors and the inner products of distinct members all have norm `α`. Nothing is required of `α`
-for a family with at most one member. -/
+/-- A family {lean}`x` of vectors is equiangular with angle {lean}`α` over {lean}`𝕜` when its
+members are unit vectors and the inner products of distinct members all have norm {lean}`α`. Nothing
+is required of {lean}`α` for a family with at most one member. -/
 structure IsEquiangular (𝕜 : Type*) [RCLike 𝕜] [InnerProductSpace 𝕜 E] (x : ι → E) (α : ℝ) :
     Prop where
   /-- The members of an equiangular family are unit vectors. -/
   norm_eq_one (i : ι) : ‖x i‖ = 1
-  /-- The inner products of distinct members of an equiangular family have norm `α`. -/
+  /-- The inner products of distinct members of an equiangular family have norm {lean}`α`. -/
   norm_inner_eq ⦃i j : ι⦄ (hij : i ≠ j) : ‖⟪x i, x j⟫_𝕜‖ = α
 
 variable {x : ι → E} {α : ℝ}
 
-/-- A family is equiangular with angle `α` exactly when its members are unit vectors and the inner
-products of distinct members all have norm `α`. -/
+/-- A family is equiangular with angle {lean}`α` exactly when its members are unit vectors and the
+inner products of distinct members all have norm {lean}`α`. -/
 theorem isEquiangular_iff :
     IsEquiangular 𝕜 x α ↔ (∀ i, ‖x i‖ = 1) ∧ ∀ ⦃i j⦄, i ≠ j → ‖⟪x i, x j⟫_𝕜‖ = α :=
   ⟨fun h => ⟨h.norm_eq_one, h.norm_inner_eq⟩, fun h => ⟨h.1, h.2⟩⟩
 
 namespace IsEquiangular
 
-/-- The members of an equiangular family have inner product `1` with themselves. -/
+/-- The members of an equiangular family have inner product $`1` with themselves. -/
 theorem inner_self_eq_one (hx : IsEquiangular 𝕜 x α) (i : ι) : ⟪x i, x i⟫_𝕜 = 1 := by
   rw [inner_self_eq_norm_sq_to_K, hx.norm_eq_one, RCLike.ofReal_one, one_pow]
 
@@ -121,7 +129,7 @@ theorem inner_self_eq_one (hx : IsEquiangular 𝕜 x α) (i : ι) : ⟪x i, x i�
 theorem nonneg (hx : IsEquiangular 𝕜 x α) {i j : ι} (hij : i ≠ j) : 0 ≤ α :=
   hx.norm_inner_eq hij ▸ norm_nonneg _
 
-/-- The angle of an equiangular family with two distinct members is at most `1`. -/
+/-- The angle of an equiangular family with two distinct members is at most $`1`. -/
 theorem le_one (hx : IsEquiangular 𝕜 x α) {i j : ι} (hij : i ≠ j) : α ≤ 1 := by
   rw [← hx.norm_inner_eq hij]
   simpa [hx.norm_eq_one] using norm_inner_le_norm (𝕜 := 𝕜) (x i) (x j)
@@ -145,8 +153,8 @@ theorem piecewise_neg (hx : IsEquiangular 𝕜 x α) (U : Set ι) [∀ i, Decida
     by_cases hi : i ∈ U <;> by_cases hj : j ∈ U <;>
       simpa [Set.piecewise, hi, hj, inner_neg_left, inner_neg_right] using hx.norm_inner_eq hij
 
-/-- For an equiangular family with angle `α < 1`, the rows of the real matrix of squared norms of
-inner products `(‖⟪x i, x j⟫‖ ^ 2)` are linearly independent. -/
+/-- For an equiangular family with angle $`\alpha < 1`, the rows of the real matrix of squared norms
+of inner products $`(\|\langle x(i), x(j)\rangle\|^2)` are linearly independent. -/
 theorem linearIndependent_norm_inner_sq (hx : IsEquiangular 𝕜 x α) (hα : α < 1) :
     LinearIndependent ℝ fun i j => ‖⟪x i, x j⟫_𝕜‖ ^ 2 := by
   classical
@@ -187,7 +195,7 @@ theorem linearIndependent_norm_inner_sq (hx : IsEquiangular 𝕜 x α) (hα : α
 
 end IsEquiangular
 
-/-- An orthonormal family is equiangular with angle `0`. -/
+/-- An orthonormal family is equiangular with angle $`0`. -/
 theorem _root_.Orthonormal.isEquiangular (hx : Orthonormal 𝕜 x) : IsEquiangular 𝕜 x 0 :=
   ⟨hx.1, fun _ _ hij => by rw [hx.2 hij, norm_zero]⟩
 
@@ -227,8 +235,8 @@ noncomputable instance instDecidableRelSignGraph [DecidableEq ι] (x : ι → E)
     DecidableRel (signGraph x).Adj :=
   fun i j => inferInstanceAs (Decidable (i ≠ j ∧ ⟪x i, x j⟫_ℝ < 0))
 
-/-- Changing the signs of the vectors indexed by `U` switches the sign graph with respect to `U`,
-provided no inner product between distinct members of the family vanishes. -/
+/-- Changing the signs of the vectors indexed by {lean}`U` switches the sign graph with respect to
+{lean}`U`, provided no inner product between distinct members of the family vanishes. -/
 theorem signGraph_piecewise_neg (U : Set ι) [∀ i, Decidable (i ∈ U)]
     (hx : ∀ ⦃i j⦄, i ≠ j → ⟪x i, x j⟫_ℝ ≠ 0) :
     signGraph (U.piecewise (-x) x) = (signGraph x).switch U := by
@@ -249,8 +257,8 @@ section Seminormed
 variable [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {x : ι → E}
   [DecidableRel (signGraph x).Adj]
 
-/-- The Gram matrix of an equiangular family of a real inner product space with angle `α` is
-`I + α S`, where `S` is the Seidel matrix of the sign graph of the family. -/
+/-- The Gram matrix of an equiangular family of a real inner product space with angle {lean}`α` is
+$`I + \alpha S`, where $`S` is the Seidel matrix of the sign graph of the family. -/
 theorem IsEquiangular.gram_eq (hx : IsEquiangular ℝ x α) :
     gram ℝ x = 1 + α • (signGraph x).seidelMatrix ℝ := by
   ext i j
@@ -263,9 +271,9 @@ theorem IsEquiangular.gram_eq (hx : IsEquiangular ℝ x α) :
   · simp [hij, hneg, ← h, abs_of_neg hneg]
   · simp [hij, not_lt.2 hnonneg, ← h, abs_of_nonneg hnonneg]
 
-/-- For an equiangular family of a real inner product space with positive angle `α`, the matrix
-`S + α⁻¹ I` is positive semidefinite, where `S` is the Seidel matrix of the sign graph: the
-quadratic form of `S` is bounded below by `-1/α` times the squared norm. -/
+/-- For an equiangular family of a real inner product space with positive angle {lean}`α`, the
+matrix $`S + \alpha^{-1} I` is positive semidefinite, where $`S` is the Seidel matrix of the sign
+graph: the quadratic form of $`S` is bounded below by $`-1/\alpha` times the squared norm. -/
 theorem IsEquiangular.posSemidef_seidelMatrix_add_inv_smul_one (hx : IsEquiangular ℝ x α)
     (hα : 0 < α) : ((signGraph x).seidelMatrix ℝ + α⁻¹ • 1).PosSemidef := by
   have h : (signGraph x).seidelMatrix ℝ + α⁻¹ • 1 = α⁻¹ • gram ℝ x := by
@@ -275,8 +283,9 @@ theorem IsEquiangular.posSemidef_seidelMatrix_add_inv_smul_one (hx : IsEquiangul
 
 variable [Fintype ι]
 
-/-- For an equiangular family of a real inner product space with nonzero angle `α`, the
-eigenspace of `-1/α` for the Seidel matrix of the sign graph is the kernel of the Gram matrix. -/
+/-- For an equiangular family of a real inner product space with nonzero angle {lean}`α`, the
+eigenspace of $`-1/\alpha` for the Seidel matrix of the sign graph is the kernel of the Gram matrix.
+-/
 theorem IsEquiangular.eigenspace_seidelMatrix_eq_ker_gram (hx : IsEquiangular ℝ x α)
     (hα : α ≠ 0) :
     Module.End.eigenspace ((signGraph x).seidelMatrix ℝ).mulVecLin (-α⁻¹) =
@@ -296,9 +305,9 @@ end Seminormed
 variable [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E] {x : ι → E}
   [DecidableRel (signGraph x).Adj]
 
-/-- For an equiangular family of `n` vectors of a real inner product space with nonzero angle
-`α`, spanning a subspace of dimension `r`, the eigenvalue `-1/α` of the Seidel matrix of the sign
-graph has multiplicity `n - r`. -/
+/-- For an equiangular family of $`n` vectors of a real inner product space with nonzero angle
+{lean}`α`, spanning a subspace of dimension $`r`, the eigenvalue $`-1/\alpha` of the Seidel matrix
+of the sign graph has multiplicity $`n - r`. -/
 theorem IsEquiangular.finrank_eigenspace_seidelMatrix (hx : IsEquiangular ℝ x α) (hα : α ≠ 0) :
     finrank ℝ (Module.End.eigenspace ((signGraph x).seidelMatrix ℝ).mulVecLin (-α⁻¹)) =
       Fintype.card ι - finrank ℝ (Submodule.span ℝ (Set.range x)) := by
@@ -311,14 +320,14 @@ section Trace
 variable [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] {x : ι → E}
   {α : ℝ}
 
-/-- The Gram matrix of an equiangular family of `n` vectors has trace `n`. -/
+/-- The Gram matrix of an equiangular family of $`n` vectors has trace $`n`. -/
 theorem IsEquiangular.trace_gram (hx : IsEquiangular 𝕜 x α) :
     (gram 𝕜 x).trace = Fintype.card ι := by
   simp [trace, gram_apply, hx.norm_eq_one]
 
-/-- The square of the Gram matrix of an equiangular family of `n` vectors with angle `α` has
-trace `n + n (n - 1) α ^ 2`: the Gram matrix has `n` diagonal entries `1` and `n (n - 1)` other
-entries, each of norm `α`. -/
+/-- The square of the Gram matrix of an equiangular family of $`n` vectors with angle {lean}`α` has
+trace $`n + n (n - 1) \alpha^2`: the Gram matrix has $`n` diagonal entries $`1` and $`n(n - 1)`
+other entries, each of norm {lean}`α`. -/
 theorem IsEquiangular.trace_gram_mul_gram (hx : IsEquiangular 𝕜 x α) :
     (gram 𝕜 x * gram 𝕜 x).trace =
       (Fintype.card ι : 𝕜) + Fintype.card ι * (Fintype.card ι - 1) * (α : 𝕜) ^ 2 := by
@@ -337,7 +346,7 @@ theorem IsEquiangular.trace_gram_mul_gram (hx : IsEquiangular 𝕜 x α) :
   ring
 
 /-- An equiangular family with more members than the dimension of its span has a nonzero angle:
-a family with angle `0` is orthonormal, hence linearly independent. -/
+a family with angle $`0` is orthonormal, hence linearly independent. -/
 theorem IsEquiangular.ne_zero_of_finrank_span_lt_card (hx : IsEquiangular 𝕜 x α)
     (h : finrank 𝕜 (Submodule.span 𝕜 (Set.range x)) < Fintype.card ι) : α ≠ 0 := by
   rintro rfl
@@ -352,8 +361,9 @@ section RelativeBound
 variable [Fintype ι] [DecidableEq ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E] {x : ι → E}
   {α : ℝ} [DecidableRel (signGraph x).Adj]
 
-/-- For an equiangular family of a real inner product space with angle `α` and more members than
-the dimension of its span, `-1/α` is an eigenvalue of the Seidel matrix of the sign graph. -/
+/-- For an equiangular family of a real inner product space with angle {lean}`α` and more members
+than the dimension of its span, $`-1/\alpha` is an eigenvalue of the Seidel matrix of the sign
+graph. -/
 theorem IsEquiangular.hasEigenvalue_seidelMatrix_neg_inv (hx : IsEquiangular ℝ x α)
     (h : finrank ℝ (Submodule.span ℝ (Set.range x)) < Fintype.card ι) :
     Module.End.HasEigenvalue (toLin' ((signGraph x).seidelMatrix ℝ)) (-α⁻¹) := by
@@ -363,10 +373,10 @@ theorem IsEquiangular.hasEigenvalue_seidelMatrix_neg_inv (hx : IsEquiangular ℝ
   rw [hbot, finrank_bot] at this
   omega
 
-/-- If the Seidel matrix `S` of the sign graph of an equiangular family with more members than
-the dimension of its span has exactly two eigenvalues, `-1/α` and `ρ`, then
-`(S + α⁻¹ I)(S - ρ I) = 0`, which makes the Gram matrix `G = I + α S` a multiple of an
-idempotent: `G * G = (1 + α ρ) • G`. -/
+/-- If the Seidel matrix $`S` of the sign graph of an equiangular family with more members than the
+dimension of its span has exactly two eigenvalues, $`-1/\alpha` and $`\rho`, then
+$`(S + \alpha^{-1} I)(S - \rho I) = 0`, which makes the Gram matrix $`G = I + \alpha S` a multiple
+of an idempotent: $`G \cdot G = (1 + \alpha(\rho)) \cdot G`. -/
 private theorem IsEquiangular.exists_gram_mul_gram_eq_smul (hx : IsEquiangular ℝ x α)
     (h : finrank ℝ (Submodule.span ℝ (Set.range x)) < Fintype.card ι)
     (h2 : {θ : ℝ | Module.End.HasEigenvalue
@@ -410,10 +420,10 @@ private theorem IsEquiangular.exists_gram_mul_gram_eq_smul (hx : IsEquiangular �
   rw [h1, h2, smul_mul_smul_comm] at hquad
   simpa [mul_sub, sub_eq_zero, hα] using hquad
 
-/-- **Two Seidel eigenvalues give equality in the relative bound.** Let `x` be an equiangular
-family of `n` unit vectors of a real inner product space with angle `α`, spanning a subspace of
-dimension `r < n`. If the Seidel matrix of its sign graph has exactly two distinct eigenvalues,
-then `n (1 - r α ^ 2) = r (1 - α ^ 2)`. -/
+/-- *Two Seidel eigenvalues give equality in the relative bound.* Let {lean}`x` be an equiangular
+family of $`n` unit vectors of a real inner product space with angle {lean}`α`, spanning a subspace
+of dimension $`r < n`. If the Seidel matrix of its sign graph has exactly two distinct eigenvalues,
+then $`n(1 - r\alpha^2) = r(1 - \alpha^2)`. -/
 theorem IsEquiangular.card_mul_eq_finrank_span_mul_of_ncard_eigenvalues_seidelMatrix_eq_two
     (hx : IsEquiangular ℝ x α)
     (hn : finrank ℝ (Submodule.span ℝ (Set.range x)) < Fintype.card ι)
@@ -439,10 +449,10 @@ theorem IsEquiangular.card_mul_eq_finrank_span_mul_of_ncard_eigenvalues_seidelMa
   rw [hc'] at hnd
   linear_combination hnd
 
-/-- **Two Seidel eigenvalues give equality in the relative bound.** An equiangular family of `n`
-unit vectors with angle `α` that spans a real inner product space of dimension `d < n`, and whose
+/-- *Two Seidel eigenvalues give equality in the relative bound.* An equiangular family of $`n` unit
+vectors with angle {lean}`α` that spans a real inner product space of dimension $`d < n`, and whose
 sign graph has a Seidel matrix with exactly two distinct eigenvalues, has
-`n (1 - d α ^ 2) = d (1 - α ^ 2)`. -/
+$`n(1 - d\alpha^2) = d(1 - \alpha^2)`. -/
 theorem IsEquiangular.card_mul_eq_of_ncard_eigenvalues_seidelMatrix_eq_two
     (hx : IsEquiangular ℝ x α) (hspan : Submodule.span ℝ (Set.range x) = ⊤)
     (hn : finrank ℝ E < Fintype.card ι)

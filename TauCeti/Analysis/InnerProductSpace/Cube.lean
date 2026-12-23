@@ -6,47 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented cubes in a real inner product space
 
-For an orthonormal basis `b` of a finite-dimensional real inner product space `E`, a point `c`
-and `r : ℝ`, the open cube of half-side `r` centred at `c` with edges parallel to `b` is
+For an orthonormal basis $`b` of a finite-dimensional real inner product space $`E`, a point $`c`
+and $`r : \mathbb{R}`, the open cube of half-side $`r` centred at $`c` with edges parallel to $`b`
+is
 
-`b.cube c r = {z | 0 < r ∧ ∀ i, |⟪b i, z - c⟫| < r}`
+$`\operatorname{cube}_b(c, r) = \{z \mid 0 < r \land \forall i,\ |\langle b(i), z - c\rangle| < r\}`
 
-(`OrthonormalBasis.cube`). Every orientation of a cube is obtained by choosing `b`; for the
-standard basis of `EuclideanSpace ℝ ι` these are the usual axis-parallel cubes. The condition
-`0 < r` only matters in dimension zero, where it makes a cube of nonpositive half-side empty, as
-in every other dimension; a cube of positive half-side is then the whole space
-(`OrthonormalBasis.cube_eq_univ`).
+({forward}`OrthonormalBasis.cube`). Every orientation of a cube is obtained by choosing $`b`; for
+the standard basis of {forward_lean}`EuclideanSpace ℝ ι` these are the usual axis-parallel cubes.
+The condition $`0 < r` only matters in dimension zero, where it makes a cube of nonpositive
+half-side empty, as in every other dimension; a cube of positive half-side is then the whole space
+({forward}`OrthonormalBasis.cube_eq_univ`).
 
-A cube of half-side `r` contains the open ball of radius `r` about its centre
-(`OrthonormalBasis.ball_subset_cube`) and lies in the concentric closed ball of radius `√d r`,
-where `d` is the dimension (`OrthonormalBasis.cube_subset_closedBall`). In positive dimension it
-even lies in the open ball of radius `√d r` (`OrthonormalBasis.cube_subset_ball`). So a cube is
-bounded, of diameter at most `2 √d r` (`OrthonormalBasis.diam_cube_le`), and, being convex
-(`OrthonormalBasis.convex_cube`), it is star-shaped with respect to every point of its inscribed
-ball. A cube containing `x` lies in the cube with the same orientation and twice the half-side
-centred at `x` (`OrthonormalBasis.cube_subset_cube_two_mul`).
+A cube of half-side $`r` contains the open ball of radius $`r` about its centre
+({forward}`OrthonormalBasis.ball_subset_cube`) and lies in the concentric closed ball of radius
+$`\sqrt{d} r`, where $`d` is the dimension ({forward}`OrthonormalBasis.cube_subset_closedBall`). In
+positive dimension it even lies in the open ball of radius $`\sqrt{d} r`
+({forward}`OrthonormalBasis.cube_subset_ball`). So a cube is bounded, of diameter at most
+$`2 \sqrt{d} r` ({forward}`OrthonormalBasis.diam_cube_le`), and, being convex
+({forward}`OrthonormalBasis.convex_cube`), it is star-shaped with respect to every point of its
+inscribed ball. A cube containing $`x` lies in the cube with the same orientation and twice the
+half-side centred at $`x` ({forward}`OrthonormalBasis.cube_subset_cube_two_mul`).
 
-The closed cube `{z | ∀ i, |⟪b i, z - c⟫| ≤ r}` also lies in the closed ball of radius `√d r`
-about `c` (`OrthonormalBasis.setOf_forall_abs_inner_sub_le_subset_closedBall`), for every real
-`r`. For `c = 0` and `r = 1 / √d` this is a closed cube inscribed in the closed unit ball.
+The closed cube $`\{z \mid \forall i,\ |\langle b(i), z - c\rangle| \le r\}` also lies in the closed
+ball of radius $`\sqrt{d} r` about $`c`
+({forward}`OrthonormalBasis.setOf_forall_abs_inner_sub_le_subset_closedBall`), for every real $`r`.
+For $`c = 0` and $`r = 1 / \sqrt{d}` this is a closed cube inscribed in the closed unit ball.
 
 ## Main declarations
 
-* `OrthonormalBasis.cube`: the open cube with edges parallel to `b`, with `mem_cube` and
-  `cube_eq_iInter`.
-* `OrthonormalBasis.ball_subset_cube`, `OrthonormalBasis.cube_subset_closedBall`,
-  `OrthonormalBasis.cube_subset_ball`: the inscribed and circumscribed balls.
-* `OrthonormalBasis.setOf_forall_abs_inner_sub_le_subset_closedBall`: the circumscribed closed
-  ball of a closed cube.
-* `OrthonormalBasis.convex_cube`, `OrthonormalBasis.isBounded_cube`,
-  `OrthonormalBasis.diam_cube_le`: convexity, boundedness and the diameter bound.
-* `OrthonormalBasis.cube_subset_cube_two_mul`: recentring a cube at one of its points.
-* `OrthonormalBasis.cube_zero_eq_smul`: a cube centred at the origin is a dilation of the cube of
-  half-side one.
+* {forward}`OrthonormalBasis.cube`: the open cube with edges parallel to $`b`, with
+  {forward (full := OrthonormalBasis.mem_cube)}`mem_cube` and
+  {forward (full := OrthonormalBasis.cube_eq_iInter)}`cube_eq_iInter`.
+* {forward}`OrthonormalBasis.ball_subset_cube`, {forward}`OrthonormalBasis.cube_subset_closedBall`,
+  {forward}`OrthonormalBasis.cube_subset_ball`: the inscribed and circumscribed balls.
+* {forward}`OrthonormalBasis.setOf_forall_abs_inner_sub_le_subset_closedBall`: the circumscribed
+  closed ball of a closed cube.
+* {forward}`OrthonormalBasis.convex_cube`, {forward}`OrthonormalBasis.isBounded_cube`,
+  {forward}`OrthonormalBasis.diam_cube_le`: convexity, boundedness and the diameter bound.
+* {forward}`OrthonormalBasis.cube_subset_cube_two_mul`: recentring a cube at one of its points.
+* {forward}`OrthonormalBasis.cube_zero_eq_smul`: a cube centred at the origin is a dilation of the
+  cube of half-side one.
 -/
 
 public section
@@ -59,9 +66,10 @@ namespace OrthonormalBasis
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (b : OrthonormalBasis ι ℝ E) {c x z : E} {r : ℝ}
 
-/-- The **open cube** of half-side `r` centred at `c` with edges parallel to the orthonormal basis
-`b`: the points `z` whose coordinates `⟪b i, z - c⟫` relative to `c` all have absolute value less
-than `r`. It is empty when `r ≤ 0`, also in dimension zero. -/
+/-- The *open cube* of half-side {lean}`r` centred at {lean}`c` with edges parallel to the
+orthonormal basis {lean}`b`: the points $`z` whose coordinates $`\langle b(i), z - c\rangle`
+relative to {lean}`c` all have absolute value less than {lean}`r`. It is empty when $`r \le 0`, also
+in dimension zero. -/
 def cube (c : E) (r : ℝ) : Set E :=
   {z | 0 < r ∧ ∀ i, |⟪b i, z - c⟫| < r}
 
@@ -88,7 +96,7 @@ theorem cube_eq_univ [Subsingleton E] (c : E) (hr : 0 < r) : b.cube c r = univ :
   Subsingleton.eq_univ_of_nonempty ⟨c, b.center_mem_cube hr⟩
 
 /-- A cube of positive half-side is the intersection of the slabs
-`{z | ⟪b i, z - c⟫ ∈ Ioo (-r) r}`. -/
+{lean}`fun i : ι => {z | ⟪b i, z - c⟫ ∈ Ioo (-r) r}`. -/
 theorem cube_eq_iInter (c : E) (hr : 0 < r) :
     b.cube c r = ⋂ i, (fun z => ⟪b i, z - c⟫) ⁻¹' Ioo (-r) r := by
   ext z
@@ -100,16 +108,18 @@ theorem isOpen_cube (c : E) (r : ℝ) : IsOpen (b.cube c r) := by
   rw [b.cube_eq_iInter c hr]
   exact isOpen_iInter_of_finite fun i => isOpen_Ioo.preimage (by fun_prop)
 
-/-- The ball of radius `r` about `c` lies in every cube of half-side `r` centred at `c`. -/
+/-- The ball of radius {lean}`r` about {lean}`c` lies in every cube of half-side {lean}`r` centred
+at {lean}`c`. -/
 theorem ball_subset_cube (c : E) (r : ℝ) : ball c r ⊆ b.cube c r := fun z hz => by
   refine ⟨pos_of_mem_ball hz, fun i => ?_⟩
   calc |⟪b i, z - c⟫| ≤ ‖b i‖ * ‖z - c‖ := abs_real_inner_le_norm _ _
     _ = dist z c := by rw [b.norm_eq_one, one_mul, dist_eq_norm]
     _ < r := hz
 
-/-- The closed cube of half-side `r` centred at `c` with edges parallel to `b`, the points `z` with
-`|⟪b i, z - c⟫| ≤ r` for every `i`, lies in the closed ball of radius `√d r` about `c`, where `d`
-is the dimension. For `r = 1 / √d` this is the closed cube inscribed in the closed unit ball. -/
+/-- The closed cube of half-side {lean}`r` centred at {lean}`c` with edges parallel to {lean}`b`,
+the points $`z` with $`|\langle b(i), z - c\rangle| \le r` for every $`i`, lies in the closed ball
+of radius $`\sqrt{d} r` about {lean}`c`, where $`d` is the dimension. For $`r = 1 / \sqrt{d}` this
+is the closed cube inscribed in the closed unit ball. -/
 theorem setOf_forall_abs_inner_sub_le_subset_closedBall (c : E) (r : ℝ) :
     {z | ∀ i, |⟪b i, z - c⟫| ≤ r} ⊆ closedBall c (√(finrank ℝ E) * r) := fun z hz => by
   rw [mem_closedBall, dist_eq_norm, finrank_eq_card_basis b.toBasis]
@@ -119,14 +129,14 @@ theorem setOf_forall_abs_inner_sub_le_subset_closedBall (c : E) (r : ℝ) :
   · gcongr
     exact ciSup_le fun i => (Real.norm_eq_abs _).trans_le (hz i)
 
-/-- A cube of half-side `r` centred at `c` lies in the closed ball of radius `√d r` about `c`,
-where `d` is the dimension. -/
+/-- A cube of half-side {lean}`r` centred at {lean}`c` lies in the closed ball of radius
+$`\sqrt{d} r` about {lean}`c`, where $`d` is the dimension. -/
 theorem cube_subset_closedBall (c : E) (r : ℝ) :
     b.cube c r ⊆ closedBall c (√(finrank ℝ E) * r) :=
   fun _ hz => b.setOf_forall_abs_inner_sub_le_subset_closedBall c r fun i => (hz.2 i).le
 
-/-- In positive dimension a cube of half-side `r` centred at `c` lies in the open ball of radius
-`√d r` about `c`, where `d` is the dimension. -/
+/-- In positive dimension a cube of half-side {lean}`r` centred at {lean}`c` lies in the open ball
+of radius $`\sqrt{d} r` about {lean}`c`, where $`d` is the dimension. -/
 theorem cube_subset_ball [Nontrivial E] (c : E) (r : ℝ) :
     b.cube c r ⊆ ball c (√(finrank ℝ E) * r) := fun z hz => by
   have := b.toBasis.index_nonempty
@@ -142,7 +152,8 @@ theorem cube_subset_ball [Nontrivial E] (c : E) (r : ℝ) :
 theorem isBounded_cube (c : E) (r : ℝ) : Bornology.IsBounded (b.cube c r) :=
   isBounded_closedBall.subset (b.cube_subset_closedBall c r)
 
-/-- A cube of half-side `r ≥ 0` has diameter at most `2 √d r`, where `d` is the dimension. -/
+/-- A cube of half-side $`r \ge 0` has diameter at most $`2 \sqrt{d} r`, where $`d` is the
+dimension. -/
 theorem diam_cube_le (c : E) (hr : 0 ≤ r) : diam (b.cube c r) ≤ 2 * √(finrank ℝ E) * r :=
   (diam_mono (b.cube_subset_closedBall c r) isBounded_closedBall).trans <|
     (diam_closedBall (by positivity)).trans_eq (by ring)
@@ -155,8 +166,8 @@ theorem convex_cube (c : E) (r : ℝ) : Convex ℝ (b.cube c r) := by
   exact convex_iInter fun i => (convex_Ioo (-r) r).affine_preimage
     ((innerₛₗ ℝ (b i)).toAffineMap.comp (AffineEquiv.vaddConst ℝ c).symm.toAffineMap)
 
-/-- A cube containing `x` lies in the cube with the same orientation and twice the half-side
-centred at `x`. -/
+/-- A cube containing {lean}`x` lies in the cube with the same orientation and twice the half-side
+centred at {lean}`x`. -/
 theorem cube_subset_cube_two_mul (hx : x ∈ b.cube c r) : b.cube c r ⊆ b.cube x (2 * r) :=
   fun z hz => by
   refine ⟨by linarith [hz.1], fun i => ?_⟩
@@ -171,8 +182,8 @@ theorem preimage_add_cube (c : E) (r : ℝ) : (c + ·) ⁻¹' b.cube c r = b.cub
   ext z
   simp [mem_cube]
 
-/-- A cube of positive half-side `r` centred at the origin is the dilation by `r` of the cube of
-half-side one. -/
+/-- A cube of positive half-side {lean}`r` centred at the origin is the dilation by {lean}`r` of the
+cube of half-side one. -/
 theorem cube_zero_eq_smul (hr : 0 < r) : b.cube 0 r = r • b.cube 0 1 := by
   ext z
   rw [mem_smul_set_iff_inv_smul_mem₀ hr.ne', mem_cube, mem_cube]

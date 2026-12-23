@@ -16,38 +16,46 @@ import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.MeasureTheory.Integral.Lebesgue.Cumulative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Knopp's inequality
 
-For `f > 0` integrable on `(0, ∞)`, with `log f` integrable on each `(0, x]`,
+For $`f > 0` integrable on $`(0, \infty)`, with $`\log f` integrable on each $`(0, x]`,
 
-`∫₀^∞ exp ((1/x) ∫₀ˣ log f) dx < e ∫₀^∞ f`,
+$`\int_0^{\infty} \exp\left(\frac{1}{x} \int_0^x \log f\right) dx < e \int_0^{\infty} f`,
 
-the integral form of Carleman's inequality, and the constant `e` is best possible.
+the integral form of Carleman's inequality, and the constant $`e` is best possible.
 
 ## Main results
 
-* `TauCeti.knopp_lt`: Knopp's inequality.
-* `TauCeti.knopp_sharp`: for every `c < e` some `f` has `c ∫₀^∞ f < ∫₀^∞ exp ((1/x) ∫₀ˣ log f)`.
+* {forward}`TauCeti.knopp_lt`: Knopp's inequality.
+* {forward}`TauCeti.knopp_sharp`: for every $`c < e` some $`f` has
+  $`c \int_0^{\infty} f < \int_0^{\infty} \exp\left(\frac{1}{x} \int_0^x \log f\right)`.
 
 ## Proof route
 
-The integral analogue of Pólya's proof of Carleman's inequality (Hardy–Littlewood–Pólya,
-Theorem 335). For `x > 0`, the strict Jensen inequality for `exp` and the uniform probability on
-`(0, x]` (`StrictConvexOn.ae_eq_const_or_map_average_lt`), applied to `log (t f t)`, together with
-`(1/x) ∫₀ˣ log t = log x - 1`, gives `exp ((1/x) ∫₀ˣ log f) < e x⁻² ∫₀ˣ t f t`. Equality in Jensen
-would make `t f t` constant, so `f = c/t`, which is not integrable on `(0, x]`. Tonelli's theorem
-and `∫_t^∞ x⁻² = t⁻¹` give `∫₀^∞ x⁻² ∫₀ˣ t f t = ∫₀^∞ f`, and `lintegral_strict_mono` makes the
-inequality strict.
+The integral analogue of Pólya's proof of Carleman's inequality (Hardy–Littlewood–Pólya, Theorem
+335). For $`x > 0`, the strict Jensen inequality for $`\exp` and the uniform probability on
+$`(0, x]` ({name}`StrictConvexOn.ae_eq_const_or_map_average_lt`), applied to $`\log(t(f, t))`,
+together with $`\frac{1}{x} \int_0^x \log t = \log x - 1`, gives
+$`\exp\left(\frac{1}{x} \int_0^x \log f\right) < e x^{-2} \int_0^x t f(t)`. Equality in Jensen would
+make $`t f(t)` constant, so $`f = c/t`, which is not integrable on $`(0, x]`. Tonelli's theorem and
+$`\int_t^{\infty} x^{-2} = t^{-1}` give
+$`\int_0^{\infty} x^{-2} \int_0^x t f(t) = \int_0^{\infty} f`, and
+{name (full := MeasureTheory.lintegral_strict_mono)}`lintegral_strict_mono` makes the inequality
+strict.
 
-Best constant: for `f t = max t 1 ^ (-1 - ε)`, `∫₀^∞ f = 1 + 1/ε`, and for `x > M ≥ 1` the geometric
-mean is at least `exp (1 - 1/M) x^(-1-ε)`, whose integral over `(M, ∞)` is
-`exp (1 - 1/M) M^(-ε)/ε`. Choose `M`, then `ε`, so that `c (1 + ε) < exp (1 - 1/M) M^(-ε)`.
+Best constant: for $`f t = \max t 1^{-1 - \varepsilon}`, $`\int_0^{\infty} f = 1 + 1/\varepsilon`,
+and for $`x > M \ge 1` the geometric mean is at least $`\exp (1 - 1/M) x^{-1-\varepsilon}`, whose
+integral over $`(M, \infty)` is $`\exp (1 - 1/M) M^{-\varepsilon}/\varepsilon`. Choose $`M`, then
+$`\varepsilon`, so that $`c (1 + \varepsilon) < \exp (1 - 1/M) M^{-\varepsilon}`.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 2nd ed., Cambridge University Press,
+* G. H. Hardy, J. E. Littlewood, G. Pólya, _Inequalities_, 2nd ed., Cambridge University Press,
   1952, Theorem 335, p. 250.
 -/
 
@@ -58,7 +66,7 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- `t f t` is integrable on `(0, x]` when `f` is integrable on `(0, ∞)`. -/
+/-- $`t f(t)` is integrable on $`(0, x]` when {lean}`f` is integrable on $`(0, \infty)`. -/
 private theorem integrableOn_mul_Ioc {f : ℝ → ℝ} (hfi : IntegrableOn f (Ioi 0)) (x : ℝ) :
     IntegrableOn (fun t ↦ t * f t) (Ioc 0 x) := by
   have := ((integrableOn_Icc_iff_integrableOn_Ioc (by simp)).2
@@ -66,8 +74,8 @@ private theorem integrableOn_mul_Ioc {f : ℝ → ℝ} (hfi : IntegrableOn f (Io
       (isCompact_Icc (a := 0) (b := x))
   simpa only [mul_comm, id] using this.mono_set Ioc_subset_Icc_self
 
-/-- The pointwise step, by the strict Jensen inequality: the geometric mean of `f` on `(0, x]`
-is less than `e x⁻² ∫₀ˣ t f t`. -/
+/-- The pointwise step, by the strict Jensen inequality: the geometric mean of {lean}`f` on
+$`(0, x]` is less than $`e x^{-2} \int_0^x t f(t)`. -/
 private theorem exp_average_log_lt {f : ℝ → ℝ} (hf : ∀ x, 0 < x → 0 < f x)
     (hfi : IntegrableOn f (Ioi 0))
     (hlog : ∀ x, 0 < x → IntegrableOn (fun t ↦ Real.log (f t)) (Ioc 0 x)) {x : ℝ} (hx : 0 < x) :
@@ -122,7 +130,7 @@ private theorem exp_average_log_lt {f : ℝ → ℝ} (hf : ∀ x, 0 < x → 0 < 
       _ < exp 1 * x⁻¹ * (x⁻¹ * ∫ t in Ioc 0 x, t * f t) := by gcongr
       _ = _ := by ring
 
-/-- `∫⁻_{[t, ∞)} x⁻² = t⁻¹` for `t > 0`. -/
+/-- $`\int^{-}_{[t, \infty)} x^{-2} = t^{-1}` for $`t > 0`. -/
 private theorem lintegral_Ici_inv_sq {t : ℝ} (ht : 0 < t) :
     ∫⁻ x in Ici t, ENNReal.ofReal ((x ^ 2)⁻¹) = ENNReal.ofReal t⁻¹ := by
   have hrpow : ∀ x ∈ Ioi t, ENNReal.ofReal ((x ^ 2)⁻¹) = ENNReal.ofReal (x ^ (-2 : ℝ)) :=
@@ -131,7 +139,8 @@ private theorem lintegral_Ici_inv_sq {t : ℝ} (ht : 0 < t) :
     TauCeti.lintegral_ofReal_rpow_Ioi_of_lt (by norm_num) ht]
   norm_num [Real.rpow_neg_one]
 
-/-- By Tonelli's theorem and `∫_t^∞ x⁻² dx = t⁻¹`, `∫₀^∞ x⁻² ∫₀ˣ t f t dt dx = ∫₀^∞ f`. -/
+/-- By Tonelli's theorem and $`\int_t^{\infty} x^{-2} dx = t^{-1}`,
+$`\int_0^{\infty} x^{-2} \int_0^x t f(t) \, dt \, dx = \int_0^{\infty} f`. -/
 private theorem lintegral_inv_sq_mul_lintegral_Ioc {f : ℝ → ℝ}
     (hf : AEMeasurable f (volume.restrict (Ioi 0))) :
     ∫⁻ x in Ioi 0, ENNReal.ofReal ((x ^ 2)⁻¹) * ∫⁻ t in Ioc 0 x, ENNReal.ofReal (t * f t) =
@@ -166,9 +175,9 @@ private theorem lintegral_inv_sq_mul_lintegral_Ioc {f : ℝ → ℝ}
     _ = ∫⁻ t in Ioi 0, ∫⁻ x in Ioi 0, K x t := lintegral_lintegral_swap hK
     _ = _ := setLIntegral_congr_fun measurableSet_Ioi hout
 
-/-- **Knopp's inequality**, the integral form of Carleman's inequality. If `f > 0` on `(0, ∞)`
-is integrable there and `log f` is integrable on each `(0, x]`, then
-`∫₀^∞ exp ((1/x) ∫₀ˣ log f) dx < e ∫₀^∞ f`. -/
+/-- *Knopp's inequality*, the integral form of Carleman's inequality. If $`f > 0` on $`(0, \infty)`
+is integrable there and $`\log f` is integrable on each $`(0, x]`, then
+$`\int_0^{\infty} \exp\left(\frac{1}{x} \int_0^x \log f\right) dx < e \int_0^{\infty} f`. -/
 theorem knopp_lt {f : ℝ → ℝ} (hf : ∀ x, 0 < x → 0 < f x) (hfi : IntegrableOn f (Ioi 0))
     (hlog : ∀ x, 0 < x → IntegrableOn (fun t ↦ Real.log (f t)) (Ioc 0 x)) :
     ∫⁻ x in Ioi 0, ENNReal.ofReal (Real.exp (x⁻¹ * ∫ t in Ioc 0 x, Real.log (f t))) <
@@ -205,7 +214,8 @@ theorem knopp_lt {f : ℝ → ℝ} (hf : ∀ x, 0 < x → 0 < f x) (hfi : Integr
   exact ne_top_of_le_ne_top (hRHS ▸ hfin)
     (lintegral_mono_ae (ae_restrict_of_forall_mem measurableSet_Ioi fun x hx ↦ (hlt x hx).le))
 
-/-- The extremal family `f t = max t 1 ^ (-1 - ε)` has `∫₀^∞ f = 1 + ε⁻¹` for `ε > 0`. -/
+/-- The extremal family $`f t = \max t 1^{-1 - \varepsilon}` has
+$`\int_0^{\infty} f = 1 + \varepsilon^{-1}` for $`\varepsilon > 0`. -/
 private theorem lintegral_max_rpow {ε : ℝ} (hε : 0 < ε) :
     ∫⁻ t in Ioi 0, ENNReal.ofReal (max t 1 ^ (-1 - ε)) = ENNReal.ofReal (1 + ε⁻¹) := by
   have hIoc : ∫⁻ t in Ioc 0 1, ENNReal.ofReal (max t 1 ^ (-1 - ε)) = 1 := by
@@ -221,7 +231,7 @@ private theorem lintegral_max_rpow {ε : ℝ} (hε : 0 < ε) :
     lintegral_union measurableSet_Ioi (Ioc_disjoint_Ioi le_rfl), hIoc, hIoi,
     ENNReal.ofReal_add zero_le_one (inv_nonneg.2 hε.le), ENNReal.ofReal_one]
 
-/-- `∫₀ˣ log (max t 1) dt = x log x - x + 1` for `x ≥ 1`. -/
+/-- $`\int_0^x \log(\max(t, 1)) \, dt = x \log x - x + 1` for $`x \ge 1`. -/
 private theorem integral_log_max {x : ℝ} (hx : 1 ≤ x) :
     ∫ t in Ioc 0 x, Real.log (max t 1) = x * Real.log x - x + 1 := by
   have hc : Continuous fun t : ℝ ↦ Real.log (max t 1) :=
@@ -239,8 +249,8 @@ private theorem integral_log_max {x : ℝ} (hx : 1 ≤ x) :
       (hc.intervalIntegrable _ _), h01, h1x, integral_log]
   simp
 
-/-- For `x > M ≥ 1`, the geometric mean of `max t 1 ^ (-1 - ε)` on `(0, x]` is at least
-`exp (1 - M⁻¹) x^(-1-ε)`. -/
+/-- For $`x > M \ge 1`, the geometric mean of $`\max t 1^{-1 - \varepsilon}` on $`(0, x]` is at
+least $`\exp (1 - M^{-1}) x^{-1-\varepsilon}`. -/
 private theorem le_exp_integral_log_max {ε M x : ℝ} (hε : 0 < ε) (hM : 1 ≤ M) (hx : M < x) :
     exp (1 - M⁻¹) * x ^ (-1 - ε) ≤
       exp (x⁻¹ * ∫ t in Ioc 0 x, Real.log (max t 1 ^ (-1 - ε))) := by
@@ -257,8 +267,9 @@ private theorem le_exp_integral_log_max {ε M x : ℝ} (hε : 0 < ε) (hM : 1 �
   gcongr
   nlinarith
 
-/-- The constant `e` in Knopp's inequality is best possible: for every `c < e` there is an `f`
-satisfying the hypotheses of `knopp_lt` with `c ∫₀^∞ f < ∫₀^∞ exp ((1/x) ∫₀ˣ log f) dx`. -/
+/-- The constant $`e` in Knopp's inequality is best possible: for every $`c < e` there is an $`f`
+satisfying the hypotheses of {name}`knopp_lt` with
+$`c \int_0^{\infty} f < \int_0^{\infty} \exp\left(\frac{1}{x} \int_0^x \log f\right) dx`. -/
 theorem knopp_sharp {c : ℝ≥0∞} (hc : c < ENNReal.ofReal (Real.exp 1)) :
     ∃ f : ℝ → ℝ, (∀ x, 0 < x → 0 < f x) ∧ IntegrableOn f (Ioi 0) ∧
       (∀ x, 0 < x → IntegrableOn (fun t ↦ Real.log (f t)) (Ioc 0 x)) ∧

@@ -8,42 +8,52 @@ module
 public import TauCeti.Analysis.InnerProductSpace.FullFockSpace.Basic
 public import TauCeti.Combinatorics.NoncrossingPartition.Pairing
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vacuum Wick formula on full Fock space
 
-On the full Fock space `FullFockSpace 𝕜 H` (`𝓕(H)`) over a real or complex inner product space `H`
-(`[RCLike 𝕜]`, without requiring `H` to be complete), left annihilation kills the vacuum
-(`ℓ(g)* Ω = 0`) and satisfies the Cuntz–Toeplitz identity `ℓ(g)* ℓ(f) = ⟪g, f⟫_𝕜 • 1`. Consequently,
-under the vacuum functional `FullFockSpace.vacuumState 𝕜 H` (`ω_Ω(T) = ⟪Ω, T Ω⟫_𝕜`), the expectation
-of an ordered product of sums `creation 𝕜 (f i) + annihilation 𝕜 (g i)` (`ℓ(f i) + ℓ(g i)*`)
-satisfies the same quadratic recurrence by the partner of the first position as weighted noncrossing
-pairings (`TauCeti.NoncrossingPartition.sum_isPairing_prod_orderedPairs_eq_sum`).
-This yields the **Fock-space vacuum Wick formula**:
+On the full Fock space $`\operatorname{FullFockSpace}(\mathbb{k}, H)` ($`\mathcal{F}(H)`) over a
+real or complex inner product space $`H` ({forward_lean}`[RCLike 𝕜]`, without requiring $`H` to be
+complete), left annihilation kills the vacuum ($`\mathcal{l}(g)^* \Omega = 0`) and satisfies the
+Cuntz–Toeplitz identity
+$`\mathcal{l}(g)^* \mathcal{l}(f) = \langle g, f\rangle_{\mathbb{k}} \cdot 1`. Consequently, under
+the vacuum functional `FullFockSpace.vacuumState 𝕜 H`
+($`\omega_\Omega(T) = \langle \Omega, T \Omega\rangle_{\mathbb{k}}`), the expectation of an ordered
+product of sums
+$`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))`
+($`\mathcal{l}(f i) + \mathcal{l}(g i)^*`) satisfies the same quadratic recurrence by the partner of
+the first position as weighted noncrossing pairings
+({name}`TauCeti.NoncrossingPartition.sum_isPairing_prod_orderedPairs_eq_sum`). This yields the
+*Fock-space vacuum Wick formula*:
 
-`ω_Ω(∏_{i ∈ s} (ℓ(f i) + ℓ(g i)*)) = ∑_{P ∈ NC₂(s)} ∏_{(i, j) ∈ P} ⟪g i, f j⟫_𝕜`.
+$`\omega_\Omega\left(\prod_{i \in s} (\mathcal{l}(f(i)) + \mathcal{l}(g(i))^*)\right) = \sum_{P \in \mathrm{NC}_2(s)} \prod_{(i, j) \in P} \langle g(i), f(j)\rangle_{\mathbb{k}}`.
 
-Specializing to `g = f` gives the noncrossing-pairing expansion for products of self-adjoint field
-operators `FullFockSpace.field 𝕜 (f i)` and, for a single vector `h : H`, the semicircular moment
-sequence `ω_Ω(s(h)^n) = ‖h‖^n * catalan (n / 2)` for even `n` and `0` for odd `n`.
+Specializing to $`g = f` gives the noncrossing-pairing expansion for products of self-adjoint field
+operators `FullFockSpace.field 𝕜 (f i)` and, for a single vector $`h : H`, the semicircular moment
+sequence $`\omega_\Omega(s(h)^n) = \|h\|^n \cdot \operatorname{catalan}(n / 2)` for even $`n` and
+$`0` for odd $`n`.
 
 ## Main results
 
-* `TauCeti.FullFockSpace.inner_vacuum_prod_creation_add_annihilation`,
-  `TauCeti.FullFockSpace.vacuumState_prod_creation_add_annihilation`, and
-  `TauCeti.FullFockSpace.vacuumState_prod_ofFn_creation_add_annihilation`: the vacuum Wick formula
-  over noncrossing pairings for ordered products of `creation 𝕜 (f i) + annihilation 𝕜 (g i)`.
-* `TauCeti.FullFockSpace.vacuumState_prod_field` and
-  `TauCeti.FullFockSpace.vacuumState_prod_ofFn_field`: the vacuum Wick formula for products of
-  self-adjoint field operators.
-* `TauCeti.FullFockSpace.vacuumState_field_pow`: the semicircular moments of a single field
-  operator `field 𝕜 h` of variance `‖h‖ ^ 2`.
+* {forward}`TauCeti.FullFockSpace.inner_vacuum_prod_creation_add_annihilation`,
+  {forward}`TauCeti.FullFockSpace.vacuumState_prod_creation_add_annihilation`, and
+  {forward}`TauCeti.FullFockSpace.vacuumState_prod_ofFn_creation_add_annihilation`: the vacuum Wick
+  formula over noncrossing pairings for ordered products of
+  $`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))`.
+* {forward}`TauCeti.FullFockSpace.vacuumState_prod_field` and
+  {forward}`TauCeti.FullFockSpace.vacuumState_prod_ofFn_field`: the vacuum Wick formula for products
+  of self-adjoint field operators.
+* {forward}`TauCeti.FullFockSpace.vacuumState_field_pow`: the semicircular moments of a single field
+  operator $`\operatorname{field}(\mathbb{k}, h)` of variance $`\|h\|^2`.
 
 ## References
 
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, CRM Monograph Series, Vol. 1,
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, CRM Monograph Series, Vol. 1,
   American Mathematical Society, 1992, §2.6.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, London Mathematical
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, London Mathematical
   Society Lecture Note Series, Vol. 335, Cambridge University Press, 2006, Lecture 7.
 -/
 
@@ -65,7 +75,9 @@ section Wick
 variable {𝕜 : Type u} {H : Type v} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
   {α : Type*} [LinearOrder α]
 
-/-- Ordered product of `creation 𝕜 (f i) + annihilation 𝕜 (g i)` along `t : Finset α`. -/
+/-- Ordered product of
+$`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))` along
+{lean}`t : Finset α`. -/
 private def wickWordOp (𝕜 : Type u) [RCLike 𝕜] [InnerProductSpace 𝕜 H]
     (f g : α → H) (t : Finset α) : FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H :=
   (t.sort.map fun i => creation 𝕜 (f i) + annihilation 𝕜 (g i)).prod
@@ -74,7 +86,8 @@ private def wickWordOp (𝕜 : Type u) [RCLike 𝕜] [InnerProductSpace 𝕜 H]
 private theorem wickWordOp_empty (f g : α → H) : wickWordOp 𝕜 f g (∅ : Finset α) = 1 := by
   simp [wickWordOp]
 
-/-- Separating the factor at `s.min' hs` from an ordered product over a nonempty finset `s`. -/
+/-- Separating the factor at {lean}`s.min' hs` from an ordered product over a nonempty finset
+{lean}`s`. -/
 private theorem wickWordOp_eq_min'_mul {s : Finset α} (hs : s.Nonempty) (f g : α → H) :
     wickWordOp 𝕜 f g s =
       (creation 𝕜 (f (s.min' hs)) + annihilation 𝕜 (g (s.min' hs))) *
@@ -86,8 +99,9 @@ private theorem wickWordOp_eq_min'_mul {s : Finset α} (hs : s.Nonempty) (f g : 
       fun hy => (mem_filter.1 hy).2.false
   rw [wickWordOp, hsort, List.map_cons, List.prod_cons, ← wickWordOp]
 
-/-- Applying `annihilation 𝕜 w` to a vector decomposed into a vacuum multiple plus a sum of
-`creation 𝕜 (f x)`-images contracts `w` against each `f x` via Cuntz–Toeplitz. -/
+/-- Applying {lean}`annihilation 𝕜 w` to a vector decomposed into a vacuum multiple plus a sum of
+$`\operatorname{creation}(\mathbb{k}, f(x))`-images contracts {lean}`w` against each $`f(x)` via
+Cuntz–Toeplitz. -/
 private theorem annihilation_wickWordOp_vacuum_of_decomp {t : Finset α} (f g : α → H) (w : H)
     (hdecomp : wickWordOp 𝕜 f g t vacuum =
       ⟪vacuum, wickWordOp 𝕜 f g t vacuum⟫_𝕜 • vacuum +
@@ -100,9 +114,9 @@ private theorem annihilation_wickWordOp_vacuum_of_decomp {t : Finset α} (f g : 
   refine sum_congr rfl fun x _ => ?_
   rw [map_smul, annihilation_creation, smul_smul, mul_comm]
 
-/-- Once the ordered product on `{y ∈ s | s.min' hs < y}` decomposes on `vacuum` into its vacuum
-projection plus first-creation terms, the vacuum expectation on `s` satisfies the partner
-recurrence at `s.min' hs`. -/
+/-- Once the ordered product on {lean}`{y ∈ s | s.min' hs < y}` decomposes on {name}`vacuum` into
+its vacuum projection plus first-creation terms, the vacuum expectation on {lean}`s` satisfies the
+partner recurrence at {lean}`s.min' hs`. -/
 private theorem inner_vacuum_wickWordOp_eq_sum_of_decomp {s : Finset α} (hs : s.Nonempty)
     (f g : α → H)
     (hdecomp : wickWordOp 𝕜 f g {y ∈ s | s.min' hs < y} vacuum =
@@ -128,9 +142,9 @@ private theorem inner_vacuum_wickWordOp_eq_sum_of_decomp {s : Finset α} (hs : s
     exact filter_congr fun y _ => ⟨And.right, fun hxy => ⟨hmx.trans hxy, hxy⟩⟩
   rw [inner_smul_right, hmid, hgt]
 
-/-- Swapping the double sum over `m < x < z` in the inductive step of the first-creation
-decomposition identifies the coefficient of `creation 𝕜 (f z)` with the vacuum expectation on
-`{y ∈ s | y < z}` and adjoins the `z = m` term. -/
+/-- Swapping the double sum over $`m < x < z` in the inductive step of the first-creation
+decomposition identifies the coefficient of $`\operatorname{creation}(\mathbb{k}, f(z))` with the
+vacuum expectation on $`\{y \in s \mid y < z\}` and adjoins the $`z = m` term. -/
 private theorem sum_creation_partner_eq {s : Finset α} (hs : s.Nonempty) (f g : α → H)
     (ih : ∀ t : Finset α, #t < #s →
       wickWordOp 𝕜 f g t vacuum =
@@ -221,10 +235,11 @@ private theorem wickWordOp_gt_vacuum_of_decomp {s : Finset α} {m x : α}
     exact filter_congr fun y _ => ⟨And.right, fun hzy => ⟨hxz.trans hzy, hzy⟩⟩
   rw [hl, hr]
 
-/-- First-creation decomposition of an ordered product of `creation 𝕜 (f i) + annihilation 𝕜 (g i)`
-applied to `vacuum`: every vector produced from `vacuum` splits uniquely by the position `z ∈ s` of
-the surviving leftmost creation operator, weighted by the vacuum expectation before `z` and acting
-on the vector produced after `z`. -/
+/-- First-creation decomposition of an ordered product of
+$`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))` applied
+to {name}`vacuum`: every vector produced from {name}`vacuum` splits uniquely by the position
+$`z \in s` of the surviving leftmost creation operator, weighted by the vacuum expectation before
+$`z` and acting on the vector produced after $`z`. -/
 private theorem wickWordOp_vacuum_eq (s : Finset α) (f g : α → H) :
     wickWordOp 𝕜 f g s vacuum =
       ⟪vacuum, wickWordOp 𝕜 f g s vacuum⟫_𝕜 • vacuum +
@@ -267,10 +282,11 @@ private theorem wickWordOp_vacuum_eq (s : Finset α) (f g : α → H) :
     add_comm (creation 𝕜 (f m) (wickWordOp 𝕜 f g s' vacuum)) _, add_assoc, hvac,
     sum_creation_partner_eq hs f g ih']
 
-/-- **Fock-space vacuum Wick formula** (inner-product form): for any finite ordered index set `s`
-and vectors `f, g : α → H`, the vacuum expectation of the ordered product of
-`creation 𝕜 (f i) + annihilation 𝕜 (g i)` is the sum over noncrossing pairings `P ∈ NC₂(s)` of the
-directed-arc inner products `∏_{(i, j) ∈ P} ⟪g i, f j⟫_𝕜`. -/
+/-- *Fock-space vacuum Wick formula* (inner-product form): for any finite ordered index set
+{lean}`s` and vectors $`f, g : \alpha \to H`, the vacuum expectation of the ordered product of
+$`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))` is the
+sum over noncrossing pairings $`P \in \mathrm{NC}_2(s)` of the directed-arc inner products
+$`\prod_{(i, j) \in P} \langle g(i), f(j)\rangle_{\mathbb{k}}`. -/
 theorem inner_vacuum_prod_creation_add_annihilation (s : Finset α) (f g : α → H) :
     ⟪vacuum, ((s.sort.map fun i => creation 𝕜 (f i) + annihilation 𝕜 (g i)).prod) vacuum⟫_𝕜 =
       ∑ P : {P : NoncrossingPartition s // P.val.IsPairing},
@@ -291,14 +307,14 @@ theorem inner_vacuum_prod_creation_add_annihilation (s : Finset α) (f g : α �
     hn ▸ card_lt_card (filter_ssubset.2 ⟨x, (mem_filter.1 hx).1, lt_irrefl x⟩)
   rw [ih _ hmid _ rfl, ih _ hgt _ rfl]
 
-/-- **Fock-space vacuum Wick formula** (`vacuumState` form on `Finset α`). -/
+/-- *Fock-space vacuum Wick formula* ({name}`vacuumState` form on {lean}`Finset α`). -/
 theorem vacuumState_prod_creation_add_annihilation (s : Finset α) (f g : α → H) :
     vacuumState 𝕜 H ((s.sort.map fun i => creation 𝕜 (f i) + annihilation 𝕜 (g i)).prod) =
       ∑ P : {P : NoncrossingPartition s // P.val.IsPairing},
         ∏ p ∈ P.val.val.orderedPairs, ⟪g p.1, f p.2⟫_𝕜 := by
   rw [vacuumState_apply, inner_vacuum_prod_creation_add_annihilation]
 
-/-- **Fock-space vacuum Wick formula** for words indexed by `Fin n`. -/
+/-- *Fock-space vacuum Wick formula* for words indexed by {lean}`Fin n`. -/
 theorem vacuumState_prod_ofFn_creation_add_annihilation {n : ℕ} (f g : Fin n → H) :
     vacuumState 𝕜 H ((List.ofFn fun i => creation 𝕜 (f i) + annihilation 𝕜 (g i)).prod) =
       ∑ P : {P : NoncrossingPartition (univ : Finset (Fin n)) // P.val.IsPairing},
@@ -306,7 +322,8 @@ theorem vacuumState_prod_ofFn_creation_add_annihilation {n : ℕ} (f g : Fin n �
   rw [List.ofFn_eq_map, ← Fin.sort_univ]
   exact vacuumState_prod_creation_add_annihilation univ f g
 
-/-- Vacuum Wick formula for ordered products of self-adjoint field operators `field 𝕜 (f i)`. -/
+/-- Vacuum Wick formula for ordered products of self-adjoint field operators
+$`\operatorname{field}(\mathbb{k}, f(i))`. -/
 theorem vacuumState_prod_field (s : Finset α) (f : α → H) :
     vacuumState 𝕜 H ((s.sort.map fun i => field 𝕜 (f i)).prod) =
       ∑ P : {P : NoncrossingPartition s // P.val.IsPairing},
@@ -314,7 +331,7 @@ theorem vacuumState_prod_field (s : Finset α) (f : α → H) :
   simp_rw [field_def]
   exact vacuumState_prod_creation_add_annihilation s f f
 
-/-- Vacuum Wick formula for words of self-adjoint field operators indexed by `Fin n`. -/
+/-- Vacuum Wick formula for words of self-adjoint field operators indexed by {lean}`Fin n`. -/
 theorem vacuumState_prod_ofFn_field {n : ℕ} (f : Fin n → H) :
     vacuumState 𝕜 H ((List.ofFn fun i => field 𝕜 (f i)).prod) =
       ∑ P : {P : NoncrossingPartition (univ : Finset (Fin n)) // P.val.IsPairing},
@@ -323,14 +340,16 @@ theorem vacuumState_prod_ofFn_field {n : ℕ} (f : Fin n → H) :
   exact vacuumState_prod_ofFn_creation_add_annihilation f f
 
 /-- On an odd number of positions, the vacuum expectation of any ordered product of
-`creation 𝕜 (f i) + annihilation 𝕜 (g i)` vanishes. -/
+$`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))`
+vanishes. -/
 theorem vacuumState_prod_creation_add_annihilation_eq_zero_of_odd {s : Finset α} (hs : Odd #s)
     (f g : α → H) :
     vacuumState 𝕜 H ((s.sort.map fun i => creation 𝕜 (f i) + annihilation 𝕜 (g i)).prod) = 0 := by
   rw [vacuumState_prod_creation_add_annihilation, NoncrossingPartition.sum_isPairing_eq_zero hs]
 
-/-- Semicircular vacuum moments of a single field operator `field 𝕜 h`: even powers `2 * k` have
-vacuum expectation `(‖h‖ ^ 2) ^ k * catalan k` and odd powers vanish. -/
+/-- Semicircular vacuum moments of a single field operator {lean}`field 𝕜 h`: even powers
+$`2 \cdot k` have vacuum expectation $`(\|h\|^2)^k \cdot \operatorname{catalan}(k)` and odd powers
+vanish. -/
 theorem vacuumState_field_pow (h : H) (n : ℕ) :
     vacuumState 𝕜 H (field 𝕜 h ^ n) =
       if Even n then (‖h‖ ^ 2 : 𝕜) ^ (n / 2) * catalan (n / 2) else 0 := by

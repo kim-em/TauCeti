@@ -11,35 +11,40 @@ public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 public import TauCeti.Analysis.Normed.Lp.PiLp.Topology
 
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amplification and operator matrices on a finite Hilbert sum
 
-For a Hilbert space `H` over `ℝ` or `ℂ` and a finite index type `ι`, an operator `s` on `H`
-acts diagonally on the Hilbert sum `PiLp 2 (fun _ : ι => H)` of copies of `H`, as
-`s ⊕ ⋯ ⊕ s`. This diagonal amplification is a star algebra homomorphism,
-`PiLp.diagStarAlgHom`, defined as the block-diagonal operator `PiLp.piMap 2` with every block
-`s` (`PiLp.diagStarAlgHom_eq_piMap`). Conversely, for normed spaces `E` and `F`, every operator
-`T` between the Hilbert sums of copies of `E` and of `F` has matrix entries
-`ContinuousLinearMap.piLpEntry T i j : E →L[𝕜] F`, and `T` acts through them
-(`ContinuousLinearMap.apply_eq_sum_piLpEntry`), so it is determined by them
-(`ContinuousLinearMap.ext_piLpEntry`). Every family of entries arises from the operator
-`ContinuousLinearMap.ofPiLpEntries`. Entries compute products as matrix products
-(`ContinuousLinearMap.piLpEntry_mul`) and adjoints as conjugate transposes
-(`ContinuousLinearMap.piLpEntry_star`), and are bounded in norm by the operator
-(`ContinuousLinearMap.norm_piLpEntry_le`); the adjoint formula reads coordinates off through
-`PiLp.inner_single_left`. The amplification of `s` has `s` on the diagonal
-and `0` off it (`ContinuousLinearMap.piLpEntry_diagStarAlgHom`).
+For a Hilbert space $`H` over $`\mathbb{R}` or $`\mathbb{C}` and a finite index type $`\iota`, an
+operator $`s` on $`H` acts diagonally on the Hilbert sum {forward_lean}`PiLp 2 (fun _ : ι => H)` of
+copies of $`H`, as $`s \oplus \cdots \oplus s`. This diagonal amplification is a star algebra
+homomorphism, {forward}`PiLp.diagStarAlgHom`, defined as the block-diagonal operator
+{name}`PiLp.piMap` with exponent $`2` and every block $`s`
+({forward}`PiLp.diagStarAlgHom_eq_piMap`). Conversely, for normed spaces $`E`
+and $`F`, every operator $`T` between the Hilbert sums of copies of $`E` and of $`F` has matrix
+entries $`\operatorname{piLpEntry}(T, i, j)`, continuous 𝕜-linear maps from $`E` to $`F`, and $`T`
+acts through them ({forward}`ContinuousLinearMap.apply_eq_sum_piLpEntry`), so it is determined by
+them ({forward}`ContinuousLinearMap.ext_piLpEntry`). Every family of entries arises from the
+operator {forward}`ContinuousLinearMap.ofPiLpEntries`. Entries compute products as matrix products
+({forward}`ContinuousLinearMap.piLpEntry_mul`) and adjoints as conjugate transposes
+({forward}`ContinuousLinearMap.piLpEntry_star`), and are bounded in norm by the operator
+({forward}`ContinuousLinearMap.norm_piLpEntry_le`); the adjoint formula reads coordinates off
+through {name}`PiLp.inner_single_left`. The amplification of $`s` has $`s` on the diagonal and $`0`
+off it ({forward}`ContinuousLinearMap.piLpEntry_diagStarAlgHom`).
 
-In the opposite direction, `PiLp.singleEntryCLM i j s` places `s : E →L[𝕜] F` in the `(i, j)`
-block and `0` elsewhere. For `i ≠ j`, the self-adjoint off-diagonal block
-`singleEntryCLM i j s + singleEntryCLM j i (star s)` has operator norm equal to `‖s‖`
-(`PiLp.norm_singleEntryCLM_add_singleEntryCLM_star`).
+In the opposite direction, {forward}`PiLp.singleEntryCLM` applied to $`i`, $`j` and $`s` places
+$`s`, a continuous 𝕜-linear map from $`E` to $`F`, in the $`(i, j)` block and $`0` elsewhere. For
+$`i \ne j`, the self-adjoint off-diagonal block
+$`\operatorname{singleEntryCLM}(i, j, s) + \operatorname{singleEntryCLM}(j, i, \operatorname{star}(s))`
+has operator norm equal to $`\|s\|` ({forward}`PiLp.norm_singleEntryCLM_add_singleEntryCLM_star`).
 
-Amplification turns statements about finitely many vectors of `H` into statements about a single
-vector of the Hilbert sum; in particular, `PiLp.diagStarAlgHom_mem_centralizer_centralizer` sends
-the double commutant `s''` of any set of operators `s` into the double commutant of its diagonal
-copy, which is how the von Neumann density theorem passes from one vector to finitely many.
+Amplification turns statements about finitely many vectors of $`H` into statements about a single
+vector of the Hilbert sum; in particular, {forward}`PiLp.diagStarAlgHom_mem_centralizer_centralizer`
+sends the double commutant $`s''` of any set of operators $`s` into the double commutant of its
+diagonal copy, which is how the von Neumann density theorem passes from one vector to finitely many.
 -/
 
 public section
@@ -55,8 +60,8 @@ section EntryAlgebra
 
 variable [DecidableEq ι]
 
-/-- The `(i, j)` matrix entry of an operator between the Hilbert sums of copies of `E` and of
-`F`: the component at `i` of the image of a vector supported at `j`. -/
+/-- The $`(i, j)` matrix entry of an operator between the Hilbert sums of copies of {lean}`E` and of
+{lean}`F`: the component at {lean}`i` of the image of a vector supported at {lean}`j`. -/
 noncomputable def piLpEntry (T : PiLp 2 (fun _ : ι => E) →L[𝕜] PiLp 2 (fun _ : ι => F))
     (i j : ι) : E →L[𝕜] F :=
   PiLp.proj 2 (fun _ : ι => F) i ∘L T ∘L PiLp.singleCLM 2 𝕜 (fun _ : ι => E) j
@@ -128,8 +133,8 @@ theorem piLpEntry_mul [Fintype ι]
   rw [piLpEntry_apply, mul_apply_eq_comp, apply_eq_sum_piLpEntry T, sum_apply]
   simp only [mul_apply_eq_comp, piLpEntry_apply]
 
-/-- Right multiplication by a block-diagonal operator multiplies column `j` on the right by its
-`(j, j)` entry. -/
+/-- Right multiplication by a block-diagonal operator multiplies column {lean}`j` on the right by
+its $`(j, j)` entry. -/
 theorem piLpEntry_mul_of_offDiag_zero_right [Finite ι]
     {A R : PiLp 2 (fun _ : ι => H) →L[𝕜] PiLp 2 (fun _ : ι => H)}
     (hoff : ∀ a b, a ≠ b → R.piLpEntry a b = 0) (i j : ι) :
@@ -139,8 +144,8 @@ theorem piLpEntry_mul_of_offDiag_zero_right [Finite ι]
   · intro k _ hkj; simp [hoff k j hkj]
   · intro hj; exact absurd (Finset.mem_univ j) hj
 
-/-- Left multiplication by a block-diagonal operator multiplies row `i` on the left by its
-`(i, i)` entry. -/
+/-- Left multiplication by a block-diagonal operator multiplies row {lean}`i` on the left by its
+$`(i, i)` entry. -/
 theorem piLpEntry_mul_of_offDiag_zero_left [Finite ι]
     {R A : PiLp 2 (fun _ : ι => H) →L[𝕜] PiLp 2 (fun _ : ι => H)}
     (hoff : ∀ a b, a ≠ b → R.piLpEntry a b = 0) (i j : ι) :
@@ -175,8 +180,8 @@ end EntryAlgebra
 
 variable [Fintype ι]
 
-/-- The operator on the Hilbert sum with prescribed matrix entries `A i j`: it sends `w` to the
-vector with components `∑ j, A i j (w j)`. -/
+/-- The operator on the Hilbert sum with prescribed matrix entries {lean}`A` at $`(i, j)`: it sends
+$`w` to the vector with components $`\sum_{j} A(i, j)(w(j))`. -/
 noncomputable def ofPiLpEntries (A : ι → ι → H →L[𝕜] H) :
     PiLp 2 (fun _ : ι => H) →L[𝕜] PiLp 2 (fun _ : ι => H) :=
   (PiLp.continuousLinearEquiv 2 𝕜 (fun _ : ι => H)).symm.toContinuousLinearMap ∘L
@@ -210,8 +215,9 @@ section SingleEntry
 
 variable [DecidableEq ι]
 
-/-- The operator from `PiLp 2 (fun _ : ι => E)` to `PiLp 2 (fun _ : ι => F)` with `s` in the
-`(i, j)` matrix entry and `0` everywhere else: it sends `w` to `PiLp.single 2 i (s (w j))`. -/
+/-- The operator from {lean}`PiLp 2 (fun _ : ι => E)` to {lean}`PiLp 2 (fun _ : ι => F)` with
+{lean}`s` in the $`(i, j)` matrix entry and $`0` everywhere else: it sends $`w` to
+{name}`PiLp.single` with exponent $`2`, index {lean}`i` and value $`s(w(j))`. -/
 noncomputable def singleEntryCLM (i j : ι) (s : E →L[𝕜] F) :
     PiLp 2 (fun _ : ι => E) →L[𝕜] PiLp 2 (fun _ : ι => F) :=
   PiLp.singleCLM 2 𝕜 (fun _ : ι => F) i ∘L s ∘L PiLp.proj 2 (fun _ : ι => E) j
@@ -300,8 +306,8 @@ theorem star_singleEntryCLM [CompleteSpace H] (i j : ι) (s : H →L[𝕜] H) :
     ContinuousLinearMap.piLpEntry_singleEntryCLM]
   by_cases hk : k = j <;> by_cases hl : l = i <;> simp [hk, hl]
 
-/-- For distinct indices `i ≠ j`, the off-diagonal self-adjoint block placing `s` at `(i, j)` and
-`star s` at `(j, i)` has operator norm equal to `‖s‖`. -/
+/-- For distinct indices $`i \ne j`, the off-diagonal self-adjoint block placing {lean}`s` at
+$`(i, j)` and {lean}`star s` at $`(j, i)` has operator norm equal to $`\|s\|`. -/
 @[simp]
 theorem norm_singleEntryCLM_add_singleEntryCLM_star [CompleteSpace H] {i j : ι}
     (hij : i ≠ j) (s : H →L[𝕜] H) :
@@ -331,8 +337,8 @@ end SingleEntry
 variable [Fintype ι] [CompleteSpace H]
 
 variable (𝕜 H ι) in
-/-- The diagonal amplification `s ↦ s ⊕ ⋯ ⊕ s` of operators on `H` to the Hilbert sum of copies
-of `H` indexed by `ι`, as a star algebra homomorphism. -/
+/-- The diagonal amplification $`s \mapsto s \oplus \cdots \oplus s` of operators on {lean}`H` to
+the Hilbert sum of copies of {lean}`H` indexed by {lean}`ι`, as a star algebra homomorphism. -/
 noncomputable def diagStarAlgHom :
     (H →L[𝕜] H) →⋆ₐ[𝕜] (PiLp 2 (fun _ : ι => H) →L[𝕜] PiLp 2 (fun _ : ι => H)) where
   toFun s := piMap 2 fun _ : ι => s
@@ -352,7 +358,8 @@ theorem diagStarAlgHom_apply (s : H →L[𝕜] H) (w : PiLp 2 (fun _ : ι => H))
     diagStarAlgHom 𝕜 H ι s w i = s (w i) :=
   piMap_apply 2 (fun _ => s) w i
 
-/-- The diagonal amplification of `s` is the block-diagonal operator with every block `s`. -/
+/-- The diagonal amplification of {lean}`s` is the block-diagonal operator with every block
+{lean}`s`. -/
 theorem diagStarAlgHom_eq_piMap (s : H →L[𝕜] H) :
     diagStarAlgHom 𝕜 H ι s = piMap 2 fun _ : ι => s :=
   (rfl)
@@ -365,8 +372,8 @@ theorem diagStarAlgHom_apply_single [DecidableEq ι] (s : H →L[𝕜] H) (j : �
   · subst hk; simp
   · simp [hk]
 
-/-- The diagonal amplification of an operator in `s''` lies in the double commutant of the
-diagonal amplification of `s`. -/
+/-- The diagonal amplification of an operator in $`s''` lies in the double commutant of the
+diagonal amplification of {lean}`s`. -/
 theorem diagStarAlgHom_mem_centralizer_centralizer {s : Set (H →L[𝕜] H)} {x : H →L[𝕜] H}
     (hx : x ∈ s.centralizer.centralizer) :
     diagStarAlgHom 𝕜 H ι x ∈ (diagStarAlgHom 𝕜 H ι '' s).centralizer.centralizer := by
@@ -394,7 +401,7 @@ namespace ContinuousLinearMap
 
 variable [Fintype ι] [DecidableEq ι] [CompleteSpace H]
 
-/-- The diagonal amplification of `s` has `s` on the diagonal and `0` off it. -/
+/-- The diagonal amplification of {lean}`s` has {lean}`s` on the diagonal and $`0` off it. -/
 @[simp]
 theorem piLpEntry_diagStarAlgHom (s : H →L[𝕜] H) (i j : ι) :
     (PiLp.diagStarAlgHom 𝕜 H ι s).piLpEntry i j = if i = j then s else 0 := by
@@ -403,8 +410,8 @@ theorem piLpEntry_diagStarAlgHom (s : H →L[𝕜] H) (i j : ι) :
   · subst hij; simp
   · simp [hij]
 
-/-- Multiplying on the right by the diagonal amplification of `s` multiplies every matrix entry
-on the right by `s`. -/
+/-- Multiplying on the right by the diagonal amplification of {lean}`s` multiplies every matrix
+entry on the right by {lean}`s`. -/
 @[simp]
 theorem piLpEntry_mul_diagStarAlgHom
     (T : PiLp 2 (fun _ : ι => H) →L[𝕜] PiLp 2 (fun _ : ι => H)) (s : H →L[𝕜] H) (i j : ι) :
@@ -412,8 +419,8 @@ theorem piLpEntry_mul_diagStarAlgHom
   ext h
   simp [mul_apply_eq_comp]
 
-/-- Multiplying on the left by the diagonal amplification of `s` multiplies every matrix entry
-on the left by `s`. -/
+/-- Multiplying on the left by the diagonal amplification of {lean}`s` multiplies every matrix entry
+on the left by {lean}`s`. -/
 @[simp]
 theorem piLpEntry_diagStarAlgHom_mul
     (T : PiLp 2 (fun _ : ι => H) →L[𝕜] PiLp 2 (fun _ : ι => H)) (s : H →L[𝕜] H) (i j : ι) :

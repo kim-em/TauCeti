@@ -11,36 +11,39 @@ import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.IntegralEigenvalue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neumann's theorem on equiangular lines
 
-If `n` equiangular unit vectors with angle `α` lie in a real inner product space of finite
-dimension `d` and `n > 2d`, then `1/α` is an odd integer
-(`TauCeti.IsEquiangular.exists_odd_mul_eq_one`). For instance the `28` equiangular lines of
-`ℝ⁷` have `α = 1/3`. The bound `n > 2d` is sharp: the six diagonals of the icosahedron in `ℝ³` have
-`1/α = √5`.
+If $`n` equiangular unit vectors with angle $`\alpha` lie in a real inner product space of finite
+dimension $`d` and $`n > 2d`, then $`1/\alpha` is an odd integer
+({forward}`TauCeti.IsEquiangular.exists_odd_mul_eq_one`). For instance the $`28` equiangular lines
+of $`\mathbb{R}^7` have $`\alpha = 1/3`. The bound $`n > 2d` is sharp: the six diagonals of the
+icosahedron in $`\mathbb{R}^3` have $`1/\alpha = \sqrt{5}`.
 
-The proof is spectral. Let `S` be the Seidel matrix of the sign graph of the family. The
-eigenvalue `θ = -1/α` of `S` has multiplicity `n - r` for vectors spanning a subspace of
-dimension `r ≤ d` (`TauCeti.IsEquiangular.finrank_eigenspace_seidelMatrix`), which is more than
-`n / 2`. Since `S` is a rational matrix, this forces `θ` to be rational
-(`Matrix.mem_range_algebraMap_of_card_lt_two_mul_finrank_eigenspace`). As `n - d ≥ 2`, the
-eigenspace of `θ` contains a nonzero vector whose coordinates sum to `0`, which is then an
-eigenvector of the adjacency matrix `A` of the sign graph with eigenvalue `(-1 - θ) / 2`
-(`SimpleGraph.adjMatrix_mulVec_eq_smul_of_seidelMatrix_mulVec_eq_smul`). So `(1/α - 1)/2` is a
-rational eigenvalue of the integer matrix `A`, hence an integer
-(`Matrix.mem_range_algebraMap_of_hasEigenvalue_map`), and `1/α` is odd.
+The proof is spectral. Let $`S` be the Seidel matrix of the sign graph of the family. The eigenvalue
+$`\theta = -1/\alpha` of $`S` has multiplicity $`n - r` for vectors spanning a subspace of dimension
+$`r \le d` ({name}`TauCeti.IsEquiangular.finrank_eigenspace_seidelMatrix`), which is more than
+$`n / 2`. Since $`S` is a rational matrix, this forces $`\theta` to be rational
+({name}`Matrix.mem_range_algebraMap_of_card_lt_two_mul_finrank_eigenspace`). As $`n - d \ge 2`, the
+eigenspace of $`\theta` contains a nonzero vector whose coordinates sum to $`0`, which is then an
+eigenvector of the adjacency matrix $`A` of the sign graph with eigenvalue $`(-1 - \theta) / 2`
+({name}`SimpleGraph.adjMatrix_mulVec_eq_smul_of_seidelMatrix_mulVec_eq_smul`). So
+$`(1/\alpha - 1)/2` is a rational eigenvalue of the integer matrix $`A`, hence an integer
+({name}`Matrix.mem_range_algebraMap_of_hasEigenvalue_map`), and $`1/\alpha` is odd.
 
 ## Main results
 
-* `TauCeti.IsEquiangular.exists_odd_mul_eq_one`: Neumann's theorem, `m α = 1` for an odd natural
-  number `m` when `n > 2d`.
+* {forward}`TauCeti.IsEquiangular.exists_odd_mul_eq_one`: Neumann's theorem, $`m \alpha = 1` for an
+  odd natural number $`m` when $`n > 2d`.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of graphs*, Springer, 2012, Theorem 10.6.4a.
-* P. W. H. Lemmens, J. J. Seidel, *Equiangular lines*, J. Algebra 24 (1973), 494–512, where the
+* A. E. Brouwer, W. H. Haemers, _Spectra of graphs_, Springer, 2012, Theorem 10.6.4a.
+* P. W. H. Lemmens, J. J. Seidel, _Equiangular lines_, J. Algebra 24 (1973), 494–512, where the
   theorem is attributed to P. M. Neumann.
 -/
 
@@ -53,9 +56,9 @@ namespace TauCeti
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E] {x : ι → E}
   {α : ℝ}
 
-/-- **Neumann's theorem.** If `n` equiangular unit vectors with angle `α` lie in a real inner
-product space of finite dimension `d` and `n > 2d`, then `1/α` is an odd integer: `m α = 1` for
-an odd natural number `m`. -/
+/-- *Neumann's theorem.* If $`n` equiangular unit vectors with angle {lean}`α` lie in a real inner
+product space of finite dimension $`d` and $`n > 2d`, then $`1/\alpha` is an odd integer:
+$`m \alpha = 1` for an odd natural number $`m`. -/
 theorem IsEquiangular.exists_odd_mul_eq_one [FiniteDimensional ℝ E] (hx : IsEquiangular ℝ x α)
     (hn : 2 * finrank ℝ E < Fintype.card ι) : ∃ m : ℕ, Odd m ∧ m * α = 1 := by
   classical

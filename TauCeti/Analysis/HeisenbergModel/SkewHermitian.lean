@@ -10,31 +10,36 @@ public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Algebra.Star.SelfAdjoint
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Heisenberg datum of a skew-hermitian form
 
-Let `A` be a topological ring with a continuous star operation, `ψ` a continuous additive
-character of `A` with values in the unit circle that is trivial on the skew-adjoint elements
-(`star a = -a`), and `S` a skew-hermitian matrix over `A` (`Sᴴ = -S`). Then
+Let $`A` be a topological ring with a continuous star operation, $`\psi` a continuous additive
+character of $`A` with values in the unit circle that is trivial on the skew-adjoint elements
+({forward_lean}`star a = -a`), and $`S` a skew-hermitian matrix over $`A` ($`S^{\mathsf{H}} = -S`).
+Then
 
-`β (x, y) = ψ (y* S x)`, with `y* S x = star y ⬝ᵥ S *ᵥ x`,
+$`\beta(x, y) = \psi(y^* S x)`, with $`y^* S x = \operatorname{star}(y) \cdot (S x)`,
 
-is a Heisenberg datum on `ι → A`: it is additive in `x` and, as `star` is additive, in `y`; it has
-values of modulus one; and `β (x, x) = 1` since `x* S x` is skew-adjoint.
+is a Heisenberg datum on $`\iota \to A`: it is additive in $`x` and, as {name}`star` is additive, in
+$`y`; it has values of modulus one; and $`\beta (x, x) = 1` since $`x^* S x` is skew-adjoint.
 
-Over the adeles of a CM field `E` with the standard character `ψ`, this gives the adelic
-Heisenberg datum `ψ (½ j · y* ε x)` of a purely imaginary `j ∈ E` and a hermitian matrix `ε`, from
-which the reproducing model of the adelic Weil representation is built.
+Over the adeles of a CM field $`E` with the standard character $`\psi`, this gives the adelic
+Heisenberg datum $`\psi(\tfrac{1}{2} j \cdot y^* \varepsilon x)` of a purely imaginary $`j \in E`
+and a hermitian matrix $`\varepsilon`, from which the reproducing model of the adelic Weil
+representation is built.
 
 ## Main definitions
 
-* `TauCeti.HeisenbergDatum.ofSkewHermitian ψ hψ hψ₁ S hS`: the Heisenberg datum
-  `(x, y) ↦ ψ (y* S x)` on `ι → A`.
+* {forward}`TauCeti.HeisenbergDatum.ofSkewHermitian` applied to ψ, hψ, hψ₁, S and hS: the Heisenberg
+  datum $`(x, y) \mapsto \psi(y^* S x)` on $`\iota \to A`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
 -/
 
 public section
@@ -48,8 +53,9 @@ namespace HeisenbergDatum
 variable {ι A : Type*} [Fintype ι] [Ring A] [StarRing A] [TopologicalSpace A]
   [IsTopologicalSemiring A] [ContinuousStar A]
 
-/-- The Heisenberg datum `β (x, y) = ψ (y* S x)` on `ι → A` of a skew-hermitian matrix `S`, for a
-continuous additive character `ψ : A → 𝕊¹` that is trivial on the skew-adjoint elements. -/
+/-- The Heisenberg datum $`\beta(x, y) = \psi(y^* S x)` on $`\iota \to A` of a skew-hermitian matrix
+{lean}`S`, for a continuous additive character $`\psi : A \to \mathbb{S}^1` that is trivial on the
+skew-adjoint elements. -/
 noncomputable def ofSkewHermitian (ψ : AddChar A Circle) (hψ : Continuous ψ)
     (hψ₁ : ∀ a ∈ skewAdjoint A, ψ a = 1) (S : Matrix ι ι A)
     (hS : S ∈ skewAdjoint (Matrix ι ι A)) : HeisenbergDatum (ι → A) where

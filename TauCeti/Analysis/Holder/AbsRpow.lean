@@ -10,33 +10,41 @@ import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
 import TauCeti.Analysis.Holder.Localization
 import TauCeti.Analysis.SpecialFunctions.Pow.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The power `|x|^(k + β)` in the bounded Hölder spaces
+# The power $`|x|^{k + \beta}` in the bounded Hölder spaces
 
-For `k : ℕ` and `0 < β ≤ 1`, the function `|x|^(k + β)` on `ℝ` is `C^k`, and its `k`-th derivative
-is `c · sgn(x)^k |x|^β` with `c = (k + β)(k + β - 1) ⋯ (β + 1)`. This file shows that it sits
-exactly in the bounded Hölder space `C_b^{k,β}` near the origin and in no smaller one:
+For $`k : \mathbb{N}` and $`0 < \beta \le 1`, the function $`|x|^{k + \beta}` on $`\mathbb{R}` is
+$`C^k`, and its $`k`-th derivative is $`c \cdot \operatorname{sgn}(x)^k |x|^{\beta}` with
+$`c = (k + \beta)(k + \beta - 1) \cdots (\beta + 1)`. This file shows that it sits exactly in the
+bounded Hölder space $`C_b^{k,\beta}` near the origin and in no smaller one:
 
-* **Membership** (`TauCeti.exists_ckHolderSpace_coe_eq_mul_abs_rpow`). For a compactly supported
-  `C^{k+1}` cutoff `χ`, the function `χ(x) |x|^(k + β)` lies in `C_b^{k,β}(ℝ)`, an instance of
-  `TauCeti.CkHolderSpace.exists_coe_eq_smul`. Taking for `χ` a bump equal to one on `[-1, 1]`
-  gives a compactly supported element of `C_b^{k,β}(ℝ)` equal to `|x|^(k + β)` on `(-1, 1)`
-  (`TauCeti.exists_ckHolderSpace_eqOn_abs_rpow`). Likewise `χ(x) x |x|` lies in
-  `C_b^{1,1}(ℝ)` (`TauCeti.exists_ckHolderSpace_coe_eq_mul_mul_abs`).
-* **Sharpness** (`TauCeti.not_exists_ckHolderSpace_coe_eq_of_eventuallyEq_abs_rpow`). For `α > β`
-  no element of `C_b^{k,α}(ℝ)` agrees with `|x|^(k + β)` near the origin: its `k`-th derivative
-  would be `α`-Hölder near `0`, while that of `|x|^(k + β)` is not
-  (`TauCeti.not_holderOnWith_iteratedFDeriv_abs_rpow`).
+* *Membership* ({forward}`TauCeti.exists_ckHolderSpace_coe_eq_mul_abs_rpow`). For a compactly
+  supported $`C^{k+1}` cutoff $`\chi`, the function $`\chi(x) |x|^{k + \beta}` lies in
+  $`C_b^{k,\beta}(\mathbb{R})`, an instance of {name}`TauCeti.CkHolderSpace.exists_coe_eq_smul`.
+  Taking for $`\chi` a bump equal to one on $`[-1, 1]` gives a compactly supported element of
+  $`C_b^{k,\beta}(\mathbb{R})` equal to $`|x|^{k + \beta}` on $`(-1, 1)`
+  ({forward}`TauCeti.exists_ckHolderSpace_eqOn_abs_rpow`). Likewise $`\chi(x) x |x|` lies in
+  $`C_b^{1,1}(\mathbb{R})` ({forward}`TauCeti.exists_ckHolderSpace_coe_eq_mul_mul_abs`).
+* *Sharpness* ({forward}`TauCeti.not_exists_ckHolderSpace_coe_eq_of_eventuallyEq_abs_rpow`). For
+  $`\alpha > \beta` no element of $`C_b^{k,\alpha}(\mathbb{R})` agrees with $`|x|^{k + \beta}` near
+  the origin: its $`k`-th derivative would be $`\alpha`-Hölder near $`0`, while that of
+  $`|x|^{k + \beta}` is not ({name}`TauCeti.not_holderOnWith_iteratedFDeriv_abs_rpow`).
 
-Both transfer along a nonzero continuous linear functional `ℓ` on a normed space `E`, by
-precomposition (`TauCeti.CkHolderSpace.compLinearL`): `|ℓ x|^(k + β)` agrees near the hyperplane
-`ℓ = 0` with an element of `C_b^{k,β}(E)` (`TauCeti.exists_ckHolderSpace_eq_abs_rpow_comp`) and
-with no element of `C_b^{k,α}(E)` for `α > β` (`TauCeti.not_exists_ckHolderSpace_eq_abs_rpow_comp`).
-These are the data that show the data spaces of the parabolic Cauchy problem to be sharp.
+Both transfer along a nonzero continuous linear functional $`\mathcal{l}` on a normed space $`E`, by
+precomposition ({name}`TauCeti.CkHolderSpace.compLinearL`): $`|\mathcal{l} x|^{k + \beta}` agrees
+near the hyperplane $`\mathcal{l} = 0` with an element of $`C_b^{k,\beta}(E)`
+({forward}`TauCeti.exists_ckHolderSpace_eq_abs_rpow_comp`) and with no element of
+$`C_b^{k,\alpha}(E)` for $`\alpha > \beta`
+({forward}`TauCeti.not_exists_ckHolderSpace_eq_abs_rpow_comp`). These are the data that show the
+data spaces of the parabolic Cauchy problem to be sharp.
 
-The `k`-th derivative and its Hölder bound are `TauCeti.iteratedDeriv_abs_rpow` and
-`TauCeti.holderWith_iteratedFDeriv_abs_rpow`, in `TauCeti.Analysis.SpecialFunctions.Pow.Regularity`.
+The $`k`-th derivative and its Hölder bound are {name}`TauCeti.iteratedDeriv_abs_rpow` and
+{name}`TauCeti.holderWith_iteratedFDeriv_abs_rpow`, in
+{module}`TauCeti.Analysis.SpecialFunctions.Pow.Regularity`.
 -/
 
 public section
@@ -46,10 +54,11 @@ open scoped NNReal Topology
 
 namespace TauCeti
 
-/-! ### `|x|^(k + β)` in `C_b^{k,β}` and not in `C_b^{k,α}` -/
+/-! ## $`|x|^{k + \beta}` in $`C_b^{k,\beta}` and not in $`C_b^{k,\alpha}` -/
 
-/-- **`χ |x|^(k + β)` lies in `C_b^{k,β}`.** For `0 < β ≤ 1` and a compactly supported `C^{k+1}`
-function `χ` on the line, the map `x ↦ χ(x) |x|^(k + β)` lies in `C_b^{k,β}(ℝ)`. -/
+/-- *$`\chi |x|^{k + \beta}` lies in $`C_b^{k,\beta}`.* For $`0 < \beta \le 1` and a compactly
+supported $`C^{k+1}` function {lean}`χ` on the line, the map $`x \mapsto \chi(x) |x|^{k + \beta}`
+lies in $`C_b^{k,\beta}(\mathbb{R})`. -/
 theorem exists_ckHolderSpace_coe_eq_mul_abs_rpow (k : ℕ) {β : ℝ≥0} (hβ₀ : 0 < β) (hβ₁ : β ≤ 1)
     {χ : ℝ → ℝ} (hχ : ContDiff ℝ (k + 1) χ) (hχc : HasCompactSupport χ) :
     ∃ g : CkHolderSpace k β ℝ ℝ, ⇑g = fun x ↦ χ x * |x| ^ ((k : ℝ) + β) := by
@@ -58,8 +67,8 @@ theorem exists_ckHolderSpace_coe_eq_mul_abs_rpow (k : ℕ) {β : ℝ≥0} (hβ�
   simpa only [smul_eq_mul] using CkHolderSpace.exists_coe_eq_smul k hβ₁ hf
     (holderWith_iteratedFDeriv_abs_rpow k hβ₀ hβ₁) hχ hχc
 
-/-- **`χ x |x|` lies in `C_b^{1,1}`.** For a compactly supported `C^2` function `χ` on the line,
-the map `x ↦ χ(x) (x |x|)` lies in `C_b^{1,1}(ℝ)`. -/
+/-- *$`\chi x |x|` lies in $`C_b^{1,1}`.* For a compactly supported $`C^2` function {lean}`χ` on the
+line, the map $`x \mapsto \chi(x) (x |x|)` lies in $`C_b^{1,1}(\mathbb{R})`. -/
 theorem exists_ckHolderSpace_coe_eq_mul_mul_abs {χ : ℝ → ℝ} (hχ : ContDiff ℝ 2 χ)
     (hχc : HasCompactSupport χ) :
     ∃ g : CkHolderSpace 1 1 ℝ ℝ, ⇑g = fun x ↦ χ x * (x * |x|) := by
@@ -67,9 +76,9 @@ theorem exists_ckHolderSpace_coe_eq_mul_mul_abs {χ : ℝ → ℝ} (hχ : ContDi
     (by simpa using contDiff_mul_abs) holderWith_iteratedFDeriv_one_mul_abs
     (by simpa [one_add_one_eq_two] using hχ) hχc
 
-/-- **`|x|^(k + β)` is `C^{k,β}` near the origin.** For `0 < β ≤ 1`, some compactly supported
-element of `C_b^{k,β}(ℝ)` equals `|x|^(k + β)` on `(-1, 1)`: the power multiplied by a smooth
-bump equal to one there. -/
+/-- *$`|x|^{k + \beta}` is $`C^{k,\beta}` near the origin.* For $`0 < \beta \le 1`, some compactly
+supported element of $`C_b^{k,\beta}(\mathbb{R})` equals $`|x|^{k + \beta}` on $`(-1, 1)`: the power
+multiplied by a smooth bump equal to one there. -/
 theorem exists_ckHolderSpace_eqOn_abs_rpow (k : ℕ) {β : ℝ≥0} (hβ0 : 0 < β) (hβ1 : β ≤ 1) :
     ∃ f : CkHolderSpace k β ℝ ℝ, HasCompactSupport f ∧
       ∀ x ∈ Ioo (-1 : ℝ) 1, f x = |x| ^ ((k : ℝ) + β) := by
@@ -82,10 +91,11 @@ theorem exists_ckHolderSpace_eqOn_abs_rpow (k : ℕ) {β : ℝ≥0} (hβ0 : 0 < 
     exact (abs_lt.2 hx).le
   rw [congrFun hf x, χ.one_of_mem_closedBall hx1, one_mul]
 
-/-- **`|x|^(k + β)` is not `C^{k,α}` at `0` for `α > β`.** For `0 < β < α`, no element of
-`C_b^{k,α}(ℝ)` agrees with `|x|^(k + β)` near `0`: its `k`-th derivative would be `α`-Hölder near
-the origin, while the `k`-th derivative of `|x|^(k + β)` is a nonzero multiple of
-`sgn(x)^k |x|^β`. -/
+/-- *$`|x|^{k + \beta}` is not $`C^{k,\alpha}` at $`0` for $`\alpha > \beta`.* For
+$`0 < \beta < \alpha`, no element of $`C_b^{k,\alpha}(\mathbb{R})` agrees with $`|x|^{k + \beta}`
+near $`0`: its {lean}`k`-th derivative would be {lean}`α`-Hölder near the origin, while the
+{lean}`k`-th derivative of $`|x|^{k + \beta}` is a nonzero multiple of
+$`\operatorname{sgn}(x)^k |x|^{\beta}`. -/
 theorem not_exists_ckHolderSpace_coe_eq_of_eventuallyEq_abs_rpow (k : ℕ) {β α : ℝ≥0}
     (hβ : 0 < β) (hβα : β < α) {g : ℝ → ℝ} (hg : g =ᶠ[𝓝 0] fun x ↦ |x| ^ ((k : ℝ) + β)) :
     ¬ ∃ G : CkHolderSpace k α ℝ ℝ, ⇑G = g := by
@@ -102,8 +112,8 @@ theorem not_exists_ckHolderSpace_coe_eq_of_eventuallyEq_abs_rpow (k : ℕ) {β �
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For `0 < β ≤ 1` and a continuous linear functional `ℓ`, some element of `C_b^{k,β}(E)` equals
-`|ℓ x|^(k + β)` wherever `|ℓ x| < 1`. -/
+/-- For $`0 < \beta \le 1` and a continuous linear functional {lean}`ℓ`, some element of
+$`C_b^{k,\beta}(E)` equals $`|\mathcal{l} x|^{k + \beta}` wherever $`|\mathcal{l} x| < 1`. -/
 theorem exists_ckHolderSpace_eq_abs_rpow_comp (k : ℕ) {β : ℝ≥0} (hβ0 : 0 < β) (hβ1 : β ≤ 1)
     (ℓ : E →L[ℝ] ℝ) :
     ∃ f : CkHolderSpace k β E ℝ, ∀ x, |ℓ x| < 1 → f x = |ℓ x| ^ ((k : ℝ) + β) := by
@@ -112,10 +122,11 @@ theorem exists_ckHolderSpace_eq_abs_rpow_comp (k : ℕ) {β : ℝ≥0} (hβ0 : 0
     rw [CkHolderSpace.compLinearL_apply]
     exact hg _ (abs_lt.1 hx)⟩
 
-/-- For `0 < β ≤ 1` and `α ≤ 1`, some element of `C_b^{k+1,β}(E)` equals `|ℓ x|^(k + 1 + β)`
-wherever `|ℓ x| < 1` and, as a function, also lies in `C_b^{k,α}(E)`, whatever the order of `α` and
-`β`: the element of `TauCeti.exists_ckHolderSpace_eq_abs_rpow_comp` has bounded `k`-th derivative
-with bounded derivative, which is therefore `α`-Hölder. -/
+/-- For $`0 < \beta \le 1` and $`\alpha \le 1`, some element of $`C_b^{k+1,\beta}(E)` equals
+$`|\mathcal{l} x|^{k + 1 + \beta}` wherever $`|\mathcal{l} x| < 1` and, as a function, also lies in
+$`C_b^{k,\alpha}(E)`, whatever the order of {lean}`α` and {lean}`β`: the element of
+{name}`TauCeti.exists_ckHolderSpace_eq_abs_rpow_comp` has bounded {lean}`k`-th derivative with
+bounded derivative, which is therefore {lean}`α`-Hölder. -/
 theorem exists_ckHolderSpace_eq_abs_rpow_comp_succ (k : ℕ) {α β : ℝ≥0} (hβ0 : 0 < β)
     (hβ1 : β ≤ 1) (hα1 : α ≤ 1) (ℓ : E →L[ℝ] ℝ) :
     ∃ (f : CkHolderSpace (k + 1) β E ℝ) (g : CkHolderSpace k α E ℝ), ⇑g = ⇑f ∧
@@ -127,9 +138,10 @@ theorem exists_ckHolderSpace_eq_abs_rpow_comp_succ (k : ℕ) {α β : ℝ≥0} (
   exact ⟨_, f.contDiff.holderWith_iteratedFDeriv_of_le (N := ‖f‖₊) le_rfl hα1
     fun i hi x ↦ f.norm_iteratedFDeriv_apply_le hi x⟩
 
-/-- For `0 < β < α` and a nonzero continuous linear functional `ℓ`, no element of `C_b^{k,α}(E)`
-equals `|ℓ x|^(k + β)` wherever `|ℓ x| < 1`: restricted to a line on which `ℓ` is a coordinate, it
-would give an element of `C_b^{k,α}(ℝ)` equal to `|t|^(k + β)` on `(-1, 1)`. -/
+/-- For $`0 < \beta < \alpha` and a nonzero continuous linear functional {lean}`ℓ`, no element of
+$`C_b^{k,\alpha}(E)` equals $`|\mathcal{l} x|^{k + \beta}` wherever $`|\mathcal{l} x| < 1`:
+restricted to a line on which {lean}`ℓ` is a coordinate, it would give an element of
+$`C_b^{k,\alpha}(\mathbb{R})` equal to $`|t|^{k + \beta}` on $`(-1, 1)`. -/
 theorem not_exists_ckHolderSpace_eq_abs_rpow_comp (k : ℕ) {α β : ℝ≥0} (hβ0 : 0 < β)
     (hβα : β < α) {ℓ : E →L[ℝ] ℝ} (hℓ : ℓ ≠ 0) :
     ¬ ∃ f : CkHolderSpace k α E ℝ, ∀ x, |ℓ x| < 1 → f x = |ℓ x| ^ ((k : ℝ) + β) := by

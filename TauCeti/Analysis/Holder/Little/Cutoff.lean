@@ -8,41 +8,47 @@ module
 public import TauCeti.Analysis.Holder.Little.OpenSet
 public import TauCeti.Analysis.Holder.OpenSet.Cutoff
 import TauCeti.Analysis.Holder.Jet.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of little Hölder spaces by smooth cutoffs
 
-Let `Ω` be an open set of a real normed space `E`, let `χ : E → ℝ` be a `C^{k+1}` cutoff with
-bounded derivatives through order `k + 1` whose `δ`-thickened support lies in `Ω`, and let
-`α < 1`. Multiplication by `χ`, the bounded operator
-`TauCeti.CkHolderSpaceOn.cutoffSMulL : C^{k,α}(Ω, F) →L[ℝ] C^{k,α}(E, F)`, sends the little Hölder
-space `h^{k,α}(Ω)` into the whole-space little Hölder space `h^{k,α}(E)`
-(`TauCeti.CkHolderSpaceOn.cutoffSMulL_mem_littleHolder`), and so does the operator
-`TauCeti.CkHolderSpaceOn.cutoffSMulOnL` on `C^{k,α}(Ω, F)`.
+Let $`\Omega` be an open set of a real normed space $`E`, let $`\chi : E \to \mathbb{R}` be a
+$`C^{k+1}` cutoff with bounded derivatives through order $`k + 1` whose $`\delta`-thickened support
+lies in $`\Omega`, and let $`\alpha < 1`. Multiplication by $`\chi`, the bounded
+$`\mathbb{R}`-linear operator {name}`TauCeti.CkHolderSpaceOn.cutoffSMulL` from
+$`C^{k,\alpha}(\Omega, F)` to $`C^{k,\alpha}(E, F)`, sends the little Hölder space
+$`h^{k,\alpha}(\Omega)` into the whole-space little Hölder space $`h^{k,\alpha}(E)`
+({forward}`TauCeti.CkHolderSpaceOn.cutoffSMulL_mem_littleHolder`), and so does the operator
+{name}`TauCeti.CkHolderSpaceOn.cutoffSMulOnL` on $`C^{k,\alpha}(\Omega, F)`.
 
-The proof is the Leibniz rule on small balls. On a ball of radius `ρ ≤ δ` centred in
-`tsupport χ`, which lies in `Ω` and is convex, the derivatives of `χ` through order `k` and those
-of `f` below order `k` are Lipschitz, hence `α`-Hölder with constants `O(ρ^(1-α))`
-(`ContDiffOn.holderOnWith_iteratedFDeriv_of_lt_of_dist_le`); the `k`-th derivative of `f` is
-`α`-Hölder with a constant as small as we like once `ρ` is small, because `f` is little Hölder.
-The Hölder Leibniz rule `TauCeti.holderOnWith_iteratedFDeriv_smul` then gives a small Hölder
-constant for the `k`-th derivative of `χ f` on the ball
-(`TauCeti.memLittleHolder_iteratedFDeriv_cutoff_smul_of_thickening_subset`). This is where
-`α < 1` is used: for `α = 1` the factor `ρ^(1-α)` does not tend to zero.
+The proof is the Leibniz rule on small balls. On a ball of radius $`\rho \le \delta` centred in
+$`\operatorname{tsupport}(\chi)`, which lies in $`\Omega` and is convex, the derivatives of $`\chi`
+through order $`k` and those of $`f` below order $`k` are Lipschitz, hence $`\alpha`-Hölder with
+constants $`O(\rho^{1-\alpha})` ({name}`ContDiffOn.holderOnWith_iteratedFDeriv_of_lt_of_dist_le`);
+the $`k`-th derivative of $`f` is $`\alpha`-Hölder with a constant as small as we like once $`\rho`
+is small, because $`f` is little Hölder. The Hölder Leibniz rule
+{name}`TauCeti.holderOnWith_iteratedFDeriv_smul` then gives a small Hölder constant for the $`k`-th
+derivative of $`\chi f` on the ball
+({forward}`TauCeti.memLittleHolder_iteratedFDeriv_cutoff_smul_of_thickening_subset`). This is where
+$`\alpha < 1` is used: for $`\alpha = 1` the factor $`\rho^{1-\alpha}` does not tend to zero.
 
 Partitions of unity subordinate to a finite atlas consist of such cutoffs, so this localizes
 little Hölder spaces of sections over a compact base.
 
 ## Main declarations
 
-* `TauCeti.memLittleHolder_iteratedFDeriv_cutoff_smul_of_thickening_subset`: for `α < 1`, the
-  `k`-th derivative of `χ f` is little `α`-Hölder when that of `f` has vanishing small-scale
-  `α`-Hölder quotients on a set `s` containing the `δ`-thickened support of `χ`.
-* `TauCeti.CkHolderSpaceOn.cutoffSMulL_mem_littleHolder`: multiplication by a cutoff maps
-  `h^{k,α}(Ω)` into `h^{k,α}(E)`; `TauCeti.CkHolderSpaceOn.littleHolderCutoffSMulL` is the
-  resulting continuous linear map.
-* `TauCeti.CkHolderSpaceOn.cutoffSMulOnL_mem_littleHolder`: multiplication by a cutoff preserves
-  `h^{k,α}(Ω)`.
+* {forward}`TauCeti.memLittleHolder_iteratedFDeriv_cutoff_smul_of_thickening_subset`: for
+  $`\alpha < 1`, the $`k`-th derivative of $`\chi f` is little $`\alpha`-Hölder when that of $`f`
+  has vanishing small-scale $`\alpha`-Hölder quotients on a set $`s` containing the
+  $`\delta`-thickened support of $`\chi`.
+* {forward}`TauCeti.CkHolderSpaceOn.cutoffSMulL_mem_littleHolder`: multiplication by a cutoff maps
+  $`h^{k,\alpha}(\Omega)` into $`h^{k,\alpha}(E)`;
+  {forward}`TauCeti.CkHolderSpaceOn.littleHolderCutoffSMulL` is the resulting continuous linear map.
+* {forward}`TauCeti.CkHolderSpaceOn.cutoffSMulOnL_mem_littleHolder`: multiplication by a cutoff
+  preserves $`h^{k,\alpha}(\Omega)`.
 -/
 
 public section
@@ -57,9 +63,10 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The Leibniz rule on a small ball: if the `k`-th derivative of `f` is `α`-Hölder with constant
-`ε` on `ball x ρ`, then the `k`-th derivative of `χ f` is `α`-Hölder there with constant
-`2^k (N (ε + M t) + M N t)`, where `t = (2 ρ) ^ (1 - α)`. -/
+/-- The Leibniz rule on a small ball: if the {lean}`k`-th derivative of {lean}`f` is
+{lean}`α`-Hölder with constant {lean}`ε` on {lean}`ball x ρ`, then the {lean}`k`-th derivative of
+$`\chi f` is {lean}`α`-Hölder there with constant $`2^k (N (\varepsilon + M t) + M N t)`, where
+$`t = (2 \rho)^{1 - \alpha}`. -/
 private theorem holderOnWith_iteratedFDeriv_smul_ball {k : ℕ} {f : E → F} {χ : E → ℝ}
     {M N ε α : ℝ≥0} {x : E} {ρ : ℝ≥0} (hf : ContDiffOn ℝ k f (ball x ρ))
     (hχ : ContDiff ℝ (k + 1) χ) (hα : α ≤ 1)
@@ -92,9 +99,10 @@ private theorem holderOnWith_iteratedFDeriv_smul_ball {k : ℕ} {f : E → F} {�
   exact holderOnWith_iteratedFDeriv_smul hf (hχ.contDiffOn.of_le (by simp)) isOpen_ball hfb
     (fun j hj y _ ↦ hχb j (by omega) y) hχH hfH'
 
-/-- The constants of the Leibniz rule on small balls can be made small: there are a top-order
-Hölder constant `ε₁ > 0` and a radius `r > 0` such that
-`C (N (ε₁ + M t) + M N t) ≤ ε` with `t = (2 ρ) ^ (1 - α)` for every `0 ≤ ρ < r`. -/
+/-- The constants of the Leibniz rule on small balls can be made small: there are a top-order Hölder
+constant $`\varepsilon_1 > 0` and a radius $`r > 0` such that
+$`C (N (\varepsilon_1 + M t) + M N t) \le \varepsilon` with $`t = (2 \rho)^{1 - \alpha}` for every
+$`0 \le \rho < r`. -/
 private theorem exists_pos_leibnizConstant_le {α : ℝ≥0} (hα : α < 1) {C M N ε : ℝ}
     (hC : 0 ≤ C) (hN : 0 ≤ N) (hε : 0 < ε) :
     ∃ ε₁ > 0, ∃ r > 0, ∀ ρ : ℝ, 0 ≤ ρ → ρ < r →
@@ -124,11 +132,12 @@ private theorem exists_pos_leibnizConstant_le {α : ℝ≥0} (hα : α < 1) {C M
   rw [hring]
   linarith
 
-/-- **Cutoffs preserve little Hölder continuity.** If the `δ`-thickening of the support of a
-`C^{k+1}` cutoff `χ` lies in a set `s` on which `f` is `C^k` with derivatives through order `k`
-bounded by `M`, and the `k`-th derivative of `f` has `α`-Hölder difference quotients on `s`
-tending to zero at small scales, then for `α < 1` the `k`-th derivative of `χ f` is little
-`α`-Hölder on the whole space. -/
+/-- *Cutoffs preserve little Hölder continuity.* If the {lean}`δ`-thickening of the support of a
+$`C^{k+1}` cutoff {lean}`χ` lies in a set {lean}`s` on which {lean}`f` is $`C^k` with derivatives
+through order {lean}`k` bounded by {lean}`M`, and the {lean}`k`-th derivative of {lean}`f` has
+{lean}`α`-Hölder difference quotients on {lean}`s` tending to zero at small scales, then for
+$`\alpha < 1` the {lean}`k`-th derivative of $`\chi f` is little {lean}`α`-Hölder on the whole
+space. -/
 theorem memLittleHolder_iteratedFDeriv_cutoff_smul_of_thickening_subset {k : ℕ} {s : Set E}
     {f : E → F} {χ : E → ℝ} {M N δ α : ℝ≥0} (hf : ContDiffOn ℝ k f s)
     (hχ : ContDiff ℝ (k + 1) χ) (hδ : 0 < δ) (hχs : thickening δ (tsupport χ) ⊆ s)
@@ -173,7 +182,8 @@ variable {k : ℕ} {α : ℝ≥0} {Ω : TopologicalSpace.Opens E} {χ : E → �
   (hχΩ : thickening δ (tsupport χ) ⊆ Ω) (hα : α < 1)
   (hχb : ∀ i ≤ k + 1, ∀ x, ‖_root_.iteratedFDeriv ℝ i χ x‖ ≤ N)
 
-/-- **Multiplication by a cutoff maps `h^{k,α}(Ω)` into `h^{k,α}(E)`** for `α < 1`. -/
+/-- *Multiplication by a cutoff maps $`h^{k,\alpha}(\Omega)` into $`h^{k,\alpha}(E)`* for
+$`\alpha < 1`. -/
 theorem cutoffSMulL_mem_littleHolder {f : CkHolderSpaceOn k α Ω F}
     (hf : f ∈ littleHolder k α Ω F) :
     cutoffSMulL hχ hδ hχΩ hα.le hχb f ∈ CkHolderSpace.littleHolder k α E F := by
@@ -189,8 +199,8 @@ theorem cutoffSMulL_mem_littleHolder {f : CkHolderSpaceOn k α Ω F}
   rw [hk ⟨x, hx⟩, hk ⟨y, hy⟩]
   exact h ⟨x, hx⟩ ⟨y, hy⟩ hxy
 
-/-- Multiplication by a cutoff, as a continuous linear map from `h^{k,α}(Ω)` to `h^{k,α}(E)`,
-for `α < 1`. -/
+/-- Multiplication by a cutoff, as a continuous linear map from $`h^{k,\alpha}(\Omega)` to
+$`h^{k,\alpha}(E)`, for $`\alpha < 1`. -/
 def littleHolderCutoffSMulL :
     littleHolder k α Ω F →L[ℝ] CkHolderSpace.littleHolder k α E F :=
   ((cutoffSMulL hχ hδ hχΩ hα.le hχb).comp (littleHolder k α Ω F).subtypeL).codRestrict _
@@ -206,7 +216,7 @@ theorem coe_littleHolderCutoffSMulL_apply (f : littleHolder k α Ω F) :
   rw [littleHolderCutoffSMulL, ContinuousLinearMap.coe_codRestrict_apply,
     ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply]
 
-/-- **Multiplication by a cutoff preserves `h^{k,α}(Ω)`** for `α < 1`. -/
+/-- *Multiplication by a cutoff preserves $`h^{k,\alpha}(\Omega)`* for $`\alpha < 1`. -/
 theorem cutoffSMulOnL_mem_littleHolder {f : CkHolderSpaceOn k α Ω F}
     (hf : f ∈ littleHolder k α Ω F) :
     cutoffSMulOnL hχ hδ hχΩ hα.le hχb f ∈ littleHolder k α Ω F := by

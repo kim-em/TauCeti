@@ -8,25 +8,31 @@ module
 public import TauCeti.Analysis.Holder.C2HolderBoundary.Basic
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch
 import TauCeti.Analysis.Holder.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Graph charts of a domain with `C^{2,α}` boundary
+# Graph charts of a domain with $`C^{2,\alpha}` boundary
 
-A set `Ω` with `C^{2,α}` boundary (`Set.HasC2HolderBoundary`) is, near each frontier point `x`,
-the region above the graph of a `C²` function over a hyperplane of the ambient space. The global
-Schauder theory for divergence-form equations
-(`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph` and its quasilinear form
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_energyFormH1_quasilinear_eq`) takes its
-boundary instead in coordinates: an affine isometry `e` onto `ℝ × ℝⁿ` sending `x` to `0`, and a
-function `γ` on `ℝⁿ` with `γ 0 = 0`, `C¹` with `β`-Hölder derivative on the whole of `ℝⁿ`, such that
-on a cylinder around `0` the image of `Ω` is the region `{(t, y) | γ y < t}` above its graph.
+A set $`\Omega` with $`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary`) is, near each
+frontier point $`x`, the region above the graph of a $`C^2` function over a hyperplane of the
+ambient space. The global Schauder theory for divergence-form equations
+({name (scope := "TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Global")}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph`
+and its quasilinear form
+{name (scope := "TauCeti.Analysis.PDE.Quasilinear.GlobalSchauder")}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_energyFormH1_quasilinear_eq`)
+takes its boundary instead in coordinates: an affine isometry $`e` onto
+$`\mathbb{R} \times \mathbb{R}^n` sending $`x` to $`0`, and a function $`\gamma` on $`\mathbb{R}^n`
+with $`\gamma 0 = 0`, $`C^1` with $`\beta`-Hölder derivative on the whole of $`\mathbb{R}^n`, such
+that on a cylinder around $`0` the image of $`\Omega` is the region $`\{(t, y) \mid \gamma(y) < t\}`
+above its graph.
 
-This file supplies these charts for every `β ≤ 1`
-(`Set.HasC2HolderBoundary.exists_chart_of_mem_frontier`). The coordinates are those of the graph
-patch (`TauCeti.exists_chart_of_ball_inter_eq_of_differentiable`), and the graph is the given `C²`
-function read along the hyperplane, whose derivative is bounded and Lipschitz, hence `β`-Hölder
-(`TauCeti.holderWith_of_norm_le_of_norm_fderiv_le`). The exponent of the boundary plays no role:
-the bound on the second derivative is what is used.
+This file supplies these charts for every $`\beta \le 1`
+({forward}`Set.HasC2HolderBoundary.exists_chart_of_mem_frontier`). The coordinates are those of the
+graph patch ({name}`TauCeti.exists_chart_of_ball_inter_eq_of_differentiable`), and the graph is the
+given $`C^2` function read along the hyperplane, whose derivative is bounded and Lipschitz, hence
+$`\beta`-Hölder ({name}`TauCeti.holderWith_of_norm_le_of_norm_fderiv_le`). The exponent of the
+boundary plays no role: the bound on the second derivative is what is used.
 -/
 
 public section
@@ -38,12 +44,14 @@ namespace Set
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **Graph charts of a domain with `C^{2,α}` boundary.** Let `F` be a real inner product space of
-dimension `n + 1` and let `Ω ⊆ F` have `C^{2,α}` boundary. For every `β ≤ 1` and every frontier
-point `x` there are an affine isometry `e : F ≃ ℝ × ℝⁿ` with `e x = 0`, a function `γ` on `ℝⁿ` with
-`γ 0 = 0` which is `C¹` with `β`-Hölder derivative, and a cylinder of half-height `h₀ > 0` and
-radius `r₀ > 0` around `0` on which `e` maps `Ω` onto the region above the graph of `γ`. These are
-the boundary charts of the global Schauder estimates for divergence-form equations. -/
+/-- *Graph charts of a domain with $`C^{2,\alpha}` boundary.* Let {lean}`F` be a real inner product
+space of dimension $`n + 1` and let $`\Omega \subseteq F` have $`C^{2,\alpha}` boundary. For every
+$`\beta \le 1` and every frontier point {lean}`x` there are an affine isometry
+$`e : F \simeq \mathbb{R} \times \mathbb{R}^n` with $`e(x) = 0`, a function $`\gamma` on
+$`\mathbb{R}^n` with $`\gamma 0 = 0` which is $`C^1` with {lean}`β`-Hölder derivative, and a
+cylinder of half-height $`h_0 > 0` and radius $`r_0 > 0` around $`0` on which $`e` maps {lean}`Ω`
+onto the region above the graph of $`\gamma`. These are the boundary charts of the global Schauder
+estimates for divergence-form equations. -/
 theorem HasC2HolderBoundary.exists_chart_of_mem_frontier {n : ℕ} (hF : finrank ℝ F = n + 1)
     {Ω : Set F} {α β : ℝ≥0} (h : Ω.HasC2HolderBoundary α) (hβ : β ≤ 1) {x : F}
     (hx : x ∈ frontier Ω) :

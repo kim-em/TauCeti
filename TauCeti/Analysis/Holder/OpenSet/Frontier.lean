@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Holder.OpenSet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elements of `C^{k,α}(Ω)` vanishing on the frontier
+# Elements of $`C^{k,\alpha}(\Omega)` vanishing on the frontier
 
-Let `Ω` be an open set of a real normed space `E`. An element `f` of `C^{k,α}(Ω, F)` is a
-function on `Ω` only, so its boundary values are limits: `f` *vanishes on the frontier* if
-`f(y) → 0` as `y → x` within `Ω`, for every `x ∈ ∂Ω`. These elements form a closed submodule of
-`C^{k,α}(Ω, F)` (`TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`), hence a Banach space
-when `F` is complete. It is the domain of the operators of the Dirichlet problem with zero
-boundary values in the Hölder spaces of a domain: for a second-order operator `L`, the problem
-`L u = f` in `Ω`, `u = 0` on `∂Ω`, with `u ∈ C^{2,α}(Ω)`, asks that `L` be surjective from this
-submodule of `C^{2,α}(Ω)` onto `C^{0,α}(Ω)`.
+Let $`\Omega` be an open set of a real normed space $`E`. An element $`f` of
+$`C^{k,\alpha}(\Omega, F)` is a function on $`\Omega` only, so its boundary values are limits: $`f`
+_vanishes on the frontier_ if $`f(y) \to 0` as $`y \to x` within $`\Omega`, for every
+$`x \in \partial\Omega`. These elements form a closed submodule of $`C^{k,\alpha}(\Omega, F)`
+({forward}`TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`), hence a Banach space when $`F` is
+complete. It is the domain of the operators of the Dirichlet problem with zero boundary values in
+the Hölder spaces of a domain: for a second-order operator $`L`, the problem $`L u = f` in
+$`\Omega`, $`u = 0` on $`\partial\Omega`, with $`u \in C^{2,\alpha}(\Omega)`, asks that $`L` be
+surjective from this submodule of $`C^{2,\alpha}(\Omega)` onto $`C^{0,\alpha}(\Omega)`.
 
-Since `Ω` is open, its frontier does not meet `Ω`, and the extension by zero
-`TauCeti.CkHolderSpaceOn.extend` vanishes there. So `f` vanishes on the frontier exactly when its
-extension by zero is continuous on `closure Ω`
-(`TauCeti.CkHolderSpaceOn.mem_vanishingOnFrontierSubmodule_iff_continuousOn_extend`). This is the
-form in which maximum principles on `closure Ω` apply to `f`.
+Since $`\Omega` is open, its frontier does not meet $`\Omega`, and the extension by zero
+{name}`TauCeti.CkHolderSpaceOn.extend` vanishes there. So $`f` vanishes on the frontier exactly when
+its extension by zero is continuous on $`\operatorname{closure}(\Omega)`
+({forward}`TauCeti.CkHolderSpaceOn.mem_vanishingOnFrontierSubmodule_iff_continuousOn_extend`). This
+is the form in which maximum principles on $`\operatorname{closure}(\Omega)` apply to $`f`.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`: the submodule of elements of
-  `C^{k,α}(Ω, F)` vanishing on the frontier of `Ω`.
-* `TauCeti.CkHolderSpaceOn.isClosed_vanishingOnFrontierSubmodule`: it is closed, so it is a
-  Banach space when `F` is complete.
-* `TauCeti.CkHolderSpaceOn.mem_vanishingOnFrontierSubmodule_iff_continuousOn_extend`: vanishing
-  on the frontier is continuity of the extension by zero on `closure Ω`.
+* {forward}`TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`: the submodule of elements of
+  $`C^{k,\alpha}(\Omega, F)` vanishing on the frontier of $`\Omega`.
+* {forward}`TauCeti.CkHolderSpaceOn.isClosed_vanishingOnFrontierSubmodule`: it is closed, so it is a
+  Banach space when $`F` is complete.
+* {forward}`TauCeti.CkHolderSpaceOn.mem_vanishingOnFrontierSubmodule_iff_continuousOn_extend`:
+  vanishing on the frontier is continuity of the extension by zero on
+  $`\operatorname{closure}(\Omega)`.
 -/
 
 public section
@@ -47,14 +52,15 @@ open scoped NNReal Topology
 variable {k : ℕ} {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The extension by zero of an element of `C^{k,α}(Ω)` vanishes on the frontier of `Ω`. -/
+/-- The extension by zero of an element of $`C^{k,\alpha}(\Omega)` vanishes on the frontier of
+{lean}`Ω`. -/
 theorem extend_apply_of_mem_frontier (f : CkHolderSpaceOn k α Ω F) {x : E}
     (hx : x ∈ frontier (Ω : Set E)) : f.extend x = 0 :=
   f.extend_apply_of_notMem fun hxΩ ↦ (Ω.isOpen.frontier_eq ▸ hx).2 hxΩ
 
 variable (k α Ω F) in
-/-- The elements of `C^{k,α}(Ω, F)` **vanishing on the frontier** of `Ω`: those `f` with
-`f(y) → 0` as `y → x` within `Ω`, for every frontier point `x` of `Ω`. -/
+/-- The elements of $`C^{k,\alpha}(\Omega, F)` *vanishing on the frontier* of {lean}`Ω`: those $`f`
+with $`f(y) \to 0` as $`y \to x` within {lean}`Ω`, for every frontier point $`x` of {lean}`Ω`. -/
 def vanishingOnFrontierSubmodule : Submodule ℝ (CkHolderSpaceOn k α Ω F) where
   carrier := {f | ∀ x ∈ frontier (Ω : Set E), Tendsto f.extend (𝓝[Ω] x) (𝓝 0)}
   zero_mem' x _ := tendsto_const_nhds.congr' <| eventually_nhdsWithin_of_forall fun y hy ↦ by
@@ -77,8 +83,8 @@ theorem mem_vanishingOnFrontierSubmodule_iff {f : CkHolderSpaceOn k α Ω F} :
       ∀ x ∈ frontier (Ω : Set E), Tendsto f.extend (𝓝[Ω] x) (𝓝 0) :=
   Iff.rfl
 
-/-- An element of `C^{k,α}(Ω)` vanishes on the frontier of `Ω` if and only if its extension by
-zero is continuous on `closure Ω`. -/
+/-- An element of $`C^{k,\alpha}(\Omega)` vanishes on the frontier of {lean}`Ω` if and only if its
+extension by zero is continuous on $`\operatorname{closure}(\Omega)`. -/
 theorem mem_vanishingOnFrontierSubmodule_iff_continuousOn_extend {f : CkHolderSpaceOn k α Ω F} :
     f ∈ vanishingOnFrontierSubmodule k α Ω F ↔ ContinuousOn f.extend (closure (Ω : Set E)) := by
   refine ⟨fun hf x hx ↦ ?_, fun hf x hx ↦ ?_⟩
@@ -95,15 +101,16 @@ theorem mem_vanishingOnFrontierSubmodule_iff_continuousOn_extend {f : CkHolderSp
     exact (hf x (frontier_subset_closure hx)).tendsto.mono_left
       (nhdsWithin_mono x subset_closure)
 
-/-- An element of `C^{k,α}(Ω)` vanishing on the frontier has extension by zero continuous on
-`closure Ω`. -/
+/-- An element of $`C^{k,\alpha}(\Omega)` vanishing on the frontier has extension by zero continuous
+on $`\operatorname{closure}(\Omega)`. -/
 theorem continuousOn_extend_closure {f : CkHolderSpaceOn k α Ω F}
     (hf : f ∈ vanishingOnFrontierSubmodule k α Ω F) :
     ContinuousOn f.extend (closure (Ω : Set E)) :=
   mem_vanishingOnFrontierSubmodule_iff_continuousOn_extend.1 hf
 
-/-- The elements of `C^{k,α}(Ω)` vanishing on the frontier form a closed set: a limit in
-`C^{k,α}(Ω)` is in particular a uniform limit on `Ω`, which preserves boundary limits. -/
+/-- The elements of $`C^{k,\alpha}(\Omega)` vanishing on the frontier form a closed set: a limit in
+$`C^{k,\alpha}(\Omega)` is in particular a uniform limit on {lean}`Ω`, which preserves boundary
+limits. -/
 @[instance]
 theorem isClosed_vanishingOnFrontierSubmodule :
     IsClosed (vanishingOnFrontierSubmodule k α Ω F : Set (CkHolderSpaceOn k α Ω F)) := by
@@ -120,8 +127,8 @@ theorem isClosed_vanishingOnFrontierSubmodule :
         (((f - g).norm_apply_le _).trans (dist_eq_norm f g ▸ hfg.le)) hy
     _ = ε := add_halves ε
 
-/-- The elements of `C^{k,α}(Ω, F)` vanishing on the frontier form a Banach space when `F` is
-complete. -/
+/-- The elements of $`C^{k,\alpha}(\Omega, F)` vanishing on the frontier form a Banach space when
+{lean}`F` is complete. -/
 instance [CompleteSpace F] : CompleteSpace (vanishingOnFrontierSubmodule k α Ω F) :=
   isClosed_vanishingOnFrontierSubmodule.completeSpace_coe
 

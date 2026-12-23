@@ -12,20 +12,24 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Extension
 import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 import TauCeti.LinearAlgebra.ExteriorPower.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bivectors in dimension three
 
 The exterior square of a three-dimensional real inner product space has dimension three
-(`exteriorPower.finrank_eq_three_of_finrank_eq_three`). Each bivector is orthogonal to the
+({forward}`exteriorPower.finrank_eq_three_of_finrank_eq_three`). Each bivector is orthogonal to the
 wedges containing the first vector of a suitable orthonormal basis
-(`exteriorPower.exists_orthonormalBasis_inner_ιMulti_eq_zero`). In particular, each unit
+({forward}`exteriorPower.exists_orthonormalBasis_inner_ιMulti_eq_zero`). In particular, each unit
 bivector is the wedge of an orthonormal pair
-(`exteriorPower.exists_orthonormal_ιMulti_two_of_finrank_eq_three`).
+({forward}`exteriorPower.exists_orthonormal_ιMulti_two_of_finrank_eq_three`).
 
-The least eigenvalue of a symmetric operator on bivectors is its least Rayleigh quotient
-over orthonormal wedges (`LinearMap.IsSymmetric.isLeast_inner_ιMulti_eigenvalues`).
-`CovariantDerivative.sectionalMin_eq_eigenvalues` uses this result for the curvature operator.
+The least eigenvalue of a symmetric operator on bivectors is its least Rayleigh quotient over
+orthonormal wedges ({forward}`LinearMap.IsSymmetric.isLeast_inner_ιMulti_eigenvalues`).
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Spectrum")}`CovariantDerivative.sectionalMin_eq_eigenvalues`
+uses this result for the curvature operator.
 -/
 
 public section

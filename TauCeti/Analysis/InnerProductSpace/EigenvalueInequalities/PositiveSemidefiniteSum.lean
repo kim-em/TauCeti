@@ -9,13 +9,16 @@ public import TauCeti.Analysis.Convex.PermutationOrbit
 public import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 
 import TauCeti.Analysis.InnerProductSpace.Positive.Superadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotfel'd–Thompson majorization for positive semidefinite sums
 
-`LinearMap.IsPositive.append_eigenvalues_mem_convexHull_eigenvalues_add` gives the
+{forward}`LinearMap.IsPositive.append_eigenvalues_mem_convexHull_eigenvalues_add` gives the
 Rotfel'd–Thompson majorization for two positive semidefinite endomorphisms on a finite-dimensional
-real or complex inner product space. As in `TauCeti.mem_convexHull_range_comp_perm_iff`, it
+real or complex inner product space. As in {name}`TauCeti.mem_convexHull_range_comp_perm_iff`, it
 expresses majorization as membership in the convex hull of a permutation orbit.
 -/
 
@@ -29,10 +32,10 @@ namespace LinearMap.IsPositive
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {G H : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- **Rotfel'd–Thompson majorization.** For positive semidefinite `G` and `H`, their concatenated
-eigenvalues lie in the convex hull of permutations of the eigenvalues of `G + H` padded with
-zeros (Marshall–Olkin–Arnold, *Inequalities: Theory of Majorization and Its Applications*,
-§9.G.1.b, p. 330). -/
+/-- *Rotfel'd–Thompson majorization.* For positive semidefinite {lean}`G` and {lean}`H`, their
+concatenated eigenvalues lie in the convex hull of permutations of the eigenvalues of $`G + H`
+padded with zeros (Marshall–Olkin–Arnold, _Inequalities: Theory of Majorization and Its
+Applications_, §9.G.1.b, p. 330). -/
 theorem append_eigenvalues_mem_convexHull_eigenvalues_add (hG : G.IsPositive) (hH : H.IsPositive)
     (hn : finrank 𝕜 E = n) :
     Fin.append (hG.isSymmetric.eigenvalues hn) (hH.isSymmetric.eigenvalues hn) ∈

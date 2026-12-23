@@ -11,34 +11,38 @@ import TauCeti.Analysis.Convex.Monotone
 import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 import TauCeti.Analysis.InnerProductSpace.EigenvalueInequalities.RealPart
 import TauCeti.Analysis.InnerProductSpace.Positive.Superadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotfel'd's inequality for the singular values of a sum
 
-For endomorphisms `A` and `B` of a finite-dimensional inner product space `E` over `ℝ` or `ℂ` and a
-function `f` that is nonnegative and concave on `[0, ∞)`,
+For endomorphisms $`A` and $`B` of a finite-dimensional inner product space $`E` over $`\mathbb{R}`
+or $`\mathbb{C}` and a function $`f` that is nonnegative and concave on $`[0, \infty)`,
 
-`∑ⱼ f(sⱼ(A + B)) ≤ ∑ⱼ f(sⱼ(A)) + ∑ⱼ f(sⱼ(B))`,
+$`\sum_j f(s_j(A + B)) \le \sum_j f(s_j(A)) + \sum_j f(s_j(B))`,
 
-the sums running over `j < dim E`. For `f(t) = tᵖ` with `0 < p ≤ 1` this is the `p`-triangle
-inequality `‖A + B‖ₚᵖ ≤ ‖A‖ₚᵖ + ‖B‖ₚᵖ` of the Schatten quasi-norms.
+the sums running over $`j < \dim E`. For $`f(t) = t^p` with $`0 < p \le 1` this is the $`p`-triangle
+inequality $`\|A + B\|_p^p \le \|A\|_p^p + \|B\|_p^p` of the Schatten quasi-norms.
 
-By Thompson's triangle inequality (`LinearMap.exists_unitary_operatorAbs_add_le`) there are
-unitaries `U`, `V` with `|A + B| ≤ G + H` for `G = U|A|U⁻¹` and `H = V|B|V⁻¹`, so the singular
-values of `A + B`, which are the eigenvalues of `|A + B|`, are dominated index by index by the
-eigenvalues of `G + H` (`LinearMap.IsSymmetric.eigenvalue_mono`). A nonnegative concave `f` is
-nondecreasing on `[0, ∞)` (`ConcaveOn.monotoneOn_of_bddBelow`), and the subadditivity of concave
-eigenvalue sums for positive operators
-(`LinearMap.IsPositive.sum_map_eigenvalues_add_le_sum_map_eigenvalues_add_sum_map_eigenvalues`)
-bounds `∑ f(λⱼ(G + H))` by `∑ f(λⱼ(G)) + ∑ f(λⱼ(H))`, where `λ(G) = s(A)` and `λ(H) = s(B)`.
+By Thompson's triangle inequality ({name}`LinearMap.exists_unitary_operatorAbs_add_le`) there are
+unitaries $`U`, $`V` with $`|A + B| \le G + H` for $`G = U|A|U^{-1}` and $`H = V|B|V^{-1}`, so the
+singular values of $`A + B`, which are the eigenvalues of $`|A + B|`, are dominated index by index
+by the eigenvalues of $`G + H` ({name}`LinearMap.IsSymmetric.eigenvalue_mono`). A nonnegative
+concave $`f` is nondecreasing on $`[0, \infty)` ({name}`ConcaveOn.monotoneOn_of_bddBelow`), and the
+subadditivity of concave eigenvalue sums for positive operators
+({name}`LinearMap.IsPositive.sum_map_eigenvalues_add_le_sum_map_eigenvalues_add_sum_map_eigenvalues`)
+bounds $`\sum f(\lambda_j(G + H))` by $`\sum f(\lambda_j(G)) + \sum f(\lambda_j(H))`, where
+$`\lambda(G) = s(A)` and $`\lambda(H) = s(B)`.
 
 ## Main results
 
-* `LinearMap.sum_comp_singularValues_add_le`: **Rotfel'd's inequality**.
+* {forward}`LinearMap.sum_comp_singularValues_add_le`: *Rotfel'd's inequality*.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997,
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997,
   Theorem IV.2.14, p. 98.
 -/
 
@@ -51,10 +55,10 @@ namespace LinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E]
 
-/-- **Rotfel'd's inequality.** For endomorphisms `A` and `B` of a finite-dimensional inner product
-space and a function `f` that is nonnegative and concave on `[0, ∞)`,
-`∑ⱼ f(sⱼ(A + B)) ≤ ∑ⱼ f(sⱼ(A)) + ∑ⱼ f(sⱼ(B))`, the sums running over `j < dim E`.
-See Bhatia, *Matrix Analysis*, Theorem IV.2.14. -/
+/-- *Rotfel'd's inequality.* For endomorphisms {lean}`A` and {lean}`B` of a finite-dimensional inner
+product space and a function {lean}`f` that is nonnegative and concave on $`[0, \infty)`,
+$`\sum_j f(s_j(A + B)) \le \sum_j f(s_j(A)) + \sum_j f(s_j(B))`, the sums running over
+$`j < \dim E`. See Bhatia, _Matrix Analysis_, Theorem IV.2.14. -/
 theorem sum_comp_singularValues_add_le {f : ℝ → ℝ} (hf : ConcaveOn ℝ (Set.Ici 0) f)
     (hfn : ∀ t, 0 ≤ t → 0 ≤ f t) (A B : E →ₗ[𝕜] E) :
     ∑ j ∈ Finset.range (finrank 𝕜 E), f ((A + B).singularValues j) ≤

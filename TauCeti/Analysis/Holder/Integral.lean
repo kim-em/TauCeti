@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.Topology.MetricSpace.Holder
 
+set_option doc.verso true
+
 /-!
 # Hölder continuity of interval integrals
 
@@ -15,8 +17,8 @@ A common Hölder bound for an interval-integrable family passes to its integral,
 by the length of the interval. In particular, averaging over the unit interval preserves
 the Hölder constant. This is used for the entries of segment-averaged inverse matrices.
 
-The argument is adapted from the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
+The argument is adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
 -/
 
 public section

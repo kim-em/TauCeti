@@ -11,30 +11,36 @@ import Mathlib.Analysis.InnerProductSpace.LinearMap
 import TauCeti.Analysis.Convex.Uniform.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fejér monotone sequences converge weakly
 
-A sequence `x` in a Hilbert space is *Fejér monotone* with respect to a set `C` if
-`‖x (n + 1) - c‖ ≤ ‖x n - c‖` for every `c ∈ C` and every `n`. If `C` is nonempty and contains
-every weak sequential cluster point of `x`, then `x` converges weakly to a point of `C`. This is
-the convergence principle behind the Krasnosel'skii–Mann, proximal point and Douglas–Rachford
-iterations.
+A sequence $`x` in a Hilbert space is _Fejér monotone_ with respect to a set $`C` if
+$`\|x (n + 1) - c\| \le \|x n - c\|` for every $`c \in C` and every $`n`. If $`C` is nonempty and
+contains every weak sequential cluster point of $`x`, then $`x` converges weakly to a point of $`C`.
+This is the convergence principle behind the Krasnosel'skii–Mann, proximal point and
+Douglas–Rachford iterations.
 
-Weak convergence of `x` to `z` is stated as convergence of `toWeakSpace 𝕜 E ∘ x` to
-`toWeakSpace 𝕜 E z` in Mathlib's weak topology `WeakSpace 𝕜 E`.
+Weak convergence of $`x` to $`z` is stated as convergence of
+$`\operatorname{toWeakSpace}(\mathbb{k}, E) \circ x` to
+$`\operatorname{toWeakSpace}(\mathbb{k}, E, z)` in Mathlib's weak topology
+$`\operatorname{WeakSpace}(\mathbb{k}, E)`.
 
 ## Main results
 
-* `TauCeti.eq_of_tendsto_toWeakSpace_of_tendsto_norm_sub`: if a family `x` in an inner product
-  space converges weakly to `z₁` along a filter `l₁` and to `z₂` along a filter `l₂`, both finer
-  than `l`, and `‖x i - z₁‖` and `‖x i - z₂‖` converge along `l`, then `z₁ = z₂`.
-* `TauCeti.exists_tendsto_toWeakSpace_of_tendsto_norm_sub`: a sequence in a Hilbert space such
-  that `‖x n - c‖` converges for every point `c` of a nonempty set `C` containing all its weak
-  sequential cluster points converges weakly to a point of `C`.
-* `TauCeti.exists_weakTendsto_of_fejer`: a sequence in a Hilbert space that is Fejér monotone with
-  respect to a nonempty set `C` containing all its weak sequential cluster points converges
-  weakly to a point of `C`.
+* {forward}`TauCeti.eq_of_tendsto_toWeakSpace_of_tendsto_norm_sub`: if a family $`x` in an inner
+  product space converges weakly to $`z_1` along a filter $`l_1` and to $`z_2` along a filter
+  $`l_2`, both finer than $`l`, and $`\|x i - z_1\|` and $`\|x i - z_2\|` converge along $`l`, then
+  $`z_1 = z_2`.
+* {forward}`TauCeti.exists_tendsto_toWeakSpace_of_tendsto_norm_sub`: a sequence in a Hilbert space
+  such that $`\|x n - c\|` converges for every point $`c` of a nonempty set $`C` containing all its
+  weak sequential cluster points converges weakly to a point of $`C`.
+* {forward}`TauCeti.exists_weakTendsto_of_fejer`: a sequence in a Hilbert space that is Fejér
+  monotone with respect to a nonempty set $`C` containing all its weak sequential cluster points
+  converges weakly to a point of $`C`.
 
 ## References
 
@@ -52,11 +58,11 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- If a family `x` in an inner product space converges weakly to `z₁` along a filter `l₁` and to
-`z₂` along a filter `l₂`, where `l₁` and `l₂` are nontrivial and finer than `l`, and if
-`‖x i - z₁‖` and `‖x i - z₂‖` converge along `l`, then `z₁ = z₂`. For sequences: two weak
-sequential cluster points `z₁`, `z₂` such that the distances to `z₁` and to `z₂` converge
-coincide. -/
+/-- If a family {lean}`x` in an inner product space converges weakly to {lean}`z₁` along a filter
+{lean}`l₁` and to {lean}`z₂` along a filter {lean}`l₂`, where {lean}`l₁` and {lean}`l₂` are
+nontrivial and finer than {lean}`l`, and if $`\|x i - z_1\|` and $`\|x i - z_2\|` converge along
+{lean}`l`, then $`z_1 = z_2`. For sequences: two weak sequential cluster points {lean}`z₁`,
+{lean}`z₂` such that the distances to {lean}`z₁` and to {lean}`z₂` converge coincide. -/
 theorem eq_of_tendsto_toWeakSpace_of_tendsto_norm_sub {ι : Type*} {l l₁ l₂ : Filter ι} [l₁.NeBot]
     [l₂.NeBot] (hl₁ : l₁ ≤ l) (hl₂ : l₂ ≤ l) {x : ι → E} {z₁ z₂ : E} {a₁ a₂ : ℝ}
     (hx₁ : Tendsto (fun i ↦ toWeakSpace 𝕜 E (x i)) l₁ (𝓝 (toWeakSpace 𝕜 E z₁)))
@@ -85,9 +91,9 @@ theorem eq_of_tendsto_toWeakSpace_of_tendsto_norm_sub {ι : Type*} {l l₁ l₂ 
 
 variable [CompleteSpace E]
 
-/-- Let `x` be a sequence in a Hilbert space and `C` a nonempty set such that `‖x n - c‖`
-converges for every `c ∈ C` and every weak sequential cluster point of `x` lies in `C`. Then `x`
-converges weakly to a point of `C`. -/
+/-- Let {lean}`x` be a sequence in a Hilbert space and {lean}`C` a nonempty set such that
+$`\|x n - c\|` converges for every $`c \in C` and every weak sequential cluster point of {lean}`x`
+lies in {lean}`C`. Then {lean}`x` converges weakly to a point of {lean}`C`. -/
 theorem exists_tendsto_toWeakSpace_of_tendsto_norm_sub {C : Set E} (hC : C.Nonempty) {x : ℕ → E}
     (hnorm : ∀ c ∈ C, ∃ a : ℝ, Tendsto (fun n ↦ ‖x n - c‖) atTop (𝓝 a))
     (hclu : ∀ (φ : ℕ → ℕ) (z : E), StrictMono φ →
@@ -119,10 +125,11 @@ theorem exists_tendsto_toWeakSpace_of_tendsto_norm_sub {C : Set E} (hC : C.Nonem
     hφ.tendsto_atTop (tendsto_map'_iff.2 hz') (tendsto_map'_iff.2 hz) ha₁ ha₂
   exact ⟨χ ∘ ψ, heq ▸ hz'⟩
 
-/-- **Fejér monotone sequences converge weakly.** Let `x` be a sequence in a Hilbert space that is
-Fejér monotone with respect to a nonempty set `C`, that is `‖x (n + 1) - c‖ ≤ ‖x n - c‖` for all
-`c ∈ C` and all `n`. If every weak sequential cluster point of `x` lies in `C`, then `x` converges
-weakly to a point of `C`. -/
+/-- *Fejér monotone sequences converge weakly.* Let {lean}`x` be a sequence in a Hilbert space that
+is Fejér monotone with respect to a nonempty set {lean}`C`, that is
+$`\|x (n + 1) - c\| \le \|x n - c\|` for all $`c \in C` and all $`n`. If every weak sequential
+cluster point of {lean}`x` lies in {lean}`C`, then {lean}`x` converges weakly to a point of
+{lean}`C`. -/
 theorem exists_weakTendsto_of_fejer {C : Set E} (hC : C.Nonempty) {x : ℕ → E}
     (hfej : ∀ c ∈ C, ∀ n, ‖x (n + 1) - c‖ ≤ ‖x n - c‖)
     (hclu : ∀ (φ : ℕ → ℕ) (z : E), StrictMono φ →

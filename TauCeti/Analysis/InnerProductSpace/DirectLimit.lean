@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.Completion
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.Normed.Operator.Extend
 
+set_option doc.verso true
+
 /-!
 # Isometric direct limits of inner product spaces
 
@@ -19,7 +21,7 @@ Its Hilbert completion has isometric stage maps with dense union. Compatible iso
 a complete inner product space extend uniquely to an isometry from this completion.
 
 This construction applies in particular to finite tensor prefixes connected by tensoring with
-specified unit vectors. The algebraic carrier and its operations are Mathlib's `DirectLimit`;
+specified unit vectors. The algebraic carrier and its operations are Mathlib's {name}`DirectLimit`;
 no further quotient by null vectors is needed because all connecting maps are isometric.
 -/
 

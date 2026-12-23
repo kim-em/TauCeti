@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm convergence from inner-product and norm convergence
 
-In a real or complex inner product space `E`, expanding `‖f a - y‖ ^ 2` via `norm_sub_sq` shows
-that if `‖f a‖` tends to `‖y‖` and `RCLike.re ⟪y, f a⟫_𝕜` tends to `‖y‖ ^ 2` along a filter `l`
-(in particular, if `⟪y, f a⟫_𝕜` tends to `⟪y, y⟫_𝕜`), then `f a` tends to `y` in norm. Neither
-completeness nor definiteness of the seminorm on `E` is needed.
+In a real or complex inner product space $`E`, expanding $`\|f a - y\|^2` via {name}`norm_sub_sq`
+shows that if $`\|f a\|` tends to $`\|y\|` and $`\operatorname{re}\langle y, f(a)\rangle_{\Bbbk}`
+tends to $`\|y\|^2` along a filter $`l` (in particular, if $`\langle y, f(a)\rangle_{\Bbbk}` tends
+to $`\langle y, y\rangle_{\Bbbk}`), then $`f(a)` tends to $`y` in norm. Neither completeness nor
+definiteness of the seminorm on $`E` is needed.
 
-Specializing to eventual norm equality `‖f a‖ = ‖y‖` upgrades weak operator convergence to strong
-operator convergence on families of isometric or unitary operators.
+Specializing to eventual norm equality $`\|f a\| = \|y\|` upgrades weak operator convergence to
+strong operator convergence on families of isometric or unitary operators.
 
 ## Main results
 
-* `TauCeti.tendsto_of_tendsto_re_inner_of_tendsto_norm`: norm convergence from convergence of norms
-  and convergence of `RCLike.re ⟪y, f a⟫_𝕜` to `‖y‖ ^ 2`.
-* `TauCeti.tendsto_of_tendsto_inner_of_tendsto_norm`: norm convergence from convergence of norms
-  and inner-product convergence against the limit.
-* `TauCeti.tendsto_of_tendsto_inner_of_norm_eq`: specialization to eventual norm equality.
-* `Bornology.IsBounded.image_inner`: the inner products of a bounded set with a fixed vector form
-  a bounded set of reals.
-* `Dense.eq_of_inner_right_of_span`, `Dense.eq_of_inner_left_of_span`: two vectors with the same
-  inner products against a set whose span is dense are equal, refining Mathlib's
-  `Dense.eq_of_inner_right` and `Dense.eq_of_inner_left`, which need the set itself to be dense.
+* {forward}`TauCeti.tendsto_of_tendsto_re_inner_of_tendsto_norm`: norm convergence from convergence
+  of norms and convergence of $`\operatorname{re}\langle y, f(a)\rangle_{\Bbbk}` to $`\|y\|^2`.
+* {forward}`TauCeti.tendsto_of_tendsto_inner_of_tendsto_norm`: norm convergence from convergence of
+  norms and inner-product convergence against the limit.
+* {forward}`TauCeti.tendsto_of_tendsto_inner_of_norm_eq`: specialization to eventual norm equality.
+* {forward}`Bornology.IsBounded.image_inner`: the inner products of a bounded set with a fixed
+  vector form a bounded set of reals.
+* {forward}`Dense.eq_of_inner_right_of_span`, {forward}`Dense.eq_of_inner_left_of_span`: two vectors
+  with the same inner products against a set whose span is dense are equal, refining Mathlib's
+  {name}`Dense.eq_of_inner_right` and {name}`Dense.eq_of_inner_left`, which need the set itself to
+  be dense.
 -/
 
 public section
@@ -39,8 +44,10 @@ open scoped InnerProductSpace
 
 namespace TauCeti
 
-/-- In a real or complex seminormed inner product space, if `‖f a‖` tends to `‖y‖` and
-`RCLike.re ⟪y, f a⟫_𝕜` tends to `‖y‖ ^ 2` along `l`, then `f a` tends to `y` in norm. -/
+/-- In a real or complex seminormed inner product space, if $`\|f a\|` tends to $`\|y\|` and
+$`\operatorname{re}\langle y, f(a)\rangle_{\Bbbk}` tends to $`\|y\|^2` along {lean}`l`, then $`f(a)`
+tends to {lean}`y` in norm.
+-/
 theorem tendsto_of_tendsto_re_inner_of_tendsto_norm {𝕜 E α : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] {l : Filter α} {f : α → E} {y : E}
     (hnorm : Tendsto (fun a => ‖f a‖) l (𝓝 ‖y‖))
@@ -60,8 +67,9 @@ theorem tendsto_of_tendsto_re_inner_of_tendsto_norm {𝕜 E α : Type*} [RCLike 
   rw [Real.sqrt_zero] at hsqrt
   exact hsqrt.congr fun a => Real.sqrt_sq (norm_nonneg _)
 
-/-- In a real or complex seminormed inner product space, if `‖f a‖` tends to `‖y‖` and `⟪y, f a⟫_𝕜`
-tends to `⟪y, y⟫_𝕜` along `l`, then `f a` tends to `y` in norm. -/
+/-- In a real or complex seminormed inner product space, if $`\|f a\|` tends to $`\|y\|` and
+$`\langle y, f(a)\rangle_{\Bbbk}` tends to {lean}`⟪y, y⟫_𝕜` along {lean}`l`, then $`f(a)` tends to
+{lean}`y` in norm. -/
 theorem tendsto_of_tendsto_inner_of_tendsto_norm {𝕜 E α : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] {l : Filter α} {f : α → E} {y : E}
     (hnorm : Tendsto (fun a => ‖f a‖) l (𝓝 ‖y‖))
@@ -72,8 +80,9 @@ theorem tendsto_of_tendsto_inner_of_tendsto_norm {𝕜 E α : Type*} [RCLike �
       (RCLike.continuous_re.tendsto _).comp hinner
     rwa [inner_self_eq_norm_sq] at h1
 
-/-- In a real or complex seminormed inner product space, if `‖f a‖ = ‖y‖` eventually along `l` and
-`⟪y, f a⟫_𝕜` tends to `⟪y, y⟫_𝕜`, then `f a` tends to `y` in norm. -/
+/-- In a real or complex seminormed inner product space, if $`\|f a\| = \|y\|` eventually along
+{lean}`l` and $`\langle y, f(a)\rangle_{\Bbbk}` tends to {lean}`⟪y, y⟫_𝕜`, then $`f(a)` tends to
+{lean}`y` in norm. -/
 theorem tendsto_of_tendsto_inner_of_norm_eq {𝕜 E α : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] {l : Filter α} {f : α → E} {y : E}
     (hnorm : ∀ᶠ a in l, ‖f a‖ = ‖y‖)
@@ -92,7 +101,8 @@ theorem Bornology.IsBounded.image_inner {E : Type*} [SeminormedAddCommGroup E]
   refine isBounded_iff_forall_norm_le.2 ⟨R * ‖u‖, Set.forall_mem_image.2 fun x hx ↦ ?_⟩
   exact (norm_inner_le_norm x u).trans (mul_le_mul_of_nonneg_right (hR x hx) (norm_nonneg u))
 
-/-- Two vectors with the same inner products `⟪v, x⟫_𝕜 = ⟪v, y⟫_𝕜` against every `v` in a set `S`
+/-- Two vectors with the same inner products
+$`\langle v, x\rangle_{\Bbbk} = \langle v, y\rangle_{\Bbbk}` against every $`v` in a set {lean}`S`
 whose span is dense are equal. -/
 theorem Dense.eq_of_inner_right_of_span {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] {S : Set E} (hS : Dense (Submodule.span 𝕜 S : Set E)) {x y : E}
@@ -105,7 +115,8 @@ theorem Dense.eq_of_inner_right_of_span {𝕜 E : Type*} [RCLike 𝕜] [NormedAd
     | add a b _ _ ha hb => simp [inner_add_left, ha, hb]
     | smul c a _ ha => simp [inner_smul_left, ha]
 
-/-- Two vectors with the same inner products `⟪x, v⟫_𝕜 = ⟪y, v⟫_𝕜` against every `v` in a set `S`
+/-- Two vectors with the same inner products
+$`\langle x, v\rangle_{\Bbbk} = \langle y, v\rangle_{\Bbbk}` against every $`v` in a set {lean}`S`
 whose span is dense are equal. -/
 theorem Dense.eq_of_inner_left_of_span {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] {S : Set E} (hS : Dense (Submodule.span 𝕜 S : Set E)) {x y : E}

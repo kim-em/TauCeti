@@ -12,45 +12,50 @@ import Mathlib.Tactic.IntervalCases
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.Holder.OpenSet.FDeriv
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Values on the closure of elements of `C^{k+1,α}(Ω)`
+# Values on the closure of elements of $`C^{k+1,\alpha}(\Omega)`
 
-An element of `C^{k,α}(Ω)` is a function on the open set `Ω` only. On a convex open set and from
-order one on, its derivative is bounded by its norm, so by the mean value theorem it is Lipschitz
-on `Ω` with constant its norm, and with values in a Banach space it converges at each point of
-the closure of `Ω`. This file names the resulting extension to the closure, the limit of the
-element along `Ω` (Mathlib's `extendFrom`), and packages the value at a point of the closure as a
-continuous linear functional of norm at most one. These boundary values are how boundary
-conditions are imposed on elements of `C^{k+1,α}(Ω)`, for instance totally real boundary
-conditions for the Cauchy–Riemann operator on the disc.
+An element of $`C^{k,\alpha}(\Omega)` is a function on the open set $`\Omega` only. On a convex open
+set and from order one on, its derivative is bounded by its norm, so by the mean value theorem it is
+Lipschitz on $`\Omega` with constant its norm, and with values in a Banach space it converges at
+each point of the closure of $`\Omega`. This file names the resulting extension to the closure, the
+limit of the element along $`\Omega` (Mathlib's {name}`extendFrom`), and packages the value at a
+point of the closure as a continuous linear functional of norm at most one. These boundary values
+are how boundary conditions are imposed on elements of $`C^{k+1,\alpha}(\Omega)`, for instance
+totally real boundary conditions for the Cauchy–Riemann operator on the disc.
 
-Conversely, a function that is differentiable on an open `Ω` with compact closure, whose value and
-derivative extend continuously to the closure and whose derivative is `α`-Hölder on `Ω`, defines
-an element of `C^{1,α}(Ω)`, for every exponent `α`
-(`TauCeti.exists_ckHolderSpaceOn_one_of_isCompact_closure`).
+Conversely, a function that is differentiable on an open $`\Omega` with compact closure, whose value
+and derivative extend continuously to the closure and whose derivative is $`\alpha`-Hölder on
+$`\Omega`, defines an element of $`C^{1,\alpha}(\Omega)`, for every exponent $`\alpha`
+({forward}`TauCeti.exists_ckHolderSpaceOn_one_of_isCompact_closure`).
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.closureExtend`: the extension `extendFrom Ω f` of an element to `E`; it
-  agrees with the element on `Ω` (`TauCeti.CkHolderSpaceOn.closureExtend_apply`), and the zero
-  element extends by zero (`TauCeti.CkHolderSpaceOn.closureExtend_zero`).
-* `TauCeti.CkHolderSpaceOn.closureExtend_eq_of_continuousWithinAt`: it is the value at the point
-  of any function agreeing with the element on `Ω` and continuous within `Ω` there.
-* `TauCeti.CkHolderSpaceOn.differentiableOn_closureExtend`: from order one on, the extension to the
-  closure is differentiable on `Ω`.
-* `TauCeti.CkHolderSpaceOn.lipschitzOnWith_extend`: on a convex open set an element of
-  `C^{k+1,α}(Ω)` is Lipschitz on `Ω` with constant its norm.
-* `TauCeti.CkHolderSpaceOn.tendsto_closureExtend`,
-  `TauCeti.CkHolderSpaceOn.lipschitzOnWith_closureExtend`: the element converges at each point of
-  the closure to its extension, which is Lipschitz on the closure with the same constant.
-* `TauCeti.CkHolderSpaceOn.closureEvalL`: the value of the extension at a point of the closure,
-  as a continuous linear functional on `C^{k+1,α}(Ω)` of norm at most one.
-* `TauCeti.exists_ckHolderSpaceOn_one_of_isCompact_closure`: an element of `C^{1,α}(Ω)` from a
-  function differentiable on `Ω` whose value and derivative are continuous on the compact closure,
-  with derivative `α`-Hölder on `Ω`. Unlike
-  `TauCeti.CkHolderSpaceOn.exists_apply_eq_of_differentiableOn_of_holderOnWith`, it also covers
-  the exponent `α = 0`.
+* {forward}`TauCeti.CkHolderSpaceOn.closureExtend`: the extension
+  $`\operatorname{extendFrom}(\Omega, f)` of an element to $`E`; it agrees with the element on
+  $`\Omega` ({forward}`TauCeti.CkHolderSpaceOn.closureExtend_apply`), and the zero element extends
+  by zero ({forward}`TauCeti.CkHolderSpaceOn.closureExtend_zero`).
+* {forward}`TauCeti.CkHolderSpaceOn.closureExtend_eq_of_continuousWithinAt`: it is the value at the
+  point of any function agreeing with the element on $`\Omega` and continuous within $`\Omega`
+  there.
+* {forward}`TauCeti.CkHolderSpaceOn.differentiableOn_closureExtend`: from order one on, the
+  extension to the closure is differentiable on $`\Omega`.
+* {forward}`TauCeti.CkHolderSpaceOn.lipschitzOnWith_extend`: on a convex open set an element of
+  $`C^{k+1,\alpha}(\Omega)` is Lipschitz on $`\Omega` with constant its norm.
+* {forward}`TauCeti.CkHolderSpaceOn.tendsto_closureExtend`,
+  {forward}`TauCeti.CkHolderSpaceOn.lipschitzOnWith_closureExtend`: the element converges at each
+  point of the closure to its extension, which is Lipschitz on the closure with the same constant.
+* {forward}`TauCeti.CkHolderSpaceOn.closureEvalL`: the value of the extension at a point of the
+  closure, as a continuous linear functional on $`C^{k+1,\alpha}(\Omega)` of norm at most one.
+* {forward}`TauCeti.exists_ckHolderSpaceOn_one_of_isCompact_closure`: an element of
+  $`C^{1,\alpha}(\Omega)` from a function differentiable on $`\Omega` whose value and derivative are
+  continuous on the compact closure, with derivative $`\alpha`-Hölder on $`\Omega`. Unlike
+  {name}`TauCeti.CkHolderSpaceOn.exists_apply_eq_of_differentiableOn_of_holderOnWith`, it also
+  covers the exponent $`\alpha = 0`.
 -/
 
 public section
@@ -65,26 +70,26 @@ open scoped NNReal
 variable {k : ℕ} {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Ω : Opens E} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The extension of an element of `C^{k,α}(Ω)` to `E` by its limits along `Ω`
-(Mathlib's `extendFrom`). It agrees with the element on `Ω`; on a convex open set, from order one
-on and for complete values, it is the continuous extension of the element to the closure of `Ω`
-(`TauCeti.CkHolderSpaceOn.lipschitzOnWith_closureExtend`). -/
+/-- The extension of an element of $`C^{k,\alpha}(\Omega)` to {lean}`E` by its limits along
+{lean}`Ω` (Mathlib's {name}`extendFrom`). It agrees with the element on {lean}`Ω`; on a convex open
+set, from order one on and for complete values, it is the continuous extension of the element to the
+closure of {lean}`Ω` ({forward}`TauCeti.CkHolderSpaceOn.lipschitzOnWith_closureExtend`). -/
 def closureExtend (f : CkHolderSpaceOn k α Ω F) : E → F :=
   extendFrom Ω f.extend
 
-/-- The defining formula for `closureExtend`. -/
+/-- The defining formula for {name}`closureExtend`. -/
 theorem closureExtend_def (f : CkHolderSpaceOn k α Ω F) :
     f.closureExtend = extendFrom Ω f.extend :=
   (rfl)
 
-/-- The extension to the closure agrees with the element on `Ω`. -/
+/-- The extension to the closure agrees with the element on {lean}`Ω`. -/
 @[simp]
 theorem closureExtend_apply (f : CkHolderSpaceOn k α Ω F) (x : Ω) :
     f.closureExtend x = f x := by
   rw [closureExtend, extendFrom_extends f.contDiffOn_extend.continuousOn x x.property,
     extend_apply]
 
-/-- The extension to the closure agrees with the extension by zero near each point of `Ω`. -/
+/-- The extension to the closure agrees with the extension by zero near each point of {lean}`Ω`. -/
 theorem closureExtend_eventuallyEq_extend (f : CkHolderSpaceOn k α Ω F) {x : E} (hx : x ∈ Ω) :
     f.closureExtend =ᶠ[𝓝 x] f.extend := by
   filter_upwards [Ω.isOpen.mem_nhds hx] with y hy
@@ -96,8 +101,9 @@ theorem norm_fderiv_extend_le (f : CkHolderSpaceOn k α Ω F) (hk : 1 ≤ k)
     {x : E} (hx : x ∈ Ω) : ‖fderiv ℝ f.extend x‖ ≤ ‖f‖ := by
   simpa only [norm_iteratedFDeriv_one] using f.norm_iteratedFDeriv_extend_le hk ⟨x, hx⟩
 
-/-- **Elements of `C^{k+1,α}(Ω)` are Lipschitz.** On a convex open set, an element of
-`C^{k+1,α}(Ω)` is Lipschitz on `Ω` with constant its norm, which bounds its derivative. -/
+/-- *Elements of $`C^{k+1,\alpha}(\Omega)` are Lipschitz.* On a convex open set, an element of
+$`C^{k+1,\alpha}(\Omega)` is Lipschitz on {lean}`Ω` with constant its norm, which bounds its
+derivative. -/
 theorem lipschitzOnWith_extend (hΩ : Convex ℝ (Ω : Set E)) (f : CkHolderSpaceOn (k + 1) α Ω F) :
     LipschitzOnWith ‖f‖₊ f.extend Ω := by
   refine hΩ.lipschitzOnWith_of_nnNorm_fderiv_le (𝕜 := ℝ) (fun x hx ↦ ?_) fun x hx ↦ ?_
@@ -123,15 +129,15 @@ theorem lipschitzOnWith_fderiv_extend (hΩ : Convex ℝ (Ω : Set E))
   rw [extend_apply_of_mem _ hx, extend_apply_of_mem _ hy, fderivL_apply, fderivL_apply] at h
   exact h.trans (mul_le_mul_of_nonneg_right hnorm dist_nonneg)
 
-/-- From order one on, the extension to the closure is differentiable on `Ω`. -/
+/-- From order one on, the extension to the closure is differentiable on {lean}`Ω`. -/
 theorem differentiableOn_closureExtend (f : CkHolderSpaceOn (k + 1) α Ω F) :
     DifferentiableOn ℝ f.closureExtend Ω := fun _ hx ↦
   ((f.differentiableAt_extend hx).congr_of_eventuallyEq
     (f.closureExtend_eventuallyEq_extend hx)).differentiableWithinAt
 
-/-- **Uniqueness of the extension to the closure.** At a point of the closure of `Ω`, the
-extension to the closure takes the value of any function that agrees with the element on `Ω` and
-is continuous within `Ω` at that point. -/
+/-- *Uniqueness of the extension to the closure.* At a point of the closure of {lean}`Ω`, the
+extension to the closure takes the value of any function that agrees with the element on {lean}`Ω`
+and is continuous within {lean}`Ω` at that point. -/
 theorem closureExtend_eq_of_continuousWithinAt (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hfg : ∀ x : Ω, f x = g x) {x : E} (hx : x ∈ closure (Ω : Set E))
     (hg : ContinuousWithinAt g Ω x) : f.closureExtend x = g x := by
@@ -139,7 +145,8 @@ theorem closureExtend_eq_of_continuousWithinAt (f : CkHolderSpaceOn k α Ω F) {
   filter_upwards [self_mem_nhdsWithin] with y hy
   rw [f.extend_apply_of_mem hy, hfg]
 
-/-- The extension of the zero element of `C^{k,α}(Ω)` vanishes on the closure of `Ω`. -/
+/-- The extension of the zero element of $`C^{k,\alpha}(\Omega)` vanishes on the closure of
+{lean}`Ω`. -/
 @[simp]
 theorem closureExtend_zero {x : E} (hx : x ∈ closure (Ω : Set E)) :
     (0 : CkHolderSpaceOn k α Ω F).closureExtend x = 0 := by
@@ -149,24 +156,26 @@ theorem closureExtend_zero {x : E} (hx : x ∈ closure (Ω : Set E)) :
 
 variable [CompleteSpace F]
 
-/-- On a convex open set, an element of `C^{k+1,α}(Ω)` with complete values converges along `Ω`
-at each point of the closure of `Ω`, to the value of its extension to the closure. -/
+/-- On a convex open set, an element of $`C^{k+1,\alpha}(\Omega)` with complete values converges
+along {lean}`Ω` at each point of the closure of {lean}`Ω`, to the value of its extension to the
+closure. -/
 theorem tendsto_closureExtend (hΩ : Convex ℝ (Ω : Set E)) (f : CkHolderSpaceOn (k + 1) α Ω F)
     {x : E} (hx : x ∈ closure (Ω : Set E)) :
     Tendsto f.extend (𝓝[Ω] x) (𝓝 (f.closureExtend x)) :=
   HolderOnWith.tendsto_extendFrom (C := ‖f‖₊) (r := 1)
     (f.lipschitzOnWith_extend hΩ).holderOnWith one_pos hx
 
-/-- On a convex open set, the extension to the closure of an element of `C^{k+1,α}(Ω)` with
-complete values is Lipschitz on the closure of `Ω`, with constant the norm of the element. -/
+/-- On a convex open set, the extension to the closure of an element of $`C^{k+1,\alpha}(\Omega)`
+with complete values is Lipschitz on the closure of {lean}`Ω`, with constant the norm of the
+element. -/
 theorem lipschitzOnWith_closureExtend (hΩ : Convex ℝ (Ω : Set E))
     (f : CkHolderSpaceOn (k + 1) α Ω F) :
     LipschitzOnWith ‖f‖₊ f.closureExtend (closure Ω) :=
   holderOnWith_one.1 (HolderOnWith.extendFrom_closure (C := ‖f‖₊) (r := 1)
     (f.lipschitzOnWith_extend hΩ).holderOnWith one_pos).2
 
-/-- On a convex open set, the extension to the closure of an element of `C^{k+1,α}(Ω)` with
-complete values is continuous on the closure of `Ω`. -/
+/-- On a convex open set, the extension to the closure of an element of $`C^{k+1,\alpha}(\Omega)`
+with complete values is continuous on the closure of {lean}`Ω`. -/
 theorem continuousOn_closureExtend (hΩ : Convex ℝ (Ω : Set E))
     (f : CkHolderSpaceOn (k + 1) α Ω F) :
     ContinuousOn f.closureExtend (closure Ω) :=
@@ -202,8 +211,9 @@ theorem closureExtend_smul (hΩ : Convex ℝ (Ω : Set E)) (c : ℝ) (f : CkHold
     (eventually_nhdsWithin_of_forall fun y hy ↦ ?_)
   rw [(c • f).extend_apply_of_mem hy, f.extend_apply_of_mem hy, coe_smul, Pi.smul_apply]
 
-/-- The value at a point `x` of the closure of a convex open set `Ω`, as a continuous linear
-functional of norm at most one on `C^{k+1,α}(Ω)`: the limit of the element along `Ω` at `x`. -/
+/-- The value at a point {lean}`x` of the closure of a convex open set {lean}`Ω`, as a continuous
+linear functional of norm at most one on $`C^{k+1,\alpha}(\Omega)`: the limit of the element along
+{lean}`Ω` at {lean}`x`. -/
 def closureEvalL (hΩ : Convex ℝ (Ω : Set E)) {x : E} (hx : x ∈ closure (Ω : Set E)) :
     CkHolderSpaceOn (k + 1) α Ω F →L[ℝ] F :=
   LinearMap.mkContinuous
@@ -233,9 +243,10 @@ open scoped NNReal
 variable {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A function `u` that is differentiable on an open set `Ω` with compact closure, with `u` and a
-field `u'` continuous on the closure, where `u'` is the derivative of `u` on `Ω` and is `α`-Hölder
-on `Ω`, agrees on `Ω` with an element of `C^{1,α}(Ω)`. -/
+/-- A function {lean}`u` that is differentiable on an open set {lean}`Ω` with compact closure, with
+{lean}`u` and a field {lean}`u'` continuous on the closure, where {lean}`u'` is the derivative of
+{lean}`u` on {lean}`Ω` and is {lean}`α`-Hölder on {lean}`Ω`, agrees on {lean}`Ω` with an element of
+$`C^{1,\alpha}(\Omega)`. -/
 theorem exists_ckHolderSpaceOn_one_of_isCompact_closure (hΩ : IsCompact (closure (Ω : Set E)))
     {u : E → F} (hu : ContinuousOn u (closure (Ω : Set E))) (hud : DifferentiableOn ℝ u Ω)
     {u' : E → E →L[ℝ] F} {K : ℝ≥0} (hu'c : ContinuousOn u' (closure (Ω : Set E)))

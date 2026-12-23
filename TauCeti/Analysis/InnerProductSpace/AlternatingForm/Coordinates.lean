@@ -8,40 +8,51 @@ module
 public import TauCeti.Analysis.InnerProductSpace.AlternatingForm
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Coordinates
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinates of an alternating form in an orthonormal frame
 
-Let `(eᵢ)` be an orthonormal basis of a finite-dimensional real inner product space `V`, indexed by
-a finite linearly ordered type `ι`. A `k`-form `α : V [⋀^Fin k]→L[ℝ] ℝ` is determined by its values
-`α(e_{i₁}, …, e_{iₖ})` on the increasing frames `i₁ < ⋯ < iₖ`, which are its coefficients in the
-basis `e^{i₁} ∧ ⋯ ∧ e^{iₖ}` of the dual coframe. Collecting them into one function on all index
-sets, with value zero on the index sets of cardinality other than `k`, gives the **coordinates**
-`OrthonormalBasis.alternatingFormCoeffs b k α : Finset ι → ℝ` of `α`. They are the coordinates, in
-the exterior basis `b.toBasis.ExteriorAlgebra` of `⋀ V`, of the element of `⋀ᵏ V` representing `α`
-through `TauCeti.alternatingFormEquiv`.
+Let $`(e_i)` be an orthonormal basis of a finite-dimensional real inner product space $`V`, indexed
+by a finite linearly ordered type $`\iota`. A $`k`-form $`\alpha`, a continuous alternating map from
+$`V^k` (indexed by {name}`Fin` $`k`) to $`\mathbb{R}` is determined by its values
+$`\alpha(e_{i_1}, \ldots, e_{i_k})` on the increasing frames $`i_1 < \cdots < i_k`, which are its
+coefficients in the basis $`e^{i_1} \land \cdots \land e^{i_k}` of the dual coframe. Collecting them
+into one function on all index sets, with value zero on the index sets of cardinality other than
+$`k`, gives the *coordinates*
+$`\operatorname{alternatingFormCoeffs}(b, k, \alpha) : \operatorname{Finset}(\iota) \to \mathbb{R}`
+({forward}`OrthonormalBasis.alternatingFormCoeffs`) of $`\alpha`. They are the coordinates, in the
+exterior basis {name (full := Module.Basis.ExteriorAlgebra)}`Basis.ExteriorAlgebra` of
+$`\bigwedge V` built from $`b`, of the element of $`\bigwedge^k V` representing $`\alpha` through
+{name}`TauCeti.alternatingFormEquiv`.
 
 In these coordinates the operators on forms become the coordinate operators of
-`TauCeti.LinearAlgebra.ExteriorAlgebra.Coordinates`, which only move coefficients between index
-sets:
+{module}`TauCeti.LinearAlgebra.ExteriorAlgebra.Coordinates`, which only move coefficients between
+index sets:
 
-* exterior multiplication `ε_{eᵢ} = TauCeti.wedgeCovector (b i)` by the covector `eⁱ` becomes the
-  coordinate creation operator `εᵢ` (`OrthonormalBasis.alternatingFormCoeffs_wedgeCovector`);
-* the interior product `ι_{eᵢ} α = α.curryLeft (b i)` becomes the coordinate contraction operator
-  `ιᵢ` (`OrthonormalBasis.alternatingFormCoeffs_curryLeft`);
-* the pointwise inner product of forms `TauCeti.alternatingFormInner` becomes the standard pairing
-  `∑ s, φ s * ψ s` of coordinate vectors (`OrthonormalBasis.sum_alternatingFormCoeffs_mul`).
+* exterior multiplication $`\varepsilon_{e_i} = \operatorname{wedgeCovector}(b(i))`
+  ({name}`TauCeti.wedgeCovector`) by the covector $`e^i` becomes the coordinate creation operator
+  $`\varepsilon_i` ({forward}`OrthonormalBasis.alternatingFormCoeffs_wedgeCovector`);
+* the interior product $`\iota_{e_i} \alpha = \operatorname{curryLeft}(\alpha, b(i))`
+  ({name}`ContinuousAlternatingMap.curryLeft`) becomes the coordinate contraction operator
+  $`\iota_i` ({forward}`OrthonormalBasis.alternatingFormCoeffs_curryLeft`);
+* the pointwise inner product of forms {name}`TauCeti.alternatingFormInner` becomes the standard
+  pairing $`\sum_s \varphi(s) \psi(s)` of coordinate vectors
+  ({forward}`OrthonormalBasis.sum_alternatingFormCoeffs_mul`).
 
-So the coordinates are an isometric embedding of `k`-forms into `Finset ι → ℝ`, vanishing off the
-index sets of cardinality `k`, that intertwines the exterior algebra operations on forms with their
-coordinate versions. In particular the coordinate contraction operators kill the coordinates of
-`0`-forms (`OrthonormalBasis.exteriorContraction_alternatingFormCoeffs_zero`). This is how
-statements about differential forms written in coordinates, as functions with values in
-`Finset ι → ℝ`, are read on the forms themselves.
+So the coordinates are an isometric embedding of $`k`-forms into {forward_lean}`Finset ι → ℝ`,
+vanishing off the index sets of cardinality $`k`, that intertwines the exterior algebra operations
+on forms with their coordinate versions. In particular the coordinate contraction operators kill the
+coordinates of $`0`-forms
+({forward}`OrthonormalBasis.exteriorContraction_alternatingFormCoeffs_zero`). This is how statements
+about differential forms written in coordinates, as functions with values in
+{forward_lean}`Finset ι → ℝ`, are read on the forms themselves.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §2.2 and §6.1.
 -/
 
@@ -59,11 +70,12 @@ namespace OrthonormalBasis
 
 open TauCeti
 
-/-- **The coordinates of a `k`-form in an orthonormal frame**: the coordinates, in the exterior
-basis of `⋀ V` built from `b`, of the element of `⋀ᵏ V` representing the form. The coordinate at
-an index set `s = {i₁ < ⋯ < iₖ}` is `α(e_{i₁}, …, e_{iₖ})`
-(`OrthonormalBasis.alternatingFormCoeffs_apply`), and the coordinates at index sets of another
-cardinality vanish (`OrthonormalBasis.alternatingFormCoeffs_apply_of_card_ne`). -/
+/-- *The coordinates of a {lean}`k`-form in an orthonormal frame*: the coordinates, in the exterior
+basis of $`\bigwedge V` built from {lean}`b`, of the element of $`\bigwedge^k V` representing the
+form. The coordinate at an index set $`s = \{i_1 < \cdots < i_k\}` is
+$`\alpha(e_{i_1}, \ldots, e_{i_k})` ({forward}`OrthonormalBasis.alternatingFormCoeffs_apply`), and
+the coordinates at index sets of another cardinality vanish
+({forward}`OrthonormalBasis.alternatingFormCoeffs_apply_of_card_ne`). -/
 def alternatingFormCoeffs (b : OrthonormalBasis ι ℝ V) (k : ℕ) :
     (V [⋀^Fin k]→L[ℝ] ℝ) →ₗ[ℝ] Finset ι → ℝ :=
   b.toBasis.ExteriorAlgebra.equivFun.toLinearMap ∘ₗ (⋀[ℝ]^k V).subtype ∘ₗ
@@ -71,24 +83,26 @@ def alternatingFormCoeffs (b : OrthonormalBasis ι ℝ V) (k : ℕ) :
 
 variable (b : OrthonormalBasis ι ℝ V)
 
-/-- Unfolding `OrthonormalBasis.alternatingFormCoeffs`: the exterior-basis coordinates of the
-element of `⋀ᵏ V` representing the form. -/
+/-- Unfolding {name}`OrthonormalBasis.alternatingFormCoeffs`: the exterior-basis coordinates of the
+element of $`\bigwedge^k V` representing the form. -/
 theorem alternatingFormCoeffs_def {k : ℕ} (α : V [⋀^Fin k]→L[ℝ] ℝ) :
     b.alternatingFormCoeffs k α =
       b.toBasis.ExteriorAlgebra.equivFun
         ((alternatingFormEquiv V k).symm α : ExteriorAlgebra ℝ V) :=
   (rfl)
 
-/-- The coordinates of the form of an element `x` of `⋀ᵏ V` are the exterior-basis coordinates of
-`x`. -/
+/-- The coordinates of the form of an element {lean}`x` of $`\bigwedge^k V` are the exterior-basis
+coordinates of {lean}`x`. -/
 @[simp]
 theorem alternatingFormCoeffs_alternatingFormEquiv {k : ℕ} (x : ⋀[ℝ]^k V) :
     b.alternatingFormCoeffs k (alternatingFormEquiv V k x) =
       b.toBasis.ExteriorAlgebra.equivFun (x : ExteriorAlgebra ℝ V) := by
   rw [alternatingFormCoeffs_def, LinearEquiv.symm_apply_apply]
 
-/-- **The coordinates of a `k`-form at an index set `s = {i₁ < ⋯ < iₖ}` of cardinality `k`** are
-its value `α(e_{i₁}, …, e_{iₖ})` on the increasing frame of `s`. -/
+/-- *The coordinates of a {lean}`k`-form at an index set $`s = \{i_1 < \cdots < i_k\}` of
+cardinality {lean}`k`* are its value $`\alpha(e_{i_1}, \ldots, e_{i_k})` on the increasing frame of
+{lean}`s`.
+-/
 @[simp]
 theorem alternatingFormCoeffs_apply {k : ℕ} (α : V [⋀^Fin k]→L[ℝ] ℝ)
     (s : Set.powersetCard ι k) :
@@ -101,7 +115,8 @@ theorem alternatingFormCoeffs_apply {k : ℕ} (α : V [⋀^Fin k]→L[ℝ] ℝ)
     ← OrthonormalBasis.toBasis_exteriorPower, OrthonormalBasis.coe_toBasis_repr_apply,
     OrthonormalBasis.repr_apply_apply, hs, real_inner_comm, inner_alternatingFormEquiv_symm_ιMulti]
 
-/-- The coordinates of a `k`-form vanish at the index sets whose cardinality is not `k`. -/
+/-- The coordinates of a {lean}`k`-form vanish at the index sets whose cardinality is not {lean}`k`.
+-/
 theorem alternatingFormCoeffs_apply_of_card_ne {k : ℕ} (α : V [⋀^Fin k]→L[ℝ] ℝ)
     {s : Finset ι} (hs : s.card ≠ k) : b.alternatingFormCoeffs k α s = 0 := by
   rw [alternatingFormCoeffs_def, Basis.equivFun_apply,
@@ -121,8 +136,9 @@ theorem alternatingFormCoeffs_inj {k : ℕ} {α β : V [⋀^Fin k]→L[ℝ] ℝ}
     b.alternatingFormCoeffs k α = b.alternatingFormCoeffs k β ↔ α = β :=
   (b.alternatingFormCoeffs_injective k).eq_iff
 
-/-- For an index set `s = {i₁ < ⋯ < iₖ}` of cardinality `k`, there is a `k`-form with the
-coordinates `Pi.single s 1`, namely the wedge `e^{i₁} ∧ ⋯ ∧ e^{iₖ}` of the dual coframe. -/
+/-- For an index set $`s = \{i_1 < \cdots < i_k\}` of cardinality {lean}`k`, there is a
+{lean}`k`-form with the coordinates {lean}`(Pi.single s 1 : Finset ι → ℝ)`, namely the wedge
+$`e^{i_1} \land \cdots \land e^{i_k}` of the dual coframe. -/
 theorem exists_alternatingFormCoeffs_eq_single {k : ℕ} {s : Finset ι} (hs : s.card = k) :
     ∃ α : V [⋀^Fin k]→L[ℝ] ℝ, b.alternatingFormCoeffs k α = Pi.single s 1 := by
   subst hs
@@ -132,8 +148,8 @@ theorem exists_alternatingFormCoeffs_eq_single {k : ℕ} {s : Finset ι} (hs : s
   funext s'
   simp only [Basis.equivFun_self, Pi.single_apply, eq_comm]
 
-/-- **Exterior multiplication in coordinates**: the coordinates of `eⁱ ∧ α` are the coordinate
-creation operator `εᵢ` applied to the coordinates of `α`. -/
+/-- *Exterior multiplication in coordinates*: the coordinates of $`e^i \land \alpha` are the
+coordinate creation operator $`\varepsilon_i` applied to the coordinates of {lean}`α`. -/
 @[simp]
 theorem alternatingFormCoeffs_wedgeCovector (i : ι) {k : ℕ} (α : V [⋀^Fin k]→L[ℝ] ℝ) :
     b.alternatingFormCoeffs (k + 1) (wedgeCovector (b i) k α) =
@@ -142,8 +158,8 @@ theorem alternatingFormCoeffs_wedgeCovector (i : ι) {k : ℕ} (α : V [⋀^Fin 
     wedgeCovector_apply, LinearEquiv.symm_apply_apply, ExteriorAlgebra.coe_wedgeLeft_apply,
     OrthonormalBasis.coe_toBasis]
 
-/-- **The interior product in coordinates**: the coordinates of `ι_{eᵢ} α` are the coordinate
-contraction operator `ιᵢ` applied to the coordinates of `α`. -/
+/-- *The interior product in coordinates*: the coordinates of $`\iota_{e_i} \alpha` are the
+coordinate contraction operator $`\iota_i` applied to the coordinates of {lean}`α`. -/
 @[simp]
 theorem alternatingFormCoeffs_curryLeft (i : ι) {k : ℕ} (α : V [⋀^Fin (k + 1)]→L[ℝ] ℝ) :
     b.alternatingFormCoeffs k (α.curryLeft (b i)) =
@@ -153,8 +169,8 @@ theorem alternatingFormCoeffs_curryLeft (i : ι) {k : ℕ} (α : V [⋀^Fin (k +
     alternatingFormCoeffs_alternatingFormEquiv, alternatingFormCoeffs_alternatingFormEquiv,
     Basis.exteriorContraction_equivFun, coe_koszulDifferential_apply, b.toBasis_coord_real i]
 
-/-- **Contraction kills `0`-forms in coordinates**: the coordinate contraction operator `ιᵢ`
-vanishes on the coordinates of a `0`-form, which are supported on the empty index set. -/
+/-- *Contraction kills $`0`-forms in coordinates*: the coordinate contraction operator $`\iota_i`
+vanishes on the coordinates of a $`0`-form, which are supported on the empty index set. -/
 @[simp]
 theorem exteriorContraction_alternatingFormCoeffs_zero (i : ι) (α : V [⋀^Fin 0]→L[ℝ] ℝ) :
     b.toBasis.exteriorContraction i (b.alternatingFormCoeffs 0 α) = 0 := by
@@ -164,8 +180,9 @@ theorem exteriorContraction_alternatingFormCoeffs_zero (i : ι) (α : V [⋀^Fin
     b.alternatingFormCoeffs_apply_of_card_ne α (Finset.insert_nonempty i s).card_ne_zero,
     smul_zero, ite_self]
 
-/-- **The inner product of forms in coordinates**: the pointwise inner product
-`TauCeti.alternatingFormInner` of two `k`-forms is the standard pairing of their coordinates. -/
+/-- *The inner product of forms in coordinates*: the pointwise inner product
+{name}`TauCeti.alternatingFormInner` of two {lean}`k`-forms is the standard pairing of their
+coordinates. -/
 theorem sum_alternatingFormCoeffs_mul {k : ℕ} (α β : V [⋀^Fin k]→L[ℝ] ℝ) :
     ∑ s, b.alternatingFormCoeffs k α s * b.alternatingFormCoeffs k β s =
       alternatingFormInner V k α β := by
@@ -180,8 +197,8 @@ theorem sum_alternatingFormCoeffs_mul {k : ℕ} (α β : V [⋀^Fin k]→L[ℝ] 
   exact Finset.sum_congr rfl fun s _ ↦ by
     rw [b.alternatingFormCoeffs_apply, b.alternatingFormCoeffs_apply]
 
-/-- The squared norm of a form for the pointwise inner product `TauCeti.alternatingFormInner` is
-the sum of the squares of its coordinates. -/
+/-- The squared norm of a form for the pointwise inner product {name}`TauCeti.alternatingFormInner`
+is the sum of the squares of its coordinates. -/
 theorem sum_alternatingFormCoeffs_sq {k : ℕ} (α : V [⋀^Fin k]→L[ℝ] ℝ) :
     ∑ s, b.alternatingFormCoeffs k α s ^ 2 = alternatingFormInner V k α α := by
   simp only [sq, sum_alternatingFormCoeffs_mul]

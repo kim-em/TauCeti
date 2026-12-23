@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting inner-product data along equalities
 
-For a family `E : X → Type*` of inner product spaces, an equality `x = y` of base points identifies
-the fibres `E x` and `E y`. Transporting vectors along this equality preserves inner products, and
-transporting an orthonormal basis commutes with applying it to a basis vector.
+For a family $`E : X \to \mathrm{Type}^*` of inner product spaces, an equality $`x = y` of base
+points identifies the fibres $`E(x)` and $`E(y)`. Transporting vectors along this equality preserves
+inner products, and transporting an orthonormal basis commutes with applying it to a basis vector.
 
 ## Main results
 
-* `TauCeti.inner_cast`: transport of two vectors along an equality preserves their inner product.
-* `TauCeti.cast_orthonormalBasis_apply`: transport of an orthonormal basis along an equality
-  commutes with evaluation on a basis vector.
+* {forward}`TauCeti.inner_cast`: transport of two vectors along an equality preserves their inner
+  product.
+* {forward}`TauCeti.cast_orthonormalBasis_apply`: transport of an orthonormal basis along an
+  equality commutes with evaluation on a basis vector.
 -/
 
 public section

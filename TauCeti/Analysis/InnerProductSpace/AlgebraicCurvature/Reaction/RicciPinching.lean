@@ -12,15 +12,17 @@ import TauCeti.Analysis.InnerProductSpace.BilinearForm.Spectrum
 import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 
+set_option doc.verso true
+
 /-!
 # Strict inward reaction for three-dimensional Ricci pinching
 
-For `s ≠ 0` and `s < 1`, a three-dimensional bivector-symmetric tensor of nonzero scalar curvature
-with `Ric ≥ (s / 3) Scal g` moves strictly into this cone under a sufficiently small positive
-step along the curvature reaction. At an active eigenvalue the derivative of the defining
-inequality is positive by the three-eigenvalue polynomial.
+For $`s \ne 0` and $`s < 1`, a three-dimensional bivector-symmetric tensor of nonzero scalar
+curvature with $`\operatorname{Ric} \ge (s / 3) \operatorname{Scal} g` moves strictly into this cone
+under a sufficiently small positive step along the curvature reaction. At an active eigenvalue the
+derivative of the defining inequality is positive by the three-eigenvalue polynomial.
 
-For the positive scalar curvature case, see Topping, *Lectures on the Ricci Flow*, Theorem 9.7.5.
+For the positive scalar curvature case, see Topping, _Lectures on the Ricci Flow_, Theorem 9.7.5.
 
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -63,10 +65,10 @@ private theorem active_ricci_pinching_reaction_lt {r : FourTensor V} (hr : IsBiv
     hdiag (i + 1) (i + 2) (by fin_cases i <;> decide)]
   simpa using sub_pos.mp (active_ricci_pinching_polynomial_pos hs hs' hR heq)
 
-/-- If `Module.finrank ℝ V = 3`, `s ≠ 0`, and `s < 1`, the curvature reaction points strictly inward
-at every point of the cone `Ric ≥ (s / 3) Scal g` with nonzero scalar curvature.
-Every sufficiently small positive step along the reaction satisfies the strict Ricci bound
-in all nonzero directions. -/
+/-- If {lean}`Module.finrank ℝ V = 3`, $`s \ne 0`, and $`s < 1`, the curvature reaction points
+strictly inward at every point of the cone $`\operatorname{Ric} \ge (s / 3) \operatorname{Scal} g`
+with nonzero scalar curvature. Every sufficiently small positive step along the reaction satisfies
+the strict Ricci bound in all nonzero directions. -/
 theorem IsBivectorSymmetric.eventually_scalar_mul_norm_sq_lt_ricci_add_smul_reactionTensor
     {r : FourTensor V} (hr : IsBivectorSymmetric r) (hn : Module.finrank ℝ V = 3)
     {s : ℝ} (hs : s ≠ 0) (hs' : s < 1) (hR : scalar r ≠ 0)

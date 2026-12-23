@@ -9,53 +9,62 @@ public import TauCeti.Analysis.Holder.Little.Basic
 public import TauCeti.Analysis.Holder.OpenSet.FDeriv
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Holder.Jet.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Little Hölder spaces on an open set
 
-For an open set `Ω` of a real normed space, the little Hölder space `h^{k,α}(Ω)` is the subspace
-`TauCeti.CkHolderSpaceOn.littleHolder` of the Hölder space `C^{k,α}(Ω, F)` of
-`TauCeti.CkHolderSpaceOn` whose `k`-th derivative field has `α`-Hölder difference quotients
-tending to zero at small scales (`TauCeti.MemLittleHolder`). It is the preimage of the little
-Hölder space `TauCeti.HolderSpace.littleHolder` of derivative fields on `Ω` under the `k`-th
-derivative map, so it is closed, and a Banach space when `F` is complete. This is the open-set
-version of `TauCeti.CkHolderSpace.littleHolder`.
+For an open set $`\Omega` of a real normed space, the little Hölder space $`h^{k,\alpha}(\Omega)` is
+the subspace {forward}`TauCeti.CkHolderSpaceOn.littleHolder` of the Hölder space
+$`C^{k,\alpha}(\Omega, F)` of {name}`TauCeti.CkHolderSpaceOn` whose $`k`-th derivative field has
+$`\alpha`-Hölder difference quotients tending to zero at small scales
+({name}`TauCeti.MemLittleHolder`). It is the preimage of the little Hölder space
+{name}`TauCeti.HolderSpace.littleHolder` of derivative fields on $`\Omega` under the $`k`-th
+derivative map, so it is closed, and a Banach space when $`F` is complete. This is the open-set
+version of {name}`TauCeti.CkHolderSpace.littleHolder`.
 
-An element whose `k`-th derivative field is Hölder of an exponent larger than `α` lies in
-`h^{k,α}(Ω)` (`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_memHolder`). On a convex open set and
-for `α < 1`, so does an element agreeing with a function that is `C^{k+1}` on `Ω` with bounded
-`(k+1)`-th derivative, since its `k`-th derivative is Lipschitz
-(`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_contDiffOn_succ`); in particular multiplication by a
-coefficient with bounded derivatives through order `k + 1` maps `C^{k+1,α}(Ω)` into `h^{k,α}(Ω)`
-(`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_apply_eq_clm_apply`).
+An element whose $`k`-th derivative field is Hölder of an exponent larger than $`\alpha` lies in
+$`h^{k,\alpha}(\Omega)` ({forward}`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_memHolder`). On a
+convex open set and for $`\alpha < 1`, so does an element agreeing with a function that is
+$`C^{k+1}` on $`\Omega` with bounded $`(k+1)`-th derivative, since its $`k`-th derivative is
+Lipschitz ({forward}`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_contDiffOn_succ`); in particular
+multiplication by a coefficient with bounded derivatives through order $`k + 1` maps
+$`C^{k+1,\alpha}(\Omega)` into $`h^{k,\alpha}(\Omega)`
+({forward}`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_apply_eq_clm_apply`).
 
-The little Hölder spaces are compatible with the operations on `C^{k,α}(Ω)`: restriction to a
-smaller open set preserves them (`TauCeti.CkHolderSpaceOn.restrictL_mem_littleHolder`), and the
-derivative `Df` of `f ∈ C^{k+1,α}(Ω)` lies in `h^{k,α}(Ω)` exactly when `f` lies in
-`h^{k+1,α}(Ω)` (`TauCeti.CkHolderSpaceOn.fderivL_mem_littleHolder_iff`), because the top
-derivative field of `Df` is that of `f` with its last variable separated.
+The little Hölder spaces are compatible with the operations on $`C^{k,\alpha}(\Omega)`: restriction
+to a smaller open set preserves them
+({forward}`TauCeti.CkHolderSpaceOn.restrictL_mem_littleHolder`), and the derivative $`Df` of
+$`f \in C^{k+1,\alpha}(\Omega)` lies in $`h^{k,\alpha}(\Omega)` exactly when $`f` lies in
+$`h^{k+1,\alpha}(\Omega)` ({forward}`TauCeti.CkHolderSpaceOn.fderivL_mem_littleHolder_iff`), because
+the top derivative field of $`Df` is that of $`f` with its last variable separated.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.littleHolder k α Ω F`: the little Hölder space `h^{k,α}(Ω)`.
-* `TauCeti.CkHolderSpaceOn.isClosed_littleHolder`: it is closed in the `C^{k,α}(Ω)` norm.
-* `TauCeti.CkHolderSpaceOn.mem_littleHolder_of_memHolder`: a `k`-th derivative field that is
-  Hölder of a larger exponent is little `α`-Hölder.
-* `TauCeti.CkHolderSpaceOn.mem_littleHolder_of_contDiffOn_succ`: on a convex open set, a map that
-  is `C^{k+1}` with bounded `(k+1)`-th derivative is little `α`-Hölder for `α < 1`.
-* `TauCeti.CkHolderSpaceOn.mem_littleHolder_of_apply_eq_clm_apply`: on a convex open set, a
-  coefficient with bounded derivatives through order `k + 1` applied to an element of
-  `C^{k+1,α}(Ω)` gives an element of `h^{k,α}(Ω)`.
-* `TauCeti.CkHolderSpaceOn.restrictL_mem_littleHolder`: restriction maps `h^{k,α}(Ω)` into
-  `h^{k,α}(Ω')` for `Ω' ⊆ Ω`.
-* `TauCeti.CkHolderSpaceOn.fderivL_mem_littleHolder_iff`: `Df ∈ h^{k,α}(Ω)` if and only if
-  `f ∈ h^{k+1,α}(Ω)`.
-* `TauCeti.CkHolderSpace.restrictOnL_mem_littleHolder`: restriction maps `h^{k,α}(E)` into
-  `h^{k,α}(Ω)`.
+* {forward_lean}`TauCeti.CkHolderSpaceOn.littleHolder k α Ω F`: the little Hölder space
+  $`h^{k,\alpha}(\Omega)`.
+* {forward}`TauCeti.CkHolderSpaceOn.isClosed_littleHolder`: it is closed in the
+  $`C^{k,\alpha}(\Omega)` norm.
+* {forward}`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_memHolder`: a $`k`-th derivative field that
+  is Hölder of a larger exponent is little $`\alpha`-Hölder.
+* {forward}`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_contDiffOn_succ`: on a convex open set, a
+  map that is $`C^{k+1}` with bounded $`(k+1)`-th derivative is little $`\alpha`-Hölder for
+  $`\alpha < 1`.
+* {forward}`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_apply_eq_clm_apply`: on a convex open set, a
+  coefficient with bounded derivatives through order $`k + 1` applied to an element of
+  $`C^{k+1,\alpha}(\Omega)` gives an element of $`h^{k,\alpha}(\Omega)`.
+* {forward}`TauCeti.CkHolderSpaceOn.restrictL_mem_littleHolder`: restriction maps
+  $`h^{k,\alpha}(\Omega)` into $`h^{k,\alpha}(\Omega')` for $`\Omega' \subseteq \Omega`.
+* {forward}`TauCeti.CkHolderSpaceOn.fderivL_mem_littleHolder_iff`: $`Df \in h^{k,\alpha}(\Omega)` if
+  and only if $`f \in h^{k+1,\alpha}(\Omega)`.
+* {forward}`TauCeti.CkHolderSpace.restrictOnL_mem_littleHolder`: restriction maps $`h^{k,\alpha}(E)`
+  into $`h^{k,\alpha}(\Omega)`.
 
 ## References
 
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser
   (1995), Chapter 0.
 -/
 
@@ -73,18 +82,19 @@ namespace CkHolderSpaceOn
 variable (k : ℕ) (α : ℝ≥0) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (Ω : Opens E) (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **little Hölder space** `h^{k,α}(Ω)`: the elements of `C^{k,α}(Ω, F)` whose `k`-th
-derivative field has `α`-Hölder difference quotients tending to zero at small scales. It is the
-preimage of the little Hölder space `HolderSpace.littleHolder` of derivative fields on `Ω` under
-the `k`-th derivative map `CkHolderSpaceOn.iteratedFDerivHolderL`. -/
+/-- The *little Hölder space* $`h^{k,\alpha}(\Omega)`: the elements of $`C^{k,\alpha}(\Omega, F)`
+whose {lean}`k`-th derivative field has {lean}`α`-Hölder difference quotients tending to zero at
+small scales. It is the preimage of the little Hölder space {name}`HolderSpace.littleHolder` of
+derivative fields on {lean}`Ω` under the {lean}`k`-th derivative map
+{name}`CkHolderSpaceOn.iteratedFDerivHolderL`. -/
 def littleHolder : Submodule ℝ (CkHolderSpaceOn k α Ω F) :=
   (HolderSpace.littleHolder α Ω (E [×k]→L[ℝ] F)).comap
     (iteratedFDerivHolderL : CkHolderSpaceOn k α Ω F →L[ℝ] _).toLinearMap
 
 variable {k α Ω F}
 
-/-- An element of `C^{k,α}(Ω)` lies in `h^{k,α}(Ω)` exactly when its `k`-th derivative field is
-little `α`-Hölder on `Ω`. -/
+/-- An element of $`C^{k,\alpha}(\Omega)` lies in $`h^{k,\alpha}(\Omega)` exactly when its
+{lean}`k`-th derivative field is little {lean}`α`-Hölder on {lean}`Ω`. -/
 @[simp]
 theorem mem_littleHolder_iff {f : CkHolderSpaceOn k α Ω F} :
     f ∈ littleHolder k α Ω F ↔
@@ -92,27 +102,28 @@ theorem mem_littleHolder_iff {f : CkHolderSpaceOn k α Ω F} :
   rw [littleHolder, Submodule.mem_comap, ContinuousLinearMap.coe_coe, iteratedFDerivHolderL_apply,
     HolderSpace.mem_littleHolder_iff, coe_iteratedFDerivHolder]
 
-/-- **The little Hölder space `h^{k,α}(Ω)` is closed** in the `C^{k,α}(Ω)` norm. -/
+/-- *The little Hölder space $`h^{k,\alpha}(\Omega)` is closed* in the $`C^{k,\alpha}(\Omega)` norm.
+-/
 theorem isClosed_littleHolder :
     IsClosed (littleHolder k α Ω F : Set (CkHolderSpaceOn k α Ω F)) := by
   rw [littleHolder, Submodule.comap_coe, ContinuousLinearMap.coe_coe]
   exact HolderSpace.isClosed_littleHolder.preimage iteratedFDerivHolderL.continuous
 
-/-- The little Hölder space `h^{k,α}(Ω)` of a complete space is a Banach space. -/
+/-- The little Hölder space $`h^{k,\alpha}(\Omega)` of a complete space is a Banach space. -/
 instance instCompleteSpaceLittleHolder [CompleteSpace F] : CompleteSpace (littleHolder k α Ω F) :=
   isClosed_littleHolder.completeSpace_coe
 
-/-- An element of `C^{k,α}(Ω)` whose `k`-th derivative field is Hölder of an exponent `β > α` on
-`Ω` lies in `h^{k,α}(Ω)`. -/
+/-- An element of $`C^{k,\alpha}(\Omega)` whose {lean}`k`-th derivative field is Hölder of an
+exponent $`\beta > \alpha` on {lean}`Ω` lies in $`h^{k,\alpha}(\Omega)`. -/
 theorem mem_littleHolder_of_memHolder {β : ℝ≥0} (hαβ : α < β) {f : CkHolderSpaceOn k α Ω F}
     (hf : MemHolder β (f.iteratedFDeriv (Fin.last k) : Ω → E [×k]→L[ℝ] F)) :
     f ∈ littleHolder k α Ω F :=
   mem_littleHolder_iff.2 (hf.holderWith.memLittleHolder hαβ)
 
-/-- On a convex open set and for `α < 1`, an element of `C^{k,α}(Ω)` agreeing on `Ω` with a
-function that is `C^{k+1}` on `Ω` with bounded `(k+1)`-th derivative lies in `h^{k,α}(Ω)`, since
-its `k`-th derivative is Lipschitz on `Ω`. This is the open-set version of
-`TauCeti.CkHolderSpace.mem_littleHolder_of_contDiff_succ`. -/
+/-- On a convex open set and for $`\alpha < 1`, an element of $`C^{k,\alpha}(\Omega)` agreeing on
+{lean}`Ω` with a function that is $`C^{k+1}` on {lean}`Ω` with bounded $`(k+1)`-th derivative lies
+in $`h^{k,\alpha}(\Omega)`, since its {lean}`k`-th derivative is Lipschitz on {lean}`Ω`. This is the
+open-set version of {name}`TauCeti.CkHolderSpace.mem_littleHolder_of_contDiff_succ`. -/
 theorem mem_littleHolder_of_contDiffOn_succ (hconv : Convex ℝ (Ω : Set E)) (hα : α < 1)
     {f : CkHolderSpaceOn k α Ω F} {g : E → F} (hg : ∀ x : Ω, g x = f x)
     (hgd : ContDiffOn ℝ (k + 1) g Ω) {C : ℝ}
@@ -126,10 +137,11 @@ theorem mem_littleHolder_of_contDiffOn_succ (hconv : Convex ℝ (Ω : Set E)) (h
   rw [mem_littleHolder_iff, he]
   exact hL.to_restrict.memLittleHolder hα
 
-/-- **Coefficients with bounded derivatives map `C^{k+1,α}` into `h^{k,α}`.** On a convex open set
-and for `α < 1`, let `Z` be a field of continuous linear maps that is `C^{k+1}` on `Ω` with
-derivatives of order at most `k + 1` bounded on `Ω`. For `f ∈ C^{k+1,α}(Ω, F)`, an element of
-`C^{k,α}(Ω, G)` with values `Z x (f x)` lies in `h^{k,α}(Ω, G)`. -/
+/-- *Coefficients with bounded derivatives map $`C^{k+1,\alpha}` into $`h^{k,\alpha}`.* On a convex
+open set and for $`\alpha < 1`, let {lean}`Z` be a field of continuous linear maps that is
+$`C^{k+1}` on {lean}`Ω` with derivatives of order at most $`k + 1` bounded on {lean}`Ω`. For
+$`f \in C^{k+1,\alpha}(\Omega, F)`, an element of $`C^{k,\alpha}(\Omega, G)` with values
+$`Z(x)(f(x))` lies in $`h^{k,\alpha}(\Omega, G)`. -/
 theorem mem_littleHolder_of_apply_eq_clm_apply (hconv : Convex ℝ (Ω : Set E)) (hα : α < 1)
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {Z : E → F →L[ℝ] G}
     (hZ : ContDiffOn ℝ (k + 1) Z Ω) {B : ℝ}
@@ -149,8 +161,9 @@ theorem mem_littleHolder_of_apply_eq_clm_apply (hconv : Convex ℝ (Ω : Set E))
     (f.norm_iteratedFDeriv_extend_le (Nat.sub_le _ _) ⟨x, hx⟩) (norm_nonneg _)
     (mul_nonneg (Nat.cast_nonneg _) hB0)
 
-/-- **Restriction preserves little Hölder continuity** on open sets: the restriction to an open
-set `Ω' ⊆ Ω` of an element of `h^{k,α}(Ω)` lies in `h^{k,α}(Ω')`. -/
+/-- *Restriction preserves little Hölder continuity* on open sets: the restriction to an open set
+$`\Omega' \subseteq \Omega` of an element of $`h^{k,\alpha}(\Omega)` lies in
+$`h^{k,\alpha}(\Omega')`. -/
 theorem restrictL_mem_littleHolder {Ω' : Opens E} (h : Ω' ≤ Ω) {f : CkHolderSpaceOn k α Ω F}
     (hf : f ∈ littleHolder k α Ω F) : restrictL h f ∈ littleHolder k α Ω' F := by
   rw [mem_littleHolder_iff] at hf ⊢
@@ -161,10 +174,10 @@ theorem restrictL_mem_littleHolder {Ω' : Opens E} (h : Ω' ≤ Ω) {f : CkHolde
   rw [he]
   exact hf.comp_lipschitzWith ((LipschitzWith.subtypeVal _).subtype_mk _)
 
-/-- **The derivative detects little Hölder continuity.** For `f ∈ C^{k+1,α}(Ω)`, the derivative
-`Df ∈ C^{k,α}(Ω)` lies in `h^{k,α}(Ω)` if and only if `f` lies in `h^{k+1,α}(Ω)`: the top
-derivative field of `Df` is that of `f` with its last variable separated, through a linear
-isometry. -/
+/-- *The derivative detects little Hölder continuity.* For $`f \in C^{k+1,\alpha}(\Omega)`, the
+derivative $`Df \in C^{k,\alpha}(\Omega)` lies in $`h^{k,\alpha}(\Omega)` if and only if {lean}`f`
+lies in $`h^{k+1,\alpha}(\Omega)`: the top derivative field of $`Df` is that of {lean}`f` with its
+last variable separated, through a linear isometry. -/
 theorem fderivL_mem_littleHolder_iff {f : CkHolderSpaceOn (k + 1) α Ω F} :
     fderivL k α Ω F f ∈ littleHolder k α Ω (E →L[ℝ] F) ↔ f ∈ littleHolder (k + 1) α Ω F := by
   set e := continuousMultilinearCurryRightEquiv' ℝ k E F
@@ -183,8 +196,8 @@ namespace CkHolderSpace
 variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] (Ω : Opens E)
 
-/-- **Restriction preserves little Hölder continuity**: the restriction to `Ω` of an element of
-`h^{k,α}(E)` lies in `h^{k,α}(Ω)`. -/
+/-- *Restriction preserves little Hölder continuity*: the restriction to {lean}`Ω` of an element of
+$`h^{k,\alpha}(E)` lies in $`h^{k,\alpha}(\Omega)`. -/
 theorem restrictOnL_mem_littleHolder {f : CkHolderSpace k α E F}
     (hf : f ∈ littleHolder k α E F) :
     restrictOnL Ω f ∈ CkHolderSpaceOn.littleHolder k α Ω F := by

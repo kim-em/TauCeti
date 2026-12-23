@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean coordinates on a closed ball in a finite-dimensional subspace
 
-A finite-dimensional subspace `V` of a real inner product space carries an orthonormal basis,
-`stdOrthonormalBasis`, whose coordinate map is a linear isometry onto `EuclideanSpace ℝ (Fin n)`
-for `n` the dimension of `V`. Being an isometry it carries the closed ball of `V` about the origin
-onto the Euclidean closed ball of the same radius, so the two balls are homeomorphic.
+A finite-dimensional subspace $`V` of a real inner product space carries an orthonormal basis,
+{name}`stdOrthonormalBasis`, whose coordinate map is a linear isometry onto
+{forward_lean}`EuclideanSpace ℝ (Fin n)` for $`n` the dimension of $`V`. Being an isometry it
+carries the closed ball of $`V` about the origin onto the Euclidean closed ball of the same radius,
+so the two balls are homeomorphic.
 
-The subspace is allowed to arrive as a set `s` known to equal `V`, which is how a range of a
-projection presents itself, and the ball is the subtype of `s` cut out by the norm bound rather
-than `Metric.closedBall` in the subtype, which is how a set truncated by a norm bound presents
+The subspace is allowed to arrive as a set $`s` known to equal $`V`, which is how a range of a
+projection presents itself, and the ball is the subtype of $`s` cut out by the norm bound rather
+than {name}`Metric.closedBall` in the subtype, which is how a set truncated by a norm bound presents
 itself.
 
 ## Main definitions
 
-* `TauCeti.euclideanClosedBallHomeomorph`: the closed ball of radius `rho` in such a subspace is
-  homeomorphic to the closed ball of radius `rho` in `EuclideanSpace ℝ (Fin n)`.
+* {forward}`TauCeti.euclideanClosedBallHomeomorph`: the closed ball of radius $`\rho` in such a
+  subspace is homeomorphic to the closed ball of radius $`\rho` in
+  {forward_lean}`EuclideanSpace ℝ (Fin n)`.
 -/
 
 public section
@@ -37,9 +42,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The closed ball of radius `rho` in a subspace `V` of `E`, presented through a set `s` equal to
-that subspace, is homeomorphic to the closed ball of the same radius in the Euclidean space of the
-dimension of `V`. -/
+/-- The closed ball of radius {lean}`rho` in a subspace {lean}`V` of {lean}`E`, presented through a
+set {lean}`s` equal to that subspace, is homeomorphic to the closed ball of the same radius in the
+Euclidean space of the dimension of {lean}`V`. -/
 def euclideanClosedBallHomeomorph {s : Set E} {V : Submodule ℝ E} [FiniteDimensional ℝ V]
     (hs : s = (V : Set E)) {n : ℕ} (hn : Module.finrank ℝ V = n) (rho : ℝ) :
     {v : s | ‖(v : E)‖ ≤ rho} ≃ₜ closedBall (0 : EuclideanSpace ℝ (Fin n)) rho :=

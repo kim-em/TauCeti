@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Holder.OpenSet.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Constant functions in `C^{k,α}(Ω)`
+# Constant functions in $`C^{k,\alpha}(\Omega)`
 
-For an open set `Ω` of a real normed space, the constant function with value `c` is an element of
-`C^{k,α}(Ω)` (`TauCeti.CkHolderSpaceOn.const`). This assignment is continuous and linear
-in `c` (`TauCeti.CkHolderSpaceOn.constL`).
+For an open set $`\Omega` of a real normed space, the constant function with value $`c` is an
+element of $`C^{k,\alpha}(\Omega)` ({forward}`TauCeti.CkHolderSpaceOn.const`). This assignment is
+continuous and linear in $`c` ({forward}`TauCeti.CkHolderSpaceOn.constL`).
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.const`: the constant function with value `c`.
-* `TauCeti.CkHolderSpaceOn.norm_const`: its norm is `‖c‖` when `Ω` is nonempty.
-* `TauCeti.CkHolderSpaceOn.constL`: constants as a continuous linear map.
+* {forward}`TauCeti.CkHolderSpaceOn.const`: the constant function with value $`c`.
+* {forward}`TauCeti.CkHolderSpaceOn.norm_const`: its norm is $`\|c\|` when $`\Omega` is nonempty.
+* {forward}`TauCeti.CkHolderSpaceOn.constL`: constants as a continuous linear map.
 -/
 
 public noncomputable section
@@ -35,7 +38,7 @@ variable {k : ℕ} {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [NormedSpac
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 variable (k α Ω) in
-/-- The constant function with value `c`, as an element of `C^{k,α}(Ω)`. -/
+/-- The constant function with value {lean}`c`, as an element of $`C^{k,\alpha}(\Omega)`. -/
 def const (c : F) : CkHolderSpaceOn k α Ω F :=
   ofContDiffOn (fun _ ↦ c) contDiffOn_const
     (fun i _ ↦ ⟨‖c‖, fun x ↦ by
@@ -54,7 +57,7 @@ def const (c : F) : CkHolderSpaceOn k α Ω F :=
       rw [h]
       exact memHolder_const')
 
-/-- The constant function with value `c` takes the value `c` on `Ω`. -/
+/-- The constant function with value {lean}`c` takes the value {lean}`c` on {lean}`Ω`. -/
 @[simp]
 theorem const_apply (c : F) (x : Ω) : const k α Ω c x = c :=
   ofContDiffOn_apply _ _ _ _ x
@@ -77,12 +80,12 @@ theorem const_smul (r : ℝ) (c : F) : const k α Ω (r • c) = r • const k �
   ext x
   simp
 
-/-- On a nonempty open set, the constant function with value `c` has norm `‖c‖`. -/
+/-- On a nonempty open set, the constant function with value {lean}`c` has norm $`\|c\|`. -/
 @[simp]
 theorem norm_const [Nonempty Ω] (c : F) : ‖const k α Ω c‖ = ‖c‖ :=
   norm_eq_norm_of_forall_apply_eq (const_apply c)
 
-/-- The constant function with value `c` has norm at most `‖c‖`. -/
+/-- The constant function with value {lean}`c` has norm at most $`\|c\|`. -/
 theorem norm_const_le (c : F) : ‖const k α Ω c‖ ≤ ‖c‖ := by
   rcases isEmpty_or_nonempty Ω with h | h
   · rw [show const k α Ω c = 0 from ext fun x ↦ (h.false x).elim, norm_zero]
@@ -90,7 +93,8 @@ theorem norm_const_le (c : F) : ‖const k α Ω c‖ ≤ ‖c‖ := by
   · exact (norm_const c).le
 
 variable (k α Ω) in
-/-- The continuous linear map assigning to each value its constant function in `C^{k,α}(Ω)`. -/
+/-- The continuous linear map assigning to each value its constant function in
+$`C^{k,\alpha}(\Omega)`. -/
 def constL : F →L[ℝ] CkHolderSpaceOn k α Ω F :=
   LinearMap.mkContinuous
     { toFun := const k α Ω
@@ -102,7 +106,7 @@ def constL : F →L[ℝ] CkHolderSpaceOn k α Ω F :=
 theorem constL_apply (c : F) : constL k α Ω c = const k α Ω c := (rfl)
 
 /-- The extension by zero of a constant function agrees with the constant near every point of
-`Ω`. -/
+{lean}`Ω`. -/
 theorem extend_const_eventuallyEq (c : F) {x : E} (hx : x ∈ Ω) :
     (const k α Ω c).extend =ᶠ[𝓝 x] fun _ ↦ c := by
   filter_upwards [Ω.isOpen.mem_nhds hx] with y hy

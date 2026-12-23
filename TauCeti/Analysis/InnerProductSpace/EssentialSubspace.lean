@@ -10,11 +10,13 @@ public import TauCeti.Algebra.Star.NonUnitalSubalgebra
 public import TauCeti.Analysis.InnerProductSpace.Projection.ExtendByZero
 public import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
 
+set_option doc.verso true
+
 /-!
 # Essential subspaces of nonunital star subalgebras of operators
 
 Let `A` be a nonunital star subalgebra of bounded operators on a Hilbert space `H` over `𝕜`
-(`ℝ` or `ℂ`). Its *essential subspace* `A.essentialSubspace` is the closed linear span of all
+(`ℝ` or `ℂ`). Its _essential subspace_ `A.essentialSubspace` is the closed linear span of all
 image vectors `a ξ` for `a ∈ A` and `ξ : H`.
 
 Because `A` is closed under adjoints, the orthogonal complement `A.essentialSubspaceᗮ` is the
@@ -45,8 +47,8 @@ common annihilator `⨅ a ∈ A, LinearMap.ker a.toLinearMap`
 
 ## References
 
-* Jacques Dixmier, *C*-Algebras*, Section 2.2.
-* Jacques Dixmier, *Von Neumann Algebras*, Part I, Chapter I, Section 3.
+* Jacques Dixmier, _C⋆-Algebras_, Section 2.2.
+* Jacques Dixmier, _Von Neumann Algebras_, Part I, Chapter I, Section 3.
 -/
 
 public section
@@ -59,42 +61,44 @@ namespace NonUnitalStarSubalgebra
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- The *essential subspace* of a nonunital star subalgebra `A` of bounded operators on `H`: the
-closed linear span of all image vectors `a ξ` for `a ∈ A` and `ξ : H`. -/
+/-- The _essential subspace_ of a nonunital star subalgebra {lean}`A` of bounded operators on
+{lean}`H`: the closed linear span of all image vectors $`a \xi` for $`a \in A` and $`\xi : H`. -/
 def essentialSubspace (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) : Submodule 𝕜 H :=
   (Submodule.span 𝕜 (⋃ a ∈ A, Set.range a)).topologicalClosure
 
-/-- Unfolding formula for `NonUnitalStarSubalgebra.essentialSubspace`. -/
+/-- Unfolding formula for {name}`NonUnitalStarSubalgebra.essentialSubspace`. -/
 theorem essentialSubspace_def (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     A.essentialSubspace = (Submodule.span 𝕜 (⋃ a ∈ A, Set.range a)).topologicalClosure :=
   (rfl)
 
-/-- The essential subspace of `A` is closed in `H`. -/
+/-- The essential subspace of {lean}`A` is closed in {lean}`H`. -/
 theorem isClosed_essentialSubspace (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     IsClosed (A.essentialSubspace : Set H) :=
   Submodule.isClosed_topologicalClosure _
 
-/-- Being a closed subspace of the complete space `H`, `A.essentialSubspace` is complete. -/
+/-- Being a closed subspace of the complete space {lean}`H`, {lean}`A.essentialSubspace` is
+complete. -/
 instance instCompleteSpaceEssentialSubspace (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     CompleteSpace A.essentialSubspace :=
   A.isClosed_essentialSubspace.completeSpace_coe
 
 variable {A B : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)}
 
-/-- Every operator in `A` maps `H` into `A.essentialSubspace`. -/
+/-- Every operator in {lean}`A` maps {lean}`H` into {lean}`A.essentialSubspace`. -/
 theorem apply_mem_essentialSubspace {a : H →L[𝕜] H} (ha : a ∈ A) (ξ : H) :
     a ξ ∈ A.essentialSubspace :=
   Submodule.le_topologicalClosure _ <| Submodule.subset_span <| Set.mem_iUnion₂.2 ⟨a, ha, ξ, rfl⟩
 
-/-- A closed submodule contains `A.essentialSubspace` if and only if it contains `a ξ` for every
-`a ∈ A` and `ξ : H`. -/
+/-- A closed submodule contains {lean}`A.essentialSubspace` if and only if it contains $`a \xi` for
+every $`a \in A` and $`\xi : H`. -/
 theorem essentialSubspace_le_iff {K : Submodule 𝕜 H} (hK : IsClosed (K : Set H)) :
     A.essentialSubspace ≤ K ↔ ∀ a ∈ A, ∀ ξ, a ξ ∈ K := by
   refine ⟨fun h a ha ξ => h (A.apply_mem_essentialSubspace ha ξ), fun h => ?_⟩
   exact hK.closure_subset_iff.2 <| Submodule.span_le.2 <|
     Set.iUnion₂_subset fun a ha => Set.range_subset_iff.2 (h a ha)
 
-/-- `essentialSubspace` is monotone with respect to inclusion of nonunital star subalgebras. -/
+/-- {name}`essentialSubspace` is monotone with respect to inclusion of nonunital star subalgebras.
+-/
 theorem essentialSubspace_mono (h : A ≤ B) : A.essentialSubspace ≤ B.essentialSubspace :=
   (A.essentialSubspace_le_iff B.isClosed_essentialSubspace).2 fun _ ha ξ =>
     B.apply_mem_essentialSubspace (h ha) ξ
@@ -110,7 +114,7 @@ theorem essentialSubspace_bot :
       exact Submodule.zero_mem _)
     bot_le
 
-/-- The full operator algebra has essential subspace `⊤`. -/
+/-- The full operator algebra has essential subspace {lean}`(⊤ : Submodule 𝕜 H)`. -/
 @[simp]
 theorem essentialSubspace_top :
     (⊤ : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)).essentialSubspace = ⊤ :=
@@ -118,8 +122,8 @@ theorem essentialSubspace_top :
     simpa using (⊤ : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)).apply_mem_essentialSubspace
       (a := (1 : H →L[𝕜] H)) trivial ξ
 
-/-- A vector belongs to `A.essentialSubspaceᗮ` if and only if every operator in `A` annihilates
-it. -/
+/-- A vector belongs to {lean}`A.essentialSubspaceᗮ` if and only if every operator in {lean}`A`
+annihilates it. -/
 theorem mem_orthogonal_essentialSubspace_iff {ξ : H} :
     ξ ∈ A.essentialSubspaceᗮ ↔ ∀ a ∈ A, a ξ = 0 := by
   refine ⟨fun hξ a ha => ext_inner_left 𝕜 fun v => ?_, fun hξ => ?_⟩
@@ -131,30 +135,31 @@ theorem mem_orthogonal_essentialSubspace_iff {ξ : H} :
       simp [← ContinuousLinearMap.adjoint_inner_left, ← ContinuousLinearMap.star_eq_adjoint,
         hξ (star a) (star_mem ha)]
 
-/-- Every operator in `A` vanishes on `A.essentialSubspaceᗮ`. -/
+/-- Every operator in {lean}`A` vanishes on {lean}`A.essentialSubspaceᗮ`. -/
 theorem apply_eq_zero_of_mem_orthogonal_essentialSubspace {ξ : H}
     (hξ : ξ ∈ A.essentialSubspaceᗮ) {a : H →L[𝕜] H} (ha : a ∈ A) : a ξ = 0 :=
   A.mem_orthogonal_essentialSubspace_iff.1 hξ a ha
 
-/-- The orthogonal complement of `A.essentialSubspace` is the common annihilator
-`⨅ a ∈ A, ker a`. -/
+/-- The orthogonal complement of {lean}`A.essentialSubspace` is the common annihilator
+{lean}`⨅ a ∈ A, LinearMap.ker (a : H →ₗ[𝕜] H)`. -/
 theorem orthogonal_essentialSubspace_eq_iInf_ker (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     A.essentialSubspaceᗮ = ⨅ a ∈ A, LinearMap.ker (a : H →ₗ[𝕜] H) := by
   ext ξ
   simp [A.mem_orthogonal_essentialSubspace_iff]
 
-/-- The essential subspace is the orthogonal complement of the common annihilator of `A`. -/
+/-- The essential subspace is the orthogonal complement of the common annihilator of {lean}`A`. -/
 theorem essentialSubspace_eq_orthogonal_iInf_ker (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     A.essentialSubspace = (⨅ a ∈ A, LinearMap.ker (a : H →ₗ[𝕜] H))ᗮ := by
   rw [← A.orthogonal_essentialSubspace_eq_iInf_ker, A.essentialSubspace.orthogonal_orthogonal]
 
-/-- `A.essentialSubspace` is all of `H` if and only if the common annihilator of `A` is `{0}`. -/
+/-- {lean}`A.essentialSubspace` is all of {lean}`H` if and only if the common annihilator of
+{lean}`A` is {lean}`({0} : Set H)`. -/
 theorem essentialSubspace_eq_top_iff :
     A.essentialSubspace = ⊤ ↔ ∀ ξ : H, (∀ a ∈ A, a ξ = 0) → ξ = 0 := by
   rw [← Submodule.orthogonal_eq_bot_iff, Submodule.eq_bot_iff]
   simp only [A.mem_orthogonal_essentialSubspace_iff]
 
-/-- `A.essentialSubspace` is `⊥` if and only if `A = ⊥`. -/
+/-- {lean}`A.essentialSubspace` is {lean}`(⊥ : Submodule 𝕜 H)` if and only if $`A = \bot`. -/
 @[simp]
 theorem essentialSubspace_eq_bot_iff : A.essentialSubspace = ⊥ ↔ A = ⊥ := by
   refine ⟨fun h => SetLike.ext fun a => ?_, fun h => h ▸ essentialSubspace_bot⟩
@@ -166,14 +171,15 @@ theorem essentialSubspace_eq_bot_iff : A.essentialSubspace = ⊥ ↔ A = ⊥ := 
     exact Submodule.mem_top
   simpa using A.apply_eq_zero_of_mem_orthogonal_essentialSubspace hξ ha
 
-/-- Any unital star subalgebra viewed as a nonunital star subalgebra has essential subspace `⊤`. -/
+/-- Any unital star subalgebra viewed as a nonunital star subalgebra has essential subspace
+{lean}`(⊤ : Submodule 𝕜 H)`. -/
 @[simp]
 theorem essentialSubspace_toNonUnitalStarSubalgebra (S : StarSubalgebra 𝕜 (H →L[𝕜] H)) :
     S.toNonUnitalStarSubalgebra.essentialSubspace = ⊤ :=
   eq_top_iff.2 fun ξ _ => by
     simpa using S.toNonUnitalStarSubalgebra.apply_mem_essentialSubspace S.one_mem ξ
 
-/-- Taking the operator-norm closure of `A` does not change its essential subspace. -/
+/-- Taking the operator-norm closure of {lean}`A` does not change its essential subspace. -/
 @[simp]
 theorem essentialSubspace_topologicalClosure (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     A.topologicalClosure.essentialSubspace = A.essentialSubspace := by
@@ -188,8 +194,8 @@ theorem essentialSubspace_topologicalClosure (A : NonUnitalStarSubalgebra 𝕜 (
   rintro _ ⟨b, hb, rfl⟩
   exact A.apply_mem_essentialSubspace hb ξ
 
-/-- Bounded operators on `H` that agree after right multiplication by every `a ∈ A` and agree on
-`A.essentialSubspaceᗮ` are equal everywhere on `H`. -/
+/-- Bounded operators on {lean}`H` that agree after right multiplication by every $`a \in A` and
+agree on {lean}`A.essentialSubspaceᗮ` are equal everywhere on {lean}`H`. -/
 theorem ext_of_orthogonal_essentialSubspace {S T : H →L[𝕜] H}
     (hmul : ∀ a ∈ A, S * a = T * a) (horth : ∀ ξ ∈ A.essentialSubspaceᗮ, S ξ = T ξ) :
     S = T := by
@@ -204,55 +210,57 @@ theorem ext_of_orthogonal_essentialSubspace {S T : H →L[𝕜] H}
     exact LinearMap.mem_ker.1 (hker (A.essentialSubspace.starProjection_apply_mem ξ))
   exact sub_eq_zero.1 hsub
 
-/-- Left multiplication by `A.essentialSubspace.starProjection` fixes every element of `A`. -/
+/-- Left multiplication by {lean}`A.essentialSubspace.starProjection` fixes every element of
+{lean}`A`. -/
 theorem starProjection_essentialSubspace_mul {a : H →L[𝕜] H} (ha : a ∈ A) :
     A.essentialSubspace.starProjection * a = a := by
   ext ξ
   exact A.essentialSubspace.starProjection_eq_self_iff.2 (A.apply_mem_essentialSubspace ha ξ)
 
-/-- Right multiplication by `A.essentialSubspace.starProjection` fixes every element of `A`. -/
+/-- Right multiplication by {lean}`A.essentialSubspace.starProjection` fixes every element of
+{lean}`A`. -/
 theorem mul_starProjection_essentialSubspace {a : H →L[𝕜] H} (ha : a ∈ A) :
     a * A.essentialSubspace.starProjection = a :=
   A.essentialSubspace.mul_starProjection_eq_self fun _ hξ =>
     A.apply_eq_zero_of_mem_orthogonal_essentialSubspace hξ ha
 
-/-- Left multiplication by `A.essentialSubspaceᗮ.starProjection` annihilates every element of
-`A`. -/
+/-- Left multiplication by {lean}`A.essentialSubspaceᗮ.starProjection` annihilates every element of
+{lean}`A`. -/
 theorem starProjection_orthogonal_essentialSubspace_mul {a : H →L[𝕜] H} (ha : a ∈ A) :
     A.essentialSubspaceᗮ.starProjection * a = 0 := by
   rw [Submodule.starProjection_orthogonal', sub_mul, one_mul,
     A.starProjection_essentialSubspace_mul ha, sub_self]
 
-/-- Right multiplication by `A.essentialSubspaceᗮ.starProjection` annihilates every element of
-`A`. -/
+/-- Right multiplication by {lean}`A.essentialSubspaceᗮ.starProjection` annihilates every element of
+{lean}`A`. -/
 theorem mul_starProjection_orthogonal_essentialSubspace {a : H →L[𝕜] H} (ha : a ∈ A) :
     a * A.essentialSubspaceᗮ.starProjection = 0 := by
   rw [Submodule.starProjection_orthogonal', mul_sub, mul_one,
     A.mul_starProjection_essentialSubspace ha, sub_self]
 
 variable (A) in
-/-- Compression of a nonunital star subalgebra `A` of bounded operators on `H` to its essential
-subspace `A.essentialSubspace`, defined as the preimage of `A` along
-`A.essentialSubspace.extendByZero`. -/
+/-- Compression of a nonunital star subalgebra {lean}`A` of bounded operators on {lean}`H` to its
+essential subspace {lean}`A.essentialSubspace`, defined as the preimage of {lean}`A` along
+{lean}`A.essentialSubspace.extendByZero`. -/
 def restrictEssentialSubspace :
     NonUnitalStarSubalgebra 𝕜 (A.essentialSubspace →L[𝕜] A.essentialSubspace) :=
   A.comap A.essentialSubspace.extendByZero
 
-/-- Unfolding formula for `NonUnitalStarSubalgebra.restrictEssentialSubspace`. -/
+/-- Unfolding formula for {name}`NonUnitalStarSubalgebra.restrictEssentialSubspace`. -/
 theorem restrictEssentialSubspace_def (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     A.restrictEssentialSubspace = A.comap A.essentialSubspace.extendByZero :=
   (rfl)
 
-/-- An operator on `A.essentialSubspace` belongs to `A.restrictEssentialSubspace` if and only if
-its extension by zero on `A.essentialSubspaceᗮ` belongs to `A`. -/
+/-- An operator on {lean}`A.essentialSubspace` belongs to {lean}`A.restrictEssentialSubspace` if and
+only if its extension by zero on {lean}`A.essentialSubspaceᗮ` belongs to {lean}`A`. -/
 @[simp]
 theorem mem_restrictEssentialSubspace
     {S : A.essentialSubspace →L[𝕜] A.essentialSubspace} :
     S ∈ A.restrictEssentialSubspace ↔ A.essentialSubspace.extendByZero S ∈ A :=
   Iff.rfl
 
-/-- Every operator in `A` is recovered by compressing to `A.essentialSubspace` and extending by
-zero on `A.essentialSubspaceᗮ`. -/
+/-- Every operator in {lean}`A` is recovered by compressing to {lean}`A.essentialSubspace` and
+extending by zero on {lean}`A.essentialSubspaceᗮ`. -/
 theorem extendByZero_comp_orthogonalProjectionOnto_comp_subtypeL {a : H →L[𝕜] H} (ha : a ∈ A) :
     A.essentialSubspace.extendByZero
         (A.essentialSubspace.orthogonalProjectionOnto ∘L a ∘L A.essentialSubspace.subtypeL) =
@@ -261,17 +269,17 @@ theorem extendByZero_comp_orthogonalProjectionOnto_comp_subtypeL {a : H →L[�
     (A.apply_mem_essentialSubspace ha) fun _ hξ =>
       A.apply_eq_zero_of_mem_orthogonal_essentialSubspace hξ ha
 
-/-- Compressing any operator `a ∈ A` to `A.essentialSubspace` produces an element of
-`A.restrictEssentialSubspace`. -/
+/-- Compressing any operator $`a \in A` to {lean}`A.essentialSubspace` produces an element of
+{lean}`A.restrictEssentialSubspace`. -/
 theorem orthogonalProjectionOnto_comp_mem_restrictEssentialSubspace {a : H →L[𝕜] H} (ha : a ∈ A) :
     A.essentialSubspace.orthogonalProjectionOnto ∘L a ∘L A.essentialSubspace.subtypeL ∈
       A.restrictEssentialSubspace := by
   rw [mem_restrictEssentialSubspace, A.extendByZero_comp_orthogonalProjectionOnto_comp_subtypeL ha]
   exact ha
 
-/-- The canonical star-algebra isomorphism `A.restrictEssentialSubspace ≃⋆ₐ[𝕜] A` extending
-operators on `A.essentialSubspace` by zero on `A.essentialSubspaceᗮ`, with inverse given by
-compression to `A.essentialSubspace`. -/
+/-- The canonical star-algebra isomorphism {lean}`A.restrictEssentialSubspace ≃⋆ₐ[𝕜] A` extending
+operators on {lean}`A.essentialSubspace` by zero on {lean}`A.essentialSubspaceᗮ`, with inverse given
+by compression to {lean}`A.essentialSubspace`. -/
 def restrictEssentialSubspaceEquiv (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     A.restrictEssentialSubspace ≃⋆ₐ[𝕜] A :=
   { (A.essentialSubspace.extendByZero.comp
@@ -285,15 +293,15 @@ def restrictEssentialSubspaceEquiv (A : NonUnitalStarSubalgebra 𝕜 (H →L[�
     right_inv := fun a => Subtype.ext <|
       A.extendByZero_comp_orthogonalProjectionOnto_comp_subtypeL a.property }
 
-/-- `A.restrictEssentialSubspaceEquiv` acts by `A.essentialSubspace.extendByZero`. -/
+/-- {lean}`A.restrictEssentialSubspaceEquiv` acts by {lean}`A.essentialSubspace.extendByZero`. -/
 @[simp]
 theorem coe_restrictEssentialSubspaceEquiv_apply (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H))
     (S : A.restrictEssentialSubspace) :
     (A.restrictEssentialSubspaceEquiv S : H →L[𝕜] H) = A.essentialSubspace.extendByZero S.val :=
   (rfl)
 
-/-- The inverse of `A.restrictEssentialSubspaceEquiv` compresses operators in `A` to
-`A.essentialSubspace`. -/
+/-- The inverse of {lean}`A.restrictEssentialSubspaceEquiv` compresses operators in {lean}`A` to
+{lean}`A.essentialSubspace`. -/
 @[simp]
 theorem coe_restrictEssentialSubspaceEquiv_symm_apply (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H))
     (a : A) :
@@ -301,19 +309,20 @@ theorem coe_restrictEssentialSubspaceEquiv_symm_apply (A : NonUnitalStarSubalgeb
       A.essentialSubspace.orthogonalProjectionOnto ∘L a.val ∘L A.essentialSubspace.subtypeL :=
   (rfl)
 
-/-- `A.restrictEssentialSubspaceEquiv` preserves operator norms. -/
+/-- {lean}`A.restrictEssentialSubspaceEquiv` preserves operator norms. -/
 theorem norm_restrictEssentialSubspaceEquiv (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H))
     (S : A.restrictEssentialSubspace) :
     ‖A.restrictEssentialSubspaceEquiv S‖ = ‖S‖ :=
   A.essentialSubspace.norm_extendByZero S.val
 
-/-- `A.restrictEssentialSubspaceEquiv` is an isometry for the operator norms. -/
+/-- {lean}`A.restrictEssentialSubspaceEquiv` is an isometry for the operator norms. -/
 theorem isometry_restrictEssentialSubspaceEquiv (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     Isometry A.restrictEssentialSubspaceEquiv :=
   AddMonoidHomClass.isometry_of_norm A.restrictEssentialSubspaceEquiv
     A.norm_restrictEssentialSubspaceEquiv
 
-/-- Mapping `A.restrictEssentialSubspace` back to `H` along `extendByZero` recovers `A`. -/
+/-- Mapping {lean}`A.restrictEssentialSubspace` back to {lean}`H` along
+{name (full := Submodule.extendByZero)}`extendByZero` recovers {lean}`A`. -/
 @[simp]
 theorem map_extendByZero_restrictEssentialSubspace
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
@@ -326,7 +335,8 @@ theorem map_extendByZero_restrictEssentialSubspace
       by simpa only [coe_restrictEssentialSubspaceEquiv_apply] using
         congrArg Subtype.val (A.restrictEssentialSubspaceEquiv.apply_symm_apply ⟨a, ha⟩)⟩⟩
 
-/-- The image of `A.restrictEssentialSubspace` under `A.essentialSubspace.extendByZero` is `A`. -/
+/-- The image of {lean}`A.restrictEssentialSubspace` under {lean}`A.essentialSubspace.extendByZero`
+is {lean}`A`. -/
 @[simp]
 theorem image_extendByZero_restrictEssentialSubspace
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
@@ -335,8 +345,8 @@ theorem image_extendByZero_restrictEssentialSubspace
       (A : Set (H →L[𝕜] H)) := by
   rw [← coe_map, map_extendByZero_restrictEssentialSubspace]
 
-/-- `A.restrictEssentialSubspace` is nondegenerate on `A.essentialSubspace`: its essential
-subspace is `⊤`. -/
+/-- {lean}`A.restrictEssentialSubspace` is nondegenerate on {lean}`A.essentialSubspace`: its
+essential subspace is {lean}`(⊤ : Submodule 𝕜 H)`. -/
 @[simp]
 theorem essentialSubspace_restrictEssentialSubspace
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
@@ -351,8 +361,8 @@ theorem essentialSubspace_restrictEssentialSubspace
   exact Subtype.ext <| (Submodule.mem_bot 𝕜).1 <|
     A.essentialSubspace.inf_orthogonal_eq_bot ▸ ⟨u.property, horth⟩
 
-/-- For any complete subspace `U` of `H`, the range of `U.extendByZero` has essential subspace
-`U`. -/
+/-- For any complete subspace {lean}`U` of {lean}`H`, the range of {lean}`U.extendByZero` has
+essential subspace {lean}`U`. -/
 @[simp]
 theorem essentialSubspace_range_extendByZero (U : Submodule 𝕜 H) [CompleteSpace U] :
     (NonUnitalStarAlgHom.range U.extendByZero).essentialSubspace = U := by

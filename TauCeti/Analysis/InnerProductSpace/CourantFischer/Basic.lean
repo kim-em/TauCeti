@@ -11,71 +11,75 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import TauCeti.Analysis.InnerProductSpace.BasisSpan
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 public import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Courant–Fischer min–max theorem and Weyl's inequality
 
-For a finite-dimensional inner-product space over `ℝ` or `ℂ`, the min–max theorem
-characterizes the decreasingly sorted eigenvalues of a symmetric endomorphism
-through its Rayleigh form.  The same argument gives monotonicity under quadratic-
-form domination and Weyl's perturbation bound.
+For a finite-dimensional inner-product space over $`\mathbb{R}` or $`\mathbb{C}`, the min–max
+theorem characterizes the decreasingly sorted eigenvalues of a symmetric endomorphism through its
+Rayleigh form. The same argument gives monotonicity under quadratic- form domination and Weyl's
+perturbation bound.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.re_inner_apply_self_eq_sum_eigenvalues_mul_sq`:
+* {forward}`LinearMap.IsSymmetric.re_inner_apply_self_eq_sum_eigenvalues_mul_sq`:
   diagonal expansion of the Rayleigh form in an eigenbasis.
-* `LinearMap.IsSymmetric.re_inner_apply_self_le_eigenvalues_zero_mul_norm_sq` and
-  `LinearMap.IsSymmetric.eigenvalues_last_mul_norm_sq_le_re_inner_apply_self`:
+* {forward}`LinearMap.IsSymmetric.re_inner_apply_self_le_eigenvalues_zero_mul_norm_sq` and
+  {forward}`LinearMap.IsSymmetric.eigenvalues_last_mul_norm_sq_le_re_inner_apply_self`:
   the upper and lower Rayleigh bounds for arbitrary vectors.
-* `LinearMap.inner_apply_self_eq_sum_of_eigenbasis` and
-  `LinearEquiv.inner_symm_apply_self_eq_sum_of_eigenbasis`: over `ℝ`, the quadratic form
-  `⟪S x, x⟫` and its dual `⟪S⁻¹ ξ, ξ⟫` in an eigenbasis.
-* `LinearMap.sq_norm_apply_eq_sum_of_eigenbasis`:
-  diagonal expansion of `‖T x‖²` in an eigenbasis.
-* `LinearMap.apply_eq_smul_of_re_inner_eq_of_eigenbasis` and
-  `LinearMap.apply_eq_smul_of_re_inner_eq_of_eigenbasis'`: on the span of eigenvectors whose
-  eigenvalues are at most (at least) `c`, the Rayleigh form attains `c` only on eigenvectors
-  for `c`.
-* `LinearMap.IsSymmetric.exists_unit_vector_re_inner_le_eigenvalue` and
-  `LinearMap.IsSymmetric.exists_submodule_forall_unit_eigenvalue_le_re_inner`:
+* {forward}`LinearMap.inner_apply_self_eq_sum_of_eigenbasis` and
+  {forward}`LinearEquiv.inner_symm_apply_self_eq_sum_of_eigenbasis`: over $`\mathbb{R}`, the
+  quadratic form $`\langle S(x), x \rangle` and its dual $`\langle S^{-1}(\xi), \xi \rangle` in an
+  eigenbasis.
+* {forward}`LinearMap.sq_norm_apply_eq_sum_of_eigenbasis`:
+  diagonal expansion of $`\|T(x)\|^2` in an eigenbasis.
+* {forward}`LinearMap.apply_eq_smul_of_re_inner_eq_of_eigenbasis` and
+  {forward}`LinearMap.apply_eq_smul_of_re_inner_eq_of_eigenbasis'`: on the span of eigenvectors
+  whose eigenvalues are at most (at least) $`c`, the Rayleigh form attains $`c` only on eigenvectors
+  for $`c`.
+* {forward}`LinearMap.IsSymmetric.exists_unit_vector_re_inner_le_eigenvalue` and
+  {forward}`LinearMap.IsSymmetric.exists_submodule_forall_unit_eigenvalue_le_re_inner`:
   the two min–max directions.
-* `LinearMap.IsSymmetric.exists_unit_vector_re_inner_le_eigenvalue_of_le_finrank`:
-  the upper direction for subspaces of dimension at least `k + 1`.
-* `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`:
+* {forward}`LinearMap.IsSymmetric.exists_unit_vector_re_inner_le_eigenvalue_of_le_finrank`:
+  the upper direction for subspaces of dimension at least $`k + 1`.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`:
   the Courant–Fischer equality.
-* `LinearMap.IsSymmetric.eigenvalue_mono`:
+* {forward}`LinearMap.IsSymmetric.eigenvalue_mono`:
   monotonicity of sorted eigenvalues under quadratic-form order.
-* `LinearMap.IsSymmetric.exists_unitary_le_conj_of_eigenvalues_le`: **comparison by a
-  unitary**; if `λⱼ(X) ≤ λⱼ(Y)` for every `j`, then `X ≤ U Y U⁻¹` for some unitary `U`.
-* `LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le` and
-  `LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le_norm`:
+* {forward}`LinearMap.IsSymmetric.exists_unitary_le_conj_of_eigenvalues_le`: *comparison by a
+  unitary*; if $`\lambda_j(X) \le \lambda_j(Y)` for every $`j`, then $`X \le U Y U^{-1}` for some
+  unitary $`U`.
+* {forward}`LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le` and
+  {forward}`LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le_norm`:
   Weyl's perturbation inequality.
-* `LinearMap.IsSymmetric.eigenvalues_add_le` and `LinearMap.IsSymmetric.le_eigenvalues_add`:
-  Weyl's additive inequalities comparing the sorted eigenvalues of `T + S` with those of `T`
-  and `S`.
-* `LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry` and
-  `LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry'`: eigenvalue bounds for a
+* {forward}`LinearMap.IsSymmetric.eigenvalues_add_le` and
+  {forward}`LinearMap.IsSymmetric.le_eigenvalues_add`: Weyl's additive inequalities comparing the
+  sorted eigenvalues of $`T + S` with those of $`T` and $`S`.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry` and
+  {forward}`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry'`: eigenvalue bounds for a
   symmetric compression along a linear isometry.
-* `LinearMap.IsSymmetric.eigenvalues_mem_of_isometry`: the eigenvalues of such a compression lie
-  in every order-connected set that contains the eigenvalues of the operator.
-* `LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Iic` and
-  `LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Ici`:
+* {forward}`LinearMap.IsSymmetric.eigenvalues_mem_of_isometry`: the eigenvalues of such a
+  compression lie in every order-connected set that contains the eigenvalues of the operator.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Iic` and
+  {forward}`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Ici`:
   eigenvalue bounds for a compression onto a subspace that contains independent vectors from a
   span of eigenvectors.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, 2nd ed.,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, 2nd ed.,
   Theorems 4.2.6 and 4.3.1.
-* R. Bhatia, *Matrix Analysis*, Corollary III.2.6.
+* R. Bhatia, _Matrix Analysis_, Corollary III.2.6.
 
 ## Provenance
 
 Ported and adapted from
-[`ForTauCeti/Analysis/InnerProductSpace/CourantFischer.lean`](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/CourantFischer.lean)
-in Kitware's DKPS formalization (Apache-2.0).  The original proof development
-was by Claude Fable 5, with polishing by Claude Opus 4.8 and oversight by
-Jon Crall.
+[ForTauCeti/Analysis/InnerProductSpace/CourantFischer.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/CourantFischer.lean)
+in Kitware's DKPS formalization (Apache-2.0). The original proof development was by Claude Fable 5,
+with polishing by Claude Opus 4.8 and oversight by Jon Crall.
 -/
 
 public section
@@ -87,15 +91,15 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 /-- Parseval: in an orthonormal basis the squared norms of the coordinates sum
 to the squared norm.  Thin wrapper around
-`OrthonormalBasis.sum_sq_norm_inner_right`. -/
+{name}`OrthonormalBasis.sum_sq_norm_inner_right`. -/
 private theorem sum_sq_norm_repr_eq_sq_norm (b : OrthonormalBasis (Fin n) 𝕜 E) (x : E) :
     ∑ i : Fin n, ‖b.repr x i‖ ^ 2 = ‖x‖ ^ 2 := by
   simp_rw [b.repr_apply_apply]
   exact b.sum_sq_norm_inner_right x
 
 
-/-- The squared norm in any orthonormal eigenbasis: if `S (w i) = μ i • w i` for all `i`, then
-`‖S x‖ ^ 2 = ∑ i, ‖μ i‖ ^ 2 * ‖w.repr x i‖ ^ 2`. -/
+/-- The squared norm in any orthonormal eigenbasis: if $`S(w(i)) = \mu(i) \cdot w(i)` for all $`i`,
+then {lean}`‖S x‖ ^ 2 = ∑ i, ‖μ i‖ ^ 2 * ‖w.repr x i‖ ^ 2`. -/
 theorem LinearMap.sq_norm_apply_eq_sum_of_eigenbasis
     (S : E →ₗ[𝕜] E) (w : OrthonormalBasis (Fin n) 𝕜 E) {μ : Fin n → 𝕜}
     (hw : ∀ i, S (w i) = μ i • w i) (x : E) :
@@ -104,8 +108,8 @@ theorem LinearMap.sq_norm_apply_eq_sum_of_eigenbasis
   simp_rw [w.repr_apply_of_eigenbasis S hw, norm_mul, mul_pow]
 
 /-- Diagonalization of the quadratic form in any orthonormal eigenbasis: if
-`S (w i) = μ i • w i` for all `i`, then
-`re ⟪S x, x⟫ = ∑ i, μ i * ‖w.repr x i‖ ^ 2`. -/
+$`S(w(i)) = \mu(i) \cdot w(i)` for all $`i`, then
+{lean}`RCLike.re ⟪S x, x⟫_𝕜 = ∑ i, μ i * ‖w.repr x i‖ ^ 2`. -/
 theorem LinearMap.re_inner_apply_self_eq_sum_of_eigenbasis
     (S : E →ₗ[𝕜] E) (w : OrthonormalBasis (Fin n) 𝕜 E) {μ : Fin n → ℝ}
     (hw : ∀ i, S (w i) = (μ i : 𝕜) • w i) (x : E) :
@@ -119,7 +123,7 @@ theorem LinearMap.re_inner_apply_self_eq_sum_of_eigenbasis
   rw [key, RCLike.ofReal_re]
 
 /-- Diagonalization of a real quadratic form in any orthonormal eigenbasis: if
-`S (w i) = μ i • w i` for all `i`, then `⟪S x, x⟫ = ∑ i, μ i * ⟪w i, x⟫ ^ 2`. -/
+$`S(w(i)) = \mu(i) \cdot w(i)` for all $`i`, then {lean}`⟪S x, x⟫_ℝ = ∑ i, μ i * ⟪w i, x⟫_ℝ ^ 2`. -/
 theorem LinearMap.inner_apply_self_eq_sum_of_eigenbasis {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (S : F →ₗ[ℝ] F) (w : OrthonormalBasis (Fin n) ℝ F) {μ : Fin n → ℝ}
     (hw : ∀ i, S (w i) = μ i • w i) (x : F) :
@@ -127,8 +131,9 @@ theorem LinearMap.inner_apply_self_eq_sum_of_eigenbasis {F : Type*} [NormedAddCo
   simpa [w.repr_apply_apply, sq_abs] using S.re_inner_apply_self_eq_sum_of_eigenbasis w hw x
 
 /-- Diagonalization of the dual quadratic form in an orthonormal eigenbasis: if
-`S (w i) = μ i • w i` for an invertible `S`, then `⟪S⁻¹ ξ, ξ⟫ = ∑ i, (μ i)⁻¹ * ⟪w i, ξ⟫ ^ 2`.
-The eigenvalues `μ i` are then automatically nonzero. -/
+$`S(w(i)) = \mu(i) \cdot w(i)` for an invertible {lean}`S`, then
+$`\langle S^{-1}(\xi), \xi \rangle = \sum_i \mu(i)^{-1} \, \langle w(i), \xi \rangle^2`. The
+eigenvalues $`\mu i` are then automatically nonzero. -/
 theorem LinearEquiv.inner_symm_apply_self_eq_sum_of_eigenbasis {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] (S : F ≃ₗ[ℝ] F)
     (w : OrthonormalBasis (Fin n) ℝ F) {μ : Fin n → ℝ} (hw : ∀ i, S (w i) = μ i • w i)
@@ -143,9 +148,10 @@ theorem LinearEquiv.inner_symm_apply_self_eq_sum_of_eigenbasis {F : Type*}
   apply S.injective
   simp [hw, smul_smul, inv_mul_cancel₀ (hμ i)]
 
-/-- On the span of the eigenvectors selected by `s`, the quadratic form is
-bounded below by any lower bound on the selected values (general-eigenbasis
-version of `le_re_inner_apply_self_of_mem_spanIndices`). -/
+/-- On the span of the eigenvectors selected by {lean}`s`, the quadratic form is bounded below by
+any lower bound on the selected values (general-eigenbasis version of
+{forward (full := LinearMap.IsSymmetric.le_re_inner_apply_self_of_mem_spanIndices)}`le_re_inner_apply_self_of_mem_spanIndices`).
+-/
 theorem LinearMap.le_re_inner_of_eigenbasis
     (S : E →ₗ[𝕜] E) (w : OrthonormalBasis (Fin n) 𝕜 E) {μ : Fin n → ℝ}
     (hw : ∀ i, S (w i) = (μ i : 𝕜) • w i) {s : Set (Fin n)} {c : ℝ}
@@ -160,7 +166,7 @@ theorem LinearMap.le_re_inner_of_eigenbasis
   · exact mul_le_mul_of_nonneg_right (hc i hp) (sq_nonneg _)
   · rw [w.repr_eq_zero_of_mem_spanIndices hx hp]; simp
 
-/-- Dual of `le_re_inner_of_eigenbasis`. -/
+/-- Dual of {name (full := LinearMap.le_re_inner_of_eigenbasis)}`le_re_inner_of_eigenbasis`. -/
 theorem LinearMap.re_inner_le_of_eigenbasis
     (S : E →ₗ[𝕜] E) (w : OrthonormalBasis (Fin n) 𝕜 E) {μ : Fin n → ℝ}
     (hw : ∀ i, S (w i) = (μ i : 𝕜) • w i) {s : Set (Fin n)} {c : ℝ}
@@ -175,9 +181,10 @@ theorem LinearMap.re_inner_le_of_eigenbasis
   · exact mul_le_mul_of_nonneg_right (hc i hp) (sq_nonneg _)
   · rw [w.repr_eq_zero_of_mem_spanIndices hx hp]; simp
 
-/-- **Equality on an eigenvector span.** If `x` lies in the span of the eigenvectors selected by
-`s`, all of whose eigenvalues are at most `c`, and its Rayleigh form attains the bound,
-`re ⟪S x, x⟫ = c ‖x‖²`, then `x` is an eigenvector for `c` (or zero): `S x = c • x`. -/
+/-- *Equality on an eigenvector span.* If {lean}`x` lies in the span of the eigenvectors selected by
+{lean}`s`, all of whose eigenvalues are at most {lean}`c`, and its Rayleigh form attains the bound,
+$`\operatorname{re} \langle S(x), x \rangle = c \|x\|^2`, then {lean}`x` is an eigenvector for
+{lean}`c` (or zero): $`S x = c \cdot x`. -/
 theorem LinearMap.apply_eq_smul_of_re_inner_eq_of_eigenbasis
     (S : E →ₗ[𝕜] E) (w : OrthonormalBasis (Fin n) 𝕜 E) {μ : Fin n → ℝ}
     (hw : ∀ i, S (w i) = (μ i : 𝕜) • w i) {s : Set (Fin n)} {c : ℝ}
@@ -199,9 +206,9 @@ theorem LinearMap.apply_eq_smul_of_re_inner_eq_of_eigenbasis
   · rw [sub_eq_zero.mp h]
   · rw [norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h), mul_zero, mul_zero]
 
-/-- Dual of `LinearMap.apply_eq_smul_of_re_inner_eq_of_eigenbasis`: if `x` lies in the span of
-eigenvectors whose eigenvalues are at least `c` and `re ⟪S x, x⟫ = c ‖x‖²`, then
-`S x = c • x`. -/
+/-- Dual of {name}`LinearMap.apply_eq_smul_of_re_inner_eq_of_eigenbasis`: if {lean}`x` lies in the
+span of eigenvectors whose eigenvalues are at least {lean}`c` and
+$`\operatorname{re} \langle S(x), x \rangle = c \|x\|^2`, then $`S x = c \cdot x`. -/
 theorem LinearMap.apply_eq_smul_of_re_inner_eq_of_eigenbasis'
     (S : E →ₗ[𝕜] E) (w : OrthonormalBasis (Fin n) 𝕜 E) {μ : Fin n → ℝ}
     (hw : ∀ i, S (w i) = (μ i : 𝕜) • w i) {s : Set (Fin n)} {c : ℝ}
@@ -218,11 +225,11 @@ variable [FiniteDimensional 𝕜 E] {T S : E →ₗ[𝕜] E}
 
 /-! ### The quadratic form in the eigenbasis -/
 
-/-- The quadratic form `re ⟪T x, x⟫` of a symmetric operator `T` expressed in
-its eigenbasis: it is the eigenvalue-weighted sum of the squared norms of the
-coordinates of `x`.  This is the diagonalization of the quadratic form.  (For
-symmetric `T` the inner product `⟪T x, x⟫` is real, so no information is lost
-by taking the real part.) -/
+/-- The quadratic form $`\operatorname{re} \langle T(x), x \rangle` of a symmetric operator
+{lean}`T` expressed in its eigenbasis: it is the eigenvalue-weighted sum of the squared norms of the
+coordinates of {lean}`x`. This is the diagonalization of the quadratic form. (For symmetric
+{lean}`T` the inner product {lean}`⟪T x, x⟫_𝕜` is real, so no information is lost by taking the real
+part.) -/
 theorem re_inner_apply_self_eq_sum_eigenvalues_mul_sq
     (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) (x : E) :
     RCLike.re ⟪T x, x⟫_𝕜
@@ -230,10 +237,10 @@ theorem re_inner_apply_self_eq_sum_eigenvalues_mul_sq
   exact re_inner_apply_self_eq_sum_of_eigenbasis T
     (hT.eigenvectorBasis hn) (hT.apply_eigenvectorBasis hn) x
 
-/-- On the span of a selected subfamily of the eigenbasis, the quadratic form
-is bounded by any bound on the selected eigenvalues: if
-`x ∈ b.spanIndices s` (so its coordinates vanish off `s`) and every selected
-eigenvalue satisfies `λᵢ ≤ c`, then `re ⟪T x, x⟫ ≤ c ‖x‖²`. -/
+/-- On the span of a selected subfamily of the eigenbasis, the quadratic form is bounded by any
+bound on the selected eigenvalues: if $`x \in \operatorname{span}\{b_i : i \in s\}` (so its
+coordinates vanish off {lean}`s`) and every selected eigenvalue satisfies $`\lambda_i \le c`, then
+$`\operatorname{re} \langle T(x), x \rangle \le c \|x\|^2`. -/
 theorem re_inner_apply_self_le_of_mem_spanIndices
     (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) {s : Set (Fin n)} {c : ℝ}
     (hc : ∀ i ∈ s, hT.eigenvalues hn i ≤ c)
@@ -242,9 +249,9 @@ theorem re_inner_apply_self_le_of_mem_spanIndices
   exact re_inner_le_of_eigenbasis T
     (hT.eigenvectorBasis hn) (hT.apply_eigenvectorBasis hn) hc hx
 
-/-- Dual of `re_inner_apply_self_le_of_mem_spanIndices`: if
-`x ∈ b.spanIndices s` and every selected eigenvalue satisfies `c ≤ λᵢ`, then
-`c ‖x‖² ≤ re ⟪T x, x⟫`. -/
+/-- Dual of {name}`re_inner_apply_self_le_of_mem_spanIndices`: if
+$`x \in \operatorname{span}\{b_i : i \in s\}` and every selected eigenvalue satisfies
+$`c \le \lambda_i`, then $`c \|x\|^2 \le \operatorname{re} \langle T(x), x \rangle`. -/
 theorem le_re_inner_apply_self_of_mem_spanIndices
     (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) {s : Set (Fin n)} {c : ℝ}
     (hc : ∀ i ∈ s, c ≤ hT.eigenvalues hn i)
@@ -253,16 +260,18 @@ theorem le_re_inner_apply_self_of_mem_spanIndices
   exact le_re_inner_of_eigenbasis T
     (hT.eigenvectorBasis hn) (hT.apply_eigenvectorBasis hn) hc hx
 
-/-- **Rayleigh bound by the largest eigenvalue.** For every vector `x`,
-`re ⟪T x, x⟫ ≤ λ₀ ‖x‖²`, where `λ₀` is the largest eigenvalue of `T`. -/
+/-- *Rayleigh bound by the largest eigenvalue.* For every vector {lean}`x`,
+$`\operatorname{re} \langle T(x), x \rangle \le \lambda_0 \|x\|^2`, where $`\lambda_0` is the
+largest eigenvalue of {lean}`T`. -/
 theorem re_inner_apply_self_le_eigenvalues_zero_mul_norm_sq (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (h0 : 0 < n) (x : E) :
     RCLike.re ⟪T x, x⟫_𝕜 ≤ hT.eigenvalues hn ⟨0, h0⟩ * ‖x‖ ^ 2 := by
   exact hT.re_inner_apply_self_le_of_mem_spanIndices hn (s := Set.univ)
     (fun i _ ↦ hT.eigenvalues_antitone hn (Fin.le_iff_val_le_val.mpr (Nat.zero_le i.val))) (by simp)
 
-/-- **Rayleigh bound by the smallest eigenvalue.** For every vector `x`,
-`λₙ₋₁ ‖x‖² ≤ re ⟪T x, x⟫`, where `λₙ₋₁` is the smallest eigenvalue of `T`. -/
+/-- *Rayleigh bound by the smallest eigenvalue.* For every vector {lean}`x`,
+$`\lambda_{n-1} \|x\|^2 \le \operatorname{re} \langle T(x), x \rangle`, where $`\lambda_{n-1}` is
+the smallest eigenvalue of {lean}`T`. -/
 theorem eigenvalues_last_mul_norm_sq_le_re_inner_apply_self (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (h0 : 0 < n) (x : E) :
     hT.eigenvalues hn ⟨n - 1, by omega⟩ * ‖x‖ ^ 2 ≤ RCLike.re ⟪T x, x⟫_𝕜 := by
@@ -272,10 +281,10 @@ theorem eigenvalues_last_mul_norm_sq_le_re_inner_apply_self (hT : T.IsSymmetric)
 
 /-! ### Discrete Courant–Fischer directional bounds -/
 
-/-- **Courant–Fischer, upper direction.** On any subspace `V` of dimension
-`k + 1` there is a unit vector `x` with `re ⟪T x, x⟫ ≤ λₖ(T)`, where `λ` is the
-decreasing enumeration `LinearMap.IsSymmetric.eigenvalues` of the eigenvalues
-of the symmetric operator `T`. -/
+/-- *Courant–Fischer, upper direction.* On any subspace {lean}`V` of dimension $`k + 1` there is a
+unit vector $`x` with $`\operatorname{re} \langle T(x), x \rangle \le \lambda_k(T)`, where
+$`\lambda` is the decreasing enumeration {name}`LinearMap.IsSymmetric.eigenvalues` of the
+eigenvalues of the symmetric operator {lean}`T`. -/
 theorem exists_unit_vector_re_inner_le_eigenvalue
     (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) (k : Fin n)
     (V : Submodule 𝕜 E) (hV : finrank 𝕜 V = (k : ℕ) + 1) :
@@ -306,8 +315,9 @@ theorem exists_unit_vector_re_inner_le_eigenvalue
           (fun _ hik => hT.eigenvalues_antitone hn (by simpa using hik)) hxW
     _ = hT.eigenvalues hn k := by rw [hnx]; ring
 
-/-- **Courant–Fischer, upper direction, for large subspaces.** On any subspace `V` of dimension
-at least `k + 1` there is a unit vector `x` with `re ⟪T x, x⟫ ≤ λₖ(T)`. -/
+/-- *Courant–Fischer, upper direction, for large subspaces.* On any subspace {lean}`V` of dimension
+at least $`k + 1` there is a unit vector $`x` with
+$`\operatorname{re} \langle T(x), x \rangle \le \lambda_k(T)`. -/
 theorem exists_unit_vector_re_inner_le_eigenvalue_of_le_finrank
     (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) (k : Fin n)
     (V : Submodule 𝕜 E) (hV : (k : ℕ) + 1 ≤ finrank 𝕜 V) :
@@ -321,13 +331,13 @@ theorem exists_unit_vector_re_inner_le_eigenvalue_of_le_finrank
     (by rw [finrank_span_eq_card hv']; simp)
   exact ⟨x, hsub hxW, hx1, hxle⟩
 
-/-- **Courant–Fischer, lower direction.** There is a subspace `V` of dimension
-`k + 1` on which every unit vector `x` satisfies `λₖ(T) ≤ re ⟪T x, x⟫`, where
-`λ` is the decreasing enumeration `LinearMap.IsSymmetric.eigenvalues` of the
-eigenvalues of the symmetric operator `T`.
+/-- *Courant–Fischer, lower direction.* There is a subspace $`V` of dimension $`k + 1` on which
+every unit vector $`x` satisfies $`\lambda_k(T) \le \operatorname{re} \langle T(x), x \rangle`,
+where $`\lambda` is the decreasing enumeration {name}`LinearMap.IsSymmetric.eigenvalues` of the
+eigenvalues of the symmetric operator {lean}`T`.
 
-Witness: `V = span {bᵢ : i ≤ k}`; on it the quadratic form is bounded below by
-`λₖ` since all involved eigenvalues are `≥ λₖ`. -/
+Witness: $`V = \operatorname{span}\{b_i : i \le k\}`; on it the quadratic form is bounded below by
+$`\lambda_k` since all involved eigenvalues are $`\ge \lambda_k`. -/
 theorem exists_submodule_forall_unit_eigenvalue_le_re_inner
     (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) (k : Fin n) :
     ∃ V : Submodule 𝕜 E, finrank 𝕜 V = (k : ℕ) + 1 ∧
@@ -346,13 +356,13 @@ theorem exists_submodule_forall_unit_eigenvalue_le_re_inner
 
 /-! ### The Courant–Fischer min-max equality -/
 
-/-- **Courant–Fischer min-max equality.** The `k`-th (decreasingly sorted)
-eigenvalue of a symmetric operator on a finite-dimensional inner product space
-over `𝕜 = ℝ, ℂ` is the supremum, over the subspaces `V` of dimension `k + 1`,
-of the infimum of the Rayleigh quotient `re ⟪T x, x⟫` over the unit vectors of
-`V`.
+/-- *Courant–Fischer min-max equality.* The {lean}`k`-th (decreasingly sorted) eigenvalue of a
+symmetric operator on a finite-dimensional inner product space over
+$`\mathbb{k} = \mathbb{R}, \mathbb{C}` is the supremum, over the subspaces $`V` of dimension
+$`k + 1`, of the infimum of the Rayleigh quotient $`\operatorname{re} \langle T(x), x \rangle` over
+the unit vectors of $`V`.
 
-Horn & Johnson, *Matrix Analysis* 2nd ed., Theorem 4.2.6. -/
+Horn & Johnson, _Matrix Analysis_ 2nd ed., Theorem 4.2.6. -/
 theorem eigenvalues_eq_iSup_iInf_re_inner
     (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) (k : Fin n) :
     hT.eigenvalues hn k =
@@ -406,8 +416,8 @@ theorem eigenvalues_eq_iSup_iInf_re_inner
 A fact needed by the Ky Fan / unitarily-invariant-norm development: the sorted
 eigenvalues are monotone in the quadratic form (Loewner order). -/
 
-/-- **Loewner monotonicity of the sorted eigenvalues.**  If the quadratic form
-of `T` is dominated by that of `S`, then so is every sorted eigenvalue. -/
+/-- *Loewner monotonicity of the sorted eigenvalues.*  If the quadratic form
+of {lean}`T` is dominated by that of {lean}`S`, then so is every sorted eigenvalue. -/
 theorem eigenvalue_mono
     (hT : T.IsSymmetric) (hS : S.IsSymmetric) (hn : finrank 𝕜 E = n)
     (h : ∀ x, RCLike.re ⟪T x, x⟫_𝕜 ≤ RCLike.re ⟪S x, x⟫_𝕜) (k : Fin n) :
@@ -420,8 +430,9 @@ theorem eigenvalue_mono
     _ ≤ RCLike.re ⟪S x, x⟫_𝕜 := h x
     _ ≤ hS.eigenvalues hn k := hup
 
-/-- **Comparison by a unitary.** If the sorted eigenvalues of the symmetric operators `X` and
-`Y` satisfy `λⱼ(X) ≤ λⱼ(Y)` for every `j`, then `X ≤ U Y U⁻¹` for some unitary `U`. -/
+/-- *Comparison by a unitary.* If the sorted eigenvalues of the symmetric operators {lean}`X` and
+{lean}`Y` satisfy $`\lambda_j(X) \le \lambda_j(Y)` for every $`j`, then $`X \le U Y U^{-1}` for some
+unitary $`U`. -/
 theorem exists_unitary_le_conj_of_eigenvalues_le {X Y : E →ₗ[𝕜] E} (hX : X.IsSymmetric)
     (hY : Y.IsSymmetric) {n : ℕ} (hn : finrank 𝕜 E = n)
     (h : ∀ j, hX.eigenvalues hn j ≤ hY.eigenvalues hn j) :
@@ -461,13 +472,13 @@ namespace LinearMap.IsSymmetric
 
 variable [FiniteDimensional 𝕜 E] {T S : E →ₗ[𝕜] E}
 
-/-- One-sided Weyl bound: `λₖ(S) − λₖ(T) ≤ ‖S − T‖op`.  This is the core
-estimate; Weyl's inequality follows by symmetry.
+/-- One-sided Weyl bound: $`\lambda_k(S) - \lambda_k(T) \le \|S - T\|_{\mathrm{op}}`. This is the
+core estimate; Weyl's inequality follows by symmetry.
 
-We take a witness subspace `V` of dimension `k + 1` on which
-`λₖ(S) ≤ re ⟪S x, x⟫` (lower direction for `S`), then a unit vector `x ∈ V`
-with `re ⟪T x, x⟫ ≤ λₖ(T)` (upper direction for `T`).  The difference is
-controlled by Cauchy–Schwarz. -/
+We take a witness subspace $`V` of dimension $`k + 1` on which
+$`\lambda_k(S) \le \operatorname{re} \langle S(x), x \rangle` (lower direction for {lean}`S`), then
+a unit vector $`x \in V` with $`\operatorname{re} \langle T(x), x \rangle \le \lambda_k(T)` (upper
+direction for {lean}`T`). The difference is controlled by Cauchy–Schwarz. -/
 private theorem eigenvalues_sub_le
     (hT : T.IsSymmetric) (hS : S.IsSymmetric) (hn : finrank 𝕜 E = n)
     {ε : ℝ} (hε : ∀ x : E, ‖(S - T) x‖ ≤ ε * ‖x‖) (k : Fin n) :
@@ -491,17 +502,17 @@ private theorem eigenvalues_sub_le
     _ ≤ ‖(S - T) x‖ * ‖x‖ := hcs
     _ ≤ ε := hbnd
 
-/-- **Weyl's inequality** for symmetric operators on a finite-dimensional inner
-product space over `𝕜 = ℝ, ℂ`: the `k`-th (decreasingly sorted) eigenvalues of
-`T` and `S` differ by at most the operator norm of `T − S`.
+/-- *Weyl's inequality* for symmetric operators on a finite-dimensional inner product space over
+$`\mathbb{k} = \mathbb{R}, \mathbb{C}`: the {lean}`k`-th (decreasingly sorted) eigenvalues of
+{lean}`T` and {lean}`S` differ by at most the operator norm of $`T - S`.
 
-At `LinearMap` level there is no operator norm, so the bound is supplied as the
-pointwise hypothesis `∀ x, ‖(T − S) x‖ ≤ ε * ‖x‖`; see
-`LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le_norm` for the continuous-linear-map
+At {name}`LinearMap` level there is no operator norm, so the bound is supplied as the
+pointwise hypothesis {lean}`∀ x, ‖(T - S) x‖ ≤ ε * ‖x‖`; see
+{forward}`LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le_norm` for the continuous-linear-map
 operator-norm form.
 
-Horn & Johnson, *Matrix Analysis* 2nd ed., Theorem 4.3.1; Bhatia,
-*Matrix Analysis*, Corollary III.2.6. -/
+Horn & Johnson, _Matrix Analysis_ 2nd ed., Theorem 4.3.1; Bhatia,
+_Matrix Analysis_, Corollary III.2.6. -/
 theorem abs_eigenvalue_sub_eigenvalue_le
     (hT : T.IsSymmetric) (hS : S.IsSymmetric) (hn : finrank 𝕜 E = n)
     {ε : ℝ} (hε : ∀ x : E, ‖(T - S) x‖ ≤ ε * ‖x‖) (k : Fin n) :
@@ -520,12 +531,12 @@ theorem abs_eigenvalue_sub_eigenvalue_le
   · have := eigenvalues_sub_le hS hT hn hε k
     linarith
 
-/-- **Weyl's inequality**, operator-norm form, for symmetric (equivalently,
+/-- *Weyl's inequality*, operator-norm form, for symmetric (equivalently,
 self-adjoint) continuous linear maps on a finite-dimensional inner product
-space: the `k`-th sorted eigenvalues of `T` and `S` differ by at most
-`‖T − S‖`.  The symmetry hypotheses are stated on the underlying linear maps
+space: the {lean}`k`-th sorted eigenvalues of {lean}`T` and {lean}`S` differ by at most
+$`\|T - S\|`.  The symmetry hypotheses are stated on the underlying linear maps
 so that the signature does not require the adjoint star structure (whose
-instance needs `CompleteSpace E`, which `FiniteDimensional` deliberately does
+instance needs {lean}`CompleteSpace E`, which {name}`FiniteDimensional` deliberately does
 not register as an instance).
 
 The bound is expressed directly in the norm of a continuous linear map. -/
@@ -540,7 +551,7 @@ theorem abs_eigenvalue_sub_eigenvalue_le_norm
 
 /-- Weyl's inequality for linear maps, using the operator norm of the
 corresponding continuous linear map.  Unlike the preceding theorem, the symmetry
-hypotheses and eigenvalue enumeration are directly attached to `LinearMap`s. -/
+hypotheses and eigenvalue enumeration are directly attached to {name}`LinearMap`s. -/
 theorem abs_eigenvalues_sub_le_opNorm
     {T S : E →ₗ[𝕜] E} (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) (k : Fin n) :
@@ -573,7 +584,7 @@ theorem continuous_eigenvalues {X : Type*} [TopologicalSpace X] {T : X → E →
 /-- The ordered eigenvalues of a linear family of symmetric operators, parametrized continuously
 through a finite-dimensional normed space, are continuous: a linear map out of a
 finite-dimensional normed space is continuous for the operator norm. The family need only be
-symmetric along the parametrization `f`, for instance on a subspace of the parameter space. -/
+symmetric along the parametrization {lean}`f`, for instance on a subspace of the parameter space. -/
 theorem continuous_eigenvalues_comp_linearMap {X M : Type*} [TopologicalSpace X]
     [NormedAddCommGroup M] [NormedSpace 𝕜 M] [FiniteDimensional 𝕜 M]
     (L : M →ₗ[𝕜] E →ₗ[𝕜] E)
@@ -584,14 +595,15 @@ theorem continuous_eigenvalues_comp_linearMap {X M : Type*} [TopologicalSpace X]
   refine continuous_eigenvalues hT ?_ hn
   simpa only [Function.comp_def, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap] using hL.comp hf
 
-/-- The eigenvalue enumeration does not depend on which witness of the dimension indexes
-it: two witnesses `finrank 𝕜 E = m` and `finrank 𝕜 E = n` enumerate the same eigenvalues,
-read across the induced `Fin m ≃ Fin n`.
+/-- The eigenvalue enumeration does not depend on which witness of the dimension indexes it: two
+witnesses {lean}`finrank 𝕜 E = m` and {lean}`finrank 𝕜 E = n` enumerate the same eigenvalues, read
+across the induced {lean}`Fin m ≃ Fin n`.
 
-Both spellings occur in practice.  A matrix over `Fin n` has
-`Matrix.IsHermitian.eigenvalues₀` indexed by `Fin (Fintype.card (Fin n))`, while the
-operator theory it is transported to indexes by `Fin n`; `Fintype.card (Fin n) = n` is a
-theorem and not definitional, so the two index types are genuinely different. -/
+Both spellings occur in practice. A matrix over {lean}`Fin n` has
+{name (scope := "Mathlib.Analysis.Matrix.Spectrum")}`Matrix.IsHermitian.eigenvalues₀` indexed by
+{lean}`Fin (Fintype.card (Fin n))`, while the operator theory it is transported to indexes by
+{lean}`Fin n`; {lean}`Fintype.card (Fin n) = n` is a theorem and not definitional, so the two index
+types are genuinely different. -/
 theorem eigenvalues_cast {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric) {m : ℕ}
     (hm : finrank 𝕜 E = m) (hn : finrank 𝕜 E = n) (hmn : m = n) (i : Fin m) :
     hT.eigenvalues hm i = hT.eigenvalues hn (Fin.cast hmn i) := by
@@ -599,12 +611,12 @@ theorem eigenvalues_cast {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric) {m : ℕ}
 
 /-! ### Weyl's additive inequalities -/
 
-/-- **Weyl's additive inequality**, upper form: for symmetric operators `T` and `S` and indices
-with `i + j ≤ k`, the decreasingly sorted eigenvalues satisfy `λₖ(T + S) ≤ λᵢ(T) + λⱼ(S)`.
-Indices start at `0`, so for `k = i + j` this is the classical
-`λ_{i+j-1}(T + S) ≤ λᵢ(T) + λⱼ(S)` in one-based indexing.
+/-- *Weyl's additive inequality*, upper form: for symmetric operators {lean}`T` and {lean}`S` and
+indices with $`i + j \le k`, the decreasingly sorted eigenvalues satisfy
+$`\lambda_k(T + S) \le \lambda_i(T) + \lambda_j(S)`. Indices start at $`0`, so for $`k = i + j` this
+is the classical $`\lambda_{i+j-1}(T + S) \le \lambda_i(T) + \lambda_j(S)` in one-based indexing.
 
-Horn & Johnson, *Matrix Analysis* 2nd ed., Theorem 4.3.1; Bhatia, *Matrix Analysis*,
+Horn & Johnson, _Matrix Analysis_ 2nd ed., Theorem 4.3.1; Bhatia, _Matrix Analysis_,
 Theorem III.2.1. -/
 theorem eigenvalues_add_le (hT : T.IsSymmetric) (hS : S.IsSymmetric) (hn : finrank 𝕜 E = n)
     {i j k : Fin n} (hk : (i : ℕ) + j ≤ k) :
@@ -627,12 +639,13 @@ theorem eigenvalues_add_le (hT : T.IsSymmetric) (hS : S.IsSymmetric) (hn : finra
   rw [LinearMap.add_apply, inner_add_left, map_add] at hlow
   exact (mul_le_mul_iff_left₀ (pow_pos (norm_pos_iff.mpr hx0) 2)).mp (by linarith)
 
-/-- **Weyl's additive inequality**, lower form: for symmetric operators `T` and `S` on an
-`n`-dimensional space and indices with `k + n ≤ i + j + 1`, the decreasingly sorted eigenvalues
-satisfy `λᵢ(T) + λⱼ(S) ≤ λₖ(T + S)`. For `k + n = i + j + 1` this is the classical
-`λᵢ(T) + λⱼ(S) ≤ λ_{i+j-n}(T + S)` in one-based indexing.
+/-- *Weyl's additive inequality*, lower form: for symmetric operators {lean}`T` and {lean}`S` on an
+{lean}`n`-dimensional space and indices with $`k + n \le i + j + 1`, the decreasingly sorted
+eigenvalues satisfy $`\lambda_i(T) + \lambda_j(S) \le \lambda_k(T + S)`. For $`k + n = i + j + 1`
+this is the classical $`\lambda_i(T) + \lambda_j(S) \le \lambda_{i+j-n}(T + S)` in one-based
+indexing.
 
-Horn & Johnson, *Matrix Analysis* 2nd ed., Theorem 4.3.1; Bhatia, *Matrix Analysis*,
+Horn & Johnson, _Matrix Analysis_ 2nd ed., Theorem 4.3.1; Bhatia, _Matrix Analysis_,
 Theorem III.2.1. -/
 theorem le_eigenvalues_add (hT : T.IsSymmetric) (hS : S.IsSymmetric) (hn : finrank 𝕜 E = n)
     {i j k : Fin n} (hk : (k : ℕ) + n ≤ i + j + 1) :
@@ -663,8 +676,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
   {n m : ℕ} {T : E →ₗ[𝕜] E} {S : F →ₗ[𝕜] F}
 
-/-- **Cauchy interlacing for a compression, upper bound.** If `S` is the compression of the
-symmetric operator `T` along a linear isometry `ι`, then `λₖ(S) ≤ λₖ(T)`. -/
+/-- *Cauchy interlacing for a compression, upper bound.* If {lean}`S` is the compression of the
+symmetric operator {lean}`T` along a linear isometry {lean}`ι`, then
+$`\lambda_k(S) \le \lambda_k(T)`. -/
 theorem eigenvalues_le_eigenvalues_of_isometry (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hE : finrank 𝕜 E = n) (hF : finrank 𝕜 F = m) (ι : F →ₗᵢ[𝕜] E)
     (hST : ∀ x, ⟪S x, x⟫_𝕜 = ⟪T (ι x), ι x⟫_𝕜) (hmn : m ≤ n) (k : Fin m) :
@@ -678,8 +692,10 @@ theorem eigenvalues_le_eigenvalues_of_isometry (hT : T.IsSymmetric) (hS : S.IsSy
     _ = RCLike.re ⟪T (ι x), ι x⟫_𝕜 := congrArg RCLike.re (hST x)
     _ ≤ _ := hyle
 
-/-- **Cauchy interlacing for a compression, lower bound.** If `S` is the compression of the
-symmetric operator `T` along a linear isometry `ι`, then `λ_{k + (n - m)}(T) ≤ λₖ(S)`. -/
+/-- *Cauchy interlacing for a compression, lower bound.* If {lean}`S` is the compression of the
+symmetric operator {lean}`T` along a linear isometry {lean}`ι`, then
+$`\lambda_{k + (n - m)}(T) \le \lambda_k(S)`.
+-/
 theorem eigenvalues_le_eigenvalues_of_isometry' (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hE : finrank 𝕜 E = n) (hF : finrank 𝕜 F = m) (ι : F →ₗᵢ[𝕜] E)
     (hST : ∀ x, ⟪S x, x⟫_𝕜 = ⟪T (ι x), ι x⟫_𝕜) (hmn : m ≤ n) (k : Fin m) :
@@ -697,8 +713,8 @@ theorem eigenvalues_le_eigenvalues_of_isometry' (hT : T.IsSymmetric) (hS : S.IsS
     _ = RCLike.re ⟪S x, x⟫_𝕜 := congrArg RCLike.re (hST x).symm
     _ ≤ _ := hxle
 
-/-- The eigenvalues of a compression of a symmetric operator `T` along a linear isometry lie in
-every order-connected set `I` that contains the eigenvalues of `T`. -/
+/-- The eigenvalues of a compression of a symmetric operator {lean}`T` along a linear isometry lie
+in every order-connected set {lean}`I` that contains the eigenvalues of {lean}`T`. -/
 theorem eigenvalues_mem_of_isometry (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hE : finrank 𝕜 E = n) (hF : finrank 𝕜 F = m) (ι : F →ₗᵢ[𝕜] E)
     (hST : ∀ x, ⟪S x, x⟫_𝕜 = ⟪T (ι x), ι x⟫_𝕜) {I : Set ℝ} [I.OrdConnected]
@@ -708,10 +724,11 @@ theorem eigenvalues_mem_of_isometry (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     ⟨hT.eigenvalues_le_eigenvalues_of_isometry' hS hE hF ι hST hmn k,
       hT.eigenvalues_le_eigenvalues_of_isometry hS hE hF ι hST hmn k⟩
 
-/-- **Compressions, lower bound.** Let `S` be the compression of the symmetric operator `T`
-along a linear isometry `ι`, and let `x` be a family whose members `x i`, `i ≤ j`, are linearly
-independent. If, for each `i ≤ j`, `x i` lies in the range of `ι` and in the span of the
-eigenvectors of `T` with index at most `l`, then `λ_l(T) ≤ λ_j(S)`. -/
+/-- *Compressions, lower bound.* Let {lean}`S` be the compression of the symmetric operator
+{lean}`T` along a linear isometry {lean}`ι`, and let {lean}`x` be a family whose members $`x(i)`,
+$`i \le j`, are linearly independent. If, for each $`i \le j`, $`x(i)` lies in the range of
+{lean}`ι` and in the span of the eigenvectors of {lean}`T` with index at most {lean}`l`, then
+$`\lambda_l(T) \le \lambda_j(S)`. -/
 theorem eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Iic (hT : T.IsSymmetric)
     (hS : S.IsSymmetric) (hE : finrank 𝕜 E = n) (hF : finrank 𝕜 F = m) (ι : F →ₗᵢ[𝕜] E)
     (hST : ∀ x, ⟪S x, x⟫_𝕜 = ⟪T (ι x), ι x⟫_𝕜) {x : Fin m → E} {j : Fin m}
@@ -730,10 +747,11 @@ theorem eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Iic (hT : T.Is
   rw [LinearIsometry.coe_toLinearMap, ← hST, ι.norm_map, hy1, one_pow, mul_one] at hT'
   exact hT'.trans hyle
 
-/-- **Compressions, upper bound.** Let `S` be the compression of the symmetric operator `T`
-along a linear isometry `ι`, and let `x` be a family whose members `x i`, `i ≥ j`, are linearly
-independent. If, for each `i ≥ j`, `x i` lies in the range of `ι` and in the span of the
-eigenvectors of `T` with index at least `l`, then `λ_j(S) ≤ λ_l(T)`. -/
+/-- *Compressions, upper bound.* Let {lean}`S` be the compression of the symmetric operator
+{lean}`T` along a linear isometry {lean}`ι`, and let {lean}`x` be a family whose members $`x(i)`,
+$`i \ge j`, are linearly independent. If, for each $`i \ge j`, $`x(i)` lies in the range of
+{lean}`ι` and in the span of the eigenvectors of {lean}`T` with index at least {lean}`l`, then
+$`\lambda_j(S) \le \lambda_l(T)`. -/
 theorem eigenvalues_le_eigenvalues_of_isometry_of_mem_spanIndices_Ici (hT : T.IsSymmetric)
     (hS : S.IsSymmetric) (hE : finrank 𝕜 E = n) (hF : finrank 𝕜 F = m) (ι : F →ₗᵢ[𝕜] E)
     (hST : ∀ x, ⟪S x, x⟫_𝕜 = ⟪T (ι x), ι x⟫_𝕜) {x : Fin m → E} {j : Fin m}

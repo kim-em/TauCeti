@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Frame.Basic
 import TauCeti.NumberTheory.FrobeniusNumber
 
+set_option doc.verso true
+
 /-!
 # Repetition and prescribed tight frame bounds
 
@@ -16,9 +18,11 @@ copies. If two families have coprime integral tight frame bounds, concatenating 
 repetitions realizes every sufficiently large integral bound, without scaling any vector.
 This preserves arithmetic conditions on the individual vectors, such as membership in a lattice.
 
-The application to integral tight frames is `New.Parameters.exists_isTightFrame_of_coprime`
-and `New.Parameters.exists_coprime_isTightFrame_sq` in lsernau/grh-lean (`72fead1`,
-`grh/src/New/Derivatives/Vacuum/ShortVectors.lean` and `StandardDataProducts.lean`).
+The application to integral tight frames is the external lemma
+New.Parameters.exists\_isTightFrame\_of\_coprime and the external lemma
+New.Parameters.exists\_coprime\_isTightFrame\_sq in lsernau/grh-lean (commit 72fead1,
+[ShortVectors.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Vacuum/ShortVectors.lean) and
+[StandardDataProducts.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Vacuum/StandardDataProducts.lean)).
 -/
 
 public section
@@ -28,10 +32,11 @@ namespace TauCeti
 variable {𝕜 E ι κ : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [Fintype ι] [Fintype κ]
 
-/-- Given finite families with coprime integral tight frame bounds `q` and `h`, any bound `m`
-with `(q - 1) * (h - 1) + (r * q + s * h) ≤ m` is realized by repeating each vector of the first
-family at least `r` times and each vector of the second at least `s` times. The lower bound on `m`
-is the two-generator conductor shifted by the contribution of the reserved copies. -/
+/-- Given finite families with coprime integral tight frame bounds {lean}`q` and {lean}`h`, any
+bound {lean}`m` with $`(q - 1) \cdot (h - 1) + (r \cdot q + s \cdot h) \le m` is realized by
+repeating each vector of the first family at least {lean}`r` times and each vector of the second at
+least {lean}`s` times. The lower bound on {lean}`m` is the two-generator conductor shifted by the
+contribution of the reserved copies. -/
 theorem exists_tight_frame_multiplicities_of_coprime {u : ι → E} {v : κ → E} {q h m r s : ℕ}
     (hu : frameOperator 𝕜 u = q • LinearMap.id) (hv : frameOperator 𝕜 v = h • LinearMap.id)
     (hqh : q.Coprime h) (hm : (q - 1) * (h - 1) + (r * q + s * h) ≤ m) :
@@ -44,7 +49,7 @@ theorem exists_tight_frame_multiplicities_of_coprime {u : ι → E} {v : κ → 
     smul_smul, ← add_nsmul, ← hm']
 
 /-- The repetitions of two tight frames of coprime integral bounds can realize a square bound
-whose square root exceeds any prescribed threshold and is coprime to `p`. Each original vector
+whose square root exceeds any prescribed threshold and is coprime to {lean}`p`. Each original vector
 can be required to occur with any prescribed minimum multiplicity. -/
 theorem exists_tight_frame_square_multiplicities_of_coprime {u : ι → E} {v : κ → E}
     {q h p : ℕ} (hu : frameOperator 𝕜 u = q • LinearMap.id)

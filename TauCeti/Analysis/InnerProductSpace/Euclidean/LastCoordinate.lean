@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off the last coordinate of Euclidean space
 
-Appending a scalar `a` as the last coordinate to a vector `x` of `𝕜ⁿ` identifies the `L²`
-product `𝕜 × 𝕜ⁿ` isometrically with `𝕜ⁿ⁺¹`, the last coordinate first. This is `Fin.snocEquiv`
-read in Euclidean coordinates. Through its inverse, a hypersurface of `𝕜ⁿ⁺¹` given as the graph
-of a function of the first `n` coordinates becomes a graph over the second factor, which is the
-form in which boundary charts of domains are modelled on `WithLp 2 (ℝ × E)`.
+Appending a scalar $`a` as the last coordinate to a vector $`x` of $`\mathbb{k}^n` identifies the
+$`L^2` product $`\mathbb{k} \times \mathbb{k}^n` isometrically with $`\mathbb{k}^{n+1}`, the last
+coordinate first. This is {name}`Fin.snocEquiv` read in Euclidean coordinates. Through its inverse,
+a hypersurface of $`\mathbb{k}^{n+1}` given as the graph of a function of the first $`n` coordinates
+becomes a graph over the second factor, which is the form in which boundary charts of domains are
+modelled on {forward_lean}`WithLp 2 (ℝ × E)`.
 
 ## Main declarations
 
-* `EuclideanSpace.snocLinearIsometryEquiv`: the linear isometry `𝕜 × 𝕜ⁿ ≃ 𝕜ⁿ⁺¹`,
-  `(a, x) ↦ (x₀, …, xₙ₋₁, a)`.
-* `EuclideanSpace.snocLinearIsometryEquiv_apply_last`,
-  `EuclideanSpace.snocLinearIsometryEquiv_apply_castSucc`: its coordinates.
-* `EuclideanSpace.snocLinearIsometryEquiv_symm_apply_fst`,
-  `EuclideanSpace.snocLinearIsometryEquiv_symm_apply_snd`: the two components of its inverse.
+* {forward}`EuclideanSpace.snocLinearIsometryEquiv`: the linear isometry
+  $`\mathbb{k} \times \mathbb{k}^n \simeq \mathbb{k}^{n+1}`,
+  $`(a, x) \mapsto (x_0, \ldots, x_{n-1}, a)`.
+* {forward}`EuclideanSpace.snocLinearIsometryEquiv_apply_last`,
+  {forward}`EuclideanSpace.snocLinearIsometryEquiv_apply_castSucc`: its coordinates.
+* {forward}`EuclideanSpace.snocLinearIsometryEquiv_symm_apply_fst`,
+  {forward}`EuclideanSpace.snocLinearIsometryEquiv_symm_apply_snd`: the two components of its
+  inverse.
 -/
 
 public section
@@ -34,9 +40,10 @@ namespace EuclideanSpace
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The linear isometry of the `L²` product `𝕜 × 𝕜ⁿ` onto `𝕜ⁿ⁺¹` that appends the first
-component as the last coordinate: `(a, x) ↦ (x₀, …, xₙ₋₁, a)`. This is `Fin.snocEquiv` read in
-Euclidean coordinates. -/
+/-- The linear isometry of the $`L^2` product $`\mathbb{k} \times \mathbb{k}^n` onto
+$`\mathbb{k}^{n+1}` that appends the first component as the last coordinate:
+$`(a, x) \mapsto (x_0, \ldots, x_{n-1}, a)`. This is {name}`Fin.snocEquiv` read in Euclidean
+coordinates. -/
 def snocLinearIsometryEquiv (n : ℕ) :
     WithLp 2 (𝕜 × EuclideanSpace 𝕜 (Fin n)) ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin (n + 1)) where
   toFun w := WithLp.toLp 2 (Fin.snoc (α := fun _ => 𝕜) (fun i => w.snd i) w.fst)
@@ -60,29 +67,29 @@ def snocLinearIsometryEquiv (n : ℕ) :
 
 variable {n : ℕ}
 
-/-- The last coordinate of `EuclideanSpace.snocLinearIsometryEquiv n w` is the first component
-of `w`. -/
+/-- The last coordinate of {lean}`EuclideanSpace.snocLinearIsometryEquiv n w` is the first component
+of {lean}`w`. -/
 @[simp]
 theorem snocLinearIsometryEquiv_apply_last (w : WithLp 2 (𝕜 × EuclideanSpace 𝕜 (Fin n))) :
     snocLinearIsometryEquiv n w (Fin.last n) = w.fst := by
   simp [snocLinearIsometryEquiv]
 
-/-- The first `n` coordinates of `EuclideanSpace.snocLinearIsometryEquiv n w` are those of the
-second component of `w`. -/
+/-- The first {lean}`n` coordinates of {lean}`EuclideanSpace.snocLinearIsometryEquiv n w` are those
+of the second component of {lean}`w`. -/
 @[simp]
 theorem snocLinearIsometryEquiv_apply_castSucc (w : WithLp 2 (𝕜 × EuclideanSpace 𝕜 (Fin n)))
     (i : Fin n) : snocLinearIsometryEquiv n w i.castSucc = w.snd i := by
   simp [snocLinearIsometryEquiv]
 
-/-- The first component of the inverse of `EuclideanSpace.snocLinearIsometryEquiv` is the last
+/-- The first component of the inverse of {name}`EuclideanSpace.snocLinearIsometryEquiv` is the last
 coordinate. -/
 @[simp]
 theorem snocLinearIsometryEquiv_symm_apply_fst (z : EuclideanSpace 𝕜 (Fin (n + 1))) :
     ((snocLinearIsometryEquiv n).symm z).fst = z (Fin.last n) :=
   (rfl)
 
-/-- The second component of the inverse of `EuclideanSpace.snocLinearIsometryEquiv` lists the
-first `n` coordinates. -/
+/-- The second component of the inverse of {name}`EuclideanSpace.snocLinearIsometryEquiv` lists the
+first {lean}`n` coordinates. -/
 @[simp]
 theorem snocLinearIsometryEquiv_symm_apply_snd (z : EuclideanSpace 𝕜 (Fin (n + 1))) :
     ((snocLinearIsometryEquiv n).symm z).snd = WithLp.toLp 2 fun i : Fin n => z i.castSucc :=

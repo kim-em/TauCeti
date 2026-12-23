@@ -18,70 +18,77 @@ import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Analysis.Normed.Affine.Convex
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder bounds from bounds on a function and its derivative
 
-A function on a real normed space which is bounded by `N₀`, with derivative bounded by `N₁`, is
-`α`-Hölder for every `α ≤ 1`. By the mean value inequality it is `N₁`-Lipschitz on every convex
-set where the derivative bound holds, which is used between nearby points, and the bound `N₀`
-controls its oscillation between distant points (`HolderOnWith.of_le_of_dist_le`).
+A function on a real normed space which is bounded by $`N_0`, with derivative bounded by $`N_1`, is
+$`\alpha`-Hölder for every $`\alpha \le 1`. By the mean value inequality it is $`N_1`-Lipschitz on
+every convex set where the derivative bound holds, which is used between nearby points, and the
+bound $`N_0` controls its oscillation between distant points
+({name}`HolderOnWith.of_le_of_dist_le`).
 
-Conversely, a Hölder bound with exponent `r > 1` forces the derivative to vanish: the increment
-`f y - f x` is `O(‖y - x‖ʳ)`, which is `o(‖y - x‖)`. So on a preconnected open set the only such
-functions are the constants, which is why Hölder exponents are taken in `(0, 1]`.
+Conversely, a Hölder bound with exponent $`r > 1` forces the derivative to vanish: the increment
+$`f(y) - f(x)` is $`O(\|y - x\|^r)`, which is $`o(\|y - x\|)`. So on a preconnected open set the
+only such functions are the constants, which is why Hölder exponents are taken in $`(0, 1]`.
 
 A Hölder bound on the derivative along a line gives a first-order Taylor estimate along that line:
-the remainder `φ (x + h • e) - φ x - h • φ' x` is `O(|h| ^ (1 + r))`.
+the remainder $`\varphi (x + h \cdot e) - \varphi x - h \cdot \varphi' x` is $`O(|h|^{1 + r})`.
 
 On a convex set, Hölder bounds on the two sides of a level set of a continuous function glue,
 with the sum of the constants: the segment between points on opposite sides crosses the level set.
 
 ## Main declarations
 
-* `TauCeti.holderWith_of_norm_le_of_norm_fderiv_le`: on the whole space, the Hölder constant is
-  `N₁ + 2 N₀`.
-* `TauCeti.holderOnWith_thickening_of_norm_fderiv_le`: if the bounds hold on an open set containing
-  the `2δ`-thickening of a set `K`, the function is Hölder on the `δ`-thickening of `K`.
-* `HolderOnWith.hasFDerivAt_zero_of_one_lt`: a function `r`-Hölder near a point, with `r > 1`, has
-  derivative zero there.
-* `HolderOnWith.eq_of_one_lt`: a function `r`-Hölder on a preconnected open set, with `r > 1`, is
-  constant there.
-* `Convex.holderOnWith_of_norm_fderiv_le`, `TauCeti.holderOnWith_ball_of_norm_fderiv_le`: on a
-  convex set inside a ball `B_R`, for instance `B_R` itself, the derivative bound `N₁` alone gives
-  the Hölder constant `N₁ (2R)^(1 - α)`.
-* `Convex.holderOnWith_fderiv_of_norm_iteratedFDeriv_two_le`,
-  `TauCeti.holderOnWith_fderiv_ball_of_norm_iteratedFDeriv_two_le`: on a convex set inside a ball
-  `B_R`, the derivative of a `C²` function with second derivative bounded by `N₂` is Hölder with
-  constant `N₂ (2R)^(1 - α)`.
-* `ContDiff.holderOnWith_iteratedDeriv`: an iterated derivative `g⁽ʳ⁾` of a function of a real
-  variable, bounded by `M` together with `g⁽ʳ⁺¹⁾` on a convex set, is Hölder there with constant
-  `3 M`.
-* `TauCeti.holderOnWith_ball_of_norm_le_rpow_of_norm_fderiv_le_rpow`: a function vanishing at `0`
-  with weighted bounds `‖f z‖ ≤ A ‖z‖ ^ α` and `‖Df z‖ ≤ B ‖z‖ ^ (α - 1)` on a punctured ball is
-  `α`-Hölder on the ball.
-* `TauCeti.holderOnWith_ball_of_norm_fderiv_le_mul_rpow`: the lemma of Hardy and Littlewood. On a
-  ball `B_R(x₀)`, a derivative that may blow up at the boundary, but no faster than
-  `M (R - ‖x - x₀‖)^(α - 1)` with `0 < α ≤ 1`, still makes the function `α`-Hölder on `B_R(x₀)`,
-  with constant `(3 + 2 / α) M`. Two points at distance `δ` are first moved along rays to the
-  ball of radius `R - δ`, which costs `(M / α) δ^α` each since the radial integral of the bound
-  converges, and are then joined inside that smaller ball, where the derivative is at most
-  `M δ^(α - 1)`. This reads Hölder continuity of a holomorphic function on a disc off the growth
-  of its derivative.
-* `ContDiffOn.exists_holderOnWith`: a function `C¹` on a compact convex set is Hölder there.
-* `HolderWith.norm_sub_sub_smul_le_of_hasLineDerivAt`: the first-order Taylor estimate along a line
-  for a function whose line derivative is Hölder.
-* `HolderOnWith.of_inter_le_of_inter_ge`: Hölder bounds on the parts `{ℓ ≤ 0}` and `{0 ≤ ℓ}` of a
-  convex set, `ℓ` continuous, glue to a Hölder bound on the whole set with the sum of the
-  constants.
-* `ContDiffOn.exists_holderOnWith_comp`: a map `C¹` on a compact convex set, after a Hölder map
-  with values in that set, is Hölder with the same exponent.
+* {forward}`TauCeti.holderWith_of_norm_le_of_norm_fderiv_le`: on the whole space, the Hölder
+  constant is $`N_1 + 2 N_0`.
+* {forward}`TauCeti.holderOnWith_thickening_of_norm_fderiv_le`: if the bounds hold on an open set
+  containing the $`2\delta`-thickening of a set $`K`, the function is Hölder on the
+  $`\delta`-thickening of $`K`.
+* {forward}`HolderOnWith.hasFDerivAt_zero_of_one_lt`: a function $`r`-Hölder near a point, with
+  $`r > 1`, has derivative zero there.
+* {forward}`HolderOnWith.eq_of_one_lt`: a function $`r`-Hölder on a preconnected open set, with
+  $`r > 1`, is constant there.
+* {forward}`Convex.holderOnWith_of_norm_fderiv_le`,
+  {forward}`TauCeti.holderOnWith_ball_of_norm_fderiv_le`: on a convex set inside a ball $`B_R`, for
+  instance $`B_R` itself, the derivative bound $`N_1` alone gives the Hölder constant
+  $`N_1 (2R)^{1 - \alpha}`.
+* {forward}`Convex.holderOnWith_fderiv_of_norm_iteratedFDeriv_two_le`,
+  {forward}`TauCeti.holderOnWith_fderiv_ball_of_norm_iteratedFDeriv_two_le`: on a convex set inside
+  a ball $`B_R`, the derivative of a $`C^2` function with second derivative bounded by $`N_2` is
+  Hölder with constant $`N_2 (2R)^{1 - \alpha}`.
+* {forward}`ContDiff.holderOnWith_iteratedDeriv`: an iterated derivative $`g^{(r)}` of a function of
+  a real variable, bounded by $`M` together with $`g^{(r+1)}` on a convex set, is Hölder there with
+  constant $`3 M`.
+* {forward}`TauCeti.holderOnWith_ball_of_norm_le_rpow_of_norm_fderiv_le_rpow`: a function vanishing
+  at $`0` with weighted bounds $`\|f z\| \le A \|z\|^{\alpha}` and
+  $`\|Df(z)\| \le B \|z\|^{\alpha - 1}` on a punctured ball is $`\alpha`-Hölder on the ball.
+* {forward}`TauCeti.holderOnWith_ball_of_norm_fderiv_le_mul_rpow`: the lemma of Hardy and
+  Littlewood. On a ball $`B_R(x_0)`, a derivative that may blow up at the boundary, but no faster
+  than $`M (R - \|x - x_0\|)^{\alpha - 1}` with $`0 < \alpha \le 1`, still makes the function
+  $`\alpha`-Hölder on $`B_R(x_0)`, with constant $`(3 + 2 / \alpha) M`. Two points at distance
+  $`\delta` are first moved along rays to the ball of radius $`R - \delta`, which costs
+  $`(M / \alpha) \delta^{\alpha}` each since the radial integral of the bound converges, and are
+  then joined inside that smaller ball, where the derivative is at most $`M \delta^{\alpha - 1}`.
+  This reads Hölder continuity of a holomorphic function on a disc off the growth of its derivative.
+* {forward}`ContDiffOn.exists_holderOnWith`: a function $`C^1` on a compact convex set is Hölder
+  there.
+* {forward}`HolderWith.norm_sub_sub_smul_le_of_hasLineDerivAt`: the first-order Taylor estimate
+  along a line for a function whose line derivative is Hölder.
+* {forward}`HolderOnWith.of_inter_le_of_inter_ge`: Hölder bounds on the parts $`\{\ell \le 0\}` and
+  $`\{0 \le \ell\}` of a convex set, $`\mathcal{l}` continuous, glue to a Hölder bound on the whole
+  set with the sum of the constants.
+* {forward}`ContDiffOn.exists_holderOnWith_comp`: a map $`C^1` on a compact convex set, after a
+  Hölder map with values in that set, is Hölder with the same exponent.
 
 ## References
 
-* G. H. Hardy and J. E. Littlewood, *Some properties of fractional integrals. II*, Math. Z. **34**
+* G. H. Hardy and J. E. Littlewood, _Some properties of fractional integrals. II_, Math. Z. *34*
   (1932), 403–439.
-* P. L. Duren, *Theory of Hᵖ Spaces*, Academic Press, 1970, Chapter 5 (Hölder continuity from the
+* P. L. Duren, _Theory of Hᵖ Spaces_, Academic Press, 1970, Chapter 5 (Hölder continuity from the
   growth of the derivative).
 -/
 
@@ -95,8 +102,8 @@ section OneLt
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A function that is `r`-Hölder on a neighbourhood of `x`, with `r > 1`, has derivative zero at
-`x`: its increments are `O(‖y - x‖ʳ)`, hence `o(‖y - x‖)`. -/
+/-- A function that is {lean}`r`-Hölder on a neighbourhood of {lean}`x`, with $`r > 1`, has
+derivative zero at {lean}`x`: its increments are $`O(\|y - x\|^r)`, hence $`o(\|y - x\|)`. -/
 theorem HolderOnWith.hasFDerivAt_zero_of_one_lt {f : E → F} {C r : ℝ≥0} {s : Set E} {x : E}
     (hf : HolderOnWith C r f s) (hr : 1 < r) (hs : s ∈ 𝓝 x) :
     HasFDerivAt f (0 : E →L[𝕜] F) x := by
@@ -126,8 +133,8 @@ theorem HolderOnWith.hasFDerivAt_zero_of_one_lt {f : E → F} {C r : ℝ≥0} {s
 
 end OneLt
 
-/-- **Hölder exponents above one.** A function that is `r`-Hölder on a preconnected open set, with
-`r > 1`, is constant there. -/
+/-- *Hölder exponents above one.* A function that is {lean}`r`-Hölder on a preconnected open set,
+with $`r > 1`, is constant there. -/
 theorem HolderOnWith.eq_of_one_lt {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} {C r : ℝ≥0} {s : Set E}
     (hf : HolderOnWith C r f s) (hr : 1 < r) (hs : IsOpen s) (hs' : IsPreconnected s) {x y : E}
@@ -137,9 +144,10 @@ theorem HolderOnWith.eq_of_one_lt {E F : Type*} [NormedAddCommGroup E] [NormedSp
       |>.differentiableWithinAt)
     (fun _ hz ↦ (hf.hasFDerivAt_zero_of_one_lt hr (hs.mem_nhds hz)).fderiv) hx hy
 
-/-- **A first-order Taylor estimate along a line.** If `φ` has line derivative `φ' y` along `e` at
-every point `y` and `φ'` is `r`-Hölder with constant `C`, then the remainder of the first-order
-expansion of `φ` along `e` satisfies `‖φ (x + h • e) - φ x - h • φ' x‖ ≤ C ‖h • e‖ ^ r |h|`. -/
+/-- *A first-order Taylor estimate along a line.* If {lean}`φ` has line derivative $`\varphi' y`
+along {lean}`e` at every point $`y` and {lean}`φ'` is {lean}`r`-Hölder with constant {lean}`C`, then
+the remainder of the first-order expansion of {lean}`φ` along {lean}`e` satisfies
+$`\|\varphi (x + h \cdot e) - \varphi x - h \cdot \varphi' x\| \le C \|h \cdot e\|^r |h|`. -/
 theorem HolderWith.norm_sub_sub_smul_le_of_hasLineDerivAt {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {φ φ' : E → F} {e : E}
     {C r : ℝ≥0} (hφ' : HolderWith C r φ') (hφ : ∀ y, HasLineDerivAt ℝ φ (φ' y) y e) (x : E)
@@ -168,9 +176,10 @@ theorem HolderWith.norm_sub_sub_smul_le_of_hasLineDerivAt {E F : Type*} [NormedA
     (fun s _ ↦ (hψ s).hasDerivWithinAt) hbound Set.left_mem_uIcc Set.right_mem_uIcc
   simpa [sub_right_comm, Real.norm_eq_abs] using this
 
-/-- **Hölder bounds glue across a level set.** Let `s` be convex and `ℓ` continuous. If `f` is
-`r`-Hölder with constant `C₁` on the part of `s` where `ℓ ≤ 0` and with constant `C₂` on the part
-where `0 ≤ ℓ`, then `f` is `r`-Hölder on `s` with constant `C₁ + C₂`. -/
+/-- *Hölder bounds glue across a level set.* Let {lean}`s` be convex and {lean}`ℓ` continuous. If
+{lean}`f` is {lean}`r`-Hölder with constant {lean}`C₁` on the part of {lean}`s` where
+$`\mathcal{l} \le 0` and with constant {lean}`C₂` on the part where $`0 \le \mathcal{l}`, then
+{lean}`f` is {lean}`r`-Hölder on {lean}`s` with constant $`C_1 + C_2`. -/
 theorem HolderOnWith.of_inter_le_of_inter_ge {E Y : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] [PseudoMetricSpace Y] {s : Set E} {ℓ : E → ℝ} {f : E → Y} {C₁ C₂ r : ℝ≥0}
     (hs : Convex ℝ s) (hℓ : Continuous ℓ) (h₁ : HolderOnWith C₁ r f (s ∩ {x | ℓ x ≤ 0}))
@@ -211,9 +220,9 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- A differentiable function on the whole space bounded by `N₀`, with derivative bounded by `N₁`,
-is `α`-Hölder with constant `N₁ + 2 N₀` for every `α ≤ 1`: it is `N₁`-Lipschitz, which is used at
-distances less than `1`. -/
+/-- A differentiable function on the whole space bounded by {lean}`N₀`, with derivative bounded by
+{lean}`N₁`, is {lean}`α`-Hölder with constant $`N_1 + 2 N_0` for every $`\alpha \le 1`: it is
+{lean}`N₁`-Lipschitz, which is used at distances less than $`1`. -/
 theorem holderWith_of_norm_le_of_norm_fderiv_le {g : E → F} {N₀ N₁ α : ℝ≥0} (hα : α ≤ 1)
     (hg : Differentiable ℝ g) (hg0 : ∀ x, ‖g x‖ ≤ N₀) (hg1 : ∀ x, ‖fderiv ℝ g x‖ ≤ N₁) :
     HolderWith (N₁ + 2 * N₀) α g := by
@@ -226,10 +235,12 @@ theorem holderWith_of_norm_le_of_norm_fderiv_le {g : E → F} {N₀ N₁ α : �
   · push_cast
     linarith [dist_le_norm_add_norm (g x) (g y), hg0 x, hg0 y]
 
-/-- A function bounded by `N₀`, with derivative bounded by `N₁`, on an open set containing the
-`2δ`-thickening of `K` is `α`-Hölder on the `δ`-thickening of `K` for every `α ≤ 1`, with constant
-`N₁ δ^(1 - α) + 2 N₀ δ^(-α)`: nearby points of the `δ`-thickening lie in a ball of radius `δ`
-contained in the `2δ`-thickening, on which the function is `N₁`-Lipschitz. -/
+/-- A function bounded by {lean}`N₀`, with derivative bounded by {lean}`N₁`, on an open set
+containing the $`2\delta`-thickening of {lean}`K` is {lean}`α`-Hölder on the {lean}`δ`-thickening of
+{lean}`K` for every $`\alpha \le 1`, with constant
+$`N_1 \delta^{1 - \alpha} + 2 N_0 \delta^{-\alpha}`: nearby points of the {lean}`δ`-thickening lie
+in a ball of radius {lean}`δ` contained in the $`2\delta`-thickening, on which the function is
+{lean}`N₁`-Lipschitz. -/
 theorem holderOnWith_thickening_of_norm_fderiv_le {Ω K : Set E} {g : E → F} {δ N₀ N₁ α : ℝ≥0}
     (hδ : 0 < δ) (hα : α ≤ 1) (hΩ : IsOpen Ω) (hKΩ : thickening (2 * δ) K ⊆ Ω)
     (hg : DifferentiableOn ℝ g Ω) (hg0 : ∀ x ∈ Ω, ‖g x‖ ≤ N₀)
@@ -253,9 +264,10 @@ theorem holderOnWith_thickening_of_norm_fderiv_le {Ω K : Set E} {g : E → F} {
     push_cast
     linarith [dist_le_norm_add_norm (g x) (g y), hg0 x (hU hx), hg0 y (hU hy)]
 
-/-- A function differentiable at the points of a convex set `s` inside the ball `B_R`, with
-derivative bounded by `N` there, is `α`-Hölder on `s` with constant `N (2R)^(1 - α)` for every
-`α ≤ 1`: it is `N`-Lipschitz on `s`, whose diameter is at most `2R`. -/
+/-- A function differentiable at the points of a convex set {lean}`s` inside the ball $`B_R`, with
+derivative bounded by {lean}`N` there, is {lean}`α`-Hölder on {lean}`s` with constant
+$`N (2R)^{1 - \alpha}` for every $`\alpha \le 1`: it is {lean}`N`-Lipschitz on {lean}`s`, whose
+diameter is at most $`2R`. -/
 theorem _root_.Convex.holderOnWith_of_norm_fderiv_le {g : E → F} {s : Set E} {x₀ : E} {R : ℝ}
     {N α : ℝ≥0} (hs : Convex ℝ s) (hα : α ≤ 1) (hsR : s ⊆ ball x₀ R)
     (hg : ∀ x ∈ s, DifferentiableAt ℝ g x) (hN : ∀ x ∈ s, ‖fderiv ℝ g x‖ ≤ N) :
@@ -270,10 +282,10 @@ theorem _root_.Convex.holderOnWith_of_norm_fderiv_le {g : E → F} {s : Set E} {
       fun x hx => by rw [← NNReal.coe_le_coe, coe_nnNorm]; exact hN x hx
   simpa using (holderOnWith_one.2 hL).of_le hA hα
 
-/-- The derivative of a function which is `C²` at the points of a convex set `s` inside the ball
-`B_R`, with second derivative bounded by `N` there, is `α`-Hölder on `s` with constant
-`N (2R)^(1 - α)` for every `α ≤ 1`: this is `Convex.holderOnWith_of_norm_fderiv_le` applied to
-`Dg`. -/
+/-- The derivative of a function which is $`C^2` at the points of a convex set {lean}`s` inside the
+ball $`B_R`, with second derivative bounded by {lean}`N` there, is {lean}`α`-Hölder on {lean}`s`
+with constant $`N (2R)^{1 - \alpha}` for every $`\alpha \le 1`: this is
+{name}`Convex.holderOnWith_of_norm_fderiv_le` applied to $`Dg`. -/
 theorem _root_.Convex.holderOnWith_fderiv_of_norm_iteratedFDeriv_two_le {g : E → F} {s : Set E}
     {x₀ : E} {R : ℝ} {N α : ℝ≥0} (hs : Convex ℝ s) (hα : α ≤ 1) (hsR : s ⊆ ball x₀ R)
     (hg : ∀ x ∈ s, ContDiffAt ℝ 2 g x) (hN : ∀ x ∈ s, ‖iteratedFDeriv ℝ 2 g x‖ ≤ N) :
@@ -282,9 +294,10 @@ theorem _root_.Convex.holderOnWith_fderiv_of_norm_iteratedFDeriv_two_le {g : E �
     (fun x hx => ((hg x hx).fderiv_right (m := 1) le_rfl).differentiableAt one_ne_zero)
     fun x hx => by rw [← norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]; exact hN x hx
 
-/-- The `r`-th derivative of a `C^n` function `g` of a real variable, `r < n`, is `β`-Hölder with
-constant `3 M` on a convex set `s` where `g⁽ʳ⁾` and `g⁽ʳ⁺¹⁾` are bounded by `M`, for every `β ≤ 1`:
-it is `M`-Lipschitz on `s` (`LipschitzOnWith.holderOnWith_of_norm_le`). -/
+/-- The {lean}`r`-th derivative of a $`C^n` function {lean}`g` of a real variable, $`r < n`, is
+{lean}`β`-Hölder with constant $`3 M` on a convex set {lean}`s` where $`g^{(r)}` and $`g^{(r+1)}`
+are bounded by {lean}`M`, for every $`\beta \le 1`: it is {lean}`M`-Lipschitz on {lean}`s`
+({name}`LipschitzOnWith.holderOnWith_of_norm_le`). -/
 theorem _root_.ContDiff.holderOnWith_iteratedDeriv {g : ℝ → F} {n : WithTop ℕ∞} {r : ℕ}
     (hg : ContDiff ℝ n g) (hr : r < n) {s : Set ℝ} (hs : Convex ℝ s) {M β : ℝ≥0} (hβ : β ≤ 1)
     (hM : ∀ t ∈ s, ‖iteratedDeriv r g t‖ ≤ M ∧ ‖iteratedDeriv (r + 1) g t‖ ≤ M) :
@@ -297,9 +310,9 @@ theorem _root_.ContDiff.holderOnWith_iteratedDeriv {g : ℝ → F} {n : WithTop 
   have h := hL.holderOnWith_of_norm_le (fun t ht => (hM t ht).1) hβ
   rwa [show M + 2 * M = 3 * M by ring] at h
 
-/-- A function differentiable on the ball `B_R`, with derivative bounded by `N` there, is `α`-Hölder
-on `B_R` with constant `N (2R)^(1 - α)` for every `α ≤ 1`: the case `s = B_R` of
-`Convex.holderOnWith_of_norm_fderiv_le`. -/
+/-- A function differentiable on the ball $`B_R`, with derivative bounded by {lean}`N` there, is
+{lean}`α`-Hölder on $`B_R` with constant $`N (2R)^{1 - \alpha}` for every $`\alpha \le 1`: the case
+$`s = B_R` of {name}`Convex.holderOnWith_of_norm_fderiv_le`. -/
 theorem holderOnWith_ball_of_norm_fderiv_le {g : E → F} {x₀ : E} {R : ℝ} {N α : ℝ≥0}
     (hα : α ≤ 1) (hg : DifferentiableOn ℝ g (ball x₀ R))
     (hN : ∀ x ∈ ball x₀ R, ‖fderiv ℝ g x‖ ≤ N) :
@@ -307,9 +320,10 @@ theorem holderOnWith_ball_of_norm_fderiv_le {g : E → F} {x₀ : E} {R : ℝ} {
   (convex_ball x₀ R).holderOnWith_of_norm_fderiv_le hα subset_rfl
     (fun _ hx => hg.differentiableAt (isOpen_ball.mem_nhds hx)) hN
 
-/-- The derivative of a `C²` function on the ball `B_R`, with second derivative bounded by `N`
-there, is `α`-Hölder on `B_R` with constant `N (2R)^(1 - α)` for every `α ≤ 1`: the case `s = B_R`
-of `Convex.holderOnWith_fderiv_of_norm_iteratedFDeriv_two_le`. -/
+/-- The derivative of a $`C^2` function on the ball $`B_R`, with second derivative bounded by
+{lean}`N` there, is {lean}`α`-Hölder on $`B_R` with constant $`N (2R)^{1 - \alpha}` for every
+$`\alpha \le 1`: the case $`s = B_R` of
+{name}`Convex.holderOnWith_fderiv_of_norm_iteratedFDeriv_two_le`. -/
 theorem holderOnWith_fderiv_ball_of_norm_iteratedFDeriv_two_le {g : E → F} {x₀ : E} {R : ℝ}
     {N α : ℝ≥0} (hα : α ≤ 1) (hg : ContDiffOn ℝ 2 g (ball x₀ R))
     (hN : ∀ x ∈ ball x₀ R, ‖iteratedFDeriv ℝ 2 g x‖ ≤ N) :
@@ -317,9 +331,9 @@ theorem holderOnWith_fderiv_ball_of_norm_iteratedFDeriv_two_le {g : E → F} {x�
   (convex_ball x₀ R).holderOnWith_fderiv_of_norm_iteratedFDeriv_two_le hα subset_rfl
     (fun _ hx => hg.contDiffAt (isOpen_ball.mem_nhds hx)) hN
 
-/-- The near-diagonal case of `holderOnWith_ball_of_norm_le_rpow_of_norm_fderiv_le_rpow`: if
-`‖x - y‖ ≤ ‖x‖ / 2`, the segment from `x` to `y` stays at distance at least `‖x - y‖` from `0`,
-where the derivative is at most `B ‖x - y‖ ^ (α - 1)`. -/
+/-- The near-diagonal case of {forward}`holderOnWith_ball_of_norm_le_rpow_of_norm_fderiv_le_rpow`:
+if $`\|x - y\| \le \|x\| / 2`, the segment from {lean}`x` to {lean}`y` stays at distance at least
+$`\|x - y\|` from $`0`, where the derivative is at most $`B \|x - y\|^{\alpha - 1}`. -/
 private theorem norm_sub_le_of_norm_fderiv_le_rpow_of_near {f : E → F} {α r B : ℝ} (hα : α ≤ 1)
     (hB : 0 ≤ B) (hf : ∀ z ∈ ball (0 : E) r, z ≠ 0 → DifferentiableAt ℝ f z)
     (hf1 : ∀ z ∈ ball (0 : E) r, z ≠ 0 → ‖fderiv ℝ f z‖ ≤ B * ‖z‖ ^ (α - 1))
@@ -343,12 +357,13 @@ private theorem norm_sub_le_of_norm_fderiv_le_rpow_of_near {f : E → F} {α r B
   calc ‖f x - f y‖ ≤ B * ‖x - y‖ ^ (α - 1) * ‖x - y‖ := hmvt
     _ = B * ‖x - y‖ ^ α := by rw [Real.rpow_sub_one hd.ne', mul_assoc, div_mul_cancel₀ _ hd.ne']
 
-/-- **Hölder bound from weighted bounds at a point.** A function vanishing at `0` and
-differentiable on the punctured ball `ball 0 r \ {0}`, with `‖f z‖ ≤ A ‖z‖ ^ α` and
-`‖Df z‖ ≤ B ‖z‖ ^ (α - 1)` there, is `α`-Hölder on `ball 0 r` with constant `B + 4 A`, for every
-`α ≤ 1`. Near the diagonal, `‖x - y‖ ≤ ‖x‖ / 2`, the mean value inequality along the segment from
-`x` to `y` gives `‖f x - f y‖ ≤ B ‖x - y‖ ^ α`; away from it, `‖x‖ < 2 ‖x - y‖` and the bound on
-`f` does. -/
+/-- *Hölder bound from weighted bounds at a point.* A function vanishing at $`0` and differentiable
+on the punctured ball {lean}`ball 0 r \ {0}`, with $`\|f z\| \le A \|z\|^{\alpha}` and
+$`\|Df(z)\| \le B \|z\|^{\alpha - 1}` there, is {lean}`α`-Hölder on {lean}`ball 0 r` with constant
+{lean}`B + 4 * A`, for every $`\alpha \le 1`. Near the diagonal, $`\|x - y\| \le \|x\| / 2`, the
+mean value inequality along the segment from {lean}`x` to {lean}`y` gives
+$`\|f x - f y\| \le B \|x - y\|^{\alpha}`; away from it, $`\|x\| < 2 \|x - y\|` and the bound on
+{lean}`f` does. -/
 theorem holderOnWith_ball_of_norm_le_rpow_of_norm_fderiv_le_rpow {f : E → F} {r : ℝ}
     {A B α : ℝ≥0} (hα : α ≤ 1) (h0 : f 0 = 0)
     (hf : ∀ z ∈ ball (0 : E) r, z ≠ 0 → DifferentiableAt ℝ f z)
@@ -394,8 +409,8 @@ theorem holderOnWith_ball_of_norm_le_rpow_of_norm_fderiv_le_rpow {f : E → F} {
       _ ≤ A * ‖x‖ ^ (α : ℝ) + A * ‖y‖ ^ (α : ℝ) := add_le_add (hfA x hx) (hfA y hy)
       _ ≤ (B + 4 * A) * ‖x - y‖ ^ (α : ℝ) := by nlinarith
 
-/-- The comparison function of the radial estimate: for `s < R` and `α ≠ 0`, the derivative of
-`s ↦ (M / α) (A - (R - s)^α)` is `M (R - s)^(α - 1)`. -/
+/-- The comparison function of the radial estimate: for $`s < R` and $`\alpha \ne 0`, the derivative
+of $`s \mapsto (M / \alpha) (A - (R - s)^{\alpha})` is $`M (R - s)^{\alpha - 1}`. -/
 private theorem hasDerivAt_div_mul_sub_rpow {M α R s : ℝ} (A : ℝ) (hα : α ≠ 0) (hs : s < R) :
     HasDerivAt (fun s ↦ M / α * (A - (R - s) ^ α)) (M * (R - s) ^ (α - 1)) s := by
   have h := (((hasDerivAt_id' s).const_sub R).rpow_const (p := α) (Or.inl (by
@@ -403,9 +418,10 @@ private theorem hasDerivAt_div_mul_sub_rpow {M α R s : ℝ} (A : ℝ) (hα : α
   convert h using 1
   field_simp
 
-/-- Along a ray from the centre of the ball `B_R(x₀)`, a function whose derivative is at most
-`M (R - dist x x₀)^(α - 1)` moves by at most `(M / α) (R - ρ)^α` between the point at distance `ρ`
-from the centre and the point `z`, since the bound integrates to `(M / α) (R - s)^α`. -/
+/-- Along a ray from the centre of the ball $`B_R(x_0)`, a function whose derivative is at most
+$`M (R - \operatorname{dist} x x_0)^{\alpha - 1}` moves by at most
+$`(M / \alpha) (R - \rho)^{\alpha}` between the point at distance {lean}`ρ` from the centre and the
+point {lean}`z`, since the bound integrates to $`(M / \alpha) (R - s)^{\alpha}`. -/
 private theorem norm_sub_le_of_norm_fderiv_le_mul_rpow_of_mem_ball {g : E → F} {x₀ z : E}
     {R ρ : ℝ} {M α : ℝ≥0} (hα : 0 < α) (hα1 : α ≤ 1) (hg : DifferentiableOn ℝ g (ball x₀ R))
     (hM : ∀ x ∈ ball x₀ R, ‖fderiv ℝ g x‖ ≤ M * (R - dist x x₀) ^ ((α : ℝ) - 1))
@@ -461,10 +477,12 @@ private theorem norm_sub_le_of_norm_fderiv_le_mul_rpow_of_mem_ball {g : E → F}
         exact Real.rpow_le_rpow_of_nonpos (by linarith) (by linarith [hγdist hs0])
           (by linarith [show (α : ℝ) ≤ 1 by exact_mod_cast hα1])
 
-/-- Under the derivative bound `M (R - dist x x₀)^(α - 1)` on `B_R(x₀)`, every point `z` of the
-ball has a point `z'` of the smaller closed ball `closedBall x₀ ρ`, for `0 ≤ ρ ≤ R`, within
-distance `R - ρ` of `z` and with `‖g z - g z'‖ ≤ (M / α) (R - ρ)^α`: the point `z` itself if it
-already lies there, and otherwise the point at distance `ρ` from `x₀` on the ray through `z`. -/
+/-- Under the derivative bound $`M (R - \operatorname{dist} x x_0)^{\alpha - 1}` on $`B_R(x_0)`,
+every point {lean}`z` of the ball has a point $`z'` of the smaller closed ball
+{lean}`closedBall x₀ ρ`, for $`0 \le \rho \le R`, within distance $`R - \rho` of {lean}`z` and with
+$`\|g z - g z'\| \le (M / \alpha) (R - \rho)^{\alpha}`: the point {lean}`z` itself if it already
+lies there, and otherwise the point at distance {lean}`ρ` from {lean}`x₀` on the ray through
+{lean}`z`. -/
 private theorem exists_mem_closedBall_norm_sub_le_of_norm_fderiv_le_mul_rpow {g : E → F}
     {x₀ z : E} {R ρ : ℝ} {M α : ℝ≥0} (hα : 0 < α) (hα1 : α ≤ 1)
     (hg : DifferentiableOn ℝ g (ball x₀ R))
@@ -489,8 +507,9 @@ private theorem exists_mem_closedBall_norm_sub_le_of_norm_fderiv_le_mul_rpow {g 
       one_mul, div_mul_cancel₀ _ hd0]
     linarith
 
-/-- Under the derivative bound `M (R - dist x x₀)^(α - 1)` on `B_R(x₀)`, with `α ≤ 1`, the
-function is `M δ^(α - 1)`-Lipschitz on the closed ball of radius `R - δ`, for `δ > 0`. -/
+/-- Under the derivative bound $`M (R - \operatorname{dist} x x_0)^{\alpha - 1}` on $`B_R(x_0)`,
+with $`\alpha \le 1`, the function is $`M \delta^{\alpha - 1}`-Lipschitz on the closed ball of
+radius $`R - \delta`, for $`\delta > 0`. -/
 private theorem norm_sub_le_of_mem_closedBall_of_norm_fderiv_le_mul_rpow {g : E → F}
     {x₀ w₁ w₂ : E} {R δ : ℝ} {M α : ℝ≥0} (hα1 : α ≤ 1) (hg : DifferentiableOn ℝ g (ball x₀ R))
     (hM : ∀ x ∈ ball x₀ R, ‖fderiv ℝ g x‖ ≤ M * (R - dist x x₀) ^ ((α : ℝ) - 1)) (hδ : 0 < δ)
@@ -503,10 +522,11 @@ private theorem norm_sub_le_of_mem_closedBall_of_norm_fderiv_le_mul_rpow {g : E 
   exact Real.rpow_le_rpow_of_nonpos hδ (by linarith [mem_closedBall.1 hw])
     (by linarith [show (α : ℝ) ≤ 1 by exact_mod_cast hα1])
 
-/-- **The lemma of Hardy and Littlewood.** A function differentiable on the ball `B_R(x₀)` whose
-derivative grows at most like `M (R - dist x x₀)^(α - 1)` towards the boundary, with
-`0 < α ≤ 1`, is `α`-Hölder on `B_R(x₀)` with constant `(3 + 2 / α) M`. For instance, a
-holomorphic function on the unit disc with `|f'(z)| ≤ M (1 - |z|)^(α - 1)` is `α`-Hölder there. -/
+/-- *The lemma of Hardy and Littlewood.* A function differentiable on the ball $`B_R(x_0)` whose
+derivative grows at most like $`M (R - \operatorname{dist} x x_0)^{\alpha - 1}` towards the
+boundary, with $`0 < \alpha \le 1`, is {lean}`α`-Hölder on $`B_R(x_0)` with constant
+$`(3 + 2 / \alpha) M`. For instance, a holomorphic function on the unit disc with
+$`|f'(z)| \le M (1 - |z|)^{\alpha - 1}` is {lean}`α`-Hölder there. -/
 theorem holderOnWith_ball_of_norm_fderiv_le_mul_rpow {g : E → F} {x₀ : E} {R : ℝ}
     {M α : ℝ≥0} (hα : 0 < α) (hα1 : α ≤ 1) (hg : DifferentiableOn ℝ g (ball x₀ R))
     (hM : ∀ x ∈ ball x₀ R, ‖fderiv ℝ g x‖ ≤ M * (R - dist x x₀) ^ ((α : ℝ) - 1)) :
@@ -560,8 +580,8 @@ theorem holderOnWith_ball_of_norm_fderiv_le_mul_rpow {g : E → F} {x₀ : E} {R
 
 end TauCeti
 
-/-- A function that is `C¹` on a compact convex set is `α`-Hölder there for every `α ≤ 1`: it is
-Lipschitz and bounded on that set. -/
+/-- A function that is $`C^1` on a compact convex set is {lean}`α`-Hölder there for every
+$`\alpha \le 1`: it is Lipschitz and bounded on that set. -/
 theorem ContDiffOn.exists_holderOnWith {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {s : Set E} {g : E → F} (hg : ContDiffOn ℝ 1 g s)
     (hs : Convex ℝ s) (hs' : IsCompact s) {α : ℝ≥0} (hα : α ≤ 1) :
@@ -571,9 +591,10 @@ theorem ContDiffOn.exists_holderOnWith {E F : Type*} [NormedAddCommGroup E] [Nor
   exact ⟨_, hK.holderOnWith_of_norm_le (M := M.toNNReal)
     (fun x hx ↦ (hM x hx).trans (Real.le_coe_toNNReal M)) hα⟩
 
-/-- A `C¹` map after an `r`-Hölder map is `r`-Hölder: if `f` is `r`-Hölder on `s` with values in
-a compact convex set `t`, then `g ∘ f` is `r`-Hölder on `s` for every map `g` that is `C¹` on `t`,
-since `g` is Lipschitz there. -/
+/-- A $`C^1` map after an {lean}`r`-Hölder map is {lean}`r`-Hölder: if {lean}`f` is {lean}`r`-Hölder
+on {lean}`s` with values in a compact convex set {lean}`t`, then $`g \circ f` is {lean}`r`-Hölder on
+{lean}`s` for every map {lean}`g` that is $`C^1` on {lean}`t`, since {lean}`g` is Lipschitz there.
+-/
 theorem ContDiffOn.exists_holderOnWith_comp {X E F : Type*} [PseudoEMetricSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {g : E → F}
     {t : Set E} (hg : ContDiffOn ℝ 1 g t) (ht : Convex ℝ t) (ht' : IsCompact t) {f : X → E}

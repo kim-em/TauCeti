@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.BilinearForm.End
 
+set_option doc.verso true
+
 /-!
 # Eigenbasis evaluation for real bilinear forms
 

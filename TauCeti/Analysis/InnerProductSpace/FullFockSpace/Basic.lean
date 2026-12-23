@@ -10,70 +10,81 @@ public import TauCeti.Analysis.InnerProductSpace.Positive.VectorFunctional
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import TauCeti.Analysis.InnerProductSpace.OrthogonalFamily
 import TauCeti.Analysis.InnerProductSpace.RangeProjection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Creation, annihilation, and field operators on full Fock space
 
 On the full Fock space `FullFockSpace 𝕜 H` (`𝓕(H) = 𝕜 Ω ⊕ ⊕_{n ≥ 1} H^{\widehat{⊗} n}`, defined
-in `TauCeti.Analysis.InnerProductSpace.FullFockSpace.Defs`), we construct the vacuum state
+in {module}`TauCeti.Analysis.InnerProductSpace.FullFockSpace.Defs`), we construct the vacuum state
 infrastructure, the left creation and annihilation operators, and the self-adjoint field operators:
 
-* **Left creation** `FullFockSpace.creation 𝕜 h` (`ℓ(h)`), sending `Ω ↦ h` and
-  `x₁ ⊗ ⋯ ⊗ xₙ ↦ h ⊗ x₁ ⊗ ⋯ ⊗ xₙ`. Each `creation 𝕜 h` is `‖h‖` times an isometry on the entire
-  Fock space (`‖creation 𝕜 h x‖ = ‖h‖ * ‖x‖`), so `creationₗᵢ 𝕜 H` embeds `H` linearly and
-  isometrically into `FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H`.
-* **Left annihilation** `FullFockSpace.annihilation 𝕜 h` (`ℓ(h)*`), defined as the Hilbert-space
-  adjoint of `creation 𝕜 h`. It annihilates the vacuum (`annihilation 𝕜 h vacuum = 0`) and
-  satisfies the Cuntz–Toeplitz relation `annihilation 𝕜 h ∘L creation 𝕜 k = ⟪h, k⟫_𝕜 • id`.
-* **Vacuum functional and field operators.** Pairing bounded operators against `vacuum` defines the
-  normalized positive linear functional `FullFockSpace.vacuumState 𝕜 H` (`T ↦ ⟪Ω, T Ω⟫_𝕜`), and for
-  each `h : H` the sum `FullFockSpace.field 𝕜 h = creation 𝕜 h + annihilation 𝕜 h` (`ℓ(h) + ℓ(h)*`)
-  is self-adjoint of exact operator norm `2 * ‖h‖`, `ℝ`-linear in `h`, and satisfies
-  `vacuumState 𝕜 H (field 𝕜 h * field 𝕜 k) = ⟪h, k⟫_𝕜`.
+* *Left creation* `FullFockSpace.creation 𝕜 h` ($`\mathcal{l}(h)`), sending $`\Omega \mapsto h` and
+  $`x_1 \otimes \cdots \otimes x_n \mapsto h \otimes x_1 \otimes \cdots \otimes x_n`. Each
+  `creation 𝕜 h` is $`\|h\|` times an isometry on the entire Fock space
+  (`‖creation 𝕜 h x‖ = ‖h‖ * ‖x‖`), so `creationₗᵢ 𝕜 H` embeds $`H` linearly and isometrically into
+  `FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H`.
+* *Left annihilation* `FullFockSpace.annihilation 𝕜 h` ($`\mathcal{l}(h)^*`), defined as the
+  Hilbert-space adjoint of `creation 𝕜 h`. It annihilates the vacuum (`annihilation 𝕜 h vacuum = 0`)
+  and satisfies the Cuntz–Toeplitz relation `annihilation 𝕜 h ∘L creation 𝕜 k = ⟪h, k⟫_𝕜 • id`.
+* *Vacuum functional and field operators.* Pairing bounded operators against
+  {forward (full := TauCeti.FullFockSpace.vacuum)}`vacuum` defines the normalized positive linear
+  functional `FullFockSpace.vacuumState 𝕜 H` (`T ↦ ⟪Ω, T Ω⟫_𝕜`), and for each $`h : H` the sum
+  `FullFockSpace.field 𝕜 h = creation 𝕜 h + annihilation 𝕜 h` ($`\mathcal{l}(h) + \mathcal{l}(h)^*`)
+  is self-adjoint of exact operator norm $`2 \cdot \|h\|`, $`\mathbb{R}`-linear in $`h`, and
+  satisfies `vacuumState 𝕜 H (field 𝕜 h * field 𝕜 k) = ⟪h, k⟫_𝕜`.
 
 Finite pure tensor words `FullFockSpace.wordVector 𝕜 [h₁, …, hₙ] = h₁ ⊗ ⋯ ⊗ hₙ` span a dense
-subspace of `FullFockSpace 𝕜 H`. Unit vectors in `H` induce creation isometries and orthogonal range
-projections, finite orthonormal sums of creation range projections are self-adjoint projections, and
-for a `HilbertBasis` `b` of `H` the range projections `creation 𝕜 (b i) ∘L annihilation 𝕜 (b i)` sum
-in the strong operator topology to `1 - vacuumProj`.
+subspace of `FullFockSpace 𝕜 H`. Unit vectors in $`H` induce creation isometries and orthogonal
+range projections, finite orthonormal sums of creation range projections are self-adjoint
+projections, and for a {name}`HilbertBasis` $`b` of $`H` the range projections
+`creation 𝕜 (b i) ∘L annihilation 𝕜 (b i)` sum in the strong operator topology to `1 - vacuumProj`.
 
-Free (left) gauge (conservation) operators `Λ(T)`, acting on the first tensor factor of
-`FullFockSpace 𝕜 H`, are developed in `TauCeti.Analysis.InnerProductSpace.FullFockSpace.Gauge`.
+Free (left) gauge (conservation) operators $`\Lambda(T)`, acting on the first tensor factor of
+`FullFockSpace 𝕜 H`, are developed in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.FullFockSpace.Gauge`.
 
 ## Main definitions
 
-* `TauCeti.FullFockSpace.vacuum`, `TauCeti.FullFockSpace.vacuumProj`,
-  `TauCeti.FullFockSpace.vacuumState`: the unit vacuum vector `Ω`, the orthogonal projection onto
-  `𝕜 ∙ Ω`, and the normalized positive vacuum functional `T ↦ ⟪vacuum, T vacuum⟫_𝕜`.
-* `TauCeti.FullFockSpace.creation`, `TauCeti.FullFockSpace.creationₗᵢ`: left creation operators and
-  their bundled linear isometric embedding.
-* `TauCeti.FullFockSpace.annihilation`, `TauCeti.FullFockSpace.annihilationₗᵢ`: left annihilation
-  operators and their bundled conjugate-linear isometric embedding.
-* `TauCeti.FullFockSpace.field`: the self-adjoint field operator `creation 𝕜 h + annihilation 𝕜 h`.
-* `TauCeti.FullFockSpace.wordVector`: pure tensor words `h₁ ⊗ ⋯ ⊗ hₙ` indexed by `List H`.
+* {forward}`TauCeti.FullFockSpace.vacuum`, {forward}`TauCeti.FullFockSpace.vacuumProj`,
+  {forward}`TauCeti.FullFockSpace.vacuumState`: the unit vacuum vector $`\Omega`, the orthogonal
+  projection onto $`\mathbb{k} \cdot \Omega`, and the normalized positive vacuum functional
+  `T ↦ ⟪vacuum, T vacuum⟫_𝕜`.
+* {forward}`TauCeti.FullFockSpace.creation`, {forward}`TauCeti.FullFockSpace.creationₗᵢ`: left
+  creation operators and their bundled linear isometric embedding.
+* {forward}`TauCeti.FullFockSpace.annihilation`, {forward}`TauCeti.FullFockSpace.annihilationₗᵢ`:
+  left annihilation operators and their bundled conjugate-linear isometric embedding.
+* {forward}`TauCeti.FullFockSpace.field`: the self-adjoint field operator
+  `creation 𝕜 h + annihilation 𝕜 h`.
+* {forward}`TauCeti.FullFockSpace.wordVector`: pure tensor words $`h_1 \otimes \cdots \otimes h_n`
+  indexed by {forward_lean}`List H`.
 
 ## Main results
 
-* `TauCeti.FullFockSpace.norm_creation`, `TauCeti.FullFockSpace.norm_annihilation`: exact operator
-  norms `‖ℓ(h)‖ = ‖h‖` and `‖ℓ(h)*‖ = ‖h‖`.
-* `TauCeti.FullFockSpace.annihilation_comp_creation`: the Cuntz–Toeplitz identity
+* {forward}`TauCeti.FullFockSpace.norm_creation`,
+  {forward}`TauCeti.FullFockSpace.norm_annihilation`: exact operator norms
+  $`\|\mathcal{l}(h)\| = \|h\|` and $`\|\mathcal{l}(h)\cdot\| = \|h\|`.
+* {forward}`TauCeti.FullFockSpace.annihilation_comp_creation`: the Cuntz–Toeplitz identity
   `ℓ(h)* ∘L ℓ(k) = ⟪h, k⟫ • id`.
-* `TauCeti.FullFockSpace.topologicalClosure_span_range_wordVector`: finite tensor words span a
-  dense subspace of `FullFockSpace 𝕜 H`.
-* `TauCeti.FullFockSpace.norm_creation_add_annihilation`, `TauCeti.FullFockSpace.norm_field`:
-  `‖ℓ(h) + ℓ(h)*‖ = 2 * ‖h‖`.
-* `TauCeti.FullFockSpace.creation_comp_annihilation_eq_starProjection`: for a unit vector `h`,
-  `ℓ(h) ∘L ℓ(h)*` is the orthogonal projection onto `(creation 𝕜 h).range`.
-* `HilbertBasis.hasSum_creation_comp_annihilation`: for a `HilbertBasis` `b`,
+* {forward}`TauCeti.FullFockSpace.topologicalClosure_span_range_wordVector`: finite tensor words
+  span a dense subspace of `FullFockSpace 𝕜 H`.
+* {forward}`TauCeti.FullFockSpace.norm_creation_add_annihilation`,
+  {forward}`TauCeti.FullFockSpace.norm_field`:
+  $`\|\mathcal{l}(h) + \mathcal{l}(h)\cdot\| = 2 \cdot \|h\|`.
+* {forward}`TauCeti.FullFockSpace.creation_comp_annihilation_eq_starProjection`: for a unit vector
+  $`h`, `ℓ(h) ∘L ℓ(h)*` is the orthogonal projection onto `(creation 𝕜 h).range`.
+* {forward}`HilbertBasis.hasSum_creation_comp_annihilation`: for a {name}`HilbertBasis` $`b`,
   `∑' i, ℓ(b i) ℓ(b i)* x = (1 - P_Ω) x` in norm for every `x : FullFockSpace 𝕜 H`.
 
 ## References
 
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, CRM Monograph Series, Vol. 1,
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, CRM Monograph Series, Vol. 1,
   American Mathematical Society, 1992, §2.6.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, London Mathematical
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, London Mathematical
   Society Lecture Note Series, Vol. 335, Cambridge University Press, 2006, Lecture 7.
-* K. R. Parthasarathy, *An Introduction to Quantum Stochastic Calculus*, Birkhäuser, 1992, §II.19.
+* K. R. Parthasarathy, _An Introduction to Quantum Stochastic Calculus_, Birkhäuser, 1992, §II.19.
 -/
 
 public section
@@ -95,7 +106,8 @@ variable {𝕜 : Type u} {H : Type v} [RCLike 𝕜] [NormedAddCommGroup H] [Inne
 
 /-! ### The vacuum vector and vacuum projection -/
 
-/-- The unit *vacuum vector* `Ω ∈ 𝓕(H)`, supported in tensor grade `0` with scalar value `1`. -/
+/-- The unit _vacuum vector_ $`\Omega \in \mathcal{F}(H)`, supported in tensor grade $`0` with
+scalar value $`1`. -/
 def vacuum : FullFockSpace 𝕜 H :=
   lp.single 2 0 ((CompletedTensorPower.zeroEquiv 𝕜 H).symm 1)
 
@@ -133,7 +145,7 @@ theorem inner_vacuum_left (x : FullFockSpace 𝕜 H) :
   rw [vacuum, lp.inner_single_left, ← (CompletedTensorPower.zeroEquiv 𝕜 H).inner_map_map]
   simp
 
-/-- The orthogonal projection $P_\Omega(x) = \langle \Omega, x \rangle \Omega$ onto the vacuum
+/-- The orthogonal projection $`P_\Omega(x) = \langle \Omega, x \rangle \Omega` onto the vacuum
 line `𝕜 ∙ vacuum`. -/
 def vacuumProj : FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H :=
   InnerProductSpace.rankOne 𝕜 (vacuum : FullFockSpace 𝕜 H) (vacuum : FullFockSpace 𝕜 H)
@@ -176,7 +188,7 @@ theorem star_vacuumProj :
     star (vacuumProj : FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H) = vacuumProj :=
   adjoint_vacuumProj
 
-/-- `vacuumProj` agrees with the submodule orthogonal projection onto `𝕜 ∙ vacuum`. -/
+/-- {name}`vacuumProj` agrees with the submodule orthogonal projection onto `𝕜 ∙ vacuum`. -/
 theorem vacuumProj_eq_starProjection :
     (vacuumProj : FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H) =
       (𝕜 ∙ (vacuum : FullFockSpace 𝕜 H)).starProjection := by
@@ -194,7 +206,7 @@ end Vacuum
 
 section Creation
 
-/-- Tensoring on the left by `h : H` from grade `n` to grade `n + 1`. -/
+/-- Tensoring on the left by $`h : H` from grade {lean}`n` to grade $`n + 1`. -/
 private def stepCreation (𝕜 : Type u) {H : Type v} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] (h : H) (n : ℕ) :
     CompletedTensorPower 𝕜 H n →L[𝕜] CompletedTensorPower 𝕜 H (n + 1) :=
@@ -253,8 +265,8 @@ private theorem memℓp_creationRaw (h : H) (x : FullFockSpace 𝕜 H) :
 
 end
 
-/-- The *left creation operator* `ℓ(h)` on `FullFockSpace 𝕜 H`, shifting each grade `n` to grade
-`n + 1` by tensoring on the left with `h`. -/
+/-- The _left creation operator_ $`\mathcal{l}(h)` on {lean}`FullFockSpace 𝕜 H`, shifting each grade
+$`n` to grade $`n + 1` by tensoring on the left with {lean}`h`. -/
 def creation (𝕜 : Type u) {H : Type v} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] (h : H) :
     FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H :=
@@ -323,7 +335,7 @@ theorem norm_creation_apply (h : H) (x : FullFockSpace 𝕜 H) :
     inner_self_eq_norm_sq_to_K]
   simp [mul_pow]
 
-/-- Left creation `ℓ(h)` has exact operator norm `‖h‖`. -/
+/-- Left creation $`\mathcal{l}(h)` has exact operator norm $`\|h\|`. -/
 @[simp]
 theorem norm_creation (h : H) : ‖creation 𝕜 h‖ = ‖h‖ := by
   refine le_antisymm (ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg h) fun x =>
@@ -344,8 +356,8 @@ theorem creation_smul (c : 𝕜) (h : H) : creation 𝕜 (c • h) = c • creat
 
 end
 
-/-- Left creation as a linear isometric embedding of `H` into the bounded operators on
-`FullFockSpace 𝕜 H`. -/
+/-- Left creation as a linear isometric embedding of {lean}`H` into the bounded operators on
+{lean}`FullFockSpace 𝕜 H`. -/
 def creationₗᵢ (𝕜 : Type u) (H : Type v) [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] :
     H →ₗᵢ[𝕜] FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H where
@@ -373,7 +385,8 @@ theorem creation_neg (h : H) : creation 𝕜 (-h) = -creation 𝕜 h :=
 theorem creation_sub (h k : H) : creation 𝕜 (h - k) = creation 𝕜 h - creation 𝕜 k :=
   (creationₗᵢ 𝕜 H).map_sub h k
 
-/-- For a unit vector `h`, left creation `creation 𝕜 h` is an isometry on `FullFockSpace 𝕜 H`. -/
+/-- For a unit vector {lean}`h`, left creation {lean}`creation 𝕜 h` is an isometry on
+{lean}`FullFockSpace 𝕜 H`. -/
 theorem isometry_creation {h : H} (hh : ‖h‖ = 1) : Isometry (creation 𝕜 h) :=
   AddMonoidHomClass.isometry_of_norm (creation 𝕜 h) fun x => by simp [hh]
 
@@ -405,15 +418,15 @@ end Creation
 
 section Annihilation
 
-/-- The *left annihilation operator* `ℓ(h)*` on `FullFockSpace 𝕜 H`, defined as the Hilbert-space
-adjoint of `creation 𝕜 h`. -/
+/-- The _left annihilation operator_ $`\mathcal{l}(h)^*` on {lean}`FullFockSpace 𝕜 H`, defined as
+the Hilbert-space adjoint of {lean}`creation 𝕜 h`. -/
 def annihilation (𝕜 : Type u) {H : Type v} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] (h : H) :
     FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H :=
   (creation 𝕜 h).adjoint
 
-/-- Left annihilation as a conjugate-linear isometric embedding of `H` into the bounded operators
-on `FullFockSpace 𝕜 H`. -/
+/-- Left annihilation as a conjugate-linear isometric embedding of {lean}`H` into the bounded
+operators on {lean}`FullFockSpace 𝕜 H`. -/
 def annihilationₗᵢ (𝕜 : Type u) (H : Type v) [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] :
     H →ₗᵢ⋆[𝕜] FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H :=
@@ -473,7 +486,7 @@ theorem annihilation_sub (h k : H) :
     annihilation 𝕜 (h - k) = annihilation 𝕜 h - annihilation 𝕜 k :=
   (annihilationₗᵢ 𝕜 H).map_sub h k
 
-/-- Left annihilation `ℓ(h)*` has exact operator norm `‖h‖`. -/
+/-- Left annihilation $`\mathcal{l}(h)^*` has exact operator norm $`\|h\|`. -/
 @[simp]
 theorem norm_annihilation (h : H) : ‖annihilation 𝕜 h‖ = ‖h‖ :=
   (annihilationₗᵢ 𝕜 H).norm_map h
@@ -490,7 +503,7 @@ theorem annihilation_comp_vacuumProj (h : H) :
   ext x : 1
   simp [vacuumProj_apply]
 
-/-- **Cuntz–Toeplitz relation** on full Fock space: `ℓ(h)* ∘L ℓ(k) = ⟪h, k⟫ • id`. -/
+/-- *Cuntz–Toeplitz relation* on full Fock space: `ℓ(h)* ∘L ℓ(k) = ⟪h, k⟫ • id`. -/
 @[simp]
 theorem annihilation_comp_creation (h k : H) :
     annihilation 𝕜 h ∘L creation 𝕜 k =
@@ -518,8 +531,8 @@ end Annihilation
 
 section Words
 
-/-- The pure tensor word `h₁ ⊗ ⋯ ⊗ hₙ ∈ 𝓕(H)` attached to a list `w = [h₁, …, hₙ] : List H`,
-with `wordVector 𝕜 [] = vacuum`. -/
+/-- The pure tensor word $`h_1 \otimes \cdots \otimes h_n \in \mathcal{F}(H)` attached to a list
+`w = [h₁, …, hₙ] : List H`, with `wordVector 𝕜 [] = vacuum`. -/
 def wordVector (𝕜 : Type u) {H : Type v} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] (w : List H) : FullFockSpace 𝕜 H :=
   w.foldr (fun h x => creation 𝕜 h x) vacuum
@@ -594,7 +607,7 @@ private theorem creation_mem_topologicalClosure_span_range_wordVector (h : H)
     ((Submodule.isClosed_topologicalClosure _).preimage (creation 𝕜 h).continuous) hy
 
 /-- Finite linear combinations of pure tensor words `wordVector 𝕜 w` (`w : List H`) are dense in
-`FullFockSpace 𝕜 H`. -/
+{lean}`FullFockSpace 𝕜 H`. -/
 theorem topologicalClosure_span_range_wordVector :
     (Submodule.span 𝕜 (Set.range (wordVector 𝕜 (H := H)))).topologicalClosure = ⊤ := by
   set M := (Submodule.span 𝕜 (Set.range (wordVector 𝕜 (H := H)))).topologicalClosure
@@ -641,7 +654,7 @@ end
 
 end Words
 
-/-! ### Exact operator norm of self-adjoint field operators `ℓ(h) + ℓ(h)*` -/
+/-! ### Exact operator norm of self-adjoint field operators $`\mathcal{l}(h) + \mathcal{l}(h)^*` -/
 
 section FieldNorm
 
@@ -712,7 +725,8 @@ private theorem two_le_norm_creation_add_annihilation_of_norm_eq_one {e : H} (he
   have hN' : ‖S‖ < (N : ℝ) * (2 - ‖S‖) := (div_lt_iff₀ hpos).mp hN
   linarith [hbound N]
 
-/-- The self-adjoint field operator `ℓ(h) + ℓ(h)*` has exact operator norm `2 * ‖h‖`. -/
+/-- The self-adjoint field operator $`\mathcal{l}(h) + \mathcal{l}(h)^*` has exact operator norm
+$`2 \cdot \|h\|`. -/
 @[simp]
 theorem norm_creation_add_annihilation (h : H) :
     ‖creation 𝕜 h + annihilation 𝕜 h‖ = 2 * ‖h‖ := by
@@ -744,9 +758,10 @@ end FieldNorm
 
 section VacuumState
 
-/-- The normalized *vacuum functional* `T ↦ ⟪vacuum, T vacuum⟫_𝕜` on bounded operators on
-`FullFockSpace 𝕜 H`, bundled as a positive linear map for the Loewner partial order. When `𝕜 = ℂ`
-and `H` is complete, this is the vacuum vector state on the C⋆-algebra `𝓑(𝓕(H))`. -/
+/-- The normalized _vacuum functional_ `T ↦ ⟪vacuum, T vacuum⟫_𝕜` on bounded operators on
+{lean}`FullFockSpace 𝕜 H`, bundled as a positive linear map for the Loewner partial order. When
+$`\mathbb{k} = \mathbb{C}` and {lean}`H` is complete, this is the vacuum vector state on the
+C⋆-algebra $`\mathcal{B}(\mathcal{F}(H))`. -/
 def vacuumState (𝕜 : Type u) (H : Type v) [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] :
     (FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H) →ₚ[𝕜] 𝕜 :=
@@ -816,8 +831,8 @@ end VacuumState
 
 section Field
 
-/-- The self-adjoint *field* (or *position*) operator `s(h) = ℓ(h) + ℓ(h)*` on
-`FullFockSpace 𝕜 H`. -/
+/-- The self-adjoint _field_ (or _position_) operator $`s(h) = \mathcal{l}(h) + \mathcal{l}(h)^*` on
+{lean}`FullFockSpace 𝕜 H`. -/
 def field (𝕜 : Type u) {H : Type v} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] (h : H) :
     FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H :=
@@ -917,7 +932,7 @@ end
 
 end Field
 
-/-! ### Creation range projections and the strong sum over a `HilbertBasis` -/
+/-! ### Creation range projections and the strong sum over a {name}`HilbertBasis` -/
 
 section RangeProjections
 
@@ -940,7 +955,8 @@ theorem isIdempotentElem_creation_comp_annihilation {h : H} (hh : ‖h‖ = 1) :
     inner_self_eq_norm_sq_to_K, hh]
   simp
 
-/-- For a unit vector `h`, `creation 𝕜 h ∘L annihilation 𝕜 h` is a self-adjoint projection. -/
+/-- For a unit vector {lean}`h`, {lean}`creation 𝕜 h ∘L annihilation 𝕜 h` is a self-adjoint
+projection. -/
 theorem isStarProjection_creation_comp_annihilation {h : H} (hh : ‖h‖ = 1) :
     IsStarProjection (creation 𝕜 h ∘L annihilation 𝕜 h) :=
   ⟨isIdempotentElem_creation_comp_annihilation hh, isSelfAdjoint_creation_comp_annihilation h⟩
@@ -951,7 +967,7 @@ theorem creation_comp_annihilation_comp_eq_zero_of_inner_eq_zero {h k : H}
   ext x : 1
   simp [ContinuousLinearMap.comp_apply, horth]
 
-/-- For every `h : H`, the range of `creation 𝕜 h` is closed in `FullFockSpace 𝕜 H`. -/
+/-- For every $`h : H`, the range of {lean}`creation 𝕜 h` is closed in {lean}`FullFockSpace 𝕜 H`. -/
 instance isClosed_range_creation (h : H) :
     IsClosed ((creation 𝕜 h).range : Set (FullFockSpace 𝕜 H)) := by
   rcases eq_or_ne h 0 with rfl | hh
@@ -961,8 +977,8 @@ instance isClosed_range_creation (h : H) :
         simp [dist_eq_norm, ← map_sub, inv_mul_cancel_left₀ (norm_ne_zero_iff.mpr hh)]
     exact hanti.isClosed_range (creation 𝕜 h).uniformContinuous
 
-/-- For a unit vector `h`, `creation 𝕜 h ∘L annihilation 𝕜 h` is the orthogonal projection onto the
-closed range of `creation 𝕜 h`. -/
+/-- For a unit vector {lean}`h`, {lean}`creation 𝕜 h ∘L annihilation 𝕜 h` is the orthogonal
+projection onto the closed range of {lean}`creation 𝕜 h`. -/
 theorem creation_comp_annihilation_eq_starProjection {h : H} (hh : ‖h‖ = 1) :
     creation 𝕜 h ∘L annihilation 𝕜 h = (creation 𝕜 h).range.starProjection :=
   ContinuousLinearMap.comp_adjoint_eq_starProjection_range (isometry_creation hh)
@@ -980,8 +996,8 @@ open TauCeti TauCeti.FullFockSpace
 variable {ι : Type*} {𝕜 : Type u} {H : Type v} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- Any finite sum of creation range projections attached to an orthonormal family in `H` is a
-self-adjoint projection on `FullFockSpace 𝕜 H`. -/
+/-- Any finite sum of creation range projections attached to an orthonormal family in {lean}`H` is a
+self-adjoint projection on {lean}`FullFockSpace 𝕜 H`. -/
 theorem _root_.Orthonormal.isStarProjection_sum_creation_comp_annihilation {v : ι → H}
     (hv : Orthonormal 𝕜 v) (s : Finset ι) :
     IsStarProjection (∑ i ∈ s, creation 𝕜 (v i) ∘L annihilation 𝕜 (v i)) := by
@@ -1027,7 +1043,7 @@ private theorem hasSum_creation_comp_annihilation_wordVector
     rw [wordVector_cons, hterm]
     simpa [evalCreation] using hsum
 
-/-- For a `HilbertBasis` `b` of `H`, the pairwise orthogonal range projections
+/-- For a {name}`HilbertBasis` {lean}`b` of {lean}`H`, the pairwise orthogonal range projections
 `creation 𝕜 (b i) ∘L annihilation 𝕜 (b i)` sum in the strong operator topology to
 `1 - vacuumProj`. -/
 theorem _root_.HilbertBasis.hasSum_creation_comp_annihilation
@@ -1050,7 +1066,7 @@ theorem _root_.HilbertBasis.hasSum_creation_comp_annihilation
   | smul c _ _ hy => simpa only [Set.mem_ofPred_eq, map_smul] using hy.const_smul c
 
 /-- Pointwise norm-convergent expansion `(1 - vacuumProj) x = ∑' i, ℓ(b i) ℓ(b i)* x` for a
-`HilbertBasis` `b` of `H`. -/
+{name}`HilbertBasis` {lean}`b` of {lean}`H`. -/
 theorem _root_.HilbertBasis.tsum_creation_comp_annihilation
     (b : _root_.HilbertBasis ι 𝕜 H) (x : FullFockSpace 𝕜 H) :
     (∑' i, (creation 𝕜 (b i) ∘L annihilation 𝕜 (b i)) x) = (1 - vacuumProj) x :=

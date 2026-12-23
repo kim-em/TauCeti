@@ -23,72 +23,88 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Regularity
 import TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Log
 import TauCeti.MeasureTheory.Function.Campanato.BoundedMeanOscillation
 import TauCeti.Topology.Instances.Real.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of Hölder and Campanato spaces
 
-This file computes the basic examples that calibrate the Hölder spaces `C^{k,α}(Ω)` on an open
-set (`TauCeti.CkHolderSpaceOn`), their local counterparts `C^{k,α}_loc(Ω)`
-(`TauCeti.CkHolderSpaceLoc`) and the Campanato spaces `𝓛^{p,λ}(Ω)`
-(`TauCeti.MeasureTheory.campanatoSeminormPow`). They show what the definitions see and which
-hypotheses of the general theorems are needed.
+This file computes the basic examples that calibrate the Hölder spaces $`C^{k,\alpha}(\Omega)` on an
+open set ({name}`TauCeti.CkHolderSpaceOn`), their local counterparts
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` ({name}`TauCeti.CkHolderSpaceLoc`) and the Campanato spaces
+$`\mathcal{L}^{p,\lambda}(\Omega)` ({name}`TauCeti.MeasureTheory.campanatoSeminormPow`). They show
+what the definitions see and which hypotheses of the general theorems are needed.
 
-* **The cusp.** On `(-1, 1)` and for `0 < α ≤ 1`, the function `|x|^α` has `α`-Hölder seminorm
-  exactly `1` (`TauCeti.holderOnWith_abs_rpow_Ioo_iff`); for `α = 1` this is the Lipschitz
-  constant `1` of `|x|` (`TauCeti.lipschitzOnWith_abs_Ioo_iff`). It is `β`-Hölder for no
-  `β > α` (`TauCeti.not_holderOnWith_abs_rpow_Ioo`), so the exponent of a Hölder space measures
-  the sharp order of vanishing.
-* **The seminorm is global.** On `Ω = (-1, 0) ∪ (0, 1)` the sign function is smooth with
-  vanishing derivatives, and it lies in `C^{k,α}(Ω)` for every `k ≥ 1`
-  (`TauCeti.exists_ckHolderSpaceOn_eq_sign`), since only the `k`-th derivative carries a
-  Hölder condition. It does not lie in `C^{0,α}(Ω)` for `α > 0`
-  (`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_sign`): its Hölder quotient across the gap is
-  unbounded. So the inclusion `C^{1,α}(Ω) ⊆ C^{0,α}(Ω)`, which holds on convex open sets
-  (`TauCeti.CkHolderSpaceOn.inclusionSuccL`), fails on this non-convex set. Being constant near
-  each point of `Ω`, the sign function lies in `C^{k,α}_loc(Ω)` for every `k` and every `α`
-  (`TauCeti.exists_ckHolderSpaceLoc_eq_sign`): local seminorms do not see across the gap.
-* **Boundedness.** `1/x` is smooth on `(0, 1)` but lies in no `C^{k,α}((0, 1))`, being unbounded
-  (`TauCeti.not_exists_ckHolderSpaceOn_eq_inv`), while for `α ≤ 1` it lies in every
-  `C^{k,α}_loc((0, 1))` (`TauCeti.exists_ckHolderSpaceLoc_eq_inv`). Likewise `x²` lies in every
-  `C^{k,α}_loc(ℝ)` with `α ≤ 1` (`TauCeti.exists_ckHolderSpaceLoc_eq_sq`), but in no bounded space
-  `C_b^{k,α}(ℝ)` (`TauCeti.CkHolderSpace.not_exists_coe_eq_sq`).
-* **The supremum bound makes the exponents comparable.** For `β ≤ α` the inclusion
-  `C^{k,α} ⊆ C^{k,β}` holds for functions with bounded derivatives on every normed space
-  (`TauCeti.CkHolderSpace.inclusionL`). Without the supremum bound it fails on the whole space:
-  for `0 < α ≤ 1` and a nonzero continuous linear functional `ℓ`, the `k`-th derivative of
-  `|ℓ x| ^ (k + α)` is `β`-Hölder on the whole space exactly for `β = α`
-  (`ContinuousLinearMap.exists_holderWith_iteratedFDeriv_abs_apply_rpow_iff`). So on every
-  nontrivial real normed space, for instance `ℝⁿ` with `n ≥ 1`, some `Cᵏ` function has `α`-Hölder
-  `k`-th derivative and is `β`-Hölder for no other exponent
-  (`TauCeti.exists_contDiff_and_forall_exists_holderWith_iteratedFDeriv_iff`): for `β < α` the
-  Hölder bound fails at infinity, for `β > α` at the origin.
-* **The dimension in Campanato's exponent.** For `n = 1` and `p = 2`, Campanato's
-  characterization `𝓛^{p,n + p α} = C^{0,α}` predicts that `|x|^α` lies in `𝓛^{2,1+2α}((-1, 1))`
-  (`TauCeti.campanatoSeminormPow_abs_rpow_Ioo_ne_top`) and not in `𝓛^{2,2+2α}((-1, 1))`
-  (`TauCeti.campanatoSeminormPow_abs_rpow_Ioo_eq_top`), the space the two-dimensional value
-  `n = 2` of the dimension would give. The second fact is read off from the characterization
-  itself: membership in `𝓛^{2,2+2α}` would make `|x|^α` Hölder of exponent `α + 1/2`.
-* **The endpoint `λ = n`.** On a space of dimension `n` with an additive Haar measure, the
-  function `log ‖x‖` has the same rescaled mean oscillation
-  `r^(-n) ∫_{closedBall 0 r} |u - u_{0,r}|` on every ball centred at the origin
-  (`TauCeti.ofReal_rpow_neg_mul_setLIntegral_log_norm_sub_eq`), and it lies in the Campanato space
-  `𝓛^{1,n}(Ω)` of every set `Ω` (`TauCeti.campanatoSeminormPow_log_norm_ne_top`, with the explicit
-  bound `TauCeti.campanatoSeminormPow_log_norm_le`), because `𝓛^{1,n}` contains the functions of
-  bounded mean oscillation. Yet on no neighbourhood of the origin does it agree almost everywhere
-  with a Hölder function (`TauCeti.not_exists_holderOnWith_ae_eq_log_norm`), since it is
-  unbounded there, and on the whole space it lies in no `𝓛^{1,n+α}` with `α > 0`
-  (`TauCeti.campanatoSeminormPow_univ_log_norm_eq_top`). So Campanato's characterization
-  `𝓛^{p,n + p α} = C^{0,α}` needs `α > 0`.
+* *The cusp.* On $`(-1, 1)` and for $`0 < \alpha \le 1`, the function $`|x|^{\alpha}` has
+  $`\alpha`-Hölder seminorm exactly $`1` ({forward}`TauCeti.holderOnWith_abs_rpow_Ioo_iff`); for
+  $`\alpha = 1` this is the Lipschitz constant $`1` of $`|x|`
+  ({forward}`TauCeti.lipschitzOnWith_abs_Ioo_iff`). It is $`\beta`-Hölder for no $`\beta > \alpha`
+  ({forward}`TauCeti.not_holderOnWith_abs_rpow_Ioo`), so the exponent of a Hölder space measures the
+  sharp order of vanishing.
+* *The seminorm is global.* On $`\Omega = (-1, 0) \cup (0, 1)` the sign function is smooth with
+  vanishing derivatives, and it lies in $`C^{k,\alpha}(\Omega)` for every $`k \ge 1`
+  ({forward}`TauCeti.exists_ckHolderSpaceOn_eq_sign`), since only the $`k`-th derivative carries a
+  Hölder condition. It does not lie in $`C^{0,\alpha}(\Omega)` for $`\alpha > 0`
+  ({forward}`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_sign`): its Hölder quotient across the gap
+  is unbounded. So the inclusion $`C^{1,\alpha}(\Omega) \subseteq C^{0,\alpha}(\Omega)`, which holds
+  on convex open sets ({name}`TauCeti.CkHolderSpaceOn.inclusionSuccL`), fails on this non-convex
+  set. Being constant near each point of $`\Omega`, the sign function lies in
+  $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` for every $`k` and every $`\alpha`
+  ({forward}`TauCeti.exists_ckHolderSpaceLoc_eq_sign`): local seminorms do not see across the gap.
+* *Boundedness.* $`1/x` is smooth on $`(0, 1)` but lies in no $`C^{k,\alpha}((0, 1))`, being
+  unbounded ({forward}`TauCeti.not_exists_ckHolderSpaceOn_eq_inv`), while for $`\alpha \le 1` it
+  lies in every $`C^{k,\alpha}_{\mathrm{loc}}((0, 1))`
+  ({forward}`TauCeti.exists_ckHolderSpaceLoc_eq_inv`). Likewise $`x^2` lies in every
+  $`C^{k,\alpha}_{\mathrm{loc}}(\mathbb{R})` with $`\alpha \le 1`
+  ({forward}`TauCeti.exists_ckHolderSpaceLoc_eq_sq`), but in no bounded space
+  $`C_b^{k,\alpha}(\mathbb{R})`
+  ({name (scope := "TauCeti.Analysis.Holder.Trigonometric")}`TauCeti.CkHolderSpace.not_exists_coe_eq_sq`).
+* *The supremum bound makes the exponents comparable.* For $`\beta \le \alpha` the inclusion
+  $`C^{k,\alpha} \subseteq C^{k,\beta}` holds for functions with bounded derivatives on every normed
+  space
+  ({name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Holder.Inclusion")}`TauCeti.CkHolderSpace.inclusionL`).
+  Without the supremum bound it fails on the whole space: for $`0 < \alpha \le 1` and a nonzero
+  continuous linear functional $`\mathcal{l}`, the $`k`-th derivative of
+  $`|\mathcal{l} x|^{k + \alpha}` is $`\beta`-Hölder on the whole space exactly for
+  $`\beta = \alpha`
+  ({forward}`ContinuousLinearMap.exists_holderWith_iteratedFDeriv_abs_apply_rpow_iff`). So on every
+  nontrivial real normed space, for instance $`\mathbb{R}^n` with $`n \ge 1`, some $`C^k` function
+  has $`\alpha`-Hölder $`k`-th derivative and is $`\beta`-Hölder for no other exponent
+  ({forward}`TauCeti.exists_contDiff_and_forall_exists_holderWith_iteratedFDeriv_iff`): for
+  $`\beta < \alpha` the Hölder bound fails at infinity, for $`\beta > \alpha` at the origin.
+* *The dimension in Campanato's exponent.* For $`n = 1` and $`p = 2`, Campanato's characterization
+  $`\mathcal{L}^{p,n + p \alpha} = C^{0,\alpha}` predicts that $`|x|^{\alpha}` lies in
+  $`\mathcal{L}^{2,1+2\alpha}((-1, 1))`
+  ({forward}`TauCeti.campanatoSeminormPow_abs_rpow_Ioo_ne_top`) and not in
+  $`\mathcal{L}^{2,2+2\alpha}((-1, 1))`
+  ({forward}`TauCeti.campanatoSeminormPow_abs_rpow_Ioo_eq_top`), the space the two-dimensional value
+  $`n = 2` of the dimension would give. The second fact is read off from the characterization
+  itself: membership in $`\mathcal{L}^{2,2+2\alpha}` would make $`|x|^{\alpha}` Hölder of exponent
+  $`\alpha + 1/2`.
+* *The endpoint $`\lambda = n`.* On a space of dimension $`n` with an additive Haar measure, the
+  function $`\log \|x\|` has the same rescaled mean oscillation
+  $`r^{-n} \int_{\operatorname{closedBall}(0, r)} |u - u_{0,r}|` on every ball centred at the origin
+  ({forward}`TauCeti.ofReal_rpow_neg_mul_setLIntegral_log_norm_sub_eq`), and it lies in the
+  Campanato space $`\mathcal{L}^{1,n}(\Omega)` of every set $`\Omega`
+  ({forward}`TauCeti.campanatoSeminormPow_log_norm_ne_top`, with the explicit bound
+  {forward}`TauCeti.campanatoSeminormPow_log_norm_le`), because $`\mathcal{L}^{1,n}` contains the
+  functions of bounded mean oscillation. Yet on no neighbourhood of the origin does it agree almost
+  everywhere with a Hölder function ({forward}`TauCeti.not_exists_holderOnWith_ae_eq_log_norm`),
+  since it is unbounded there, and on the whole space it lies in no $`\mathcal{L}^{1,n+\alpha}` with
+  $`\alpha > 0` ({forward}`TauCeti.campanatoSeminormPow_univ_log_norm_eq_top`). So Campanato's
+  characterization $`\mathcal{L}^{p,n + p \alpha} = C^{0,\alpha}` needs $`\alpha > 0`.
 
-The exponents above one are treated in general beside the definitions: on a preconnected open
-set a Hölder bound of exponent `r > 1` forces constancy (`HolderOnWith.eq_of_one_lt`), so
-`C^{0,α}(Ω)` for `α > 1` consists of constants
-(`TauCeti.CkHolderSpaceOn.apply_eq_apply_of_one_lt`) and so does `𝓛^{p,λ}(Ω)` for `λ > n + p`
-(`TauCeti.MeasureTheory.exists_ae_eq_const_iff_campanatoSeminormPow_ne_top`).
+The exponents above one are treated in general beside the definitions: on a preconnected open set a
+Hölder bound of exponent $`r > 1` forces constancy ({name}`HolderOnWith.eq_of_one_lt`), so
+$`C^{0,\alpha}(\Omega)` for $`\alpha > 1` consists of constants
+({name}`TauCeti.CkHolderSpaceOn.apply_eq_apply_of_one_lt`) and so does
+$`\mathcal{L}^{p,\lambda}(\Omega)` for $`\lambda > n + p`
+({name}`TauCeti.MeasureTheory.exists_ae_eq_const_iff_campanatoSeminormPow_ne_top`).
 
 ## References
 
-* D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 4.1.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, Section 5.1 and Theorem 5.5.
@@ -101,10 +117,11 @@ open scoped ENNReal NNReal Topology
 
 namespace TauCeti
 
-/-! ### The cusp `|x|^α` -/
+/-! ### The cusp $`|x|^{\alpha}` -/
 
-/-- On `(-1, 1)`, for `0 < α ≤ 1`, the cusp `|x|^α` is `α`-Hölder with constant `C` exactly when
-`C ≥ 1`: its `α`-Hölder seminorm on `(-1, 1)` is `1`, attained on the pair `0, 1/2`. -/
+/-- On $`(-1, 1)`, for $`0 < \alpha \le 1`, the cusp $`|x|^{\alpha}` is {lean}`α`-Hölder with
+constant {lean}`C` exactly when $`C \ge 1`: its {lean}`α`-Hölder seminorm on $`(-1, 1)` is $`1`,
+attained on the pair $`0, 1/2`. -/
 theorem holderOnWith_abs_rpow_Ioo_iff {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : α ≤ 1) :
     HolderOnWith C α (fun x : ℝ ↦ |x| ^ (α : ℝ)) (Ioo (-1) 1) ↔ 1 ≤ C := by
   constructor
@@ -122,15 +139,15 @@ theorem holderOnWith_abs_rpow_Ioo_iff {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : �
     simp only [Real.norm_eq_abs] at h
     exact h.mono_const hC
 
-/-- On `(-1, 1)` the absolute value is `C`-Lipschitz exactly when `C ≥ 1`: its Lipschitz constant
-there is `1`. -/
+/-- On $`(-1, 1)` the absolute value is {lean}`C`-Lipschitz exactly when $`C \ge 1`: its Lipschitz
+constant there is $`1`. -/
 theorem lipschitzOnWith_abs_Ioo_iff {C : ℝ≥0} :
     LipschitzOnWith C (fun x : ℝ ↦ |x|) (Ioo (-1) 1) ↔ 1 ≤ C := by
   have h := holderOnWith_abs_rpow_Ioo_iff (C := C) one_pos le_rfl
   simpa only [NNReal.coe_one, Real.rpow_one, holderOnWith_one] using h
 
-/-- On `(-1, 1)`, for `0 < α < β`, the cusp `|x|^α` is not `β`-Hölder: the quotient
-`|x|^α / |x|^β` is unbounded near `0`. -/
+/-- On $`(-1, 1)`, for $`0 < \alpha < \beta`, the cusp $`|x|^{\alpha}` is not {lean}`β`-Hölder: the
+quotient $`|x|^{\alpha} / |x|^{\beta}` is unbounded near $`0`. -/
 theorem not_holderOnWith_abs_rpow_Ioo {α β C : ℝ≥0} (hα : 0 < α) (hαβ : α < β) :
     ¬ HolderOnWith C β (fun x : ℝ ↦ |x| ^ (α : ℝ)) (Ioo (-1) 1) := by
   intro h
@@ -147,20 +164,21 @@ theorem not_holderOnWith_abs_rpow_Ioo {α β C : ℝ≥0} (hα : 0 < α) (hαβ 
   rw [hsplit, ← mul_assoc] at h1
   linarith [mul_lt_mul_of_pos_right hCt hpos]
 
-/-! ### The sign function on `(-1, 0) ∪ (0, 1)` -/
+/-! ### The sign function on $`(-1, 0) \cup (0, 1)` -/
 
 section Sign
 
 variable {Ω : Opens ℝ}
 
-/-- The sign function is constant near each point of a set `Ω` not containing `0`. -/
+/-- The sign function is constant near each point of a set {lean}`Ω` not containing $`0`. -/
 private theorem eventuallyEq_sign (hΩ : (0 : ℝ) ∉ (Ω : Set ℝ)) :
     ∀ x ∈ (Ω : Set ℝ), Real.sign =ᶠ[𝓝 x] fun _ ↦ Real.sign x :=
   fun _ hx ↦ Real.eventually_sign_eq_nhds (ne_of_mem_of_not_mem hx hΩ)
 
-/-- The sign function is not in `C^{0,α}(Ω)` on `Ω = (-1, 0) ∪ (0, 1)` for `α > 0`, although it is
-smooth on `Ω`: the `C^{0,α}(Ω)` seminorm is global on `Ω` and sees across the gap, where the
-Hölder quotient `2 / (2 t)^α` of the sign function at the points `±t` is unbounded. -/
+/-- The sign function is not in $`C^{0,\alpha}(\Omega)` on $`\Omega = (-1, 0) \cup (0, 1)` for
+$`\alpha > 0`, although it is smooth on {lean}`Ω`: the $`C^{0,\alpha}(\Omega)` seminorm is global on
+{lean}`Ω` and sees across the gap, where the Hölder quotient $`2 / (2 t)^{\alpha}` of the sign
+function at the points $`\pm t` is unbounded. -/
 theorem not_exists_ckHolderSpaceOn_zero_eq_sign {α : ℝ≥0} (hα : 0 < α)
     (hΩ : (Ω : Set ℝ) = Ioo (-1) 0 ∪ Ioo 0 1) :
     ¬ ∃ f : CkHolderSpaceOn 0 α Ω ℝ, ∀ x : Ω, f x = Real.sign x := by
@@ -188,10 +206,11 @@ theorem not_exists_ckHolderSpaceOn_zero_eq_sign {α : ℝ≥0} (hα : 0 < α)
   rw [hft, hfnt, hd1, hdt, Real.mul_rpow zero_le_two ht.1.le, ← mul_assoc] at h1
   exact lt_irrefl _ (h1.trans_lt hKt)
 
-/-- For `k ≥ 1` and every `α`, the sign function lies in `C^{k,α}(Ω)` on `Ω = (-1, 0) ∪ (0, 1)`:
-it is bounded by `1` and its derivatives vanish on `Ω`, so the Hölder condition on the `k`-th
-derivative holds trivially. Together with `TauCeti.not_exists_ckHolderSpaceOn_zero_eq_sign`, this
-shows that the inclusion `C^{1,α}(Ω) ⊆ C^{0,α}(Ω)` fails on this non-convex open set. -/
+/-- For $`k \ge 1` and every {lean}`α`, the sign function lies in $`C^{k,\alpha}(\Omega)` on
+$`\Omega = (-1, 0) \cup (0, 1)`: it is bounded by $`1` and its derivatives vanish on {lean}`Ω`, so
+the Hölder condition on the {lean}`k`-th derivative holds trivially. Together with
+{name}`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_sign`, this shows that the inclusion
+$`C^{1,\alpha}(\Omega) \subseteq C^{0,\alpha}(\Omega)` fails on this non-convex open set. -/
 theorem exists_ckHolderSpaceOn_eq_sign {k : ℕ} (hk : 1 ≤ k) (α : ℝ≥0)
     (hΩ : (Ω : Set ℝ) = Ioo (-1) 0 ∪ Ioo 0 1) :
     ∃ f : CkHolderSpaceOn k α Ω ℝ, ∀ x : Ω, f x = Real.sign x := by
@@ -216,11 +235,12 @@ theorem exists_ckHolderSpaceOn_eq_sign {k : ℕ} (hk : 1 ≤ k) (α : ℝ≥0)
   exact ⟨CkHolderSpaceOn.ofContDiffOn Real.sign hcont hbdd hholder,
     CkHolderSpaceOn.ofContDiffOn_apply _ _ _ _⟩
 
-/-- The sign function lies in `C^{k,α}_loc(Ω)` for every order `k` and every exponent `α` on every
-open `Ω ⊆ ℝ` not containing `0`, being constant near each point of `Ω`. On
-`Ω = (-1, 0) ∪ (0, 1)`, for `k = 0` and `α > 0`, it lies in no `C^{0,α}(Ω)`
-(`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_sign`), so `C^{0,α}(Ω)` is strictly smaller than
-`C^{0,α}_loc(Ω)` on this set. -/
+/-- The sign function lies in $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` for every order {lean}`k` and
+every exponent {lean}`α` on every open $`\Omega \subseteq \mathbb{R}` not containing $`0`, being
+constant near each point of {lean}`Ω`. On $`\Omega = (-1, 0) \cup (0, 1)`, for $`k = 0` and
+$`\alpha > 0`, it lies in no $`C^{0,\alpha}(\Omega)`
+({name}`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_sign`), so $`C^{0,\alpha}(\Omega)` is strictly
+smaller than $`C^{0,\alpha}_{\mathrm{loc}}(\Omega)` on this set. -/
 theorem exists_ckHolderSpaceLoc_eq_sign (k : ℕ) (α : ℝ≥0) (hΩ : (0 : ℝ) ∉ (Ω : Set ℝ)) :
     ∃ f : CkHolderSpaceLoc k α Ω ℝ, ∀ x : Ω, f x = Real.sign x := by
   obtain ⟨f, hf⟩ := CkHolderSpaceLoc.exists_eq_of_eventuallyEq (k := k) (α := α)
@@ -229,8 +249,8 @@ theorem exists_ckHolderSpaceLoc_eq_sign (k : ℕ) (α : ℝ≥0) (hΩ : (0 : ℝ
 
 end Sign
 
-/-- The function `1/x` lies in no `C^{k,α}((0, 1))`: it is smooth on `(0, 1)` but unbounded, and
-the values of an element are bounded by its norm. -/
+/-- The function $`1/x` lies in no $`C^{k,\alpha}((0, 1))`: it is smooth on $`(0, 1)` but unbounded,
+and the values of an element are bounded by its norm. -/
 theorem not_exists_ckHolderSpaceOn_eq_inv {k : ℕ} {α : ℝ≥0} {Ω : Opens ℝ}
     (hΩ : (Ω : Set ℝ) = Ioo 0 1) :
     ¬ ∃ f : CkHolderSpaceOn k α Ω ℝ, ∀ x : Ω, f x = (x : ℝ)⁻¹ := by
@@ -243,9 +263,10 @@ theorem not_exists_ckHolderSpaceOn_eq_inv {k : ℕ} {α : ℝ≥0} {Ω : Opens �
   rw [hf, inv_inv, Real.norm_eq_abs, abs_of_pos (by positivity)] at h
   linarith
 
-/-- For `α ≤ 1`, the function `1/x` lies in `C^{k,α}_loc(Ω)` for every order `k` on every open
-`Ω ⊆ ℝ` not containing `0`, where it is smooth. On `Ω = (0, 1)` it lies in no `C^{k,α}((0, 1))`
-(`TauCeti.not_exists_ckHolderSpaceOn_eq_inv`), being unbounded. -/
+/-- For $`\alpha \le 1`, the function $`1/x` lies in $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` for
+every order {lean}`k` on every open $`\Omega \subseteq \mathbb{R}` not containing $`0`, where it is
+smooth. On $`\Omega = (0, 1)` it lies in no $`C^{k,\alpha}((0, 1))`
+({name}`TauCeti.not_exists_ckHolderSpaceOn_eq_inv`), being unbounded. -/
 theorem exists_ckHolderSpaceLoc_eq_inv (k : ℕ) {α : ℝ≥0} (hα : α ≤ 1) {Ω : Opens ℝ}
     (hΩ : (0 : ℝ) ∉ (Ω : Set ℝ)) :
     ∃ f : CkHolderSpaceLoc k α Ω ℝ, ∀ x : Ω, f x = (x : ℝ)⁻¹ := by
@@ -253,9 +274,11 @@ theorem exists_ckHolderSpaceLoc_eq_inv (k : ℕ) {α : ℝ≥0} (hα : α ≤ 1)
     fun x hx ↦ (contDiffAt_inv ℝ (ne_of_mem_of_not_mem hx hΩ)).contDiffWithinAt
   exact ⟨f, fun x ↦ (hf x).symm⟩
 
-/-- For `α ≤ 1`, the function `x²` lies in `C^{k,α}_loc(Ω)` for every order `k` and every open
-`Ω ⊆ ℝ`. On `Ω = ℝ` it lies in no bounded space `C_b^{k,α}(ℝ)`
-(`TauCeti.CkHolderSpace.not_exists_coe_eq_sq`), being unbounded. -/
+/-- For $`\alpha \le 1`, the function $`x^2` lies in $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` for
+every order {lean}`k` and every open $`\Omega \subseteq \mathbb{R}`. On $`\Omega = \mathbb{R}` it
+lies in no bounded space $`C_b^{k,\alpha}(\mathbb{R})`
+({name (scope := "TauCeti.Analysis.Holder.Trigonometric")}`TauCeti.CkHolderSpace.not_exists_coe_eq_sq`),
+being unbounded. -/
 theorem exists_ckHolderSpaceLoc_eq_sq (k : ℕ) {α : ℝ≥0} (hα : α ≤ 1) (Ω : Opens ℝ) :
     ∃ f : CkHolderSpaceLoc k α Ω ℝ, ∀ x : Ω, f x = (x : ℝ) ^ 2 := by
   obtain ⟨f, hf⟩ := CkHolderSpaceLoc.exists_eq_of_contDiffOn hα (g := fun x : ℝ ↦ x ^ 2)
@@ -264,7 +287,7 @@ theorem exists_ckHolderSpaceLoc_eq_sq (k : ℕ) {α : ℝ≥0} (hα : α ≤ 1) 
 
 /-! ### The cusp in Campanato spaces -/
 
-/-- The interval `(-1, 1)` has density at least `1/8` in every closed ball centred in it of radius
+/-- The interval $`(-1, 1)` has density at least $`1/8` in every closed ball centred in it of radius
 at most twice its diameter. -/
 private theorem mul_volume_closedBall_le_volume_closedBall_inter_Ioo {x r : ℝ}
     (hx : x ∈ Ioo (-1 : ℝ) 1) (hr : 0 < r) (hr4 : ENNReal.ofReal r ≤ 2 * ediam (Ioo (-1 : ℝ) 1)) :
@@ -300,8 +323,9 @@ private theorem mul_volume_closedBall_le_volume_closedBall_inter_Ioo {x r : ℝ}
     _ = volume (Ioo a (a + m)) := by rw [Real.volume_Ioo, add_sub_cancel_left]
     _ ≤ volume (closedBall x r ∩ Ioo (-1) 1) := measure_mono ha
 
-/-- For `α ≤ 1` the cusp `|x|^α` lies in the Campanato space `𝓛^{2,1+2α}((-1, 1))`, as Campanato's
-characterization `𝓛^{p,n + p α} = C^{0,α}` with `n = 1` and `p = 2` predicts. -/
+/-- For $`\alpha \le 1` the cusp $`|x|^{\alpha}` lies in the Campanato space
+$`\mathcal{L}^{2,1+2\alpha}((-1, 1))`, as Campanato's characterization
+$`\mathcal{L}^{p,n + p \alpha} = C^{0,\alpha}` with $`n = 1` and $`p = 2` predicts. -/
 theorem campanatoSeminormPow_abs_rpow_Ioo_ne_top {α : ℝ≥0} (hα : α ≤ 1) :
     campanatoSeminormPow volume (Ioo (-1 : ℝ) 1) 2 (1 + 2 * α) (fun x : ℝ ↦ |x| ^ (α : ℝ)) ≠
       ⊤ := by
@@ -315,10 +339,11 @@ theorem campanatoSeminormPow_abs_rpow_Ioo_ne_top {α : ℝ≥0} (hα : α ≤ 1)
   exact ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
     measure_closedBall_lt_top.ne) h
 
-/-- For `α > 0` the cusp `|x|^α` does not lie in the Campanato space `𝓛^{2,2+2α}((-1, 1))`, the
-space that the two-dimensional value `n = 2` in `λ = n + p α` would assign to the exponent `α`.
-In dimension one, `𝓛^{2,2+2α}` is the space of exponent `α + 1/2`, and `|x|^α` is Hölder of no
-exponent above `α`. So the dimension in the exponent is load-bearing. -/
+/-- For $`\alpha > 0` the cusp $`|x|^{\alpha}` does not lie in the Campanato space
+$`\mathcal{L}^{2,2+2\alpha}((-1, 1))`, the space that the two-dimensional value $`n = 2` in
+$`\lambda = n + p \alpha` would assign to the exponent {lean}`α`. In dimension one,
+$`\mathcal{L}^{2,2+2\alpha}` is the space of exponent $`\alpha + 1/2`, and $`|x|^{\alpha}` is Hölder
+of no exponent above {lean}`α`. So the dimension in the exponent is load-bearing. -/
 theorem campanatoSeminormPow_abs_rpow_Ioo_eq_top {α : ℝ≥0} (hα : 0 < α) :
     campanatoSeminormPow volume (Ioo (-1 : ℝ) 1) 2 (2 + 2 * α) (fun x : ℝ ↦ |x| ^ (α : ℝ)) =
       ⊤ := by
@@ -343,22 +368,22 @@ theorem campanatoSeminormPow_abs_rpow_Ioo_eq_top {α : ℝ≥0} (hα : 0 < α) :
   rw [heq hx, heq hy]
   exact hg x hx y hy
 
-/-! ### The logarithm at the endpoint `λ = n` -/
+/-! ### The logarithm at the endpoint $`\lambda = n` -/
 
 section LogNorm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- On a space of dimension `n` with an additive Haar measure, `log ‖x‖` lies in the Campanato
-space `𝓛^{1,n}(Ω)` of every set `Ω`, since it has bounded mean oscillation. -/
+/-- On a space of dimension $`n` with an additive Haar measure, $`\log \|x\|` lies in the Campanato
+space $`\mathcal{L}^{1,n}(\Omega)` of every set {lean}`Ω`, since it has bounded mean oscillation. -/
 theorem campanatoSeminormPow_log_norm_ne_top (Ω : Set E) :
     campanatoSeminormPow μ Ω 1 (Module.finrank ℝ E) (fun x : E ↦ Real.log ‖x‖) ≠ ⊤ :=
   memBMO_log_norm.campanatoSeminormPow_ne_top Ω
 
-/-- **The logarithm lies in `𝓛^{1,n}`.** On a finite-dimensional real normed space of dimension
-`n` with an additive Haar measure `μ`, the Campanato seminorm of `log ‖x‖` with exponents `p = 1`
-and `λ = n` is at most `4 · 3ⁿ μ(B(0, 1))` on every set. -/
+/-- *The logarithm lies in $`\mathcal{L}^{1,n}`.* On a finite-dimensional real normed space of
+dimension $`n` with an additive Haar measure {lean}`μ`, the Campanato seminorm of $`\log \|x\|` with
+exponents $`p = 1` and $`\lambda = n` is at most $`4 \cdot 3^n \mu(B(0, 1))` on every set. -/
 theorem campanatoSeminormPow_log_norm_le (Ω : Set E) :
     campanatoSeminormPow μ Ω 1 (Module.finrank ℝ E) (fun x ↦ Real.log ‖x‖) ≤
       4 * 3 ^ Module.finrank ℝ E * μ (ball 0 1) := by
@@ -373,11 +398,12 @@ theorem campanatoSeminormPow_log_norm_le (Ω : Set E) :
         exact bmoSeminorm_log_norm_le
     _ = 4 * 3 ^ Module.finrank ℝ E * μ (ball 0 1) := by ring
 
-/-- **The rescaled mean oscillation of the logarithm does not depend on the radius.** On a
-finite-dimensional real normed space of dimension `n` with an additive Haar measure `μ`, the
-quantity `r^(-n) ∫_{closedBall 0 r} |log ‖y‖ - (log ‖·‖)_{0,r}|` of the Campanato seminorm with
-exponents `p = 1` and `λ = n` takes the same value for every radius `r > 0`. So it does not decay
-as `r → 0`, unlike for the exponents `λ > n` of the Hölder functions. -/
+/-- *The rescaled mean oscillation of the logarithm does not depend on the radius.* On a
+finite-dimensional real normed space of dimension $`n` with an additive Haar measure {lean}`μ`, the
+quantity $`r^{-n} \int_{\operatorname{closedBall}(0, r)} |\log \|y\| - (\log \|\cdot\|)_{0,r}|` of
+the Campanato seminorm with exponents $`p = 1` and $`\lambda = n` takes the same value for every
+radius $`r > 0`. So it does not decay as $`r \to 0`, unlike for the exponents $`\lambda > n` of the
+Hölder functions. -/
 theorem ofReal_rpow_neg_mul_setLIntegral_log_norm_sub_eq {r : ℝ} (hr : 0 < r) :
     ENNReal.ofReal (r ^ (-(Module.finrank ℝ E : ℝ))) * ∫⁻ y in closedBall (0 : E) r,
         ‖Real.log ‖y‖ - ⨍ z in closedBall (0 : E) r, Real.log ‖z‖ ∂μ‖ₑ ∂μ =
@@ -395,9 +421,9 @@ theorem ofReal_rpow_neg_mul_setLIntegral_log_norm_sub_eq {r : ℝ} (hr : 0 < r) 
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
 /-- On a nontrivial real normed space, for a measure that is positive on nonempty open sets,
-`log ‖x‖` does not agree almost everywhere on any neighbourhood `Ω` of the origin with a function
-Hölder continuous on `Ω`, of any exponent: such a function is bounded near the origin, where
-`log ‖x‖` tends to `-∞`. -/
+$`\log \|x\|` does not agree almost everywhere on any neighbourhood {lean}`Ω` of the origin with a
+function Hölder continuous on {lean}`Ω`, of any exponent: such a function is bounded near the
+origin, where $`\log \|x\|` tends to $`-\infty`. -/
 theorem not_exists_holderOnWith_ae_eq_log_norm [Nontrivial E] [OpensMeasurableSpace E]
     [μ.IsOpenPosMeasure] {Ω : Set E} (hΩ : Ω ∈ 𝓝 0) :
     ¬ ∃ (K α : ℝ≥0) (g : E → ℝ), HolderOnWith K α g Ω ∧
@@ -418,9 +444,10 @@ theorem not_exists_holderOnWith_ae_eq_log_norm [Nontrivial E] [OpensMeasurableSp
   rw [hy]
   exact hC _ (mem_image_of_mem g hyU)
 
-/-- On a nontrivial finite-dimensional space with an additive Haar measure, `log ‖x‖` lies in no
-Campanato space `𝓛^{1,n+α}` of the whole space with `α > 0`, where `n` is the dimension: by
-Campanato's characterization it would agree almost everywhere with an `α`-Hölder function. -/
+/-- On a nontrivial finite-dimensional space with an additive Haar measure, $`\log \|x\|` lies in no
+Campanato space $`\mathcal{L}^{1,n+\alpha}` of the whole space with $`\alpha > 0`, where $`n` is the
+dimension: by Campanato's characterization it would agree almost everywhere with an {lean}`α`-Hölder
+function. -/
 theorem campanatoSeminormPow_univ_log_norm_eq_top [Nontrivial E] {α : ℝ≥0} (hα : 0 < α) :
     campanatoSeminormPow μ univ 1 (Module.finrank ℝ E + α) (fun x : E ↦ Real.log ‖x‖) = ⊤ := by
   by_contra hfin
@@ -441,11 +468,12 @@ section Unbounded
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For a nonzero continuous linear functional `ℓ`, `k : ℕ` and `0 < α ≤ 1`, the `k`-th derivative
-of `x ↦ |ℓ x| ^ (k + α)` is `β`-Hölder on the whole space, with some constant, exactly when
-`β = α`. Precomposition with `ℓ`, and with a linear section `t ↦ t • v` of `ℓ`, transfers Hölder
-bounds on `k`-th derivatives both ways, so this is the case of the real line,
-`TauCeti.exists_holderWith_iteratedFDeriv_abs_rpow_iff`. -/
+/-- For a nonzero continuous linear functional {lean}`ℓ`, $`k : \mathbb{N}` and $`0 < \alpha \le 1`,
+the {lean}`k`-th derivative of $`x \mapsto |\mathcal{l} x|^{k + \alpha}` is {lean}`β`-Hölder on the
+whole space, with some constant, exactly when $`\beta = \alpha`. Precomposition with {lean}`ℓ`, and
+with a linear section $`t \mapsto t \cdot v` of {lean}`ℓ`, transfers Hölder bounds on {lean}`k`-th
+derivatives both ways, so this is the case of the real line,
+{name}`TauCeti.exists_holderWith_iteratedFDeriv_abs_rpow_iff`. -/
 theorem ContinuousLinearMap.exists_holderWith_iteratedFDeriv_abs_apply_rpow_iff
     (ℓ : E →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (k : ℕ) {α β : ℝ≥0} (hα0 : 0 < α) (hα1 : α ≤ 1) :
     (∃ C, HolderWith C β (iteratedFDeriv ℝ k fun x ↦ |ℓ x| ^ ((k : ℝ) + α))) ↔ β = α := by
@@ -470,13 +498,15 @@ theorem ContinuousLinearMap.exists_holderWith_iteratedFDeriv_abs_apply_rpow_iff
 
 namespace TauCeti
 
-/-- **Without a supremum bound, Hölder classes of different exponents are incomparable.** On every
-nontrivial real normed space, for instance `ℝⁿ` with `n ≥ 1`, every `k : ℕ` and `0 < α ≤ 1`, there
-is a `Cᵏ` function whose `k`-th derivative is `β`-Hölder on the whole space, with some constant,
-exactly for `β = α`; for instance `x ↦ |ℓ x| ^ (k + α)` with `ℓ` a nonzero continuous linear
-functional. So the inclusion `C^{k,α} ⊆ C^{k,β}`, `β < α`, which holds for functions with bounded
-derivatives (`TauCeti.CkHolderSpace.inclusionL`), fails for the Hölder seminorm alone on an
-unbounded space. -/
+/-- *Without a supremum bound, Hölder classes of different exponents are incomparable.* On every
+nontrivial real normed space, for instance $`\mathbb{R}^n` with $`n \ge 1`, every $`k : \mathbb{N}`
+and $`0 < \alpha \le 1`, there is a $`C^k` function whose {lean}`k`-th derivative is $`\beta`-Hölder
+on the whole space, with some constant, exactly for $`\beta = \alpha`; for instance
+$`x \mapsto |\mathcal{l} x|^{k + \alpha}` with $`\mathcal{l}` a nonzero continuous linear
+functional. So the inclusion $`C^{k,\alpha} \subseteq C^{k,\beta}`, $`\beta < \alpha`, which holds
+for functions with bounded derivatives
+({name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Holder.Inclusion")}`TauCeti.CkHolderSpace.inclusionL`),
+fails for the Hölder seminorm alone on an unbounded space. -/
 theorem exists_contDiff_and_forall_exists_holderWith_iteratedFDeriv_iff [Nontrivial E] (k : ℕ)
     {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α ≤ 1) :
     ∃ f : E → ℝ, ContDiff ℝ k f ∧

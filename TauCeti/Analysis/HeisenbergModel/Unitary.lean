@@ -7,23 +7,26 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.HeisenbergModel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations of a Heisenberg datum on a Hilbert space are unitary
 
-The operators `ϱ x` of a representation of a Heisenberg datum are linear isometries, and
-`ϱ x (ϱ (-x) v) = v` makes each of them onto. On a complex Hilbert space they are therefore
-unitary.
+The operators $`\varrho x` of a representation of a Heisenberg datum are linear isometries, and
+$`\varrho x (\varrho (-x) v) = v` makes each of them onto. On a complex Hilbert space they are
+therefore unitary.
 
 ## Main results
 
-* `TauCeti.HeisenbergDatum.Representation.apply_mem_unitary`: the operators of a representation
-  of a Heisenberg datum on a complex Hilbert space are unitary.
-* `TauCeti.HeisenbergDatum.Representation.linearIsometryEquiv`: `ϱ x` as a linear isometry
-  equivalence.
-* `TauCeti.HeisenbergDatum.Representation.inner_apply_apply`,
-  `TauCeti.HeisenbergDatum.Representation.adjoint_apply`: they preserve the inner product, and the
-  adjoint of `ϱ x` is `ϱ (-x)`.
+* {forward}`TauCeti.HeisenbergDatum.Representation.apply_mem_unitary`: the operators of a
+  representation of a Heisenberg datum on a complex Hilbert space are unitary.
+* {forward}`TauCeti.HeisenbergDatum.Representation.linearIsometryEquiv`: $`\varrho x` as a linear
+  isometry equivalence.
+* {forward}`TauCeti.HeisenbergDatum.Representation.inner_apply_apply`,
+  {forward}`TauCeti.HeisenbergDatum.Representation.adjoint_apply`: they preserve the inner product,
+  and the adjoint of $`\varrho x` is $`\varrho (-x)`.
 -/
 
 public section
@@ -39,8 +42,8 @@ section Normed
 
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
 
-/-- The operator `ϱ x` of a representation of a Heisenberg datum on a complex normed space, as a
-linear isometry equivalence: it is an isometry, onto since `ϱ x (ϱ (-x) v) = v`. -/
+/-- The operator {lean}`ϱ x` of a representation of a Heisenberg datum on a complex normed space, as
+a linear isometry equivalence: it is an isometry, onto since $`\varrho x (\varrho (-x) v) = v`. -/
 noncomputable def linearIsometryEquiv (ϱ : β.Representation Y) (x : W) : Y ≃ₗᵢ[ℂ] Y :=
   LinearIsometryEquiv.ofSurjective
     { toLinearMap := (ϱ x : Y →ₗ[ℂ] Y), norm_map' := ϱ.norm_apply x }
@@ -52,7 +55,7 @@ theorem linearIsometryEquiv_apply (ϱ : β.Representation Y) (x : W) (v : Y) :
   rw [linearIsometryEquiv]
   exact congrFun (LinearIsometryEquiv.coe_ofSurjective _ _) v
 
-/-- The inverse of `ϱ.linearIsometryEquiv x` is `ϱ.linearIsometryEquiv (-x)`. -/
+/-- The inverse of {lean}`ϱ.linearIsometryEquiv x` is {lean}`ϱ.linearIsometryEquiv (-x)`. -/
 @[simp]
 theorem linearIsometryEquiv_symm (ϱ : β.Representation Y) (x : W) :
     (ϱ.linearIsometryEquiv x).symm = ϱ.linearIsometryEquiv (-x) := by
@@ -60,7 +63,7 @@ theorem linearIsometryEquiv_symm (ϱ : β.Representation Y) (x : W) :
   rw [LinearIsometryEquiv.symm_apply_eq]
   simp
 
-/-- `ϱ.linearIsometryEquiv x`, as a bounded operator, is `ϱ x`. -/
+/-- {lean}`ϱ.linearIsometryEquiv x`, as a bounded operator, is {lean}`ϱ x`. -/
 theorem coe_linearIsometryEquiv (ϱ : β.Representation Y) (x : W) :
     ((ϱ.linearIsometryEquiv x : Y ≃L[ℂ] Y) : Y →L[ℂ] Y) = ϱ x :=
   ContinuousLinearMap.ext (ϱ.linearIsometryEquiv_apply x)
@@ -68,7 +71,7 @@ theorem coe_linearIsometryEquiv (ϱ : β.Representation Y) (x : W) :
 end Normed
 
 /-- The operators of a representation of a Heisenberg datum on a complex Hilbert space are
-unitary: they are isometries, and `ϱ x` is onto since `ϱ x (ϱ (-x) v) = v`. -/
+unitary: they are isometries, and {lean}`ϱ x` is onto since $`\varrho x (\varrho (-x) v) = v`. -/
 theorem apply_mem_unitary (ϱ : β.Representation X) (x : W) :
     ϱ x ∈ unitary (X →L[ℂ] X) := by
   rw [← ϱ.coe_linearIsometryEquiv x]
@@ -82,8 +85,8 @@ theorem inner_apply_apply (ϱ : β.Representation X) (x : W) (f g : X) :
     ⟪ϱ x f, ϱ x g⟫_ℂ = ⟪f, g⟫_ℂ := by
   simpa using (ϱ.linearIsometryEquiv x).inner_map_map f g
 
-/-- The adjoint of the operator `ϱ x` of a representation of a Heisenberg datum on a complex
-Hilbert space is `ϱ (-x)`. -/
+/-- The adjoint of the operator {lean}`ϱ x` of a representation of a Heisenberg datum on a complex
+Hilbert space is {lean}`ϱ (-x)`. -/
 @[simp]
 theorem adjoint_apply (ϱ : β.Representation X) (x : W) :
     ContinuousLinearMap.adjoint (ϱ x) = ϱ (-x) := by

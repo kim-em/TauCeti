@@ -11,52 +11,61 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Analysis.HeisenbergModel.Unitary
 import TauCeti.Analysis.InnerProductSpace.InvariantSubspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vacuum vectors of a representation of a Heisenberg datum
 
-Let `e` be a vacuum for a Heisenberg datum `β` and a measure `μ` on `W`, and `ϱ` a representation
-of `β` on a complex Hilbert space. The reproducing model `M(β, e)` acts by the integrated action
-`(v, f) ↦ ∫ v y • ϱ y f dμ(y)`, and `P f = ∫ e y • ϱ y f dμ(y)` is the integrated action of the
-vacuum vector (`TauCeti.Analysis.HeisenbergModel.Integrated` gives `P * P = P` and
-`P * ϱ y * P = e y • P` for translation invariant `μ`).
+Let $`e` be a vacuum for a Heisenberg datum $`\beta` and a measure $`\mu` on $`W`, and $`\varrho` a
+representation of $`\beta` on a complex Hilbert space. The reproducing model $`M(\beta, e)` acts by
+the integrated action $`(v, f) \mapsto \int v(y) \cdot \varrho(y) f \, d\mu(y)`, and
+$`P f = \int e(y) \cdot \varrho(y) f \, d\mu(y)` is the integrated action of the vacuum vector
+({module}`TauCeti.Analysis.HeisenbergModel.Integrated` gives $`P \cdot P = P` and
+$`P \cdot \varrho(y) \cdot P = e(y) \cdot P` for translation invariant $`\mu`).
 
-Let `ξ` be a *vacuum vector*: `⟪ξ, ϱ y ξ⟫ = e y` for every `y`. Then, for any measure `μ`, the
-coefficient map `φ ↦ (x ↦ ⟪ϱ x ξ, φ⟫)` is a left inverse of the map `V v = ∫ v ϱ ξ`,
-which turns the form `⟨·, ·⟩` of the model into the inner product and sends the vacuum vector to
-`P ξ = ξ`. If `μ` is invariant under negation, `P` is self-adjoint. A translation invariant `μ`
-that carries a vacuum is invariant under negation
-(`TauCeti.HeisenbergDatum.IsVacuum.isNegInvariant`); for such `μ` the vacuum vectors are exactly
-the unit vectors fixed by `P`, and, if every bounded operator commuting with all `ϱ y` is a
-scalar, any two vectors fixed by `P` are linearly dependent.
+Let $`\xi` be a _vacuum vector_: $`\langle\!\langle \xi, \varrho(y) \xi \rangle\!\rangle = e(y)` for
+every $`y`. Then, for any measure $`\mu`, the coefficient map
+$`\varphi \mapsto (x \mapsto \langle\!\langle \varrho(x) \xi, \varphi \rangle\!\rangle)` is a left
+inverse of the map $`V v = \int v \varrho \xi`, which turns the form $`\langle \cdot, \cdot \rangle`
+of the model into the inner product and sends the vacuum vector to $`P \xi = \xi`. If $`\mu` is
+invariant under negation, $`P` is self-adjoint. A translation invariant $`\mu` that carries a vacuum
+is invariant under negation ({name}`TauCeti.HeisenbergDatum.IsVacuum.isNegInvariant`); for such
+$`\mu` the vacuum vectors are exactly the unit vectors fixed by $`P`, and, if every bounded operator
+commuting with all $`\varrho y` is a scalar, any two vectors fixed by $`P` are linearly dependent.
 
 ## Main results
 
-* `TauCeti.HeisenbergDatum.Representation.inner_integrated_left`: for any `μ`,
-  `⟪∫ v ϱ f, g⟫ = ∫ conj (v y) * ⟪ϱ y f, g⟫ dμ(y)`.
-* `TauCeti.HeisenbergDatum.Representation.inner_apply_integrated`,
-  `TauCeti.HeisenbergDatum.Representation.inner_integrated_eq_innerSL`,
-  `TauCeti.HeisenbergDatum.Representation.integrated_vacuum_apply_of_inner_apply`: for a vacuum
-  vector `ξ` and any `μ`, `⟪ϱ x ξ, ∫ v ϱ ξ⟫ = v x`, `⟪∫ v ϱ ξ, ∫ w ϱ ξ⟫ = ⟨v, w⟩` and `P ξ = ξ`.
-* `TauCeti.HeisenbergDatum.Representation.norm_eq_one_of_inner_apply`: for any `μ`, a vacuum
-  vector is a unit vector.
-* `TauCeti.HeisenbergDatum.Representation.isSelfAdjoint_integrated_vacuum`: for `μ` invariant
-  under negation, `P` is self-adjoint, as `e` is real and even and the adjoint of `ϱ y` is
-  `ϱ (-y)` (`TauCeti.HeisenbergDatum.Representation.adjoint_apply`).
-* `TauCeti.HeisenbergDatum.Representation.inner_apply_eq_mul_inner`: for `μ` invariant under
-  translations, vectors `a`, `b` fixed by `P` satisfy `⟪a, ϱ y b⟫ = e y * ⟪a, b⟫`.
-* `TauCeti.HeisenbergDatum.Representation.inner_apply_eq_iff`: for `μ` invariant under
-  translations, `⟪ξ, ϱ y ξ⟫ = e y` for every `y` if and only if `‖ξ‖ = 1` and
-  `P ξ = ξ`.
-* `TauCeti.HeisenbergDatum.Representation.exists_eq_smul_of_integrated_vacuum`: for `μ` invariant
-  under translations, if the commutant of `ϱ` consists of scalars, every vector
-  fixed by `P` is a multiple of any nonzero one.
+* {forward}`TauCeti.HeisenbergDatum.Representation.inner_integrated_left`: for any $`\mu`,
+  $`\langle\!\langle \int v \varrho f, g \rangle\!\rangle = \int \operatorname{conj}(v(y)) \cdot \langle\!\langle \varrho(y) f, g \rangle\!\rangle \, d\mu(y)`.
+* {forward}`TauCeti.HeisenbergDatum.Representation.inner_apply_integrated`,
+  {forward}`TauCeti.HeisenbergDatum.Representation.inner_integrated_eq_innerSL`,
+  {forward}`TauCeti.HeisenbergDatum.Representation.integrated_vacuum_apply_of_inner_apply`: for a
+  vacuum vector $`\xi` and any $`\mu`,
+  $`\langle\!\langle \varrho(x) \xi, \int v \varrho \xi \rangle\!\rangle = v(x)`,
+  $`\langle\!\langle \int v \varrho \xi, \int w \varrho \xi \rangle\!\rangle = \langle v, w \rangle`
+  and $`P \xi = \xi`.
+* {forward}`TauCeti.HeisenbergDatum.Representation.norm_eq_one_of_inner_apply`: for any $`\mu`, a
+  vacuum vector is a unit vector.
+* {forward}`TauCeti.HeisenbergDatum.Representation.isSelfAdjoint_integrated_vacuum`: for $`\mu`
+  invariant under negation, $`P` is self-adjoint, as $`e` is real and even and the adjoint of
+  $`\varrho y` is $`\varrho (-y)` ({name}`TauCeti.HeisenbergDatum.Representation.adjoint_apply`).
+* {forward}`TauCeti.HeisenbergDatum.Representation.inner_apply_eq_mul_inner`: for $`\mu` invariant
+  under translations, vectors $`a`, $`b` fixed by $`P` satisfy
+  $`\langle\!\langle a, \varrho(y) b \rangle\!\rangle = e(y) \cdot \langle\!\langle a, b \rangle\!\rangle`.
+* {forward}`TauCeti.HeisenbergDatum.Representation.inner_apply_eq_iff`: for $`\mu` invariant under
+  translations, $`\langle\!\langle \xi, \varrho(y) \xi \rangle\!\rangle = e(y)` for every $`y` if
+  and only if $`\|\xi\| = 1` and $`P \xi = \xi`.
+* {forward}`TauCeti.HeisenbergDatum.Representation.exists_eq_smul_of_integrated_vacuum`: for $`\mu`
+  invariant under translations, if the commutant of $`\varrho` consists of scalars, every vector
+  fixed by $`P` is a multiple of any nonzero one.
 
 ## References
 
-* The reproducing model, its Heisenberg operators, the integrated action and superposition are
-  those of `TauCeti.Analysis.HeisenbergModel.Model`; the composition law of the integrated action
-  is in `TauCeti.Analysis.HeisenbergModel.Integrated`.
+* The reproducing model, its Heisenberg operators, the integrated action and superposition are those
+  of {module}`TauCeti.Analysis.HeisenbergModel.Model`; the composition law of the integrated action
+  is in {module}`TauCeti.Analysis.HeisenbergModel.Integrated`.
 -/
 
 public noncomputable section
@@ -79,16 +88,20 @@ section Hilbert
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   (ϱ : β.Representation H) {ξ : H}
 
-/-- The integrated action in the left slot of the inner product, for any measure `μ`:
-`⟪∫ v y • ϱ y f dμ(y), g⟫ = ∫ conj (v y) * ⟪ϱ y f, g⟫ dμ(y)`. -/
+/-- The integrated action in the left slot of the inner product, for any measure {lean}`μ`:
+$`\langle\!\langle \int v(y) \cdot \varrho(y) f \, d\mu(y), g \rangle\!\rangle = \int \operatorname{conj}(v(y)) \cdot \langle\!\langle \varrho(y) f, g \rangle\!\rangle \, d\mu(y)`.
+-/
 theorem inner_integrated_left (v : ReproducingModel β μ e) (f g : H) :
     ⟪ϱ.integrated μ e v f, g⟫_ℂ = ∫ y, conj (v y) * ⟪ϱ y f, g⟫_ℂ ∂μ := by
   rw [← inner_conj_symm, ← innerSL_apply_apply ℂ, map_integrated, ← integral_conj]
   simp
 
-/-- For a vacuum vector `ξ` (`⟪ξ, ϱ y ξ⟫ = e y` for every `y`) and any measure `μ`, the
-coefficient map `φ ↦ (x ↦ ⟪ϱ x ξ, φ⟫)` is a left inverse of the map `v ↦ ∫ v y • ϱ y ξ dμ(y)`:
-`⟪ϱ x ξ, ∫ v y • ϱ y ξ dμ(y)⟫ = v x`. -/
+/-- For a vacuum vector {lean}`ξ` ($`\langle\!\langle \xi, \varrho(y) \xi \rangle\!\rangle = e(y)`
+for every $`y`) and any measure {lean}`μ`, the coefficient map
+$`\varphi \mapsto (x \mapsto \langle\!\langle \varrho(x) \xi, \varphi \rangle\!\rangle)` is a left
+inverse of the map $`v \mapsto \int v(y) \cdot \varrho(y) \xi \, d\mu(y)`:
+$`\langle\!\langle \varrho(x) \xi, \int v(y) \cdot \varrho(y) \xi \, d\mu(y) \rangle\!\rangle = v(x)`.
+-/
 theorem inner_apply_integrated (hξ : ∀ y, ⟪ξ, ϱ y ξ⟫_ℂ = e y) (v : ReproducingModel β μ e)
     (x : W) : ⟪ϱ x ξ, ϱ.integrated μ e v ξ⟫_ℂ = v x := by
   -- `⟪ϱ x ξ, ϱ y ξ⟫ = ⟪ξ, ϱ (-x) (ϱ y ξ)⟫ = β y x * e (x - y)`: the reproducing kernel.
@@ -99,16 +112,17 @@ theorem inner_apply_integrated (hξ : ∀ y, ⟪ξ, ϱ y ξ⟫_ℂ = e y) (v : R
   rw [← innerSL_apply_apply ℂ, map_integrated, ← v.integral_mul_kernel x]
   simp [h_point]
 
-/-- For a vacuum vector `ξ` and any measure `μ`, the map `v ↦ ∫ v y • ϱ y ξ dμ(y)` from the model
-turns the form `⟨·, ·⟩` of the model into the inner product. -/
+/-- For a vacuum vector {lean}`ξ` and any measure {lean}`μ`, the map
+$`v \mapsto \int v(y) \cdot \varrho(y) \xi \, d\mu(y)` from the model turns the form
+$`\langle \cdot, \cdot \rangle` of the model into the inner product. -/
 theorem inner_integrated_eq_innerSL (hξ : ∀ y, ⟪ξ, ϱ y ξ⟫_ℂ = e y)
     (v w : ReproducingModel β μ e) :
     ⟪ϱ.integrated μ e v ξ, ϱ.integrated μ e w ξ⟫_ℂ = ReproducingModel.innerSL v w := by
   -- Pair `∫ v ϱ ξ` with `∫ w ϱ ξ` through the coefficients `⟪ϱ y ξ, ∫ w ϱ ξ⟫ = w y`.
   simp [inner_integrated_left, ReproducingModel.innerSL_apply, ϱ.inner_apply_integrated hξ]
 
-/-- A vacuum vector `ξ` is fixed by the integrated action `P f = ∫ e y • ϱ y f dμ(y)` of the vacuum
-vector. -/
+/-- A vacuum vector {lean}`ξ` is fixed by the integrated action
+$`P f = \int e(y) \cdot \varrho(y) f \, d\mu(y)` of the vacuum vector. -/
 theorem integrated_vacuum_apply_of_inner_apply (hξ : ∀ y, ⟪ξ, ϱ y ξ⟫_ℂ = e y) :
     ϱ.integrated μ e (vacuum : ReproducingModel β μ e) ξ = ξ := by
   -- `⟪ξ, ξ⟫`, `⟪ξ, P ξ⟫`, `⟪P ξ, ξ⟫` and `⟪P ξ, P ξ⟫ = ⟨e, e⟩` are all `1`.
@@ -127,16 +141,18 @@ theorem integrated_vacuum_apply_of_inner_apply (hξ : ∀ y, ⟪ξ, ϱ y ξ⟫_�
 omit [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] [CompleteSpace H] in
 variable (μ) in
 include μ in
-/-- A vacuum vector `ξ` (`⟪ξ, ϱ y ξ⟫ = e y` for every `y`) for a vacuum `e` of `β` and any measure
-`μ` is a unit vector, as `‖ξ‖ ^ 2 = ⟪ξ, ϱ 0 ξ⟫ = e 0 = 1`. -/
+/-- A vacuum vector {lean}`ξ` ($`\langle\!\langle \xi, \varrho(y) \xi \rangle\!\rangle = e(y)` for
+every $`y`) for a vacuum {lean}`e` of {lean}`β` and any measure {lean}`μ` is a unit vector, as
+$`\|\xi\|^2 = \langle\!\langle \xi, \varrho(0) \xi \rangle\!\rangle = e(0) = 1`. -/
 theorem norm_eq_one_of_inner_apply (hξ : ∀ y, ⟪ξ, ϱ y ξ⟫_ℂ = e y) : ‖ξ‖ = 1 := by
   rw [norm_eq_sqrt_re_inner (𝕜 := ℂ)]
   simpa [he.apply_zero] using congrArg (Real.sqrt ∘ Complex.re) (hξ 0)
 
 /-! ### Vacuum vectors for a translation invariant measure -/
 
-/-- For a measure `μ` invariant under negation, the integrated action
-`P f = ∫ e y • ϱ y f dμ(y)` of the vacuum vector on a Hilbert space is self-adjoint. -/
+/-- For a measure {lean}`μ` invariant under negation, the integrated action
+$`P f = \int e(y) \cdot \varrho(y) f \, d\mu(y)` of the vacuum vector on a Hilbert space is
+self-adjoint. -/
 theorem isSelfAdjoint_integrated_vacuum [μ.IsNegInvariant] :
     IsSelfAdjoint (ϱ.integrated μ e (vacuum : ReproducingModel β μ e)) := by
   refine isSelfAdjoint_iff_isSymmetric.2 fun f g ↦ ?_
@@ -152,8 +168,10 @@ theorem isSelfAdjoint_integrated_vacuum [μ.IsNegInvariant] :
 
 variable [μ.IsAddLeftInvariant]
 
-/-- For a measure `μ` invariant under translations, vectors `a`, `b` fixed by the
-integrated action `P` of the vacuum vector satisfy `⟪a, ϱ y b⟫ = e y * ⟪a, b⟫`. -/
+/-- For a measure {lean}`μ` invariant under translations, vectors {lean}`a`, {lean}`b` fixed by the
+integrated action $`P` of the vacuum vector satisfy
+$`\langle\!\langle a, \varrho(y) b \rangle\!\rangle = e(y) \cdot \langle\!\langle a, b \rangle\!\rangle`.
+-/
 theorem inner_apply_eq_mul_inner {a b : H}
     (ha : ϱ.integrated μ e (vacuum : ReproducingModel β μ e) a = a)
     (hb : ϱ.integrated μ e (vacuum : ReproducingModel β μ e) b = b) (y : W) :
@@ -165,9 +183,10 @@ theorem inner_apply_eq_mul_inner {a b : H}
   rw [coe_coe, ha] at hsymm
   rw [hsymm, h, inner_smul_right]
 
-/-- For a measure `μ` invariant under translations, a vector `ξ` is a vacuum vector
-(`⟪ξ, ϱ y ξ⟫ = e y` for every `y`) exactly when it is a unit vector fixed by the integrated action
-`P f = ∫ e y • ϱ y f dμ(y)` of the vacuum vector. -/
+/-- For a measure {lean}`μ` invariant under translations, a vector {lean}`ξ` is a vacuum vector
+($`\langle\!\langle \xi, \varrho(y) \xi \rangle\!\rangle = e(y)` for every $`y`) exactly when it is
+a unit vector fixed by the integrated action $`P f = \int e(y) \cdot \varrho(y) f \, d\mu(y)` of the
+vacuum vector. -/
 theorem inner_apply_eq_iff :
     (∀ y, ⟪ξ, ϱ y ξ⟫_ℂ = e y) ↔
       ‖ξ‖ = 1 ∧ ϱ.integrated μ e (vacuum : ReproducingModel β μ e) ξ = ξ := by
@@ -176,10 +195,10 @@ theorem inner_apply_eq_iff :
   · rw [ϱ.inner_apply_eq_mul_inner hP hP, inner_self_eq_norm_sq_to_K, h1]
     simp
 
-/-- For a measure `μ` invariant under translations: if every bounded operator that
-commutes with all `ϱ y` is a scalar, then any vector fixed by the integrated action
-`P f = ∫ e y • ϱ y f dμ(y)` of the vacuum vector is a multiple of any nonzero vector fixed by `P`;
-the range of `P` has dimension at most one. -/
+/-- For a measure {lean}`μ` invariant under translations: if every bounded operator that commutes
+with all $`\varrho y` is a scalar, then any vector fixed by the integrated action
+$`P f = \int e(y) \cdot \varrho(y) f \, d\mu(y)` of the vacuum vector is a multiple of any nonzero
+vector fixed by $`P`; the range of $`P` has dimension at most one. -/
 theorem exists_eq_smul_of_integrated_vacuum
     (hϱ : ∀ A : H →L[ℂ] H, (∀ y, Commute A (ϱ y)) → ∃ c : ℂ, A = c • 1) {ξ' : H}
     (hξ : ϱ.integrated μ e (vacuum : ReproducingModel β μ e) ξ = ξ)

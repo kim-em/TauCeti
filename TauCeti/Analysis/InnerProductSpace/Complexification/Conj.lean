@@ -6,23 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex conjugation on the Hilbert-space complexification
 
-For a real inner product space `X`, complex conjugation `x + i y ↦ x - i y` of the complexification
-(`TauCeti.Complexification.conj`) is an isometry for the `L²` norm of the Hilbert-space
-complexification `X_ℂ = WithLp 2 (Complexification X)`. It is therefore a conjugate-linear
-isometric involution of `X_ℂ` (`TauCeti.complexificationConj`), antiunitary for the complex inner
-product, `⟪conj z, conj w⟫ = conj ⟪z, w⟫`. It fixes the real vectors `x + i 0`, and a vector
-fixed by it is the complexification of its real part.
+For a real inner product space $`X`, complex conjugation $`x + i y \mapsto x - i y` of the
+complexification ({name}`TauCeti.Complexification.conj`) is an isometry for the $`L^2` norm of the
+Hilbert-space complexification $`X_{\mathbb{C}} =`
+{forward_lean (ns := TauCeti)}`WithLp 2 (Complexification X)`. It is therefore a conjugate-linear
+isometric involution of $`X_{\mathbb{C}}` ({forward}`TauCeti.complexificationConj`), antiunitary for
+the complex inner product,
+$`\langle \operatorname{conj}(z), \operatorname{conj}(w) \rangle = \operatorname{conj}(\langle z, w \rangle)`.
+It fixes the real vectors $`x + i 0`, and a vector fixed by it is the complexification of its real
+part.
 
 ## Main declarations
 
-* `TauCeti.complexificationConj X : X_ℂ →L⋆[ℂ] X_ℂ`, with `TauCeti.norm_complexificationConj`,
-  `TauCeti.complexificationConj_complexificationConj` and `TauCeti.inner_complexificationConj`.
-* `TauCeti.complexificationOfRealₗᵢ_complexificationReCLM_of_complexificationConj_eq`: a vector
-  fixed by conjugation is real.
+* {forward}`TauCeti.complexificationConj`, the continuous conjugate-linear map
+  $`X_{\mathbb{C}} \to X_{\mathbb{C}}`, with
+  {forward}`TauCeti.norm_complexificationConj`,
+  {forward}`TauCeti.complexificationConj_complexificationConj` and
+  {forward}`TauCeti.inner_complexificationConj`.
+* {forward}`TauCeti.complexificationOfRealₗᵢ_complexificationReCLM_of_complexificationConj_eq`: a
+  vector fixed by conjugation is real.
 -/
 
 public section
@@ -49,8 +58,8 @@ private theorem norm_complexificationConjₗ (z : WithLp 2 (Complexification X))
     complexification_norm_sq_eq]
   simp [complexificationConjₗ]
 
-/-- **Complex conjugation** `x + i y ↦ x - i y` on the Hilbert-space complexification
-`WithLp 2 (Complexification X)`, a conjugate-linear isometric involution. -/
+/-- *Complex conjugation* $`x + i y \mapsto x - i y` on the Hilbert-space complexification
+{lean}`WithLp 2 (Complexification X)`, a conjugate-linear isometric involution. -/
 def complexificationConj : WithLp 2 (Complexification X) →L⋆[ℂ] WithLp 2 (Complexification X) :=
   (complexificationConjₗ X).mkContinuous 1 fun z ↦ by rw [norm_complexificationConjₗ, one_mul]
 
@@ -76,7 +85,9 @@ theorem complexificationConj_toLp_ofReal (x : X) :
       toLp 2 (Complexification.ofReal x) := by
   simp [complexificationConj_apply]
 
-/-- Conjugation is antiunitary: `⟪conj z, conj w⟫ = conj ⟪z, w⟫`. -/
+/-- Conjugation is antiunitary:
+$`\langle \operatorname{conj}(z), \operatorname{conj}(w) \rangle = \operatorname{conj}(\langle z, w \rangle)`.
+-/
 @[simp]
 theorem inner_complexificationConj (z w : WithLp 2 (Complexification X)) :
     ⟪complexificationConj X z, complexificationConj X w⟫_ℂ = conj ⟪z, w⟫_ℂ := by

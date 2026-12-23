@@ -12,45 +12,51 @@ import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Integral.Hardy
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hardy's inequality with power weights in a finite-dimensional space
 
-Let `E` be a finite-dimensional real normed space of dimension `n` with an additive Haar measure,
-`p ≥ 1` and `s` real. For a `C¹` function `u` on `E`, valued in a real normed space, which
-either has compact support, when `p < n + s`, or vanishes at the origin, when `p > n + s`,
+Let $`E` be a finite-dimensional real normed space of dimension $`n` with an additive Haar measure,
+$`p \ge 1` and $`s` real. For a $`C^1` function $`u` on $`E`, valued in a real normed space, which
+either has compact support, when $`p < n + s`, or vanishes at the origin, when $`p > n + s`,
 
-`∫ ‖u(x)‖^p ‖x‖^(s - p) dx ≤ (p / |n + s - p|)^p ∫ ‖Du(x)‖^p ‖x‖^s dx`,
+$`\int \|u(x)\|^p \|x\|^{s - p} \, dx \le \left(\frac{p}{|n + s - p|}\right)^p \int \|Du(x)\|^p \|x\|^s \, dx`,
 
-as extended integrals. For `s = 0` and `1 < p < n` this is the classical Hardy inequality
-`∫ ‖u‖^p / ‖x‖^p ≤ (p / (n - p))^p ∫ ‖Du‖^p`. For `p = 2` and `n ≥ 3`, we also give the
-real-valued inequality with the constant on the left. In dimension at most two the inverse-square
-integral diverges whenever the function is continuous and nonzero at the origin.
+as extended integrals. For $`s = 0` and $`1 < p < n` this is the classical Hardy inequality
+$`\int \|u\|^p / \|x\|^p \le \left(\frac{p}{n - p}\right)^p \int \|Du\|^p`. For $`p = 2` and
+$`n \ge 3`, we also give the real-valued inequality with the constant on the left. In dimension at
+most two the inverse-square integral diverges whenever the function is continuous and nonzero at the
+origin.
 
 ## Main results
 
-* `TauCeti.hardy_fderiv_rpow_weight_le`: Hardy's inequality with power weights.
-* `TauCeti.ofReal_mul_lintegral_inv_enorm_sq_mul_sq_le`: Hardy's inequality in dimension `n ≥ 3`.
-* `TauCeti.lintegral_inv_enorm_sq_mul_sq_eq_top`: `∫ |x|⁻² ζ² = ∞` in dimension at most two
-  when `ζ(0) ≠ 0`.
+* {forward}`TauCeti.hardy_fderiv_rpow_weight_le`: Hardy's inequality with power weights.
+* {forward}`TauCeti.ofReal_mul_lintegral_inv_enorm_sq_mul_sq_le`: Hardy's inequality in dimension
+  $`n \ge 3`.
+* {forward}`TauCeti.lintegral_inv_enorm_sq_mul_sq_eq_top`: $`\int |x|^{-2} \zeta^2 = \infty` in
+  dimension at most two when $`\zeta(0) \ne 0`.
 
 ## Method
 
-In polar coordinates `x = r ω` (`TauCeti.lintegral_eq_lintegral_toSphere_lintegral_Ioi`) the two
-sides become integrals over the unit sphere of the radial integrals
-`∫₀^∞ g^p r^(n - 1 + s - p) dr` and `∫₀^∞ f^p r^(n - 1 + s) dr`, with `g(r) = ‖u(r ω)‖` and
-`f(r) = ‖Du(r ω)‖`. The fundamental theorem of calculus along the ray bounds `g(r)` by
-`∫ᵣ^∞ f` in the first case and by `∫₀ʳ f` in the second, and the one-dimensional weighted Hardy
-inequalities with `ε = (n - 1 + s)/p` (`TauCeti.hardy_tail_rpow_weight_le` and
-`TauCeti.hardy_rpow_weight_le`) bound each ray. In dimension `0` the left side vanishes.
+In polar coordinates $`x = r \omega` ({name}`TauCeti.lintegral_eq_lintegral_toSphere_lintegral_Ioi`)
+the two sides become integrals over the unit sphere of the radial integrals
+$`\int_0^\infty g^p r^{n - 1 + s - p} \, dr` and $`\int_0^\infty f^p r^{n - 1 + s} \, dr`, with
+$`g(r) = \|u(r \omega)\|` and $`f(r) = \|Du(r \omega)\|`. The fundamental theorem of calculus along
+the ray bounds $`g(r)` by $`\int_r^\infty f` in the first case and by $`\int_0^r f` in the second,
+and the one-dimensional weighted Hardy inequalities with $`\varepsilon = (n - 1 + s)/p`
+({name}`TauCeti.hardy_tail_rpow_weight_le` and {name}`TauCeti.hardy_rpow_weight_le`) bound each ray.
+In dimension $`0` the left side vanishes.
 
 ## References
 
-* A. Bazan and W. Neves, *The Hardy and Caffarelli–Kohn–Nirenberg inequalities revisited*,
+* A. Bazan and W. Neves, _The Hardy and Caffarelli–Kohn–Nirenberg inequalities revisited_,
   arXiv:1007.2005v1, 2010, Theorems 2.1 and 2.2 and Lemma 3.1.
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorem 330.
-* O. Chodosh, *Introduction to minimal surfaces*, Proposition 26.1.
+* O. Chodosh, _Introduction to minimal surfaces_, Proposition 26.1.
 -/
 
 public section
@@ -103,10 +109,12 @@ private theorem hardy_of_forall_ray [Nontrivial E] {p s C : ℝ} (hu : ContDiff 
   · rw [hweight hr, ← add_sub_assoc]
   · exact (hweight hr _ s).symm
 
-/-- **Hardy's inequality with power weights.** Let `E` be a finite-dimensional real normed space
-of dimension `n` with an additive Haar measure, `p ≥ 1` and `s` real. For a `C¹` function `u`,
-either compactly supported with `p < n + s`, or vanishing at the origin with `p > n + s`,
-`∫ ‖u‖^p ‖x‖^(s - p) ≤ (p / |n + s - p|)^p ∫ ‖Du‖^p ‖x‖^s`, as extended integrals. -/
+/-- *Hardy's inequality with power weights.* Let {lean}`E` be a finite-dimensional real normed space
+of dimension $`n` with an additive Haar measure, $`p \ge 1` and {lean}`s` real. For a $`C^1`
+function {lean}`u`, either compactly supported with $`p < n + s`, or vanishing at the origin with
+$`p > n + s`,
+$`\int \|u\|^p \|x\|^{s - p} \le \left(\frac{p}{|n + s - p|}\right)^p \int \|Du\|^p \|x\|^s`, as
+extended integrals. -/
 theorem hardy_fderiv_rpow_weight_le {p s : ℝ} (hp : 1 ≤ p) (hu : ContDiff ℝ 1 u)
     (h : (p < finrank ℝ E + s ∧ HasCompactSupport u) ∨ (finrank ℝ E + s < p ∧ u 0 = 0)) :
     ∫⁻ x, ‖u x‖ₑ ^ p * ENNReal.ofReal (‖x‖ ^ (s - p)) ∂μ ≤
@@ -164,9 +172,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] [Nontrivial E]
 
 omit [FiniteDimensional ℝ E] [Nontrivial E] in
-/-- **Hardy's inequality in `ℝⁿ`, `n ≥ 3`.** For a compactly supported `C¹` function `ζ` on a
-finite-dimensional real normed space of dimension `n ≥ 3` and an additive Haar measure,
-`((n - 2) / 2)² ∫ |x|⁻² ζ² ≤ ∫ |Dζ|²`, as extended integrals. -/
+/-- *Hardy's inequality in $`\mathbb{R}^n`, $`n \ge 3`.* For a compactly supported $`C^1` function
+{lean}`ζ` on a finite-dimensional real normed space of dimension $`n \ge 3` and an additive Haar
+measure, $`\left(\frac{n - 2}{2}\right)^2 \int |x|^{-2} \zeta^2 \le \int |D\zeta|^2`, as extended
+integrals. -/
 theorem ofReal_mul_lintegral_inv_enorm_sq_mul_sq_le (μ : Measure E) [μ.IsAddHaarMeasure]
     (hn : 3 ≤ finrank ℝ E) {ζ : E → ℝ} (hζ : ContDiff ℝ 1 ζ) (hc : HasCompactSupport ζ) :
     ENNReal.ofReal ((((finrank ℝ E : ℝ) - 2) / 2) ^ 2) *
@@ -233,8 +242,8 @@ private theorem lintegral_inv_enorm_sq_mul_sq_eq_top_of_nontrivial
       (setLIntegral_le_lintegral _ _)
 
 omit [Nontrivial E] in
-/-- **Divergence of the inverse-square integral in dimension at most two.** If `ζ` is
-continuous at the origin with `ζ 0 ≠ 0`, then `∫ |x|⁻² ζ² = ∞` in a space of dimension
+/-- *Divergence of the inverse-square integral in dimension at most two.* If {lean}`ζ` is continuous
+at the origin with {lean}`ζ 0 ≠ 0`, then $`\int |x|^{-2} \zeta^2 = \infty` in a space of dimension
 at most two. -/
 theorem lintegral_inv_enorm_sq_mul_sq_eq_top (μ : Measure E) [μ.IsAddHaarMeasure]
     (hn : finrank ℝ E ≤ 2) {ζ : E → ℝ} (hζ : ContinuousAt ζ 0) (h0 : ζ 0 ≠ 0) :

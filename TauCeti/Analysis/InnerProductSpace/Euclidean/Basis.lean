@@ -8,33 +8,38 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean coordinates in a finite basis
 
-A finite basis `b : Module.Basis ι 𝕜 E` identifies a Hausdorff topological vector space `E`
-over `ℝ` or `ℂ` with `EuclideanSpace 𝕜 ι`. This identification sends the basis vectors to
-the standard basis and reads directional derivatives along `b` as partial derivatives.
-Over `ℝ`, it carries the Haar measure of the basis to Lebesgue measure.
+A finite basis $`b`, a {name}`Module.Basis` of $`E` over $`𝕜` indexed by $`\iota`, identifies a
+Hausdorff topological vector space $`E` over $`\mathbb{R}` or $`\mathbb{C}` with
+{forward_lean}`EuclideanSpace 𝕜 ι`. This identification sends the basis vectors to the standard
+basis and reads directional derivatives along $`b` as partial derivatives. Over $`\mathbb{R}`, it
+carries the Haar measure of the basis to Lebesgue measure.
 
-For a finite-dimensional real normed space, take `b = Module.finBasis ℝ E` to hand a function
-on the model space of a manifold, such as a function read in a chart, to the analysis on
-Euclidean domains.
+For a finite-dimensional real normed space, take for $`b` the basis {name}`Module.finBasis` of
+$`E` over $`\mathbb{R}` to hand a function on the model space of a manifold, such as a function
+read in a chart, to the analysis on Euclidean domains.
 
 ## Main declarations
 
-* `Module.Basis.euclideanEquivL`: the coordinates in a finite basis, as a continuous linear
+* {forward}`Module.Basis.euclideanEquivL`: the coordinates in a finite basis, as a continuous linear
   equivalence with Euclidean space.
-* `Module.Basis.fderiv_comp_euclideanEquivL_symm_single`: derivatives in Euclidean coordinates
-  along standard basis vectors are directional derivatives along the given basis; so are
-  derivatives in the coordinates `Module.Basis.equivFunL` with values in `ι → 𝕜`, over any
-  complete nontrivially normed field (`Module.Basis.fderiv_comp_equivFunL_symm_single`).
-* `Module.Basis.measurePreserving_euclideanEquivL` and
-  `Module.Basis.measurePreserving_euclideanEquivL_symm`: transport between the Haar measure
-  of a real basis and Lebesgue measure; so do the coordinates `Module.Basis.equivFunL`
-  (`Module.Basis.measurePreserving_equivFunL`), and for an orthonormal basis of an inner product
-  space they carry Lebesgue measure to its volume
-  (`OrthonormalBasis.measurePreserving_toBasis_equivFunL_symm`).
+* {forward}`Module.Basis.fderiv_comp_euclideanEquivL_symm_single`: derivatives in Euclidean
+  coordinates along standard basis vectors are directional derivatives along the given basis; so are
+  derivatives in the coordinates {name}`Module.Basis.equivFunL` with values in
+  $`\iota \to \mathbb{k}`, over any complete nontrivially normed field
+  ({forward}`Module.Basis.fderiv_comp_equivFunL_symm_single`).
+* {forward}`Module.Basis.measurePreserving_euclideanEquivL` and
+  {forward}`Module.Basis.measurePreserving_euclideanEquivL_symm`: transport between the Haar measure
+  of a real basis and Lebesgue measure; so do the coordinates {name}`Module.Basis.equivFunL`
+  ({forward}`Module.Basis.measurePreserving_equivFunL`), and for an orthonormal basis of an inner
+  product space they carry Lebesgue measure to its volume
+  ({forward}`OrthonormalBasis.measurePreserving_toBasis_equivFunL_symm`).
 -/
 
 public section
@@ -139,14 +144,14 @@ theorem map_euclideanEquivL_symm_volume :
     (volume : Measure (EuclideanSpace ℝ ι)).map b.euclideanEquivL.symm = b.addHaar :=
   b.measurePreserving_euclideanEquivL_symm.map_eq
 
-/-- The inverse of the coordinate map `Module.Basis.equivFunL` to `ι → ℝ` preserves Lebesgue
-measure and the Haar measure of the basis. -/
+/-- The inverse of the coordinate map {name}`Module.Basis.equivFunL` to $`\iota \to \mathbb{R}`
+preserves Lebesgue measure and the Haar measure of the basis. -/
 theorem measurePreserving_equivFunL_symm :
     MeasurePreserving b.equivFunL.symm volume b.addHaar :=
   b.measurePreserving_euclideanEquivL_symm.comp (PiLp.volume_preserving_toLp ι)
 
-/-- The coordinate map `Module.Basis.equivFunL` to `ι → ℝ` preserves the Haar measure of the basis
-and Lebesgue measure. -/
+/-- The coordinate map {name}`Module.Basis.equivFunL` to $`\iota \to \mathbb{R}` preserves the Haar
+measure of the basis and Lebesgue measure. -/
 theorem measurePreserving_equivFunL :
     MeasurePreserving b.equivFunL b.addHaar volume :=
   MeasurePreserving.symm b.equivFunL.symm.toHomeomorph.toMeasurableEquiv
@@ -161,8 +166,8 @@ namespace OrthonormalBasis
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (b : OrthonormalBasis ι ℝ E)
 
-/-- The linear coordinates `y ↦ ∑ᵢ yᵢ bᵢ` of an orthonormal basis carry Lebesgue measure on `ι → ℝ`
-to the volume of `E`. -/
+/-- The linear coordinates $`y \mapsto \sum_i y_i b_i` of an orthonormal basis carry Lebesgue
+measure on $`\iota \to \mathbb{R}` to the volume of {lean}`E`. -/
 theorem measurePreserving_toBasis_equivFunL_symm :
     MeasurePreserving b.toBasis.equivFunL.symm volume volume := by
   simpa only [b.addHaar_eq_volume] using b.toBasis.measurePreserving_equivFunL_symm
@@ -175,9 +180,9 @@ variable {ι 𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace �
   [DecidableEq ι] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   (b : Basis ι 𝕜 E)
 
-/-- The derivative of a function read in the coordinates `ι → 𝕜` of a finite basis, along a
-standard basis vector, is the derivative of the function along the corresponding vector of the
-basis. -/
+/-- The derivative of a function read in the coordinates $`\iota \to \mathbb{k}` of a finite basis,
+along a standard basis vector, is the derivative of the function along the corresponding vector of
+the basis. -/
 theorem fderiv_comp_equivFunL_symm_single (f : E → F) (x : ι → 𝕜) (i : ι) :
     fderiv 𝕜 (fun y ↦ f (b.equivFunL.symm y)) x (Pi.single i 1) =
       fderiv 𝕜 f (b.equivFunL.symm x) (b i) := by

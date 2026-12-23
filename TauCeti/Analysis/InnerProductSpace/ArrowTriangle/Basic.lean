@@ -9,10 +9,12 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+
 /-!
 # Triangles of arrows between inner product spaces and the Gram forms of their chains
 
-A *triangle of arrows* of size `m` consists of inner product spaces `F i n` over `𝕜` (`ℝ` or `ℂ`)
+A _triangle of arrows_ of size `m` consists of inner product spaces `F i n` over `𝕜` (`ℝ` or `ℂ`)
 with linear maps
 
 * `a t i n : F i n → F i (n + 1)`, the arrows along the row `i`, and
@@ -25,7 +27,7 @@ commute up to scalars (`TauCeti.ArrowTriangle.SquareCommutes`), the first arrow 
 adjoint to `d` on the copies of `V`, and `d ∘ a` maps the copy of `V` in the row `i` injectively to
 the copy in the row `i + 1` (`TauCeti.IsArrowTriangle`).
 
-The *weighted chain* of the row `i` (`TauCeti.ArrowTriangle.weightedChain`) is the composite of the
+The _weighted chain_ of the row `i` (`TauCeti.ArrowTriangle.weightedChain`) is the composite of the
 first `n` arrows `a t i k` of the row, the `k`-th multiplied by `w t k`. Moving the descent `d` of
 the first step past the chain, one square at a time, and using the adjoint law, computes the Gram
 form of the chain of the row `i` from that of the row `i + 1`. By induction on the length:
@@ -67,7 +69,7 @@ gives the Gram operator of a chain of theta lifts.
   `New.Exchange.HasSquareModuli`, `New.Exchange.IsTriangle.eq_zero_of_weightedChain_eq_zero` and
   `New.Exchange.IsTriangle.exists_inner_weightedChain_eq`, there for `ℂ` and natural weights.
 * The reverse chain follows `New.Data.gridLevelForms_eq_map_transposedChain` in
-  [grh-lean, `New/Determinant/AuxiliaryForms/FirstPath.lean` at `72fead1`][first-path].
+  [grh-lean, New/Determinant/AuxiliaryForms/FirstPath.lean at commit 72fead1][first-path].
 
 [first-path]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/FirstPath.lean
 -/
@@ -89,15 +91,18 @@ variable {𝕜 I V : Type*} [RCLike 𝕜]
 
 namespace ArrowTriangle
 
-/-- The square at `(i, n)` commutes up to `β`: on `F i (n + 1)`, `w t n` times `a ∘ d` equals
-`w t (n + 2) / conj (β t)` times `d ∘ a`. Where `β t = 0` the second scalar is `0`. -/
+/-- The square at $`(i, n)` commutes up to {lean}`β`: on {lean}`F i (n + 1)`, $`w(t, n)` times
+$`a \circ d` equals $`w(t, n + 2) / \operatorname{conj}(\beta(t))` times $`d \circ a`. Where
+$`\beta t = 0` the second scalar is $`0`. -/
 def SquareCommutes (i n : ℕ) (β : I → 𝕜) : Prop :=
   ∀ (t : I) (y : F i (n + 1)),
     (w t n : 𝕜) • a t (i + 1) n (d t i n y) =
       ((w t (n + 2) : 𝕜) / conj (β t)) • d t i (n + 1) (a t i (n + 1) y)
 
-/-- The adjoint law of the square at `(i, n)` with constant `κ`: every `z` in `F i (n + 2)` has an
-adjoint vector `x` for `a`, `⟪a y, z⟫ = ⟪y, x⟫`, with `⟪d x, y'⟫ = κ t * ⟪d z, a y'⟫`. -/
+/-- The adjoint law of the square at $`(i, n)` with constant {lean}`κ`: every $`z` in
+{lean}`F i (n + 2)` has an adjoint vector $`x` for {lean}`a`,
+$`\langle a(y), z\rangle = \langle y, x\rangle`, with
+$`\langle d(x), y'\rangle = \kappa(t) \cdot \langle d(z), a(y')\rangle`. -/
 def SquareAdjoint (i n : ℕ) (κ : I → 𝕜) : Prop :=
   ∀ (t : I) (z : F i (n + 1 + 1)), ∃ x : F i (n + 1),
     (∀ y : F i (n + 1), ⟪a t i (n + 1) y, z⟫_𝕜 = ⟪y, x⟫_𝕜) ∧
@@ -105,14 +110,14 @@ def SquareAdjoint (i n : ℕ) (κ : I → 𝕜) : Prop :=
 
 variable {w a d}
 
-/-- Unfolding `SquareCommutes`. -/
+/-- Unfolding {name}`SquareCommutes`. -/
 theorem squareCommutes_iff {i n : ℕ} {β : I → 𝕜} :
     SquareCommutes w a d i n β ↔ ∀ (t : I) (y : F i (n + 1)),
       (w t n : 𝕜) • a t (i + 1) n (d t i n y) =
         ((w t (n + 2) : 𝕜) / conj (β t)) • d t i (n + 1) (a t i (n + 1) y) :=
   Iff.rfl
 
-/-- Unfolding `SquareAdjoint`. -/
+/-- Unfolding {name}`SquareAdjoint`. -/
 theorem squareAdjoint_iff {i n : ℕ} {κ : I → 𝕜} :
     SquareAdjoint a d i n κ ↔ ∀ (t : I) (z : F i (n + 1 + 1)), ∃ x : F i (n + 1),
       (∀ y : F i (n + 1), ⟪a t i (n + 1) y, z⟫_𝕜 = ⟪y, x⟫_𝕜) ∧
@@ -123,55 +128,58 @@ end ArrowTriangle
 
 open ArrowTriangle
 
-/-- A triangle of arrows of size `m`: inner product spaces `F i n` with arrows
-`a t i n : F i n → F i (n + 1)` along the rows and descents `d t i n : F i (n + 1) → F (i + 1) n`,
-nonzero weights `w t n` and isometries `j i : V → F i 0`. The squares with `i + n + 2 ≤ m`
-commute up to scalars; on the copies of `V` the first arrow `a` is adjoint to `d`, and `d ∘ a` maps
-each copy injectively to the next. -/
+/-- A triangle of arrows of size {lean}`m`: inner product spaces $`F(i, n)` with arrows
+$`a t i n : F i n \to F i (n + 1)` along the rows and descents
+$`d t i n : F i (n + 1) \to F (i + 1) n`, nonzero weights $`w(t, n)` and isometries
+$`j i : V \to F i 0`. The squares with $`i + n + 2 \le m` commute up to scalars; on the copies of
+{lean}`V` the first arrow {lean}`a` is adjoint to {lean}`d`, and $`d \circ a` maps each copy
+injectively to the next. -/
 structure IsArrowTriangle : Prop where
   /-- The weights do not vanish. -/
   weight_ne_zero (t : I) (n : ℕ) : w t n ≠ 0
-  /-- Each square, for `i + n + 2 ≤ m`, commutes up to a scalar function. -/
+  /-- Each square, for $`i + n + 2 \le m`, commutes up to a scalar function. -/
   square_commutes (i n : ℕ) (h : i + (n + 1) < m) : ∃ β : I → 𝕜, SquareCommutes w a d i n β
-  /-- On the copies of `V`, the first arrow `a` of the row `i` is adjoint to `d`. -/
+  /-- On the copies of {lean}`V`, the first arrow {lean}`a` of the row {lean}`i` is adjoint to
+  {lean}`d`. -/
   first_adjoint (i : ℕ) (hi : i < m) (t : I) (y : V) (z : F i (0 + 1)) :
     ⟪z, a t i 0 (j i y)⟫_𝕜 = ⟪d t i 0 z, j (i + 1) y⟫_𝕜
-  /-- `d ∘ a` maps the copy of `V` in the row `i` to the copy of `V` in the row `i + 1`. -/
+  /-- $`d \circ a` maps the copy of {lean}`V` in the row {lean}`i` to the copy of {lean}`V` in the
+  row $`i + 1`. -/
   comp_mem_range (i : ℕ) (hi : i < m) (t : I) (y : V) :
     d t i 0 (a t i 0 (j i y)) ∈ Set.range (j (i + 1))
-  /-- `d ∘ a` has trivial kernel on the copy of `V` in the row `i`. -/
+  /-- $`d \circ a` has trivial kernel on the copy of {lean}`V` in the row {lean}`i`. -/
   eq_zero_of_comp_eq_zero (i : ℕ) (hi : i < m) (t : I) (y : V)
     (hy : d t i 0 (a t i 0 (j i y)) = 0) : y = 0
 
 namespace ArrowTriangle
 
-/-- The moduli of the constants of the squares of a triangle of size `m`, and the adjoint law. The
-relation `M c f` is read "`c` has modulus `f`". -/
+/-- The moduli of the constants of the squares of a triangle of size {lean}`m`, and the adjoint law.
+The relation $`M(c, f)` is read "$`c` has modulus $`f`". -/
 structure HasSquareModuli : Prop where
-  /-- The constant `1` has modulus `1`. -/
+  /-- The constant $`1` has modulus $`1`. -/
   modulus_one : M 1 1
   /-- Moduli multiply. -/
   modulus_mul {c c' : I → 𝕜} {f f' : I → ℝ} (hc : M c f) (hc' : M c' f') : M (c * c') (f * f')
-  /-- The square at `(i, n)`, for `i + n + 2 ≤ m`, commutes up to a scalar function of modulus
-  `L (i + 1) (i + 1 + n + 1)`. -/
+  /-- The square at $`(i, n)`, for $`i + n + 2 \le m`, commutes up to a scalar function of modulus
+  {lean}`L (i + 1) (i + 1 + n + 1)`. -/
   exists_modulus_commutes (i n : ℕ) (h : i + (n + 1) < m) :
     ∃ β : I → 𝕜, M β (L (i + 1) (i + 1 + n + 1)) ∧ SquareCommutes w a d i n β
-  /-- Each square, for `i + n + 2 ≤ m`, obeys the adjoint law with a constant of modulus `1`. -/
+  /-- Each square, for $`i + n + 2 \le m`, obeys the adjoint law with a constant of modulus $`1`. -/
   square_adjoint (i n : ℕ) (h : i + (n + 1) < m) : ∃ κ : I → 𝕜, M κ 1 ∧ SquareAdjoint a d i n κ
 
-/-- The weighted chain of the row `i`: the composite `F i 0 → F i n` of the first `n` arrows
-`a t i k` (`k < n`), each multiplied by its weight `w t k`. -/
+/-- The weighted chain of the row {lean}`i`: the composite {lean}`F i 0 → F i n` of the first
+{lean}`n` arrows $`a(t, i, k)` ($`k < n`), each multiplied by its weight $`w(t, k)`. -/
 def weightedChain (t : I) (i : ℕ) : ∀ n : ℕ, F i 0 →ₗ[𝕜] F i n
   | 0 => LinearMap.id
   | n + 1 => ((w t n : 𝕜) • a t i n) ∘ₗ weightedChain t i n
 
-/-- The weighted chain of length `0` is the identity. -/
+/-- The weighted chain of length $`0` is the identity. -/
 @[simp]
 theorem weightedChain_zero_apply (t : I) (i : ℕ) (y : F i 0) : weightedChain w a t i 0 y = y := by
   simp [weightedChain]
 
-/-- The weighted chain of length `n + 1` is the arrow `a t i n`, weighted by `w t n`, after the
-chain of length `n`. -/
+/-- The weighted chain of length $`n + 1` is the arrow {lean}`a t i n`, weighted by {lean}`w t n`,
+after the chain of length {lean}`n`. -/
 @[simp]
 theorem weightedChain_succ_apply (t : I) (i n : ℕ) (y : F i 0) :
     weightedChain w a t i (n + 1) y = (w t n : 𝕜) • a t i n (weightedChain w a t i n y) := by
@@ -182,8 +190,8 @@ section ReverseChain
 variable {G : ℕ → ℕ → Type*} [∀ i n, AddCommMonoid (G i n)] [∀ i n, Module 𝕜 (G i n)]
   (b : I → ∀ i n, G i (n + 1) →ₗ[𝕜] G i n)
 
-/-- Return along the first `n` arrows of row `i`, from `G i n` to `G i 0`, with the same real
-weight on each edge as in the forward chain. -/
+/-- Return along the first {lean}`n` arrows of row {lean}`i`, from {lean}`G i n` to {lean}`G i 0`,
+with the same real weight on each edge as in the forward chain. -/
 def weightedReverseChain (t : I) (i : ℕ) : ∀ n, G i n →ₗ[𝕜] G i 0
   | 0 => LinearMap.id
   | n + 1 => weightedReverseChain t i n ∘ₗ ((w t n : 𝕜) • b t i n)
@@ -194,14 +202,14 @@ theorem weightedReverseChain_zero (t : I) (i : ℕ) :
     weightedReverseChain w b t i 0 = LinearMap.id := by
   rfl
 
-/-- A reverse chain of length `n + 1` is the shorter chain composed with the last weighted
+/-- A reverse chain of length $`n + 1` is the shorter chain composed with the last weighted
 reverse arrow. -/
 theorem weightedReverseChain_succ (t : I) (i n : ℕ) :
     weightedReverseChain w b t i (n + 1) =
       weightedReverseChain w b t i n ∘ₗ ((w t n : 𝕜) • b t i n) := by
   rfl
 
-/-- A reverse chain of length `n + 1` starts with the last weighted reverse arrow. -/
+/-- A reverse chain of length $`n + 1` starts with the last weighted reverse arrow. -/
 @[simp]
 theorem weightedReverseChain_succ_apply (t : I) (i n : ℕ) (z : G i (n + 1)) :
     weightedReverseChain w b t i (n + 1) z =
@@ -225,17 +233,19 @@ theorem inner_weightedChain_eq_inner_weightedReverseChain
     rw [← ih (fun k hk ↦ h k (Nat.lt_succ_of_lt hk))]
     simp only [inner_smul_real_left, inner_smul_real_right, h n (Nat.lt_succ_self n)]
 
-/-- `d` moves past the weighted chain up to `β`: the `n`-chain of the row `i + 1` after `d ∘ a` is
-`w t (n + 1) / (w t 1 * w t 0 * conj (β t))` times `d` after the `(n + 1)`-chain of the row `i`. -/
+/-- {lean}`d` moves past the weighted chain up to {lean}`β`: the {lean}`n`-chain of the row $`i + 1`
+after $`d \circ a` is $`w(t, n + 1) / (w(t, 1) \cdot w(t, 0) \cdot \operatorname{conj}(\beta(t)))`
+times {lean}`d` after the $`(n + 1)`-chain of the row {lean}`i`. -/
 def ChainCommutes (i n : ℕ) (β : I → 𝕜) : Prop :=
   ∀ (t : I) (y : F i 0),
     weightedChain w a t (i + 1) n (d t i 0 (a t i 0 y)) =
       ((w t (n + 1) : 𝕜) / (w t 1 * w t 0 * conj (β t))) •
         d t i n (weightedChain w a t i (n + 1) y)
 
-/-- The arrow `a t i n` after the `n`-chain is adjoint to `d` on chains, up to `κ`:
-`⟪z, a X⟫ = κ t * ⟪d z, Y⟫`, where `X` is the `n`-chain of the row `i` at `j i y` and `Y` the
-`n`-chain of the row `i + 1` at `j (i + 1) y`. -/
+/-- The arrow $`a(t, i, n)` after the {lean}`n`-chain is adjoint to {lean}`d` on chains, up to
+{lean}`κ`: $`\langle z, a(X)\rangle = \kappa(t) \cdot \langle d(z), Y\rangle`, where $`X` is the
+{lean}`n`-chain of the row {lean}`i` at $`j(i, y)` and $`Y` the {lean}`n`-chain of the row $`i + 1`
+at $`j(i + 1, y)`. -/
 def ChainAdjoint (i n : ℕ) (κ : I → 𝕜) : Prop :=
   ∀ (t : I) (y : V) (z : F i (n + 1)),
     ⟪z, a t i n (weightedChain w a t i n (j i y))⟫_𝕜 =
@@ -243,7 +253,7 @@ def ChainAdjoint (i n : ℕ) (κ : I → 𝕜) : Prop :=
 
 variable {m w M L a d j}
 
-/-- Unfolding `ChainCommutes`. -/
+/-- Unfolding {name}`ChainCommutes`. -/
 theorem chainCommutes_iff {i n : ℕ} {β : I → 𝕜} :
     ChainCommutes w a d i n β ↔ ∀ (t : I) (y : F i 0),
       weightedChain w a t (i + 1) n (d t i 0 (a t i 0 y)) =
@@ -251,16 +261,16 @@ theorem chainCommutes_iff {i n : ℕ} {β : I → 𝕜} :
           d t i n (weightedChain w a t i (n + 1) y) :=
   Iff.rfl
 
-/-- Unfolding `ChainAdjoint`. -/
+/-- Unfolding {name}`ChainAdjoint`. -/
 theorem chainAdjoint_iff {i n : ℕ} {κ : I → 𝕜} :
     ChainAdjoint w a d j i n κ ↔ ∀ (t : I) (y : V) (z : F i (n + 1)),
       ⟪z, a t i n (weightedChain w a t i n (j i y))⟫_𝕜 =
         κ t * ⟪d t i n z, weightedChain w a t (i + 1) n (j (i + 1) y)⟫_𝕜 :=
   Iff.rfl
 
-/-- One more square extends the commutation of `d` with the chains: from `ChainCommutes` at `n`
-with `β` and `SquareCommutes` at `(i, n)` with `β'` follows `ChainCommutes` at `n + 1` with
-`β * β'`. -/
+/-- One more square extends the commutation of {lean}`d` with the chains: from {name}`ChainCommutes`
+at {lean}`n` with {lean}`β` and {name}`SquareCommutes` at $`(i, n)` with {lean}`β'` follows
+{name}`ChainCommutes` at $`n + 1` with $`\beta \cdot \beta'`. -/
 theorem ChainCommutes.succ {i n : ℕ} {β β' : I → 𝕜} (h_chain : ChainCommutes w a d i n β)
     (h_square : SquareCommutes w a d i n β') :
     ChainCommutes w a d i (n + 1) (β * β') := by
@@ -279,8 +289,9 @@ theorem ChainCommutes.succ {i n : ℕ} {β β' : I → 𝕜} (h_chain : ChainCom
       congr 1
       ring
 
-/-- One more square extends the adjoint law along the chains: from `ChainAdjoint` at `n` with `κ`
-and `SquareAdjoint` at `(i, n)` with `κ'` follows `ChainAdjoint` at `n + 1` with `κ * κ'`. -/
+/-- One more square extends the adjoint law along the chains: from {name}`ChainAdjoint` at {lean}`n`
+with {lean}`κ` and {name}`SquareAdjoint` at $`(i, n)` with {lean}`κ'` follows {name}`ChainAdjoint`
+at $`n + 1` with $`\kappa \cdot \kappa'`. -/
 theorem ChainAdjoint.succ {i n : ℕ} {κ κ' : I → 𝕜} (h_chain : ChainAdjoint w a d j i n κ)
     (h_square : SquareAdjoint a d i n κ') :
     ChainAdjoint w a d j i (n + 1) (κ * κ') := by
@@ -299,7 +310,7 @@ theorem ChainAdjoint.succ {i n : ℕ} {κ κ' : I → 𝕜} (h_chain : ChainAdjo
       ring
 
 /-- In a triangle with square moduli, the adjoint law holds along the chains with a constant of
-modulus `1`, for `i + n < m`. -/
+modulus $`1`, for $`i + n < m`. -/
 theorem HasSquareModuli.exists_chainAdjoint (h_tri : IsArrowTriangle m w a d j)
     (h_moduli : HasSquareModuli m w M L a d) (i n : ℕ) (hi : i + n < m) :
     ∃ κ : I → 𝕜, M κ 1 ∧ ChainAdjoint w a d j i n κ := by
@@ -312,7 +323,7 @@ theorem HasSquareModuli.exists_chainAdjoint (h_tri : IsArrowTriangle m w a d j)
     obtain ⟨κ', hκ', h_square⟩ := h_moduli.square_adjoint i n hi
     exact ⟨κ * κ', by simpa using h_moduli.modulus_mul hκ hκ', h_chain.succ h_square⟩
 
-/-- For nonzero weights, `d` moves past the empty chain with constant `1`. -/
+/-- For nonzero weights, {lean}`d` moves past the empty chain with constant $`1`. -/
 theorem chainCommutes_zero (hw : ∀ t n, w t n ≠ 0) (i : ℕ) : ChainCommutes w a d i 0 1 := by
   intro t y
   have h0 : (w t 0 : 𝕜) ≠ 0 := by exact_mod_cast hw t 0
@@ -327,8 +338,8 @@ namespace IsArrowTriangle
 
 variable {m w M L a d j}
 
-/-- In a triangle, `d` moves past the chains up to scalars: for `i + n < m` some `β` satisfies
-`ChainCommutes`. -/
+/-- In a triangle, {lean}`d` moves past the chains up to scalars: for $`i + n < m` some $`\beta`
+satisfies {name}`ChainCommutes`. -/
 theorem exists_chainCommutes (h_tri : IsArrowTriangle m w a d j) (i n : ℕ) (hi : i + n < m) :
     ∃ β : I → 𝕜, ChainCommutes w a d i n β := by
   induction n with
@@ -338,8 +349,8 @@ theorem exists_chainCommutes (h_tri : IsArrowTriangle m w a d j) (i n : ℕ) (hi
     obtain ⟨β', h_square⟩ := h_tri.square_commutes i n hi
     exact ⟨β * β', h_chain.succ h_square⟩
 
-/-- Under `HasSquareModuli`, for `i + n < m` some `β` whose modulus is the product of the
-`L (i + 1) k` over `i + 1 < k ≤ i + 1 + n` satisfies `ChainCommutes`. -/
+/-- Under {name}`HasSquareModuli`, for $`i + n < m` some $`\beta` whose modulus is the product of
+the $`L(i + 1, k)` over $`i + 1 < k \le i + 1 + n` satisfies {name}`ChainCommutes`. -/
 theorem exists_modulus_chainCommutes (h_tri : IsArrowTriangle m w a d j)
     (h_moduli : HasSquareModuli m w M L a d) (i n : ℕ) (hi : i + n < m) :
     ∃ β : I → 𝕜, M β (∏ k ∈ Ioc (i + 1) (i + 1 + n), L (i + 1) k) ∧
@@ -356,8 +367,9 @@ theorem exists_modulus_chainCommutes (h_tri : IsArrowTriangle m w a d j)
     rw [← add_assoc, prod_Ioc_succ_top (by lia)]
     exact h_moduli.modulus_mul hβ hβ'
 
-/-- **Weighted chains are injective on `V`.** In a triangle of size `m`, for `i + n ≤ m` and any
-parameter `t`, if the weighted chain of length `n` of the row `i` kills `j i y`, then `y = 0`. -/
+/-- *Weighted chains are injective on {lean}`V`.* In a triangle of size {lean}`m`, for
+$`i + n \le m` and any parameter {lean}`t`, if the weighted chain of length {lean}`n` of the row
+{lean}`i` kills {lean}`j i y`, then $`y = 0`. -/
 theorem eq_zero_of_weightedChain_eq_zero (h_tri : IsArrowTriangle m w a d j) {t : I}
     (n i : ℕ) (hi : i + n ≤ m) (y : V) (hy : weightedChain w a t i n (j i y) = 0) : y = 0 := by
   induction n generalizing i y with
@@ -371,7 +383,8 @@ theorem eq_zero_of_weightedChain_eq_zero (h_tri : IsArrowTriangle m w a d j) {t 
     have hx_zero : x = 0 := ih (i + 1) (by lia) x h_next
     exact h_tri.eq_zero_of_comp_eq_zero i (by lia) t y (by rw [← hx, hx_zero, map_zero])
 
-/-- In a triangle with `V ≠ 0`, the constant `β` of `ChainCommutes` vanishes at no parameter. -/
+/-- In a triangle with $`V \ne 0`, the constant {lean}`β` of {name}`ChainCommutes` vanishes at no
+parameter. -/
 theorem ne_zero_of_chainCommutes [Nontrivial V] (h_tri : IsArrowTriangle m w a d j) {i n : ℕ}
     (hi : i + n < m) {β : I → 𝕜} (h_commutes : ChainCommutes w a d i n β) (t : I) :
     β t ≠ 0 := by
@@ -385,17 +398,18 @@ theorem ne_zero_of_chainCommutes [Nontrivial V] (h_tri : IsArrowTriangle m w a d
   have hx_zero : x = 0 := h_tri.eq_zero_of_weightedChain_eq_zero n (i + 1) (by lia) x h_next
   exact hy (h_tri.eq_zero_of_comp_eq_zero i (by lia) t y (by rw [← hx, hx_zero, map_zero]))
 
-/-- In a triangle with `V ≠ 0`, the constant of a commuting square vanishes at no parameter: both
-sides of `SquareCommutes` differ by a nonzero factor. -/
+/-- In a triangle with $`V \ne 0`, the constant of a commuting square vanishes at no parameter: both
+sides of {name}`SquareCommutes` differ by a nonzero factor. -/
 theorem ne_zero_of_squareCommutes [Nontrivial V] (h_tri : IsArrowTriangle m w a d j) {i n : ℕ}
     (hi : i + (n + 1) < m) {β' : I → 𝕜} (h_square : SquareCommutes w a d i n β') (t : I) :
     β' t ≠ 0 := by
   obtain ⟨β, h_chain⟩ := h_tri.exists_chainCommutes i n (by lia)
   exact right_ne_zero_of_mul (h_tri.ne_zero_of_chainCommutes hi (h_chain.succ h_square) t)
 
-/-- The Gram form of the `(n + 1)`-chain of the row `i` through the `n`-chain of the row `i + 1`:
-if `j (i + 1) x' = d (a (j i x))`, then the form at `(x, z)` is
-`κ t * β t * (w 0 * w 1 * w n / w (n + 1))` times the form of the shorter chain at `(x', z)`. -/
+/-- The Gram form of the $`(n + 1)`-chain of the row {lean}`i` through the {lean}`n`-chain of the
+row $`i + 1`: if $`j(i + 1, x') = d(a(j(i, x)))`, then the form at $`(x, z)` is
+$`\kappa(t) \cdot \beta(t) \cdot (w(0) \cdot w(1) \cdot w(n) / w(n + 1))` times the form of the
+shorter chain at $`(x', z)`. -/
 theorem inner_weightedChain_succ (h_tri : IsArrowTriangle m w a d j) {i n : ℕ} (hi : i + n < m)
     {β κ : I → 𝕜} (h_commutes : ChainCommutes w a d i n β) (h_adjoint : ChainAdjoint w a d j i n κ)
     {t : I} {x x' : V} (hx' : j (i + 1) x' = d t i 0 (a t i 0 (j i x))) (z : V) :
@@ -423,12 +437,15 @@ theorem inner_weightedChain_succ (h_tri : IsArrowTriangle m w a d j) {i n : ℕ}
       push_cast
       field_simp [hw 0, hw 1, hw (n + 1)]
 
-/-- **The Gram form of a full chain.** Take a triangle of size `m` whose squares have constants of
-moduli `L` and obey the adjoint law (`HasSquareModuli`). Let `s : U → V`, endomorphisms `S t i` of
-`U` and constants `C i` of modulus `1` give the Gram forms of the first arrows,
-`w t 0 * ⟪a (j x), a (j (s y))⟫ = C i t * ⟪x, s (S t i y)⟫`. For `i + n = m` the weighted chain of
-length `n` of the row `i` has the Gram form `κ t * (w 0 * w 1 ^ n / w n) * ⟪x, s (T y)⟫`, with
-`T = S t i ⋯ S t (m - 1)` and `κ` of modulus the product of the `L r k` over `i < r < k ≤ m`. -/
+/-- *The Gram form of a full chain.* Take a triangle of size {lean}`m` whose squares have constants
+of moduli {lean}`L` and obey the adjoint law ({name}`HasSquareModuli`). Let $`s : U \to V`,
+endomorphisms $`S(t, i)` of {lean}`U` and constants {lean}`C i` of modulus $`1` give the Gram forms
+of the first arrows,
+$`w(t, 0) \cdot \langle a(j(x)), a(j(s(y)))\rangle = C(i, t) \cdot \langle x, s(S(t, i, y))\rangle`.
+For $`i + n = m` the weighted chain of length {lean}`n` of the row {lean}`i` has the Gram form
+$`\kappa(t) \cdot (w(0) \cdot w(1)^n / w(n)) \cdot \langle x, s(T(y))\rangle`, with
+$`T = S t i \cdots S t (m - 1)` and $`\kappa` of modulus the product of the $`L(r, k)` over
+$`i < r < k \le m`. -/
 theorem exists_inner_weightedChain_eq (h_tri : IsArrowTriangle m w a d j)
     (h_moduli : HasSquareModuli m w M L a d) {U : Type*} [AddCommGroup U] [Module 𝕜 U]
     {s : U → V} (S : I → ℕ → Module.End 𝕜 U) {C : ℕ → I → 𝕜} (hC : ∀ i : ℕ, M (C i) 1)

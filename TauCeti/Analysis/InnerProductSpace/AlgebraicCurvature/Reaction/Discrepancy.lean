@@ -9,64 +9,72 @@ public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Deformation
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Reaction.Basic
 import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.Analysis.InnerProductSpace.BilinearForm.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Böhm–Wilking discrepancy
 
-Let `V` be a finite-dimensional real inner product space of dimension `n` with inner product `g`,
-let `Q = reactionTensor` be the reaction term of the curvature evolution `R' = Q(R)` under Ricci
-flow, and `B = reactionBilinear V` its polarization. Böhm and Wilking deform an algebraic
-curvature tensor by `ℓ_(a,b)(r) = r + k ⊙ g`, adding a Kulkarni–Nomizu product with the inner
-product (`TauCeti.FourTensor.boehmWilkingDeformation_apply_eq_add_kulkarniNomizu`, with
-`k = b Ric₀ + (a Scal / n) g`). From the reaction on such products
-(`TauCeti.FourTensor.reactionBilinear_kulkarniNomizu_innerₗ_right`,
-`TauCeti.FourTensor.reactionTensor_kulkarniNomizu_innerₗ`) this file derives their formula for
-the discrepancy between `Q` and its conjugate by `ℓ_(a,b)`, the identity that transports
-`Q`-invariant cones `C` to `Q`-invariant cones `ℓ_(a,b)(C)`.
+Let $`V` be a finite-dimensional real inner product space of dimension $`n` with inner product $`g`,
+let $`Q` = {name}`TauCeti.FourTensor.reactionTensor` be the reaction term of the curvature evolution
+$`R' = Q(R)` under Ricci flow, and $`B = \operatorname{reactionBilinear}(V)` its polarization. Böhm
+and Wilking deform an algebraic curvature tensor by $`\mathcal{l}_{a,b}(r) = r + k \odot g`, adding
+a Kulkarni–Nomizu product with the inner product
+({name}`TauCeti.FourTensor.boehmWilkingDeformation_apply_eq_add_kulkarniNomizu`, with
+$`k = b \operatorname{Ric}_0 + (a \operatorname{Scal} / n) g`). From the reaction on such products
+({name}`TauCeti.FourTensor.reactionBilinear_kulkarniNomizu_innerₗ_right`,
+{name}`TauCeti.FourTensor.reactionTensor_kulkarniNomizu_innerₗ`) this file derives their formula for
+the discrepancy between $`Q` and its conjugate by $`\mathcal{l}_{a,b}`, the identity that transports
+$`Q`-invariant cones $`C` to $`Q`-invariant cones $`\mathcal{l}_{a,b}(C)`.
 
-For `X = Q / 2`, the discrepancy is `D_(a,b)(r) = ℓ_(a,b)⁻¹ X(ℓ_(a,b) r) - X(r)`
-(`TauCeti.FourTensor.boehmWilkingDiscrepancy`), so that `ℓ_(a,b)⁻¹ Q(ℓ_(a,b) r) = Q(r) + 2 D`.
-For `n ≥ 3`, nonzero eigenfactors and algebraic `r`,
-`D_(a,b)(r) = ((n - 2) b² - 2 (a - b)) Ric₀ ∧ Ric₀ + 2 a Ric ∧ Ric + 2 b² Ric₀² ∧ id + κ I`
-with `κ = tr(Ric₀♯ Ric₀♯) / (n (1 + 2 (n - 1) a)) · (n b² (1 - 2 b) - 2 (a - b) (1 - 2 b + n b²))`
-and `I` the constant-curvature tensor. It is stated for four-tensors, with `A ∧ B` written as
-`(A ⊙ B) / 2` (`TauCeti.FourTensor.boehmWilkingDiscrepancy_eq`), and for bivector operators
-(`TauCeti.FourTensor.curvatureEndomorphism_boehmWilkingDiscrepancy`). The discrepancy depends
-only on the Ricci tensor of `r`, not on its Weyl part.
+For $`X = Q / 2`, the discrepancy is
+$`D_{a,b}(r) = \mathcal{l}_{a,b}^{-1} X(\mathcal{l}_{a,b} r) - X(r)`
+({forward}`TauCeti.FourTensor.boehmWilkingDiscrepancy`), so that
+$`\mathcal{l}_{a,b}^{-1} Q(\mathcal{l}_{a,b} r) = Q(r) + 2 D`. For $`n \ge 3`, nonzero eigenfactors
+and algebraic $`r`,
+$`D_{a,b}(r) = ((n - 2) b^2 - 2 (a - b)) \operatorname{Ric}_0 \land \operatorname{Ric}_0 + 2 a \operatorname{Ric} \land \operatorname{Ric} + 2 b^2 \operatorname{Ric}_0^2 \land \operatorname{id} + \kappa I`
+with
+$`\kappa = \operatorname{tr}(\operatorname{Ric}_0^\sharp \operatorname{Ric}_0^\sharp) / (n (1 + 2 (n - 1) a)) \cdot (n b^2 (1 - 2 b) - 2 (a - b) (1 - 2 b + n b^2))`
+and $`I` the constant-curvature tensor. It is stated for four-tensors, with $`A \land B` written as
+$`(A \odot B) / 2` ({forward}`TauCeti.FourTensor.boehmWilkingDiscrepancy_eq`), and for bivector
+operators ({forward}`TauCeti.FourTensor.curvatureEndomorphism_boehmWilkingDiscrepancy`). The
+discrepancy depends only on the Ricci tensor of $`r`, not on its Weyl part.
 
-On the parameter curve `2 a = 2 b + (n - 2) b²` the `Ric₀ ∧ Ric₀` term drops out. All the
-remaining terms are diagonal in an orthonormal eigenbasis `e` of the Ricci tensor, so the
-discrepancy is a combination of the plane curvature tensors `planeCurvature (e i) (e j)`, which
-for `i ≠ j` are curvature tensors of `S² × ℝⁿ⁻²`. When `Ric ≥ 0` and
-`0 ≤ b ≤ (√(2 n (n - 2) + 4) - 2) / (n (n - 2))` every coefficient is nonnegative. This is the
-computation behind Böhm and Wilking's transport of invariant cones.
+On the parameter curve $`2 a = 2 b + (n - 2) b^2` the
+$`\operatorname{Ric}_0 \land \operatorname{Ric}_0` term drops out. All the remaining terms are
+diagonal in an orthonormal eigenbasis $`e` of the Ricci tensor, so the discrepancy is a combination
+of the plane curvature tensors $`\operatorname{planeCurvature}(e(i), e(j))`, which for $`i \ne j`
+are curvature tensors of $`S^2 \times \mathbb{R}^{n-2}`. When $`\operatorname{Ric} \ge 0` and
+$`0 \le b \le (\sqrt{2 n (n - 2) + 4} - 2) / (n (n - 2))` every coefficient is nonnegative. This is
+the computation behind Böhm and Wilking's transport of invariant cones.
 
 ## Main definitions
 
-* `TauCeti.FourTensor.boehmWilkingDiscrepancy`: the discrepancy `D_(a,b)`.
+* {forward}`TauCeti.FourTensor.boehmWilkingDiscrepancy`: the discrepancy $`D_{a,b}`.
 
 ## Main results
 
-* `TauCeti.FourTensor.reactionTensor_boehmWilkingDeformation`,
-  `TauCeti.FourTensor.boehmWilkingDeformationEquiv_symm_reactionTensor`,
-  `TauCeti.FourTensor.boehmWilkingDiscrepancy_eq`, and
-  `TauCeti.FourTensor.curvatureEndomorphism_boehmWilkingDiscrepancy`.
-* `TauCeti.FourTensor.IsAlgebraicCurvature.boehmWilkingDiscrepancy`: the discrepancy of an
+* {forward}`TauCeti.FourTensor.reactionTensor_boehmWilkingDeformation`,
+  {forward}`TauCeti.FourTensor.boehmWilkingDeformationEquiv_symm_reactionTensor`,
+  {forward}`TauCeti.FourTensor.boehmWilkingDiscrepancy_eq`, and
+  {forward}`TauCeti.FourTensor.curvatureEndomorphism_boehmWilkingDiscrepancy`.
+* {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.boehmWilkingDiscrepancy`: the discrepancy of an
   algebraic curvature tensor is an algebraic curvature tensor.
-* `TauCeti.FourTensor.boehmWilking_denominators_pos_of_two_mul_eq`: on the parameter curve with
-  `0 ≤ b`, the denominators `1 + 2 (n - 1) a` and `1 + (n - 2) b` are positive.
-* `TauCeti.FourTensor.boehmWilkingDiscrepancy_eq_of_two_mul_eq`: the discrepancy formula on the
-  parameter curve `2 a = 2 b + (n - 2) b²`.
-* `TauCeti.FourTensor.exists_boehmWilkingDiscrepancy_eq_sum_planeCurvature`: for
-  `2 a = 2 b + (n - 2) b²` with `0 ≤ b ≤ (√(2 n (n - 2) + 4) - 2) / (n (n - 2))` and nonnegative
-  Ricci curvature, the discrepancy is a nonnegative combination of the plane curvature tensors of
-  an orthonormal eigenbasis of the Ricci tensor.
+* {forward}`TauCeti.FourTensor.boehmWilking_denominators_pos_of_two_mul_eq`: on the parameter curve
+  with $`0 \le b`, the denominators $`1 + 2 (n - 1) a` and $`1 + (n - 2) b` are positive.
+* {forward}`TauCeti.FourTensor.boehmWilkingDiscrepancy_eq_of_two_mul_eq`: the discrepancy formula on
+  the parameter curve $`2 a = 2 b + (n - 2) b^2`.
+* {forward}`TauCeti.FourTensor.exists_boehmWilkingDiscrepancy_eq_sum_planeCurvature`: for
+  $`2 a = 2 b + (n - 2) b^2` with $`0 \le b \le (\sqrt{2 n (n - 2) + 4} - 2) / (n (n - 2))` and
+  nonnegative Ricci curvature, the discrepancy is a nonnegative combination of the plane curvature
+  tensors of an orthonormal eigenbasis of the Ricci tensor.
 
 ## References
 
-* C. Böhm and B. Wilking, *Manifolds with positive curvature operators are space forms*, Ann. of
+* C. Böhm and B. Wilking, _Manifolds with positive curvature operators are space forms_, Ann. of
   Math. (2) 167 (2008), 1079–1097, Section 2, Theorem 2, and Section 3, Proposition 3.2.
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, Section 2.
 -/
 
@@ -83,9 +91,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-! ### The Böhm–Wilking discrepancy -/
 
-/-- The reaction tensor of a Böhm–Wilking deformation `ℓ_(a,b)(r) = r + k ⊙ g`, where
-`k = b Ric₀ + (a Scal / n) g`, of an algebraic curvature tensor `r` in dimension `n ≠ 2`:
-`Q(ℓ_(a,b) r) = Q(r) + 2 (r(k) ⊙ g + k ⊙ Ric(r)) + Q(k ⊙ g)`. -/
+/-- The reaction tensor of a Böhm–Wilking deformation $`\mathcal{l}_{a,b}(r) = r + k \odot g`, where
+$`k = b \operatorname{Ric}_0 + (a \operatorname{Scal} / n) g`, of an algebraic curvature tensor
+{lean}`r` in dimension $`n \ne 2`:
+$`Q(\mathcal{l}_{a,b} r) = Q(r) + 2 (r(k) \odot g + k \odot \operatorname{Ric}(r)) + Q(k \odot g)`.
+-/
 theorem reactionTensor_boehmWilkingDeformation {r : FourTensor V} (hr : IsAlgebraicCurvature r)
     (hn : Module.finrank ℝ V ≠ 2) (a b : ℝ) :
     reactionTensor (boehmWilkingDeformation a b r) = reactionTensor r +
@@ -100,19 +110,22 @@ theorem reactionTensor_boehmWilkingDeformation {r : FourTensor V} (hr : IsAlgebr
       ((BilinForm.isSymm_iff.mpr isSymm_inner).smul _))]
 
 variable (V) in
-/-- The **Böhm–Wilking discrepancy** `D_(a,b)(r) = ℓ_(a,b)⁻¹ X(ℓ_(a,b) r) - X(r)` of the vector
-field `X = Q / 2`, where `Q = reactionTensor` and `ℓ_(a,b) = boehmWilkingDeformation a b`. It
-measures how far the deformation `ℓ_(a,b)` is from intertwining the reaction ODE `R' = Q(R)`
-with itself: `ℓ_(a,b)⁻¹ Q(ℓ_(a,b) r) = Q(r) + 2 D_(a,b)(r)`
-(`TauCeti.FourTensor.boehmWilkingDeformationEquiv_symm_reactionTensor`). The inverse is written
-as `ℓ_(-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b))`, which inverts `ℓ_(a,b)` whenever both
-eigenfactors `1 + 2 (n - 1) a` and `1 + (n - 2) b` are nonzero. -/
+/-- The *Böhm–Wilking discrepancy*
+$`D_{a,b}(r) = \mathcal{l}_{a,b}^{-1} X(\mathcal{l}_{a,b} r) - X(r)` of the vector field
+$`X = Q / 2`, where $`Q` = {name}`TauCeti.FourTensor.reactionTensor` and
+$`\mathcal{l}_{a,b} = \operatorname{boehmWilkingDeformation}(a, b)`. It measures how far the
+deformation $`\mathcal{l}_{a,b}` is from intertwining the reaction ODE $`R' = Q(R)` with itself:
+$`\mathcal{l}_{a,b}^{-1} Q(\mathcal{l}_{a,b} r) = Q(r) + 2 D_{a,b}(r)`
+({forward}`TauCeti.FourTensor.boehmWilkingDeformationEquiv_symm_reactionTensor`). The inverse is
+written as $`\mathcal{l}_{-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b)}`, which inverts
+$`\mathcal{l}_{a,b}` whenever both eigenfactors $`1 + 2 (n - 1) a` and $`1 + (n - 2) b` are nonzero.
+-/
 def boehmWilkingDiscrepancy (a b : ℝ) (r : FourTensor V) : FourTensor V :=
   (1 / 2 : ℝ) • (boehmWilkingDeformation (-a / (1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a))
       (-b / (1 + ((Module.finrank ℝ V : ℝ) - 2) * b))
       (reactionTensor (boehmWilkingDeformation a b r)) - reactionTensor r)
 
-/-- Definition of `boehmWilkingDiscrepancy V a b r`. -/
+/-- Definition of {lean}`boehmWilkingDiscrepancy V a b r`. -/
 theorem boehmWilkingDiscrepancy_def (a b : ℝ) (r : FourTensor V) :
     boehmWilkingDiscrepancy V a b r =
       (1 / 2 : ℝ) • (boehmWilkingDeformation (-a / (1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a))
@@ -121,7 +134,7 @@ theorem boehmWilkingDiscrepancy_def (a b : ℝ) (r : FourTensor V) :
 
 /-- For nonzero eigenfactors, the inverse Böhm–Wilking deformation carries the reaction of the
 deformed tensor to the reaction plus twice the discrepancy:
-`ℓ_(a,b)⁻¹ Q(ℓ_(a,b) r) = Q(r) + 2 D_(a,b)(r)`. -/
+$`\mathcal{l}_{a,b}^{-1} Q(\mathcal{l}_{a,b} r) = Q(r) + 2 D_{a,b}(r)`. -/
 theorem boehmWilkingDeformationEquiv_symm_reactionTensor {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
     (hb : 1 + ((Module.finrank ℝ V : ℝ) - 2) * b ≠ 0) (r : FourTensor V) :
@@ -130,15 +143,17 @@ theorem boehmWilkingDeformationEquiv_symm_reactionTensor {a b : ℝ}
   rw [boehmWilkingDiscrepancy_def, smul_smul, boehmWilkingDeformationEquiv_symm_apply]
   norm_num
 
-/-- **The Böhm–Wilking discrepancy formula** (Böhm–Wilking, Theorem 2). For an algebraic curvature
-tensor `r` on an `n`-dimensional space, `n ≥ 3`, and nonzero eigenfactors
-`1 + 2 (n - 1) a` and `1 + (n - 2) b`,
-`D_(a,b)(r) = ((n - 2) b² - 2 (a - b)) / 2 · Ric₀ ⊙ Ric₀ + a · Ric ⊙ Ric + b² · Ric₀² ⊙ g + κ I`,
-where `Ric₀² = ⟪Ric₀♯ Ric₀♯ ·, ·⟫`, `I` is the constant-curvature tensor and
-`κ = tr(Ric₀♯ Ric₀♯) / (n (1 + 2 (n - 1) a)) · (n b² (1 - 2 b) - 2 (a - b) (1 - 2 b + n b²))`.
-In particular `D_(a,b)(r)` depends only on the Ricci tensor of `r`, not on its Weyl part. Since
-the bivector operator of `A ⊙ B` is `2 A♯ ∧ B♯`, this is the operator identity of
-`TauCeti.FourTensor.curvatureEndomorphism_boehmWilkingDiscrepancy`. -/
+/-- *The Böhm–Wilking discrepancy formula* (Böhm–Wilking, Theorem 2). For an algebraic curvature
+tensor {lean}`r` on an $`n`-dimensional space, $`n \ge 3`, and nonzero eigenfactors
+$`1 + 2 (n - 1) a` and $`1 + (n - 2) b`,
+$`D_{a,b}(r) = ((n - 2) b^2 - 2 (a - b)) / 2 \cdot \operatorname{Ric}_0 \odot \operatorname{Ric}_0 + a \cdot \operatorname{Ric} \odot \operatorname{Ric} + b^2 \cdot \operatorname{Ric}_0^2 \odot g + \kappa I`,
+where
+$`\operatorname{Ric}_0^2 = \langle \operatorname{Ric}_0^\sharp \operatorname{Ric}_0^\sharp \cdot, \cdot \rangle`,
+$`I` is the constant-curvature tensor and
+$`\kappa = \operatorname{tr}(\operatorname{Ric}_0^\sharp \operatorname{Ric}_0^\sharp) / (n (1 + 2 (n - 1) a)) \cdot (n b^2 (1 - 2 b) - 2 (a - b) (1 - 2 b + n b^2))`.
+In particular $`D_{a,b}(r)` depends only on the Ricci tensor of {lean}`r`, not on its Weyl part.
+Since the bivector operator of $`A \odot B` is $`2 A^\sharp \land B^\sharp`, this is the operator
+identity of {forward}`TauCeti.FourTensor.curvatureEndomorphism_boehmWilkingDiscrepancy`. -/
 theorem boehmWilkingDiscrepancy_eq {r : FourTensor V} (hr : IsAlgebraicCurvature r)
     (hn : 2 < Module.finrank ℝ V) {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
@@ -213,19 +228,23 @@ theorem IsAlgebraicCurvature.boehmWilkingDiscrepancy {r : FourTensor V}
       ((hr.boehmWilkingDeformation a b).reactionTensor.boehmWilkingDeformation _ _))
     (mem_algebraicCurvatureSubmodule.mpr hr.reactionTensor)
 
-/-- On the Böhm–Wilking parameter curve `2 a = 2 b + (n - 2) b²` with `2 ≤ n` and `0 ≤ b`, the
-denominators `1 + 2 (n - 1) a` and `1 + (n - 2) b` of the discrepancy formula
-`TauCeti.FourTensor.boehmWilkingDiscrepancy_eq` and of the inverse of `ℓ_(a,b)` are positive. -/
+/-- On the Böhm–Wilking parameter curve $`2 a = 2 b + (n - 2) b^2` with $`2 \le n` and $`0 \le b`,
+the denominators $`1 + 2 (n - 1) a` and $`1 + (n - 2) b` of the discrepancy formula
+{name}`TauCeti.FourTensor.boehmWilkingDiscrepancy_eq` and of the inverse of $`\mathcal{l}_{a,b}` are
+positive. -/
 theorem boehmWilking_denominators_pos_of_two_mul_eq {n a b : ℝ} (hn : 2 ≤ n) (hb : 0 ≤ b)
     (hab : 2 * a = 2 * b + (n - 2) * b ^ 2) :
     0 < 1 + 2 * (n - 1) * a ∧ 0 < 1 + (n - 2) * b := by
   have ha : 0 ≤ a := by nlinarith
   constructor <;> nlinarith
 
-/-- **The Böhm–Wilking discrepancy on the parameter curve** `2 a = 2 b + (n - 2) b²`, along which
-the `Ric₀ ⊙ Ric₀` term of `TauCeti.FourTensor.boehmWilkingDiscrepancy_eq` vanishes:
-`D_(a,b)(r) = a · Ric ⊙ Ric + b² · Ric₀² ⊙ g + κ I` with
-`κ = tr(Ric₀♯ Ric₀♯) b² (2 - 4 b - n (n - 2) b²) / (n (1 + 2 (n - 1) a))`. -/
+/-- *The Böhm–Wilking discrepancy on the parameter curve* $`2 a = 2 b + (n - 2) b^2`, along which
+the $`\operatorname{Ric}_0 \odot \operatorname{Ric}_0` term of
+{name}`TauCeti.FourTensor.boehmWilkingDiscrepancy_eq` vanishes:
+$`D_{a,b}(r) = a \cdot \operatorname{Ric} \odot \operatorname{Ric} + b^2 \cdot \operatorname{Ric}_0^2 \odot g + \kappa I`
+with
+$`\kappa = \operatorname{tr}(\operatorname{Ric}_0^\sharp \operatorname{Ric}_0^\sharp) b^2 (2 - 4 b - n (n - 2) b^2) / (n (1 + 2 (n - 1) a))`.
+-/
 theorem boehmWilkingDiscrepancy_eq_of_two_mul_eq {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hn : 2 < Module.finrank ℝ V) {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
@@ -245,13 +264,13 @@ theorem boehmWilkingDiscrepancy_eq_of_two_mul_eq {r : FourTensor V}
   congr 2
   ring
 
-/-- **The Böhm–Wilking discrepancy is a nonnegative combination of plane curvatures**
-(Böhm–Wilking, proof of Proposition 3.2). Let `r` be an algebraic curvature tensor with
-nonnegative Ricci curvature on a space of dimension `n ≥ 3`, and let `0 ≤ b` and
-`2 a = 2 b + (n - 2) b²`. If moreover `n (n - 2) b² + 4 b ≤ 2`, that is
-`b ≤ (√(2 n (n - 2) + 4) - 2) / (n (n - 2))`, then there are an orthonormal eigenbasis `e` of the
-Ricci tensor, with eigenvalues `ρ`, and coefficients `cᵢⱼ ≥ 0` such that
-`D_(a,b)(r) = ∑ᵢ ∑ⱼ cᵢⱼ planeCurvature (e i) (e j)`. -/
+/-- *The Böhm–Wilking discrepancy is a nonnegative combination of plane curvatures* (Böhm–Wilking,
+proof of Proposition 3.2). Let {lean}`r` be an algebraic curvature tensor with nonnegative Ricci
+curvature on a space of dimension $`n \ge 3`, and let $`0 \le b` and $`2 a = 2 b + (n - 2) b^2`. If
+moreover $`n (n - 2) b^2 + 4 b \le 2`, that is $`b \le (\sqrt{2 n (n - 2) + 4} - 2) / (n (n - 2))`,
+then there are an orthonormal eigenbasis $`e` of the Ricci tensor, with eigenvalues $`\rho`, and
+coefficients $`c_{ij} \ge 0` such that
+$`D_{a,b}(r) = \sum_i \sum_j c_{ij} \operatorname{planeCurvature}(e(i), e(j))`. -/
 theorem exists_boehmWilkingDiscrepancy_eq_sum_planeCurvature {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hric : ∀ u, 0 ≤ ricci r u u)
     (hn : 2 < Module.finrank ℝ V) {a b : ℝ} (hb : 0 ≤ b)
@@ -305,11 +324,13 @@ theorem exists_boehmWilkingDiscrepancy_eq_sum_planeCurvature {r : FourTensor V}
   -- Each summand is `cᵢⱼ • planeCurvature (e i) (e j)`; compare the scalar coefficients.
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by congr 1; ring
 
-/-- **The Böhm–Wilking discrepancy formula, operator form** (Böhm–Wilking, Theorem 2). On
-bivectors, with `Ric♯` and `Ric₀♯` the Ricci and trace-free Ricci endomorphisms and `A ∧ B`
-the operator `exteriorPower.symmMap₂ A B`,
-`D_(a,b)(R) = ((n - 2) b² - 2 (a - b)) Ric₀ ∧ Ric₀ + 2 a Ric ∧ Ric + 2 b² Ric₀² ∧ id + κ I`
-with `I = id` and `κ` as in `TauCeti.FourTensor.boehmWilkingDiscrepancy_eq`. -/
+/-- *The Böhm–Wilking discrepancy formula, operator form* (Böhm–Wilking, Theorem 2). On bivectors,
+with $`\operatorname{Ric}^\sharp` and $`\operatorname{Ric}_0^\sharp` the Ricci and trace-free Ricci
+endomorphisms and $`A \land B` the operator {name}`exteriorPower.symmMap₂` applied to $`A` and $`B`,
+$`D_{a,b}(R) = ((n - 2) b^2 - 2 (a - b)) \operatorname{Ric}_0 \land \operatorname{Ric}_0 + 2 a \operatorname{Ric} \land \operatorname{Ric} + 2 b^2 \operatorname{Ric}_0^2 \land \operatorname{id} + \kappa I`
+with $`I = \operatorname{id}` and $`\kappa` as in
+{name}`TauCeti.FourTensor.boehmWilkingDiscrepancy_eq`.
+-/
 theorem curvatureEndomorphism_boehmWilkingDiscrepancy {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hn : 2 < Module.finrank ℝ V) {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)

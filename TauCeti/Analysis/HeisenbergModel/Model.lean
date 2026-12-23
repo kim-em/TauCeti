@@ -20,68 +20,82 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.Analysis.Normed.Group.Completeness
 import TauCeti.MeasureTheory.Integral.Bochner.PointwiseOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reproducing model of a vacuum
 
-Let `β` be a Heisenberg datum on a second countable abelian topological group `W` with a Haar
-measure `μ`, and `e` a vacuum for `β` and `μ`. The *reproducing model* `M(β, e)` is the space of
-integrable functions `v : W → ℂ` with
-`v x = ∫ v y * (β y x * e (x - y)) dμ(y)` for every `x`, with the `L¹` norm. It is a Banach space
-of continuous functions bounded by their norm, on which `W` acts by the Heisenberg operators
-`(ϱ y v) x = β y x * v (x - y)`; it contains `e` (the *vacuum vector*), and carries the bounded
-sesquilinear form `⟨v, w⟩ = ∫ conj (v x) * w x dμ(x)`.
+Let $`\beta` be a Heisenberg datum on a second countable abelian topological group $`W` with a Haar
+measure $`\mu`, and $`e` a vacuum for $`\beta` and $`\mu`. The _reproducing model_ $`M(\beta, e)` is
+the space of integrable functions $`v : W \to \mathbb{C}` with
+$`v(x) = \int v(y) \cdot (\beta(y, x) \cdot e(x - y)) \, d\mu(y)` for every $`x`, with the $`L^1`
+norm. It is a Banach space of continuous functions bounded by their norm, on which $`W` acts by the
+Heisenberg operators $`(\varrho(y, v))(x) = \beta(y, x) \cdot v(x - y)`; it contains $`e` (the
+_vacuum vector_), and carries the bounded sesquilinear form
+$`\langle v, w\rangle = \int \operatorname{conj}(v(x)) \cdot w(x) \, d\mu(x)`.
 
-The model is the image of a single vector under the Heisenberg operators, in the following
-sense. *Superposition*: every bounded map `T` out of the model satisfies
-`T v = ∫ v y • T (ϱ y e) dμ(y)`, so it is determined by its values on the translates `ϱ y e`.
-*Schur's lemma*: a bounded operator commuting with every `ϱ y` is a scalar, and a bounded
-sesquilinear form invariant under every `ϱ y` is a multiple of `⟨·, ·⟩`.
+The model is the image of a single vector under the Heisenberg operators, in the following sense.
+_Superposition_: every bounded map $`T` out of the model satisfies
+$`T(v) = \int v(y) \cdot T(\varrho(y, e)) \, d\mu(y)`, so it is determined by its values on the
+translates $`\varrho y e`. _Schur's lemma_: a bounded operator commuting with every $`\varrho y` is
+a scalar, and a bounded sesquilinear form invariant under every $`\varrho y` is a multiple of
+$`\langle \cdot, \cdot \rangle`.
 
 ## Main definitions
 
-* `TauCeti.ReproducingModel β μ e`: the reproducing model, a complex Banach space.
-* `TauCeti.ReproducingModel.heisenbergRep`: its Heisenberg representation.
-* `TauCeti.ReproducingModel.vacuum`: the vacuum vector `e`.
-* `TauCeti.ReproducingModel.innerSL`: the sesquilinear form `⟨v, w⟩`.
-* `TauCeti.HeisenbergDatum.Representation.integrated`: the integrated action
-  `(v, f) ↦ ∫ v y • ϱ y f dμ(y)` of the model on any representation of `β` on a Banach space.
+* {forward}`TauCeti.ReproducingModel` applied to $`\beta`, $`\mu` and $`e`: the reproducing model,
+  a complex Banach space.
+* {forward}`TauCeti.ReproducingModel.heisenbergRep`: its Heisenberg representation.
+* {forward}`TauCeti.ReproducingModel.vacuum`: the vacuum vector $`e`.
+* {forward}`TauCeti.ReproducingModel.innerSL`: the sesquilinear form $`\langle v, w\rangle`.
+* {forward}`TauCeti.HeisenbergDatum.Representation.integrated`: the integrated action
+  $`(v, f) \mapsto \int v(y) \cdot \varrho(y, f) \, d\mu(y)` of the model on any representation of
+  $`\beta` on a Banach space.
 
 ## Main results
 
-* `TauCeti.ReproducingModel.norm_apply_le`, `TauCeti.ReproducingModel.continuous`: elements of
-  the model are continuous and bounded by their norm.
-* `TauCeti.ReproducingModel.eq_zero_of_innerSL_self`, `TauCeti.ReproducingModel.innerSL_self_pos`:
-  the form `⟨·, ·⟩` is positive definite.
-* The `ContinuousEval` instance: `v x` is jointly continuous in `v` and `x`.
-* `TauCeti.ReproducingModel.innerSL_heisenbergRep_vacuum`,
-  `TauCeti.ReproducingModel.innerSL_heisenbergRep_vacuum_right`: `⟨ϱ x e, v⟩ = v x` and
-  `⟨v, ϱ x e⟩ = conj (v x)`.
-* `TauCeti.ReproducingModel.map_eq_integral`, `TauCeti.ReproducingModel.hom_ext`,
-  `TauCeti.ReproducingModel.integrated_eq_smul`, `TauCeti.ReproducingModel.exists_lift`:
-  superposition.
-* `TauCeti.ReproducingModel.eq_smul_one_of_commute`,
-  `TauCeti.ReproducingModel.integral_form_eq_mul_innerSL`,
-  `TauCeti.ReproducingModel.form_eq_mul_innerSL`: Schur's lemma.
+* {forward}`TauCeti.ReproducingModel.norm_apply_le`, {forward}`TauCeti.ReproducingModel.continuous`:
+  elements of the model are continuous and bounded by their norm.
+* {forward}`TauCeti.ReproducingModel.eq_zero_of_innerSL_self`,
+  {forward}`TauCeti.ReproducingModel.innerSL_self_pos`: the form $`\langle \cdot, \cdot \rangle` is
+  positive definite.
+* The {name}`ContinuousEval` instance: $`v(x)` is jointly continuous in $`v` and $`x`.
+* {forward}`TauCeti.ReproducingModel.innerSL_heisenbergRep_vacuum`,
+  {forward}`TauCeti.ReproducingModel.innerSL_heisenbergRep_vacuum_right`:
+  $`\langle\varrho x e, v\rangle = v x` and
+  $`\langle v, \varrho(x, e)\rangle = \operatorname{conj}(v(x))`.
+* {forward}`TauCeti.ReproducingModel.map_eq_integral`, {forward}`TauCeti.ReproducingModel.hom_ext`,
+  {forward}`TauCeti.ReproducingModel.integrated_eq_smul`,
+  {forward}`TauCeti.ReproducingModel.exists_lift`: superposition.
+* {forward}`TauCeti.ReproducingModel.eq_smul_one_of_commute`,
+  {forward}`TauCeti.ReproducingModel.integral_form_eq_mul_innerSL`,
+  {forward}`TauCeti.ReproducingModel.form_eq_mul_innerSL`: Schur's lemma.
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), file `src/Lib/Weil/Construction/HeisenbergModel.lean`
-(`New.Heisenberg.IsVacuum.Model`, `New.Heisenberg.IsVacuum.heisenbergRep`,
-`New.Heisenberg.IsVacuum.vacElem`, `New.Heisenberg.IsVacuum.modelInner`,
-`New.Heisenberg.Rep.integrated`, `New.Heisenberg.IsVacuum.map_eq_integral`,
-`New.Heisenberg.IsVacuum.hom_ext`, `New.Heisenberg.IsVacuum.integrated_eq_smul`,
-`New.Heisenberg.IsVacuum.exists_lift`, `New.Heisenberg.IsVacuum.eq_smul_one_of_commute`,
-`New.Heisenberg.IsVacuum.integral_form_eq_mul_modelInner`,
-`New.Heisenberg.IsVacuum.form_eq_mul_modelInner`), including the proof of strong continuity of
-the Heisenberg operators by Scheffé's argument.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/Lib/Weil/Construction/HeisenbergModel.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Construction/HeisenbergModel.lean)
+(New.Heisenberg.IsVacuum.Model, New.Heisenberg.IsVacuum.heisenbergRep,
+New.Heisenberg.IsVacuum.vacElem, New.Heisenberg.IsVacuum.modelInner, New.Heisenberg.Rep.integrated,
+the source's New.Heisenberg.IsVacuum counterpart of
+{forward}`TauCeti.ReproducingModel.map_eq_integral`, the source's New.Heisenberg.IsVacuum
+counterpart of {forward}`TauCeti.ReproducingModel.hom_ext`, the source's New.Heisenberg.IsVacuum
+counterpart of {forward}`TauCeti.ReproducingModel.integrated_eq_smul`, the source's
+New.Heisenberg.IsVacuum counterpart of {forward}`TauCeti.ReproducingModel.exists_lift`, the source's
+New.Heisenberg.IsVacuum counterpart of {forward}`TauCeti.ReproducingModel.eq_smul_one_of_commute`,
+the source's New.Heisenberg.IsVacuum counterpart of
+{forward}`TauCeti.ReproducingModel.integral_form_eq_mul_innerSL`, the source's
+New.Heisenberg.IsVacuum counterpart of {forward}`TauCeti.ReproducingModel.form_eq_mul_innerSL`),
+including the proof of strong continuity of the Heisenberg operators by Scheffé's argument.
 
 ## References
 
-* J. von Neumann, *Die Eindeutigkeit der Schrödingerschen Operatoren*, Math. Ann. 104 (1931),
+* J. von Neumann, _Die Eindeutigkeit der Schrödingerschen Operatoren_, Math. Ann. 104 (1931),
   570–578.
-* G. B. Folland, *Harmonic analysis in phase space*, Annals of Mathematics Studies 122, Princeton
+* G. B. Folland, _Harmonic analysis in phase space_, Annals of Mathematics Studies 122, Princeton
   University Press (1989), Chapter 1.
 -/
 
@@ -99,8 +113,8 @@ namespace HeisenbergDatum.IsVacuum
 
 variable [IsTopologicalAddGroup W] [BorelSpace W]
 
-/-- The product of an integrable function with the reproducing kernel `β y x * e (x - y)` of a
-vacuum is integrable. -/
+/-- The product of an integrable function with the reproducing kernel $`\beta(y, x) \cdot e(x - y)`
+of a vacuum is integrable. -/
 theorem integrable_mul_kernel (he : β.IsVacuum μ e) (x : W) {f : W → ℂ} (hf : Integrable f μ) :
     Integrable (fun y ↦ f y * (β y x * e (x - y))) μ := by
   have h_cont : Continuous fun y ↦ β y x * e (x - y) := by
@@ -112,8 +126,9 @@ theorem integrable_mul_kernel (he : β.IsVacuum μ e) (x : W) {f : W → ℂ} (h
 end HeisenbergDatum.IsVacuum
 
 variable (β μ e) in
-/-- The submodule of the functions `v : W → ℂ` that are integrable and reproduced by the kernel
-of the vacuum `e`: `v x = ∫ v y * (β y x * e (x - y)) dμ(y)` for every `x`. -/
+/-- The submodule of the functions $`v : W \to \mathbb{C}` that are integrable and reproduced by the
+kernel of the vacuum {lean}`e`: $`v(x) = \int v(y) \cdot (\beta(y, x) \cdot e(x - y)) \, d\mu(y)`
+for every $`x`. -/
 def reproducingSubmodule [IsTopologicalAddGroup W] [BorelSpace W] [he : β.IsVacuum μ e] :
     Submodule ℂ (W → ℂ) where
   carrier := {v | Integrable v μ ∧ ∀ x, ∫ y, v y * (β y x * e (x - y)) ∂μ = v x}
@@ -130,9 +145,10 @@ def reproducingSubmodule [IsTopologicalAddGroup W] [BorelSpace W] [he : β.IsVac
 variable [IsTopologicalAddGroup W] [BorelSpace W]
 
 variable (β μ e) in
-/-- The *reproducing model* `M(β, e)` of a vacuum `e` for a Heisenberg datum `β` and a measure
-`μ`: the integrable functions `v : W → ℂ` with `v x = ∫ v y * (β y x * e (x - y)) dμ(y)` for
-every `x`, with the `L¹` norm. -/
+/-- The _reproducing model_ $`M(\beta, e)` of a vacuum {lean}`e` for a Heisenberg datum {lean}`β`
+and a measure {lean}`μ`: the integrable functions $`v : W \to \mathbb{C}` with
+$`v(x) = \int v(y) \cdot (\beta(y, x) \cdot e(x - y)) \, d\mu(y)` for every $`x`, with the $`L^1`
+norm. -/
 @[expose] def ReproducingModel [β.IsVacuum μ e] : Type _ := reproducingSubmodule β μ e
 
 namespace ReproducingModel
@@ -172,7 +188,7 @@ theorem ext {v w : ReproducingModel β μ e} (h : ∀ x, v x = w x) : v = w :=
 
 theorem integrable : Integrable v μ := (v : reproducingSubmodule β μ e).property.1
 
-/-- The reproducing identity `∫ v y * (β y x * e (x - y)) dμ(y) = v x`. -/
+/-- The reproducing identity $`\int v(y) \cdot (\beta(y, x) \cdot e(x - y)) \, d\mu(y) = v(x)`. -/
 theorem integral_mul_kernel : ∫ y, v y * (β y x * e (x - y)) ∂μ = v x :=
   (v : reproducingSubmodule β μ e).property.2 x
 
@@ -185,7 +201,7 @@ def mk (f : W → ℂ) (hf : Integrable f μ) (h : ∀ x, ∫ y, f y * (β y x *
 theorem mk_apply (f : W → ℂ) (hf : Integrable f μ)
     (h : ∀ x, ∫ y, f y * (β y x * e (x - y)) ∂μ = f x) : mk f hf h x = f x := (rfl)
 
-/-- The class in `L¹(μ)` of an element of the model, a complex-linear map. -/
+/-- The class in $`L^1(\mu)` of an element of the model, a complex-linear map. -/
 def toL1 : ReproducingModel β μ e →ₗ[ℂ] W →₁[μ] ℂ where
   toFun v := v.integrable.toL1
   map_add' v w := Integrable.toL1_add _ _ v.integrable w.integrable
@@ -199,7 +215,7 @@ theorem toL1_injective : Function.Injective (toL1 (β := β) (μ := μ) (e := e)
   rw [← v.integral_mul_kernel, ← w.integral_mul_kernel]
   exact integral_congr_ae (h_ae.mono fun y hy ↦ by simp only [hy])
 
-/-- The `L¹` norm on the model. -/
+/-- The $`L^1` norm on the model. -/
 instance : NormedAddCommGroup (ReproducingModel β μ e) :=
   .induced _ _ toL1 toL1_injective
 
@@ -231,7 +247,7 @@ theorem continuous [FirstCountableTopology W] : Continuous v := by
   exact mul_le_of_le_one_right (norm_nonneg _) (he.norm_kernel_le_one x y)
 
 /-- The model is complete: the pointwise sum of an absolutely summable series lies in the model
-and is its sum in `L¹`. -/
+and is its sum in $`L^1`. -/
 instance : CompleteSpace (ReproducingModel β μ e) := by
   refine NormedAddCommGroup.completeSpace_of_summable_imp_tendsto fun u hu ↦ ?_
   have h_ae : ⇑(∑' n, toL1 (u n)) =ᵐ[μ] fun x ↦ ∑' n, u n x :=
@@ -265,8 +281,8 @@ section HeisenbergOperators
 
 variable [μ.IsAddLeftInvariant]
 
-/-- The twisted translate `x ↦ β y x * v (x - y)` of an element of the model satisfies the
-reproducing identity. -/
+/-- The twisted translate $`x \mapsto \beta(y, x) \cdot v(x - y)` of an element of the model
+satisfies the reproducing identity. -/
 private theorem integral_translate_mul_kernel :
     ∫ z, β y z * v (z - y) * (β z x * e (x - z)) ∂μ = β y x * v (x - y) := by
   rw [← integral_add_right_eq_self _ y, ← v.integral_mul_kernel (x - y), ← integral_const_mul]
@@ -282,14 +298,14 @@ private theorem integrable_translate :
   refine (v.integrable.comp_sub_right y).bdd_mul (c := 1) ?_ (.of_forall fun z ↦ by simp)
   exact (by fun_prop : Continuous fun z ↦ β y z).aestronglyMeasurable
 
-/-- The Heisenberg operator `ϱ y` on the model, `(ϱ y v) x = β y x * v (x - y)`, as a linear
-isometry. -/
+/-- The Heisenberg operator $`\varrho y` on the model,
+$`(\varrho(y, v))(x) = \beta(y, x) \cdot v(x - y)`, as a linear isometry. -/
 private def translate : ReproducingModel β μ e :=
   mk _ (integrable_translate v y) fun x ↦ integral_translate_mul_kernel v x y
 
 private theorem translate_apply : translate v y x = β y x * v (x - y) := mk_apply _ _ _ _
 
-/-- The twisted translation preserves the `L¹` norm, since `μ` is translation invariant. -/
+/-- The twisted translation preserves the $`L^1` norm, since {lean}`μ` is translation invariant. -/
 private theorem norm_translate : ‖translate v y‖ = ‖v‖ := by
   rw [norm_eq_integral_norm, norm_eq_integral_norm]
   simp only [translate_apply, norm_mul, β.norm_apply, one_mul]
@@ -306,10 +322,11 @@ private theorem heisenbergIsometry_apply : heisenbergIsometry y v x = β y x * v
   translate_apply v x y
 
 omit [μ.IsAddLeftInvariant] in
-/-- *Scheffé's argument* for a family of elements of the model of constant norm: if
-`t ↦ ϱ t x` is continuous for every `x`, then `t ↦ ϱ t` is continuous at `a`. The integral of
-`‖ϱ t x‖ - ‖ϱ t x - ϱ a x‖` is dominated by `‖ϱ a x‖` and continuous in `t`, and it equals
-`‖ϱ a‖ - ‖ϱ t - ϱ a‖`. -/
+/-- _Scheffé's argument_ for a family of elements of the model of constant norm: if
+$`t \mapsto \varrho t x` is continuous for every $`x`, then $`t \mapsto \varrho t` is continuous at
+{lean}`a`. The integral of $`\|\varrho t x\| - \|\varrho t x - \varrho a x\|` is dominated by
+$`\|\varrho a x\|` and continuous in $`t`, and it equals
+$`\|\varrho a\| - \|\varrho t - \varrho a\|`. -/
 private theorem tendsto_of_norm_eq [FirstCountableTopology W] (ϱ : W → ReproducingModel β μ e)
     (a : W) (h_norm : ∀ t, ‖ϱ t‖ = ‖ϱ a‖) (h_cont : ∀ x, Continuous fun t ↦ ϱ t x) :
     Tendsto ϱ (𝓝 a) (𝓝 (ϱ a)) := by
@@ -339,7 +356,8 @@ private theorem continuous_heisenbergIsometry [SecondCountableTopology W] :
 
 variable [SecondCountableTopology W]
 
-/-- The Heisenberg representation of `β` on the model: `(ϱ y v) x = β y x * v (x - y)`. -/
+/-- The Heisenberg representation of {lean}`β` on the model:
+$`(\varrho(y, v))(x) = \beta(y, x) \cdot v(x - y)`. -/
 def heisenbergRep : β.Representation (ReproducingModel β μ e) where
   toFun y := (heisenbergIsometry y).toContinuousLinearMap
   apply_apply' x y v := ext fun z ↦ by
@@ -362,14 +380,15 @@ end HeisenbergOperators
 
 /-! ### The vacuum vector and the evaluations -/
 
-/-- The *vacuum vector*: the vacuum `e` as an element of the model. -/
+/-- The _vacuum vector_: the vacuum {lean}`e` as an element of the model. -/
 def vacuum : ReproducingModel β μ e :=
   mk e he.integrable fun x ↦ by simpa [he.apply_zero] using he.integral_mul_apply 0 x
 
 @[simp]
 theorem vacuum_apply : (vacuum : ReproducingModel β μ e) x = e x := (rfl)
 
-/-- Evaluation at a point `x`, a bounded linear functional of norm at most one on the model. -/
+/-- Evaluation at a point {lean}`x`, a bounded linear functional of norm at most one on the model.
+-/
 def evalCLM : ReproducingModel β μ e →L[ℂ] ℂ :=
   LinearMap.mkContinuous { toFun v := v x, map_add' _ _ := rfl, map_smul' _ _ := rfl } 1
     fun v ↦ by rw [one_mul]; exact norm_apply_le v x
@@ -384,8 +403,10 @@ section KernelIntegral
 variable [SecondCountableTopology W] {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
   [NormedAddCommGroup Y] [NormedSpace ℂ Y]
 
-/-- For an isometric ring endomorphism `σ` of `ℂ` and a strongly continuous family of contractions
-`K y : X →L[ℂ] Y`, the bounded `σ`-semilinear map `v ↦ (f ↦ ∫ σ (v y) • K y f dμ(y))`. -/
+/-- For an isometric ring endomorphism {lean}`σ` of $`\mathbb{C}` and a strongly continuous family
+of contractions $`K(y)`, continuous $`\mathbb{C}`-linear maps from {lean}`X` to {lean}`Y`, the
+bounded {lean}`σ`-semilinear map
+$`v \mapsto (f \mapsto \int \sigma(v(y)) \cdot K(y)(f) \, d\mu(y))`. -/
 private def kernelIntegral (σ : ℂ →+* ℂ) [RingHomIsometric σ] (K : W → X →L[ℂ] Y)
     (hK : ∀ f, Continuous (K · f)) (hK_le : ∀ y f, ‖K y f‖ ≤ ‖f‖) :
     ReproducingModel β μ e →SL[σ] X →L[ℂ] Y :=
@@ -425,8 +446,9 @@ end KernelIntegral
 
 variable [SecondCountableTopology W]
 
-/-- The bounded sesquilinear form `⟨v, w⟩ = ∫ conj (v x) * w x dμ(x)` on the model, conjugate-linear
-in the first argument. -/
+/-- The bounded sesquilinear form
+$`\langle v, w\rangle = \int \operatorname{conj}(v(x)) \cdot w(x) \, d\mu(x)` on the model,
+conjugate-linear in the first argument. -/
 def innerSL : ReproducingModel β μ e →L⋆[ℂ] ReproducingModel β μ e →L[ℂ] ℂ :=
   kernelIntegral (starRingEnd ℂ) evalCLM (fun v ↦ by simpa using v.continuous)
     fun y v ↦ by simpa using norm_apply_le v y
@@ -441,13 +463,13 @@ theorem innerSL_self : innerSL v v = ((∫ x, ‖v x‖ ^ 2 ∂μ : ℝ) : ℂ) 
   simp only [innerSL_apply, RCLike.conj_mul]
   norm_cast
 
-/-- The function `‖v ·‖ ^ 2` is integrable: `v` is integrable and bounded by its norm. -/
+/-- The function $`\|v \cdot\|^2` is integrable: {lean}`v` is integrable and bounded by its norm. -/
 theorem integrable_norm_sq : Integrable (fun x ↦ ‖v x‖ ^ 2) μ := by
   refine (v.integrable.norm.mul_const ‖v‖).mono' (by fun_prop) (.of_forall fun y ↦ ?_)
   rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), sq]
   exact mul_le_mul_of_nonneg_left (norm_apply_le v y) (norm_nonneg _)
 
-/-- The form `⟨·, ·⟩` is definite. -/
+/-- The form $`\langle \cdot, \cdot \rangle` is definite. -/
 theorem eq_zero_of_innerSL_self {v : ReproducingModel β μ e} (h : innerSL v v = 0) : v = 0 := by
   -- `v` vanishes almost everywhere, hence everywhere by the reproducing identity.
   have h_int : ∫ y, ‖v y‖ ^ 2 ∂μ = 0 := by exact_mod_cast (innerSL_self v).symm.trans h
@@ -458,7 +480,8 @@ theorem eq_zero_of_innerSL_self {v : ReproducingModel β μ e} (h : innerSL v v 
   rw [← v.integral_mul_kernel, zero_apply]
   exact (integral_congr_ae (h_ae.mono fun y hy ↦ by simp [hy])).trans (integral_zero W ℂ)
 
-/-- Two vectors of the model with `⟨u, u⟩ = ⟨v, v⟩ = ⟨u, v⟩ = 1` are equal. -/
+/-- Two vectors of the model with
+$`\langle u, u\rangle = \langle v, v\rangle = \langle u, v\rangle = 1` are equal. -/
 theorem eq_of_innerSL_eq_one {u v : ReproducingModel β μ e} (hu : innerSL u u = 1)
     (hv : innerSL v v = 1) (huv : innerSL u v = 1) : u = v := by
   -- `⟨u - v, u - v⟩ = ⟨u, u⟩ - ⟨u, v⟩ - ⟨v, u⟩ + ⟨v, v⟩ = 0`.
@@ -467,7 +490,8 @@ theorem eq_of_innerSL_eq_one {u v : ReproducingModel β μ e} (hu : innerSL u u 
   simp only [map_sub, _root_.sub_apply, hu, hv, huv, hvu, sub_self]
 
 open scoped ComplexOrder in
-/-- The form `⟨·, ·⟩` is positive definite: `⟨v, v⟩` is a positive real number for `v ≠ 0`. -/
+/-- The form $`\langle \cdot, \cdot \rangle` is positive definite: $`\langle v, v\rangle` is a
+positive real number for $`v \ne 0`. -/
 theorem innerSL_self_pos {v : ReproducingModel β μ e} (hv : v ≠ 0) : 0 < innerSL v v := by
   rw [innerSL_self]
   refine Complex.zero_lt_real.2 ((integral_nonneg fun _ ↦ by positivity).lt_of_ne fun h ↦ hv ?_)
@@ -477,7 +501,7 @@ section Inner
 
 variable [μ.IsAddLeftInvariant]
 
-/-- The Heisenberg operators preserve `⟨·, ·⟩`. -/
+/-- The Heisenberg operators preserve $`\langle \cdot, \cdot \rangle`. -/
 theorem innerSL_heisenbergRep :
     innerSL (heisenbergRep x v) (heisenbergRep x w) = innerSL v w := by
   have h_point (y : W) : conj (β x y * v (y - x)) * (β x y * w (y - x)) =
@@ -486,14 +510,15 @@ theorem innerSL_heisenbergRep :
   simp only [innerSL_apply, heisenbergRep_apply, h_point]
   exact integral_sub_right_eq_self (fun y ↦ conj (v y) * w y) x
 
-/-- The adjoint of `ϱ x` is `ϱ (-x)`: `⟨ϱ x v, w⟩ = ⟨v, ϱ (-x) w⟩`. -/
+/-- The adjoint of $`\varrho x` is $`\varrho (-x)`:
+$`\langle\varrho x v, w\rangle = \langle v, \varrho (-x) w\rangle`. -/
 theorem innerSL_heisenbergRep_left :
     innerSL (heisenbergRep x v) w = innerSL v (heisenbergRep (-x) w) := by
   conv_lhs => rw [← HeisenbergDatum.Representation.apply_neg_apply (ϱ := heisenbergRep) (x := x)
     (v := w)]
   exact innerSL_heisenbergRep ..
 
-/-- The reproducing property `⟨ϱ x e, v⟩ = v x`. -/
+/-- The reproducing property $`\langle\varrho x e, v\rangle = v x`. -/
 @[simp]
 theorem innerSL_heisenbergRep_vacuum : innerSL (heisenbergRep x vacuum) v = v x := by
   have h_point (y : W) : conj (β x y * e (y - x)) * v y = v y * (β y x * e (x - y)) := by
@@ -502,31 +527,32 @@ theorem innerSL_heisenbergRep_vacuum : innerSL (heisenbergRep x vacuum) v = v x 
   simp only [innerSL_apply, heisenbergRep_apply, vacuum_apply, h_point]
   exact v.integral_mul_kernel x
 
-/-- The pairing of the vacuum vector with `v` is `v 0`. -/
+/-- The pairing of the vacuum vector with {lean}`v` is {lean}`v 0`. -/
 @[simp]
 theorem innerSL_vacuum : innerSL vacuum v = v 0 := by
   simpa using innerSL_heisenbergRep_vacuum v 0
 
 omit [SecondCountableTopology W] [μ.IsAddLeftInvariant] in
-/-- The vacuum vector takes the value `1` at `0`: a vacuum satisfies `e 0 = 1`. -/
+/-- The vacuum vector takes the value $`1` at $`0`: a vacuum satisfies {lean}`e 0 = 1`. -/
 theorem vacuum_apply_zero : (vacuum : ReproducingModel β μ e) 0 = 1 := by
   rw [vacuum_apply]
   exact he.apply_zero
 
 omit [SecondCountableTopology W] [μ.IsAddLeftInvariant] in
-/-- The vacuum vector is nonzero: it takes the value `1` at `0`. -/
+/-- The vacuum vector is nonzero: it takes the value $`1` at $`0`. -/
 theorem vacuum_ne_zero : (vacuum : ReproducingModel β μ e) ≠ 0 := by
   intro h
   have h0 := vacuum_apply_zero (β := β) (μ := μ) (e := e)
   rw [h, zero_apply] at h0
   exact zero_ne_one h0
 
-/-- The reproducing property in the second argument: `⟨v, ϱ x e⟩ = conj (v x)`. -/
+/-- The reproducing property in the second argument:
+$`\langle v, \varrho(x, e)\rangle = \operatorname{conj}(v(x))`. -/
 theorem innerSL_heisenbergRep_vacuum_right : innerSL v (heisenbergRep x vacuum) = conj (v x) := by
   rw [← conj_innerSL, innerSL_heisenbergRep_vacuum]
 
-/-- The value `v x` is jointly continuous in the vector `v` and the point `x`: it is the value at
-`0` of the translate `ϱ (-x) v`. -/
+/-- The value $`v(x)` is jointly continuous in the vector $`v` and the point $`x`: it is the value
+at $`0` of the translate $`\varrho (-x) v`. -/
 instance : ContinuousEval (ReproducingModel β μ e) W ℂ where
   continuous_eval := by
     have h : Continuous fun p : ReproducingModel β μ e × W ↦
@@ -550,8 +576,9 @@ variable [SecondCountableTopology W] [he : β.IsVacuum μ e]
   (ϱ : β.Representation X) (T : X →L[ℂ] Y) (v : ReproducingModel β μ e) (f : X) (x : W)
 
 variable (μ e) in
-/-- The *integrated action* of the reproducing model on a representation `ϱ` of `β` on a Banach
-space `X`: the bounded bilinear map `(v, f) ↦ ∫ v y • ϱ y f dμ(y)`. -/
+/-- The _integrated action_ of the reproducing model on a representation {lean}`ϱ` of {lean}`β` on a
+Banach space {lean}`X`: the bounded bilinear map
+$`(v, f) \mapsto \int v(y) \cdot \varrho(y, f) \, d\mu(y)`. -/
 def integrated : ReproducingModel β μ e →L[ℂ] X →L[ℂ] X :=
   ReproducingModel.kernelIntegral (RingHom.id ℂ) ϱ (fun f ↦ by fun_prop)
     fun y f ↦ (ϱ.norm_apply y f).le
@@ -579,7 +606,8 @@ theorem map_integrated_of_intertwines {ϱ' : β.Representation Y}
     T (ϱ.integrated μ e v f) = ϱ'.integrated μ e v (T f) := by
   simp_rw [map_integrated, hT, integrated_apply]
 
-/-- The integrated action turns the Heisenberg operator `ϱ x` of the model into `ϱ x`. -/
+/-- The integrated action turns the Heisenberg operator {lean}`ϱ x` of the model into {lean}`ϱ x`.
+-/
 @[simp]
 theorem integrated_heisenbergRep [μ.IsAddLeftInvariant] :
     ϱ.integrated μ e (ReproducingModel.heisenbergRep x v) f = ϱ x (ϱ.integrated μ e v f) := by
@@ -600,8 +628,8 @@ variable [SecondCountableTopology W] [he : β.IsVacuum μ e]
 
 open HeisenbergDatum.Representation
 
-/-- For a representation on the model itself, the value at `x` of the integrated action of `v`
-on `w` is `∫ v y * (ϱ y w) x dμ(y)`. -/
+/-- For a representation on the model itself, the value at {lean}`x` of the integrated action of
+{lean}`v` on {lean}`w` is $`\int v(y) \cdot (\varrho(y, w))(x) \, d\mu(y)`. -/
 theorem integrated_apply_apply (ϱ : β.Representation (ReproducingModel β μ e)) :
     ϱ.integrated μ e v w x = ∫ y, v y * ϱ y w x ∂μ :=
   ϱ.map_integrated (evalCLM x) v w
@@ -610,28 +638,29 @@ section Invariant
 
 variable [μ.IsAddLeftInvariant]
 
-/-- The integrated action of `v` on the vacuum vector is `v`: the reproducing identity in operator
-form. -/
+/-- The integrated action of {lean}`v` on the vacuum vector is {lean}`v`: the reproducing identity
+in operator form. -/
 theorem integrated_vacuum :
     (heisenbergRep (β := β) (μ := μ) (e := e)).integrated μ e v vacuum = v := by
   ext x
   simpa [integrated_apply_apply] using v.integral_mul_kernel x
 
-/-- *Superposition*: every bounded linear map `T` out of the model satisfies
-`T v = ∫ v y • T (ϱ y e) dμ(y)`. -/
+/-- _Superposition_: every bounded linear map {lean}`T` out of the model satisfies
+$`T(v) = \int v(y) \cdot T(\varrho(y, e)) \, d\mu(y)`. -/
 theorem map_eq_integral (T : ReproducingModel β μ e →L[ℂ] X) :
     T v = ∫ y, v y • T (heisenbergRep y vacuum) ∂μ := by
   rw [← map_integrated, integrated_vacuum]
 
-/-- Two bounded linear maps out of the model that agree on the translates `ϱ y e` of the vacuum
-vector are equal. -/
+/-- Two bounded linear maps out of the model that agree on the translates $`\varrho y e` of the
+vacuum vector are equal. -/
 theorem hom_ext {L L' : ReproducingModel β μ e →L[ℂ] X}
     (h : ∀ y, L (heisenbergRep y vacuum) = L' (heisenbergRep y vacuum)) : L = L' := by
   ext v
   simp_rw [map_eq_integral v, h]
 
-/-- The integrated action of the model on itself: `∫ v y • ϱ y w dμ(y) = w 0 • v`. This is a
-special case of the orthogonality relations of the Heisenberg representation. -/
+/-- The integrated action of the model on itself:
+$`\int v(y) \cdot \varrho(y, w) \, d\mu(y) = w(0) \cdot v`. This is a special case of the
+orthogonality relations of the Heisenberg representation. -/
 @[simp]
 theorem integrated_eq_smul :
     (heisenbergRep (β := β) (μ := μ) (e := e)).integrated μ e v w = w 0 • v := by
@@ -655,8 +684,8 @@ theorem integrated_eq_smul :
     simp
   simpa using congr($h v)
 
-/-- *Schur's lemma*: a bounded operator on the model that commutes with every Heisenberg operator
-is the scalar `(T e) 0`. -/
+/-- _Schur's lemma_: a bounded operator on the model that commutes with every Heisenberg operator
+is the scalar $`(T(e))(0)`. -/
 theorem eq_smul_one_of_commute (T : ReproducingModel β μ e →L[ℂ] ReproducingModel β μ e)
     (hT : ∀ y, Commute T (heisenbergRep y)) : T = T vacuum 0 • 1 := by
   ext1 v
@@ -666,10 +695,10 @@ theorem eq_smul_one_of_commute (T : ReproducingModel β μ e →L[ℂ] Reproduci
         map_integrated_of_intertwines _ T v vacuum fun y f ↦ DFunLike.congr_fun (hT y).eq f
     _ = T vacuum 0 • v := integrated_eq_smul v (T vacuum)
 
-/-- *Superposition*: a bounded continuous map `K : W → X` defines a bounded linear map `L` out of
-the model that behaves as if it sent `ϱ y e` to `K y`: if bounded maps `A` on `X` and `B` on the
-model satisfy `A (K y) = B (ϱ y e)` for every `y`, then `A ∘ L = B`. (In the proof,
-`L v = ∫ v y • K y dμ(y)`.) -/
+/-- _Superposition_: a bounded continuous map $`K : W \to X` defines a bounded linear map $`L` out
+of the model that behaves as if it sent $`\varrho y e` to $`K(y)`: if bounded maps $`A` on {lean}`X`
+and $`B` on the model satisfy $`A(K(y)) = B(\varrho(y, e))` for every $`y`, then $`A \circ L = B`.
+(In the proof, $`L(v) = \int v(y) \cdot K(y) \, d\mu(y)`.) -/
 theorem exists_lift {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [CompleteSpace Y]
     {K : W → X} (hK : Continuous K) {C : ℝ} (hC : ∀ y, ‖K y‖ ≤ C) :
     ∃ L : ReproducingModel β μ e →L[ℂ] X, ∀ (A : X →L[ℂ] Y) (B : ReproducingModel β μ e →L[ℂ] Y),
@@ -701,7 +730,8 @@ section Forms
 variable [LocallyCompactSpace W] [μ.IsAddHaarMeasure]
 
 /-- The key step of Schur's lemma for an invariant integral of forms: its value against the vacuum
-vector in the second argument is `(∫ B z e e dν(z)) * conj (f 0)`. -/
+vector in the second argument is
+$`\left(\int B(z, e, e) \, d\nu(z)\right) \cdot \operatorname{conj}(f(0))`. -/
 private theorem integral_form_vacuum {Z : Type*} [MeasurableSpace Z] {ν : Measure Z}
     (B : Z → ReproducingModel β μ e →L⋆[ℂ] ReproducingModel β μ e →L[ℂ] ℂ)
     (hB_int : ∀ v w, Integrable (fun z ↦ B z v w) ν)
@@ -726,9 +756,11 @@ private theorem integral_form_vacuum {Z : Type*} [MeasurableSpace Z] {ν : Measu
     _ = conj ((∫ z, B z vacuum vacuum ∂ν) * conj (f 0)) := by
       simp [hT', mul_comm, integral_const_mul]
 
-/-- *Schur's lemma* for an integral of forms: if `B z` (`z ∈ Z`) are bounded sesquilinear forms on
-the model with each `z ↦ B z v w` integrable and `∫ B z dν(z)` invariant under the Heisenberg
-operators, then `∫ B z v w dν(z) = (∫ B z e e dν(z)) * ⟨v, w⟩`. -/
+/-- _Schur's lemma_ for an integral of forms: if $`B(z)` ($`z \in Z`) are bounded sesquilinear forms
+on the model with each $`z \mapsto B z v w` integrable and $`\int B(z) \, d\nu(z)` invariant under
+the Heisenberg operators, then
+$`\int B(z, v, w) \, d\nu(z) = \left(\int B(z, e, e) \, d\nu(z)\right) \cdot \langle v, w\rangle`.
+-/
 theorem integral_form_eq_mul_innerSL {Z : Type*} [MeasurableSpace Z] {ν : Measure Z}
     (B : Z → ReproducingModel β μ e →L⋆[ℂ] ReproducingModel β μ e →L[ℂ] ℂ)
     (hB_int : ∀ v w, Integrable (fun z ↦ B z v w) ν)
@@ -742,8 +774,8 @@ theorem integral_form_eq_mul_innerSL {Z : Type*} [MeasurableSpace Z] {ν : Measu
     simp
   rw [← hS, h, _root_.smul_apply, smul_eq_mul]
 
-/-- *Schur's lemma* for a form: a bounded sesquilinear form `B` on the model that is invariant
-under the Heisenberg operators is `B e e * ⟨·, ·⟩`. -/
+/-- _Schur's lemma_ for a form: a bounded sesquilinear form {lean}`B` on the model that is invariant
+under the Heisenberg operators is $`B(e, e) \cdot \langle\cdot, \cdot\rangle`. -/
 theorem form_eq_mul_innerSL (B : ReproducingModel β μ e →L⋆[ℂ] ReproducingModel β μ e →L[ℂ] ℂ)
     (hB_inv : ∀ x f g, B (heisenbergRep x f) (heisenbergRep x g) = B f g)
     (v w : ReproducingModel β μ e) : B v w = B vacuum vacuum * innerSL v w := by

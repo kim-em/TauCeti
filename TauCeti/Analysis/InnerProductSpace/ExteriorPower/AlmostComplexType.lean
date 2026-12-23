@@ -9,26 +9,29 @@ public import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.Complexification
 public import TauCeti.LinearAlgebra.ExteriorPower.AlmostComplexType
 
+set_option doc.verso true
+
 /-!
 # Gram orthogonality of exterior types
 
-Distinct `(p,q)` types in a fixed exterior degree are orthogonal for the Hermitian
+Distinct $`(p,q)` types in a fixed exterior degree are orthogonal for the Hermitian
 complexification of the real Gram metric. Consequently the Gram pairing of two finite type
 decompositions is the sum of the pairings of their matching components. These are pointwise
 metric identities underlying the orthogonal type splitting of complex differential forms.
 
-The hypothesis is skew-adjointness of the real endomorphism `J`; an orthogonal complex
-structure satisfies it, but its square is not needed here. The metric is the Gram-determinant
-metric on `ℂ ⊗[ℝ] ⋀[ℝ]^k V`, conjugate-linear in the first slot. The statements use the existing
-`exteriorPower.typeSubmodule`, not a second type carrier. Under the metric identification with
-covectors the two type indices are exchanged; this does not affect orthogonality.
+The hypothesis is skew-adjointness of the real endomorphism $`J`; an orthogonal complex structure
+satisfies it, but its square is not needed here. The metric is the Gram-determinant metric on
+$`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge_{\mathbb{R}}^k V`, conjugate-linear in the first slot.
+The statements use the existing {name}`exteriorPower.typeSubmodule`, not a second type carrier.
+Under the metric identification with covectors the two type indices are exchanged; this does not
+affect orthogonality.
 
-The argument uses `exteriorPower.inner_lieMap_left` and the skew-adjoint complexification
+The argument uses {name}`exteriorPower.inner_lieMap_left` and the skew-adjoint complexification
 identity for real bilinear forms.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Section 1.2.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Section 1.2.
 -/
 
 public noncomputable section

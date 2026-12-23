@@ -15,150 +15,167 @@ public import TauCeti.Algebra.Lie.SkewAdjoint.Star
 import Mathlib.Analysis.Normed.Affine.MazurUlam
 import TauCeti.Analysis.Normed.Operator.ClosedRange
 import TauCeti.LinearAlgebra.LinearMap.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints of linear maps
 
 An endomorphism and its adjoint have the same real quadratic form
-(`ContinuousLinearMap.re_inner_star_apply_self`).
-For bounded operators between complete inner product spaces, the adjoint takes values in the
-orthogonal complement of the kernel (`ContinuousLinearMap.adjoint_apply_mem_orthogonal_ker`)
-while the operator takes values in the orthogonal complement of the kernel of its adjoint
-(`ContinuousLinearMap.apply_mem_orthogonal_ker_adjoint`),
-and the adjoint is injective exactly when the operator has dense range
-(`ContinuousLinearMap.adjoint_injective_iff_denseRange`).
-The Gram operator of an operator with finite-dimensional source is invertible exactly when the
-operator is injective (`ContinuousLinearMap.isUnit_adjoint_comp_self_iff`).
-An operator on a Hilbert space is invertible exactly when its adjoint is
-(`ContinuousLinearMap.isUnit_adjoint_iff`), and inversion commutes with the adjoint
-(`ContinuousLinearMap.ringInverse_adjoint`). Likewise an operator between two Hilbert spaces is
-invertible (`ContinuousLinearMap.isInvertible_adjoint_iff`) or of finite rank
-(`ContinuousLinearMap.hasFiniteRange_adjoint_iff`) exactly when its adjoint is.
-An operator on a Hilbert space that is bounded below by `M⁻¹` and has injective adjoint is
-invertible with `‖T⁻¹‖ ≤ M`
-(`ContinuousLinearMap.isUnit_and_norm_ringInverse_le_of_forall_norm_le`); in particular a scalar
-at which a normal operator is bounded below is not in its spectrum
-(`IsStarNormal.notMem_spectrum_of_forall_mul_norm_le`). Consequently a normal operator with
-closed range, such as a self-adjoint Fredholm operator, has a gap in its spectrum around `0`: it is
-bounded below on the orthogonal complement of its kernel, so some ball around `0` meets its
-spectrum at most in `0`
-(`IsStarNormal.exists_pos_spectrum_inter_ball_subset_of_isClosed_range`). If an operator between
-Hilbert spaces satisfies `‖x‖ ≤ M ‖T x‖`, every vector `y` is `T† z` with `‖z‖ ≤ M ‖y‖`
-(`ContinuousLinearMap.exists_adjoint_apply_eq_and_norm_le`).
-On real Hilbert spaces the Riesz isomorphisms carry the adjoint to the transpose
-`ContinuousLinearMap.precomp` on continuous duals (`ContinuousLinearMap.precomp_comp_toDual`).
-For a continuous linear equivalence between complete inner product spaces, the adjoint is
-bijective (`ContinuousLinearEquiv.adjoint_bijective`).
-Its adjoint gives an equivalence in the reverse direction (`ContinuousLinearEquiv.adjointEquiv`),
-with the adjoint of the inverse as inverse; the adjoint of a dilation by `c` is the dilation
-by the conjugate of `c` (`ContinuousLinearEquiv.adjointEquiv_apply_of_eq_smul`). For a family of
-equivalences continuous in the operator norm, the adjoints are again continuous
-(`ContinuousLinearEquiv.continuous_adjointEquiv`).
-For a finite-dimensional linear isometry, the adjoint returns its image vectors to their
-preimages (`LinearIsometry.adjoint_apply_apply`); for an isometry of a space to itself it is also
-a right inverse (`LinearIsometry.apply_adjoint_apply`). The adjoint of any linear isometry is a
-contraction (`LinearIsometry.norm_adjoint_toContinuousLinearMap_le`). The inverse of a unitary
-operator undoes it on vectors (`Unitary.inv_apply_apply`, `Unitary.apply_inv_apply`), so it
-carries the images `g eᵢ` of a family back to `eᵢ` (`Unitary.inv_apply_eq_of_forall_apply_eq`),
-and conjugation by a unitary operator transports inner products
-(`Unitary.inner_inv_mul_mul_apply`).
-If unitary operators `S₀`, `S₁` carry `A` to `A'`, `A' ∘ S₀ = S₁ ∘ A`, they carry the adjoints
-in the reverse direction, `A'† ∘ S₁ = S₀ ∘ A†`
-(`ContinuousLinearMap.adjoint_comp_eq_comp_adjoint_of_mem_unitary`).
+({forward}`ContinuousLinearMap.re_inner_star_apply_self`). For bounded operators between complete
+inner product spaces, the adjoint takes values in the orthogonal complement of the kernel
+({forward}`ContinuousLinearMap.adjoint_apply_mem_orthogonal_ker`) while the operator takes values in
+the orthogonal complement of the kernel of its adjoint
+({forward}`ContinuousLinearMap.apply_mem_orthogonal_ker_adjoint`), and the adjoint is injective
+exactly when the operator has dense range
+({forward}`ContinuousLinearMap.adjoint_injective_iff_denseRange`). The Gram operator of an operator
+with finite-dimensional source is invertible exactly when the operator is injective
+({forward}`ContinuousLinearMap.isUnit_adjoint_comp_self_iff`). An operator on a Hilbert space is
+invertible exactly when its adjoint is ({forward}`ContinuousLinearMap.isUnit_adjoint_iff`), and
+inversion commutes with the adjoint ({forward}`ContinuousLinearMap.ringInverse_adjoint`). Likewise
+an operator between two Hilbert spaces is invertible
+({forward}`ContinuousLinearMap.isInvertible_adjoint_iff`) or of finite rank
+({forward}`ContinuousLinearMap.hasFiniteRange_adjoint_iff`) exactly when its adjoint is. An operator
+on a Hilbert space that is bounded below by $`M^{-1}` and has injective adjoint is invertible with
+$`\|T^{-1}\| \le M`
+({forward}`ContinuousLinearMap.isUnit_and_norm_ringInverse_le_of_forall_norm_le`); in particular a
+scalar at which a normal operator is bounded below is not in its spectrum
+({forward}`IsStarNormal.notMem_spectrum_of_forall_mul_norm_le`). Consequently a normal operator with
+closed range, such as a self-adjoint Fredholm operator, has a gap in its spectrum around $`0`: it is
+bounded below on the orthogonal complement of its kernel, so some ball around $`0` meets its
+spectrum at most in $`0`
+({forward}`IsStarNormal.exists_pos_spectrum_inter_ball_subset_of_isClosed_range`). If an operator
+between Hilbert spaces satisfies $`\|x\| \le M \|T x\|`, every vector $`y` is $`T^\dagger(z)` with
+$`\|z\| \le M \|y\|` ({forward}`ContinuousLinearMap.exists_adjoint_apply_eq_and_norm_le`). On real
+Hilbert spaces the Riesz isomorphisms carry the adjoint to the transpose
+{name}`ContinuousLinearMap.precomp` on continuous duals
+({forward}`ContinuousLinearMap.precomp_comp_toDual`). For a continuous linear equivalence between
+complete inner product spaces, the adjoint is bijective
+({forward}`ContinuousLinearEquiv.adjoint_bijective`). Its adjoint gives an equivalence in the
+reverse direction ({forward}`ContinuousLinearEquiv.adjointEquiv`), with the adjoint of the inverse
+as inverse; the adjoint of a dilation by $`c` is the dilation by the conjugate of $`c`
+({forward}`ContinuousLinearEquiv.adjointEquiv_apply_of_eq_smul`). For a family of equivalences
+continuous in the operator norm, the adjoints are again continuous
+({forward}`ContinuousLinearEquiv.continuous_adjointEquiv`). For a finite-dimensional linear
+isometry, the adjoint returns its image vectors to their preimages
+({forward}`LinearIsometry.adjoint_apply_apply`); for an isometry of a space to itself it is also a
+right inverse ({forward}`LinearIsometry.apply_adjoint_apply`). The adjoint of any linear isometry is
+a contraction ({forward}`LinearIsometry.norm_adjoint_toContinuousLinearMap_le`). The inverse of a
+unitary operator undoes it on vectors ({forward}`Unitary.inv_apply_apply`,
+{forward}`Unitary.apply_inv_apply`), so it carries the images $`g e_i` of a family back to $`e_i`
+({forward}`Unitary.inv_apply_eq_of_forall_apply_eq`), and conjugation by a unitary operator
+transports inner products ({forward}`Unitary.inner_inv_mul_mul_apply`). If unitary operators $`S_0`,
+$`S_1` carry $`A` to $`A'`, $`A' \circ S_0 = S_1 \circ A`, they carry the adjoints in the reverse
+direction, $`A'^\dagger \circ S_1 = S_0 \circ A^\dagger`
+({forward}`ContinuousLinearMap.adjoint_comp_eq_comp_adjoint_of_mem_unitary`).
 
 An isometric inclusion also identifies the operator algebra of its source isometrically with
-an orthogonal corner in the target's operator algebra: extend by zero using `e T e†`.
+an orthogonal corner in the target's operator algebra: extend by zero using $`e T e^\dagger`.
 Compression is its inverse on this corner, and extension preserves composition and adjoints.
 
 ## Main definitions
 
-* `ContinuousLinearMap.compression A X`: the compression `X† A X` of `A` along `X`.
-* `LinearIsometry.cornerEmbedding`: extension by zero `T ↦ e T e†`, an isometric embedding
-  of operator spaces along an isometric inclusion; `LinearIsometry.cornerNonUnitalStarAlgHom` is
-  the same map bundled as a non-unital star homomorphism.
-* `ContinuousLinearEquiv.adjointEquiv`: the adjoint as a continuous linear equivalence, with the
-  same operator norm (`ContinuousLinearEquiv.norm_adjointEquiv`), bounded below by `‖A⁻¹‖⁻¹`
-  (`ContinuousLinearEquiv.norm_le_norm_symm_mul_norm_adjointEquiv`).
-* `ContinuousLinearMap.adjointRealLinearIsometryEquiv`: the adjoint `T ↦ T†` of operators between
-  real or complex Hilbert spaces as a real-linear isometric equivalence, inverse to the one in the
-  reverse direction (`ContinuousLinearMap.adjointRealLinearIsometryEquiv_symm`), and
-  `ContinuousLinearMap.adjointRealCLM`, its underlying real-linear continuous map.
-* `ContDiff.clm_adjoint`: the pointwise adjoint of a `C^n` family of operators is `C^n`; for a
-  continuous family it is continuous (`Continuous.clm_adjoint`). Its derivative is the adjoint of
-  the derivative (`HasFDerivAt.clm_adjoint`, `fderiv_clm_adjoint`).
-* `ContinuousLinearMap.adjointCompL`, `ContinuousLinearMap.compAdjointL`: the real-bilinear
-  continuous maps `(S, T) ↦ S† ∘ T` and `(T, S) ↦ S ∘ T†`; sandwiched compositions obey
-  `‖P† ∘ T ∘ Q‖ ≤ ‖P‖ * ‖T‖ * ‖Q‖` (`ContinuousLinearMap.norm_adjoint_comp_comp_le`).
-* `ContinuousLinearMap.finiteRankOperators`: the nonunital star subalgebra of finite-rank
+* {forward}`ContinuousLinearMap.compression` of $`A` and $`X`: the compression $`X^\dagger A X` of
+  $`A` along $`X`.
+* {forward}`LinearIsometry.cornerEmbedding`: extension by zero $`T \mapsto e T e^\dagger`, an
+  isometric embedding of operator spaces along an isometric inclusion;
+  {forward}`LinearIsometry.cornerNonUnitalStarAlgHom` is the same map bundled as a non-unital star
+  homomorphism.
+* {forward}`ContinuousLinearEquiv.adjointEquiv`: the adjoint as a continuous linear equivalence,
+  with the same operator norm ({forward}`ContinuousLinearEquiv.norm_adjointEquiv`), bounded below by
+  $`\|A^{-1}\|^{-1}` ({forward}`ContinuousLinearEquiv.norm_le_norm_symm_mul_norm_adjointEquiv`).
+* {forward}`ContinuousLinearMap.adjointRealLinearIsometryEquiv`: the adjoint $`T \mapsto T^\dagger`
+  of operators between real or complex Hilbert spaces as a real-linear isometric equivalence,
+  inverse to the one in the reverse direction
+  ({forward}`ContinuousLinearMap.adjointRealLinearIsometryEquiv_symm`), and
+  {forward}`ContinuousLinearMap.adjointRealCLM`, its underlying real-linear continuous map.
+* {forward}`ContDiff.clm_adjoint`: the pointwise adjoint of a $`C^n` family of operators is $`C^n`;
+  for a continuous family it is continuous ({forward}`Continuous.clm_adjoint`). Its derivative is
+  the adjoint of the derivative ({forward}`HasFDerivAt.clm_adjoint`, {forward}`fderiv_clm_adjoint`).
+* {forward}`ContinuousLinearMap.adjointCompL`, {forward}`ContinuousLinearMap.compAdjointL`: the
+  real-bilinear continuous maps $`(S, T) \mapsto S^\dagger \circ T` and
+  $`(T, S) \mapsto S \circ T^\dagger`; sandwiched compositions obey
+  $`\|P^\dagger \circ T \circ Q\| \le \|P\| \cdot \|T\| \cdot \|Q\|`
+  ({forward}`ContinuousLinearMap.norm_adjoint_comp_comp_le`).
+* {forward}`ContinuousLinearMap.finiteRankOperators`: the nonunital star subalgebra of finite-rank
   bounded operators on a Hilbert space.
 
-The adjoint commutes with real scalars whenever these act on operators through `𝕜`
-(`ContinuousLinearMap.starModule_real`).
-A continuous endomorphism of a real Hilbert space lies in the Lie algebra
-`so(V) = skewAdjointLieSubalgebra (innerₗ V)` exactly when it is skew-adjoint, `A† = -A`
-(`ContinuousLinearMap.coe_mem_skewAdjointLieSubalgebra_innerₗ_iff`); in finite dimension this
-coercion is a Lie algebra isomorphism from the skew-adjoint elements of `V →L[ℝ] V` onto `so(V)`
-(`ContinuousLinearMap.skewAdjointLieSubalgebraInnerₗEquiv`).
+The adjoint commutes with real scalars whenever these act on operators through $`\mathbb{k}`
+({forward}`ContinuousLinearMap.starModule_real`). A continuous endomorphism of a real Hilbert space
+lies in the Lie algebra $`\operatorname{so}(V) =` {name}`skewAdjointLieSubalgebra` of {name}`innerₗ`
+for $`V` exactly when it is skew-adjoint, $`A^\dagger = -A`
+({forward}`ContinuousLinearMap.coe_mem_skewAdjointLieSubalgebra_innerₗ_iff`); in finite dimension
+this coercion is a Lie algebra isomorphism from the skew-adjoint elements of
+{forward_lean}`V →L[ℝ] V` onto $`\operatorname{so}(V)`
+({forward}`ContinuousLinearMap.skewAdjointLieSubalgebraInnerₗEquiv`).
 
 ## Further results
 
 Two families of adjoints of linear maps between finite-dimensional inner product spaces:
 
-* the adjoint of an isometric isomorphism `e : E ≃ₗᵢ[𝕜] F`, viewed as a linear map, is its
-  inverse (`LinearIsometryEquiv.adjoint_coe_eq_symm`). This is Mathlib's
-  `LinearIsometryEquiv.adjoint_toLinearMap_eq_symm`, stated for the coercion
-  `(e : E →ₗ[𝕜] F)` in which compositions with isometric isomorphisms are usually written;
-* on the `L²` product `WithLp 2 (E × F)`, the coordinate projections `WithLp.fstₗ` and
-  `WithLp.sndₗ` are adjoint to the inclusions `x ↦ (x, 0)` and `y ↦ (0, y)` of the two factors.
+* the adjoint of an isometric isomorphism $`e`, a {name}`LinearIsometryEquiv` from $`E` to $`F` over
+  $`\mathbb{k}`, viewed as a linear map, is its inverse
+  ({forward}`LinearIsometryEquiv.adjoint_coe_eq_symm`). This is Mathlib's
+  {name}`LinearIsometryEquiv.adjoint_toLinearMap_eq_symm`, stated for the coercion of $`e` to a
+  $`\mathbb{k}`-linear map from $`E` to $`F` ({name}`LinearMap`) in which compositions with
+  isometric isomorphisms are usually written;
+* on the $`L^2` product {forward_lean}`WithLp 2 (E × F)`, the coordinate projections
+  {name}`WithLp.fstₗ` and {name}`WithLp.sndₗ` are adjoint to the inclusions $`x \mapsto (x, 0)` and
+  $`y \mapsto (0, y)` of the two factors.
 
-Finally, a pointwise bound `‖C x‖ ≤ c * ‖x‖` passes to the adjoint
-(`LinearMap.norm_adjoint_apply_le`). This is the operator-norm bound `‖C†‖ ≤ ‖C‖` in pointwise
-form for algebraic linear maps, deduced from Mathlib's isometry `ContinuousLinearMap.adjoint`;
-for bounded operators, an extended operator-norm bound `‖T‖ₑ ≤ M` gives `‖T† v‖ ≤ M * ‖v‖`
-(`ContinuousLinearMap.norm_adjoint_apply_le_of_enorm_le`).
-Similarly, if `‖e⁻¹ x‖ ≤ ‖x‖ / √λ`, then `‖M‖ ≤ λ⁻¹ ‖e† ∘ M ∘ e‖`
-(`ContinuousLinearEquiv.norm_le_inv_mul_norm_adjoint_comp_comp`).
-If a linear map vanishes on `Tᗮ`, its adjoint takes values in `T`
-(`LinearMap.adjoint_apply_mem_of_forall_mem_orthogonal`). The determinant of the adjoint of an
-endomorphism is the conjugate of its determinant (`LinearMap.det_adjoint`), and likewise for
-continuous endomorphisms (`ContinuousLinearMap.det_adjoint`) and for the adjoint equivalence
-(`ContinuousLinearEquiv.det_adjointEquiv`), so the determinants of an invertible real operator
-and of the adjoint of its inverse multiply to `1`
-(`ContinuousLinearMap.det_mul_det_adjoint_ringInverse`). For a surjective
-linear map, the orthogonal complement of its kernel has the dimension of the codomain
-(`LinearMap.finrank_orthogonal_ker_of_surjective`).
+Finally, a pointwise bound $`\|C(x)\| \le c \cdot \|x\|` passes to the adjoint
+({forward}`LinearMap.norm_adjoint_apply_le`). This is the operator-norm bound
+$`\|C^\dagger\| \le \|C\|` in pointwise form for algebraic linear maps, deduced from Mathlib's
+isometry {name}`ContinuousLinearMap.adjoint`; for bounded operators, an extended operator-norm bound
+$`\|T\|_{e} \le M` gives $`\|T^\dagger(v)\| \le M \cdot \|v\|`
+({forward}`ContinuousLinearMap.norm_adjoint_apply_le_of_enorm_le`). Similarly, if
+$`\|e^{-1}(x)\| \le \|x\| / \sqrt{\lambda}`, then
+$`\|M\| \le \lambda^{-1} \|e^\dagger \circ M \circ e\|`
+({forward}`ContinuousLinearEquiv.norm_le_inv_mul_norm_adjoint_comp_comp`). If a linear map vanishes
+on $`T^\perp`, its adjoint takes values in $`T`
+({forward}`LinearMap.adjoint_apply_mem_of_forall_mem_orthogonal`). The determinant of the adjoint of
+an endomorphism is the conjugate of its determinant ({forward}`LinearMap.det_adjoint`), and likewise
+for continuous endomorphisms ({forward}`ContinuousLinearMap.det_adjoint`) and for the adjoint
+equivalence ({forward}`ContinuousLinearEquiv.det_adjointEquiv`), so the determinants of an
+invertible real operator and of the adjoint of its inverse multiply to $`1`
+({forward}`ContinuousLinearMap.det_mul_det_adjoint_ringInverse`). For a surjective linear map, the
+orthogonal complement of its kernel has the dimension of the codomain
+({forward}`LinearMap.finrank_orthogonal_ker_of_surjective`).
 
 The range of the adjoint consists of coefficients of functionals represented by an inner
-product against the image (`LinearMap.mem_range_adjoint_iff_exists_inner_apply_eq`).
+product against the image ({forward}`LinearMap.mem_range_adjoint_iff_exists_inner_apply_eq`).
 For a specified representing vector, its adjoint image is the coefficient of the functional
-(`LinearMap.forall_inner_apply_eq_iff_eq_adjoint_apply`).
+({forward}`LinearMap.forall_inner_apply_eq_iff_eq_adjoint_apply`).
 The adjoint is surjective exactly when the original map is injective
-(`LinearMap.surjective_adjoint_iff_injective`).
+({forward}`LinearMap.surjective_adjoint_iff_injective`).
 
 Passing a finite-dimensional operator to continuous linear maps and back preserves its adjoint
-(`LinearMap.toContinuousLinearMap_star`, `ContinuousLinearMap.toLinearMap_star`) and the first
-passage preserves its normality
-(the instance `LinearMap.isStarNormal_toContinuousLinearMap`).
+({forward}`LinearMap.toContinuousLinearMap_star`, {forward}`ContinuousLinearMap.toLinearMap_star`)
+and the first passage preserves its normality (the instance
+{forward}`LinearMap.isStarNormal_toContinuousLinearMap`).
 
 For a family of bounded operators,
-`ContinuousLinearMap.orthogonal_iInf_ker_eq_closure_iSup_range_adjoint` identifies
-the orthogonal complement of the joint kernel with the closure of the sum of the adjoint ranges,
-by Mathlib's adjoint and orthogonal complement identities.
-`LinearMap.orthogonal_iInf_ker_eq_iSup_range_of_isStarNormal` gives the sum of the original ranges
-for finite-dimensional normal operators. The linear-map commuting-square range lemmas then give
-transport into the target complement (`LinearMap.orthogonal_iInf_ker_le_comap_of_isStarNormal`)
-and onto it for surjective intertwiners (`LinearMap.map_orthogonal_iInf_ker_eq_of_isStarNormal`).
+{forward}`ContinuousLinearMap.orthogonal_iInf_ker_eq_closure_iSup_range_adjoint` identifies the
+orthogonal complement of the joint kernel with the closure of the sum of the adjoint ranges, by
+Mathlib's adjoint and orthogonal complement identities.
+{forward}`LinearMap.orthogonal_iInf_ker_eq_iSup_range_of_isStarNormal` gives the sum of the original
+ranges for finite-dimensional normal operators. The linear-map commuting-square range lemmas then
+give transport into the target complement
+({forward}`LinearMap.orthogonal_iInf_ker_le_comap_of_isStarNormal`) and onto it for surjective
+intertwiners ({forward}`LinearMap.map_orthogonal_iInf_ker_eq_of_isStarNormal`).
 
-For an endomorphism `T` of a finite-dimensional space, `T - T†` is skew-symmetric
-(`LinearMap.inner_sub_adjoint_apply`).
-The symmetric part `(A + A†) / 2` of an operator `A` on a Hilbert space is symmetric
-(`ContinuousLinearMap.isSymmetric_two_inv_smul_add_adjoint`) and has the real quadratic form of
-`A` (`ContinuousLinearMap.re_inner_two_inv_smul_add_adjoint_apply`).
+For an endomorphism $`T` of a finite-dimensional space, $`T - T^\dagger` is skew-symmetric
+({forward}`LinearMap.inner_sub_adjoint_apply`). The symmetric part $`(A + A^\dagger) / 2` of an
+operator $`A` on a Hilbert space is symmetric
+({forward}`ContinuousLinearMap.isSymmetric_two_inv_smul_add_adjoint`) and has the real quadratic
+form of $`A` ({forward}`ContinuousLinearMap.re_inner_two_inv_smul_add_adjoint_apply`).
 
-Unitary operators on a Hilbert space act by isometries (`Unitary.instIsIsometricSMul`), and
+Unitary operators on a Hilbert space act by isometries ({forward}`Unitary.instIsIsometricSMul`), and
 conjugation by an isometric isomorphism of Hilbert spaces commutes with adjoints
-(`LinearIsometryEquiv.adjoint_conjContinuousAlgEquiv`). The adjoint of the inverse of such an
-isomorphism is the isomorphism itself (`LinearIsometryEquiv.adjoint_toContinuousLinearEquiv_symm`).
+({forward}`LinearIsometryEquiv.adjoint_conjContinuousAlgEquiv`). The adjoint of the inverse of such
+an isomorphism is the isomorphism itself
+({forward}`LinearIsometryEquiv.adjoint_toContinuousLinearEquiv_symm`).
 
 -/
 
@@ -208,21 +225,21 @@ theorem adjoint_injective_iff_denseRange [CompleteSpace E] [CompleteSpace F] {u 
     LinearMap.coe_range, coe_coe]
   rfl
 
-/-- The pointwise adjoint `x ↦ (f x)†` of a continuous family of operators between Hilbert spaces
-is continuous. -/
+/-- The pointwise adjoint $`x \mapsto f(x)^\dagger` of a continuous family of operators between
+Hilbert spaces is continuous. -/
 theorem _root_.Continuous.clm_adjoint [CompleteSpace E] [CompleteSpace F] {X : Type*}
     [TopologicalSpace X] {f : X → E →L[𝕜] F} (hf : Continuous f) :
     Continuous fun x ↦ adjoint (f x) :=
   (adjoint : (E →L[𝕜] F) ≃ₗᵢ⋆[𝕜] (F →L[𝕜] E)).continuous.comp hf
 
-/-- Real scalars act on operators through `𝕜`, so they commute with adjoints. Mathlib records
-only `StarModule 𝕜` here. -/
+/-- Real scalars act on operators through {lean}`𝕜`, so they commute with adjoints. Mathlib records
+only {lean}`StarModule 𝕜` here. -/
 instance starModule_real [CompleteSpace E] [SMul ℝ (E →L[𝕜] E)]
     [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)] : StarModule ℝ (E →L[𝕜] E) :=
   ⟨fun r a ↦ by rw [← smul_one_smul 𝕜 r a, star_smul, star_smul, star_one, smul_one_smul]⟩
 
-/-- The Gram operator `B† B` of an operator out of a finite-dimensional space is invertible
-exactly when `B` is injective. -/
+/-- The Gram operator $`B^\dagger B` of an operator out of a finite-dimensional space is invertible
+exactly when {lean}`B` is injective. -/
 theorem isUnit_adjoint_comp_self_iff [CompleteSpace E] [CompleteSpace F] [FiniteDimensional 𝕜 E]
     (B : E →L[𝕜] F) :
     IsUnit (adjoint B ∘L B) ↔ Function.Injective B := by
@@ -233,8 +250,8 @@ section Inverse
 
 variable [CompleteSpace E]
 
-/-- An operator on a Hilbert space that is bounded below by `M⁻¹` and whose adjoint is injective
-is invertible, and its inverse has norm at most `M`. -/
+/-- An operator on a Hilbert space that is bounded below by $`M^{-1}` and whose adjoint is injective
+is invertible, and its inverse has norm at most {lean}`M`. -/
 theorem isUnit_and_norm_ringInverse_le_of_forall_norm_le {T : E →L[𝕜] E} {M : ℝ} (hM : 0 ≤ M)
     (hT : ∀ x, ‖x‖ ≤ M * ‖T x‖) (hT' : Function.Injective (adjoint T)) :
     IsUnit T ∧ ‖Ring.inverse T‖ ≤ M := by
@@ -277,9 +294,10 @@ theorem ringInverse_adjoint (A : E →L[𝕜] E) :
 
 end Inverse
 
-/-- If an operator `T` between Hilbert spaces is bounded below, `‖x‖ ≤ M * ‖T x‖`, then its adjoint
-is surjective with controlled preimages: every vector `y` is `T† z` for some `z` with
-`‖z‖ ≤ M * ‖y‖`. Here `T` is an isomorphism `e` onto its closed range, and `z = (e⁻¹)† y`. -/
+/-- If an operator {lean}`T` between Hilbert spaces is bounded below, {lean}`∀ x, ‖x‖ ≤ M * ‖T x‖`,
+then its adjoint is surjective with controlled preimages: every vector {lean}`y` is $`T^\dagger(z)`
+for some $`z` with $`\|z\| \le M \cdot \|y\|`. Here {lean}`T` is an isomorphism $`e` onto its closed
+range, and $`z = (e^{-1})^\dagger(y)`. -/
 theorem exists_adjoint_apply_eq_and_norm_le [CompleteSpace E] [CompleteSpace F] {T : E →L[𝕜] F}
     {M : ℝ} (h : ∀ x, ‖x‖ ≤ M * ‖T x‖) (y : E) :
     ∃ z, adjoint T z = y ∧ ‖z‖ ≤ M * ‖y‖ := by
@@ -313,8 +331,8 @@ open InnerProductSpace
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- The Riesz isomorphisms carry the Hilbert adjoint of `T` to its transpose:
-`T' ∘ toDual F = toDual E ∘ T†`. -/
+/-- The Riesz isomorphisms carry the Hilbert adjoint of {lean}`T` to its transpose:
+$`T' \circ \operatorname{toDual}(F) = \operatorname{toDual}(E) \circ T^\dagger`. -/
 theorem precomp_comp_toDual (T : E →L[ℝ] F) :
     ((precomp ℝ T : StrongDual ℝ F →L[ℝ] StrongDual ℝ E) : StrongDual ℝ F →ₗ[ℝ] StrongDual ℝ E) ∘ₗ
         (toDual ℝ F).toLinearEquiv.toLinearMap =
@@ -330,8 +348,8 @@ variable {𝕜 V W : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSp
   [NormedSpace ℝ V] [IsScalarTower ℝ 𝕜 V] [CompleteSpace V] [NormedAddCommGroup W]
   [InnerProductSpace 𝕜 W] [NormedSpace ℝ W] [IsScalarTower ℝ 𝕜 W] [CompleteSpace W]
 
-/-- The Hilbert space adjoint `T ↦ T†`, as a real-linear isometric equivalence: the
-conjugate-linear isometry `ContinuousLinearMap.adjoint` is real-linear by the Mazur-Ulam
+/-- The Hilbert space adjoint $`T \mapsto T^\dagger`, as a real-linear isometric equivalence: the
+conjugate-linear isometry {name}`ContinuousLinearMap.adjoint` is real-linear by the Mazur-Ulam
 theorem. -/
 noncomputable def adjointRealLinearIsometryEquiv : (V →L[𝕜] W) ≃ₗᵢ[ℝ] (W →L[𝕜] V) :=
   IsometryEquiv.toRealLinearIsometryEquivOfMapZero
@@ -353,8 +371,8 @@ theorem adjointRealLinearIsometryEquiv_symm :
   rw [LinearIsometryEquiv.symm_apply_eq, adjointRealLinearIsometryEquiv_apply,
     adjointRealLinearIsometryEquiv_apply, adjoint_adjoint]
 
-/-- The Hilbert space adjoint `T ↦ T†`, as a real-linear continuous map: the underlying map of
-`ContinuousLinearMap.adjointRealLinearIsometryEquiv`. -/
+/-- The Hilbert space adjoint $`T \mapsto T^\dagger`, as a real-linear continuous map: the
+underlying map of {name}`ContinuousLinearMap.adjointRealLinearIsometryEquiv`. -/
 noncomputable def adjointRealCLM : (V →L[𝕜] W) →L[ℝ] (W →L[𝕜] V) :=
   (adjointRealLinearIsometryEquiv (𝕜 := 𝕜) (V := V) (W := W)).toContinuousLinearEquiv
 
@@ -363,37 +381,38 @@ theorem adjointRealCLM_apply (T : V →L[𝕜] W) : adjointRealCLM T = adjoint T
   rw [adjointRealCLM, ContinuousLinearEquiv.coe_coe,
     LinearIsometryEquiv.coe_toContinuousLinearEquiv, adjointRealLinearIsometryEquiv_apply]
 
-/-- The pointwise adjoint `x ↦ (f x)†` of a `C^n` family of operators between Hilbert spaces is
-`C^n`. -/
+/-- The pointwise adjoint $`x \mapsto f(x)^\dagger` of a $`C^n` family of operators between Hilbert
+spaces is $`C^n`. -/
 theorem _root_.ContDiff.clm_adjoint {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {f : G → V →L[𝕜] W} {n : WithTop ℕ∞} (hf : ContDiff ℝ n f) :
     ContDiff ℝ n fun x ↦ adjoint (f x) := by
   simpa only [Function.comp_def, adjointRealCLM_apply] using
     hf.continuousLinearMap_comp adjointRealCLM
 
-/-- The pointwise adjoint `x ↦ (f x)†` of a family of operators with derivative `f'` at `x₀` has
-derivative `v ↦ (f' v)†` at `x₀`. -/
+/-- The pointwise adjoint $`x \mapsto f(x)^\dagger` of a family of operators with derivative
+{lean}`f'` at {lean}`x₀` has derivative $`v \mapsto f'(v)^\dagger` at {lean}`x₀`. -/
 theorem _root_.HasFDerivAt.clm_adjoint {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {f : G → V →L[𝕜] W} {f' : G →L[ℝ] V →L[𝕜] W} {x₀ : G} (hf : HasFDerivAt f f' x₀) :
     HasFDerivAt (fun x ↦ adjoint (f x)) (adjointRealCLM.comp f') x₀ := by
   simpa only [Function.comp_def, adjointRealCLM_apply] using
     adjointRealCLM.hasFDerivAt.comp x₀ hf
 
-/-- The pointwise adjoint of a family of operators differentiable at `x₀` is differentiable
-at `x₀`. -/
+/-- The pointwise adjoint of a family of operators differentiable at {lean}`x₀` is differentiable
+at {lean}`x₀`. -/
 theorem _root_.DifferentiableAt.clm_adjoint {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {f : G → V →L[𝕜] W} {x₀ : G} (hf : DifferentiableAt ℝ f x₀) :
     DifferentiableAt ℝ (fun x ↦ adjoint (f x)) x₀ :=
   hf.hasFDerivAt.clm_adjoint.differentiableAt
 
 /-- The derivative of the pointwise adjoint of a family of operators is the adjoint of the
-derivative: `(f†)' v = (f' v)†`. -/
+derivative: $`(f^\dagger)'(v) = f'(v)^\dagger`. -/
 theorem _root_.fderiv_clm_adjoint {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {f : G → V →L[𝕜] W} {x₀ : G} (hf : DifferentiableAt ℝ f x₀) :
     fderiv ℝ (fun x ↦ adjoint (f x)) x₀ = adjointRealCLM.comp (fderiv ℝ f x₀) :=
   hf.hasFDerivAt.clm_adjoint.fderiv
 
-/-- The real-bilinear map `(S, T) ↦ S† ∘ T` on operators between Hilbert spaces. -/
+/-- The real-bilinear map $`(S, T) \mapsto S^\dagger \circ T` on operators between Hilbert spaces.
+-/
 noncomputable def adjointCompL : (V →L[𝕜] W) →L[ℝ] (V →L[𝕜] W) →L[ℝ] (V →L[𝕜] V) :=
   (bilinearRestrictScalars ℝ ℝ (compL 𝕜 V W V)).comp adjointRealCLM
 
@@ -405,7 +424,8 @@ theorem norm_adjointCompL_apply_le (S T : V →L[𝕜] W) : ‖adjointCompL S T�
   rw [adjointCompL_apply, ← LinearIsometryEquiv.norm_map adjoint S]
   exact opNorm_comp_le _ _
 
-/-- The real-bilinear map `(T, S) ↦ S ∘ T†` on operators between Hilbert spaces. -/
+/-- The real-bilinear map $`(T, S) \mapsto S \circ T^\dagger` on operators between Hilbert spaces.
+-/
 noncomputable def compAdjointL : (V →L[𝕜] W) →L[ℝ] (V →L[𝕜] W) →L[ℝ] (W →L[𝕜] W) :=
   (bilinearRestrictScalars ℝ ℝ (compL 𝕜 W V W)).flip.comp adjointRealCLM
 
@@ -419,7 +439,7 @@ theorem norm_compAdjointL_apply_le (T S : V →L[𝕜] W) : ‖compAdjointL T S�
 
 end RealAdjoint
 
-/-- Operator-norm bound `‖P† ∘ T ∘ Q‖ ≤ ‖P‖ * ‖T‖ * ‖Q‖`. -/
+/-- Operator-norm bound $`\|P^\dagger \circ T \circ Q\| \le \|P\| \cdot \|T\| \cdot \|Q\|`. -/
 theorem norm_adjoint_comp_comp_le {G H : Type*} [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
     [SeminormedAddCommGroup H] [NormedSpace 𝕜 H] [CompleteSpace E] [CompleteSpace F]
     (P : E →L[𝕜] F) (T : H →L[𝕜] F) (Q : G →L[𝕜] H) : ‖P† ∘L T ∘L Q‖ ≤ ‖P‖ * ‖T‖ * ‖Q‖ := by
@@ -427,8 +447,8 @@ theorem norm_adjoint_comp_comp_le {G H : Type*} [SeminormedAddCommGroup G] [Norm
         mul_le_mul_of_nonneg_left (opNorm_comp_le _ _) (norm_nonneg _)
     _ = ‖P‖ * ‖T‖ * ‖Q‖ := by rw [adjoint.norm_map]; ring
 
-/-- An extended operator-norm bound `‖T‖ₑ ≤ M` bounds the adjoint pointwise:
-`‖T† v‖ ≤ M * ‖v‖`. -/
+/-- An extended operator-norm bound {lean}`‖T‖ₑ ≤ M` bounds the adjoint pointwise:
+$`\|T^\dagger(v)\| \le M \cdot \|v\|`. -/
 theorem norm_adjoint_apply_le_of_enorm_le [CompleteSpace E] [CompleteSpace F] {T : E →L[𝕜] F}
     {M : NNReal} (hT : ‖T‖ₑ ≤ M) (v : F) : ‖(T†) v‖ ≤ M * ‖v‖ := by
   rw [← adjoint.eNorm_map, eNorm_le_coe] at hT
@@ -436,9 +456,9 @@ theorem norm_adjoint_apply_le_of_enorm_le [CompleteSpace E] [CompleteSpace F] {T
 
 section SkewAdjointLieSubalgebra
 
-/-- A continuous endomorphism of a real Hilbert space lies in `so(V)`, the Lie algebra of
-endomorphisms that are skew-adjoint for the inner product, exactly when it is a skew-adjoint
-element of the star algebra `V →L[ℝ] V`, that is `A† = -A`. -/
+/-- A continuous endomorphism of a real Hilbert space lies in $`\operatorname{so}(V)`, the Lie
+algebra of endomorphisms that are skew-adjoint for the inner product, exactly when it is a
+skew-adjoint element of the star algebra {lean}`V →L[ℝ] V`, that is {lean}`A† = -A`. -/
 theorem coe_mem_skewAdjointLieSubalgebra_innerₗ_iff {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V] {A : V →L[ℝ] V} :
     (A : Module.End ℝ V) ∈ skewAdjointLieSubalgebra (innerₗ V) ↔ A ∈ skewAdjoint (V →L[ℝ] V) := by
@@ -457,10 +477,11 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The skew-adjoint operators are `so(V)`.** For a finite-dimensional real inner product space
-`V`, the coercion of the skew-adjoint elements `A† = -A` of the star algebra `V →L[ℝ] V` to
-`Module.End ℝ V` is a Lie algebra isomorphism onto `so(V) = skewAdjointLieSubalgebra (innerₗ V)`,
-both with the commutator bracket. -/
+/-- *The skew-adjoint operators are $`\operatorname{so}(V)`.* For a finite-dimensional real inner
+product space {lean}`V`, the coercion of the skew-adjoint elements $`A^\dagger = -A` of the star
+algebra {lean}`V →L[ℝ] V` to {lean}`Module.End ℝ V` is a Lie algebra isomorphism onto
+$`\operatorname{so}(V) =` {name}`skewAdjointLieSubalgebra` of {name}`innerₗ` for $`V`, both with the
+commutator bracket. -/
 noncomputable def skewAdjointLieSubalgebraInnerₗEquiv :
     TauCeti.skewAdjoint.lieSubalgebra ℝ (V →L[ℝ] V) ≃ₗ⁅ℝ⁆ skewAdjointLieSubalgebra (innerₗ V) where
   toFun A := ⟨((A : V →L[ℝ] V) : Module.End ℝ V),
@@ -478,8 +499,8 @@ noncomputable def skewAdjointLieSubalgebraInnerₗEquiv :
 
 variable {V}
 
-/-- The element of `so(V)` attached to a skew-adjoint operator `A` is `A` itself, as an
-endomorphism. -/
+/-- The element of $`\operatorname{so}(V)` attached to a skew-adjoint operator {lean}`A` is
+{lean}`A` itself, as an endomorphism. -/
 @[simp]
 theorem coe_skewAdjointLieSubalgebraInnerₗEquiv_apply
     (A : TauCeti.skewAdjoint.lieSubalgebra ℝ (V →L[ℝ] V)) :
@@ -491,7 +512,7 @@ end SkewAdjointLieSubalgebra
 
 end ContinuousLinearMap
 
-/-! ### The spectral gap at `0` -/
+/-! ### The spectral gap at $`0` -/
 
 section SpectralGap
 
@@ -501,10 +522,10 @@ variable [CompleteSpace E] {T : E →L[𝕜] E}
 
 namespace IsStarNormal
 
-/-- A normal operator bounded below by `c` on the orthogonal complement of its kernel is bounded
-below at every scalar `r`, with constant `min (c - ‖r‖) ‖r‖`: write a vector as the sum of its
-components in the kernel and in its orthogonal complement. The constant is positive exactly when
-`0 < ‖r‖ < c`. -/
+/-- A normal operator bounded below by {lean}`c` on the orthogonal complement of its kernel is
+bounded below at every scalar {lean}`r`, with constant {lean}`min (c - ‖r‖) ‖r‖`: write a vector as
+the sum of its components in the kernel and in its orthogonal complement. The constant is positive
+exactly when $`0 < \|r\| < c`. -/
 private theorem min_mul_norm_le_norm_sub (hT : IsStarNormal T) {c : ℝ}
     (hc : ∀ x ∈ T.kerᗮ, c * ‖x‖ ≤ ‖T x‖) (r : 𝕜) (x : E) :
     min (c - ‖r‖) ‖r‖ * ‖x‖ ≤ ‖T x - r • x‖ := by
@@ -548,10 +569,11 @@ private theorem min_mul_norm_le_norm_sub (hT : IsStarNormal T) {c : ℝ}
   rw [mul_pow, K.norm_sq_eq_add_norm_sq_starProjection x, hpyth]
   nlinarith [pow_le_pow_left₀ (by positivity) hu' 2, pow_le_pow_left₀ (by positivity) hw' 2]
 
-/-- **The spectral gap at `0`.** Some ball around `0` meets the spectrum of a normal operator with
-closed range, such as a self-adjoint Fredholm operator, at most in `0`. For a self-adjoint
-operator, the real points of the spectrum form `spectrum ℝ T`, the preimage of `spectrum 𝕜 T`
-under `algebraMap ℝ 𝕜` (`spectrum.preimage_algebraMap`). -/
+/-- *The spectral gap at $`0`.* Some ball around $`0` meets the spectrum of a normal operator with
+closed range, such as a self-adjoint Fredholm operator, at most in $`0`. For a self-adjoint
+operator, the real points of the spectrum form $`\operatorname{spectrum}(\mathbb{R}, T)`, the
+preimage of {lean}`spectrum 𝕜 T` under {lean}`algebraMap ℝ 𝕜`
+({name}`spectrum.preimage_algebraMap`). -/
 theorem exists_pos_spectrum_inter_ball_subset_of_isClosed_range (hT : IsStarNormal T)
     (hR : IsClosed (T.range : Set E)) :
     ∃ c > 0, spectrum 𝕜 T ∩ Metric.ball 0 c ⊆ {0} := by
@@ -588,7 +610,7 @@ theorem adjoint_bijective [CompleteSpace E] [CompleteSpace F] (e : E ≃L[𝕜] 
     simp only [← ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.adjoint_comp,
       e.coe_symm_comp_coe, ContinuousLinearMap.adjoint_id, ContinuousLinearMap.id_apply]
 
-/-- The adjoint of `A⁻¹` is a left inverse of the adjoint of `A`. -/
+/-- The adjoint of $`A^{-1}` is a left inverse of the adjoint of {lean}`A`. -/
 @[simp]
 theorem adjoint_symm_adjoint_apply [CompleteSpace E] [CompleteSpace F]
     (A : E ≃L[𝕜] F) (x : F) :
@@ -597,8 +619,8 @@ theorem adjoint_symm_adjoint_apply [CompleteSpace E] [CompleteSpace F]
   simp [← ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.adjoint_comp,
     ContinuousLinearMap.adjoint_id]
 
-/-- The adjoint of a continuous linear equivalence `A`, as an equivalence whose inverse is the
-adjoint of `A⁻¹`. -/
+/-- The adjoint of a continuous linear equivalence {lean}`A`, as an equivalence whose inverse is the
+adjoint of $`A^{-1}`. -/
 noncomputable def adjointEquiv [CompleteSpace E] [CompleteSpace F]
     (A : E ≃L[𝕜] F) : F ≃L[𝕜] E :=
   ofContinuousLinearMap (ContinuousLinearMap.adjoint (A : E →L[𝕜] F))
@@ -633,15 +655,15 @@ theorem coe_adjointEquiv [CompleteSpace E] [CompleteSpace F] (A : E ≃L[𝕜] F
     (A.adjointEquiv : F →L[𝕜] E) = ContinuousLinearMap.adjoint (A : E →L[𝕜] F) :=
   ContinuousLinearMap.ext A.adjointEquiv_apply
 
-/-- The adjoint of the dilation `x ↦ c x` is the dilation by the conjugate of `c`. -/
+/-- The adjoint of the dilation $`x \mapsto c x` is the dilation by the conjugate of {lean}`c`. -/
 theorem adjointEquiv_apply_of_eq_smul [CompleteSpace E] {A : E ≃L[𝕜] E} {c : 𝕜}
     (hA : ∀ x, A x = c • x) (x : E) : A.adjointEquiv x = starRingEnd 𝕜 c • x := by
   refine ext_inner_right 𝕜 fun y ↦ ?_
   rw [adjointEquiv_apply, ContinuousLinearMap.adjoint_inner_left, coe_coe, hA, inner_smul_right,
     inner_smul_left, RCLike.conj_conj]
 
-/-- The adjoint equivalence depends continuously on the operator: if `A x` depends continuously on
-`x` as a continuous linear map, then so does its adjoint. -/
+/-- The adjoint equivalence depends continuously on the operator: if $`A(x)` depends continuously on
+$`x` as a continuous linear map, then so does its adjoint. -/
 theorem continuous_adjointEquiv [CompleteSpace E] [CompleteSpace F] {X : Type*}
     [TopologicalSpace X] {A : X → E ≃L[𝕜] F} (hA : Continuous fun x ↦ (A x : E →L[𝕜] F)) :
     Continuous fun x ↦ ((A x).adjointEquiv : F →L[𝕜] E) := by
@@ -654,15 +676,17 @@ theorem norm_adjointEquiv [CompleteSpace E] [CompleteSpace F] (A : E ≃L[𝕜] 
     ‖(A.adjointEquiv : F →L[𝕜] E)‖ = ‖(A : E →L[𝕜] F)‖ := by
   rw [coe_adjointEquiv, LinearIsometryEquiv.norm_map]
 
-/-- The adjoint equivalence of `A` is bounded below by the reciprocal of the norm of `A⁻¹`:
-`‖ξ‖ ≤ ‖A⁻¹‖ ‖Aᵀ ξ‖`, since `(Aᵀ)⁻¹ = (A⁻¹)ᵀ` has the norm of `A⁻¹`. -/
+/-- The adjoint equivalence of {lean}`A` is bounded below by the reciprocal of the norm of
+$`A^{-1}`: $`\|\xi\| \le \|A^{-1}\| \|A^T \xi\|`, since $`(A^T)^{-1} = (A^{-1})^T` has the norm of
+$`A^{-1}`. -/
 theorem norm_le_norm_symm_mul_norm_adjointEquiv [CompleteSpace E] [CompleteSpace F]
     (A : E ≃L[𝕜] F) (ξ : F) : ‖ξ‖ ≤ ‖(A.symm : F →L[𝕜] E)‖ * ‖A.adjointEquiv ξ‖ := by
   simpa only [coe_nnNorm, adjointEquiv_symm, norm_adjointEquiv] using
     A.adjointEquiv.antilipschitzWith.le_mul_norm (map_zero _) ξ
 
-/-- If `‖e⁻¹ x‖ ≤ ‖x‖ / √λ` for all `x`, then conjugating by `e` loses at most a factor `λ` in
-operator norm: `‖M‖ ≤ λ⁻¹ ‖e† ∘ M ∘ e‖`. -/
+/-- If $`\|e^{-1}(x)\| \le \|x\| / \sqrt{\lambda}` for all $`x`, then conjugating by {lean}`e` loses
+at most a factor $`\lambda` in operator norm:
+$`\|M\| \le \lambda^{-1} \|e^\dagger \circ M \circ e\|`. -/
 theorem norm_le_inv_mul_norm_adjoint_comp_comp [CompleteSpace E] [CompleteSpace F]
     (e : E ≃L[𝕜] F) {lam : ℝ} (he : ∀ x, ‖e.symm x‖ ≤ (√lam)⁻¹ * ‖x‖)
     (M : F →L[𝕜] F) :
@@ -707,9 +731,9 @@ theorem IsInvertible.adjoint {A : E →L[𝕜] F} (hA : A.IsInvertible) : (adjoi
 theorem isInvertible_adjoint_iff {A : E →L[𝕜] F} : (adjoint A).IsInvertible ↔ A.IsInvertible :=
   ⟨fun h ↦ adjoint_adjoint A ▸ h.adjoint, IsInvertible.adjoint⟩
 
-/-- **Adjoints of intertwined operators.** If unitary operators `S₀` and `S₁` carry `A` to `A'`,
-`A' ∘ S₀ = S₁ ∘ A`, then they carry the adjoints in the reverse direction:
-`A'† ∘ S₁ = S₀ ∘ A†`. -/
+/-- *Adjoints of intertwined operators.* If unitary operators {lean}`S₀` and {lean}`S₁` carry
+{lean}`A` to {lean}`A'`, $`A' \circ S_0 = S_1 \circ A`, then they carry the adjoints in the reverse
+direction: $`A'^\dagger \circ S_1 = S_0 \circ A^\dagger`. -/
 theorem adjoint_comp_eq_comp_adjoint_of_mem_unitary {A A' : E →L[𝕜] F} {S₀ : E →L[𝕜] E}
     {S₁ : F →L[𝕜] F} (hS₀ : S₀ ∈ unitary (E →L[𝕜] E)) (hS₁ : S₁ ∈ unitary (F →L[𝕜] F))
     (h : A' ∘L S₀ = S₁ ∘L A) : adjoint A' ∘L S₁ = S₀ ∘L adjoint A := by
@@ -756,7 +780,7 @@ theorem hasFiniteRange_star_iff {A : E →L[𝕜] E} :
 
 omit [CompleteSpace F] in
 variable (𝕜 E) in
-/-- The nonunital star subalgebra of finite-rank bounded operators on a Hilbert space `E`. -/
+/-- The nonunital star subalgebra of finite-rank bounded operators on a Hilbert space {lean}`E`. -/
 def finiteRankOperators : NonUnitalStarSubalgebra 𝕜 (E →L[𝕜] E) where
   __ := finiteRange 𝕜 E E
   mul_mem' hA _ := (mem_finiteRange_iff_hasFiniteRange ..).mpr
@@ -771,7 +795,7 @@ theorem toSubmodule_finiteRankOperators :
     (finiteRankOperators 𝕜 E).toNonUnitalSubalgebra.toSubmodule = finiteRange 𝕜 E E := (rfl)
 
 omit [CompleteSpace F] in
-/-- A bounded operator belongs to `ContinuousLinearMap.finiteRankOperators 𝕜 E` if and only if
+/-- A bounded operator belongs to {lean}`ContinuousLinearMap.finiteRankOperators 𝕜 E` if and only if
 its underlying linear map has finite rank. -/
 @[simp]
 theorem mem_finiteRankOperators {T : E →L[𝕜] E} :
@@ -923,16 +947,16 @@ theorem apply_inv_apply [CompleteSpace E] (u : unitary (E →L[𝕜] E)) (v : E)
     (u : E →L[𝕜] E) (((u⁻¹ : unitary (E →L[𝕜] E)) : E →L[𝕜] E) v) = v :=
   congrArg (fun w : unitary (E →L[𝕜] E) ↦ (w : E →L[𝕜] E) v) (mul_inv_cancel u)
 
-/-- A unitary operator carrying a family `e` to a family `e'` has inverse carrying `e'` back to
-`e`. -/
+/-- A unitary operator carrying a family {lean}`e` to a family {lean}`e'` has inverse carrying
+{lean}`e'` back to {lean}`e`. -/
 theorem inv_apply_eq_of_forall_apply_eq [CompleteSpace E] {ι : Type*} {e e' : ι → E}
     {g : unitary (E →L[𝕜] E)} (hg : ∀ i, (g : E →L[𝕜] E) (e i) = e' i) (i : ι) :
     ((g⁻¹ : unitary (E →L[𝕜] E)) : E →L[𝕜] E) (e' i) = e i := by
   rw [← hg, inv_apply_apply]
 
 open scoped InnerProductSpace in
-/-- Conjugating a unitary operator `h` by a unitary operator `g` transports inner products:
-`⟪x, g⁻¹ h g y⟫ = ⟪g x, h (g y)⟫`. -/
+/-- Conjugating a unitary operator {lean}`h` by a unitary operator {lean}`g` transports inner
+products: $`\langle x, g^{-1} h g(y)\rangle = \langle g(x), h(g(y))\rangle`. -/
 theorem inner_inv_mul_mul_apply [CompleteSpace E] (g h : unitary (E →L[𝕜] E)) (x y : E) :
     ⟪x, ((g⁻¹ * h * g : unitary (E →L[𝕜] E)) : E →L[𝕜] E) y⟫_𝕜 =
       ⟪(g : E →L[𝕜] E) x, (h : E →L[𝕜] E) ((g : E →L[𝕜] E) y)⟫_𝕜 := by
@@ -943,8 +967,8 @@ end Unitary
 
 namespace LinearIsometryEquiv
 
-/-- Conjugation `T ↦ e ∘ T ∘ e⁻¹` by an isometric isomorphism of Hilbert spaces commutes with
-adjoints. -/
+/-- Conjugation $`T \mapsto e \circ T \circ e^{-1}` by an isometric isomorphism of Hilbert spaces
+commutes with adjoints. -/
 @[simp]
 theorem adjoint_conjContinuousAlgEquiv [CompleteSpace E] [CompleteSpace F] (e : E ≃ₗᵢ[𝕜] F)
     (T : E →L[𝕜] E) :
@@ -954,11 +978,12 @@ theorem adjoint_conjContinuousAlgEquiv [CompleteSpace E] [CompleteSpace F] (e : 
   -- together with its compatibility with `star = adjoint`, so `map_star` is the statement.
   (map_star e.conjStarAlgEquiv T).symm
 
-/-- The adjoint of the inverse of an isometric isomorphism of Hilbert spaces, viewed as a
-continuous linear equivalence, is the isomorphism itself: its transpose inverse `(e⁻¹)ᵀ` is `e`.
+/-- The adjoint of the inverse of an isometric isomorphism of Hilbert spaces, viewed as a continuous
+linear equivalence, is the isomorphism itself: its transpose inverse $`(e^{-1})^T` is {lean}`e`.
 
-Mathlib's `LinearIsometryEquiv.adjoint_eq_symm` states this for `e.symm`, whose coercion is
-rewritten by `simp` to that of `e.toContinuousLinearEquiv.symm`, so `simp` cannot apply it here. -/
+Mathlib's {name}`LinearIsometryEquiv.adjoint_eq_symm` states this for {lean}`e.symm`, whose coercion
+is rewritten by {tactic}`simp` to that of {lean}`e.toContinuousLinearEquiv.symm`, so {tactic}`simp`
+cannot apply it here. -/
 @[simp]
 theorem adjoint_toContinuousLinearEquiv_symm [CompleteSpace E] [CompleteSpace F]
     (e : E ≃ₗᵢ[𝕜] F) :
@@ -992,9 +1017,10 @@ namespace LinearIsometryEquiv
 
 /-- The adjoint of an isometric isomorphism, viewed as a linear map, is its inverse.
 
-Mathlib's `LinearIsometryEquiv.adjoint_toLinearMap_eq_symm` states this for `e.toLinearMap`. The
-coercion `(e : E →ₗ[𝕜] F)` instead factors through `e.toContinuousLinearEquiv`, so neither `rw`
-nor `simp` can apply that lemma to it. -/
+Mathlib's {name}`LinearIsometryEquiv.adjoint_toLinearMap_eq_symm` states this for
+{lean}`e.toLinearMap`. The coercion {lean}`(e : E →ₗ[𝕜] F)` instead factors through
+{lean}`e.toContinuousLinearEquiv`, so neither {tactic}`rw` nor {tactic}`simp` can apply that lemma
+to it. -/
 @[simp]
 theorem adjoint_coe_eq_symm (e : E ≃ₗᵢ[𝕜] F) :
     LinearMap.adjoint (e : E →ₗ[𝕜] F) = (e.symm : F →ₗ[𝕜] E) :=
@@ -1004,16 +1030,16 @@ end LinearIsometryEquiv
 
 namespace WithLp
 
-/-- The adjoint of the first coordinate projection of an `L²` product is the inclusion
-`x ↦ (x, 0)` of the first factor. -/
+/-- The adjoint of the first coordinate projection of an $`L^2` product is the inclusion
+$`x \mapsto (x, 0)` of the first factor. -/
 theorem adjoint_fstₗ :
     LinearMap.adjoint (WithLp.fstₗ 2 𝕜 E F) =
       (WithLp.linearEquiv 2 𝕜 (E × F)).symm.toLinearMap ∘ₗ LinearMap.inl 𝕜 E F := by
   refine ((LinearMap.eq_adjoint_iff _ _).mpr fun x y ↦ ?_).symm
   simp [WithLp.prod_inner_apply]
 
-/-- The adjoint of the second coordinate projection of an `L²` product is the inclusion
-`y ↦ (0, y)` of the second factor. -/
+/-- The adjoint of the second coordinate projection of an $`L^2` product is the inclusion
+$`y \mapsto (0, y)` of the second factor. -/
 theorem adjoint_sndₗ :
     LinearMap.adjoint (WithLp.sndₗ 2 𝕜 E F) =
       (WithLp.linearEquiv 2 𝕜 (E × F)).symm.toLinearMap ∘ₗ LinearMap.inr 𝕜 E F := by
@@ -1025,8 +1051,8 @@ end WithLp
 namespace LinearMap
 
 open scoped InnerProductSpace in
-/-- Pairing a fixed vector `a` with `X β` agrees with pairing `c` with `β` for every `β`
-precisely when `c` is the adjoint image of `a`. -/
+/-- Pairing a fixed vector {lean}`a` with $`X \beta` agrees with pairing {lean}`c` with $`\beta` for
+every $`\beta` precisely when {lean}`c` is the adjoint image of {lean}`a`. -/
 theorem forall_inner_apply_eq_iff_eq_adjoint_apply (X : E →ₗ[𝕜] F) (a : F) (c : E) :
     (∀ β : E, ⟪a, X β⟫_𝕜 = ⟪c, β⟫_𝕜) ↔ c = X.adjoint a := by
   simp only [← X.adjoint_inner_left, ← ext_iff_inner_right 𝕜]
@@ -1063,7 +1089,7 @@ theorem det_adjoint (f : E →ₗ[𝕜] E) : (adjoint f).det = star f.det := by
 
 omit [FiniteDimensional 𝕜 E] in
 /-- The determinant of the adjoint of a continuous endomorphism is the conjugate of its
-determinant. If `E` is infinite-dimensional, both determinants are `1` by convention. -/
+determinant. If {lean}`E` is infinite-dimensional, both determinants are $`1` by convention. -/
 @[simp]
 theorem _root_.ContinuousLinearMap.det_adjoint [CompleteSpace E] (A : E →L[𝕜] E) :
     (ContinuousLinearMap.adjoint A).det = star A.det := by
@@ -1073,7 +1099,8 @@ theorem _root_.ContinuousLinearMap.det_adjoint [CompleteSpace E] (A : E →L[�
       ← ContinuousLinearMap.adjoint_toLinearMap, LinearMap.det_adjoint]
   · simp [ContinuousLinearMap.det, det_eq_one_of_not_module_finite hE]
 
-/-- If `‖C x‖ ≤ c * ‖x‖` for every `x` and `0 ≤ c`, then also `‖C† y‖ ≤ c * ‖y‖` for every `y`. -/
+/-- If $`\|C(x)\| \le c \cdot \|x\|` for every $`x` and $`0 \le c`, then also
+$`\|C^\dagger(y)\| \le c \cdot \|y\|` for every {lean}`y`. -/
 theorem norm_adjoint_apply_le {C : E →ₗ[𝕜] F} {c : ℝ} (hc : 0 ≤ c)
     (hC : ∀ x, ‖C x‖ ≤ c * ‖x‖) (y : F) : ‖adjoint C y‖ ≤ c * ‖y‖ := by
   have := FiniteDimensional.completeSpace 𝕜 E
@@ -1085,14 +1112,15 @@ theorem norm_adjoint_apply_le {C : E →ₗ[𝕜] F} {c : ℝ} (hc : 0 ≤ c)
         rw [LinearIsometryEquiv.norm_map]
         exact C.toContinuousLinearMap.opNorm_le_bound hc hC) y
 
-/-- If a linear map `A` vanishes on `Tᗮ`, then the adjoint of `A` takes values in `T`. -/
+/-- If a linear map {lean}`A` vanishes on {lean}`Tᗮ`, then the adjoint of {lean}`A` takes values in
+{lean}`T`. -/
 theorem adjoint_apply_mem_of_forall_mem_orthogonal {A : E →ₗ[𝕜] F} {T : Submodule 𝕜 E}
     (hA : ∀ x ∈ Tᗮ, A x = 0) (y : F) : adjoint A y ∈ T :=
   T.orthogonal_orthogonal ▸ Submodule.orthogonal_le (fun x hx ↦ hA x hx)
     (A.orthogonal_ker ▸ mem_range_self _ y)
 
-/-- If `X† Y = 0` and the ranges of `S` and `T` sit inside those of `X` and `Y`, then
-`S† T = 0`. -/
+/-- If $`X^\dagger Y = 0` and the ranges of {lean}`S` and {lean}`T` sit inside those of {lean}`X`
+and {lean}`Y`, then $`S^\dagger T = 0`. -/
 theorem adjoint_comp_eq_zero_of_range_le {E₁ E₂ E₃ E₄ : Type*}
     [NormedAddCommGroup E₁] [InnerProductSpace 𝕜 E₁] [FiniteDimensional 𝕜 E₁]
     [AddCommMonoid E₂] [Module 𝕜 E₂]
@@ -1104,8 +1132,8 @@ theorem adjoint_comp_eq_zero_of_range_le {E₁ E₂ E₃ E₄ : Type*}
   rw [← range_le_ker_iff, ← orthogonal_range] at h ⊢
   exact hT.trans (h.trans (Submodule.orthogonal_le hS))
 
-/-- If `X Y† = 0` and the ranges of `S†` and `T†` sit inside those of `X†` and `Y†`, then
-`S T† = 0`. -/
+/-- If $`X Y^\dagger = 0` and the ranges of $`S^\dagger` and $`T^\dagger` sit inside those of
+$`X^\dagger` and $`Y^\dagger`, then $`S T^\dagger = 0`. -/
 theorem comp_adjoint_eq_zero_of_range_adjoint_le {F₁ F₂ F₃ F₄ : Type*}
     [NormedAddCommGroup F₁] [InnerProductSpace 𝕜 F₁] [FiniteDimensional 𝕜 F₁]
     [NormedAddCommGroup F₂] [InnerProductSpace 𝕜 F₂] [FiniteDimensional 𝕜 F₂]
@@ -1120,14 +1148,14 @@ theorem comp_adjoint_eq_zero_of_range_adjoint_le {F₁ F₂ F₃ F₄ : Type*}
     adjoint_comp_eq_zero_of_range_le h' hS hT
   rwa [adjoint_adjoint] at hres
 
-/-- `X† Y = 0` if and only if `Y† X = 0`. -/
+/-- $`X^\dagger Y = 0` if and only if $`Y^\dagger X = 0`. -/
 theorem adjoint_comp_eq_zero_comm {E' : Type*}
     [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [FiniteDimensional 𝕜 E']
     {X : E →ₗ[𝕜] F} {Y : E' →ₗ[𝕜] F} :
     adjoint X ∘ₗ Y = 0 ↔ adjoint Y ∘ₗ X = 0 := by
   rw [← (adjoint (𝕜 := 𝕜) (E := E') (F := E)).map_eq_zero_iff, adjoint_comp, adjoint_adjoint]
 
-/-- `X Y† = 0` if and only if `Y X† = 0`. -/
+/-- $`X Y^\dagger = 0` if and only if $`Y X^\dagger = 0`. -/
 theorem comp_adjoint_eq_zero_comm {F' : Type*}
     [NormedAddCommGroup F'] [InnerProductSpace 𝕜 F'] [FiniteDimensional 𝕜 F']
     {X : E →ₗ[𝕜] F} {Y : E →ₗ[𝕜] F'} :
@@ -1152,14 +1180,14 @@ theorem _root_.ContinuousLinearMap.toLinearMap_star {𝕜 E : Type*} [RCLike �
     ContinuousLinearMap.star_eq_adjoint]
 
 open scoped InnerProductSpace in
-/-- The difference `T - T†` of an endomorphism and its adjoint is skew-symmetric. -/
+/-- The difference $`T - T^\dagger` of an endomorphism and its adjoint is skew-symmetric. -/
 theorem inner_sub_adjoint_apply (T : E →ₗ[𝕜] E) (x y : E) :
     ⟪(T - adjoint T) x, y⟫_𝕜 = -⟪x, (T - adjoint T) y⟫_𝕜 := by
   simp only [LinearMap.sub_apply, inner_sub_left, inner_sub_right, adjoint_inner_left,
     adjoint_inner_right]
   ring
 
-/-- The symmetric part `(A + A†) / 2` of an operator `A` is symmetric. -/
+/-- The symmetric part $`(A + A^\dagger) / 2` of an operator {lean}`A` is symmetric. -/
 theorem _root_.ContinuousLinearMap.isSymmetric_two_inv_smul_add_adjoint {𝕜 V : Type*}
     [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [CompleteSpace V]
     (A : V →L[𝕜] V) : (((2⁻¹ : 𝕜) • (A + A.adjoint) : V →L[𝕜] V) : V →ₗ[𝕜] V).IsSymmetric :=
@@ -1171,8 +1199,8 @@ theorem _root_.ContinuousLinearMap.isSymmetric_two_inv_smul_add_adjoint {𝕜 V 
     ring
 
 open scoped InnerProductSpace in
-/-- The symmetric part `(A + A†) / 2` of an operator `A` has the same real quadratic form
-`re ⟪A ξ, ξ⟫` as `A`. -/
+/-- The symmetric part $`(A + A^\dagger) / 2` of an operator {lean}`A` has the same real quadratic
+form $`\operatorname{re}\langle A(\xi), \xi\rangle` as {lean}`A`. -/
 theorem _root_.ContinuousLinearMap.re_inner_two_inv_smul_add_adjoint_apply {𝕜 V : Type*}
     [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [CompleteSpace V]
     (A : V →L[𝕜] V) (ξ : V) :
@@ -1269,7 +1297,7 @@ end ContinuousLinearEquiv
 namespace ContinuousLinearMap
 
 /-- The determinants of an invertible operator on a finite-dimensional real inner product space and
-of the adjoint of its inverse multiply to `1`. -/
+of the adjoint of its inverse multiply to $`1`. -/
 theorem det_mul_det_adjoint_ringInverse {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {A : E →L[ℝ] E} (hA : IsUnit A) :
     A.det * (adjoint (Ring.inverse A)).det = 1 := by

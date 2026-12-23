@@ -11,35 +11,38 @@ import Mathlib.Analysis.MeanInequalities
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TauCeti.Analysis.Inequalities.Hardy.Basic
 import TauCeti.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert's inequality with two exponents
 
-For `p, q > 1` with `1 / p + 1 / q ≥ 1` and `λ = 2 - 1 / p - 1 / q ∈ (0, 1]`, there is a finite
-constant `K` with
-`∑ₘ ∑ₙ aₘ bₙ / (m + n + 2) ^ λ ≤ K (∑ₘ aₘ ^ p) ^ (1 / p) (∑ₙ bₙ ^ q) ^ (1 / q)`
-for all sequences `a`, `b` in `ℝ≥0∞`. The indices start at `0`, so `m + n + 2` is the sum
-`(m + 1) + (n + 1)` of the indices from `1` of the source.
+For $`p, q > 1` with $`1 / p + 1 / q \ge 1` and $`\lambda = 2 - 1 / p - 1 / q \in (0, 1]`, there is
+a finite constant $`K` with
+$`\sum_m \sum_n a_m b_n / (m + n + 2)^\lambda \le K (\sum_m a_m^p)^{1 / p} (\sum_n b_n^q)^{1 / q}`
+for all sequences $`a`, $`b` in $`\mathbb{R}\ge0\infty`. The indices start at $`0`, so $`m + n + 2`
+is the sum $`(m + 1) + (n + 1)` of the indices from $`1` of the source.
 
 ## Main results
 
-* `TauCeti.hilbert_two_exponents`: Hilbert's inequality with two exponents.
+* {forward}`TauCeti.hilbert_two_exponents`: Hilbert's inequality with two exponents.
 
 ## Proof route
 
-Hardy–Littlewood–Pólya, pp. 253–254. Split the double sum at the diagonal; the part with
-`m ≤ n` is the part with `n ≤ m` for `(b, a, q, p)`. On the part with `n ≤ m`,
-`(m + n + 2) ^ (-λ) ≤ (m + 1) ^ (-λ)`, so the inner sum is at most `aₘ cₘ` with
-`cₘ = Bₘ / (m + 1) ^ λ` and `Bₘ = b₀ + ⋯ + bₘ`. Hölder's inequality with `p` and its conjugate
-`p' = p / (p - 1)` reduces the bound to `∑ₘ cₘ ^ p' ≤ C B ^ (p' / q)`, `B = ∑ₙ bₙ ^ q`. The
-hypothesis `1 / p + 1 / q ≥ 1` is `p' ≥ q`, so the power mean inequality
-`Bₘ ^ q ≤ (m + 1) ^ (q - 1) B` gives `cₘ ^ p' ≤ (Bₘ / (m + 1)) ^ q B ^ ((p' - q) / q)`, the powers
-of `m + 1` cancelling, and Hardy's inequality `TauCeti.tsum_hardy_le` for the exponent `q`
-bounds `∑ₘ (Bₘ / (m + 1)) ^ q` by `(q / (q - 1)) ^ q B`.
+Hardy–Littlewood–Pólya, pp. 253–254. Split the double sum at the diagonal; the part with $`m \le n`
+is the part with $`n \le m` for $`(b, a, q, p)`. On the part with $`n \le m`,
+$`(m + n + 2)^{-\lambda} \le (m + 1)^{-\lambda}`, so the inner sum is at most $`a_m c_m` with
+$`c_m = B_m / (m + 1)^\lambda` and $`B_m = b_0 + \cdots + b_m`. Hölder's inequality with $`p` and
+its conjugate $`p' = p / (p - 1)` reduces the bound to $`\sum_m c_m^{p'} \le C B^{p' / q}`,
+$`B = \sum_n b_n^q`. The hypothesis $`1 / p + 1 / q \ge 1` is $`p' \ge q`, so the power mean
+inequality $`B_m^q \le (m + 1)^{q - 1} B` gives $`c_m^{p'} \le (B_m / (m + 1))^q B^{(p' - q) / q}`,
+the powers of $`m + 1` cancelling, and Hardy's inequality {name}`TauCeti.tsum_hardy_le` for the
+exponent $`q` bounds $`\sum_m (B_m / (m + 1))^q` by $`(q / (q - 1))^q B`.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorem 339, pp. 253–254.
 -/
 
@@ -50,8 +53,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The bound on the `p'`-th power of `cₘ = Bₘ / (m + 1) ^ λ`, `Bₘ = b₀ + ⋯ + bₘ`: the power mean
-inequality `Bₘ ^ q ≤ (m + 1) ^ (q - 1) ∑ₙ bₙ ^ q` and `p' ≥ q` cancel the powers of `m + 1`. -/
+/-- The bound on the $`p'`-th power of $`c_m = B_m / (m + 1)^\lambda`, $`B_m = b_0 + \cdots + b_m`:
+the power mean inequality $`B_m^q \le (m + 1)^{q - 1} \sum_n b_n^q` and $`p' \ge q` cancel the
+powers of $`m + 1`. -/
 private theorem sum_range_mul_inv_rpow_rpow_le {p q : ℝ} (hp : 1 < p) (hq : 1 < q)
     (hpq : 1 ≤ p⁻¹ + q⁻¹) (b : ℕ → ℝ≥0∞) (m : ℕ) :
     ((∑ n ∈ range (m + 1), b n) * (((m : ℝ≥0∞) + 1) ^ (2 - p⁻¹ - q⁻¹))⁻¹) ^ (p / (p - 1)) ≤
@@ -89,7 +93,7 @@ private theorem sum_range_mul_inv_rpow_rpow_le {p q : ℝ} (hp : 1 < p) (hq : 1 
         rw [← ENNReal.rpow_add _ _ ht0 htt, hexp, ENNReal.rpow_neg, ← div_eq_mul_inv,
           ENNReal.div_rpow_of_nonneg _ _ hq0.le]
 
-/-- The part `n ≤ m` of Hilbert's double sum with two exponents. -/
+/-- The part $`n \le m` of Hilbert's double sum with two exponents. -/
 private theorem tsum_sum_range_div_rpow_le {p q : ℝ} (hp : 1 < p) (hq : 1 < q)
     (hpq : 1 ≤ p⁻¹ + q⁻¹) (a b : ℕ → ℝ≥0∞) :
     ∑' m : ℕ, ∑ n ∈ range (m + 1), a m * b n / ((m : ℝ≥0∞) + n + 2) ^ (2 - p⁻¹ - q⁻¹) ≤
@@ -140,10 +144,10 @@ private theorem tsum_sum_range_div_rpow_le {p q : ℝ} (hp : 1 < p) (hq : 1 < q)
         rw [one_div]
         ring
 
-/-- **Hilbert's inequality with two exponents.** For `p, q > 1` with `1 / p + 1 / q ≥ 1` there
-is a finite constant `K` with
-`∑ₘ ∑ₙ aₘ bₙ / (m + n + 2) ^ (2 - 1 / p - 1 / q) ≤ K (∑ₘ aₘ ^ p) ^ (1 / p) (∑ₙ bₙ ^ q) ^ (1 / q)`
-for all sequences `a`, `b` in `ℝ≥0∞`. -/
+/-- *Hilbert's inequality with two exponents.* For $`p, q > 1` with $`1 / p + 1 / q \ge 1` there is
+a finite constant $`K` with
+$`\sum_m \sum_n a_m b_n / (m + n + 2)^{2 - 1 / p - 1 / q} \le K (\sum_m a_m^p)^{1 / p} (\sum_n b_n^q)^{1 / q}`
+for all sequences $`a`, $`b` in $`\mathbb{R}\ge0\infty`. -/
 theorem hilbert_two_exponents {p q : ℝ} (hp : 1 < p) (hq : 1 < q) (hpq : 1 ≤ p⁻¹ + q⁻¹) :
     ∃ K : ℝ≥0, ∀ a b : ℕ → ℝ≥0∞,
       ∑' m : ℕ, ∑' n : ℕ, a m * b n / ((m : ℝ≥0∞) + n + 2) ^ (2 - p⁻¹ - q⁻¹) ≤

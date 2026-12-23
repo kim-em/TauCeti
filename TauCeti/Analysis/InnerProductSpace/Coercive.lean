@@ -15,77 +15,86 @@ import TauCeti.Algebra.Star.SelfAdjoint
 import TauCeti.Analysis.InnerProductSpace.QuadraticForm.OpNorm
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coercive bounded operators
 
-A uniformly coercive real part of the quadratic form makes a bounded operator
-on a real or complex Hilbert space invertible. Self-adjointness is not needed.
-The inverse follows from Mathlib’s operator invertibility criterion for a
-uniform lower bound on the norm of the quadratic form. The inverse is coercive
-again, with constant `c / (‖N‖ + 1)²`
-(`ContinuousLinearMap.mul_norm_sq_le_re_inner_inverse_apply`), and the solution of `N u = f` has
-`‖u‖ ≤ ‖f‖ / c` (`ContinuousLinearMap.norm_ringInverse_apply_le_of_coercive`). The coercive
-operators form an open set (`ContinuousLinearMap.isOpen_setOf_coercive`).
-On a complete subspace `K`, Lax–Milgram gives for every `v` some `x ∈ K` with `N x - v ∈ Kᗮ`
-(`ContinuousLinearMap.exists_mem_sub_mem_orthogonal_of_coercive`), with `c ‖x‖ ≤ ‖v‖`
-(`ContinuousLinearMap.mul_norm_le_norm_of_coercive_of_sub_mem_orthogonal`, and
-`ContinuousLinearMap.norm_le_of_coercive_of_sub_mem_orthogonal` for data `v = L w`), depending
-continuously on `v` (`ContinuousLinearMap.tendsto_of_coercive_of_sub_mem_orthogonal`). This is used
-for the weight independence of the compactness property of Hilbert complexes.
-For complex operators the same argument applied to a scalar shift bounds the
-real part of every spectral value below by the coercivity constant.
-For a positive invertible operator, the product of its quadratic form and its inverse
-quadratic form at a vector is at least the fourth power of its norm
-(`ContinuousLinearMap.norm_pow_four_le_re_inner_mul_re_inner_ringInverse`).
+A uniformly coercive real part of the quadratic form makes a bounded operator on a real or complex
+Hilbert space invertible. Self-adjointness is not needed. The inverse follows from Mathlib’s
+operator invertibility criterion for a uniform lower bound on the norm of the quadratic form. The
+inverse is coercive again, with constant $`c / (\|N\| + 1)^2`
+({forward}`ContinuousLinearMap.mul_norm_sq_le_re_inner_inverse_apply`), and the solution of
+$`N(u) = f` has $`\|u\| \le \|f\| / c`
+({forward}`ContinuousLinearMap.norm_ringInverse_apply_le_of_coercive`). The coercive operators form
+an open set ({forward}`ContinuousLinearMap.isOpen_setOf_coercive`). On a complete subspace $`K`,
+Lax–Milgram gives for every $`v` some $`x \in K` with $`N(x) - v \in K^\perp`
+({forward}`ContinuousLinearMap.exists_mem_sub_mem_orthogonal_of_coercive`), with
+$`c \|x\| \le \|v\|`
+({forward}`ContinuousLinearMap.mul_norm_le_norm_of_coercive_of_sub_mem_orthogonal`, and
+{forward}`ContinuousLinearMap.norm_le_of_coercive_of_sub_mem_orthogonal` for data $`v = L(w)`),
+depending continuously on $`v`
+({forward}`ContinuousLinearMap.tendsto_of_coercive_of_sub_mem_orthogonal`). This is used for the
+weight independence of the compactness property of Hilbert complexes. For complex operators the same
+argument applied to a scalar shift bounds the real part of every spectral value below by the
+coercivity constant. For a positive invertible operator, the product of its quadratic form and its
+inverse quadratic form at a vector is at least the fourth power of its norm
+({forward}`ContinuousLinearMap.norm_pow_four_le_re_inner_mul_re_inner_ringInverse`).
 
 These facts supply the invertibility and spectral half-plane steps in
 Lyapunov arguments comparing positive spectral subspaces.
 
-For an operator `T` on a real Hilbert space, quadratic-form bounds confine the real spectrum:
-`a ‖v‖² ≤ ⟪T v, v⟫` gives `spectrum ℝ T ⊆ [a, ∞)`
-(`ContinuousLinearMap.spectrum_subset_Ici_of_forall_mul_norm_sq_le_inner`) and
-`⟪T v, v⟫ ≤ b ‖v‖²` gives `spectrum ℝ T ⊆ (-∞, b]`
-(`ContinuousLinearMap.spectrum_subset_Iic_of_forall_inner_le_mul_norm_sq`).
+For an operator $`T` on a real Hilbert space, quadratic-form bounds confine the real spectrum:
+$`a \|v\|^2 \le \langle T(v), v\rangle` gives
+$`\operatorname{spectrum}_{\mathbb{R}}(T) \subseteq [a, \infty)`
+({forward}`ContinuousLinearMap.spectrum_subset_Ici_of_forall_mul_norm_sq_le_inner`) and
+$`\langle T(v), v\rangle \le b \|v\|^2` gives
+$`\operatorname{spectrum}_{\mathbb{R}}(T) \subseteq (-\infty, b]`
+({forward}`ContinuousLinearMap.spectrum_subset_Iic_of_forall_inner_le_mul_norm_sq`).
 
-For an operator on a real inner product space, the form `⟪S (A v), v⟫` of `S` against `A` is
-bounded by `‖S‖ ‖A‖ ‖v‖²` (`ContinuousLinearMap.abs_inner_apply_apply_le`), a consequence of the
-general bound `ContinuousLinearMap.abs_re_inner_map_self_le_opNorm`. Two consequences
-bound the change of this form under a perturbation of `A`
-(`ContinuousLinearMap.inner_apply_apply_sub_le`) and bound below the form
-`⟪S (A v), v⟫ - ½ ⟪D v, v⟫` that appears when integrating against a family of quadratic forms
-(`ContinuousLinearMap.neg_mul_norm_sq_le_inner_sub`).
+For an operator on a real inner product space, the form $`\langle S(A(v)), v\rangle` of $`S` against
+$`A` is bounded by $`\|S\| \|A\| \|v\|^2` ({forward}`ContinuousLinearMap.abs_inner_apply_apply_le`),
+a consequence of the general bound {name}`ContinuousLinearMap.abs_re_inner_map_self_le_opNorm`. Two
+consequences bound the change of this form under a perturbation of $`A`
+({forward}`ContinuousLinearMap.inner_apply_apply_sub_le`) and bound below the form
+$`\langle S(A(v)), v\rangle - \frac{1}{2} \langle D(v), v\rangle` that appears when integrating
+against a family of quadratic forms ({forward}`ContinuousLinearMap.neg_mul_norm_sq_le_inner_sub`).
 
 In a real inner product space we also record the quadratic perturbation estimates for a coercive
-symmetric operator `A`: the increment of `F - ⟪·, y + A z⟫` is that of a quadratic centred at
-`x + z` up to the second-order error of `F`
-(`LinearMap.IsSymmetric.increment_sub_quadratic_eq`), and a coercive quadratic of this form
-dominates its perturbation on a sphere (`LinearMap.lt_on_sphere_of_abs_increment_le`).
+symmetric operator $`A`: the increment of $`F - \langle \cdot, y + A(z)\rangle` is that of a
+quadratic centred at $`x + z` up to the second-order error of $`F`
+({forward}`LinearMap.IsSymmetric.increment_sub_quadratic_eq`), and a coercive quadratic of this form
+dominates its perturbation on a sphere ({forward}`LinearMap.lt_on_sphere_of_abs_increment_le`).
 
-The quadratic form of an operator `B` differs from `‖v‖²` by at most `‖B - 1‖ ‖v‖²`
-(`ContinuousLinearMap.abs_inner_apply_sub_norm_sq_le`). For `‖T‖ ≤ 1 / 2` the operator `1 + T`,
-invertible by the Neumann series (`Units.oneSub`), has inverse with quadratic form at least
-`2 / 25 ‖v‖²` (`ContinuousLinearMap.mul_norm_sq_le_inner_inverse_one_add_of_norm_le`). So for
-finitely many bounded fields `Hᵢ` of self-adjoint operators, the inverses `(1 + ∑ cᵢ Hᵢ x)⁻¹` are
-uniformly coercive metrics for all small `c`
-(`TauCeti.eventually_forall_isInvertible_one_add_sum_smul`).
-A real coercive quadratic form also loses at most the size of a perturbation of the operator
-(`sub_norm_mul_norm_sq_le_inner`) and stays nonnegative under a small perturbation and scalar
-shift (`inner_add_smul_id_nonneg_of_norm_sub_le`), which gives the convexity
-of perturbed barrier functions, for instance in the Monge–Ampère viscosity argument.
-Conjugating a coercive operator `A₀` by a map `M` with a right inverse `N` keeps it coercive, with
-constant `c / (‖N‖ + 1)²` (`ContinuousLinearMap.mul_norm_sq_le_inner_comp_comp_adjoint`); this is
-how the ellipticity of a non-divergence-form operator survives a change of variables.
+The quadratic form of an operator $`B` differs from $`\|v\|^2` by at most $`\|B - 1\| \|v\|^2`
+({forward}`ContinuousLinearMap.abs_inner_apply_sub_norm_sq_le`). For $`\|T\| \le 1 / 2` the operator
+$`1 + T`, invertible by the Neumann series ({name}`Units.oneSub`), has inverse with quadratic form
+at least $`2 / 25 \|v\|^2`
+({forward}`ContinuousLinearMap.mul_norm_sq_le_inner_inverse_one_add_of_norm_le`). So for finitely
+many bounded fields $`H_i` of self-adjoint operators, the inverses $`(1 + \sum_i c_i H_i(x))^{-1}`
+are uniformly coercive metrics for all small $`c`
+({forward}`TauCeti.eventually_forall_isInvertible_one_add_sum_smul`). A real coercive quadratic form
+also loses at most the size of a perturbation of the operator
+({forward (full := ContinuousLinearMap.sub_norm_mul_norm_sq_le_inner)}`sub_norm_mul_norm_sq_le_inner`)
+and stays nonnegative under a small perturbation and scalar shift
+({forward (full := ContinuousLinearMap.inner_add_smul_id_nonneg_of_norm_sub_le)}`inner_add_smul_id_nonneg_of_norm_sub_le`),
+which gives the convexity of perturbed barrier functions, for instance in the Monge–Ampère viscosity
+argument. Conjugating a coercive operator $`A_0` by a map $`M` with a right inverse $`N` keeps it
+coercive, with constant $`c / (\|N\| + 1)^2`
+({forward}`ContinuousLinearMap.mul_norm_sq_le_inner_comp_comp_adjoint`); this is how the ellipticity
+of a non-divergence-form operator survives a change of variables.
 
 ## Provenance
 
-Adapted from `ForTauCeti/Analysis/InnerProductSpace/CoerciveUnit.lean`
+Adapted from ForTauCeti/Analysis/InnerProductSpace/CoerciveUnit.lean
 (Jon Crall and Claude Fable 5) and
-`DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean`
+DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean
 (Jon Crall, OpenAI GPT-5.6 Thinking, Claude Opus 5), in the
 [Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization),
 Apache-2.0, copyright 2026 Kitware, Inc. The invertibility proof here applies
-Mathlib's `ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map` directly.
+Mathlib's {name}`ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map` directly.
 -/
 
 public section
@@ -105,8 +114,9 @@ theorem mul_norm_le_norm_apply_of_coercive (N : E →L[𝕜] E) {c : ℝ}
   · have h := (hcoer z).trans ((RCLike.re_le_norm _).trans (norm_inner_le_norm _ _))
     exact (mul_le_mul_iff_left₀ (norm_pos_iff.mpr hz)).mp (by nlinarith [h])
 
-/-- The identity is coercive with constant `1`: `1 ‖v‖² ≤ re ⟪1 v, v⟫`. This is the hypothesis
-on a weight `G` of an equivalent inner product `⟪G ·, ·⟫` in the case `G = 1`. -/
+/-- The identity is coercive with constant $`1`:
+$`1 \|v\|^2 \le \operatorname{re} \langle 1(v), v\rangle`. This is the hypothesis on a weight $`G`
+of an equivalent inner product $`\langle G(\cdot), \cdot\rangle` in the case $`G = 1`. -/
 theorem one_mul_norm_sq_le_re_inner_one_apply (v : E) :
     1 * ‖v‖ ^ 2 ≤ RCLike.re ⟪(1 : E →L[𝕜] E) v, v⟫_𝕜 := by
   rw [one_mul, one_apply_eq_self, inner_self_eq_norm_sq]
@@ -123,8 +133,8 @@ theorem isInvertible_of_coercive [CompleteSpace E] (N : E →L[𝕜] E) {c : ℝ
     (hc : 0 < c) (hcoer : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪N z, z⟫_𝕜) : N.IsInvertible :=
   isInvertible_iff_isUnit.2 (isUnit_of_coercive N hc hcoer)
 
-/-- The solution `u = N⁻¹ f` of `N u = f` for an operator `N` with a uniformly coercive real
-quadratic form, with constant `c > 0`, satisfies `‖u‖ ≤ ‖f‖ / c`. -/
+/-- The solution $`u = N^{-1} f` of $`N(u) = f` for an operator {lean}`N` with a uniformly coercive
+real quadratic form, with constant $`c > 0`, satisfies $`\|u\| \le \|f\| / c`. -/
 theorem norm_ringInverse_apply_le_of_coercive [CompleteSpace E] (N : E →L[𝕜] E) {c : ℝ}
     (hc : 0 < c) (hcoer : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪N z, z⟫_𝕜) (f : E) :
     ‖Ring.inverse N f‖ ≤ ‖f‖ / c := by
@@ -133,11 +143,13 @@ theorem norm_ringInverse_apply_le_of_coercive [CompleteSpace E] (N : E →L[𝕜
   rw [hNf] at h
   rwa [le_div_iff₀ hc, mul_comm]
 
-/-- **Lax–Milgram on a complete subspace.** If `c ‖z‖² ≤ re ⟪N z, z⟫` with `c > 0` and `K` is a
-complete subspace, then every `v` has some `x ∈ K` with `N x - v` orthogonal to `K`. For `K = ⊤`
-this solves `N x = v`. When `E` is complete, so that `N` is invertible, `x` is the component in `K`
-of the decomposition `E = K ⊕ N⁻¹ Kᗮ` of `N⁻¹ v`, which is orthogonal for the weighted inner
-product `⟪N ·, ·⟫` when `N` is self-adjoint. -/
+/-- *Lax–Milgram on a complete subspace.* If
+$`c \|z\|^2 \le \operatorname{re} \langle N(z), z\rangle` with $`c > 0` and {lean}`K` is a complete
+subspace, then every {lean}`v` has some $`x \in K` with $`N(x) - v` orthogonal to {lean}`K`. For
+$`K = \top` this solves $`N(x) = v`. When {lean}`E` is complete, so that {lean}`N` is invertible,
+$`x` is the component in {lean}`K` of the decomposition $`E = K \oplus N^{-1} K^\perp` of
+$`N^{-1} v`, which is orthogonal for the weighted inner product $`\langle N(\cdot), \cdot\rangle`
+when {lean}`N` is self-adjoint. -/
 theorem exists_mem_sub_mem_orthogonal_of_coercive (N : E →L[𝕜] E) (K : Submodule 𝕜 E)
     [CompleteSpace K] {c : ℝ} (hc : 0 < c) (hcoer : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪N z, z⟫_𝕜)
     (v : E) : ∃ x ∈ K, N x - v ∈ Kᗮ := by
@@ -148,9 +160,11 @@ theorem exists_mem_sub_mem_orthogonal_of_coercive (N : E →L[𝕜] E) (K : Subm
   rw [← Submodule.orthogonalProjectionOnto_eq_zero_iff, map_sub, sub_eq_zero]
   exact apply_ringInverse_apply (T.isUnit_of_coercive hc hT) _
 
-/-- **The bound of Lax–Milgram on a subspace.** If `c ‖z‖² ≤ re ⟪N z, z⟫`, `x ∈ K` and `N x - v`
-is orthogonal to `K`, then `c ‖x‖ ≤ ‖v‖`. Applied to differences of solutions, this makes the
-solution of `exists_mem_sub_mem_orthogonal_of_coercive` unique and Lipschitz in `v`. -/
+/-- *The bound of Lax–Milgram on a subspace.* If
+$`c \|z\|^2 \le \operatorname{re} \langle N(z), z\rangle`, $`x \in K` and {lean}`N x - v` is
+orthogonal to {lean}`K`, then $`c \|x\| \le \|v\|`. Applied to differences of solutions, this makes
+the solution of {name}`exists_mem_sub_mem_orthogonal_of_coercive` unique and Lipschitz in {lean}`v`.
+-/
 theorem mul_norm_le_norm_of_coercive_of_sub_mem_orthogonal (N : E →L[𝕜] E) {K : Submodule 𝕜 E}
     {c : ℝ} (hcoer : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪N z, z⟫_𝕜) {x v : E} (hx : x ∈ K)
     (hxv : N x - v ∈ Kᗮ) : c * ‖x‖ ≤ ‖v‖ := by
@@ -163,9 +177,9 @@ theorem mul_norm_le_norm_of_coercive_of_sub_mem_orthogonal (N : E →L[𝕜] E) 
   have h := (hcoer x).trans (hre.trans_le ((RCLike.re_le_norm _).trans (norm_inner_le_norm v x)))
   exact (mul_le_mul_iff_left₀ (norm_pos_iff.mpr hx0)).mp (by nlinarith [h])
 
-/-- **The bound of Lax–Milgram on a subspace, for data in the range of an operator.** If
-`c ‖z‖² ≤ re ⟪N z, z⟫` with `c > 0`, `x ∈ K` and `N x - L w` is orthogonal to `K`, then
-`‖x‖ ≤ ‖L‖ ‖w‖ / c`. -/
+/-- *The bound of Lax–Milgram on a subspace, for data in the range of an operator.* If
+$`c \|z\|^2 \le \operatorname{re} \langle N(z), z\rangle` with $`c > 0`, $`x \in K` and
+{lean}`N x - L w` is orthogonal to {lean}`K`, then $`\|x\| \le \|L\| \|w\| / c`. -/
 theorem norm_le_of_coercive_of_sub_mem_orthogonal (N : E →L[𝕜] E) {K : Submodule 𝕜 E} {c : ℝ}
     (hc : 0 < c) (hcoer : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪N z, z⟫_𝕜) {F : Type*}
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] {L : F →L[𝕜] E} {x : E} {w : F} (hx : x ∈ K)
@@ -174,9 +188,11 @@ theorem norm_le_of_coercive_of_sub_mem_orthogonal (N : E →L[𝕜] E) {K : Subm
   exact (N.mul_norm_le_norm_of_coercive_of_sub_mem_orthogonal hcoer hx hxw).trans (L.le_opNorm w)
 
 open Filter Topology in
-/-- **Continuity of Lax–Milgram on a subspace.** Let `c ‖z‖² ≤ re ⟪N z, z⟫` with `c > 0`. If
-`x i ∈ K` and `N (x i) - v i` is orthogonal to `K`, and `x₀ ∈ K` solves the same problem for `v₀`,
-then `x` tends to `x₀` along any filter along which `v` tends to `v₀`. -/
+/-- *Continuity of Lax–Milgram on a subspace.* Let
+$`c \|z\|^2 \le \operatorname{re} \langle N(z), z\rangle` with $`c > 0`. If $`x i \in K` and
+$`N(x(i)) - v(i)` is orthogonal to {lean}`K`, and $`x_0 \in K` solves the same problem for
+{lean}`v₀`, then {lean}`x` tends to {lean}`x₀` along any filter along which {lean}`v` tends to
+{lean}`v₀`. -/
 theorem tendsto_of_coercive_of_sub_mem_orthogonal (N : E →L[𝕜] E) {K : Submodule 𝕜 E} {c : ℝ}
     (hc : 0 < c) (hcoer : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪N z, z⟫_𝕜) {ι : Type*} {l : Filter ι}
     {x v : ι → E} {x₀ v₀ : E} (hx : ∀ i, x i ∈ K) (hxv : ∀ i, N (x i) - v i ∈ Kᗮ) (hx₀ : x₀ ∈ K)
@@ -190,8 +206,8 @@ theorem tendsto_of_coercive_of_sub_mem_orthogonal (N : E →L[𝕜] E) {K : Subm
     simpa using (hv.sub_const v₀).norm.div_const c
   exact tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun _ ↦ norm_nonneg _) hbound hlim)
 
-/-- The operators with a uniformly coercive real quadratic form, `c ‖z‖² ≤ re ⟪N z, z⟫` for
-some `c > 0`, form an open set. -/
+/-- The operators with a uniformly coercive real quadratic form,
+$`c \|z\|^2 \le \operatorname{re} \langle N(z), z\rangle` for some $`c > 0`, form an open set. -/
 theorem isOpen_setOf_coercive :
     IsOpen {N : E →L[𝕜] E | ∃ c > 0, ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪N z, z⟫_𝕜} := by
   refine Metric.isOpen_iff.2 fun N ⟨c, hc, hN⟩ => ⟨c, hc, fun M hM => ?_⟩
@@ -202,10 +218,12 @@ theorem isOpen_setOf_coercive :
   have hpert := neg_le_of_abs_le ((M - N).abs_re_inner_map_self_le_opNorm z)
   nlinarith [hN z]
 
-/-- **The inverse of a coercive operator is coercive.** If `c ‖z‖² ≤ re ⟪N z, z⟫` with `c > 0`,
-then `N` is invertible and `c / (‖N‖ + 1)² ‖w‖² ≤ re ⟪N⁻¹ w, w⟫`: writing `w = N u`, the form
-`re ⟪N⁻¹ w, w⟫ = re ⟪N u, u⟫` is at least `c ‖u‖²`, and `‖w‖ ≤ (‖N‖ + 1) ‖u‖`. No self-adjointness
-is needed. -/
+/-- *The inverse of a coercive operator is coercive.* If
+$`c \|z\|^2 \le \operatorname{re} \langle N(z), z\rangle` with $`c > 0`, then {lean}`N` is
+invertible and $`c / (\|N\| + 1)^2 \|w\|^2 \le \operatorname{re} \langle N^{-1}(w), w\rangle`:
+writing $`w = N(u)`, the form
+$`\operatorname{re} \langle N^{-1}(w), w\rangle = \operatorname{re} \langle N(u), u\rangle` is at
+least $`c \|u\|^2`, and $`\|w\| \le (\|N\| + 1) \|u\|`. No self-adjointness is needed. -/
 theorem mul_norm_sq_le_re_inner_inverse_apply [CompleteSpace E] (N : E →L[𝕜] E) {c : ℝ}
     (hc : 0 < c) (hcoer : ∀ z, c * ‖z‖ ^ 2 ≤ RCLike.re ⟪N z, z⟫_𝕜) (w : E) :
     c / (‖N‖ + 1) ^ 2 * ‖w‖ ^ 2 ≤ RCLike.re ⟪N.inverse w, w⟫_𝕜 := by
@@ -266,10 +284,10 @@ theorem conj_add_star_of_lyapunov [CompleteSpace E]
   rw [hlyap, mul_add, add_mul] at hconj
   simpa only [star_mul, hR.star_eq, hRinv.star_eq, mul_assoc] using hconj.symm
 
-/-- If `C = R²`, `Rinv` is a right inverse of the self-adjoint `R`, and
-`C W + W† C = 2 B`, a quadratic-form lower bound `δ` for `B` gives the lower bound
-`δ / (1 + ‖R‖²)` for `R W Rinv`. No positivity of `R` or nontriviality of the space
-is required, and `δ = 0` is allowed. -/
+/-- If $`C = R^2`, {lean}`Rinv` is a right inverse of the self-adjoint {lean}`R`, and
+{lean}`C * W + star W * C = 2 * B`, a quadratic-form lower bound {lean}`δ` for {lean}`B` gives the
+lower bound $`\delta / (1 + \|R\|^2)` for {lean}`R * W * Rinv`. No positivity of {lean}`R` or
+nontriviality of the space is required, and $`\delta = 0` is allowed. -/
 theorem coercive_conj_of_lyapunov [CompleteSpace E]
     (B C W R Rinv : E →L[𝕜] E)
     (hR : IsSelfAdjoint R)
@@ -318,7 +336,7 @@ section Real
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The quadratic form of `S` against `A` is bounded by `‖S‖ ‖A‖ ‖v‖²`. -/
+/-- The quadratic form of {lean}`S` against {lean}`A` is bounded by $`\|S\| \|A\| \|v\|^2`. -/
 theorem abs_inner_apply_apply_le (S A : F →L[ℝ] F) (v : F) :
     |⟪S (A v), v⟫_ℝ| ≤ ‖S‖ * ‖A‖ * ‖v‖ ^ 2 :=
   (show |⟪S (A v), v⟫_ℝ| ≤ ‖S.comp A‖ * ‖v‖ ^ 2 by
@@ -326,8 +344,8 @@ theorem abs_inner_apply_apply_le (S A : F →L[ℝ] F) (v : F) :
       (S.comp A).abs_re_inner_map_self_le_opNorm v).trans
     (mul_le_mul_of_nonneg_right (S.opNorm_comp_le A) (sq_nonneg _))
 
-/-- The quadratic form of `S` against `B` differs from that against `A` by at most
-`‖S‖ ‖B - A‖ ‖v‖²`. -/
+/-- The quadratic form of {lean}`S` against {lean}`B` differs from that against {lean}`A` by at most
+$`\|S\| \|B - A\| \|v\|^2`. -/
 theorem inner_apply_apply_sub_le (S A B : F →L[ℝ] F) (v : F) :
     ⟪S (A v), v⟫_ℝ - ⟪S (B v), v⟫_ℝ ≤ ‖S‖ * ‖B - A‖ * ‖v‖ ^ 2 := by
   have h : ⟪S (A v), v⟫_ℝ - ⟪S (B v), v⟫_ℝ = -⟪S ((B - A) v), v⟫_ℝ := by
@@ -336,7 +354,8 @@ theorem inner_apply_apply_sub_le (S A B : F →L[ℝ] F) (v : F) :
   rw [h, neg_le]
   exact neg_le_of_abs_le (S.abs_inner_apply_apply_le (B - A) v)
 
-/-- The quadratic form `⟪S (A v), v⟫ - ½ ⟪D v, v⟫` is at least `-(‖S‖ ‖A‖ + ‖D‖ / 2) ‖v‖²`. -/
+/-- The quadratic form $`\langle S(A(v)), v\rangle - \frac{1}{2} \langle D(v), v\rangle` is at least
+$`-(\|S\| \|A\| + \|D\| / 2) \|v\|^2`. -/
 theorem neg_mul_norm_sq_le_inner_sub (S A D : F →L[ℝ] F) (v : F) :
     -((‖S‖ * ‖A‖ + ‖D‖ / 2) * ‖v‖ ^ 2) ≤ ⟪S (A v), v⟫_ℝ - ⟪D v, v⟫_ℝ / 2 := by
   have h₁ := neg_le_of_abs_le (S.abs_inner_apply_apply_le A v)
@@ -344,8 +363,10 @@ theorem neg_mul_norm_sq_le_inner_sub (S A D : F →L[ℝ] F) (v : F) :
   rw [RCLike.re_to_real] at h₂
   linarith
 
-/-- A lower bound `a ‖v‖² ≤ ⟪T v, v⟫` for the quadratic form of an operator `T` on a real Hilbert
-space confines the spectrum of `T` to `[a, ∞)`. Self-adjointness is not needed. -/
+/-- A lower bound $`a \|v\|^2 \le \langle T(v), v\rangle` for the quadratic form of an operator
+{lean}`T` on a real Hilbert space confines the spectrum of {lean}`T` to $`[a, \infty)`.
+Self-adjointness is not needed.
+-/
 theorem spectrum_subset_Ici_of_forall_mul_norm_sq_le_inner [CompleteSpace F] (T : F →L[ℝ] F)
     {a : ℝ} (h : ∀ v, a * ‖v‖ ^ 2 ≤ ⟪T v, v⟫_ℝ) : spectrum ℝ T ⊆ Set.Ici a := by
   intro c hc
@@ -358,8 +379,10 @@ theorem spectrum_subset_Ici_of_forall_mul_norm_sq_le_inner [CompleteSpace F] (T 
       exact sub_le_sub_right (h v) _
   exact spectrum.mem_iff.1 hc (IsUnit.sub_iff.1 hunit)
 
-/-- An upper bound `⟪T v, v⟫ ≤ b ‖v‖²` for the quadratic form of an operator `T` on a real Hilbert
-space confines the spectrum of `T` to `(-∞, b]`. Self-adjointness is not needed. -/
+/-- An upper bound $`\langle T(v), v\rangle \le b \|v\|^2` for the quadratic form of an operator
+{lean}`T` on a real Hilbert space confines the spectrum of {lean}`T` to $`(-\infty, b]`.
+Self-adjointness is not needed.
+-/
 theorem spectrum_subset_Iic_of_forall_inner_le_mul_norm_sq [CompleteSpace F] (T : F →L[ℝ] F)
     {b : ℝ} (h : ∀ v, ⟪T v, v⟫_ℝ ≤ b * ‖v‖ ^ 2) : spectrum ℝ T ⊆ Set.Iic b := by
   intro c hc
@@ -428,8 +451,9 @@ section Real
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **A coercive quadratic form loses at most the size of the perturbation.** If
-`κ ‖v‖² ≤ ⟪A v, v⟫`, then `(κ - ‖D - A‖) ‖v‖² ≤ ⟪D v, v⟫`. -/
+/-- *A coercive quadratic form loses at most the size of the perturbation.* If
+$`\kappa \|v\|^2 \le \langle A(v), v\rangle`, then
+$`(\kappa - \|D - A\|) \|v\|^2 \le \langle D(v), v\rangle`. -/
 theorem sub_norm_mul_norm_sq_le_inner {A : F →L[ℝ] F} {κ : ℝ}
     (hA : ∀ v, κ * ‖v‖ ^ 2 ≤ inner ℝ (A v) v) (D : F →L[ℝ] F) (v : F) :
     (κ - ‖D - A‖) * ‖v‖ ^ 2 ≤ inner ℝ (D v) v := by
@@ -440,15 +464,17 @@ theorem sub_norm_mul_norm_sq_le_inner {A : F →L[ℝ] F} {κ : ℝ}
     rw [← inner_add_left]; simp
   nlinarith [hA v]
 
-/-- The quadratic form of an operator `B` differs from `‖v‖²` by at most `‖B - 1‖ ‖v‖²`. -/
+/-- The quadratic form of an operator {lean}`B` differs from $`\|v\|^2` by at most
+$`\|B - 1\| \|v\|^2`. -/
 theorem abs_inner_apply_sub_norm_sq_le (B : F →L[ℝ] F) (v : F) :
     |⟪B v, v⟫_ℝ - ‖v‖ ^ 2| ≤ ‖B - 1‖ * ‖v‖ ^ 2 := by
   have h : ⟪B v, v⟫_ℝ - ‖v‖ ^ 2 = ⟪(B - 1) v, v⟫_ℝ := by
     rw [sub_apply, one_apply_eq_self, inner_sub_left, real_inner_self_eq_norm_sq]
   simpa only [h, RCLike.re_to_real] using (B - 1).abs_re_inner_map_self_le_opNorm v
 
-/-- **The quadratic form stays nonnegative under small perturbations.** If `κ ‖v‖² ≤ ⟪A v, v⟫`
-and `‖D - A‖ ≤ κ + t`, then `0 ≤ ⟪(D + t • id) v, v⟫`. -/
+/-- *The quadratic form stays nonnegative under small perturbations.* If
+$`\kappa \|v\|^2 \le \langle A(v), v\rangle` and $`\|D - A\| \le \kappa + t`, then
+{lean}`0 ≤ ⟪(D + t • ContinuousLinearMap.id ℝ F) v, v⟫_ℝ`. -/
 theorem inner_add_smul_id_nonneg_of_norm_sub_le {A D : F →L[ℝ] F} {κ t : ℝ}
     (hA : ∀ v, κ * ‖v‖ ^ 2 ≤ inner ℝ (A v) v) (hD : ‖D - A‖ ≤ κ + t) (v : F) :
     0 ≤ inner ℝ ((D + t • ContinuousLinearMap.id ℝ F) v) v := by
@@ -459,11 +485,12 @@ theorem inner_add_smul_id_nonneg_of_norm_sub_le {A D : F →L[ℝ] F} {κ t : �
   rw [h₂]
   nlinarith [sub_norm_mul_norm_sq_le_inner hA D v, mul_nonneg (sub_nonneg.2 hD) (sq_nonneg ‖v‖)]
 
-/-- **Conjugating a coercive operator by a map with a right inverse.** If `M ∘ N = id` and
-`λ ‖ξ‖² ≤ ⟪A₀ ξ, ξ⟫` with `λ ≥ 0`, then `λ / (‖N‖ + 1)² ‖ξ‖² ≤ ⟪M A₀ M† ξ, ξ⟫`. With `M = DΨ(Φ x)`
-and `N = DΦ(x)` for mutually inverse changes of variables `Φ` and `Ψ`, this is the ellipticity of
-the principal coefficients `DΨ ∘ A ∘ DΨ†` of a non-divergence-form equation pulled back along
-`Φ`. -/
+/-- *Conjugating a coercive operator by a map with a right inverse.* If $`M \circ N = id` and
+$`\lambda \|\xi\|^2 \le \langle A_0(\xi), \xi\rangle` with $`\lambda \ge 0`, then
+$`\lambda / (\|N\| + 1)^2 \|\xi\|^2 \le \langle M A_0 M^\dagger(\xi), \xi\rangle`. With
+$`M = D\Psi(\Phi(x))` and $`N = D\Phi(x)` for mutually inverse changes of variables $`\Phi` and
+$`\Psi`, this is the ellipticity of the principal coefficients $`D\Psi \circ A \circ D\Psi^\dagger`
+of a non-divergence-form equation pulled back along $`\Phi`. -/
 theorem mul_norm_sq_le_inner_comp_comp_adjoint [CompleteSpace F] {M N : F →L[ℝ] F}
     (hMN : M ∘L N = ContinuousLinearMap.id ℝ F) {A₀ : F →L[ℝ] F} {lam : ℝ} (hlam : 0 ≤ lam)
     (hA₀ : ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪A₀ ξ, ξ⟫_ℝ) (ξ : F) :
@@ -490,8 +517,8 @@ theorem mul_norm_sq_le_inner_comp_comp_adjoint [CompleteSpace F] {M N : F →L[�
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
   nlinarith
 
-/-- **Small perturbations of the identity have coercive inverses.** If `‖T‖ ≤ 1 / 2`, then the
-quadratic form of `(1 + T)⁻¹` is at least `2 / 25 ‖v‖²`. No self-adjointness is needed. -/
+/-- *Small perturbations of the identity have coercive inverses.* If $`\|T\| \le 1 / 2`, then the
+quadratic form of $`(1 + T)^{-1}` is at least $`2 / 25 \|v\|^2`. No self-adjointness is needed. -/
 theorem mul_norm_sq_le_inner_inverse_one_add_of_norm_le [CompleteSpace F] {T : F →L[ℝ] F}
     (hT : ‖T‖ ≤ 1 / 2) (v : F) :
     2 / 25 * ‖v‖ ^ 2 ≤ ⟪(1 + T).inverse v, v⟫_ℝ := by
@@ -521,10 +548,11 @@ open Metric Set
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The increment of `g = F - ⟪·, p⟫` for `p = y + A z` from `x` to `x'` is
-`⟪A (x' - x - z), x' - x - z⟫ / 2 - ⟪A z, z⟫ / 2`, up to the error of the second-order expansion
-of `F` at `x` with gradient `y` and Hessian `A`: for symmetric `A`, the difference of the two
-is exactly that error, where `F x' = a` and `F x = b`. -/
+/-- The increment of $`g = F - \langle \cdot, p\rangle` for $`p = y + A(z)` from {lean}`x` to
+{lean}`x'` is {lean}`⟪A (x' - x - z), x' - x - z⟫_ℝ / 2 - ⟪A z, z⟫_ℝ / 2`, up to the error of the
+second-order expansion of $`F` at {lean}`x` with gradient {lean}`y` and Hessian {lean}`A`: for
+symmetric {lean}`A`, the difference of the two is exactly that error, where $`F(x') = a` and
+$`F(x) = b`. -/
 theorem IsSymmetric.increment_sub_quadratic_eq {A : E →ₗ[ℝ] E} (hA : A.IsSymmetric)
     {x x' y z : E} {a b : ℝ} :
     (a - ⟪x', y + A z⟫_ℝ) - (b - ⟪x, y + A z⟫_ℝ) -
@@ -541,9 +569,10 @@ theorem IsSymmetric.increment_sub_quadratic_eq {A : E →ₗ[ℝ] E} (hA : A.IsS
     rw [← inner_sub_left, inner_add_right, ← hsym, real_inner_comm y, real_inner_comm (A z)]
   linarith
 
-/-- If `g` has, on `closedBall x r`, the increment from `x` of a quadratic centred at `x + z`, up
-to `δ ‖x' - x‖ ^ 2` with `δ` small relative to the coercivity constant `c` of `A` and `‖z‖ ≤ s * r`
-for `s < 1`, then `g` on the sphere exceeds `g (x + z)`. -/
+/-- If {lean}`g` has, on {lean}`closedBall x r`, the increment from {lean}`x` of a quadratic centred
+at $`x + z`, up to $`\delta \|x' - x\|^2` with {lean}`δ` small relative to the coercivity constant
+{lean}`c` of {lean}`A` and $`\|z\| \le s \cdot r` for $`s < 1`, then {lean}`g` on the sphere exceeds
+{lean}`g (x + z)`. -/
 theorem lt_on_sphere_of_abs_increment_le {A : E →ₗ[ℝ] E} {g : E → ℝ} {x z : E}
     {r s c δ : ℝ} (hc : 0 < c) (hcA : ∀ w, c * ‖w‖ ^ 2 ≤ ⟪A w, w⟫_ℝ) (hs : s < 1) (hr : 0 < r)
     (hδ : δ ≤ c * (1 - s) ^ 2 / 8) (hz : ‖z‖ ≤ s * r)
@@ -592,11 +621,11 @@ namespace TauCeti
 
 open Filter Topology
 
-/-- **Small symmetric perturbations of the identity have uniformly coercive inverses.** Let `Hᵢ`
-be finitely many bounded fields of self-adjoint operators on a real Hilbert space. For every
-parameter `c` near `0` and every point `x`, the operator `1 + ∑ cᵢ Hᵢ x` is invertible, and its
-inverse is self-adjoint with quadratic form at least `2 / 25 ‖v‖²`: the field
-`x ↦ (1 + ∑ cᵢ Hᵢ x)⁻¹` is a uniformly coercive metric. -/
+/-- *Small symmetric perturbations of the identity have uniformly coercive inverses.* Let $`H_i` be
+finitely many bounded fields of self-adjoint operators on a real Hilbert space. For every parameter
+$`c` near $`0` and every point $`x`, the operator $`1 + \sum_i c_i H_i(x)` is invertible, and its
+inverse is self-adjoint with quadratic form at least $`2 / 25 \|v\|^2`: the field
+$`x \mapsto (1 + \sum_i c_i H_i(x))^{-1}` is a uniformly coercive metric. -/
 theorem eventually_forall_isInvertible_one_add_sum_smul {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {ι : Type*} [Fintype ι]
     {H : ι → E → E →L[ℝ] E} (hH : ∀ i x, IsSelfAdjoint (H i x))

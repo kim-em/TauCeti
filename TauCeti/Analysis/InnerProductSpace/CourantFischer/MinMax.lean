@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 import TauCeti.Analysis.InnerProductSpace.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The min-max form of the Courant–Fischer theorem
 
-Let `T` be a symmetric operator on a finite-dimensional inner product space of dimension `n`
-over `𝕜 = ℝ` or `ℂ`, with eigenvalues `λ₀ ≥ λ₁ ≥ ⋯ ≥ λₙ₋₁`
-(`LinearMap.IsSymmetric.eigenvalues`). Besides the max-min formula
-`λₖ = max_{dim V = k + 1} min_{x ∈ V, ‖x‖ = 1} re ⟪T x, x⟫`
-(`LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`), the eigenvalues satisfy the dual
+Let $`T` be a symmetric operator on a finite-dimensional inner product space of dimension $`n` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, with eigenvalues
+$`\lambda_0 \ge \lambda_1 \ge \cdots \ge \lambda_{n-1}` ({name}`LinearMap.IsSymmetric.eigenvalues`).
+Besides the max-min formula
+$`\lambda_k = \max_{\dim V = k + 1} \min_{x \in V, \|x\| = 1} \operatorname{re} \langle T(x), x \rangle`
+({name}`LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`), the eigenvalues satisfy the dual
 min-max formula
-`λₖ = min_{dim V = n - k} max_{x ∈ V, ‖x‖ = 1} re ⟪T x, x⟫`.
-Its two directions are the max-min directions for `-T`, whose eigenvalues are those of `T`
-negated in reverse order (`LinearMap.IsSymmetric.eigenvalues_neg`).
+$`\lambda_k = \min_{\dim V = n - k} \max_{x \in V, \|x\| = 1} \operatorname{re} \langle T(x), x \rangle`.
+Its two directions are the max-min directions for $`-T`, whose eigenvalues are those of $`T` negated
+in reverse order ({name}`LinearMap.IsSymmetric.eigenvalues_neg`).
 
 ## Main results
 
-* `LinearMap.IsSymmetric.eigenvalues_eq_iInf_iSup_re_inner`: the min-max formula.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_eq_iInf_iSup_re_inner`: the min-max formula.
 
 ## References
 
-* R. A. Horn, C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press (2013),
+* R. A. Horn, C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press (2013),
   Theorem 4.2.6.
-* R. Bhatia, *Matrix Analysis*, Springer (1997), Corollary III.1.2.
+* R. Bhatia, _Matrix Analysis_, Springer (1997), Corollary III.1.2.
 -/
 
 public section
@@ -42,10 +46,10 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {n : ℕ} {T : E →ₗ[𝕜] E}
 
-/-- **Courant–Fischer min-max equality.** The `k`-th (decreasingly sorted) eigenvalue of a
-symmetric operator on a space of dimension `n` is the infimum, over the subspaces `V` of
-dimension `n - k`, of the supremum of `re ⟪T x, x⟫` over the unit vectors of `V`
-(Horn–Johnson, Theorem 4.2.6). -/
+/-- *Courant–Fischer min-max equality.* The {lean}`k`-th (decreasingly sorted) eigenvalue of a
+symmetric operator on a space of dimension {lean}`n` is the infimum, over the subspaces $`V` of
+dimension $`n - k`, of the supremum of $`\operatorname{re} \langle T(x), x \rangle` over the unit
+vectors of $`V` (Horn–Johnson, Theorem 4.2.6). -/
 theorem eigenvalues_eq_iInf_iSup_re_inner (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n)
     (k : Fin n) :
     hT.eigenvalues hn k =

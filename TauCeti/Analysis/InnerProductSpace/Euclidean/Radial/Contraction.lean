@@ -11,45 +11,48 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem.Comp
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial contractions of a finite-dimensional real normed space
 
-The radial contraction of `E` about `c` with parameter `κ ≥ 0` is
-`y ↦ c + (1 + κ d(y, c)²)^(-1/2) • (y - c)`, where `d = Euclidean.dist` is the distance of the
-inner product structure that `toEuclidean` transports to `E`. It is jointly smooth in `κ` and `y`,
-it is the identity for `κ = 0`, and it moves no point away from `c` for `d` when `κ ≥ 0`.
-For `r > 0` and `κ = r⁻²` it is
-Mathlib's `OpenPartialHomeomorph.univBall` after an affine normalization, so it maps `E`
-homeomorphically, with a smooth inverse, onto the Euclidean ball `Euclidean.ball c r`. Its
-derivative at the centre is the identity.
+The radial contraction of $`E` about $`c` with parameter $`\kappa \ge 0` is
+$`y \mapsto c + (1 + \kappa d(y, c)^2)^{-1/2} \cdot (y - c)`, where $`d` = {name}`Euclidean.dist` is
+the distance of the inner product structure that {name}`toEuclidean` transports to $`E`. It is
+jointly smooth in $`\kappa` and $`y`, it is the identity for $`\kappa = 0`, and it moves no point
+away from $`c` for $`d` when $`\kappa \ge 0`. For $`r > 0` and $`\kappa = r^{-2}` it is Mathlib's
+{name}`OpenPartialHomeomorph.univBall` after an affine normalization, so it maps $`E`
+homeomorphically, with a smooth inverse, onto the Euclidean ball {name}`Euclidean.ball` about $`c`
+of radius $`r`. Its derivative at the centre is the identity.
 
-The Euclidean distance replaces the norm of `E` because its square is smooth, which the square of
+The Euclidean distance replaces the norm of $`E` because its square is smooth, which the square of
 an arbitrary norm need not be.
 
-These maps shrink an embedding of `E` into a prescribed neighbourhood of its centre without
+These maps shrink an embedding of $`E` into a prescribed neighbourhood of its centre without
 changing its derivative there; they are used to reduce the disc theorem in a manifold to the
 Euclidean disc theorem.
 
 ## Main definitions
 
-* `TauCeti.radialContraction`: the radial contraction about a point with a given parameter.
+* {forward}`TauCeti.radialContraction`: the radial contraction about a point with a given parameter.
 
 ## Main results
 
-* `TauCeti.euclideanDist_radialContraction_le`: a radial contraction moves no point away from
-  its centre when `κ ≥ 0`.
-* `TauCeti.radialContraction_mem_ball`: for `r > 0` and `κ = r⁻²` it takes values in the Euclidean
-  ball of radius `r`.
-* `TauCeti.contDiffOn_radialContraction`: joint smoothness in the parameter and the point.
-* `TauCeti.exists_radialContraction_eq_openPartialHomeomorph`: for a positive parameter it is an
-  open partial homeomorphism defined on all of `E`, smooth in both directions.
-* `TauCeti.hasFDerivAt_radialContraction_self`: its derivative at the centre is the identity, so
-  precomposing with it does not change derivatives at the centre
-  (`TauCeti.fderiv_comp_radialContraction_self`).
+* {forward}`TauCeti.euclideanDist_radialContraction_le`: a radial contraction moves no point away
+  from its centre when $`\kappa \ge 0`.
+* {forward}`TauCeti.radialContraction_mem_ball`: for $`r > 0` and $`\kappa = r^{-2}` it takes values
+  in the Euclidean ball of radius $`r`.
+* {forward}`TauCeti.contDiffOn_radialContraction`: joint smoothness in the parameter and the point.
+* {forward}`TauCeti.exists_radialContraction_eq_openPartialHomeomorph`: for a positive parameter it
+  is an open partial homeomorphism defined on all of $`E`, smooth in both directions.
+* {forward}`TauCeti.hasFDerivAt_radialContraction_self`: its derivative at the centre is the
+  identity, so precomposing with it does not change derivatives at the centre
+  ({forward}`TauCeti.fderiv_comp_radialContraction_self`).
 
-The construction transports Mathlib's `OpenPartialHomeomorph.univBall` and its smoothness
-(`contDiffOn_univBall_symm`).
+The construction transports Mathlib's {name}`OpenPartialHomeomorph.univBall` and its smoothness
+({name (full := OpenPartialHomeomorph.contDiffOn_univBall_symm)}`contDiffOn_univBall_symm`).
 -/
 
 public section
@@ -63,11 +66,12 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The radial contraction of `E` about `c` with parameter `κ`. For `κ ≥ 0`, the point `y` moves
-towards `c` by the factor `(1 + κ d(y, c)²)^(-1/2)`, for the Euclidean distance
-`d(y, c) = ‖toEuclidean (y - c)‖`. For `κ = 0` it is the identity. For `r > 0` and
-`κ = r⁻²` it is a
-diffeomorphism of `E` onto `Euclidean.ball c r`. -/
+/-- The radial contraction of {lean}`E` about {lean}`c` with parameter {lean}`κ`. For
+$`\kappa \ge 0`, the point {lean}`y` moves towards {lean}`c` by the factor
+$`(1 + \kappa d(y, c)^2)^{-1/2}`, for the Euclidean distance $`d(y, c)` =
+{lean}`‖toEuclidean (y - c)‖`. For $`\kappa = 0` it is the identity. For $`r > 0` and
+$`\kappa = r^{-2}` it is a diffeomorphism of {lean}`E` onto {name}`Euclidean.ball` about $`c` of
+radius $`r`. -/
 def radialContraction (c : E) (κ : ℝ) (y : E) : E :=
   c + (√(1 + κ * ‖toEuclidean (y - c)‖ ^ 2))⁻¹ • (y - c)
 
@@ -77,14 +81,15 @@ def radialContraction (c : E) (κ : ℝ) (y : E) : E :=
 @[simp] theorem radialContraction_self (c : E) (κ : ℝ) : radialContraction c κ c = c := by
   simp [radialContraction]
 
-/-- The radial contraction read in `toEuclidean`: the image of `y - c` is rescaled by the
+/-- The radial contraction read in {name}`toEuclidean`: the image of $`y - c` is rescaled by the
 contraction factor. -/
 theorem toEuclidean_radialContraction (c : E) (κ : ℝ) (y : E) :
     toEuclidean (radialContraction c κ y) =
       toEuclidean c + (√(1 + κ * ‖toEuclidean (y - c)‖ ^ 2))⁻¹ • toEuclidean (y - c) := by
   rw [radialContraction, map_add, map_smul]
 
-/-- A radial contraction with `κ ≥ 0` moves no point away from the centre in Euclidean distance. -/
+/-- A radial contraction with $`\kappa \ge 0` moves no point away from the centre in Euclidean
+distance. -/
 theorem euclideanDist_radialContraction_le (c y : E) {κ : ℝ} (hκ : 0 ≤ κ) :
     Euclidean.dist (radialContraction c κ y) c ≤ Euclidean.dist y c := by
   have h1 : 1 ≤ √(1 + κ * ‖toEuclidean (y - c)‖ ^ 2) :=
@@ -94,8 +99,9 @@ theorem euclideanDist_radialContraction_le (c y : E) {κ : ℝ} (hκ : 0 ≤ κ)
     Real.norm_eq_abs, abs_of_pos (zero_lt_one.trans_le h1)]
   exact mul_le_of_le_one_left (norm_nonneg _) (inv_le_one_of_one_le₀ h1)
 
-/-- For a positive parameter, the radial contraction read in `toEuclidean` is `univBall` read
-after the affine normalization `y ↦ r⁻¹ • toEuclidean (y - c)`, where `κ = r⁻²`. -/
+/-- For a positive parameter, the radial contraction read in {name}`toEuclidean` is {name}`univBall`
+read after the affine normalization {lean}`fun y => r⁻¹ • toEuclidean (y - c)`, where
+$`\kappa = r^{-2}`. -/
 theorem toEuclidean_radialContraction_eq_univBall (c y : E) {r : ℝ} (hr : 0 < r) :
     toEuclidean (radialContraction c (r⁻¹ ^ 2) y) =
       univBall (toEuclidean c) r (r⁻¹ • toEuclidean (y - c)) := by
@@ -104,15 +110,16 @@ theorem toEuclidean_radialContraction_eq_univBall (c y : E) {r : ℝ} (hr : 0 < 
   congr 2
   field_simp
 
-/-- For `r > 0` and `κ = r⁻²`, the radial contraction lands in the Euclidean ball of radius `r`
-about the centre. -/
+/-- For $`r > 0` and $`\kappa = r^{-2}`, the radial contraction lands in the Euclidean ball of
+radius {lean}`r` about the centre. -/
 theorem radialContraction_mem_ball (c y : E) {r : ℝ} (hr : 0 < r) :
     radialContraction c (r⁻¹ ^ 2) y ∈ Euclidean.ball c r := by
   rw [Euclidean.ball_eq_preimage, mem_preimage, toEuclidean_radialContraction_eq_univBall c y hr,
     ← univBall_target (toEuclidean c) hr]
   exact (univBall (toEuclidean c) r).map_source (by simp)
 
-/-- For `r > 0` and `κ = r⁻²`, the range is the whole Euclidean ball of radius `r`. -/
+/-- For $`r > 0` and $`\kappa = r^{-2}`, the range is the whole Euclidean ball of radius {lean}`r`.
+-/
 theorem range_radialContraction (c : E) {r : ℝ} (hr : 0 < r) :
     range (radialContraction c (r⁻¹ ^ 2)) = Euclidean.ball c r := by
   apply Subset.antisymm
@@ -136,7 +143,7 @@ theorem range_radialContraction (c : E) {r : ℝ} (hr : 0 < r) :
   simpa only [mem_range, inv_pow] using Set.ext_iff.mp (range_radialContraction c hr) y
 
 /-- The radial contraction is jointly smooth in the parameter and the point, wherever
-`1 + κ d(y, c)²` is positive. -/
+$`1 + \kappa d(y, c)^2` is positive. -/
 theorem contDiffOn_radialContraction (c : E) :
     ContDiffOn ℝ ∞ (fun q : ℝ × E => radialContraction c q.1 q.2)
       {q | 0 < 1 + q.1 * ‖toEuclidean (q.2 - c)‖ ^ 2} := by
@@ -155,8 +162,8 @@ theorem contDiff_radialContraction (c : E) {κ : ℝ} (hκ : 0 ≤ κ) :
   exact (contDiffOn_radialContraction c).comp (contDiffOn_const.prodMk contDiffOn_id)
     fun y _ => add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg hκ (sq_nonneg _))
 
-/-- For a positive parameter, the radial contraction is the restriction to all of `E` of an open
-partial homeomorphism onto a Euclidean ball, which is smooth in both directions. -/
+/-- For a positive parameter, the radial contraction is the restriction to all of {lean}`E` of an
+open partial homeomorphism onto a Euclidean ball, which is smooth in both directions. -/
 theorem exists_radialContraction_eq_openPartialHomeomorph (c : E) {κ : ℝ} (hκ : 0 < κ) :
     ∃ Θ : OpenPartialHomeomorph E E, Θ.source = univ ∧
       ContDiffOn ℝ ∞ Θ Θ.source ∧ ContDiffOn ℝ ∞ Θ.symm Θ.target ∧

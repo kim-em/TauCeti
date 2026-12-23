@@ -6,14 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz maps between Euclidean spaces from coordinate bounds
 
-A map `f : (n → ℝ) → o → ℝ` whose squared coordinate increments are bounded by `ρ` times those of
-its input, `∑ p, (f x p - f x' p) ^ 2 ≤ ρ * ∑ q, (x q - x' q) ^ 2`, is `√ρ`-Lipschitz between the
-real Euclidean spaces on `n` and `o` (`EuclideanSpace.lipschitzWith_toLp_of_sum_sub_sq_le`). Here
-`√ρ = Real.sqrt ρ`, which is `0` for `ρ < 0`.
+A map $`f : (n \to \mathbb{R}) \to o \to \mathbb{R}` whose squared coordinate increments are bounded
+by $`\rho` times those of its input,
+$`\sum_p (f(x, p) - f(x', p))^2 \le \rho \sum_q (x(q) - x'(q))^2`, is $`\sqrt{\rho}`-Lipschitz
+between the real Euclidean spaces on $`n` and $`o`
+({forward}`EuclideanSpace.lipschitzWith_toLp_of_sum_sub_sq_le`). Here
+{forward_lean}`√ρ = Real.sqrt ρ`, which is $`0` for $`\rho < 0`.
 -/
 
 public section
@@ -22,9 +27,9 @@ namespace EuclideanSpace
 
 variable {n o : Type*} [Fintype n] [Fintype o]
 
-/-- A map `f` with `∑ p, (f x p - f x' p) ^ 2 ≤ ρ * ∑ q, (x q - x' q) ^ 2` for all `x` and `x'` is
-`√ρ`-Lipschitz between the Euclidean spaces on `n` and `o`, with `√ρ = Real.sqrt ρ`, which is `0`
-for `ρ < 0`. -/
+/-- A map {lean}`f` with $`\sum_p (f(x, p) - f(x', p))^2 \le \rho \sum_q (x(q) - x'(q))^2` for all
+{lean}`x` and $`x'` is $`\sqrt{\rho}`-Lipschitz between the Euclidean spaces on {lean}`n` and
+{lean}`o`, with {lean}`√ρ = Real.sqrt ρ`, which is $`0` for $`\rho < 0`. -/
 theorem lipschitzWith_toLp_of_sum_sub_sq_le {ρ : ℝ} {f : (n → ℝ) → o → ℝ}
     (h : ∀ x x', ∑ p, (f x p - f x' p) ^ 2 ≤ ρ * ∑ q, (x q - x' q) ^ 2) :
     LipschitzWith (NNReal.sqrt ρ.toNNReal) fun x : EuclideanSpace ℝ n ↦ WithLp.toLp 2 (f x) := by

@@ -12,68 +12,75 @@ import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.QuarterPinching
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Compact
 import TauCeti.Analysis.InnerProductSpace.Trace.Basic
 import TauCeti.Analysis.Normed.Module.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cones of nonnegative isotropic curvature
 
-On a real inner product space `V`, the four-frame conditions `TauCeti.FourTensor.IsPICFourFrame`
-(nonnegative isotropic curvature) and `TauCeti.FourTensor.IsPIC2FourFrame` cut out closed convex
-cones in the space `algebraicCurvatureSubmodule V` of algebraic curvature tensors. This file
-packages them as `ProperCone ℝ` objects, the carrier of the other basic curvature cones
-(`TauCeti.FourTensor.nonnegCurvatureOperatorCone` and its companions), and records their first
+On a real inner product space $`V`, the four-frame conditions
+{name}`TauCeti.FourTensor.IsPICFourFrame` (nonnegative isotropic curvature) and
+{name}`TauCeti.FourTensor.IsPIC2FourFrame` cut out closed convex cones in the space
+$`\operatorname{algebraicCurvatureSubmodule}(V)` of algebraic curvature tensors. This file packages
+them as {lean}`ProperCone ℝ` objects, the carrier of the other basic curvature cones
+({name}`TauCeti.FourTensor.nonnegCurvatureOperatorCone` and its companions), and records their first
 properties.
 
 Both conditions quantify over orthonormal four-frames, so both cones are the whole space when
-`dim V < 4`. In dimension at least four the PIC2 cone lies in the cone of nonnegative sectional
-curvature, hence is salient. The cone of nonnegative isotropic curvature is not salient in
-dimension four: for a symmetric bilinear form `h`, the isotropic expression of the Ricci-type
-tensor `h ⊙ g` on an orthonormal four-frame `f` is `2 ∑ᵢ h(fᵢ, fᵢ)`, which in dimension four is
-`2 tr h`, so `h ⊙ g` and `-(h ⊙ g)` both have nonnegative isotropic curvature when `h` is
-traceless. The positive multiples of the round tensor lie in the interior of the PIC2 cone, hence
-of both cones.
+$`\dim V < 4`. In dimension at least four the PIC2 cone lies in the cone of nonnegative sectional
+curvature, hence is salient. The cone of nonnegative isotropic curvature is not salient in dimension
+four: for a symmetric bilinear form $`h`, the isotropic expression of the Ricci-type tensor
+$`h \odot g` on an orthonormal four-frame $`f` is $`2 \sum_i h(f_i, f_i)`, which in dimension four
+is $`2 \operatorname{tr} h`, so $`h \odot g` and $`-(h \odot g)` both have nonnegative isotropic
+curvature when $`h` is traceless. The positive multiples of the round tensor lie in the interior of
+the PIC2 cone, hence of both cones.
 
-The PIC2 cone sits between the cone of nonnegative curvature operators and the cone of
-nonnegative sectional curvature (Brendle–Schoen, Proposition 12). For the first inclusion, the
-isotropic expression of `r` on vectors `f₀, f₁, f₂, f₃` is `⟪R α, α⟫ + ⟪R β, β⟫`, where
-`R = curvatureEndomorphism r` and `α = f₀ ∧ f₂ - f₁ ∧ f₃`, `β = f₀ ∧ f₃ + f₁ ∧ f₂` are the real
-and imaginary parts of the complex bivector `(f₀ + i f₁) ∧ (f₂ + i f₃)`. In particular the PIC2
-cone contains every plane curvature tensor, and in dimension at least four its nonzero elements
-have positive scalar curvature.
+The PIC2 cone sits between the cone of nonnegative curvature operators and the cone of nonnegative
+sectional curvature (Brendle–Schoen, Proposition 12). For the first inclusion, the isotropic
+expression of $`r` on vectors $`f_0, f_1, f_2, f_3` is
+$`\langle R \alpha, \alpha \rangle + \langle R \beta, \beta \rangle`, where
+$`R = \operatorname{curvatureEndomorphism}(r)` and $`\alpha = f_0 \land f_2 - f_1 \land f_3`,
+$`\beta = f_0 \land f_3 + f_1 \land f_2` are the real and imaginary parts of the complex bivector
+$`(f_0 + i f_1) \land (f_2 + i f_3)`. In particular the PIC2 cone contains every plane curvature
+tensor, and in dimension at least four its nonzero elements have positive scalar curvature.
 
 ## Main definitions
 
-* `TauCeti.FourTensor.picCone`: the cone of algebraic curvature tensors with nonnegative isotropic
-  curvature.
-* `TauCeti.FourTensor.pic2Cone`: the cone of algebraic curvature tensors satisfying PIC2.
+* {forward}`TauCeti.FourTensor.picCone`: the cone of algebraic curvature tensors with nonnegative
+  isotropic curvature.
+* {forward}`TauCeti.FourTensor.pic2Cone`: the cone of algebraic curvature tensors satisfying PIC2.
 
 ## Main results
 
-* `TauCeti.FourTensor.pic2Cone_le_picCone` and
-  `TauCeti.FourTensor.pic2Cone_le_nonnegSectionalCurvatureCone`: the inclusions, the second in
-  dimension at least four.
-* `TauCeti.FourTensor.comap_algebraicCurvaturePullback_picCone` and
-  `TauCeti.FourTensor.comap_algebraicCurvaturePullback_pic2Cone`: orthogonal invariance.
-* `TauCeti.FourTensor.salient_pic2Cone`: the PIC2 cone is salient in dimension at least four.
-* `IsAlgebraicCurvature.isotropicExpression_eq_inner_curvatureEndomorphism_add_inner`:
+* {forward}`TauCeti.FourTensor.pic2Cone_le_picCone` and
+  {forward}`TauCeti.FourTensor.pic2Cone_le_nonnegSectionalCurvatureCone`: the inclusions, the second
+  in dimension at least four.
+* {forward}`TauCeti.FourTensor.comap_algebraicCurvaturePullback_picCone` and
+  {forward}`TauCeti.FourTensor.comap_algebraicCurvaturePullback_pic2Cone`: orthogonal invariance.
+* {forward}`TauCeti.FourTensor.salient_pic2Cone`: the PIC2 cone is salient in dimension at least
+  four.
+* {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.isotropicExpression_eq_inner_curvatureEndomorphism_add_inner)}`IsAlgebraicCurvature.isotropicExpression_eq_inner_curvatureEndomorphism_add_inner`:
   the isotropic expression as a sum of two values of the curvature operator.
-* `TauCeti.FourTensor.nonnegCurvatureOperatorCone_le_pic2Cone`: a nonnegative curvature operator
-  satisfies PIC2.
-* `TauCeti.FourTensor.scalar_pos_of_mem_pic2Cone`: in dimension at least four, nonzero elements of
-  the PIC2 cone have positive scalar curvature.
-* `TauCeti.FourTensor.mem_interior_picCone` and `TauCeti.FourTensor.mem_interior_pic2Cone`: the
-  interiors are the strict conditions.
-* `TauCeti.FourTensor.nonempty_interior_pic2Cone` and
-  `TauCeti.FourTensor.nonempty_interior_picCone`: both cones have nonempty interior.
-* `TauCeti.FourTensor.isotropicExpression_kulkarniNomizu_innerₗ_of_finrank_eq_four`: in dimension
-  four the isotropic expression of `h ⊙ g` on an orthonormal four-frame is `2 tr h`.
-* `TauCeti.FourTensor.not_salient_picCone`: in dimension four the cone of nonnegative isotropic
-  curvature contains a line.
+* {forward}`TauCeti.FourTensor.nonnegCurvatureOperatorCone_le_pic2Cone`: a nonnegative curvature
+  operator satisfies PIC2.
+* {forward}`TauCeti.FourTensor.scalar_pos_of_mem_pic2Cone`: in dimension at least four, nonzero
+  elements of the PIC2 cone have positive scalar curvature.
+* {forward}`TauCeti.FourTensor.mem_interior_picCone` and
+  {forward}`TauCeti.FourTensor.mem_interior_pic2Cone`: the interiors are the strict conditions.
+* {forward}`TauCeti.FourTensor.nonempty_interior_pic2Cone` and
+  {forward}`TauCeti.FourTensor.nonempty_interior_picCone`: both cones have nonempty interior.
+* {forward}`TauCeti.FourTensor.isotropicExpression_kulkarniNomizu_innerₗ_of_finrank_eq_four`: in
+  dimension four the isotropic expression of $`h \odot g` on an orthonormal four-frame is
+  $`2 \operatorname{tr} h`.
+* {forward}`TauCeti.FourTensor.not_salient_picCone`: in dimension four the cone of nonnegative
+  isotropic curvature contains a line.
 
 ## References
 
 * M. Micallef and J. D. Moore, *Minimal two-spheres and the topology of manifolds with positive
   curvature on totally isotropic two-planes*, Ann. of Math. (2) 127 (1988), 199–227.
-* S. Brendle and R. Schoen, *Manifolds with 1/4-pinched curvature are space forms*,
+* S. Brendle and R. Schoen, _Manifolds with 1/4-pinched curvature are space forms_,
   J. Amer. Math. Soc. 22 (2009), 287–307, Section 2 and Proposition 12.
 -/
 
@@ -94,8 +101,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-! ### The defining functionals -/
 
-/-- The value `pic2Expression r f l m`, as a continuous linear functional of the algebraic
-curvature tensor `r`. -/
+/-- The value $`\operatorname{pic2Expression}(r, f, l, m)`, as a continuous linear functional of the
+algebraic curvature tensor $`r`. -/
 private def pic2ExpressionL (f : Fin 4 → V) (l m : ℝ) : algebraicCurvatureSubmodule V →L[ℝ] ℝ :=
   (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 4 ↦ V) ℝ ![f 0, f 2, f 0, f 2] +
     l ^ 2 • ContinuousMultilinearMap.apply ℝ (fun _ : Fin 4 ↦ V) ℝ ![f 0, f 3, f 0, f 3] +
@@ -114,15 +121,15 @@ private theorem pic2ExpressionL_apply (f : Fin 4 → V) (l m : ℝ)
 
 variable (V) in
 /-- The cone of algebraic curvature tensors with nonnegative isotropic curvature:
-`isotropicExpression r f ≥ 0` on every orthonormal four-frame `f`. When `V` has no orthonormal
-four-frame the condition is vacuous. -/
+$`\operatorname{isotropicExpression}(r, f) \ge 0` on every orthonormal four-frame $`f`. When
+{lean}`V` has no orthonormal four-frame the condition is vacuous. -/
 def picCone : ProperCone ℝ (algebraicCurvatureSubmodule V) :=
   ⨅ (f : Fin 4 → V) (_ : Orthonormal ℝ f), (ProperCone.nonneg ℝ ℝ).comap (pic2ExpressionL f 1 1)
 
 variable (V) in
-/-- The PIC2 cone of algebraic curvature tensors: `pic2Expression r f l m ≥ 0` on every
-orthonormal four-frame `f` and all `l, m ∈ [-1, 1]`. When `V` has no orthonormal four-frame the
-condition is vacuous. -/
+/-- The PIC2 cone of algebraic curvature tensors: $`\operatorname{pic2Expression}(r, f, l, m) \ge 0`
+on every orthonormal four-frame $`f` and all $`l, m \in [-1, 1]`. When {lean}`V` has no orthonormal
+four-frame the condition is vacuous. -/
 def pic2Cone : ProperCone ℝ (algebraicCurvatureSubmodule V) :=
   ⨅ (f : Fin 4 → V) (_ : Orthonormal ℝ f) (l : Icc (-1 : ℝ) 1) (m : Icc (-1 : ℝ) 1),
     (ProperCone.nonneg ℝ ℝ).comap (pic2ExpressionL f l m)
@@ -138,13 +145,13 @@ theorem mem_pic2Cone {r : algebraicCurvatureSubmodule V} :
   simp [pic2Cone, pic2ExpressionL_apply, isPIC2FourFrame_def]
 
 /-- The carrier of the cone of nonnegative isotropic curvature is the set of algebraic curvature
-tensors satisfying `IsPICFourFrame`. -/
+tensors satisfying {name}`IsPICFourFrame`. -/
 theorem coe_picCone :
     (picCone V : Set (algebraicCurvatureSubmodule V)) = {q | IsPICFourFrame q.val} :=
   Set.ext fun _ ↦ mem_picCone
 
 /-- The carrier of the PIC2 cone is the set of algebraic curvature tensors satisfying
-`IsPIC2FourFrame`. -/
+{name}`IsPIC2FourFrame`. -/
 theorem coe_pic2Cone :
     (pic2Cone V : Set (algebraicCurvatureSubmodule V)) = {q | IsPIC2FourFrame q.val} :=
   Set.ext fun _ ↦ mem_pic2Cone
@@ -168,16 +175,16 @@ tensor has nonnegative isotropic curvature. -/
 theorem picCone_eq_top [FiniteDimensional ℝ V] (hn : Module.finrank ℝ V < 4) : picCone V = ⊤ :=
   top_unique <| (pic2Cone_eq_top hn).ge.trans pic2Cone_le_picCone
 
-/-- In dimension at least four, PIC2 implies nonnegative sectional curvature: every orthonormal
-pair `(u, v)` extends to an orthonormal four-frame, on which `pic2Expression` at `l = m = 0` is
-`r(u, v, u, v)`. -/
+/-- In dimension at least four, PIC2 implies nonnegative sectional curvature: every orthonormal pair
+$`(u, v)` extends to an orthonormal four-frame, on which {name}`pic2Expression` at $`l = m = 0` is
+$`r(u, v, u, v)`. -/
 theorem pic2Cone_le_nonnegSectionalCurvatureCone (hn : 4 ≤ Module.finrank ℝ V) :
     pic2Cone V ≤ nonnegSectionalCurvatureCone V := fun r hr ↦
   mem_nonnegSectionalCurvatureCone.mpr
     ((mem_pic2Cone.mp hr).apply_self_nonneg (mem_algebraicCurvatureSubmodule.mp r.property) hn)
 
-/-- In dimension at least four the PIC2 cone contains no line through the origin: if `r` and `-r`
-both satisfy PIC2, then `r = 0`. -/
+/-- In dimension at least four the PIC2 cone contains no line through the origin: if {lean}`r` and
+$`-r` both satisfy PIC2, then $`r = 0`. -/
 theorem eq_zero_of_mem_pic2Cone_of_neg_mem (hn : 4 ≤ Module.finrank ℝ V)
     {r : algebraicCurvatureSubmodule V} (hr : r ∈ pic2Cone V) (hr' : -r ∈ pic2Cone V) : r = 0 :=
   eq_zero_of_mem_nonnegSectionalCurvatureCone_of_neg_mem
@@ -185,7 +192,7 @@ theorem eq_zero_of_mem_pic2Cone_of_neg_mem (hn : 4 ≤ Module.finrank ℝ V)
     (pic2Cone_le_nonnegSectionalCurvatureCone hn hr')
 
 /-- In dimension at least four the PIC2 cone is salient. In lower dimensions it is the whole
-space (`TauCeti.FourTensor.pic2Cone_eq_top`). -/
+space ({name}`TauCeti.FourTensor.pic2Cone_eq_top`). -/
 theorem salient_pic2Cone (hn : 4 ≤ Module.finrank ℝ V) :
     ConvexCone.Salient (R := ℝ) (G := algebraicCurvatureSubmodule V)
       (pic2Cone V : ConvexCone ℝ _) :=
@@ -243,7 +250,7 @@ theorem mem_interior_picCone {r : algebraicCurvatureSubmodule V} :
   simp [pic2ExpressionL_apply, isotropicExpression_def]
 
 /-- An algebraic curvature tensor lies in the interior of the PIC2 cone exactly when
-`pic2Expression` is positive on every orthonormal four-frame and all `l, m ∈ [-1, 1]`. -/
+{name}`pic2Expression` is positive on every orthonormal four-frame and all $`l, m \in [-1, 1]`. -/
 @[simp]
 theorem mem_interior_pic2Cone {r : algebraicCurvatureSubmodule V} :
     r ∈ interior (pic2Cone V : Set (algebraicCurvatureSubmodule V)) ↔
@@ -277,10 +284,12 @@ theorem nonempty_interior_picCone :
 
 /-! ### Nonnegative curvature operators and positive scalar curvature -/
 
-/-- **Isotropic curvature as a sum of two curvature-operator values.** For an algebraic curvature
-tensor `r` with curvature operator `R = curvatureEndomorphism r` and vectors `f₀, f₁, f₂, f₃`,
-the isotropic expression is `⟪R α, α⟫ + ⟪R β, β⟫` for the bivectors `α = f₀ ∧ f₂ - f₁ ∧ f₃` and
-`β = f₀ ∧ f₃ + f₁ ∧ f₂`, the real and imaginary parts of `(f₀ + i f₁) ∧ (f₂ + i f₃)`. -/
+/-- *Isotropic curvature as a sum of two curvature-operator values.* For an algebraic curvature
+tensor {lean}`r` with curvature operator $`R = \operatorname{curvatureEndomorphism}(r)` and vectors
+$`f_0, f_1, f_2, f_3`, the isotropic expression is
+$`\langle R \alpha, \alpha \rangle + \langle R \beta, \beta \rangle` for the bivectors
+$`\alpha = f_0 \land f_2 - f_1 \land f_3` and $`\beta = f_0 \land f_3 + f_1 \land f_2`, the real and
+imaginary parts of $`(f_0 + i f_1) \land (f_2 + i f_3)`. -/
 theorem IsAlgebraicCurvature.isotropicExpression_eq_inner_curvatureEndomorphism_add_inner
     {r : FourTensor V} (hr : IsAlgebraicCurvature r) (f : Fin 4 → V) :
     isotropicExpression r f =
@@ -309,7 +318,7 @@ theorem nonnegCurvatureOperatorCone_le_pic2Cone : nonnegCurvatureOperatorCone V 
 
 /-- In dimension at least four, a nonzero algebraic curvature tensor satisfying PIC2 has positive
 scalar curvature. The dimension hypothesis is needed: below dimension four every algebraic
-curvature tensor satisfies PIC2 (`TauCeti.FourTensor.pic2Cone_eq_top`). -/
+curvature tensor satisfies PIC2 ({name}`TauCeti.FourTensor.pic2Cone_eq_top`). -/
 theorem scalar_pos_of_mem_pic2Cone (hn : 4 ≤ Module.finrank ℝ V)
     {r : algebraicCurvatureSubmodule V} (hr : r ∈ pic2Cone V) (hr₀ : r ≠ 0) :
     0 < scalar r.val :=
@@ -318,8 +327,8 @@ theorem scalar_pos_of_mem_pic2Cone (hn : 4 ≤ Module.finrank ℝ V)
 
 /-! ### Ricci-type tensors and the failure of salience in dimension four -/
 
-/-- In dimension four, the isotropic expression of the Ricci-type tensor `h ⊙ g` on every
-orthonormal four-frame is `2 tr h`. -/
+/-- In dimension four, the isotropic expression of the Ricci-type tensor $`h \odot g` on every
+orthonormal four-frame is $`2 \operatorname{tr} h`. -/
 theorem isotropicExpression_kulkarniNomizu_innerₗ_of_finrank_eq_four
     (hV : Module.finrank ℝ V = 4) (h : BilinForm ℝ V) {f : Fin 4 → V} (hf : Orthonormal ℝ f) :
     isotropicExpression (kulkarniNomizu h (innerₗ V)) f =
@@ -331,10 +340,10 @@ theorem isotropicExpression_kulkarniNomizu_innerₗ_of_finrank_eq_four
     LinearMap.BilinMap.metricTrace_eq_sum h (OrthonormalBasis.mk hf hspan)]
   simp
 
-/-- In dimension four, the Ricci-type tensor `h ⊙ g` of a symmetric bilinear form `h` has
-nonnegative isotropic curvature exactly when `h` has nonnegative trace: its isotropic expression
-is `2 tr h` on every orthonormal four-frame. In particular `h ⊙ g` and `-(h ⊙ g)` both have
-nonnegative isotropic curvature when `h` is traceless. -/
+/-- In dimension four, the Ricci-type tensor $`h \odot g` of a symmetric bilinear form {lean}`h` has
+nonnegative isotropic curvature exactly when {lean}`h` has nonnegative trace: its isotropic
+expression is $`2 \operatorname{tr} h` on every orthonormal four-frame. In particular $`h \odot g`
+and $`-(h \odot g)` both have nonnegative isotropic curvature when {lean}`h` is traceless. -/
 theorem kulkarniNomizu_innerₗ_mem_picCone_iff (hV : Module.finrank ℝ V = 4)
     {h : BilinForm ℝ V} (hh : h.IsSymm) :
     (⟨kulkarniNomizu h (innerₗ V), mem_algebraicCurvatureSubmodule.mpr
@@ -355,9 +364,9 @@ section DimensionFour
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- In dimension four the cone of nonnegative isotropic curvature is not salient: for the
-traceless form `h = e₀ ⊗ e₀ - e₁ ⊗ e₁` of an orthonormal basis, the nonzero tensors `h ⊙ g` and
-`-(h ⊙ g)` both have nonnegative isotropic curvature. -/
+/-- In dimension four the cone of nonnegative isotropic curvature is not salient: for the traceless
+form $`h = e_0 \otimes e_0 - e_1 \otimes e_1` of an orthonormal basis, the nonzero tensors
+$`h \odot g` and $`-(h \odot g)` both have nonnegative isotropic curvature. -/
 theorem not_salient_picCone (hV : Module.finrank ℝ V = 4) :
     ¬ConvexCone.Salient (R := ℝ) (G := algebraicCurvatureSubmodule V)
       (picCone V : ConvexCone ℝ _) := by

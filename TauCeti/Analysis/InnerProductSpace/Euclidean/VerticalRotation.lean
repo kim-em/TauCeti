@@ -12,20 +12,25 @@ import Mathlib.Analysis.Complex.RealDeriv
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Lp
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.ODE.ScalarLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Curves in `ℝ³` rotating about the vertical axis
+# Curves in $`\mathbb{R}^3` rotating about the vertical axis
 
-Write a vector `v` of `ℝ³ = EuclideanSpace ℝ (Fin 3)` through its horizontal coordinate
-`v₁ + v₂ i ∈ ℂ` and its height `v₃`. The infinitesimal rotation about the vertical axis is
-`v ↦ ⟪v, e₁⟫ e₂ - ⟪v, e₂⟫ e₁`; in the horizontal coordinate it is multiplication by `i`, and it
-does not move the height.
+Write a vector $`v` of $`\mathbb{R}^3`, that is {lean}`EuclideanSpace ℝ (Fin 3)` through its
+horizontal coordinate $`v_1 + v_2 i \in \mathbb{C}` and its height $`v_3`. The infinitesimal
+rotation about the vertical axis is
+$`v \mapsto \langle v, e_1 \rangle e_2 - \langle v, e_2 \rangle e_1`; in the horizontal coordinate
+it is multiplication by $`i`, and it does not move the height.
 
-* `HasDerivWithinAt.ofReal_apply_add_ofReal_apply_mul_I`: the complex coordinate `vᵢ + vⱼ i` of a
-  curve in Euclidean space has the complex coordinate of the velocity as derivative.
-* `IsPreconnected.ofReal_apply_add_ofReal_apply_mul_I_eq_exp_mul_and_apply_two_eq`: a curve in
-  `ℝ³` moving with the infinitesimal rotation about the vertical axis rotates rigidly, by the
-  elapsed time as angle.
+* {forward}`HasDerivWithinAt.ofReal_apply_add_ofReal_apply_mul_I`: the complex coordinate
+  $`v_i + v_j i` of a curve in Euclidean space has the complex coordinate of the velocity as
+  derivative.
+* {forward}`IsPreconnected.ofReal_apply_add_ofReal_apply_mul_I_eq_exp_mul_and_apply_two_eq`: a curve
+  in $`\mathbb{R}^3` moving with the infinitesimal rotation about the vertical axis rotates rigidly,
+  by the elapsed time as angle.
 -/
 
 public section
@@ -33,7 +38,7 @@ public section
 open Complex Set
 open scoped InnerProductSpace
 
-/-- The complex coordinate `vᵢ + vⱼ i` of a curve `v` in Euclidean space has the complex
+/-- The complex coordinate $`v_i + v_j i` of a curve $`v` in Euclidean space has the complex
 coordinate of the velocity as derivative. -/
 theorem HasDerivWithinAt.ofReal_apply_add_ofReal_apply_mul_I {n : ℕ}
     {c : ℝ → EuclideanSpace ℝ (Fin n)} {c' : EuclideanSpace ℝ (Fin n)} {s : Set ℝ} {t : ℝ}
@@ -43,10 +48,11 @@ theorem HasDerivWithinAt.ofReal_apply_add_ofReal_apply_mul_I {n : ℕ}
 
 namespace IsPreconnected
 
-/-- **Rotation about the vertical axis.** A curve in `ℝ³` moving with the infinitesimal rotation
-`v ↦ ⟪v, e₁⟫ e₂ - ⟪v, e₂⟫ e₁` about the vertical axis on a preconnected set of times rotates
-rigidly: between times `a` and `b` its horizontal coordinate `v₁ + v₂ i` is multiplied by
-`exp ((b - a) i)` and its height is unchanged. -/
+/-- *Rotation about the vertical axis.* A curve in $`\mathbb{R}^3` moving with the infinitesimal
+rotation $`v \mapsto \langle v, e_1 \rangle e_2 - \langle v, e_2 \rangle e_1` about the vertical
+axis on a preconnected set of times rotates rigidly: between times {lean}`a` and {lean}`b` its
+horizontal coordinate $`v_1 + v_2 i` is multiplied by $`\exp((b - a)(i))` and its height is
+unchanged. -/
 theorem ofReal_apply_add_ofReal_apply_mul_I_eq_exp_mul_and_apply_two_eq
     {v : ℝ → EuclideanSpace ℝ (Fin 3)} {s : Set ℝ} (hs : IsPreconnected s)
     (hv : ∀ t ∈ s, HasDerivWithinAt v (⟪v t, EuclideanSpace.single 0 1⟫_ℝ •

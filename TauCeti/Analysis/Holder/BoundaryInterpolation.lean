@@ -7,43 +7,50 @@ module
 
 public import TauCeti.Analysis.Holder.Interpolation
 public import TauCeti.Analysis.InnerProductSpace.Graph.Patch
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation inequalities up to the boundary of a domain
 
-The interpolation inequalities of `TauCeti.Analysis.Holder.Interpolation` bound the gradient and the
-Hessian of a `C²` function at the centre `x` of a ball in a set `s` by the supremum `M` of the
-function and the Hölder constant `H` of its Hessian on `s`. At a point of the closure of a domain
-there is no such ball. It suffices, however, to have a ball `B(y, 2 ε) ⊆ s` nearby, joined to `x`
-by a segment in `s` (`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn_of_mem` and
-`HolderOnWith.norm_fderiv_le_of_contDiffOn_of_segment_subset`), giving
+The interpolation inequalities of {module}`TauCeti.Analysis.Holder.Interpolation` bound the gradient
+and the Hessian of a $`C^2` function at the centre $`x` of a ball in a set $`s` by the supremum $`M`
+of the function and the Hölder constant $`H` of its Hessian on $`s`. At a point of the closure of a
+domain there is no such ball. It suffices, however, to have a ball
+$`B(y, 2 \varepsilon) \subseteq s` nearby, joined to $`x` by a segment in $`s`
+({name}`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn_of_mem` and
+{name}`HolderOnWith.norm_fderiv_le_of_contDiffOn_of_segment_subset`), giving
 
-`‖D²u(x)‖ ≤ 2 M / ε² + 3 H ε^α + H ‖x - y‖^α`,
-`‖Du(x)‖ ≤ M / ε + H ε^(1 + α) + ‖x - y‖ (2 M / ε² + 3 H ε^α + H ‖x - y‖^α)`.
+$`\|D^2u(x)\| \le 2 M / \varepsilon^2 + 3 H \varepsilon^{\alpha} + H \|x - y\|^{\alpha}`,
+$`\|Du(x)\| \le M / \varepsilon + H \varepsilon^{1 + \alpha} + \|x - y\| (2 M / \varepsilon^2 + 3 H \varepsilon^{\alpha} + H \|x - y\|^{\alpha})`.
 
 On a bounded domain whose boundary is locally the graph of a Lipschitz function, for instance a
-bounded domain with `C^{2,α}` boundary, such balls exist at every point of the closure with
-`‖x - y‖ ≤ κ ε` for all small `ε` (`TauCeti.exists_closedBall_subset_segment_subset_closure`). This
-gives the interpolation inequalities on the closure of the domain,
+bounded domain with $`C^{2,\alpha}` boundary, such balls exist at every point of the closure with
+$`\|x - y\| \le \kappa \varepsilon` for all small $`\varepsilon`
+({name}`TauCeti.exists_closedBall_subset_segment_subset_closure`). This gives the interpolation
+inequalities on the closure of the domain,
 
-`‖Du‖ ≤ C (M / ε + H ε^(1 + α))` and `‖D²u‖ ≤ C (M / ε² + H ε^α)`,
+$`\|Du\| \le C (M / \varepsilon + H \varepsilon^{1 + \alpha})` and
+$`\|D^2u\| \le C (M / \varepsilon^2 + H \varepsilon^{\alpha})`,
 
-with `C` depending only on the domain. They reduce the lower-order norms on the right of a global
+with $`C` depending only on the domain. They reduce the lower-order norms on the right of a global
 Schauder estimate to the supremum of the function.
 
 ## Main declarations
 
-* `TauCeti.exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_isBounded`: the interpolation
-  inequalities on the closure of a bounded domain with Lipschitz graph boundary.
-* `TauCeti.exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_mul_add_of_isBounded`: the same at
-  a fixed scale, `‖Du‖, ‖D²u‖ ≤ C (M + H)`.
-* `HolderOnWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_halfSpace`: the interpolation
-  inequalities up to a flat boundary, at a point of a closed half-space `{z | c ≤ ⟪z, ν⟫}` whose
-  `4 ε`-neighbourhood in the half-space lies in `s`.
+* {forward}`TauCeti.exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_isBounded`: the
+  interpolation inequalities on the closure of a bounded domain with Lipschitz graph boundary.
+* {forward}`TauCeti.exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_mul_add_of_isBounded`: the
+  same at a fixed scale, $`\|Du\|, \|D^2u\| \le C (M + H)`.
+* {forward}`HolderOnWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_halfSpace`: the
+  interpolation inequalities up to a flat boundary, at a point of a closed half-space
+  $`\{z \mid c \le \langle z, \nu \rangle\}` whose $`4 \varepsilon`-neighbourhood in the half-space
+  lies in $`s`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.8 (interpolation inequalities on domains, Lemma 6.35).
 -/
 
@@ -56,18 +63,22 @@ variable {E F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 namespace TauCeti
 
-/-- **Interpolation inequalities up to the boundary of a domain.** Let `Ω` be a bounded subset of a
-finite-dimensional (more generally, proper) real inner product space such that near each frontier
-point `x`, `ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫}` for a unit vector `ν`, a radius `r > 0`
-and a Lipschitz function `γ` invariant along `ν`; for instance a bounded domain with `C^{2,α}`
-boundary. Then there are `C` and `ε₀ > 0` such that for every `0 < ε ≤ ε₀`, every `u` which is
-`C²` on an open set `U ⊇ closure Ω` with `‖u‖ ≤ M` on `closure Ω` and `D²u` `α`-Hölder with
-constant `H` on `closure Ω` satisfies, at every point of `closure Ω`,
+/-- *Interpolation inequalities up to the boundary of a domain.* Let {lean}`Ω` be a bounded subset
+of a finite-dimensional (more generally, proper) real inner product space such that near each
+frontier point $`x`,
+$`\operatorname{ball}(x, r) \cap \Omega = \operatorname{ball}(x, r) \cap \{z \mid \gamma(z) < \langle z, \nu \rangle\}`
+for a unit vector $`\nu`, a radius $`r > 0` and a Lipschitz function $`\gamma` invariant along
+$`\nu`; for instance a bounded domain with $`C^{2,\alpha}` boundary. Then there are $`C` and
+$`\varepsilon_0 > 0` such that for every $`0 < \varepsilon \le \varepsilon_0`, every $`u` which is
+$`C^2` on an open set $`U \supseteq \operatorname{closure}(\Omega)` with $`\|u\| \le M` on
+{lean}`closure Ω` and $`D^2u` {lean}`α`-Hölder with constant $`H` on {lean}`closure Ω` satisfies, at
+every point of {lean}`closure Ω`,
 
-`‖Du‖ ≤ C (M / ε + H ε^(1 + α))` and `‖D²u‖ ≤ C (M / ε² + H ε^α)`.
+$`\|Du\| \le C (M / \varepsilon + H \varepsilon^{1 + \alpha})` and
+$`\|D^2u\| \le C (M / \varepsilon^2 + H \varepsilon^{\alpha})`.
 
-The constants depend only on `Ω`, through the constants of its uniform interior ball condition
-(`TauCeti.exists_closedBall_subset_segment_subset_closure`), and on `α`. -/
+The constants depend only on {lean}`Ω`, through the constants of its uniform interior ball condition
+({name}`TauCeti.exists_closedBall_subset_segment_subset_closure`), and on {lean}`α`. -/
 theorem exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_isBounded
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E] {Ω : Set E}
     (hbdry : ∀ x ∈ frontier Ω, ∃ (ν : E) (γ : E → ℝ) (G : ℝ≥0) (r : ℝ), ‖ν‖ = 1 ∧
@@ -128,15 +139,17 @@ theorem exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_isBounded
     nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ (1 + 4 * k) * A - 2)
       (by positivity : (0 : ℝ) ≤ M / ε ^ 2), mul_nonneg (by positivity : (0 : ℝ) ≤ 4 * k * A) hH0]
 
-/-- **Interpolation inequalities up to the boundary at a fixed scale.** For `Ω` as in
-`TauCeti.exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_isBounded`, there is a constant
-`C` such that every `u` which is `C²` on an open set `U ⊇ closure Ω` with `‖u‖ ≤ M` on
-`closure Ω` and `D²u` `α`-Hölder with constant `H` on `closure Ω` satisfies, at every point of
-`closure Ω`,
+/-- *Interpolation inequalities up to the boundary at a fixed scale.* For {lean}`Ω` as in
+{name}`TauCeti.exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_isBounded`, there is a
+constant $`C` such that every $`u` which is $`C^2` on an open set
+$`U \supseteq \operatorname{closure}(\Omega)` with $`\|u\| \le M` on {lean}`closure Ω` and $`D^2u`
+{lean}`α`-Hölder with constant $`H` on {lean}`closure Ω` satisfies, at every point of
+{lean}`closure Ω`,
 
-`‖Du‖ ≤ C (M + H)` and `‖D²u‖ ≤ C (M + H)`.
+$`\|Du\| \le C (M + H)` and $`\|D^2u\| \le C (M + H)`.
 
-So `sup |u| + [D²u]_α` controls the sup norms of `Du` and `D²u` on `closure Ω`. -/
+So $`\sup |u| + [D^2u]_{\alpha}` controls the sup norms of $`Du` and $`D^2u` on {lean}`closure Ω`.
+-/
 theorem exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_mul_add_of_isBounded
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E] {Ω : Set E}
     (hbdry : ∀ x ∈ frontier Ω, ∃ (ν : E) (γ : E → ℝ) (G : ℝ≥0) (r : ℝ), ‖ν‖ = 1 ∧
@@ -180,12 +193,14 @@ end TauCeti
 
 namespace HolderOnWith
 
-/-- **Interpolation up to a flat boundary.** Let `ν ≠ 0`, and let `u` be `C²` on an open set
-`U ⊇ s`, with `D²u` `α`-Hölder with constant `H` on `s`, `α ≤ 1`, and `‖u‖ ≤ M` on `s`. If `x`
-lies in the closed half-space `{z | c ≤ ⟪z, ν⟫}` and the part of the closed ball of radius `4 ε`
-about `x` in that half-space lies in `s`, then `‖Du(x)‖ ≤ 5 M / ε + 11 H ε^(1 + α)` and
-`‖D²u(x)‖ ≤ 2 M / ε² + 5 H ε^α`, since the closed ball of radius `2 ε` about `x + (2 ε / ‖ν‖) ν`
-lies in that part. -/
+/-- *Interpolation up to a flat boundary.* Let $`\nu \ne 0`, and let {lean}`u` be $`C^2` on an open
+set $`U \supseteq s`, with $`D^2u` {lean}`α`-Hölder with constant {lean}`H` on {lean}`s`,
+$`\alpha \le 1`, and $`\|u\| \le M` on {lean}`s`. If {lean}`x` lies in the closed half-space
+$`\{z \mid c \le \langle z, \nu \rangle\}` and the part of the closed ball of radius
+$`4 \varepsilon` about {lean}`x` in that half-space lies in {lean}`s`, then
+$`\|Du(x)\| \le 5 M / \varepsilon + 11 H \varepsilon^{1 + \alpha}` and
+$`\|D^2u(x)\| \le 2 M / \varepsilon^2 + 5 H \varepsilon^{\alpha}`, since the closed ball of radius
+$`2 \varepsilon` about $`x + (2 \varepsilon / \|\nu\|) \nu` lies in that part. -/
 theorem norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_halfSpace [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {U s : Set E} {u : E → F} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U)
     (hsU : s ⊆ U) {H α : ℝ≥0} (hα1 : α ≤ 1) (hH : HolderOnWith H α (iteratedFDeriv ℝ 2 u) s)

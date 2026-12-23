@@ -11,18 +11,22 @@ public import Mathlib.Topology.MetricSpace.Holder
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Analysis.Holder.Leibniz
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gluing `C^{1,β}` extensions with a partition of unity
+# Gluing $`C^{1,\beta}` extensions with a partition of unity
 
-Let `s` be a closed subset of a finite-dimensional real normed space `E`, and suppose that a
-function `u` agrees on `s`, near each point of `s`, with a function that is `C¹` near that point
-with `β`-Hölder derivative, `β ≤ 1`. This file proves that `u` agrees on all of `s` with a single
-function `w` that is `C¹` on `E` and whose derivative is `β`-Hölder on a ball around every point
-(`IsClosed.exists_contDiff_eqOn_and_holderOnWith_fderiv`). This is the local-to-global step of
-extension theorems for `C^{1,β}` functions: the local extensions are glued with a smooth partition
-of unity subordinate to their domains, and the derivative of each product `ρᵢ gᵢ` is `β`-Hölder by
-the Leibniz rule (`ContDiff.eventually_holderOnWith_fderiv_smul`).
+Let $`s` be a closed subset of a finite-dimensional real normed space $`E`, and suppose that a
+function $`u` agrees on $`s`, near each point of $`s`, with a function that is $`C^1` near that
+point with $`\beta`-Hölder derivative, $`\beta \le 1`. This file proves that $`u` agrees on all of
+$`s` with a single function $`w` that is $`C^1` on $`E` and whose derivative is $`\beta`-Hölder on a
+ball around every point ({forward}`IsClosed.exists_contDiff_eqOn_and_holderOnWith_fderiv`). This is
+the local-to-global step of extension theorems for $`C^{1,\beta}` functions: the local extensions
+are glued with a smooth partition of unity subordinate to their domains, and the derivative of each
+product $`\rho_i g_i` is $`\beta`-Hölder by the Leibniz rule
+({name}`ContDiff.eventually_holderOnWith_fderiv_smul`).
 -/
 
 public section
@@ -33,11 +37,11 @@ open scoped Topology NNReal ContDiff Manifold
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Gluing `C^{1,β}` extensions.** Let `s` be a closed subset of a finite-dimensional real
-normed space and `β ≤ 1`. Suppose that near every point `x` of `s`, `u` agrees on `s` with a
-function `g` that is `C¹` on a neighbourhood `U` of `x`, with `β`-Hölder derivative on `U`. Then
-`u` agrees on `s` with a function `w` that is `C¹` on the whole space and whose derivative is
-`β`-Hölder on a ball around every point. -/
+/-- *Gluing $`C^{1,\beta}` extensions.* Let {lean}`s` be a closed subset of a finite-dimensional
+real normed space and $`\beta \le 1`. Suppose that near every point $`x` of {lean}`s`, {lean}`u`
+agrees on {lean}`s` with a function $`g` that is $`C^1` on a neighbourhood $`U` of $`x`, with
+{lean}`β`-Hölder derivative on $`U`. Then {lean}`u` agrees on {lean}`s` with a function $`w` that is
+$`C^1` on the whole space and whose derivative is {lean}`β`-Hölder on a ball around every point. -/
 theorem IsClosed.exists_contDiff_eqOn_and_holderOnWith_fderiv {s : Set E} (hs : IsClosed s)
     {u : E → F} {β : ℝ≥0} (hβ : β ≤ 1)
     (hloc : ∀ x ∈ s, ∃ U ∈ 𝓝 x, ∃ g : E → F, ContDiffOn ℝ 1 g U ∧

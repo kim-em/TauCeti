@@ -7,24 +7,30 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gram matrix as the matrix of the inner product
 
-The matrix of the inner product `innerₛₗ 𝕜` in a basis `b`, as computed by Mathlib's
-`LinearMap.toMatrix₂`, is the Gram matrix `Matrix.gram 𝕜 b` of `b`, with entries `⟪b i, b j⟫`
-(`Module.Basis.toMatrix₂_innerₛₗ`). This holds over `ℝ` and `ℂ` alike, in any semi-inner product
-space. Over `ℝ` it reads `LinearMap.BilinForm.toMatrix b (innerₗ E) = Matrix.gram ℝ b`
-(`LinearMap.BilinForm.toMatrix_innerₗ`), which is the form in which Gram matrices enter the
+The matrix of the inner product {name}`innerₛₗ` over 𝕜 in a basis $`b`, as computed by Mathlib's
+{name}`LinearMap.toMatrix₂`, is the Gram matrix $`\operatorname{gram}(\Bbbk, b)` of $`b`, with
+entries $`\langle b(i), b(j) \rangle` ({forward}`Module.Basis.toMatrix₂_innerₛₗ`). This holds over
+$`\mathbb{R}` and $`\mathbb{C}` alike, in any semi-inner product space. Over $`\mathbb{R}` it reads
+{lean}`∀ {ι : Type} [Fintype ι] [DecidableEq ι] (E : Type) [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] (b : Module.Basis ι ℝ E), LinearMap.BilinForm.toMatrix b (innerₗ E) = Matrix.gram ℝ b`
+({forward}`LinearMap.BilinForm.toMatrix_innerₗ`), which is the form in which Gram matrices enter the
 bilinear-form API, for instance through dual bases. In an orthonormal basis it is the identity
-matrix (`LinearMap.BilinForm.toMatrix_innerₗ_orthonormalBasis`).
+matrix ({forward}`LinearMap.BilinForm.toMatrix_innerₗ_orthonormalBasis`).
 
 The Gram matrix of the sum of two families that are pairwise orthogonal across the two families is
-the sum of their Gram matrices (`Matrix.gram_add_of_inner_eq_zero`).
+the sum of their Gram matrices ({forward}`Matrix.gram_add_of_inner_eq_zero`).
 
-For two families `u` and `v` of real unit vectors, the increments `A p p + A q q - 2 A p q` of the
-entrywise product `gram ℝ u ⊙ gram ℝ v` are at most those of the sum `gram ℝ u + gram ℝ v`
-(`Matrix.gram_hadamard_gram_increment_le_gram_add_gram_increment`).
+For two families $`u` and $`v` of real unit vectors, the increments $`A(p, p) + A(q, q) - 2 A(p, q)`
+of the entrywise product
+$`\operatorname{gram}(\mathbb{R}, u) \odot \operatorname{gram}(\mathbb{R}, v)` are at most those of
+the sum $`\operatorname{gram}(\mathbb{R}, u) + \operatorname{gram}(\mathbb{R}, v)`
+({forward}`Matrix.gram_hadamard_gram_increment_le_gram_add_gram_increment`).
 -/
 
 public section
@@ -33,14 +39,14 @@ open scoped InnerProductSpace
 
 variable {𝕜 E ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The matrix of the inner product in a basis `b` is the Gram matrix of `b`. -/
+/-- The matrix of the inner product in a basis {lean}`b` is the Gram matrix of {lean}`b`. -/
 theorem Module.Basis.toMatrix₂_innerₛₗ [RCLike 𝕜] [SeminormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] (b : Module.Basis ι 𝕜 E) :
     LinearMap.toMatrix₂ b b (innerₛₗ 𝕜) = Matrix.gram 𝕜 b := by
   ext k l
   rw [LinearMap.toMatrix₂_apply, innerₛₗ_apply_apply, Matrix.gram_apply]
 
-/-- The matrix of the real inner product in a basis `b` is the Gram matrix of `b`. -/
+/-- The matrix of the real inner product in a basis {lean}`b` is the Gram matrix of {lean}`b`. -/
 theorem LinearMap.BilinForm.toMatrix_innerₗ [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
     (b : Module.Basis ι ℝ E) : toMatrix b (innerₗ E) = Matrix.gram ℝ b :=
   b.toMatrix₂_innerₛₗ
@@ -63,9 +69,11 @@ theorem Matrix.gram_add_of_inner_eq_zero {ι 𝕜 E : Type*} [RCLike 𝕜]
   simp [Pi.add_apply, inner_add_left, inner_add_right, h i j, h']
 
 open scoped Matrix RealInnerProductSpace in
-/-- For unit vectors, the increments of `gram ℝ u ⊙ gram ℝ v` are at most those of
-`gram ℝ u + gram ℝ v`: with `a = ⟪u p, u q⟫ ≤ 1` and `b = ⟪v p, v q⟫ ≤ 1` they read
-`2 - 2 a b ≤ 4 - 2 a - 2 b`. -/
+/-- For unit vectors, the increments of
+$`\operatorname{gram}(\mathbb{R}, u) \odot \operatorname{gram}(\mathbb{R}, v)` are at most those of
+$`\operatorname{gram}(\mathbb{R}, u) + \operatorname{gram}(\mathbb{R}, v)`: with
+$`a = \langle u(p), u(q) \rangle \le 1` and $`b = \langle v(p), v(q) \rangle \le 1` they read
+$`2 - 2 a b \le 4 - 2 a - 2 b`. -/
 theorem Matrix.gram_hadamard_gram_increment_le_gram_add_gram_increment {ι E F : Type*}
     [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [SeminormedAddCommGroup F]
     [InnerProductSpace ℝ F] {u : ι → E} {v : ι → F} (hu : ∀ p, ‖u p‖ = 1)

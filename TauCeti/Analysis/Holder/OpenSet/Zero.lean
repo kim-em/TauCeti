@@ -6,24 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Holder.OpenSet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order-zero Hölder space on an open set
 
-For an open set `Ω` of a real normed space `E`, an element of `C^{0,α}(Ω, F)`
-(`TauCeti.CkHolderSpaceOn 0 α Ω F`) is a single bounded `α`-Hölder field of `0`-multilinear
-maps on `Ω`, with norm its supremum norm plus its Hölder seminorm. Identifying `0`-multilinear
-maps with their values, this is exactly the bounded Hölder space `TauCeti.HolderSpace α Ω F` on
-the subtype `Ω`, with the same norm. This file records that identification as a linear isometry
-equivalence. It lets the pointwise operations on `HolderSpace` and on `CkHolderSpaceOn` be used
-together, for instance to land in `C^{0,α}(Ω)` with `ContinuousLinearMap.compCkHolderOn₂`.
+For an open set $`\Omega` of a real normed space $`E`, an element of $`C^{0,\alpha}(\Omega, F)`
+($`\operatorname{CkHolderSpaceOn}(0, \alpha, \Omega, F)`) is a single bounded $`\alpha`-Hölder field
+of $`0`-multilinear maps on $`\Omega`, with norm its supremum norm plus its Hölder seminorm.
+Identifying $`0`-multilinear maps with their values, this is exactly the bounded Hölder space
+$`\operatorname{HolderSpace}(\alpha, \Omega, F)` on the subtype $`\Omega`, with the same norm. This
+file records that identification as a linear isometry equivalence. It lets the pointwise operations
+on {forward_lean (ns := TauCeti.CkHolderSpaceOn)}`HolderSpace` and on
+{forward_lean (ns := TauCeti.CkHolderSpaceOn)}`CkHolderSpaceOn` be used together, for instance to
+land in $`C^{0,\alpha}(\Omega)` with
+{name (scope := "TauCeti.Analysis.Holder.Product")}`ContinuousLinearMap.compCkHolderOn₂`.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.zeroEquivHolderSpace`: the isometric identification
-  `C^{0,α}(Ω, F) ≃ₗᵢ[ℝ] HolderSpace α Ω F`, which does not change values
-  (`TauCeti.CkHolderSpaceOn.zeroEquivHolderSpace_apply`,
-  `TauCeti.CkHolderSpaceOn.zeroEquivHolderSpace_symm_apply`).
+* {forward}`TauCeti.CkHolderSpaceOn.zeroEquivHolderSpace`: the isometric identification a linear
+  isometry equivalence (over $`\mathbb{R}`) between $`C^{0,\alpha}(\Omega, F)` and
+  {name (full := TauCeti.HolderSpace)}`HolderSpace` $`\alpha\ \Omega\ F`, which does not change
+  values ({forward}`TauCeti.CkHolderSpaceOn.zeroEquivHolderSpace_apply`,
+  {forward}`TauCeti.CkHolderSpaceOn.zeroEquivHolderSpace_symm_apply`).
 -/
 
 public noncomputable section
@@ -36,7 +43,8 @@ namespace TauCeti.CkHolderSpaceOn
 variable {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The values of an element of `C^{0,α}(Ω)`, as a bounded Hölder function on `Ω`. -/
+/-- The values of an element of $`C^{0,\alpha}(\Omega)`, as a bounded Hölder function on {lean}`Ω`.
+-/
 private def toHolderSpaceL : CkHolderSpaceOn 0 α Ω F →L[ℝ] HolderSpace α Ω F :=
   HolderSpace.compLeftL
       (continuousMultilinearCurryFin0 ℝ E F).toLinearIsometry.toContinuousLinearMap ∘L
@@ -88,20 +96,20 @@ private theorem surjective_toHolderSpaceL :
     (by exact_mod_cast contDiffOn_zero.2 hcont) hbdd hholder, HolderSpace.ext fun x ↦ by
       rw [toHolderSpaceL_apply, ofContDiffOn_apply, Subtype.val_injective.extend_apply]⟩
 
-/-- The identification of `C^{0,α}(Ω, F)` with the bounded `α`-Hölder functions on `Ω`: an element
-is sent to its values. It preserves the norm. -/
+/-- The identification of $`C^{0,\alpha}(\Omega, F)` with the bounded {lean}`α`-Hölder functions on
+{lean}`Ω`: an element is sent to its values. It preserves the norm. -/
 def zeroEquivHolderSpace : CkHolderSpaceOn 0 α Ω F ≃ₗᵢ[ℝ] HolderSpace α Ω F :=
   LinearIsometryEquiv.ofSurjective
     { toLinearMap := (toHolderSpaceL (α := α) (Ω := Ω) (F := F)).toLinearMap
       norm_map' := norm_toHolderSpaceL } surjective_toHolderSpaceL
 
-/-- The identification `zeroEquivHolderSpace` does not change values. -/
+/-- The identification {name}`zeroEquivHolderSpace` does not change values. -/
 @[simp]
 theorem zeroEquivHolderSpace_apply (f : CkHolderSpaceOn 0 α Ω F) (x : Ω) :
     zeroEquivHolderSpace f x = f x :=
   toHolderSpaceL_apply f x
 
-/-- The inverse of `zeroEquivHolderSpace` does not change values. -/
+/-- The inverse of {name}`zeroEquivHolderSpace` does not change values. -/
 @[simp]
 theorem zeroEquivHolderSpace_symm_apply (f : HolderSpace α Ω F) (x : Ω) :
     zeroEquivHolderSpace.symm f x = f x := by

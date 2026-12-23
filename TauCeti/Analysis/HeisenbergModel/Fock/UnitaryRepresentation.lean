@@ -17,26 +17,27 @@ set_option doc.verso true
 Let $`\mathcal{B}` be the Bargmann space of entire functions on $`\iota \to \mathbb{C}`
 ({name}`TauCeti.Fock.bargmannSpace`) and $`\mathfrak{b} : \mathcal{F}(\varepsilon) \to \mathcal{B}`
 the Bargmann map ({name}`TauCeti.Fock.bargmannL2`). The map $`\mathfrak{b}` carries the inner
-product `⟨·, ·⟩` of the Fock space to that of $`\mathcal{B}` and has dense range. So every operator
-$`T` of $`\mathcal{F}(\varepsilon)` that preserves `⟨·, ·⟩` gives a bounded operator of
-$`\mathcal{B}`, the unique one sending $`\mathfrak{b} v` to `𝔟 (T v)`.
+product $`\langle\cdot, \cdot\rangle` of the Fock space to that of $`\mathcal{B}` and has dense
+range. So every operator $`T` of $`\mathcal{F}(\varepsilon)` that preserves
+$`\langle\cdot, \cdot\rangle` gives a bounded operator of $`\mathcal{B}`, the unique one sending
+$`\mathfrak{b} v` to $`\mathfrak{b}(T v)`.
 
 * The Heisenberg representation $`\varrho_{\mathcal{B}}` of $`\mathcal{B}` is the transport of the
   Heisenberg representation $`\varrho_{\mathcal{H}}` of the completion $`\mathcal{H}` of
   $`\mathcal{F}(\varepsilon)` along the unitary isomorphism $`\mathcal{H} \simeq \mathcal{B}`
   extending $`\mathfrak{b}`. Its operators $`\varrho_{\mathcal{B}}(y)` send $`\mathfrak{b} v` to
   $`\mathfrak{b} (\varrho(y) v)` and act on entire functions by
-  `(ϱ_ℬ(y) F)(z) = exp (∑ i, conj (ζ(y) i) z i - |y|² / 2) F(z - ζ(y))`, where $`\zeta` is the
-  holomorphic coordinate map. The constant function $`\mathfrak{b} e = 1` is a vacuum vector of
-  $`\varrho_{\mathcal{B}}`: $`\langle1, \varrho_{\mathcal{B}}(y) 1\rangle = e(y)` for the Gaussian
-  `e(y) = exp (-|y|² / 2)`.
+  $`(\varrho_{\mathcal{B}}(y) F)(z) = \exp\left(\sum_i \overline{\zeta(y)_i} z_i - |y|^2 / 2\right) F(z - \zeta(y))`,
+  where $`\zeta` is the holomorphic coordinate map. The constant function $`\mathfrak{b} e = 1` is a
+  vacuum vector of $`\varrho_{\mathcal{B}}`: $`\langle1, \varrho_{\mathcal{B}}(y) 1\rangle = e(y)`
+  for the Gaussian $`e(y) = \exp(-|y|^2 / 2)`.
 * The Weil operators $`\omega_{\varepsilon}(u)`, $`u \in U(\varepsilon)`, give a homomorphism
   $`\omega_{\mathcal{B}}` from $`U(\varepsilon)` to the unitary operators of $`\mathcal{B}`:
   $`\omega_{\mathcal{B}}(u^{-1})` is the adjoint of $`\omega_{\mathcal{B}}(u)` because
-  $`\omega_{\varepsilon}(u^{-1})` is the adjoint of $`\omega_{\varepsilon}(u)` for `⟨·, ·⟩`. It is
-  continuous into the unitary group with the strong operator topology, since
-  $`u \mapsto \mathfrak{b} (\omega_{\varepsilon}(u) v)` is continuous and the range of
-  $`\mathfrak{b}` is dense. The unitary isomorphism $`U : \mathcal{H} \simeq \mathcal{B}` carries
+  $`\omega_{\varepsilon}(u^{-1})` is the adjoint of $`\omega_{\varepsilon}(u)` for
+  $`\langle\cdot, \cdot\rangle`. It is continuous into the unitary group with the strong operator
+  topology, since $`u \mapsto \mathfrak{b} (\omega_{\varepsilon}(u) v)` is continuous and the range
+  of $`\mathfrak{b}` is dense. The unitary isomorphism $`U : \mathcal{H} \simeq \mathcal{B}` carries
   the Weil representation $`\omega_{\mathcal{H}}` of $`\mathcal{H}` to $`\omega_{\mathcal{B}}`:
   $`\omega_{\mathcal{B}}(u) U = U \omega_{\mathcal{H}}(u)`.
 * $`\omega_{\mathcal{B}}(u) \varrho_{\mathcal{B}}(y) = \varrho_{\mathcal{B}}(u \cdot y) \omega_{\mathcal{B}}(u)`,
@@ -52,7 +53,7 @@ $`\mathcal{B}`, the unique one sending $`\mathfrak{b} v` to `𝔟 (T v)`.
 * {forward}`TauCeti.Fock.bargmannWeilRep`: the unitary representation $`\omega_{\mathcal{B}}` of
   $`U(\varepsilon)` on $`\mathcal{B}`.
 * {forward}`TauCeti.Fock.bargmannWeilStrongUnitary`: $`\omega_{\mathcal{B}}` with values in
-  `TauCeti.StrongUnitary ℂ ℬ`.
+  {name}`TauCeti.StrongUnitary` ℂ ℬ, over $`\mathbb{C}` and on $`\mathcal{B}`.
 
 ## Main results
 
@@ -107,7 +108,8 @@ private theorem continuousLinearMap_ext_bargmannL2 (ε : ι → ℤˣ)
     (h : ∀ v : FockSpace ε, A (bargmannL2 ε v) = B (bargmannL2 ε v)) : A = B :=
   DFunLike.coe_injective <| denseRange_bargmannL2.equalizer A.continuous B.continuous (funext h)
 
-/-- An operator of the Fock space that preserves `⟨·, ·⟩` preserves the norm of $`\mathfrak{b} v`.
+/-- An operator of the Fock space that preserves $`\langle\cdot, \cdot\rangle` preserves the norm of
+$`\mathfrak{b} v`.
 -/
 private theorem norm_bargmannL2_eq {T : FockSpace ε →L[ℂ] FockSpace ε}
     (hT : ∀ v, innerSL (T v) (T v) = innerSL v v) (v : FockSpace ε) :
@@ -116,22 +118,23 @@ private theorem norm_bargmannL2_eq {T : FockSpace ε →L[ℂ] FockSpace ε}
     inner_bargmannL2, hT]
 
 variable (ε) in
-/-- The continuous extension to $`\mathcal{B}` of `𝔟 v ↦ 𝔟 (T v)`. When {lean}`T` preserves `⟨·, ·⟩`
-it sends $`\mathfrak{b} v` to `𝔟 (T v)` (`extendOp_bargmannL2`). -/
+/-- The continuous extension to $`\mathcal{B}` of $`\mathfrak{b} v \mapsto \mathfrak{b}(T v)`. When
+{lean}`T` preserves $`\langle\cdot, \cdot\rangle` it sends $`\mathfrak{b} v` to $`\mathfrak{b}(T v)`
+({forward}`TauCeti.Fock.extendOp_bargmannL2`). -/
 private def extendOp (T : FockSpace ε →L[ℂ] FockSpace ε) :
     bargmannSpace ι →L[ℂ] bargmannSpace ι :=
   ((bargmannL2 ε).comp T.toLinearMap).extendOfNorm (bargmannL2 ε)
 
-/-- The extension of an operator {lean}`T` that preserves `⟨·, ·⟩` sends $`\mathfrak{b} v` to
-`𝔟 (T v)`. -/
+/-- The extension of an operator {lean}`T` that preserves $`\langle\cdot, \cdot\rangle` sends
+$`\mathfrak{b} v` to $`\mathfrak{b}(T v)`. -/
 private theorem extendOp_bargmannL2 {T : FockSpace ε →L[ℂ] FockSpace ε}
     (hT : ∀ v, innerSL (T v) (T v) = innerSL v v) (v : FockSpace ε) :
     extendOp ε T (bargmannL2 ε v) = bargmannL2 ε (T v) :=
   LinearMap.extendOfNorm_eq denseRange_bargmannL2
     ⟨1, fun w ↦ by simpa using (norm_bargmannL2_eq hT w).le⟩ v
 
-/-- If {lean}`S` is the adjoint of {lean}`T` for `⟨·, ·⟩`, the extension of {lean}`S` is the adjoint
-of that of {lean}`T`. -/
+/-- If {lean}`S` is the adjoint of {lean}`T` for $`\langle\cdot, \cdot\rangle`, the extension of
+{lean}`S` is the adjoint of that of {lean}`T`. -/
 private theorem inner_extendOp {T S : FockSpace ε →L[ℂ] FockSpace ε}
     (hT : ∀ v, innerSL (T v) (T v) = innerSL v v) (hS : ∀ v, innerSL (S v) (S v) = innerSL v v)
     (hTS : ∀ v w, innerSL (T v) w = innerSL v (S w)) (f g : bargmannSpace ι) :
@@ -195,7 +198,8 @@ theorem bargmannHeisenbergRep_bargmannL2 (y : ι → ℂ) (v : FockSpace ε) :
   simp [bargmannHeisenbergRep_eq_conj]
 
 /-- *The Heisenberg operators on entire functions*: the entire representative of
-$`\varrho_{\mathcal{B}}(y) F` is `z ↦ exp (∑ i, conj (ζ(y) i) z i - |y|² / 2) F(z - ζ(y))`. -/
+$`\varrho_{\mathcal{B}}(y) F` is
+$`z \mapsto \exp\left(\sum_i \overline{\zeta(y)_i} z_i - |y|^2 / 2\right) F(z - \zeta(y))`. -/
 theorem representative_bargmannHeisenbergRep (y : ι → ℂ) (f : bargmannSpace ι) (z : ι → ℂ) :
     BargmannSpace.representative (bargmannHeisenbergRep ε y f) z =
       cexp (∑ i, conj (holomorphicCoord ε y i) * z i - (∑ i, (‖y i‖ : ℂ) ^ 2) / 2) *
@@ -324,7 +328,7 @@ theorem continuous_bargmannWeilRep_apply (f : bargmannSpace ι) :
 /-- *The vacuum vector of the Bargmann space*: the constant function $`\mathfrak{b} e = 1` is a
 vacuum vector of the Heisenberg operators of $`\mathcal{B}`,
 $`\langle\mathfrak{b} e, \varrho_{\mathcal{B}}(y) (\mathfrak{b} e)\rangle = e(y)` for the Gaussian
-`e(y) = exp (-|y|² / 2)`. -/
+$`e(y) = \exp(-|y|^2 / 2)`. -/
 theorem inner_bargmannL2_vacuum_bargmannHeisenbergRep (y : ι → ℂ) :
     ⟪bargmannL2 ε (vacuum : FockSpace ε),
         bargmannHeisenbergRep ε y (bargmannL2 ε vacuum)⟫_ℂ = gaussian ι y := by

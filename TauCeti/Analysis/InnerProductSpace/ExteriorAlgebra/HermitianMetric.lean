@@ -9,53 +9,66 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Complexification
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.SesquilinearForm
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Subspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean exterior Gram metric and its complexification
 
-Let `V` be a real inner product space (not necessarily finite-dimensional). The Euclidean inner
-product `innerₗ V` induces the orthogonal direct-sum Gram form `(innerₗ V).sesqExteriorAlgebra` on
-`ExteriorAlgebra ℝ V`, which is symmetric and strictly positive definite without any
-finite-dimensionality assumption on `V` and agrees with the wedge-basis form of any finite
-orthonormal basis `b` of `V`.
+Let $`V` be a real inner product space (not necessarily finite-dimensional). The Euclidean inner
+product {name}`innerₗ` $`V` induces the orthogonal direct-sum Gram form
+{name}`LinearMap.sesqExteriorAlgebra` of {name}`innerₗ` $`V` on the exterior algebra
+$`\Lambda_{\mathbb{R}} V` ({name}`ExteriorAlgebra`), which is symmetric and strictly positive
+definite without any finite-dimensionality assumption on $`V` and agrees with the wedge-basis form
+of any finite orthonormal basis $`b` of $`V`.
 
 Identifying the basis-free complexified Euclidean exterior Gram metric
-`LinearMap.BilinForm.sesqComplexification (innerₗ V).sesqExteriorAlgebra` on
-`ℂ ⊗[ℝ] ExteriorAlgebra ℝ V` with the orthonormal wedge-basis Hermitian form on
-`ExteriorAlgebra ℂ (ℂ ⊗[ℝ] V)` turns coordinate Clifford/Hilbert–Schmidt trace identities into
-basis-free metric comparisons for spinor endomorphisms (`AlgEquiv.cliffordFormsEquivEnd`) and
-spinor tensors (`AlgEquiv.cliffordFormsEquivTensor`):
+{name}`LinearMap.BilinForm.sesqComplexification` of {name}`LinearMap.sesqExteriorAlgebra` of
+{name}`innerₗ` $`V` on $`\mathbb{C} \otimes_{\mathbb{R}} \Lambda_{\mathbb{R}} V` with the
+orthonormal wedge-basis Hermitian form on $`\Lambda_{\mathbb{C}}(\mathbb{C} \otimes_{\mathbb{R}} V)`
+turns coordinate Clifford/Hilbert–Schmidt trace
+identities into basis-free metric comparisons for spinor endomorphisms
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.SpinorForms.Basic")}`AlgEquiv.cliffordFormsEquivEnd`)
+and spinor tensors
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.SpinorForms.Basic")}`AlgEquiv.cliffordFormsEquivTensor`):
 
-* `(innerₗ V).sesqExteriorAlgebra` is symmetric and strictly positive definite on
-  `ExteriorAlgebra ℝ V`, and agrees with the wedge-basis form of any finite orthonormal basis;
-* `LinearMap.BilinForm.sesqComplexification (innerₗ V).sesqExteriorAlgebra` is Hermitian and
-  strictly positive definite on `ℂ ⊗[ℝ] ExteriorAlgebra ℝ V` without finite-dimensionality on `V`;
-* under `ExteriorAlgebra.baseChangeEquiv ℝ V ℂ`, the Hermitian form making
-  `(b.toBasis.baseChange ℂ).ExteriorAlgebra` orthonormal pulls back to
-  `LinearMap.BilinForm.sesqComplexification (innerₗ V).sesqExteriorAlgebra`, independent of `b`.
+* {name}`LinearMap.sesqExteriorAlgebra` of {name}`innerₗ` $`V` is symmetric and strictly positive
+  definite on $`\Lambda_{\mathbb{R}} V`, and agrees with the wedge-basis form of any finite
+  orthonormal basis;
+* {name}`LinearMap.BilinForm.sesqComplexification` of {name}`LinearMap.sesqExteriorAlgebra` of
+  {name}`innerₗ` $`V` is Hermitian and strictly positive definite on
+  $`\mathbb{C} \otimes_{\mathbb{R}} \Lambda_{\mathbb{R}} V` without finite-dimensionality on $`V`;
+* under {name}`ExteriorAlgebra.baseChangeEquiv` (for $`V`, from $`\mathbb{R}` to $`\mathbb{C}`),
+  the Hermitian form making the wedge basis ({name}`Module.Basis.ExteriorAlgebra`) of the
+  complexification ({name}`Module.Basis.baseChange`) of $`b` orthonormal pulls back to
+  {name}`LinearMap.BilinForm.sesqComplexification` of {name}`LinearMap.sesqExteriorAlgebra` of
+  {name}`innerₗ` $`V`, independent of $`b`.
 
 ## Main results
 
-* `OrthonormalBasis.toLinearMap₂_toBasis_exteriorAlgebra_one`: the wedge-basis real bilinear form
-  of a finite orthonormal basis `b` is `(innerₗ V).sesqExteriorAlgebra`.
-* `ExteriorAlgebra.isSymm_sesqExteriorAlgebra_innerₗ`,
-  `ExteriorAlgebra.posDef_toQuadraticMap_sesqExteriorAlgebra_innerₗ`, and
-  `ExteriorAlgebra.sesqExteriorAlgebra_innerₗ_self_eq_zero_iff`: symmetry, positive definiteness,
-  and definiteness of `(innerₗ V).sesqExteriorAlgebra` without finite-dimensionality on `V`.
-* `OrthonormalBasis.toLinearMapₛₗ₂_baseChange_complex_exteriorAlgebra_one` and
-  `OrthonormalBasis.toLinearMapₛₗ₂_baseChange_complex_exteriorAlgebra_baseChangeEquiv`:
+* {forward}`OrthonormalBasis.toLinearMap₂_toBasis_exteriorAlgebra_one`: the wedge-basis real
+  bilinear form of a finite orthonormal basis $`b` is {name}`LinearMap.sesqExteriorAlgebra` of
+  {name}`innerₗ` $`V`.
+* {forward}`ExteriorAlgebra.isSymm_sesqExteriorAlgebra_innerₗ`,
+  {forward}`ExteriorAlgebra.posDef_toQuadraticMap_sesqExteriorAlgebra_innerₗ`, and
+  {forward}`ExteriorAlgebra.sesqExteriorAlgebra_innerₗ_self_eq_zero_iff`: symmetry, positive
+  definiteness, and definiteness of {name}`LinearMap.sesqExteriorAlgebra` of {name}`innerₗ` $`V`
+  without finite-dimensionality on $`V`.
+* {forward}`OrthonormalBasis.toLinearMapₛₗ₂_baseChange_complex_exteriorAlgebra_one` and
+  {forward}`OrthonormalBasis.toLinearMapₛₗ₂_baseChange_complex_exteriorAlgebra_baseChangeEquiv`:
   identification of the complexified orthonormal wedge-basis form with the complexified
   Euclidean exterior Gram metric.
-* `ExteriorAlgebra.isSymm_sesqComplexification_sesqExteriorAlgebra_innerₗ`,
-  `ExteriorAlgebra.sesqComplexification_sesqExteriorAlgebra_innerₗ_self_pos`, and
-  `ExteriorAlgebra.sesqComplexification_sesqExteriorAlgebra_innerₗ_self_eq_zero_iff`: Hermitian
-  symmetry, strict positive definiteness, and definiteness of the complexified Euclidean exterior
-  Gram metric.
+* {forward}`ExteriorAlgebra.isSymm_sesqComplexification_sesqExteriorAlgebra_innerₗ`,
+  {forward}`ExteriorAlgebra.sesqComplexification_sesqExteriorAlgebra_innerₗ_self_pos`, and
+  {forward}`ExteriorAlgebra.sesqComplexification_sesqExteriorAlgebra_innerₗ_self_eq_zero_iff`:
+  Hermitian symmetry, strict positive definiteness, and definiteness of the complexified Euclidean
+  exterior Gram metric.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific (2020),
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific (2020),
   §2.2.4.
 -/
 
@@ -68,8 +81,8 @@ namespace OrthonormalBasis
 
 variable {V I : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The real bilinear form making `b.toBasis.ExteriorAlgebra` orthonormal is
-`(innerₗ V).sesqExteriorAlgebra`. -/
+/-- The real bilinear form making {lean}`b.toBasis.ExteriorAlgebra` orthonormal is
+{lean}`(innerₗ V).sesqExteriorAlgebra`. -/
 theorem toLinearMap₂_toBasis_exteriorAlgebra_one [Fintype I] [LinearOrder I]
     (b : OrthonormalBasis I ℝ V) :
     Matrix.toLinearMap₂ b.toBasis.ExteriorAlgebra b.toBasis.ExteriorAlgebra
@@ -82,10 +95,10 @@ theorem toLinearMap₂_toBasis_exteriorAlgebra_one [Fintype I] [LinearOrder I]
   rw [Matrix.toLinearMapₛₗ₂_apply_basis] at h ⊢
   exact h
 
-/-- The Hermitian form on `ExteriorAlgebra ℂ (ℂ ⊗[ℝ] V)` making
-`(b.toBasis.baseChange ℂ).ExteriorAlgebra` orthonormal is
-`(LinearMap.BilinForm.sesqComplexification (innerₗ V)).sesqExteriorAlgebra`, independent of the
-orthonormal basis `b`. -/
+/-- The Hermitian form on {lean}`ExteriorAlgebra ℂ (ℂ ⊗[ℝ] V)` making
+{lean}`(b.toBasis.baseChange ℂ).ExteriorAlgebra` orthonormal is
+{lean}`(LinearMap.BilinForm.sesqComplexification (innerₗ V)).sesqExteriorAlgebra`, independent of
+the orthonormal basis {lean}`b`. -/
 theorem toLinearMapₛₗ₂_baseChange_complex_exteriorAlgebra_one [Fintype I] [LinearOrder I]
     (b : OrthonormalBasis I ℝ V) :
     toLinearMapₛₗ₂ (starRingEnd ℂ) (b.toBasis.baseChange ℂ).ExteriorAlgebra
@@ -93,9 +106,9 @@ theorem toLinearMapₛₗ₂_baseChange_complex_exteriorAlgebra_one [Fintype I] 
       (LinearMap.BilinForm.sesqComplexification (innerₗ V)).sesqExteriorAlgebra := by
   rw [Module.Basis.toLinearMapₛₗ₂_exteriorAlgebra_one, b.toLinearMapₛₗ₂_baseChange_complex]
 
-/-- Under `ExteriorAlgebra.baseChangeEquiv ℝ V ℂ`, the Hermitian wedge-basis form of an orthonormal
-basis `b` pulls back to
-`LinearMap.BilinForm.sesqComplexification (innerₗ V).sesqExteriorAlgebra`. -/
+/-- Under {lean}`ExteriorAlgebra.baseChangeEquiv ℝ V ℂ`, the Hermitian wedge-basis form of an
+orthonormal basis {lean}`b` pulls back to
+{lean}`LinearMap.BilinForm.sesqComplexification (innerₗ V).sesqExteriorAlgebra`. -/
 theorem toLinearMapₛₗ₂_baseChange_complex_exteriorAlgebra_baseChangeEquiv
     [Fintype I] [LinearOrder I] (b : OrthonormalBasis I ℝ V)
     (x y : ℂ ⊗[ℝ] ExteriorAlgebra ℝ V) :
@@ -113,13 +126,13 @@ namespace ExteriorAlgebra
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The real Euclidean exterior Gram form `(innerₗ V).sesqExteriorAlgebra` is symmetric. -/
+/-- The real Euclidean exterior Gram form {lean}`(innerₗ V).sesqExteriorAlgebra` is symmetric. -/
 theorem isSymm_sesqExteriorAlgebra_innerₗ :
     LinearMap.BilinForm.IsSymm (innerₗ V).sesqExteriorAlgebra :=
   LinearMap.BilinForm.isSymm_iff.mpr (isSymm_inner.sesqExteriorAlgebra fun _ ↦ rfl)
 
-/-- The real Euclidean exterior Gram form `(innerₗ V).sesqExteriorAlgebra` is positive definite
-(without any finite-dimensionality assumption on `V`). -/
+/-- The real Euclidean exterior Gram form {lean}`(innerₗ V).sesqExteriorAlgebra` is positive
+definite (without any finite-dimensionality assumption on {lean}`V`). -/
 theorem posDef_toQuadraticMap_sesqExteriorAlgebra_innerₗ :
     (LinearMap.BilinMap.toQuadraticMap (innerₗ V).sesqExteriorAlgebra).PosDef := by
   intro x hx
@@ -133,8 +146,8 @@ theorem posDef_toQuadraticMap_sesqExteriorAlgebra_innerₗ :
   exact (Matrix.toLinearMapₛₗ₂_one_self_nonneg b.toBasis.ExteriorAlgebra y).lt_of_ne'
     ((Matrix.toLinearMapₛₗ₂_one_self_eq_zero_iff b.toBasis.ExteriorAlgebra).not.mpr hy)
 
-/-- The real Euclidean exterior Gram form `(innerₗ V).sesqExteriorAlgebra` is definite: an element
-has zero self-pairing if and only if it is zero. -/
+/-- The real Euclidean exterior Gram form {lean}`(innerₗ V).sesqExteriorAlgebra` is definite: an
+element has zero self-pairing if and only if it is zero. -/
 @[simp]
 theorem sesqExteriorAlgebra_innerₗ_self_eq_zero_iff {x : ExteriorAlgebra ℝ V} :
     (innerₗ V).sesqExteriorAlgebra x x = 0 ↔ x = 0 :=
@@ -148,7 +161,8 @@ theorem isSymm_sesqComplexification_sesqExteriorAlgebra_innerₗ :
   LinearMap.BilinForm.IsSymm.sesqComplexification (isSymm_sesqExteriorAlgebra_innerₗ (V := V))
 
 /-- The complexified Euclidean exterior Gram metric is strictly positive definite on nonzero forms
-in `ℂ ⊗[ℝ] ExteriorAlgebra ℝ V` (without any finite-dimensionality assumption on `V`). -/
+in {lean}`ℂ ⊗[ℝ] ExteriorAlgebra ℝ V` (without any finite-dimensionality assumption on {lean}`V`).
+-/
 theorem sesqComplexification_sesqExteriorAlgebra_innerₗ_self_pos
     {x : ℂ ⊗[ℝ] ExteriorAlgebra ℝ V} (hx : x ≠ 0) :
     0 < LinearMap.BilinForm.sesqComplexification (innerₗ V).sesqExteriorAlgebra x x :=

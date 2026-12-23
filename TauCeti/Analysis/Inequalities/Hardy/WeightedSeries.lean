@@ -9,41 +9,50 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Analysis.MeanInequalities
 import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Analysis.SpecialFunctions.Pow.Absorb
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hardy's inequality for series with weights
 
-For `p > 1` and weights `wₙ ≥ 0`, the weighted means `αₙ = (∑_{k ≤ n} w k a k) / Wₙ` with
-`Wₙ = ∑_{k ≤ n} w k` satisfy
+For $`p > 1` and weights $`w_n \ge 0`, the weighted means
+$`\alpha_n = (\sum_{k \le n} w k a k) / W_n` with $`W_n = \sum_{k \le n} w k` satisfy
 
-`∑ₙ wₙ αₙ ^ p ≤ (p / (p - 1)) ^ p ∑ₙ wₙ aₙ ^ p`.
+$`\sum_n w_n \alpha_n^p \le (p / (p - 1))^p \sum_n w_n a_n^p`.
 
-The finite sections are stated for real `wₙ, aₙ ≥ 0`, and the series for arbitrary sequences in
-`ℝ≥0∞`, where weights `0` and `∞` are allowed. A mean with vanishing total weight is the junk value
-`0` (as is `0 / 0` in `ℝ` and in `ℝ≥0∞`); since it is multiplied by `wₙ = 0`, it does not enter.
-Taking `wₙ = 1` gives Hardy's inequality for finite sections (`TauCeti.sum_range_hardy_le`,
-`TauCeti.sum_range_hardy_rpow_le_mul_sum`).
+The finite sections are stated for real $`w_n, a_n \ge 0`, and the series for arbitrary sequences in
+$`\mathbb{R}\ge0\infty`, where weights $`0` and $`\infty` are allowed. A mean with vanishing total
+weight is the junk value $`0` (as is $`0 / 0` in $`\mathbb{R}` and in $`\mathbb{R}\ge0\infty`);
+since it is multiplied by $`w_n = 0`, it does not enter. Taking $`w_n = 1` gives Hardy's inequality
+for finite sections
+({name (scope := "TauCeti.Analysis.Inequalities.Hardy.Basic")}`TauCeti.sum_range_hardy_le`,
+{name (scope := "TauCeti.Analysis.Inequalities.Hardy.Basic")}`TauCeti.sum_range_hardy_rpow_le_mul_sum`).
 
 ## Main results
 
-* `TauCeti.sum_range_hardy_weighted_rpow_le_mul_sum`: Elliott's telescoped inequality with weights,
-  `(p - 1) ∑_{n < N} wₙ αₙ ^ p ≤ p ∑_{n < N} wₙ aₙ αₙ ^ (p - 1)` for `p ≥ 0`.
-* `TauCeti.sum_range_hardy_weighted_le`: the weighted inequality for finite sections.
-* `TauCeti.tsum_hardy_weighted_le`: the weighted inequality for series in `ℝ≥0∞`.
+* {forward}`TauCeti.sum_range_hardy_weighted_rpow_le_mul_sum`: Elliott's telescoped inequality with
+  weights, $`(p - 1) \sum_{n < N} w_n \alpha_n^p \le p \sum_{n < N} w_n a_n \alpha_n^{p - 1}` for
+  $`p \ge 0`.
+* {forward}`TauCeti.sum_range_hardy_weighted_le`: the weighted inequality for finite sections.
+* {forward}`TauCeti.tsum_hardy_weighted_le`: the weighted inequality for series in
+  $`\mathbb{R}\ge0\infty`.
 
 ## Proof route
 
-Elliott's proof with weights (Hardy–Littlewood–Pólya, p. 247). With `wₙ aₙ = Wₙ αₙ - Wₙ₋₁ αₙ₋₁`
-and Young's inequality `p αₙ ^ (p - 1) αₙ₋₁ ≤ (p - 1) αₙ ^ p + αₙ₋₁ ^ p`,
-`(p - 1) wₙ αₙ ^ p - p wₙ aₙ αₙ ^ (p - 1) ≤ Wₙ₋₁ αₙ₋₁ ^ p - Wₙ αₙ ^ p`, which telescopes.
-Hölder's inequality for the factors `wₙ ^ (1 / p) aₙ` and `wₙ ^ (1 - 1 / p) αₙ ^ (p - 1)` and
-absorption of `(∑ wₙ αₙ ^ p) ^ (1 - 1 / p)` give the finite sections. For the series in `ℝ≥0∞`,
-when `∑ wₙ aₙ ^ p` is finite every product `wₙ aₙ` is finite, the means up to the first infinite
-weight are those of the real parts, and the later means vanish.
+Elliott's proof with weights (Hardy–Littlewood–Pólya, p. 247). With
+$`w_n a_n = W_n \alpha_n - W_{n-1} \alpha_{n-1}` and Young's inequality
+$`p \alpha_n^{p - 1} \alpha_{n-1} \le (p - 1) \alpha_n^p + \alpha_{n-1}^p`,
+$`(p - 1) w_n \alpha_n^p - p w_n a_n \alpha_n^{p - 1} \le W_{n-1} \alpha_{n-1}^p - W_n \alpha_n^p`,
+which telescopes. Hölder's inequality for the factors $`w_n^{1 / p} a_n` and
+$`w_n^{1 - 1 / p} \alpha_n^{p - 1}` and absorption of $`(\sum w_n \alpha_n^p)^{1 - 1 / p}` give the
+finite sections. For the series in $`\mathbb{R}\ge0\infty`, when $`\sum w_n a_n^p` is finite every
+product $`w_n a_n` is finite, the means up to the first infinite weight are those of the real parts,
+and the later means vanish.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorem 332, p. 247.
 -/
 
@@ -54,9 +63,11 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Elliott's step with weights. With `Wₙ = ∑_{k < n} w k`, `βₙ = (∑_{k < n} w k a k) / Wₙ`,
-`p ≥ 1`, nonnegative weights and nonnegative `a k` for `k ≤ n`,
-`(p - 1) wₙ βₙ₊₁ ^ p - p wₙ aₙ βₙ₊₁ ^ (p - 1) ≤ Wₙ βₙ ^ p - Wₙ₊₁ βₙ₊₁ ^ p`. -/
+/-- Elliott's step with weights. With $`W_n = \sum_{k < n} w k`,
+$`\beta_n = (\sum_{k < n} w k a k) / W_n`, $`p \ge 1`, nonnegative weights and nonnegative $`a(k)`
+for $`k \le n`,
+$`(p - 1) w_n \beta_{n+1}^p - p w_n a_n \beta_{n+1}^{p - 1} \le W_n \beta_n^p - W_{n+1} \beta_{n+1}^p`.
+-/
 private theorem weighted_hardy_step {p : ℝ} (hp : 1 ≤ p) {w a : ℕ → ℝ} {n : ℕ}
     (hw : ∀ k ≤ n, 0 ≤ w k) (ha : ∀ k ≤ n, 0 ≤ a k) :
     (p - 1) * (w n * ((∑ k ∈ range (n + 1), w k * a k) / ∑ k ∈ range (n + 1), w k) ^ p) -
@@ -106,10 +117,11 @@ private theorem weighted_hardy_step {p : ℝ} (hp : 1 ≤ p) {w a : ℕ → ℝ}
   rw [key]
   nlinarith [mul_le_mul_of_nonneg_left hyoung' hV]
 
-/-- **Elliott's telescoped inequality with weights.** For `p ≥ 0`, every `N` and real numbers
-`wₙ, aₙ ≥ 0` for `n < N`, the weighted means `αₙ = (∑_{k ≤ n} w k a k) / ∑_{k ≤ n} w k` satisfy
-`(p - 1) ∑_{n < N} wₙ αₙ ^ p ≤ p ∑_{n < N} wₙ aₙ αₙ ^ (p - 1)`. A mean with vanishing total
-weight is `0`. -/
+/-- *Elliott's telescoped inequality with weights.* For $`p \ge 0`, every {lean}`N` and real numbers
+$`w_n, a_n \ge 0` for $`n < N`, the weighted means
+$`\alpha_n = (\sum_{k \le n} w k a k) / \sum_{k \le n} w k` satisfy
+$`(p - 1) \sum_{n < N} w_n \alpha_n^p \le p \sum_{n < N} w_n a_n \alpha_n^{p - 1}`. A mean with
+vanishing total weight is $`0`. -/
 theorem sum_range_hardy_weighted_rpow_le_mul_sum {p : ℝ} (hp : 0 ≤ p) {w a : ℕ → ℝ} {N : ℕ}
     (hw : ∀ n ∈ range N, 0 ≤ w n) (ha : ∀ n ∈ range N, 0 ≤ a n) :
     (p - 1) * ∑ n ∈ range N,
@@ -138,10 +150,11 @@ theorem sum_range_hardy_weighted_rpow_le_mul_sum {p : ℝ} (hp : 0 ≤ p) {w a :
   rw [sum_sub_distrib, ← mul_sum, ← mul_sum] at hsum
   linarith
 
-/-- **Hardy's inequality for weighted finite sections.** For `p > 1`, every `N` and real numbers
-`wₙ, aₙ ≥ 0` for `n < N`, the weighted means `αₙ = (∑_{k ≤ n} w k a k) / ∑_{k ≤ n} w k` satisfy
-`∑_{n < N} wₙ αₙ ^ p ≤ (p / (p - 1)) ^ p ∑_{n < N} wₙ aₙ ^ p`. A mean with vanishing total weight
-is `0`. -/
+/-- *Hardy's inequality for weighted finite sections.* For $`p > 1`, every {lean}`N` and real
+numbers $`w_n, a_n \ge 0` for $`n < N`, the weighted means
+$`\alpha_n = (\sum_{k \le n} w k a k) / \sum_{k \le n} w k` satisfy
+$`\sum_{n < N} w_n \alpha_n^p \le (p / (p - 1))^p \sum_{n < N} w_n a_n^p`. A mean with vanishing
+total weight is $`0`. -/
 theorem sum_range_hardy_weighted_le {p : ℝ} (hp : 1 < p) {w a : ℕ → ℝ} {N : ℕ}
     (hw : ∀ n ∈ range N, 0 ≤ w n) (ha : ∀ n ∈ range N, 0 ≤ a n) :
     ∑ n ∈ range N, w n * ((∑ k ∈ range (n + 1), w k * a k) / ∑ k ∈ range (n + 1), w k) ^ p ≤
@@ -186,9 +199,10 @@ theorem sum_range_hardy_weighted_le {p : ℝ} (hp : 1 < p) {w a : ℕ → ℝ} {
   rw [div_mul_eq_mul_div, le_div_iff₀ hp1]
   linarith [htel.trans (mul_le_mul_of_nonneg_left hhold hp0.le)]
 
-/-- One term of the weighted Hardy series in `ℝ≥0∞` is at most the corresponding real term for
-the real parts `w.toReal`, `a.toReal`, when every product `w k * a k` with `k ≤ n` is finite. An
-infinite weight among `w 0, …, w n` makes the weighted mean `0`. -/
+/-- One term of the weighted Hardy series in $`\mathbb{R}\ge0\infty` is at most the corresponding
+real term for the real parts {lean}`fun k => (w k).toReal`, {lean}`fun k => (a k).toReal`, when
+every product $`w(k) \cdot a(k)` with $`k \le n` is finite. An infinite weight among
+$`w 0, \ldots, w n` makes the weighted mean $`0`. -/
 private theorem weighted_hardy_term_le {p : ℝ} (hp : 0 < p) {w a : ℕ → ℝ≥0∞} {n : ℕ}
     (hwa : ∀ k ∈ range (n + 1), w k * a k ≠ ⊤) :
     w n * ((∑ k ∈ range (n + 1), w k * a k) / ∑ k ∈ range (n + 1), w k) ^ p ≤
@@ -218,11 +232,12 @@ private theorem weighted_hardy_term_le {p : ℝ} (hp : 0 < p) {w a : ℕ → ℝ
       fun k _ ↦ ENNReal.toReal_nonneg) hp.le,
     ← ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.toReal_ofReal ENNReal.toReal_nonneg]
 
-/-- **Hardy's inequality for weighted series.** For `p > 1` and all sequences `w`, `a` in `ℝ≥0∞`,
-the weighted means `αₙ = (∑_{k ≤ n} w k a k) / ∑_{k ≤ n} w k` satisfy
-`∑ₙ wₙ αₙ ^ p ≤ (p / (p - 1)) ^ p ∑ₙ wₙ aₙ ^ p`. A mean with vanishing total weight is `0`, one
-with infinite total weight is `0` when the weighted sum is finite, and weights `0` or `∞` are
-allowed. -/
+/-- *Hardy's inequality for weighted series.* For $`p > 1` and all sequences {lean}`w`, {lean}`a` in
+$`\mathbb{R}\ge0\infty`, the weighted means
+$`\alpha_n = (\sum_{k \le n} w k a k) / \sum_{k \le n} w k` satisfy
+$`\sum_n w_n \alpha_n^p \le (p / (p - 1))^p \sum_n w_n a_n^p`. A mean with vanishing total weight is
+$`0`, one with infinite total weight is $`0` when the weighted sum is finite, and weights $`0` or
+$`\infty` are allowed. -/
 theorem tsum_hardy_weighted_le {p : ℝ} (hp : 1 < p) (w a : ℕ → ℝ≥0∞) :
     ∑' n, w n * ((∑ k ∈ range (n + 1), w k * a k) / ∑ k ∈ range (n + 1), w k) ^ p ≤
       ENNReal.ofReal ((p / (p - 1)) ^ p) * ∑' n, w n * a n ^ p := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.ArrowTriangle.Basic
 
+set_option doc.verso true
+
 /-!
 # Constructing an arrow triangle from local descents
 
@@ -15,8 +17,12 @@ shared edges. Starting with the adjoint datum at the first edge of each row, ite
 update of the descent datum to obtain this compatibility. Injectivity of the first lift on the
 base forms gives trivial kernel for its composition with the first descent, by adjointness.
 
-The construction follows `New.Data.exists_isTriangle` in `New/Determinant/Chain/ChainNorms.lean`
-of [grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The construction follows the source's lemma on the existence of a triangle in
+[New/Determinant/Chain/ChainNorms.lean][ChainNorms] of
+[grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[ChainNorms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -26,10 +32,11 @@ open scoped InnerProductSpace
 
 namespace TauCeti.ArrowTriangle
 
-/-- Starting from a specified descent datum at the first edge of each row and an update `next`,
-choose a single family of descent data for the entire triangle. It suffices to check the two
-square laws and their moduli on consecutive data `p`, `next i n p`; the first edge must have
-adjointness, preservation of the base forms and injectivity of the lift on those forms.
+/-- Starting from a specified descent datum at the first edge of each row and an update
+{lean}`next`, choose a single family of descent data for the entire triangle. It suffices to check
+the two square laws and their moduli on consecutive data $`p`, $`\operatorname{next}(i, n, p)`; the
+first edge must have adjointness, preservation of the base forms and injectivity of the lift on
+those forms.
 
 The returned data satisfy the initial and successor equations as well as the triangle and
 square-moduli conditions, so that the same descent can be used in both adjacent squares. -/

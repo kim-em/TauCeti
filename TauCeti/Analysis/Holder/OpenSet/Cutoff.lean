@@ -8,36 +8,42 @@ module
 public import TauCeti.Analysis.Holder.Localization
 public import TauCeti.Analysis.Holder.OpenSet.Basic
 import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication of `C^{k,α}(Ω)` by smooth cutoffs
+# Multiplication of $`C^{k,\alpha}(\Omega)` by smooth cutoffs
 
-Let `Ω` be an open set of a real normed space `E`, and let `χ : E → ℝ` be a `C^{k+1}` function
-whose iterated derivatives through order `k + 1` are bounded by `N`, and whose support stays at
-distance `δ > 0` from the complement of `Ω`: the `δ`-thickening of `tsupport χ` lies in `Ω`. For
-`α ≤ 1`, multiplication by `χ` is a bounded linear map from `C^{k,α}(Ω, F)` to the whole-space
-Hölder space `C^{k,α}(E, F)`, of operator norm at most `2^k N (k + 8 + 2 δ^(-α))`
-(`TauCeti.CkHolderSpaceOn.cutoffSMulL`); its composition with restriction is a bounded operator on
-`C^{k,α}(Ω, F)` (`TauCeti.CkHolderSpaceOn.cutoffSMulOnL`).
+Let $`\Omega` be an open set of a real normed space $`E`, and let $`\chi : E \to \mathbb{R}` be a
+$`C^{k+1}` function whose iterated derivatives through order $`k + 1` are bounded by $`N`, and whose
+support stays at distance $`\delta > 0` from the complement of $`\Omega`: the $`\delta`-thickening
+of $`\operatorname{tsupport}(\chi)` lies in $`\Omega`. For $`\alpha \le 1`, multiplication by
+$`\chi` is a bounded linear map from $`C^{k,\alpha}(\Omega, F)` to the whole-space Hölder space
+$`C^{k,\alpha}(E, F)`, of operator norm at most $`2^k N (k + 8 + 2 \delta^{-\alpha})`
+({forward}`TauCeti.CkHolderSpaceOn.cutoffSMulL`); its composition with restriction is a bounded
+operator on $`C^{k,\alpha}(\Omega, F)` ({forward}`TauCeti.CkHolderSpaceOn.cutoffSMulOnL`).
 
-No convexity of `Ω` is needed, unlike for products of two elements of `C^{k,α}(Ω)`
-(`ContinuousLinearMap.compCkHolderOn₂`) or for the cutoff of local data on a convex set
-(`TauCeti.CkHolderSpace.cutoff`). The lower derivative fields of an element of `C^{k,α}(Ω)` need
-not be Hölder on `Ω` (across a slit they jump), but they are Lipschitz on every ball of radius
-`δ` centred in `tsupport χ`, since such a ball lies in `Ω` and is convex. So the Leibniz rule gives
-a Hölder bound for the `k`-th derivative of `χ f` between points at distance less than `δ`, and
-at larger distances the supremum bound suffices
-(`TauCeti.holderWith_iteratedFDeriv_cutoff_smul_of_thickening_subset`). The
-distance `δ` exists whenever `tsupport χ` is a compact subset of `Ω`
-(`IsCompact.exists_thickening_subset_open`), the case of the functions of a partition of unity
+No convexity of $`\Omega` is needed, unlike for products of two elements of $`C^{k,\alpha}(\Omega)`
+({name (scope := "TauCeti.Analysis.Holder.Product")}`ContinuousLinearMap.compCkHolderOn₂`) or for
+the cutoff of local data on a convex set ({name}`TauCeti.CkHolderSpace.cutoff`). The lower
+derivative fields of an element of $`C^{k,\alpha}(\Omega)` need not be Hölder on $`\Omega` (across a
+slit they jump), but they are Lipschitz on every ball of radius $`\delta` centred in
+$`\operatorname{tsupport}(\chi)`, since such a ball lies in $`\Omega` and is convex. So the Leibniz
+rule gives a Hölder bound for the $`k`-th derivative of $`\chi f` between points at distance less
+than $`\delta`, and at larger distances the supremum bound suffices
+({name}`TauCeti.holderWith_iteratedFDeriv_cutoff_smul_of_thickening_subset`). The distance $`\delta`
+exists whenever $`\operatorname{tsupport}(\chi)` is a compact subset of $`\Omega`
+({name}`IsCompact.exists_thickening_subset_open`), the case of the functions of a partition of unity
 subordinate to a finite atlas.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.cutoffSMulL`: multiplication by `χ`, from `C^{k,α}(Ω, F)` to
-  `C^{k,α}(E, F)`, with `TauCeti.CkHolderSpaceOn.norm_cutoffSMulL_le`.
-* `TauCeti.CkHolderSpaceOn.cutoffSMulOnL`: multiplication by `χ` as an operator on
-  `C^{k,α}(Ω, F)`, with `TauCeti.CkHolderSpaceOn.norm_cutoffSMulOnL_le`.
+* {forward}`TauCeti.CkHolderSpaceOn.cutoffSMulL`: multiplication by $`\chi`, from
+  $`C^{k,\alpha}(\Omega, F)` to $`C^{k,\alpha}(E, F)`, with
+  {forward}`TauCeti.CkHolderSpaceOn.norm_cutoffSMulL_le`.
+* {forward}`TauCeti.CkHolderSpaceOn.cutoffSMulOnL`: multiplication by $`\chi` as an operator on
+  $`C^{k,\alpha}(\Omega, F)`, with {forward}`TauCeti.CkHolderSpaceOn.norm_cutoffSMulOnL_le`.
 -/
 
 public section
@@ -87,8 +93,8 @@ private theorem holderWith_iteratedFDeriv_smul_extend (f : CkHolderSpaceOn k α 
     (f.holderOnWith_iteratedFDeriv_extend.mono_const
       (by exact_mod_cast f.nnHolderNorm_iteratedFDeriv_le))
 
-/-- The product of a cutoff with an element of `C^{k,α}(Ω)`, extended by zero, as an element of
-the whole-space Hölder space `C^{k,α}(E)`. -/
+/-- The product of a cutoff with an element of $`C^{k,\alpha}(\Omega)`, extended by zero, as an
+element of the whole-space Hölder space $`C^{k,\alpha}(E)`. -/
 private def cutoffSMul (f : CkHolderSpaceOn k α Ω F) : CkHolderSpace k α E F :=
   CkHolderSpace.ofContDiff (fun x ↦ χ x • f.extend x)
     (f.contDiffOn_extend.contDiff_smul_of_tsupport_subset Ω.isOpen
@@ -101,7 +107,8 @@ private theorem cutoffSMul_apply (f : CkHolderSpaceOn k α Ω F) (x : E) :
   congrFun (CkHolderSpace.coe_ofContDiff _ _ _ _) x
 
 include hδ hχΩ in
-/-- Outside `Ω` the cutoff vanishes, and on `Ω` the extension by zero is the element itself. -/
+/-- Outside {lean}`Ω` the cutoff vanishes, and on {lean}`Ω` the extension by zero is the element
+itself. -/
 private theorem smul_extend_eq (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) (x : E) : χ x • f.extend x = χ x • g x := by
   by_cases hx : x ∈ (Ω : Set E)
@@ -126,11 +133,12 @@ private theorem norm_cutoffSMul_le (f : CkHolderSpaceOn k α Ω F) :
     push_cast
     ring
 
-/-- **Multiplication by a cutoff**, as a continuous linear map from `C^{k,α}(Ω)` to the
-whole-space Hölder space `C^{k,α}(E)`: an element `f` is sent to `χ • f`, extended by zero
-outside `Ω`. Here `χ` is `C^{k+1}` with derivatives through order `k + 1` bounded by `N`, the
-`δ`-thickening of its support lies in `Ω`, and `α ≤ 1`. The operator norm is at most
-`2^k N (k + 8 + 2 δ^(-α))` (`TauCeti.CkHolderSpaceOn.norm_cutoffSMulL_le`). -/
+/-- *Multiplication by a cutoff*, as a continuous linear map from $`C^{k,\alpha}(\Omega)` to the
+whole-space Hölder space $`C^{k,\alpha}(E)`: an element $`f` is sent to $`\chi \cdot f`, extended by
+zero outside {lean}`Ω`. Here {lean}`χ` is $`C^{k+1}` with derivatives through order $`k + 1` bounded
+by {lean}`N`, the {lean}`δ`-thickening of its support lies in {lean}`Ω`, and $`\alpha \le 1`. The
+operator norm is at most $`2^k N (k + 8 + 2 \delta^{-\alpha})`
+({forward}`TauCeti.CkHolderSpaceOn.norm_cutoffSMulL_le`). -/
 def cutoffSMulL : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderSpace k α E F :=
   LinearMap.mkContinuous
     { toFun := cutoffSMul hχ hδ hχΩ hα hχb
@@ -157,7 +165,7 @@ theorem cutoffSMulL_apply (f : CkHolderSpaceOn k α Ω F) (x : E) :
     cutoffSMulL hχ hδ hχΩ hα hχb f x = χ x • f.extend x :=
   congrFun (coe_cutoffSMulL hχ hδ hχΩ hα hχb f) x
 
-/-- On `Ω`, multiplication by a cutoff is pointwise multiplication. -/
+/-- On {lean}`Ω`, multiplication by a cutoff is pointwise multiplication. -/
 theorem cutoffSMulL_apply_coe (f : CkHolderSpaceOn k α Ω F) (x : Ω) :
     cutoffSMulL hχ hδ hχΩ hα hχb f x = χ x • f x := by
   rw [cutoffSMulL_apply, f.extend_apply]
@@ -173,26 +181,26 @@ theorem tsupport_cutoffSMulL_subset (f : CkHolderSpaceOn k α Ω F) :
   rw [coe_cutoffSMulL]
   exact tsupport_smul_subset_left _ _
 
-/-- Multiplication by a cutoff has operator norm at most `2^k N (k + 8 + 2 δ^(-α))`. -/
+/-- Multiplication by a cutoff has operator norm at most $`2^k N (k + 8 + 2 \delta^{-\alpha})`. -/
 theorem norm_cutoffSMulL_le :
     ‖cutoffSMulL (F := F) hχ hδ hχΩ hα hχb‖ ≤
       (2 : ℝ) ^ k * N * (k + 8 + 2 * (δ : ℝ) ^ (-(α : ℝ))) :=
   LinearMap.mkContinuous_norm_le _ (by positivity) _
 
-/-- **Multiplication by a cutoff** as a bounded operator on `C^{k,α}(Ω)`: the product with `χ`,
-restricted back to `Ω`. -/
+/-- *Multiplication by a cutoff* as a bounded operator on $`C^{k,\alpha}(\Omega)`: the product with
+{lean}`χ`, restricted back to {lean}`Ω`. -/
 def cutoffSMulOnL : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderSpaceOn k α Ω F :=
   (CkHolderSpace.restrictOnL Ω).comp (cutoffSMulL hχ hδ hχΩ hα hχb)
 
-/-- Multiplication by a cutoff on `C^{k,α}(Ω)` is pointwise multiplication. -/
+/-- Multiplication by a cutoff on $`C^{k,\alpha}(\Omega)` is pointwise multiplication. -/
 @[simp]
 theorem cutoffSMulOnL_apply (f : CkHolderSpaceOn k α Ω F) (x : Ω) :
     cutoffSMulOnL hχ hδ hχΩ hα hχb f x = χ x • f x := by
   rw [cutoffSMulOnL, ContinuousLinearMap.comp_apply, CkHolderSpace.restrictOnL_apply,
     cutoffSMulL_apply_coe]
 
-/-- The derivative fields of the product with a cutoff on `C^{k,α}(Ω)` are the iterated
-derivatives of the product `χ • f.extend` of the cutoff with the extension by zero. -/
+/-- The derivative fields of the product with a cutoff on $`C^{k,\alpha}(\Omega)` are the iterated
+derivatives of the product {lean}`χ • f.extend` of the cutoff with the extension by zero. -/
 @[simp]
 theorem iteratedFDeriv_cutoffSMulOnL (f : CkHolderSpaceOn k α Ω F) (i : Fin (k + 1)) (x : Ω) :
     (cutoffSMulOnL hχ hδ hχΩ hα hχb f).iteratedFDeriv i x =
@@ -200,8 +208,8 @@ theorem iteratedFDeriv_cutoffSMulOnL (f : CkHolderSpaceOn k α Ω F) (i : Fin (k
   rw [cutoffSMulOnL, ContinuousLinearMap.comp_apply, CkHolderSpace.iteratedFDeriv_restrictOnL,
     coe_cutoffSMulL]
 
-/-- Multiplication by a cutoff on `C^{k,α}(Ω)` has operator norm at most
-`2^k N (k + 8 + 2 δ^(-α))`. -/
+/-- Multiplication by a cutoff on $`C^{k,\alpha}(\Omega)` has operator norm at most
+$`2^k N (k + 8 + 2 \delta^{-\alpha})`. -/
 theorem norm_cutoffSMulOnL_le :
     ‖cutoffSMulOnL (F := F) hχ hδ hχΩ hα hχb‖ ≤
       (2 : ℝ) ^ k * N * (k + 8 + 2 * (δ : ℝ) ^ (-(α : ℝ))) := by

@@ -23,94 +23,113 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives in inner product spaces
 
 ## Complex derivatives of inner products
 
-The inner product `⟪x, y⟫` of a complex inner product space is conjugate-linear in `x`, so the
-inner product `⟪f w, g w⟫` of two holomorphic families is not holomorphic in general. It is
-holomorphic when the first family is *antiholomorphic*, that is of the form `w ↦ f (conj w)` with
-`f` holomorphic: the two conjugations cancel. This is the form in which inner products of analytic
-families of vectors enter Stein's interpolation argument and the three-lines theorem.
+The inner product $`\langle x, y \rangle` of a complex inner product space is conjugate-linear in
+$`x`, so the inner product $`\langle f(w), g(w) \rangle` of two holomorphic families is not
+holomorphic in general. It is holomorphic when the first family is _antiholomorphic_, that is of the
+form $`w \mapsto f(\operatorname{conj}(w))` with $`f` holomorphic: the two conjugations cancel. This
+is the form in which inner products of analytic families of vectors enter Stein's interpolation
+argument and the three-lines theorem.
 
 ## The radial map onto a ball
 
-Mathlib's `OpenPartialHomeomorph.univUnitBall`, `x ↦ x / √(1 + ‖x‖²)`, maps a real inner product
-space diffeomorphically onto its open unit ball, and `OpenPartialHomeomorph.univBall c r`,
-`x ↦ c + r x / √(1 + ‖x‖²)`, is its rescaling onto the ball of radius `r` about `c`. Mathlib
-proves that both are smooth; this file computes their derivatives. The first is
-`v ↦ s v - s³ ⟪x, v⟫ x`, where `s = 1 / √(1 + ‖x‖²)`: a multiple `s` of the identity on the
-orthogonal complement of `x`, multiplying `x` itself by `s³`. The second is `r` times the first.
+Mathlib's {name}`OpenPartialHomeomorph.univUnitBall`, $`x \mapsto x / \sqrt{1 + \|x\|^2}`, maps a
+real inner product space diffeomorphically onto its open unit ball, and
+{name}`OpenPartialHomeomorph.univBall` $`c` $`r`, $`x \mapsto c + r x / \sqrt{1 + \|x\|^2}`, is its
+rescaling onto the ball of radius $`r` about $`c`. Mathlib proves that both are smooth;
+this file computes their derivatives. The first is $`v \mapsto s v - s^3 \langle x, v \rangle x`,
+where $`s = 1 / \sqrt{1 + \|x\|^2}`: a multiple $`s` of the identity on the orthogonal complement
+of $`x`, multiplying $`x` itself by $`s^3`. The second is $`r` times the first.
 
 ## The second derivative of the squared norm
 
-On a real inner product space the squared norm `x ↦ ‖x‖²` has constant second derivative
-`2 • innerSL ℝ`, twice the inner product. For a subspace `K` with orthogonal projection `P`, the
-squared norm `x ↦ ‖P x‖²` of the projection has derivative `v ↦ 2 ⟪P x, v⟫` and gradient `2 P x`.
-For a symmetric `A`, the quadratic form `x ↦ ⟪A x, x⟫` has gradient `2 A x`.
+On a real inner product space the squared norm $`x \mapsto \|x\|^2` has constant second derivative
+$`2 \cdot \operatorname{innerSL}(\mathbb{R})`, twice the inner product. For a subspace $`K` with
+orthogonal projection $`P`, the squared norm $`x \mapsto \|P(x)\|^2` of the projection has
+derivative $`v \mapsto 2 \langle P(x), v \rangle` and gradient $`2 P(x)`. For a symmetric $`A`, the
+quadratic form $`x \mapsto \langle A(x), x \rangle` has gradient $`2 A(x)`.
 
 ## Scaled squared norms
 
-On an inner product space over `ℝ` or `ℂ`, the functions `y ↦ (c / 2) ‖y‖²` are smooth, jointly in
-`y` and a smooth coefficient `c`. They are the quadratic Hamiltonians of symplectic geometry.
+On an inner product space over $`\mathbb{R}` or $`\mathbb{C}`, the functions
+$`y \mapsto (c / 2) \|y\|^2` are smooth, jointly in $`y` and a smooth coefficient $`c`. They are the
+quadratic Hamiltonians of symplectic geometry.
 
 ## Phases of Fourier integrals under a change of variables
 
-A change of variables `f` in a Fourier integral produces the phases `y ↦ ⟪f y, ζ⟫ - ⟪y, ξ⟫`. Their
-derivative in a direction `v` is `⟪v, (Df(x))† ζ - ξ⟫`, and their derivatives of order at least one
-are bounded by `‖ζ‖` times those of `f`, plus `‖ξ‖`.
+A change of variables $`f` in a Fourier integral produces the phases
+$`y \mapsto \langle f(y), \zeta \rangle - \langle y, \xi \rangle`. Their derivative in a direction
+$`v` is $`\langle v, (Df(x))^\dagger \zeta - \xi \rangle`, and their derivatives of order at least
+one are bounded by $`\|\zeta\|` times those of $`f`, plus $`\|\xi\|`.
 
 ## Differentiating a pulled-back metric
 
-If a map `ψ` pulls a field of operators `G₂` back to `G₁`, in the sense that
-`⟪G₁ y u, v⟫ = ⟪G₂ (ψ y) (Dψ(y) u), Dψ(y) v⟫` near `x`, then differentiating this identity expresses
-`⟪DG₁(x) a b, c⟫` through `DG₂(ψ x)`, `Dψ(x)` and the second derivative `D²ψ(x)`. This is the
-identity from which the second derivative of an isometry between two metrics is recovered.
+If a map $`\psi` pulls a field of operators $`G_2` back to $`G_1`, in the sense that
+$`\langle G_1(y)(u), v \rangle = \langle G_2(\psi(y))(D\psi(y)(u)), D\psi(y)(v) \rangle` near $`x`,
+then differentiating this identity expresses $`\langle DG_1(x)(a)(b), c \rangle` through
+$`DG_2(\psi(x))`, $`D\psi(x)` and the second derivative $`D^2\psi(x)`. This is the identity from
+which the second derivative of an isometry between two metrics is recovered.
 
 ## Main results
 
-* `TauCeti.fderiv_inner_const_left`: the derivative of `y ↦ ⟪v, y⟫` is the constant map
-  `innerSL 𝕜 v`.
-* `TauCeti.norm_fderiv_norm_sq`: the derivative of the squared norm at `x` has norm `2 ‖x‖`.
-* `TauCeti.not_bddAbove_range_norm_fderiv_norm_sq`: on a nontrivial space, the derivative of the
-  squared norm is unbounded.
-* `TauCeti.fderiv_fderiv_norm_sq`, `TauCeti.fderiv_fderiv_norm_sq_apply`: the second derivative
-  of the squared norm is `2 • innerSL ℝ`, so it sends `(u, v)` to `2 ⟪u, v⟫`.
-* `TauCeti.abs_fderiv_fderiv_norm_sq_apply_le`: hence `|D²(‖·‖²)(y)(u, v)| ≤ 2 ‖u‖ ‖v‖`.
-* `Submodule.hasFDerivAt_norm_sq_starProjection`, `Submodule.hasGradientAt_norm_sq_starProjection`:
-  the derivative `v ↦ 2 ⟪P x, v⟫` and the gradient `2 P x` of `x ↦ ‖P x‖²`.
-* `ContinuousLinearMap.hasFDerivAt_norm_sq_div_two`: for a continuous linear map `ι` into a real
-  inner product space, `‖ι ·‖ ^ 2 / 2` has derivative `⟪ι u, ι ·⟫` at `u`.
-* `LinearMap.IsSymmetric.hasGradientAt_inner_apply_self`: the gradient `2 A x` of `x ↦ ⟪A x, x⟫`
-  for a symmetric `A`.
-* `TauCeti.hasFDerivAt_one_sub_norm_sq`: the derivative of `1 - ‖·‖²` at `x` is
-  `v ↦ -2 ⟪x, v⟫`.
-* `TauCeti.hasFDerivAt_div_two_mul_norm_sq`: the derivative of `c / 2 * ‖·‖²` at `x` is
-  `c • ⟪x, ·⟫`.
-* `TauCeti.fderiv_fderiv_one_sub_norm_sq_apply`: the second derivative of `1 - ‖·‖²` sends
-  `(u, v)` to `-2 ⟪u, v⟫`.
-* `TauCeti.hasFDerivAt_inner_snd_div_fst`: the derivative of the similarity variable
-  `(t, x) ↦ ⟪ν, x⟫ / t` is `(τ, y) ↦ (⟪ν, y⟫ - (⟪ν, x⟫ / t) τ) / t`.
-* `TauCeti.contDiff_div_two_mul_norm_sq`, `TauCeti.contDiff_uncurry_div_two_mul_norm_sq`: the
-  scaled squared norms `(c / 2) ‖y‖²` are smooth, jointly in `y` and a smooth coefficient `c`.
-* `TauCeti.contDiff_uncurry_mul_norm_sq`: the time-constant Hamiltonian `(t, y) ↦ a ‖y‖²` is
-  jointly smooth.
-* `TauCeti.fderiv_inner_sub_inner_apply`: the derivative of `y ↦ ⟪f y, ζ⟫ - ⟪y, ξ⟫` in the
-  direction `v` is `⟪v, (Df(x))† ζ - ξ⟫`.
-* `TauCeti.norm_iteratedFDeriv_succ_inner_sub_inner_le`: the bound on the derivatives of order at
-  least one of `y ↦ ⟪f y, ζ⟫ - ⟪y, ξ⟫`.
-* `HasDerivAt.inner_comp_conj`: if `f` has derivative `f'` at `conj z` and `g` has derivative `g'`
-  at `z`, then `w ↦ ⟪f (conj w), g w⟫` has derivative `⟪f', g z⟫ + ⟪f (conj z), g'⟫` at `z`.
-* `OpenPartialHomeomorph.hasFDerivAt_univUnitBall`: the derivative of the radial map onto the
-  unit ball.
-* `OpenPartialHomeomorph.hasFDerivAt_univBall`: the derivative of the radial map onto a ball of
-  radius `r > 0`.
-* `OpenPartialHomeomorph.fderiv_univBall_zero`: at the centre of its source, that derivative is
-  `r • id`.
-* `TauCeti.inner_fderiv_apply_eq_of_pullback`: the derivative of the pullback identity
-  `⟪G₁ y u, v⟫ = ⟪G₂ (ψ y) (Dψ(y) u), Dψ(y) v⟫`.
+* {forward}`TauCeti.fderiv_inner_const_left`: the derivative of $`y \mapsto \langle v, y \rangle` is
+  the constant map $`\operatorname{innerSL}(\mathbb{k}, v)`.
+* {forward}`TauCeti.norm_fderiv_norm_sq`: the derivative of the squared norm at $`x` has norm
+  $`2 \|x\|`.
+* {forward}`TauCeti.not_bddAbove_range_norm_fderiv_norm_sq`: on a nontrivial space, the derivative
+  of the squared norm is unbounded.
+* {forward}`TauCeti.fderiv_fderiv_norm_sq`, {forward}`TauCeti.fderiv_fderiv_norm_sq_apply`: the
+  second derivative of the squared norm is $`2 \cdot \operatorname{innerSL}(\mathbb{R})`, so it
+  sends $`(u, v)` to $`2 \langle u, v \rangle`.
+* {forward}`TauCeti.abs_fderiv_fderiv_norm_sq_apply_le`: hence
+  $`|D^2(\|\cdot\|^2)(y)(u, v)| \le 2 \|u\| \|v\|`.
+* {forward}`Submodule.hasFDerivAt_norm_sq_starProjection`,
+  {forward}`Submodule.hasGradientAt_norm_sq_starProjection`: the derivative
+  $`v \mapsto 2 \langle P(x), v \rangle` and the gradient $`2 P(x)` of $`x \mapsto \|P(x)\|^2`.
+* {forward}`ContinuousLinearMap.hasFDerivAt_norm_sq_div_two`: for a continuous linear map $`\iota`
+  into a real inner product space, $`\|\iota \cdot\|^2 / 2` has derivative
+  $`\langle \iota(u), \iota(\cdot) \rangle` at $`u`.
+* {forward}`LinearMap.IsSymmetric.hasGradientAt_inner_apply_self`: the gradient $`2 A(x)` of
+  $`x \mapsto \langle A(x), x \rangle` for a symmetric $`A`.
+* {forward}`TauCeti.hasFDerivAt_one_sub_norm_sq`: the derivative of $`1 - \|\cdot\|^2` at $`x` is
+  $`v \mapsto -2 \langle x, v \rangle`.
+* {forward}`TauCeti.hasFDerivAt_div_two_mul_norm_sq`: the derivative of $`c / 2 \cdot \|\cdot\|^2`
+  at $`x` is $`c \cdot \langle x, \cdot \rangle`.
+* {forward}`TauCeti.fderiv_fderiv_one_sub_norm_sq_apply`: the second derivative of
+  $`1 - \|\cdot\|^2` sends $`(u, v)` to $`-2 \langle u, v \rangle`.
+* {forward}`TauCeti.hasFDerivAt_inner_snd_div_fst`: the derivative of the similarity variable
+  $`(t, x) \mapsto \langle \nu, x \rangle / t` is
+  $`(\tau, y) \mapsto (\langle \nu, y \rangle - (\langle \nu, x \rangle / t) \tau) / t`.
+* {forward}`TauCeti.contDiff_div_two_mul_norm_sq`,
+  {forward}`TauCeti.contDiff_uncurry_div_two_mul_norm_sq`: the scaled squared norms
+  $`(c / 2) \|y\|^2` are smooth, jointly in $`y` and a smooth coefficient $`c`.
+* {forward}`TauCeti.contDiff_uncurry_mul_norm_sq`: the time-constant Hamiltonian
+  $`(t, y) \mapsto a \|y\|^2` is jointly smooth.
+* {forward}`TauCeti.fderiv_inner_sub_inner_apply`: the derivative of
+  $`y \mapsto \langle f(y), \zeta \rangle - \langle y, \xi \rangle` in the direction $`v` is
+  $`\langle v, (Df(x))^\dagger \zeta - \xi \rangle`.
+* {forward}`TauCeti.norm_iteratedFDeriv_succ_inner_sub_inner_le`: the bound on the derivatives of
+  order at least one of $`y \mapsto \langle f(y), \zeta \rangle - \langle y, \xi \rangle`.
+* {forward}`HasDerivAt.inner_comp_conj`: if $`f` has derivative $`f'` at $`\operatorname{conj}(z)`
+  and $`g` has derivative $`g'` at $`z`, then
+  $`w \mapsto \langle f(\operatorname{conj}(w)), g(w) \rangle` has derivative
+  $`\langle f', g(z) \rangle + \langle f(\operatorname{conj}(z)), g' \rangle` at $`z`.
+* {forward}`OpenPartialHomeomorph.hasFDerivAt_univUnitBall`: the derivative of the radial map onto
+  the unit ball.
+* {forward}`OpenPartialHomeomorph.hasFDerivAt_univBall`: the derivative of the radial map onto a
+  ball of radius $`r > 0`.
+* {forward}`OpenPartialHomeomorph.fderiv_univBall_zero`: at the centre of its source, that
+  derivative is $`r \cdot id`.
+* {forward}`TauCeti.inner_fderiv_apply_eq_of_pullback`: the derivative of the pullback identity
+  $`\langle G_1(y)(u), v \rangle = \langle G_2(\psi(y))(D\psi(y)(u)), D\psi(y)(v) \rangle`.
 -/
 
 public section
@@ -119,9 +138,11 @@ open scoped InnerProductSpace ComplexConjugate RealInnerProductSpace InnerProduc
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
 
-/-- The inner product of an antiholomorphic and a holomorphic family is holomorphic: if `f` has
-complex derivative `f'` at `conj z` and `g` has complex derivative `g'` at `z`, then
-`w ↦ ⟪f (conj w), g w⟫` has complex derivative `⟪f', g z⟫ + ⟪f (conj z), g'⟫` at `z`. -/
+/-- The inner product of an antiholomorphic and a holomorphic family is holomorphic: if {lean}`f`
+has complex derivative {lean}`f'` at {lean}`conj z` and {lean}`g` has complex derivative {lean}`g'`
+at {lean}`z`, then $`w \mapsto \langle f(\operatorname{conj}(w)), g(w) \rangle` has complex
+derivative $`\langle f', g(z) \rangle + \langle f(\operatorname{conj}(z)), g' \rangle` at {lean}`z`.
+-/
 theorem HasDerivAt.inner_comp_conj {f g : ℂ → X} {f' g' : X} {z : ℂ}
     (hf : HasDerivAt f f' (conj z)) (hg : HasDerivAt g g' z) :
     HasDerivAt (fun w ↦ ⟪f (conj w), g w⟫_ℂ) (⟪f', g z⟫_ℂ + ⟪f (conj z), g'⟫_ℂ) z := by
@@ -134,8 +155,8 @@ theorem HasDerivAt.inner_comp_conj {f g : ℂ → X} {f' g' : X} {z : ℂ}
   ext1 h
   simp [fderivInnerCLM_apply, inner_smul_left, inner_smul_right, mul_add, add_comm]
 
-/-- The derivative of the continuous linear functional `y ↦ ⟪v, y⟫` is the constant map
-`innerSL 𝕜 v`. -/
+/-- The derivative of the continuous linear functional $`y \mapsto \langle v, y \rangle` is the
+constant map {lean}`innerSL 𝕜 v`. -/
 @[simp]
 theorem TauCeti.fderiv_inner_const_left {𝕜 F : Type*} [RCLike 𝕜] [NormedAddCommGroup F]
     [InnerProductSpace 𝕜 F] (v : F) :
@@ -145,13 +166,13 @@ theorem TauCeti.fderiv_inner_const_left {𝕜 F : Type*} [RCLike 𝕜] [NormedAd
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The derivative of the squared norm at `x` has norm `2 ‖x‖`. -/
+/-- The derivative of the squared norm at {lean}`x` has norm $`2 \|x\|`. -/
 theorem TauCeti.norm_fderiv_norm_sq (x : E) : ‖fderiv ℝ (fun y : E ↦ ‖y‖ ^ 2) x‖ = 2 * ‖x‖ := by
   rw [fderiv_norm_sq_apply, ← Nat.cast_smul_eq_nsmul ℝ, norm_smul, innerSL_apply_norm]
   norm_num
 
-/-- On a nontrivial real inner product space, the derivative `2 ⟪x, ·⟫` of the squared norm is
-unbounded: its norm `2 ‖x‖` takes every nonnegative value. -/
+/-- On a nontrivial real inner product space, the derivative $`2 \langle x, \cdot \rangle` of the
+squared norm is unbounded: its norm $`2 \|x\|` takes every nonnegative value. -/
 theorem TauCeti.not_bddAbove_range_norm_fderiv_norm_sq [Nontrivial E] :
     ¬BddAbove (Set.range fun x : E ↦ ‖fderiv ℝ (fun y : E ↦ ‖y‖ ^ 2) x‖) := by
   rintro ⟨G, hG⟩
@@ -161,14 +182,14 @@ theorem TauCeti.not_bddAbove_range_norm_fderiv_norm_sq [Nontrivial E] :
   linarith [le_abs_self G, abs_nonneg G]
 
 /-- The second derivative of the squared norm is twice the inner product:
-`D²(‖·‖²)(y) = 2 • innerSL ℝ` at every point `y`. -/
+$`D^2(\|\cdot\|^2)(y) = 2 \cdot \operatorname{innerSL}(\mathbb{R})` at every point {lean}`y`. -/
 theorem TauCeti.fderiv_fderiv_norm_sq (y : E) :
     fderiv ℝ (fderiv ℝ fun z : E ↦ ‖z‖ ^ 2) y = 2 • innerSL ℝ := by
   rw [fderiv_norm_sq]
   exact (2 • innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ).fderiv
 
 /-- The second derivative of the squared norm is twice the inner product, evaluated:
-`D²(‖·‖²)(y)(u, v) = 2 ⟪u, v⟫`. -/
+$`D^2(\|\cdot\|^2)(y)(u, v) = 2 \langle u, v \rangle`. -/
 theorem TauCeti.fderiv_fderiv_norm_sq_apply (y u v : E) :
     fderiv ℝ (fderiv ℝ (fun z : E ↦ ‖z‖ ^ 2)) y u v = 2 * inner ℝ u v := by
   rw [TauCeti.fderiv_fderiv_norm_sq]
@@ -177,18 +198,19 @@ theorem TauCeti.fderiv_fderiv_norm_sq_apply (y u v : E) :
   ring
 
 /-- The second derivative of the squared norm is bounded by twice the product of the norms:
-`|D²(‖·‖²)(y)(u, v)| ≤ 2 ‖u‖ ‖v‖`. -/
+$`|D^2(\|\cdot\|^2)(y)(u, v)| \le 2 \|u\| \|v\|`. -/
 theorem TauCeti.abs_fderiv_fderiv_norm_sq_apply_le (y u v : E) :
     |fderiv ℝ (fderiv ℝ (fun z : E ↦ ‖z‖ ^ 2)) y u v| ≤ 2 * (‖u‖ * ‖v‖) := by
   rw [TauCeti.fderiv_fderiv_norm_sq_apply, abs_mul, abs_two]
   exact mul_le_mul_of_nonneg_left (abs_real_inner_le_norm u v) zero_le_two
 
-/-- The derivative of `x ↦ 1 - ‖x‖²` is `v ↦ -2 ⟪x, v⟫`. -/
+/-- The derivative of $`x \mapsto 1 - \|x\|^2` is $`v \mapsto -2 \langle x, v \rangle`. -/
 theorem TauCeti.hasFDerivAt_one_sub_norm_sq (x : E) :
     HasFDerivAt (fun y : E ↦ 1 - ‖y‖ ^ 2) (-(2 • innerSL ℝ x)) x :=
   (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_sub 1
 
-/-- The derivative of the scaled squared norm `y ↦ c / 2 * ‖y‖ ^ 2` at `x` is `c • ⟪x, ·⟫`. -/
+/-- The derivative of the scaled squared norm $`y \mapsto c / 2 \cdot \|y\|^2` at {lean}`x` is
+$`c \cdot \langle x, \cdot \rangle`. -/
 theorem TauCeti.hasFDerivAt_div_two_mul_norm_sq (c : ℝ) (x : E) :
     HasFDerivAt (fun y : E ↦ c / 2 * ‖y‖ ^ 2) (c • innerSL ℝ x) x := by
   convert (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (c / 2) using 1
@@ -196,16 +218,17 @@ theorem TauCeti.hasFDerivAt_div_two_mul_norm_sq (c : ℝ) (x : E) :
   simp only [smul_apply, innerSL_apply_apply, smul_eq_mul]
   ring
 
-/-- The second derivative of `1 - ‖·‖²` is minus twice the inner product, evaluated:
-`D²(1 - ‖·‖²)(y)(u, v) = -2 ⟪u, v⟫`. -/
+/-- The second derivative of $`1 - \|\cdot\|^2` is minus twice the inner product, evaluated:
+$`D^2(1 - \|\cdot\|^2)(y)(u, v) = -2 \langle u, v \rangle`. -/
 theorem TauCeti.fderiv_fderiv_one_sub_norm_sq_apply (y u v : E) :
     fderiv ℝ (fderiv ℝ fun z : E ↦ 1 - ‖z‖ ^ 2) y u v = -(2 * ⟪u, v⟫) := by
   have hf : fderiv ℝ (fun z : E ↦ 1 - ‖z‖ ^ 2) = -fderiv ℝ (fun z : E ↦ ‖z‖ ^ 2) :=
     funext fun _ ↦ fderiv_const_sub 1
   rw [hf, fderiv_neg, neg_apply, neg_apply, TauCeti.fderiv_fderiv_norm_sq_apply]
 
-/-- The similarity variable `(t, x) ↦ ⟪ν, x⟫ / t` of a self-similar field has derivative
-`(τ, y) ↦ (⟪ν, y⟫ - (⟪ν, x⟫ / t) τ) / t` at every point with `t ≠ 0`. -/
+/-- The similarity variable $`(t, x) \mapsto \langle \nu, x \rangle / t` of a self-similar field has
+derivative $`(\tau, y) \mapsto (\langle \nu, y \rangle - (\langle \nu, x \rangle / t) \tau) / t` at
+every point with $`t \ne 0`. -/
 theorem TauCeti.hasFDerivAt_inner_snd_div_fst (ν : E) {q : ℝ × E} (ht : q.1 ≠ 0) :
     HasFDerivAt (fun r : ℝ × E ↦ ⟪ν, r.2⟫ / r.1)
       (q.1⁻¹ • ((innerSL ℝ ν).comp (ContinuousLinearMap.snd ℝ ℝ E) -
@@ -220,7 +243,8 @@ theorem TauCeti.hasFDerivAt_inner_snd_div_fst (ν : E) {q : ℝ × E} (ht : q.1 
   field_simp
   ring
 
-/-- The squared norm of the orthogonal projection onto `K` has derivative `v ↦ 2 ⟪P x, v⟫`. -/
+/-- The squared norm of the orthogonal projection onto {lean}`K` has derivative
+$`v \mapsto 2 \langle P(x), v \rangle`. -/
 theorem Submodule.hasFDerivAt_norm_sq_starProjection (K : Submodule ℝ E)
     [K.HasOrthogonalProjection] (x : E) :
     HasFDerivAt (fun y : E ↦ ‖K.starProjection y‖ ^ (2 : ℕ))
@@ -229,7 +253,7 @@ theorem Submodule.hasFDerivAt_norm_sq_starProjection (K : Submodule ℝ E)
   ext v
   simp [K.inner_starProjection_left_eq_right, K.starProjection_starProjection_apply, two_mul]
 
-/-- The squared norm of the orthogonal projection onto `K` has gradient `2 P x`. -/
+/-- The squared norm of the orthogonal projection onto {lean}`K` has gradient $`2 P(x)`. -/
 theorem Submodule.hasGradientAt_norm_sq_starProjection [CompleteSpace E] (K : Submodule ℝ E)
     [K.HasOrthogonalProjection] (x : E) :
     HasGradientAt (fun y : E ↦ ‖K.starProjection y‖ ^ (2 : ℕ)) ((2 : ℝ) • K.starProjection x)
@@ -239,8 +263,8 @@ theorem Submodule.hasGradientAt_norm_sq_starProjection [CompleteSpace E] (K : Su
   ext v
   simp
 
-/-- For a continuous linear map `ι` into a real inner product space, `‖ι ·‖ ^ 2 / 2` has derivative
-`⟪ι u, ι ·⟫` at `u`. -/
+/-- For a continuous linear map {lean}`ι` into a real inner product space, $`\|\iota \cdot\|^2 / 2`
+has derivative $`\langle \iota(u), \iota(\cdot) \rangle` at {lean}`u`. -/
 theorem ContinuousLinearMap.hasFDerivAt_norm_sq_div_two {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] (ι : X →L[ℝ] E) (u : X) :
     HasFDerivAt (fun v ↦ ‖ι v‖ ^ 2 / 2) ((innerSL ℝ).bilinearComp ι ι u) u := by
@@ -250,7 +274,8 @@ theorem ContinuousLinearMap.hasFDerivAt_norm_sq_div_two {X : Type*} [NormedAddCo
   · ext v
     simp
 
-/-- For a symmetric `A`, the quadratic form `x ↦ ⟪A x, x⟫` has gradient `2 A x`. -/
+/-- For a symmetric {lean}`A`, the quadratic form $`x \mapsto \langle A(x), x \rangle` has gradient
+$`2 A(x)`. -/
 theorem LinearMap.IsSymmetric.hasGradientAt_inner_apply_self [CompleteSpace E] {A : E →L[ℝ] E}
     (hA : (A : E →ₗ[ℝ] E).IsSymmetric) (x : E) :
     HasGradientAt (fun y : E ↦ ⟪A y, y⟫) ((2 : ℝ) • A x) x := by
@@ -263,9 +288,10 @@ theorem LinearMap.IsSymmetric.hasGradientAt_inner_apply_self [CompleteSpace E] {
 
 section UnitBall
 
-/-- **The derivative of the radial map onto the unit ball.** Mathlib's
-`OpenPartialHomeomorph.univUnitBall`, `x ↦ (√(1 + ‖x‖²))⁻¹ • x`, has derivative
-`v ↦ s • v - (s³ ⟪x, v⟫) • x` at `x`, where `s = (√(1 + ‖x‖²))⁻¹`. -/
+/-- *The derivative of the radial map onto the unit ball.* Mathlib's
+{name}`OpenPartialHomeomorph.univUnitBall`, $`x \mapsto (\sqrt{1 + \|x\|^2})^{-1} \cdot x`, has
+derivative $`v \mapsto s \cdot v - (s^3 \langle x, v \rangle) \cdot x` at {lean}`x`, where
+$`s = (\sqrt{1 + \|x\|^2})^{-1}`. -/
 theorem OpenPartialHomeomorph.hasFDerivAt_univUnitBall (x : E) :
     HasFDerivAt (univUnitBall : E → E)
       ((√(1 + ‖x‖ ^ 2))⁻¹ • ContinuousLinearMap.id ℝ E -
@@ -287,9 +313,11 @@ theorem OpenPartialHomeomorph.hasFDerivAt_univUnitBall (x : E) :
       nsmul_eq_mul]
     match_scalars <;> field_simp
 
-/-- **The derivative of the radial map onto a ball.** For `r > 0`, Mathlib's
-`OpenPartialHomeomorph.univBall c r`, `x ↦ c + r x / √(1 + ‖x‖²)`, has derivative
-`v ↦ (r / √(1 + ‖x‖²)) • v - (r / √(1 + ‖x‖²)³ * ⟪x, v⟫) • x` at `x`. -/
+/-- *The derivative of the radial map onto a ball.* For $`r > 0`, Mathlib's
+{lean}`OpenPartialHomeomorph.univBall c r`, $`x \mapsto c + r x / \sqrt{1 + \|x\|^2}`, has
+derivative
+$`v \mapsto (r / \sqrt{1 + \|x\|^2}) \cdot v - (r / (\sqrt{1 + \|x\|^2})^3 \cdot \langle x, v \rangle) \cdot x`
+at {lean}`x`. -/
 theorem OpenPartialHomeomorph.hasFDerivAt_univBall {r : ℝ} (hr : 0 < r) (c x : E) :
     HasFDerivAt (univBall c r)
       ((r / √(1 + ‖x‖ ^ 2)) • ContinuousLinearMap.id ℝ E -
@@ -300,8 +328,8 @@ theorem OpenPartialHomeomorph.hasFDerivAt_univBall {r : ℝ} (hr : 0 < r) (c x :
       div_eq_mul_inv]
   · rw [smul_sub, smul_smul, smul_smul, div_eq_mul_inv, div_eq_mul_inv, inv_pow]
 
-/-- At the centre `0` of its source, the radial map `OpenPartialHomeomorph.univBall c r` onto a
-ball of radius `r > 0` has derivative `r • id`. -/
+/-- At the centre $`0` of its source, the radial map {lean}`OpenPartialHomeomorph.univBall c r` onto
+a ball of radius $`r > 0` has derivative $`r \cdot id`. -/
 theorem OpenPartialHomeomorph.fderiv_univBall_zero {r : ℝ} (hr : 0 < r) (c : E) :
     fderiv ℝ (univBall c r) 0 = r • ContinuousLinearMap.id ℝ E := by
   simpa using (hasFDerivAt_univBall hr c 0).fderiv
@@ -317,18 +345,18 @@ variable (𝕜 : Type*) {G X : Type*} [RCLike 𝕜] [NormedAddCommGroup G] [Inne
 
 include 𝕜
 
-/-- The scaled squared norm `y ↦ (c / 2) ‖y‖²` on an inner product space is smooth. -/
+/-- The scaled squared norm $`y \mapsto (c / 2) \|y\|^2` on an inner product space is smooth. -/
 theorem contDiff_div_two_mul_norm_sq (c : ℝ) : ContDiff ℝ n fun y : G ↦ c / 2 * ‖y‖ ^ 2 :=
   contDiff_const.mul (contDiff_norm_sq 𝕜)
 
-/-- For a `Cⁿ` coefficient `c`, the scaled squared norms `(x, y) ↦ (c(x) / 2) ‖y‖²` are jointly
-`Cⁿ`. -/
+/-- For a $`C^n` coefficient {lean}`c`, the scaled squared norms
+$`(x, y) \mapsto (c(x) / 2) \|y\|^2` are jointly $`C^n`. -/
 theorem contDiff_uncurry_div_two_mul_norm_sq {c : X → ℝ} (hc : ContDiff ℝ n c) :
     ContDiff ℝ n (Function.uncurry fun x (y : G) ↦ c x / 2 * ‖y‖ ^ 2) :=
   ((hc.comp contDiff_fst).div_const 2).mul ((contDiff_norm_sq 𝕜).comp contDiff_snd)
 
-/-- The time-constant quadratic Hamiltonian `(t, y) ↦ a ‖y‖²` on an inner product space over
-`𝕜 = ℝ` or `ℂ` is jointly smooth of every order. -/
+/-- The time-constant quadratic Hamiltonian $`(t, y) \mapsto a \|y\|^2` on an inner product space
+over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` is jointly smooth of every order. -/
 theorem contDiff_uncurry_mul_norm_sq (a : ℝ) :
     ContDiff ℝ n (Function.uncurry fun (_ : ℝ) (y : G) ↦ a * ‖y‖ ^ 2) :=
   contDiff_const.mul ((contDiff_norm_sq 𝕜).comp contDiff_snd)
@@ -343,8 +371,9 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The derivatives of order at least one of the phase `y ↦ ⟪f y, ζ⟫ - ⟪y, ξ⟫` are bounded by
-`‖ζ‖` times those of `f`, plus `‖ξ‖`. -/
+/-- The derivatives of order at least one of the phase
+$`y \mapsto \langle f(y), \zeta \rangle - \langle y, \xi \rangle` are bounded by $`\|\zeta\|` times
+those of {lean}`f`, plus $`\|\xi\|`. -/
 theorem norm_iteratedFDeriv_succ_inner_sub_inner_le {f : E → F} {x : E} {k : ℕ}
     (hf : ContDiffAt ℝ (k + 1 : ℕ) f x) (ξ : E) (ζ : F) :
     ‖iteratedFDeriv ℝ (k + 1) (fun y ↦ ⟪f y, ζ⟫ - ⟪y, ξ⟫) x‖ ≤
@@ -363,8 +392,8 @@ theorem norm_iteratedFDeriv_succ_inner_sub_inner_le {f : E → F} {x : E} {k : �
   · rw [← innerSL_apply_norm ℝ ξ]
     exact (innerSL ℝ ξ).norm_iteratedFDeriv_le_norm k.succ_pos x
 
-/-- The derivative of the phase `y ↦ ⟪f y, ζ⟫ - ⟪y, ξ⟫` at `x` in the direction `v` is
-`⟪v, (Df(x))† ζ - ξ⟫`. -/
+/-- The derivative of the phase $`y \mapsto \langle f(y), \zeta \rangle - \langle y, \xi \rangle` at
+{lean}`x` in the direction {lean}`v` is $`\langle v, (Df(x))^\dagger \zeta - \xi \rangle`. -/
 theorem fderiv_inner_sub_inner_apply [CompleteSpace E] [CompleteSpace F] {f : E → F} {x : E}
     (hf : DifferentiableAt ℝ f x) (ξ : E) (ζ : F) (v : E) :
     fderiv ℝ (fun y ↦ ⟪f y, ζ⟫ - ⟪y, ξ⟫) x v = ⟪v, ((fderiv ℝ f x)†) ζ - ξ⟫ := by
@@ -386,10 +415,11 @@ open Filter Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **Differentiating the pullback identity.** If `⟪G₁ y u, v⟫ = ⟪G₂ (ψ y) (Dψ(y) u), Dψ(y) v⟫`
-for all `y` near `x`, then
-`⟪DG₁(x) a b, c⟫ = ⟪DG₂(ψ x)(Dψ a)(Dψ b), Dψ c⟫ + ⟪G₂(ψ x)(D²ψ(a, b)), Dψ c⟫
-  + ⟪G₂(ψ x)(Dψ b), D²ψ(a, c)⟫`. -/
+/-- *Differentiating the pullback identity.* If
+$`\langle G_1(y)(u), v \rangle = \langle G_2(\psi(y))(D\psi(y)(u)), D\psi(y)(v) \rangle` for all
+$`y` near {lean}`x`, then
+$`\langle DG_1(x)(a)(b), c \rangle = \langle DG_2(\psi(x))(D\psi(a))(D\psi(b)), D\psi(c) \rangle + \langle G_2(\psi(x))(D^2\psi(a, b)), D\psi(c) \rangle + \langle G_2(\psi(x))(D\psi(b)), D^2\psi(a, c) \rangle`.
+-/
 theorem inner_fderiv_apply_eq_of_pullback {G₁ : E → E →L[ℝ] E} {G₂ : F → F →L[ℝ] F} {ψ : E → F}
     {x : E} (hG₁ : DifferentiableAt ℝ G₁ x) (hG₂ : DifferentiableAt ℝ G₂ (ψ x))
     (hψ : DifferentiableAt ℝ ψ x) (hDψ : DifferentiableAt ℝ (fderiv ℝ ψ) x)

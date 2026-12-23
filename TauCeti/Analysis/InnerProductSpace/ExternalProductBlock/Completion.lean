@@ -10,76 +10,91 @@ public import TauCeti.Analysis.Fredholm.Adjoint
 public import TauCeti.Analysis.InnerProductSpace.ExternalProductBlock.Basic
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Kernel
 import TauCeti.Analysis.Normed.Lp.ProdLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The external product block on completed tensor products and its index
 
-Let `A : V₀ →L[𝕜] V₁` and `B : W₀ →L[𝕜] W₁` be operators between Hilbert spaces, and write
-`V ⊗̂ W = UniformSpace.Completion (V ⊗[𝕜] W)` for the completed Hilbert tensor product. The
-*external product block* of `A` and `B` is the operator
+Let $`A`, a continuous $`\Bbbk`-linear map from $`V_0` to $`V_1`, and $`B`, a continuous
+$`\Bbbk`-linear map from $`W_0` to $`W_1`, be operators between Hilbert spaces, and write
+$`V \mathbin{\hat{\otimes}} W = \operatorname{Completion}(V \otimes_{\Bbbk} W)` (the
+{name}`UniformSpace.Completion` of the algebraic tensor product) for the completed Hilbert tensor
+product. The _external product block_ of $`A` and $`B` is the operator
 
-`D = [[A ⊗ 1, -(1 ⊗ B†)], [1 ⊗ B, A† ⊗ 1]] : (V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁) → (V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)`
+$`D = \begin{pmatrix} A \otimes 1 & -(1 \otimes B^\dagger) \\ 1 \otimes B & A^\dagger \otimes 1 \end{pmatrix} \colon (V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1) \to (V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)`
 
-on the Hilbert sums (`ContinuousLinearMap.externalProductBlockCompletion`), built from the
-amplifications `A ⊗ 1` and `1 ⊗ B` of `ContinuousLinearMap.rTensorCompletion` and
-`ContinuousLinearMap.lTensorCompletion`. It is the even-to-odd part of the graded tensor product
-`D_A ⊗ 1 + Γ ⊗ D_B` of `D_A = [[0, A†], [A, 0]]` and `D_B = [[0, B†], [B, 0]]`, and the completed
-counterpart of `ContinuousLinearMap.externalProductBlock`, which uses the algebraic tensor product.
-Atiyah and Singer use it to define the product of two elliptic operators.
+on the Hilbert sums ({forward}`ContinuousLinearMap.externalProductBlockCompletion`), built from the
+amplifications $`A \otimes 1` and $`1 \otimes B` of {name}`ContinuousLinearMap.rTensorCompletion`
+and {name}`ContinuousLinearMap.lTensorCompletion`. It is the even-to-odd part of the graded tensor
+product $`D_A \otimes 1 + \Gamma \otimes D_B` of
+$`D_A = \begin{pmatrix} 0 & A^\dagger \\ A & 0 \end{pmatrix}` and
+$`D_B = \begin{pmatrix} 0 & B^\dagger \\ B & 0 \end{pmatrix}`, and the completed counterpart of
+{name}`ContinuousLinearMap.externalProductBlock`, which uses the algebraic tensor product. Atiyah
+and Singer use it to define the product of two elliptic operators.
 
-The main result is that **the index is multiplicative**: if `A` and `B` are Fredholm, then so is
-`D` (`ContinuousLinearMap.IsFredholm.externalProductBlockCompletion`), and
+The main result is that *the index is multiplicative*: if $`A` and $`B` are Fredholm, then so is
+$`D` ({forward}`ContinuousLinearMap.IsFredholm.externalProductBlockCompletion`), and
 
-`index D = index A · index B`
+$`\operatorname{index}(D) = \operatorname{index}(A) \cdot \operatorname{index}(B)`
 
-(`ContinuousLinearMap.index_externalProductBlockCompletion`). More precisely, writing
-`coker A ≅ ker A†`,
+({forward}`ContinuousLinearMap.index_externalProductBlockCompletion`). More precisely, writing
+$`\operatorname{coker} A \cong \ker A^\dagger`,
 
-* `ker D ≅ (ker A ⊗ ker B) × (ker A† ⊗ ker B†)`
-  (`ContinuousLinearMap.kerExternalProductBlockCompletionEquiv`), and
-* `ker D† ≅ (ker A† ⊗ ker B) × (ker A ⊗ ker B†)`
-  (`ContinuousLinearMap.kerAdjointExternalProductBlockCompletionEquiv`), where `ker D† ≅ coker D`
-  because `D` has closed range when `A` and `B` do
-  (`ContinuousLinearMap.isClosed_range_externalProductBlockCompletion`).
+* $`\ker D \cong (\ker A \otimes \ker B) \times (\ker A^\dagger \otimes \ker B^\dagger)`
+  ({forward}`ContinuousLinearMap.kerExternalProductBlockCompletionEquiv`), and
+* $`\ker D^\dagger \cong (\ker A^\dagger \otimes \ker B) \times (\ker A \otimes \ker B^\dagger)`
+  ({forward}`ContinuousLinearMap.kerAdjointExternalProductBlockCompletionEquiv`), where
+  $`\ker D^\dagger \cong \operatorname{coker} D` because $`D` has closed range when $`A` and $`B` do
+  ({forward}`ContinuousLinearMap.isClosed_range_externalProductBlockCompletion`).
 
-The cross terms of `D† D` cancel because the amplifications on the two factors commute, so `D† D`
-is block diagonal with blocks `A†A ⊗ 1 + 1 ⊗ B†B` and `AA† ⊗ 1 + 1 ⊗ BB†`. In norms,
+The cross terms of $`D^\dagger D` cancel because the amplifications on the two factors commute, so
+$`D^\dagger D` is block diagonal with blocks $`A^\dagger A \otimes 1 + 1 \otimes B^\dagger B` and
+$`A A^\dagger \otimes 1 + 1 \otimes B B^\dagger`. In norms,
 
-`‖D w‖² = ‖(A ⊗ 1) u‖² + ‖(1 ⊗ B) u‖² + ‖(A† ⊗ 1) v‖² + ‖(1 ⊗ B†) v‖²` for `w = (u, v)`
+$`\|D(w)\|^2 = \|(A \otimes 1)(u)\|^2 + \|(1 \otimes B)(u)\|^2 + \|(A^\dagger \otimes 1)(v)\|^2 + \|(1 \otimes B^\dagger)(v)\|^2`
+for $`w = (u, v)`
 
-(`ContinuousLinearMap.norm_externalProductBlockCompletion_apply_sq`). Hence `D w = 0` exactly
-when `u` lies in the common kernel of `A ⊗ 1` and `1 ⊗ B`, which is `ker A ⊗ ker B` for
-finite-dimensional kernels (`ContinuousLinearMap.ker_rTensorCompletion_inf_ker_lTensorCompletion`),
-and `v` in that of `A† ⊗ 1` and `1 ⊗ B†`. The adjoint of `D` is the block of `A†` and `-B`
-(`ContinuousLinearMap.adjoint_externalProductBlockCompletion`), which gives `ker D†`. Closedness of
-the range of `D` comes from the same identity: when `A` and `B` have closed range, each component
-of `w` lies within `C ‖D w‖` of the corresponding common kernel
-(`ContinuousLinearMap.exists_norm_sub_mapLCompletion_starProjection_apply_le`).
+({forward}`ContinuousLinearMap.norm_externalProductBlockCompletion_apply_sq`). Hence $`D(w) = 0`
+exactly when $`u` lies in the common kernel of $`A \otimes 1` and $`1 \otimes B`, which is
+$`\ker A \otimes \ker B` for finite-dimensional kernels
+({name}`ContinuousLinearMap.ker_rTensorCompletion_inf_ker_lTensorCompletion`), and $`v` in that of
+$`A^\dagger \otimes 1` and $`1 \otimes B^\dagger`. The adjoint of $`D` is the block of $`A^\dagger`
+and $`-B` ({forward}`ContinuousLinearMap.adjoint_externalProductBlockCompletion`), which gives
+$`\ker D^\dagger`. Closedness of the range of $`D` comes from the same identity: when $`A` and $`B`
+have closed range, each component of $`w` lies within $`C \|D w\|` of the corresponding common
+kernel ({name}`ContinuousLinearMap.exists_norm_sub_mapLCompletion_starProjection_apply_le`).
 
 ## Main declarations
 
-* `ContinuousLinearMap.externalProductBlockCompletion`: the block operator `D`.
-* `ContinuousLinearMap.externalProductBlockCompletion_apply_coe`: on the algebraic tensor products,
-  `D` is `ContinuousLinearMap.externalProductBlock`.
-* `ContinuousLinearMap.norm_externalProductBlockCompletion_apply_sq`: the norm identity above.
-* `norm_add_norm_add_norm_add_norm_le_two_mul_norm_externalProductBlockCompletion_apply`, in the
-  `ContinuousLinearMap` namespace: the four amplified norms add up to at most `2 ‖D w‖`.
-* `ContinuousLinearMap.externalProductBlockCompletion_apply_eq_zero_iff`: the kernel of `D`.
-* `ContinuousLinearMap.adjoint_externalProductBlockCompletion`: `D† = D(A†, -B)`.
-* `ContinuousLinearMap.kerExternalProductBlockCompletionEquiv`,
-  `ContinuousLinearMap.kerAdjointExternalProductBlockCompletionEquiv`: the kernels of `D` and `D†`
-  for finite-dimensional kernels of `A`, `A†`, `B` and `B†`, with their dimensions
-  `ContinuousLinearMap.finrank_ker_externalProductBlockCompletion` and
-  `ContinuousLinearMap.finrank_ker_adjoint_externalProductBlockCompletion`.
-* `ContinuousLinearMap.isClosed_range_externalProductBlockCompletion`: `D` has closed range when
-  `A` and `B` do.
-* `ContinuousLinearMap.IsFredholm.externalProductBlockCompletion`: `D` is Fredholm when `A` and
-  `B` are.
-* `ContinuousLinearMap.index_externalProductBlockCompletion`: `index D = index A · index B`.
+* {forward}`ContinuousLinearMap.externalProductBlockCompletion`: the block operator $`D`.
+* {forward}`ContinuousLinearMap.externalProductBlockCompletion_apply_coe`: on the algebraic tensor
+  products, $`D` is {name}`ContinuousLinearMap.externalProductBlock`.
+* {forward}`ContinuousLinearMap.norm_externalProductBlockCompletion_apply_sq`: the norm identity
+  above.
+* {forward (full := ContinuousLinearMap.norm_add_norm_add_norm_add_norm_le_two_mul_norm_externalProductBlockCompletion_apply)}`norm_add_norm_add_norm_add_norm_le_two_mul_norm_externalProductBlockCompletion_apply`,
+  in the {name}`ContinuousLinearMap` namespace: the four amplified norms add up to at most
+  $`2 \|D w\|`.
+* {forward}`ContinuousLinearMap.externalProductBlockCompletion_apply_eq_zero_iff`: the kernel of
+  $`D`.
+* {forward}`ContinuousLinearMap.adjoint_externalProductBlockCompletion`:
+  $`D^\dagger = D(A^\dagger, -B)`.
+* {forward}`ContinuousLinearMap.kerExternalProductBlockCompletionEquiv`,
+  {forward}`ContinuousLinearMap.kerAdjointExternalProductBlockCompletionEquiv`: the kernels of $`D`
+  and $`D^\dagger` for finite-dimensional kernels of $`A`, $`A^\dagger`, $`B` and $`B^\dagger`, with
+  their dimensions {forward}`ContinuousLinearMap.finrank_ker_externalProductBlockCompletion` and
+  {forward}`ContinuousLinearMap.finrank_ker_adjoint_externalProductBlockCompletion`.
+* {forward}`ContinuousLinearMap.isClosed_range_externalProductBlockCompletion`: $`D` has closed
+  range when $`A` and $`B` do.
+* {forward}`ContinuousLinearMap.IsFredholm.externalProductBlockCompletion`: $`D` is Fredholm when
+  $`A` and $`B` are.
+* {forward}`ContinuousLinearMap.index_externalProductBlockCompletion`:
+  $`\operatorname{index}(D) = \operatorname{index}(A) \cdot \operatorname{index}(B)`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §2, p. 490 (the external product of symbol complexes) and §9, pp. 526–530 (the product of two
   elliptic operators and the multiplicativity of the index).
 -/
@@ -99,13 +114,15 @@ variable {𝕜 V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜]
   [NormedAddCommGroup W₀] [InnerProductSpace 𝕜 W₀] [CompleteSpace W₀]
   [NormedAddCommGroup W₁] [InnerProductSpace 𝕜 W₁] [CompleteSpace W₁]
 
-/-- The external product block of `A : V₀ →L[𝕜] V₁` and `B : W₀ →L[𝕜] W₁` on the completed
-tensor products, the operator
+/-- The external product block of {lean}`A : V₀ →L[𝕜] V₁` and {lean}`B : W₀ →L[𝕜] W₁` on the
+completed tensor products, the operator
 
-`[[A ⊗ 1, -(1 ⊗ B†)], [1 ⊗ B, A† ⊗ 1]] : (V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁) → (V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)`
+$`\begin{pmatrix} A \otimes 1 & -(1 \otimes B^\dagger) \\ 1 \otimes B & A^\dagger \otimes 1 \end{pmatrix} \colon (V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1) \to (V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)`
 
 on the Hilbert sums. It is the even-to-odd part of the graded tensor product
-`D_A ⊗ 1 + Γ ⊗ D_B` of `D_A = [[0, A†], [A, 0]]` and `D_B = [[0, B†], [B, 0]]`. -/
+$`D_A \otimes 1 + \Gamma \otimes D_B` of
+$`D_A = \begin{pmatrix} 0 & A^\dagger \\ A & 0 \end{pmatrix}` and
+$`D_B = \begin{pmatrix} 0 & B^\dagger \\ B & 0 \end{pmatrix}`. -/
 def externalProductBlockCompletion (A : V₀ →L[𝕜] V₁) (B : W₀ →L[𝕜] W₁) :
     WithLp 2 (Completion (V₀ ⊗[𝕜] W₀) × Completion (V₁ ⊗[𝕜] W₁)) →L[𝕜]
       WithLp 2 (Completion (V₁ ⊗[𝕜] W₀) × Completion (V₀ ⊗[𝕜] W₁)) :=
@@ -136,7 +153,7 @@ theorem snd_externalProductBlockCompletion (A : V₀ →L[𝕜] V₁) (B : W₀ 
   (rfl)
 
 /-- On the algebraic tensor products, the external product block on the completed tensor products
-is `ContinuousLinearMap.externalProductBlock`. -/
+is {name}`ContinuousLinearMap.externalProductBlock`. -/
 @[simp]
 theorem externalProductBlockCompletion_apply_coe (A : V₀ →L[𝕜] V₁) (B : W₀ →L[𝕜] W₁)
     (u : V₀ ⊗[𝕜] W₀) (v : V₁ ⊗[𝕜] W₁) :
@@ -147,8 +164,9 @@ theorem externalProductBlockCompletion_apply_coe (A : V₀ →L[𝕜] V₁) (B :
           ((externalProductBlock A B (WithLp.toLp 2 (u, v))).snd : Completion (V₀ ⊗[𝕜] W₁))) := by
   simp [externalProductBlockCompletion_apply, Completion.coe_sub, Completion.coe_add]
 
-/-- **The cross terms cancel.** The norm of `D (u, v)` is computed from the four amplified
-operators: `‖D (u, v)‖² = ‖(A ⊗ 1) u‖² + ‖(1 ⊗ B) u‖² + ‖(A† ⊗ 1) v‖² + ‖(1 ⊗ B†) v‖²`. -/
+/-- *The cross terms cancel.* The norm of $`D(u, v)` is computed from the four amplified operators:
+$`\|D(u, v)\|^2 = \|(A \otimes 1)(u)\|^2 + \|(1 \otimes B)(u)\|^2 + \|(A^\dagger \otimes 1)(v)\|^2 + \|(1 \otimes B^\dagger)(v)\|^2`.
+-/
 theorem norm_externalProductBlockCompletion_apply_sq (A : V₀ →L[𝕜] V₁) (B : W₀ →L[𝕜] W₁)
     (w : WithLp 2 (Completion (V₀ ⊗[𝕜] W₀) × Completion (V₁ ⊗[𝕜] W₁))) :
     ‖externalProductBlockCompletion A B w‖ ^ 2 =
@@ -168,8 +186,8 @@ theorem norm_externalProductBlockCompletion_apply_sq (A : V₀ →L[𝕜] V₁) 
     snd_externalProductBlockCompletion, norm_sub_sq (𝕜 := 𝕜), norm_add_sq (𝕜 := 𝕜), h₁, h₂]
   ring
 
-/-- **The kernel of the external product block.** `D (u, v) = 0` exactly when `A ⊗ 1` and `1 ⊗ B`
-kill `u` and `A† ⊗ 1` and `1 ⊗ B†` kill `v`. -/
+/-- *The kernel of the external product block.* $`D(u, v) = 0` exactly when $`A \otimes 1` and
+$`1 \otimes B` kill $`u` and $`A^\dagger \otimes 1` and $`1 \otimes B^\dagger` kill $`v`. -/
 theorem externalProductBlockCompletion_apply_eq_zero_iff (A : V₀ →L[𝕜] V₁) (B : W₀ →L[𝕜] W₁)
     (w : WithLp 2 (Completion (V₀ ⊗[𝕜] W₀) × Completion (V₁ ⊗[𝕜] W₁))) :
     externalProductBlockCompletion A B w = 0 ↔
@@ -187,8 +205,10 @@ theorem externalProductBlockCompletion_apply_eq_zero_iff (A : V₀ →L[𝕜] V�
         sq_nonneg ‖B.adjoint.lTensorCompletion V₁ w.snd‖]
   · exact WithLp.ofLp_injective 2 <| Prod.ext (by simp [h₁, h₄]) (by simp [h₂, h₃])
 
-/-- The adjoint of the external product block is the external product block of `A†` and `-B`,
-that is `[[A† ⊗ 1, 1 ⊗ B†], [-(1 ⊗ B), A ⊗ 1]]`. -/
+/-- The adjoint of the external product block is the external product block of $`A^\dagger` and
+$`-B`, that is
+$`\begin{pmatrix} A^\dagger \otimes 1 & 1 \otimes B^\dagger \\ -(1 \otimes B) & A \otimes 1 \end{pmatrix}`.
+-/
 @[simp]
 theorem adjoint_externalProductBlockCompletion (A : V₀ →L[𝕜] V₁) (B : W₀ →L[𝕜] W₁) :
     (externalProductBlockCompletion A B).adjoint =
@@ -201,8 +221,9 @@ theorem adjoint_externalProductBlockCompletion (A : V₀ →L[𝕜] V₁) (B : W
     ← adjoint_lTensorCompletion, adjoint_inner_left, adjoint_inner_right]
   ring
 
-/-- **The kernel of the adjoint of the external product block.** `D† (x, y) = 0` exactly when
-`A† ⊗ 1` and `1 ⊗ B` kill `x` and `A ⊗ 1` and `1 ⊗ B†` kill `y`. -/
+/-- *The kernel of the adjoint of the external product block.* $`D^\dagger(x, y) = 0` exactly when
+$`A^\dagger \otimes 1` and $`1 \otimes B` kill $`x` and $`A \otimes 1` and $`1 \otimes B^\dagger`
+kill $`y`. -/
 theorem adjoint_externalProductBlockCompletion_apply_eq_zero_iff (A : V₀ →L[𝕜] V₁)
     (B : W₀ →L[𝕜] W₁) (w : WithLp 2 (Completion (V₁ ⊗[𝕜] W₀) × Completion (V₀ ⊗[𝕜] W₁))) :
     (externalProductBlockCompletion A B).adjoint w = 0 ↔
@@ -218,7 +239,8 @@ variable (A : V₀ →L[𝕜] V₁) (B : W₀ →L[𝕜] W₁)
   [FiniteDimensional 𝕜 B.adjoint.ker]
 
 /-- For finite-dimensional kernels, the kernel of the external product block is
-`(ker A ⊗ ker B) ⊕ (ker A† ⊗ ker B†)`, embedded isometrically in the completed tensor products. -/
+$`(\ker A \otimes \ker B) \oplus (\ker A^\dagger \otimes \ker B^\dagger)`, embedded isometrically in
+the completed tensor products. -/
 theorem externalProductBlockCompletion_apply_eq_zero_iff_mem_range
     (w : WithLp 2 (Completion (V₀ ⊗[𝕜] W₀) × Completion (V₁ ⊗[𝕜] W₁))) :
     externalProductBlockCompletion A B w = 0 ↔
@@ -233,7 +255,8 @@ theorem externalProductBlockCompletion_apply_eq_zero_iff_mem_range
   simp [Submodule.mem_inf]
 
 /-- For finite-dimensional kernels, the kernel of the adjoint of the external product block is
-`(ker A† ⊗ ker B) ⊕ (ker A ⊗ ker B†)`, embedded isometrically in the completed tensor products. -/
+$`(\ker A^\dagger \otimes \ker B) \oplus (\ker A \otimes \ker B^\dagger)`, embedded isometrically in
+the completed tensor products. -/
 theorem adjoint_externalProductBlockCompletion_apply_eq_zero_iff_mem_range
     (w : WithLp 2 (Completion (V₁ ⊗[𝕜] W₀) × Completion (V₀ ⊗[𝕜] W₁))) :
     (externalProductBlockCompletion A B).adjoint w = 0 ↔
@@ -247,8 +270,9 @@ theorem adjoint_externalProductBlockCompletion_apply_eq_zero_iff_mem_range
   simp [Submodule.mem_inf]
 
 /-- The kernel of the external product block, identified with
-`(ker A ⊗ ker B) × (ker A† ⊗ ker B†)` through the inclusions of the kernels
-(`ContinuousLinearMap.coe_kerExternalProductBlockCompletionEquiv_symm_apply`). -/
+$`(\ker A \otimes \ker B) \times (\ker A^\dagger \otimes \ker B^\dagger)` through the inclusions of
+the kernels ({forward}`ContinuousLinearMap.coe_kerExternalProductBlockCompletionEquiv_symm_apply`).
+-/
 def kerExternalProductBlockCompletionEquiv :
     (externalProductBlockCompletion A B).ker ≃ₗ[𝕜]
       (A.ker ⊗[𝕜] B.ker) × (A.adjoint.ker ⊗[𝕜] B.adjoint.ker) :=
@@ -257,8 +281,8 @@ def kerExternalProductBlockCompletionEquiv :
     (Completion.toComplₗᵢ.comp (mapInclIsometry A.adjoint.ker B.adjoint.ker)).isometry.injective
     (externalProductBlockCompletion_apply_eq_zero_iff_mem_range A B)
 
-/-- `kerExternalProductBlockCompletionEquiv` sends a pair of tensors of kernel vectors to the pair
-of the corresponding tensors in the source of the external product block. -/
+/-- {name}`kerExternalProductBlockCompletionEquiv` sends a pair of tensors of kernel vectors to the
+pair of the corresponding tensors in the source of the external product block. -/
 @[simp]
 theorem coe_kerExternalProductBlockCompletionEquiv_symm_apply
     (p : (A.ker ⊗[𝕜] B.ker) × (A.adjoint.ker ⊗[𝕜] B.adjoint.ker)) :
@@ -270,7 +294,7 @@ theorem coe_kerExternalProductBlockCompletionEquiv_symm_apply
             Completion (V₁ ⊗[𝕜] W₁))) := by
   simp [kerExternalProductBlockCompletionEquiv]
 
-/-- `kerExternalProductBlockCompletionEquiv` sends a kernel vector to the tensor of kernel
+/-- {name}`kerExternalProductBlockCompletionEquiv` sends a kernel vector to the tensor of kernel
 vectors whose inclusion is its first component. -/
 @[simp]
 theorem coe_mapIncl_kerExternalProductBlockCompletionEquiv_apply_fst
@@ -282,7 +306,7 @@ theorem coe_mapIncl_kerExternalProductBlockCompletionEquiv_apply_fst
     apply_kerEquivProdOfInjective_apply_fst _ _ _
       (externalProductBlockCompletion_apply_eq_zero_iff_mem_range A B) w
 
-/-- `kerExternalProductBlockCompletionEquiv` sends a kernel vector to the tensor of kernel
+/-- {name}`kerExternalProductBlockCompletionEquiv` sends a kernel vector to the tensor of kernel
 vectors whose inclusion is its second component. -/
 @[simp]
 theorem coe_mapIncl_kerExternalProductBlockCompletionEquiv_apply_snd
@@ -295,10 +319,11 @@ theorem coe_mapIncl_kerExternalProductBlockCompletionEquiv_apply_snd
       (externalProductBlockCompletion_apply_eq_zero_iff_mem_range A B) w
 
 /-- The kernel of the adjoint of the external product block, identified with
-`(ker A† ⊗ ker B) × (ker A ⊗ ker B†)` through the inclusions of the kernels
-(`ContinuousLinearMap.coe_kerAdjointExternalProductBlockCompletionEquiv_symm_apply`). When `D` has
-closed range, for instance when `A` and `B` are Fredholm, this is the cokernel of `D`
-(`ContinuousLinearMap.cokerEquivKerAdjoint`). -/
+$`(\ker A^\dagger \otimes \ker B) \times (\ker A \otimes \ker B^\dagger)` through the inclusions of
+the kernels
+({forward}`ContinuousLinearMap.coe_kerAdjointExternalProductBlockCompletionEquiv_symm_apply`). When
+$`D` has closed range, for instance when {lean}`A` and {lean}`B` are Fredholm, this is the cokernel
+of $`D` ({name}`ContinuousLinearMap.cokerEquivKerAdjoint`). -/
 def kerAdjointExternalProductBlockCompletionEquiv :
     (externalProductBlockCompletion A B).adjoint.ker ≃ₗ[𝕜]
       (A.adjoint.ker ⊗[𝕜] B.ker) × (A.ker ⊗[𝕜] B.adjoint.ker) :=
@@ -307,9 +332,9 @@ def kerAdjointExternalProductBlockCompletionEquiv :
     (Completion.toComplₗᵢ.comp (mapInclIsometry A.ker B.adjoint.ker)).isometry.injective
     (adjoint_externalProductBlockCompletion_apply_eq_zero_iff_mem_range A B)
 
-/-- `kerAdjointExternalProductBlockCompletionEquiv` sends a pair of tensors of kernel vectors to
-the pair of the corresponding tensors in the source of the adjoint of the external product
-block. -/
+/-- {name}`kerAdjointExternalProductBlockCompletionEquiv` sends a pair of tensors of kernel vectors
+to the pair of the corresponding tensors in the source of the adjoint of the external product block.
+-/
 @[simp]
 theorem coe_kerAdjointExternalProductBlockCompletionEquiv_symm_apply
     (p : (A.adjoint.ker ⊗[𝕜] B.ker) × (A.ker ⊗[𝕜] B.adjoint.ker)) :
@@ -320,8 +345,8 @@ theorem coe_kerAdjointExternalProductBlockCompletionEquiv_symm_apply
           ((mapIncl A.ker B.adjoint.ker p.2 : V₀ ⊗[𝕜] W₁) : Completion (V₀ ⊗[𝕜] W₁))) := by
   simp [kerAdjointExternalProductBlockCompletionEquiv]
 
-/-- `kerAdjointExternalProductBlockCompletionEquiv` sends a kernel vector to the tensor of kernel
-vectors whose inclusion is its first component. -/
+/-- {name}`kerAdjointExternalProductBlockCompletionEquiv` sends a kernel vector to the tensor of
+kernel vectors whose inclusion is its first component. -/
 @[simp]
 theorem coe_mapIncl_kerAdjointExternalProductBlockCompletionEquiv_apply_fst
     (w : (externalProductBlockCompletion A B).adjoint.ker) :
@@ -332,8 +357,8 @@ theorem coe_mapIncl_kerAdjointExternalProductBlockCompletionEquiv_apply_fst
     apply_kerEquivProdOfInjective_apply_fst _ _ _
       (adjoint_externalProductBlockCompletion_apply_eq_zero_iff_mem_range A B) w
 
-/-- `kerAdjointExternalProductBlockCompletionEquiv` sends a kernel vector to the tensor of kernel
-vectors whose inclusion is its second component. -/
+/-- {name}`kerAdjointExternalProductBlockCompletionEquiv` sends a kernel vector to the tensor of
+kernel vectors whose inclusion is its second component. -/
 @[simp]
 theorem coe_mapIncl_kerAdjointExternalProductBlockCompletionEquiv_apply_snd
     (w : (externalProductBlockCompletion A B).adjoint.ker) :
@@ -345,7 +370,7 @@ theorem coe_mapIncl_kerAdjointExternalProductBlockCompletionEquiv_apply_snd
       (adjoint_externalProductBlockCompletion_apply_eq_zero_iff_mem_range A B) w
 
 /-- The dimension of the kernel of the external product block is
-`dim ker A · dim ker B + dim ker A† · dim ker B†`. -/
+$`\dim \ker A \cdot \dim \ker B + \dim \ker A^\dagger \cdot \dim \ker B^\dagger`. -/
 theorem finrank_ker_externalProductBlockCompletion :
     Module.finrank 𝕜 (externalProductBlockCompletion A B).ker =
       Module.finrank 𝕜 A.ker * Module.finrank 𝕜 B.ker +
@@ -354,7 +379,7 @@ theorem finrank_ker_externalProductBlockCompletion :
     Module.finrank_tensorProduct, Module.finrank_tensorProduct]
 
 /-- The dimension of the kernel of the adjoint of the external product block is
-`dim ker A† · dim ker B + dim ker A · dim ker B†`. -/
+$`\dim \ker A^\dagger \cdot \dim \ker B + \dim \ker A \cdot \dim \ker B^\dagger`. -/
 theorem finrank_ker_adjoint_externalProductBlockCompletion :
     Module.finrank 𝕜 (externalProductBlockCompletion A B).adjoint.ker =
       Module.finrank 𝕜 A.adjoint.ker * Module.finrank 𝕜 B.ker +
@@ -364,7 +389,7 @@ theorem finrank_ker_adjoint_externalProductBlockCompletion :
 
 end Kernel
 
-/-- The four amplified norms of the components of `w` add up to at most `2 ‖D w‖`. -/
+/-- The four amplified norms of the components of {lean}`w` add up to at most $`2 \|D w\|`. -/
 theorem norm_add_norm_add_norm_add_norm_le_two_mul_norm_externalProductBlockCompletion_apply
     (A : V₀ →L[𝕜] V₁) (B : W₀ →L[𝕜] W₁)
     (w : WithLp 2 (Completion (V₀ ⊗[𝕜] W₀) × Completion (V₁ ⊗[𝕜] W₁))) :
@@ -381,8 +406,8 @@ theorem norm_add_norm_add_norm_add_norm_le_two_mul_norm_externalProductBlockComp
   nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (a - e), sq_nonneg (b - c),
     sq_nonneg (b - e), sq_nonneg (c - e)]
 
-/-- If `A` and `B` have closed range, so does their external product block: every `w` lies within
-`C ‖D w‖` of the kernel of `D`. -/
+/-- If {lean}`A` and {lean}`B` have closed range, so does their external product block: every $`w`
+lies within $`C \|D w\|` of the kernel of $`D`. -/
 theorem isClosed_range_externalProductBlockCompletion {A : V₀ →L[𝕜] V₁} {B : W₀ →L[𝕜] W₁}
     (hA : IsClosed (A.range : Set V₁)) (hB : IsClosed (B.range : Set W₁)) :
     IsClosed ((externalProductBlockCompletion A B).range :
@@ -411,7 +436,7 @@ theorem isClosed_range_externalProductBlockCompletion {A : V₀ →L[𝕜] V₁}
       norm_nonneg (A.adjoint.rTensorCompletion W₁ w.snd),
       norm_nonneg (B.adjoint.lTensorCompletion V₁ w.snd)]
 
-/-- **The external product block of two Fredholm operators is Fredholm.** -/
+/-- *The external product block of two Fredholm operators is Fredholm.* -/
 theorem IsFredholm.externalProductBlockCompletion {A : V₀ →L[𝕜] V₁} {B : W₀ →L[𝕜] W₁}
     (hA : A.IsFredholm) (hB : B.IsFredholm) : (externalProductBlockCompletion A B).IsFredholm := by
   have := hA.finite_ker
@@ -424,8 +449,8 @@ theorem IsFredholm.externalProductBlockCompletion {A : V₀ →L[𝕜] V₁} {B 
     ((cokerEquivKerAdjoint _ hclosed).toLinearEquiv.trans
       (kerAdjointExternalProductBlockCompletionEquiv A B)).symm.finiteDimensional
 
-/-- **The index of the external product block is multiplicative**: for Fredholm `A` and `B`,
-`index D = index A · index B`. -/
+/-- *The index of the external product block is multiplicative*: for Fredholm {lean}`A` and
+{lean}`B`, $`\operatorname{index}(D) = \operatorname{index}(A) \cdot \operatorname{index}(B)`. -/
 theorem index_externalProductBlockCompletion {A : V₀ →L[𝕜] V₁} {B : W₀ →L[𝕜] W₁}
     (hA : A.IsFredholm) (hB : B.IsFredholm) :
     (externalProductBlockCompletion A B).index = A.index * B.index := by

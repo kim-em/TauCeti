@@ -8,43 +8,50 @@ module
 public import TauCeti.Analysis.InnerProductSpace.AlternatingForm
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Alternating
 import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior multiplication on vectors and the derivation of a symmetric endomorphism
 
-Let `V` be a finite-dimensional real inner product space. Exterior multiplication
-`ε_u β = ⟪u, ·⟫ ∧ β` (`TauCeti.wedgeCovector`) by a covector, evaluated on vectors, is the
-alternating sum
+Let $`V` be a finite-dimensional real inner product space. Exterior multiplication
+$`\varepsilon_u \beta = \langle u, \cdot \rangle \wedge \beta` ({name}`TauCeti.wedgeCovector`) by a
+covector, evaluated on vectors, is the alternating sum
 
-`(ε_u β)(w₀, …, wₖ) = ∑ⱼ (-1)ʲ ⟪u, wⱼ⟫ β(w₀, …, ŵⱼ, …, wₖ)`
+$`(\varepsilon_u \beta)(w_0, \ldots, w_k) = \sum_j (-1)^j \langle u, w_j \rangle \beta(w_0, \ldots, \hat{w}_j, \ldots, w_k)`
 
-(`TauCeti.wedgeCovector_apply_eq_sum`).
+({name}`TauCeti.wedgeCovector_apply_eq_sum`).
 
-For an endomorphism `H` of `V` that is symmetric, `⟪H u, w⟫ = ⟪u, H w⟫`, and an orthonormal basis
-`(eᵢ)`, the operator `∑_{i,j} ⟪H eᵢ, eⱼ⟫ [ε_{eᵢ}, ι_{eⱼ}]` on forms of positive degree, where
-`[ε_{eᵢ}, ι_{eⱼ}] a = ε_{eᵢ} ι_{eⱼ} a - ι_{eⱼ} ε_{eᵢ} a`, is twice the derivation of forms induced
-by `H`, which applies `H` to one argument at a time and sums (`LinearMap.alternatingDerivation`),
-minus the trace of `H`:
+For an endomorphism $`H` of $`V` that is symmetric,
+$`\langle H(u), w \rangle = \langle u, H(w) \rangle`, and an orthonormal basis $`(e_i)`, the
+operator $`\sum_{i,j} \langle H(e_i), e_j \rangle [\varepsilon_{e_i}, \iota_{e_j}]` on forms of
+positive degree, where
+$`[\varepsilon_{e_i}, \iota_{e_j}] a = \varepsilon_{e_i} \iota_{e_j} a - \iota_{e_j} \varepsilon_{e_i} a`,
+is twice the derivation of forms induced by $`H`, which applies $`H` to one argument at a time and
+sums ({name}`LinearMap.alternatingDerivation`), minus the trace of $`H`:
 
-`(∑_{i,j} ⟪H eᵢ, eⱼ⟫ [ε_{eᵢ}, ι_{eⱼ}] a)(v) = 2 ∑ₚ a(v₀, …, H vₚ, …, vₖ) - (tr H) a(v)`
+$`\left(\sum_{i,j} \langle H(e_i), e_j \rangle [\varepsilon_{e_i}, \iota_{e_j}] a\right)(v) = 2 \sum_p a(v_0, \ldots, H(v_p), \ldots, v_k) - (\operatorname{tr} H) a(v)`
 
-(`TauCeti.sum_sum_inner_smul_wedgeCovector_curryLeft_sub_apply`). The proof uses the anticommutation
-relation `[ε_{eᵢ}, ι_{eⱼ}] = 2 ε_{eᵢ} ι_{eⱼ} - ⟪eⱼ, eᵢ⟫`,
-`∑ⱼ ⟪eⱼ, y⟫ a(eⱼ, r) = a(y, r)` (`OrthonormalBasis.sum_inner_smul_apply_vecCons`) and the
-alternating sum of contractions `∑ᵢ (-1)ⁱ a(H vᵢ, v̂ᵢ) = ∑ₚ a(v₀, …, H vₚ, …, vₖ)`
-(`ContinuousAlternatingMap.sum_neg_one_pow_smul_apply_vecCons_removeNth`). For the Hessian
+({forward}`TauCeti.sum_sum_inner_smul_wedgeCovector_curryLeft_sub_apply`). The proof uses the
+anticommutation relation
+$`[\varepsilon_{e_i}, \iota_{e_j}] = 2 \varepsilon_{e_i} \iota_{e_j} - \langle e_j, e_i \rangle`,
+$`\sum_j \langle e_j, y \rangle a(e_j, r) = a(y, r)`
+({name}`OrthonormalBasis.sum_inner_smul_apply_vecCons`) and the alternating sum of contractions
+$`\sum_i (-1)^i a(H(v_i), \hat{v}_i) = \sum_p a(v_0, \ldots, H(v_p), \ldots, v_k)`
+({name}`ContinuousAlternatingMap.sum_neg_one_pow_smul_apply_vecCons_removeNth`). For the Hessian
 endomorphism of a function this identifies the closed form of the Hessian term of the Witten
 Laplacian with Witten's expression in an orthonormal frame.
 
 ## Main results
 
-* `TauCeti.sum_sum_inner_smul_wedgeCovector_curryLeft_sub_apply`: the operator
-  `∑_{i,j} ⟪H eᵢ, eⱼ⟫ [ε_{eᵢ}, ι_{eⱼ}]` is `2 D_H - tr H`.
+* {forward}`TauCeti.sum_sum_inner_smul_wedgeCovector_curryLeft_sub_apply`: the operator
+  $`\sum_{i,j} \langle H(e_i), e_j \rangle [\varepsilon_{e_i}, \iota_{e_j}]` is $`2 D_H - tr H`.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11.
 -/
 
@@ -58,12 +65,15 @@ variable [FiniteDimensional ℝ V]
 
 namespace TauCeti
 
-/-- **The frame operator of a symmetric endomorphism**: for a symmetric endomorphism `H` of `V` and
-an orthonormal basis `(eᵢ)`, the operator `∑_{i,j} ⟪H eᵢ, eⱼ⟫ [ε_{eᵢ}, ι_{eⱼ}]` on forms of degree
-`k + 1`, where `[ε_{eᵢ}, ι_{eⱼ}] a = ε_{eᵢ} ι_{eⱼ} a - ι_{eⱼ} ε_{eᵢ} a`, is twice the derivation of
-forms induced by `H` minus the trace of `H`:
+/-- *The frame operator of a symmetric endomorphism*: for a symmetric endomorphism {lean}`H` of
+{lean}`V` and an orthonormal basis $`(e_i)`, the operator
+$`\sum_{i,j} \langle H(e_i), e_j \rangle [\varepsilon_{e_i}, \iota_{e_j}]` on forms of degree
+$`k + 1`, where
+$`[\varepsilon_{e_i}, \iota_{e_j}] a = \varepsilon_{e_i} \iota_{e_j} a - \iota_{e_j} \varepsilon_{e_i} a`,
+is twice the derivation of forms induced by {lean}`H` minus the trace of {lean}`H`:
 
-`(∑_{i,j} ⟪H eᵢ, eⱼ⟫ [ε_{eᵢ}, ι_{eⱼ}] a)(v) = 2 ∑ₚ a(v₀, …, H vₚ, …, vₖ) - (∑ⱼ ⟪H eⱼ, eⱼ⟫) a(v)`. -/
+$`\left(\sum_{i,j} \langle H(e_i), e_j \rangle [\varepsilon_{e_i}, \iota_{e_j}] a\right)(v) = 2 \sum_p a(v_0, \ldots, H(v_p), \ldots, v_k) - \left(\sum_j \langle H(e_j), e_j \rangle\right) a(v)`.
+-/
 theorem sum_sum_inner_smul_wedgeCovector_curryLeft_sub_apply {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) (H : V →L[ℝ] V) (hH : ∀ u w, ⟪H u, w⟫ = ⟪u, H w⟫) {k : ℕ}
     (a : V [⋀^Fin (k + 1)]→L[ℝ] ℝ) (v : Fin (k + 1) → V) :

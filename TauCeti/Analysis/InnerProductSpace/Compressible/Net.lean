@@ -10,13 +10,15 @@ public import Mathlib.Topology.MetricSpace.Cover
 import TauCeti.Analysis.InnerProductSpace.CoveringNumber
 import Mathlib.Data.Finset.Powerset
 
+set_option doc.verso true
+
 /-!
 # Sparse sphere nets for compressible vectors
 
-A net of the sphere in each coordinate subspace of dimension `k` gives a single net for
+A net of the sphere in each coordinate subspace of dimension $`k` gives a single net for
 compressible vectors, with only a binomial factor for the choice of support. Since the sparse
-approximants in `IsCompressibleVector` may have arbitrary norm, normalization costs up to
-a second copy of the approximation radius.
+approximants in {name}`TauCeti.IsCompressibleVector` may have arbitrary norm, normalization costs up
+to a second copy of the approximation radius.
 
 ## References
 
@@ -35,8 +37,8 @@ namespace TauCeti
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι]
 
-/-- The unit vectors supported on at most `k` coordinates have a net consisting of such
-vectors. The cardinality bound counts supports of size exactly `k`, since any smaller
+/-- The unit vectors supported on at most {lean}`k` coordinates have a net consisting of such
+vectors. The cardinality bound counts supports of size exactly {lean}`k`, since any smaller
 support can be extended to that size. -/
 theorem exists_finset_isCover_isCompressibleVector_zero
     {k : ℕ} (hk : k ≤ Fintype.card ι) {η : ℝ≥0} (hη : η ≠ 0) :
@@ -67,7 +69,7 @@ theorem exists_finset_isCover_isCompressibleVector_zero
         sum_le_sum fun s hs ↦ by simpa [(mem_powersetCard.mp hs).2] using hcard s
       _ = _ := by simp [supports]
 
-/-- A radius-`ρ` compressible unit vector is within `2ρ + η` of a point in a sparse
+/-- A radius-{lean}`ρ` compressible unit vector is within $`2\rho + \eta` of a point in a sparse
 unit-sphere net. The bound includes zero sparsity, when the set to cover is empty. -/
 theorem exists_finset_isCover_isCompressibleVector
     {k : ℕ} (hk : k ≤ Fintype.card ι) {ρ η : ℝ≥0} (hρ : ρ < 1) (hη : η ≠ 0) :

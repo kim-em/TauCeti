@@ -17,67 +17,75 @@ import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 import TauCeti.Analysis.Complex.Cousin
 import TauCeti.Analysis.Complex.ReImTopology
 import Mathlib.Topology.Separation.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-dimensional hyperfunctions as boundary values of holomorphic functions
 
-In one variable, Sato's hyperfunctions on an open set `U ⊆ ℝ` can be written as differences of
-boundary values of holomorphic functions. Put `W(U) = ℂ ∖ (ℝ ∖ U)`, the largest open subset of
-`ℂ` whose intersection with `ℝ` is `U`. A hyperfunction on `U` is represented by
-a holomorphic function `f` on `ℂ ∖ ℝ`, that is, by a pair of holomorphic functions on the upper
-and the lower half-plane, and two representatives give the same hyperfunction when their
-difference extends holomorphically across `U`, i.e. to all of `W(U)`. The space of hyperfunctions
-on `U` is the quotient `O(ℂ ∖ ℝ) / O(W(U))`. Restriction to a smaller open `V ⊆ U` keeps the
-representative: a function extending across `U` also extends across `V`.
+In one variable, Sato's hyperfunctions on an open set $`U \subseteq \mathbb{R}` can be written as
+differences of boundary values of holomorphic functions. Put
+$`W(U) = \mathbb{C} \setminus (\mathbb{R} \setminus U)`, the largest open subset of $`\mathbb{C}`
+whose intersection with $`\mathbb{R}` is $`U`. A hyperfunction on $`U` is represented by a
+holomorphic function $`f` on $`\mathbb{C} \setminus \mathbb{R}`, that is, by a pair of holomorphic
+functions on the upper and the lower half-plane, and two representatives give the same hyperfunction
+when their difference extends holomorphically across $`U`, i.e. to all of $`W(U)`. The space of
+hyperfunctions on $`U` is the quotient $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))`. Restriction
+to a smaller open $`V \subseteq U` keeps the representative: a function extending across $`U` also
+extends across $`V`.
 
 ## Encoding
 
-Holomorphic functions on an open `U ⊆ ℂ` are encoded as genuine functions `ℂ → ℂ` that are
-complex differentiable on `U` and vanish outside `U`
-(`TauCeti.Hyperfunction.holomorphicSections`). The extension by zero is only a device for using
-one ambient module of functions; no continuity across the boundary of `U` is imposed or used.
+Holomorphic functions on an open $`U \subseteq \mathbb{C}` are encoded as genuine functions
+$`\mathbb{C} \to \mathbb{C}` that are complex differentiable on $`U` and vanish outside $`U`
+({forward}`TauCeti.Hyperfunction.holomorphicSections`). The extension by zero is only a device for
+using one ambient module of functions; no continuity across the boundary of $`U` is imposed or used.
 Restriction to a smaller open multiplies by the indicator function
-(`TauCeti.Hyperfunction.holomorphicRestrict`). A section over `U` is a restriction from `V ⊇ U`
-exactly when it agrees on `U` with a section over `V`
-(`TauCeti.Hyperfunction.mem_range_holomorphicRestrict_iff`).
+({forward}`TauCeti.Hyperfunction.holomorphicRestrict`). A section over $`U` is a restriction from
+$`V \supseteq U` exactly when it agrees on $`U` with a section over $`V`
+({forward}`TauCeti.Hyperfunction.mem_range_holomorphicRestrict_iff`).
 
 ## Main declarations
 
-* `TauCeti.Hyperfunction.nonRealOpen`: the open set `ℂ ∖ ℝ`, which is dense
-  (`TauCeti.Hyperfunction.dense_nonRealOpen`);
-* `TauCeti.Hyperfunction.complexNeighborhood U`: the open set `W(U) = ℂ ∖ (ℝ ∖ U)`;
-* `TauCeti.Hyperfunction.realAxis`: the real axis as a closed subset of `ℂ`, whose complement is
-  `ℂ ∖ ℝ` (`TauCeti.Hyperfunction.compl_realAxis`);
-* `TauCeti.Hyperfunction.throughReal U`: the holomorphic functions on `ℂ ∖ ℝ` that extend
-  holomorphically to `W(U)`;
-* `TauCeti.Hyperfunction.OneDimBoundaryQuotient U`: the quotient `O(ℂ ∖ ℝ) / O(W(U))`, and
-  `TauCeti.Hyperfunction.oneDimBoundaryPresheaf` the presheaf of complex vector spaces
-  `U ↦ O(ℂ ∖ ℝ) / O(W(U))` on `ℝ`. All its restriction maps are surjective
-  (`TauCeti.Hyperfunction.oneDimBoundaryRestrict_surjective`).
+* {forward}`TauCeti.Hyperfunction.nonRealOpen`: the open set $`\mathbb{C} \setminus \mathbb{R}`,
+  which is dense ({forward}`TauCeti.Hyperfunction.dense_nonRealOpen`);
+* {forward_lean}`TauCeti.Hyperfunction.complexNeighborhood U`: the open set
+  $`W(U) = \mathbb{C} \setminus (\mathbb{R} \setminus U)`;
+* {forward}`TauCeti.Hyperfunction.realAxis`: the real axis as a closed subset of $`\mathbb{C}`,
+  whose complement is $`\mathbb{C} \setminus \mathbb{R}`
+  ({forward}`TauCeti.Hyperfunction.compl_realAxis`);
+* {forward_lean}`TauCeti.Hyperfunction.throughReal U`: the holomorphic functions on
+  $`\mathbb{C} \setminus \mathbb{R}` that extend holomorphically to $`W(U)`;
+* {forward_lean}`TauCeti.Hyperfunction.OneDimBoundaryQuotient U`: the quotient
+  $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))`, and
+  {forward}`TauCeti.Hyperfunction.oneDimBoundaryPresheaf` the presheaf of complex vector spaces
+  $`U \mapsto O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))` on $`\mathbb{R}`. All its restriction
+  maps are surjective ({forward}`TauCeti.Hyperfunction.oneDimBoundaryRestrict_surjective`).
 
 ## Main results
 
-* `TauCeti.Hyperfunction.throughReal_iSup`: a holomorphic function on `ℂ ∖ ℝ` extends across
-  `⋃ i, U i` exactly when it extends across every `U i`. The local extensions agree on the real
-  points of the overlaps, because they are continuous there and agree on the dense set `ℂ ∖ ℝ`, so
-  they glue.
-* `TauCeti.Hyperfunction.oneDimBoundaryPresheaf_isSeparated`: consequently the presheaf
-  `U ↦ O(ℂ ∖ ℝ) / O(W(U))` is separated: a section that vanishes locally vanishes. This is the
-  uniqueness half of the sheaf property.
-* `TauCeti.Hyperfunction.oneDimBoundaryPresheaf_isSheaf`: the boundary quotient is a sheaf.
+* {forward}`TauCeti.Hyperfunction.throughReal_iSup`: a holomorphic function on
+  $`\mathbb{C} \setminus \mathbb{R}` extends across $`\bigcup i, U i` exactly when it extends across
+  every $`U(i)`. The local extensions agree on the real points of the overlaps, because they are
+  continuous there and agree on the dense set $`\mathbb{C} \setminus \mathbb{R}`, so they glue.
+* {forward}`TauCeti.Hyperfunction.oneDimBoundaryPresheaf_isSeparated`: consequently the presheaf
+  $`U \mapsto O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))` is separated: a section that vanishes
+  locally vanishes. This is the uniqueness half of the sheaf property.
+* {forward}`TauCeti.Hyperfunction.oneDimBoundaryPresheaf_isSheaf`: the boundary quotient is a sheaf.
   Every family of boundary quotient classes agreeing on pairwise overlaps glues uniquely over
   the union; existence follows from the additive Cousin theorem
-  `TauCeti.exists_differentiableOn_sub_eq_of_cocycle`.
-* `TauCeti.Hyperfunction.eq_of_forall_oneDimBoundaryRestrict_eq`: a one-dimensional hyperfunction
-  on `U` is determined by its restrictions to the open sets whose closure is a compact subset
-  of `U`.
+  {name}`TauCeti.exists_differentiableOn_sub_eq_of_cocycle`.
+* {forward}`TauCeti.Hyperfunction.eq_of_forall_oneDimBoundaryRestrict_eq`: a one-dimensional
+  hyperfunction on $`U` is determined by its restrictions to the open sets whose closure is a
+  compact subset of $`U`.
 
 ## References
 
-* M. Sato, *Theory of hyperfunctions I*, J. Fac. Sci. Univ. Tokyo Sect. I 8 (1959), 139–193.
-* H. Komatsu, *An introduction to the theory of hyperfunctions*, in *Hyperfunctions and
+* M. Sato, _Theory of hyperfunctions I_, J. Fac. Sci. Univ. Tokyo Sect. I 8 (1959), 139–193.
+* H. Komatsu, _An introduction to the theory of hyperfunctions_, in *Hyperfunctions and
   pseudo-differential equations*, Lecture Notes in Mathematics 287 (1973), 3–40.
-* L. Hörmander, *The analysis of linear partial differential operators I*, §9.1.
+* L. Hörmander, _The analysis of linear partial differential operators I_, §9.1.
 -/
 
 public section
@@ -90,8 +98,9 @@ namespace TauCeti.Hyperfunction
 
 /-! ### Holomorphic sections -/
 
-/-- The holomorphic functions on an open set `U ⊆ ℂ`, encoded as the functions `ℂ → ℂ` that are
-complex differentiable on `U` and vanish outside `U`. -/
+/-- The holomorphic functions on an open set $`U \subseteq \mathbb{C}`, encoded as the functions
+$`\mathbb{C} \to \mathbb{C}` that are complex differentiable on {lean}`U` and vanish outside
+{lean}`U`. -/
 def holomorphicSections (U : Opens ℂ) : Submodule ℂ (ℂ → ℂ) where
   carrier := {f | DifferentiableOn ℂ f U ∧ ∀ z, z ∉ U → f z = 0}
   zero_mem' := ⟨differentiableOn_const 0, fun _ _ => rfl⟩
@@ -104,8 +113,8 @@ theorem mem_holomorphicSections_iff {U : Opens ℂ} {f : ℂ → ℂ} :
     f ∈ holomorphicSections U ↔ DifferentiableOn ℂ f U ∧ ∀ z, z ∉ U → f z = 0 :=
   Iff.rfl
 
-/-- The indicator function of `U` turns a function holomorphic on `U` into a holomorphic section
-over `U`. -/
+/-- The indicator function of {lean}`U` turns a function holomorphic on {lean}`U` into a holomorphic
+section over {lean}`U`. -/
 theorem indicator_mem_holomorphicSections_of_differentiableOn {U : Opens ℂ} {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f U) : (U : Set ℂ).indicator f ∈ holomorphicSections U :=
   ⟨hf.congr fun _ hz => indicator_of_mem hz f, fun _ hz => indicator_of_notMem hz f⟩
@@ -127,12 +136,12 @@ theorem coe_holomorphicRestrict {U V : Opens ℂ} (h : U ≤ V) (f : holomorphic
     (holomorphicRestrict h f : ℂ → ℂ) = (U : Set ℂ).indicator f :=
   (rfl)
 
-/-- The restriction to `U` agrees with the section at points of `U`. -/
+/-- The restriction to {lean}`U` agrees with the section at points of {lean}`U`. -/
 theorem holomorphicRestrict_apply_of_mem {U V : Opens ℂ} (h : U ≤ V) (f : holomorphicSections V)
     {z : ℂ} (hz : z ∈ U) : (holomorphicRestrict h f : ℂ → ℂ) z = (f : ℂ → ℂ) z :=
   indicator_of_mem hz (f : ℂ → ℂ)
 
-/-- The restriction to `U` vanishes at points outside `U`. -/
+/-- The restriction to {lean}`U` vanishes at points outside {lean}`U`. -/
 theorem holomorphicRestrict_apply_of_notMem {U V : Opens ℂ} (h : U ≤ V)
     (f : holomorphicSections V) {z : ℂ} (hz : z ∉ U) : (holomorphicRestrict h f : ℂ → ℂ) z = 0 :=
   indicator_of_notMem hz (f : ℂ → ℂ)
@@ -150,8 +159,8 @@ theorem holomorphicRestrict_holomorphicRestrict {U V W : Opens ℂ} (h₁ : U �
   Subtype.ext <| by
     simp [indicator_indicator, inter_eq_left.mpr (SetLike.coe_subset_coe.mpr h₁)]
 
-/-- A holomorphic section over `U` is the restriction of a holomorphic section over `V ⊇ U`
-exactly when it agrees on `U` with a holomorphic section over `V`. -/
+/-- A holomorphic section over {lean}`U` is the restriction of a holomorphic section over
+$`V \supseteq U` exactly when it agrees on {lean}`U` with a holomorphic section over {lean}`V`. -/
 theorem mem_range_holomorphicRestrict_iff {U V : Opens ℂ} (h : U ≤ V)
     {f : holomorphicSections U} :
     f ∈ LinearMap.range (holomorphicRestrict h) ↔ ∃ g ∈ holomorphicSections V, EqOn g f U := by
@@ -162,8 +171,9 @@ theorem mem_range_holomorphicRestrict_iff {U V : Opens ℂ} (h : U ≤ V)
     · exact (holomorphicRestrict_apply_of_mem h _ hz).trans (hgf hz)
     · exact (holomorphicRestrict_apply_of_notMem h _ hz).trans (f.property.2 z hz).symm
 
-/-- Restriction along a commuting square of inclusions `U' ≤ U`, `V' ≤ V`, `U ≤ V`, `U' ≤ V'`
-maps the restrictions from `V` to `U` into the restrictions from `V'` to `U'`. -/
+/-- Restriction along a commuting square of inclusions $`U' \le U`, $`V' \le V`, $`U \le V`,
+$`U' \le V'` maps the restrictions from {lean}`V` to {lean}`U` into the restrictions from {lean}`V'`
+to {lean}`U'`. -/
 theorem range_holomorphicRestrict_le_comap {U U' V V' : Opens ℂ} (hUV : U ≤ V) (hUV' : U' ≤ V')
     (hU : U' ≤ U) (hV : V' ≤ V) :
     LinearMap.range (holomorphicRestrict hUV) ≤
@@ -171,9 +181,10 @@ theorem range_holomorphicRestrict_le_comap {U U' V V' : Opens ℂ} (hUV : U ≤ 
   rintro _ ⟨g, rfl⟩
   exact ⟨holomorphicRestrict hV g, by simp only [holomorphicRestrict_holomorphicRestrict]⟩
 
-/-! ### The open sets `ℂ ∖ ℝ` and `W(U)` -/
+/-! ### The open sets $`\mathbb{C} \setminus \mathbb{R}` and $`W(U)` -/
 
-/-- The open set `ℂ ∖ ℝ`, the union of the upper and the lower half-plane. -/
+/-- The open set $`\mathbb{C} \setminus \mathbb{R}`, the union of the upper and the lower
+half-plane. -/
 def nonRealOpen : Opens ℂ :=
   ⟨{z | z.im ≠ 0}, isOpen_ne_fun Complex.continuous_im continuous_const⟩
 
@@ -181,12 +192,12 @@ def nonRealOpen : Opens ℂ :=
 theorem mem_nonRealOpen_iff {z : ℂ} : z ∈ nonRealOpen ↔ z.im ≠ 0 :=
   Iff.rfl
 
-/-- The non-real complex numbers are dense in `ℂ`. -/
+/-- The non-real complex numbers are dense in $`\mathbb{C}`. -/
 theorem dense_nonRealOpen : Dense (nonRealOpen : Set ℂ) :=
   Complex.dense_setOf_im_ne_zero
 
-/-- The open set `W(U) = ℂ ∖ (ℝ ∖ U)` attached to an open set `U ⊆ ℝ`: the non-real complex
-numbers together with the points of `U`. -/
+/-- The open set $`W(U) = \mathbb{C} \setminus (\mathbb{R} \setminus U)` attached to an open set
+$`U \subseteq \mathbb{R}`: the non-real complex numbers together with the points of {lean}`U`. -/
 def complexNeighborhood (U : Opens ℝ) : Opens ℂ :=
   nonRealOpen ⊔ ⟨Complex.re ⁻¹' U, U.isOpen.preimage Complex.continuous_re⟩
 
@@ -203,16 +214,16 @@ theorem complexNeighborhood_inf {U V : Opens ℝ} :
   refine SetLike.ext fun z => ?_
   simp only [Opens.mem_inf, mem_complexNeighborhood_iff, or_and_left]
 
-/-- The set `W(U)` contains `ℂ ∖ ℝ`. -/
+/-- The set $`W(U)` contains $`\mathbb{C} \setminus \mathbb{R}`. -/
 theorem nonRealOpen_le_complexNeighborhood (U : Opens ℝ) :
     nonRealOpen ≤ complexNeighborhood U :=
   le_sup_left
 
-/-- The set `W(U)` grows with `U`. -/
+/-- The set $`W(U)` grows with $`U`. -/
 theorem complexNeighborhood_mono : Monotone complexNeighborhood := fun _ _ h =>
   sup_le_sup_left (fun _ hz => h hz) _
 
-/-- The real axis `{z | z.im = 0}`, as a closed subset of `ℂ`. -/
+/-- The real axis {lean}`{z : ℂ | z.im = 0}`, as a closed subset of $`\mathbb{C}`. -/
 def realAxis : Closeds ℂ :=
   ⟨{z | z.im = 0}, isClosed_eq Complex.continuous_im continuous_const⟩
 
@@ -220,18 +231,21 @@ def realAxis : Closeds ℂ :=
 theorem mem_realAxis_iff {z : ℂ} : z ∈ realAxis ↔ z.im = 0 :=
   Iff.rfl
 
-/-- The complement of the real axis is `ℂ ∖ ℝ`. -/
+/-- The complement of the real axis is $`\mathbb{C} \setminus \mathbb{R}`. -/
 theorem compl_realAxis : realAxis.compl = nonRealOpen := by
   ext z
   simp [Closeds.compl]
 
-/-- Removing the real axis from `W(U) = ℂ ∖ (ℝ ∖ U)` leaves `ℂ ∖ ℝ`. -/
+/-- Removing the real axis from $`W(U) = \mathbb{C} \setminus (\mathbb{R} \setminus U)` leaves
+$`\mathbb{C} \setminus \mathbb{R}`. -/
 theorem complexNeighborhood_inf_compl_realAxis (U : Opens ℝ) :
     complexNeighborhood U ⊓ realAxis.compl = nonRealOpen := by
   rw [compl_realAxis]
   exact inf_eq_right.2 (nonRealOpen_le_complexNeighborhood U)
 
-/-- An open set `W ⊆ ℂ` lies in `W(U) = ℂ ∖ (ℝ ∖ U)` exactly when its real points lie in `U`. -/
+/-- An open set $`W \subseteq \mathbb{C}` lies in
+$`W(U) = \mathbb{C} \setminus (\mathbb{R} \setminus U)` exactly when its real points lie in
+{lean}`U`. -/
 theorem le_complexNeighborhood_iff {U : Opens ℝ} {W : Opens ℂ} :
     W ≤ complexNeighborhood U ↔ ((↑) : ℝ → ℂ) ⁻¹' (W : Set ℂ) ⊆ U := by
   refine ⟨fun h x hx ↦ ?_, fun h z hz ↦ ?_⟩
@@ -240,8 +254,9 @@ theorem le_complexNeighborhood_iff {U : Opens ℝ} {W : Opens ℂ} :
     lift z to ℝ using not_not.1 him
     simpa using h hz
 
-/-- The open set `W(U) = ℂ ∖ (ℝ ∖ U)` lies in `W ∪ (ℂ ∖ ℝ)` exactly when every point of `U` lies
-in `W`. -/
+/-- The open set $`W(U) = \mathbb{C} \setminus (\mathbb{R} \setminus U)` lies in
+$`W \cup (\mathbb{C} \setminus \mathbb{R})` exactly when every point of {lean}`U` lies in {lean}`W`.
+-/
 theorem complexNeighborhood_le_sup_compl_realAxis_iff {U : Opens ℝ} {W : Opens ℂ} :
     complexNeighborhood U ≤ W ⊔ realAxis.compl ↔ (U : Set ℝ) ⊆ ((↑) : ℝ → ℂ) ⁻¹' (W : Set ℂ) := by
   refine ⟨fun h x hx ↦ ?_, fun h z hz ↦ ?_⟩
@@ -254,34 +269,38 @@ theorem complexNeighborhood_le_sup_compl_realAxis_iff {U : Opens ℝ} {W : Opens
 
 /-! ### Functions extending across a real open set -/
 
-/-- The holomorphic functions on `ℂ ∖ ℝ` that extend holomorphically across the open set
-`U ⊆ ℝ`, that is, that are restrictions of holomorphic functions on `W(U)`. -/
+/-- The holomorphic functions on $`\mathbb{C} \setminus \mathbb{R}` that extend holomorphically
+across the open set $`U \subseteq \mathbb{R}`, that is, that are restrictions of holomorphic
+functions on $`W(U)`. -/
 def throughReal (U : Opens ℝ) : Submodule ℂ (holomorphicSections nonRealOpen) :=
   LinearMap.range (holomorphicRestrict (nonRealOpen_le_complexNeighborhood U))
 
-/-- A holomorphic function on `ℂ ∖ ℝ` extends across `U` exactly when it agrees on `ℂ ∖ ℝ` with
-a holomorphic function on `W(U)`. -/
+/-- A holomorphic function on $`\mathbb{C} \setminus \mathbb{R}` extends across {lean}`U` exactly
+when it agrees on $`\mathbb{C} \setminus \mathbb{R}` with a holomorphic function on $`W(U)`. -/
 theorem mem_throughReal_iff {U : Opens ℝ} {f : holomorphicSections nonRealOpen} :
     f ∈ throughReal U ↔
       ∃ g ∈ holomorphicSections (complexNeighborhood U), EqOn g f nonRealOpen :=
   mem_range_holomorphicRestrict_iff _
 
-/-- A function extending across `V` extends across every smaller `U`. -/
+/-- A function extending across $`V` extends across every smaller $`U`. -/
 theorem throughReal_antitone : Antitone throughReal := fun _ _ h f hf => by
   have := range_holomorphicRestrict_le_comap _ (nonRealOpen_le_complexNeighborhood _) le_rfl
     (complexNeighborhood_mono h) hf
   rwa [Submodule.mem_comap, holomorphicRestrict_self] at this
 
-/-- Two functions continuous on open sets containing `ℂ ∖ ℝ` that agree on `ℂ ∖ ℝ` agree on the
-intersection of the two open sets: the real points there are limits of non-real ones. -/
+/-- Two functions continuous on open sets containing $`\mathbb{C} \setminus \mathbb{R}` that agree
+on $`\mathbb{C} \setminus \mathbb{R}` agree on the intersection of the two open sets: the real
+points there are limits of non-real ones. -/
 theorem eqOn_inf_of_eqOn_nonRealOpen {V₁ V₂ : Opens ℂ} {g₁ g₂ : ℂ → ℂ}
     (h₁ : ContinuousOn g₁ V₁) (h₂ : ContinuousOn g₂ V₂) (hV₁ : nonRealOpen ≤ V₁)
     (hV₂ : nonRealOpen ≤ V₂) (h : EqOn g₁ g₂ nonRealOpen) : EqOn g₁ g₂ (V₁ ⊓ V₂ : Opens ℂ) :=
   h.of_subset_closure (h₁.mono inter_subset_left) (h₂.mono inter_subset_right)
     (subset_inter hV₁ hV₂) (by simp [dense_nonRealOpen.closure_eq])
 
-/-- **Extension across a union.** A holomorphic function on `ℂ ∖ ℝ` extends holomorphically
-across `⋃ i, U i` exactly when it extends holomorphically across every `U i`. -/
+/-- *Extension across a union.* A holomorphic function on $`\mathbb{C} \setminus \mathbb{R}` extends
+holomorphically across $`\bigcup i, U i` exactly when it extends holomorphically across every
+$`U(i)`.
+-/
 theorem throughReal_iSup {ι : Sort*} (U : ι → Opens ℝ) :
     throughReal (⨆ i, U i) = ⨅ i, throughReal (U i) := by
   classical
@@ -314,23 +333,23 @@ theorem throughReal_iSup {ι : Sort*} (U : ι → Opens ℝ) :
   · simp only [mem_complexNeighborhood_iff, Opens.mem_iSup, not_or, not_not, not_exists] at hz
     simp [G, hz]
 
-/-- A holomorphic function on `ℂ ∖ ℝ` that extends across every member of a cover of `V` extends
-across `V`. -/
+/-- A holomorphic function on $`\mathbb{C} \setminus \mathbb{R}` that extends across every member of
+a cover of {lean}`V` extends across {lean}`V`. -/
 theorem mem_throughReal_of_le_iSup {ι : Sort*} {U : ι → Opens ℝ} {V : Opens ℝ}
     (hV : V ≤ ⨆ i, U i) {f : holomorphicSections nonRealOpen} (hf : ∀ i, f ∈ throughReal (U i)) :
     f ∈ throughReal V :=
   throughReal_antitone hV <| (throughReal_iSup U).ge (Submodule.mem_iInf _ |>.mpr hf)
 
-/-! ### The presheaf `U ↦ O(ℂ ∖ ℝ) / O(W(U))` -/
+/-! ### The presheaf $`U \mapsto O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))` -/
 
-/-- The space `O(ℂ ∖ ℝ) / O(W(U))` of one-dimensional hyperfunctions on an open set `U ⊆ ℝ`,
-represented by holomorphic functions on `ℂ ∖ ℝ` modulo those extending holomorphically across
-`U`. -/
+/-- The space $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))` of one-dimensional hyperfunctions on
+an open set $`U \subseteq \mathbb{R}`, represented by holomorphic functions on
+$`\mathbb{C} \setminus \mathbb{R}` modulo those extending holomorphically across {lean}`U`. -/
 abbrev OneDimBoundaryQuotient (U : Opens ℝ) :=
   holomorphicSections nonRealOpen ⧸ throughReal U
 
 /-- Restriction of one-dimensional hyperfunctions to a smaller open set, keeping the holomorphic
-representative on `ℂ ∖ ℝ`. -/
+representative on $`\mathbb{C} \setminus \mathbb{R}`. -/
 def oneDimBoundaryRestrict {U V : Opens ℝ} (h : U ≤ V) :
     OneDimBoundaryQuotient V →ₗ[ℂ] OneDimBoundaryQuotient U :=
   Submodule.factor (throughReal_antitone h)
@@ -359,8 +378,8 @@ theorem oneDimBoundaryRestrict_surjective {U V : Opens ℝ} (h : U ≤ V) :
     Function.Surjective (oneDimBoundaryRestrict h) :=
   Submodule.factor_surjective (throughReal_antitone h)
 
-/-- **Locality.** A one-dimensional hyperfunction on `V` whose restrictions to the members of a
-cover of `V` all vanish is zero. -/
+/-- *Locality.* A one-dimensional hyperfunction on {lean}`V` whose restrictions to the members of a
+cover of {lean}`V` all vanish is zero. -/
 theorem eq_zero_of_oneDimBoundaryRestrict_eq_zero {ι : Sort*} {U : ι → Opens ℝ} {V : Opens ℝ}
     (hUV : ∀ i, U i ≤ V) (hV : V ≤ ⨆ i, U i) {q : OneDimBoundaryQuotient V}
     (hq : ∀ i, oneDimBoundaryRestrict (hUV i) q = 0) : q = 0 := by
@@ -369,8 +388,8 @@ theorem eq_zero_of_oneDimBoundaryRestrict_eq_zero {ι : Sort*} {U : ι → Opens
     simp only [oneDimBoundaryRestrict_mk, Submodule.Quotient.mk_eq_zero] at hq ⊢
     exact mem_throughReal_of_le_iSup hV hq
 
-/-- **Locality.** Two one-dimensional hyperfunctions on `V` with the same restrictions to the
-members of a cover of `V` are equal. -/
+/-- *Locality.* Two one-dimensional hyperfunctions on {lean}`V` with the same restrictions to the
+members of a cover of {lean}`V` are equal. -/
 theorem eq_of_oneDimBoundaryRestrict_eq {ι : Sort*} {U : ι → Opens ℝ} {V : Opens ℝ}
     (hUV : ∀ i, U i ≤ V) (hV : V ≤ ⨆ i, U i) {q₁ q₂ : OneDimBoundaryQuotient V}
     (hq : ∀ i, oneDimBoundaryRestrict (hUV i) q₁ = oneDimBoundaryRestrict (hUV i) q₂) :
@@ -378,9 +397,9 @@ theorem eq_of_oneDimBoundaryRestrict_eq {ι : Sort*} {U : ι → Opens ℝ} {V :
   sub_eq_zero.mp <| eq_zero_of_oneDimBoundaryRestrict_eq_zero hUV hV fun i => by
     rw [map_sub, hq i, sub_self]
 
-/-- **Hyperfunctions are determined on relatively compact open sets.** Two one-dimensional
-hyperfunctions on `U` with the same restrictions to all open sets whose closure is a compact
-subset of `U` are equal. -/
+/-- *Hyperfunctions are determined on relatively compact open sets.* Two one-dimensional
+hyperfunctions on {lean}`U` with the same restrictions to all open sets whose closure is a compact
+subset of {lean}`U` are equal. -/
 theorem eq_of_forall_oneDimBoundaryRestrict_eq {U : Opens ℝ} {q₁ q₂ : OneDimBoundaryQuotient U}
     (h : ∀ (V : Opens ℝ) (hVU : V ≤ U), IsCompact (closure (V : Set ℝ)) →
       closure (V : Set ℝ) ⊆ U → oneDimBoundaryRestrict hVU q₁ = oneDimBoundaryRestrict hVU q₂) :
@@ -394,8 +413,8 @@ theorem eq_of_forall_oneDimBoundaryRestrict_eq {U : Opens ℝ} {q₁ q₂ : OneD
       (singleton_subset_iff.2 hx)
   exact Opens.mem_iSup.2 ⟨⟨⟨V, hV⟩, hVc, hVU⟩, hxV rfl⟩
 
-/-- The presheaf of complex vector spaces `U ↦ O(ℂ ∖ ℝ) / O(W(U))` on `ℝ`, whose sections are the
-one-dimensional hyperfunctions. -/
+/-- The presheaf of complex vector spaces $`U \mapsto O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))`
+on $`\mathbb{R}`, whose sections are the one-dimensional hyperfunctions. -/
 -- Exposed so that the sections over `U` are, definitionally, `OneDimBoundaryQuotient U`: the
 -- statements below about elements of these sections need it.
 @[expose]
@@ -412,7 +431,7 @@ theorem oneDimBoundaryPresheaf_map_apply {U V : (Opens (TopCat.of ℝ))ᵒᵖ} (
     oneDimBoundaryPresheaf.map f q = oneDimBoundaryRestrict (leOfHom f.unop) q :=
   (rfl)
 
-/-- **The presheaf of one-dimensional hyperfunctions is separated**: a section that vanishes on
+/-- *The presheaf of one-dimensional hyperfunctions is separated*: a section that vanishes on
 the members of an open cover vanishes. -/
 theorem oneDimBoundaryPresheaf_isSeparated :
     Presheaf.IsSeparated (Opens.grothendieckTopology (TopCat.of ℝ)) oneDimBoundaryPresheaf := by
@@ -423,7 +442,7 @@ theorem oneDimBoundaryPresheaf_isSeparated :
   obtain ⟨W, f, hf, hxW⟩ := hS x hx
   exact Opens.mem_iSup.mpr ⟨⟨⟨W, f⟩, hf⟩, hxW⟩
 
-/-- Compatible boundary quotient classes glue to a class on the union of the opens `U i`. -/
+/-- Compatible boundary quotient classes glue to a class on the union of the opens $`U(i)`. -/
 theorem exists_oneDimBoundaryRestrict_eq {ι : Type*} {U : ι → Opens ℝ}
     (q : ∀ i, OneDimBoundaryQuotient (U i))
     (h : ∀ i j, oneDimBoundaryRestrict (inf_le_left : U i ⊓ U j ≤ U i) (q i) =

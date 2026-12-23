@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Analysis.Holder.Iterated
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Translations of bounded `C^{k,α}` functions
+# Translations of bounded $`C^{k,\alpha}` functions
 
-For `v : E`, precomposition with the translation `x ↦ x + v` maps the space `CkHolderSpace k α E F`
-of bounded `C^{k,α}` functions to itself. Every iterated derivative is translated as well, so the
-supremum norms of the derivatives through order `k` and the `α`-Hölder seminorm of the derivative
-of order `k` are unchanged. This file packages the translation as a linear isometric equivalence
-`TauCeti.CkHolderSpace.translateLIE v`, whose inverse is the translation by `-v`. It moves spatial
-initial data along with spatial translations of parabolic problems.
+For $`v : E`, precomposition with the translation $`x \mapsto x + v` maps the space
+$`\operatorname{CkHolderSpace}(k, \alpha, E, F)` of bounded $`C^{k,\alpha}` functions to itself.
+Every iterated derivative is translated as well, so the supremum norms of the derivatives through
+order $`k` and the $`\alpha`-Hölder seminorm of the derivative of order $`k` are unchanged. This
+file packages the translation as a linear isometric equivalence
+{forward_lean}`TauCeti.CkHolderSpace.translateLIE v`, whose inverse is the translation by $`-v`. It
+moves spatial initial data along with spatial translations of parabolic problems.
 -/
 
 public section
@@ -36,7 +40,7 @@ private theorem holderWith_iteratedFDeriv_comp_add_right (v : E) (f : CkHolderSp
     (holderWith_one.2 (IsometryEquiv.addRight v).isometry.lipschitzWith)
   simpa [iteratedFDeriv_comp_add_right', Function.comp_def] using h
 
-/-- The translate `x ↦ f (x + v)` of a bounded `C^{k,α}` function. -/
+/-- The translate $`x \mapsto f (x + v)` of a bounded $`C^{k,\alpha}` function. -/
 private def translate (v : E) (f : CkHolderSpace k α E F) : CkHolderSpace k α E F :=
   ofContDiff (fun x ↦ f (x + v)) (f.contDiff.comp (contDiff_id.add contDiff_const))
     (fun i hi ↦ ⟨‖f.iteratedFDeriv ⟨i, by omega⟩‖, fun x ↦ by
@@ -68,8 +72,8 @@ private theorem norm_translate_le (v : E) (f : CkHolderSpace k α E F) :
   exact add_le_add (Finset.sum_le_sum fun i _ ↦ hfield i) htop
 
 variable (k α F) in
-/-- The translation `f ↦ f (· + v)` of bounded `C^{k,α}` functions, as a linear isometric
-equivalence. Its inverse is the translation by `-v`. -/
+/-- The translation $`f \mapsto f (\cdot + v)` of bounded $`C^{k,\alpha}` functions, as a linear
+isometric equivalence. Its inverse is the translation by $`-v`. -/
 def translateLIE (v : E) : CkHolderSpace k α E F ≃ₗᵢ[ℝ] CkHolderSpace k α E F :=
   LinearIsometryEquiv.ofBounds
     { toFun := translate v

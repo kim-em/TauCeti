@@ -15,43 +15,50 @@ import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unitary
 import TauCeti.Analysis.InnerProductSpace.Contraction.Basic
 import TauCeti.Analysis.Normed.Operator.Completion
 import Mathlib.Analysis.InnerProductSpace.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Von Neumann's inequality
 
-For a contraction `V` on a complex inner product space `H` (not necessarily complete) and a
-complex polynomial `p`, `‖p(V)‖ ≤ sup_{|z| ≤ 1} |p(z)|` (von Neumann's inequality).
+For a contraction $`V` on a complex inner product space $`H` (not necessarily complete) and a
+complex polynomial $`p`, $`\|p(V)\| \le \sup_{|z| \le 1} |p(z)|` (von Neumann's inequality).
 
 The proof goes through Egervary's finite unitary power dilation. With the defect operators
-`D = √(1 - V⋆V)` and `D⋆ = √(1 - VV⋆)`, which satisfy `V D = D⋆ V`, the operator
-`ContinuousLinearMap.egervaryDilation V m` on the Hilbert direct sum `H^{m+2}` sends `x` to
-`(V x₀ + D⋆ x_{m+1}, D x₀ - V⋆ x_{m+1}, x₁, …, x_m)`. For a contraction `V` it is unitary
-(`ContinuousLinearMap.egervaryDilation_mem_unitary`), and for `k ≤ m + 1` the first coordinate of
-`U^k (h, 0, …, 0)` is `V^k h` (`ContinuousLinearMap.egervaryDilation_pow_single_zero`). So `p(V)` is
-a compression of `p(U)` for `m + 1 ≥ deg p`, and `‖p(U)‖ ≤ sup_{|z| = 1} |p(z)|` because the
-spectrum of the unitary `U` lies on the unit circle (`Unitary.norm_aeval_le`). The dilation is
-built on a Hilbert space; an incomplete `H` is first replaced by its completion, to which `V`
-extends with the same norm.
+$`D = \sqrt{1 - V^\star V}` and $`D_\star = \sqrt{1 - V V^\star}`, which satisfy $`V D = D_\star V`,
+the operator {forward}`ContinuousLinearMap.egervaryDilation` applied to $`V` and $`m` on the Hilbert
+direct sum $`H^{m+2}` sends $`x` to
+$`(V x_0 + D_\star x_{m+1}, D x_0 - V^\star x_{m+1}, x_1, \ldots, x_m)`. For a contraction $`V` it
+is unitary ({forward}`ContinuousLinearMap.egervaryDilation_mem_unitary`), and for $`k \le m + 1` the
+first coordinate of $`U^k (h, 0, \ldots, 0)` is $`V^k h`
+({forward}`ContinuousLinearMap.egervaryDilation_pow_single_zero`). So $`p(V)` is a compression of
+$`p(U)` for $`m + 1 \ge \deg p`, and $`\|p(U)\| \le \sup_{|z| = 1} |p(z)|` because the spectrum of
+the unitary $`U` lies on the unit circle ({name}`Unitary.norm_aeval_le`). The dilation is built on a
+Hilbert space; an incomplete $`H` is first replaced by its completion, to which $`V` extends with
+the same norm.
 
 ## Main definitions
 
-* `ContinuousLinearMap.egervaryDilation V m`: Egervary's dilation of `V` on `H^{m+2}`.
+* {forward}`ContinuousLinearMap.egervaryDilation` applied to $`V` and $`m`: Egervary's dilation of
+  $`V` on $`H^{m+2}`.
 
 ## Main statements
 
-* `ContinuousLinearMap.egervaryDilation_mem_unitary`: the dilation of a contraction is unitary.
-* `ContinuousLinearMap.aeval_egervaryDilation_single_zero`: `p(V) h` is the first coordinate of
-  `p(U) (h, 0, …, 0)` when `deg p ≤ m + 1`.
-* `ContinuousLinearMap.norm_aeval_le_of_forall_norm_eq_one`: if `|p(z)| ≤ c` on the unit circle,
-  then `‖p(V)‖ ≤ c` for every contraction `V`.
-* `ContinuousLinearMap.norm_aeval_le_of_norm_le_one`: **von Neumann's inequality**,
-  `‖p(V)‖ ≤ sup_{|z| ≤ 1} |p(z)|`.
+* {forward}`ContinuousLinearMap.egervaryDilation_mem_unitary`: the dilation of a contraction is
+  unitary.
+* {forward}`ContinuousLinearMap.aeval_egervaryDilation_single_zero`: $`p(V) h` is the first
+  coordinate of $`p(U) (h, 0, \ldots, 0)` when $`\deg p \le m + 1`.
+* {forward}`ContinuousLinearMap.norm_aeval_le_of_forall_norm_eq_one`: if $`|p(z)| \le c` on the unit
+  circle, then $`\|p(V)\| \le c` for every contraction $`V`.
+* {forward}`ContinuousLinearMap.norm_aeval_le_of_norm_le_one`: *von Neumann's inequality*,
+  $`\|p(V)\| \le \sup_{|z| \le 1} |p(z)|`.
 
 ## References
 
-* J. von Neumann, *Eine Spektraltheorie fuer allgemeine Operatoren eines unitaeren Raumes*,
+* J. von Neumann, _Eine Spektraltheorie fuer allgemeine Operatoren eines unitaeren Raumes_,
   Math. Nachr. 4 (1951), 258-281.
-* E. Egervary, *On the contractive linear transformations of n-dimensional vector space*,
+* E. Egervary, _On the contractive linear transformations of n-dimensional vector space_,
   Acta Sci. Math. (Szeged) 15 (1954), 178-182.
 -/
 
@@ -67,12 +74,13 @@ section Dilation
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Egervary's dilation** of an operator `V` on `H`: the operator on the Hilbert direct sum
-`H^{m+2}` sending `x` to `(V x₀ + D⋆ x_{m+1}, D x₀ - V⋆ x_{m+1}, x₁, …, x_m)` (the last block is
-empty for `m = 0`), with `D = √(1 - V⋆V)` and `D⋆ = √(1 - VV⋆)`; for `‖V‖ > 1` these square roots
-are the junk value `0`. For a contraction `V` it is unitary
-(`ContinuousLinearMap.egervaryDilation_mem_unitary`) and its powers up to `m + 1` compress to
-those of `V` (`ContinuousLinearMap.egervaryDilation_pow_single_zero`). -/
+/-- *Egervary's dilation* of an operator {lean}`V` on {lean}`H`: the operator on the Hilbert direct
+sum $`H^{m+2}` sending $`x` to
+$`(V x_0 + D_\star x_{m+1}, D x_0 - V^\star x_{m+1}, x_1, \ldots, x_m)` (the last block is empty for
+$`m = 0`), with $`D = \sqrt{1 - V^\star V}` and $`D_\star = \sqrt{1 - V V^\star}`; for $`\|V\| > 1`
+these square roots are the junk value $`0`. For a contraction {lean}`V` it is unitary
+({forward}`ContinuousLinearMap.egervaryDilation_mem_unitary`) and its powers up to $`m + 1` compress
+to those of {lean}`V` ({forward}`ContinuousLinearMap.egervaryDilation_pow_single_zero`). -/
 def egervaryDilation (V : H →L[ℂ] H) (m : ℕ) :
     PiLp 2 (fun _ : Fin (m + 2) => H) →L[ℂ] PiLp 2 (fun _ : Fin (m + 2) => H) :=
   (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin (m + 2) => H)).symm.toContinuousLinearMap ∘L
@@ -104,7 +112,7 @@ theorem egervaryDilation_apply_succ_succ (x : PiLp 2 (fun _ : Fin (m + 2) => H))
 
 variable {V}
 
-/-- For a contraction `V`, Egervary's dilation is an isometry. -/
+/-- For a contraction {lean}`V`, Egervary's dilation is an isometry. -/
 theorem norm_egervaryDilation_apply (hV : ‖V‖ ≤ 1) (x : PiLp 2 (fun _ : Fin (m + 2) => H)) :
     ‖egervaryDilation V m x‖ = ‖x‖ := by
   set D := CFC.sqrt (1 - star V * V)
@@ -132,7 +140,7 @@ theorem norm_egervaryDilation_apply (hV : ‖V‖ ≤ 1) (x : PiLp 2 (fun _ : Fi
   rw [← add_assoc, hJ]
   ring
 
-/-- For a contraction `V`, Egervary's dilation is surjective. -/
+/-- For a contraction {lean}`V`, Egervary's dilation is surjective. -/
 theorem egervaryDilation_surjective (hV : ‖V‖ ≤ 1) :
     Function.Surjective (egervaryDilation V m) := by
   have hD' := CStarAlgebra.sqrt_mul_sqrt_one_sub_mul_star_self hV
@@ -164,7 +172,7 @@ theorem egervaryDilation_surjective (hV : ‖V‖ ≤ 1) :
     abel
   · simp
 
-/-- **Egervary's dilation of a contraction is unitary.** -/
+/-- *Egervary's dilation of a contraction is unitary.* -/
 theorem egervaryDilation_mem_unitary (hV : ‖V‖ ≤ 1) :
     egervaryDilation V m ∈ unitary (PiLp 2 (fun _ : Fin (m + 2) => H) →L[ℂ]
       PiLp 2 (fun _ : Fin (m + 2) => H)) := by
@@ -175,8 +183,8 @@ theorem egervaryDilation_mem_unitary (hV : ‖V‖ ≤ 1) :
   ext x
   simp [e]
 
-/-- The powers of Egervary's dilation on a vector `(h, 0, …, 0)`: for `k ≤ m + 1`, `U^k` sends it
-to `(V^k h, D V^{k-1} h, …, D h, 0, …, 0)`, with `D = √(1 - V⋆V)`. -/
+/-- The powers of Egervary's dilation on a vector $`(h, 0, \ldots, 0)`: for $`k \le m + 1`, $`U^k`
+sends it to $`(V^k h, D V^{k-1} h, \ldots, D h, 0, \ldots, 0)`, with $`D = \sqrt{1 - V^\star V}`. -/
 private theorem egervaryDilation_pow_single {k : ℕ} (hk : k ≤ m + 1) (h : H) :
     (egervaryDilation V m ^ k) (PiLp.single 2 0 h) = WithLp.toLp 2 (fun i : Fin (m + 2) =>
       if i = 0 then (V ^ k) h
@@ -199,15 +207,15 @@ private theorem egervaryDilation_pow_single {k : ℕ} (hk : k ≤ m + 1) (h : H)
       · simp
       · rw [show k + 1 - (j + 1 + 1) = k - (j + 1) by omega]
 
-/-- **The powers of Egervary's dilation compress to those of `V`**: for `k ≤ m + 1`, the first
-coordinate of `U^k (h, 0, …, 0)` is `V^k h`. -/
+/-- *The powers of Egervary's dilation compress to those of {lean}`V`*: for $`k \le m + 1`, the
+first coordinate of $`U^k (h, 0, \ldots, 0)` is $`V^k h`. -/
 theorem egervaryDilation_pow_single_zero {k : ℕ} (hk : k ≤ m + 1) (h : H) :
     (egervaryDilation V m ^ k) (PiLp.single 2 0 h) 0 = (V ^ k) h := by
   simp [egervaryDilation_pow_single m hk]
 
 variable (V) in
-/-- **Polynomials in Egervary's dilation compress to polynomials in `V`**: if `deg p ≤ m + 1`, the
-first coordinate of `p(U) (h, 0, …, 0)` is `p(V) h`. -/
+/-- *Polynomials in Egervary's dilation compress to polynomials in {lean}`V`*: if
+$`\deg p \le m + 1`, the first coordinate of $`p(U) (h, 0, \ldots, 0)` is $`p(V) h`. -/
 theorem aeval_egervaryDilation_single_zero {p : ℂ[X]} (hp : p.natDegree ≤ m + 1) (h : H) :
     aeval (egervaryDilation V m) p (PiLp.single 2 0 h) 0 = aeval V p h := by
   rw [aeval_eq_sum_range' (n := m + 2) (by omega), aeval_eq_sum_range' (n := m + 2) (by omega)]
@@ -221,8 +229,8 @@ section Inequality
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {V : H →L[ℂ] H}
 
-/-- **Von Neumann's inequality, circle form.** If `|p(z)| ≤ c` on the unit circle, then
-`‖p(V)‖ ≤ c` for every contraction `V` on a complex inner product space. -/
+/-- *Von Neumann's inequality, circle form.* If $`|p(z)| \le c` on the unit circle, then
+$`\|p(V)\| \le c` for every contraction {lean}`V` on a complex inner product space. -/
 theorem norm_aeval_le_of_forall_norm_eq_one (hV : ‖V‖ ≤ 1) (p : ℂ[X]) {c : ℝ}
     (hc : ∀ z : ℂ, ‖z‖ = 1 → ‖p.eval z‖ ≤ c) : ‖aeval V p‖ ≤ c := by
   have hc0 : 0 ≤ c := (norm_nonneg _).trans (hc 1 norm_one)
@@ -241,8 +249,8 @@ theorem norm_aeval_le_of_forall_norm_eq_one (hV : ‖V‖ ≤ 1) (p : ℂ[X]) {c
     _ ≤ ‖aeval U p‖ * ‖y‖ := le_opNorm _ _
     _ ≤ c * ‖x‖ := by rw [PiLp.norm_single, UniformSpace.Completion.norm_coe]; gcongr
 
-/-- **Von Neumann's inequality.** For a contraction `V` on a complex inner product space and a
-complex polynomial `p`, `‖p(V)‖ ≤ sup_{|z| ≤ 1} |p(z)|`. -/
+/-- *Von Neumann's inequality.* For a contraction {lean}`V` on a complex inner product space and a
+complex polynomial {lean}`p`, $`\|p(V)\| \le \sup_{|z| \le 1} |p(z)|`. -/
 theorem norm_aeval_le_of_norm_le_one (V : H →L[ℂ] H) (hV : ‖V‖ ≤ 1) (p : Polynomial ℂ) :
     ‖Polynomial.aeval V p‖ ≤ sSup ((fun z => ‖p.eval z‖) '' closedBall (0 : ℂ) 1) :=
   norm_aeval_le_of_forall_norm_eq_one hV p fun z hz =>

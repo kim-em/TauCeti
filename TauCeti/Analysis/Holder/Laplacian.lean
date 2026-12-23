@@ -9,20 +9,23 @@ public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import TauCeti.Analysis.Holder.Iterated
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplacian of a bounded `C^{k,α}` map
+# The Laplacian of a bounded $`C^{k,\alpha}` map
 
-For a bounded `C^{k,α}` map `f` on a finite-dimensional real inner product space `E`, the
-Laplacian `Δ f` is controlled by the second derivative: pointwise
-`‖Δ f x‖ ≤ dim E * ‖D²f‖_∞` when `k ≥ 2`, and for `k = 2` the Laplacian is `α`-Hölder with
-`dim E` times the Hölder seminorm of `D²f`. These are the bounds on the Laplacian of an initial
-datum in parabolic Schauder theory.
+For a bounded $`C^{k,\alpha}` map $`f` on a finite-dimensional real inner product space $`E`, the
+Laplacian $`\Delta f` is controlled by the second derivative: pointwise
+$`\|\Delta f(x)\| \le \dim E \cdot \|D^2 f\|_\infty` when $`k \ge 2`, and for $`k = 2` the Laplacian
+is $`\alpha`-Hölder with $`\dim E` times the Hölder seminorm of $`D^2f`. These are the bounds on the
+Laplacian of an initial datum in parabolic Schauder theory.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpace.norm_laplacian_le_iteratedFDeriv_two`: the supremum bound.
-* `TauCeti.CkHolderSpace.holderWith_laplacian`: the Hölder bound.
+* {forward}`TauCeti.CkHolderSpace.norm_laplacian_le_iteratedFDeriv_two`: the supremum bound.
+* {forward}`TauCeti.CkHolderSpace.holderWith_laplacian`: the Hölder bound.
 -/
 
 public section
@@ -35,15 +38,15 @@ open scoped NNReal
 variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The Laplacian of a bounded `C^{k+2,α}` map is bounded by `dim E` times the supremum norm of
-its second derivative field. -/
+/-- The Laplacian of a bounded $`C^{k+2,\alpha}` map is bounded by $`\dim E` times the supremum norm
+of its second derivative field. -/
 theorem norm_laplacian_le_iteratedFDeriv_two (f : CkHolderSpace (k + 2) α E F) (x : E) :
     ‖Δ (f : E → F) x‖ ≤ Module.finrank ℝ E * ‖f.iteratedFDeriv 2‖ :=
   (norm_laplacian_le _ x).trans (mul_le_mul_of_nonneg_left
     (f.norm_fderiv_fderiv_le_iteratedFDeriv_two x) (Nat.cast_nonneg _))
 
-/-- The Laplacian of a bounded `C^{2,α}` map is `α`-Hölder with `dim E` times the Hölder seminorm
-of `D²f`. -/
+/-- The Laplacian of a bounded $`C^{2,\alpha}` map is {lean}`α`-Hölder with $`\dim E` times the
+Hölder seminorm of $`D^2f`. -/
 theorem holderWith_laplacian (f : CkHolderSpace 2 α E F) :
     HolderWith (Module.finrank ℝ E * nnHolderNorm α (_root_.iteratedFDeriv ℝ 2 f)) α
       (Δ (f : E → F)) := by

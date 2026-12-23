@@ -9,26 +9,30 @@ public import TauCeti.Analysis.Convex.Zigzag
 public import TauCeti.Analysis.InnerProductSpace.Burkholder.Kernel
 public import TauCeti.Analysis.SpecialFunctions.Pow.Burkholder.Integral
 
+set_option doc.verso true
+
 /-!
 # Concavity of the radial Burkholder function
 
-For `1 < p`, the radial Burkholder function is concave on every Hilbert-space line
-`(x + t • v, y + t • w)` with `‖w‖ ≤ ‖v‖`. The two Hilbert spaces may differ.
+For $`1 < p`, the radial Burkholder function is concave on every Hilbert-space line
+$`(x + t \cdot v, y + t \cdot w)` with $`\|w\| \le \|v\|`. The two Hilbert spaces may differ.
 This concavity is the geometric input to sharp differential subordination estimates.
 
-Away from exponent two, the function is a positive multiple of a Mellin integral of
-Osękowski's radial kernel. The representations `burkholderU_eq_mul_integral_of_lt_two`
-and `burkholderU_eq_mul_integral_of_gt_two` in
-`TauCeti.Analysis.SpecialFunctions.Pow.Burkholder.Integral` and the integrability lemma
-`integrableOn_rpow_mul_osekKernel_div` in
-`TauCeti.Analysis.SpecialFunctions.Integrals.Osekowski` supply the scalar input.
-At exponent two the function is the difference of squared norms.
+Away from exponent two, the function is a positive multiple of a Mellin integral of Osękowski's
+radial kernel. The representations
+{name (full := TauCeti.burkholderU_eq_mul_integral_of_lt_two)}`burkholderU_eq_mul_integral_of_lt_two`
+and
+{name (full := TauCeti.burkholderU_eq_mul_integral_of_gt_two)}`burkholderU_eq_mul_integral_of_gt_two`
+in {module}`TauCeti.Analysis.SpecialFunctions.Pow.Burkholder.Integral` and the integrability lemma
+{name (full := TauCeti.integrableOn_rpow_mul_osekKernel_div)}`integrableOn_rpow_mul_osekKernel_div`
+in {module}`TauCeti.Analysis.SpecialFunctions.Integrals.Osekowski` supply the scalar input. At
+exponent two the function is the difference of squared norms.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, Propositions 4.5.19–4.5.22.
-* A. Osękowski, *Sharp Martingale and Semimartingale Inequalities*, Birkhäuser, 2012.
+* A. Osękowski, _Sharp Martingale and Semimartingale Inequalities_, Birkhäuser, 2012.
 -/
 
 public section
@@ -79,7 +83,7 @@ private theorem concaveOn_burkholderU_two_norm_add_smul (x v : H) (y w : K)
   have hconst := congrArg (· * (‖y‖ ^ 2 - ‖x‖ ^ 2)) hab
   nlinarith [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hsq) hcoeff]
 
-/-- **Hilbert-space Burkholder concavity.** At every `1 < p`, the radial function is
+/-- *Hilbert-space Burkholder concavity.* At every $`1 < p`, the radial function is
 concave along any line whose second direction is subordinate to its first. Neither
 completeness nor finite dimension is required, and the two spaces may differ. -/
 theorem concaveOn_burkholderU_norm_add_smul {p : ℝ} (hp : 1 < p)
@@ -98,11 +102,11 @@ theorem concaveOn_burkholderU_norm_add_smul {p : ℝ} (hp : 1 < p)
 
 end
 
-/-- For `1 < p`, the radial Burkholder function on a real inner product space with a
+/-- For $`1 < p`, the radial Burkholder function on a real inner product space with a
 commuting normed scalar action is zigzag-concave. Thus its affine phase slices satisfy
-finite mean-zero Jensen inequalities through `ZigzagConcave.sum_le`, using the given
+finite mean-zero Jensen inequalities through {name}`ZigzagConcave.sum_le`, using the given
 real action. For a complex inner product space, the real inner product structure can
-be supplied by `InnerProductSpace.complexToReal`. -/
+be supplied by {name}`InnerProductSpace.complexToReal`. -/
 theorem zigzagConcave_burkholderU_norm (𝕜 : Type*) [NormedField 𝕜] {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedSpace 𝕜 H]
     [SMulCommClass ℝ 𝕜 H] {p : ℝ} (hp : 1 < p) :

@@ -13,47 +13,54 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Rpow
 import TauCeti.MeasureTheory.Integral.Hardy
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hardy's inequality on a bounded interval
 
-For `p > 1`, `a ∈ ℝ` and a function `F` absolutely continuous on `[0, a]` with `F(0) = 0`,
-valued in a finite-dimensional real normed space,
+For $`p > 1`, $`a \in \mathbb{R}` and a function $`F` absolutely continuous on $`[0, a]` with
+$`F(0) = 0`, valued in a finite-dimensional real normed space,
 
-`∫₀^a (‖F(x)‖ / x)^p dx ≤ (p / (p - 1))^p ∫₀^a ‖F'(x)‖^p dx`,
+$`\int_0^a (\|F(x)\| / x)^p \, dx \le (p / (p - 1))^p \int_0^a \|F'(x)\|^p \, dx`,
 
-and the constant `(p / (p - 1))^p` is best possible. At `p = 2` this is the bound
-`∫₀^a f(ρ)² ρ⁻² dρ ≤ 4 ∫₀^a f'(ρ)² dρ` for real `f`, which bounds the singular weight `ρ⁻²`
-near the end of an interval where a function vanishes. Integrated along rays it is the
-one-dimensional ingredient of the bound of `∫_B |w(y)|² (1 - |y|)⁻² dy` by the Dirichlet energy
-for `w` vanishing on the boundary of a ball (Brezis–Marcus), in the form used by Kenig and Merle.
+and the constant $`(p / (p - 1))^p` is best possible. At $`p = 2` this is the bound
+$`\int_0^a f(\rho)^2 \rho^{-2} \, d\rho \le 4 \int_0^a f'(\rho)^2 \, d\rho` for real $`f`, which
+bounds the singular weight $`\rho^{-2}` near the end of an interval where a function vanishes.
+Integrated along rays it is the one-dimensional ingredient of the bound of
+$`\int_B |w(y)|^2 (1 - |y|)^{-2} \, dy` by the Dirichlet energy for $`w` vanishing on the boundary
+of a ball (Brezis–Marcus), in the form used by Kenig and Merle.
 
-Unlike `TauCeti.hardy_deriv_le` on `(0, ∞)`, only absolute continuity on the closed interval
-`[0, a]` is assumed, and both sides are integrals over `(0, a]`.
+Unlike {name (scope := "TauCeti.Analysis.Inequalities.Hardy.Integral")}`TauCeti.hardy_deriv_le` on
+$`(0, \infty)`, only absolute continuity on the closed interval $`[0, a]` is assumed, and both sides
+are integrals over $`(0, a]`.
 
 ## Main results
 
-* `TauCeti.hardy_deriv_Ioc_le`: Hardy's inequality on `(0, a]`, in `ℝ≥0∞`.
-* `TauCeti.hardy_integrableOn_Ioc_div_sq` and `TauCeti.hardy_setIntegral_Ioc_div_sq_le`: for
-  real `f` with `f'²` integrable on `(0, a]`, the function `(f(x) / x)²` is integrable there and
-  `∫₀^a (f(x) / x)² dx ≤ 4 ∫₀^a f'(x)² dx`.
-* `TauCeti.hardy_deriv_Ioc_sharp` and `TauCeti.isLeast_hardy_deriv_Ioc_constant`: the constant is
-  best possible for every `a > 0`, as shown by `F(x) = x^β` with `β ↓ 1 - 1/p`.
+* {forward}`TauCeti.hardy_deriv_Ioc_le`: Hardy's inequality on $`(0, a]`, in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.hardy_integrableOn_Ioc_div_sq` and
+  {forward}`TauCeti.hardy_setIntegral_Ioc_div_sq_le`: for real $`f` with $`f'^2` integrable on
+  $`(0, a]`, the function $`(f(x) / x)^2` is integrable there and
+  $`\int_0^a (f(x) / x)^2 \, dx \le 4 \int_0^a f'(x)^2 \, dx`.
+* {forward}`TauCeti.hardy_deriv_Ioc_sharp` and {forward}`TauCeti.isLeast_hardy_deriv_Ioc_constant`:
+  the constant is best possible for every $`a > 0`, as shown by $`F(x) = x^{\beta}` with
+  $`\beta \downarrow 1 - 1/p`.
 
 ## Method
 
 The fundamental theorem of calculus for absolutely continuous functions gives
-`‖F(x)‖ ≤ ∫₀ˣ ‖F'‖` for `0 < x ≤ a`, and Hardy's inequality
-`TauCeti.hardy_le` (the case `ε = 0` of `TauCeti.hardy_rpow_weight_le`), applied to `‖F'‖` cut
-off outside `(0, a]`, concludes.
-For `F(x) = x^β` with `β > 1 - 1/p`, both sides are multiples of `∫₀^a x^((β - 1)p) dx`, with
-ratio `β^(-p) → (p / (p - 1))^p`.
+$`\|F(x)\| \le \int_0^x \|F'\|` for $`0 < x \le a`, and Hardy's inequality {name}`TauCeti.hardy_le`
+(the case $`\varepsilon = 0` of {name}`TauCeti.hardy_rpow_weight_le`), applied to $`\|F'\|` cut off
+outside $`(0, a]`, concludes. For $`F(x) = x^{\beta}` with $`\beta > 1 - 1/p`, both sides are
+multiples of $`\int_0^a x^{(\beta - 1)p} \, dx`, with ratio $`\beta^{-p} \to (p / (p - 1))^p`.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorems 327 and 330, pp. 240–245.
-* H. Brezis and M. Marcus, *Hardy's inequalities revisited*, Ann. Scuola Norm. Sup. Pisa Cl. Sci.
+* H. Brezis and M. Marcus, _Hardy's inequalities revisited_, Ann. Scuola Norm. Sup. Pisa Cl. Sci.
   (4) 25 (1997), 217–237.
 * C. E. Kenig and F. Merle, *Global well-posedness, scattering and blow-up for the
   energy-critical focusing non-linear wave equation*, Acta Math. 201 (2008), 147–212,
@@ -72,9 +79,9 @@ section Deriv
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Hardy's inequality on a bounded interval** (Hardy–Littlewood–Pólya, Theorem 327): for
-`p > 1` and `F` absolutely continuous on `[0, a]` with `F(0) = 0`,
-`∫₀^a (‖F(x)‖ / x)^p dx ≤ (p / (p - 1))^p ∫₀^a ‖F'(x)‖^p dx`. -/
+/-- *Hardy's inequality on a bounded interval* (Hardy–Littlewood–Pólya, Theorem 327): for
+$`p > 1` and {lean}`F` absolutely continuous on $`[0, a]` with $`F(0) = 0`,
+$`\int_0^a (\|F(x)\| / x)^p \, dx \le (p / (p - 1))^p \int_0^a \|F'(x)\|^p \, dx`. -/
 theorem hardy_deriv_Ioc_le {p : ℝ} (hp : 1 < p) {a : ℝ} {F : ℝ → E}
     (hF : AbsolutelyContinuousOnInterval F 0 a) (hF0 : F 0 = 0) :
     ∫⁻ x in Ioc 0 a, (‖F x‖ₑ / ENNReal.ofReal x) ^ p ≤
@@ -103,8 +110,8 @@ theorem hardy_deriv_Ioc_le {p : ℝ} (hp : 1 < p) {a : ℝ} {F : ℝ → E}
 
 end Deriv
 
-/-- The case `p = 2` of `TauCeti.hardy_deriv_Ioc_le` for a real function, with the integrands
-written through `ENNReal.ofReal`. -/
+/-- The case $`p = 2` of {name}`TauCeti.hardy_deriv_Ioc_le` for a real function, with the integrands
+written through {name}`ENNReal.ofReal`. -/
 private theorem hardy_lintegral_Ioc_div_sq_le {a : ℝ} {f : ℝ → ℝ}
     (hf : AbsolutelyContinuousOnInterval f 0 a) (hf0 : f 0 = 0) :
     ∫⁻ x in Ioc 0 a, ENNReal.ofReal ((f x / x) ^ 2) ≤
@@ -120,8 +127,8 @@ private theorem hardy_lintegral_Ioc_div_sq_le {a : ℝ} {f : ℝ → ℝ}
       sq_abs]
   · rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
 
-/-- For real `f` absolutely continuous on `[0, a]` with `f(0) = 0` and `f'²` integrable on
-`(0, a]`, the function `(f(x) / x)²` is integrable on `(0, a]`. -/
+/-- For real {lean}`f` absolutely continuous on $`[0, a]` with $`f(0) = 0` and $`f'^2` integrable on
+$`(0, a]`, the function $`(f(x) / x)^2` is integrable on $`(0, a]`. -/
 theorem hardy_integrableOn_Ioc_div_sq {a : ℝ} {f : ℝ → ℝ}
     (hf : AbsolutelyContinuousOnInterval f 0 a) (hf0 : f 0 = 0)
     (hf' : IntegrableOn (fun x ↦ deriv f x ^ 2) (Ioc 0 a)) :
@@ -135,9 +142,9 @@ theorem hardy_integrableOn_Ioc_div_sq {a : ℝ} {f : ℝ → ℝ}
   refine (hasFiniteIntegral_iff_ofReal (ae_of_all _ fun x ↦ sq_nonneg _)).2 ?_
   exact (hardy_lintegral_Ioc_div_sq_le hf hf0).trans_lt (ENNReal.mul_lt_top (by simp) hfin)
 
-/-- **Hardy's inequality on a bounded interval with the constant `4`**: for real `f` absolutely
-continuous on `[0, a]` with `f(0) = 0` and `f'²` integrable on `(0, a]`,
-`∫₀^a (f(x) / x)² dx ≤ 4 ∫₀^a f'(x)² dx`. -/
+/-- *Hardy's inequality on a bounded interval with the constant $`4`*: for real {lean}`f` absolutely
+continuous on $`[0, a]` with $`f(0) = 0` and $`f'^2` integrable on $`(0, a]`,
+$`\int_0^a (f(x) / x)^2 \, dx \le 4 \int_0^a f'(x)^2 \, dx`. -/
 theorem hardy_setIntegral_Ioc_div_sq_le {a : ℝ} {f : ℝ → ℝ}
     (hf : AbsolutelyContinuousOnInterval f 0 a) (hf0 : f 0 = 0)
     (hf' : IntegrableOn (fun x ↦ deriv f x ^ 2) (Ioc 0 a)) :
@@ -151,9 +158,9 @@ theorem hardy_setIntegral_Ioc_div_sq_le {a : ℝ} {f : ℝ → ℝ}
   exact ENNReal.toReal_mono (ENNReal.mul_lt_top (by simp) hfin).ne
     (hardy_lintegral_Ioc_div_sq_le hf hf0)
 
-/-- For `F(x) = x^β` with `β > 0` and `r = (β - 1) p > -1`, both sides of Hardy's inequality on
-`(0, a]` are multiples of `I = ∫₀^a x^r dx ∈ (0, ∞)`: the right integral is `β^p I` and the left
-one is `I`. -/
+/-- For $`F(x) = x^{\beta}` with $`\beta > 0` and $`r = (\beta - 1) p > -1`, both sides of Hardy's
+inequality on $`(0, a]` are multiples of $`I = \int_0^a x^r \, dx \in (0, \infty)`: the right
+integral is $`\beta^p I` and the left one is $`I`. -/
 private theorem exists_lintegral_Ioc_rpow_hardy {p β a : ℝ} (hp0 : 0 < p) (hβ0 : 0 < β)
     (hr : -1 < (β - 1) * p) (ha : 0 < a) :
     ∃ I : ℝ≥0∞, I ≠ 0 ∧ I ≠ ⊤ ∧
@@ -184,9 +191,10 @@ private theorem exists_lintegral_Ioc_rpow_hardy {p β a : ℝ} (hp0 : 0 < p) (h�
       lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, hI]
   · rw [setLIntegral_congr_fun measurableSet_Ioc hval, hI]
 
-/-- **The constant in Hardy's inequality on a bounded interval is best possible.** For `p > 1`,
-`a > 0` and every `c < (p / (p - 1))^p` there is a real `F`, absolutely continuous on `[0, a]` with
-`F(0) = 0` and `∫₀^a |F'|^p < ∞`, such that `c ∫₀^a |F'|^p < ∫₀^a (|F(x)| / x)^p dx`. -/
+/-- *The constant in Hardy's inequality on a bounded interval is best possible.* For $`p > 1`,
+$`a > 0` and every $`c < (p / (p - 1))^p` there is a real $`F`, absolutely continuous on $`[0, a]`
+with $`F(0) = 0` and $`\int_0^a |F'|^p < \infty`, such that
+$`c \int_0^a |F'|^p < \int_0^a (|F(x)| / x)^p \, dx`. -/
 theorem hardy_deriv_Ioc_sharp {p : ℝ} (hp : 1 < p) {a : ℝ} (ha : 0 < a) {c : ℝ≥0∞}
     (hc : c < ENNReal.ofReal ((p / (p - 1)) ^ p)) :
     ∃ F : ℝ → ℝ, AbsolutelyContinuousOnInterval F 0 a ∧ F 0 = 0 ∧
@@ -222,10 +230,10 @@ theorem hardy_deriv_Ioc_sharp {p : ℝ} (hp : 1 < p) {a : ℝ} (ha : 0 < a) {c :
     exact ENNReal.ofReal_lt_one.2 hcβ
   simpa using ENNReal.mul_lt_mul_left hI0 hItop hc'
 
-/-- **The best constant in Hardy's inequality on a bounded interval.** For `p > 1` and `a > 0`,
-`(p / (p - 1))^p` is the least `C ∈ [0, ∞]` such that
-`∫₀^a (|F(x)| / x)^p dx ≤ C ∫₀^a |F'|^p` for every real `F` absolutely continuous on `[0, a]` with
-`F(0) = 0`. -/
+/-- *The best constant in Hardy's inequality on a bounded interval.* For $`p > 1` and $`a > 0`,
+$`(p / (p - 1))^p` is the least $`C \in [0, \infty]` such that
+$`\int_0^a (|F(x)| / x)^p \, dx \le C \int_0^a |F'|^p` for every real $`F` absolutely continuous on
+$`[0, a]` with $`F(0) = 0`. -/
 theorem isLeast_hardy_deriv_Ioc_constant {p : ℝ} (hp : 1 < p) {a : ℝ} (ha : 0 < a) :
     IsLeast {C : ℝ≥0∞ | ∀ F : ℝ → ℝ, AbsolutelyContinuousOnInterval F 0 a → F 0 = 0 →
       ∫⁻ x in Ioc 0 a, (‖F x‖ₑ / ENNReal.ofReal x) ^ p ≤

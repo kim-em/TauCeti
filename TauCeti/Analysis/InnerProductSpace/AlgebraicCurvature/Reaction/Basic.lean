@@ -13,117 +13,140 @@ import TauCeti.Algebra.ArraySymmetry
 import TauCeti.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Analysis.Calculus.Bilinear
 import TauCeti.Analysis.InnerProductSpace.Parseval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature reaction tensor on four-tensors
 
 Under Ricci flow on a Riemannian manifold, the pullback of the Riemann curvature four-tensor to a
 fixed metric bundle via Uhlenbeck's moving frame evolves by a reaction-diffusion equation
-`D_t R = Δ R + Q(R)`. On each tangent fibre `(V, ⟪·, ·⟫)`, the reaction term `Q(r)` of a
-four-tensor `r : FourTensor V` is the quadratic contraction whose components in an orthonormal
-basis `b` are
+$`D_t R = \Delta R + Q(R)`. On each tangent fibre $`(V, \langle \cdot, \cdot \rangle)`, the reaction
+term $`Q(r)` of a four-tensor $`r` in {name}`TauCeti.FourTensor` $`V` is the quadratic contraction
+whose components in an orthonormal basis $`b` are
 
-`Q(r)_ijkl = ∑_pq r_ijpq r_klpq + 2 ∑_pq r_ipkq r_jplq - 2 ∑_pq r_iplq r_jpkq`
+$`Q(r)_{ijkl} = \sum_{p,q} r_{ijpq} r_{klpq} + 2 \sum_{p,q} r_{ipkq} r_{jplq} - 2 \sum_{p,q} r_{iplq} r_{jpkq}`
 
-with `r_abcd = r(b a, b b', b c, b d)`. Expanding these components against the rank-one coordinate
-four-tensors `coordFourTensor b i j k l` in `stdOrthonormalBasis ℝ V` defines
-`TauCeti.FourTensor.reactionTensor`.
+with $`r_{abcd} = r(b(a), b(b'), b(c), b(d))`. Expanding these components against the rank-one
+coordinate four-tensors $`\operatorname{coordFourTensor}(b, i, j, k, l)` in
+$`\operatorname{stdOrthonormalBasis}(\mathbb{R}, V)` defines
+{forward}`TauCeti.FourTensor.reactionTensor`.
 
-Although `reactionTensor` is written in the standard orthonormal basis, each double sum over `p, q`
-is a full metric contraction of two four-tensors, so `reactionTensor` is independent of the chosen
-orthonormal basis (`TauCeti.FourTensor.reactionTensor_apply_orthonormalBasis`). More generally,
-pulling back along any continuous linear map whose adjoint preserves inner products — in particular
-any linear isometric equivalence, any orthogonal projection onto a subspace, or the zero extension
-`WithLp.fstL` from `V` to `WithLp 2 (V × U)` — commutes with `reactionTensor`.
+Although {forward}`TauCeti.FourTensor.reactionTensor` is written in the standard orthonormal basis,
+each double sum over $`p, q` is a full metric contraction of two four-tensors, so
+{forward}`TauCeti.FourTensor.reactionTensor` is independent of the chosen orthonormal basis
+({forward}`TauCeti.FourTensor.reactionTensor_apply_orthonormalBasis`). More generally, pulling back
+along any continuous linear map whose adjoint preserves inner products — in particular any linear
+isometric equivalence, any orthogonal projection onto a subspace, or the zero extension
+{name}`WithLp.fstL` from $`V` to {forward_lean}`WithLp 2 (V × U)` — commutes with
+{forward}`TauCeti.FourTensor.reactionTensor`.
 
 Symmetrizing the bilinear contraction produces a continuous symmetric bilinear map
-`TauCeti.FourTensor.reactionBilinear V` with `reactionBilinear V r r = reactionTensor r`. From this
-polarization we obtain quadratic homogeneity, smoothness (`ContDiff ℝ ∞`), an explicit Fréchet
-derivative `2 • reactionBilinear V r`, explicit dimensional operator-norm bounds
-`‖reactionTensor r‖ ≤ 5 * (finrank ℝ V) ^ 2 * ‖r‖ ^ 2`, and explicit radius-linear Lipschitz bounds
-on bounded sets.
+{forward}`TauCeti.FourTensor.reactionBilinear` $`V` with
+$`\operatorname{reactionBilinear}(V, r, r) = \operatorname{reactionTensor}(r)`. From this
+polarization we obtain quadratic homogeneity, smoothness ({name}`ContDiff` over $`\mathbb{R}` of
+order $`\infty`), an explicit Fréchet derivative $`2 \cdot \operatorname{reactionBilinear}(V, r)`,
+explicit dimensional operator-norm bounds
+$`\|\operatorname{reactionTensor}(r)\| \le 5 \cdot (\operatorname{finrank}(\mathbb{R}, V))^2 \cdot \|r\|^2`,
+and explicit radius-linear Lipschitz bounds on bounded sets.
 
-`reactionBilinear V` preserves pair antisymmetry and pair interchange
-(`TauCeti.FourTensor.IsBivectorSymmetric.reactionBilinear`). For algebraic curvature tensors,
-first Bianchi cancellation implies that `reactionTensor` and `reactionBilinear V` also preserve the
-first Bianchi identity, hence all four algebraic curvature symmetries
-(`TauCeti.FourTensor.IsAlgebraicCurvature.reactionTensor`, `TauCeti.FourTensor.reactionTensor_mem`),
-and simplifies the Ricci and scalar contractions of `Q(r)` to
-`Ric(Q(r))(u, v) = 2 ∑_pq Ric(r)(b p, b q) r(b p, u, b q, v)` and
-`Scal(Q(r)) = 2 ∑_pq Ric(r)(b p, b q) ^ 2`, with polarized versions for `reactionBilinear V r s`;
-in terms of the action `TauCeti.FourTensor.curvatureAction` of `r` on bilinear forms,
-`Ric(Q(r)) = 2 r(Ric(r))` and `Scal(Q(r)) = 2 tr(Ric♯ Ric♯)`. Pairing `r` with a Kulkarni–Nomizu
-product `h ⊙ g` of a symmetric form `h` with the inner product gives
-`B(r, h ⊙ g) = r(h) ⊙ g + h ⊙ Ric(r)`: the terms of `r` with an argument `h♯ x`, where
-`h♯ = bilinFormToEnd h`, cancel by the first Bianchi identity. This evaluates `Q(k ⊙ g)`, and for
-`h = g` it gives
-`reactionBilinear V r (constantCurvature V) = kulkarniNomizu (ricci r) (innerₗ V)`. On the
-constant-curvature tensor of curvature `1`, `Q` acts with eigenvalue `2 (n - 1)`, and on the
-curvature tensor of `S^k × ℝ^(n - k)` obtained by pulling back the constant-curvature tensor of a
-`k`-dimensional subspace `K` along its orthogonal projection, `Q` acts with eigenvalue
-`2 (k - 1)` (in particular `2` when `dim K = 2`). On the rank-one two-plane curvature tensor
-`TauCeti.FourTensor.planeCurvature u v`, the last two sums in `Q` cancel term by term and
-`Q(planeCurvature u v) = (2 * constantCurvature V ![u, v, u, v]) • planeCurvature u v`, which is
-`2 • planeCurvature u v` for an orthonormal pair `u, v`.
+{forward}`TauCeti.FourTensor.reactionBilinear` $`V` preserves pair antisymmetry and pair interchange
+({forward}`TauCeti.FourTensor.IsBivectorSymmetric.reactionBilinear`). For algebraic curvature
+tensors, first Bianchi cancellation implies that {forward}`TauCeti.FourTensor.reactionTensor` and
+{forward}`TauCeti.FourTensor.reactionBilinear` $`V` also preserve the first Bianchi identity, hence
+all four algebraic curvature symmetries
+({forward}`TauCeti.FourTensor.IsAlgebraicCurvature.reactionTensor`,
+{forward}`TauCeti.FourTensor.reactionTensor_mem`), and simplifies the Ricci and scalar contractions
+of $`Q(r)` to
+$`\operatorname{Ric}(Q(r))(u, v) = 2 \sum_{p,q} \operatorname{Ric}(r)(b(p), b(q))\, r(b(p), u, b(q), v)`
+and $`\operatorname{Scal}(Q(r)) = 2 \sum_{p,q} \operatorname{Ric}(r)(b(p), b(q))^2`, with polarized
+versions for $`\operatorname{reactionBilinear}(V, r, s)`; in terms of the action
+{name}`TauCeti.FourTensor.curvatureAction` of $`r` on bilinear forms,
+$`\operatorname{Ric}(Q(r)) = 2\, r(\operatorname{Ric}(r))` and
+$`\operatorname{Scal}(Q(r)) = 2 \operatorname{tr}(\operatorname{Ric}^\sharp \operatorname{Ric}^\sharp)`.
+Pairing $`r` with a Kulkarni–Nomizu product $`h \odot g` of a symmetric form $`h` with the inner
+product gives $`B(r, h \odot g) = r(h) \odot g + h \odot \operatorname{Ric}(r)`: the terms of $`r`
+with an argument $`h^\sharp(x)`, where $`h^\sharp = \operatorname{bilinFormToEnd}(h)`, cancel by the
+first Bianchi identity. This evaluates $`Q(k \odot g)`, and for $`h = g` it gives
+$`\operatorname{reactionBilinear}(V, r, \operatorname{constantCurvature}(V)) = \operatorname{kulkarniNomizu}(\operatorname{ricci}(r), \operatorname{inner}_{l}(V))`.
+On the constant-curvature tensor of curvature $`1`, $`Q` acts with eigenvalue $`2(n - 1)`, and on
+the curvature tensor of $`S^k \times \mathbb{R}^{n - k}` obtained by pulling back the
+constant-curvature tensor of a $`k`-dimensional subspace $`K` along its orthogonal projection, $`Q`
+acts with eigenvalue $`2(k - 1)` (in particular $`2` when $`\dim K = 2`). On the rank-one two-plane
+curvature tensor {name}`TauCeti.FourTensor.planeCurvature` of $`u` and $`v`, the last two sums in
+$`Q` cancel term by term and
+$`Q(\operatorname{planeCurvature}(u, v)) = (2 \cdot \operatorname{constantCurvature}(V)(u, v, u, v)) \cdot \operatorname{planeCurvature}(u, v)`,
+which is $`2 \cdot \operatorname{planeCurvature}(u, v)` for an orthonormal pair $`u, v`.
 
 ## Main definitions
 
-* `TauCeti.FourTensor.reactionComponent`: the components `Q(r)_ijkl` of the reaction tensor in an
-  orthonormal basis.
-* `TauCeti.FourTensor.reactionTensor`: the quadratic reaction map `FourTensor V → FourTensor V`.
-* `TauCeti.FourTensor.reactionBilinear`: the symmetric continuous bilinear polarization
-  `FourTensor V →L[ℝ] FourTensor V →L[ℝ] FourTensor V` with
-  `reactionBilinear V r r = reactionTensor r`.
+* {forward}`TauCeti.FourTensor.reactionComponent`: the components $`Q(r)_{ijkl}` of the reaction
+  tensor in an orthonormal basis.
+* {forward}`TauCeti.FourTensor.reactionTensor`: the quadratic reaction map
+  from {name}`TauCeti.FourTensor` $`V` to {name}`TauCeti.FourTensor` $`V`.
+* {forward}`TauCeti.FourTensor.reactionBilinear`: the symmetric continuous bilinear polarization (a
+  continuous $`\mathbb{R}`-linear map from {name}`TauCeti.FourTensor` $`V` to the continuous
+  $`\mathbb{R}`-linear maps from {name}`TauCeti.FourTensor` $`V` to {name}`TauCeti.FourTensor` $`V`)
+  with $`\operatorname{reactionBilinear}(V, r, r) = \operatorname{reactionTensor}(r)`.
 
 ## Main statements
 
-* `TauCeti.FourTensor.reactionTensor_apply_orthonormalBasis`: basis independence of `reactionTensor`
-  across all orthonormal bases of `V`.
-* `TauCeti.FourTensor.IsBivectorSymmetric.reactionBilinear`: `reactionBilinear V` preserves
-  bivector-symmetric four-tensors.
-* `TauCeti.FourTensor.IsAlgebraicCurvature.reactionTensor` and
-  `TauCeti.FourTensor.reactionTensor_mem`: `reactionTensor` maps `algebraicCurvatureSubmodule V` to
-  itself.
-* `TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_of_inner_eq`: coisometric equivariance
-  of `reactionTensor`, specializing to orthogonal equivariance
-  (`TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_linearIsometryEquiv`) and subspace
-  orthogonal-projection (zero-extension) equivariance
-  (`TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_orthogonalProjectionOnto`).
-* `TauCeti.FourTensor.norm_reactionTensor_le`,
-  `TauCeti.FourTensor.lipschitzOnWith_reactionTensor_closedBall`,
-  `TauCeti.FourTensor.hasStrictFDerivAt_reactionTensor`, and
-  `TauCeti.FourTensor.contDiff_reactionTensor`: explicit dimensional bounds, bounded-set Lipschitz
-  estimates, Fréchet derivative, and smoothness of `reactionTensor`.
-* `TauCeti.FourTensor.IsAlgebraicCurvature.ricci_reactionTensor_apply_orthonormalBasis` and
-  `TauCeti.FourTensor.IsAlgebraicCurvature.scalar_reactionTensor_apply_orthonormalBasis`: the Ricci
-  and scalar contractions of `reactionTensor r` for an algebraic curvature tensor `r`.
-* `FourTensor.IsAlgebraicCurvature.ricci_reactionBilinear_apply_orthonormalBasis` and
-  `FourTensor.IsAlgebraicCurvature.scalar_reactionBilinear_apply_orthonormalBasis`: their
-  polarized versions for `reactionBilinear V r s`.
-* `TauCeti.FourTensor.IsAlgebraicCurvature.ricci_reactionTensor` and
-  `TauCeti.FourTensor.IsAlgebraicCurvature.scalar_reactionTensor`: `Ric(Q(r)) = 2 r(Ric(r))` and
-  `Scal(Q(r)) = 2 tr(Ric♯ Ric♯)`.
-* `TauCeti.FourTensor.reactionBilinear_kulkarniNomizu_innerₗ_right` and its symmetric
-  counterpart: `B(r, h ⊙ g) = r(h) ⊙ g + h ⊙ Ric(r)`.
-* `TauCeti.FourTensor.reactionTensor_kulkarniNomizu_innerₗ`: the reaction tensor of `k ⊙ g`.
-* `TauCeti.FourTensor.reactionBilinear_constantCurvature_right`: pairing with the
-  constant-curvature tensor gives `kulkarniNomizu (ricci r) (innerₗ V)`.
-* `TauCeti.FourTensor.reactionTensor_constantCurvature` and
-  `FourTensor.reactionTensor_constantCurvature_compContinuousLinearMap_orthogonalProjectionOnto`:
-  evaluation of `reactionTensor` on constant-curvature and subspace-product curvature tensors.
-* `TauCeti.FourTensor.reactionTensor_planeCurvature` and
-  `TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_fstL`: rank-one plane curvature
-  tensors and zero extension to `WithLp 2 (V × U)`.
+* {forward}`TauCeti.FourTensor.reactionTensor_apply_orthonormalBasis`: basis independence of
+  {forward}`TauCeti.FourTensor.reactionTensor` across all orthonormal bases of $`V`.
+* {forward}`TauCeti.FourTensor.IsBivectorSymmetric.reactionBilinear`:
+  {forward}`TauCeti.FourTensor.reactionBilinear` $`V` preserves bivector-symmetric four-tensors.
+* {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.reactionTensor` and
+  {forward}`TauCeti.FourTensor.reactionTensor_mem`: {forward}`TauCeti.FourTensor.reactionTensor`
+  maps $`\operatorname{algebraicCurvatureSubmodule}(V)` to itself.
+* {forward}`TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_of_inner_eq`: coisometric
+  equivariance of {forward}`TauCeti.FourTensor.reactionTensor`, specializing to orthogonal
+  equivariance
+  ({forward}`TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_linearIsometryEquiv`) and
+  subspace orthogonal-projection (zero-extension) equivariance
+  ({forward}`TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_orthogonalProjectionOnto`).
+* {forward}`TauCeti.FourTensor.norm_reactionTensor_le`,
+  {forward}`TauCeti.FourTensor.lipschitzOnWith_reactionTensor_closedBall`,
+  {forward}`TauCeti.FourTensor.hasStrictFDerivAt_reactionTensor`, and
+  {forward}`TauCeti.FourTensor.contDiff_reactionTensor`: explicit dimensional bounds, bounded-set
+  Lipschitz estimates, Fréchet derivative, and smoothness of
+  {forward}`TauCeti.FourTensor.reactionTensor`.
+* {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.ricci_reactionTensor_apply_orthonormalBasis` and
+  {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.scalar_reactionTensor_apply_orthonormalBasis`:
+  the Ricci and scalar contractions of {forward}`TauCeti.FourTensor.reactionTensor` $`r` for an
+  algebraic curvature tensor $`r`.
+* {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.ricci_reactionBilinear_apply_orthonormalBasis)}`FourTensor.IsAlgebraicCurvature.ricci_reactionBilinear_apply_orthonormalBasis`
+  and
+  {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.scalar_reactionBilinear_apply_orthonormalBasis)}`FourTensor.IsAlgebraicCurvature.scalar_reactionBilinear_apply_orthonormalBasis`:
+  their polarized versions for $`\operatorname{reactionBilinear}(V, r, s)`.
+* {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.ricci_reactionTensor` and
+  {forward}`TauCeti.FourTensor.IsAlgebraicCurvature.scalar_reactionTensor`:
+  $`\operatorname{Ric}(Q(r)) = 2\, r(\operatorname{Ric}(r))` and
+  $`\operatorname{Scal}(Q(r)) = 2 \operatorname{tr}(\operatorname{Ric}^\sharp \operatorname{Ric}^\sharp)`.
+* {forward}`TauCeti.FourTensor.reactionBilinear_kulkarniNomizu_innerₗ_right` and its symmetric
+  counterpart: $`B(r, h \odot g) = r(h) \odot g + h \odot \operatorname{Ric}(r)`.
+* {forward}`TauCeti.FourTensor.reactionTensor_kulkarniNomizu_innerₗ`: the reaction tensor of
+  $`k \odot g`.
+* {forward}`TauCeti.FourTensor.reactionBilinear_constantCurvature_right`: pairing with the
+  constant-curvature tensor gives
+  $`\operatorname{kulkarniNomizu}(\operatorname{ricci}(r), \operatorname{inner}_{l}(V))`.
+* {forward}`TauCeti.FourTensor.reactionTensor_constantCurvature` and
+  {forward (full := TauCeti.FourTensor.reactionTensor_constantCurvature_compContinuousLinearMap_orthogonalProjectionOnto)}`FourTensor.reactionTensor_constantCurvature_compContinuousLinearMap_orthogonalProjectionOnto`:
+  evaluation of {forward}`TauCeti.FourTensor.reactionTensor` on constant-curvature and
+  subspace-product curvature tensors.
+* {forward}`TauCeti.FourTensor.reactionTensor_planeCurvature` and
+  {forward}`TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_fstL`: rank-one plane
+  curvature tensors and zero extension to {forward_lean}`WithLp 2 (V × U)`.
 
 ## References
 
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, Section 2.
-* C. Böhm and B. Wilking, *Manifolds with positive curvature operators are space forms*, Ann. of
+* C. Böhm and B. Wilking, _Manifolds with positive curvature operators are space forms_, Ann. of
   Math. (2) 167 (2008), 1079–1097, Section 2.
-* S. Brendle and R. Schoen, *Manifolds with `1/4`-pinched curvature are space forms*, J. Amer.
+* S. Brendle and R. Schoen, _Manifolds with $`1/4`-pinched curvature are space forms_, J. Amer.
   Math. Soc. 22 (2009), 287–307, Section 2.
-* P. Topping, *Lectures on the Ricci Flow*, London Math. Soc. Lecture Note Ser. 325, Cambridge
+* P. Topping, _Lectures on the Ricci Flow_, London Math. Soc. Lecture Note Ser. 325, Cambridge
   University Press (2006), Section 2.5.
 -/
 
@@ -177,9 +200,10 @@ theorem reactionComponentOfArray_def {ι K : Type*} [Fintype ι] [CommRing K]
         2 * (∑ p, ∑ q, R i p k q * R j p l q) -
         2 * (∑ p, ∑ q, R i p l q * R j p k q) := (rfl)
 
-/-- The components of the reaction tensor `Q(r)` in an orthonormal basis `b`, with
-`r_ijpq = r(b i, b j, b p, b q)`:
-`Q(r)_ijkl = ∑_pq r_ijpq r_klpq + 2 ∑_pq r_ipkq r_jplq - 2 ∑_pq r_iplq r_jpkq`. -/
+/-- The components of the reaction tensor $`Q(r)` in an orthonormal basis {lean}`b`, with
+$`r_{ijpq} = r(b(i), b(j), b(p), b(q))`:
+$`Q(r)_{ijkl} = \sum_{p,q} r_{ijpq} r_{klpq} + 2 \sum_{p,q} r_{ipkq} r_{jplq} - 2 \sum_{p,q} r_{iplq} r_{jpkq}`.
+-/
 def reactionComponent {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     (r : FourTensor V) (i j k l : ι) : ℝ :=
   reactionComponentOfArray (fun a b' c d ↦ r ![b a, b b', b c, b d]) i j k l
@@ -190,7 +214,7 @@ theorem reactionComponent_eq_reactionComponentOfArray {ι : Type*} [Fintype ι]
     reactionComponent b r i j k l =
       reactionComponentOfArray (fun a b' c d ↦ r ![b a, b b', b c, b d]) i j k l := (rfl)
 
-/-- Explicit sum formula for `reactionComponent b r i j k l`. -/
+/-- Explicit sum formula for {lean}`reactionComponent b r i j k l`. -/
 theorem reactionComponent_def {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     (r : FourTensor V) (i j k l : ι) :
     reactionComponent b r i j k l =
@@ -201,16 +225,17 @@ theorem reactionComponent_def {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι
 
 variable [FiniteDimensional ℝ V]
 
-/-- The reaction tensor `Q(r)` of the curvature evolution equation, expanded in the standard
-orthonormal basis of `V`:
-`Q(r) = ∑_ijkl Q(r)_ijkl • coordFourTensor (stdOrthonormalBasis ℝ V) i j k l`.
-Its independence of the orthonormal basis is `reactionTensor_apply_orthonormalBasis`. -/
+/-- The reaction tensor $`Q(r)` of the curvature evolution equation, expanded in the standard
+orthonormal basis of {lean}`V`:
+$`Q(r) = \sum_{i,j,k,l} Q(r)_{ijkl} \cdot \operatorname{coordFourTensor}(\operatorname{stdOrthonormalBasis}(\mathbb{R}, V), i, j, k, l)`.
+Its independence of the orthonormal basis is {forward}`reactionTensor_apply_orthonormalBasis`. -/
 def reactionTensor (r : FourTensor V) : FourTensor V :=
   ∑ i, ∑ j, ∑ k, ∑ l,
     reactionComponent (stdOrthonormalBasis ℝ V) r i j k l •
       coordFourTensor (stdOrthonormalBasis ℝ V) i j k l
 
-/-- Definition of `reactionTensor r` as its coordinate expansion in `stdOrthonormalBasis ℝ V`. -/
+/-- Definition of {lean}`reactionTensor r` as its coordinate expansion in
+{lean}`stdOrthonormalBasis ℝ V`. -/
 theorem reactionTensor_def (r : FourTensor V) :
     reactionTensor r =
       ∑ i, ∑ j, ∑ k, ∑ l,
@@ -218,8 +243,8 @@ theorem reactionTensor_def (r : FourTensor V) :
           coordFourTensor (stdOrthonormalBasis ℝ V) i j k l :=
   (rfl)
 
-/-- The bilinear form `(u, v) ↦ r ![u, v, x, y]`: `toLinearMap₄ r` evaluated at `x` and `y` in its
-last two slots. -/
+/-- The bilinear form {lean}`fun u v => r ![u, v, x, y]`: {lean}`toLinearMap₄ r` evaluated at
+{lean}`x` and {lean}`y` in its last two slots. -/
 private def slice12 (r : FourTensor V) (x y : V) : V →ₗ[ℝ] V →ₗ[ℝ] ℝ :=
   (toLinearMap₄ r).compr₂ (LinearMap.applyₗ y ∘ₗ LinearMap.applyₗ x)
 
@@ -227,8 +252,8 @@ private def tensorBilin (A B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) :
     V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] ℝ :=
   A.compr₂ ((LinearMap.lsmul ℝ (V →ₗ[ℝ] V →ₗ[ℝ] ℝ)).flip B)
 
-/-- The four-tensor whose value on `(u, v, z, w)` is the asymmetric contraction of `r` and `s` in
-an orthonormal basis `b`. -/
+/-- The four-tensor whose value on $`(u, v, z, w)` is the asymmetric contraction of {lean}`r` and
+{lean}`s` in an orthonormal basis {lean}`b`. -/
 private def reactionBilinearContraction {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     (r s : FourTensor V) : FourTensor V :=
   (∑ p, ∑ q, ofLinearMap₄ (tensorBilin (slice12 r (b p) (b q)) (slice12 s (b p) (b q)))) +
@@ -271,10 +296,10 @@ private theorem reactionBilinearContraction_apply_orthonormalBasis {ι : Type*} 
   simp only [Real.inner_apply, toLinearMap₄_apply, LinearMap.flip_apply, id_eq] at h1 h2 h3
   rw [reactionBilinearContraction_apply, h1, h2, h3]
 
-/-- **Basis independence of the reaction tensor**: in every orthonormal basis `b` of `V`, `Q(r)` is
-the contraction
-`Q(r)(u, v, z, w) = ∑_pq r(u, v, b p, b q) r(z, w, b p, b q)
-  + 2 ∑_pq r(u, b p, z, b q) r(v, b p, w, b q) - 2 ∑_pq r(u, b p, w, b q) r(v, b p, z, b q)`. -/
+/-- *Basis independence of the reaction tensor*: in every orthonormal basis {lean}`b` of {lean}`V`,
+$`Q(r)` is the contraction
+$`Q(r)(u, v, z, w) = \sum_{p,q} r(u, v, b(p), b(q))\, r(z, w, b(p), b(q)) + 2 \sum_{p,q} r(u, b(p), z, b(q))\, r(v, b(p), w, b(q)) - 2 \sum_{p,q} r(u, b(p), w, b(q))\, r(v, b(p), z, b(q))`.
+-/
 theorem reactionTensor_apply_orthonormalBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) (r : FourTensor V) (u v z w : V) :
     reactionTensor r ![u, v, z, w] =
@@ -284,15 +309,15 @@ theorem reactionTensor_apply_orthonormalBasis {ι : Type*} [Fintype ι]
   rw [reactionTensor_eq_contraction]
   exact reactionBilinearContraction_apply_orthonormalBasis b r r u v z w
 
-/-- Evaluating `reactionTensor r` on four vectors of any orthonormal basis `b` recovers
-`reactionComponent b r`. -/
+/-- Evaluating {lean}`reactionTensor r` on four vectors of any orthonormal basis {lean}`b` recovers
+{lean}`reactionComponent b r`. -/
 theorem reactionTensor_apply_orthonormalBasis_eq_reactionComponent {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) (r : FourTensor V) (i j k l : ι) :
     reactionTensor r ![b i, b j, b k, b l] = reactionComponent b r i j k l :=
   reactionTensor_apply_orthonormalBasis b r (b i) (b j) (b k) (b l)
 
-/-- Expanding `reactionComponent b r` against `coordFourTensor b` in any orthonormal basis `b`
-produces `reactionTensor r`. -/
+/-- Expanding {lean}`reactionComponent b r` against {lean}`coordFourTensor b` in any orthonormal
+basis {lean}`b` produces {lean}`reactionTensor r`. -/
 theorem sum_reactionComponent_smul_coordFourTensor {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) (r : FourTensor V) :
     (∑ i, ∑ j, ∑ k, ∑ l, reactionComponent b r i j k l • coordFourTensor b i j k l) =
@@ -397,9 +422,9 @@ private theorem norm_reactionBilinearFun_le (r s : FourTensor V) :
   linarith
 
 variable (V) in
-/-- The symmetric continuous bilinear polarization of `reactionTensor`:
-`reactionBilinear V r r = reactionTensor r` and
-`reactionBilinear V r s = reactionBilinear V s r`. -/
+/-- The symmetric continuous bilinear polarization of {name}`reactionTensor`:
+$`\operatorname{reactionBilinear}(V, r, r) = \operatorname{reactionTensor}(r)` and
+$`\operatorname{reactionBilinear}(V, r, s) = \operatorname{reactionBilinear}(V, s, r)`. -/
 def reactionBilinear : FourTensor V →L[ℝ] FourTensor V →L[ℝ] FourTensor V :=
   LinearMap.mkContinuous₂ (LinearMap.mk₂ ℝ reactionBilinearFun
       reactionBilinearFun_add_left reactionBilinearFun_smul_left
@@ -409,23 +434,24 @@ def reactionBilinear : FourTensor V →L[ℝ] FourTensor V →L[ℝ] FourTensor 
 private theorem reactionBilinear_eq_fun (r s : FourTensor V) :
     reactionBilinear V r s = reactionBilinearFun r s := rfl
 
-/-- `reactionBilinear V` is symmetric in its two four-tensor arguments. -/
+/-- {lean}`reactionBilinear V` is symmetric in its two four-tensor arguments. -/
 theorem reactionBilinear_comm (r s : FourTensor V) :
     reactionBilinear V r s = reactionBilinear V s r :=
   reactionBilinearFun_comm r s
 
-/-- Flipping the two arguments of `reactionBilinear V` leaves it unchanged. -/
+/-- Flipping the two arguments of {lean}`reactionBilinear V` leaves it unchanged. -/
 @[simp]
 theorem reactionBilinear_flip : (reactionBilinear V).flip = reactionBilinear V := by
   ext r s m; exact DFunLike.congr_fun (reactionBilinear_comm s r) m
 
-/-- On the diagonal, `reactionBilinear V r r` is `reactionTensor r`. -/
+/-- On the diagonal, {lean}`reactionBilinear V r r` is {lean}`reactionTensor r`. -/
 @[simp]
 theorem reactionBilinear_self (r : FourTensor V) :
     reactionBilinear V r r = reactionTensor r :=
   reactionBilinearFun_self r
 
-/-- Contraction formula for `reactionBilinear V r s` in any orthonormal basis `b` of `V`. -/
+/-- Contraction formula for {lean}`reactionBilinear V r s` in any orthonormal basis {lean}`b` of
+{lean}`V`. -/
 theorem reactionBilinear_apply_orthonormalBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) (r s : FourTensor V) (u v z w : V) :
     reactionBilinear V r s ![u, v, z, w] =
@@ -439,42 +465,42 @@ theorem reactionBilinear_apply_orthonormalBasis {ι : Type*} [Fintype ι]
     reactionBilinearContraction_apply_orthonormalBasis b, smul_eq_mul]
   ring
 
-/-- The reaction tensor of `0` is `0`. -/
+/-- The reaction tensor of $`0` is $`0`. -/
 @[simp]
 theorem reactionTensor_zero : reactionTensor (0 : FourTensor V) = 0 := by
   simp [← reactionBilinear_self]
 
-/-- `reactionTensor` is even: `Q(-r) = Q(r)`. -/
+/-- {name}`reactionTensor` is even: $`Q(-r) = Q(r)`. -/
 @[simp]
 theorem reactionTensor_neg (r : FourTensor V) : reactionTensor (-r) = reactionTensor r := by
   simp [← reactionBilinear_self]
 
-/-- `reactionTensor` is homogeneous of degree two: `Q(c • r) = c ^ 2 • Q(r)`. -/
+/-- {name}`reactionTensor` is homogeneous of degree two: $`Q(c \cdot r) = c^2 \cdot Q(r)`. -/
 theorem reactionTensor_smul (c : ℝ) (r : FourTensor V) :
     reactionTensor (c • r) = c ^ 2 • reactionTensor r := by
   simp [← reactionBilinear_self, sq, smul_smul]
 
-/-- Binomial expansion of `reactionTensor` via `reactionBilinear V`. -/
+/-- Binomial expansion of {name}`reactionTensor` via {lean}`reactionBilinear V`. -/
 theorem reactionTensor_add (r s : FourTensor V) :
     reactionTensor (r + s) =
       reactionTensor r + (2 : ℝ) • reactionBilinear V r s + reactionTensor s := by
   simp only [← reactionBilinear_self, map_add, add_apply, reactionBilinear_comm s r, two_smul]
   abel
 
-/-- Expansion of `reactionTensor (r - s)` via `reactionBilinear V`. -/
+/-- Expansion of {lean}`reactionTensor (r - s)` via {lean}`reactionBilinear V`. -/
 theorem reactionTensor_sub (r s : FourTensor V) :
     reactionTensor (r - s) =
       reactionTensor r - (2 : ℝ) • reactionBilinear V r s + reactionTensor s := by
   simp only [← reactionBilinear_self, map_sub, sub_apply, reactionBilinear_comm s r, two_smul]
   abel
 
-/-- Polarization identity recovering `reactionBilinear V` from `reactionTensor`. -/
+/-- Polarization identity recovering {lean}`reactionBilinear V` from {name}`reactionTensor`. -/
 theorem reactionBilinear_eq_smul_sub (r s : FourTensor V) :
     reactionBilinear V r s = (1 / 4 : ℝ) • (reactionTensor (r + s) - reactionTensor (r - s)) := by
   rw [reactionTensor_add, reactionTensor_sub]
   ext m; simp only [sub_apply, add_apply, smul_apply, smul_eq_mul]; ring
 
-/-- Difference-of-squares factorization `Q(r) - Q(s) = B(r + s, r - s)`. -/
+/-- Difference-of-squares factorization $`Q(r) - Q(s) = B(r + s, r - s)`. -/
 theorem reactionTensor_sub_reactionTensor (r s : FourTensor V) :
     reactionTensor r - reactionTensor s = reactionBilinear V (r + s) (r - s) := by
   simp only [← reactionBilinear_self, map_add, map_sub, add_apply, reactionBilinear_comm s r]
@@ -486,7 +512,7 @@ section NormAndRegularity
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Explicit dimensional operator-norm bound on `reactionBilinear V`. -/
+/-- Explicit dimensional operator-norm bound on {lean}`reactionBilinear V`. -/
 theorem norm_reactionBilinear_le :
     -- Cache the canonical inner operator-space instances to keep typeclass synthesis shallow.
     @norm _ (by
@@ -497,7 +523,7 @@ theorem norm_reactionBilinear_le :
   let : NormedSpace ℝ (FourTensor V →L[ℝ] FourTensor V) := inferInstance
   exact LinearMap.mkContinuous₂_norm_le _ (by positivity) norm_reactionBilinearFun_le
 
-/-- Explicit dimensional operator-norm bound on `reactionBilinear V r`. -/
+/-- Explicit dimensional operator-norm bound on {lean}`reactionBilinear V r`. -/
 theorem norm_reactionBilinear_apply_le (r : FourTensor V) :
     ‖reactionBilinear V r‖ ≤ 5 * (Module.finrank ℝ V : ℝ) ^ 2 * ‖r‖ := by
   let : SeminormedAddCommGroup (FourTensor V →L[ℝ] FourTensor V) := inferInstance
@@ -505,19 +531,19 @@ theorem norm_reactionBilinear_apply_le (r : FourTensor V) :
   exact ((reactionBilinear V).le_opNorm r).trans <|
     mul_le_mul_of_nonneg_right norm_reactionBilinear_le (norm_nonneg r)
 
-/-- Explicit dimensional operator-norm bound on `reactionBilinear V r s`. -/
+/-- Explicit dimensional operator-norm bound on {lean}`reactionBilinear V r s`. -/
 theorem norm_reactionBilinear_apply_apply_le (r s : FourTensor V) :
     ‖reactionBilinear V r s‖ ≤ 5 * (Module.finrank ℝ V : ℝ) ^ 2 * ‖r‖ * ‖s‖ := by
   let : SeminormedAddCommGroup (FourTensor V →L[ℝ] FourTensor V) := inferInstance
   let : NormedSpace ℝ (FourTensor V →L[ℝ] FourTensor V) := inferInstance
   exact ((reactionBilinear V).le_opNorm₂ r s).trans <| by gcongr; exact norm_reactionBilinear_le
 
-/-- Explicit dimensional quadratic operator-norm bound on `reactionTensor r`. -/
+/-- Explicit dimensional quadratic operator-norm bound on {lean}`reactionTensor r`. -/
 theorem norm_reactionTensor_le (r : FourTensor V) :
     ‖reactionTensor r‖ ≤ 5 * (Module.finrank ℝ V : ℝ) ^ 2 * ‖r‖ ^ 2 := by
   simpa only [reactionBilinear_self, sq, mul_assoc] using norm_reactionBilinear_apply_apply_le r r
 
-/-- Explicit dimensional difference bound for `reactionTensor`. -/
+/-- Explicit dimensional difference bound for {name}`reactionTensor`. -/
 theorem norm_reactionTensor_sub_le (r s : FourTensor V) :
     ‖reactionTensor r - reactionTensor s‖ ≤
       5 * (Module.finrank ℝ V : ℝ) ^ 2 * (‖r‖ + ‖s‖) * ‖r - s‖ := by
@@ -527,8 +553,8 @@ theorem norm_reactionTensor_sub_le (r s : FourTensor V) :
   refine ((reactionBilinear V).norm_apply_apply_sub_apply_apply_le r s).trans ?_
   gcongr; exact norm_reactionBilinear_le
 
-/-- On any set `s` of four-tensors bounded in norm by `R`, `reactionTensor` is Lipschitz with
-explicit dimensional constant `10 * (finrank ℝ V) ^ 2 * R`. -/
+/-- On any set {lean}`s` of four-tensors bounded in norm by {lean}`R`, {name}`reactionTensor` is
+Lipschitz with explicit dimensional constant {lean}`10 * (Module.finrank ℝ V : ℝ≥0) ^ 2 * R`. -/
 theorem lipschitzOnWith_reactionTensor_of_norm_le {s : Set (FourTensor V)} {R : ℝ≥0}
     (hs : ∀ r ∈ s, ‖r‖ ≤ R) :
     LipschitzOnWith (10 * (Module.finrank ℝ V : ℝ≥0) ^ 2 * R)
@@ -541,21 +567,22 @@ theorem lipschitzOnWith_reactionTensor_of_norm_le {s : Set (FourTensor V)} {R : 
         gcongr; exacts [hs r hr, hs q hq]
     _ = ((10 * (Module.finrank ℝ V : ℝ≥0) ^ 2 * R : ℝ≥0) : ℝ) * ‖r - q‖ := by push_cast; ring
 
-/-- `reactionTensor` is Lipschitz on every closed ball `Metric.closedBall 0 R` with explicit
-dimensional constant `10 * (finrank ℝ V) ^ 2 * R`. -/
+/-- {name}`reactionTensor` is Lipschitz on every closed ball {lean}`Metric.closedBall 0 R` with
+explicit dimensional constant {lean}`10 * (Module.finrank ℝ V : ℝ≥0) ^ 2 * R`. -/
 theorem lipschitzOnWith_reactionTensor_closedBall (R : ℝ≥0) :
     LipschitzOnWith (10 * (Module.finrank ℝ V : ℝ≥0) ^ 2 * R) (reactionTensor (V := V))
       (Metric.closedBall 0 R) :=
   lipschitzOnWith_reactionTensor_of_norm_le fun _ hr ↦ mem_closedBall_zero_iff.mp hr
 
-/-- `reactionTensor` is Lipschitz on every bounded set of four-tensors. -/
+/-- {name}`reactionTensor` is Lipschitz on every bounded set of four-tensors. -/
 theorem exists_lipschitzOnWith_reactionTensor_of_isBounded {s : Set (FourTensor V)}
     (hs : Bornology.IsBounded s) :
     ∃ K, LipschitzOnWith K (reactionTensor (V := V)) s := by
   obtain ⟨C, hC⟩ := hs.exists_pos_norm_le
   exact ⟨_, lipschitzOnWith_reactionTensor_of_norm_le (R := ⟨C, hC.1.le⟩) fun r hr ↦ hC.2 r hr⟩
 
-/-- `reactionTensor` has strict Fréchet derivative `2 • reactionBilinear V r` at `r`. -/
+/-- {name}`reactionTensor` has strict Fréchet derivative {lean}`2 • reactionBilinear V r` at
+{lean}`r`. -/
 theorem hasStrictFDerivAt_reactionTensor (r : FourTensor V) :
     HasStrictFDerivAt (reactionTensor (V := V)) ((2 : ℝ) • reactionBilinear V r) r := by
   have hEq : (reactionTensor (V := V)) = fun q ↦ reactionBilinear V q q :=
@@ -565,23 +592,24 @@ theorem hasStrictFDerivAt_reactionTensor (r : FourTensor V) :
   rw [hEq, ← hder]
   exact (reactionBilinear V).hasStrictFDerivAt_apply_self r
 
-/-- `reactionTensor` has Fréchet derivative `2 • reactionBilinear V r` at `r`. -/
+/-- {name}`reactionTensor` has Fréchet derivative {lean}`2 • reactionBilinear V r` at {lean}`r`. -/
 theorem hasFDerivAt_reactionTensor (r : FourTensor V) :
     HasFDerivAt (reactionTensor (V := V)) ((2 : ℝ) • reactionBilinear V r) r :=
   (hasStrictFDerivAt_reactionTensor r).hasFDerivAt
 
-/-- `reactionTensor` is Fréchet differentiable everywhere. -/
+/-- {name}`reactionTensor` is Fréchet differentiable everywhere. -/
 @[fun_prop]
 theorem differentiable_reactionTensor : Differentiable ℝ (reactionTensor (V := V)) :=
   fun r ↦ (hasFDerivAt_reactionTensor r).differentiableAt
 
-/-- The Fréchet derivative of `reactionTensor` at `r` is `2 • reactionBilinear V r`. -/
+/-- The Fréchet derivative of {name}`reactionTensor` at {lean}`r` is
+{lean}`2 • reactionBilinear V r`. -/
 @[simp]
 theorem fderiv_reactionTensor (r : FourTensor V) :
     fderiv ℝ (reactionTensor (V := V)) r = (2 : ℝ) • reactionBilinear V r :=
   (hasFDerivAt_reactionTensor r).fderiv
 
-/-- `reactionTensor` is smooth (`C^n` for every `n`, in particular `C^∞`). -/
+/-- {name}`reactionTensor` is smooth ($`C^n` for every {lean}`n`, in particular $`C^{\infty}`). -/
 @[fun_prop]
 theorem contDiff_reactionTensor {n : WithTop ℕ∞} :
     ContDiff ℝ n (reactionTensor (V := V)) := by
@@ -589,12 +617,12 @@ theorem contDiff_reactionTensor {n : WithTop ℕ∞} :
     funext fun r ↦ (reactionBilinear_self r).symm
   rw [hEq]; exact (reactionBilinear V).contDiff_apply_self
 
-/-- `reactionTensor` is continuous. -/
+/-- {name}`reactionTensor` is continuous. -/
 @[fun_prop]
 theorem continuous_reactionTensor : Continuous (reactionTensor (V := V)) :=
   (contDiff_reactionTensor (n := ⊤)).continuous
 
-/-- `reactionTensor` is locally Lipschitz. -/
+/-- {name}`reactionTensor` is locally Lipschitz. -/
 theorem locallyLipschitz_reactionTensor : LocallyLipschitz (reactionTensor (V := V)) :=
   (contDiff_reactionTensor (n := 1)).locallyLipschitz
 
@@ -627,9 +655,10 @@ private theorem reactionBilinearContraction_compContinuousLinearMap_of_inner_eq
   simp only [Real.inner_apply, toLinearMap₄_apply, LinearMap.flip_apply] at h1 h2 h3
   rw [h1, h2, h3]
 
-/-- Coisometric equivariance of `reactionBilinear`: if `f : W →L[ℝ] V` has an
-inner-product-preserving adjoint `g : V → W` (`⟪f x, y⟫ = ⟪x, g y⟫` and `⟪g x, g y⟫ = ⟪x, y⟫`),
-pulling back four-tensors along `f` commutes with `reactionBilinear`. -/
+/-- Coisometric equivariance of {name}`reactionBilinear`: if {lean}`f : W →L[ℝ] V` has an
+inner-product-preserving adjoint $`g : V \to W` ({lean}`∀ x y, ⟪f x, y⟫_ℝ = ⟪x, g y⟫_ℝ` and
+{lean}`∀ x y, ⟪g x, g y⟫_ℝ = ⟪x, y⟫_ℝ`), pulling back four-tensors along {lean}`f` commutes with
+{name}`reactionBilinear`. -/
 theorem reactionBilinear_compContinuousLinearMap_of_inner_eq
     {f : W →L[ℝ] V} {g : V → W} (hfg : ∀ x y, ⟪f x, y⟫_ℝ = ⟪x, g y⟫_ℝ)
     (hg : ∀ x y, ⟪g x, g y⟫_ℝ = ⟪x, y⟫_ℝ) (r s : FourTensor V) :
@@ -641,9 +670,10 @@ theorem reactionBilinear_compContinuousLinearMap_of_inner_eq
     reactionBilinearContraction_compContinuousLinearMap_of_inner_eq hfg hg,
     ContinuousMultilinearMap.compContinuousLinearMap_apply]
 
-/-- Coisometric equivariance of `reactionTensor`: if `f : W →L[ℝ] V` has an
-inner-product-preserving adjoint `g : V → W` (`⟪f x, y⟫ = ⟪x, g y⟫` and `⟪g x, g y⟫ = ⟪x, y⟫`),
-pulling back along `f` commutes with `reactionTensor`. -/
+/-- Coisometric equivariance of {name}`reactionTensor`: if {lean}`f : W →L[ℝ] V` has an
+inner-product-preserving adjoint $`g : V \to W` ({lean}`∀ x y, ⟪f x, y⟫_ℝ = ⟪x, g y⟫_ℝ` and
+{lean}`∀ x y, ⟪g x, g y⟫_ℝ = ⟪x, y⟫_ℝ`), pulling back along {lean}`f` commutes with
+{name}`reactionTensor`. -/
 theorem reactionTensor_compContinuousLinearMap_of_inner_eq
     {f : W →L[ℝ] V} {g : V → W} (hfg : ∀ x y, ⟪f x, y⟫_ℝ = ⟪x, g y⟫_ℝ)
     (hg : ∀ x y, ⟪g x, g y⟫_ℝ = ⟪x, y⟫_ℝ) (r : FourTensor V) :
@@ -652,8 +682,8 @@ theorem reactionTensor_compContinuousLinearMap_of_inner_eq
   simpa only [reactionBilinear_self] using
     reactionBilinear_compContinuousLinearMap_of_inner_eq hfg hg r r
 
-/-- Orthogonal equivariance of `reactionBilinear` under a linear isometric equivalence
-`e : W ≃ₗᵢ[ℝ] V`. -/
+/-- Orthogonal equivariance of {name}`reactionBilinear` under a linear isometric equivalence
+{lean}`e : W ≃ₗᵢ[ℝ] V`. -/
 theorem reactionBilinear_compContinuousLinearMap_linearIsometryEquiv
     (e : W ≃ₗᵢ[ℝ] V) (r s : FourTensor V) :
     reactionBilinear W
@@ -664,8 +694,8 @@ theorem reactionBilinear_compContinuousLinearMap_linearIsometryEquiv
   reactionBilinear_compContinuousLinearMap_of_inner_eq (g := e.symm)
     (fun x y ↦ e.inner_map_eq_flip x y) (fun x y ↦ e.symm.inner_map_map x y) r s
 
-/-- Orthogonal equivariance of `reactionTensor` under a linear isometric equivalence
-`e : W ≃ₗᵢ[ℝ] V`. -/
+/-- Orthogonal equivariance of {name}`reactionTensor` under a linear isometric equivalence
+{lean}`e : W ≃ₗᵢ[ℝ] V`. -/
 theorem reactionTensor_compContinuousLinearMap_linearIsometryEquiv
     (e : W ≃ₗᵢ[ℝ] V) (r : FourTensor V) :
     reactionTensor
@@ -675,8 +705,8 @@ theorem reactionTensor_compContinuousLinearMap_linearIsometryEquiv
   reactionTensor_compContinuousLinearMap_of_inner_eq (g := e.symm)
     (fun x y ↦ e.inner_map_eq_flip x y) (fun x y ↦ e.symm.inner_map_map x y) r
 
-/-- Pulling back two four-tensors on a subspace `K ≤ V` along `K.orthogonalProjectionOnto`
-(extending them by zero on `Kᗮ`) commutes with `reactionBilinear`. -/
+/-- Pulling back two four-tensors on a subspace $`K \le V` along {lean}`K.orthogonalProjectionOnto`
+(extending them by zero on {lean}`Kᗮ`) commutes with {name}`reactionBilinear`. -/
 theorem reactionBilinear_compContinuousLinearMap_orthogonalProjectionOnto
     (K : Submodule ℝ V) (r s : FourTensor K) :
     reactionBilinear V (r.compContinuousLinearMap fun _ ↦ K.orthogonalProjectionOnto)
@@ -685,8 +715,8 @@ theorem reactionBilinear_compContinuousLinearMap_orthogonalProjectionOnto
   reactionBilinear_compContinuousLinearMap_of_inner_eq (g := Subtype.val)
     (fun x y ↦ K.inner_orthogonalProjectionOnto_eq_of_mem_right y x) (fun _ _ ↦ rfl) r s
 
-/-- Pulling back a four-tensor on a subspace `K ≤ V` along `K.orthogonalProjectionOnto`
-(extending it by zero on `Kᗮ`) commutes with `reactionTensor`. -/
+/-- Pulling back a four-tensor on a subspace $`K \le V` along {lean}`K.orthogonalProjectionOnto`
+(extending it by zero on {lean}`Kᗮ`) commutes with {name}`reactionTensor`. -/
 theorem reactionTensor_compContinuousLinearMap_orthogonalProjectionOnto
     (K : Submodule ℝ V) (r : FourTensor K) :
     reactionTensor (r.compContinuousLinearMap fun _ ↦ K.orthogonalProjectionOnto) =
@@ -694,8 +724,8 @@ theorem reactionTensor_compContinuousLinearMap_orthogonalProjectionOnto
   reactionTensor_compContinuousLinearMap_of_inner_eq (g := Subtype.val)
     (fun x y ↦ K.inner_orthogonalProjectionOnto_eq_of_mem_right y x) (fun _ _ ↦ rfl) r
 
-/-- Zero extension from `V` to `WithLp 2 (V × U)` along `WithLp.fstL` commutes with
-`reactionBilinear`. -/
+/-- Zero extension from {lean}`V` to {lean}`WithLp 2 (V × U)` along {name}`WithLp.fstL` commutes
+with {name}`reactionBilinear`. -/
 theorem reactionBilinear_compContinuousLinearMap_fstL {U : Type*}
     [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteDimensional ℝ U]
     (r s : FourTensor V) :
@@ -707,8 +737,8 @@ theorem reactionBilinear_compContinuousLinearMap_fstL {U : Type*}
     (fun _ _ ↦ by simp [WithLp.prod_inner_apply]) (fun _ _ ↦ by simp [WithLp.prod_inner_apply])
     r s
 
-/-- Zero extension from `V` to `WithLp 2 (V × U)` along `WithLp.fstL` commutes with
-`reactionTensor`. -/
+/-- Zero extension from {lean}`V` to {lean}`WithLp 2 (V × U)` along {name}`WithLp.fstL` commutes
+with {name}`reactionTensor`. -/
 theorem reactionTensor_compContinuousLinearMap_fstL {U : Type*}
     [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteDimensional ℝ U]
     (r : FourTensor V) :
@@ -722,8 +752,8 @@ section AlgebraicCurvature
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The reaction bilinear map preserves bivector-symmetric four-tensors: if `r` and `s` are
-antisymmetric in each pair and symmetric under interchanging the pairs, so is `Q(r, s)`. -/
+/-- The reaction bilinear map preserves bivector-symmetric four-tensors: if {lean}`r` and {lean}`s`
+are antisymmetric in each pair and symmetric under interchanging the pairs, so is $`Q(r, s)`. -/
 theorem IsBivectorSymmetric.reactionBilinear {r s : FourTensor V} (hr : IsBivectorSymmetric r)
     (hs : IsBivectorSymmetric s) : IsBivectorSymmetric (FourTensor.reactionBilinear V r s) := by
   let b := stdOrthonormalBasis ℝ V
@@ -760,8 +790,8 @@ private theorem reactionTensor_eq_S₁_S₂ (r : FourTensor V) (u v z w : V) :
       reactionS₁ r u v z w + 2 * reactionS₂ r u v z w - 2 * reactionS₂ r u v w z :=
   reactionTensor_apply_orthonormalBasis (stdOrthonormalBasis ℝ V) r u v z w
 
-/-- Key Bianchi contraction identity behind the first Bianchi identity of `reactionTensor r`:
-`2 (S₂(v, z, u, w) - S₂(z, u, w, v)) = -S₁(u, v, z, w)`. -/
+/-- Key Bianchi contraction identity behind the first Bianchi identity of {lean}`reactionTensor r`:
+$`2 (S_2(v, z, u, w) - S_2(z, u, w, v)) = -S_1(u, v, z, w)`. -/
 private theorem two_mul_reactionS₂_sub_eq_neg_reactionS₁ {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (u v z w : V) :
     2 * (reactionS₂ r v z u w - reactionS₂ r z u w v) = -reactionS₁ r u v z w := by
@@ -782,7 +812,8 @@ private theorem two_mul_reactionS₂_sub_eq_neg_reactionS₁ {r : FourTensor V}
   linear_combination -hsum
 
 /-- The reaction tensor of an algebraic curvature tensor is an algebraic curvature tensor:
-`reactionTensor` preserves pair antisymmetry, pair interchange, and the first Bianchi identity. -/
+{name}`reactionTensor` preserves pair antisymmetry, pair interchange, and the first Bianchi
+identity. -/
 theorem IsAlgebraicCurvature.reactionTensor {r : FourTensor V} (hr : IsAlgebraicCurvature r) :
     IsAlgebraicCurvature (FourTensor.reactionTensor r) := by
   have h := reactionBilinear_self r ▸
@@ -793,18 +824,18 @@ theorem IsAlgebraicCurvature.reactionTensor {r : FourTensor V} (hr : IsAlgebraic
     two_mul_reactionS₂_sub_eq_neg_reactionS₁ hr v z u w +
     two_mul_reactionS₂_sub_eq_neg_reactionS₁ hr z u v w
 
-/-- `reactionTensor` maps `algebraicCurvatureSubmodule V` into itself. -/
+/-- {name}`reactionTensor` maps {lean}`algebraicCurvatureSubmodule V` into itself. -/
 theorem reactionTensor_mem (r : FourTensor V) (hr : r ∈ algebraicCurvatureSubmodule V) :
     reactionTensor r ∈ algebraicCurvatureSubmodule V :=
   mem_algebraicCurvatureSubmodule.mpr (mem_algebraicCurvatureSubmodule.mp hr).reactionTensor
 
-/-- `reactionTensor` maps the carrier of `algebraicCurvatureSubmodule V` to itself. -/
+/-- {name}`reactionTensor` maps the carrier of {lean}`algebraicCurvatureSubmodule V` to itself. -/
 theorem mapsTo_reactionTensor_algebraicCurvatureSubmodule :
     Set.MapsTo (reactionTensor (V := V))
       (algebraicCurvatureSubmodule V) (algebraicCurvatureSubmodule V) :=
   fun r hr ↦ reactionTensor_mem r hr
 
-/-- The symmetric bilinear polarization `reactionBilinear V` preserves algebraic curvature
+/-- The symmetric bilinear polarization {lean}`reactionBilinear V` preserves algebraic curvature
 tensors. -/
 theorem IsAlgebraicCurvature.reactionBilinear {r s : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hs : IsAlgebraicCurvature s) :
@@ -815,8 +846,8 @@ theorem IsAlgebraicCurvature.reactionBilinear {r s : FourTensor V}
     (reactionTensor_mem _ (Submodule.add_mem _ hr hs))
     (reactionTensor_mem _ (Submodule.sub_mem _ hr hs)))
 
-/-- `reactionBilinear V` maps pairs in `algebraicCurvatureSubmodule V` into
-`algebraicCurvatureSubmodule V`. -/
+/-- {lean}`reactionBilinear V` maps pairs in {lean}`algebraicCurvatureSubmodule V` into
+{lean}`algebraicCurvatureSubmodule V`. -/
 theorem reactionBilinear_mem {r s : FourTensor V} (hr : r ∈ algebraicCurvatureSubmodule V)
     (hs : s ∈ algebraicCurvatureSubmodule V) :
     reactionBilinear V r s ∈ algebraicCurvatureSubmodule V :=
@@ -873,9 +904,10 @@ private theorem sum_ricci_first_eq_two_mul_third {ι : Type*} [Fintype ι] {r : 
 
 variable [FiniteDimensional ℝ V]
 
-/-- For an algebraic curvature tensor `r`, first Bianchi cancellation reduces the Ricci contraction
-of `reactionTensor r` in any orthonormal basis `b` to
-`Ric(Q(r))(u, v) = 2 ∑_pq Ric(r)(b p, b q) r(b p, u, b q, v)`. -/
+/-- For an algebraic curvature tensor {lean}`r`, first Bianchi cancellation reduces the Ricci
+contraction of {lean}`reactionTensor r` in any orthonormal basis {lean}`b` to
+$`\operatorname{Ric}(Q(r))(u, v) = 2 \sum_{p,q} \operatorname{Ric}(r)(b(p), b(q))\, r(b(p), u, b(q), v)`.
+-/
 theorem IsAlgebraicCurvature.ricci_reactionTensor_apply_orthonormalBasis {ι : Type*} [Fintype ι]
     {r : FourTensor V} (hr : IsAlgebraicCurvature r) (b : OrthonormalBasis ι ℝ V) (u v : V) :
     ricci (FourTensor.reactionTensor r) u v =
@@ -896,7 +928,7 @@ theorem IsAlgebraicCurvature.ricci_reactionTensor_apply_orthonormalBasis {ι : T
   linear_combination sum_ricci_first_eq_two_mul_third hr b u v + 2 * hF₂
 
 /-- The Ricci contraction of the reaction tensor of an algebraic curvature tensor:
-`Ric(Q(r)) = 2 r(Ric(r))`. -/
+$`\operatorname{Ric}(Q(r)) = 2\, r(\operatorname{Ric}(r))`. -/
 theorem IsAlgebraicCurvature.ricci_reactionTensor {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) :
     ricci (FourTensor.reactionTensor r) = (2 : ℝ) • curvatureAction r (ricci r) := by
@@ -919,16 +951,17 @@ theorem IsAlgebraicCurvature.ricci_reactionTensor_of_ricci_diagonal
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   exact Finset.sum_eq_single i (fun j _ hj ↦ by simp [hdiag i j hj.symm]) (by simp)
 
-/-- If an algebraic curvature tensor `r` is Ricci-flat (`ricci r = 0`), then `reactionTensor r` is
-also Ricci-flat. -/
+/-- If an algebraic curvature tensor {lean}`r` is Ricci-flat ({lean}`ricci r = 0`), then
+{lean}`reactionTensor r` is also Ricci-flat. -/
 theorem IsAlgebraicCurvature.ricci_reactionTensor_eq_zero_of_ricci_eq_zero {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hric : ricci r = 0) :
     ricci (FourTensor.reactionTensor r) = 0 := by
   ext u v
   simp [hr.ricci_reactionTensor_apply_orthonormalBasis (stdOrthonormalBasis ℝ V), hric]
 
-/-- If an algebraic curvature tensor `r` is Einstein with constant `c` (`ricci r = c • innerₗ V`),
-then `reactionTensor r` is Einstein with constant `2 * c ^ 2`. -/
+/-- If an algebraic curvature tensor {lean}`r` is Einstein with constant {lean}`c`
+({lean}`ricci r = c • innerₗ V`), then {lean}`reactionTensor r` is Einstein with constant
+$`2 \cdot c^2`. -/
 theorem IsAlgebraicCurvature.ricci_reactionTensor_of_ricci_eq_smul_inner {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {c : ℝ} (hric : ricci r = c • innerₗ V) :
     ricci (FourTensor.reactionTensor r) = (2 * c ^ 2) • innerₗ V := by
@@ -945,9 +978,9 @@ theorem IsAlgebraicCurvature.ricci_reactionTensor_of_ricci_eq_smul_inner {r : Fo
     LinearMap.smul_apply, innerₗ_apply_apply, smul_eq_mul]
   ring
 
-/-- For an algebraic curvature tensor `r`, the scalar contraction of `reactionTensor r` is twice
-the squared Hilbert-Schmidt norm of `ricci r` in any orthonormal basis `b`:
-`Scal(Q(r)) = 2 ∑_pq Ric(r)(b p, b q) ^ 2`. -/
+/-- For an algebraic curvature tensor {lean}`r`, the scalar contraction of {lean}`reactionTensor r`
+is twice the squared Hilbert-Schmidt norm of {lean}`ricci r` in any orthonormal basis {lean}`b`:
+$`\operatorname{Scal}(Q(r)) = 2 \sum_{p,q} \operatorname{Ric}(r)(b(p), b(q))^2`. -/
 theorem IsAlgebraicCurvature.scalar_reactionTensor_apply_orthonormalBasis {ι : Type*} [Fintype ι]
     {r : FourTensor V} (hr : IsAlgebraicCurvature r) (b : OrthonormalBasis ι ℝ V) :
     scalar (FourTensor.reactionTensor r) = 2 * ∑ p, ∑ q, ricci r (b p) (b q) ^ 2 := by
@@ -977,8 +1010,9 @@ theorem IsAlgebraicCurvature.scalar_reactionTensor_of_ricci_diagonal
   exact Finset.sum_eq_single i (fun j _ hj ↦ by simp [hdiag i j hj.symm]) (by simp)
 
 /-- The scalar contraction of the reaction tensor of an algebraic curvature tensor is twice the
-squared norm of its Ricci tensor: `Scal(Q(r)) = 2 tr(Ric♯ ∘ Ric♯)`, with
-`Ric♯ = bilinFormToEnd (ricci r)`. -/
+squared norm of its Ricci tensor:
+$`\operatorname{Scal}(Q(r)) = 2 \operatorname{tr}(\operatorname{Ric}^\sharp \circ \operatorname{Ric}^\sharp)`,
+with $`\operatorname{Ric}^\sharp` = {lean}`bilinFormToEnd (ricci r)`. -/
 theorem IsAlgebraicCurvature.scalar_reactionTensor {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) :
     scalar (FourTensor.reactionTensor r) =
@@ -988,14 +1022,14 @@ theorem IsAlgebraicCurvature.scalar_reactionTensor {r : FourTensor V}
       (stdOrthonormalBasis ℝ V) (ricci r) hr.isSymm_ricci]
   simp only [sq]
 
-/-- For an algebraic curvature tensor `r`, the scalar contraction of `reactionTensor r` is
-nonnegative. -/
+/-- For an algebraic curvature tensor {lean}`r`, the scalar contraction of {lean}`reactionTensor r`
+is nonnegative. -/
 theorem IsAlgebraicCurvature.scalar_reactionTensor_nonneg {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) : 0 ≤ scalar (FourTensor.reactionTensor r) := by
   rw [hr.scalar_reactionTensor_apply_orthonormalBasis (stdOrthonormalBasis ℝ V)]; positivity
 
-/-- For an algebraic curvature tensor `r`, `scalar (reactionTensor r) = 0` if and only if `r` is
-Ricci-flat (`ricci r = 0`). -/
+/-- For an algebraic curvature tensor {lean}`r`, {lean}`scalar (reactionTensor r) = 0` if and only
+if {lean}`r` is Ricci-flat ({lean}`ricci r = 0`). -/
 theorem IsAlgebraicCurvature.scalar_reactionTensor_eq_zero_iff {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) : scalar (FourTensor.reactionTensor r) = 0 ↔ ricci r = 0 := by
   let b := stdOrthonormalBasis ℝ V
@@ -1009,10 +1043,10 @@ theorem IsAlgebraicCurvature.scalar_reactionTensor_eq_zero_iff {r : FourTensor V
       sq_nonneg (ricci r (b p) (b j))).mp hp q (Finset.mem_univ q)
   exact LinearMap.BilinForm.ext_basis b.toBasis fun p q ↦ by simpa using hpq p q
 
-/-- For algebraic curvature tensors `r` and `s`, the Ricci contraction of `reactionBilinear V r s`
-in any orthonormal basis `b` is
-`Ric(B(r, s))(u, v) = ∑_pq (Ric(r)(b p, b q) s(b p, u, b q, v) +
-  Ric(s)(b p, b q) r(b p, u, b q, v))`. -/
+/-- For algebraic curvature tensors {lean}`r` and {lean}`s`, the Ricci contraction of
+{lean}`reactionBilinear V r s` in any orthonormal basis {lean}`b` is
+$`\operatorname{Ric}(B(r, s))(u, v) = \sum_{p,q} \left(\operatorname{Ric}(r)(b(p), b(q))\, s(b(p), u, b(q), v) + \operatorname{Ric}(s)(b(p), b(q))\, r(b(p), u, b(q), v)\right)`.
+-/
 theorem IsAlgebraicCurvature.ricci_reactionBilinear_apply_orthonormalBasis {ι : Type*}
     [Fintype ι] {r s : FourTensor V} (hr : IsAlgebraicCurvature r) (hs : IsAlgebraicCurvature s)
     (b : OrthonormalBasis ι ℝ V) (u v : V) :
@@ -1038,9 +1072,11 @@ theorem IsAlgebraicCurvature.ricci_reactionBilinear_apply_orthonormalBasis {ι :
     exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
   linarith
 
-/-- For algebraic curvature tensors `r` and `s`, the scalar contraction of
-`reactionBilinear V r s` in any orthonormal basis `b` is twice the Hilbert-Schmidt inner product
-of their Ricci tensors: `Scal(B(r, s)) = 2 ∑_pq Ric(r)(b p, b q) Ric(s)(b p, b q)`. -/
+/-- For algebraic curvature tensors {lean}`r` and {lean}`s`, the scalar contraction of
+{lean}`reactionBilinear V r s` in any orthonormal basis {lean}`b` is twice the Hilbert-Schmidt inner
+product of their Ricci tensors:
+$`\operatorname{Scal}(B(r, s)) = 2 \sum_{p,q} \operatorname{Ric}(r)(b(p), b(q))\, \operatorname{Ric}(s)(b(p), b(q))`.
+-/
 theorem IsAlgebraicCurvature.scalar_reactionBilinear_apply_orthonormalBasis {ι : Type*}
     [Fintype ι] {r s : FourTensor V} (hr : IsAlgebraicCurvature r) (hs : IsAlgebraicCurvature s)
     (b : OrthonormalBasis ι ℝ V) :
@@ -1062,9 +1098,9 @@ theorem IsAlgebraicCurvature.scalar_reactionBilinear_apply_orthonormalBasis {ι 
     exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
   linarith
 
-/-- **Reaction against a Kulkarni–Nomizu product with the inner product.** For an algebraic
-curvature tensor `r` and a symmetric bilinear form `h`, the polarized reaction of `r` with
-`h ⊙ g` is `B(r, h ⊙ g) = r(h) ⊙ g + h ⊙ Ric(r)`. -/
+/-- *Reaction against a Kulkarni–Nomizu product with the inner product.* For an algebraic curvature
+tensor {lean}`r` and a symmetric bilinear form {lean}`h`, the polarized reaction of {lean}`r` with
+$`h \odot g` is $`B(r, h \odot g) = r(h) \odot g + h \odot \operatorname{Ric}(r)`. -/
 theorem reactionBilinear_kulkarniNomizu_innerₗ_right {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {h : BilinForm ℝ V} (hh : h.IsSymm) :
     reactionBilinear V r (kulkarniNomizu h (innerₗ V)) =
@@ -1103,8 +1139,9 @@ theorem reactionBilinear_kulkarniNomizu_innerₗ_right {r : FourTensor V}
     hr.antisymm_last (H u) w z v + hr.cyclic_last_eq_zero (H v) u w z + hr.reverse z w u (H v) -
     hr.reverse u w z (H v) + hr.reverse u z w (H v) - hr.antisymm_last (H v) z w u
 
-/-- Symmetric counterpart of `TauCeti.FourTensor.reactionBilinear_kulkarniNomizu_innerₗ_right`:
-`B(h ⊙ g, r) = r(h) ⊙ g + h ⊙ Ric(r)`. -/
+/-- Symmetric counterpart of
+{name}`TauCeti.FourTensor.reactionBilinear_kulkarniNomizu_innerₗ_right`:
+$`B(h \odot g, r) = r(h) \odot g + h \odot \operatorname{Ric}(r)`. -/
 theorem reactionBilinear_kulkarniNomizu_innerₗ_left {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {h : BilinForm ℝ V} (hh : h.IsSymm) :
     reactionBilinear V (kulkarniNomizu h (innerₗ V)) r =
@@ -1112,8 +1149,9 @@ theorem reactionBilinear_kulkarniNomizu_innerₗ_left {r : FourTensor V}
   rw [reactionBilinear_comm, reactionBilinear_kulkarniNomizu_innerₗ_right hr hh]
 
 /-- The reaction tensor of a Kulkarni–Nomizu product with the inner product: for a symmetric form
-`k` with `k♯ = bilinFormToEnd k` on an `n`-dimensional space,
-`Q(k ⊙ g) = (tr(k♯ k♯) g + (tr k) k - 2 ⟪k♯ k♯ ·, ·⟫) ⊙ g + k ⊙ ((n - 2) k + (tr k) g)`. -/
+{lean}`k` with $`k^\sharp` = {lean}`bilinFormToEnd k` on an $`n`-dimensional space,
+$`Q(k \odot g) = (\operatorname{tr}(k^\sharp k^\sharp)\, g + (\operatorname{tr} k)\, k - 2 \langle k^\sharp k^\sharp \cdot, \cdot \rangle) \odot g + k \odot ((n - 2) k + (\operatorname{tr} k)\, g)`.
+-/
 theorem reactionTensor_kulkarniNomizu_innerₗ {k : BilinForm ℝ V} (hk : k.IsSymm) :
     reactionTensor (kulkarniNomizu k (innerₗ V)) =
       kulkarniNomizu (LinearMap.trace ℝ V (bilinFormToEnd k ∘ₗ bilinFormToEnd k) • innerₗ V +
@@ -1127,9 +1165,10 @@ theorem reactionTensor_kulkarniNomizu_innerₗ {k : BilinForm ℝ V} (hk : k.IsS
     curvatureAction_kulkarniNomizu_innerₗ hk hk, ricci_kulkarniNomizu_innerₗ, two_smul]
   rw [sub_sub (α := LinearMap.BilinForm ℝ V)]
 
-/-- Pairing an algebraic curvature tensor `r` with `constantCurvature V` under `reactionBilinear V`
-produces the Kulkarni–Nomizu product `kulkarniNomizu (ricci r) (innerₗ V)`: the case `h = g` of
-`TauCeti.FourTensor.reactionBilinear_kulkarniNomizu_innerₗ_right`. -/
+/-- Pairing an algebraic curvature tensor {lean}`r` with {lean}`constantCurvature V` under
+{lean}`reactionBilinear V` produces the Kulkarni–Nomizu product
+{lean}`kulkarniNomizu (ricci r) (innerₗ V)`: the case $`h = g` of
+{name}`TauCeti.FourTensor.reactionBilinear_kulkarniNomizu_innerₗ_right`. -/
 theorem reactionBilinear_constantCurvature_right {r : FourTensor V} (hr : IsAlgebraicCurvature r) :
     reactionBilinear V r (constantCurvature V) = kulkarniNomizu (ricci r) (innerₗ V) := by
   rw [constantCurvature_eq_half_smul_kulkarniNomizu, map_smul,
@@ -1139,13 +1178,13 @@ theorem reactionBilinear_constantCurvature_right {r : FourTensor V} (hr : IsAlge
   simp only [smul_apply, add_apply, kulkarniNomizu_apply, smul_eq_mul]
   ring
 
-/-- Symmetric counterpart of `reactionBilinear_constantCurvature_right`. -/
+/-- Symmetric counterpart of {name}`reactionBilinear_constantCurvature_right`. -/
 theorem reactionBilinear_constantCurvature_left {r : FourTensor V} (hr : IsAlgebraicCurvature r) :
     reactionBilinear V (constantCurvature V) r = kulkarniNomizu (ricci r) (innerₗ V) := by
   rw [reactionBilinear_comm, reactionBilinear_constantCurvature_right hr]
 
-/-- On the constant-curvature tensor of curvature `1` on an `n`-dimensional space `V`,
-`reactionTensor` acts with eigenvalue `2 (n - 1)`. -/
+/-- On the constant-curvature tensor of curvature $`1` on an $`n`-dimensional space {lean}`V`,
+{name}`reactionTensor` acts with eigenvalue $`2(n - 1)`. -/
 @[simp]
 theorem reactionTensor_constantCurvature :
     reactionTensor (constantCurvature V) =
@@ -1157,16 +1196,16 @@ theorem reactionTensor_constantCurvature :
   simp only [smul_apply, kulkarniNomizu_apply, LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- On the constant-curvature tensor of sectional curvature `κ`, `reactionTensor` gives
-`2 (n - 1) κ ^ 2 • constantCurvature V`. -/
+/-- On the constant-curvature tensor of sectional curvature {lean}`κ`, {name}`reactionTensor` gives
+$`2 (n - 1) \kappa^2 \cdot \operatorname{constantCurvature}(V)`. -/
 theorem reactionTensor_smul_constantCurvature (κ : ℝ) :
     reactionTensor (κ • constantCurvature V) =
       (2 * ((Module.finrank ℝ V : ℝ) - 1) * κ ^ 2) • constantCurvature V := by
   rw [reactionTensor_smul, reactionTensor_constantCurvature, smul_smul]; congr 1; ring
 
-/-- On the curvature four-tensor of `S^k × ℝ^(n - k)` obtained by pulling back `constantCurvature K`
-along the orthogonal projection onto a subspace `K ≤ V` of dimension `k`, `reactionTensor` acts with
-eigenvalue `2 (k - 1)`. -/
+/-- On the curvature four-tensor of $`S^k \times \mathbb{R}^{n - k}` obtained by pulling back
+{lean}`constantCurvature K` along the orthogonal projection onto a subspace $`K \le V` of dimension
+$`k`, {name}`reactionTensor` acts with eigenvalue $`2(k - 1)`. -/
 theorem reactionTensor_constantCurvature_compContinuousLinearMap_orthogonalProjectionOnto
     (K : Submodule ℝ V) :
     reactionTensor
@@ -1177,8 +1216,8 @@ theorem reactionTensor_constantCurvature_compContinuousLinearMap_orthogonalProje
     reactionTensor_constantCurvature]
   ext m; simp [ContinuousMultilinearMap.compContinuousLinearMap_apply]
 
-/-- On the rank-one curvature four-tensor of `S² × ℝ^(n - 2)` associated with a two-dimensional
-subspace `K ≤ V`, `reactionTensor` acts with eigenvalue `2`. -/
+/-- On the rank-one curvature four-tensor of $`S^2 \times \mathbb{R}^{n - 2}` associated with a
+two-dimensional subspace $`K \le V`, {name}`reactionTensor` acts with eigenvalue $`2`. -/
 theorem
 reactionTensor_constantCurvature_compContinuousLinearMap_orthogonalProjectionOnto_of_finrank_eq_two
     {K : Submodule ℝ V} (hK : Module.finrank ℝ K = 2) :
@@ -1189,8 +1228,9 @@ reactionTensor_constantCurvature_compContinuousLinearMap_orthogonalProjectionOnt
   rw [reactionTensor_constantCurvature_compContinuousLinearMap_orthogonalProjectionOnto, hK]
   norm_num
 
-/-- On the rank-one curvature tensor `planeCurvature u v`, the reaction tensor acts by scalar
-multiplication by `2 (‖u‖² ‖v‖² - ⟪u, v⟫²) = 2 * constantCurvature V ![u, v, u, v]`. -/
+/-- On the rank-one curvature tensor {lean}`planeCurvature u v`, the reaction tensor acts by scalar
+multiplication by $`2(\|u\|^2 \|v\|^2 - \langle u, v \rangle^2)` =
+{lean}`2 * constantCurvature V ![u, v, u, v]`. -/
 theorem reactionTensor_planeCurvature (u v : V) :
     reactionTensor (planeCurvature u v) =
       (2 * constantCurvature V ![u, v, u, v]) • planeCurvature u v := by
@@ -1225,8 +1265,9 @@ theorem reactionTensor_planeCurvature (u v : V) :
   rw [hcancel, hfirst]
   ring
 
-/-- For an orthonormal pair `u, v` (representing the unit `S² × ℝⁿ⁻²` curvature),
-`Q(planeCurvature u v) = 2 • planeCurvature u v`. -/
+/-- For an orthonormal pair $`u, v` (representing the unit $`S^2 \times \mathbb{R}^{n-2}`
+curvature), $`Q(\operatorname{planeCurvature}(u, v)) = 2 \cdot \operatorname{planeCurvature}(u, v)`.
+-/
 theorem reactionTensor_planeCurvature_of_orthonormal {u v : V} (huv : Orthonormal ℝ ![u, v]) :
     reactionTensor (planeCurvature u v) = (2 : ℝ) • planeCurvature u v := by
   rw [reactionTensor_planeCurvature, ← scalar_planeCurvature,

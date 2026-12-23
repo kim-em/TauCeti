@@ -11,35 +11,42 @@ public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.SemiconjBy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions on inner product spaces
 
-Let `S : E →L[𝕜] F` be a contraction from an inner product space, and let `u` be a vector whose
-norm `S` preserves. Then the functional `re ⟪·, u⟫` is dominated by `‖u‖` times the seminorm
-`x ↦ ‖S x‖`: the unit ball of this seminorm contains the Euclidean unit ball and touches its
-boundary at `u / ‖u‖`, so the Euclidean support functional at that point also supports it.
+Let $`S`, a continuous $`\Bbbk`-linear map from $`E` to $`F`, be a contraction from an inner product
+space, and let $`u` be a vector whose norm $`S` preserves. Then the functional
+$`\operatorname{re} \langle \cdot, u \rangle` is dominated by $`\|u\|` times the seminorm
+$`x \mapsto \|S x\|`: the unit ball of this seminorm contains the Euclidean unit ball and touches
+its boundary at $`u / \|u\|`, so the Euclidean support functional at that point also supports it.
 
 These are the inequalities satisfied at the contact points of John's position; see
-`TauCeti.Analysis.InnerProductSpace.JohnEllipsoid`.
+{module -checked}`TauCeti.Analysis.InnerProductSpace.JohnEllipsoid`.
 
-On a complex Hilbert space, the defect operator `D = √(1 - V⋆V)` of a contraction `V` satisfies
-`‖V x‖² + ‖D x‖² = ‖x‖²`.
+On a complex Hilbert space, the defect operator $`D = \sqrt{1 - V^\star V}` of a contraction $`V`
+satisfies $`\|V x\|^2 + \|D x\|^2 = \|x\|^2`.
 
 ## Main statements
 
-* `ContinuousLinearMap.re_inner_le_norm_mul_norm_apply`: if `‖S‖ ≤ 1` and `‖S u‖ = ‖u‖`, then
-  `re ⟪x, u⟫ ≤ ‖u‖ * ‖S x‖` for all `x`.
-* `ContinuousLinearMap.norm_inner_le_norm_mul_norm_apply`: under the same hypotheses,
-  `‖⟪u, x⟫‖ ≤ ‖u‖ * ‖S x‖`.
-* `ContinuousLinearMap.norm_comp_id_sub_smul_le`: the perturbation estimate behind John's
-  theorem, bounding the norm of `S ∘ (1 - δ H)` for a contraction `S` and small `δ > 0`.
-* `ContinuousLinearMap.norm_sq_add_norm_sq_sqrt_one_sub_star_mul_self`: the defect identity
-  `‖V x‖² + ‖√(1 - V⋆V) x‖² = ‖x‖²` for a contraction on a complex Hilbert space.
+* {forward}`ContinuousLinearMap.re_inner_le_norm_mul_norm_apply`: if $`\|S\| \le 1` and
+  $`\|S u\| = \|u\|`, then $`\operatorname{re} \langle x, u \rangle \le \|u\| \cdot \|S x\|` for all
+  $`x`.
+* {forward}`ContinuousLinearMap.norm_inner_le_norm_mul_norm_apply`: under the same hypotheses,
+  $`\|\langle u, x \rangle\| \le \|u\| \cdot \|S x\|`.
+* {forward}`ContinuousLinearMap.norm_comp_id_sub_smul_le`: the perturbation estimate behind John's
+  theorem, bounding the norm of $`S \circ (1 - \delta H)` for a contraction $`S` and small
+  $`\delta > 0`.
+* {forward}`ContinuousLinearMap.norm_sq_add_norm_sq_sqrt_one_sub_star_mul_self`: the defect identity
+  $`\|V x\|^2 + \|\sqrt{1 - V^\star V}\, x\|^2 = \|x\|^2` for a contraction on a complex Hilbert
+  space.
 
 ## References
 
-* K. Ball, *An Elementary Introduction to Modern Convex Geometry*, Lecture 3.
+* K. Ball, _An Elementary Introduction to Modern Convex Geometry_, Lecture 3.
 -/
 
 public section
@@ -54,11 +61,12 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 open RCLike in
-/-- If a contraction `S` from an inner product space preserves the norm of `u`, then
-`re ⟪x, u⟫ ≤ ‖u‖ * ‖S x‖` for every `x`. For a unit vector `u` with `‖S u‖ = 1`, the functional
-`re ⟪·, u⟫` is thus a support functional at `u` of the unit ball of the seminorm `x ↦ ‖S x‖`
-(a norm when `S` is injective), which contains the Euclidean unit ball and touches its boundary
-at `u`. -/
+/-- If a contraction {lean}`S` from an inner product space preserves the norm of {lean}`u`, then
+$`\operatorname{re} \langle x, u \rangle \le \|u\| \cdot \|S x\|` for every {lean}`x`. For a unit
+vector {lean}`u` with {lean}`‖S u‖ = 1`, the functional
+$`\operatorname{re} \langle \cdot, u \rangle` is thus a support functional at {lean}`u` of the unit
+ball of the seminorm $`x \mapsto \|S x\|` (a norm when {lean}`S` is injective), which contains the
+Euclidean unit ball and touches its boundary at {lean}`u`. -/
 theorem re_inner_le_norm_mul_norm_apply {S : E →L[𝕜] F} (hS : ‖S‖ ≤ 1) {u : E}
     (hu : ‖S u‖ = ‖u‖) (x : E) : re ⟪x, u⟫ ≤ ‖u‖ * ‖S x‖ := by
   set v := x - u
@@ -100,9 +108,10 @@ theorem re_inner_le_norm_mul_norm_apply {S : E →L[𝕜] F} (hS : ‖S‖ ≤ 1
     filter_upwards [Ioo_mem_nhdsGT (zero_lt_one' ℝ)] with t ht using key t ht.1 ht.2
 
 open RCLike in
-/-- If a contraction `S` from an inner product space preserves the norm of `u`, then
-`‖⟪u, x⟫‖ ≤ ‖u‖ * ‖S x‖` for every `x`. In particular, the contact points `u` of a
-maximal-volume ellipsoid `T` satisfy `‖⟪u, x⟫‖ ≤ ‖T x‖`. -/
+/-- If a contraction {lean}`S` from an inner product space preserves the norm of {lean}`u`, then
+$`\|\langle u, x \rangle\| \le \|u\| \cdot \|S x\|` for every {lean}`x`. In particular, the contact
+points {lean}`u` of a maximal-volume ellipsoid $`T` satisfy $`\|\langle u, x \rangle\| \le \|T x\|`.
+-/
 theorem norm_inner_le_norm_mul_norm_apply {S : E →L[𝕜] F} (hS : ‖S‖ ≤ 1) {u : E}
     (hu : ‖S u‖ = ‖u‖) (x : E) : ‖⟪u, x⟫‖ ≤ ‖u‖ * ‖S x‖ := by
   rw [norm_inner_symm]
@@ -114,10 +123,12 @@ theorem norm_inner_le_norm_mul_norm_apply {S : E →L[𝕜] F} (hS : ‖S‖ ≤
     one_mul] at h
 
 open RCLike in
-/-- The perturbation estimate behind John's theorem: if a contraction `S` has norm at most `1 - r`
-on the unit vectors `x` with `re ⟪x, H x⟫ ≤ s`, then `S ∘ (1 - δ H)` has norm at most
-`1 - δ s / 2` for small `δ > 0`. Near the remaining unit vectors `1 - δ H` itself shrinks the norm,
-since `‖x - δ H x‖² = 1 - 2 δ re ⟪x, H x⟫ + δ² ‖H x‖²`. -/
+/-- The perturbation estimate behind John's theorem: if a contraction {lean}`S` has norm at most
+$`1 - r` on the unit vectors $`x` with $`\operatorname{re} \langle x, H x \rangle \le s`, then
+$`S \circ (1 - \delta H)` has norm at most $`1 - \delta s / 2` for small $`\delta > 0`. Near the
+remaining unit vectors $`1 - \delta H` itself shrinks the norm, since
+$`\|x - \delta H x\|^2 = 1 - 2 \delta \operatorname{re} \langle x, H x \rangle + \delta^2 \|H x\|^2`.
+-/
 theorem norm_comp_id_sub_smul_le {S : E →L[𝕜] F} (hS : ‖S‖ ≤ 1) (H : E →L[𝕜] E)
     {s r δ : ℝ} (hδ : 0 < δ) (hc : 0 < 1 - δ * (s / 2))
     (hr : ∀ x, ‖x‖ = 1 → re ⟪x, H x⟫ ≤ s → ‖S x‖ ≤ 1 - r)
@@ -153,8 +164,8 @@ section Defect
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {V : H →L[ℂ] H}
 
-/-- **The defect identity.** For a contraction `V` on `H` and `D = √(1 - V⋆V)`,
-`‖V x‖² + ‖D x‖² = ‖x‖²`. -/
+/-- *The defect identity.* For a contraction {lean}`V` on {lean}`H` and $`D = \sqrt{1 - V^\star V}`,
+$`\|V x\|^2 + \|D x\|^2 = \|x\|^2`. -/
 theorem norm_sq_add_norm_sq_sqrt_one_sub_star_mul_self (hV : ‖V‖ ≤ 1) (x : H) :
     ‖V x‖ ^ 2 + ‖CFC.sqrt (1 - star V * V) x‖ ^ 2 = ‖x‖ ^ 2 := by
   set D := CFC.sqrt (1 - star V * V)

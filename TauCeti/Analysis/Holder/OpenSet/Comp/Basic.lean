@@ -9,18 +9,23 @@ public import TauCeti.Analysis.Holder.OpenSet.Basic
 import TauCeti.Analysis.Holder.FaaDiBruno
 import TauCeti.Analysis.Holder.IsBigO
 import TauCeti.Analysis.Holder.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Hölder bounds after a change of variables and a field of linear maps
 
-An element `f` of `C^{k,α}(Ω, F)` on an open set `Ω`, composed with a `C^{k+1}` map `τ` into `Ω`
-and multiplied by a `C^{k+1}` field `Φ` of linear maps, has locally `α`-Hölder `k`-th derivative
-(`TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_clm_apply_comp`). This is the local
-estimate behind the change of chart and frame of a section of a vector bundle.
+An element $`f` of $`C^{k,\alpha}(\Omega, F)` on an open set $`\Omega`, composed with a $`C^{k+1}`
+map $`\tau` into $`\Omega` and multiplied by a $`C^{k+1}` field $`\Phi` of linear maps, has locally
+$`\alpha`-Hölder $`k`-th derivative
+({forward}`TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_clm_apply_comp`). This is the
+local estimate behind the change of chart and frame of a section of a vector bundle.
 
-The `k`-th derivative of `f ∘ τ` is Hölder near each point by the Hölder chain rule
-`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp`, that of `Φ` is `C¹` hence Hölder, and the
-Leibniz rule `ContinuousLinearMap.exists_holderOnWith_iteratedFDeriv_comp₂` multiplies the two.
+The $`k`-th derivative of $`f \circ \tau` is Hölder near each point by the Hölder chain rule
+{name}`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp`, that of $`\Phi` is $`C^1` hence
+Hölder, and the Leibniz rule {name}`ContinuousLinearMap.exists_holderOnWith_iteratedFDeriv_comp₂`
+multiplies the two.
 -/
 
 public section
@@ -36,10 +41,13 @@ variable {E E' F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAd
   [NormedSpace ℝ E'] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
   [NormedSpace ℝ G] {k : ℕ} {α : ℝ≥0}
 
-/-- **Local Hölder bound after a change of variables and a field of linear maps.** Let
-`f ∈ C^{k,α}(Ω, F)` for an open set `Ω`, let `τ` be a `C^{k+1}` map from an open set `N` into `Ω`,
-and let `Φ` be a `C^{k+1}` field of linear maps from `F` to `G` on `N`. For `α ≤ 1`, the `k`-th
-derivative of `z ↦ Φ z (f (τ z))` is `α`-Hölder on a ball inside `N` around every point of `N`. -/
+/-- *Local Hölder bound after a change of variables and a field of linear maps.* Let
+$`f \in C^{k,\alpha}(\Omega, F)` for an open set {lean}`Ω`, let {lean}`τ` be a $`C^{k+1}` map from
+an open set {lean}`N` into {lean}`Ω`, and let {lean}`Φ` be a $`C^{k+1}` field of linear maps from
+{lean}`F` to {lean}`G` on {lean}`N`. For $`\alpha \le 1`, the {lean}`k`-th derivative of
+{lean}`fun z ↦ Φ z (f.extend (τ z))` is {lean}`α`-Hölder on a ball inside {lean}`N` around every
+point of {lean}`N`.
+-/
 theorem exists_holderOnWith_iteratedFDeriv_clm_apply_comp {Ω : Opens E}
     (f : CkHolderSpaceOn k α Ω F) {N : Set E'} (hN : IsOpen N) {τ : E' → E}
     {Φ : E' → F →L[ℝ] G} (hτ : ContDiffOn ℝ (k + 1) τ N) (hΦ : ContDiffOn ℝ (k + 1) Φ N)

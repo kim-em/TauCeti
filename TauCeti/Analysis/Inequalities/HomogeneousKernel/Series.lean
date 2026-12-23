@@ -8,15 +8,18 @@ module
 public import TauCeti.Analysis.Inequalities.HomogeneousKernel.Basic
 
 import TauCeti.Analysis.MeanInequalities.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator bounds for series with a homogeneous kernel
 
-When the weighted sections of a nonnegative kernel homogeneous of degree `-1` decrease, the
-kernel sampled at positive integers acts on sequences with operator bound `kernelConstant K p`.
-The same constant bounds the transposed operator at the conjugate exponent. These are the
-operator forms of Hardy–Littlewood–Pólya, *Inequalities*, Theorem 318 (b) and (c), p. 228.
-The bounds apply to arbitrary extended nonnegative sequences.
+When the weighted sections of a nonnegative kernel homogeneous of degree $`-1` decrease, the kernel
+sampled at positive integers acts on sequences with operator bound
+{forward_lean (ns := TauCeti)}`kernelConstant K p`. The same constant bounds the transposed operator
+at the conjugate exponent. These are the operator forms of Hardy–Littlewood–Pólya, _Inequalities_,
+Theorem 318 (b) and (c), p. 228. The bounds apply to arbitrary extended nonnegative sequences.
 -/
 
 public section
@@ -28,9 +31,10 @@ namespace TauCeti
 
 variable {K : ℝ → ℝ → ℝ≥0∞}
 
-/-- **The series operator bound for a kernel homogeneous of degree `-1`.** If the two weighted
-sections decrease on `(0, ∞)`, then the sequence `n ↦ ∑' m, K (m + 1) (n + 1) * a m` has
-its sum of `p`-th powers bounded by `(kernelConstant K p) ^ p * ∑' m, a m ^ p`. -/
+/-- *The series operator bound for a kernel homogeneous of degree $`-1`.* If the two weighted
+sections decrease on $`(0, \infty)`, then the sequence
+{lean}`fun n : ℕ ↦ ∑' m : ℕ, K ((m : ℝ) + 1) ((n : ℝ) + 1) * a m` has its sum of {lean}`p`-th powers
+bounded by {lean}`(kernelConstant K p) ^ p * ∑' m, a m ^ p`. -/
 theorem tsum_rpow_tsum_kernel_le
     (hK : ∀ c x y : ℝ, 0 < c → 0 < x → 0 < y → K (c * x) (c * y) = (ENNReal.ofReal c)⁻¹ * K x y)
     {p q : ℝ} (hpq : p.HolderConjugate q)
@@ -42,9 +46,9 @@ theorem tsum_rpow_tsum_kernel_le
   ENNReal.tsum_rpow_tsum_mul_le_of_forall_tsum_tsum_mul_le hpq fun b _ ↦
     tsum_tsum_kernel_le hK hpq hdec₁ hdec₂ a b
 
-/-- **The transposed series operator bound.** Under the same weighted section conditions,
-the transposed kernel acts on sequences with exponent `q` and the same constant
-`kernelConstant K p`. -/
+/-- *The transposed series operator bound.* Under the same weighted section conditions,
+the transposed kernel acts on sequences with exponent {lean}`q` and the same constant
+{lean}`kernelConstant K p`. -/
 theorem tsum_rpow_tsum_kernel_transpose_le
     (hK : ∀ c x y : ℝ, 0 < c → 0 < x → 0 < y → K (c * x) (c * y) = (ENNReal.ofReal c)⁻¹ * K x y)
     {p q : ℝ} (hpq : p.HolderConjugate q)

@@ -7,44 +7,49 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.BorelCalculus.Basic
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite spectral resolutions of normal and self-adjoint operators
 
-A bounded normal operator `a` on a complex Hilbert space is the operator-norm limit of finite
-combinations `∑ c • P(B_c)` of its spectral projections, with each `c` in the spectrum of `a` and
-the sets `B_c` partitioning the spectrum. The same approximants work simultaneously for the whole
-continuous functional calculus: replacing each coefficient `c` by `f c` gives finite sums
-`∑ f c • P(B_c)` converging to `f(a)` in operator norm, for every `f` continuous on the spectrum.
+A bounded normal operator $`a` on a complex Hilbert space is the operator-norm limit of finite
+combinations $`\sum c \cdot P(B_c)` of its spectral projections, with each $`c` in the spectrum of
+$`a` and the sets $`B_c` partitioning the spectrum. The same approximants work simultaneously for
+the whole continuous functional calculus: replacing each coefficient $`c` by $`f(c)` gives finite
+sums $`\sum f(c) \cdot P(B_c)` converging to $`f(a)` in operator norm, for every $`f` continuous on
+the spectrum.
 
-For a self-adjoint operator the coefficients are real, so the approximants are finite
-*resolutions of the identity*: pairwise orthogonal projections `P t` commuting with `a`, labelled
-by finitely many points `t` of the real spectrum and summing to the identity. The exported
-statement records only these properties, not that the `P t` are spectral projections of `a`.
-Such resolutions turn questions about functions of `a`, for instance the norm of a Schur
-multiplier `X ↦ ∑ φ(s, t) P s X Q t` applied to commutators and quasicommutators of self-adjoint
-operators, into questions about finite families of orthogonal projections, and the operator-norm
-convergence lets the finite estimates pass to the limit.
+For a self-adjoint operator the coefficients are real, so the approximants are finite _resolutions
+of the identity_: pairwise orthogonal projections $`P(t)` commuting with $`a`, labelled by finitely
+many points $`t` of the real spectrum and summing to the identity. The exported statement records
+only these properties, not that the $`P(t)` are spectral projections of $`a`. Such resolutions turn
+questions about functions of $`a`, for instance the norm of a Schur multiplier
+$`X \mapsto \sum \varphi(s, t) P(s) X Q(t)` applied to commutators and quasicommutators of
+self-adjoint operators, into questions about finite families of orthogonal projections, and the
+operator-norm convergence lets the finite estimates pass to the limit.
 
-The approximants are the Borel functional calculi of simple functions on the spectrum with values
-in the spectrum (`MeasureTheory.SimpleFunc.approxOn`), which converge uniformly to the coordinate
-function. Composing with a function `f` uniformly continuous on the compact spectrum preserves the
+The approximants are the Borel functional calculi of simple functions on the spectrum with values in
+the spectrum ({name}`MeasureTheory.SimpleFunc.approxOn`), which converge uniformly to the coordinate
+function. Composing with a function $`f` uniformly continuous on the compact spectrum preserves the
 uniform convergence, and the Borel calculus is continuous for the supremum norm.
 
 ## Main statements
 
-* `ContinuousLinearMap.exists_seq_tendsto_sum_smul_spectralPVM_proj`: for a normal operator `a`,
-  simple functions `sₙ` on the spectrum with values in the spectrum such that
-  `∑_{c ∈ range sₙ} f c • P(sₙ ⁻¹' {c}) → f(a)` for every `f` continuous on the spectrum.
-* `IsSelfAdjoint.exists_seq_tendsto_sum_smul_cfc`: a self-adjoint operator has finite
-  resolutions of the identity `(Pₙ t)_{t ∈ σₙ}` by pairwise orthogonal projections commuting with
-  it, labelled by points of its real spectrum, with
-  `∑_{t ∈ σₙ} f t • Pₙ t → f(a)` for every real `f` continuous on the spectrum.
+* {forward}`ContinuousLinearMap.exists_seq_tendsto_sum_smul_spectralPVM_proj`: for a normal operator
+  $`a`, simple functions $`s_n` on the spectrum with values in the spectrum such that
+  $`\sum_{c \in \operatorname{range} s_n} f(c) \cdot P(s_n^{-1}(\{c\})) \to f(a)` for every $`f`
+  continuous on the spectrum.
+* {forward}`IsSelfAdjoint.exists_seq_tendsto_sum_smul_cfc`: a self-adjoint operator has finite
+  resolutions of the identity $`(P_n t)_{t \in \sigma_n}` by pairwise orthogonal projections
+  commuting with it, labelled by points of its real spectrum, with
+  $`\sum_{t \in \sigma_n} f t \cdot P_n t \to f(a)` for every real $`f` continuous on the spectrum.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw–Hill (1991), Theorem 12.23.
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer (1990), §IX.2.
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw–Hill (1991), Theorem 12.23.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer (1990), §IX.2.
 -/
 
 public section
@@ -57,11 +62,12 @@ namespace ContinuousLinearMap
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Finite spectral sums approximate the continuous functional calculus.** For a normal
-operator `a` there are simple functions `sₙ` on its spectrum, with values in the spectrum, such
-that for every `f` continuous on the spectrum the finite sums `∑_{c ∈ range sₙ} f c • P(sₙ ⁻¹' {c})`
-of spectral projections converge to `f(a)` in operator norm. For `f = id` these sums converge to
-`a` itself. -/
+/-- *Finite spectral sums approximate the continuous functional calculus.* For a normal operator
+{lean}`a` there are simple functions $`s_n` on its spectrum, with values in the spectrum, such that
+for every $`f` continuous on the spectrum the finite sums
+$`\sum_{c \in \operatorname{range} s_n} f(c) \cdot P(s_n^{-1}(\{c\}))` of spectral projections
+converge to $`f(a)` in operator norm. For $`f = \operatorname{id}` these sums converge to {lean}`a`
+itself. -/
 theorem exists_seq_tendsto_sum_smul_spectralPVM_proj (a : H →L[ℂ] H) [IsStarNormal a] :
     ∃ s : ℕ → SimpleFunc (spectrum ℂ a) ℂ, (∀ n z, s n z ∈ spectrum ℂ a) ∧
       ∀ f : ℂ → ℂ, ContinuousOn f (spectrum ℂ a) →
@@ -100,12 +106,13 @@ namespace IsSelfAdjoint
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Finite resolutions of the identity approximating a self-adjoint operator.** For a bounded
-self-adjoint operator `a` there are finite sets `σₙ` of points of its real spectrum and orthogonal
-projections `Pₙ t`, pairwise orthogonal and commuting with `a`, such that `∑_{t ∈ σₙ} Pₙ t = 1`
-and, for every real function `f` continuous on the spectrum, `∑_{t ∈ σₙ} f t • Pₙ t → f(a)` in
-operator norm. For `f = id` this approximates `a` by the finite sums `∑_{t ∈ σₙ} t • Pₙ t`. The
-statement does not record that the `Pₙ t` are spectral projections of `a`. -/
+/-- *Finite resolutions of the identity approximating a self-adjoint operator.* For a bounded
+self-adjoint operator {lean}`a` there are finite sets $`\sigma_n` of points of its real spectrum and
+orthogonal projections $`P_n t`, pairwise orthogonal and commuting with {lean}`a`, such that
+$`\sum_{t \in \sigma_n} P_n t = 1` and, for every real function $`f` continuous on the spectrum,
+$`\sum_{t \in \sigma_n} f t \cdot P_n t \to f(a)` in operator norm. For $`f = \operatorname{id}`
+this approximates {lean}`a` by the finite sums $`\sum_{t \in \sigma_n} t \cdot P_n t`. The statement
+does not record that the $`P_n t` are spectral projections of {lean}`a`. -/
 theorem exists_seq_tendsto_sum_smul_cfc {a : H →L[ℂ] H} (ha : IsSelfAdjoint a) :
     ∃ (σ : ℕ → Finset ℝ) (P : ℕ → ℝ → H →L[ℂ] H),
       (∀ n, ∀ t ∈ σ n, t ∈ spectrum ℝ a) ∧ (∀ n t, IsStarProjection (P n t)) ∧

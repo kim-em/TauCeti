@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.BorelCalculus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral projections of points
 
-Let `a` be a normal operator on a complex Hilbert space with spectral measure `P`. On the range
-of the spectral projection `P({μ})` of a point `μ`, the operator `a` acts as multiplication by `μ`.
-Consequently, if `μ` is not an eigenvalue of `a`, then `P({μ}) = 0`, and every diagonal measure of
-`P` assigns mass zero to `{μ}`.
+Let $`a` be a normal operator on a complex Hilbert space with spectral measure $`P`. On the range of
+the spectral projection $`P(\{\mu\})` of a point $`\mu`, the operator $`a` acts as multiplication by
+$`\mu`. Consequently, if $`\mu` is not an eigenvalue of $`a`, then $`P(\{\mu\}) = 0`, and every
+diagonal measure of $`P` assigns mass zero to $`\{\mu\}`.
 
 ## Main results
 
-* `ContinuousLinearMap.comp_spectralPVM_proj_preimage_singleton`,
-  `ContinuousLinearMap.apply_spectralPVM_proj_preimage_singleton`: `a P({μ}) = μ P({μ})`,
-  from `ContinuousLinearMap.mul_spectralPVM_proj_preimage_singleton` (made `simp` here).
-* `ContinuousLinearMap.spectralPVM_proj_preimage_singleton_eq_zero`: the spectral projection of a
-  non-eigenvalue vanishes.
-* `ContinuousLinearMap.diagMeasure_preimage_singleton_eq_zero`: the diagonal measures do not
-  charge a non-eigenvalue.
+* {forward}`ContinuousLinearMap.comp_spectralPVM_proj_preimage_singleton`,
+  {forward}`ContinuousLinearMap.apply_spectralPVM_proj_preimage_singleton`:
+  $`a P(\{\mu\}) = \mu P(\{\mu\})`, from
+  {name}`ContinuousLinearMap.mul_spectralPVM_proj_preimage_singleton` (made {tactic}`simp` here).
+* {forward}`ContinuousLinearMap.spectralPVM_proj_preimage_singleton_eq_zero`: the spectral
+  projection of a non-eigenvalue vanishes.
+* {forward}`ContinuousLinearMap.diagMeasure_preimage_singleton_eq_zero`: the diagonal measures do
+  not charge a non-eigenvalue.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer (1990), §IX.2.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer (1990), §IX.2.
 -/
 
 public section
@@ -43,7 +47,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 attribute [simp] mul_spectralPVM_proj_preimage_singleton
 
-/-- `a P({μ}) = μ P({μ})`, stated with the composition of continuous linear maps. -/
+/-- $`a P(\{\mu\}) = \mu P(\{\mu\})`, stated with the composition of continuous linear maps. -/
 @[simp]
 theorem comp_spectralPVM_proj_preimage_singleton (μ : ℂ) :
     a ∘L a.spectralPVM.proj (Subtype.val ⁻¹' {μ}) (measurable_subtypeVal
@@ -53,7 +57,7 @@ theorem comp_spectralPVM_proj_preimage_singleton (μ : ℂ) :
   rw [← mul_def]
   exact a.mul_spectralPVM_proj_preimage_singleton μ
 
-/-- A normal operator `a` maps each vector `P({μ}) x` to `μ P({μ}) x`. -/
+/-- A normal operator {lean}`a` maps each vector $`P(\{\mu\}) x` to $`\mu P(\{\mu\}) x`. -/
 @[simp]
 theorem apply_spectralPVM_proj_preimage_singleton (μ : ℂ) (x : H) :
     a (a.spectralPVM.proj (Subtype.val ⁻¹' {μ}) (measurable_subtypeVal
@@ -62,8 +66,8 @@ theorem apply_spectralPVM_proj_preimage_singleton (μ : ℂ) (x : H) :
         (measurable_subtypeVal (measurableSet_singleton μ)) x :=
   congrArg (fun T : H →L[ℂ] H => T x) (a.comp_spectralPVM_proj_preimage_singleton μ)
 
-/-- **Spectral projections of non-eigenvalues vanish.** If `μ` is not an eigenvalue of a normal
-operator `a`, its spectral projection `P({μ})` is zero. -/
+/-- *Spectral projections of non-eigenvalues vanish.* If {lean}`μ` is not an eigenvalue of a normal
+operator {lean}`a`, its spectral projection $`P(\{\mu\})` is zero. -/
 theorem spectralPVM_proj_preimage_singleton_eq_zero {μ : ℂ}
     (hμ : ¬ Module.End.HasEigenvalue (a : H →ₗ[ℂ] H) μ) :
     a.spectralPVM.proj (Subtype.val ⁻¹' {μ}) (measurable_subtypeVal
@@ -74,8 +78,8 @@ theorem spectralPVM_proj_preimage_singleton_eq_zero {μ : ℂ}
   exact hμ (Module.End.hasEigenvalue_of_hasEigenvector (Module.End.hasEigenvector_iff.2
     ⟨Module.End.mem_eigenspace_iff.2 (a.apply_spectralPVM_proj_preimage_singleton μ x), hx⟩))
 
-/-- If `μ` is not an eigenvalue of a normal operator `a`, every diagonal measure of its spectral
-measure assigns mass zero to `{μ}`. -/
+/-- If {lean}`μ` is not an eigenvalue of a normal operator {lean}`a`, every diagonal measure of its
+spectral measure assigns mass zero to $`\{\mu\}`. -/
 theorem diagMeasure_preimage_singleton_eq_zero {μ : ℂ}
     (hμ : ¬ Module.End.HasEigenvalue (a : H →ₗ[ℂ] H) μ) (ξ : H) :
     a.diagMeasure ξ (Subtype.val ⁻¹' {μ}) = 0 :=

@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Analysis.Holder.Normed
 public import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patching local bounds for the bounded Hölder norm
 
-Let `f` be a bounded `α`-Hölder function on a metric space and `r > 0`. Suppose that around every
-point `x` the function `f` agrees, on the ball `ball x r`, with a bounded Hölder function `g` of
-norm at most `M`. Then `‖f‖ ≤ 2 (1 + r^(-α)) M`: the supremum of `f` is controlled pointwise by
-the local pieces, and the Hölder seminorm of `f` is controlled by the local pieces between points
-at distance less than `r`, and by twice the supremum between points farther apart
-(`HolderOnWith.of_dist_lt_of_dist_le`).
+Let $`f` be a bounded $`\alpha`-Hölder function on a metric space and $`r > 0`. Suppose that around
+every point $`x` the function $`f` agrees, on the ball $`\operatorname{ball}(x, r)`, with a bounded
+Hölder function $`g` of norm at most $`M`. Then $`\|f\| \le 2 (1 + r^{-\alpha}) M`: the supremum of
+$`f` is controlled pointwise by the local pieces, and the Hölder seminorm of $`f` is controlled by
+the local pieces between points at distance less than $`r`, and by twice the supremum between points
+farther apart ({name}`HolderOnWith.of_dist_lt_of_dist_le`).
 
-This is how a global Schauder norm is recovered from norms of localizations: with `g = χₓ f` for
-cutoffs `χₓ` equal to one on `ball x r`, a bound on the norms of the localizations that is uniform
-in the centre `x` bounds the norm of `f`.
+This is how a global Schauder norm is recovered from norms of localizations: with $`g = \chi_x f`
+for cutoffs $`\chi_x` equal to one on $`\operatorname{ball}(x, r)`, a bound on the norms of the
+localizations that is uniform in the centre $`x` bounds the norm of $`f`.
 
 ## Main declarations
 
-* `TauCeti.HolderSpace.norm_le_of_forall_eqOn_ball`: the patching estimate.
+* {forward}`TauCeti.HolderSpace.norm_le_of_forall_eqOn_ball`: the patching estimate.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (passing from local to global Schauder estimates).
 -/
 
@@ -43,9 +46,9 @@ open scoped NNReal
 
 variable {α : ℝ≥0} {X Y : Type*} [MetricSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **Patching local Hölder bounds.** Let `r > 0`. If around every point `x` the bounded Hölder
-function `f` agrees on `ball x r` with a bounded Hölder function of norm at most `M`, then
-`‖f‖ ≤ 2 (1 + r^(-α)) M`. -/
+/-- *Patching local Hölder bounds.* Let $`r > 0`. If around every point $`x` the bounded Hölder
+function {lean}`f` agrees on $`\operatorname{ball}(x, r)` with a bounded Hölder function of norm at
+most {lean}`M`, then $`\|f\| \le 2 (1 + r^{-\alpha}) M`. -/
 theorem norm_le_of_forall_eqOn_ball [Nonempty X] {f : HolderSpace α X Y} {r M : ℝ} (hr : 0 < r)
     (h : ∀ x, ∃ g : HolderSpace α X Y, ‖g‖ ≤ M ∧ EqOn f g (ball x r)) :
     ‖f‖ ≤ 2 * (1 + r ^ (-(α : ℝ))) * M := by

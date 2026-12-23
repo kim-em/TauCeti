@@ -11,49 +11,60 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.CrossProduct
 public import TauCeti.Analysis.InnerProductSpace.SpecialOrthogonal
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rotations of `ℝ³` about an axis
+# The rotations of $`\mathbb{R}^3` about an axis
 
-Write `e₀, e₁, e₂` for the standard basis of `ℝ³`. The **rotations about the first axis**,
-`TauCeti.axisRotationGroup`, are the special orthogonal transformations fixing `e₀`, a copy of
-`SO(2)` inside `SO(3)`. Such a `g` turns the plane `⟨e₁, e₂⟩`: if `g e₁ = a e₁ + b e₂`, then
-`a² + b² = 1` and `g e₂ = -b e₁ + a e₂`, because `g e₂` is a unit vector orthogonal to `e₀` and
-`g e₁`, and `det g = 1` (computed with `Matrix.det_fin_three`) fixes its sign. So `g` is determined
-by its **angle** `a + b i`, a unit complex number, and `g ↦ a + b i` is a continuous homomorphism
-`TauCeti.axisRotationAngle : SO(2) → U(1)` (`TauCeti.axisRotation_apply_one`,
-`TauCeti.axisRotation_apply_two`, `TauCeti.continuous_axisRotationAngle`).
+Write $`e_0, e_1, e_2` for the standard basis of $`\mathbb{R}^3`. The *rotations about the first
+axis*, {forward}`TauCeti.axisRotationGroup`, are the special orthogonal transformations fixing
+$`e_0`, a copy of $`\operatorname{SO}(2)` inside $`\operatorname{SO}(3)`. Such a $`g` turns the
+plane $`\langle e_1, e_2\rangle`: if $`g e_1 = a e_1 + b e_2`, then $`a^2 + b^2 = 1` and
+$`g e_2 = -b e_1 + a e_2`, because $`g e_2` is a unit vector orthogonal to $`e_0` and $`g e_1`, and
+$`\det g = 1` (computed with {name}`Matrix.det_fin_three`) fixes its sign. So $`g` is determined by
+its *angle* $`a + b i`, a unit complex number, and $`g \mapsto a + b i` is a continuous homomorphism
+{forward}`TauCeti.axisRotationAngle` $`\colon \operatorname{SO}(2) \to \operatorname{U}(1)`
+({forward}`TauCeti.axisRotation_apply_one`, {forward}`TauCeti.axisRotation_apply_two`,
+{forward}`TauCeti.continuous_axisRotationAngle`).
 
-The `Spinᶜ(3)` lift of these rotations is `TauCeti.axisSpinCLift`, in
-`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinC.AxisRotation`.
+The $`\operatorname{Spin}^c(3)` lift of these rotations is
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinC.AxisRotation")}`TauCeti.axisSpinCLift`,
+in {module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinC.AxisRotation`.
 
 ## Main definitions
 
-* `TauCeti.axisRotationGroup`: the rotations of `ℝ³` fixing `e₀`, a copy of `SO(2)`.
-* `TauCeti.axisRotationAngle`: the angle `SO(2) → U(1)` of a rotation about the first axis.
-* `TauCeti.axisPlaneInclusion`: the plane `⟨e₁, e₂⟩` as the complex line `ℂ`,
-  `w ↦ Re w e₁ + Im w e₂`.
-* `TauCeti.axisRotate w`: the map of `ℝ³` fixing `x₀` and multiplying `x₁ + i x₂` by the complex
-  number `w`, the rotation about the first axis by `w` when `‖w‖ = 1`.
-* `TauCeti.axisRotateCLM w`: the map `axisRotate w` as a continuous linear map.
+* {forward}`TauCeti.axisRotationGroup`: the rotations of $`\mathbb{R}^3` fixing $`e_0`, a copy of
+  $`\operatorname{SO}(2)`.
+* {forward}`TauCeti.axisRotationAngle`: the angle $`\operatorname{SO}(2) \to U(1)` of a rotation
+  about the first axis.
+* {forward}`TauCeti.axisPlaneInclusion`: the plane $`\langle e_1, e_2\rangle` as the complex line
+  $`\mathbb{C}`, $`w \mapsto \operatorname{Re} w e_1 + \operatorname{Im} w e_2`.
+* {forward_lean}`TauCeti.axisRotate w`: the map of $`\mathbb{R}^3` fixing $`x_0` and multiplying
+  $`x_1 + i x_2` by the complex number $`w`, the rotation about the first axis by $`w` when
+  $`\|w\| = 1`.
+* {forward_lean}`TauCeti.axisRotateCLM w`: the map {forward_lean (ns := TauCeti)}`axisRotate w` as a
+  continuous linear map.
 
 ## Main results
 
-* `TauCeti.axisRotation_apply_zero`, `TauCeti.axisRotation_apply_one`,
-  `TauCeti.axisRotation_apply_two`: a rotation about the first axis fixes the `e₀`-coordinate and
-  turns the `e₁`- and `e₂`-coordinates by its angle.
-* `TauCeti.continuous_axisRotationAngle`: the angle is continuous.
-* `TauCeti.range_axisPlaneInclusion`, `TauCeti.axisRotation_axisPlaneInclusion`: the image of
-  `axisPlaneInclusion` is the plane orthogonal to `e₀`, on which a rotation about the first axis
-  is multiplication by its angle.
-* `TauCeti.axisRotate_mul`, `TauCeti.norm_axisRotate`, `TauCeti.axisRotate_eq_self_iff`,
-  `TauCeti.contDiff_axisRotate`: the maps `axisRotate w` compose by multiplying the complex
-  numbers, preserve the norm when `‖w‖ = 1`, fix exactly the points whose `x₁ + i x₂` is fixed by
-  `w`, and depend smoothly on `(w, x)`.
-* `TauCeti.dotProduct_cross_axisRotate`: a rotation about the first axis preserves the triple
-  product `x ⬝ (a × b)`.
-* `TauCeti.axisRotation_apply_eq_axisRotate`: a rotation about the first axis is `axisRotate` by
-  its angle.
+* {forward}`TauCeti.axisRotation_apply_zero`, {forward}`TauCeti.axisRotation_apply_one`,
+  {forward}`TauCeti.axisRotation_apply_two`: a rotation about the first axis fixes the
+  $`e_0`-coordinate and turns the $`e_1`- and $`e_2`-coordinates by its angle.
+* {forward}`TauCeti.continuous_axisRotationAngle`: the angle is continuous.
+* {forward}`TauCeti.range_axisPlaneInclusion`, {forward}`TauCeti.axisRotation_axisPlaneInclusion`:
+  the image of {forward (full := TauCeti.axisPlaneInclusion)}`axisPlaneInclusion` is the plane
+  orthogonal to $`e_0`, on which a rotation about the first axis is multiplication by its angle.
+* {forward}`TauCeti.axisRotate_mul`, {forward}`TauCeti.norm_axisRotate`,
+  {forward}`TauCeti.axisRotate_eq_self_iff`, {forward}`TauCeti.contDiff_axisRotate`: the maps
+  {forward_lean (ns := TauCeti)}`axisRotate w` compose by multiplying the complex numbers, preserve
+  the norm when $`\|w\| = 1`, fix exactly the points whose $`x_1 + i x_2` is fixed by $`w`, and
+  depend smoothly on $`(w, x)`.
+* {forward}`TauCeti.dotProduct_cross_axisRotate`: a rotation about the first axis preserves the
+  triple product $`x \cdot (a \times b)`.
+* {forward}`TauCeti.axisRotation_apply_eq_axisRotate`: a rotation about the first axis is
+  {forward (full := TauCeti.axisRotate)}`axisRotate` by its angle.
 -/
 
 public section
@@ -65,20 +76,21 @@ namespace TauCeti
 /-- The Euclidean space `ℝ³`. -/
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
-/-- **The rotations of `ℝ³` about the first coordinate axis**: the orthogonal transformations
-fixing the first standard basis vector `e₀` and of determinant `1`, a copy of `SO(2)`. -/
+/-- *The rotations of $`\mathbb{R}^3` about the first coordinate axis*: the orthogonal
+transformations fixing the first standard basis vector $`e_0` and of determinant $`1`, a copy of
+$`\operatorname{SO}(2)`. -/
 def axisRotationGroup : Subgroup (unitary (ℝ³ →L[ℝ] ℝ³)) :=
   MulAction.stabilizer _ (EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) ⊓ specialOrthogonalGroup ℝ³
 
-/-- The rotations about the first axis are the stabilizer of `e₀` in `SO(3)`. -/
+/-- The rotations about the first axis are the stabilizer of $`e_0` in $`\operatorname{SO}(3)`. -/
 theorem axisRotationGroup_def :
     axisRotationGroup =
       MulAction.stabilizer _ (EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) ⊓
         specialOrthogonalGroup ℝ³ :=
   (rfl)
 
-/-- An orthogonal transformation is a rotation about the first axis exactly when it fixes `e₀` and
-has determinant `1`. -/
+/-- An orthogonal transformation is a rotation about the first axis exactly when it fixes $`e_0` and
+has determinant $`1`. -/
 theorem mem_axisRotationGroup_iff {g : unitary (ℝ³ →L[ℝ] ℝ³)} :
     g ∈ axisRotationGroup ↔
       (g : ℝ³ →L[ℝ] ℝ³) (EuclideanSpace.single 0 1) = EuclideanSpace.single (0 : Fin 3) (1 : ℝ) ∧
@@ -90,14 +102,14 @@ section Coordinates
 
 variable {g : unitary (ℝ³ →L[ℝ] ℝ³)}
 
-/-- The real inner product of `ℝ³` in coordinates. -/
+/-- The real inner product of $`\mathbb{R}^3` in coordinates. -/
 private theorem inner_eq_coord (x y : ℝ³) :
     inner ℝ x y = x 0 * y 0 + x 1 * y 1 + x 2 * y 2 := by
   simp [PiLp.inner_apply, Fin.sum_univ_three, mul_comm]
 
-/-- The coordinates of the images of `e₁` and `e₂` under a rotation about the first axis: the
-images lie in the plane `⟨e₁, e₂⟩`, and if `g e₁ = (0, a, b)` then `a² + b² = 1` and
-`g e₂ = (0, -b, a)`. -/
+/-- The coordinates of the images of $`e_1` and $`e_2` under a rotation about the first axis: the
+images lie in the plane $`\langle e_1, e_2\rangle`, and if $`g e_1 = (0, a, b)` then
+$`a^2 + b^2 = 1` and $`g e_2 = (0, -b, a)`. -/
 private theorem axisRotation_coords (hg : g ∈ axisRotationGroup) :
     (g : ℝ³ →L[ℝ] ℝ³) (EuclideanSpace.single 1 1) 0 = 0 ∧
       (g : ℝ³ →L[ℝ] ℝ³) (EuclideanSpace.single 2 1) 0 = 0 ∧
@@ -132,7 +144,8 @@ private theorem axisRotation_coords (hg : g ∈ axisRotationGroup) :
   · linear_combination G (EuclideanSpace.single 1 1) 1 * hd +
       G (EuclideanSpace.single 1 1) 2 * h12 - G (EuclideanSpace.single 2 1) 2 * h11
 
-/-- The coordinates of `g v` for a rotation `g` about the first axis with `g e₁ = (0, a, b)`. -/
+/-- The coordinates of {lean}`(g : ℝ³ →L[ℝ] ℝ³) v` for a rotation {lean}`g` about the first axis
+with $`g e_1 = (0, a, b)`. -/
 private theorem axisRotation_apply_coords (hg : g ∈ axisRotationGroup)
     (v : ℝ³) :
     (g : ℝ³ →L[ℝ] ℝ³) v 0 = v 0 ∧
@@ -158,7 +171,7 @@ private theorem axisRotation_apply_coords (hg : g ∈ axisRotationGroup)
   norm_num
   constructor <;> ring
 
-/-- The angle `a + b i` of a rotation about the first axis with `g e₁ = (0, a, b)`, as a point of
+/-- The angle $`a + b i` of a rotation about the first axis with $`g e_1 = (0, a, b)`, as a point of
 the circle. -/
 private def angle (g : axisRotationGroup) : Circle :=
   ⟨⟨(g : ℝ³ →L[ℝ] ℝ³) (EuclideanSpace.single 1 1) 1,
@@ -174,9 +187,10 @@ private theorem coe_angle (g : axisRotationGroup) :
           (EuclideanSpace.single 1 1) 2⟩ :=
   rfl
 
-/-- **The angle of a rotation about the first axis**: the unit complex number `a + b i`, where
-`g e₁ = a e₁ + b e₂`. The rotation turns the plane `⟨e₁, e₂⟩`, oriented by `(e₁, e₂)`, by this
-angle (`TauCeti.axisRotation_apply_one`, `TauCeti.axisRotation_apply_two`). -/
+/-- *The angle of a rotation about the first axis*: the unit complex number $`a + b i`, where
+$`g e_1 = a e_1 + b e_2`. The rotation turns the plane $`\langle e_1, e_2\rangle`, oriented by
+$`(e_1, e_2)`, by this angle ({forward}`TauCeti.axisRotation_apply_one`,
+{forward}`TauCeti.axisRotation_apply_two`). -/
 def axisRotationAngle : axisRotationGroup →* Circle where
   toFun := angle
   map_one' := Circle.ext (by rw [coe_angle]; exact Complex.ext (by simp) (by simp))
@@ -191,33 +205,35 @@ def axisRotationAngle : axisRotationGroup →* Circle where
         ContinuousLinearMap.comp_apply, hg2, Complex.mul_im]
       ring
 
-/-- The real part of the angle of `g` is the `e₁`-coordinate of `g e₁`. -/
+/-- The real part of the angle of {lean}`g` is the $`e_1`-coordinate of $`g e_1`. -/
 theorem re_axisRotationAngle (g : axisRotationGroup) :
     (axisRotationAngle g : ℂ).re =
       (g : ℝ³ →L[ℝ] ℝ³) (EuclideanSpace.single 1 1) 1 :=
   (rfl)
 
-/-- The imaginary part of the angle of `g` is the `e₂`-coordinate of `g e₁`. -/
+/-- The imaginary part of the angle of {lean}`g` is the $`e_2`-coordinate of $`g e_1`. -/
 theorem im_axisRotationAngle (g : axisRotationGroup) :
     (axisRotationAngle g : ℂ).im =
       (g : ℝ³ →L[ℝ] ℝ³) (EuclideanSpace.single 1 1) 2 :=
   (rfl)
 
-/-- A rotation about the first axis fixes the `e₀`-coordinate (index `0`). -/
+/-- A rotation about the first axis fixes the $`e_0`-coordinate (index $`0`). -/
 @[simp]
 theorem axisRotation_apply_zero (g : axisRotationGroup) (v : ℝ³) :
     (g : ℝ³ →L[ℝ] ℝ³) v 0 = v 0 :=
   (axisRotation_apply_coords g.property v).1
 
-/-- **A rotation about the first axis turns the plane `⟨e₁, e₂⟩` by its angle `z`**, read on the
-`e₁`-coordinate (index `1`): `(g v)₁ = Re z v₁ - Im z v₂`. -/
+/-- *A rotation about the first axis turns the plane $`\langle e_1, e_2\rangle` by its angle $`z`*,
+read on the $`e_1`-coordinate (index $`1`):
+$`(g v)_1 = \operatorname{Re} z v_1 - \operatorname{Im} z v_2`. -/
 theorem axisRotation_apply_one (g : axisRotationGroup) (v : ℝ³) :
     (g : ℝ³ →L[ℝ] ℝ³) v 1 =
       (axisRotationAngle g : ℂ).re * v 1 - (axisRotationAngle g : ℂ).im * v 2 :=
   (axisRotation_apply_coords g.property v).2.1
 
-/-- **A rotation about the first axis turns the plane `⟨e₁, e₂⟩` by its angle `z`**, read on the
-`e₂`-coordinate (index `2`): `(g v)₂ = Im z v₁ + Re z v₂`. -/
+/-- *A rotation about the first axis turns the plane $`\langle e_1, e_2\rangle` by its angle $`z`*,
+read on the $`e_2`-coordinate (index $`2`):
+$`(g v)_2 = \operatorname{Im} z v_1 + \operatorname{Re} z v_2`. -/
 theorem axisRotation_apply_two (g : axisRotationGroup) (v : ℝ³) :
     (g : ℝ³ →L[ℝ] ℝ³) v 2 =
       (axisRotationAngle g : ℂ).im * v 1 + (axisRotationAngle g : ℂ).re * v 2 :=
@@ -225,7 +241,7 @@ theorem axisRotation_apply_two (g : axisRotationGroup) (v : ℝ³) :
 
 end Coordinates
 
-/-- **The angle of a rotation about the first axis is continuous.** -/
+/-- *The angle of a rotation about the first axis is continuous.* -/
 @[fun_prop]
 theorem continuous_axisRotationAngle : Continuous axisRotationAngle := by
   have hre : Continuous fun g : axisRotationGroup ↦ (axisRotationAngle g : ℂ).re := by
@@ -241,52 +257,53 @@ theorem continuous_axisRotationAngle : Continuous axisRotationAngle := by
 
 /-! ### The plane orthogonal to the axis as a complex line -/
 
-/-- **The plane `⟨e₁, e₂⟩` as a complex line**: the real linear inclusion `ℂ → ℝ³`,
-`w ↦ Re w e₁ + Im w e₂`. Its image is the plane orthogonal to `e₀`
-(`TauCeti.range_axisPlaneInclusion`), and a rotation about the first axis acts on it as
-multiplication by its angle (`TauCeti.axisRotation_axisPlaneInclusion`). -/
+/-- *The plane $`\langle e_1, e_2\rangle` as a complex line*: the real linear inclusion
+$`\mathbb{C} \to \mathbb{R}^3`, $`w \mapsto \operatorname{Re} w e_1 + \operatorname{Im} w e_2`. Its
+image is the plane orthogonal to $`e_0` ({forward}`TauCeti.range_axisPlaneInclusion`), and a
+rotation about the first axis acts on it as multiplication by its angle
+({forward}`TauCeti.axisRotation_axisPlaneInclusion`). -/
 def axisPlaneInclusion : ℂ →L[ℝ] ℝ³ :=
   Complex.reCLM.smulRight (EuclideanSpace.single 1 1) +
     Complex.imCLM.smulRight (EuclideanSpace.single 2 1)
 
-/-- The `e₀`-coordinate of `axisPlaneInclusion w` vanishes. -/
+/-- The $`e_0`-coordinate of {lean}`axisPlaneInclusion w` vanishes. -/
 @[simp]
 theorem axisPlaneInclusion_apply_zero (w : ℂ) : axisPlaneInclusion w 0 = 0 := by
   simp [axisPlaneInclusion]
 
-/-- The `e₁`-coordinate of `axisPlaneInclusion w` is `Re w`. -/
+/-- The $`e_1`-coordinate of {lean}`axisPlaneInclusion w` is $`\operatorname{Re} w`. -/
 @[simp]
 theorem axisPlaneInclusion_apply_one (w : ℂ) : axisPlaneInclusion w 1 = w.re := by
   simp [axisPlaneInclusion]
 
-/-- The `e₂`-coordinate of `axisPlaneInclusion w` is `Im w`. -/
+/-- The $`e_2`-coordinate of {lean}`axisPlaneInclusion w` is $`\operatorname{Im} w`. -/
 @[simp]
 theorem axisPlaneInclusion_apply_two (w : ℂ) : axisPlaneInclusion w 2 = w.im := by
   simp [axisPlaneInclusion]
 
-/-- `axisPlaneInclusion` sends `1` to `e₁`. -/
+/-- {name}`axisPlaneInclusion` sends $`1` to $`e_1`. -/
 @[simp]
 theorem axisPlaneInclusion_one : axisPlaneInclusion 1 = EuclideanSpace.single 1 1 := by
   simp [axisPlaneInclusion]
 
-/-- `axisPlaneInclusion` sends `i` to `e₂`. -/
+/-- {name}`axisPlaneInclusion` sends $`i` to $`e_2`. -/
 @[simp]
 theorem axisPlaneInclusion_I : axisPlaneInclusion Complex.I = EuclideanSpace.single 2 1 := by
   simp [axisPlaneInclusion]
 
-/-- A vector of `ℝ³` with vanishing `e₀`-coordinate is `axisPlaneInclusion` of its `e₁`- and
-`e₂`-coordinates. -/
+/-- A vector of $`\mathbb{R}^3` with vanishing $`e_0`-coordinate is {name}`axisPlaneInclusion` of
+its $`e_1`- and $`e_2`-coordinates. -/
 theorem axisPlaneInclusion_eq_of_apply_zero {v : ℝ³} (hv : v 0 = 0) :
     axisPlaneInclusion ⟨v 1, v 2⟩ = v := by
   ext i
   fin_cases i <;> simp [hv]
 
-/-- `axisPlaneInclusion` is injective. -/
+/-- {name}`axisPlaneInclusion` is injective. -/
 theorem axisPlaneInclusion_injective : Function.Injective axisPlaneInclusion :=
   fun w w' h ↦ Complex.ext
     (by simpa using congrArg (fun v : ℝ³ ↦ v 1) h) (by simpa using congrArg (fun v : ℝ³ ↦ v 2) h)
 
-/-- **The image of `axisPlaneInclusion` is the plane orthogonal to the first axis.** -/
+/-- *The image of {name}`axisPlaneInclusion` is the plane orthogonal to the first axis.* -/
 theorem range_axisPlaneInclusion :
     LinearMap.range (axisPlaneInclusion : ℂ →ₗ[ℝ] ℝ³) =
       (ℝ ∙ EuclideanSpace.single (0 : Fin 3) (1 : ℝ))ᗮ := by
@@ -298,8 +315,8 @@ theorem range_axisPlaneInclusion :
   rintro ⟨w, rfl⟩
   simp
 
-/-- **A rotation about the first axis turns the plane `⟨e₁, e₂⟩` by its angle**: on the image of
-`axisPlaneInclusion` it is multiplication by `axisRotationAngle g`. -/
+/-- *A rotation about the first axis turns the plane $`\langle e_1, e_2\rangle` by its angle*: on
+the image of {name}`axisPlaneInclusion` it is multiplication by {lean}`axisRotationAngle g`. -/
 theorem axisRotation_axisPlaneInclusion (g : axisRotationGroup) (w : ℂ) :
     (g : ℝ³ →L[ℝ] ℝ³) (axisPlaneInclusion w) = axisPlaneInclusion (axisRotationAngle g * w) := by
   ext i
@@ -309,39 +326,40 @@ theorem axisRotation_axisPlaneInclusion (g : axisRotationGroup) (w : ℂ) :
   · simp [axisRotation_apply_two]
     ring
 
-/-! ### The map multiplying the plane `⟨e₁, e₂⟩` by a complex number -/
+/-! ### The map multiplying the plane $`\langle e_1, e_2\rangle` by a complex number -/
 
-/-- The map of `ℝ³` that fixes the coordinate `x₀` and multiplies the point `x₁ + i x₂` of the
-plane `⟨e₁, e₂⟩` by the complex number `w`. It is a rotation only when `‖w‖ = 1`: then it is the
-rotation about the first coordinate axis by `w`, which preserves norms (`TauCeti.norm_axisRotate`).
+/-- The map of $`\mathbb{R}^3` that fixes the coordinate $`x_0` and multiplies the point
+$`x_1 + i x_2` of the plane $`\langle e_1, e_2\rangle` by the complex number {lean}`w`. It is a
+rotation only when $`\|w\| = 1`: then it is the rotation about the first coordinate axis by
+{lean}`w`, which preserves norms ({forward}`TauCeti.norm_axisRotate`).
 -/
 def axisRotate (w : ℂ) (x : ℝ³) : ℝ³ :=
   !₂[x 0, w.re * x 1 - w.im * x 2, w.im * x 1 + w.re * x 2]
 
-/-- The map `axisRotate w` fixes the coordinate `x₀`. -/
+/-- The map {lean}`axisRotate w` fixes the coordinate $`x_0`. -/
 @[simp]
 theorem axisRotate_apply_zero (w : ℂ) (x : ℝ³) : axisRotate w x 0 = x 0 := by
   simp [axisRotate]
 
-/-- The coordinate `x₁` of `axisRotate w x` is the real part of `w (x₁ + i x₂)`. -/
+/-- The coordinate $`x_1` of {lean}`axisRotate w x` is the real part of $`w (x_1 + i x_2)`. -/
 @[simp]
 theorem axisRotate_apply_one (w : ℂ) (x : ℝ³) :
     axisRotate w x 1 = w.re * x 1 - w.im * x 2 := by
   simp [axisRotate]
 
-/-- The coordinate `x₂` of `axisRotate w x` is the imaginary part of `w (x₁ + i x₂)`. -/
+/-- The coordinate $`x_2` of {lean}`axisRotate w x` is the imaginary part of $`w (x_1 + i x_2)`. -/
 @[simp]
 theorem axisRotate_apply_two (w : ℂ) (x : ℝ³) :
     axisRotate w x 2 = w.im * x 1 + w.re * x 2 := by
   simp [axisRotate]
 
-/-- The map `axisRotate 1` is the identity. -/
+/-- The map {lean}`axisRotate 1` is the identity. -/
 @[simp]
 theorem axisRotate_one (x : ℝ³) : axisRotate 1 x = x := by
   ext i
   fin_cases i <;> simp
 
-/-- The maps `axisRotate w` compose by multiplying their complex numbers. -/
+/-- The maps {lean}`axisRotate w` compose by multiplying their complex numbers. -/
 theorem axisRotate_mul (w w' : ℂ) (x : ℝ³) :
     axisRotate (w * w') x = axisRotate w (axisRotate w' x) := by
   ext i
@@ -355,7 +373,8 @@ theorem norm_axisRotate {w : ℂ} (hw : ‖w‖ = 1) (x : ℝ³) : ‖axisRotate
   congr 1
   linear_combination (x 1 ^ 2 + x 2 ^ 2) * hw'
 
-/-- The map `axisRotate w` fixes `x` exactly when `w` fixes the point `x₁ + i x₂`. -/
+/-- The map {lean}`axisRotate w` fixes {lean}`x` exactly when {lean}`w` fixes the point
+$`x_1 + i x_2`. -/
 theorem axisRotate_eq_self_iff {w : ℂ} {x : ℝ³} :
     axisRotate w x = x ↔ w * ⟨x 1, x 2⟩ = ⟨x 1, x 2⟩ := by
   rw [Complex.ext_iff]
@@ -368,7 +387,7 @@ theorem axisRotate_eq_self_iff {w : ℂ} {x : ℝ³} :
     ext i
     fin_cases i <;> simp <;> linarith
 
-/-- The map `(w, x) ↦ axisRotate w x` is jointly smooth. -/
+/-- The map {lean}`fun ((w, x) : ℂ × ℝ³) ↦ axisRotate w x` is jointly smooth. -/
 theorem contDiff_axisRotate {n : WithTop ℕ∞} :
     ContDiff ℝ n fun p : ℂ × ℝ³ ↦ axisRotate p.1 p.2 := by
   refine contDiff_piLp' 2 fun i ↦ ?_
@@ -381,7 +400,7 @@ theorem contDiff_axisRotate {n : WithTop ℕ∞} :
   · simpa using (hre.mul (hx 1)).sub (him.mul (hx 2))
   · simpa using (him.mul (hx 1)).add (hre.mul (hx 2))
 
-/-- The map `axisRotate w` as a continuous real-linear map of `ℝ³`. -/
+/-- The map {lean}`axisRotate w` as a continuous real-linear map of $`\mathbb{R}^3`. -/
 def axisRotateCLM (w : ℂ) : ℝ³ →L[ℝ] ℝ³ :=
   LinearMap.toContinuousLinearMap
     { toFun := axisRotate w
@@ -392,13 +411,13 @@ def axisRotateCLM (w : ℂ) : ℝ³ →L[ℝ] ℝ³ :=
         ext i
         fin_cases i <;> simp <;> ring }
 
-/-- The continuous linear map `axisRotateCLM w` is `axisRotate w`. -/
+/-- The continuous linear map {lean}`axisRotateCLM w` is {lean}`axisRotate w`. -/
 @[simp]
 theorem coe_axisRotateCLM (w : ℂ) : ⇑(axisRotateCLM w) = axisRotate w :=
   (rfl)
 
 open Matrix in
-/-- **A rotation about the first axis preserves the triple product** `x ⬝ (a × b)`. -/
+/-- *A rotation about the first axis preserves the triple product* $`x \cdot (a \times b)`. -/
 theorem dotProduct_cross_axisRotate {w : ℂ} (hw : ‖w‖ = 1) (x a b : ℝ³) :
     WithLp.ofLp (axisRotate w x) ⬝ᵥ WithLp.ofLp (axisRotate w a) ⨯₃ WithLp.ofLp (axisRotate w b) =
       WithLp.ofLp x ⬝ᵥ WithLp.ofLp a ⨯₃ WithLp.ofLp b := by
@@ -410,8 +429,8 @@ theorem dotProduct_cross_axisRotate {w : ℂ} (hw : ‖w‖ = 1) (x a b : ℝ³)
     (x 0 * (a 1 * b 2 - a 2 * b 1) + x 1 * (a 2 * b 0 - a 0 * b 2) +
       x 2 * (a 0 * b 1 - a 1 * b 0)) * hw'
 
-/-- **A rotation about the first axis is the rotation by its angle**: `g v = axisRotate z v` for
-the angle `z = axisRotationAngle g`. -/
+/-- *A rotation about the first axis is the rotation by its angle*:
+$`g(v) = \operatorname{axisRotate}(z, v)` for the angle {forward_lean}`z = axisRotationAngle g`. -/
 theorem axisRotation_apply_eq_axisRotate (g : axisRotationGroup) (v : ℝ³) :
     (g : ℝ³ →L[ℝ] ℝ³) v = axisRotate (axisRotationAngle g) v := by
   ext i

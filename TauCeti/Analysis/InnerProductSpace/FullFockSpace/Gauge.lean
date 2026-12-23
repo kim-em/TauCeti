@@ -9,39 +9,47 @@ public import TauCeti.Analysis.InnerProductSpace.FullFockSpace.Basic
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion
 import Mathlib.Analysis.Normed.Lp.lpHolder
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free gauge (conservation) operators on full Fock space
 
-Given an inner product space `H` over `𝕜` (`ℝ` or `ℂ`) and a bounded operator `T : H →L[𝕜] H`, the
-*free* (or *left*) *gauge* (*conservation*) operator `T.gauge` (`Λ(T)`) on `FullFockSpace 𝕜 H`
-kills the vacuum vector (`T.gauge vacuum = 0`) and acts as `T ⊗ id` on the first (leftmost) tensor
-factor of each positive completed tensor grade: `T.gauge (creation 𝕜 h x) = creation 𝕜 (T h) x`.
+Given an inner product space $`H` over $`\mathbb{k}` ($`\mathbb{R}` or $`\mathbb{C}`) and a bounded
+operator $`T`, a continuous $`\mathbb{k}`-linear map from $`H` to $`H`, the _free_ (or _left_)
+_gauge_ (_conservation_) operator {forward}`ContinuousLinearMap.gauge` of $`T` ($`\Lambda(T)`) on
+`FullFockSpace 𝕜 H` kills the vacuum vector ($`\Lambda(T)(\operatorname{vacuum}) = 0`) and acts as
+$`T \otimes id` on the first (leftmost) tensor factor of each positive completed tensor grade:
+$`\Lambda(T)(\operatorname{creation}_{\mathbb{k}}(h, x)) = \operatorname{creation}_{\mathbb{k}}(T(h), x)`.
 
 In free probability (for example in the Fock-space realization of free Poisson variables), the free
 gauge operators implement multiplicative bookkeeping on the leftmost tensor factor while
-annihilating the vacuum line; in particular `Λ(id) = 1 - P_Ω` and
-`annihilation 𝕜 h ∘L (T.gauge ∘L creation 𝕜 k) = ⟪h, T k⟫_𝕜 • id`.
+annihilating the vacuum line; in particular $`\Lambda(id) = 1 - P_{\Omega}` and
+$`\operatorname{annihilation}_{\mathbb{k}}(h) \circ (\Lambda(T) \circ \operatorname{creation}_{\mathbb{k}}(k)) = \langle h, T(k) \rangle_{\mathbb{k}} \cdot \operatorname{id}`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.gauge`: the bounded free gauge operator `Λ(T)` on `FullFockSpace 𝕜 H`.
-* `TauCeti.FullFockSpace.gaugeₗᵢ`: the bundled linear isometric embedding `T ↦ Λ(T)`.
+* {forward}`ContinuousLinearMap.gauge`: the bounded free gauge operator $`\Lambda(T)` on
+  `FullFockSpace 𝕜 H`.
+* {forward}`TauCeti.FullFockSpace.gaugeₗᵢ`: the bundled linear isometric embedding
+  $`T \mapsto \Lambda(T)`.
 
 ## Main results
 
-* `ContinuousLinearMap.gauge_vacuum`: `Λ(T) Ω = 0`.
-* `ContinuousLinearMap.gauge_comp_creation`: `Λ(T) ∘L ℓ(h) = ℓ(T h)`.
-* `ContinuousLinearMap.norm_gauge`: `‖Λ(T)‖ = ‖T‖`.
-* `ContinuousLinearMap.gauge_id`: `Λ(id) = 1 - P_Ω`.
-* `ContinuousLinearMap.gauge_comp`: `Λ(S ∘L T) = Λ(S) ∘L Λ(T)`.
-* `ContinuousLinearMap.adjoint_gauge`: when `H` is complete, `Λ(T)* = Λ(T*)`.
+* {forward}`ContinuousLinearMap.gauge_vacuum`: $`\Lambda(T) \Omega = 0`.
+* {forward}`ContinuousLinearMap.gauge_comp_creation`: $`\Lambda(T) \circ \ell(h) = \ell(T(h))`.
+* {forward}`ContinuousLinearMap.norm_gauge`: $`\|\Lambda(T)\| = \|T\|`.
+* {forward}`ContinuousLinearMap.gauge_id`: $`\Lambda(id) = 1 - P_{\Omega}`.
+* {forward}`ContinuousLinearMap.gauge_comp`: $`\Lambda(S \circ T) = \Lambda(S) \circ \Lambda(T)`.
+* {forward}`ContinuousLinearMap.adjoint_gauge`: when $`H` is complete,
+  $`\Lambda(T)^* = \Lambda(T^*)`.
 
 ## References
 
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, CRM Monograph Series, Vol. 1,
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, CRM Monograph Series, Vol. 1,
   American Mathematical Society, 1992, §2.6.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, London Mathematical
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, London Mathematical
   Society Lecture Note Series, Vol. 335, Cambridge University Press, 2006, Lecture 7.
 -/
 
@@ -60,7 +68,7 @@ section Gauge
 
 variable {𝕜 : Type u} {H : Type v} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- Acting by `T : H →L[𝕜] H` on the leftmost factor of completed tensor grade `n + 1`. -/
+/-- Acting by {lean}`T : H →L[𝕜] H` on the leftmost factor of completed tensor grade $`n + 1`. -/
 private def stepGauge (T : H →L[𝕜] H) (n : ℕ) :
     CompletedTensorPower 𝕜 H (n + 1) →L[𝕜] CompletedTensorPower 𝕜 H (n + 1) :=
   (CompletedTensorPower.succEquiv 𝕜 H n).symm.toLinearIsometry.toContinuousLinearMap ∘L
@@ -108,9 +116,10 @@ private theorem norm_gaugeCoord_le (T : H →L[𝕜] H) : ∀ n, ‖gaugeCoord T
   | 0 => by simp [gaugeCoord]
   | n + 1 => opNorm_le_bound _ (norm_nonneg T) (norm_stepGauge_apply_le T n)
 
-/-- The *free* (or *left*) *gauge* (*conservation*) operator `Λ(T)` on `FullFockSpace 𝕜 H`
-associated with a bounded operator `T : H →L[𝕜] H`. It kills the vacuum (`T.gauge vacuum = 0`) and
-acts as `T ⊗ id` on the first tensor factor of each positive tensor grade. -/
+/-- The _free_ (or _left_) _gauge_ (_conservation_) operator $`\Lambda(T)` on
+{lean}`FullFockSpace 𝕜 H` associated with a bounded operator {lean}`T : H →L[𝕜] H`. It kills the
+vacuum ({lean}`T.gauge vacuum = 0`) and acts as $`T \otimes id` on the first tensor factor of each
+positive tensor grade. -/
 def gauge (T : H →L[𝕜] H) : FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H :=
   lp.mapCLM 2 (gaugeCoord T) (norm_nonneg T) (norm_gaugeCoord_le T)
 
@@ -130,7 +139,7 @@ theorem gauge_apply_succ (T : H →L[𝕜] H) (x : FullFockSpace 𝕜 H) (n : �
           (CompletedTensorPower.succEquiv 𝕜 H n (x (n + 1)))) := by
   simp [gauge_apply_succ_eq_stepGauge, stepGauge]
 
-/-- The free gauge operator `Λ(T)` kills the vacuum vector. -/
+/-- The free gauge operator $`\Lambda(T)` kills the vacuum vector. -/
 @[simp]
 theorem gauge_vacuum (T : H →L[𝕜] H) : T.gauge (vacuum : FullFockSpace 𝕜 H) = 0 := by
   ext (_ | n) <;> simp [gauge_apply_succ_eq_stepGauge]
@@ -168,13 +177,14 @@ theorem gauge_creation (T : H →L[𝕜] H) (h : H) (x : FullFockSpace 𝕜 H) :
   · simp
   · simp [gauge_apply_succ]
 
-/-- Left-composing `creation 𝕜 h` with `T.gauge` applies `T` to the created vector `h`. -/
+/-- Left-composing {lean}`creation 𝕜 h` with {lean}`T.gauge` applies {lean}`T` to the created vector
+{lean}`h`. -/
 @[simp]
 theorem gauge_comp_creation (T : H →L[𝕜] H) (h : H) :
     T.gauge ∘L creation 𝕜 h = creation 𝕜 (T h) :=
   ContinuousLinearMap.ext (gauge_creation T h)
 
-/-- The free gauge operator `Λ(T)` has exact operator norm `‖T‖`. -/
+/-- The free gauge operator $`\Lambda(T)` has exact operator norm $`\|T\|`. -/
 @[simp]
 theorem norm_gauge (T : H →L[𝕜] H) : ‖T.gauge‖ = ‖T‖ := by
   refine le_antisymm (lp.norm_mapCLM_le 2 _ (norm_nonneg T) _) ?_
@@ -205,7 +215,7 @@ end ContinuousLinearMap
 
 namespace TauCeti.FullFockSpace
 
-/-- The free gauge representation `T ↦ Λ(T)` as a linear isometric embedding. -/
+/-- The free gauge representation $`T \mapsto \Lambda(T)` as a linear isometric embedding. -/
 def gaugeₗᵢ (𝕜 : Type u) (H : Type v) [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] :
     (H →L[𝕜] H) →ₗᵢ[𝕜] FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H where
@@ -240,7 +250,9 @@ theorem gauge_neg (T : H →L[𝕜] H) : (-T).gauge = -T.gauge :=
 theorem gauge_sub (S T : H →L[𝕜] H) : (S - T).gauge = S.gauge - T.gauge :=
   (gaugeₗᵢ 𝕜 H).map_sub S T
 
-/-- `Λ(id)` is the orthogonal projection `1 - vacuumProj` onto the positive-grade Fock subspace. -/
+/-- $`\Lambda(id)` is the orthogonal projection
+{lean}`(1 - vacuumProj : FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H)` onto the positive-grade Fock
+subspace. -/
 @[simp]
 theorem gauge_id :
     (ContinuousLinearMap.id 𝕜 H).gauge = 1 - vacuumProj := by
@@ -255,7 +267,7 @@ theorem gauge_one :
     (1 : H →L[𝕜] H).gauge = 1 - vacuumProj :=
   gauge_id
 
-/-- The free gauge map is multiplicative: `Λ(S ∘L T) = Λ(S) ∘L Λ(T)`. -/
+/-- The free gauge map is multiplicative: $`\Lambda(S \circ T) = \Lambda(S) \circ \Lambda(T)`. -/
 @[simp]
 theorem gauge_comp (S T : H →L[𝕜] H) : (S ∘L T).gauge = S.gauge ∘L T.gauge := by
   ext x (_ | n)
@@ -278,7 +290,7 @@ private theorem inner_stepGauge (T : H →L[𝕜] H) (n : ℕ)
     ← (CompletedTensorPower.succEquiv 𝕜 H n).inner_map_map x (stepGauge T.adjoint n y),
     succEquiv_stepGauge, succEquiv_stepGauge, ← adjoint_rTensorCompletion, adjoint_inner_right]
 
-/-- When `H` is complete, the free gauge representation commutes with taking Hilbert-space
+/-- When {lean}`H` is complete, the free gauge representation commutes with taking Hilbert-space
 adjoints. -/
 @[simp]
 theorem adjoint_gauge (T : H →L[𝕜] H) : T.gauge.adjoint = T.adjoint.gauge := by

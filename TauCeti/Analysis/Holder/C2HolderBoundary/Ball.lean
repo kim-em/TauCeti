@@ -10,37 +10,43 @@ public import TauCeti.Analysis.Holder.C2HolderBoundary.Basic
 import TauCeti.Analysis.Holder.CompLinear
 import TauCeti.Analysis.Holder.Translation
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Ball.SphereChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Balls have `C^{2,α}` boundary
+# Balls have $`C^{2,\alpha}` boundary
 
-An open ball `B(c, R)` in a finite-dimensional real inner product space has `C^{2,α}` boundary
-for every `α ≤ 1` (`TauCeti.hasC2HolderBoundary_ball`). So balls satisfy the boundary hypothesis
-`Set.HasC2HolderBoundary` of the global Schauder estimate and of the method-of-continuity
-reduction of the Dirichlet problem to the Laplacian in
-`TauCeti/Analysis/PDE/Regularity/Hessian/Schauder/`.
+An open ball $`B(c, R)` in a finite-dimensional real inner product space has $`C^{2,\alpha}`
+boundary for every $`\alpha \le 1` ({forward}`TauCeti.hasC2HolderBoundary_ball`). So balls satisfy
+the boundary hypothesis {name}`Set.HasC2HolderBoundary` of the global Schauder estimate and of the
+method-of-continuity reduction of the Dirichlet problem to the Laplacian in
+the directory TauCeti/Analysis/PDE/Regularity/Hessian/Schauder.
 
 ## The graph patch
 
-Let `z` be a point of the sphere `∂B(c, R)` and let `ν = (c - z) / R` be the inner unit normal
-there. Write `P y = y - ⟪ν, y⟫ ν` for the orthogonal projection onto the hyperplane `ν^⊥`. Since
-`‖x - c‖² = ⟪ν, x - c⟫² + ‖P (x - c)‖²` and `⟪ν, x - c⟫ < 0` near `z`, near `z` the ball is the
-region above the lower hemisphere
+Let $`z` be a point of the sphere $`\partial B(c, R)` and let $`\nu = (c - z) / R` be the inner unit
+normal there. Write $`P(y) = y - \langle \nu, y \rangle \nu` for the orthogonal projection onto the
+hyperplane $`\nu^\perp`. Since $`\|x - c\|^2 = \langle \nu, x - c \rangle^2 + \|P(x - c)\|^2` and
+$`\langle \nu, x - c \rangle < 0` near $`z`, near $`z` the ball is the region above the lower
+hemisphere
 
-`{x | ⟪c, ν⟫ - √(R² - ‖P (x - c)‖²) < ⟪x, ν⟫}`.
+$`\{x \mid \langle c, \nu \rangle - \sqrt{R^2 - \|P(x - c)\|^2} < \langle x, \nu \rangle\}`.
 
-On `‖v‖ ≤ 1/4` the cut-off sphere graph `TauCeti.unitSphereGraph` is `1 - √(1 - ‖v‖²)`, so
-this hemisphere is `γ x = ⟪z, ν⟫ + R g(R⁻¹ P (x - c))` with `g = TauCeti.unitSphereGraph`, in the
-ball `B(z, R/4)`. The function `g` is smooth with compact support, so it is a bounded `C^{2,α}`
-function for `α ≤ 1` (`TauCeti.CkHolderSpace.exists_coe_eq_of_contDiff`), and so is
-`x ↦ R g(R⁻¹ P (x - c))`, a multiple of its precomposition with a linear map and a translation
-(`TauCeti.CkHolderSpace.compLinearL`, `TauCeti.CkHolderSpace.translateLIE`). The function `γ` is
-invariant along `ν` because `P ν = 0`.
+On $`\|v\| \le 1/4` the cut-off sphere graph {name}`TauCeti.unitSphereGraph` is
+$`1 - \sqrt{1 - \|v\|^2}`, so this hemisphere is
+$`\gamma(x) = \langle z, \nu \rangle + R g(R^{-1} P(x - c))` with $`g` =
+{name}`TauCeti.unitSphereGraph`, in the ball $`B(z, R/4)`. The function $`g` is smooth with compact
+support, so it is a bounded $`C^{2,\alpha}` function for $`\alpha \le 1`
+({name}`TauCeti.CkHolderSpace.exists_coe_eq_of_contDiff`), and so is
+$`x \mapsto R g(R^{-1} P (x - c))`, a multiple of its precomposition with a linear map and a
+translation ({name}`TauCeti.CkHolderSpace.compLinearL`, {name}`TauCeti.CkHolderSpace.translateLIE`).
+The function $`\gamma` is invariant along $`\nu` because $`P \nu = 0`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 6.2 (domains with `C^{2,α}` boundary).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Section 6.2 (domains with $`C^{2,\alpha}` boundary).
 -/
 
 public section
@@ -52,9 +58,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Near a point `z` of the sphere `∂B(c, R)`, with inner unit normal `ν`, the ball `B(c, R)` is the
-region above the graph of `x ↦ ⟪z, ν⟫ + R g(R⁻¹ P (x - c))`, where `g` is the cut-off sphere graph
-and `P` is the orthogonal projection onto `ν^⊥`. -/
+/-- Near a point {lean}`z` of the sphere $`\partial B(c, R)`, with inner unit normal {lean}`ν`, the
+ball $`B(c, R)` is the region above the graph of
+$`x \mapsto \langle z, \nu \rangle + R g(R^{-1} P(x - c))`, where $`g` is the cut-off sphere graph
+and $`P` is the orthogonal projection onto $`\nu^\perp`. -/
 private theorem norm_sub_lt_iff_of_norm_sub_lt {c z ν x : E} {R : ℝ}
     (hR : 0 < R) (hν : ‖ν‖ = 1) (hzc : z - c = (-R) • ν) (hx : ‖x - z‖ < R / 4) :
     ‖x - c‖ < R ↔ ⟪z, ν⟫_ℝ +
@@ -82,10 +89,10 @@ private theorem norm_sub_lt_iff_of_norm_sub_lt {c z ν x : E} {R : ℝ}
     lt_sub_iff_add_lt'] at key
   rw [smul_apply, ← pow_lt_pow_iff_left₀ (norm_nonneg _) hR.le two_ne_zero, hPsq, key]
 
-/-- **Balls have `C^{2,α}` boundary.** In a finite-dimensional real inner product space, every open
-ball has `C^{2,α}` boundary for `α ≤ 1`: near each point `z` of its sphere it is the region above
-the graph of a smooth function over the tangent hyperplane, the lower hemisphere seen from the
-inner normal at `z`. -/
+/-- *Balls have $`C^{2,\alpha}` boundary.* In a finite-dimensional real inner product space, every
+open ball has $`C^{2,\alpha}` boundary for $`\alpha \le 1`: near each point {lean}`z` of its sphere
+it is the region above the graph of a smooth function over the tangent hyperplane, the lower
+hemisphere seen from the inner normal at {lean}`z`. -/
 theorem hasC2HolderBoundary_ball [FiniteDimensional ℝ E] (c : E) (R : ℝ) {α : ℝ≥0}
     (hα : α ≤ 1) : (ball c R).HasC2HolderBoundary α := by
   refine Set.hasC2HolderBoundary_iff.2 fun z hz => ?_

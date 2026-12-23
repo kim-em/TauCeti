@@ -8,44 +8,50 @@ module
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clifford contractions of algebraic curvature tensors
 
-Let `V` be a finite-dimensional real inner product space and `Q` the quadratic form
-`Q v = -‖v‖²`, so that the Clifford relation reads `c(v) c(w) + c(w) c(v) = -2 ⟪v, w⟫`. Let `r` be
-an algebraic curvature tensor on `V`, `r(u, v, z, w) = ⟪R(u, v) w, z⟫`
-(`TauCeti.FourTensor.IsAlgebraicCurvature`), and let `(eᵢ)` be an orthonormal basis. This file
-computes the Clifford contractions of `r` that produce the scalar curvature term of the
+Let $`V` be a finite-dimensional real inner product space and $`Q` the quadratic form
+$`Q(v) = -\|v\|^2`, so that the Clifford relation reads
+$`c(v) c(w) + c(w) c(v) = -2 \langle v, w \rangle`. Let $`r` be an algebraic curvature tensor on
+$`V`, $`r(u, v, z, w) = \langle R(u, v) w, z \rangle`
+({name}`TauCeti.FourTensor.IsAlgebraicCurvature`), and let $`(e_i)` be an orthonormal basis. This
+file computes the Clifford contractions of $`r` that produce the scalar curvature term of the
 Lichnerowicz formula for the square of a spin Dirac operator.
 
-* **Contraction of the last three slots.** For every `u`,
-  `∑ⱼₖₗ r(u, eⱼ, eₖ, eₗ) c(eⱼ) c(eₖ) c(eₗ) = 2 c(Ric(u)♯)`, where `Ric(u)♯ = ∑ₗ Ric(u, eₗ) eₗ`
-  (`TauCeti.FourTensor.sum_sum_sum_smul_ι_mul_ι_mul_ι`). Each rotation of `c(x) c(y) c(z)`
-  differs from it by a commutator `⁅c(x) c(y), c(z)⁆`, which is a vector
-  (`CliffordAlgebra.ι_mul_ι_lie_ι`), so the sum over the three rotations is `3 c(x) c(y) c(z)` up
-  to terms of degree one. The first Bianchi identity kills that sum against `r`; what remains are
-  the contractions of `r`.
-* **The full contraction.** `∑ᵢⱼₖₗ r(eᵢ, eⱼ, eₖ, eₗ) c(eᵢ) c(eⱼ) c(eₖ) c(eₗ) = -2 Scal`
-  (`TauCeti.FourTensor.sum_sum_sum_sum_smul_ι_mul_ι_mul_ι_mul_ι`), because the symmetric Ricci
-  form contracts against `c(eᵢ) c(eₗ)` to minus its trace
-  (`CliffordAlgebra.sum_sum_smul_ι_mul_ι_of_symm`).
-* **The spin curvature term.** The curvature of the spinor bundle is
-  `R^S(X, Y) = ¼ ∑ₖₗ ⟪R(X, Y) eₖ, eₗ⟫ c(eₖ) c(eₗ)`, and the curvature term of the Weitzenböck
-  formula for the spin Dirac operator is `½ ∑ᵢⱼ c(eᵢ) c(eⱼ) R^S(eᵢ, eⱼ)`. It is the scalar
-  `Scal / 4`
-  (`TauCeti.FourTensor.sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι`).
-  For the constant-curvature tensor, the curvature tensor of the unit sphere `Sⁿ` with
-  `n = dim V`, it is `n (n - 1) / 4`
-  (`sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι_constantCurvature`).
+* *Contraction of the last three slots.* For every $`u`,
+  $`\sum_{j,k,l} r(u, e_j, e_k, e_l) c(e_j) c(e_k) c(e_l) = 2 c(\operatorname{Ric}(u)^\sharp)`,
+  where $`\operatorname{Ric}(u)^\sharp = \sum_l \operatorname{Ric}(u, e_l) e_l`
+  ({forward}`TauCeti.FourTensor.sum_sum_sum_smul_ι_mul_ι_mul_ι`). Each rotation of $`c(x) c(y) c(z)`
+  differs from it by a commutator $`[c(x) c(y), c(z)]`, which is a vector
+  ({name}`CliffordAlgebra.ι_mul_ι_lie_ι`), so the sum over the three rotations is
+  $`3 c(x) c(y) c(z)` up to terms of degree one. The first Bianchi identity kills that sum against
+  $`r`; what remains are the contractions of $`r`.
+* *The full contraction.*
+  $`\sum_{i,j,k,l} r(e_i, e_j, e_k, e_l) c(e_i) c(e_j) c(e_k) c(e_l) = -2 \operatorname{Scal}`
+  ({forward}`TauCeti.FourTensor.sum_sum_sum_sum_smul_ι_mul_ι_mul_ι_mul_ι`), because the symmetric
+  Ricci form contracts against $`c(e_i) c(e_l)` to minus its trace
+  ({name}`CliffordAlgebra.sum_sum_smul_ι_mul_ι_of_symm`).
+* *The spin curvature term.* The curvature of the spinor bundle is
+  $`R^S(X, Y) = \frac{1}{4} \sum_{k,l} \langle R(X, Y) e_k, e_l \rangle c(e_k) c(e_l)`, and the
+  curvature term of the Weitzenböck formula for the spin Dirac operator is
+  $`\frac{1}{2} \sum_{i,j} c(e_i) c(e_j) R^S(e_i, e_j)`. It is the scalar $`\operatorname{Scal} / 4`
+  ({forward}`TauCeti.FourTensor.sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι`).
+  For the constant-curvature tensor, the curvature tensor of the unit sphere $`S^n` with
+  $`n = \dim V`, it is $`n(n - 1) / 4`
+  ({forward (full := TauCeti.FourTensor.sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι_constantCurvature)}`sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι_constantCurvature`).
 
 The statements live in the Clifford algebra itself, so they hold in every Clifford module after
-applying the representation. They use only the Clifford relations and the symmetries of `r`.
+applying the representation. They use only the Clifford relations and the symmetries of $`r`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter II, Theorem 8.8.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 2nd ed. (2007), Theorem 12.2.33.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter II, Theorem 8.8.
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 2nd ed. (2007), Theorem 12.2.33.
 -/
 
 public section
@@ -59,8 +65,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {Q : QuadraticForm ℝ V} {I : Type*} [Fintype I] {r : FourTensor V}
 
 omit [FiniteDimensional ℝ V] in
-/-- By the first Bianchi identity, the sum of `r(u, eⱼ, eₖ, eₗ) c(eⱼ) c(eₖ) c(eₗ)` over the three
-rotations of the Clifford factors vanishes. -/
+/-- By the first Bianchi identity, the sum of $`r(u, e_j, e_k, e_l) c(e_j) c(e_k) c(e_l)` over the
+three rotations of the Clifford factors vanishes. -/
 private theorem sum_smul_rotations_eq_zero (hr : r.IsAlgebraicCurvature)
     (b : OrthonormalBasis I ℝ V) (u : V) :
     ∑ j, ∑ k, ∑ l, r ![u, b j, b k, b l] • (ι Q (b j) * ι Q (b k) * ι Q (b l) +
@@ -89,9 +95,10 @@ private theorem sum_smul_rotations_eq_zero (hr : r.IsAlgebraicCurvature)
   rw [add_assoc, add_comm (s l j k), ← add_assoc, hs, zero_smul]
 
 omit [FiniteDimensional ℝ V] in
-/-- Expanding the three rotations of `c(eⱼ) c(eₖ) c(eₗ)` by the Clifford relations, the sum of
-`r(u, eⱼ, eₖ, eₗ)` times them is `3 S - 6 T`, where `S = ∑ⱼₖₗ r(u, eⱼ, eₖ, eₗ) c(eⱼ) c(eₖ) c(eₗ)`
-and `T = ∑ⱼₖ r(u, eⱼ, eₖ, eⱼ) c(eₖ)`. -/
+/-- Expanding the three rotations of $`c(e_j) c(e_k) c(e_l)` by the Clifford relations, the sum of
+$`r(u, e_j, e_k, e_l)` times them is $`3 S - 6 T`, where
+$`S = \sum_{j,k,l} r(u, e_j, e_k, e_l) c(e_j) c(e_k) c(e_l)` and
+$`T = \sum_{j,k} r(u, e_j, e_k, e_j) c(e_k)`. -/
 private theorem sum_smul_rotations_eq (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hr : r.IsAlgebraicCurvature)
     (b : OrthonormalBasis I ℝ V) (u : V) :
     ∑ j, ∑ k, ∑ l, r ![u, b j, b k, b l] • (ι Q (b j) * ι Q (b k) * ι Q (b l) +
@@ -146,9 +153,10 @@ private theorem sum_smul_rotations_eq (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hr : r.I
   rw [h0, hA2, hA3]
   module
 
-/-- **The Clifford contraction of the last three slots of a curvature tensor**: for
-`Q v = -‖v‖²`, an algebraic curvature tensor `r` and an orthonormal basis `(eᵢ)`,
-`∑ⱼₖₗ r(u, eⱼ, eₖ, eₗ) c(eⱼ) c(eₖ) c(eₗ) = 2 c(Ric(u)♯)`, where `Ric(u)♯ = ∑ₗ Ric(u, eₗ) eₗ`. -/
+/-- *The Clifford contraction of the last three slots of a curvature tensor*: for
+$`Q(v) = -\|v\|^2`, an algebraic curvature tensor {lean}`r` and an orthonormal basis $`(e_i)`,
+$`\sum_{j,k,l} r(u, e_j, e_k, e_l) c(e_j) c(e_k) c(e_l) = 2 c(\operatorname{Ric}(u)^\sharp)`, where
+$`\operatorname{Ric}(u)^\sharp = \sum_l \operatorname{Ric}(u, e_l) e_l`. -/
 theorem sum_sum_sum_smul_ι_mul_ι_mul_ι (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hr : r.IsAlgebraicCurvature)
     (b : OrthonormalBasis I ℝ V) (u : V) :
     ∑ j, ∑ k, ∑ l, r ![u, b j, b k, b l] • (ι Q (b j) * ι Q (b k) * ι Q (b l)) =
@@ -164,9 +172,9 @@ theorem sum_sum_sum_smul_ι_mul_ι_mul_ι (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hr :
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [hr.antisymm_first, hr.antisymm_last, neg_neg]
 
-/-- **The full Clifford contraction of a curvature tensor**: for `Q v = -‖v‖²`, an algebraic
-curvature tensor `r` and an orthonormal basis `(eᵢ)`,
-`∑ᵢⱼₖₗ r(eᵢ, eⱼ, eₖ, eₗ) c(eᵢ) c(eⱼ) c(eₖ) c(eₗ) = -2 Scal`. -/
+/-- *The full Clifford contraction of a curvature tensor*: for $`Q(v) = -\|v\|^2`, an algebraic
+curvature tensor {lean}`r` and an orthonormal basis $`(e_i)`,
+$`\sum_{i,j,k,l} r(e_i, e_j, e_k, e_l) c(e_i) c(e_j) c(e_k) c(e_l) = -2 \operatorname{Scal}`. -/
 theorem sum_sum_sum_sum_smul_ι_mul_ι_mul_ι_mul_ι (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (hr : r.IsAlgebraicCurvature) (b : OrthonormalBasis I ℝ V) :
     ∑ i, ∑ j, ∑ k, ∑ l,
@@ -187,11 +195,13 @@ theorem sum_sum_sum_sum_smul_ι_mul_ι_mul_ι_mul_ι (hQ : ∀ v, Q v = -‖v‖
   simp_rw [scalar_apply_orthonormalBasis b, ← ricci_apply_orthonormalBasis b, ← Finset.mul_sum]
   ring
 
-/-- **The spin curvature term of the Lichnerowicz formula**: for `Q v = -‖v‖²`, an algebraic
-curvature tensor `r(u, v, z, w) = ⟪R(u, v) w, z⟫` and an orthonormal basis `(eᵢ)`, the spin
-curvature `R^S(X, Y) = ¼ ∑ₖₗ ⟪R(X, Y) eₖ, eₗ⟫ c(eₖ) c(eₗ)` contracts to
-`½ ∑ᵢⱼ c(eᵢ) c(eⱼ) R^S(eᵢ, eⱼ) = Scal / 4`. This is the curvature term of the Weitzenböck formula
-`D² = ∇*∇ + Scal / 4` for the square of the spin Dirac operator. -/
+/-- *The spin curvature term of the Lichnerowicz formula*: for $`Q(v) = -\|v\|^2`, an algebraic
+curvature tensor $`r(u, v, z, w) = \langle R(u, v) w, z \rangle` and an orthonormal basis $`(e_i)`,
+the spin curvature
+$`R^S(X, Y) = \frac{1}{4} \sum_{k,l} \langle R(X, Y) e_k, e_l \rangle c(e_k) c(e_l)` contracts to
+$`\frac{1}{2} \sum_{i,j} c(e_i) c(e_j) R^S(e_i, e_j) = \operatorname{Scal} / 4`. This is the
+curvature term of the Weitzenböck formula $`D^2 = \nabla^*\nabla + \operatorname{Scal} / 4` for the
+square of the spin Dirac operator. -/
 theorem sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hr : r.IsAlgebraicCurvature) (b : OrthonormalBasis I ℝ V) :
     ∑ i, ∑ j, (2 : ℝ)⁻¹ • (ι Q (b i) * ι Q (b j) *
@@ -211,9 +221,9 @@ theorem sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι
   congr 1
   ring
 
-/-- **The Lichnerowicz term of the round sphere**: for the constant-curvature tensor, the curvature
-tensor of the unit sphere `Sⁿ` with `n = dim V`, the spin curvature term of the Lichnerowicz formula
-is `n (n - 1) / 4`. For the unit two-sphere it is `1 / 2`. -/
+/-- *The Lichnerowicz term of the round sphere*: for the constant-curvature tensor, the curvature
+tensor of the unit sphere $`S^n` with $`n = \dim V`, the spin curvature term of the Lichnerowicz
+formula is $`n(n - 1) / 4`. For the unit two-sphere it is $`1 / 2`. -/
 theorem sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι_constantCurvature
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (b : OrthonormalBasis I ℝ V) :
     ∑ i, ∑ j, (2 : ℝ)⁻¹ • (ι Q (b i) * ι Q (b j) * ((4 : ℝ)⁻¹ •

@@ -7,10 +7,12 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+
 /-!
 # Pairing a vector with its extremal vector
 
-The extremal vector `‖x‖ ^ (r - 2) • x` of the `Lʳ` norm pairs with `x` to give `‖x‖ ^ r`.
+The extremal vector $`\|x\|^{r - 2} \cdot x` of the $`L^r` norm pairs with $`x` to give $`\|x\|^r`.
 -/
 
 public section
@@ -21,7 +23,8 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- For `r ≠ 0`, pairing a vector with its extremal vector `‖x‖ ^ (r - 2) • x` gives `‖x‖ ^ r`. -/
+/-- For $`r \ne 0`, pairing a vector with its extremal vector $`\|x\|^{r - 2} \cdot x` gives
+$`\|x\|^r`. -/
 theorem inner_ofReal_rpow_sub_two_smul {V : Type*} [SeminormedAddCommGroup V]
     [InnerProductSpace 𝕜 V] {r : ℝ} (hr : r ≠ 0) (x : V) :
     ⟪x, ((‖x‖ ^ (r - 2) : ℝ) : 𝕜) • x⟫_𝕜 = ((‖x‖ ^ r : ℝ) : 𝕜) := by

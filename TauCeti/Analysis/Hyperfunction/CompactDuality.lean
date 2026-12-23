@@ -9,45 +9,53 @@ public import TauCeti.Analysis.Hyperfunction.GermDuality
 public import TauCeti.Analysis.Hyperfunction.LocalCohomology
 import TauCeti.Analysis.Complex.SeparationOfSingularities
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Leray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact analytic duality in one variable, as local cohomology
 
-Let `K ⊆ ℂ` be compact and `V ⊆ ℂ` an open neighbourhood of `K`, and write `𝒪` for the sheaf of
-holomorphic functions on `ℂ` (`TauCeti.holomorphicStructureSheafModules 𝓘(ℂ) ℂ`). This file
-identifies the local cohomology of `𝒪` with supports in `K` in degrees zero and one:
+Let $`K \subseteq \mathbb{C}` be compact and $`V \subseteq \mathbb{C}` an open neighbourhood of
+$`K`, and write $`\mathcal{O}` for the sheaf of holomorphic functions on $`\mathbb{C}`
+({lean}`TauCeti.holomorphicStructureSheafModules (modelWithCornersSelf ℂ ℂ) ℂ`). This file
+identifies the local cohomology of $`\mathcal{O}` with supports in $`K` in degrees zero and one:
 
-* `H⁰_K(V, 𝒪) = 0`: a holomorphic function on `V` vanishing off `K` is zero
-  (`TauCeti.Hyperfunction.subsingleton_supportedModuleH_zero_holomorphicStructureSheafModules`);
-* `H¹_K(V, 𝒪) ≃ A[K]′`: the degree one local cohomology is the space of analytic functionals
-  carried by `K`, the continuous dual of the space `A[K]` of germs of holomorphic functions along
-  `K` (`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual`).
+* $`H^0_K(V, \mathcal{O}) = 0`: a holomorphic function on $`V` vanishing off $`K` is zero
+  ({forward}`TauCeti.Hyperfunction.subsingleton_supportedModuleH_zero_holomorphicStructureSheafModules`);
+* $`H^1_K(V, \mathcal{O}) \simeq A[K]'`: the degree one local cohomology is the space of analytic
+  functionals carried by $`K`, the continuous dual of the space $`A[K]` of germs of holomorphic
+  functions along $`K` ({forward}`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual`).
 
-The second isomorphism is the composite of two identifications. Since `H¹(V, 𝒪) = 0`, the long
-exact sequence of supports identifies `O(V ∖ K) / O(V)` with `H¹_K(V, 𝒪)` through its connecting
-map (`TauCeti.Hyperfunction.quotientEquivSupportedModuleH`, which holds for every open `V`); and
-the contour pairing identifies `O(V ∖ K) / O(V)` with `A[K]′`
-(`TauCeti.Hyperfunction.quotientEquivGermDual`). Explicitly, the connecting image of
-`f ∈ O(V ∖ K)` is the functional sending the germ of `φ` to `∮_Γ f(z) φ(z) dz`
-(`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ_apply`).
+The second isomorphism is the composite of two identifications. Since $`H^1(V, \mathcal{O}) = 0`,
+the long exact sequence of supports identifies $`O(V \setminus K) / O(V)` with
+$`H^1_K(V, \mathcal{O})` through its connecting map
+({forward}`TauCeti.Hyperfunction.quotientEquivSupportedModuleH`, which holds for every open $`V`);
+and the contour pairing identifies $`O(V \setminus K) / O(V)` with $`A[K]'`
+({name}`TauCeti.Hyperfunction.quotientEquivGermDual`). Explicitly, the connecting image of
+$`f \in O(V \setminus K)` is the functional sending the germ of $`\varphi` to
+$`\oint_\Gamma f(z)\,\varphi(z)\,dz`
+({forward}`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ_apply`).
 
 The isomorphism is natural in both variables:
 
-* for `K ⊆ V' ⊆ V`, it commutes with the restriction `H¹_K(V, 𝒪) → H¹_K(V', 𝒪)`, an isomorphism by
-  excision (`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual_map`);
-* for compact `K ⊆ L ⊆ V`, the map `H¹_K(V, 𝒪) → H¹_L(V, 𝒪)` enlarging the support is the
-  transpose `A[K]′ → A[L]′` of the restriction of germs `A[L] → A[K]`
-  (`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual_supportedModuleHPresheafMap`).
+* for $`K \subseteq V' \subseteq V`, it commutes with the restriction
+  $`H^1_K(V, \mathcal{O}) \to H^1_K(V', \mathcal{O})`, an isomorphism by excision
+  ({forward}`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual_map`);
+* for compact $`K \subseteq L \subseteq V`, the map
+  $`H^1_K(V, \mathcal{O}) \to H^1_L(V, \mathcal{O})` enlarging the support is the transpose
+  $`A[K]' \to A[L]'` of the restriction of germs $`A[L] \to A[K]`
+  ({forward}`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual_supportedModuleHPresheafMap`).
 
 This is the one-dimensional case of Martineau's compact analytic duality
-`Hⁿ_K(V, 𝒪) ≃ A[K]′`, in degrees zero and one.
+$`H^n_K(V, \mathcal{O}) \simeq A[K]'`, in degrees zero and one.
 
 ## References
 
-* G. Köthe, *Dualität in der Funktionentheorie*, J. Reine Angew. Math. **191** (1953), 30–49.
-* A. Martineau, *Les hyperfonctions de M. Sato*, Séminaire Bourbaki **214** (1960–61).
-* N. Honda, T. Izawa, T. Suwa, *Sato hyperfunctions via relative Dolbeault cohomology*,
-  J. Math. Soc. Japan **75** (2023), Theorem 6.10.
+* G. Köthe, _Dualität in der Funktionentheorie_, J. Reine Angew. Math. *191* (1953), 30–49.
+* A. Martineau, _Les hyperfonctions de M. Sato_, Séminaire Bourbaki *214* (1960–61).
+* N. Honda, T. Izawa, T. Suwa, _Sato hyperfunctions via relative Dolbeault cohomology_,
+  J. Math. Soc. Japan *75* (2023), Theorem 6.10.
 -/
 
 public section
@@ -63,9 +71,10 @@ open HolomorphicGermSpace
 
 /-! ### Degree zero -/
 
-/-- **`H⁰_K(V, 𝒪) = 0`.** For a compact `K` contained in an open `V ⊆ ℂ`, a holomorphic function
-on `V` vanishing on `V ∖ K` is zero, so the local cohomology of the holomorphic structure sheaf with
-supports in `K` vanishes in degree zero. -/
+/-- *$`H^0_K(V, \mathcal{O}) = 0`.* For a compact {lean}`K` contained in an open
+$`V \subseteq \mathbb{C}`, a holomorphic function on {lean}`V` vanishing on $`V \setminus K` is
+zero, so the local cohomology of the holomorphic structure sheaf with supports in {lean}`K` vanishes
+in degree zero. -/
 theorem subsingleton_supportedModuleH_zero_holomorphicStructureSheafModules {K : Compacts ℂ}
     {V : Opens ℂ} (hKV : (K : Set ℂ) ⊆ V) :
     Subsingleton ((holomorphicStructureSheafModules 𝓘(ℂ) ℂ).supportedModuleH K.toCloseds V 0) := by
@@ -91,8 +100,8 @@ theorem subsingleton_supportedModuleH_zero_holomorphicStructureSheafModules {K :
 /-! ### Degree one: singular parts -/
 
 /-- Under the identification of holomorphic functions with sections of the structure sheaf, the
-holomorphic functions on `V ∖ K` that extend across `K` are the restrictions of sections over
-`V`. -/
+holomorphic functions on $`V \setminus K` that extend across {lean}`K` are the restrictions of
+sections over {lean}`V`. -/
 private theorem map_throughCompact (K : Compacts ℂ) (V : Opens ℂ) :
     (throughCompact K V).map (holomorphicSectionsEquiv (V ⊓ K.toCloseds.compl)).toLinearMap =
       LinearMap.range ((holomorphicStructureSheafModules 𝓘(ℂ) ℂ).obj.map
@@ -105,18 +114,19 @@ private theorem map_throughCompact (K : Compacts ℂ) (V : Opens ℂ) :
     LinearMap.ext fun f ↦ holomorphicSectionsEquiv_holomorphicRestrict inf_le_left f
   rw [h, LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)]
 
-/-- **Singular parts are local cohomology.** For a compact `K` and an open `V` in `ℂ`, the quotient
-`O(V ∖ K) / O(V)` of the holomorphic functions on `V ∖ K` by those extending holomorphically across
-`K` is isomorphic to the local cohomology `H¹_K(V, 𝒪)` of the holomorphic structure sheaf, by the
-connecting map of the long exact sequence of supports; this uses `H¹(V, 𝒪) = 0`. -/
+/-- *Singular parts are local cohomology.* For a compact {lean}`K` and an open {lean}`V` in
+$`\mathbb{C}`, the quotient $`O(V \setminus K) / O(V)` of the holomorphic functions on
+$`V \setminus K` by those extending holomorphically across {lean}`K` is isomorphic to the local
+cohomology $`H^1_K(V, \mathcal{O})` of the holomorphic structure sheaf, by the connecting map of the
+long exact sequence of supports; this uses $`H^1(V, \mathcal{O}) = 0`. -/
 def quotientEquivSupportedModuleH (K : Compacts ℂ) (V : Opens ℂ) :
     (holomorphicSections (V ⊓ K.toCloseds.compl) ⧸ throughCompact K V) ≃ₗ[ℂ]
       (holomorphicStructureSheafModules 𝓘(ℂ) ℂ).supportedModuleH K.toCloseds V 1 :=
   (Submodule.Quotient.equiv _ _ (holomorphicSectionsEquiv _) (map_throughCompact K V)).trans
     ((holomorphicStructureSheafModules 𝓘(ℂ) ℂ).supportedModuleHOneEquiv K.toCloseds V)
 
-/-- The class of `f ∈ O(V ∖ K)` goes to the connecting image of `f`, viewed as a section of the
-structure sheaf over `V ∖ K`. -/
+/-- The class of $`f \in O(V \setminus K)` goes to the connecting image of {lean}`f`, viewed as a
+section of the structure sheaf over $`V \setminus K`. -/
 @[simp]
 theorem quotientEquivSupportedModuleH_mk (K : Compacts ℂ) (V : Opens ℂ)
     (f : holomorphicSections (V ⊓ K.toCloseds.compl)) :
@@ -127,8 +137,9 @@ theorem quotientEquivSupportedModuleH_mk (K : Compacts ℂ) (V : Opens ℂ)
     Submodule.mapQ_apply, CategoryTheory.Sheaf.supportedModuleHOneEquiv_mk,
     LinearEquiv.coe_toLinearMap]
 
-/-- The inverse of `quotientEquivSupportedModuleH` sends the connecting image of a section `s` of
-the structure sheaf over `V ∖ K` to the class of `s`, as a holomorphic function on `V ∖ K`. -/
+/-- The inverse of {name}`quotientEquivSupportedModuleH` sends the connecting image of a section
+{lean}`s` of the structure sheaf over $`V \setminus K` to the class of {lean}`s`, as a holomorphic
+function on $`V \setminus K`. -/
 @[simp]
 theorem quotientEquivSupportedModuleH_symm_supportedModuleHSectionsδ (K : Compacts ℂ)
     (V : Opens ℂ)
@@ -138,7 +149,8 @@ theorem quotientEquivSupportedModuleH_symm_supportedModuleHSectionsδ (K : Compa
       Submodule.Quotient.mk ((holomorphicSectionsEquiv _).symm s) := by
   rw [LinearEquiv.symm_apply_eq, quotientEquivSupportedModuleH_mk, LinearEquiv.apply_symm_apply]
 
-/-- Every class in `H¹_K(V, 𝒪)` is the connecting image of a holomorphic function on `V ∖ K`. -/
+/-- Every class in $`H^1_K(V, \mathcal{O})` is the connecting image of a holomorphic function on
+$`V \setminus K`. -/
 theorem exists_supportedModuleHSectionsδ_eq (K : Compacts ℂ) (V : Opens ℂ)
     (x : (holomorphicStructureSheafModules 𝓘(ℂ) ℂ).supportedModuleH K.toCloseds V 1) :
     ∃ f : holomorphicSections (V ⊓ K.toCloseds.compl),
@@ -150,11 +162,13 @@ theorem exists_supportedModuleHSectionsδ_eq (K : Compacts ℂ) (V : Opens ℂ)
 
 /-! ### Degree one: analytic functionals -/
 
-/-- **Compact analytic duality in one variable.** For a compact `K` contained in an open `V ⊆ ℂ`,
-the local cohomology `H¹_K(V, 𝒪)` of the holomorphic structure sheaf is the space `A[K]′` of
-analytic functionals carried by `K`, the continuous dual of the germs of holomorphic functions
-along `K`. The connecting image of `f ∈ O(V ∖ K)` is the contour pairing with `f`
-(`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ_apply`). -/
+/-- *Compact analytic duality in one variable.* For a compact {lean}`K` contained in an open
+$`V \subseteq \mathbb{C}`, the local cohomology $`H^1_K(V, \mathcal{O})` of the holomorphic
+structure sheaf is the space $`A[K]'` of analytic functionals carried by {lean}`K`, the continuous
+dual of the germs of holomorphic functions along {lean}`K`. The connecting image of
+$`f \in O(V \setminus K)` is the contour pairing with $`f`
+({forward}`TauCeti.Hyperfunction.supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ_apply`).
+-/
 def supportedModuleHOneEquivGermDual {K : Compacts ℂ} {V : Opens ℂ} (hKV : (K : Set ℂ) ⊆ V) :
     (holomorphicStructureSheafModules 𝓘(ℂ) ℂ).supportedModuleH K.toCloseds V 1 ≃ₗ[ℂ]
       StrongDual ℂ (HolomorphicGermSpace (K : Set ℂ)) :=
@@ -162,8 +176,8 @@ def supportedModuleHOneEquivGermDual {K : Compacts ℂ} {V : Opens ℂ} (hKV : (
 
 variable {K : Compacts ℂ} {V : Opens ℂ}
 
-/-- The analytic functional of the connecting image of a section `s` over `V ∖ K` is the contour
-pairing with `s`, as a holomorphic function on `V ∖ K`. -/
+/-- The analytic functional of the connecting image of a section {lean}`s` over $`V \setminus K` is
+the contour pairing with {lean}`s`, as a holomorphic function on $`V \setminus K`. -/
 @[simp]
 theorem supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ (hKV : (K : Set ℂ) ⊆ V)
     (s : (holomorphicStructureSheafModules 𝓘(ℂ) ℂ).obj.obj (op (V ⊓ K.toCloseds.compl))) :
@@ -173,8 +187,8 @@ theorem supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ (hKV : (K : 
   rw [supportedModuleHOneEquivGermDual, LinearEquiv.trans_apply,
     quotientEquivSupportedModuleH_symm_supportedModuleHSectionsδ]
 
-/-- The analytic functional of the connecting image of `f ∈ O(V ∖ K)` is the contour pairing with
-`f`. -/
+/-- The analytic functional of the connecting image of $`f \in O(V \setminus K)` is the contour
+pairing with {lean}`f`. -/
 theorem supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ_holomorphicSectionsEquiv
     (hKV : (K : Set ℂ) ⊆ V) (f : holomorphicSections (V ⊓ K.toCloseds.compl)) :
     supportedModuleHOneEquivGermDual hKV
@@ -183,10 +197,12 @@ theorem supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ_holomorphicS
       quotientEquivGermDual hKV (Submodule.Quotient.mk f) := by
   rw [supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ, LinearEquiv.symm_apply_apply]
 
-/-- **The duality is a contour integral.** Let `s` be a section of the structure sheaf over
-`V ∖ K` with values given by `f`. If `φ` is holomorphic on an open neighbourhood `U` of `K` with
-germ `g`, and `Γ` is a cycle in `(U ∩ V) ∖ K`, null-homologous in `U ∩ V` and winding once around
-every point of `K`, then the connecting image of `s` pairs with `g` to `∮_Γ f(z) φ(z) dz`. -/
+/-- *The duality is a contour integral.* Let {lean}`s` be a section of the structure sheaf over
+$`V \setminus K` with values given by {lean}`f`. If {lean}`φ` is holomorphic on an open
+neighbourhood {lean}`U` of {lean}`K` with germ {lean}`g`, and {lean}`Γ` is a cycle in
+$`(U \cap V) \setminus K`, null-homologous in $`U \cap V` and winding once around every point of
+{lean}`K`, then the connecting image of {lean}`s` pairs with {lean}`g` to
+$`\oint_\Gamma f(z)\,\varphi(z)\,dz`. -/
 theorem supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ_apply (hKV : (K : Set ℂ) ⊆ V)
     (s : (holomorphicStructureSheafModules 𝓘(ℂ) ℂ).obj.obj (op (V ⊓ K.toCloseds.compl)))
     {f : ℂ → ℂ} (hsf : ∀ x, s x = f x) {g : HolomorphicGermSpace (K : Set ℂ)} {U : Set ℂ}
@@ -204,8 +220,8 @@ theorem supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ_apply (hKV :
   have hzV : z ∈ V ⊓ K.toCloseds.compl := Compacts.mem_inf_compl_toCloseds.2 ⟨hz'.1.2, hz'.2⟩
   rw [coe_holomorphicSectionsEquiv_symm_apply s ⟨z, hzV⟩, hsf]
 
-/-- The class in `H¹_K(V, 𝒪)` of an analytic functional `T` is the connecting image of its
-Fantappiè transform, restricted to `V ∖ K`. -/
+/-- The class in $`H^1_K(V, \mathcal{O})` of an analytic functional {lean}`T` is the connecting
+image of its Fantappiè transform, restricted to $`V \setminus K`. -/
 theorem supportedModuleHOneEquivGermDual_symm_apply (hKV : (K : Set ℂ) ⊆ V)
     (T : StrongDual ℂ (HolomorphicGermSpace (K : Set ℂ))) :
     (supportedModuleHOneEquivGermDual hKV).symm T =
@@ -216,8 +232,9 @@ theorem supportedModuleHOneEquivGermDual_symm_apply (hKV : (K : Set ℂ) ⊆ V)
 
 /-! ### Naturality -/
 
-/-- **Naturality in `V`.** For compact `K ⊆ V' ⊆ V`, restricting classes from `H¹_K(V, 𝒪)` to
-`H¹_K(V', 𝒪)` does not change the analytic functionals they define. -/
+/-- *Naturality in {lean}`V`.* For compact $`K \subseteq V' \subseteq V`, restricting classes from
+$`H^1_K(V, \mathcal{O})` to $`H^1_K(V', \mathcal{O})` does not change the analytic functionals they
+define. -/
 theorem supportedModuleHOneEquivGermDual_map {V' : Opens ℂ} (hKV' : (K : Set ℂ) ⊆ V')
     (h : V' ≤ V)
     (x : (holomorphicStructureSheafModules 𝓘(ℂ) ℂ).supportedModuleH K.toCloseds V 1) :
@@ -232,9 +249,10 @@ theorem supportedModuleHOneEquivGermDual_map {V' : Opens ℂ} (hKV' : (K : Set �
     supportedModuleHOneEquivGermDual_supportedModuleHSectionsδ_holomorphicSectionsEquiv,
     ← quotientEquivGermDual_mapQ hKV' h, Submodule.mapQ_apply]
 
-/-- **Naturality in `K`: enlarging the support is the transpose of restriction of germs.** For
-compact `K ⊆ L ⊆ V`, the map `H¹_K(V, 𝒪) → H¹_L(V, 𝒪)` enlarging the support corresponds to
-composing analytic functionals on `A[K]` with the restriction of germs `A[L] → A[K]`. -/
+/-- *Naturality in {lean}`K`: enlarging the support is the transpose of restriction of germs.* For
+compact $`K \subseteq L \subseteq V`, the map $`H^1_K(V, \mathcal{O}) \to H^1_L(V, \mathcal{O})`
+enlarging the support corresponds to composing analytic functionals on $`A[K]` with the restriction
+of germs $`A[L] \to A[K]`. -/
 theorem supportedModuleHOneEquivGermDual_supportedModuleHPresheafMap {L : Compacts ℂ}
     (hKL : (K : Set ℂ) ⊆ L) (hLV : (L : Set ℂ) ⊆ V)
     (x : (holomorphicStructureSheafModules 𝓘(ℂ) ℂ).supportedModuleH K.toCloseds V 1) :

@@ -9,56 +9,63 @@ public import TauCeti.Analysis.HeisenbergModel.WeilOperators
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import TauCeti.Analysis.Complex.RingHomIsometric
 import TauCeti.MeasureTheory.Measure.Haar.IntegralUnique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport and intertwining in reproducing models
 
-Along an isomorphism `φ : W' ≃ W` of topological groups that matches the vacua and, up to an
-isometric ring endomorphism `σ` of `ℂ` (the identity or complex conjugation), the Heisenberg data,
-`v ↦ σ ∘ v ∘ φ` is a norm-preserving `σ`-semilinear map of reproducing models
-(`TauCeti.ReproducingModel.transport`).
+Along an isomorphism $`\varphi : W' \simeq W` of topological groups that matches the vacua and, up
+to an isometric ring endomorphism $`\sigma` of $`\mathbb{C}` (the identity or complex conjugation),
+the Heisenberg data, $`v \mapsto \sigma \circ v \circ \varphi` is a norm-preserving
+$`\sigma`-semilinear map of reproducing models ({forward}`TauCeti.ReproducingModel.transport`).
 
 Transport respects the vacuum, the Heisenberg operators, and the sesquilinear form. Transport
-along `φ.symm` is a two-sided inverse, so transport is bijective.
+along $`\varphi^{-1}` is a two-sided inverse, so transport is bijective.
 
-For actions intertwined by `φ`, transport also intertwines the Weil operators up to any scalar `c`
-with `σ (Δ g) = c * Δ' g'`, which is `σ (Δ g) / Δ' g'` when `Δ' g' ≠ 0`. This statement does not
-require trivial cocycles; it applies to the Weil representations when their cocycles are trivial.
-These identities allow a change of coordinates, including conjugation, in a reproducing model
-without unfolding its construction.
+For actions intertwined by $`\varphi`, transport also intertwines the Weil operators up to any
+scalar $`c` with $`\sigma(\Delta(g)) = c \cdot \Delta'(g')`, which is
+$`\sigma(\Delta(g)) / \Delta'(g')` when $`\Delta' g' \ne 0`. This statement does not require trivial
+cocycles; it applies to the Weil representations when their cocycles are trivial. These identities
+allow a change of coordinates, including conjugation, in a reproducing model without unfolding its
+construction.
 
 ## Main definitions
 
-* `TauCeti.ReproducingModel.transport`: transport of the model along an isomorphism.
+* {forward}`TauCeti.ReproducingModel.transport`: transport of the model along an isomorphism.
 
 ## Main results
 
-* `TauCeti.ReproducingModel.norm_transport`: transport preserves norms.
-* `TauCeti.ReproducingModel.transport_vacuum`,
-  `TauCeti.ReproducingModel.transport_heisenbergRep`,
-  `TauCeti.ReproducingModel.innerSL_transport`: transport respects the vacuum, the Heisenberg
-  operators and the sesquilinear form.
-* `TauCeti.ReproducingModel.transport_symm_transport`,
-  `TauCeti.ReproducingModel.transport_transport_symm`,
-  `TauCeti.ReproducingModel.transport_bijective`: transport along `φ.symm` is the inverse; its
-  matching conditions come from `TauCeti.ReproducingModel.symm_matching_heisenberg` and
-  `TauCeti.ReproducingModel.symm_matching_vacuum`.
-* `TauCeti.ReproducingModel.transport_weilOp`, `TauCeti.ReproducingModel.transport_weilRep`:
-  transport intertwines the Weil operators and representations.
+* {forward}`TauCeti.ReproducingModel.norm_transport`: transport preserves norms.
+* {forward}`TauCeti.ReproducingModel.transport_vacuum`,
+  {forward}`TauCeti.ReproducingModel.transport_heisenbergRep`,
+  {forward}`TauCeti.ReproducingModel.innerSL_transport`: transport respects the vacuum, the
+  Heisenberg operators and the sesquilinear form.
+* {forward}`TauCeti.ReproducingModel.transport_symm_transport`,
+  {forward}`TauCeti.ReproducingModel.transport_transport_symm`,
+  {forward}`TauCeti.ReproducingModel.transport_bijective`: transport along $`\varphi^{-1}` is the
+  inverse; its matching conditions come from
+  {forward}`TauCeti.ReproducingModel.symm_matching_heisenberg` and
+  {forward}`TauCeti.ReproducingModel.symm_matching_vacuum`.
+* {forward}`TauCeti.ReproducingModel.transport_weilOp`,
+  {forward}`TauCeti.ReproducingModel.transport_weilRep`: transport intertwines the Weil operators
+  and representations.
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC). The construction of transport and its norm formula follow
-`src/Lib/Weil/Construction/WeilOperators.lean` (`New.Heisenberg.IsVacuum.transport`,
-`New.Heisenberg.IsVacuum.norm_transport`). The intertwining laws follow
-`src/Lib/Weil/Construction/ProductsAndTransport.lean` (`New.CoordChange.map_rho`,
-`New.CoordChange.map_vacElem`, `New.CoordChange.map_omega`), stated here for arbitrary reproducing
-models rather than for the adelic coordinate changes.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC). The construction of transport and its norm formula follow the source file
+src/Lib/Weil/Construction/WeilOperators.lean (the source's transport lemma for vacuum vectors
+and its norm lemma). The intertwining laws follow the source file
+src/Lib/Weil/Construction/ProductsAndTransport.lean (the source's coordinate-change lemma for
+$`\rho`, the source's coordinate-change lemma for the vacuum element, the source's coordinate-change
+lemma for $`\omega`), stated here for arbitrary reproducing models rather than for the adelic
+coordinate changes.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
 -/
 
 public noncomputable section
@@ -68,8 +75,8 @@ open scoped ComplexConjugate
 
 namespace TauCeti.ReproducingModel
 
-/-- The Heisenberg matching condition for `φ` gives the matching condition for `φ.symm`, as
-needed for transport along `φ.symm`. -/
+/-- The Heisenberg matching condition for {lean}`φ` gives the matching condition for {lean}`φ.symm`,
+as needed for transport along {lean}`φ.symm`. -/
 theorem symm_matching_heisenberg {W W' : Type*} [AddCommGroup W] [TopologicalSpace W]
     [AddCommGroup W'] [TopologicalSpace W'] {β : HeisenbergDatum W} {β' : HeisenbergDatum W'}
     {σ : ℂ →+* ℂ} [RingHomIsometric σ] {φ : W' ≃ₜ+ W}
@@ -77,8 +84,8 @@ theorem symm_matching_heisenberg {W W' : Type*} [AddCommGroup W] [TopologicalSpa
     σ (β' (φ.symm x) (φ.symm y)) = β x y := by
   rw [← hβ, φ.apply_symm_apply, φ.apply_symm_apply, Complex.map_map_of_isometric]
 
-/-- The vacuum matching condition for `φ` gives the matching condition for `φ.symm`, as needed
-for transport along `φ.symm`. -/
+/-- The vacuum matching condition for {lean}`φ` gives the matching condition for {lean}`φ.symm`, as
+needed for transport along {lean}`φ.symm`. -/
 theorem symm_matching_vacuum {W W' : Type*} [AddCommGroup W] [TopologicalSpace W]
     [AddCommGroup W'] [TopologicalSpace W'] {e : W → ℂ} {e' : W' → ℂ} {φ : W' ≃ₜ+ W}
     (hφ : ∀ x, e (φ x) = e' x) (x : W) : e' (φ.symm x) = e x := by
@@ -95,7 +102,7 @@ variable {W W' : Type*} [AddCommGroup W] [TopologicalSpace W] [MeasurableSpace W
 variable (μ μ') in
 include he he' in
 /-- An isomorphism of topological groups that matches two vacua carries the Haar measure of the
-second to that of the first: both give `‖e‖ ^ 2` the integral `1`. -/
+second to that of the first: both give $`\|e\|^2` the integral $`1`. -/
 theorem measurePreserving_of_vacuum (hφ : ∀ x, e (φ x) = e' x) : MeasurePreserving φ μ' μ := by
   have h_cont := he.continuous
   have h_one : ∫ x, ‖e x‖ ^ 2 ∂(map φ μ') = 1 := by
@@ -106,7 +113,8 @@ theorem measurePreserving_of_vacuum (hφ : ∀ x, e (φ x) = e' x) : MeasurePres
     (by rw [he.integral_norm_sq_eq_one]; exact one_ne_zero)⟩
 
 variable (μ μ') in
-/-- The function `σ ∘ v ∘ φ` transported along an isomorphism lies in the model. -/
+/-- The function $`\sigma \circ v \circ \varphi` transported along an isomorphism lies in the model.
+-/
 private def transportFun (hβ : ∀ x y, σ (β (φ x) (φ y)) = β' x y) (hφ : ∀ x, e (φ x) = e' x)
     (v : ReproducingModel β μ e) : ReproducingModel β' μ' e' :=
   mk (fun x ↦ σ (v (φ x)))
@@ -130,9 +138,11 @@ private theorem transportFun_apply (hβ : ∀ x y, σ (β (φ x) (φ y)) = β' x
   rw [transportFun, mk_apply]
 
 variable (μ μ') in
-/-- *Transport* of the model along an isomorphism `φ : W' ≃ W` of topological groups with
-`σ (β (φ x) (φ y)) = β' x y` and `e (φ x) = e' x`, where `σ` is the identity or complex
-conjugation: the norm-preserving `σ`-semilinear map `v ↦ σ ∘ v ∘ φ`. -/
+/-- _Transport_ of the model along an isomorphism $`\varphi : W' \simeq W` of topological groups
+with {lean}`∀ x y, σ (β (φ x) (φ y)) = β' x y` and {lean}`∀ x, e (φ x) = e' x`, where {lean}`σ` is
+the identity or complex conjugation: the norm-preserving {lean}`σ`-semilinear map
+$`v \mapsto \sigma \circ v \circ \varphi`.
+-/
 def transport (hβ : ∀ x y, σ (β (φ x) (φ y)) = β' x y) (hφ : ∀ x, e (φ x) = e' x) :
     ReproducingModel β μ e →SL[σ] ReproducingModel β' μ' e' :=
   LinearMap.mkContinuous
@@ -169,7 +179,7 @@ theorem transport_vacuum : transport μ μ' hβ hφ vacuum = vacuum := by
   ext x
   rw [transport_apply, vacuum_apply, vacuum_apply, hφ, he'.map_apply]
 
-/-- Transport intertwines Heisenberg translation by `φ y` with translation by `y`. -/
+/-- Transport intertwines Heisenberg translation by {lean}`φ y` with translation by {lean}`y`. -/
 @[simp]
 theorem transport_heisenbergRep (y : W') (v : ReproducingModel β μ e) :
     transport μ μ' hβ hφ (heisenbergRep (φ y) v) =
@@ -186,7 +196,7 @@ theorem innerSL_transport (v w : ReproducingModel β μ e) :
       φ.toHomeomorph.measurableEmbedding, Complex.map_integral_of_isometric]
   simp only [transport_apply, map_mul, Complex.map_conj_of_isometric]
 
-/-- Transport along `φ.symm` undoes transport along `φ`. -/
+/-- Transport along {lean}`φ.symm` undoes transport along {lean}`φ`. -/
 @[simp]
 theorem transport_symm_transport [LocallyCompactSpace W']
     (hβ' : ∀ x y, σ (β' (φ.symm x) (φ.symm y)) = β x y) (hφ' : ∀ x, e' (φ.symm x) = e x)
@@ -195,7 +205,7 @@ theorem transport_symm_transport [LocallyCompactSpace W']
   ext x
   simp only [transport_apply, φ.apply_symm_apply, Complex.map_map_of_isometric]
 
-/-- Transport along `φ` undoes transport along `φ.symm`. -/
+/-- Transport along {lean}`φ` undoes transport along {lean}`φ.symm`. -/
 @[simp]
 theorem transport_transport_symm [LocallyCompactSpace W']
     (hβ' : ∀ x y, σ (β' (φ.symm x) (φ.symm y)) = β x y) (hφ' : ∀ x, e' (φ.symm x) = e x)
@@ -205,7 +215,7 @@ theorem transport_transport_symm [LocallyCompactSpace W']
   simp only [transport_apply, φ.symm_apply_apply, Complex.map_map_of_isometric]
 
 omit [SecondCountableTopology W'] in
-/-- Transport is bijective; its inverse is transport along `φ.symm`. -/
+/-- Transport is bijective; its inverse is transport along {lean}`φ.symm`. -/
 theorem transport_bijective : Function.Bijective (transport μ μ' hβ hφ) := by
   let : SecondCountableTopology W' := φ.toHomeomorph.secondCountableTopology
   let : LocallyCompactSpace W' := φ.toHomeomorph.isClosedEmbedding.locallyCompactSpace
@@ -250,9 +260,9 @@ private theorem integral_kernel_transport (v : ReproducingModel β μ e) (x : W'
   simp only [map_mul, hact, hβ, ← map_sub, hφ, he'.map_apply, transport_apply]
 
 include hact in
-/-- Transport intertwines Weil operators up to any scalar `c` with `σ (Δ g) = c * Δ' g'`, which is
-`σ (Δ g) / Δ' g'` when `Δ' g' ≠ 0`. Neither triviality of the cocycles nor nonvanishing of either
-multiplier is assumed. -/
+/-- Transport intertwines Weil operators up to any scalar {lean}`c` with
+{lean}`σ (Δ g) = c * Δ' g'`, which is {lean}`σ (Δ g) / Δ' g'` when {lean}`Δ' g' ≠ 0`. Neither
+triviality of the cocycles nor nonvanishing of either multiplier is assumed. -/
 theorem transport_weilOp {c : ℂ} (hΔ : σ (Δ g) = c * Δ' g')
     (v : ReproducingModel β μ e) :
     transport μ μ' hβ hφ (weilOp e Δ g v) =

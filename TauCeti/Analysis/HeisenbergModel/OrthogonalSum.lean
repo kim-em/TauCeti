@@ -12,62 +12,80 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Measure.Haar.IntegralUnique
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal sums of reproducing models
 
-An *orthogonal sum* of Heisenberg data with vacua is an isomorphism of topological groups
-`φ : W₁ × W₂ ≃ W` under which the Heisenberg datum and the vacuum of `W` are the products of those
-of `W₁` and `W₂`. Then `e` is a vacuum for the image of `μ₁ × μ₂`, which is the Haar measure for
-which `e` is a vacuum, and the tensor product `(v ⊗ w) (φ (x₁, x₂)) = v x₁ * w x₂` is a bounded
-bilinear map `M(β₁, e₁) × M(β₂, e₂) → M(β, e)`, multiplicative for norms and for `⟨·, ·⟩`,
-compatible with the Heisenberg operators and with the Weil representations of product actions.
-For a product action, the cocycle of a multiplier that is the product of multipliers of the two
-summands is the product of their cocycles.
+An _orthogonal sum_ of Heisenberg data with vacua is an isomorphism of topological groups
+$`\varphi : W_1 \times W_2 \simeq W` under which the Heisenberg datum and the vacuum of $`W` are the
+products of those of $`W_1` and $`W_2`. Then $`e` is a vacuum for the image of
+$`\mu_1 \times \mu_2`, which is the Haar measure for which $`e` is a vacuum, and the tensor product
+$`(v \otimes w)(\varphi(x_1, x_2)) = v(x_1) \cdot w(x_2)` is a bounded bilinear map
+$`M(\beta_1, e_1) \times M(\beta_2, e_2) \to M(\beta, e)`, multiplicative for norms and for
+$`\langle \cdot, \cdot \rangle`, compatible with the Heisenberg operators and with the Weil
+representations of product actions. For a product action, the cocycle of a multiplier that is the
+product of multipliers of the two summands is the product of their cocycles.
 
-The product `β₁ ⊠ β₂` of two Heisenberg data (`TauCeti.HeisenbergDatum.prod`), with the product
-vacuum, is their orthogonal sum along the identity.
+The product $`\beta_1 \boxtimes \beta_2` of two Heisenberg data
+({name}`TauCeti.HeisenbergDatum.prod`), with the product vacuum, is their orthogonal sum along the
+identity.
 
 ## Main definitions
 
-* `TauCeti.HeisenbergDatum.OrthogonalSum`: an orthogonal sum of Heisenberg data with vacua.
-* `TauCeti.HeisenbergDatum.OrthogonalSum.prod`: the orthogonal sum structure of the product of two
-  Heisenberg data.
-* `TauCeti.HeisenbergDatum.OrthogonalSum.tmul`: the tensor product of model vectors.
-* `TauCeti.HeisenbergDatum.OrthogonalSum.restriction`: the restriction of a model vector to
+* {forward}`TauCeti.HeisenbergDatum.OrthogonalSum`: an orthogonal sum of Heisenberg data with vacua.
+* {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.prod`: the orthogonal sum structure of the product
+  of two Heisenberg data.
+* {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.tmul`: the tensor product of model vectors.
+* {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.restriction`: the restriction of a model vector to
   the second summand.
 
 ## Main results
 
-* `TauCeti.HeisenbergDatum.OrthogonalSum.isVacuum`,
-  `TauCeti.HeisenbergDatum.OrthogonalSum.measurePreserving_equiv`: the product vacuum and its
-  measure.
-* `TauCeti.HeisenbergDatum.OrthogonalSum.cocycle_eq_mul`: the cocycle of a product multiplier
-  is the product of the cocycles of the factors.
-* `TauCeti.HeisenbergDatum.OrthogonalSum.tmul_apply`,
-  `TauCeti.HeisenbergDatum.OrthogonalSum.norm_tmul`,
-  `TauCeti.HeisenbergDatum.OrthogonalSum.innerSL_tmul`,
-  `TauCeti.HeisenbergDatum.OrthogonalSum.tmul_vacuum`,
-  `TauCeti.HeisenbergDatum.OrthogonalSum.heisenbergRep_tmul`,
-  `TauCeti.HeisenbergDatum.OrthogonalSum.weilRep_tmul`,
-  `TauCeti.HeisenbergDatum.OrthogonalSum.exists_restriction`: the tensor product.
-* `TauCeti.HeisenbergDatum.OrthogonalSum.isSelfDualLattice`: if `Λ = S.equiv (Λ₁ × Λ₂)` with
-  `Λ₁`, `Λ₂` self-dual lattices, then `Λ` is self-dual.
-* `TauCeti.HeisenbergDatum.OrthogonalSum.restriction_apply`,
-  `TauCeti.HeisenbergDatum.OrthogonalSum.integrated_eq_tmul_restriction`,
-  `TauCeti.HeisenbergDatum.OrthogonalSum.restriction_tmul`: the restriction to the second
+* {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.isVacuum`,
+  {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.measurePreserving_equiv`: the product vacuum and
+  its measure.
+* {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.cocycle_eq_mul`: the cocycle of a product
+  multiplier is the product of the cocycles of the factors.
+* {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.tmul_apply`,
+  {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.norm_tmul`,
+  {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.innerSL_tmul`,
+  {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.tmul_vacuum`,
+  {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.heisenbergRep_tmul`,
+  {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.weilRep_tmul`,
+  {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.exists_restriction`: the tensor product.
+* {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.isSelfDualLattice`: if
+  $`\Lambda = \varphi(\Lambda_1 \times \Lambda_2)` with $`\Lambda_1`, $`\Lambda_2` self-dual
+  lattices, then $`\Lambda` is self-dual.
+* {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.restriction_apply`,
+  {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.integrated_eq_tmul_restriction`,
+  {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.restriction_tmul`: the restriction to the second
   summand.
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), file `src/Lib/Weil/Construction/WeilOperators.lean`
-(`New.Heisenberg.OrthogonalSum` with `isVacuum`, `measurePreserving_equiv`, `tmul`, `tmul_apply`,
-`modelInner_tmul`, `norm_tmul`, `weilRep_tmul`, `tmul_vacElem`, `heisenbergOp_tmul`,
-`exists_restriction`, `New.Heisenberg.Rep.integrated_tmul`). The Haar normalisation step
-(`New.addHaar_eq_of_integral_eq_one` in `src/Lib/General/Measure/HaarNormalisation.lean`) is
-`MeasureTheory.Measure.eq_addHaar_of_integral_eq` in
-`TauCeti/MeasureTheory/Measure/Haar/IntegralUnique.lean`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/Lib/Weil/Construction/WeilOperators.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Construction/WeilOperators.lean)
+(the source's orthogonal-sum structure (here {forward}`TauCeti.HeisenbergDatum.OrthogonalSum`) with
+{forward (full := TauCeti.HeisenbergDatum.OrthogonalSum.isVacuum)}`isVacuum`,
+{forward (full := TauCeti.HeisenbergDatum.OrthogonalSum.measurePreserving_equiv)}`measurePreserving_equiv`,
+{forward (full := TauCeti.HeisenbergDatum.OrthogonalSum.tmul)}`tmul`,
+{forward (full := TauCeti.HeisenbergDatum.OrthogonalSum.tmul_apply)}`tmul_apply`, the source's
+inner-product lemma (here {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.innerSL_tmul`),
+{forward (full := TauCeti.HeisenbergDatum.OrthogonalSum.norm_tmul)}`norm_tmul`,
+{forward (full := TauCeti.HeisenbergDatum.OrthogonalSum.weilRep_tmul)}`weilRep_tmul`, the source's
+vacuum lemma (here {forward}`TauCeti.HeisenbergDatum.OrthogonalSum.tmul_vacuum`), the source's
+Heisenberg-operator lemma (here
+{forward}`TauCeti.HeisenbergDatum.OrthogonalSum.heisenbergRep_tmul`),
+{forward (full := TauCeti.HeisenbergDatum.OrthogonalSum.exists_restriction)}`exists_restriction`
+and the source's lemma on the integrated action on tensor products). The Haar normalisation step
+(the source's Haar normalisation lemma in
+[src/Lib/General/Measure/HaarNormalisation.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/Measure/HaarNormalisation.lean))
+is {name}`MeasureTheory.Measure.eq_addHaar_of_integral_eq` in
+{module}`TauCeti.MeasureTheory.Measure.Haar.IntegralUnique`.
 -/
 
 public noncomputable section
@@ -82,18 +100,19 @@ namespace HeisenbergDatum
 variable {W W₁ W₂ : Type*} [AddCommGroup W] [TopologicalSpace W] [AddCommGroup W₁]
   [TopologicalSpace W₁] [AddCommGroup W₂] [TopologicalSpace W₂]
 
-/-- An *orthogonal sum* of Heisenberg data with vacua: an isomorphism of topological groups
-`φ : W₁ × W₂ ≃ W` with `β (φ x) (φ y) = β₁ x.1 y.1 * β₂ x.2 y.2` and
-`e (φ x) = e₁ x.1 * e₂ x.2`. -/
+/-- An _orthogonal sum_ of Heisenberg data with vacua: an isomorphism of topological groups
+$`\varphi : W_1 \times W_2 \simeq W` with
+$`\beta(\varphi(x), \varphi(y)) = \beta_1(x_1, y_1) \cdot \beta_2(x_2, y_2)` and
+$`e(\varphi(x)) = e_1(x_1) \cdot e_2(x_2)`. -/
 structure OrthogonalSum (β : HeisenbergDatum W) (β₁ : HeisenbergDatum W₁)
     (β₂ : HeisenbergDatum W₂) (e : W → ℂ) (e₁ : W₁ → ℂ) (e₂ : W₂ → ℂ) where
-  /-- The isomorphism `W₁ × W₂ ≃ W`. -/
+  /-- The isomorphism $`W_1 \times W_2 \simeq W`. -/
   equiv : W₁ × W₂ ≃ₜ+ W
   apply_equiv_equiv (x y : W₁ × W₂) : β (equiv x) (equiv y) = β₁ x.1 y.1 * β₂ x.2 y.2
   vacuum_equiv (x : W₁ × W₂) : e (equiv x) = e₁ x.1 * e₂ x.2
 
 /-- The product of two Heisenberg data, with the product vacuum, is their orthogonal sum along the
-identity of `W₁ × W₂`. -/
+identity of $`W_1 \times W_2`. -/
 def OrthogonalSum.prod (β₁ : HeisenbergDatum W₁) (β₂ : HeisenbergDatum W₂) (e₁ : W₁ → ℂ)
     (e₂ : W₂ → ℂ) :
     (β₁.prod β₂).OrthogonalSum β₁ β₂ (fun x ↦ e₁ x.1 * e₂ x.2) e₁ e₂ where
@@ -113,8 +132,9 @@ variable {β : HeisenbergDatum W} {β₁ : HeisenbergDatum W₁} {β₂ : Heisen
   {e : W → ℂ} {e₁ : W₁ → ℂ} {e₂ : W₂ → ℂ} {I I₁ I₂ : Type*} [AddCommGroup I] [AddCommGroup I₁]
   [AddCommGroup I₂] {φ : I →+ W} {φ₁ : I₁ →+ W₁} {φ₂ : I₂ →+ W₂}
 
-/-- **Orthogonal sums of self-dual lattices are self-dual.** If `ψ : I₁ × I₂ ≃ I` reads the
-lattice `Λ = φ(I)` as `S.equiv (Λ₁ × Λ₂)`, and `Λ₁`, `Λ₂` are self-dual, then so is `Λ`. -/
+/-- *Orthogonal sums of self-dual lattices are self-dual.* If $`\psi : I_1 \times I_2 \simeq I`
+reads the lattice $`\Lambda = \varphi(I)` as the image of $`\Lambda_1 \times \Lambda_2` under
+{lean}`S.equiv`, and $`\Lambda_1`, $`\Lambda_2` are self-dual, then so is $`\Lambda`. -/
 theorem OrthogonalSum.isSelfDualLattice (S : β.OrthogonalSum β₁ β₂ e e₁ e₂)
     (hφ₁ : β₁.IsSelfDualLattice φ₁) (hφ₂ : β₂.IsSelfDualLattice φ₂) (ψ : I₁ × I₂ ≃ I)
     (hψ : ∀ p, φ (ψ p) = S.equiv (φ₁ p.1, φ₂ p.2)) : β.IsSelfDualLattice φ := by
@@ -157,7 +177,8 @@ variable {β : HeisenbergDatum W} {β₁ : HeisenbergDatum W₁} {β₂ : Heisen
   {e : W → ℂ} {e₁ : W₁ → ℂ} {e₂ : W₂ → ℂ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
   (ϱ : β.Representation X) (S : β.OrthogonalSum β₁ β₂ e e₁ e₂)
 
-/-- The restriction `x ↦ ϱ (φ (x, 0))` of a representation to the first summand. -/
+/-- The restriction $`x \mapsto \varrho (\varphi (x, 0))` of a representation to the first summand.
+-/
 def restrictLeft : β₁.Representation X where
   toFun x := ϱ (S.equiv (x, 0))
   apply_apply' x y v := by
@@ -166,7 +187,8 @@ def restrictLeft : β₁.Representation X where
   norm_apply' x v := ϱ.norm_apply _ v
   continuous_uncurry' := by fun_prop
 
-/-- The restriction `x ↦ ϱ (φ (0, x))` of a representation to the second summand. -/
+/-- The restriction $`x \mapsto \varrho (\varphi (0, x))` of a representation to the second summand.
+-/
 def restrictRight : β₂.Representation X where
   toFun x := ϱ (S.equiv (0, x))
   apply_apply' x y v := by
@@ -231,7 +253,7 @@ variable [LocallyCompactSpace W] [LocallyCompactSpace W₁] [LocallyCompactSpace
   [μ.IsAddHaarMeasure] [μ₁.IsAddHaarMeasure] [μ₂.IsAddHaarMeasure]
 
 /-- A vacuum fixes the normalisation of the Haar measure, so the isomorphism of an orthogonal sum
-carries `μ₁ × μ₂` to `μ`. -/
+carries $`\mu_1 \times \mu_2` to {lean}`μ`. -/
 theorem measurePreserving_equiv [he : β.IsVacuum μ e] [h₁ : β₁.IsVacuum μ₁ e₁]
     [h₂ : β₂.IsVacuum μ₂ e₂] : MeasurePreserving S.equiv (μ₁.prod μ₂) μ where
   measurable := by fun_prop
@@ -245,8 +267,9 @@ theorem integral_eq_integral_prod [β.IsVacuum μ e] [β₁.IsVacuum μ₁ e₁]
   (S.measurePreserving_equiv.integral_comp' (f := S.equiv.toMeasurableEquiv) f).symm
 
 /-- The cocycle of a multiplier that is a product along an orthogonal sum is the product of the
-cocycles of the factors: if `g` acts on `W` as `(π₁ g, π₂ g)` on `W₁ × W₂` and
-`Δ g = Δ₁ (π₁ g) * Δ₂ (π₂ g)`, then `c g h = c₁ (π₁ g) (π₁ h) * c₂ (π₂ g) (π₂ h)`. -/
+cocycles of the factors: if {lean}`g` acts on {lean}`W` as {lean}`(π₁ g, π₂ g)` on $`W_1 \times W_2`
+and {lean}`Δ g = Δ₁ (π₁ g) * Δ₂ (π₂ g)`, then
+$`c(g, h) = c_1(\pi_1(g), \pi_1(h)) \cdot c_2(\pi_2(g), \pi_2(h))`. -/
 theorem cocycle_eq_mul [β.IsVacuum μ e] [β₁.IsVacuum μ₁ e₁] [β₂.IsVacuum μ₂ e₂]
     {G G₁ G₂ : Type*} [Group G] [TopologicalSpace G] [DistribMulAction G W] [Group G₁]
     [TopologicalSpace G₁] [DistribMulAction G₁ W₁] [Group G₂] [TopologicalSpace G₂]
@@ -291,10 +314,11 @@ variable [μ.IsAddHaarMeasure] [μ₁.IsAddHaarMeasure] [μ₂.IsAddHaarMeasure]
   (w w' : ReproducingModel β₂ μ₂ e₂)
 
 variable (μ) in
-/-- The *tensor product* of model vectors along an orthogonal sum, the bounded bilinear map
-`(v, w) ↦ ∫∫ v y₁ * w y₂ • ϱ (φ (y₁, y₂)) e dμ₂(y₂) dμ₁(y₁)`. As a function it is
-`φ (x₁, x₂) ↦ v x₁ * w x₂` (`TauCeti.HeisenbergDatum.OrthogonalSum.tmul_apply`). The measure `μ`
-of the target model is explicit. -/
+/-- The _tensor product_ of model vectors along an orthogonal sum, the bounded bilinear map
+$`(v, w) \mapsto \iint v(y_1) \cdot w(y_2) \, \varrho(\varphi(y_1, y_2))(e) \, d\mu_2(y_2) \, d\mu_1(y_1)`.
+As a function it is $`\varphi(x_1, x_2) \mapsto v(x_1) \cdot w(x_2)`
+({forward}`TauCeti.HeisenbergDatum.OrthogonalSum.tmul_apply`). The measure {lean}`μ` of the target
+model is explicit. -/
 def tmul :
     ReproducingModel β₁ μ₁ e₁ →L[ℂ] ReproducingModel β₂ μ₂ e₂ →L[ℂ] ReproducingModel β μ e :=
   ((((heisenbergRep (β := β) (μ := μ) (e := e)).restrictLeft S).integrated μ₁ e₁).flip ∘L
@@ -308,7 +332,8 @@ private theorem tmul_eq : S.tmul μ v w =
   (rfl)
 
 omit [μ₁.IsAddHaarMeasure] [μ₂.IsAddHaarMeasure] in
-/-- The tensor product is the product of functions: `(v ⊗ w) (φ (x₁, x₂)) = v x₁ * w x₂`. -/
+/-- The tensor product is the product of functions:
+$`(v \otimes w)(\varphi(x_1, x_2)) = v(x_1) \cdot w(x_2)`. -/
 theorem tmul_apply (x : W) : S.tmul μ v w x = v (S.equiv.symm x).1 * w (S.equiv.symm x).2 := by
   obtain ⟨⟨a, b⟩, rfl⟩ := S.equiv.surjective x
   rw [S.equiv.symm_apply_apply]
@@ -349,7 +374,8 @@ theorem tmul_vacuum :
   simp [tmul_apply, S.vacuum_equiv]
 
 /-- The Heisenberg operators act factorwise on tensor products:
-`ϱ x (v ⊗ w) = ϱ (φ⁻¹ x).1 v ⊗ ϱ (φ⁻¹ x).2 w`. -/
+$`\varrho(x)(v \otimes w) = \varrho((\varphi^{-1}(x))_1)(v) \otimes \varrho((\varphi^{-1}(x))_2)(w)`.
+-/
 theorem heisenbergRep_tmul (x : W) :
     heisenbergRep x (S.tmul μ v w) =
       S.tmul μ (heisenbergRep (S.equiv.symm x).1 v) (heisenbergRep (S.equiv.symm x).2 w) := by
@@ -367,8 +393,9 @@ theorem heisenbergRep_equiv_vacuum (a : W₁) (b : W₂) :
         (heisenbergRep b (vacuum : ReproducingModel β₂ μ₂ e₂)) := by
   rw [← S.tmul_vacuum (μ := μ) (μ₁ := μ₁) (μ₂ := μ₂), heisenbergRep_tmul, S.equiv.symm_apply_apply]
 
-/-- *Restriction to the second summand*: `r u b = u (φ (0, b))` is a bounded map from the model of
-`e` to the model of `e₂`, and `∫ v y • ϱ (φ (y, 0)) u dμ₁(y) = v ⊗ r u`. -/
+/-- _Restriction to the second summand_: $`r u b = u (\varphi (0, b))` is a bounded map from the
+model of {lean}`e` to the model of {lean}`e₂`, and
+$`\int v(y) \, \varrho(\varphi(y, 0))(u) \, d\mu_1(y) = v \otimes r(u)`. -/
 theorem exists_restriction :
     ∃ r : ReproducingModel β μ e →L[ℂ] ReproducingModel β₂ μ₂ e₂,
       (∀ u b, r u b = u (S.equiv (0, b))) ∧
@@ -418,14 +445,14 @@ theorem exists_restriction :
     map_smul, _root_.smul_apply] at h
   exact h.symm
 
-/-- The *restriction* of a model vector to the second summand of an orthogonal sum: the
-bounded map `r` with `r u b = u (φ (0, b))`, whose existence is
-`TauCeti.HeisenbergDatum.OrthogonalSum.exists_restriction`. -/
+/-- The _restriction_ of a model vector to the second summand of an orthogonal sum: the
+bounded map $`r` with $`r u b = u (\varphi (0, b))`, whose existence is
+{name}`TauCeti.HeisenbergDatum.OrthogonalSum.exists_restriction`. -/
 def restriction : ReproducingModel β μ e →L[ℂ] ReproducingModel β₂ μ₂ e₂ :=
   (S.exists_restriction (μ := μ) (μ₁ := μ₁) (μ₂ := μ₂)).choose
 
 /-- The restriction of a model vector to the second summand is evaluation along the second
-summand: `(r u) b = u (φ (0, b))`. -/
+summand: $`(r u) b = u (\varphi (0, b))`. -/
 @[simp]
 theorem restriction_apply (u : ReproducingModel β μ e) (b : W₂) :
     S.restriction (μ₁ := μ₁) (μ₂ := μ₂) u b = u (S.equiv (0, b)) :=
@@ -433,14 +460,14 @@ theorem restriction_apply (u : ReproducingModel β μ e) (b : W₂) :
 
 /-- The integrated action of the first summand on a model vector is the tensor product of
 the integrated vector with the restriction of the vector to the second summand:
-`∫ v y • ϱ (φ (y, 0)) u dμ₁(y) = v ⊗ r u`. -/
+$`\int v(y) \, \varrho(\varphi(y, 0))(u) \, d\mu_1(y) = v \otimes r(u)`. -/
 theorem integrated_eq_tmul_restriction (u : ReproducingModel β μ e) :
     ((heisenbergRep (β := β) (μ := μ) (e := e)).restrictLeft S).integrated μ₁ e₁ v u =
       S.tmul μ v (S.restriction (μ₁ := μ₁) (μ₂ := μ₂) u) :=
   S.exists_restriction.choose_spec.2 v u
 
 /-- The restriction of a tensor product to the second summand is the second factor scaled by
-the value of the first factor at `0`: `r (v ⊗ w) = v 0 • w`. -/
+the value of the first factor at $`0`: $`r (v \otimes w) = v 0 \cdot w`. -/
 @[simp]
 theorem restriction_tmul : S.restriction (μ₁ := μ₁) (μ₂ := μ₂) (S.tmul μ v w) = v 0 • w := by
   ext b
@@ -455,7 +482,7 @@ theorem norm_tmul : ‖S.tmul μ v w‖ = ‖v‖ * ‖w‖ := by
     norm_eq_integral_norm, norm_eq_integral_norm, ← integral_prod_mul]
   simp [tmul_apply]
 
-/-- The tensor product is multiplicative for `⟨·, ·⟩`. -/
+/-- The tensor product is multiplicative for $`\langle \cdot, \cdot \rangle`. -/
 theorem innerSL_tmul :
     innerSL (S.tmul μ v w) (S.tmul μ v' w') = innerSL v v' * innerSL w w' := by
   rw [innerSL_apply, S.integral_eq_integral_prod (μ₁ := μ₁) (μ₂ := μ₂), innerSL_apply,
@@ -465,8 +492,9 @@ theorem innerSL_tmul :
   ring
 
 /-- The Weil representation of an action that is a product along the orthogonal sum is the tensor
-product of the Weil representations of the factors: if `g` acts as `(g₁, g₂)` and
-`Δ g = Δ₁ g₁ * Δ₂ g₂`, then `ω(g) (v ⊗ w) = ω(g₁) v ⊗ ω(g₂) w`. -/
+product of the Weil representations of the factors: if {lean}`g` acts as $`(g_1, g_2)` and
+{lean}`Δ g = Δ₁ g₁ * Δ₂ g₂`, then $`\omega(g) (v \otimes w) = \omega(g_1) v \otimes \omega(g_2) w`.
+-/
 theorem weilRep_tmul {G G₁ G₂ : Type*} [Group G] [TopologicalSpace G] [DistribMulAction G W]
     [ContinuousSMul G W] [Group G₁] [TopologicalSpace G₁] [DistribMulAction G₁ W₁]
     [ContinuousSMul G₁ W₁] [Group G₂] [TopologicalSpace G₂] [DistribMulAction G₂ W₂]

@@ -6,41 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Hyperfunction.Plemelj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributions as one-dimensional hyperfunctions on relatively compact open sets
 
-Let `u` be a complex-valued distribution on an open set `Ω ⊆ ℝ`, and let `V` be an open set whose
-closure is a compact subset of `Ω`. For a real test function `χ` on `Ω` equal to one on `V`, the
-Cauchy transform `C(z) = (2πi)⁻¹ ⟨u_t, χ(t) / (t - z)⟩` is holomorphic on `ℂ ∖ ℝ`, and its class in
-the space `B(V) = O(ℂ ∖ ℝ) / O(W(V))` of one-dimensional hyperfunctions on `V`, where
-`W(V) = ℂ ∖ (ℝ ∖ V)`, does not depend on `χ`. This defines a complex-linear map
+Let $`u` be a complex-valued distribution on an open set $`\Omega \subseteq \mathbb{R}`, and let
+$`V` be an open set whose closure is a compact subset of $`\Omega`. For a real test function $`\chi`
+on $`\Omega` equal to one on $`V`, the Cauchy transform
+$`C(z) = (2\pi i)^{-1} \langle u_t, \chi(t) / (t - z) \rangle` is holomorphic on
+$`\mathbb{C} \setminus \mathbb{R}`, and its class in the space
+$`B(V) = O(\mathbb{C} \setminus \mathbb{R}) / O(W(V))` of one-dimensional hyperfunctions on $`V`,
+where $`W(V) = \mathbb{C} \setminus (\mathbb{R} \setminus V)`, does not depend on $`\chi`. This
+defines a complex-linear map
 
-`TauCeti.Hyperfunction.cauchyClass V : 𝓓'(Ω) → B(V)`,
+$`\operatorname{cauchyClass}(V) : \mathcal{D}'(\Omega) \to B(V)`,
 
 the local form of the embedding of distributions into hyperfunctions. Its properties:
 
-* any cutoff equal to one near the points of `V` in the support of `u` computes the class
-  (`TauCeti.Hyperfunction.cauchyClass_eq_mk`); in particular, when `u` has compact support in `ℝ`
-  and `χ` equals one near it, `cauchyClass V u` is the restriction to `V` of the class of the
-  Cauchy representative of `u` on all of `ℝ`;
-* the class vanishes exactly when `u` vanishes on `V`
-  (`TauCeti.Hyperfunction.cauchyClass_eq_zero_iff`), so it determines the restriction of `u` to
-  `V`;
-* it commutes with the restriction maps of hyperfunctions to open subsets `V' ⊆ V`
-  (`TauCeti.Hyperfunction.oneDimBoundaryRestrict_cauchyClass`) and with the restriction of
-  distributions to open subsets `Ω' ⊆ Ω` containing the closure of `V`
-  (`TauCeti.Hyperfunction.cauchyClass_restrictCLM`).
+* any cutoff equal to one near the points of $`V` in the support of $`u` computes the class
+  ({forward}`TauCeti.Hyperfunction.cauchyClass_eq_mk`); in particular, when $`u` has compact support
+  in $`\mathbb{R}` and $`\chi` equals one near it,
+  {forward_lean (ns := TauCeti.Hyperfunction)}`cauchyClass V u` is the restriction to $`V` of the
+  class of the Cauchy representative of $`u` on all of $`\mathbb{R}`;
+* the class vanishes exactly when $`u` vanishes on $`V`
+  ({forward}`TauCeti.Hyperfunction.cauchyClass_eq_zero_iff`), so it determines the restriction of
+  $`u` to $`V`;
+* it commutes with the restriction maps of hyperfunctions to open subsets $`V' \subseteq V`
+  ({forward}`TauCeti.Hyperfunction.oneDimBoundaryRestrict_cauchyClass`) and with the restriction of
+  distributions to open subsets $`\Omega' \subseteq \Omega` containing the closure of $`V`
+  ({forward}`TauCeti.Hyperfunction.cauchyClass_restrictCLM`).
 
-The vanishing criterion reduces to the case of a compactly supported distribution on `ℝ`
-(`Distribution.cauchyTransform_mem_throughReal_iff`) through the extension of `χ u` by zero, which
-has the same Cauchy transform (`Distribution.cauchyTransform_mem_throughReal_iff_of_eqOn_one`).
+The vanishing criterion reduces to the case of a compactly supported distribution on $`\mathbb{R}`
+({name}`Distribution.cauchyTransform_mem_throughReal_iff`) through the extension of $`\chi u` by
+zero, which has the same Cauchy transform
+({name}`Distribution.cauchyTransform_mem_throughReal_iff_of_eqOn_one`).
 
 ## References
 
-* H. Komatsu, *An introduction to the theory of hyperfunctions*, in *Hyperfunctions and
+* H. Komatsu, _An introduction to the theory of hyperfunctions_, in *Hyperfunctions and
   pseudo-differential equations*, Lecture Notes in Mathematics 287 (1973), 3–40, §1.
-* A. Kaneko, *Introduction to hyperfunctions*, Chapter 1.
+* A. Kaneko, _Introduction to hyperfunctions_, Chapter 1.
 -/
 
 public section
@@ -54,11 +62,12 @@ namespace TauCeti.Hyperfunction
 
 variable {Ω : Opens ℝ} (V : Opens ℝ)
 
-/-- The **Cauchy class** on `V` of a complex-valued distribution `u` on `Ω`, for an open set `V`
-whose closure is a compact subset of `Ω`: the class in the space `O(ℂ ∖ ℝ) / O(W(V))` of
-one-dimensional hyperfunctions on `V` of the Cauchy transform `(2πi)⁻¹ ⟨u_t, χ(t) / (t - z)⟩` with
-a cutoff `χ` equal to one on `V`. It does not depend on the cutoff (`cauchyClass_eq_mk`) and it
-determines the restriction of `u` to `V` (`cauchyClass_eq_zero_iff`). -/
+/-- The *Cauchy class* on {lean}`V` of a complex-valued distribution $`u` on {lean}`Ω`, for an open
+set {lean}`V` whose closure is a compact subset of {lean}`Ω`: the class in the space
+$`O(\mathbb{C} \setminus \mathbb{R}) / O(W(V))` of one-dimensional hyperfunctions on {lean}`V` of
+the Cauchy transform $`(2\pi i)^{-1} \langle u_t, \chi(t) / (t - z) \rangle` with a cutoff $`\chi`
+equal to one on {lean}`V`. It does not depend on the cutoff ({forward}`cauchyClass_eq_mk`) and it
+determines the restriction of $`u` to {lean}`V` ({forward}`cauchyClass_eq_zero_iff`). -/
 def cauchyClass (hV : IsCompact (closure (V : Set ℝ))) (hVΩ : closure (V : Set ℝ) ⊆ Ω) :
     𝓓'(Ω, ℂ) →ₗ[ℂ] OneDimBoundaryQuotient V :=
   (throughReal V).mkQ ∘ₗ
@@ -67,9 +76,10 @@ def cauchyClass (hV : IsCompact (closure (V : Set ℝ))) (hVΩ : closure (V : Se
       map_add' u v := Subtype.ext (cauchyTransform_add u v _)
       map_smul' c u := Subtype.ext (cauchyTransform_smul c u _) }
 
-/-- **Independence of the cutoff.** The Cauchy class on `V` of `u` is the class of the Cauchy
-transform of `u` with any cutoff equal to one near the points of `V` in the support of `u`, for
-instance any cutoff equal to one on `V`, or equal to one near a compact support of `u`. -/
+/-- *Independence of the cutoff.* The Cauchy class on {lean}`V` of {lean}`u` is the class of the
+Cauchy transform of {lean}`u` with any cutoff equal to one near the points of {lean}`V` in the
+support of {lean}`u`, for instance any cutoff equal to one on {lean}`V`, or equal to one near a
+compact support of {lean}`u`. -/
 theorem cauchyClass_eq_mk (hV : IsCompact (closure (V : Set ℝ)))
     (hVΩ : closure (V : Set ℝ) ⊆ Ω) (u : 𝓓'(Ω, ℂ)) {χ : 𝓓(Ω, ℝ)}
     (hχ : ∀ᶠ t in 𝓝ˢ ((V : Set ℝ) ∩ dsupport u), χ t = 1) :
@@ -80,8 +90,8 @@ theorem cauchyClass_eq_mk (hV : IsCompact (closure (V : Set ℝ)))
     (nhdsSet_mono (inter_subset_left.trans subset_closure)), hχ] with t h₁ h₂
   rw [h₁, h₂]
 
-/-- The Cauchy class on `V` of `u` is the class of the Cauchy transform of `u` with any cutoff
-equal to one on `V`. -/
+/-- The Cauchy class on {lean}`V` of {lean}`u` is the class of the Cauchy transform of {lean}`u`
+with any cutoff equal to one on {lean}`V`. -/
 theorem cauchyClass_eq_mk_of_eqOn_one (hV : IsCompact (closure (V : Set ℝ)))
     (hVΩ : closure (V : Set ℝ) ⊆ Ω) (u : 𝓓'(Ω, ℂ)) {χ : 𝓓(Ω, ℝ)} (hχ : EqOn χ 1 V) :
     cauchyClass V hV hVΩ u =
@@ -89,8 +99,9 @@ theorem cauchyClass_eq_mk_of_eqOn_one (hV : IsCompact (closure (V : Set ℝ)))
   cauchyClass_eq_mk V hV hVΩ u <|
     eventually_of_mem (V.isOpen.mem_nhdsSet.2 inter_subset_left) fun _ ht ↦ hχ ht
 
-/-- **The Cauchy class determines the distribution on `V`.** The Cauchy class on `V` of `u` is
-zero exactly when `u` vanishes on `V`, that is, when `V` does not meet `dsupport u`. -/
+/-- *The Cauchy class determines the distribution on {lean}`V`.* The Cauchy class on {lean}`V` of
+{lean}`u` is zero exactly when {lean}`u` vanishes on {lean}`V`, that is, when {lean}`V` does not
+meet {lean}`dsupport u`. -/
 theorem cauchyClass_eq_zero_iff (hV : IsCompact (closure (V : Set ℝ)))
     (hVΩ : closure (V : Set ℝ) ⊆ Ω) (u : 𝓓'(Ω, ℂ)) :
     cauchyClass V hV hVΩ u = 0 ↔ Disjoint (V : Set ℝ) (dsupport u) := by
@@ -99,8 +110,8 @@ theorem cauchyClass_eq_zero_iff (hV : IsCompact (closure (V : Set ℝ)))
   rw [cauchyClass_eq_mk_of_eqOn_one V hV hVΩ u hχV, Submodule.Quotient.mk_eq_zero,
     cauchyTransform_mem_throughReal_iff_of_eqOn_one u hχV]
 
-/-- **Restriction of hyperfunctions.** For an open `V' ⊆ V`, the restriction to `V'` of the Cauchy
-class on `V` of `u` is the Cauchy class on `V'` of `u`. -/
+/-- *Restriction of hyperfunctions.* For an open $`V' \subseteq V`, the restriction to {lean}`V'` of
+the Cauchy class on {lean}`V` of {lean}`u` is the Cauchy class on {lean}`V'` of {lean}`u`. -/
 @[simp]
 theorem oneDimBoundaryRestrict_cauchyClass (hV : IsCompact (closure (V : Set ℝ)))
     (hVΩ : closure (V : Set ℝ) ⊆ Ω) {V' : Opens ℝ} (h : V' ≤ V) (u : 𝓓'(Ω, ℂ)) :
@@ -112,8 +123,9 @@ theorem oneDimBoundaryRestrict_cauchyClass (hV : IsCompact (closure (V : Set ℝ
   rw [cauchyClass_eq_mk_of_eqOn_one V hV hVΩ u hχV, oneDimBoundaryRestrict_mk,
     cauchyClass_eq_mk_of_eqOn_one V' _ _ u (hχV.mono h)]
 
-/-- **Restriction of distributions.** For an open `Ω' ⊆ Ω` containing the closure of `V`, the
-Cauchy class on `V` of the restriction `u|_{Ω'}` is the Cauchy class on `V` of `u`. -/
+/-- *Restriction of distributions.* For an open $`\Omega' \subseteq \Omega` containing the closure
+of {lean}`V`, the Cauchy class on {lean}`V` of the restriction $`u|_{\Omega'}` is the Cauchy class
+on {lean}`V` of {lean}`u`. -/
 @[simp]
 theorem cauchyClass_restrictCLM (hV : IsCompact (closure (V : Set ℝ))) {Ω' : Opens ℝ}
     (hΩ : Ω' ≤ Ω) (hVΩ' : closure (V : Set ℝ) ⊆ Ω') (u : 𝓓'(Ω, ℂ)) :

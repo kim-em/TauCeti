@@ -7,32 +7,38 @@ module
 
 public import TauCeti.Analysis.Holder.OpenSet.Closure
 import TauCeti.Analysis.Holder.CompLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Postcomposition with a linear map on `C^{k,α}(Ω)`
+# Postcomposition with a linear map on $`C^{k,\alpha}(\Omega)`
 
-For an open set `Ω` and a continuous linear map `g : F →L[ℝ] G`, postcomposition `f ↦ g ∘ f` maps
-`C^{k,α}(Ω, F)` to `C^{k,α}(Ω, G)` with operator norm at most `‖g‖`
-(`TauCeti.CkHolderSpaceOn.compLeftL`): every derivative field of `g ∘ f` is `g` applied to the
-corresponding field of `f`. This is the local counterpart of `TauCeti.CkHolderSpace.compLeftL` on
-the whole space. With `g` a coordinate projection or a coordinate inclusion it reduces maps into a
-finite product to their components, and from order one on it commutes with the values on the
-closure of a convex open set (`TauCeti.CkHolderSpaceOn.closureExtend_compLeftL`), so it preserves
-boundary conditions defined by those values.
+For an open set $`\Omega` and a continuous linear map $`g` from $`F` to $`G` over $`\mathbb{R}`,
+postcomposition $`f \mapsto g \circ f` maps $`C^{k,\alpha}(\Omega, F)` to $`C^{k,\alpha}(\Omega, G)`
+with operator norm at most $`\|g\|` ({forward}`TauCeti.CkHolderSpaceOn.compLeftL`): every derivative
+field of $`g \circ f` is $`g` applied to the corresponding field of $`f`. This is the local
+counterpart of {name}`TauCeti.CkHolderSpace.compLeftL` on the whole space. With $`g` a coordinate
+projection or a coordinate inclusion it reduces maps into a finite product to their components, and
+from order one on it commutes with the values on the closure of a convex open set
+({forward}`TauCeti.CkHolderSpaceOn.closureExtend_compLeftL`), so it preserves boundary conditions
+defined by those values.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.compLeftL`: postcomposition with `g`, with
-  `TauCeti.CkHolderSpaceOn.compLeftL_apply`, `TauCeti.CkHolderSpaceOn.iteratedFDeriv_compLeftL`
-  and the bound `TauCeti.CkHolderSpaceOn.norm_compLeftL_le`.
-* `TauCeti.CkHolderSpaceOn.extend_compLeftL_eventuallyEq`: near each point of `Ω`, the extension by
-  zero of `g ∘ f` is `g` after that of `f`.
-* `TauCeti.CkHolderSpaceOn.closureExtend_compLeftL`: the values on the closure of `g ∘ f` are `g`
-  applied to those of `f`.
-* `TauCeti.CkHolderSpaceOn.ext_compLeftL_proj`: an element of `C^{k,α}(Ω, ι → F)` is determined by
-  its coordinates, and `TauCeti.CkHolderSpaceOn.compLeftL_proj_sum_compLeftL_single` and
-  `TauCeti.CkHolderSpaceOn.sum_compLeftL_single_compLeftL_proj`: taking coordinates and putting
-  them back with the coordinate inclusions are inverse.
+* {forward}`TauCeti.CkHolderSpaceOn.compLeftL`: postcomposition with $`g`, with
+  {forward}`TauCeti.CkHolderSpaceOn.compLeftL_apply`,
+  {forward}`TauCeti.CkHolderSpaceOn.iteratedFDeriv_compLeftL` and the bound
+  {forward}`TauCeti.CkHolderSpaceOn.norm_compLeftL_le`.
+* {forward}`TauCeti.CkHolderSpaceOn.extend_compLeftL_eventuallyEq`: near each point of $`\Omega`,
+  the extension by zero of $`g \circ f` is $`g` after that of $`f`.
+* {forward}`TauCeti.CkHolderSpaceOn.closureExtend_compLeftL`: the values on the closure of
+  $`g \circ f` are $`g` applied to those of $`f`.
+* {forward}`TauCeti.CkHolderSpaceOn.ext_compLeftL_proj`: an element of
+  $`C^{k,\alpha}(\Omega, \iota \to F)` is determined by its coordinates, and
+  {forward}`TauCeti.CkHolderSpaceOn.compLeftL_proj_sum_compLeftL_single` and
+  {forward}`TauCeti.CkHolderSpaceOn.sum_compLeftL_single_compLeftL_proj`: taking coordinates and
+  putting them back with the coordinate inclusions are inverse.
 -/
 
 public section
@@ -62,7 +68,7 @@ private theorem holderOnWith_iteratedFDeriv_comp_left (g : F →L[ℝ] G)
   g.holderOnWith_iteratedFDeriv_comp_left Ω.isOpen f.contDiffOn_extend
     f.holderOnWith_iteratedFDeriv_extend
 
-/-- Postcomposition of an element of `C^{k,α}(Ω)` with a continuous linear map. -/
+/-- Postcomposition of an element of $`C^{k,\alpha}(\Omega)` with a continuous linear map. -/
 private def compLeft (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α Ω F) : CkHolderSpaceOn k α Ω G :=
   ofContDiffOn (fun y ↦ g (f.extend y)) (g.contDiff.comp_contDiffOn f.contDiffOn_extend)
     (fun i hi ↦ ⟨‖g‖ * ‖f‖, fun x ↦ by
@@ -76,12 +82,12 @@ private theorem compLeft_apply (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α Ω 
   unfold compLeft
   exact (ofContDiffOn_apply _ _ _ _ x).trans (by rw [extend_apply])
 
-/-- The function `g ∘ f.extend` represents `g ∘ f` on `Ω`. -/
+/-- The function {lean}`g ∘ f.extend` represents $`g \circ f` on {lean}`Ω`. -/
 private theorem comp_extend_apply (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α Ω F) (x : Ω) :
     g (f.extend x) = compLeft g f x := by
   rw [compLeft_apply, extend_apply]
 
-/-- Postcomposition with `g` multiplies the norm by at most `‖g‖`. -/
+/-- Postcomposition with {lean}`g` multiplies the norm by at most $`\|g\|`. -/
 private theorem norm_compLeft_le (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α Ω F) :
     ‖compLeft g f‖ ≤ ‖g‖ * ‖f‖ := by
   have hfield (i : Fin (k + 1)) (x : Ω) :
@@ -100,8 +106,8 @@ private theorem norm_compLeft_le (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α �
     (fun i ↦ by positivity) hfield htop).trans_eq ?_
   rw [norm_eq f, mul_add, Finset.mul_sum, NNReal.coe_mul, coe_nnNorm]
 
-/-- Postcomposition with a continuous linear map `g` of the values, as a bounded linear operator
-from `C^{k,α}(Ω, F)` to `C^{k,α}(Ω, G)`. -/
+/-- Postcomposition with a continuous linear map {lean}`g` of the values, as a bounded linear
+operator from $`C^{k,\alpha}(\Omega, F)` to $`C^{k,\alpha}(\Omega, G)`. -/
 def compLeftL (g : F →L[ℝ] G) : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderSpaceOn k α Ω G :=
   LinearMap.mkContinuous
     { toFun := compLeft g
@@ -109,25 +115,25 @@ def compLeftL (g : F →L[ℝ] G) : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolder
       map_smul' c f := ext fun x ↦ by simp [compLeft_apply, coe_smul] }
     ‖g‖ (norm_compLeft_le g)
 
-/-- The values of `g ∘ f` are `g` applied to the values of `f`. -/
+/-- The values of $`g \circ f` are {lean}`g` applied to the values of {lean}`f`. -/
 @[simp]
 theorem compLeftL_apply (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α Ω F) (x : Ω) :
     compLeftL g f x = g (f x) :=
   compLeft_apply g f x
 
-/-- The underlying function of `g ∘ f` is `g` after that of `f`. -/
+/-- The underlying function of $`g \circ f` is {lean}`g` after that of {lean}`f`. -/
 theorem coe_compLeftL (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α Ω F) :
     ⇑(compLeftL g f) = g ∘ f :=
   funext (compLeftL_apply g f)
 
-/-- Near each point of `Ω`, the extension by zero of `g ∘ f` is `g` after the extension by zero of
-`f`. -/
+/-- Near each point of {lean}`Ω`, the extension by zero of $`g \circ f` is {lean}`g` after the
+extension by zero of {lean}`f`. -/
 theorem extend_compLeftL_eventuallyEq (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α Ω F) {x : E}
     (hx : x ∈ Ω) : (compLeftL g f).extend =ᶠ[nhds x] fun y ↦ g (f.extend y) := by
   filter_upwards [Ω.isOpen.mem_nhds hx] with y hy
   rw [extend_apply_of_mem _ hy, compLeftL_apply, extend_apply_of_mem _ hy]
 
-/-- The derivative fields of `g ∘ f` are those of `f` followed by `g`. -/
+/-- The derivative fields of $`g \circ f` are those of {lean}`f` followed by {lean}`g`. -/
 @[simp]
 theorem iteratedFDeriv_compLeftL (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α Ω F)
     (i : Fin (k + 1)) (x : Ω) :
@@ -137,7 +143,7 @@ theorem iteratedFDeriv_compLeftL (g : F →L[ℝ] G) (f : CkHolderSpaceOn k α �
         ((compLeft_apply g f y).trans (compLeftL_apply g f y).symm),
     iteratedFDeriv_comp_left g f (Nat.lt_succ_iff.1 i.isLt) x, iteratedFDeriv_extend]
 
-/-- The operator norm of postcomposition with `g` is at most `‖g‖`. -/
+/-- The operator norm of postcomposition with {lean}`g` is at most $`\|g\|`. -/
 theorem norm_compLeftL_le (g : F →L[ℝ] G) :
     ‖compLeftL (k := k) (α := α) (Ω := Ω) g‖ ≤ ‖g‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg g) _
@@ -165,14 +171,15 @@ theorem compLeftL_sum {ι : Type*} (s : Finset ι) (g : ι → F →L[ℝ] G)
     compLeftL (∑ i ∈ s, g i) f = ∑ i ∈ s, compLeftL (g i) f :=
   ext fun _ ↦ by simp
 
-/-- Postcomposition with `g` and then with `g'` is postcomposition with `g' ∘ g`. -/
+/-- Postcomposition with {lean}`g` and then with {lean}`g'` is postcomposition with $`g' \circ g`.
+-/
 @[simp]
 theorem compLeftL_compLeftL (g : F →L[ℝ] G) (g' : G →L[ℝ] G') (f : CkHolderSpaceOn k α Ω F) :
     compLeftL g' (compLeftL g f) = compLeftL (g'.comp g) f :=
   ext fun _ ↦ by simp
 
 /-- From order one on, on a convex open set and with complete values, the values on the closure of
-`g ∘ f` are `g` applied to those of `f`. -/
+$`g \circ f` are {lean}`g` applied to those of {lean}`f`. -/
 theorem closureExtend_compLeftL [CompleteSpace F] (hΩ : Convex ℝ (Ω : Set E)) (g : F →L[ℝ] G)
     (f : CkHolderSpaceOn (k + 1) α Ω F) {x : E} (hx : x ∈ closure (Ω : Set E)) :
     (compLeftL g f).closureExtend x = g (f.closureExtend x) :=
@@ -187,7 +194,7 @@ section Pi
 
 variable {ι : Type*} [Fintype ι]
 
-/-- An element of `C^{k,α}(Ω, ι → F)` is determined by its coordinates. -/
+/-- An element of $`C^{k,\alpha}(\Omega, \iota \to F)` is determined by its coordinates. -/
 theorem ext_compLeftL_proj {f f' : CkHolderSpaceOn k α Ω (ι → F)}
     (h : ∀ i, compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ F) i) f =
       compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ F) i) f') :
@@ -196,15 +203,15 @@ theorem ext_compLeftL_proj {f f' : CkHolderSpaceOn k α Ω (ι → F)}
 
 variable [DecidableEq ι]
 
-/-- The `i`-th coordinate of the element of `C^{k,α}(Ω, ι → F)` with coordinates `f j` is
-`f i`. -/
+/-- The {lean}`i`-th coordinate of the element of $`C^{k,\alpha}(\Omega, \iota \to F)` with
+coordinates {lean}`fun j ↦ f j` is {lean}`f i`. -/
 theorem compLeftL_proj_sum_compLeftL_single (f : ι → CkHolderSpaceOn k α Ω F) (i : ι) :
     compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ F) i)
       (∑ j, compLeftL (.single ℝ (fun _ ↦ F) j) (f j)) = f i :=
   ext fun x ↦ by simp [Pi.single_apply]
 
-/-- An element of `C^{k,α}(Ω, ι → F)` is the sum of its coordinates, each put back in its
-place. -/
+/-- An element of $`C^{k,\alpha}(\Omega, \iota \to F)` is the sum of its coordinates, each put back
+in its place. -/
 theorem sum_compLeftL_single_compLeftL_proj (f : CkHolderSpaceOn k α Ω (ι → F)) :
     ∑ i, compLeftL (.single ℝ (fun _ ↦ F) i)
       (compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ F) i) f) = f :=

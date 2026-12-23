@@ -15,69 +15,81 @@ import TauCeti.Topology.MetricSpace.Bounded
 import TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch
 import TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder spaces `C^{k,α}(Ω)` and interpolation inequalities on a bounded Lipschitz domain
+# Hölder spaces $`C^{k,\alpha}(\Omega)` and interpolation inequalities on a bounded Lipschitz domain
 
-On a convex open set, the derivative fields of an element of `C^{k,α}(Ω)` below the top order are
-`α`-Hölder for `α ≤ 1`, by the mean value inequality, and so `C^{k+1,α}(Ω) ⊆ C^{k,α}(Ω)`
-(`TauCeti.CkHolderSpaceOn.inclusionSuccL`). On a general open set this fails across a slit, even
-when the set is connected (`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_arg`). This file proves
-both statements on a bounded Lipschitz domain, which need not be convex: nearby points of such a
-domain are joined inside it by three segments of total length comparable to their
-distance (`Set.IsLipschitzDomain.exists_segment_chain`), and the mean value inequality along them
-bounds the increments of each lower derivative field at small scales. The same Hölder bounds give
-the order-`k` Leibniz estimate `‖B (f, g)‖_{C^{k,α}(Ω)} ≤ C ‖B‖ ‖f‖_{C^{k,α}(Ω)} ‖g‖_{C^{k,α}(Ω)}`
-for a continuous bilinear map `B`, so that coefficients in `C^{k,α}(Ω)` act on `C^{k,α}(Ω)` by
-bounded multiplication. The domains of the global Schauder theory, bounded domains with
-`C^{k,α}` boundary for `k ≥ 1`, are bounded Lipschitz domains.
+On a convex open set, the derivative fields of an element of $`C^{k,\alpha}(\Omega)` below the top
+order are $`\alpha`-Hölder for $`\alpha \le 1`, by the mean value inequality, and so
+$`C^{k+1,\alpha}(\Omega) \subseteq C^{k,\alpha}(\Omega)`
+({name}`TauCeti.CkHolderSpaceOn.inclusionSuccL`). On a general open set this fails across a slit,
+even when the set is connected
+({name (scope := "TauCeti.Analysis.Holder.OpenSet.SlitAnnulus")}`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_arg`).
+This file proves both statements on a bounded Lipschitz domain, which need not be convex: nearby
+points of such a domain are joined inside it by three segments of total length comparable to their
+distance ({name}`Set.IsLipschitzDomain.exists_segment_chain`), and the mean value inequality along
+them bounds the increments of each lower derivative field at small scales. The same Hölder bounds
+give the order-$`k` Leibniz estimate
+$`\|B(f, g)\|_{C^{k,\alpha}(\Omega)} \le C \|B\| \|f\|_{C^{k,\alpha}(\Omega)} \|g\|_{C^{k,\alpha}(\Omega)}`
+for a continuous bilinear map $`B`, so that coefficients in $`C^{k,\alpha}(\Omega)` act on
+$`C^{k,\alpha}(\Omega)` by bounded multiplication. The domains of the global Schauder theory,
+bounded domains with $`C^{k,\alpha}` boundary for $`k \ge 1`, are bounded Lipschitz domains.
 
-The same geometry gives the interpolation inequalities up to the boundary: for `u` of class `C²`
-on `Ω` with `‖u‖ ≤ M` and `D²u` `α`-Hölder with constant `V` on `Ω`, and every `0 < ε ≤ 1`,
+The same geometry gives the interpolation inequalities up to the boundary: for $`u` of class $`C^2`
+on $`\Omega` with $`\|u\| \le M` and $`D^2u` $`\alpha`-Hölder with constant $`V` on $`\Omega`, and
+every $`0 < \varepsilon \le 1`,
 
-`‖Du(x)‖ ≤ C (ε⁻¹ M + ε^(1 + α) V)` and `‖D²u(x)‖ ≤ C (ε⁻² M + ε^α V)` for `x ∈ Ω`,
+$`\|Du(x)\| \le C (\varepsilon^{-1} M + \varepsilon^{1 + \alpha} V)` and
+$`\|D^2u(x)\| \le C (\varepsilon^{-2} M + \varepsilon^{\alpha} V)` for $`x \in \Omega`,
 
-with `C` depending only on `Ω`. The interior forms (`HolderOnWith.norm_fderiv_le_of_contDiffOn`,
-`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn`) need a ball of radius comparable to `ε`
-about `x` inside `Ω`. Near the boundary, `B(x, ε)` still contains a ball in `Ω` of radius
-comparable to `ε` (the interior corkscrew condition,
-`Set.IsLipschitzDomain.exists_closedBall_subset_inter_ball`); the Hölder bound on `D²u` carries the
-Hessian estimate from its centre back to `x`, and the mean value inequality along a short chain of
-segments in `Ω` carries the gradient estimate. With `ε` small, these bounds let a global Schauder
-estimate absorb the norms of `Du` and `D²u` on its right side, leaving only the supremum of
-`‖u‖` there.
+with $`C` depending only on $`\Omega`. The interior forms
+({name}`HolderOnWith.norm_fderiv_le_of_contDiffOn`,
+{name}`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn`) need a ball of radius comparable to
+$`\varepsilon` about $`x` inside $`\Omega`. Near the boundary, $`B(x, \varepsilon)` still contains a
+ball in $`\Omega` of radius comparable to $`\varepsilon` (the interior corkscrew condition,
+{name}`Set.IsLipschitzDomain.exists_closedBall_subset_inter_ball`); the Hölder bound on $`D^2u`
+carries the Hessian estimate from its centre back to $`x`, and the mean value inequality along a
+short chain of segments in $`\Omega` carries the gradient estimate. With $`\varepsilon` small, these
+bounds let a global Schauder estimate absorb the norms of $`Du` and $`D^2u` on its right side,
+leaving only the supremum of $`\|u\|` there.
 
 ## Main declarations
 
-* `Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`: there is a constant `C`,
-  depending only on `Ω` and `α`, such that every map with `‖g‖ ≤ M` and `‖fderiv ℝ g‖ ≤ L` on
-  `Ω` is `α`-Hölder on `Ω` with constant `C (L + M)`.
-* `Set.IsLipschitzDomain.exists_holderOnWith_of_holderOnWith_fderiv`: a bounded differentiable map
-  on `Ω` with Hölder derivative is `α`-Hölder on `Ω`.
-* `Set.HasLipschitzGraphBoundary.exists_holderOnWith_and_holderOnWith_fderiv_of_norm_le`: on a
-  bounded set `Ω` with Lipschitz graph boundary, bounds `N` on `‖φ‖`, `‖Dφ‖` and `‖D²φ‖` on `Ω`
-  make `φ` and `Dφ` `α`-Hölder on `Ω` with constant `C N`.
-* `Set.IsLipschitzDomain.exists_norm_iteratedFDeriv_two_le` and
-  `Set.IsLipschitzDomain.exists_norm_fderiv_le`: the interpolation inequalities for the Hessian
-  and the gradient on a bounded Lipschitz domain.
-* `TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`: there is a
-  constant `C`, depending only on `Ω` and `α`, such that every derivative field through order `k`
-  of every `f ∈ C^{k,α}(Ω)` is `α`-Hölder on `Ω` with constant `C ‖f‖`.
-* `TauCeti.CkHolderSpaceOn.inclusionSuccLOfIsLipschitzDomain`: the inclusion
-  `C^{k+1,α}(Ω) → C^{k,α}(Ω)` as a continuous linear map, built by
-  `TauCeti.CkHolderSpaceOn.inclusionSuccLOfHolderOnWith` from that constant.
-* `ContinuousLinearMap.compCkHolderOn₂OfIsLipschitzDomain`: pointwise application of a continuous
-  bilinear map `B` to `C^{k,α}(Ω)`, as a continuous bilinear map, built by
-  `ContinuousLinearMap.compCkHolderOn₂OfHolderOnWith` from that constant.
-* `ContinuousLinearMap.exists_norm_compCkHolderOn₂OfIsLipschitzDomain_apply_le`: the order-`k`
-  Leibniz estimate on a bounded Lipschitz domain, with a constant independent of `B` and of the
-  factors.
+* {forward}`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`: there is a constant $`C`,
+  depending only on $`\Omega` and $`\alpha`, such that every map with $`\|g\| \le M` and
+  $`\|\operatorname{fderiv}(\mathbb{R}, g)\| \le L` on $`\Omega` is $`\alpha`-Hölder on $`\Omega`
+  with constant $`C(L + M)`.
+* {forward}`Set.IsLipschitzDomain.exists_holderOnWith_of_holderOnWith_fderiv`: a bounded
+  differentiable map on $`\Omega` with Hölder derivative is $`\alpha`-Hölder on $`\Omega`.
+* {forward}`Set.HasLipschitzGraphBoundary.exists_holderOnWith_and_holderOnWith_fderiv_of_norm_le`:
+  on a bounded set $`\Omega` with Lipschitz graph boundary, bounds $`N` on $`\|\varphi\|`,
+  $`\|D\varphi\|` and $`\|D^2\varphi\|` on $`\Omega` make $`\varphi` and $`D\varphi`
+  $`\alpha`-Hölder on $`\Omega` with constant $`C N`.
+* {forward}`Set.IsLipschitzDomain.exists_norm_iteratedFDeriv_two_le` and
+  {forward}`Set.IsLipschitzDomain.exists_norm_fderiv_le`: the interpolation inequalities for the
+  Hessian and the gradient on a bounded Lipschitz domain.
+* {forward}`TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`: there
+  is a constant $`C`, depending only on $`\Omega` and $`\alpha`, such that every derivative field
+  through order $`k` of every $`f \in C^{k,\alpha}(\Omega)` is $`\alpha`-Hölder on $`\Omega` with
+  constant $`C \|f\|`.
+* {forward}`TauCeti.CkHolderSpaceOn.inclusionSuccLOfIsLipschitzDomain`: the inclusion
+  $`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)` as a continuous linear map, built by
+  {name}`TauCeti.CkHolderSpaceOn.inclusionSuccLOfHolderOnWith` from that constant.
+* {forward}`ContinuousLinearMap.compCkHolderOn₂OfIsLipschitzDomain`: pointwise application of a
+  continuous bilinear map $`B` to $`C^{k,\alpha}(\Omega)`, as a continuous bilinear map, built by
+  {name}`ContinuousLinearMap.compCkHolderOn₂OfHolderOnWith` from that constant.
+* {forward}`ContinuousLinearMap.exists_norm_compCkHolderOn₂OfIsLipschitzDomain_apply_le`: the
+  order-$`k` Leibniz estimate on a bounded Lipschitz domain, with a constant independent of $`B` and
+  of the factors.
 
 ## References
 
-* D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 4.1, and Section 6.8 (Lemma 6.35: the global interpolation inequalities, there on
-  domains with `C^{k,α}` boundary).
+  domains with $`C^{k,\alpha}` boundary).
 -/
 
 public section
@@ -94,11 +106,12 @@ variable {α : ℝ≥0} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] 
 
 namespace Set.IsLipschitzDomain
 
-/-- On a bounded Lipschitz domain and for `α ≤ 1`, there is a constant `C`, depending only on `Ω`
-and `α`, such that every map `g` differentiable on `Ω` with `‖g‖ ≤ M` and `‖fderiv ℝ g‖ ≤ L` on
-`Ω` is `α`-Hölder on `Ω` with constant `C (L + M)`. On a convex set the mean value inequality
-gives this directly (`Convex.lipschitzOnWith_of_nnNorm_fderiv_le` and
-`LipschitzOnWith.holderOnWith_of_norm_le`). -/
+/-- On a bounded Lipschitz domain and for $`\alpha \le 1`, there is a constant $`C`, depending only
+on {lean}`Ω` and {lean}`α`, such that every map $`g` differentiable on {lean}`Ω` with $`\|g\| \le M`
+and $`\|\operatorname{fderiv}(\mathbb{R}, g)\| \le L` on {lean}`Ω` is {lean}`α`-Hölder on {lean}`Ω`
+with constant $`C(L + M)`. On a convex set the mean value inequality gives this directly
+({name}`Convex.lipschitzOnWith_of_nnNorm_fderiv_le` and
+{name}`LipschitzOnWith.holderOnWith_of_norm_le`). -/
 theorem exists_holderOnWith_of_norm_fderiv_le {Ω : Set E} (hΩ : Ω.IsLipschitzDomain E')
     (hb : Bornology.IsBounded Ω) (hα : α ≤ 1) :
     ∃ C : ℝ≥0, ∀ {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {g : E → G} {M L : ℝ≥0},
@@ -121,10 +134,10 @@ theorem exists_holderOnWith_of_norm_fderiv_le {Ω : Set E} (hΩ : Ω.IsLipschitz
       (Real.rpow_nonneg δ.coe_nonneg (1 - (α : ℝ))),
     mul_nonneg L.coe_nonneg (Real.rpow_nonneg δ.coe_nonneg (-(α : ℝ)))]
 
-/-- On a bounded Lipschitz domain and for `α ≤ 1`, a map `g` that is differentiable and bounded on
-`Ω`, with `fderiv ℝ g` Hölder on `Ω` for some exponent, is `α`-Hölder on `Ω`: its derivative is
-bounded, being Hölder on a bounded set, so
-`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le` applies. -/
+/-- On a bounded Lipschitz domain and for $`\alpha \le 1`, a map {lean}`g` that is differentiable
+and bounded on {lean}`Ω`, with {lean}`fderiv ℝ g` Hölder on {lean}`Ω` for some exponent, is
+{lean}`α`-Hölder on {lean}`Ω`: its derivative is bounded, being Hölder on a bounded set, so
+{name}`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le` applies. -/
 theorem exists_holderOnWith_of_holderOnWith_fderiv {Ω : Set E} (hΩ : Ω.IsLipschitzDomain E')
     (hb : Bornology.IsBounded Ω) (hα : α ≤ 1) {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {g : E → G} {M : ℝ} {β K : ℝ≥0} (hd : ∀ x ∈ Ω, DifferentiableAt ℝ g x)
@@ -136,17 +149,18 @@ theorem exists_holderOnWith_of_holderOnWith_fderiv {Ω : Set E} (hΩ : Ω.IsLips
     (fun x hx => (hM x hx).trans (Real.le_coe_toNNReal _))
     fun x hx => (hL _ (Set.mem_image_of_mem _ hx)).trans (Real.le_coe_toNNReal _)⟩
 
-/-- **Interpolation inequality for the Hessian on a bounded Lipschitz domain.** There is a
-constant `C`, depending only on `Ω`, such that for every `u` of class `C²` on `Ω` with `‖u‖ ≤ M`
-on `Ω` and `D²u` `α`-Hölder with constant `V` on `Ω`, and every `0 < ε ≤ 1`,
+/-- *Interpolation inequality for the Hessian on a bounded Lipschitz domain.* There is a constant
+$`C`, depending only on {lean}`Ω`, such that for every $`u` of class $`C^2` on {lean}`Ω` with
+$`\|u\| \le M` on {lean}`Ω` and $`D^2u` $`\alpha`-Hölder with constant $`V` on {lean}`Ω`, and every
+$`0 < \varepsilon \le 1`,
 
-`‖D²u(x)‖ ≤ C (ε⁻² M + ε^α V)` for every `x ∈ Ω`.
+$`\|D^2u(x)\| \le C (\varepsilon^{-2} M + \varepsilon^{\alpha} V)` for every $`x \in \Omega`.
 
-Compare `HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn`, the same bound at the centre of
-a ball contained in the set: by the interior corkscrew condition
-(`Set.IsLipschitzDomain.exists_closedBall_subset_inter_ball`), the ball `B(x, ε)` contains a ball in
-`Ω` of radius comparable to `ε`, and the Hölder bound on `D²u` carries the estimate at its centre
-back to `x`. -/
+Compare {name}`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn`, the same bound at the centre
+of a ball contained in the set: by the interior corkscrew condition
+({name}`Set.IsLipschitzDomain.exists_closedBall_subset_inter_ball`), the ball $`B(x, \varepsilon)`
+contains a ball in {lean}`Ω` of radius comparable to $`\varepsilon`, and the Hölder bound on $`D^2u`
+carries the estimate at its centre back to $`x`. -/
 theorem exists_norm_iteratedFDeriv_two_le {Ω : Set E} (hΩ : Ω.IsLipschitzDomain E')
     (hb : Bornology.IsBounded Ω) :
     ∃ C : ℝ≥0, ∀ {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {u : E → F}
@@ -183,18 +197,19 @@ theorem exists_norm_iteratedFDeriv_two_le {Ω : Set E} (hΩ : Ω.IsLipschitzDoma
     _ ≤ (8 / c ^ 2 + 4) * (M / ε ^ 2 + V * ε ^ (α : ℝ)) := by
         nlinarith [mul_nonneg (by positivity : (0 : ℝ) ≤ 8 / c ^ 2) hεα]
 
-/-- **Interpolation inequality for the gradient on a bounded Lipschitz domain.** There is a
-constant `C`, depending only on `Ω`, such that for every `u` of class `C²` on `Ω` with `‖u‖ ≤ M`
-on `Ω` and `D²u` `α`-Hölder with constant `V` on `Ω`, and every `0 < ε ≤ 1`,
+/-- *Interpolation inequality for the gradient on a bounded Lipschitz domain.* There is a constant
+$`C`, depending only on {lean}`Ω`, such that for every $`u` of class $`C^2` on {lean}`Ω` with
+$`\|u\| \le M` on {lean}`Ω` and $`D^2u` $`\alpha`-Hölder with constant $`V` on {lean}`Ω`, and every
+$`0 < \varepsilon \le 1`,
 
-`‖Du(x)‖ ≤ C (ε⁻¹ M + ε^(1 + α) V)` for every `x ∈ Ω`.
+$`\|Du(x)\| \le C (\varepsilon^{-1} M + \varepsilon^{1 + \alpha} V)` for every $`x \in \Omega`.
 
-Compare `HolderOnWith.norm_fderiv_le_of_contDiffOn`, the same bound at the centre of a ball
-contained in the set. Here the bound at the centre `y` of a ball in `Ω ∩ B(x, ε)`
-(`Set.IsLipschitzDomain.exists_closedBall_subset_inter_ball`) is carried back to `x` along a chain
-of segments in `Ω` of length comparable to `‖x - y‖`
-(`Set.IsLipschitzDomain.exists_dist_le_of_norm_fderiv_le`), on which `‖D²u‖` is bounded by
-`Set.IsLipschitzDomain.exists_norm_iteratedFDeriv_two_le`. -/
+Compare {name}`HolderOnWith.norm_fderiv_le_of_contDiffOn`, the same bound at the centre of a ball
+contained in the set. Here the bound at the centre $`y` of a ball in
+$`\Omega \cap B(x, \varepsilon)` ({name}`Set.IsLipschitzDomain.exists_closedBall_subset_inter_ball`)
+is carried back to $`x` along a chain of segments in {lean}`Ω` of length comparable to $`\|x - y\|`
+({name}`Set.IsLipschitzDomain.exists_dist_le_of_norm_fderiv_le`), on which $`\|D^2u\|` is bounded by
+{name}`Set.IsLipschitzDomain.exists_norm_iteratedFDeriv_two_le`. -/
 theorem exists_norm_fderiv_le {Ω : Set E} (hΩ : Ω.IsLipschitzDomain E')
     (hb : Bornology.IsBounded Ω) :
     ∃ C : ℝ≥0, ∀ {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {u : E → F}
@@ -256,12 +271,15 @@ namespace Set.HasLipschitzGraphBoundary
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [ProperSpace F]
 
-/-- On a bounded set `Ω` with Lipschitz graph boundary in a real inner product space of dimension
-`n + 1`, and for `α ≤ 1`, there is a constant `C`, depending only on `Ω` and `α`, such that every
-`φ` that is `C²` at each point of `Ω` with `‖φ‖`, `‖Dφ‖` and `‖D²φ‖` bounded by `N` on `Ω` has `φ`
-and `Dφ` `α`-Hölder on `Ω` with constant `C N`. Such a set is a Lipschitz domain
-(`Set.HasLipschitzGraphBoundary.isLipschitzDomain`), so this is
-`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le` applied to `φ` and `Dφ`. -/
+/-- On a bounded set {lean}`Ω` with Lipschitz graph boundary in a real inner product space of
+dimension $`n + 1`, and for $`\alpha \le 1`, there is a constant $`C`, depending only on {lean}`Ω`
+and {lean}`α`, such that every $`\varphi` that is $`C^2` at each point of {lean}`Ω` with
+$`\|\varphi\|`, $`\|D\varphi\|` and $`\|D^2\varphi\|` bounded by $`N` on {lean}`Ω` has $`\varphi`
+and $`D\varphi` {lean}`α`-Hölder on {lean}`Ω` with constant $`C N`. Such a set is a Lipschitz domain
+({name}`Set.HasLipschitzGraphBoundary.isLipschitzDomain`), so this is
+{name}`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le` applied to $`\varphi` and
+$`D\varphi`.
+-/
 theorem exists_holderOnWith_and_holderOnWith_fderiv_of_norm_le {n : ℕ}
     (hF : Module.finrank ℝ F = n + 1) {Ω : Set F} (hbdry : Ω.HasLipschitzGraphBoundary)
     (hΩ : Bornology.IsBounded Ω) (hα1 : α ≤ 1) :
@@ -293,10 +311,11 @@ namespace CkHolderSpaceOn
 
 variable {k : ℕ} {Ω : Opens E} {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- On a bounded Lipschitz domain and for `α ≤ 1`, there is a constant `C`, depending only on `Ω`
-and `α`, such that for every `f ∈ C^{k,α}(Ω)` and every function `g` agreeing with `f` on `Ω`,
-each iterated derivative of `g` through order `k` is `α`-Hölder on `Ω` with constant `C ‖f‖`.
-Compare `TauCeti.CkHolderSpaceOn.holderOnWith_iteratedFDeriv_of_le`, with constant `3 ‖f‖`, on a
+/-- On a bounded Lipschitz domain and for $`\alpha \le 1`, there is a constant $`C`, depending only
+on {lean}`Ω` and {lean}`α`, such that for every $`f \in C^{k,\alpha}(\Omega)` and every function
+$`g` agreeing with $`f` on {lean}`Ω`, each iterated derivative of $`g` through order $`k` is
+{lean}`α`-Hölder on {lean}`Ω` with constant $`C \|f\|`. Compare
+{name}`TauCeti.CkHolderSpaceOn.holderOnWith_iteratedFDeriv_of_le`, with constant $`3 \|f\|`, on a
 convex open set. -/
 theorem exists_holderOnWith_iteratedFDeriv_of_isLipschitzDomain
     (hΩ : (Ω : Set E).IsLipschitzDomain E') (hb : Bornology.IsBounded (Ω : Set E))
@@ -325,9 +344,9 @@ theorem exists_holderOnWith_iteratedFDeriv_of_isLipschitzDomain
   push_cast
   nlinarith [norm_nonneg f]
 
-/-- On a bounded Lipschitz domain, there is a constant `C`, depending only on `Ω`, such that for
-every `f ∈ C^{k+1,α}(Ω)` and every function `g` agreeing with `f` on `Ω`, `g` is Lipschitz on `Ω`
-with constant `C ‖f‖`. -/
+/-- On a bounded Lipschitz domain, there is a constant $`C`, depending only on {lean}`Ω`, such that
+for every $`f \in C^{k+1,\alpha}(\Omega)` and every function $`g` agreeing with $`f` on {lean}`Ω`,
+$`g` is Lipschitz on {lean}`Ω` with constant $`C \|f\|`. -/
 theorem exists_lipschitzOnWith_of_isLipschitzDomain (hΩ : (Ω : Set E).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (Ω : Set E)) :
     ∃ C : ℝ≥0, ∀ {k : ℕ} {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -343,11 +362,12 @@ theorem exists_lipschitzOnWith_of_isLipschitzDomain (hΩ : (Ω : Set E).IsLipsch
     ).mono_const ?_
   exact le_of_eq (by ring)
 
-/-- On a bounded Lipschitz domain and for `α ≤ 1`, there is a constant `C`, depending only on `Ω`
-and `α`, such that for every `f ∈ C^{k+1,α}(Ω)` and every function `g` agreeing with `f` on `Ω`,
-the derivative of `g` is `α`-Hölder on `Ω` with constant `C ‖f‖`. This is
-`TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_of_isLipschitzDomain` at order one,
-read through `continuousMultilinearCurryFin1`. -/
+/-- On a bounded Lipschitz domain and for $`\alpha \le 1`, there is a constant $`C`, depending only
+on {lean}`Ω` and {lean}`α`, such that for every $`f \in C^{k+1,\alpha}(\Omega)` and every function
+$`g` agreeing with $`f` on {lean}`Ω`, the derivative of $`g` is {lean}`α`-Hölder on {lean}`Ω` with
+constant $`C \|f\|`. This is
+{name}`TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_of_isLipschitzDomain` at order
+one, read through {name}`continuousMultilinearCurryFin1`. -/
 theorem exists_holderOnWith_fderiv_of_isLipschitzDomain (hΩ : (Ω : Set E).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (Ω : Set E)) (hα : α ≤ 1) :
     ∃ C : ℝ≥0, ∀ {k : ℕ} {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -362,25 +382,26 @@ theorem exists_holderOnWith_fderiv_of_isLipschitzDomain (hΩ : (Ω : Set E).IsLi
   ext x v
   simp
 
-/-- On a bounded Lipschitz domain and for `α ≤ 1`, the inclusion `C^{k+1,α}(Ω) → C^{k,α}(Ω)`, as
-a continuous linear map. Compare `TauCeti.CkHolderSpaceOn.inclusionSuccL`, on a convex open set,
-which has operator norm at most `3`. -/
+/-- On a bounded Lipschitz domain and for $`\alpha \le 1`, the inclusion
+$`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)`, as a continuous linear map. Compare
+{name}`TauCeti.CkHolderSpaceOn.inclusionSuccL`, on a convex open set, which has operator norm at
+most $`3`. -/
 def inclusionSuccLOfIsLipschitzDomain (hΩ : (Ω : Set E).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (Ω : Set E)) (hα : α ≤ 1) :
     CkHolderSpaceOn (k + 1) α Ω F →L[ℝ] CkHolderSpaceOn k α Ω F :=
   have hC := exists_holderOnWith_iteratedFDeriv_of_isLipschitzDomain hΩ hb hα
   inclusionSuccLOfHolderOnWith hC.choose fun f ↦ hC.choose_spec f f.extend_apply k.le_succ
 
-/-- The inclusion `C^{k+1,α}(Ω) → C^{k,α}(Ω)` on a bounded Lipschitz domain does not change
-values. -/
+/-- The inclusion $`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)` on a bounded Lipschitz domain
+does not change values. -/
 @[simp]
 theorem inclusionSuccLOfIsLipschitzDomain_apply (hΩ : (Ω : Set E).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (Ω : Set E)) (hα : α ≤ 1) (f : CkHolderSpaceOn (k + 1) α Ω F)
     (x : Ω) : inclusionSuccLOfIsLipschitzDomain hΩ hb hα f x = f x :=
   inclusionSuccLOfHolderOnWith_apply _ _ f x
 
-/-- The inclusion `C^{k+1,α}(Ω) → C^{k,α}(Ω)` on a bounded Lipschitz domain keeps the derivative
-fields through order `k`. -/
+/-- The inclusion $`C^{k+1,\alpha}(\Omega) \to C^{k,\alpha}(\Omega)` on a bounded Lipschitz domain
+keeps the derivative fields through order {lean}`k`. -/
 @[simp]
 theorem iteratedFDeriv_inclusionSuccLOfIsLipschitzDomain (hΩ : (Ω : Set E).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (Ω : Set E)) (hα : α ≤ 1) (f : CkHolderSpaceOn (k + 1) α Ω F)
@@ -401,10 +422,10 @@ variable {k : ℕ} {Ω : Opens E} {F₁ : Type*} {F₂ : Type*} {F₃ : Type*}
   [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
   [NormedAddCommGroup F₃] [NormedSpace ℝ F₃]
 
-/-- On a bounded Lipschitz domain and for `α ≤ 1`, pointwise application of a continuous bilinear
-map to `C^{k,α}` functions on `Ω`. Fixing the first argument gives bounded multiplication by a
-coefficient field in `C^{k,α}(Ω)`. Compare `ContinuousLinearMap.compCkHolderOn₂`, on a convex open
-set. -/
+/-- On a bounded Lipschitz domain and for $`\alpha \le 1`, pointwise application of a continuous
+bilinear map to $`C^{k,\alpha}` functions on {lean}`Ω`. Fixing the first argument gives bounded
+multiplication by a coefficient field in $`C^{k,\alpha}(\Omega)`. Compare
+{name}`ContinuousLinearMap.compCkHolderOn₂`, on a convex open set. -/
 def compCkHolderOn₂OfIsLipschitzDomain (B : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hΩ : (Ω : Set E).IsLipschitzDomain E') (hb : Bornology.IsBounded (Ω : Set E)) (hα : α ≤ 1) :
     CkHolderSpaceOn k α Ω F₁ →L[ℝ] CkHolderSpaceOn k α Ω F₂ →L[ℝ] CkHolderSpaceOn k α Ω F₃ :=
@@ -414,8 +435,8 @@ def compCkHolderOn₂OfIsLipschitzDomain (B : F₁ →L[ℝ] F₂ →L[ℝ] F₃
     (fun f _ hj ↦ hC.choose_spec f f.extend_apply hj)
     (fun g _ hj ↦ hD.choose_spec g g.extend_apply hj)
 
-/-- The lifted bilinear operation on `C^{k,α}(Ω)` of a bounded Lipschitz domain is pointwise the
-original one. -/
+/-- The lifted bilinear operation on $`C^{k,\alpha}(\Omega)` of a bounded Lipschitz domain is
+pointwise the original one. -/
 @[simp]
 theorem compCkHolderOn₂OfIsLipschitzDomain_apply (B : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hΩ : (Ω : Set E).IsLipschitzDomain E') (hb : Bornology.IsBounded (Ω : Set E)) (hα : α ≤ 1)
@@ -423,18 +444,21 @@ theorem compCkHolderOn₂OfIsLipschitzDomain_apply (B : F₁ →L[ℝ] F₂ →L
     B.compCkHolderOn₂OfIsLipschitzDomain hΩ hb hα f g x = B (f x) (g x) :=
   compCkHolderOn₂OfHolderOnWith_apply _ _ _ _ _ f g x
 
-/-- On a bounded Lipschitz domain and for `α ≤ 1`, the lifted bilinear map on `C^{k,α}(Ω)` has
-operator norm at most `C ‖B‖`, for a constant `C` independent of `B`. -/
+/-- On a bounded Lipschitz domain and for $`\alpha \le 1`, the lifted bilinear map on
+$`C^{k,\alpha}(\Omega)` has operator norm at most $`C \|B\|`, for a constant $`C` independent of
+$`B`. -/
 theorem exists_norm_compCkHolderOn₂OfIsLipschitzDomain_le
     (hΩ : (Ω : Set E).IsLipschitzDomain E') (hb : Bornology.IsBounded (Ω : Set E)) (hα : α ≤ 1) :
     ∃ C : ℝ, ∀ B : F₁ →L[ℝ] F₂ →L[ℝ] F₃,
       ‖B.compCkHolderOn₂OfIsLipschitzDomain (k := k) hΩ hb hα‖ ≤ C * ‖B‖ :=
   ⟨_, fun B ↦ norm_compCkHolderOn₂OfHolderOnWith_le B _ _ _ _⟩
 
-/-- **The order-`k` Leibniz estimate** in `C^{k,α}(Ω)` on a bounded Lipschitz domain, for `α ≤ 1`:
-`‖B (f, g)‖_{C^{k,α}(Ω)} ≤ C ‖B‖ ‖f‖_{C^{k,α}(Ω)} ‖g‖_{C^{k,α}(Ω)}` for a constant `C` independent
-of `B`, `f` and `g`. Compare `ContinuousLinearMap.norm_compCkHolderOn₂_apply_le`, with the explicit
-constant `(k + 7) 2^k`, on a convex open set. -/
+/-- *The order-{lean}`k` Leibniz estimate* in $`C^{k,\alpha}(\Omega)` on a bounded Lipschitz domain,
+for $`\alpha \le 1`:
+$`\|B(f, g)\|_{C^{k,\alpha}(\Omega)} \le C \|B\| \|f\|_{C^{k,\alpha}(\Omega)} \|g\|_{C^{k,\alpha}(\Omega)}`
+for a constant $`C` independent of $`B`, $`f` and $`g`. Compare
+{name}`ContinuousLinearMap.norm_compCkHolderOn₂_apply_le`, with the explicit constant
+$`(k + 7) 2^k`, on a convex open set. -/
 theorem exists_norm_compCkHolderOn₂OfIsLipschitzDomain_apply_le
     (hΩ : (Ω : Set E).IsLipschitzDomain E') (hb : Bornology.IsBounded (Ω : Set E)) (hα : α ≤ 1) :
     ∃ C : ℝ, ∀ (B : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (f : CkHolderSpaceOn k α Ω F₁)

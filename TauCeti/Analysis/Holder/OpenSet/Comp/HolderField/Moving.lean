@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Analysis.Holder.OpenSet.Comp.HolderField.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuity of restriction along a moving graph
 
-Fix a bounded Hölder base field `p` and a linear map `j` into the ambient coordinate space.
-Restricting a coefficient to the displaced field `x ↦ p(x) + j(u(x))` depends continuously
-in operator norm on a Hölder displacement `u` if the coefficient has two bounded derivatives.
+Fix a bounded Hölder base field $`p` and a linear map $`j` into the ambient coordinate space.
+Restricting a coefficient to the displaced field $`x \mapsto p(x) + j(u(x))` depends continuously
+in operator norm on a Hölder displacement $`u` if the coefficient has two bounded derivatives.
 The coordinate domain need only contain the tube in the directions of displacement.
 -/
 
@@ -28,7 +30,7 @@ variable {X E V F : Type*} [MetricSpace X] [NormedAddCommGroup E] [NormedSpace �
   {k : ℕ} {α β : ℝ≥0} {Ω : Opens E} (hΩ : Convex ℝ (Ω : Set E))
   (p : HolderSpace α X E) (j : V →L[ℝ] E)
 
-/-- Restriction of a coefficient to the displaced graph `p + j ∘ u`. The value is zero if any
+/-- Restriction of a coefficient to the displaced graph $`p + j \circ u`. The value is zero if any
 point of the displaced graph lies outside the coordinate domain. -/
 def compDisplacedFieldL (hk : 1 ≤ k) (u : HolderSpace α X V) :
     CkHolderSpaceOn k β Ω F →L[ℝ] HolderSpace α X F := by

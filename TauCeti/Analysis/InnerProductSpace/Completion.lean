@@ -9,21 +9,26 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Completion
 public import Mathlib.Topology.Algebra.LinearMapCompletion
 import Mathlib.Analysis.InnerProductSpace.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints of operators extended to completions
 
-A bounded operator `f : E →L[𝕜] F` between inner product spaces that need not be complete extends
-to the bounded operator `f.completion` between the Hilbert space completions. Even when `f` has no
-adjoint, because `E` or `F` is not complete, it may have a *formal adjoint*: an operator
-`g : F →L[𝕜] E` with `⟪f x, y⟫ = ⟪x, g y⟫` for all `x` and `y`. The extension of `g` is then the
-Hilbert space adjoint of the extension of `f` (`ContinuousLinearMap.adjoint_completion`), because
-both sides of the defining identity are continuous and the spaces are dense in their completions.
+A bounded operator $`f` from $`E` to $`F` (continuous and $`𝕜`-linear) between inner product spaces
+that need not be complete extends to the bounded operator {name}`ContinuousLinearMap.completion` of
+$`f` between the Hilbert space completions. Even when $`f` has no adjoint, because $`E` or $`F` is
+not complete, it may have a _formal adjoint_: an operator $`g` from $`F` to $`E` (continuous and
+$`𝕜`-linear) with $`\langle f(x), y\rangle = \langle x, g(y)\rangle` for all $`x` and $`y`. The
+extension of $`g` is then the Hilbert space adjoint of the extension of $`f`
+({forward}`ContinuousLinearMap.adjoint_completion`), because both sides of the defining identity are
+continuous and the spaces are dense in their completions.
 
 This computes adjoints of operators on completed tensor products of Hilbert spaces, where the
 algebraic tensor product is not complete. For the same reason, the norm of an operator between
 completions is bounded by its matrix coefficients between vectors of the uncompleted spaces
-(`ContinuousLinearMap.opNorm_le_of_forall_inner_coe_le`).
+({forward}`ContinuousLinearMap.opNorm_le_of_forall_inner_coe_le`).
 -/
 
 public section
@@ -36,8 +41,9 @@ namespace ContinuousLinearMap
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- If `g` is a formal adjoint of `f`, `⟪f x, y⟫ = ⟪x, g y⟫`, then the extension of `g` to the
-completions is the adjoint of the extension of `f`. -/
+/-- If {lean}`g` is a formal adjoint of {lean}`f`,
+$`\langle f(x), y\rangle = \langle x, g(y)\rangle`, then the extension of {lean}`g` to the
+completions is the adjoint of the extension of {lean}`f`. -/
 theorem adjoint_completion {f : E →L[𝕜] F} {g : F →L[𝕜] E}
     (h : ∀ x y, ⟪f x, y⟫_𝕜 = ⟪x, g y⟫_𝕜) : adjoint f.completion = g.completion := by
   refine ((eq_adjoint_iff g.completion f.completion).2 fun y x ↦ ?_).symm
@@ -47,10 +53,11 @@ theorem adjoint_completion {f : E →L[𝕜] F} {g : F →L[𝕜] E}
     simp only [completion_apply_coe, Completion.inner_coe]
     simpa only [inner_conj_symm] using (congrArg (starRingEnd 𝕜) (h x y)).symm
 
-/-- For a submodule `M` of finite codimension in a seminormed inner product space `E` over `ℝ` or
-`ℂ`, the orthogonal complement in `Completion E` of the image of `M` has dimension at most the
-codimension `Module.rank 𝕜 (E ⧸ M)`: the orthogonal projection onto `M₀ᗮ` vanishes on `M` and so
-descends to a linear map out of `E ⧸ M` with dense, finite-dimensional, hence closed range. -/
+/-- For a submodule {lean}`M` of finite codimension in a seminormed inner product space {lean}`E`
+over $`\mathbb{R}` or $`\mathbb{C}`, the orthogonal complement in {lean}`Completion E` of the image
+of {lean}`M` has dimension at most the codimension {lean}`Module.rank 𝕜 (E ⧸ M)`: the orthogonal
+projection onto $`M_0^\perp` vanishes on {lean}`M` and so descends to a linear map out of $`E / M`
+with dense, finite-dimensional, hence closed range. -/
 theorem rank_orthogonal_map_toComplL_le (M : Submodule 𝕜 E) [FiniteDimensional 𝕜 (E ⧸ M)] :
     Module.rank 𝕜 (M.map (Completion.toComplL : E →L[𝕜] Completion E).toLinearMap)ᗮ ≤
       Module.rank 𝕜 (E ⧸ M) := by
@@ -76,8 +83,9 @@ theorem rank_orthogonal_map_toComplL_le (M : Submodule 𝕜 E) [FiniteDimensiona
         hdense.closure_range
   exact LinearMap.rank_le_of_surjective ψ (LinearMap.range_eq_top.mp htop)
 
-/-- An operator `T` between the completions of inner product spaces `E` and `F` with
-`‖⟪y, T x⟫‖ ≤ C ‖y‖ ‖x‖` for all `y ∈ F` and `x ∈ E` has norm at most `C`. -/
+/-- An operator {lean}`T` between the completions of inner product spaces {lean}`E` and {lean}`F`
+with $`\|\langle y, T(x)\rangle\| \le C \|y\| \|x\|` for all $`y \in F` and $`x \in E` has norm at
+most {lean}`C`. -/
 theorem opNorm_le_of_forall_inner_coe_le (T : Completion E →L[𝕜] Completion F) {C : ℝ}
     (hC : 0 ≤ C) (h : ∀ (y : F) (x : E), ‖⟪(y : Completion F), T x⟫_𝕜‖ ≤ C * ‖y‖ * ‖x‖) :
     ‖T‖ ≤ C := by

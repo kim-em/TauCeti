@@ -13,55 +13,64 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.MeasureTheory.Function.EssSup.Iic
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted Hardy operator and the Muckenhoupt constant
 
-For weights `u, v : ℝ → ℝ≥0∞` the weighted Hardy operator is
-`(T f)(x) = v(x) ∫_{t ≤ x} u(t) f(t) dt`, and the Muckenhoupt constant of the pair of weights, for
-the exponent `p'` conjugate to the source exponent and the target exponent `q`, is
-`A = sup_X ‖u 1_{(-∞, X]}‖_{p'} ‖v 1_{(X, ∞)}‖_q`.
+For weights $`u, v : \mathbb{R} \to \mathbb{R}\ge0\infty` the weighted Hardy operator is
+$`(T f)(x) = v(x) \int_{t \le x} u(t) f(t) dt`, and the Muckenhoupt constant of the pair of weights,
+for the exponent $`p'` conjugate to the source exponent and the target exponent $`q`, is
+$`A = \sup_X \|u 1_{(-\infty, X]}\|_{p'} \|v 1_{(X, \infty)}\|_q`.
 
-For the power weights `u = t^(-ε)` and `v = t^(ε - 1)` on `(0, ∞)`, conjugate exponents `p` and
-`q` and `ε < 1 - 1/p`, the product `‖u 1_{(-∞, X]}‖_q ‖v 1_{(X, ∞)}‖_p` is the same for every
-`X > 0`, so the Muckenhoupt constant is `(1 - ε q)^(-1/q) ((1 - ε) p - 1)^(-1/p)`.
+For the power weights $`u = t^{-\varepsilon}` and $`v = t^{\varepsilon - 1}` on $`(0, \infty)`,
+conjugate exponents $`p` and $`q` and $`\varepsilon < 1 - 1/p`, the product
+$`\|u 1_{(-\infty, X]}\|_q \|v 1_{(X, \infty)}\|_p` is the same for every $`X > 0`, so the
+Muckenhoupt constant is $`(1 - \varepsilon q)^{-1/q} ((1 - \varepsilon) p - 1)^{-1/p}`.
 
-The constant characterizes the boundedness of the operator: for `1 < p ≤ q < ∞`, `T` is bounded
-from `L^p` to `L^q` exactly when `A < ∞`, with `A ≤ ‖T‖ ≤ 4 A` (Edmunds–Evans, Theorem 2.2.1).
+The constant characterizes the boundedness of the operator: for $`1 < p \le q < \infty`, $`T` is
+bounded from $`L^p` to $`L^q` exactly when $`A < \infty`, with $`A \le \|T\| \le 4 A`
+(Edmunds–Evans, Theorem 2.2.1).
 
-Every bound `‖T f‖_q ≤ C ‖f‖_p` of the operator dominates the Muckenhoupt constant. For `x > X`,
-`T f(x) ≥ v(x) ∫_{t ≤ X} u f`, so `‖v 1_{(X, ∞)}‖_q ∫ u 1_{(-∞, X]} f ≤ C ‖f‖_p` for every `f`.
-By the duality of `L^p` and `L^{p'}`
-(`AEMeasurable.eLpNorm_le_of_forall_lintegral_mul_le`), when `C < ∞` and
-`‖v 1_{(X, ∞)}‖_q ≠ 0` this bounds `‖u 1_{(-∞, X]}‖_{p'}` by `C / ‖v 1_{(X, ∞)}‖_q`, which is the
-product bound `‖u 1_{(-∞, X]}‖_{p'} ‖v 1_{(X, ∞)}‖_q ≤ C`. The product bound holds trivially when
-`C = ∞`, and when `‖v 1_{(X, ∞)}‖_q = 0`, where the product is `0`.
+Every bound $`\|T f\|_q \le C \|f\|_p` of the operator dominates the Muckenhoupt constant. For
+$`x > X`, $`T f(x) \ge v(x) \int_{t \le X} u f`, so
+$`\|v 1_{(X, \infty)}\|_q \int u 1_{(-\infty, X]} f \le C \|f\|_p` for every $`f`. By the duality of
+$`L^p` and $`L^{p'}` ({name}`AEMeasurable.eLpNorm_le_of_forall_lintegral_mul_le`), when
+$`C < \infty` and $`\|v 1_{(X, \infty)}\|_q \ne 0` this bounds $`\|u 1_{(-\infty, X]}\|_{p'}` by
+$`C / \|v 1_{(X, \infty)}\|_q`, which is the product bound
+$`\|u 1_{(-\infty, X]}\|_{p'} \|v 1_{(X, \infty)}\|_q \le C`. The product bound holds trivially when
+$`C = \infty`, and when $`\|v 1_{(X, \infty)}\|_q = 0`, where the product is $`0`.
 
-From `L¹`, the Muckenhoupt constant `A` with the exponent `∞` on `u` bounds the operator: for
-almost everywhere measurable `u`, `v`, `f` and `1 ≤ q`, `‖T f‖_q ≤ A ‖f‖₁`. For `q < ∞` this is
-Minkowski's integral inequality (`TauCeti.lintegral_mul_setLIntegral_rpow_le`),
-`‖T f‖_q ≤ ∫ u(t) f(t) ‖v 1_{[t, ∞)}‖_q dt`, together with the bound
-`u t ≤ ‖u 1_{(-∞, t]}‖_∞` for almost every `t` (`TauCeti.ae_le_eLpNorm_top_indicator_Iic`). For
-`q = ∞` the same two facts bound `T f(x)` for almost every `x`, through a rational point between
-`t` and `x`.
+From $`L^1`, the Muckenhoupt constant $`A` with the exponent $`\infty` on $`u` bounds the operator:
+for almost everywhere measurable $`u`, $`v`, $`f` and $`1 \le q`, $`\|T f\|_q \le A \|f\|_1`. For
+$`q < \infty` this is Minkowski's integral inequality
+({name}`TauCeti.lintegral_mul_setLIntegral_rpow_le`),
+$`\|T f\|_q \le \int u(t) f(t) \|v 1_{[t, \infty)}\|_q \, dt`, together with the bound
+$`u t \le \|u 1_{(-\infty, t]}\|_{\infty}` for almost every $`t`
+({name}`TauCeti.ae_le_eLpNorm_top_indicator_Iic`). For $`q = \infty` the same two facts bound
+$`T f(x)` for almost every $`x`, through a rational point between $`t` and $`x`.
 
 ## Main results
 
-* `TauCeti.weightedHardyOp`: the weighted Hardy operator, with `TauCeti.weightedHardyOp_def` and
-  its measurability `TauCeti.aemeasurable_weightedHardyOp`.
-* `TauCeti.muckenhouptConst`: the Muckenhoupt constant, with `TauCeti.muckenhouptConst_def`,
-  `TauCeti.le_muckenhouptConst` and `TauCeti.muckenhouptConst_le_iff`.
-* `TauCeti.muckenhouptConst_rpow`: the Muckenhoupt constant of the power weights.
-* `TauCeti.muckenhouptConst_le`: necessity of the Muckenhoupt condition, `A ≤ C` for every bound
-  `‖T f‖_q ≤ C ‖f‖_p` of the operator.
-* `TauCeti.eLpNorm_weightedHardyOp_le_of_one`: `‖T f‖_q ≤ A ‖f‖₁` for `1 ≤ q`, with the exponent
-  `∞` on `u`.
+* {forward}`TauCeti.weightedHardyOp`: the weighted Hardy operator, with
+  {forward}`TauCeti.weightedHardyOp_def` and its measurability
+  {forward}`TauCeti.aemeasurable_weightedHardyOp`.
+* {forward}`TauCeti.muckenhouptConst`: the Muckenhoupt constant, with
+  {forward}`TauCeti.muckenhouptConst_def`, {forward}`TauCeti.le_muckenhouptConst` and
+  {forward}`TauCeti.muckenhouptConst_le_iff`.
+* {forward}`TauCeti.muckenhouptConst_rpow`: the Muckenhoupt constant of the power weights.
+* {forward}`TauCeti.muckenhouptConst_le`: necessity of the Muckenhoupt condition, $`A \le C` for
+  every bound $`\|T f\|_q \le C \|f\|_p` of the operator.
+* {forward}`TauCeti.eLpNorm_weightedHardyOp_le_of_one`: $`\|T f\|_q \le A \|f\|_1` for $`1 \le q`,
+  with the exponent $`\infty` on $`u`.
 
 ## References
 
-* D. E. Edmunds, W. D. Evans, *Hardy Operators, Function Spaces and Embeddings*, Springer, 2004,
+* D. E. Edmunds, W. D. Evans, _Hardy Operators, Function Spaces and Embeddings_, Springer, 2004,
   (2.1.5), Theorem 2.2.1, (2.2.3), pp. 12–14, and Remark 2.2.3, p. 15.
-* A. A. Balinsky, W. D. Evans, R. T. Lewis, *The Analysis and Geometry of Hardy's Inequality*,
+* A. A. Balinsky, W. D. Evans, R. T. Lewis, _The Analysis and Geometry of Hardy's Inequality_,
   Springer, 2015, (1.2.6) and (1.2.10), pp. 5–6, and p. 8.
 -/
 
@@ -72,21 +81,22 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The weighted Hardy operator `(T f)(x) = v(x) ∫_{t ≤ x} u(t) f(t) dt` on the line, for
-nonnegative weights `u`, `v`. -/
+/-- The weighted Hardy operator $`(T f)(x) = v(x) \int_{t \le x} u(t) f(t) dt` on the line, for
+nonnegative weights {lean}`u`, {lean}`v`. -/
 noncomputable def weightedHardyOp (u v f : ℝ → ℝ≥0∞) (x : ℝ) : ℝ≥0∞ :=
   v x * ∫⁻ t in Iic x, u t * f t
 
-/-- The defining formula of `TauCeti.weightedHardyOp`. -/
+/-- The defining formula of {name}`TauCeti.weightedHardyOp`. -/
 theorem weightedHardyOp_def (u v f : ℝ → ℝ≥0∞) (x : ℝ) :
     weightedHardyOp u v f x = v x * ∫⁻ t in Iic x, u t * f t := (rfl)
 
-/-- The Muckenhoupt constant `A = sup_X ‖u 1_{(-∞, X]}‖_{p'} ‖v 1_{(X, ∞)}‖_q` of a pair of
-weights, for the exponent `p'` conjugate to the source exponent and the target exponent `q`. -/
+/-- The Muckenhoupt constant $`A = \sup_X \|u 1_{(-\infty, X]}\|_{p'} \|v 1_{(X, \infty)}\|_q` of a
+pair of weights, for the exponent {lean}`p'` conjugate to the source exponent and the target
+exponent {lean}`q`. -/
 noncomputable def muckenhouptConst (u v : ℝ → ℝ≥0∞) (p' q : ℝ≥0∞) : ℝ≥0∞ :=
   ⨆ X : ℝ, eLpNorm ((Iic X).indicator u) p' * eLpNorm ((Ioi X).indicator v) q
 
-/-- The defining formula of `TauCeti.muckenhouptConst`. -/
+/-- The defining formula of {name}`TauCeti.muckenhouptConst`. -/
 theorem muckenhouptConst_def (u v : ℝ → ℝ≥0∞) (p' q : ℝ≥0∞) :
     muckenhouptConst u v p' q =
       ⨆ X : ℝ, eLpNorm ((Iic X).indicator u) p' * eLpNorm ((Ioi X).indicator v) q := (rfl)
@@ -97,14 +107,14 @@ theorem le_muckenhouptConst (u v : ℝ → ℝ≥0∞) (p' q : ℝ≥0∞) (X : 
       muckenhouptConst u v p' q :=
   le_iSup (fun X ↦ eLpNorm ((Iic X).indicator u) p' * eLpNorm ((Ioi X).indicator v) q) X
 
-/-- The Muckenhoupt constant is at most `C` exactly when every term of the supremum is. -/
+/-- The Muckenhoupt constant is at most {lean}`C` exactly when every term of the supremum is. -/
 theorem muckenhouptConst_le_iff {u v : ℝ → ℝ≥0∞} {p' q C : ℝ≥0∞} :
     muckenhouptConst u v p' q ≤ C ↔
       ∀ X, eLpNorm ((Iic X).indicator u) p' * eLpNorm ((Ioi X).indicator v) q ≤ C :=
   iSup_le_iff
 
-/-- For conjugate exponents `p`, `q` and `ε < 1 - 1/p`, both `1 - ε q` and `(1 - ε) p - 1` are
-positive. -/
+/-- For conjugate exponents {lean}`p`, {lean}`q` and $`\varepsilon < 1 - 1/p`, both
+$`1 - \varepsilon q` and $`(1 - \varepsilon) p - 1` are positive. -/
 private theorem one_sub_mul_pos {p q ε : ℝ} (hpq : p.HolderConjugate q) (hε : ε < 1 - p⁻¹) :
     0 < 1 - ε * q ∧ 0 < (1 - ε) * p - 1 := by
   have hp := hpq.pos
@@ -116,8 +126,8 @@ private theorem one_sub_mul_pos {p q ε : ℝ} (hpq : p.HolderConjugate q) (hε 
   rw [inv_mul_cancel₀ hp.ne'] at h2
   exact ⟨by linarith, by linarith⟩
 
-/-- The real identity behind `muckenhouptConst_rpow`: the `X`-dependence of the two factors
-cancels. -/
+/-- The real identity behind {forward}`muckenhouptConst_rpow`: the {lean}`X`-dependence of the two
+factors cancels. -/
 private theorem rpow_mul_rpow_eq {p q ε X : ℝ} (hpq : p.HolderConjugate q) (hε : ε < 1 - p⁻¹)
     (hX : 0 < X) :
     (X ^ (-ε * q + 1) / (-ε * q + 1)) ^ q⁻¹ *
@@ -140,9 +150,10 @@ private theorem rpow_mul_rpow_eq {p q ε X : ℝ} (hpq : p.HolderConjugate q) (h
   rw [hα', hu, hv, div_mul_div_comm, hXX, Real.rpow_neg hα.le, Real.rpow_neg hβ.le, one_div,
     mul_inv]
 
-/-- For the power weights `u = t^(-ε)` and `v = t^(ε - 1)` on `(0, ∞)`, conjugate exponents `p`
-and `q` and `ε < 1 - 1/p`, the Muckenhoupt constant for `T : L^p → L^p`, with the `u` norm in
-`L^q` (`q = p'`) and the `v` norm in `L^p`, is `(1 - ε q)^(-1/q) ((1 - ε) p - 1)^(-1/p)`. -/
+/-- For the power weights $`u = t^{-\varepsilon}` and $`v = t^{\varepsilon - 1}` on $`(0, \infty)`,
+conjugate exponents {lean}`p` and {lean}`q` and $`\varepsilon < 1 - 1/p`, the Muckenhoupt constant
+for $`T : L^p \to L^p`, with the $`u` norm in $`L^q` ($`q = p'`) and the $`v` norm in $`L^p`, is
+$`(1 - \varepsilon q)^{-1/q} ((1 - \varepsilon) p - 1)^{-1/p}`. -/
 theorem muckenhouptConst_rpow {p q ε : ℝ} (hpq : p.HolderConjugate q) (hε : ε < 1 - p⁻¹) :
     muckenhouptConst ((Set.Ioi 0).indicator fun t ↦ ENNReal.ofReal (t ^ (-ε)))
         ((Set.Ioi 0).indicator fun t ↦ ENNReal.ofReal (t ^ (ε - 1))) (ENNReal.ofReal q)
@@ -192,8 +203,8 @@ theorem muckenhouptConst_rpow {p q ε : ℝ} (hpq : p.HolderConjugate q) (hε : 
     · rw [hU X hX, hV X hX, hprod X hX]
   · rw [hU 1 one_pos, hV 1 one_pos, hprod 1 one_pos]
 
-/-- For `x > X`, the weighted Hardy operator at `x` is at least `v x ∫_{t ≤ X} u f`; so
-`1_{(X, ∞)} v · ∫ 1_{(-∞, X]} u f ≤ T f` everywhere. -/
+/-- For $`x > X`, the weighted Hardy operator at {lean}`x` is at least $`v x \int_{t \le X} u f`; so
+$`1_{(X, \infty)} v \cdot \int 1_{(-\infty, X]} u f \le T f` everywhere. -/
 private theorem indicator_mul_lintegral_le_weightedHardyOp (u v f : ℝ → ℝ≥0∞) (X x : ℝ) :
     (Ioi X).indicator v x * ∫⁻ t, (Iic X).indicator u t * f t ≤ weightedHardyOp u v f x := by
   by_cases hx : x ∈ Ioi X
@@ -206,8 +217,8 @@ private theorem indicator_mul_lintegral_le_weightedHardyOp (u v f : ℝ → ℝ�
   · rw [indicator_of_notMem hx, zero_mul]
     exact zero_le
 
-/-- Testing a bound of the weighted Hardy operator on `f`:
-`‖1_{(X, ∞)} v‖_q ∫ 1_{(-∞, X]} u f ≤ C ‖f‖_p`. -/
+/-- Testing a bound of the weighted Hardy operator on {lean}`f`:
+$`\|1_{(X, \infty)} v\|_q \int 1_{(-\infty, X]} u f \le C \|f\|_p`. -/
 private theorem eLpNorm_mul_lintegral_le {u v : ℝ → ℝ≥0∞} (hv : AEMeasurable v) {p q C : ℝ≥0∞}
     (hC : ∀ f : ℝ → ℝ≥0∞, AEMeasurable f →
       eLpNorm (weightedHardyOp u v f) q ≤ C * eLpNorm f p)
@@ -224,7 +235,7 @@ private theorem eLpNorm_mul_lintegral_le {u v : ℝ → ℝ≥0∞} (hv : AEMeas
         exact indicator_mul_lintegral_le_weightedHardyOp u v f X x
     _ ≤ C * eLpNorm f p := hC f hf
 
-/-- **Necessity of the Muckenhoupt condition**: every bound `‖T f‖_q ≤ C ‖f‖_p` of the weighted
+/-- *Necessity of the Muckenhoupt condition*: every bound $`\|T f\|_q \le C \|f\|_p` of the weighted
 Hardy operator dominates the Muckenhoupt constant. -/
 theorem muckenhouptConst_le {u v : ℝ → ℝ≥0∞} (hu : AEMeasurable u) (hv : AEMeasurable v)
     {p p' q : ℝ≥0∞} [p.HolderConjugate p'] {C : ℝ≥0∞}
@@ -248,22 +259,22 @@ theorem muckenhouptConst_le {u v : ℝ → ℝ≥0∞} (hu : AEMeasurable u) (hv
     exact eLpNorm_mul_lintegral_le hv hC X hf
   rwa [← ENNReal.le_div_iff_mul_le (Or.inl hV0) (Or.inr hCtop)]
 
-/-- If `v` is almost everywhere measurable for a measure `μ`, then so is the weighted Hardy
-operator `T f`, for every `u` and `f`. -/
+/-- If {lean}`v` is almost everywhere measurable for a measure {lean}`μ`, then so is the weighted
+Hardy operator $`T f`, for every {lean}`u` and {lean}`f`. -/
 theorem aemeasurable_weightedHardyOp {μ : Measure ℝ} {u v f : ℝ → ℝ≥0∞} (hv : AEMeasurable v μ) :
     AEMeasurable (weightedHardyOp u v f) μ := by
   have hmono : Monotone fun x : ℝ ↦ ∫⁻ t in Iic x, u t * f t :=
     fun a b hab ↦ lintegral_mono_set (Iic_subset_Iic.2 hab)
   exact hv.mul hmono.measurable.aemeasurable
 
-/-- For almost every `t`, `u t ‖1_{(t, ∞)} v‖_q` is at most the Muckenhoupt constant with the
-exponent `∞` on `u`. -/
+/-- For almost every $`t`, $`u t \|1_{(t, \infty)} v\|_q` is at most the Muckenhoupt constant with
+the exponent $`\infty` on {lean}`u`. -/
 private theorem ae_mul_eLpNorm_le_muckenhouptConst (u v : ℝ → ℝ≥0∞) (q : ℝ≥0∞) :
     ∀ᵐ t, u t * eLpNorm ((Ioi t).indicator v) q ≤ muckenhouptConst u v ⊤ q :=
   (ae_le_eLpNorm_top_indicator_Iic u).mono fun t ht ↦
     (mul_le_mul_of_nonneg_right ht zero_le).trans (le_muckenhouptConst u v ⊤ q t)
 
-/-- For `q = ∞`: the weighted Hardy operator is at most `A ‖f‖₁` almost everywhere. -/
+/-- For $`q = \infty`: the weighted Hardy operator is at most $`A \|f\|_1` almost everywhere. -/
 private theorem ae_weightedHardyOp_le {u v f : ℝ → ℝ≥0∞} (hu : AEMeasurable u)
     (hf : AEMeasurable f) :
     ∀ᵐ x, weightedHardyOp u v f x ≤ muckenhouptConst u v ⊤ ⊤ * ∫⁻ t, f t := by
@@ -294,8 +305,8 @@ private theorem ae_weightedHardyOp_le {u v f : ℝ → ℝ≥0∞} (hu : AEMeasu
     _ ≤ ∫⁻ t, A * f t := setLIntegral_le_lintegral _ _
     _ = A * ∫⁻ t, f t := lintegral_const_mul'' _ hf
 
-/-- **The weighted Hardy operator from `L¹`**: for `1 ≤ q`, `‖T f‖_q ≤ A ‖f‖₁` with `A` the
-Muckenhoupt constant with the exponent `∞` on `u`. -/
+/-- *The weighted Hardy operator from $`L^1`*: for $`1 \le q`, $`\|T f\|_q \le A \|f\|_1` with $`A`
+the Muckenhoupt constant with the exponent $`\infty` on {lean}`u`. -/
 theorem eLpNorm_weightedHardyOp_le_of_one {u v f : ℝ → ℝ≥0∞} (hu : AEMeasurable u)
     (hv : AEMeasurable v) (hf : AEMeasurable f) {q : ℝ≥0∞} (hq : 1 ≤ q) :
     eLpNorm (weightedHardyOp u v f) q ≤ muckenhouptConst u v ⊤ q * eLpNorm f 1 := by

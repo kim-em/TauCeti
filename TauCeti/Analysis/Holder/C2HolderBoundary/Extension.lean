@@ -22,76 +22,89 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Topology.ClusterSet
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Topology.UniformSpace.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C²` functions on a domain with `C^{2,α}` boundary extend to the whole space
+# $`C^2` functions on a domain with $`C^{2,\alpha}` boundary extend to the whole space
 
-Let `Ω` be a set with `C^{2,α}` boundary (`Set.HasC2HolderBoundary Ω α`) in a finite-dimensional
-real inner product space `E`. This file proves that a `C²` function on `Ω` whose value and first and
-second derivatives have limits at every frontier point is the restriction to `Ω` of a `C²` function
-on all of `E`. In particular every element of `C^{2,α}(Ω)` is such a restriction when `Ω` is
-bounded and `α > 0`. This is the qualitative form of Gilbarg–Trudinger's extension lemma for
-`C^{k,α}` domains.
+Let $`\Omega` be a set with $`C^{2,\alpha}` boundary
+({forward_lean}`Set.HasC2HolderBoundary Ω α`) in a finite-dimensional real inner product space
+$`E`. This file proves that a $`C^2` function on $`\Omega` whose value and first and second
+derivatives have limits at every frontier point is the restriction to $`\Omega` of a $`C^2`
+function on all of $`E`. In particular every element of
+$`C^{2,\alpha}(\Omega)` is such a restriction when $`\Omega` is bounded and $`\alpha > 0`. This is
+the qualitative form of Gilbarg–Trudinger's extension lemma for $`C^{k,\alpha}` domains.
 
-For `C¹` functions with Hölder derivative the extension keeps the Hölder bound: if `u` is `C¹` on
-`Ω`, has limits at the frontier and its derivative is `β`-Hölder on `Ω` near every point of
-`closure Ω`, `0 < β ≤ 1`, then `u` is the restriction to `Ω` of a `C¹` function on the whole space
-whose derivative is `β`-Hölder on a ball around every point. This is the form in which a
-coefficient field such as `x ↦ A(x, u(x))`, built from a solution `u` that is `C^{1,β}` up to the
-boundary, becomes a `C^{1,β}` field on a neighbourhood of `closure Ω`.
+For $`C^1` functions with Hölder derivative the extension keeps the Hölder bound: if $`u` is $`C^1`
+on $`\Omega`, has limits at the frontier and its derivative is $`\beta`-Hölder on $`\Omega` near
+every point of $`\operatorname{closure}(\Omega)`, $`0 < \beta \le 1`, then $`u` is the restriction
+to $`\Omega` of a $`C^1` function on the whole space whose derivative is $`\beta`-Hölder on a ball
+around every point. This is the form in which a coefficient field such as $`x \mapsto A(x, u(x))`,
+built from a solution $`u` that is $`C^{1,\beta}` up to the boundary, becomes a $`C^{1,\beta}` field
+on a neighbourhood of $`\operatorname{closure}(\Omega)`.
 
-Its use is to apply estimates proved for functions that are `C²` on a neighbourhood of
-`closure Ω`, such as the global Schauder estimate on a bounded domain with `C^{2,α}` boundary in
-`TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.BoundedDomain`, to functions that are only
-known on `Ω`, such as the elements of `C^{2,α}(Ω)`.
+Its use is to apply estimates proved for functions that are $`C^2` on a neighbourhood of
+$`\operatorname{closure}(\Omega)`, such as the global Schauder estimate on a bounded domain with
+$`C^{2,\alpha}` boundary in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.BoundedDomain`, to functions that
+are only known on $`\Omega`, such as the elements of $`C^{2,\alpha}(\Omega)`.
 
 ## Main declarations
 
-* `Set.HasC2HolderBoundary.hasFDerivWithinAt_closure`: if `f` has derivative `f'` on `Ω` and both
-  are continuous on `closure Ω`, then `f` has derivative `f' x` within `closure Ω` at every point
-  `x` of `closure Ω`.
-* `Set.HasC2HolderBoundary.exists_contDiff_eqOn_closure`: for `k ≤ 2`, a function that is `Cᵏ` on
-  `closure Ω` agrees there with a function that is `Cᵏ` on `E`.
-* `Set.HasC2HolderBoundary.exists_contDiff_eqOn_of_tendsto`: a function `C²` on `Ω` whose value and
-  first and second derivatives have limits at every frontier point agrees on `Ω` with a function
-  that is `C²` on `E`.
-* `Set.HasC2HolderBoundary.exists_contDiff_eqOn_and_holderOnWith_fderiv`: a function `C¹` on `Ω`
-  with limits at the frontier and `β`-Hölder derivative near every point of `closure Ω` agrees on
-  `Ω` with a function that is `C¹` on `E` with `β`-Hölder derivative near every point.
-* `TauCeti.CkHolderSpaceOn.exists_contDiff_eq`: on a bounded `Ω` and for `α > 0`, every element of
-  `C^{2,α}(Ω)` is the restriction of a function that is `C²` on `E`.
-* `TauCeti.CkHolderSpaceOn.exists_contDiff_eq_of_mem_vanishingOnFrontierSubmodule`: if the element
-  vanishes on the frontier of `Ω`, so does the extension, and its second derivative is `α`-Hölder on
-  `closure Ω`.
+* {forward}`Set.HasC2HolderBoundary.hasFDerivWithinAt_closure`: if $`f` has derivative $`f'` on
+  $`\Omega` and both are continuous on $`\operatorname{closure}(\Omega)`, then $`f` has derivative
+  $`f'(x)` within $`\operatorname{closure}(\Omega)` at every point $`x` of
+  $`\operatorname{closure}(\Omega)`.
+* {forward}`Set.HasC2HolderBoundary.exists_contDiff_eqOn_closure`: for $`k \le 2`, a function that
+  is $`C^k` on $`\operatorname{closure}(\Omega)` agrees there with a function that is $`C^k` on
+  $`E`.
+* {forward}`Set.HasC2HolderBoundary.exists_contDiff_eqOn_of_tendsto`: a function $`C^2` on $`\Omega`
+  whose value and first and second derivatives have limits at every frontier point agrees on
+  $`\Omega` with a function that is $`C^2` on $`E`.
+* {forward}`Set.HasC2HolderBoundary.exists_contDiff_eqOn_and_holderOnWith_fderiv`: a function $`C^1`
+  on $`\Omega` with limits at the frontier and $`\beta`-Hölder derivative near every point of
+  $`\operatorname{closure}(\Omega)` agrees on $`\Omega` with a function that is $`C^1` on $`E` with
+  $`\beta`-Hölder derivative near every point.
+* {forward}`TauCeti.CkHolderSpaceOn.exists_contDiff_eq`: on a bounded $`\Omega` and for
+  $`\alpha > 0`, every element of $`C^{2,\alpha}(\Omega)` is the restriction of a function that is
+  $`C^2` on $`E`.
+* {forward}`TauCeti.CkHolderSpaceOn.exists_contDiff_eq_of_mem_vanishingOnFrontierSubmodule`: if the
+  element vanishes on the frontier of $`\Omega`, so does the extension, and its second derivative is
+  $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)`.
 
 ## The argument
 
-Near a frontier point, `Ω` is the region above the graph of a `C^{2,α}` function `γ` over a
-hyperplane, and the shear `y ↦ y + γ y ν` flattens it to a half-space.
+Near a frontier point, $`\Omega` is the region above the graph of a $`C^{2,\alpha}` function
+$`\gamma` over a hyperplane, and the shear $`y \mapsto y + \gamma y \nu` flattens it to a
+half-space.
 
-* **Up to the boundary.** In the half-space, Mathlib's `hasFDerivWithinAt_closure_of_tendsto_fderiv`
+* *Up to the boundary.* In the half-space, Mathlib's
+  {name (scope := "Mathlib.Analysis.Calculus.FDeriv.Extend")}`hasFDerivWithinAt_closure_of_tendsto_fderiv`
   on a convex half-ball turns limits of the derivative into a derivative within the closure
-  (`TauCeti.hasFDerivWithinAt_setOf_le_inner_of_hasFDerivAt`). Applied to the continuous extensions
-  `extendFrom Ω u` and `extendFrom Ω (fderiv ℝ u)`, this makes `extendFrom Ω u` a `C²` function on
-  `closure Ω`.
-* **Across the boundary.** In the half-space, Hestenes' higher-order reflection extends a `Cᵏ`
+  ({name}`TauCeti.hasFDerivWithinAt_setOf_le_inner_of_hasFDerivAt`). Applied to the continuous
+  extensions $`\operatorname{extendFrom}(\Omega, u)` and
+  $`\operatorname{extendFrom}(\Omega, \operatorname{fderiv}(\mathbb{R}, u))`, this makes
+  $`\operatorname{extendFrom}(\Omega, u)` a $`C^2` function on $`\operatorname{closure}(\Omega)`.
+* *Across the boundary.* In the half-space, Hestenes' higher-order reflection extends a $`C^k`
   function from the closed half-space
-  (`TauCeti.exists_contDiff_eventually_eq_of_contDiffOn_setOf_le_inner`). On `Ω` the function
-  extends itself. A smooth partition of unity glues these local extensions
-  (`IsClosed.exists_contMDiffMap_eqOn`).
-* **Hölder derivatives.** For a `C¹` function the two-term reflection suffices, and its derivative
-  is `β`-Hölder near the flattened boundary when that of the flattened function is
-  (`TauCeti.HalfSpaceExtension.exists_local_contDiff_holderOnWith_extension_halfSpace`). The
-  flattening shear and its inverse are `C²`, so composing with them and with their derivatives keeps
-  the Hölder bounds (`TauCeti.exists_contDiffOn_holderOnWith_fderiv_eqOn_setOf_le_inner`), and the
-  partition of unity of `IsClosed.exists_contDiff_eqOn_and_holderOnWith_fderiv` glues the local
-  extensions.
+  ({name}`TauCeti.exists_contDiff_eventually_eq_of_contDiffOn_setOf_le_inner`). On $`\Omega` the
+  function extends itself. A smooth partition of unity glues these local extensions
+  ({name}`IsClosed.exists_contMDiffMap_eqOn`).
+* *Hölder derivatives.* For a $`C^1` function the two-term reflection suffices, and its derivative
+  is $`\beta`-Hölder near the flattened boundary when that of the flattened function is
+  ({name (scope := "TauCeti.Analysis.Holder.HalfSpace.Reflection")}`TauCeti.HalfSpaceExtension.exists_local_contDiff_holderOnWith_extension_halfSpace`).
+  The flattening shear and its inverse are $`C^2`, so composing with them and with their derivatives
+  keeps the Hölder bounds
+  ({name}`TauCeti.exists_contDiffOn_holderOnWith_fderiv_eqOn_setOf_le_inner`), and the partition of
+  unity of {name}`IsClosed.exists_contDiff_eqOn_and_holderOnWith_fderiv` glues the local extensions.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 6.37.
-* M. R. Hestenes, *Extension of the range of a differentiable function*, Duke Math. J. 8 (1941),
+* M. R. Hestenes, _Extension of the range of a differentiable function_, Duke Math. J. 8 (1941),
   183–192.
 -/
 
@@ -105,9 +118,9 @@ namespace Set.HasC2HolderBoundary
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {Ω : Set E} {α : ℝ≥0}
 
-/-- A frontier point of a set with `C^{2,α}` boundary has a graph patch: a ball about it in
-which the closure of `Ω` is the closed region on or above the graph of `γ`, and the point lies on
-the graph. -/
+/-- A frontier point of a set with $`C^{2,\alpha}` boundary has a graph patch: a ball about it in
+which the closure of {lean}`Ω` is the closed region on or above the graph of $`\gamma`, and the
+point lies on the graph. -/
 private theorem exists_patch (h : Ω.HasC2HolderBoundary α) {z : E} (hz : z ∈ frontier Ω) :
     ∃ (ν : E) (γ : E → ℝ) (r : ℝ), ‖ν‖ = 1 ∧ ContDiff ℝ 2 γ ∧ (∀ x (t : ℝ), γ (x + t • ν) = γ x) ∧
       0 < r ∧ ball z r ∩ Ω = ball z r ∩ {x | γ x < ⟪x, ν⟫_ℝ} ∧
@@ -121,9 +134,10 @@ private theorem exists_patch (h : Ω.HasC2HolderBoundary α) {z : E} (hz : z ∈
   exact ⟨ν, γ, r, hν, hγ, hγν, hr, hΩ, TauCeti.inter_closure_eq_inter_setOf_le_inner isOpen_ball
     hν0 hγ.continuous.continuousOn hγν hΩ, (hfr.1 ⟨mem_ball_self hr, hz⟩).2⟩
 
-/-- **Differentiability up to a `C^{2,α}` boundary.** If `f` has derivative `f' x` at every point
-`x` of a set `Ω` with `C^{2,α}` boundary, and `f` and `f'` are continuous on `closure Ω`, then `f`
-has derivative `f' x` within `closure Ω` at every point `x` of `closure Ω`. -/
+/-- *Differentiability up to a $`C^{2,\alpha}` boundary.* If {lean}`f` has derivative {lean}`f' x`
+at every point {lean}`x` of a set {lean}`Ω` with $`C^{2,\alpha}` boundary, and {lean}`f` and
+{lean}`f'` are continuous on {lean}`closure Ω`, then {lean}`f` has derivative {lean}`f' x` within
+{lean}`closure Ω` at every point {lean}`x` of {lean}`closure Ω`. -/
 theorem hasFDerivWithinAt_closure (h : Ω.HasC2HolderBoundary α) {f : E → F}
     {f' : E → E →L[ℝ] F} (hf : ContinuousOn f (closure Ω)) (hf' : ContinuousOn f' (closure Ω))
     (hd : ∀ x ∈ Ω, HasFDerivAt f (f' x) x) {x : E} (hx : x ∈ closure Ω) :
@@ -139,10 +153,10 @@ theorem hasFDerivWithinAt_closure (h : Ω.HasC2HolderBoundary α) {f : E → F}
   rw [← hasFDerivWithinAt_inter (isOpen_ball.mem_nhds (mem_ball_self hr)), inter_comm, hcl]
   exact hR.mono inter_subset_right
 
-/-- **Extension of `Cᵏ` functions from the closure of a domain with `C^{2,α}` boundary.** In a
-finite-dimensional space, every function that is `Cᵏ` on the closure of a set with `C^{2,α}`
-boundary, `k ≤ 2`, is the restriction to `closure Ω` of a function that is `Cᵏ` on the whole
-space. -/
+/-- *Extension of $`C^k` functions from the closure of a domain with $`C^{2,\alpha}` boundary.* In a
+finite-dimensional space, every function that is $`C^k` on the closure of a set with $`C^{2,\alpha}`
+boundary, $`k \le 2`, is the restriction to {lean}`closure Ω` of a function that is $`C^k` on the
+whole space. -/
 theorem exists_contDiff_eqOn_closure [FiniteDimensional ℝ E] (h : Ω.HasC2HolderBoundary α)
     {k : ℕ} (hk : k ≤ 2) {u : E → F} (hu : ContDiffOn ℝ k u (closure Ω)) :
     ∃ w : E → F, ContDiff ℝ k w ∧ EqOn w u (closure Ω) := by
@@ -166,9 +180,9 @@ theorem exists_contDiff_eqOn_closure [FiniteDimensional ℝ E] (h : Ω.HasC2Hold
   obtain ⟨G, hG, -⟩ := isClosed_closure.exists_contMDiffMap_eqOn isOpen_univ (subset_univ _) hloc
   exact ⟨G, contMDiff_iff_contDiff.1 G.contMDiff, hG⟩
 
-/-- The continuous extension `extendFrom Ω u` of a `C²` function on a set with `C^{2,α}` boundary,
-whose value and first and second derivatives have limits at every frontier point, is `C²` on
-`closure Ω`. -/
+/-- The continuous extension {lean}`extendFrom Ω u` of a $`C^2` function on a set with
+$`C^{2,\alpha}` boundary, whose value and first and second derivatives have limits at every frontier
+point, is $`C^2` on {lean}`closure Ω`. -/
 private theorem contDiffOn_extendFrom (h : Ω.HasC2HolderBoundary α) {u : E → F}
     (hu : ContDiffOn ℝ 2 u Ω) (h₀ : ∀ x ∈ frontier Ω, ∃ L, Tendsto u (𝓝[Ω] x) (𝓝 L))
     (h₁ : ∀ x ∈ frontier Ω, ∃ L, Tendsto (fderiv ℝ u) (𝓝[Ω] x) (𝓝 L))
@@ -207,11 +221,12 @@ private theorem contDiffOn_extendFrom (h : Ω.HasC2HolderBoundary α) {u : E →
     by simp, _, fun y hy => h.hasFDerivWithinAt_closure hc₁ hc₂ hd₁ hy, ?_⟩
   exact contDiffOn_zero.2 hc₂
 
-/-- **Extension of `C²` functions from a domain with `C^{2,α}` boundary.** In a finite-dimensional
-space, let `u` be `C²` on a set `Ω` with `C^{2,α}` boundary, and suppose that `u`, its derivative
-and its second derivative have limits at every point of the frontier of `Ω`. Then `u` is the
-restriction to `Ω` of a function that is `C²` on the whole space. This is the qualitative form of
-the extension lemma for `C^{2,α}` domains (Gilbarg–Trudinger, Lemma 6.37). -/
+/-- *Extension of $`C^2` functions from a domain with $`C^{2,\alpha}` boundary.* In a
+finite-dimensional space, let {lean}`u` be $`C^2` on a set {lean}`Ω` with $`C^{2,\alpha}` boundary,
+and suppose that {lean}`u`, its derivative and its second derivative have limits at every point of
+the frontier of {lean}`Ω`. Then {lean}`u` is the restriction to {lean}`Ω` of a function that is
+$`C^2` on the whole space. This is the qualitative form of the extension lemma for $`C^{2,\alpha}`
+domains (Gilbarg–Trudinger, Lemma 6.37). -/
 theorem exists_contDiff_eqOn_of_tendsto [FiniteDimensional ℝ E] (h : Ω.HasC2HolderBoundary α)
     {u : E → F} (hu : ContDiffOn ℝ 2 u Ω) (h₀ : ∀ x ∈ frontier Ω, ∃ L, Tendsto u (𝓝[Ω] x) (𝓝 L))
     (h₁ : ∀ x ∈ frontier Ω, ∃ L, Tendsto (fderiv ℝ u) (𝓝[Ω] x) (𝓝 L))
@@ -221,10 +236,11 @@ theorem exists_contDiff_eqOn_of_tendsto [FiniteDimensional ℝ E] (h : Ω.HasC2H
   exact ⟨w, hw, fun x hx => (hwu (subset_closure hx)).trans
     (extendFrom_extends hu.continuousOn x hx)⟩
 
-/-- A function that is `C¹` on a set `Ω` with `C^{2,α}` boundary, with limits at the frontier and
-derivative `β`-Hölder on `Ω` near every point of `closure Ω`, `0 < β`, extends to a `C¹` function
-on `closure Ω`: its continuous extension `extendFrom Ω u` has derivative `extendFrom Ω (fderiv ℝ u)`
-within `closure Ω`, and that derivative is `β`-Hölder on `closure Ω` near every point of it. -/
+/-- A function that is $`C^1` on a set {lean}`Ω` with $`C^{2,\alpha}` boundary, with limits at the
+frontier and derivative {lean}`β`-Hölder on {lean}`Ω` near every point of {lean}`closure Ω`,
+$`0 < \beta`, extends to a $`C^1` function on {lean}`closure Ω`: its continuous extension
+{lean}`extendFrom Ω u` has derivative {lean}`extendFrom Ω (fderiv ℝ u)` within {lean}`closure Ω`,
+and that derivative is {lean}`β`-Hölder on {lean}`closure Ω` near every point of it. -/
 private theorem contDiffOn_extendFrom_and_holderOnWith [CompleteSpace F]
     (h : Ω.HasC2HolderBoundary α) {β : ℝ≥0} (hβ0 : 0 < β) {u : E → F}
     (hu : ContDiffOn ℝ 1 u Ω) (h₀ : ∀ x ∈ frontier Ω, ∃ L, Tendsto u (𝓝[Ω] x) (𝓝 L))
@@ -264,13 +280,14 @@ private theorem contDiffOn_extendFrom_and_holderOnWith [CompleteSpace F]
     isOpen_ball.inter_closure fun y hy => (hc₁ y hy.2).mono (inter_subset_right.trans
       subset_closure)⟩
 
-/-- **Extension of `C^{1,β}` functions from a domain with `C^{2,α}` boundary.** In a
-finite-dimensional space, let `u` be `C¹` on a set `Ω` with `C^{2,α}` boundary, with a limit at
-every frontier point, and suppose that near every point of `closure Ω` the derivative of `u` is
-`β`-Hölder on `Ω`, where `0 < β ≤ 1`. Then `u` is the restriction to `Ω` of a function `w` that is
-`C¹` on the whole space and whose derivative is `β`-Hölder on a ball around every point. This is
-the extension lemma for `C^{1,β}` functions on `C^{2,α}` domains (Gilbarg–Trudinger, Lemma 6.37,
-for `k = 1`), with local Hölder bounds. -/
+/-- *Extension of $`C^{1,\beta}` functions from a domain with $`C^{2,\alpha}` boundary.* In a
+finite-dimensional space, let {lean}`u` be $`C^1` on a set {lean}`Ω` with $`C^{2,\alpha}` boundary,
+with a limit at every frontier point, and suppose that near every point of {lean}`closure Ω` the
+derivative of {lean}`u` is {lean}`β`-Hölder on {lean}`Ω`, where $`0 < \beta \le 1`. Then {lean}`u`
+is the restriction to {lean}`Ω` of a function $`w` that is $`C^1` on the whole space and whose
+derivative is {lean}`β`-Hölder on a ball around every point. This is the extension lemma for
+$`C^{1,\beta}` functions on $`C^{2,\alpha}` domains (Gilbarg–Trudinger, Lemma 6.37, for $`k = 1`),
+with local Hölder bounds. -/
 theorem exists_contDiff_eqOn_and_holderOnWith_fderiv [FiniteDimensional ℝ E] [CompleteSpace F]
     (h : Ω.HasC2HolderBoundary α) {β : ℝ≥0} (hβ0 : 0 < β) (hβ1 : β ≤ 1) {u : E → F}
     (hu : ContDiffOn ℝ 1 u Ω) (h₀ : ∀ x ∈ frontier Ω, ∃ L, Tendsto u (𝓝[Ω] x) (𝓝 L))
@@ -321,10 +338,10 @@ namespace TauCeti.CkHolderSpaceOn
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **Elements of `C^{2,α}(Ω)` extend to the whole space.** Let `Ω` be a bounded open set with
-`C^{2,β}` boundary in a finite-dimensional real inner product space and let `0 < α`. Every element
-of `C^{2,α}(Ω)` with values in a Banach space is the restriction to `Ω` of a function that is `C²`
-on the whole space. -/
+/-- *Elements of $`C^{2,\alpha}(\Omega)` extend to the whole space.* Let {lean}`Ω` be a bounded open
+set with $`C^{2,\beta}` boundary in a finite-dimensional real inner product space and let
+$`0 < \alpha`. Every element of $`C^{2,\alpha}(\Omega)` with values in a Banach space is the
+restriction to {lean}`Ω` of a function that is $`C^2` on the whole space. -/
 theorem exists_contDiff_eq [FiniteDimensional ℝ E] [CompleteSpace F] {α β : ℝ≥0}
     {Ω : TopologicalSpace.Opens E}
     (hΩ : (Ω : Set E).HasC2HolderBoundary β) (hb : Bornology.IsBounded (Ω : Set E)) (hα : 0 < α)
@@ -370,13 +387,14 @@ theorem exists_contDiff_eq [FiniteDimensional ℝ E] [CompleteSpace F] {α β : 
     (fun x hx => huc₂.exists_tendsto_nhdsWithin (frontier_subset_closure hx))
   exact ⟨w, hw, fun x => (hwf x.property).trans (f.extend_apply x)⟩
 
-/-- **Elements of `C^{2,α}(Ω)` vanishing on `∂Ω` extend to the whole space.** Let `Ω` be a bounded
-open set with `C^{2,β}` boundary in a finite-dimensional real inner product space and let `0 < α`.
-Every element `f` of `C^{2,α}(Ω)` vanishing on the frontier of `Ω` is the restriction to `Ω` of a
-function `w` that is `C²` on the whole space, vanishes on the frontier of `Ω`, and whose second
-derivative is `α`-Hölder on `closure Ω` with constant the Hölder seminorm of the second derivative
-field of `f`. These are the hypotheses of global estimates for the Dirichlet problem stated for
-functions `C²` near `closure Ω`. -/
+/-- *Elements of $`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega` extend to the whole space.*
+Let {lean}`Ω` be a bounded open set with $`C^{2,\beta}` boundary in a finite-dimensional real inner
+product space and let $`0 < \alpha`. Every element {lean}`f` of $`C^{2,\alpha}(\Omega)` vanishing on
+the frontier of {lean}`Ω` is the restriction to {lean}`Ω` of a function $`w` that is $`C^2` on the
+whole space, vanishes on the frontier of {lean}`Ω`, and whose second derivative is {lean}`α`-Hölder
+on $`\operatorname{closure}(\Omega)` with constant the Hölder seminorm of the second derivative
+field of {lean}`f`. These are the hypotheses of global estimates for the Dirichlet problem stated
+for functions $`C^2` near $`\operatorname{closure}(\Omega)`. -/
 theorem exists_contDiff_eq_of_mem_vanishingOnFrontierSubmodule [FiniteDimensional ℝ E]
     [CompleteSpace F] {α β : ℝ≥0} {Ω : TopologicalSpace.Opens E}
     (hΩ : (Ω : Set E).HasC2HolderBoundary β) (hb : Bornology.IsBounded (Ω : Set E)) (hα : 0 < α)

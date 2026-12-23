@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Analysis.Holder.CompLinear
 public import TauCeti.Analysis.Holder.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-time traces of bounded Hölder maps
 
-For any order `k`, the spatial slice `x ↦ f (t, x)` of a bounded `C^{k,α}` map is
-bounded `C^{k,α}`, with each derivative restricted to the spatial directions. The operator
-`TauCeti.CkHolderSpace.spatialTraceL` has norm at most one. This gives fixed-time spatial
-data for space-time functions with bounded `C^{k,α}` regularity. It combines
-`TauCeti.CkHolderSpace.translateLIE` with `TauCeti.CkHolderSpace.compLinearL`.
+For any order $`k`, the spatial slice $`x \mapsto f (t, x)` of a bounded $`C^{k,\alpha}` map is
+bounded $`C^{k,\alpha}`, with each derivative restricted to the spatial directions. The operator
+{forward}`TauCeti.CkHolderSpace.spatialTraceL` has norm at most one. This gives fixed-time spatial
+data for space-time functions with bounded $`C^{k,\alpha}` regularity. It combines
+{name}`TauCeti.CkHolderSpace.translateLIE` with {name}`TauCeti.CkHolderSpace.compLinearL`.
 -/
 
 public section
@@ -30,28 +33,28 @@ variable {k : ℕ} {α : ℝ≥0} {T E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Restriction to time `t` as a bounded linear operator on bounded `C^{k,α}` maps: the spatial
-slice `x ↦ f (t, x)` of `f`. -/
+/-- Restriction to time {lean}`t` as a bounded linear operator on bounded $`C^{k,\alpha}` maps: the
+spatial slice $`x \mapsto f (t, x)` of $`f`. -/
 def spatialTraceL (t : T) : CkHolderSpace k α (T × E) F →L[ℝ] CkHolderSpace k α E F :=
   (compLinearL (ContinuousLinearMap.inr ℝ T E)).comp
     (translateLIE k α F (t, (0 : E))).toLinearIsometry.toContinuousLinearMap
 
-/-- Translate by `(t, 0)` and pull back along the spatial inclusion to obtain the slice. -/
+/-- Translate by $`(t, 0)` and pull back along the spatial inclusion to obtain the slice. -/
 theorem spatialTraceL_eq (f : CkHolderSpace k α (T × E) F) (t : T) :
     spatialTraceL t f =
       compLinearL (ContinuousLinearMap.inr ℝ T E) (translateLIE k α F (t, (0 : E)) f) := by
   rw [spatialTraceL, ContinuousLinearMap.comp_apply,
     LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry]
 
-/-- Evaluating the trace at `x` amounts to evaluating the original map at `(t, x)`. -/
+/-- Evaluating the trace at {lean}`x` amounts to evaluating the original map at $`(t, x)`. -/
 @[simp]
 theorem spatialTraceL_apply (f : CkHolderSpace k α (T × E) F) (t : T) (x : E) :
     spatialTraceL t f x = f (t, x) := by
   simp only [spatialTraceL_eq, compLinearL_apply, translateLIE_apply,
     ContinuousLinearMap.inr_apply, Prod.mk_add_mk, zero_add, add_zero]
 
-/-- Each recorded derivative of the slice is the corresponding derivative of `f` at
-`(t, x)` applied only to spatial directions. -/
+/-- Each recorded derivative of the slice is the corresponding derivative of {lean}`f` at
+$`(t, x)` applied only to spatial directions. -/
 @[simp]
 theorem iteratedFDeriv_spatialTraceL (f : CkHolderSpace k α (T × E) F) (t : T)
     (i : Fin (k + 1)) (x : E) :
@@ -61,7 +64,7 @@ theorem iteratedFDeriv_spatialTraceL (f : CkHolderSpace k α (T × E) F) (t : T)
   simp only [spatialTraceL_eq, iteratedFDeriv_compLinearL, iteratedFDeriv_translateLIE,
     ContinuousLinearMap.inr_apply, Prod.mk_add_mk, zero_add, add_zero]
 
-/-- The trace at any fixed time does not increase the bounded `C^{k,α}` norm. -/
+/-- The trace at any fixed time does not increase the bounded $`C^{k,\alpha}` norm. -/
 theorem norm_spatialTraceL_le (f : CkHolderSpace k α (T × E) F) (t : T) :
     ‖spatialTraceL t f‖ ≤ ‖f‖ := by
   rw [spatialTraceL_eq]

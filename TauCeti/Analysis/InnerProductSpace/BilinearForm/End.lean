@@ -13,42 +13,59 @@ public import TauCeti.LinearAlgebra.BilinearForm.Symmetric
 import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric index raising of bilinear forms to endomorphisms
 
-On a finite-dimensional real inner product space `E`, `TauCeti.bilinFormToEnd` is the linear
-equivalence `BilinForm ℝ E ≃ₗ[ℝ] Module.End ℝ E` identifying each bilinear form `B` with the
-endomorphism `B♯` satisfying `⟪B♯ u, v⟫ = B u v`, inverse to metric lowering
-`A ↦ (innerₗ E).comp A`. It carries `innerₗ E` to `LinearMap.id`, converts `B.IsSymm` to
-`(B♯).IsSymmetric`, restricts to a linear equivalence `TauCeti.symmBilinEquivSelfAdjoint`
-between `LinearMap.BilinForm.symmSubmodule ℝ E` and `selfAdjoint.submodule ℝ (Module.End ℝ E)`,
-identifies `LinearMap.trace` with `LinearMap.BilinMap.metricTrace` and the trace of a composite
-`h♯ ∘ k♯` with the full contraction of `h` and `k`, pulls back `B.compl₁₂ f g` via
-`LinearMap.adjoint g`, and is equivariant under linear isometric equivalences. For a continuous
-metric `g` equal to the inner product, `B♯` is `g⁻¹ ∘ B`, the composition of `B` with the inverse
-of `g` regarded as a map to the dual.
+On a finite-dimensional real inner product space $`E`, {forward}`TauCeti.bilinFormToEnd` is the
+linear equivalence
+$`\operatorname{BilinForm}_{\mathbb{R}}(E) \simeq_{\mathbb{R}} \operatorname{End}_{\mathbb{R}}(E)`
+identifying each bilinear form $`B` with the endomorphism $`B^\sharp` satisfying
+$`\langle B^\sharp(u), v\rangle = B(u, v)`, inverse to metric lowering
+$`A \mapsto \operatorname{inner}_E \circ A`. It carries {name}`innerₗ` of $`E` to
+{name}`LinearMap.id`, converts {name}`LinearMap.BilinForm.IsSymm` of $`B` to
+{name}`LinearMap.IsSymmetric` of $`B^\sharp`, restricts to a linear equivalence
+{forward}`TauCeti.symmBilinEquivSelfAdjoint` between the submodule of symmetric bilinear forms on
+$`E` and the submodule of self-adjoint elements of $`\operatorname{End}_{\mathbb{R}}(E)`, identifies
+{name}`LinearMap.trace` with {name}`LinearMap.BilinMap.metricTrace` and the trace of a composite
+$`h^\sharp \circ k^\sharp` with the full contraction of $`h` and $`k`, pulls back
+{name}`LinearMap.compl₁₂` of $`B`, $`f` and $`g` via {name}`LinearMap.adjoint` of $`g`, and is
+equivariant under linear isometric equivalences. For a continuous metric $`g` equal to the inner
+product, $`B^\sharp` is $`g^{-1} \circ B`, the composition of $`B` with the inverse of $`g` regarded
+as a map to the dual.
 
 ## Main definitions
 
-* `TauCeti.bilinFormToEnd`: the Riesz index-raising equivalence
-  `BilinForm ℝ E ≃ₗ[ℝ] Module.End ℝ E`.
-* `TauCeti.symmBilinEquivSelfAdjoint`: restriction of `bilinFormToEnd` to
-  `LinearMap.BilinForm.symmSubmodule ℝ E ≃ₗ[ℝ] selfAdjoint.submodule ℝ (Module.End ℝ E)`.
+* {forward}`TauCeti.bilinFormToEnd`: the Riesz index-raising equivalence
+  $`\operatorname{BilinForm}_{\mathbb{R}}(E) \simeq_{\mathbb{R}} \operatorname{End}_{\mathbb{R}}(E)`.
+* {forward}`TauCeti.symmBilinEquivSelfAdjoint`: restriction of
+  {forward (full := TauCeti.bilinFormToEnd)}`bilinFormToEnd` to a linear equivalence between
+  {name}`LinearMap.BilinForm.symmSubmodule` (for $`E` over $`\mathbb{R}`) and
+  {name}`selfAdjoint.submodule` of $`\operatorname{End}_{\mathbb{R}}(E)`.
 
 ## Main results
 
-* `LinearMap.BilinForm.inner_bilinFormToEnd_left`, `LinearMap.BilinForm.inner_bilinFormToEnd_right`,
-  `LinearMap.bilinFormToEnd_symm_apply`,
-  `LinearMap.BilinForm.innerₗ_comp_bilinFormToEnd`, `LinearMap.bilinFormToEnd_innerₗ_comp`, and
-  `TauCeti.bilinFormToEnd_innerₗ`: pairing and inverse laws.
-* `TauCeti.isSymmetric_bilinFormToEnd_iff`, `TauCeti.coe_symmBilinEquivSelfAdjoint`,
-  `TauCeti.coe_symmBilinEquivSelfAdjoint_symm`, `LinearMap.BilinForm.trace_bilinFormToEnd`,
-  `LinearMap.BilinForm.trace_bilinFormToEnd_comp_bilinFormToEnd`,
-  `LinearMap.BilinForm.bilinFormToEnd_compl₁₂`, `LinearIsometryEquiv.comp_bilinFormToEnd_compl₁₂`,
-  and `LinearIsometryEquiv.comp_bilinFormToEnd_of_eq`: symmetry, trace, pullback, and equivariance.
-* `ContinuousLinearMap.toLinearMap_inverse_comp_eq_bilinFormToEnd`: raising an index with the
-  inverse of a continuous bilinear form `g` equal to the inner product is `bilinFormToEnd`.
+* {forward}`LinearMap.BilinForm.inner_bilinFormToEnd_left`,
+  {forward}`LinearMap.BilinForm.inner_bilinFormToEnd_right`,
+  {forward}`LinearMap.bilinFormToEnd_symm_apply`,
+  {forward}`LinearMap.BilinForm.innerₗ_comp_bilinFormToEnd`,
+  {forward}`LinearMap.bilinFormToEnd_innerₗ_comp`, and {forward}`TauCeti.bilinFormToEnd_innerₗ`:
+  pairing and inverse laws.
+* {forward}`TauCeti.isSymmetric_bilinFormToEnd_iff`,
+  {forward}`TauCeti.coe_symmBilinEquivSelfAdjoint`,
+  {forward}`TauCeti.coe_symmBilinEquivSelfAdjoint_symm`,
+  {forward}`LinearMap.BilinForm.trace_bilinFormToEnd`,
+  {forward}`LinearMap.BilinForm.trace_bilinFormToEnd_comp_bilinFormToEnd`,
+  {forward}`LinearMap.BilinForm.bilinFormToEnd_compl₁₂`,
+  {forward}`LinearIsometryEquiv.comp_bilinFormToEnd_compl₁₂`, and
+  {forward}`LinearIsometryEquiv.comp_bilinFormToEnd_of_eq`: symmetry, trace, pullback, and
+  equivariance.
+* {forward}`ContinuousLinearMap.toLinearMap_inverse_comp_eq_bilinFormToEnd`: raising an index with
+  the inverse of a continuous bilinear form $`g` equal to the inner product is
+  {forward (full := TauCeti.bilinFormToEnd)}`bilinFormToEnd`.
 -/
 
 public section
@@ -62,8 +79,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-- Metric index raising `BilinForm ℝ E ≃ₗ[ℝ] Module.End ℝ E`, sending `B` to `B♯` with
-`⟪B♯ u, v⟫ = B u v`. -/
+/-- Metric index raising {lean}`BilinForm ℝ E ≃ₗ[ℝ] Module.End ℝ E`, sending $`B` to $`B^\sharp`
+with $`\langle B^\sharp(u), v\rangle = B(u, v)`. -/
 def bilinFormToEnd : BilinForm ℝ E ≃ₗ[ℝ] Module.End ℝ E :=
   (LinearEquiv.refl ℝ E).arrowCongr
     (LinearMap.toContinuousLinearMap ≪≫ₗ
@@ -75,12 +92,13 @@ namespace LinearMap
 
 open TauCeti
 
-/-- The inverse of `bilinFormToEnd` is metric lowering `A ↦ (innerₗ E).comp A`. -/
+/-- The inverse of {name}`bilinFormToEnd` is metric lowering
+$`A \mapsto \operatorname{inner}_E \circ A`. -/
 @[simp] theorem bilinFormToEnd_symm_apply (A : Module.End ℝ E) :
     bilinFormToEnd.symm A = (innerₗ E).comp A :=
   LinearMap.ext₂ fun u v ↦ by simp [bilinFormToEnd]
 
-/-- Raising the metric-lowered form `(innerₗ E).comp A` recovers `A`. -/
+/-- Raising the metric-lowered form {lean}`(innerₗ E).comp A` recovers {lean}`A`. -/
 @[simp] theorem bilinFormToEnd_innerₗ_comp (A : Module.End ℝ E) :
     bilinFormToEnd ((innerₗ E).comp A) = A := by
   rw [← A.bilinFormToEnd_symm_apply, LinearEquiv.apply_symm_apply]
@@ -91,12 +109,12 @@ namespace LinearMap.BilinForm
 
 open TauCeti
 
-/-- Pairing `bilinFormToEnd B u` with `v` recovers `B u v`. -/
+/-- Pairing {lean}`bilinFormToEnd B u` with {lean}`v` recovers {lean}`B u v`. -/
 @[simp] theorem inner_bilinFormToEnd_left (B : BilinForm ℝ E) (u v : E) :
     ⟪bilinFormToEnd B u, v⟫ = B u v := by
   simp [bilinFormToEnd, InnerProductSpace.toDual_symm_apply]
 
-/-- Pairing `v` with `bilinFormToEnd B u` recovers `B u v`. -/
+/-- Pairing {lean}`v` with {lean}`bilinFormToEnd B u` recovers {lean}`B u v`. -/
 @[simp] theorem inner_bilinFormToEnd_right (B : BilinForm ℝ E) (u v : E) :
     ⟪v, bilinFormToEnd B u⟫ = B u v := by
   rw [real_inner_comm, inner_bilinFormToEnd_left]
@@ -110,21 +128,21 @@ theorem sum_mul_apply_eq_apply_bilinFormToEnd {ι F : Type*} [Fintype ι]
   simpa only [B.inner_bilinFormToEnd_right, mul_comm] using
     e.sum_apply_mul_inner L (bilinFormToEnd B u)
 
-/-- Lowering `bilinFormToEnd B` with `innerₗ E` recovers `B`. -/
+/-- Lowering {lean}`bilinFormToEnd B` with {lean}`innerₗ E` recovers {lean}`B`. -/
 @[simp] theorem innerₗ_comp_bilinFormToEnd (B : BilinForm ℝ E) :
     (innerₗ E).comp (bilinFormToEnd B) = B := by
   rw [← (bilinFormToEnd B).bilinFormToEnd_symm_apply, LinearEquiv.symm_apply_apply]
 
-/-- The operator trace of `bilinFormToEnd B` equals the metric trace
-`LinearMap.BilinMap.metricTrace B`. -/
+/-- The operator trace of {lean}`bilinFormToEnd B` equals the metric trace
+{lean}`LinearMap.BilinMap.metricTrace B`. -/
 @[simp] theorem trace_bilinFormToEnd (B : BilinForm ℝ E) :
     LinearMap.trace ℝ E (bilinFormToEnd B) = LinearMap.BilinMap.metricTrace B := by
   let b := stdOrthonormalBasis ℝ E
   rw [LinearMap.trace_eq_sum_inner _ b, LinearMap.BilinMap.metricTrace_eq_sum B b]
   exact Finset.sum_congr rfl fun i _ ↦ by rw [real_inner_comm, B.inner_bilinFormToEnd_left]
 
-/-- The operator trace of `h♯ ∘ k♯` is the contraction
-`∑ᵢⱼ h(eⱼ, eᵢ) k(eᵢ, eⱼ)` in every orthonormal basis `(eᵢ)`. -/
+/-- The operator trace of $`h^\sharp \circ k^\sharp` is the contraction
+$`\sum_{i,j} h(e_j, e_i)\, k(e_i, e_j)` in every orthonormal basis $`(e_i)`. -/
 theorem trace_bilinFormToEnd_comp_bilinFormToEnd {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (h k : BilinForm ℝ E) :
     LinearMap.trace ℝ E (bilinFormToEnd h ∘ₗ bilinFormToEnd k) =
@@ -148,7 +166,7 @@ theorem trace_bilinFormToEnd_comp_bilinFormToEnd_of_isSymm {ι : Type*} [Fintype
   rw [trace_bilinFormToEnd_comp_bilinFormToEnd b]
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by rw [hh.eq (b j) (b i)]
 
-/-- Metric index raising pulls back `B.compl₁₂ f g` via `LinearMap.adjoint g`. -/
+/-- Metric index raising pulls back {lean}`B.compl₁₂ f g` via {lean}`LinearMap.adjoint g`. -/
 theorem bilinFormToEnd_compl₁₂ {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] (B : BilinForm ℝ E) (f g : F →ₗ[ℝ] E) :
     bilinFormToEnd (B.compl₁₂ f g) = LinearMap.adjoint g ∘ₗ bilinFormToEnd B ∘ₗ f :=
@@ -159,12 +177,12 @@ end LinearMap.BilinForm
 
 namespace TauCeti
 
-/-- Raising the inner product `innerₗ E` gives the identity endomorphism. -/
+/-- Raising the inner product {lean}`innerₗ E` gives the identity endomorphism. -/
 @[simp] theorem bilinFormToEnd_innerₗ : bilinFormToEnd (innerₗ E) = LinearMap.id := by
   simpa only [LinearMap.comp_id] using
     (LinearMap.id : Module.End ℝ E).bilinFormToEnd_innerₗ_comp
 
-/-- The raised endomorphism `bilinFormToEnd B` is symmetric iff `B` is symmetric. -/
+/-- The raised endomorphism {lean}`bilinFormToEnd B` is symmetric iff {lean}`B` is symmetric. -/
 @[simp] theorem isSymmetric_bilinFormToEnd_iff {B : BilinForm ℝ E} :
     (bilinFormToEnd B).IsSymmetric ↔ B.IsSymm :=
   ⟨fun h ↦ ⟨fun u v ↦ by
@@ -184,12 +202,13 @@ def symmBilinEquivSelfAdjoint :
     rw [hmem, ← LinearMap.isSymmetric_iff_isSelfAdjoint T]
     simpa using (isSymmetric_bilinFormToEnd_iff (B := bilinFormToEnd.symm T)).symm
 
-/-- Coercion of `symmBilinEquivSelfAdjoint` is `bilinFormToEnd`. -/
+/-- Coercion of {name}`symmBilinEquivSelfAdjoint` is {name}`bilinFormToEnd`. -/
 @[simp] theorem coe_symmBilinEquivSelfAdjoint (B : BilinForm.symmSubmodule ℝ E) :
     (symmBilinEquivSelfAdjoint B : Module.End ℝ E) = bilinFormToEnd B.val :=
   (rfl)
 
-/-- Coercion of `symmBilinEquivSelfAdjoint.symm` is `bilinFormToEnd.symm`. -/
+/-- Coercion of {lean}`(symmBilinEquivSelfAdjoint (E := E)).symm` is
+{lean}`(bilinFormToEnd (E := E)).symm`. -/
 @[simp] theorem coe_symmBilinEquivSelfAdjoint_symm
     (T : selfAdjoint.submodule ℝ (Module.End ℝ E)) :
     (symmBilinEquivSelfAdjoint.symm T : BilinForm ℝ E) = bilinFormToEnd.symm T.val :=
@@ -201,8 +220,8 @@ namespace ContinuousLinearMap
 
 open TauCeti
 
-/-- If `g` is the inner product, raising the first index of `B` with `g` is metric index raising
-`TauCeti.bilinFormToEnd` of `B`. -/
+/-- If {lean}`g` is the inner product, raising the first index of {lean}`B` with {lean}`g` is metric
+index raising {name}`TauCeti.bilinFormToEnd` of {lean}`B`. -/
 theorem toLinearMap_inverse_comp_eq_bilinFormToEnd (g : E →L[ℝ] E →L[ℝ] ℝ)
     (hg : ∀ v w, g v w = ⟪v, w⟫) (B : E →L[ℝ] E →L[ℝ] ℝ) :
     ((g.inverse ∘L B : E →L[ℝ] E) : E →ₗ[ℝ] E) = bilinFormToEnd B.toBilinForm := by
@@ -231,8 +250,8 @@ theorem comp_bilinFormToEnd_compl₁₂ {F : Type*} [NormedAddCommGroup F]
     ← LinearMap.comp_assoc]
   ext; simp
 
-/-- Pointwise equivariance of `bilinFormToEnd` under a linear isometric equivalence `e` relating
-`B₁` and `B₂` by `B₁ u v = B₂ (e u) (e v)`. -/
+/-- Pointwise equivariance of {name}`bilinFormToEnd` under a linear isometric equivalence {lean}`e`
+relating {lean}`B₁` and {lean}`B₂` by {lean}`∀ u v, B₁ u v = B₂ (e u) (e v)`. -/
 theorem comp_bilinFormToEnd_of_eq {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (e : F ≃ₗᵢ[ℝ] E) {B₁ : BilinForm ℝ F}
     {B₂ : BilinForm ℝ E} (h : ∀ u v, B₁ u v = B₂ (e u) (e v)) :

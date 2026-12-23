@@ -8,22 +8,24 @@ module
 public import TauCeti.Analysis.InnerProductSpace.BorelCalculus.DiagonalMeasure
 public import TauCeti.Analysis.InnerProductSpace.OperatorIdentities
 
+set_option doc.verso true
+
 /-!
 # Polarized diagonal integrals
 
-For a normal bounded operator `a` on a complex Hilbert space, the diagonal spectral
+For a normal bounded operator $`a` on a complex Hilbert space, the diagonal spectral
 measures determine the matrix elements of the continuous functional calculus.
-The **polarized diagonal pairing** uses a four-term combination of diagonal
+The *polarized diagonal pairing* uses a four-term combination of diagonal
 integrals. For a continuous symbol, the pairing equals
-`⟪ψ, cfcHom (a := a) _ f ξ⟫_ℂ`.
+$`\langle \psi, \operatorname{cfcHom}_a(f)(\xi) \rangle_{\mathbb{C}}`.
 
 The pairing can also be formed for symbols that are not continuous, although
 its identification with an operator requires additional hypotheses.
 
 ## Source
 
-Adapted from the Kitware DKPS formalization,
-`ForTauCeti/Analysis/InnerProductSpace/BorelCalculus/Polarization.lean`.
+Adapted from the polarization file of the Borel calculus development in the
+Kitware DKPS formalization's TauCeti-facing library.
 -/
 public section
 

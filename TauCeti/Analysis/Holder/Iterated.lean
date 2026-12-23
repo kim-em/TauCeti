@@ -14,70 +14,79 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.UniformLimitsDeriv
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.Holder.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded `C^{k,α}` maps of every order
+# Bounded $`C^{k,\alpha}` maps of every order
 
-This file constructs, for every `k : ℕ`, the normed space `C_b^{k,α}(E, F)` of `C^k` maps whose
-iterated Fréchet derivatives through order `k` are bounded and whose `k`-th iterated derivative is
-globally `α`-Hölder, and proves that it is Banach when the codomain is Banach. Its norm is
+This file constructs, for every $`k : \mathbb{N}`, the normed space $`C_b^{k,\alpha}(E, F)` of
+$`C^k` maps whose iterated Fréchet derivatives through order $`k` are bounded and whose $`k`-th
+iterated derivative is globally $`\alpha`-Hölder, and proves that it is Banach when the codomain is
+Banach. Its norm is
 
-`‖f‖ = ∑_{i ≤ k} ‖D^i f‖_∞ + [D^k f]_α`,
+$`\|f\| = \sum_{i \le k} \|D^i f\|_{\infty} + [D^k f]_{\alpha}`,
 
-where `D^i f = iteratedFDeriv ℝ i f` and the suprema use the operator norm of continuous
-multilinear maps. These are the spatial trace spaces of parabolic Schauder theory, and the
-targets of Schauder estimates of arbitrary order.
+where $`D^i f = \operatorname{iteratedFDeriv}(\mathbb{R}, i, f)` and the suprema use the operator
+norm of continuous multilinear maps. These are the spatial trace spaces of parabolic Schauder
+theory, and the targets of Schauder estimates of arbitrary order.
 
 An element is represented by its family of iterated derivative fields: bounded continuous fields
-`E →ᵇ (E [×i]→L[ℝ] F)` for `i < k` and a bounded Hölder field of order `k`, subject to the
-condition that each field is the Fréchet derivative of the previous one, curried on the left.
-This is exactly the condition that the family is a Taylor series up to order `k` for its
-order-zero field, so the fields are the iterated derivatives of the underlying function. The
-conditions are closed under uniform convergence, which gives completeness. The fields form an
-element of the jet space `TauCeti.CkHolderJet` with field domain `E`, shared with
-`TauCeti.CkHolderSpaceOn`.
+bounded continuous maps from $`E` to the continuous $`\mathbb{R}`-multilinear maps from $`E^i` to
+$`F` for $`i < k` and a bounded Hölder field of order $`k`, subject to the condition that each field
+is the Fréchet derivative of the previous one, curried on the left. This is exactly the condition
+that the family is a Taylor series up to order $`k` for its order-zero field, so the fields are the
+iterated derivatives of the underlying function. The conditions are closed under uniform
+convergence, which gives completeness. The fields form an element of the jet space
+{name}`TauCeti.CkHolderJet` with field domain $`E`, shared with
+{name (scope := "TauCeti.Analysis.Holder.OpenSet.Basic")}`TauCeti.CkHolderSpaceOn`.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpace k α E F`: bounded `C^k` maps with bounded derivatives through order `k`
-  and globally `α`-Hölder `k`-th derivative.
-* `TauCeti.CkHolderSpace.iteratedFDeriv`: the bounded continuous `i`-th derivative field for
-  `i ≤ k`; `TauCeti.CkHolderSpace.coe_iteratedFDeriv` identifies it with Mathlib's
-  `iteratedFDeriv`.
-* `TauCeti.CkHolderSpace.contDiff` and `TauCeti.CkHolderSpace.memHolder_iteratedFDeriv`: the
-  regularity of an element; `TauCeti.CkHolderSpace.ofContDiff` is the converse constructor.
-* `TauCeti.CkHolderSpace.exists_coe_eq_of_contDiff`: for `α ≤ 1`, a `C^{k+1}` map with bounded
-  derivatives through order `k + 1` is a bounded `C^{k,α}` map.
-* `TauCeti.CkHolderSpace.norm_eq`: the norm is the sum of the supremum norms of the derivatives
-  through order `k` and the `α`-Hölder seminorm of the `k`-th derivative.
-* `TauCeti.CkHolderSpace.norm_le_of_norm_iteratedFDeriv_le_of_holderWith`: the norm is controlled
-  by uniform bounds on the derivatives and a Hölder constant of the `k`-th derivative.
-* `TauCeti.CkHolderSpace.toBoundedContinuousFunction` and `TauCeti.CkHolderSpace.fderivBCF`: the
-  underlying function and its curried derivative as bounded continuous fields, with the supremum
-  norms of the derivative fields of orders zero and one; and
-  `TauCeti.CkHolderSpace.toBoundedContinuousFunctionCLM`, the first as a continuous linear map of
-  operator norm at most one.
-* `TauCeti.CkHolderSpace.norm_fderiv_le_iteratedFDeriv_one`,
-  `TauCeti.CkHolderSpace.norm_fderiv_fderiv_le_iteratedFDeriv_two` and
-  `TauCeti.CkHolderSpace.holderWith_fderiv_fderiv`: bounds on the curried derivatives `Df` and
-  `D(Df)` by the derivative fields, and the Hölder bound on `D(Df)` for `k = 2`.
-* `TauCeti.CkHolderSpace.iteratedFDerivL` and `TauCeti.CkHolderSpace.iteratedFDerivHolderL`: the
-  derivative fields as continuous linear maps; the second has operator norm at most one.
-* `TauCeti.CkHolderSpace.holderWith`: for `α ≤ 1`, an element is itself globally `α`-Hölder.
-* `TauCeti.CkHolderSpace.fderivL`: the derivative `C^{k+1,α} → C^{k,α}` with values in `E →L[ℝ] F`,
-  of operator norm at most one.
-* `TauCeti.CkHolderSpace.iteratedFDeriv_fderivL`: the derivative fields of `fderivL f` are those
-  of `f` of positive order, with the last variable separated.
-* `TauCeti.CkHolderSpace.instCompleteSpace`: completeness when the codomain is complete.
-* `TauCeti.supportedCkHolderSubmodule`: the elements vanishing off a set `s`; it is closed
-  (`TauCeti.isClosed_supportedCkHolderSubmodule`), hence complete for a complete codomain, and
-  its elements have compact support when `s` is compact
-  (`TauCeti.hasCompactSupport_of_mem_supportedCkHolderSubmodule`).
+* {forward}`TauCeti.CkHolderSpace` with parameters k, α, E, F: bounded $`C^k` maps with bounded
+  derivatives through order $`k` and globally $`\alpha`-Hölder $`k`-th derivative.
+* {forward}`TauCeti.CkHolderSpace.iteratedFDeriv`: the bounded continuous $`i`-th derivative field
+  for $`i \le k`; {forward}`TauCeti.CkHolderSpace.coe_iteratedFDeriv` identifies it with Mathlib's
+  {name}`iteratedFDeriv`.
+* {forward}`TauCeti.CkHolderSpace.contDiff` and
+  {forward}`TauCeti.CkHolderSpace.memHolder_iteratedFDeriv`: the regularity of an element;
+  {forward}`TauCeti.CkHolderSpace.ofContDiff` is the converse constructor.
+* {forward}`TauCeti.CkHolderSpace.exists_coe_eq_of_contDiff`: for $`\alpha \le 1`, a $`C^{k+1}` map
+  with bounded derivatives through order $`k + 1` is a bounded $`C^{k,\alpha}` map.
+* {forward}`TauCeti.CkHolderSpace.norm_eq`: the norm is the sum of the supremum norms of the
+  derivatives through order $`k` and the $`\alpha`-Hölder seminorm of the $`k`-th derivative.
+* {forward}`TauCeti.CkHolderSpace.norm_le_of_norm_iteratedFDeriv_le_of_holderWith`: the norm is
+  controlled by uniform bounds on the derivatives and a Hölder constant of the $`k`-th derivative.
+* {forward}`TauCeti.CkHolderSpace.toBoundedContinuousFunction` and
+  {forward}`TauCeti.CkHolderSpace.fderivBCF`: the underlying function and its curried derivative as
+  bounded continuous fields, with the supremum norms of the derivative fields of orders zero and
+  one; and {forward}`TauCeti.CkHolderSpace.toBoundedContinuousFunctionCLM`, the first as a
+  continuous linear map of operator norm at most one.
+* {forward}`TauCeti.CkHolderSpace.norm_fderiv_le_iteratedFDeriv_one`,
+  {forward}`TauCeti.CkHolderSpace.norm_fderiv_fderiv_le_iteratedFDeriv_two` and
+  {forward}`TauCeti.CkHolderSpace.holderWith_fderiv_fderiv`: bounds on the curried derivatives $`Df`
+  and $`D(Df)` by the derivative fields, and the Hölder bound on $`D(Df)` for $`k = 2`.
+* {forward}`TauCeti.CkHolderSpace.iteratedFDerivL` and
+  {forward}`TauCeti.CkHolderSpace.iteratedFDerivHolderL`: the derivative fields as continuous linear
+  maps; the second has operator norm at most one.
+* {forward}`TauCeti.CkHolderSpace.holderWith`: for $`\alpha \le 1`, an element is itself globally
+  $`\alpha`-Hölder.
+* {forward}`TauCeti.CkHolderSpace.fderivL`: the derivative $`C^{k+1,\alpha} \to C^{k,\alpha}` with
+  values in {forward_lean (ns := TauCeti.CkHolderSpace)}`E →L[ℝ] F`, of operator norm at most one.
+* {forward}`TauCeti.CkHolderSpace.iteratedFDeriv_fderivL`: the derivative fields of
+  {forward_lean (ns := TauCeti.CkHolderSpace)}`fderivL f` are those of $`f` of positive order, with
+  the last variable separated.
+* {forward}`TauCeti.CkHolderSpace.instCompleteSpace`: completeness when the codomain is complete.
+* {forward}`TauCeti.supportedCkHolderSubmodule`: the elements vanishing off a set $`s`; it is closed
+  ({forward}`TauCeti.isClosed_supportedCkHolderSubmodule`), hence complete for a complete codomain,
+  and its elements have compact support when $`s` is compact
+  ({forward}`TauCeti.hasCompactSupport_of_mem_supportedCkHolderSubmodule`).
 
 ## References
 
-D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-Section 4.1; A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*,
+D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+Section 4.1; A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_,
 Chapter 0.
 -/
 
@@ -95,19 +104,19 @@ variable (k : ℕ) (α : ℝ≥0) (E : Type u) (F : Type v)
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps. Without it, instance
-search for the module structure of `ℓ¹` products of these fields indexed by the order `n` exceeds
-the default synthesis depth. It is local so that the instance path for these fields is unchanged
-outside this file, and no public statement below mentions it: only definition bodies and proofs
-use it. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps. Without it,
+instance search for the module structure of $`\mathcal{l}^1` products of these fields indexed by the
+order {lean}`n` exceeds the default synthesis depth. It is local so that the instance path for these
+fields is unchanged outside this file, and no public statement below mentions it: only definition
+bodies and proofs use it. -/
 local instance CkHolderSpace.instNormedAddCommGroupBoundedContinuousFunction (n : ℕ) :
     NormedAddCommGroup (E →ᵇ (E [×n]→L[ℝ] F)) :=
   inferInstance
 
-/-- The space of bounded `C^k` maps whose iterated Fréchet derivatives through order `k` are
-bounded and whose `k`-th iterated derivative is globally `α`-Hölder. Its norm is
+/-- The space of bounded $`C^k` maps whose iterated Fréchet derivatives through order {lean}`k` are
+bounded and whose {lean}`k`-th iterated derivative is globally {lean}`α`-Hölder. Its norm is
 
-`∑_{i ≤ k} ‖D^i f‖_∞ + [D^k f]_α`.
+$`\sum_{i \le k} \|D^i f\|_{\infty} + [D^k f]_{\alpha}`.
 -/
 -- The module system requires exposure while the declarations below construct and project through
 -- this graph alias. The final `irreducible` attribute restores the abstraction boundary.
@@ -135,16 +144,17 @@ open CkHolderJet
 
 variable {k α E F}
 
-/-- The derivative identities of a jet: each field below order `k` has the next field, curried on
-the left, as its Fréchet derivative. -/
+/-- The derivative identities of a jet: each field below order {lean}`k` has the next field, curried
+on the left, as its Fréchet derivative. -/
 private def IsJetGraph (J : CkHolderJet k α E E F) : Prop :=
   ∀ (j : Fin k) (x : E), HasFDerivAt (fieldL j.castSucc J : E → E [×j]→L[ℝ] F)
     (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j + 1) ↦ E) F (fieldL j.succ J x)) x
 
 /-- Elements are the jets satisfying the derivative identities. This is the identity map: the
-carrier of `CkHolderSpace` is the set of jets satisfying `IsJetGraph`. Besides this map, the
-carrier is unfolded only by `toJetL`, the two norm instances, `norm_toJet` and
-`instCompleteSpace`, which use that it is a submodule of the jet space. -/
+carrier of {name}`CkHolderSpace` is the set of jets satisfying {name}`IsJetGraph`. Besides this map,
+the carrier is unfolded only by {forward}`TauCeti.CkHolderSpace.toJetL`, the two norm instances,
+{forward}`TauCeti.CkHolderSpace.norm_toJet` and {forward}`instCompleteSpace`, which use that it is a
+submodule of the jet space. -/
 private def equivSubtype :
     CkHolderSpace k α E F ≃ {J : CkHolderJet k α E E F // IsJetGraph J} :=
   Equiv.refl _
@@ -168,12 +178,13 @@ private theorem hasFDerivAt_fieldL (f : CkHolderSpace k α E F) (j : Fin k) (x :
         (fieldL j.succ (toJet f) x)) x :=
   (equivSubtype f).property j x
 
-/-- The `C^{k,α}` norm makes the space of bounded `C^{k,α}` maps a normed additive group. -/
+/-- The $`C^{k,\alpha}` norm makes the space of bounded $`C^{k,\alpha}` maps a normed additive
+group. -/
 instance instNormedAddCommGroup : NormedAddCommGroup (CkHolderSpace k α E F) := by
   unfold CkHolderSpace
   infer_instance
 
-/-- The space of bounded `C^{k,α}` maps is a real normed space. -/
+/-- The space of bounded $`C^{k,\alpha}` maps is a real normed space. -/
 instance instNormedSpace : NormedSpace ℝ (CkHolderSpace k α E F) := by
   unfold CkHolderSpace
   infer_instance
@@ -181,32 +192,33 @@ instance instNormedSpace : NormedSpace ℝ (CkHolderSpace k α E F) := by
 private theorem norm_toJet (f : CkHolderSpace k α E F) : ‖toJet f‖ = ‖f‖ :=
   Submodule.norm_coe f
 
-/-- The underlying jet, as a continuous linear map: the inclusion of the submodule `CkHolderSpace`
-into the jet space. -/
+/-- The underlying jet, as a continuous linear map: the inclusion of the submodule
+{name}`CkHolderSpace` into the jet space. -/
 private def toJetL : CkHolderSpace k α E F →L[ℝ] CkHolderJet k α E E F := by
   unfold CkHolderSpace
   exact Submodule.subtypeL _
 
-/-- The inclusion `toJetL` is `toJet`; both are the coercion of the submodule. -/
+/-- The inclusion {name}`toJetL` is {name}`toJet`; both are the coercion of the submodule. -/
 private theorem toJetL_apply (f : CkHolderSpace k α E F) : toJetL f = toJet f :=
   rfl
 
-/-- The bounded continuous `i`-th derivative field of a bounded `C^{k,α}` map, for `i ≤ k`. It
-agrees with Mathlib's `iteratedFDeriv` by `CkHolderSpace.iteratedFDeriv_eq`. -/
+/-- The bounded continuous {lean}`i`-th derivative field of a bounded $`C^{k,\alpha}` map, for
+$`i \le k`. It agrees with Mathlib's {name}`iteratedFDeriv` by
+{forward}`CkHolderSpace.iteratedFDeriv_eq`. -/
 def iteratedFDeriv (f : CkHolderSpace k α E F) (i : Fin (k + 1)) : E →ᵇ (E [×i]→L[ℝ] F) :=
   fieldL i (toJet f)
 
-/-- The `k`-th derivative field of a bounded `C^{k,α}` map, as an element of the bounded
+/-- The {lean}`k`-th derivative field of a bounded $`C^{k,\alpha}` map, as an element of the bounded
 Hölder space. -/
 def iteratedFDerivHolder (f : CkHolderSpace k α E F) : HolderSpace α E (E [×k]→L[ℝ] F) :=
   holderFieldL (toJet f)
 
-/-- The underlying function of a bounded `C^{k,α}` map: its order-zero derivative field, evaluated
-on the empty tuple. Use the coercion `⇑f` instead. -/
+/-- The underlying function of a bounded $`C^{k,\alpha}` map: its order-zero derivative field,
+evaluated on the empty tuple. Use the coercion {lean}`⇑f` instead. -/
 def toFun (f : CkHolderSpace k α E F) (x : E) : F :=
   (f.iteratedFDeriv ⟨0, k.succ_pos⟩ x).curry0
 
-/-- The formal Taylor series recorded by an element, truncated after order `k`. -/
+/-- The formal Taylor series recorded by an element, truncated after order {lean}`k`. -/
 private def series (f : CkHolderSpace k α E F) (x : E) : FormalMultilinearSeries ℝ E F :=
   fun m ↦ if h : m < k + 1 then f.iteratedFDeriv ⟨m, h⟩ x else 0
 
@@ -214,7 +226,7 @@ private theorem series_of_lt (f : CkHolderSpace k α E F) (x : E) {m : ℕ} (h :
     series f x m = f.iteratedFDeriv ⟨m, h⟩ x := by
   simp [series, h]
 
-/-- The recorded derivative fields form a Taylor series up to order `k` for the underlying
+/-- The recorded derivative fields form a Taylor series up to order {lean}`k` for the underlying
 function. -/
 private theorem hasFTaylorSeriesUpTo (f : CkHolderSpace k α E F) :
     HasFTaylorSeriesUpTo k f.toFun (series f) where
@@ -245,7 +257,7 @@ private theorem iteratedFDeriv_toFun (f : CkHolderSpace k α E F) (i : Fin (k + 
   rw [← (hasFTaylorSeriesUpTo f).eq_iteratedFDeriv (by exact_mod_cast i.is_le) x,
     series_of_lt f x i.isLt]
 
-/-- A bounded `C^{k,α}` map is determined by its underlying function. -/
+/-- A bounded $`C^{k,\alpha}` map is determined by its underlying function. -/
 theorem toFun_injective : Function.Injective (toFun (k := k) (α := α) (E := E) (F := F)) := by
   intro f g hfg
   have hfield : ∀ i, f.iteratedFDeriv i = g.iteratedFDeriv i := fun i ↦ by
@@ -253,17 +265,17 @@ theorem toFun_injective : Function.Injective (toFun (k := k) (α := α) (E := E)
     rw [← iteratedFDeriv_toFun, ← iteratedFDeriv_toFun, hfg]
   exact toJet_injective (CkHolderJet.ext fun i ↦ by simpa only [iteratedFDeriv] using hfield i)
 
-/-- A bounded `C^{k,α}` map is coerced to its underlying function. -/
+/-- A bounded $`C^{k,\alpha}` map is coerced to its underlying function. -/
 instance instFunLike : FunLike (CkHolderSpace k α E F) E F where
   coe := toFun
   coe_injective := toFun_injective
 
-/-- `CkHolderSpace.toFun f` is equal to the coercion `⇑f` of `f` to a function. -/
+/-- {lean}`CkHolderSpace.toFun f` is equal to the coercion {lean}`⇑f` of {lean}`f` to a function. -/
 @[simp]
 theorem toFun_eq_coe (f : CkHolderSpace k α E F) : f.toFun = ⇑f :=
   (rfl)
 
-/-- Two bounded `C^{k,α}` maps are equal when their underlying functions agree pointwise. -/
+/-- Two bounded $`C^{k,\alpha}` maps are equal when their underlying functions agree pointwise. -/
 @[ext]
 theorem ext {f g : CkHolderSpace k α E F} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext f g h
@@ -274,43 +286,45 @@ theorem iteratedFDeriv_eq (f : CkHolderSpace k α E F) (i : Fin (k + 1)) (x : E)
     _root_.iteratedFDeriv ℝ i f x = f.iteratedFDeriv i x :=
   iteratedFDeriv_toFun f i x
 
-/-- The `i`-th derivative field is Mathlib's `iteratedFDeriv` of the underlying function. -/
+/-- The {lean}`i`-th derivative field is Mathlib's {name}`iteratedFDeriv` of the underlying
+function. -/
 @[simp]
 theorem coe_iteratedFDeriv (f : CkHolderSpace k α E F) (i : Fin (k + 1)) :
     ⇑(f.iteratedFDeriv i) = _root_.iteratedFDeriv ℝ i f :=
   funext fun x ↦ (iteratedFDeriv_eq f i x).symm
 
-/-- A bounded `C^{k,α}` map is `k` times continuously differentiable. -/
+/-- A bounded $`C^{k,\alpha}` map is {lean}`k` times continuously differentiable. -/
 theorem contDiff (f : CkHolderSpace k α E F) : ContDiff ℝ k f :=
   (hasFTaylorSeriesUpTo f).contDiff
 
-/-- The Hölder field, as a bounded continuous field, is the derivative field of order `k`. -/
+/-- The Hölder field, as a bounded continuous field, is the derivative field of order {lean}`k`. -/
 @[simp]
 theorem toBoundedContinuousFunction_iteratedFDerivHolder (f : CkHolderSpace k α E F) :
     f.iteratedFDerivHolder.toBoundedContinuousFunction = f.iteratedFDeriv (Fin.last k) := by
   rw [iteratedFDeriv, iteratedFDerivHolder, toBoundedContinuousFunction_holderFieldL]
 
-/-- The Hölder field records the `k`-th iterated Fréchet derivative. -/
+/-- The Hölder field records the {lean}`k`-th iterated Fréchet derivative. -/
 theorem iteratedFDerivHolder_apply (f : CkHolderSpace k α E F) (x : E) :
     f.iteratedFDerivHolder x = _root_.iteratedFDeriv ℝ k f x := by
   rw [← HolderSpace.toBoundedContinuousFunction_apply,
     toBoundedContinuousFunction_iteratedFDerivHolder]
   exact (iteratedFDeriv_eq f (Fin.last k) x).symm
 
-/-- The Hölder field is Mathlib's `k`-th `iteratedFDeriv` of the underlying function. -/
+/-- The Hölder field is Mathlib's {lean}`k`-th {name}`iteratedFDeriv` of the underlying function. -/
 @[simp]
 theorem coe_iteratedFDerivHolder (f : CkHolderSpace k α E F) :
     (f.iteratedFDerivHolder : E → E [×k]→L[ℝ] F) = _root_.iteratedFDeriv ℝ k f :=
   funext (iteratedFDerivHolder_apply f)
 
-/-- The `k`-th iterated Fréchet derivative of a bounded `C^{k,α}` map is globally `α`-Hölder. -/
+/-- The {lean}`k`-th iterated Fréchet derivative of a bounded $`C^{k,\alpha}` map is globally
+{lean}`α`-Hölder. -/
 theorem memHolder_iteratedFDeriv (f : CkHolderSpace k α E F) :
     MemHolder α (_root_.iteratedFDeriv ℝ k f) := by
   rw [← coe_iteratedFDerivHolder, ← HolderSpace.coe_toBoundedContinuousFunction]
   exact f.iteratedFDerivHolder.memHolder
 
-/-- The `C^{k,α}` norm is the sum of the supremum norms of the iterated derivatives through
-order `k` and the `α`-Hölder seminorm of the `k`-th iterated derivative. -/
+/-- The $`C^{k,\alpha}` norm is the sum of the supremum norms of the iterated derivatives through
+order {lean}`k` and the {lean}`α`-Hölder seminorm of the {lean}`k`-th iterated derivative. -/
 theorem norm_eq (f : CkHolderSpace k α E F) :
     ‖f‖ = ∑ i : Fin (k + 1), ‖f.iteratedFDeriv i‖ +
       nnHolderNorm α (_root_.iteratedFDeriv ℝ k f) := by
@@ -318,32 +332,35 @@ theorem norm_eq (f : CkHolderSpace k α E F) :
     ← HolderSpace.coe_toBoundedContinuousFunction, toBoundedContinuousFunction_iteratedFDerivHolder]
   simp only [iteratedFDeriv]
 
-/-- The supremum norm of each iterated derivative field is controlled by the `C^{k,α}` norm. -/
+/-- The supremum norm of each iterated derivative field is controlled by the $`C^{k,\alpha}` norm.
+-/
 theorem norm_iteratedFDeriv_le (f : CkHolderSpace k α E F) (i : Fin (k + 1)) :
     ‖f.iteratedFDeriv i‖ ≤ ‖f‖ := by
   rw [norm_eq]
   exact (Finset.single_le_sum (fun j _ ↦ norm_nonneg (f.iteratedFDeriv j))
     (Finset.mem_univ i)).trans (le_add_of_nonneg_right (NNReal.coe_nonneg _))
 
-/-- Each iterated derivative through order `k` is pointwise controlled by the `C^{k,α}` norm. -/
+/-- Each iterated derivative through order {lean}`k` is pointwise controlled by the $`C^{k,\alpha}`
+norm. -/
 theorem norm_iteratedFDeriv_apply_le (f : CkHolderSpace k α E F) {i : ℕ} (hi : i ≤ k) (x : E) :
     ‖_root_.iteratedFDeriv ℝ i f x‖ ≤ ‖f‖ := by
   rw [iteratedFDeriv_eq f ⟨i, Nat.lt_succ_of_le hi⟩]
   exact ((f.iteratedFDeriv _).norm_coe_le_norm x).trans (norm_iteratedFDeriv_le f _)
 
-/-- The values of a bounded `C^{k,α}` map are controlled by its `C^{k,α}` norm. -/
+/-- The values of a bounded $`C^{k,\alpha}` map are controlled by its $`C^{k,\alpha}` norm. -/
 theorem norm_apply_le (f : CkHolderSpace k α E F) (x : E) : ‖f x‖ ≤ ‖f‖ := by
   simpa using norm_iteratedFDeriv_apply_le f (Nat.zero_le k) x
 
-/-- The `α`-Hölder seminorm of the `k`-th iterated derivative is controlled by the `C^{k,α}`
-norm. -/
+/-- The {lean}`α`-Hölder seminorm of the {lean}`k`-th iterated derivative is controlled by the
+$`C^{k,\alpha}` norm. -/
 theorem nnHolderNorm_iteratedFDeriv_le (f : CkHolderSpace k α E F) :
     (nnHolderNorm α (_root_.iteratedFDeriv ℝ k f) : ℝ) ≤ ‖f‖ := by
   rw [norm_eq]
   exact le_add_of_nonneg_left (Finset.sum_nonneg fun j _ ↦ norm_nonneg _)
 
-/-- Every derivative field through order `k` is globally `α`-Hölder when `α ≤ 1`. Lower
-fields are controlled by their supremum norm and the bound on their next derivative. -/
+/-- Every derivative field through order {lean}`k` is globally {lean}`α`-Hölder when
+$`\alpha \le 1`. Lower fields are controlled by their supremum norm and the bound on their next
+derivative. -/
 theorem holderWith_iteratedFDeriv_of_le (f : CkHolderSpace k α E F) (hα : α ≤ 1)
     {j : ℕ} (hj : j ≤ k) :
     HolderWith (3 * ‖f‖₊) α (_root_.iteratedFDeriv ℝ j f) := by
@@ -357,14 +374,16 @@ theorem holderWith_iteratedFDeriv_of_le (f : CkHolderSpace k α E F) (hα : α �
         (fun x _ ↦ f.norm_iteratedFDeriv_apply_le hj x))
     convert h using 1; ring
 
-/-- A bounded `C^{k,α}` map is itself globally `α`-Hölder, with constant `3 ‖f‖`, when `α ≤ 1`. -/
+/-- A bounded $`C^{k,\alpha}` map is itself globally {lean}`α`-Hölder, with constant $`3 \|f\|`,
+when $`\alpha \le 1`. -/
 theorem holderWith (f : CkHolderSpace k α E F) (hα : α ≤ 1) : HolderWith (3 * ‖f‖₊) α f := by
   have h := f.holderWith_iteratedFDeriv_of_le hα (Nat.zero_le k)
   rw [iteratedFDeriv_zero_eq_comp] at h
   exact (continuousMultilinearCurryFin0 ℝ E F).symm.isometry.holderWith_comp_iff.mp h
 
-/-- The `C^{k,α}` norm is at most `(k + 1) M + K` when every derivative through order `k` is
-bounded by `M` and the `k`-th derivative is `α`-Hölder with constant `K`. -/
+/-- The $`C^{k,\alpha}` norm is at most {lean}`(k + 1) * M + K` when every derivative through order
+{lean}`k` is bounded by {lean}`M` and the {lean}`k`-th derivative is {lean}`α`-Hölder with constant
+{lean}`K`. -/
 theorem norm_le_of_norm_iteratedFDeriv_le_of_holderWith {f : CkHolderSpace k α E F} {M : ℝ}
     {K : ℝ≥0} (hM : ∀ i ≤ k, ∀ x, ‖_root_.iteratedFDeriv ℝ i f x‖ ≤ M)
     (hK : HolderWith K α (_root_.iteratedFDeriv ℝ k f)) : ‖f‖ ≤ (k + 1) * M + K := by
@@ -378,36 +397,37 @@ theorem norm_le_of_norm_iteratedFDeriv_le_of_holderWith {f : CkHolderSpace k α 
       _ = (k + 1) * M := by simp
   · exact_mod_cast hK.nnholderNorm_le
 
-/-- The values of a bounded `C^{k,α}` map are controlled by the supremum norm of its order-zero
-field. -/
+/-- The values of a bounded $`C^{k,\alpha}` map are controlled by the supremum norm of its
+order-zero field. -/
 theorem norm_apply_le_iteratedFDeriv_zero (f : CkHolderSpace k α E F) (x : E) :
     ‖f x‖ ≤ ‖f.iteratedFDeriv 0‖ := by
   calc ‖f x‖ = ‖f.iteratedFDeriv 0 x‖ := by
         rw [← iteratedFDeriv_eq, Fin.val_zero, norm_iteratedFDeriv_zero]
     _ ≤ _ := (f.iteratedFDeriv 0).norm_coe_le_norm x
 
-/-- The first derivative of a bounded `C^{k+1,α}` map is controlled by the supremum norm of its
-first derivative field. -/
+/-- The first derivative of a bounded $`C^{k+1,\alpha}` map is controlled by the supremum norm of
+its first derivative field. -/
 theorem norm_fderiv_le_iteratedFDeriv_one (f : CkHolderSpace (k + 1) α E F) (x : E) :
     ‖fderiv ℝ f x‖ ≤ ‖f.iteratedFDeriv 1‖ := by
   calc ‖fderiv ℝ f x‖ = ‖f.iteratedFDeriv 1 x‖ := by
         rw [← iteratedFDeriv_eq, Fin.val_one, norm_iteratedFDeriv_one]
     _ ≤ _ := (f.iteratedFDeriv 1).norm_coe_le_norm x
 
-/-- The curried second derivative of a bounded `C^{k+2,α}` map is controlled by the supremum norm
-of its second derivative field. -/
+/-- The curried second derivative of a bounded $`C^{k+2,\alpha}` map is controlled by the supremum
+norm of its second derivative field. -/
 theorem norm_fderiv_fderiv_le_iteratedFDeriv_two (f : CkHolderSpace (k + 2) α E F) (x : E) :
     ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ ‖f.iteratedFDeriv 2‖ := by
   calc ‖fderiv ℝ (fderiv ℝ f) x‖ = ‖f.iteratedFDeriv 2 x‖ := by
         rw [← iteratedFDeriv_eq, Fin.val_two, ← norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
     _ ≤ _ := (f.iteratedFDeriv 2).norm_coe_le_norm x
 
-/-- The derivative of a bounded `C^{k+1,α}` map is `k` times continuously differentiable. -/
+/-- The derivative of a bounded $`C^{k+1,\alpha}` map is {lean}`k` times continuously
+differentiable. -/
 theorem contDiff_fderiv (f : CkHolderSpace (k + 1) α E F) : ContDiff ℝ k (fderiv ℝ f) :=
   f.contDiff.fderiv_right (by norm_cast)
 
-/-- The curried second derivative of a bounded `C^{2,α}` map is `α`-Hölder with the Hölder
-seminorm of `D²f`. -/
+/-- The curried second derivative of a bounded $`C^{2,\alpha}` map is {lean}`α`-Hölder with the
+Hölder seminorm of $`D^2f`. -/
 theorem holderWith_fderiv_fderiv (f : CkHolderSpace 2 α E F) :
     HolderWith (nnHolderNorm α (_root_.iteratedFDeriv ℝ 2 f)) α (fderiv ℝ (fderiv ℝ f)) := by
   have he : (fun x ↦ continuousMultilinearCurryFin2 ℝ E F (_root_.iteratedFDeriv ℝ 2 f x)) =
@@ -417,7 +437,7 @@ theorem holderWith_fderiv_fderiv (f : CkHolderSpace 2 α E F) :
     (continuousMultilinearCurryFin2 ℝ E F).isometry.lipschitzWith.holderWith.comp
       f.memHolder_iteratedFDeriv.holderWith
 
-/-- The underlying function of a bounded `C^{k,α}` map, as a bounded continuous function. -/
+/-- The underlying function of a bounded $`C^{k,\alpha}` map, as a bounded continuous function. -/
 def toBoundedContinuousFunction (f : CkHolderSpace k α E F) : E →ᵇ F :=
   BoundedContinuousFunction.ofNormedAddCommGroup f f.contDiff.continuous ‖f‖ f.norm_apply_le
 
@@ -426,12 +446,12 @@ theorem coe_toBoundedContinuousFunction (f : CkHolderSpace k α E F) :
     ⇑f.toBoundedContinuousFunction = f :=
   BoundedContinuousFunction.coe_ofNormedAddCommGroup ..
 
-/-- The underlying bounded continuous function has norm at most the `C^{k,α}` norm. -/
+/-- The underlying bounded continuous function has norm at most the $`C^{k,\alpha}` norm. -/
 theorem norm_toBoundedContinuousFunction_le (f : CkHolderSpace k α E F) :
     ‖f.toBoundedContinuousFunction‖ ≤ ‖f‖ :=
   BoundedContinuousFunction.norm_ofNormedAddCommGroup_le _ (norm_nonneg f) _
 
-/-- A `C^{k,α}` map is determined by its underlying bounded continuous function. -/
+/-- A $`C^{k,\alpha}` map is determined by its underlying bounded continuous function. -/
 theorem toBoundedContinuousFunction_injective :
     Function.Injective (toBoundedContinuousFunction : CkHolderSpace k α E F → E →ᵇ F) :=
   fun _ _ h ↦ ext fun x ↦ by simpa using DFunLike.congr_fun h x
@@ -445,7 +465,7 @@ theorem norm_toBoundedContinuousFunction (f : CkHolderSpace k α E F) :
   congr 1 with x
   rw [← iteratedFDeriv_eq, Fin.val_zero, norm_iteratedFDeriv_zero]
 
-/-- The derivative of a bounded `C^{k+1,α}` map, in curried form, as a bounded continuous
+/-- The derivative of a bounded $`C^{k+1,\alpha}` map, in curried form, as a bounded continuous
 field. -/
 def fderivBCF (f : CkHolderSpace (k + 1) α E F) : E →ᵇ (E →L[ℝ] F) :=
   BoundedContinuousFunction.ofNormedAddCommGroup (fderiv ℝ f)
@@ -464,21 +484,23 @@ theorem norm_fderivBCF (f : CkHolderSpace (k + 1) α E F) :
   congr 1 with x
   rw [← iteratedFDeriv_eq, Fin.val_one, norm_iteratedFDeriv_one]
 
-/-- The derivative field `fderivBCF` is the Fréchet derivative of a bounded `C^{k+1,α}` map. -/
+/-- The derivative field {name}`fderivBCF` is the Fréchet derivative of a bounded $`C^{k+1,\alpha}`
+map. -/
 theorem hasFDerivAt (f : CkHolderSpace (k + 1) α E F) (x : E) :
     HasFDerivAt f (f.fderivBCF x) x := by
   rw [coe_fderivBCF]
   exact ((f.contDiff.differentiable (by simp)) x).hasFDerivAt
 
-/-- A bounded `C^{k+1,α}` map is Lipschitz, with the supremum norm of its first derivative field
-as Lipschitz constant. -/
+/-- A bounded $`C^{k+1,\alpha}` map is Lipschitz, with the supremum norm of its first derivative
+field as Lipschitz constant. -/
 theorem lipschitzWith (f : CkHolderSpace (k + 1) α E F) :
     LipschitzWith ‖f.iteratedFDeriv 1‖₊ f :=
   lipschitzWith_of_nnNorm_fderiv_le (f.contDiff.differentiable (by simp))
     f.norm_fderiv_le_iteratedFDeriv_one
 
-/-- The `i`-th derivative field, as a continuous linear map to bounded continuous fields. It is
-bounded by the `C^{k,α}` norm pointwise, by `CkHolderSpace.norm_iteratedFDeriv_le`. -/
+/-- The {lean}`i`-th derivative field, as a continuous linear map to bounded continuous fields. It
+is bounded by the $`C^{k,\alpha}` norm pointwise, by {name}`CkHolderSpace.norm_iteratedFDeriv_le`.
+-/
 -- No operator-norm bound is stated: outside this file, without the local shortcut instances,
 -- instance search for the operator norm on this space of continuous linear maps exceeds the
 -- default synthesis limits, so such a statement could only be used here.
@@ -486,30 +508,32 @@ def iteratedFDerivL (i : Fin (k + 1)) :
     CkHolderSpace k α E F →L[ℝ] (E →ᵇ (E [×i]→L[ℝ] F)) :=
   (fieldL i).comp toJetL
 
-/-- The linear map `iteratedFDerivL i` sends a map to its `i`-th derivative field. -/
+/-- The linear map {name}`iteratedFDerivL` applied to {lean}`i` sends a map to its {lean}`i`-th
+derivative field. -/
 @[simp]
 theorem iteratedFDerivL_apply (i : Fin (k + 1)) (f : CkHolderSpace k α E F) :
     iteratedFDerivL i f = f.iteratedFDeriv i := by
   rw [iteratedFDerivL, ContinuousLinearMap.comp_apply, toJetL_apply, iteratedFDeriv]
 
-/-- The `k`-th derivative field, as a continuous linear map to the bounded Hölder space. -/
+/-- The {lean}`k`-th derivative field, as a continuous linear map to the bounded Hölder space. -/
 def iteratedFDerivHolderL : CkHolderSpace k α E F →L[ℝ] HolderSpace α E (E [×k]→L[ℝ] F) :=
   holderFieldL.comp toJetL
 
-/-- The linear map `iteratedFDerivHolderL` sends a map to its `k`-th derivative field in the
-bounded Hölder space. -/
+/-- The linear map {name}`iteratedFDerivHolderL` sends a map to its {lean}`k`-th derivative field in
+the bounded Hölder space. -/
 @[simp]
 theorem iteratedFDerivHolderL_apply (f : CkHolderSpace k α E F) :
     iteratedFDerivHolderL f = f.iteratedFDerivHolder := by
   rw [iteratedFDerivHolderL, ContinuousLinearMap.comp_apply, toJetL_apply, iteratedFDerivHolder]
 
-/-- The Hölder-space norm of the `k`-th derivative field is controlled by the `C^{k,α}` norm. -/
+/-- The Hölder-space norm of the {lean}`k`-th derivative field is controlled by the $`C^{k,\alpha}`
+norm. -/
 theorem norm_iteratedFDerivHolder_le (f : CkHolderSpace k α E F) :
     ‖f.iteratedFDerivHolder‖ ≤ ‖f‖ := by
   rw [← norm_toJet, WithLp.prod_norm_eq_of_L1, iteratedFDerivHolder, holderFieldL_apply]
   exact le_add_of_nonneg_left (norm_nonneg _)
 
-/-- The `k`-th derivative map to the bounded Hölder space has operator norm at most one. -/
+/-- The {lean}`k`-th derivative map to the bounded Hölder space has operator norm at most one. -/
 theorem norm_iteratedFDerivHolderL_le_one :
     ‖iteratedFDerivHolderL (k := k) (α := α) (E := E) (F := F)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
@@ -534,19 +558,19 @@ theorem iteratedFDeriv_smul (c : ℝ) (f : CkHolderSpace k α E F) (i : Fin (k +
     (c • f).iteratedFDeriv i = c • f.iteratedFDeriv i := by
   simpa only [iteratedFDerivL_apply] using (iteratedFDerivL i).map_smul c f
 
-/-- The `k`-th derivative field of the zero map, in the bounded Hölder space, is zero. -/
+/-- The {lean}`k`-th derivative field of the zero map, in the bounded Hölder space, is zero. -/
 @[simp]
 theorem iteratedFDerivHolder_zero : (0 : CkHolderSpace k α E F).iteratedFDerivHolder = 0 := by
   simpa only [iteratedFDerivHolderL_apply] using
     (iteratedFDerivHolderL (k := k) (α := α) (E := E) (F := F)).map_zero
 
-/-- The `k`-th derivative field, in the bounded Hölder space, is additive. -/
+/-- The {lean}`k`-th derivative field, in the bounded Hölder space, is additive. -/
 @[simp]
 theorem iteratedFDerivHolder_add (f g : CkHolderSpace k α E F) :
     (f + g).iteratedFDerivHolder = f.iteratedFDerivHolder + g.iteratedFDerivHolder := by
   simpa only [iteratedFDerivHolderL_apply] using iteratedFDerivHolderL.map_add f g
 
-/-- The `k`-th derivative field, in the bounded Hölder space, commutes with scalar
+/-- The {lean}`k`-th derivative field, in the bounded Hölder space, commutes with scalar
 multiplication. -/
 @[simp]
 theorem iteratedFDerivHolder_smul (c : ℝ) (f : CkHolderSpace k α E F) :
@@ -621,8 +645,8 @@ theorem norm_toBoundedContinuousFunctionCLM_le_one :
     ‖toBoundedContinuousFunctionCLM (k := k) (α := α) (E := E) (F := F)‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- The jet of iterated derivatives of a `C^k` function with bounded derivatives through order
-`k` and globally `α`-Hölder `k`-th derivative. -/
+/-- The jet of iterated derivatives of a $`C^k` function with bounded derivatives through order
+{lean}`k` and globally {lean}`α`-Hölder {lean}`k`-th derivative. -/
 private def jetOf (f : E → F) (hf : ContDiff ℝ k f)
     (hbdd : ∀ i ≤ k, ∃ C, ∀ x, ‖_root_.iteratedFDeriv ℝ i f x‖ ≤ C)
     (hholder : MemHolder α (_root_.iteratedFDeriv ℝ k f)) : CkHolderJet k α E E F :=
@@ -661,14 +685,15 @@ private theorem isJetGraph_jetOf (f : E → F) (hf : ContDiff ℝ k f)
   rw [hfun, fieldL_jetOf]
   exact h
 
-/-- Build a bounded `C^{k,α}` map from a `C^k` function whose iterated derivatives through order
-`k` are bounded and whose `k`-th iterated derivative is globally `α`-Hölder. -/
+/-- Build a bounded $`C^{k,\alpha}` map from a $`C^k` function whose iterated derivatives through
+order {lean}`k` are bounded and whose {lean}`k`-th iterated derivative is globally {lean}`α`-Hölder.
+-/
 def ofContDiff (f : E → F) (hf : ContDiff ℝ k f)
     (hbdd : ∀ i ≤ k, ∃ C, ∀ x, ‖_root_.iteratedFDeriv ℝ i f x‖ ≤ C)
     (hholder : MemHolder α (_root_.iteratedFDeriv ℝ k f)) : CkHolderSpace k α E F :=
   mk (jetOf f hf hbdd hholder) (isJetGraph_jetOf f hf hbdd hholder)
 
-/-- The underlying function of `ofContDiff f` is `f`. -/
+/-- The underlying function of {lean}`ofContDiff f` is {lean}`f`. -/
 @[simp]
 theorem coe_ofContDiff (f : E → F) (hf : ContDiff ℝ k f)
     (hbdd : ∀ i ≤ k, ∃ C, ∀ x, ‖_root_.iteratedFDeriv ℝ i f x‖ ≤ C)
@@ -679,8 +704,9 @@ theorem coe_ofContDiff (f : E → F) (hf : ContDiff ℝ k f)
     iteratedFDeriv_zero_eq_comp]
   simp
 
-/-- A `C^{k+1}` map on `E` with bounded derivatives through order `k + 1` lies in `C_b^{k,α}`, for
-`α ≤ 1`: its `k`-th derivative has a bounded derivative, so it is `α`-Hölder. -/
+/-- A $`C^{k+1}` map on {lean}`E` with bounded derivatives through order $`k + 1` lies in
+$`C_b^{k,\alpha}`, for $`\alpha \le 1`: its {lean}`k`-th derivative has a bounded derivative, so it
+is {lean}`α`-Hölder. -/
 theorem exists_coe_eq_of_contDiff (hα : α ≤ 1) (k : ℕ) {g : E → F}
     (hg : ContDiff ℝ (k + 1 : ℕ) g)
     (hbdd : ∀ i ≤ k + 1, ∃ C, ∀ x, ‖_root_.iteratedFDeriv ℝ i g x‖ ≤ C) :
@@ -697,7 +723,7 @@ theorem exists_coe_eq_of_contDiff (hα : α ≤ 1) (k : ℕ) {g : E → F}
   exact ⟨ofContDiff g (hg.of_le (by norm_cast; omega))
     (fun i hi ↦ hbdd i (by omega)) hH.memHolder, coe_ofContDiff _ _ _ _⟩
 
-/-- A common global bound on the jets through order `k + 1` controls the native Hölder norm. -/
+/-- A common global bound on the jets through order $`k + 1` controls the native Hölder norm. -/
 theorem norm_le_of_contDiff_of_norm_iteratedFDeriv_le {g : CkHolderSpace k α E F} (hα : α ≤ 1)
     (hg : ContDiff ℝ (k + 1 : ℕ) g) {M : ℝ≥0}
     (hM : ∀ j ≤ k + 1, ∀ x, ‖_root_.iteratedFDeriv ℝ j g x‖ ≤ M) :
@@ -729,7 +755,7 @@ private theorem isClosed_isJetGraph : IsClosed {J : CkHolderJet k α E E F | IsJ
       ((fieldL (k := k) (α := α) (X := E) (E := E) (F := F) _).continuous.prodMk
         (fieldL (k := k) (α := α) (X := E) (E := E) (F := F) _).continuous)
 
-/-- Bounded `C^{k,α}` maps into a Banach space form a Banach space. -/
+/-- Bounded $`C^{k,\alpha}` maps into a Banach space form a Banach space. -/
 instance instCompleteSpace [CompleteSpace F] : CompleteSpace (CkHolderSpace k α E F) := by
   unfold CkHolderSpace
   exact isClosed_isJetGraph.completeSpace_coe
@@ -740,8 +766,8 @@ attribute [irreducible] instNormedAddCommGroup instNormedSpace _root_.TauCeti.Ck
 
 section FDeriv
 
-/-- The derivative of `f ∈ C^{k+1,α}` as an element of `C^{k,α}`; `fderivL` is its bundled
-form. -/
+/-- The derivative of $`f \in C^{k+1,\alpha}` as an element of $`C^{k,\alpha}`; {forward}`fderivL`
+is its bundled form. -/
 private def fderivAux (f : CkHolderSpace (k + 1) α E F) : CkHolderSpace k α E (E →L[ℝ] F) :=
   ofContDiff (fderiv ℝ f) f.contDiff_fderiv
     (fun _ hi ↦ ⟨‖f‖, fun x ↦ by
@@ -777,9 +803,9 @@ private theorem norm_fderivAux_le (f : CkHolderSpace (k + 1) α E F) : ‖fderiv
     norm_nonneg (f.iteratedFDeriv 0)]
 
 variable (k α E F) in
-/-- **The derivative** `f ↦ Df` from `C^{k+1,α}` to `C^{k,α}` with values in `E →L[ℝ] F`, a
-continuous linear map of norm at most one: the derivative fields of `Df` are those of `f` of
-positive order. -/
+/-- *The derivative* $`f \mapsto Df` from $`C^{k+1,\alpha}` to $`C^{k,\alpha}` with values in
+{lean}`E →L[ℝ] F`, a continuous linear map of norm at most one: the derivative fields of $`Df` are
+those of $`f` of positive order. -/
 def fderivL : CkHolderSpace (k + 1) α E F →L[ℝ] CkHolderSpace k α E (E →L[ℝ] F) :=
   LinearMap.mkContinuous
     { toFun := fderivAux
@@ -792,7 +818,7 @@ def fderivL : CkHolderSpace (k + 1) α E F →L[ℝ] CkHolderSpace k α E (E →
         exact fderiv_const_smul (f.contDiff.differentiable (by simp) x) c }
     1 fun f ↦ by simpa using norm_fderivAux_le f
 
-/-- The values of `fderivL f` are the Fréchet derivatives of `f`. -/
+/-- The values of {forward_lean}`fderivL f` are the Fréchet derivatives of {lean}`f`. -/
 @[simp]
 theorem fderivL_apply (f : CkHolderSpace (k + 1) α E F) (x : E) :
     fderivL k α E F f x = fderiv ℝ f x :=
@@ -801,8 +827,8 @@ theorem fderivL_apply (f : CkHolderSpace (k + 1) α E F) (x : E) :
 theorem coe_fderivL (f : CkHolderSpace (k + 1) α E F) : ⇑(fderivL k α E F f) = fderiv ℝ f :=
   coe_fderivAux f
 
-/-- The derivative fields of `fderivL f` are those of `f` of one order more, with the last
-variable separated. -/
+/-- The derivative fields of {forward_lean}`fderivL f` are those of {lean}`f` of one order more,
+with the last variable separated. -/
 @[simp]
 theorem iteratedFDeriv_fderivL (f : CkHolderSpace (k + 1) α E F) (i : Fin (k + 1)) (x : E) :
     (fderivL k α E F f).iteratedFDeriv i x =
@@ -855,7 +881,8 @@ theorem hasCompactSupport_of_mem_supportedCkHolderSubmodule {E F : Type*}
   HasCompactSupport.of_support_subset_isCompact hs
     (support_subset_of_mem_supportedCkHolderSubmodule hf)
 
-/-- The supported `C^{k,α}` subspace is closed, as an intersection of kernels of evaluations. -/
+/-- The supported $`C^{k,\alpha}` subspace is closed, as an intersection of kernels of evaluations.
+-/
 theorem isClosed_supportedCkHolderSubmodule {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (k : ℕ) (α : ℝ≥0) (s : Set E) :
@@ -868,7 +895,7 @@ theorem isClosed_supportedCkHolderSubmodule {E F : Type*}
   exact isClosed_biInter fun x _ ↦ isClosed_singleton.preimage
     ((continuous_eval_const x).comp (ContinuousLinearMap.continuous _))
 
-/-- The supported `C^{k,α}` subspace is a Banach space when the codomain is. -/
+/-- The supported $`C^{k,\alpha}` subspace is a Banach space when the codomain is. -/
 instance instCompleteSpaceSupportedCkHolderSubmodule {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] (k : ℕ) (α : ℝ≥0) (s : Set E) :

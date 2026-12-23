@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.Frame.Function
 public import TauCeti.Analysis.Normed.Group.Submodule
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
+set_option doc.verso true
+
 /-!
 # Restriction of frame functions
 
@@ -29,7 +31,8 @@ open scoped InnerProductSpace
 
 namespace TauCeti
 
-/-- The sums of a frame function over orthonormal bases of `K` and `Kᗮ` add to its weight. -/
+/-- The sums of a frame function over orthonormal bases of {lean}`K` and {lean}`Kᗮ` add to its
+weight. -/
 theorem IsFrameFunction.sum_orthonormalBasis_add_sum_orthonormalBasis_orthogonalComplement_eq_weight
     {E ι κ : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [Fintype ι] [Fintype κ] {K : Submodule ℂ E}
@@ -51,7 +54,8 @@ theorem IsFrameFunction.sum_orthonormalBasis_add_sum_orthonormalBasis_orthogonal
     Subtype.ext (hinr j)
   simpa only [Fintype.sum_sum_type, hinl_unit, hinr_unit] using hf.sum_eq d
 
-/-- Restriction to `K` subtracts the basis sum on its orthogonal complement from the weight. -/
+/-- Restriction to {lean}`K` subtracts the basis sum on its orthogonal complement from the weight.
+-/
 theorem IsFrameFunction.restrict_of_orthonormalBasis
     {E κ : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [Fintype κ] {f : {x : E // ‖x‖ = 1} → ℝ} {w : ℝ} (hf : IsFrameFunction f w)

@@ -6,40 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy-Schwarz defects in terms of the norm of a sum
 
-In a real inner product space, write `a = ‖x‖`, `b = ‖y‖` and `c = ‖x + y‖`. The defects
-`a b - ⟪x, y⟫` and `a b + ⟪x, y⟫` of the Cauchy-Schwarz inequality factor through the triangle
-with sides `a`, `b`, `c`:
+In a real inner product space, write $`a = \|x\|`, $`b = \|y\|` and $`c = \|x + y\|`. The defects
+$`a b - \langle x, y \rangle` and $`a b + \langle x, y \rangle` of the Cauchy-Schwarz inequality
+factor through the triangle with sides $`a`, $`b`, $`c`:
 
-* `2 (a b - ⟪x, y⟫) = (a + b + c) (a + b - c)`,
-* `2 (a b + ⟪x, y⟫) = (c + a - b) (c - a + b)`,
-* `‖a y - b x‖² = a b (a + b + c) (a + b - c)`,
+* $`2 (a b - \langle x, y \rangle) = (a + b + c) (a + b - c)`,
+* $`2 (a b + \langle x, y \rangle) = (c + a - b) (c - a + b)`,
+* $`\|a y - b x\|^2 = a b (a + b + c) (a + b - c)`,
 
-so the Gram defect `a² b² - ⟪x, y⟫²`, the square of the area of the parallelogram spanned by `x`
-and `y`, is a quarter of the product of the four factors. With the triangle inequalities
-`|a - b| ≤ c ≤ a + b` this gives the bounds
+so the Gram defect $`a^2 b^2 - \langle x, y \rangle^2`, the square of the area of the parallelogram
+spanned by $`x` and $`y`, is a quarter of the product of the four factors. With the triangle
+inequalities $`|a - b| \le c \le a + b` this gives the bounds
 
-* `a² b² - ⟪x, y⟫² ≤ 4 a b c (a + b - c)`,
-* `a² b² - ⟪x, y⟫² ≤ 2 a b c (c - |a - b|)`.
+* $`a^2 b^2 - \langle x, y \rangle^2 \le 4 a b c (a + b - c)`,
+* $`a^2 b^2 - \langle x, y \rangle^2 \le 2 a b c (c - |a - b|)`.
 
-Let `x, y` be the spatial frequencies of two waves on the light cone. Up to a sign from the
-Fourier transform, the symbol of the null form `Q₀` is the minus defect `a b - ⟪x, y⟫` when the
-two temporal frequencies are on the same sheet of the cone, and the plus defect `a b + ⟪x, y⟫`
-when they are on opposite sheets. For a same-sheet pair, `a + b - c` is comparable to
-`min(a, b)` times the square of the angle between `x` and `y`.
+Let $`x, y` be the spatial frequencies of two waves on the light cone. Up to a sign from the Fourier
+transform, the symbol of the null form $`Q_0` is the minus defect $`a b - \langle x, y \rangle` when
+the two temporal frequencies are on the same sheet of the cone, and the plus defect
+$`a b + \langle x, y \rangle` when they are on opposite sheets. For a same-sheet pair, $`a + b - c`
+is comparable to $`\min(a, b)` times the square of the angle between $`x` and $`y`.
 
 ## Main statements
 
-* `TauCeti.two_mul_norm_mul_norm_sub_inner`, `TauCeti.two_mul_norm_mul_norm_add_inner`: the two
-  defects as products.
-* `TauCeti.norm_norm_smul_sub_norm_smul_sq`: the squared norm of `‖x‖ • y - ‖y‖ • x`.
-* `TauCeti.four_mul_norm_sq_mul_norm_sq_sub_inner_sq`: four times the Gram defect as the product of
-  the four factors.
-* `TauCeti.norm_sq_mul_norm_sq_sub_inner_sq_le_four_mul_norm_add_norm_sub_norm_add`,
-  `TauCeti.norm_sq_mul_norm_sq_sub_inner_sq_le_two_mul_norm_add_sub_abs`:
+* {forward}`TauCeti.two_mul_norm_mul_norm_sub_inner`,
+  {forward}`TauCeti.two_mul_norm_mul_norm_add_inner`: the two defects as products.
+* {forward}`TauCeti.norm_norm_smul_sub_norm_smul_sq`: the squared norm of
+  $`\|x\| \cdot y - \|y\| \cdot x`.
+* {forward}`TauCeti.four_mul_norm_sq_mul_norm_sq_sub_inner_sq`: four times the Gram defect as the
+  product of the four factors.
+* {forward}`TauCeti.norm_sq_mul_norm_sq_sub_inner_sq_le_four_mul_norm_add_norm_sub_norm_add`,
+  {forward}`TauCeti.norm_sq_mul_norm_sq_sub_inner_sq_le_two_mul_norm_add_sub_abs`:
   the two bounds of the Gram defect.
 
 ## References
@@ -56,17 +60,18 @@ namespace TauCeti
 
 variable {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- `2 (‖x‖ ‖y‖ - ⟪x, y⟫) = (‖x‖ + ‖y‖ + ‖x + y‖) (‖x‖ + ‖y‖ - ‖x + y‖)`. -/
+/-- {lean}`2 * (‖x‖ * ‖y‖ - ⟪x, y⟫) = (‖x‖ + ‖y‖ + ‖x + y‖) * (‖x‖ + ‖y‖ - ‖x + y‖)`. -/
 theorem two_mul_norm_mul_norm_sub_inner (x y : F) :
     2 * (‖x‖ * ‖y‖ - ⟪x, y⟫) = (‖x‖ + ‖y‖ + ‖x + y‖) * (‖x‖ + ‖y‖ - ‖x + y‖) := by
   linear_combination norm_add_sq_real x y
 
-/-- `2 (‖x‖ ‖y‖ + ⟪x, y⟫) = (‖x + y‖ + ‖x‖ - ‖y‖) (‖x + y‖ - ‖x‖ + ‖y‖)`. -/
+/-- {lean}`2 * (‖x‖ * ‖y‖ + ⟪x, y⟫) = (‖x + y‖ + ‖x‖ - ‖y‖) * (‖x + y‖ - ‖x‖ + ‖y‖)`. -/
 theorem two_mul_norm_mul_norm_add_inner (x y : F) :
     2 * (‖x‖ * ‖y‖ + ⟪x, y⟫) = (‖x + y‖ + ‖x‖ - ‖y‖) * (‖x + y‖ - ‖x‖ + ‖y‖) := by
   linear_combination (-1 : ℝ) * norm_add_sq_real x y
 
-/-- `‖‖x‖ • y - ‖y‖ • x‖² = ‖x‖ ‖y‖ (‖x‖ + ‖y‖ + ‖x + y‖) (‖x‖ + ‖y‖ - ‖x + y‖)`. -/
+/-- $`\| \|x\| y - \|y\| x \|^2 = \|x\| \|y\| (\|x\|+\|y\|+\|x+y\|)(\|x\|+\|y\|-\|x+y\|)`.
+-/
 theorem norm_norm_smul_sub_norm_smul_sq (x y : F) :
     ‖‖x‖ • y - ‖y‖ • x‖ ^ 2 =
       ‖x‖ * ‖y‖ * (‖x‖ + ‖y‖ + ‖x + y‖) * (‖x‖ + ‖y‖ - ‖x + y‖) := by
@@ -76,8 +81,10 @@ theorem norm_norm_smul_sub_norm_smul_sq (x y : F) :
   rw [norm_sub_sq_real, hi, norm_smul, norm_smul, norm_norm, norm_norm]
   linear_combination (‖x‖ * ‖y‖) * two_mul_norm_mul_norm_sub_inner x y
 
-/-- Four times the Gram defect `‖x‖² ‖y‖² - ⟪x, y⟫²` is the product
-`(a + b + c) (a + b - c) (c + a - b) (c - a + b)` with `a = ‖x‖`, `b = ‖y‖`, `c = ‖x + y‖`. -/
+/-- Four times the Gram defect $`\|x\|^2 \|y\|^2 - \langle x, y \rangle^2` is the product
+$`(a + b + c) (a + b - c) (c + a - b) (c - a + b)` with $`a = \|x\|`, $`b = \|y\|`,
+$`c = \|x + y\|`.
+-/
 theorem four_mul_norm_sq_mul_norm_sq_sub_inner_sq (x y : F) :
     4 * (‖x‖ ^ 2 * ‖y‖ ^ 2 - ⟪x, y⟫ ^ 2) =
       (‖x‖ + ‖y‖ + ‖x + y‖) * (‖x‖ + ‖y‖ - ‖x + y‖) *
@@ -85,7 +92,7 @@ theorem four_mul_norm_sq_mul_norm_sq_sub_inner_sq (x y : F) :
   linear_combination (2 * (‖x‖ * ‖y‖ + ⟪x, y⟫)) * two_mul_norm_mul_norm_sub_inner x y +
     ((‖x‖ + ‖y‖ + ‖x + y‖) * (‖x‖ + ‖y‖ - ‖x + y‖)) * two_mul_norm_mul_norm_add_inner x y
 
-/-- The Gram defect is at most `4 ‖x‖ ‖y‖ ‖x + y‖ (‖x‖ + ‖y‖ - ‖x + y‖)`. -/
+/-- The Gram defect is at most $`4 \|x\| \|y\| \|x + y\| (\|x\| + \|y\| - \|x + y\|)`. -/
 theorem norm_sq_mul_norm_sq_sub_inner_sq_le_four_mul_norm_add_norm_sub_norm_add (x y : F) :
     ‖x‖ ^ 2 * ‖y‖ ^ 2 - ⟪x, y⟫ ^ 2 ≤
       4 * (‖x‖ * ‖y‖ * ‖x + y‖ * (‖x‖ + ‖y‖ - ‖x + y‖)) := by
@@ -109,7 +116,7 @@ theorem norm_sq_mul_norm_sq_sub_inner_sq_le_four_mul_norm_add_norm_sub_norm_add 
       mul_le_mul_of_nonneg_left hDb ha, mul_le_mul_of_nonneg_left hDa hb]
   nlinarith [mul_le_mul_of_nonneg_left hS (show 0 ≤ a + b - c by linarith)]
 
-/-- The Gram defect is at most `2 ‖x‖ ‖y‖ ‖x + y‖ (‖x + y‖ - |‖x‖ - ‖y‖|)`. -/
+/-- The Gram defect is at most $`2 \|x\| \|y\| \|x + y\| (\|x + y\| - |\|x\| - \|y\||)`. -/
 theorem norm_sq_mul_norm_sq_sub_inner_sq_le_two_mul_norm_add_sub_abs (x y : F) :
     ‖x‖ ^ 2 * ‖y‖ ^ 2 - ⟪x, y⟫ ^ 2 ≤
       2 * (‖x‖ * ‖y‖ * ‖x + y‖ * (‖x + y‖ - |‖x‖ - ‖y‖|)) := by

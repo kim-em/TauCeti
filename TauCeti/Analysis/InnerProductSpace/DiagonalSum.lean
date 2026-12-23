@@ -7,22 +7,27 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Gram.Rigidity
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal sums of rank-one maps
 
-For families `v : ι → E`, `w : ι → F` and real coefficients `x : ι → ℝ`, the diagonal sum
-`LinearMap.diagonalSum 𝕜 v w x = ∑ᵢ xᵢ wᵢ ⊗ vᵢ` sends `y` to `∑ᵢ xᵢ ⟪vᵢ, y⟫ wᵢ`. For orthonormal
-families and a nonincreasing nonnegative tuple `x`, it is the map with singular system
-`(vᵢ, wᵢ, xᵢ)`, and the singular value decomposition writes every map between finite-dimensional
-spaces in this form (`LinearMap.exists_orthonormal_eq_sum_singularValues_smul_rankOne`).
+For families $`v : \iota \to E`, $`w : \iota \to F` and real coefficients
+$`x : \iota \to \mathbb{R}`, the diagonal sum
+{forward}`LinearMap.diagonalSum` $`\sum_i x_i\, w_i \otimes v_i` sends $`y` to
+$`\sum_i x_i \langle v_i, y\rangle w_i`. For orthonormal families and a nonincreasing nonnegative
+tuple $`x`, it is the map with singular system $`(v_i, w_i, x_i)`, and the singular
+value decomposition writes every map between finite-dimensional spaces in this form
+({name}`LinearMap.exists_orthonormal_eq_sum_singularValues_smul_rankOne`).
 
-This file records how diagonal sums depend on their data: they are real-linear in the
-coefficients; permuting the coefficients or changing the sign of one of them permutes the
-vectors or changes the sign of one vector; and over two pairs of orthonormal families, diagonal
-sums with the same coefficients lie in the same two-sided unitary orbit
-(`LinearMap.diagonalSum_mem_twoSidedUnitaryOrbit`). These are the symmetries behind Fan dominance
-and the gauge representation of unitarily invariant seminorms.
+This file records how diagonal sums depend on their data: they are real-linear in the coefficients;
+permuting the coefficients or changing the sign of one of them permutes the vectors or changes the
+sign of one vector; and over two pairs of orthonormal families, diagonal sums with the same
+coefficients lie in the same two-sided unitary orbit
+({forward}`LinearMap.diagonalSum_mem_twoSidedUnitaryOrbit`). These are the symmetries behind Fan
+dominance and the gauge representation of unitarily invariant seminorms.
 -/
 
 public section
@@ -41,8 +46,9 @@ section DiagonalSum
 variable {ι : Type*} [Fintype ι]
 
 variable (𝕜) in
-/-- The map `∑ᵢ xᵢ wᵢ ⊗ vᵢ`, sending `y` to `∑ᵢ xᵢ ⟪vᵢ, y⟫ wᵢ`. For orthonormal families `(vᵢ)`
-and `(wᵢ)` and a nonnegative tuple `x`, this is the map with singular system `(vᵢ, wᵢ, xᵢ)`. -/
+/-- The map $`\sum_i x_i\, w_i \otimes v_i`, sending $`y` to
+$`\sum_i x_i \langle v_i, y\rangle w_i`. For orthonormal families $`(v_i)` and $`(w_i)` and a
+nonnegative tuple {lean}`x`, this is the map with singular system $`(v_i, w_i, x_i)`. -/
 noncomputable def diagonalSum (v : ι → E) (w : ι → F) (x : ι → ℝ) : E →ₗ[𝕜] F :=
   ∑ i, (x i : 𝕜) • (rankOne 𝕜 (w i) (v i)).toLinearMap
 
@@ -81,7 +87,9 @@ theorem diagonalSum_neg (v : ι → E) (w : ι → F) (x : ι → ℝ) :
     diagonalSum 𝕜 v w (-x) = -diagonalSum 𝕜 v w x := by
   simpa using diagonalSum_smul (𝕜 := 𝕜) v w (-1) x
 
-/-- Over an orthonormal family `(wᵢ)`, `‖(∑ᵢ xᵢ wᵢ ⊗ vᵢ) y‖² = ∑ᵢ xᵢ² ‖⟪vᵢ, y⟫‖²`. -/
+/-- Over an orthonormal family $`(w_i)`,
+$`\left\|\left(\sum_i x_i\, w_i \otimes v_i\right)(y)\right\|^2 = \sum_i x_i^2 \left\|\langle v_i, y\rangle\right\|^2`.
+-/
 theorem norm_diagonalSum_apply_sq (v : ι → E) {w : ι → F} (hw : Orthonormal 𝕜 w)
     (x : ι → ℝ) (y : E) :
     ‖diagonalSum 𝕜 v w x y‖ ^ 2 = ∑ i, x i ^ 2 * ‖⟪v i, y⟫‖ ^ 2 := by

@@ -15,89 +15,108 @@ import TauCeti.Topology.Algebra.Group.Quotient.Periodic
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta functionals on a reproducing model
 
-Let `β` be a Heisenberg datum on a locally compact abelian group `W` with a vacuum `e` for a Haar
-measure `μ`, and let `M(β, e)` be its reproducing model, with Heisenberg operators `ϱ x`. Let
-`φ : I →+ W` be a self-dual lattice of `β` (`TauCeti.HeisenbergDatum.IsSelfDualLattice`, in
-`TauCeti.Analysis.HeisenbergModel.SelfDualLattice`) with `W / Λ` compact, `Λ = φ(I)`, and fix a
-right-invariant probability measure `ν` on `W / Λ`. A *theta functional* is a bounded linear form
-`θ` on the model that is invariant under the operators `ϱ (φ γ)` and normalised so that the mean of
-`|θ (ϱ x e)|²` over `x ∈ W / Λ` is `1`. This file proves:
+Let $`\beta` be a Heisenberg datum on a locally compact abelian group $`W` with a vacuum $`e` for a
+Haar measure $`\mu`, and let $`M(\beta, e)` be its reproducing model, with Heisenberg operators
+$`\varrho x`. Let $`\varphi`, an additive homomorphism from $`I` to $`W`, be a self-dual lattice of
+$`\beta` ({name}`TauCeti.HeisenbergDatum.IsSelfDualLattice`, in
+{module}`TauCeti.Analysis.HeisenbergModel.SelfDualLattice`) with $`W / \Lambda` compact,
+$`\Lambda = \varphi(I)`, and fix a right-invariant probability measure $`\nu` on $`W / \Lambda`. A
+_theta functional_ is a bounded linear form $`\theta` on the model that is invariant under the
+operators $`\varrho(\varphi(\gamma))` and normalised so that the mean of
+$`|\theta(\varrho(x, e))|^2` over $`x \in W / \Lambda` is $`1`. This file proves:
 
-* *summation*: for bounded forms `ℓ`, `ℓ'` invariant under `ϱ (φ γ)` and `c` the mean of
-  `ℓ (ϱ x e) · conj (ℓ' (ϱ x e))`, the series `Σ_γ c · ⟨f', ϱ (φ γ) f⟩` converges absolutely to
-  `ℓ f · conj (ℓ' f')`;
-* *existence and uniqueness*: theta functionals exist, and every invariant bounded form is the
-  multiple of a theta functional `θ` by the mean of `ℓ (ϱ x e) · conj (θ (ϱ x e))`;
-* *theta functions*: for a theta functional `θ`, `f` is determined by `x ↦ θ (ϱ x f)`, this
-  function satisfies `θ (ϱ (x + φ γ) f) = β x (φ γ) · θ (ϱ x f)`, and `⟨f, f'⟩` is the mean of
-  `θ (ϱ x f') · conj (θ (ϱ x f))`, over `W / Λ` and more generally over any group that covers
-  `W / Λ`;
-* *transport*: let `a : W' →+ W` be a continuous homomorphism with `a(W') + Λ = W`, carrying
-  a lattice `Λ' = φ'(I')` of a second Heisenberg datum `β'` into `Λ`, and `T` a map between the
-  models that intertwines `ϱ x` with `ϱ (a x)` and carries the vacuum to a vector `u` with
-  `⟨u, u⟩ = 1`. Then for a theta functional `θ` of `Λ` and `σ` the identity or complex conjugation,
-  `f ↦ σ (θ (T f))` is a theta functional of `Λ'`. Together with uniqueness up to a phase, this
-  compares the theta functionals of two models related by a change of coordinates.
+* _summation_: for bounded forms $`\mathcal{l}`, $`\mathcal{l}'` invariant under
+  $`\varrho(\varphi(\gamma))` and $`c` the mean of
+  $`\mathcal{l}(\varrho(x, e)) \cdot \operatorname{conj}(\mathcal{l}'(\varrho(x, e)))`, the series
+  $`\sum_\gamma c \cdot \langle f', \varrho(\varphi(\gamma), f)\rangle` converges absolutely to
+  $`\mathcal{l}(f) \cdot \operatorname{conj}(\mathcal{l}'(f'))`;
+* _existence and uniqueness_: theta functionals exist, and every invariant bounded form is the
+  multiple of a theta functional $`\theta` by the mean of
+  $`\mathcal{l}(\varrho(x, e)) \cdot \operatorname{conj}(\theta(\varrho(x, e)))`;
+* _theta functions_: for a theta functional $`\theta`, $`f` is determined by
+  $`x \mapsto \theta(\varrho(x, f))`, this function satisfies
+  $`\theta(\varrho(x + \varphi(\gamma), f)) = \beta(x, \varphi(\gamma)) \cdot \theta(\varrho(x, f))`,
+  and $`\langle f, f'\rangle` is the mean of
+  $`\theta(\varrho(x, f')) \cdot \operatorname{conj}(\theta(\varrho(x, f)))`, over $`W / \Lambda`
+  and more generally over any group that covers $`W / \Lambda`;
+* _transport_: let $`a`, an additive map from $`W'` to $`W`, be a continuous homomorphism with
+  $`a(W') + \Lambda = W`, carrying a lattice $`\Lambda' = \varphi'(I')` of a second Heisenberg datum
+  $`\beta'` into $`\Lambda`, and $`T` a map between the models that intertwines $`\varrho x` with
+  $`\varrho(a(x))` and carries the vacuum to a vector $`u` with $`\langle u, u\rangle = 1`. Then for
+  a theta functional $`\theta` of $`\Lambda` and $`\sigma` the identity or complex conjugation,
+  $`f \mapsto \sigma(\theta(T(f)))` is a theta functional of $`\Lambda'`. Together with uniqueness
+  up to a phase, this compares the theta functionals of two models related by a change of
+  coordinates.
 
-The proof of the summation formula is Fourier inversion at `0` on the compact group `W / Λ`
-(`AddChar.hasSum_addChar_mul`) for the function `x ↦ ℓ (ϱ x f) · conj (ℓ' (ϱ x f'))`, whose
-Fourier coefficients are `c · ⟨f', ϱ (φ γ) f⟩` by Schur's lemma for the invariant form obtained by
-averaging over `W / Λ` (`TauCeti.ReproducingModel.integral_form_eq_mul_innerSL`). The coefficients
-are summable by Wiener's bound (`TauCeti.ReproducingModel.summable_norm_innerSL`).
-Existence follows by averaging the coefficients `⟨u, ϱ (φ γ) f⟩` over the lattice. The mean over a
-cover `G → W / Λ` is computed from the same expansion: the integrand at `g` is the Fourier series
-`Σ_γ β (φ γ) x ^ 2 · ⟨f, ϱ (φ γ) f'⟩` at a lift `x` of `g`, by the commutation relation
-`ϱ (φ γ) ϱ x = β (φ γ) x ^ 2 • ϱ x ϱ (φ γ)`, and only its constant term survives integration
-(`AddChar.tsum_eq_integral_tsum_smul`). Transport reduces to this mean, along the cover
-`W' / Λ' → W / Λ` induced by `a`.
+The proof of the summation formula is Fourier inversion at $`0` on the compact group $`W / \Lambda`
+({name}`AddChar.hasSum_addChar_mul`) for the function
+$`x \mapsto \ell(\varrho(x, f)) \cdot \operatorname{conj}(\ell'(\varrho(x, f')))`, whose Fourier
+coefficients are $`c \cdot \langle f', \varrho(\varphi(\gamma), f)\rangle` by Schur's lemma for the
+invariant form obtained by averaging over $`W / \Lambda`
+({name}`TauCeti.ReproducingModel.integral_form_eq_mul_innerSL`). The coefficients are summable by
+Wiener's bound ({name}`TauCeti.ReproducingModel.summable_norm_innerSL`). Existence follows by
+averaging the coefficients $`\langle u, \varrho(\varphi(\gamma), f)\rangle` over the lattice. The
+mean over a cover $`G \to W / \Lambda` is computed from the same expansion: the integrand at $`g` is
+the Fourier series
+$`\sum_\gamma \beta(\varphi(\gamma), x)^2 \cdot \langle f, \varrho(\varphi(\gamma), f')\rangle` at a
+lift $`x` of $`g`, by the commutation relation
+$`\varrho(\varphi(\gamma)) \varrho(x) = \beta(\varphi(\gamma), x)^2 \cdot \varrho(x) \varrho(\varphi(\gamma))`,
+and only its constant term survives integration ({name}`AddChar.tsum_eq_integral_tsum_smul`).
+Transport reduces to this mean, along the cover $`W' / \Lambda' \to W / \Lambda` induced by $`a`.
 
 ## Main definitions
 
-* `TauCeti.ReproducingModel.IsLatticeInvariant`: bounded forms invariant under `ϱ (φ γ)`.
-* `TauCeti.ReproducingModel.IsThetaFunctional`: theta functionals.
-* `TauCeti.ReproducingModel.latticeSum`: the invariant form `f ↦ Σ_γ ⟨u, ϱ (φ γ) f⟩`.
+* {forward}`TauCeti.ReproducingModel.IsLatticeInvariant`: bounded forms invariant under
+  $`\varrho(\varphi(\gamma))`.
+* {forward}`TauCeti.ReproducingModel.IsThetaFunctional`: theta functionals.
+* {forward}`TauCeti.ReproducingModel.latticeSum`: the invariant form
+  $`f \mapsto \sum_\gamma \langle u, \varrho(\varphi(\gamma), f)\rangle`.
 
 ## Main results
 
-* `TauCeti.ReproducingModel.IsLatticeInvariant.hasSum_mul_innerSL`,
-  `TauCeti.ReproducingModel.IsThetaFunctional.hasSum_innerSL`: the summation formula.
-* `TauCeti.ReproducingModel.IsLatticeInvariant.apply_heisenbergRep_add`: quasi-periodicity.
-* `TauCeti.ReproducingModel.exists_isThetaFunctional`: theta functionals exist.
-* `TauCeti.ReproducingModel.isThetaFunctional_evalCLM_zero`: on a trivial group, evaluation at
-  `0` is a theta functional.
-* `TauCeti.ReproducingModel.IsThetaFunctional.eq_smul`: invariant bounded forms are multiples of a
-  theta functional.
-* `TauCeti.ReproducingModel.IsThetaFunctional.injective_apply_heisenbergRep`: a vector is
+* {forward}`TauCeti.ReproducingModel.IsLatticeInvariant.hasSum_mul_innerSL`,
+  {forward}`TauCeti.ReproducingModel.IsThetaFunctional.hasSum_innerSL`: the summation formula.
+* {forward}`TauCeti.ReproducingModel.IsLatticeInvariant.apply_heisenbergRep_add`: quasi-periodicity.
+* {forward}`TauCeti.ReproducingModel.exists_isThetaFunctional`: theta functionals exist.
+* {forward}`TauCeti.ReproducingModel.isThetaFunctional_evalCLM_zero`: on a trivial group, evaluation
+  at $`0` is a theta functional.
+* {forward}`TauCeti.ReproducingModel.IsThetaFunctional.eq_smul`: invariant bounded forms are
+  multiples of a theta functional.
+* {forward}`TauCeti.ReproducingModel.IsThetaFunctional.injective_apply_heisenbergRep`: a vector is
   determined by its theta function.
-* `TauCeti.ReproducingModel.IsThetaFunctional.innerSL_eq_integral`: the inner product is the mean of
-  the product of theta functions.
-* `TauCeti.ReproducingModel.IsThetaFunctional.isThetaFunctional_iff_exists_smul`: theta
+* {forward}`TauCeti.ReproducingModel.IsThetaFunctional.innerSL_eq_integral`: the inner product is
+  the mean of the product of theta functions.
+* {forward}`TauCeti.ReproducingModel.IsThetaFunctional.isThetaFunctional_iff_exists_smul`: theta
   functionals are unique up to a scalar of modulus one.
-* `TauCeti.ReproducingModel.IsThetaFunctional.innerSL_eq_integral_of_lift`: the inner product is the
-  mean of the product of theta functions along any cover of `W / Λ`.
-* `TauCeti.ReproducingModel.IsLatticeInvariant.transport`,
-  `TauCeti.ReproducingModel.IsThetaFunctional.transport`: transport of invariant forms and of theta
-  functionals along an intertwining map.
+* {forward}`TauCeti.ReproducingModel.IsThetaFunctional.innerSL_eq_integral_of_lift`: the inner
+  product is the mean of the product of theta functions along any cover of $`W / \Lambda`.
+* {forward}`TauCeti.ReproducingModel.IsLatticeInvariant.transport`,
+  {forward}`TauCeti.ReproducingModel.IsThetaFunctional.transport`: transport of invariant forms and
+  of theta functionals along an intertwining map.
 
 ## Attribution
 
-Adapted from `New.Space.IsRatInvariant`, `New.Space.IsThetaFunctional`,
-`New.Space.summable_modelInner`, `New.Space.IsRatInvariant.isContPeriodic`,
-`New.Space.IsRatInvariant.quotMean_eq_mul_modelInner`, `New.Space.IsRatInvariant.hasSum_modelInner`,
-`New.Space.exists_isThetaFunctional`, `New.Space.IsThetaFunctional.exists_eq_apply_smul`,
-`New.Space.IsThetaFunctional.eq_smul`, `New.Space.IsThetaFunctional.injective_apply_heisenbergOp`,
-`New.Space.apply_vecAtPoint_add` and `New.Space.dataInner_eq_quotMean` in
-`src/Lib/Weil/Construction/AdelicRepresentation.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0, descended
-from https://github.com/lsernau/grh-lean). There they are stated for the lattice `x⁻¹ E^n` of a
+Adapted from New.Space.IsRatInvariant, New.Space.IsThetaFunctional,
+New.Space.summable\_modelInner, New.Space.IsRatInvariant.isContPeriodic,
+New.Space.IsRatInvariant.quotMean\_eq\_mul\_modelInner, New.Space.IsRatInvariant.hasSum\_modelInner,
+New.Space.exists\_isThetaFunctional, New.Space.IsThetaFunctional.exists\_eq\_apply\_smul,
+New.Space.IsThetaFunctional.eq\_smul, New.Space.IsThetaFunctional.injective\_apply\_heisenbergOp,
+New.Space.apply\_vecAtPoint\_add and New.Space.dataInner\_eq\_quotMean in
+src/Lib/Weil/Construction/AdelicRepresentation.lean of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There they are stated for the lattice $`x^{-1} E^n` of a
 hermitian space over a CM field; here they are stated for a self-dual lattice of any Heisenberg
-datum. The statement of transport is that of `New.Space.IsThetaFunctional.comp` in
-`src/Lib/Weil/Construction/AdelicRepresentation.lean` of grh-lean (commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`), for spaces of data of hermitian spaces; here it is
+datum. The statement of transport is that of New.Space.IsThetaFunctional.comp in
+src/Lib/Weil/Construction/AdelicRepresentation.lean of grh-lean (commit
+72fead102f663d5c7a407964a13dc0cf9d977207), for spaces of data of hermitian spaces; here it is
 stated for reproducing models, and proved through the mean along a cover.
 
 ## References
@@ -105,9 +124,11 @@ stated for reproducing models, and proved through the mean along a cover.
 The theory of theta functionals formalised here (existence and uniqueness up to a scalar, the
 summation formula, and the reading of a vector as its theta function) is due to Weil and Mumford:
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
-* D. Mumford, *On the equations defining abelian varieties. I*, Invent. Math. 1 (1966), 287–354.
-* D. Mumford, *Tata Lectures on Theta I*, Progress in Mathematics 28, Birkhäuser, 1983.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+* D. Mumford, _On the equations defining abelian varieties. I_, Invent. Math. 1 (1966), 287–354.
+* D. Mumford, _Tata Lectures on Theta I_, Progress in Mathematics 28, Birkhäuser, 1983.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -129,29 +150,30 @@ variable [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W] [SecondCou
 /-! ### Invariant forms and theta functionals -/
 
 variable (φ) in
-/-- A bounded form `ℓ` on the reproducing model is **invariant under the lattice** `φ(I)` when
-`ℓ (ϱ (φ γ) v) = ℓ v` for every `γ` and `v`. -/
+/-- A bounded form {lean}`ℓ` on the reproducing model is *invariant under the lattice* $`\varphi(I)`
+when $`\ell(\varrho(\varphi(\gamma), v)) = \ell(v)` for every $`\gamma` and $`v`. -/
 def IsLatticeInvariant (ℓ : ReproducingModel β μ e →L[ℂ] ℂ) : Prop :=
   ∀ γ v, ℓ (heisenbergRep (φ γ) v) = ℓ v
 
-/-- A bounded form is invariant under the lattice exactly when `ℓ (ϱ (φ γ) v) = ℓ v` for every `γ`
-and `v`. -/
+/-- A bounded form is invariant under the lattice exactly when
+$`\ell(\varrho(\varphi(\gamma), v)) = \ell(v)` for every $`\gamma` and $`v`. -/
 theorem isLatticeInvariant_iff {ℓ : ReproducingModel β μ e →L[ℂ] ℂ} :
     IsLatticeInvariant φ ℓ ↔ ∀ γ v, ℓ (heisenbergRep (φ γ) v) = ℓ v :=
   Iff.rfl
 
 variable (φ) in
-/-- A **theta functional** for the lattice `φ(I)` and the measure `ν` on `W / φ(I)`: a bounded
-form `θ` invariant under the lattice with `∫ ‖θ (ϱ x e)‖² dν(x) = 1`, the integrand being
-evaluated at a representative `x` of each class. -/
+/-- A *theta functional* for the lattice $`\varphi(I)` and the measure {lean}`ν` on
+$`W / \varphi(I)`: a bounded form {lean}`θ` invariant under the lattice with
+$`\int \|\theta(\varrho(x, e))\|^2 \, d\nu(x) = 1`, the integrand being evaluated at a
+representative $`x` of each class. -/
 structure IsThetaFunctional (ν : Measure (W ⧸ φ.range)) (θ : ReproducingModel β μ e →L[ℂ] ℂ) :
     Prop where
   /-- A theta functional is invariant under the lattice. -/
   isLatticeInvariant : IsLatticeInvariant φ θ
-  /-- The mean of `‖θ (ϱ x e)‖²` over `W / φ(I)` is `1`. -/
+  /-- The mean of $`\|\theta(\varrho(x, e))\|^2` over $`W / \varphi(I)` is $`1`. -/
   integral_norm_sq_eq_one : ∫ q, ‖θ (heisenbergRep (Quotient.out q) vacuum)‖ ^ 2 ∂ν = 1
 
-/-- On a trivial group, evaluation at `0` is a theta functional for every probability measure on
+/-- On a trivial group, evaluation at $`0` is a theta functional for every probability measure on
 the quotient. -/
 theorem isThetaFunctional_evalCLM_zero [Subsingleton W] (ν : Measure (W ⧸ φ.range))
     [IsProbabilityMeasure ν] :
@@ -167,7 +189,8 @@ namespace IsLatticeInvariant
 
 variable {ℓ ℓ' : ReproducingModel β μ e →L[ℂ] ℂ}
 
-/-- A form invariant under the lattice takes the same value at `ϱ (φ γ) v` and at `v`. -/
+/-- A form invariant under the lattice takes the same value at $`\varrho(\varphi(\gamma), v)` and at
+{lean}`v`. -/
 @[simp]
 theorem apply_heisenbergRep (hℓ : IsLatticeInvariant φ ℓ) (γ : I) (v : ReproducingModel β μ e) :
     ℓ (heisenbergRep (φ γ) v) = ℓ v :=
@@ -183,8 +206,8 @@ theorem add (hℓ : IsLatticeInvariant φ ℓ) (hℓ' : IsLatticeInvariant φ �
 theorem smul (hℓ : IsLatticeInvariant φ ℓ) (c : ℂ) : IsLatticeInvariant φ (c • ℓ) :=
   isLatticeInvariant_iff.2 fun γ v ↦ by simp [hℓ.apply_heisenbergRep]
 
-/-- **Quasi-periodicity**: for a form invariant under the lattice,
-`ℓ (ϱ (x + φ γ) v) = β x (φ γ) · ℓ (ϱ x v)`. -/
+/-- *Quasi-periodicity*: for a form invariant under the lattice,
+$`\ell(\varrho(x + \varphi(\gamma), v)) = \beta(x, \varphi(\gamma)) \cdot \ell(\varrho(x, v))`. -/
 theorem apply_heisenbergRep_add (hℓ : IsLatticeInvariant φ ℓ) (γ : I) (x : W)
     (v : ReproducingModel β μ e) :
     ℓ (heisenbergRep (x + φ γ) v) = β x (φ γ) * ℓ (heisenbergRep x v) := by
@@ -192,8 +215,9 @@ theorem apply_heisenbergRep_add (hℓ : IsLatticeInvariant φ ℓ) (γ : I) (x :
   rw [hℓ.apply_heisenbergRep, map_smul, smul_eq_mul, add_comm] at h
   rw [h, ← mul_assoc, β.apply_mul_apply_swap, one_mul]
 
-/-- For forms `ℓ`, `ℓ'` invariant under the lattice, `x ↦ ℓ (ϱ x f) · conj (ℓ' (ϱ x f'))` is
-invariant under translation by the lattice. -/
+/-- For forms {lean}`ℓ`, {lean}`ℓ'` invariant under the lattice,
+$`x \mapsto \ell(\varrho(x, f)) \cdot \operatorname{conj}(\ell'(\varrho(x, f')))` is invariant under
+translation by the lattice. -/
 theorem apply_mul_conj_add (hℓ : IsLatticeInvariant φ ℓ) (hℓ' : IsLatticeInvariant φ ℓ')
     (f f' : ReproducingModel β μ e) (x v : W) (hv : v ∈ φ.range) :
     ℓ (heisenbergRep (x + v) f) * conj (ℓ' (heisenbergRep (x + v) f')) =
@@ -201,8 +225,8 @@ theorem apply_mul_conj_add (hℓ : IsLatticeInvariant φ ℓ) (hℓ' : IsLattice
   obtain ⟨γ, rfl⟩ := hv
   rw [hℓ.apply_heisenbergRep_add, hℓ'.apply_heisenbergRep_add, β.mul_mul_conj_mul]
 
-/-- The function `q ↦ ℓ (ϱ x f) · conj (ℓ' (ϱ x f'))`, `x` the representative of `q`, is
-continuous on `W / φ(I)`. -/
+/-- The function $`q \mapsto \ell(\varrho(x, f)) \cdot \operatorname{conj}(\ell'(\varrho(x, f')))`,
+$`x` the representative of $`q`, is continuous on $`W / \varphi(I)`. -/
 theorem continuous_apply_mul_conj (hℓ : IsLatticeInvariant φ ℓ) (hℓ' : IsLatticeInvariant φ ℓ')
     (f f' : ReproducingModel β μ e) :
     Continuous fun q : W ⧸ φ.range ↦
@@ -217,9 +241,11 @@ variable [LocallyCompactSpace W] [OpensMeasurableSpace (W ⧸ φ.range)]
   [MeasurableAdd (W ⧸ φ.range)] {ν : Measure (W ⧸ φ.range)} [IsFiniteMeasure ν]
   [ν.IsAddRightInvariant]
 
-/-- **The mean of an invariant pair of forms**: for forms `ℓ`, `ℓ'` invariant under the lattice
-`φ(I)` and a finite right-invariant measure on `W / φ(I)`, the mean over `W / φ(I)` of
-`ℓ (ϱ x f) · conj (ℓ' (ϱ x f'))` is `c · ⟨f', f⟩`, where `c` is the same mean for `f = f' = e`. -/
+/-- *The mean of an invariant pair of forms*: for forms {lean}`ℓ`, {lean}`ℓ'` invariant under the
+lattice $`\varphi(I)` and a finite right-invariant measure on $`W / \varphi(I)`, the mean over
+$`W / \varphi(I)` of
+$`\mathcal{l}(\varrho(x, f)) \cdot \operatorname{conj}(\mathcal{l}'(\varrho(x, f')))` is
+$`c \cdot \langle f', f\rangle`, where $`c` is the same mean for $`f = f' = e`. -/
 theorem integral_eq_mul_innerSL (hℓ : IsLatticeInvariant φ ℓ)
     (hℓ' : IsLatticeInvariant φ ℓ') (f f' : ReproducingModel β μ e) :
     ∫ q, ℓ (heisenbergRep (Quotient.out q) f) * conj (ℓ' (heisenbergRep (Quotient.out q) f')) ∂ν =
@@ -266,9 +292,10 @@ end IsLatticeInvariant
 
 variable [LocallyCompactSpace W] [T2Space W]
 
-/-- The **lattice sum** of `u` in the model, for `φ` with finite preimages of compact sets: the
-bounded form `f ↦ Σ_γ ⟨u, ϱ (φ γ) f⟩`. It is invariant under the lattice when the lattice is
-isotropic (`isLatticeInvariant_latticeSum`). -/
+/-- The *lattice sum* of {lean}`u` in the model, for {lean}`φ` with finite preimages of compact
+sets: the bounded form $`f \mapsto \sum_\gamma \langle u, \varrho(\varphi(\gamma), f)\rangle`. It is
+invariant under the lattice when the lattice is isotropic
+({forward}`isLatticeInvariant_latticeSum`). -/
 def latticeSum (hφ : ∀ K, IsCompact K → (φ ⁻¹' K).Finite) (u : ReproducingModel β μ e) :
     ReproducingModel β μ e →L[ℂ] ℂ :=
   LinearMap.mkContinuous
@@ -284,15 +311,17 @@ def latticeSum (hφ : ∀ K, IsCompact K → (φ ⁻¹' K).Finite) (u : Reproduc
       (norm_tsum_le_tsum_norm (summable_norm_innerSL hφ u f)).trans
         ((exists_summable_norm_innerSL_and_tsum_le hφ u).choose_spec f).2
 
-/-- The lattice sum of `u` at `f` is `Σ_γ ⟨u, ϱ (φ γ) f⟩`. -/
+/-- The lattice sum of {lean}`u` at {lean}`f` is
+$`\sum_\gamma \langle u, \varrho(\varphi(\gamma), f)\rangle`. -/
 @[simp]
 theorem latticeSum_apply (hφ : ∀ K, IsCompact K → (φ ⁻¹' K).Finite)
     (u f : ReproducingModel β μ e) :
     latticeSum hφ u f = ∑' γ, innerSL u (heisenbergRep (φ γ) f) :=
   (rfl)
 
-/-- For an isotropic lattice, the lattice sum of `u` is invariant under the lattice: translating by
-`φ a` reindexes the series, the factors `β (φ γ) (φ a)` being `1`. -/
+/-- For an isotropic lattice, the lattice sum of {lean}`u` is invariant under the lattice:
+translating by $`\varphi a` reindexes the series, the factors $`\beta(\varphi(\gamma), \varphi(a))`
+being $`1`. -/
 theorem isLatticeInvariant_latticeSum (hφ : ∀ K, IsCompact K → (φ ⁻¹' K).Finite)
     (hβ : ∀ a b, β (φ a) (φ b) = 1) (u : ReproducingModel β μ e) :
     IsLatticeInvariant φ (latticeSum hφ u) := isLatticeInvariant_iff.2 fun a f ↦ by
@@ -308,8 +337,8 @@ variable [CompactSpace (W ⧸ φ.range)] [OpensMeasurableSpace (W ⧸ φ.range)]
 omit [LocallyCompactSpace W] [T2Space W] [CompactSpace (W ⧸ φ.range)]
   [OpensMeasurableSpace (W ⧸ φ.range)] [MeasurableAdd (W ⧸ φ.range)] [IsProbabilityMeasure ν]
   [ν.IsAddRightInvariant] in
-/-- The mean of `ℓ (ϱ x f) · conj (ℓ (ϱ x f))` is the mean of `‖ℓ (ϱ x f)‖²`, as a complex
-number. -/
+/-- The mean of $`\mathcal{l}(\varrho(x, f)) \cdot \operatorname{conj}(\mathcal{l}(\varrho(x, f)))`
+is the mean of $`\|\ell(\varrho(x, f))\|^2`, as a complex number. -/
 theorem integral_mul_conj_self (ℓ : ReproducingModel β μ e →L[ℂ] ℂ) (f : ReproducingModel β μ e) :
     ∫ q, ℓ (heisenbergRep (Quotient.out q) f) * conj (ℓ (heisenbergRep (Quotient.out q) f)) ∂ν =
       ((∫ q, ‖ℓ (heisenbergRep (Quotient.out q) f)‖ ^ 2 ∂ν : ℝ) : ℂ) := by
@@ -320,9 +349,11 @@ namespace IsLatticeInvariant
 
 variable {ℓ ℓ' : ReproducingModel β μ e →L[ℂ] ℂ}
 
-/-- **The summation formula.** For bounded forms `ℓ`, `ℓ'` invariant under the lattice, let `c`
-be the mean over `W / φ(I)` of `ℓ (ϱ x e) · conj (ℓ' (ϱ x e))`. Then
-`Σ_γ c · ⟨f', ϱ (φ γ) f⟩ = ℓ f · conj (ℓ' f')`, the series converging absolutely. -/
+/-- *The summation formula.* For bounded forms {lean}`ℓ`, {lean}`ℓ'` invariant under the lattice,
+let $`c` be the mean over $`W / \varphi(I)` of
+$`\mathcal{l}(\varrho(x, e)) \cdot \operatorname{conj}(\mathcal{l}'(\varrho(x, e)))`. Then
+$`\Sigma_{\gamma}(c) \cdot \langle f', \varrho(\varphi(\gamma), f)\rangle = \mathcal{l}(f) \cdot \operatorname{conj}(\mathcal{l}'(f'))`,
+the series converging absolutely. -/
 theorem hasSum_mul_innerSL (hφ : β.IsSelfDualLattice φ) (hℓ : IsLatticeInvariant φ ℓ)
     (hℓ' : IsLatticeInvariant φ ℓ') (f f' : ReproducingModel β μ e) :
     HasSum (fun γ ↦ (∫ q, ℓ (heisenbergRep (Quotient.out q) vacuum) *
@@ -347,8 +378,9 @@ theorem hasSum_mul_innerSL (hφ : β.IsSelfDualLattice φ) (hℓ : IsLatticeInva
     heisenbergRep.apply_apply, map_smul, smul_eq_mul, hℓ.apply_heisenbergRep_add]
   ring
 
-/-- **Normalisation.** A nonzero form `ℓ` invariant under the lattice, multiplied by the inverse
-square root of the mean of `‖ℓ (ϱ x e)‖²` over `W / φ(I)`, is a theta functional. -/
+/-- *Normalisation.* A nonzero form {lean}`ℓ` invariant under the lattice, multiplied by the inverse
+square root of the mean of $`\|\ell(\varrho(x, e))\|^2` over $`W / \varphi(I)`, is a theta
+functional. -/
 theorem isThetaFunctional_smul (hφ : β.IsSelfDualLattice φ) (hℓ : IsLatticeInvariant φ ℓ)
     (h_ne : ℓ ≠ 0) :
     IsThetaFunctional φ ν
@@ -370,8 +402,9 @@ theorem isThetaFunctional_smul (hφ : β.IsSelfDualLattice φ) (hℓ : IsLattice
 
 end IsLatticeInvariant
 
-/-- **Existence of theta functionals**: for a self-dual lattice `φ(I)` with `W / φ(I)` compact,
-and a right-invariant probability measure `ν` on `W / φ(I)`, there is a theta functional. -/
+/-- *Existence of theta functionals*: for a self-dual lattice $`\varphi(I)` with $`W / \varphi(I)`
+compact, and a right-invariant probability measure {lean}`ν` on $`W / \varphi(I)`, there is a theta
+functional. -/
 theorem exists_isThetaFunctional (hφ : β.IsSelfDualLattice φ) :
     ∃ θ : ReproducingModel β μ e →L[ℂ] ℂ, IsThetaFunctional φ ν θ := by
   -- Some lattice sum `f ↦ Σ_γ ⟨ϱ x e, ϱ (φ γ) f⟩` is nonzero: otherwise its value at `ϱ x e`,
@@ -409,7 +442,8 @@ variable {ℓ θ : ReproducingModel β μ e →L[ℂ] ℂ}
 omit [LocallyCompactSpace W] [T2Space W] [CompactSpace (W ⧸ φ.range)]
   [OpensMeasurableSpace (W ⧸ φ.range)] [MeasurableAdd (W ⧸ φ.range)] [IsProbabilityMeasure ν]
   [ν.IsAddRightInvariant] in
-/-- For a theta functional `θ`, the mean of `θ (ϱ x e) · conj (θ (ϱ x e))` is `1`. -/
+/-- For a theta functional {lean}`θ`, the mean of
+$`\theta(\varrho(x, e)) \cdot \operatorname{conj}(\theta(\varrho(x, e)))` is $`1`. -/
 theorem integral_mul_conj_eq_one (hθ : IsThetaFunctional φ ν θ) :
     ∫ q, θ (heisenbergRep (Quotient.out q) vacuum) *
       conj (θ (heisenbergRep (Quotient.out q) vacuum)) ∂ν = 1 := by
@@ -423,16 +457,18 @@ theorem ne_zero (hθ : IsThetaFunctional φ ν θ) : θ ≠ 0 := by
   rintro rfl
   simpa using hθ.integral_norm_sq_eq_one
 
-/-- **The summation formula for a theta functional**:
-`Σ_γ ⟨f', ϱ (φ γ) f⟩ = θ f · conj (θ f')`, the series converging absolutely. -/
+/-- *The summation formula for a theta functional*:
+$`\sum_\gamma \langle f', \varrho(\varphi(\gamma), f)\rangle = \theta(f) \cdot \operatorname{conj}(\theta(f'))`,
+the series converging absolutely. -/
 theorem hasSum_innerSL (hφ : β.IsSelfDualLattice φ) (hθ : IsThetaFunctional φ ν θ)
     (f f' : ReproducingModel β μ e) :
     HasSum (fun γ ↦ innerSL f' (heisenbergRep (φ γ) f)) (θ f * conj (θ f')) := by
   simpa [hθ.integral_mul_conj_eq_one] using
     hθ.isLatticeInvariant.hasSum_mul_innerSL (ν := ν) hφ hθ.isLatticeInvariant f f'
 
-/-- **Uniqueness of theta functionals**: a bounded form `ℓ` invariant under the lattice is the
-multiple of a theta functional `θ` by the mean of `ℓ (ϱ x e) · conj (θ (ϱ x e))`. -/
+/-- *Uniqueness of theta functionals*: a bounded form {lean}`ℓ` invariant under the lattice is the
+multiple of a theta functional {lean}`θ` by the mean of
+$`\mathcal{l}(\varrho(x, e)) \cdot \operatorname{conj}(\theta(\varrho(x, e)))`. -/
 theorem eq_smul (hφ : β.IsSelfDualLattice φ) (hθ : IsThetaFunctional φ ν θ)
     (hℓ : IsLatticeInvariant φ ℓ) :
     ℓ = (∫ q, ℓ (heisenbergRep (Quotient.out q) vacuum) *
@@ -446,8 +482,9 @@ theorem eq_smul (hφ : β.IsSelfDualLattice φ) (hθ : IsThetaFunctional φ ν �
   exact mul_right_cancel₀ ((map_ne_zero _).2 hu) (h.trans (mul_assoc ..).symm)
 
 omit [T2Space W] [CompactSpace (W ⧸ φ.range)] [IsProbabilityMeasure ν] in
-/-- For a finite right-invariant measure `ν` on `W / φ(I)` and a theta functional `θ`, `⟨f, f'⟩` is
-the mean of `θ (ϱ x f') · conj (θ (ϱ x f))`. -/
+/-- For a finite right-invariant measure {lean}`ν` on $`W / \varphi(I)` and a theta functional
+{lean}`θ`, $`\langle f, f'\rangle` is the mean of
+$`\theta(\varrho(x, f')) \cdot \operatorname{conj}(\theta(\varrho(x, f)))`. -/
 theorem innerSL_eq_integral [IsFiniteMeasure ν] (hθ : IsThetaFunctional φ ν θ)
     (f f' : ReproducingModel β μ e) :
     innerSL f f' = ∫ q, θ (heisenbergRep (Quotient.out q) f') *
@@ -456,9 +493,9 @@ theorem innerSL_eq_integral [IsFiniteMeasure ν] (hθ : IsThetaFunctional φ ν 
     hθ.integral_mul_conj_eq_one, one_mul]
 
 omit [T2Space W] [CompactSpace (W ⧸ φ.range)] [IsProbabilityMeasure ν] in
-/-- **Theta functions determine vectors**: for a finite right-invariant measure `ν` on `W / φ(I)`
-and a theta functional `θ`, a vector `f` of the model is determined by its theta function
-`x ↦ θ (ϱ x f)`. -/
+/-- *Theta functions determine vectors*: for a finite right-invariant measure {lean}`ν` on
+$`W / \varphi(I)` and a theta functional {lean}`θ`, a vector $`f` of the model is determined by its
+theta function $`x \mapsto \theta(\varrho(x, f))`. -/
 theorem injective_apply_heisenbergRep [IsFiniteMeasure ν] (hθ : IsThetaFunctional φ ν θ) :
     Function.Injective fun (f : ReproducingModel β μ e) (x : W) ↦ θ (heisenbergRep x f) := by
   intro f₁ f₂ h
@@ -488,8 +525,9 @@ theorem smul (hθ : IsThetaFunctional φ ν θ) {c : ℂ} (hc : ‖c‖ = 1) :
     simpa only [_root_.smul_apply, smul_eq_mul, norm_mul, hc, one_mul] using
       hθ.integral_norm_sq_eq_one
 
-/-- **Theta functionals are unique up to a phase**: given one theta functional `θ`, the theta
-functionals for the same lattice and measure are the multiples `c • θ` with `‖c‖ = 1`. -/
+/-- *Theta functionals are unique up to a phase*: given one theta functional {lean}`θ`, the theta
+functionals for the same lattice and measure are the multiples $`c \cdot \theta` with $`\|c\| = 1`.
+-/
 theorem isThetaFunctional_iff_exists_smul (hφ : β.IsSelfDualLattice φ)
     (hθ : IsThetaFunctional φ ν θ) : IsThetaFunctional φ ν θ' ↔ ∃ c : ℂ, ‖c‖ = 1 ∧ θ' = c • θ := by
   refine ⟨fun hθ' ↦ ?_, fun ⟨c, hc, h⟩ ↦ h ▸ hθ.smul hc⟩
@@ -500,11 +538,12 @@ theorem isThetaFunctional_iff_exists_smul (hφ : β.IsSelfDualLattice φ)
     hθ.integral_norm_sq_eq_one, mul_one] at h
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg c) two_ne_zero).1 h
 
-/-- **The mean along a cover.** Let `p : G →+ W / φ(I)` be a continuous surjective homomorphism
-from a group `G` with a right-invariant probability measure `ν'`, and `y : G → W` a lift of `p`.
-For a theta functional `θ` of the self-dual lattice `φ(I)`, `⟨f, f'⟩` is the mean over `G` of
-`θ (ϱ (y g) f') · conj (θ (ϱ (y g) f))`. For `p` the identity of `W / φ(I)` this is
-`innerSL_eq_integral`. -/
+/-- *The mean along a cover.* Let $`p`, an additive map from $`G` to $`W / \varphi(I)`, be a
+continuous surjective homomorphism from a group {lean}`G` with a right-invariant probability measure
+{lean}`ν'`, and $`y : G \to W` a lift of {lean}`p`. For a theta functional {lean}`θ` of the
+self-dual lattice $`\varphi(I)`, $`\langle f, f'\rangle` is the mean over {lean}`G` of
+$`\theta(\varrho(y(g), f')) \cdot \operatorname{conj}(\theta(\varrho(y(g), f)))`. For {lean}`p` the
+identity of $`W / \varphi(I)` this is {name}`innerSL_eq_integral`. -/
 theorem innerSL_eq_integral_of_lift (hφ : β.IsSelfDualLattice φ) (hθ : IsThetaFunctional φ ν θ)
     {G : Type*} [AddGroup G] [TopologicalSpace G] [MeasurableSpace G] [OpensMeasurableSpace G]
     [MeasurableAdd G] (ν' : Measure G) [IsProbabilityMeasure ν'] [ν'.IsAddRightInvariant]
@@ -549,9 +588,10 @@ variable {W' I' : Type*} [AddCommGroup W'] [TopologicalSpace W'] [MeasurableSpac
 
 omit [LocallyCompactSpace W] [T2Space W] [CompactSpace (W ⧸ φ.range)]
   [OpensMeasurableSpace (W ⧸ φ.range)] [MeasurableAdd (W ⧸ φ.range)] in
-/-- **Transport of invariant forms.** Let `T` carry the model of `β'` to that of `β`, intertwining
-each `ϱ x` with `ϱ (a x)`, where `a` carries the lattice `φ'(I')` into `φ(I)`. If `ℓ` is invariant
-under `φ(I)`, every form `ℓ'` with `ℓ' f = σ (ℓ (T f))` is invariant under `φ'(I')`. -/
+/-- *Transport of invariant forms.* Let {lean}`T` carry the model of {lean}`β'` to that of
+{lean}`β`, intertwining each $`\varrho x` with $`\varrho(a(x))`, where {lean}`a` carries the lattice
+$`\varphi'(I')` into $`\varphi(I)`. If {lean}`ℓ` is invariant under $`\varphi(I)`, every form
+{lean}`ℓ'` with $`\ell'(f) = \sigma(\ell(T(f)))` is invariant under $`\varphi'(I')`. -/
 theorem IsLatticeInvariant.transport {ℓ : ReproducingModel β μ e →L[ℂ] ℂ}
     (hℓ : IsLatticeInvariant φ ℓ) (hφa : ∀ γ', a (φ' γ') ∈ φ.range)
     (hT : ∀ x f, T (heisenbergRep x f) = heisenbergRep (a x) (T f))
@@ -560,13 +600,14 @@ theorem IsLatticeInvariant.transport {ℓ : ReproducingModel β μ e →L[ℂ] �
   obtain ⟨γ, hγ⟩ := hφa γ'
   rw [hℓ', hℓ', hT, ← hγ, hℓ.apply_heisenbergRep]
 
-/-- **Transport of theta functionals.** Let `a : W' →+ W` be a continuous homomorphism,
-surjective onto `W / φ(I)`, carrying the lattice `φ'(I')` into the self-dual lattice `φ(I)`, and
-`T` a map from the model of `β'` to that of `β` that intertwines each `ϱ x` with `ϱ (a x)` and
-carries the vacuum to a vector `u` with `⟨u, u⟩ = 1`. For a theta functional `θ` of `φ(I)` and an
-isometric ring endomorphism `σ` of `ℂ` (the identity or complex conjugation), every form `θ'` with
-`θ' f = σ (θ (T f))` is a theta functional of `φ'(I')`, for every right-invariant probability
-measure on `W' / φ'(I')`. -/
+/-- *Transport of theta functionals.* Let {lean}`a : W' →+ W` be a continuous homomorphism,
+surjective onto $`W / \varphi(I)`, carrying the lattice $`\varphi'(I')` into the self-dual lattice
+$`\varphi(I)`, and {lean}`T` a map from the model of {lean}`β'` to that of {lean}`β` that
+intertwines each $`\varrho x` with $`\varrho(a(x))` and carries the vacuum to a vector $`u` with
+$`\langle u, u\rangle = 1`. For a theta functional {lean}`θ` of $`\varphi(I)` and an isometric ring
+endomorphism {lean}`σ` of $`\mathbb{C}` (the identity or complex conjugation), every form {lean}`θ'`
+with $`\theta'(f) = \sigma(\theta(T(f)))` is a theta functional of $`\varphi'(I')`, for every
+right-invariant probability measure on $`W' / \varphi'(I')`. -/
 theorem IsThetaFunctional.transport [RingHomIsometric σ] (hφ : β.IsSelfDualLattice φ)
     {θ : ReproducingModel β μ e →L[ℂ] ℂ} (hθ : IsThetaFunctional φ ν θ)
     [OpensMeasurableSpace (W' ⧸ φ'.range)] [MeasurableAdd (W' ⧸ φ'.range)]

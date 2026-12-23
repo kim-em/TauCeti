@@ -9,31 +9,35 @@ public import TauCeti.Analysis.Sobolev.Trace.Reflection.HalfSpace
 public import TauCeti.Topology.MetricSpace.Holder
 
 import TauCeti.Analysis.Holder.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder derivatives of the two-term reflection across a hyperplane
 
 The two-term higher-order reflection of Hestenes,
-`TauCeti.HalfSpaceExtension.halfSpaceReflection 2 f`, extends a `C¹` function `f` from the closed
-upper half-space of `ℝ × E` to a `C¹` function on `ℝ × E`. This file proves that it also keeps a
-Hölder bound on the derivative.
+{name}`TauCeti.HalfSpaceExtension.halfSpaceReflection` applied to $`2` and $`f`, extends a $`C^1`
+function $`f` from the closed upper half-space of $`\mathbb{R} \times E` to a $`C^1` function on
+$`\mathbb{R} \times E`. This file proves that it also keeps a Hölder bound on the derivative.
 
-* `TauCeti.HalfSpaceExtension.exists_holderOnWith_fderiv_halfSpaceReflection_two`: below the
-  hyperplane the derivative of the reflection is `∑ⱼ cⱼ Df(Tⱼ y) ∘ Tⱼ`
-  (`TauCeti.HalfSpaceExtension.fderiv_halfSpaceReflection_of_nonpos`), where the `Tⱼ` are time
-  dilations by negative factors of size at most one, so a `β`-Hölder derivative of `f` near a point
-  of the hyperplane gives a `β`-Hölder derivative of the extension there. The bounds on the two
-  sides glue across the hyperplane by `HolderOnWith.of_inter_le_of_inter_ge`.
-* `TauCeti.HalfSpaceExtension.exists_local_contDiff_holderOnWith_extension_halfSpace`: cutting `f`
-  off near a boundary point, a function that is `C¹` near that point of the half-space with
-  `β`-Hölder derivative agrees there with a `C¹` function on `ℝ × E` with `β`-Hölder derivative
-  near the point. This is the `C^{1,β}` counterpart of
-  `TauCeti.HalfSpaceExtension.exists_local_contDiff_extension_halfSpace`, and the local step of the
-  extension of `C^{1,β}` functions across a boundary.
+* {forward}`TauCeti.HalfSpaceExtension.exists_holderOnWith_fderiv_halfSpaceReflection_two`: below
+  the hyperplane the derivative of the reflection is $`\sum_j c_j \, Df(T_j(y)) \circ T_j`
+  ({name}`TauCeti.HalfSpaceExtension.fderiv_halfSpaceReflection_of_nonpos`), where the $`T_j` are
+  time dilations by negative factors of size at most one, so a $`\beta`-Hölder derivative of $`f`
+  near a point of the hyperplane gives a $`\beta`-Hölder derivative of the extension there. The
+  bounds on the two sides glue across the hyperplane by
+  {name}`HolderOnWith.of_inter_le_of_inter_ge`.
+* {forward}`TauCeti.HalfSpaceExtension.exists_local_contDiff_holderOnWith_extension_halfSpace`:
+  cutting $`f` off near a boundary point, a function that is $`C^1` near that point of the
+  half-space with $`\beta`-Hölder derivative agrees there with a $`C^1` function on
+  $`\mathbb{R} \times E` with $`\beta`-Hölder derivative near the point. This is the $`C^{1,\beta}`
+  counterpart of {name}`TauCeti.HalfSpaceExtension.exists_local_contDiff_extension_halfSpace`, and
+  the local step of the extension of $`C^{1,\beta}` functions across a boundary.
 
 ## References
 
-* M. R. Hestenes, *Extension of the range of a differentiable function*, Duke Math. J. 8 (1941),
+* M. R. Hestenes, _Extension of the range of a differentiable function_, Duke Math. J. 8 (1941),
   183–192.
 -/
 
@@ -50,7 +54,7 @@ namespace TauCeti.HalfSpaceExtension
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The time dilations of the two-term reflection map the part of a ball `B(p, r)` centred on the
+/-- The time dilations of the two-term reflection map the part of a ball $`B(p, r)` centred on the
 hyperplane in the closed lower half-space into its part in the closed upper half-space. -/
 private theorem timeScale_higherReflectionNode_mem_inter_ball {p y : ℝ × E} (hp : p.1 = 0)
     {r : ℝ} (j : Fin 2) (hy : y ∈ Metric.ball p r) (hy0 : y.1 ≤ 0) :
@@ -62,12 +66,13 @@ private theorem timeScale_higherReflectionNode_mem_inter_ball {p y : ℝ × E} (
     nlinarith [norm_timeScale_higherReflectionNode_le (E := E) j, norm_nonneg (y - p),
       Metric.mem_ball.1 hy, dist_eq_norm y p])
 
-/-- **The derivative of the two-term reflection is Hölder near the hyperplane.** Let `f` be `C¹`
-on the closed upper half-space `{0 ≤ t}` of `ℝ × E`, let `p` lie on the hyperplane `t = 0`, and
-suppose that on the part of the ball `B(p, r)` in the closed upper half-space `f` has derivative
-`f' y` within the half-space, with `f'` `β`-Hölder there. Then the derivative of the two-term
-reflection `halfSpaceReflection 2 f`, a `C¹` function on all of `ℝ × E`, is `β`-Hölder on the whole
-ball `B(p, r)`. -/
+/-- *The derivative of the two-term reflection is Hölder near the hyperplane.* Let {lean}`f` be
+$`C^1` on the closed upper half-space $`\{0 \le t\}` of $`\mathbb{R} \times E`, let {lean}`p` lie on
+the hyperplane $`t = 0`, and suppose that on the part of the ball $`B(p, r)` in the closed upper
+half-space {lean}`f` has derivative {lean}`f'` at $`y` within the half-space, with {lean}`f'`
+{lean}`β`-Hölder there. Then the derivative of the two-term reflection
+{lean}`halfSpaceReflection 2 f`, a $`C^1` function on all of $`\mathbb{R} \times E`, is
+{lean}`β`-Hölder on the whole ball $`B(p, r)`. -/
 theorem exists_holderOnWith_fderiv_halfSpaceReflection_two {f : ℝ × E → F}
     (hf : ContDiffOn ℝ 1 f (upperHalfSpace E)) {f' : ℝ × E → (ℝ × E) →L[ℝ] F} {p : ℝ × E}
     (hp : p.1 = 0) {r : ℝ} {C β : ℝ≥0}
@@ -100,11 +105,12 @@ theorem exists_holderOnWith_fderiv_halfSpaceReflection_two {f : ℝ × E → F}
   exact (fderiv_halfSpaceReflection_of_nonpos (by norm_num) hf hy.2 fun j =>
     hf' _ (hT j hy.1 hy.2)).symm
 
-/-- **Local `C^{1,β}` extension across a hyperplane.** Let `f` be `C¹` on the part of an open set
-`W` in the closed upper half-space of `ℝ × E`, with derivative `f' y` within the half-space, and let
-`p ∈ W` lie on the hyperplane `t = 0`. If `f'` is `β`-Hölder on the part of a ball `B(p, r)` in the
-half-space, then near `p` the function `f` agrees on the half-space with a function `g` that is
-`C¹` on all of `ℝ × E` and whose derivative is `β`-Hölder on a ball around `p`. -/
+/-- *Local $`C^{1,\beta}` extension across a hyperplane.* Let {lean}`f` be $`C^1` on the part of an
+open set {lean}`W` in the closed upper half-space of $`\mathbb{R} \times E`, with derivative
+{lean}`f'` at $`y` within the half-space, and let $`p \in W` lie on the hyperplane $`t = 0`. If
+{lean}`f'` is {lean}`β`-Hölder on the part of a ball $`B(p, r)` in the half-space, then near
+{lean}`p` the function {lean}`f` agrees on the half-space with a function $`g` that is $`C^1` on all
+of $`\mathbb{R} \times E` and whose derivative is {lean}`β`-Hölder on a ball around {lean}`p`. -/
 theorem exists_local_contDiff_holderOnWith_extension_halfSpace [HasContDiffBump (ℝ × E)]
     {f : ℝ × E → F} {W : Set (ℝ × E)} (hW : IsOpen W) (hf : ContDiffOn ℝ 1 f (upperHalfSpace E ∩ W))
     {f' : ℝ × E → (ℝ × E) →L[ℝ] F}

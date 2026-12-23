@@ -17,85 +17,102 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.RealImaginaryPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The continuous functional calculus on real and `RCLike` Hilbert spaces
+# The continuous functional calculus on real and {name}`RCLike` Hilbert spaces
 
-Mathlib's continuous functional calculus for bounded self-adjoint operators comes from the
-complex `C⋆`-algebra structure of `E →L[ℂ] E`, so it is available only on complex Hilbert spaces.
-This file supplies the instance
+Mathlib's continuous functional calculus for bounded self-adjoint operators comes from the complex
+$`C^\star`-algebra structure of $`E \to_L[\mathbb{C}] E`, so it is available only on complex
+Hilbert spaces. This file supplies the instance
 
-`ContinuousFunctionalCalculus ℝ (E →L[𝕜] E) IsSelfAdjoint`
+the instance {name}`ContinuousFunctionalCalculus` over $`\mathbb{R}`, for {name}`IsSelfAdjoint`
+elements, on the continuous $`\mathbb{k}`-linear operators on $`E`
 
-for every Hilbert space `E` over `RCLike 𝕜`, in any dimension, for every real algebra structure on
-`E →L[𝕜] E` compatible with the `𝕜`-action (`IsScalarTower ℝ 𝕜 (E →L[𝕜] E)`), and with it
-Mathlib's star order (`ContinuousLinearMap.instStarOrderedRingRCLike`). Hence `cfc f T` and the
-positive square root `CFC.sqrt T` of a positive operator are available on Hilbert spaces over
-every `RCLike 𝕜`, as is the absolute value `CFC.abs T = √(T† T)` of every bounded operator. Over
-an abstract `RCLike` field, the real algebra structure is `ContinuousLinearMap.realAlgebra`,
-obtained by restricting scalars along `ℝ → 𝕜`; at `𝕜 = ℝ` and `𝕜 = ℂ` it is Mathlib's own, and any
-two compatible real algebra structures coincide by `Algebra.restrictScalars_eq`.
+for every Hilbert space $`E` over {forward_lean}`RCLike 𝕜`, in any dimension, for every real algebra
+structure on $`E \to_L[\mathbb{k}] E` compatible with the $`\mathbb{k}`-action
+({name}`IsScalarTower` over $`\mathbb{R}`, $`\mathbb{k}` and $`E \to_L[\mathbb{k}] E`), and with it
+Mathlib's star order ({name}`ContinuousLinearMap.instStarOrderedRingRCLike`). Hence
+$`\operatorname{cfc}(f, T)` and the positive square root $`\sqrt{T}` ({name}`CFC.sqrt`) of a
+positive operator are available on Hilbert spaces over every {forward_lean}`RCLike 𝕜`, as is the
+absolute value $`|T| = \sqrt{T^\dagger T}`
+({name (scope := "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs")}`CFC.abs`) of
+every bounded operator. Over an abstract {name}`RCLike` field, the real algebra structure is
+{name (scope := "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.RealAlgebra")}`ContinuousLinearMap.realAlgebra`,
+obtained by restricting scalars along $`\mathbb{R} \to \mathbb{k}`; at $`\mathbb{k} = \mathbb{R}`
+and $`\mathbb{k} = \mathbb{C}` it is Mathlib's own, and any two compatible real algebra structures
+coincide by {name (scope := "TauCeti.Algebra.Algebra.Tower")}`Algebra.restrictScalars_eq`.
 
 The real calculus is pulled back from the complexification. Complexification
-`T ↦ T_ℂ` (`ContinuousLinearMap.complexifyL2StarAlgHom`) is an isometric unital `⋆`-homomorphism
-from `X →L[ℝ] X` into the complex `C⋆`-algebra `X_ℂ →L[ℂ] X_ℂ`, so it is a closed embedding,
-and `StarAlgHom.continuousFunctionalCalculus_of_isClosedEmbedding` applies. Consequently
-complexification preserves the spectrum of a self-adjoint operator
-(`ContinuousLinearMap.spectrum_complexifyL2`) and intertwines the two calculi
-(`ContinuousLinearMap.complexifyL2_cfc`): `(f(T))_ℂ = f(T_ℂ)`. Since the calculus of the complex
-`C⋆`-algebra is isometric, so is the real one.
+$`T \mapsto T_{\mathbb{C}}` ({name}`ContinuousLinearMap.complexifyL2StarAlgHom`) is an isometric
+unital $`\star`-homomorphism from the continuous $`\mathbb{R}`-linear operators on $`X` into the
+complex $`C^\star`-algebra of continuous $`\mathbb{C}`-linear operators on $`X_{\mathbb{C}}`, so it
+is a closed embedding, and {name}`StarAlgHom.continuousFunctionalCalculus_of_isClosedEmbedding`
+applies. Consequently complexification preserves the spectrum of a self-adjoint operator
+({forward}`ContinuousLinearMap.spectrum_complexifyL2`) and intertwines the two calculi
+({forward}`ContinuousLinearMap.complexifyL2_cfc`): $`(f(T))_{\mathbb{C}} = f(T_{\mathbb{C}})`. Since
+the calculus of the complex $`C^\star`-algebra is isometric, so is the real one.
 
-The calculus over `RCLike 𝕜` is in turn pulled back from the real one along realification. A
-Hilbert space `E` over `𝕜` is a real Hilbert space for the inner product `re ⟪x, y⟫`
-(`InnerProductSpace.rclikeToReal`), and restricting scalars `T ↦ T.restrictScalars ℝ` is an
-isometric unital `⋆`-homomorphism from `E →L[𝕜] E` into the real operators on `E`
-(`ContinuousLinearMap.restrictScalarsStarAlgHom`): the adjoint for `re ⟪·, ·⟫` of the restriction
-of `T` is the restriction of `T†` (`ContinuousLinearMap.adjoint_restrictScalars`). Realification
+The calculus over {forward_lean}`RCLike 𝕜` is in turn pulled back from the real one along
+realification. A Hilbert space $`E` over $`\mathbb{k}` is a real Hilbert space for the inner product
+$`\operatorname{re}\langle x, y\rangle` ({name}`InnerProductSpace.rclikeToReal`), and restricting
+scalars $`T \mapsto T|_{\mathbb{R}}` ({name}`ContinuousLinearMap.restrictScalars` to $`\mathbb{R}`)
+is an isometric unital $`\star`-homomorphism from the continuous $`\mathbb{k}`-linear operators on
+$`E` into the real operators on $`E` ({forward}`ContinuousLinearMap.restrictScalarsStarAlgHom`): the
+adjoint for $`\operatorname{re}\langle \cdot, \cdot\rangle` of the restriction of $`T` is the
+restriction of $`T^\dagger` ({forward}`ContinuousLinearMap.adjoint_restrictScalars`). Realification
 preserves the spectrum of an operator, on any Banach space, by the inverse mapping theorem
-(`ContinuousLinearMap.spectrum_restrictScalars`, in `TauCeti.Analysis.Normed.Operator.Banach`), and
-so it intertwines the two calculi (`ContinuousLinearMap.restrictScalars_cfc`).
+({name}`ContinuousLinearMap.spectrum_restrictScalars`, in
+{module}`TauCeti.Analysis.Normed.Operator.Banach`), and so it intertwines the two calculi
+({forward}`ContinuousLinearMap.restrictScalars_cfc`).
 
 ## Main declarations
 
-* `ContinuousLinearMap.instContinuousFunctionalCalculusRealIsSelfAdjoint`: the continuous
+* {forward}`ContinuousLinearMap.instContinuousFunctionalCalculusRealIsSelfAdjoint`: the continuous
   functional calculus for bounded self-adjoint operators on a real Hilbert space.
-* `ContinuousLinearMap.instContinuousFunctionalCalculusRCLikeIsSelfAdjoint`: the continuous
-  functional calculus for bounded self-adjoint operators on a Hilbert space over `RCLike 𝕜`.
-* `ContinuousLinearMap.instStarOrderedRingRCLike`: Mathlib's star order on bounded operators,
+* {forward}`ContinuousLinearMap.instContinuousFunctionalCalculusRCLikeIsSelfAdjoint`: the continuous
+  functional calculus for bounded self-adjoint operators on a Hilbert space over
+  {forward_lean}`RCLike 𝕜`.
+* {name}`ContinuousLinearMap.instStarOrderedRingRCLike`: Mathlib's star order on bounded operators,
   registered here as an instance.
-* `ContinuousLinearMap.instIsometricContinuousFunctionalCalculusRealIsSelfAdjoint`: the real
-  calculus is isometric, hence continuous in the operator.
-* `ContinuousLinearMap.spectrum_complexifyL2`: complexification preserves the spectrum of a
+* {forward}`ContinuousLinearMap.instIsometricContinuousFunctionalCalculusRealIsSelfAdjoint`: the
+  real calculus is isometric, hence continuous in the operator.
+* {forward}`ContinuousLinearMap.spectrum_complexifyL2`: complexification preserves the spectrum of a
   self-adjoint operator.
-* `ContinuousLinearMap.complexifyL2_cfc`: complexification commutes with the continuous
+* {forward}`ContinuousLinearMap.complexifyL2_cfc`: complexification commutes with the continuous
   functional calculus.
-* `ContinuousLinearMap.restrictScalarsStarAlgHom`: realification of the bounded operators on a
-  Hilbert space over `RCLike 𝕜`, as a `⋆`-algebra homomorphism over `ℝ`.
-* `ContinuousLinearMap.restrictScalars_cfc`: realification commutes with the continuous functional
-  calculus.
-* `ContinuousLinearMap.IsPositive.adjoint_comp_cfc_sqrt`: `(C^{1/2})† C^{1/2} = C` for a positive
-  operator `C`.
-* `LinearIsometryEquiv.cfcₙ_conjStarAlgEquiv`, `LinearIsometryEquiv.posPart_conjStarAlgEquiv`,
-  `LinearIsometryEquiv.negPart_conjStarAlgEquiv`: isometric conjugation commutes with the
+* {forward}`ContinuousLinearMap.restrictScalarsStarAlgHom`: realification of the bounded operators
+  on a Hilbert space over {forward_lean}`RCLike 𝕜`, as a $`\star`-algebra homomorphism over
+  $`\mathbb{R}`.
+* {forward}`ContinuousLinearMap.restrictScalars_cfc`: realification commutes with the continuous
+  functional calculus.
+* {forward}`ContinuousLinearMap.IsPositive.adjoint_comp_cfc_sqrt`: $`(C^{1/2})^\dagger C^{1/2} = C`
+  for a positive operator $`C`.
+* {forward}`LinearIsometryEquiv.cfcₙ_conjStarAlgEquiv`,
+  {forward}`LinearIsometryEquiv.posPart_conjStarAlgEquiv`,
+  {forward}`LinearIsometryEquiv.negPart_conjStarAlgEquiv`: isometric conjugation commutes with the
   non-unital continuous functional calculus and with positive and negative parts.
-* `LinearIsometryEquiv.cfc_conjStarAlgEquiv`, `LinearIsometryEquiv.spectrum_conjStarAlgEquiv`,
-  `LinearIsometryEquiv.finrank_range_conjStarAlgEquiv`: isometric conjugation commutes with the
-  continuous functional calculus and preserves spectra and ranks, so it preserves the ranks of
+* {forward}`LinearIsometryEquiv.cfc_conjStarAlgEquiv`,
+  {forward}`LinearIsometryEquiv.spectrum_conjStarAlgEquiv`,
+  {forward}`LinearIsometryEquiv.finrank_range_conjStarAlgEquiv`: isometric conjugation commutes with
+  the continuous functional calculus and preserves spectra and ranks, so it preserves the ranks of
   spectral projections.
 
 ## Acknowledgements
 
 A real continuous functional calculus for bounded operators, also obtained from the
 complexification, appears in
-`ForTauCeti/Analysis/InnerProductSpace/RealContinuousFunctionalCalculus.lean` of the
+the file ForTauCeti/Analysis/InnerProductSpace/RealContinuousFunctionalCalculus.lean of the
 [AIQ DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
 (Kitware, Inc.; Apache-2.0). There the calculus is descended through the conjugation of the
 complexification; here it is restricted to the closed range of the complexification map.
 The normal-operator half-plane bound
-`ContinuousLinearMap.nonneg_add_star_sub_smul_of_spectrum_re` is adapted from
-`DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean`, Kitware DKPS
+{forward}`ContinuousLinearMap.nonneg_add_star_sub_smul_of_spectrum_re` is adapted from
+the file DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean, Kitware DKPS
 (Jon Crall, OpenAI GPT-5.6 Thinking and Claude Opus 5; Apache-2.0). It turns a lower
-bound `a` on real parts of the spectrum into `W + W† ≥ 2 a I`.
+bound $`a` on real parts of the spectrum into $`W + W^\dagger \ge 2 a I`.
 -/
 
 public section
@@ -106,8 +123,8 @@ namespace ContinuousLinearMap
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
 
-/-- **The continuous functional calculus for bounded self-adjoint operators on a real Hilbert
-space**, pulled back from the complexification. -/
+/-- *The continuous functional calculus for bounded self-adjoint operators on a real Hilbert
+space*, pulled back from the complexification. -/
 instance instContinuousFunctionalCalculusRealIsSelfAdjoint :
     ContinuousFunctionalCalculus ℝ (X →L[ℝ] X) IsSelfAdjoint :=
   (complexifyL2StarAlgHom X).continuousFunctionalCalculus_of_isClosedEmbedding
@@ -127,7 +144,7 @@ theorem spectrum_complexifyL2 {T : X →L[ℝ] X} (hT : IsSelfAdjoint T) :
     hφ.injective hφ.isClosed_range (q := IsSelfAdjoint) (by simpa using hT)
 
 /-- Complexification commutes with the continuous functional calculus: for a bounded
-operator `T` on a real Hilbert space, `(f(T))_ℂ = f(T_ℂ)`. -/
+operator {lean}`T` on a real Hilbert space, $`(f(T))_{\mathbb{C}} = f(T_{\mathbb{C}})`. -/
 theorem complexifyL2_cfc (f : ℝ → ℝ) (T : X →L[ℝ] X) :
     (cfc f T).complexifyL2 = cfc f T.complexifyL2 := by
   by_cases hT : IsSelfAdjoint T
@@ -140,9 +157,13 @@ theorem complexifyL2_cfc (f : ℝ → ℝ) (T : X →L[ℝ] X) :
   · rw [cfc_apply_of_not_predicate _ hT, cfc_apply_of_not_predicate, complexifyL2_zero]
     simpa using hT
 
-/-- The continuous functional calculus for bounded self-adjoint operators on a real Hilbert space
-is isometric: `‖f(T)‖` is the supremum of `|f|` on the spectrum of `T`. This is what makes the
-calculus continuous in the operator, as in `CFC.continuousOn_rpow` and `CFC.continuousOn_sqrt`. -/
+/-- The continuous functional calculus for bounded self-adjoint operators on a real Hilbert space is
+isometric: $`\|f(T)\|` is the supremum of $`|f|` on the spectrum of $`T`. This is what makes the
+calculus continuous in the operator, as in
+{name (scope := "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric")}`CFC.continuousOn_rpow`
+and
+{name (scope := "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric")}`CFC.continuousOn_sqrt`.
+-/
 instance instIsometricContinuousFunctionalCalculusRealIsSelfAdjoint :
     IsometricContinuousFunctionalCalculus ℝ (X →L[ℝ] X) IsSelfAdjoint where
   isometric T hT := by
@@ -177,8 +198,8 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 -- `re ⟪x, y⟫` (`InnerProductSpace.rclikeToReal`). It cannot be a local instance, since `𝕜` does
 -- not appear in `InnerProductSpace ℝ E`.
 
-/-- For the real inner product `re ⟪x, y⟫`, the adjoint of the realification of a bounded
-operator is the realification of its adjoint. -/
+/-- For the real inner product $`\operatorname{re}\langle x, y\rangle`, the adjoint of the
+realification of a bounded operator is the realification of its adjoint. -/
 @[simp]
 theorem adjoint_restrictScalars {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     [CompleteSpace F] (T : E →L[𝕜] F) :
@@ -190,8 +211,8 @@ theorem adjoint_restrictScalars {F : Type*} [NormedAddCommGroup F] [InnerProduct
   refine ((eq_adjoint_iff _ _).2 fun x y ↦ ?_).symm
   simp only [real_inner_eq_re_inner 𝕜, coe_restrictScalars', adjoint_inner_left]
 
-/-- A bounded operator on a Hilbert space over `RCLike 𝕜` is self-adjoint exactly when its
-realification is, for the real inner product `re ⟪x, y⟫`. -/
+/-- A bounded operator on a Hilbert space over {lean}`RCLike 𝕜` is self-adjoint exactly when its
+realification is, for the real inner product $`\operatorname{re}\langle x, y\rangle`. -/
 @[simp]
 theorem isSelfAdjoint_restrictScalars_iff {T : E →L[𝕜] E} :
     letI := InnerProductSpace.rclikeToReal 𝕜 E
@@ -203,9 +224,11 @@ theorem isSelfAdjoint_restrictScalars_iff {T : E →L[𝕜] E} :
 variable [Algebra ℝ (E →L[𝕜] E)] [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)]
 
 variable (𝕜 E) in
-/-- Realification `T ↦ T.restrictScalars ℝ` of the bounded operators on a Hilbert space over
-`RCLike 𝕜`, as a `⋆`-algebra homomorphism over `ℝ` into the bounded operators on the underlying
-real Hilbert space, for any real algebra structure compatible with the `𝕜`-action. -/
+/-- Realification $`T \mapsto T|_{\mathbb{R}}` ({name}`ContinuousLinearMap.restrictScalars` to
+$`\mathbb{R}`) of the bounded operators on a Hilbert space over {lean}`RCLike 𝕜`, as a
+$`\star`-algebra homomorphism over $`\mathbb{R}` into the bounded operators on the underlying real
+Hilbert space, for any real algebra structure compatible with the {lean}`𝕜`-action.
+-/
 noncomputable def restrictScalarsStarAlgHom :
     letI := InnerProductSpace.rclikeToReal 𝕜 E
     (E →L[𝕜] E) →⋆ₐ[ℝ] (E →L[ℝ] E) :=
@@ -226,7 +249,8 @@ theorem restrictScalarsStarAlgHom_apply (T : E →L[𝕜] E) :
     restrictScalarsStarAlgHom 𝕜 E T = T.restrictScalars ℝ := (rfl)
 
 variable (𝕜 E) in
-/-- Realification of the bounded operators on a Hilbert space over `RCLike 𝕜` is an isometry. -/
+/-- Realification of the bounded operators on a Hilbert space over {lean}`RCLike 𝕜` is an isometry.
+-/
 theorem isometry_restrictScalarsStarAlgHom :
     letI := InnerProductSpace.rclikeToReal 𝕜 E
     Isometry (restrictScalarsStarAlgHom 𝕜 E) :=
@@ -234,7 +258,7 @@ theorem isometry_restrictScalarsStarAlgHom :
   (restrictScalarsIsometry 𝕜 E E ℝ ℝ).isometry
 
 variable (𝕜 E) in
-/-- Realification of the bounded operators on a Hilbert space over `RCLike 𝕜` is a closed
+/-- Realification of the bounded operators on a Hilbert space over {lean}`RCLike 𝕜` is a closed
 embedding. -/
 theorem isClosedEmbedding_restrictScalarsStarAlgHom :
     letI := InnerProductSpace.rclikeToReal 𝕜 E
@@ -242,9 +266,9 @@ theorem isClosedEmbedding_restrictScalarsStarAlgHom :
   letI := InnerProductSpace.rclikeToReal 𝕜 E
   (isometry_restrictScalarsStarAlgHom 𝕜 E).isClosedEmbedding
 
-/-- **The continuous functional calculus for bounded self-adjoint operators on a Hilbert space
-over `RCLike 𝕜`**, for any real algebra structure on the operators compatible with the `𝕜`-action,
-pulled back from the real calculus along realification. -/
+/-- *The continuous functional calculus for bounded self-adjoint operators on a Hilbert space over
+{lean}`RCLike 𝕜`*, for any real algebra structure on the operators compatible with the
+{lean}`𝕜`-action, pulled back from the real calculus along realification. -/
 instance instContinuousFunctionalCalculusRCLikeIsSelfAdjoint :
     ContinuousFunctionalCalculus ℝ (E →L[𝕜] E) IsSelfAdjoint :=
   letI := InnerProductSpace.rclikeToReal 𝕜 E
@@ -252,8 +276,9 @@ instance instContinuousFunctionalCalculusRCLikeIsSelfAdjoint :
     (isClosedEmbedding_restrictScalarsStarAlgHom 𝕜 E) fun _ ↦
       isSelfAdjoint_restrictScalars_iff.symm
 
-/-- Realification commutes with the continuous functional calculus: for an operator `T` on a
-Hilbert space over `RCLike 𝕜`, `(f(T)).restrictScalars ℝ = f(T.restrictScalars ℝ)`. -/
+/-- Realification commutes with the continuous functional calculus: for an operator {lean}`T` on a
+Hilbert space over {lean}`RCLike 𝕜`, $`(f(T))|_{\mathbb{R}} = f(T|_{\mathbb{R}})`, where
+$`S|_{\mathbb{R}}` denotes {name}`ContinuousLinearMap.restrictScalars` to $`\mathbb{R}`. -/
 theorem restrictScalars_cfc (f : ℝ → ℝ) (T : E →L[𝕜] E) :
     letI := InnerProductSpace.rclikeToReal 𝕜 E
     (cfc f T).restrictScalars ℝ = cfc f (T.restrictScalars ℝ) := by
@@ -278,8 +303,8 @@ theorem restrictScalars_cfc (f : ℝ → ℝ) (T : E →L[𝕜] E) :
 -- this from the real continuous functional calculus, which is now available for every `𝕜`.
 attribute [instance] instStarOrderedRingRCLike
 
-/-- **A positive operator is the Gram operator of its square root**: `(C^{1/2})† C^{1/2} = C`,
-where `C^{1/2} = cfc Real.sqrt C`. -/
+/-- *A positive operator is the Gram operator of its square root*: $`(C^{1/2})^\dagger C^{1/2} = C`,
+where $`C^{1/2}` is {lean}`cfc Real.sqrt C`. -/
 theorem IsPositive.adjoint_comp_cfc_sqrt {C : E →L[𝕜] E} (hC : C.IsPositive) :
     adjoint (cfc Real.sqrt C) ∘L cfc Real.sqrt C = C := by
   -- `C^{1/2}` is self-adjoint, and `√x * √x = x` on the spectrum of `C`, which is nonnegative.
@@ -310,9 +335,10 @@ theorem _root_.IsStrictlyPositive.inner_pos_left {𝕜 E : Type*} [RCLike 𝕜] 
   have := congr(($(u.inv_mul) : E →L[𝕜] E) x)
   rwa [mul_apply_eq_comp, hTx, map_zero, one_apply_eq_self, eq_comm] at this
 
-/-- **Uniqueness of square roots with nonnegative quadratic form.** An operator on a real Hilbert
-space whose quadratic form is nonnegative and whose square is the square of a positive operator `B`
-is `B` itself. Unlike `CFC.mul_self_eq_mul_self_iff`, `S` need not be self-adjoint. -/
+/-- *Uniqueness of square roots with nonnegative quadratic form.* An operator on a real Hilbert
+space whose quadratic form is nonnegative and whose square is the square of a positive operator
+{lean}`B` is {lean}`B` itself. Unlike {name}`CFC.mul_self_eq_mul_self_iff`, {lean}`S` need not be
+self-adjoint. -/
 theorem eq_of_mul_self_eq_mul_self_of_inner_nonneg {S B : X →L[ℝ] X} (hB : 0 ≤ B)
     (hS : ∀ x, 0 ≤ ⟪S x, x⟫_ℝ) (h : S * S = B * B) : S = B := by
   have hB' := nonneg_iff_isPositive.mp hB
@@ -410,8 +436,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 theorem continuous_conjStarAlgEquiv (e : E ≃ₗᵢ[𝕜] F) : Continuous e.conjStarAlgEquiv :=
   e.toContinuousLinearEquiv.conjContinuousAlgEquiv.continuous.congr fun _ ↦ rfl
 
-/-- The range of the conjugate `e ∘ A ∘ e⁻¹` of an operator `A` is the image of its range
-under `e`. -/
+/-- The range of the conjugate $`e \circ A \circ e^{-1}` of an operator {lean}`A` is the image of
+its range under {lean}`e`. -/
 theorem range_conjStarAlgEquiv (e : E ≃ₗᵢ[𝕜] F) (A : E →L[𝕜] E) :
     (e.conjStarAlgEquiv A).range = A.range.map (e.toLinearEquiv : E →ₗ[𝕜] F) := by
   ext y

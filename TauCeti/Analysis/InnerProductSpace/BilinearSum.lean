@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.LinearAlgebra.BilinearMap.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear forms on finite linear combinations and Euclidean inner products
 
-A scalar-valued bilinear form evaluated on the finite linear combinations `∑ k, f i k • φ k` and
-`∑ l, g i l • ψ l`, summed over `i`, is the matrix sum `∑ k, ∑ l, B (φ k) (ψ l) * ⟪u k, v l⟫`
-for the Euclidean vectors `u k = (conj (f i k))ᵢ` and `v l = (g i l)ᵢ`.
+A scalar-valued bilinear form evaluated on the finite linear combinations
+$`\sum_k f(i, k) \cdot \varphi(k)` and $`\sum_l g(i, l) \cdot \psi(l)`, summed over $`i`, is the
+matrix sum $`\sum_k \sum_l B(\varphi(k), \psi(l)) \cdot \langle u(k), v(l) \rangle` for the
+Euclidean vectors $`u(k) = (\operatorname{conj}(f(i, k)))_i` and $`v l = (g i l)_i`.
 
 ## Main results
 
-* `LinearMap.sum_apply_sum_smul_sum_smul_eq`: the identity.
+* {forward}`LinearMap.sum_apply_sum_smul_sum_smul_eq`: the identity.
 -/
 
 public section
@@ -28,10 +32,11 @@ namespace LinearMap
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι]
 
-/-- Expanding the finite linear combinations `∑ k, f i k • φ k` and `∑ l, g i l • ψ l` in a
-bilinear form turns `∑ i, B (∑ k, f i k • φ k) (∑ l, g i l • ψ l)` into the matrix sum
-`∑ k, ∑ l, B (φ k) (ψ l) * ⟪u k, v l⟫` for the Euclidean vectors `u k = (conj (f i k))ᵢ` and
-`v l = (g i l)ᵢ`. -/
+/-- Expanding the finite linear combinations $`\sum_k f(i, k) \cdot \varphi(k)` and
+$`\sum_l g(i, l) \cdot \psi(l)` in a bilinear form turns
+{lean}`∑ i, B (∑ k, f i k • φ k) (∑ l, g i l • ψ l)` into the matrix sum
+$`\sum_k \sum_l B(\varphi(k), \psi(l)) \cdot \langle u(k), v(l) \rangle` for the Euclidean vectors
+$`u(k) = (\operatorname{conj}(f(i, k)))_i` and $`v l = (g i l)_i`. -/
 theorem sum_apply_sum_smul_sum_smul_eq {M N : Type*} [AddCommMonoid M] [Module 𝕜 M]
     [AddCommMonoid N] [Module 𝕜 N] {s : Type*} {t : Type*} [Fintype s] [Fintype t]
     (B : M →ₗ[𝕜] N →ₗ[𝕜] 𝕜) (φ : s → M) (ψ : t → N) (f : ι → s → 𝕜) (g : ι → t → 𝕜) :

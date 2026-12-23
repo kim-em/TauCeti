@@ -14,27 +14,32 @@ public import TauCeti.CategoryTheory.Dagger.Functor
 import Mathlib.Analysis.CStarAlgebra.Hom
 import TauCeti.Analysis.Normed.Module.Basic
 
-/-!
-# The dagger and C*-category of Hilbert spaces
+set_option doc.verso true
 
-`TauCeti.HilbertCat 𝕜` bundles complete inner product spaces over an `RCLike` field.
-Its morphisms are Mathlib continuous linear maps, with their existing Banach-space
+/-!
+# The dagger and C\*-category of Hilbert spaces
+
+{forward}`TauCeti.HilbertCat` bundles complete inner product spaces over an {name}`RCLike` field
+𝕜. Its morphisms are Mathlib continuous linear maps, with their existing Banach-space
 structures. Composition and addition give the native linear category structure, and
-Mathlib's `ContinuousLinearMap.adjoint` supplies the conjugate-linear dagger.
+Mathlib's {name}`ContinuousLinearMap.adjoint` supplies the conjugate-linear dagger.
 
 Unitary arrows are precisely the maps underlying linear isometric equivalences, endomorphism
-algebras `End X` identify as `⋆`-algebras with `X →L[𝕜] X`, and categorical zero objects are
-characterized by `Subsingleton`. The operator norm satisfies the C*-identity in categorical
-composition order, and complex Hilbert spaces form a `TauCeti.CStarCategory` whose spectral
-order on `End X` matches the Loewner inner-product order on `X →L[ℂ] X`.
+algebras $`\operatorname{End}(X)` identify as $`\star`-algebras with $`X \to_{L[\Bbbk]} X`, and
+categorical zero objects are characterized by {name}`Subsingleton`. The operator norm satisfies the
+C\*-identity in categorical composition order, and complex Hilbert spaces form a
+{name}`TauCeti.CStarCategory` whose spectral order on $`\operatorname{End}(X)` matches the Loewner
+inner-product order on $`X \to_{L[\mathbb{C}]} X`.
 
-The full subcategory `TauCeti.FDHilbertCat 𝕜` of finite-dimensional spaces inherits the linear
-dagger structure with finite-dimensional Banach Hom spaces, and over `ℂ` automatically inherits its
-`TauCeti.CStarCategory` structure via
-`CategoryTheory.ObjectProperty.instCStarCategoryFullSubcategory`, with explicit zero-object
-(`PUnit`, `‖𝟙 _‖ = 0`) and nontrivial (`ℂ`, `‖𝟙 _‖ = 1`) behavior. The faithful linear functor
-`TauCeti.FDHilbertCat.forgetToModule` forgets to `ModuleCat 𝕜`, and a linear isometric
-equivalence gives the unitary isomorphism `LinearIsometryEquiv.toFDHilbertCatIso`.
+The full subcategory {forward}`TauCeti.FDHilbertCat` of finite-dimensional spaces over 𝕜 inherits
+the linear dagger structure with finite-dimensional Banach Hom spaces, and over {lean}`ℂ`
+automatically inherits its {name}`TauCeti.CStarCategory` structure via
+{name}`CategoryTheory.ObjectProperty.instCStarCategoryFullSubcategory`, with explicit zero-object
+({name}`PUnit`, $`\lVert \mathrm{id} \rVert = 0`) and nontrivial ({lean}`ℂ`,
+$`\lVert \mathrm{id} \rVert = 1`) behavior. The faithful linear functor
+{forward}`TauCeti.FDHilbertCat.forgetToModule` forgets to the category {name}`ModuleCat` of
+𝕜-modules, and a linear isometric equivalence gives the unitary isomorphism
+{forward}`LinearIsometryEquiv.toFDHilbertCatIso`.
 -/
 
 public section
@@ -48,7 +53,7 @@ universe u v
 
 namespace TauCeti
 
-/-- Complete inner product spaces over `𝕜`, with continuous linear maps as morphisms. -/
+/-- Complete inner product spaces over {lean}`𝕜`, with continuous linear maps as morphisms. -/
 structure HilbertCat (𝕜 : Type u) [RCLike 𝕜] where
   /-- The underlying type. -/
   carrier : Type v
@@ -244,7 +249,7 @@ theorem norm_comp_le (f : X ⟶ Y) (g : Y ⟶ Z) : ‖f ≫ g‖ ≤ ‖g‖ * �
 @[simp] theorem norm_dagger (f : X ⟶ Y) : ‖dagger f‖ = ‖f‖ :=
   ContinuousLinearMap.adjoint.norm_map f
 
-/-- The C*-identity for Hilbert-space morphisms, in categorical composition order. -/
+/-- The C\*-identity for Hilbert-space morphisms, in categorical composition order. -/
 theorem norm_self_comp_dagger (f : X ⟶ Y) : ‖f ≫ dagger f‖ = ‖f‖ ^ 2 := by
   rw [comp_eq_comp, dagger_eq_adjoint, pow_two]
   exact ContinuousLinearMap.norm_adjoint_comp_self f
@@ -338,8 +343,8 @@ theorem normedSpaceCore (X Y : HilbertCat.{u, v} 𝕜) : NormedSpace.Core 𝕜 (
   norm_triangle := norm_add_le
   norm_eq_zero_iff _ := norm_eq_zero
 
-/-- For a morphism `f` of complex Hilbert spaces, the positive operator `f†f` is `g†g` for its
-square root `g`. -/
+/-- For a morphism {lean}`f` of complex Hilbert spaces, the positive operator $`f^\dagger f` is
+$`g^\dagger g` for its square root $`g`. -/
 theorem exists_self_comp_dagger_eq {X Y : HilbertCat.{0, v} ℂ} (f : X ⟶ Y) :
     ∃ g : X ⟶ X, f ≫ dagger f = g ≫ dagger g := by
   have hf : 0 ≤ (ContinuousLinearMap.adjoint f).comp f :=
@@ -348,7 +353,7 @@ theorem exists_self_comp_dagger_eq {X Y : HilbertCat.{0, v} ℂ} (f : X ⟶ Y) :
   exact ⟨g, by simpa [comp_eq_comp, dagger_eq_adjoint, ContinuousLinearMap.star_eq_adjoint,
     ContinuousLinearMap.mul_def] using hg⟩
 
-/-- Complex Hilbert spaces with operator norms and adjoints form a C*-category. -/
+/-- Complex Hilbert spaces with operator norms and adjoints form a C\*-category. -/
 instance : CStarCategory (HilbertCat.{0, v} ℂ) where
   normedSpaceCore := normedSpaceCore
   completeSpace X Y := NormedAddCommGroup.completeSpace_ofCore (normedSpaceCore X Y)
@@ -356,8 +361,8 @@ instance : CStarCategory (HilbertCat.{0, v} ℂ) where
   norm_mul_self_le f := by rw [norm_self_comp_dagger, pow_two]
   exists_self_comp_dagger_eq := exists_self_comp_dagger_eq
 
-/-- The topology on Hom spaces of `HilbertCat ℂ` induced by `CStarCategory` agrees with the
-native continuous-linear-map topology. -/
+/-- The topology on Hom spaces of {lean}`HilbertCat ℂ` induced by {name}`CStarCategory` agrees with
+the native continuous-linear-map topology. -/
 theorem cstarNormedAddCommGroup_toTopologicalSpace (X Y : HilbertCat.{0, v} ℂ) :
     (CStarCategory.normedAddCommGroup X Y).toUniformSpace.toTopologicalSpace =
       (inferInstance : TopologicalSpace (X ⟶ Y)) :=
@@ -377,19 +382,20 @@ theorem isZero_iff_subsingleton (X : HilbertCat.{u, v} 𝕜) :
   · intro
     exact ContinuousLinearMap.ext fun _ => Subsingleton.elim _ _
 
-/-- A subsingleton Hilbert space is a zero object of `HilbertCat 𝕜`. -/
+/-- A subsingleton Hilbert space is a zero object of {lean}`HilbertCat 𝕜`. -/
 theorem isZero_of_subsingleton (X : HilbertCat.{u, v} 𝕜) [Subsingleton X] :
     Limits.IsZero X :=
   (isZero_iff_subsingleton X).mpr inferInstance
 
-/-- A nontrivial Hilbert space is not a zero object of `HilbertCat 𝕜`. -/
+/-- A nontrivial Hilbert space is not a zero object of {lean}`HilbertCat 𝕜`. -/
 theorem not_isZero_of_nontrivial (X : HilbertCat.{u, v} 𝕜) [Nontrivial X] :
     ¬ Limits.IsZero X := by
   rw [isZero_iff_subsingleton]
   exact not_subsingleton X
 
-/-- Because `CategoryTheory.End X` multiplies in operator order while `HilbertCat 𝕜` composes
-arrows in diagrammatic order, `End X` is canonically `⋆`-algebra equivalent to `X →L[𝕜] X`. -/
+/-- Because {lean}`CategoryTheory.End X` multiplies in operator order while {lean}`HilbertCat 𝕜`
+composes arrows in diagrammatic order, {lean}`End X` is canonically $`\star`-algebra equivalent to
+{lean}`X →L[𝕜] X`. -/
 def endStarAlgEquiv (X : HilbertCat.{u, v} 𝕜) : End X ≃⋆ₐ[𝕜] (X →L[𝕜] X) where
   toFun a := a.asHom
   invFun f := End.of f
@@ -400,40 +406,42 @@ def endStarAlgEquiv (X : HilbertCat.{u, v} 𝕜) : End X ≃⋆ₐ[𝕜] (X →L
   map_smul' _ _ := rfl
   map_star' _ := rfl
 
-/-- Forward evaluation of `HilbertCat.endStarAlgEquiv`. -/
+/-- Forward evaluation of {name}`HilbertCat.endStarAlgEquiv`. -/
 @[simp] theorem endStarAlgEquiv_apply (X : HilbertCat.{u, v} 𝕜) (a : End X) :
     X.endStarAlgEquiv a = a.asHom := (rfl)
 
-/-- Inverse evaluation of `HilbertCat.endStarAlgEquiv`. -/
+/-- Inverse evaluation of {name}`HilbertCat.endStarAlgEquiv`. -/
 @[simp] theorem endStarAlgEquiv_symm_apply (X : HilbertCat.{u, v} 𝕜) (f : X →L[𝕜] X) :
     X.endStarAlgEquiv.symm f = End.of f := (rfl)
 
-/-- `HilbertCat.endStarAlgEquiv` is isometric on endomorphisms. -/
+/-- {name}`HilbertCat.endStarAlgEquiv` is isometric on endomorphisms. -/
 theorem norm_endStarAlgEquiv (X : HilbertCat.{u, v} 𝕜) (a : End X) :
     ‖X.endStarAlgEquiv a‖ = ‖a‖ := (rfl)
 
-/-- The spectral order on `End.of` in `HilbertCat ℂ` matches the Loewner order on `X →L[ℂ] X`. -/
+/-- The spectral order on {name}`End.of` in {lean}`HilbertCat ℂ` matches the Loewner order on
+{lean}`X →L[ℂ] X`. -/
 @[simp] theorem endOf_le_iff {X : HilbertCat.{0, v} ℂ} {f g : X →L[ℂ] X} :
     End.of (X := X) f ≤ End.of g ↔ f ≤ g :=
   (map_le_map_iff X.endStarAlgEquiv).symm
 
-/-- Spectral positivity on `End.of` in `HilbertCat ℂ` matches Loewner positivity on `X →L[ℂ] X`. -/
+/-- Spectral positivity on {name}`End.of` in {lean}`HilbertCat ℂ` matches Loewner positivity on
+{lean}`X →L[ℂ] X`. -/
 @[simp] theorem endOf_nonneg_iff {X : HilbertCat.{0, v} ℂ} {f : X →L[ℂ] X} :
     0 ≤ End.of (X := X) f ↔ 0 ≤ f := by
   simpa only [End.of_zero] using endOf_le_iff (X := X) (f := 0) (g := f)
 
-/-- Finite-dimensional Hilbert spaces, as an object property on `HilbertCat 𝕜`. -/
+/-- Finite-dimensional Hilbert spaces, as an object property on {lean}`HilbertCat 𝕜`. -/
 abbrev isFiniteDimensional (𝕜 : Type u) [RCLike 𝕜] : ObjectProperty (HilbertCat.{u, v} 𝕜) :=
   fun H => FiniteDimensional 𝕜 H
 
-/-- Membership in `HilbertCat.isFiniteDimensional` means `FiniteDimensional 𝕜 H`. -/
+/-- Membership in {name}`HilbertCat.isFiniteDimensional` means {lean}`FiniteDimensional 𝕜 H`. -/
 @[simp] theorem isFiniteDimensional_iff (H : HilbertCat.{u, v} 𝕜) :
     isFiniteDimensional 𝕜 H ↔ FiniteDimensional 𝕜 H := Iff.rfl
 
 end HilbertCat
 
-/-- The full subcategory of finite-dimensional Hilbert spaces over `𝕜`. It inherits linear and
-dagger structures (and over `ℂ`, the C*-category structure) from `HilbertCat 𝕜`. -/
+/-- The full subcategory of finite-dimensional Hilbert spaces over {lean}`𝕜`. It inherits linear and
+dagger structures (and over {lean}`ℂ`, the C\*-category structure) from {lean}`HilbertCat 𝕜`. -/
 abbrev FDHilbertCat (𝕜 : Type u) [RCLike 𝕜] :=
   (HilbertCat.isFiniteDimensional.{u, v} 𝕜).FullSubcategory
 
@@ -445,29 +453,30 @@ instance : CoeSort (FDHilbertCat.{u, v} 𝕜) (Type v) := ⟨fun H => H.obj.carr
 
 instance (H : FDHilbertCat.{u, v} 𝕜) : FiniteDimensional 𝕜 H := H.property
 
-/-- Bundle a finite-dimensional inner product space as an object of `FDHilbertCat 𝕜`.
+/-- Bundle a finite-dimensional inner product space as an object of {lean}`FDHilbertCat 𝕜`.
 Completeness is supplied automatically by finite-dimensionality. -/
 abbrev of (𝕜 : Type u) [RCLike 𝕜] (E : Type v) [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [hE : FiniteDimensional 𝕜 E] : FDHilbertCat.{u, v} 𝕜 :=
   let _ := FiniteDimensional.completeSpace 𝕜 E
   ⟨HilbertCat.of 𝕜 E, hE⟩
 
-/-- The underlying `HilbertCat 𝕜` object of `FDHilbertCat.of 𝕜 E` has carrier `E`. -/
+/-- The underlying {lean}`HilbertCat 𝕜` object of {lean}`FDHilbertCat.of 𝕜 E` has carrier {lean}`E`.
+-/
 @[simp] theorem of_carrier (E : Type v) [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] :
     (of 𝕜 E : Type v) = E := (rfl)
 
-/-- The operator norms on Hom spaces of `FDHilbertCat 𝕜` satisfy the normed-space axioms. -/
+/-- The operator norms on Hom spaces of {lean}`FDHilbertCat 𝕜` satisfy the normed-space axioms. -/
 theorem normedSpaceCore (X Y : FDHilbertCat.{u, v} 𝕜) : NormedSpace.Core 𝕜 (X ⟶ Y) :=
   InducedCategory.normedSpaceCoreOf ObjectProperty.FullSubcategory.obj
     (HilbertCat.normedSpaceCore X.obj Y.obj)
 
-/-- Hom spaces in `FDHilbertCat 𝕜` carry the normed group structure of their underlying
+/-- Hom spaces in {lean}`FDHilbertCat 𝕜` carry the normed group structure of their underlying
 continuous linear maps. -/
 instance (X Y : FDHilbertCat.{u, v} 𝕜) : NormedAddCommGroup (X ⟶ Y) :=
   .ofCore (normedSpaceCore X Y)
 
-/-- Hom spaces in `FDHilbertCat 𝕜` are normed spaces over `𝕜`. -/
+/-- Hom spaces in {lean}`FDHilbertCat 𝕜` are normed spaces over {lean}`𝕜`. -/
 instance (X Y : FDHilbertCat.{u, v} 𝕜) : NormedSpace 𝕜 (X ⟶ Y) :=
   .ofCore (normedSpaceCore X Y)
 
@@ -482,11 +491,11 @@ instance instFiniteDimensionalHom (X Y : FDHilbertCat.{u, v} 𝕜) :
     (InducedCategory.homLinearEquiv (R := 𝕜) (F := ObjectProperty.FullSubcategory.obj)
       (X := X) (Y := Y)).symm
 
-/-- Hom spaces in `FDHilbertCat 𝕜` are complete. -/
+/-- Hom spaces in {lean}`FDHilbertCat 𝕜` are complete. -/
 instance (X Y : FDHilbertCat.{u, v} 𝕜) : CompleteSpace (X ⟶ Y) :=
   FiniteDimensional.completeSpace 𝕜 _
 
-/-- An object of `FDHilbertCat 𝕜` is a categorical zero object if and only if its carrier is a
+/-- An object of {lean}`FDHilbertCat 𝕜` is a categorical zero object if and only if its carrier is a
 subsingleton. -/
 theorem isZero_iff_subsingleton (X : FDHilbertCat.{u, v} 𝕜) :
     Limits.IsZero X ↔ Subsingleton X := by
@@ -494,59 +503,59 @@ theorem isZero_iff_subsingleton (X : FDHilbertCat.{u, v} 𝕜) :
   refine ⟨fun hX => X.obj.isZero_iff_subsingleton.mp (ι.map_isZero hX), fun hX => ?_⟩
   exact Limits.IsZero.of_full_of_faithful_of_isZero ι X (X.obj.isZero_iff_subsingleton.mpr hX)
 
-/-- A subsingleton finite-dimensional Hilbert space is a zero object of `FDHilbertCat 𝕜`. -/
+/-- A subsingleton finite-dimensional Hilbert space is a zero object of {lean}`FDHilbertCat 𝕜`. -/
 theorem isZero_of_subsingleton (X : FDHilbertCat.{u, v} 𝕜) [Subsingleton X] :
     Limits.IsZero X :=
   (isZero_iff_subsingleton X).mpr inferInstance
 
-/-- A nontrivial finite-dimensional Hilbert space is not a zero object of `FDHilbertCat 𝕜`. -/
+/-- A nontrivial finite-dimensional Hilbert space is not a zero object of {lean}`FDHilbertCat 𝕜`. -/
 theorem not_isZero_of_nontrivial (X : FDHilbertCat.{u, v} 𝕜) [Nontrivial X] :
     ¬ Limits.IsZero X := by
   rw [isZero_iff_subsingleton]
   exact not_subsingleton X
 
-/-- Endomorphisms of `X : FDHilbertCat 𝕜` identify as a `⋆`-algebra with `X →L[𝕜] X`,
-composing `CategoryTheory.Functor.mapEndStarAlgEquiv` along the full subcategory inclusion
-with `HilbertCat.endStarAlgEquiv`. -/
+/-- Endomorphisms of {lean}`X : FDHilbertCat 𝕜` identify as a $`\star`-algebra with
+{lean}`X →L[𝕜] X`, composing {name}`CategoryTheory.Functor.mapEndStarAlgEquiv` along the full
+subcategory inclusion with {name}`HilbertCat.endStarAlgEquiv`. -/
 def endStarAlgEquiv (X : FDHilbertCat.{u, v} 𝕜) : End X ≃⋆ₐ[𝕜] (X →L[𝕜] X) :=
   (((HilbertCat.isFiniteDimensional.{u, v} 𝕜).ι).mapEndStarAlgEquiv 𝕜 X).trans
     X.obj.endStarAlgEquiv
 
-/-- Forward evaluation of `FDHilbertCat.endStarAlgEquiv`. -/
+/-- Forward evaluation of {name}`FDHilbertCat.endStarAlgEquiv`. -/
 @[simp] theorem endStarAlgEquiv_apply (X : FDHilbertCat.{u, v} 𝕜) (a : End X) :
     X.endStarAlgEquiv a = a.asHom.hom := by
   unfold endStarAlgEquiv
   simp only [StarAlgEquiv.trans_apply, HilbertCat.endStarAlgEquiv_apply,
     Functor.mapEndStarAlgEquiv_apply_asHom, ObjectProperty.ι_map]
 
-/-- Inverse evaluation of `FDHilbertCat.endStarAlgEquiv`. -/
+/-- Inverse evaluation of {name}`FDHilbertCat.endStarAlgEquiv`. -/
 @[simp] theorem endStarAlgEquiv_symm_apply (X : FDHilbertCat.{u, v} 𝕜) (f : X →L[𝕜] X) :
     X.endStarAlgEquiv.symm f = End.of (ObjectProperty.homMk f) :=
   EquivLike.injective X.endStarAlgEquiv <| by
     rw [StarAlgEquiv.apply_symm_apply, endStarAlgEquiv_apply]
     rfl
 
-/-- `FDHilbertCat.endStarAlgEquiv` is isometric on endomorphisms. -/
+/-- {name}`FDHilbertCat.endStarAlgEquiv` is isometric on endomorphisms. -/
 theorem norm_endStarAlgEquiv (X : FDHilbertCat.{u, v} 𝕜) (a : End X) :
     ‖X.endStarAlgEquiv a‖ = ‖a‖ := by
   rw [endStarAlgEquiv_apply, End.norm_def, ObjectProperty.norm_def]
 
-/-- The spectral order on `End.of` in `FDHilbertCat ℂ` matches the Loewner order on underlying
-operators in `X →L[ℂ] X`. -/
+/-- The spectral order on {name}`End.of` in {lean}`FDHilbertCat ℂ` matches the Loewner order on
+underlying operators in {lean}`X →L[ℂ] X`. -/
 @[simp] theorem endOf_le_iff {X : FDHilbertCat.{0, v} ℂ} {a b : X ⟶ X} :
     End.of a ≤ End.of b ↔ @LE.le (X →L[ℂ] X) _ a.hom b.hom := by
   simpa only [endStarAlgEquiv_apply] using
     (map_le_map_iff X.endStarAlgEquiv (a := End.of a) (b := End.of b)).symm
 
-/-- Spectral positivity on `End.of` in `FDHilbertCat ℂ` matches Loewner positivity on underlying
-operators in `X →L[ℂ] X`. -/
+/-- Spectral positivity on {name}`End.of` in {lean}`FDHilbertCat ℂ` matches Loewner positivity on
+underlying operators in {lean}`X →L[ℂ] X`. -/
 @[simp] theorem endOf_nonneg_iff {X : FDHilbertCat.{0, v} ℂ} {a : X ⟶ X} :
     0 ≤ End.of a ↔ @LE.le (X →L[ℂ] X) _ 0 a.hom := by
   rw [← End.of_zero]
   exact endOf_le_iff
 
-/-- The topology on Hom spaces of `FDHilbertCat ℂ` induced by `CStarCategory` agrees with the
-native normed-space topology. -/
+/-- The topology on Hom spaces of {lean}`FDHilbertCat ℂ` induced by {name}`CStarCategory` agrees
+with the native normed-space topology. -/
 theorem cstarNormedAddCommGroup_toTopologicalSpace (X Y : FDHilbertCat.{0, v} ℂ) :
     (CStarCategory.normedAddCommGroup X Y).toUniformSpace.toTopologicalSpace =
       (inferInstance : TopologicalSpace (X ⟶ Y)) :=
@@ -562,9 +571,9 @@ example : ‖(𝟙 (FDHilbertCat.of ℂ PUnit.{v + 1}))‖ = 0 :=
 example : ‖(𝟙 (FDHilbertCat.of ℂ ℂ))‖ = 1 :=
   CStarCategory.norm_id (not_isZero_of_nontrivial (FDHilbertCat.of ℂ ℂ))
 
-/-! ### The forgetful functor to modules -/
+/-! # The forgetful functor to modules -/
 
-/-- The forgetful functor from finite-dimensional Hilbert spaces to `𝕜`-modules. -/
+/-- The forgetful functor from finite-dimensional Hilbert spaces to {lean}`𝕜`-modules. -/
 @[expose] def forgetToModule : FDHilbertCat.{u, v} 𝕜 ⥤ ModuleCat.{v} 𝕜 where
   obj X := ModuleCat.of 𝕜 X
   map f := ModuleCat.ofHom (f.hom : _ →L[𝕜] _).toLinearMap
@@ -592,7 +601,7 @@ end FDHilbertCat
 
 end TauCeti
 
-/-! ### Isomorphisms from linear isometric equivalences -/
+/-! # Isomorphisms from linear isometric equivalences -/
 
 namespace LinearIsometryEquiv
 
@@ -608,11 +617,12 @@ def toFDHilbertCatIso (e : X ≃ₗᵢ[𝕜] Y) : X ≅ Y where
   hom_inv_id := by ext x; exact e.symm_apply_apply x
   inv_hom_id := by ext x; exact e.apply_symm_apply x
 
-/-- The forward arrow of `LinearIsometryEquiv.toFDHilbertCatIso` is the equivalence. -/
+/-- The forward arrow of {name}`LinearIsometryEquiv.toFDHilbertCatIso` is the equivalence. -/
 @[simp] theorem toFDHilbertCatIso_hom_hom (e : X ≃ₗᵢ[𝕜] Y) :
     e.toFDHilbertCatIso.hom.hom = (e : X →L[𝕜] Y) := (rfl)
 
-/-- The inverse arrow of `LinearIsometryEquiv.toFDHilbertCatIso` is the inverse equivalence. -/
+/-- The inverse arrow of {name}`LinearIsometryEquiv.toFDHilbertCatIso` is the inverse equivalence.
+-/
 @[simp] theorem toFDHilbertCatIso_inv_hom (e : X ≃ₗᵢ[𝕜] Y) :
     e.toFDHilbertCatIso.inv.hom = (e.symm : Y →L[𝕜] X) := (rfl)
 

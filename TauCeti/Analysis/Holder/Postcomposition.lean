@@ -15,69 +15,75 @@ import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth postcomposition operators on bounded Hölder spaces
 
-For a Lipschitz map `G : Y → Z` between real normed spaces, postcomposition `f ↦ G ∘ f` maps the
-Banach space `C^{0,α}(X, Y)` of bounded `α`-Hölder functions (`TauCeti.HolderSpace`) into
-`C^{0,α}(X, Z)` (`TauCeti.HolderSpace.compLeft`). This is the superposition, or Nemytskii,
-operator of `G`. Nonlinear elliptic problems solved by a contraction on Hölder sources, such as
-the Cauchy–Riemann equation `∂bar u = Q(u) ∂u` for pseudoholomorphic discs, evaluate a smooth
-coefficient `Q` along the unknown through this operator. This file shows that it is as smooth as
-`G` allows, so that the implicit function theorem gives smooth dependence of such solutions on
-parameters.
+For a Lipschitz map $`G : Y \to Z` between real normed spaces, postcomposition
+$`f \mapsto G \circ f` maps the Banach space $`C^{0,\alpha}(X, Y)` of bounded $`\alpha`-Hölder
+functions ({name}`TauCeti.HolderSpace`) into $`C^{0,\alpha}(X, Z)`
+({forward}`TauCeti.HolderSpace.compLeft`). This is the superposition, or Nemytskii, operator of
+$`G`. Nonlinear elliptic problems solved by a contraction on Hölder sources, such as the
+Cauchy–Riemann equation $`\partial\operatorname{bar}(u) = Q(u) \partial u` for pseudoholomorphic
+discs, evaluate a smooth coefficient $`Q` along the unknown through this operator. This file shows
+that it is as smooth as $`G` allows, so that the implicit function theorem gives smooth dependence
+of such solutions on parameters.
 
-* **Continuity** (`TauCeti.HolderSpace.continuous_compLeft`). If `G` is `K`-Lipschitz and its
-  derivative is `L`-Lipschitz, then
-  `‖G ∘ (f + v) - G ∘ f‖ ≤ (2 K + L ‖f‖) ‖v‖`
-  (`TauCeti.HolderSpace.norm_compLeft_add_sub_compLeft_le`). A Lipschitz `G` alone does not
-  suffice: the Hölder seminorm of `G ∘ (f + v) - G ∘ f` involves the variation of the difference
-  quotients of `G` along `f`.
-* **Differentiability** (`TauCeti.HolderSpace.hasFDerivAt_compLeft`). If `G` is `C²`, its first
-  derivative is `K'`-Lipschitz and its second derivative is `L`-Lipschitz, then the derivative of
-  the operator at `f` is `v ↦ (x ↦ DG(f x) (v x))`, the pointwise application of the Hölder field
-  `DG ∘ f` of linear maps (`ContinuousLinearMap.compHolder₂`), with the quadratic remainder bound
-  `‖G ∘ (f + v) - G ∘ f - DG(f) v‖ ≤ (2 K' + L ‖f‖) ‖v‖²`
-  (`TauCeti.HolderSpace.norm_compLeft_add_sub_compLeft_sub_le`).
-* **Smoothness** (`TauCeti.HolderSpace.contDiff_compLeft`,
-  `TauCeti.HolderSpace.contDiff_infty_compLeft`). If `G` is `C^(n+2)` with bounded derivatives of
-  orders `2, …, n + 2`, the operator is `C^n`; a smooth `G` with bounded derivatives of every order
-  `≥ 2` gives a smooth operator. The derivative of the operator of `G` is the operator of `DG`
-  followed by a continuous linear map, which gives the induction on `n`.
+* *Continuity* ({forward}`TauCeti.HolderSpace.continuous_compLeft`). If $`G` is $`K`-Lipschitz and
+  its derivative is $`L`-Lipschitz, then
+  $`\|G \circ (f + v) - G \circ f\| \le (2 K + L \|f\|) \|v\|`
+  ({forward}`TauCeti.HolderSpace.norm_compLeft_add_sub_compLeft_le`). A Lipschitz $`G` alone does
+  not suffice: the Hölder seminorm of $`G \circ (f + v) - G \circ f` involves the variation of the
+  difference quotients of $`G` along $`f`.
+* *Differentiability* ({forward}`TauCeti.HolderSpace.hasFDerivAt_compLeft`). If $`G` is $`C^2`, its
+  first derivative is $`K'`-Lipschitz and its second derivative is $`L`-Lipschitz, then the
+  derivative of the operator at $`f` is $`v \mapsto (x \mapsto DG(f(x))(v(x)))`, the pointwise
+  application of the Hölder field $`DG \circ f` of linear maps
+  ({name}`ContinuousLinearMap.compHolder₂`), with the quadratic remainder bound
+  $`\|G \circ (f + v) - G \circ f - DG(f) v\| \le (2 K' + L \|f\|) \|v\|^2`
+  ({forward}`TauCeti.HolderSpace.norm_compLeft_add_sub_compLeft_sub_le`).
+* *Smoothness* ({forward}`TauCeti.HolderSpace.contDiff_compLeft`,
+  {forward}`TauCeti.HolderSpace.contDiff_infty_compLeft`). If $`G` is $`C^{n+2}` with bounded
+  derivatives of orders $`2, \ldots, n + 2`, the operator is $`C^n`; a smooth $`G` with bounded
+  derivatives of every order $`\ge 2` gives a smooth operator. The derivative of the operator of
+  $`G` is the operator of $`DG` followed by a continuous linear map, which gives the induction on
+  $`n`.
 
 All constants are explicit and global. The theorem
-`IsCompact.exists_contDiff_hasCompactSupport_eqOn_thickening` gives a compactly supported
-`C^n` representative that agrees with the coefficient on a positive thickening of a compact
-set. Its derivatives through order `n` are bounded. The lemmas `TauCeti.HolderSpace.coe_compLeft`
-and `Set.EqOn.comp_right` identify postcomposition by this representative with postcomposition
-by the coefficient on fields valued in the thickening.
+{name (scope := "TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension")}`IsCompact.exists_contDiff_hasCompactSupport_eqOn_thickening`
+gives a compactly supported $`C^n` representative that agrees with the coefficient on a positive
+thickening of a compact set. Its derivatives through order $`n` are bounded. The lemmas
+{forward}`TauCeti.HolderSpace.coe_compLeft` and {name}`Set.EqOn.comp_right` identify postcomposition
+by this representative with postcomposition by the coefficient on fields valued in the thickening.
 
 The estimates are mean value inequalities for maps with Lipschitz derivatives
-(`LipschitzWith.norm_add_sub_sub_fderiv_le` and its companions, the second-difference estimate
-`Convex.norm_image_sub_sub_sub_le_of_norm_fderiv_le` and the linearization bound
-`TauCeti.norm_sub_sub_le_of_holderOnWith`). For the Hölder seminorm of the
-remainder `R(x) = G(f x + v x) - G(f x) - DG(f x)(v x)` at two points `x`, `y` one writes
-`R(x) - R(y)` as `ψ(f x) - ψ(f y)`, with `ψ(p) = G(p + v x) - G(p) - DG(p)(v x)`, plus the
-remainder of the increment `v x - v y` at `f y`. The derivative of `ψ` is a first-order Taylor
-remainder of `DG`, of size `L ‖v x‖²` because the second derivative of `G` is symmetric and
-`L`-Lipschitz.
+({name}`LipschitzWith.norm_add_sub_sub_fderiv_le` and its companions, the second-difference estimate
+{name}`Convex.norm_image_sub_sub_sub_le_of_norm_fderiv_le` and the linearization bound
+{name}`TauCeti.norm_sub_sub_le_of_holderOnWith`). For the Hölder seminorm of the remainder
+$`R(x) = G(f(x) + v(x)) - G(f(x)) - DG(f(x))(v(x))` at two points $`x`, $`y` one writes
+$`R(x) - R(y)` as $`\psi(f x) - \psi(f y)`, with $`\psi(p) = G(p + v(x)) - G(p) - DG(p)(v(x))`, plus
+the remainder of the increment $`v(x) - v(y)` at $`f(y)`. The derivative of $`\psi` is a first-order
+Taylor remainder of $`DG`, of size $`L \|v(x)\|^2` because the second derivative of $`G` is
+symmetric and $`L`-Lipschitz.
 
-The smoothness theorems take `Y` and `Z` in one universe: their proof is an induction on `n` in
-which `Z` is replaced by `Y →L[ℝ] Z`.
+The smoothness theorems take $`Y` and $`Z` in one universe: their proof is an induction on $`n` in
+which $`Z` is replaced by the space of continuous $`\mathbb{R}`-linear maps from $`Y` to $`Z`.
 
 ## Main declarations
 
-* `TauCeti.HolderSpace.compLeft`: postcomposition by a Lipschitz map.
-* `TauCeti.HolderSpace.hasFDerivAt_compLeft`, `TauCeti.HolderSpace.fderiv_compLeft`: its
-  derivative.
-* `TauCeti.HolderSpace.contDiff_compLeft`: its `C^n` regularity.
+* {forward}`TauCeti.HolderSpace.compLeft`: postcomposition by a Lipschitz map.
+* {forward}`TauCeti.HolderSpace.hasFDerivAt_compLeft`,
+  {forward}`TauCeti.HolderSpace.fderiv_compLeft`: its derivative.
+* {forward}`TauCeti.HolderSpace.contDiff_compLeft`: its $`C^n` regularity.
 
 ## References
 
 * R. de la Llave and R. Obaya, *Regularity of the composition operator in spaces of Hölder
-  functions*, Discrete Contin. Dynam. Systems **5** (1999), 157–184.
-* J. Appell and P. P. Zabrejko, *Nonlinear Superposition Operators*, Cambridge Tracts in
+  functions*, Discrete Contin. Dynam. Systems *5* (1999), 157–184.
+* J. Appell and P. P. Zabrejko, _Nonlinear Superposition Operators_, Cambridge Tracts in
   Mathematics 95, Cambridge University Press, 1990, Chapter 7.
 -/
 
@@ -99,9 +105,10 @@ section Lipschitz
 variable {α : ℝ≥0} {X : Type*} [MetricSpace X] {Y Z : Type*} [NormedAddCommGroup Y]
   [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
-/-- **Postcomposition** by a `K`-Lipschitz map `G`: the superposition operator `f ↦ G ∘ f` on
-bounded `α`-Hölder functions. The composite is bounded and continuous because `G` is Lipschitz,
-and `α`-Hölder with `K` times the Hölder constant of `f`. -/
+/-- *Postcomposition* by a {lean}`K`-Lipschitz map {lean}`G`: the superposition operator
+$`f \mapsto G \circ f` on bounded {lean}`α`-Hölder functions. The composite is bounded and
+continuous because {lean}`G` is Lipschitz, and {lean}`α`-Hölder with {lean}`K` times the Hölder
+constant of {lean}`f`. -/
 def compLeft {K : ℝ≥0} (G : Y → Z) (hG : LipschitzWith K G) (f : HolderSpace α X Y) :
     HolderSpace α X Z :=
   ofBoundedContinuousFunction (f.toBoundedContinuousFunction.comp G hG) (by
@@ -117,13 +124,13 @@ theorem coe_compLeft {K : ℝ≥0} (G : Y → Z) (hG : LipschitzWith K G) (f : H
     ⇑(compLeft G hG f) = G ∘ f :=
   funext (compLeft_apply G hG f)
 
-/-- Postcomposition by a `K`-Lipschitz map multiplies the Hölder constant by `K`. -/
+/-- Postcomposition by a {lean}`K`-Lipschitz map multiplies the Hölder constant by {lean}`K`. -/
 theorem holderWith_compLeft {K : ℝ≥0} (G : Y → Z) (hG : LipschitzWith K G)
     (f : HolderSpace α X Y) : HolderWith (K * nnHolderNorm α (f : X → Y)) α (compLeft G hG f) := by
   rw [coe_compLeft]
   simpa using hG.holderWith.comp f.holderWith
 
-/-- Postcomposition by a `K`-Lipschitz map `G` has norm at most `‖G 0‖ + K ‖f‖`. -/
+/-- Postcomposition by a {lean}`K`-Lipschitz map {lean}`G` has norm at most $`\|G 0\| + K \|f\|`. -/
 theorem norm_compLeft_le {K : ℝ≥0} (G : Y → Z) (hG : LipschitzWith K G)
     (f : HolderSpace α X Y) : ‖compLeft G hG f‖ ≤ ‖G 0‖ + K * ‖f‖ := by
   refine (norm_le_of_norm_le_of_holderWith
@@ -142,8 +149,9 @@ theorem norm_compLeft_le {K : ℝ≥0} (G : Y → Z) (hG : LipschitzWith K G)
     push_cast
     ring
 
-/-- **The increment of postcomposition.** If `G` is `K`-Lipschitz and differentiable with
-`L`-Lipschitz derivative, then `‖G ∘ (f + v) - G ∘ f‖ ≤ (2 K + L ‖f‖) ‖v‖`. -/
+/-- *The increment of postcomposition.* If {lean}`G` is {lean}`K`-Lipschitz and differentiable with
+{lean}`L`-Lipschitz derivative, then $`\|G \circ (f + v) - G \circ f\| \le (2 K + L \|f\|) \|v\|`.
+-/
 theorem norm_compLeft_add_sub_compLeft_le {K L : ℝ≥0} {G : Y → Z} (hG : LipschitzWith K G)
     (hGd : Differentiable ℝ G) (hL : LipschitzWith L (fderiv ℝ G)) (f v : HolderSpace α X Y) :
     ‖compLeft G hG (f + v) - compLeft G hG f‖ ≤ (2 * K + L * ‖f‖) * ‖v‖ := by
@@ -172,7 +180,7 @@ theorem norm_compLeft_add_sub_compLeft_le {K L : ℝ≥0} {G : Y → Z} (hG : Li
           · simpa using hf
       _ = _ := by ring
 
-/-- **Continuity of postcomposition.** Postcomposition by a `K`-Lipschitz differentiable map
+/-- *Continuity of postcomposition.* Postcomposition by a {lean}`K`-Lipschitz differentiable map
 whose derivative is Lipschitz is continuous on bounded Hölder functions. -/
 theorem continuous_compLeft {K L : ℝ≥0} {G : Y → Z} (hG : LipschitzWith K G)
     (hGd : Differentiable ℝ G) (hL : LipschitzWith L (fderiv ℝ G)) :
@@ -181,10 +189,10 @@ theorem continuous_compLeft {K L : ℝ≥0} {G : Y → Z} (hG : LipschitzWith K 
     continuousAt_of_locally_lipschitz zero_lt_one (2 * K + L * ‖f‖) fun g _ ↦ by
       simpa [dist_eq_norm] using norm_compLeft_add_sub_compLeft_le hG hGd hL f (g - f)
 
-/-- **The quadratic remainder of postcomposition.** If `G` is `C²`, its derivative is
-`K'`-Lipschitz and its second derivative is `L`-Lipschitz, then the remainder of the
-linearization `v ↦ (x ↦ DG(f x) (v x))` satisfies
-`‖G ∘ (f + v) - G ∘ f - DG(f) v‖ ≤ (2 K' + L ‖f‖) ‖v‖²`. -/
+/-- *The quadratic remainder of postcomposition.* If {lean}`G` is $`C^2`, its derivative is
+{lean}`K'`-Lipschitz and its second derivative is {lean}`L`-Lipschitz, then the remainder of the
+linearization $`v \mapsto (x \mapsto DG(f(x))(v(x)))` satisfies
+$`\|G \circ (f + v) - G \circ f - DG(f) v\| \le (2 K' + L \|f\|) \|v\|^2`. -/
 theorem norm_compLeft_add_sub_compLeft_sub_le {K K' L : ℝ≥0} {G : Y → Z}
     (hG : LipschitzWith K G) (hG2 : ContDiff ℝ 2 G) (hG' : LipschitzWith K' (fderiv ℝ G))
     (hL : LipschitzWith L (fderiv ℝ (fderiv ℝ G))) (f v : HolderSpace α X Y) :
@@ -230,10 +238,10 @@ theorem norm_compLeft_add_sub_compLeft_sub_le {K K' L : ℝ≥0} {G : Y → Z}
           · simpa using hv
       _ = _ := by ring
 
-/-- **The derivative of postcomposition.** If `G` is `C²`, its derivative is Lipschitz and its
-second derivative is Lipschitz, then postcomposition by `G` is differentiable on bounded Hölder
-functions, and its derivative at `f` is the pointwise application `v ↦ (x ↦ DG(f x) (v x))` of
-the Hölder field `DG ∘ f`. -/
+/-- *The derivative of postcomposition.* If {lean}`G` is $`C^2`, its derivative is Lipschitz and its
+second derivative is Lipschitz, then postcomposition by {lean}`G` is differentiable on bounded
+Hölder functions, and its derivative at {lean}`f` is the pointwise application
+$`v \mapsto (x \mapsto DG(f(x))(v(x)))` of the Hölder field $`DG \circ f`. -/
 theorem hasFDerivAt_compLeft {K K' L : ℝ≥0} {G : Y → Z} (hG : LipschitzWith K G)
     (hG2 : ContDiff ℝ 2 G) (hG' : LipschitzWith K' (fderiv ℝ G))
     (hL : LipschitzWith L (fderiv ℝ (fderiv ℝ G))) (f : HolderSpace α X Y) :
@@ -244,7 +252,7 @@ theorem hasFDerivAt_compLeft {K K' L : ℝ≥0} {G : Y → Z} (hG : LipschitzWit
     (isLittleO_norm_pow_id one_lt_two)
   simpa using norm_compLeft_add_sub_compLeft_sub_le hG hG2 hG' hL f v
 
-/-- Postcomposition by a `C²` map with Lipschitz first and second derivatives is differentiable
+/-- Postcomposition by a $`C^2` map with Lipschitz first and second derivatives is differentiable
 on bounded Hölder functions. -/
 theorem differentiable_compLeft {K K' L : ℝ≥0} {G : Y → Z} (hG : LipschitzWith K G)
     (hG2 : ContDiff ℝ 2 G) (hG' : LipschitzWith K' (fderiv ℝ G))
@@ -252,8 +260,8 @@ theorem differentiable_compLeft {K K' L : ℝ≥0} {G : Y → Z} (hG : Lipschitz
     Differentiable ℝ (compLeft (α := α) (X := X) G hG) :=
   fun f ↦ (hasFDerivAt_compLeft hG hG2 hG' hL f).differentiableAt
 
-/-- The derivative of postcomposition by `G` at `f` is the pointwise application of the Hölder
-field `DG ∘ f`. -/
+/-- The derivative of postcomposition by {lean}`G` at $`f` is the pointwise application of the
+Hölder field $`DG \circ f`. -/
 theorem fderiv_compLeft {K K' L : ℝ≥0} {G : Y → Z} (hG : LipschitzWith K G)
     (hG2 : ContDiff ℝ 2 G) (hG' : LipschitzWith K' (fderiv ℝ G))
     (hL : LipschitzWith L (fderiv ℝ (fderiv ℝ G))) :
@@ -272,8 +280,8 @@ universe u
 variable {α : ℝ≥0} {X : Type*} [MetricSpace X] {Y Z : Type u} [NormedAddCommGroup Y]
   [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
-/-- **Postcomposition is `C^n`.** If `G` is `C^(n+2)` and its iterated derivatives of orders
-`2, …, n + 2` are bounded, then postcomposition by `G` is a `C^n` map of bounded Hölder
+/-- *Postcomposition is $`C^n`.* If {lean}`G` is $`C^{n+2}` and its iterated derivatives of orders
+$`2, \ldots, n + 2` are bounded, then postcomposition by {lean}`G` is a $`C^n` map of bounded Hölder
 functions. -/
 theorem contDiff_compLeft {n : ℕ} {K : ℝ≥0} {G : Y → Z} (hG : LipschitzWith K G)
     (hGn : ContDiff ℝ (n + 2 : ℕ) G)
@@ -297,9 +305,9 @@ theorem contDiff_compLeft {n : ℕ} {K : ℝ≥0} {G : Y → Z} (hG : LipschitzW
       (hGn.fderiv_right (by norm_cast)) fun i hi hin ↦ ?_)
     simpa only [norm_iteratedFDeriv_fderiv] using hbdd (i + 1) (by omega) (by omega)
 
-/-- **Postcomposition by a smooth map is smooth.** If `G` is smooth and its iterated derivatives
-of every order at least `2` are bounded, then postcomposition by `G` is a smooth map of bounded
-Hölder functions. -/
+/-- *Postcomposition by a smooth map is smooth.* If {lean}`G` is smooth and its iterated derivatives
+of every order at least $`2` are bounded, then postcomposition by {lean}`G` is a smooth map of
+bounded Hölder functions. -/
 theorem contDiff_infty_compLeft {K : ℝ≥0} {G : Y → Z} (hG : LipschitzWith K G)
     (hGs : ContDiff ℝ ∞ G) (hbdd : ∀ i, 2 ≤ i → ∃ C, ∀ y, ‖iteratedFDeriv ℝ i G y‖ ≤ C) :
     ContDiff ℝ ∞ (compLeft (α := α) (X := X) G hG) :=

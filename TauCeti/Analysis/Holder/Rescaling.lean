@@ -12,45 +12,53 @@ import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling a map vanishing at the origin to small Hölder norm
 
-A map `μ` that vanishes at `0` and is Hölder near `0`, once rescaled and cut off as
-`z ↦ χ z • μ (ε • z)`, becomes small in Hölder norm as `ε → 0`.
+A map $`\mu` that vanishes at $`0` and is Hölder near $`0`, once rescaled and cut off as
+$`z \mapsto \chi z \cdot \mu (\varepsilon \cdot z)`, becomes small in Hölder norm as
+$`\varepsilon \to 0`.
 
-The motivating application is the Beltrami coefficient. In the Beltrami proof of the existence
-of isothermal coordinates, an almost complex structure is first written in a chart through its
-Beltrami coefficient `μ`, then normalized by a real-linear change of coordinates so that
-`μ 0 = 0` (the normalized structure at `0` is the standard one by
-`TauCeti.Beltrami.transport_linearEquiv_eq_std`, whose coefficient vanishes by
-`TauCeti.Beltrami.coefficientEquiv_std`), and finally rescaled to
+The motivating application is the Beltrami coefficient. In the Beltrami proof of the existence of
+isothermal coordinates, an almost complex structure is first written in a chart through its Beltrami
+coefficient $`\mu`, then normalized by a real-linear change of coordinates so that $`\mu 0 = 0` (the
+normalized structure at $`0` is the standard one by
+{name (scope := "TauCeti.Analysis.Complex.Beltrami.Linear")}`TauCeti.Beltrami.transport_linearEquiv_eq_std`,
+whose coefficient vanishes by
+{name (scope := "TauCeti.Analysis.Complex.Beltrami.Linear")}`TauCeti.Beltrami.coefficientEquiv_std`),
+and finally rescaled to
 
-`μ_ε z = χ z • μ (ε • z)`
+$`\mu_{\varepsilon} z = \chi z \cdot \mu (\varepsilon \cdot z)`
 
-for a smooth compactly supported cutoff `χ`. This file proves that the rescaled coefficient
-tends to `0` in the supremum-plus-Hölder norm of `C^{0,α}`, and in the norm of `C^{ℓ,α}` when
-`μ` is of class `C^{ℓ,α}` near `0`, while staying supported in `tsupport χ`. This supplies the
-smallness hypothesis of the contraction argument that solves the Beltrami equation.
+for a smooth compactly supported cutoff $`\chi`. This file proves that the rescaled coefficient
+tends to $`0` in the supremum-plus-Hölder norm of $`C^{0,\alpha}`, and in the norm of
+$`C^{\mathcal{l},\alpha}` when $`\mu` is of class $`C^{\mathcal{l},\alpha}` near $`0`, while staying
+supported in $`\operatorname{tsupport}(\chi)`. This supplies the smallness hypothesis of the
+contraction argument that solves the Beltrami equation.
 
-The estimates hold for maps between arbitrary real normed spaces; in the application the domain
-and codomain are both `ℂ`. Only the values of `μ` on a ball around `0` enter, and the rescaling
-parameter `ε` may have either sign.
+The estimates hold for maps between arbitrary real normed spaces; in the application the domain and
+codomain are both $`\mathbb{C}`. Only the values of $`\mu` on a ball around $`0` enter, and the
+rescaling parameter $`\varepsilon` may have either sign.
 
 ## Main declarations
 
-* `TauCeti.eventually_exists_holderSpace_cutoff_rescale`: for every `δ > 0`, eventually as
-  `ε → 0` the rescaled coefficient is an element of `C^{0,α}` supported in `tsupport χ` with
-  norm less than `δ`.
-* `TauCeti.exists_pos_cutoff_rescale_mem_supportedHolderSubmodule`: the same with a positive
-  `ε` and any prescribed support set containing `tsupport χ`, such as a closed disc.
-* `TauCeti.eventually_exists_ckHolderSpace_cutoff_rescale` and
-  `TauCeti.exists_pos_cutoff_rescale_mem_supportedCkHolderSubmodule`: the analogues in
-  `C^{ℓ,α}`.
+* {forward}`TauCeti.eventually_exists_holderSpace_cutoff_rescale`: for every $`\delta > 0`,
+  eventually as $`\varepsilon \to 0` the rescaled coefficient is an element of $`C^{0,\alpha}`
+  supported in $`\operatorname{tsupport}(\chi)` with norm less than $`\delta`.
+* {forward}`TauCeti.exists_pos_cutoff_rescale_mem_supportedHolderSubmodule`: the same with a
+  positive $`\varepsilon` and any prescribed support set containing
+  $`\operatorname{tsupport}(\chi)`, such as a closed disc.
+* {forward}`TauCeti.eventually_exists_ckHolderSpace_cutoff_rescale` and
+  {forward}`TauCeti.exists_pos_cutoff_rescale_mem_supportedCkHolderSubmodule`: the analogues in
+  $`C^{\mathcal{l},\alpha}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix E, for the rescaling step in the proof of the existence of isothermal coordinates.
 -/
 
@@ -68,11 +76,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section HolderSpace
 
-/-- **Quantitative rescaling in `C^{0,α}`.** If `μ` is `α`-Hölder with constant `C` on the ball
-of radius `ρ` about `0` and vanishes at `0`, and `χ` is a `C¹` cutoff supported in the ball of
-radius `R` with derivatives through order one bounded by `N`, then for `‖ε‖ R < ρ` the rescaled
-coefficient `z ↦ χ z • μ (ε • z)` is bounded by `N C (‖ε‖ R)^α` and globally `α`-Hölder with
-constant `N C ‖ε‖^α (1 + 6 R^α)`. -/
+/-- *Quantitative rescaling in $`C^{0,\alpha}`.* If {lean}`μ` is {lean}`α`-Hölder with constant
+{lean}`C` on the ball of radius {lean}`ρ` about $`0` and vanishes at $`0`, and {lean}`χ` is a $`C^1`
+cutoff supported in the ball of radius {lean}`R` with derivatives through order one bounded by
+{lean}`N`, then for $`\|\varepsilon\| R < \rho` the rescaled coefficient
+$`z \mapsto \chi z \cdot \mu (\varepsilon \cdot z)` is bounded by
+$`N C (\|\varepsilon\| R)^{\alpha}` and globally {lean}`α`-Hölder with constant
+$`N C \|\varepsilon\|^{\alpha} (1 + 6 R^{\alpha})`. -/
 private theorem holderWith_cutoff_rescale {μ : E → F} {χ : E → ℝ} {α C N R : ℝ≥0} {ρ ε : ℝ}
     (hα0 : 0 < α) (hα : α ≤ 1) (hμ : HolderOnWith C α μ (ball 0 ρ)) (hμ0 : μ 0 = 0)
     (hχ : ContDiff ℝ 1 χ) (hχR : tsupport χ ⊆ ball 0 R)
@@ -112,11 +122,11 @@ private theorem holderWith_cutoff_rescale {μ : E → F} {χ : E → ℝ} {α C 
   · rw [image_eq_zero_of_notMem_tsupport (fun h ↦ hz (hχR h)), zero_smul, norm_zero]
     positivity
 
-/-- **Rescaling a coefficient to small `C^{0,α}` norm.** Let `0 < α ≤ 1`, let `μ` be
-`α`-Hölder on a ball around `0` with `μ 0 = 0`, and let `χ` be a compactly supported `C¹`
-cutoff. For every `δ > 0`, eventually as `ε → 0` the rescaled coefficient
-`z ↦ χ z • μ (ε • z)` is an element of `C^{0,α}` supported in `tsupport χ` with
-supremum-plus-Hölder norm less than `δ`. -/
+/-- *Rescaling a coefficient to small $`C^{0,\alpha}` norm.* Let $`0 < \alpha \le 1`, let {lean}`μ`
+be {lean}`α`-Hölder on a ball around $`0` with {lean}`μ 0 = 0`, and let {lean}`χ` be a compactly
+supported $`C^1` cutoff. For every $`\delta > 0`, eventually as $`\varepsilon \to 0` the rescaled
+coefficient $`z \mapsto \chi z \cdot \mu (\varepsilon \cdot z)` is an element of $`C^{0,\alpha}`
+supported in {lean}`tsupport χ` with supremum-plus-Hölder norm less than {lean}`δ`. -/
 theorem eventually_exists_holderSpace_cutoff_rescale {μ : E → F} {χ : E → ℝ} {α C : ℝ≥0}
     {ρ : ℝ} (hα0 : 0 < α) (hα : α ≤ 1) (hρ : 0 < ρ) (hμ : HolderOnWith C α μ (ball 0 ρ))
     (hμ0 : μ 0 = 0) (hχ : ContDiff ℝ 1 χ) (hχc : HasCompactSupport χ) {δ : ℝ} (hδ : 0 < δ) :
@@ -155,11 +165,11 @@ theorem eventually_exists_holderSpace_cutoff_rescale {μ : E → F} {χ : E → 
     rw [Real.mul_rpow (by positivity) (by positivity)]
     ring
 
-/-- **The smallness hypothesis of the Beltrami contraction.** Under the hypotheses of
-`eventually_exists_holderSpace_cutoff_rescale`, for every set `s` containing `tsupport χ`, such
-as a closed disc, and every `δ > 0` there is `ε > 0` for which the rescaled coefficient
-`z ↦ χ z • μ (ε • z)` lies in the `C^{0,α}` subspace supported in `s` with norm less than
-`δ`. -/
+/-- *The smallness hypothesis of the Beltrami contraction.* Under the hypotheses of
+{name}`eventually_exists_holderSpace_cutoff_rescale`, for every set {lean}`s` containing
+{lean}`tsupport χ`, such as a closed disc, and every $`\delta > 0` there is $`\varepsilon > 0` for
+which the rescaled coefficient $`z \mapsto \chi z \cdot \mu (\varepsilon \cdot z)` lies in the
+$`C^{0,\alpha}` subspace supported in {lean}`s` with norm less than {lean}`δ`. -/
 theorem exists_pos_cutoff_rescale_mem_supportedHolderSubmodule {μ : E → F} {χ : E → ℝ}
     {α C : ℝ≥0} {ρ : ℝ} (hα0 : 0 < α) (hα : α ≤ 1) (hρ : 0 < ρ)
     (hμ : HolderOnWith C α μ (ball 0 ρ)) (hμ0 : μ 0 = 0) (hχ : ContDiff ℝ 1 χ)
@@ -176,11 +186,13 @@ end HolderSpace
 
 section CkHolderSpace
 
-/-- **Rescaling a coefficient to small `C^{ℓ,α}` norm.** Let `0 < α ≤ 1` and let `μ` be of class
-`C^{ℓ,α}` on a ball around `0`: `C^ℓ` there, with `ℓ`-th derivative `α`-Hölder with constant `H`.
-Suppose `μ 0 = 0` and let `χ` be a compactly supported `C^{ℓ + 1}` cutoff. For every `δ > 0`,
-eventually as `ε → 0` the rescaled coefficient `z ↦ χ z • μ (ε • z)` is an element of `C^{ℓ,α}`
-supported in `tsupport χ` with norm less than `δ`. -/
+/-- *Rescaling a coefficient to small $`C^{\mathcal{l},\alpha}` norm.* Let $`0 < \alpha \le 1` and
+let {lean}`μ` be of class $`C^{\mathcal{l},\alpha}` on a ball around $`0`: $`C^{\mathcal{l}}` there,
+with {lean}`ℓ`-th derivative {lean}`α`-Hölder with constant {lean}`H`. Suppose {lean}`μ 0 = 0` and
+let {lean}`χ` be a compactly supported $`C^{\mathcal{l} + 1}` cutoff. For every $`\delta > 0`,
+eventually as $`\varepsilon \to 0` the rescaled coefficient
+$`z \mapsto \chi z \cdot \mu (\varepsilon \cdot z)` is an element of $`C^{\mathcal{l},\alpha}`
+supported in {lean}`tsupport χ` with norm less than {lean}`δ`. -/
 theorem eventually_exists_ckHolderSpace_cutoff_rescale {μ : E → F} {χ : E → ℝ} {ℓ : ℕ}
     {α H : ℝ≥0} {ρ : ℝ} (hα0 : 0 < α) (hα : α ≤ 1) (hρ : 0 < ρ)
     (hμ : ContDiffOn ℝ ℓ μ (ball 0 ρ))
@@ -258,10 +270,11 @@ theorem eventually_exists_ckHolderSpace_cutoff_rescale {μ : E → F} {χ : E �
       _ < δ / 2 + δ / 2 := add_lt_add hεH' hcη
       _ = δ := add_halves δ
 
-/-- **Small `C^{ℓ,α}` rescaled coefficients.** Under the hypotheses of
-`eventually_exists_ckHolderSpace_cutoff_rescale`, for every set `s` containing `tsupport χ` and
-every `δ > 0` there is `ε > 0` for which the rescaled coefficient `z ↦ χ z • μ (ε • z)` lies in
-the `C^{ℓ,α}` subspace supported in `s` with norm less than `δ`. -/
+/-- *Small $`C^{\mathcal{l},\alpha}` rescaled coefficients.* Under the hypotheses of
+{name}`eventually_exists_ckHolderSpace_cutoff_rescale`, for every set {lean}`s` containing
+{lean}`tsupport χ` and every $`\delta > 0` there is $`\varepsilon > 0` for which the rescaled
+coefficient $`z \mapsto \chi z \cdot \mu (\varepsilon \cdot z)` lies in the
+$`C^{\mathcal{l},\alpha}` subspace supported in {lean}`s` with norm less than {lean}`δ`. -/
 theorem exists_pos_cutoff_rescale_mem_supportedCkHolderSubmodule {μ : E → F} {χ : E → ℝ}
     {ℓ : ℕ} {α H : ℝ≥0} {ρ : ℝ} (hα0 : 0 < α) (hα : α ≤ 1) (hρ : 0 < ρ)
     (hμ : ContDiffOn ℝ ℓ μ (ball 0 ρ))

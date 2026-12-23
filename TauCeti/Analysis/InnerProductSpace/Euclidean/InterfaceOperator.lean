@@ -8,40 +8,49 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.Geometry.Euclidean.SimplexTangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent space of the simplex and the interface operator
 
-`E^{(q−1)} = {x ∈ ℝ^q : Σ x_i = 0}` (`TauCeti.simplexTangent (Fin q)`) is the tangent space
-of the probability simplex `Δ^{(q−1)}`, with the Euclidean structure of
-`EuclideanSpace ℝ (Fin q)`. For numbers `A = (A_ij)_{i<j}` the interface operator is
-`L_A = Σ_{i<j} A_ij (e_i − e_j)(e_i − e_j)ᵀ` (`TauCeti.interfaceOperator q A`), reading only the
-entries with `i < j`. As a quadratic form, `⟨a, L_A a⟩ = Σ_{i<j} A_ij (a_i − a_j)²`.
+$`E^{(q-1)} = \{x \in \mathbb{R}^q : \Sigma x_i = 0\}`
+({forward_lean}`TauCeti.simplexTangent (Fin q)`) is the tangent space of the probability simplex
+$`\Delta^{(q-1)}`, with the Euclidean structure of {forward_lean}`EuclideanSpace ℝ (Fin q)`. For
+numbers $`A = (A_{ij})_{i<j}` the interface operator is
+$`L_A = \Sigma_{i<j} A_{ij} (e_i - e_j)(e_i - e_j)^T`
+({forward_lean}`TauCeti.interfaceOperator q A`), reading only the entries with $`i < j`. As a
+quadratic form, $`\langle a, L_A a\rangle = \Sigma_{i<j} A_{ij} (a_i - a_j)^2`.
 
-For nonnegative `A` it is positive semidefinite, and it is positive definite on `E^{(q−1)}` as
-soon as some connected graph on `{0, …, q − 1}` has `A_ij > 0` on each of its edges `{i, j}`,
-`i < j`: a vector with `⟨a, L_A a⟩ = 0` has `a_i = a_j` along every edge, so it is constant, and
-a constant vector with coordinate sum `0` vanishes. This follows the argument of Mathlib's
-`SimpleGraph.lapMatrix_toLinearMap₂'_apply'_eq_zero_iff_forall_reachable` for the unweighted
-Laplacian of a graph.
+For nonnegative $`A` it is positive semidefinite, and it is positive definite on $`E^{(q-1)}` as
+soon as some connected graph on $`\{0, \ldots, q - 1\}` has $`A_{ij} > 0` on each of its edges
+$`\{i, j\}`, $`i < j`: a vector with $`\langle a, L_A a\rangle = 0` has $`a_i = a_j` along every
+edge, so it is constant, and a constant vector with coordinate sum $`0` vanishes. This follows the
+argument of Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.LapMatrix")}`SimpleGraph.lapMatrix_toLinearMap₂'_apply'_eq_zero_iff_forall_reachable`
+for the unweighted Laplacian of a graph.
 
 ## Main definitions
 
-* `TauCeti.interfaceOperator q A`: the interface operator `L_A`.
+* {forward_lean}`TauCeti.interfaceOperator q A`: the interface operator $`L_A`.
 
 ## Main statements
 
-* `TauCeti.interfaceOperator_zero`: `L_0 = 0`.
-* `TauCeti.interfaceOperator_isSymmetric`: `L_A` is symmetric.
-* `TauCeti.interfaceOperator_apply_mem_simplexTangent`: `L_A` takes values in `E^{(q−1)}`.
-* `TauCeti.inner_interfaceOperator_self`: `⟨a, L_A a⟩ = Σ_{i<j} A_ij (a_i − a_j)²`.
-* `TauCeti.inner_interfaceOperator_self_nonneg`: for nonnegative `A`, `⟨a, L_A a⟩ ≥ 0`.
-* `TauCeti.inner_interfaceOperator_self_pos`: positive definiteness on `E^{(q−1)}` when the
-  entries are nonnegative and positive along the edges of a connected graph.
+* {forward}`TauCeti.interfaceOperator_zero`: $`L_0 = 0`.
+* {forward}`TauCeti.interfaceOperator_isSymmetric`: $`L_A` is symmetric.
+* {forward}`TauCeti.interfaceOperator_apply_mem_simplexTangent`: $`L_A` takes values in
+  $`E^{(q-1)}`.
+* {forward}`TauCeti.inner_interfaceOperator_self`:
+  $`\langle a, L_A a\rangle = \Sigma_{i<j} A_{ij} (a_i - a_j)^2`.
+* {forward}`TauCeti.inner_interfaceOperator_self_nonneg`: for nonnegative $`A`,
+  $`\langle a, L_A a\rangle \ge 0`.
+* {forward}`TauCeti.inner_interfaceOperator_self_pos`: positive definiteness on $`E^{(q-1)}` when
+  the entries are nonnegative and positive along the edges of a connected graph.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), Lemma 3.4.
 -/
 
@@ -56,8 +65,9 @@ namespace TauCeti
 
 variable {q : ℕ}
 
-/-- The **interface operator** `L_A = Σ_{i<j} A_ij (e_i − e_j)(e_i − e_j)ᵀ` of numbers `A_ij`, as
-a linear map of `EuclideanSpace ℝ (Fin q)`. Only the entries with `i < j` are read. -/
+/-- The *interface operator* $`L_A = \Sigma_{i<j} A_{ij} (e_i - e_j)(e_i - e_j)^T` of numbers
+$`A_{ij}`, as a linear map of {lean}`EuclideanSpace ℝ (Fin q)`. Only the entries with $`i < j` are
+read. -/
 def interfaceOperator (q : ℕ) (A : Fin q → Fin q → ℝ) :
     EuclideanSpace ℝ (Fin q) →L[ℝ] EuclideanSpace ℝ (Fin q) :=
   ∑ i : Fin q, ∑ j : Fin q, if i < j then
@@ -67,7 +77,7 @@ def interfaceOperator (q : ℕ) (A : Fin q → Fin q → ℝ) :
   else 0
 
 /-- The interface operator applied to a vector:
-`L_A a = Σ_{i<j} A_ij (a_i − a_j) (e_i − e_j)`. -/
+$`L_A a = \Sigma_{i<j} A_{ij} (a_i - a_j) (e_i - e_j)`. -/
 theorem interfaceOperator_apply (A : Fin q → Fin q → ℝ) (a : EuclideanSpace ℝ (Fin q)) :
     interfaceOperator q A a = ∑ i : Fin q, ∑ j : Fin q, if i < j then
       (A i j * (a i - a j)) •
@@ -85,7 +95,7 @@ theorem interfaceOperator_zero (q : ℕ) : interfaceOperator q 0 = 0 := by
   ext a : 1
   simp [interfaceOperator_apply]
 
-/-- The interface operator takes values in the tangent space `E^{(q−1)}` of the simplex. -/
+/-- The interface operator takes values in the tangent space $`E^{(q-1)}` of the simplex. -/
 theorem interfaceOperator_apply_mem_simplexTangent (A : Fin q → Fin q → ℝ)
     (a : EuclideanSpace ℝ (Fin q)) : interfaceOperator q A a ∈ simplexTangent (Fin q) := by
   rw [interfaceOperator_apply]
@@ -96,7 +106,8 @@ theorem interfaceOperator_apply_mem_simplexTangent (A : Fin q → Fin q → ℝ)
     · exact zero_mem _
 
 /-- The interface operator is symmetric:
-`⟨L_A a, b⟩ = Σ_{i<j} A_ij (a_i − a_j)(b_i − b_j) = ⟨a, L_A b⟩`. -/
+$`\langle L_A a, b\rangle = \Sigma_{i<j} A_{ij} (a_i - a_j)(b_i - b_j) = \langle a, L_A b\rangle`.
+-/
 theorem interfaceOperator_isSymmetric (A : Fin q → Fin q → ℝ) :
     (interfaceOperator q A).toLinearMap.IsSymmetric := by
   intro a b
@@ -109,7 +120,8 @@ theorem interfaceOperator_isSymmetric (A : Fin q → Fin q → ℝ) :
     ring
   · simp
 
-/-- **The quadratic form of the interface operator**: `⟨a, L_A a⟩ = Σ_{i<j} A_ij (a_i − a_j)²`. -/
+/-- *The quadratic form of the interface operator*:
+$`\langle a, L_A a\rangle = \Sigma_{i<j} A_{ij} (a_i - a_j)^2`. -/
 theorem inner_interfaceOperator_self (A : Fin q → Fin q → ℝ) (a : EuclideanSpace ℝ (Fin q)) :
     ⟪a, interfaceOperator q A a⟫_ℝ =
       ∑ i : Fin q, ∑ j : Fin q, if i < j then A i j * (a i - a j) ^ 2 else 0 := by
@@ -128,15 +140,15 @@ private theorem interfaceOperator_term_nonneg {A : Fin q → Fin q → ℝ}
   · exact mul_nonneg (hA i j hij) (sq_nonneg _)
   · exact le_rfl
 
-/-- For entries `A_ij ≥ 0`, `i < j`, the interface operator is positive semidefinite. -/
+/-- For entries $`A_{ij} \ge 0`, $`i < j`, the interface operator is positive semidefinite. -/
 theorem inner_interfaceOperator_self_nonneg {A : Fin q → Fin q → ℝ}
     (hA : ∀ i j, i < j → 0 ≤ A i j) (a : EuclideanSpace ℝ (Fin q)) :
     0 ≤ ⟪a, interfaceOperator q A a⟫_ℝ := by
   rw [inner_interfaceOperator_self]
   exact sum_nonneg fun i _ => sum_nonneg fun j _ => interfaceOperator_term_nonneg hA a i j
 
-/-- If `⟨a, L_A a⟩ = 0` for entries `A_ij ≥ 0`, then `a_i = a_j` whenever `i < j` and
-`A_ij > 0`. -/
+/-- If $`\langle a, L_A a\rangle = 0` for entries $`A_{ij} \ge 0`, then $`a_i = a_j` whenever
+$`i < j` and $`A_{ij} > 0`. -/
 theorem eq_of_inner_interfaceOperator_self_eq_zero {A : Fin q → Fin q → ℝ}
     (hA : ∀ i j, i < j → 0 ≤ A i j) {a : EuclideanSpace ℝ (Fin q)}
     (ha : ⟪a, interfaceOperator q A a⟫_ℝ = 0) {i j : Fin q} (hij : i < j) (hpos : 0 < A i j) :
@@ -152,9 +164,9 @@ theorem eq_of_inner_interfaceOperator_self_eq_zero {A : Fin q → Fin q → ℝ}
   have := hj.resolve_left hpos.ne'
   rwa [sq_eq_zero_iff, sub_eq_zero] at this
 
-/-- **Positive definiteness of the interface operator on the tangent space of the simplex.** If
-the entries `A_ij`, `i < j`, are nonnegative and positive along the edges of a connected graph,
-then `⟨a, L_A a⟩ > 0` for every nonzero `a ∈ E^{(q−1)}`. -/
+/-- *Positive definiteness of the interface operator on the tangent space of the simplex.* If
+the entries $`A_{ij}`, $`i < j`, are nonnegative and positive along the edges of a connected graph,
+then $`\langle a, L_A a\rangle > 0` for every nonzero $`a \in E^{(q-1)}`. -/
 theorem inner_interfaceOperator_self_pos {A : Fin q → Fin q → ℝ}
     (hA : ∀ i j, i < j → 0 ≤ A i j) {G : SimpleGraph (Fin q)} (hG : G.Connected)
     (hGA : ∀ i j, i < j → G.Adj i j → 0 < A i j) {a : EuclideanSpace ℝ (Fin q)}

@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.ProjectionBounds
 
+set_option doc.verso true
+
 /-!
 # Rank of a nearly tight frame after restricting its sources
 
 A frame assembled from linear maps has two defects: deviation of each source Gram operator
 from the identity, and deviation of the frame operator from a scalar. Together they control
 the codimension of the sum of the images after the source spaces are restricted. No individual
-map is required to be surjective. The bound applies over both `ℝ` and `ℂ`.
+map is required to be surjective. The bound applies over both $`\mathbb{R}` and $`\mathbb{C}`.
 
-This is the rank estimate for nearly tight frames in Levent Alpöge's
-`Formalism.HN.FrameLA1` in [`StatementFrameF.lean`][alpoege], with the summed Gram defect and
-with the mixed term depending on the fraction of dimensions removed.
+This is the rank estimate for nearly tight frames in Levent Alpöge's the lemma FrameLA1 of the
+Formalism.HN development in [`StatementFrameF.lean`][alpoege], with the summed Gram defect and with
+the mixed term depending on the fraction of dimensions removed.
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/HarderNarasimhan/StatementFrameF.lean
 -/
@@ -124,13 +126,14 @@ private theorem frame_removed_trace_le (A : ∀ i, E i →ₗ[𝕜] H)
   have hloss := frame_loss_le A U S hS
   linarith only [hloss, h, hremoved, hbound]
 
-/-- **Rank bound for a nearly tight frame.** Let `A i` be the maps from the source spaces to
-`H`. For weights `γ i > 0` on maps `B i`, take `A i = √(γ i) • B i` with the square root
-coerced to the scalar field. Assume the summed squared Gram error is at most `e` times the
-total source dimension, the frame operator has second moment
-at most `1 + η` times that of a scalar with the same trace, and the restrictions to `U i`
-remove at most a fraction `ε` of the total source dimension. Then the codimension of the sum
-of the restricted images is at most `(η + 2 (ε + √(ε e)) / (1 - √e)) * dim H`. -/
+/-- *Rank bound for a nearly tight frame.* Let $`A i` be the maps from the source spaces to
+{lean}`H`. For weights $`\gamma i > 0` on maps $`B i`, take $`A i = \sqrt{\gamma i} \cdot B i` with
+the square root coerced to the scalar field. Assume the summed squared Gram error is at most
+{lean}`e` times the total source dimension, the frame operator has second moment at most $`1 + \eta`
+times that of a scalar with the same trace, and the restrictions to $`U i` remove at most a fraction
+{lean}`ε` of the total source dimension. Then the codimension of the sum of the restricted images is
+at most
+$`\left(\eta + \frac{2 (\varepsilon + \sqrt{\varepsilon e})}{1 - \sqrt{e}}\right) \cdot \dim H`. -/
 theorem finrank_orthogonal_iSup_map_le_of_frame_defect (A : ∀ i, E i →ₗ[𝕜] H)
     (U : ∀ i, Submodule 𝕜 (E i)) {e ε η : ℝ} (he : e < 1)
     (hR : 0 < ∑ i, (finrank 𝕜 (E i) : ℝ))

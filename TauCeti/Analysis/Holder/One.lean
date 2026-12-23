@@ -10,37 +10,45 @@ public import TauCeti.Analysis.Holder.Normed
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded `C^{1,α}` maps
+# Bounded $`C^{1,\alpha}` maps
 
 This file constructs the normed space of bounded continuously differentiable maps whose Fréchet
-derivative is bounded and globally Hölder continuous, and proves that it is Banach when the
-codomain is Banach.  Its norm is the maximum of the supremum norm of the function and the
-`HolderSpace` norm of its derivative.  This is an equivalent form of the usual `C^{1,α}` norm
+derivative is bounded and globally Hölder continuous, and proves that it is Banach when the codomain
+is Banach. Its norm is the maximum of the supremum norm of the function and the
+{forward_lean (ns := TauCeti.C1HolderSpace)}`HolderSpace` norm of its derivative. This is an
+equivalent form of the usual $`C^{1,\alpha}` norm
 
-`‖f‖_∞ + ‖Df‖_∞ + [Df]_α`.
+$`\|f\|_\infty + \|Df\|_\infty + [Df]_\alpha`.
 
-An element is represented by a bounded continuous function and a Hölder-space derivative, subject
-to the condition that the latter is the Fréchet derivative of the former.  The derivative field is
-therefore uniquely determined, and `C1HolderSpace.ext` only asks for equality of the functions.
+An element is represented by a bounded continuous function and a Hölder-space derivative, subject to
+the condition that the latter is the Fréchet derivative of the former. The derivative field is
+therefore uniquely determined, and {forward (full := TauCeti.C1HolderSpace.ext)}`C1HolderSpace.ext`
+only asks for equality of the functions.
 
-This is the first positive-order member of the bounded global `C^{k,α}` scale used in Schauder
-estimates.  It extends `TauCeti.HolderSpace`, which supplies the order-zero member and the complete
-space in which the derivative fields converge.
+This is the first positive-order member of the bounded global $`C^{k,\alpha}` scale used in Schauder
+estimates. It extends {name}`TauCeti.HolderSpace`, which supplies the order-zero member and the
+complete space in which the derivative fields converge.
 
 ## Main declarations
 
-* `TauCeti.C1HolderSpace`: bounded `C¹` maps with bounded globally `α`-Hölder derivative.
-* `TauCeti.C1HolderSpace.valueL`: the continuous linear map forgetting the derivative.
-* `TauCeti.C1HolderSpace.fderivL`: the continuous linear map returning the Hölder derivative.
-* `TauCeti.C1HolderSpace.instCompleteSpace`: the Banach-space structure.
-* `TauCeti.C1HolderSpace.apply_eq_apply_of_one_lt`: constancy at exponents greater than one.
+* {forward}`TauCeti.C1HolderSpace`: bounded $`C^1` maps with bounded globally $`\alpha`-Hölder
+  derivative.
+* {forward}`TauCeti.C1HolderSpace.valueL`: the continuous linear map forgetting the derivative.
+* {forward}`TauCeti.C1HolderSpace.fderivL`: the continuous linear map returning the Hölder
+  derivative.
+* {forward}`TauCeti.C1HolderSpace.instCompleteSpace`: the Banach-space structure.
+* {forward}`TauCeti.C1HolderSpace.apply_eq_apply_of_one_lt`: constancy at exponents greater than
+  one.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 6.3; D. Gilbarg and N. Trudinger,
-*Elliptic Partial Differential Equations of Second Order*, Section 4.1.
+L. C. Evans, _Partial Differential Equations_, Section 6.3; D. Gilbarg and N. Trudinger,
+_Elliptic Partial Differential Equations of Second Order_, Section 4.1.
 -/
 
 public section
@@ -60,14 +68,14 @@ variable (α : ℝ≥0) (E : Type u) (F : Type v)
 
 namespace C1HolderSpace
 
-/-- The ambient jet space for bounded `C^{1,α}` maps: a bounded continuous value field paired with
-a bounded globally Hölder derivative field. -/
+/-- The ambient jet space for bounded $`C^{1,\alpha}` maps: a bounded continuous value field paired
+with a bounded globally Hölder derivative field. -/
 private abbrev C1HolderJet := (E →ᵇ F) × HolderSpace α E (E →L[ℝ] F)
 
-/-- The space of bounded `C¹` maps whose Fréchet derivative is bounded and globally
-`α`-Hölder.  Its inherited product norm is
+/-- The space of bounded $`C^1` maps whose Fréchet derivative is bounded and globally
+{lean}`α`-Hölder.  Its inherited product norm is
 
-`max ‖f‖_∞ (‖Df‖_∞ + [Df]_α)`.
+$`\max(\|f\|_\infty, \|Df\|_\infty + [Df]_\alpha)`.
 -/
 -- The module system requires exposure while the declarations below construct and project through
 -- this graph alias. The final `irreducible` attribute restores the abstraction boundary.
@@ -115,13 +123,14 @@ private abbrev toJet (f : C1HolderSpace α E F) : C1HolderJet α E F := f.val
 private theorem norm_toJet (f : C1HolderSpace α E F) : ‖toJet f‖ = ‖f‖ :=
   Submodule.norm_coe f
 
-/-- A bounded `C^{1,α}` element coerces to its underlying function from `E` to `F`. -/
+/-- A bounded $`C^{1,\alpha}` element coerces to its underlying function from {lean}`E` to
+{lean}`F`. -/
 instance instCoeFun : CoeFun (C1HolderSpace α E F) fun _ ↦ E → F :=
   ⟨fun f ↦ f.val.1⟩
 
 attribute [irreducible] instCoeFun
 
-/-- The underlying bounded continuous function of a bounded `C^{1,α}` map. -/
+/-- The underlying bounded continuous function of a bounded $`C^{1,\alpha}` map. -/
 def toBoundedContinuousFunction (f : C1HolderSpace α E F) : E →ᵇ F := f.val.1
 
 /-- The Fréchet derivative, as a bounded globally Hölder function with values in continuous
@@ -140,8 +149,8 @@ theorem toBoundedContinuousFunction_apply (f : C1HolderSpace α E F) (x : E) :
   rw [instCoeFun]
   rfl
 
-/-- Construct a bounded `C^{1,α}` map from a function, its Hölder derivative, and the derivative
-identity. -/
+/-- Construct a bounded $`C^{1,\alpha}` map from a function, its Hölder derivative, and the
+derivative identity. -/
 def mk (f : E →ᵇ F) (f' : HolderSpace α E (E →L[ℝ] F))
     (hf : ∀ x, HasFDerivAt (f : E → F) (f' x) x) : C1HolderSpace α E F :=
   ⟨(f, f'), hf⟩
@@ -155,7 +164,7 @@ theorem toBoundedContinuousFunction_mk (f : E →ᵇ F)
 theorem fderiv_mk (f : E →ᵇ F) (f' : HolderSpace α E (E →L[ℝ] F)) (hf) :
     fderiv (mk f f' hf) = f' := (rfl)
 
-/-- The constant map as a bounded `C^{1,α}` map. -/
+/-- The constant map as a bounded $`C^{1,\alpha}` map. -/
 def const (c : F) : C1HolderSpace α E F :=
   mk (BoundedContinuousFunction.const E c) 0 fun x ↦ by
     have hder : (0 : HolderSpace α E (E →L[ℝ] F)) x = 0 := rfl
@@ -167,7 +176,7 @@ theorem const_apply (c : F) (x : E) : const (α := α) (E := E) c x = c := by
   rw [← toBoundedContinuousFunction_apply, const, toBoundedContinuousFunction_mk]
   exact BoundedContinuousFunction.const_apply' x c
 
-/-- A constant bounded `C^{1,α}` map has zero derivative. -/
+/-- A constant bounded $`C^{1,\alpha}` map has zero derivative. -/
 @[simp]
 theorem fderiv_const (c : F) : fderiv (const (α := α) (E := E) c) = 0 := by
   rw [const, fderiv_mk]
@@ -179,17 +188,17 @@ theorem hasFDerivAt (f : C1HolderSpace α E F) (x : E) :
     rw [instCoeFun, fderiv]
     exact f.property x
 
-/-- The derivative accessor agrees with Mathlib's `fderiv`. -/
+/-- The derivative accessor agrees with Mathlib's {name}`fderiv`. -/
 @[simp]
 theorem fderiv_eq (f : C1HolderSpace α E F) (x : E) :
     _root_.fderiv ℝ (f : E → F) x = fderiv f x :=
   (hasFDerivAt f x).fderiv
 
-/-- A bounded `C^{1,α}` map is differentiable. -/
+/-- A bounded $`C^{1,\alpha}` map is differentiable. -/
 theorem differentiable (f : C1HolderSpace α E F) : Differentiable ℝ (f : E → F) :=
   fun x ↦ (hasFDerivAt f x).differentiableAt
 
-/-- A bounded `C^{1,α}` map is continuously differentiable. -/
+/-- A bounded $`C^{1,\alpha}` map is continuously differentiable. -/
 theorem contDiff_one (f : C1HolderSpace α E F) : ContDiff ℝ 1 (f : E → F) := by
   rw [contDiff_one_iff_fderiv]
   refine ⟨differentiable f, ?_⟩
@@ -201,7 +210,7 @@ theorem contDiff_one (f : C1HolderSpace α E F) : ContDiff ℝ 1 (f : E → F) :
   rw [hEq]
   exact (fderiv f).toBoundedContinuousFunction.continuous
 
-/-- The derivative field of a bounded `C^{1,α}` map is globally `α`-Hölder. -/
+/-- The derivative field of a bounded $`C^{1,\alpha}` map is globally {lean}`α`-Hölder. -/
 theorem memHolder_fderiv (f : C1HolderSpace α E F) :
     MemHolder α (fun x ↦ _root_.fderiv ℝ (f : E → F) x) := by
   have hEq : (fun x ↦ _root_.fderiv ℝ (f : E → F) x) =
@@ -212,7 +221,7 @@ theorem memHolder_fderiv (f : C1HolderSpace α E F) :
   rw [hEq]
   exact (fderiv f).memHolder
 
-/-- Two bounded `C^{1,α}` maps are equal when their underlying functions agree pointwise. -/
+/-- Two bounded $`C^{1,\alpha}` maps are equal when their underlying functions agree pointwise. -/
 @[ext]
 theorem ext {f g : C1HolderSpace α E F} (h : ∀ x, f x = g x) : f = g := by
   have hvalue : toBoundedContinuousFunction f = toBoundedContinuousFunction g := by
@@ -298,7 +307,7 @@ theorem smul_apply (c : ℝ) (f : C1HolderSpace α E F) (x : E) :
   rw [← toBoundedContinuousFunction_apply, toBoundedContinuousFunction_smul,
     _root_.smul_apply, toBoundedContinuousFunction_apply]
 
-/-- The `C^{1,α}` norm is the maximum of the supremum norm of the function and the
+/-- The $`C^{1,\alpha}` norm is the maximum of the supremum norm of the function and the
 supremum-plus-Hölder norm of its derivative. -/
 theorem norm_eq_max (f : C1HolderSpace α E F) :
     ‖f‖ = max ‖toBoundedContinuousFunction f‖ ‖fderiv f‖ := by
@@ -307,7 +316,7 @@ theorem norm_eq_max (f : C1HolderSpace α E F) :
   simpa only [Submodule.norm_coe] using
     Prod.norm_def (toJet f)
 
-/-- The supremum norm of the function is controlled by the `C^{1,α}` norm. -/
+/-- The supremum norm of the function is controlled by the $`C^{1,\alpha}` norm. -/
 theorem norm_toBoundedContinuousFunction_le (f : C1HolderSpace α E F) :
     ‖toBoundedContinuousFunction f‖ ≤ ‖f‖ := by
   rw [← norm_toJet f]
@@ -315,20 +324,20 @@ theorem norm_toBoundedContinuousFunction_le (f : C1HolderSpace α E F) :
   simpa only [Submodule.norm_coe] using
     norm_fst_le (toJet f)
 
-/-- Pointwise evaluation is bounded by the `C^{1,α}` norm. -/
+/-- Pointwise evaluation is bounded by the $`C^{1,\alpha}` norm. -/
 theorem norm_apply_le (f : C1HolderSpace α E F) (x : E) : ‖f x‖ ≤ ‖f‖ := by
   rw [← toBoundedContinuousFunction_apply]
   exact (f.toBoundedContinuousFunction.norm_coe_le_norm x).trans
     f.norm_toBoundedContinuousFunction_le
 
-/-- The Hölder-space norm of the derivative is controlled by the `C^{1,α}` norm. -/
+/-- The Hölder-space norm of the derivative is controlled by the $`C^{1,\alpha}` norm. -/
 theorem norm_fderiv_le (f : C1HolderSpace α E F) : ‖fderiv f‖ ≤ ‖f‖ := by
   rw [← norm_toJet f]
   rw [fderiv_eq_snd]
   simpa only [Submodule.norm_coe] using
     norm_snd_le (toJet f)
 
-/-- The first-order derivative graph defining `C1HolderSpace` is closed. -/
+/-- The first-order derivative graph defining {name}`C1HolderSpace` is closed. -/
 private theorem isClosed_c1HolderSpace :
     IsClosed {J : C1HolderJet α E F |
       ∀ x, HasFDerivAt (J.1 : E → F) (J.2 x) x} := by
@@ -348,7 +357,7 @@ private theorem isClosed_c1HolderSpace :
   rw [hset]
   exact (isClosed_setOf_hasFDerivAt (E := E) (Y := F)).preimage hcontinuous
 
-/-- Bounded `C^{1,α}` maps into a Banach space form a Banach space. -/
+/-- Bounded $`C^{1,\alpha}` maps into a Banach space form a Banach space. -/
 noncomputable instance instCompleteSpace [CompleteSpace F] :
     CompleteSpace (C1HolderSpace α E F) := by
   unfold C1HolderSpace
@@ -357,7 +366,7 @@ noncomputable instance instCompleteSpace [CompleteSpace F] :
 attribute [irreducible] instNormedAddCommGroup instNormedSpace
   _root_.TauCeti.C1HolderSpace
 
-/-- The max norm of a constant `C1HolderSpace` map is the norm of its value. -/
+/-- The max norm of a constant {name}`C1HolderSpace` map is the norm of its value. -/
 @[simp]
 theorem norm_const (c : F) : ‖const (α := α) (E := E) c‖ = ‖c‖ := by
   have hc : (const (α := α) (E := E) c).toBoundedContinuousFunction =
@@ -369,7 +378,7 @@ theorem norm_const (c : F) : ‖const (α := α) (E := E) c‖ = ‖c‖ := by
   simp only [fderiv_const, norm_zero, max_eq_left (norm_nonneg _),
     BoundedContinuousFunction.norm_const_eq]
 
-/-- For `1 < α`, every bounded `C^{1,α}` map is constant. -/
+/-- For $`1 < \alpha`, every bounded $`C^{1,\alpha}` map is constant. -/
 theorem apply_eq_apply_of_one_lt (f : C1HolderSpace α E F) (hα : 1 < α) (x y : E) : f x = f y := by
   obtain ⟨C, hC⟩ := f.memHolder_fderiv
   let D := f.fderiv 0

@@ -9,34 +9,42 @@ public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 
 import TauCeti.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of an exterior power of a linear map
 
-For a linear map `A : E →ₗ[ℝ] F` between finite-dimensional real inner product spaces, the
-operator norm of `⋀ᵏA = exteriorPower.map k A` on Mathlib's inner product spaces `⋀[ℝ]^k E` and
-`⋀[ℝ]^k F` is the product `∏_{i < k} σᵢ(A)` of the `k` largest singular values of `A`. Both sides
-are `1` at `k = 0`, and both vanish once `k` exceeds the rank of `A`.
+For an $`\mathbb{R}`-linear map $`A \colon E \to F`
+between finite-dimensional real inner product spaces, the operator
+norm of $`\bigwedge^k A`, that is {name}`exteriorPower.map` applied to $`k` and $`A`, on Mathlib's
+inner product spaces $`\bigwedge_{\mathbb{R}}^k E` and $`\bigwedge_{\mathbb{R}}^k F` is the product
+$`\prod_{i < k} \sigma_i(A)` of the $`k` largest singular values of $`A`. Both sides are $`1` at
+$`k = 0`, and both vanish once $`k` exceeds the rank of $`A`.
 
-The right singular basis `(vᵢ)` of `A` induces the orthonormal basis `v_{i₁} ∧ ⋯ ∧ v_{iₖ}` of
-`⋀[ℝ]^k E`, indexed by the `k`-subsets `i₁ < ⋯ < iₖ`. Since `⟪A vᵢ, A vⱼ⟫ = σᵢ² ⟪vᵢ, vⱼ⟫`, the
-images `⋀ᵏA (v_{i₁} ∧ ⋯ ∧ v_{iₖ})` are pairwise orthogonal with norm `σ_{i₁} ⋯ σ_{iₖ}`, so `⋀ᵏA`
-stretches each basis vector by such a product and the largest stretch is the product of the
-first `k` singular values.
+The right singular basis $`(v_i)` of $`A` induces the orthonormal basis
+$`v_{i_1} \land \cdots \land v_{i_k}` of $`\bigwedge_{\mathbb{R}}^k E`, indexed by the $`k`-subsets
+$`i_1 < \cdots < i_k`. Since $`\langle A v_i, A v_j \rangle = \sigma_i^2 \langle v_i, v_j \rangle`,
+the images $`\bigwedge^k A (v_{i_1} \land \cdots \land v_{i_k})` are pairwise orthogonal with norm
+$`\sigma_{i_1} \cdots \sigma_{i_k}`, so $`\bigwedge^k A` stretches each basis vector by such a
+product and the largest stretch is the product of the first $`k` singular values.
 
-Together with the submultiplicativity `‖⋀ᵏ(A B)‖ ≤ ‖⋀ᵏA‖ ‖⋀ᵏB‖`
-(`LinearMap.norm_exteriorPower_map_comp_le`, in
-`TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic`), this turns products of singular values
-into operator norms: it is the form in which multiplicative singular value inequalities and the
-products of matrices in the Oseledets theorem use exterior powers.
+Together with the submultiplicativity
+$`\|\bigwedge^k (A B)\| \le \|\bigwedge^k A\| \, \|\bigwedge^k B\|`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic")}`LinearMap.norm_exteriorPower_map_comp_le`,
+in {module -checked}`TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic`), this turns products
+of singular values into operator norms: it is the form in which multiplicative singular value
+inequalities and the products of matrices in the Oseledets theorem use exterior powers.
 
 ## Main results
 
-* `LinearMap.norm_exteriorPower_map_eq_prod_singularValues`: `‖⋀ᵏA‖ = ∏_{i < k} σᵢ(A)`.
+* {forward}`LinearMap.norm_exteriorPower_map_eq_prod_singularValues`:
+  $`\|\bigwedge^k A\| = \prod_{i < k} \sigma_i(A)`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, proof of
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, proof of
   Theorem IV.2.5.
 * A. W. Marshall, I. Olkin and B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer, 2011, proof of 9.H.1.
@@ -55,8 +63,9 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The images under `⋀ᵏA` of the basis of `⋀[ℝ]^k E` induced by the right singular basis of `A`
-are orthogonal, the image of `v_{i₁} ∧ ⋯ ∧ v_{iₖ}` having squared norm `σ_{i₁}² ⋯ σ_{iₖ}²`. -/
+/-- The images under $`\bigwedge^k A` of the basis of {lean}`⋀[ℝ]^k E` induced by the right singular
+basis of {lean}`A` are orthogonal, the image of $`v_{i_1} \land \cdots \land v_{i_k}` having squared
+norm $`\sigma_{i_1}^2 \cdots \sigma_{i_k}^2`. -/
 private theorem inner_map_rightSingularBasis_exteriorPower (A : E →ₗ[ℝ] F) {k : ℕ}
     (s t : Set.powersetCard (Fin (finrank ℝ E)) k) :
     ⟪map k A (A.rightSingularBasis.exteriorPower k s),
@@ -70,8 +79,9 @@ private theorem inner_map_rightSingularBasis_exteriorPower (A : E →ₗ[ℝ] F)
   refine congrArg Matrix.det (Matrix.ext fun i j ↦ ?_)
   simp only [Matrix.of_apply, A.inner_apply_rightSingularBasis, RCLike.ofReal_real_eq_id, id_eq]
 
-/-- In the basis of `⋀[ℝ]^k E` induced by the right singular basis of `A`, `‖⋀ᵏA x‖²` is the
-sum of the squared coordinates of `x` weighted by the squared singular value products. -/
+/-- In the basis of {lean}`⋀[ℝ]^k E` induced by the right singular basis of {lean}`A`,
+$`\|\bigwedge^k A \, x\|^2` is the sum of the squared coordinates of {lean}`x` weighted by the
+squared singular value products. -/
 private theorem norm_map_sq_eq_sum (A : E →ₗ[ℝ] F) {k : ℕ} (x : ⋀[ℝ]^k E) :
     ‖map k A x‖ ^ 2 = ∑ s : Set.powersetCard (Fin (finrank ℝ E)) k,
       (∏ j, A.singularValues (Set.powersetCard.ofFinEmbEquiv.symm s j) ^ 2) *
@@ -83,9 +93,10 @@ private theorem norm_map_sq_eq_sum (A : E →ₗ[ℝ] F) {k : ℕ} (x : ⋀[ℝ]
   refine sum_congr rfl fun s _ ↦ ?_
   ring
 
-/-- **The norm of an exterior power.** For a linear map `A` between finite-dimensional real inner
-product spaces, the operator norm of `⋀ᵏA` on `⋀[ℝ]^k` is the product of the `k` largest singular
-values of `A`. Both sides are `1` for `k = 0` and `0` for `k` beyond the rank of `A`. -/
+/-- *The norm of an exterior power.* For a linear map {lean}`A` between finite-dimensional real
+inner product spaces, the operator norm of $`\bigwedge^k A` on {lean}`⋀[ℝ]^k` is the product of the
+{lean}`k` largest singular values of {lean}`A`. Both sides are $`1` for $`k = 0` and $`0` for
+{lean}`k` beyond the rank of {lean}`A`. -/
 theorem norm_exteriorPower_map_eq_prod_singularValues (A : E →ₗ[ℝ] F) (k : ℕ) :
     ‖toContinuousLinearMap (map k A)‖ = ∏ i ∈ Finset.range k, A.singularValues i := by
   set b := A.rightSingularBasis.exteriorPower k

@@ -8,74 +8,83 @@ module
 public import TauCeti.Analysis.Holder.Basic
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Banach space of global Hölder functions
 
 This file equips bounded continuous Hölder functions with the norm
 
-`‖f‖_[C^α] = ‖f‖_∞ + [f]_α`
+$`\|f\|_{C^\alpha} = \|f\|_\infty + [f]_\alpha`
 
 and proves that this norm is complete when the codomain is complete.  The supremum term controls
 the pointwise limit of a Cauchy sequence, while the Hölder term controls its increments uniformly.
 Thus the limiting function is again Hölder and convergence holds in both terms of the norm.
 
-The resulting Banach space is the zeroth-order member of the `C^{k,α}` scale used for Schauder
-estimates.  The definition uses Mathlib's `MemHolder` and `nnHolderNorm` rather than introducing a
-parallel notion of Hölder continuity.
+The resulting Banach space is the zeroth-order member of the $`C^{k,\alpha}` scale used for Schauder
+estimates. The definition uses Mathlib's {name}`MemHolder` and {name}`nnHolderNorm` rather than
+introducing a parallel notion of Hölder continuity.
 
 ## Main declarations
 
-* `TauCeti.HolderSpace`: bounded continuous globally `α`-Hölder functions.
-* `TauCeti.HolderSpace.instNormedAddCommGroup`: the supremum-plus-Hölder normed group structure.
-* `TauCeti.HolderSpace.instCompleteSpace`: completeness when the codomain is complete.
-* `TauCeti.HolderSpace.holderWith`, `TauCeti.HolderSpace.holderWith_nnnorm`: the Hölder bound
-  with the canonical seminorm, and with the Hölder-space norm.
-* `TauCeti.HolderSpace.holderOnWith_of_apply_eq`: a function agreeing on `s` with an element of
-  the Hölder space of `s` is Hölder on `s` with constant its Hölder-space norm.
-* `TauCeti.HolderSpace.exists_holderOnWith_closure`: for a positive exponent and a complete
-  codomain, an element of the Hölder space of `s` extends to a function Hölder on the closure of
-  `s`, with constant its Hölder-space norm.
-  `TauCeti.HolderSpace.exists_holderOnWith_closure_and_norm_le` adds that the extension is bounded
-  on the closure by that norm.
-* `TauCeti.supportedHolderSubmodule`: the Hölder subspace supported in a prescribed set, which is
-  closed (`TauCeti.isClosed_supportedHolderSubmodule`) and hence complete for a complete codomain.
-  Its elements have compact support when the set is compact
-  (`TauCeti.hasCompactSupport_of_mem_supportedHolderSubmodule`).
-* `TauCeti.HolderSpace.constL`, `TauCeti.HolderSpace.evalCLM`, and
-  `TauCeti.HolderSpace.toBoundedContinuousFunctionCLM`: continuous linear maps for constants,
-  evaluation, and inclusion, with operator-norm bounds.
-* `TauCeti.HolderSpace.holderWith_evalCLM`: evaluation is `α`-Hölder in the point, with constant
-  one, in the operator norm, hence continuous in the point for `α > 0`
-  (`TauCeti.HolderSpace.continuous_evalCLM`).
-* `TauCeti.HolderSpace.castLIE`: transport along an equality of Hölder exponents as a linear
-  isometric equivalence.
-* `TauCeti.HolderSpace.compHolderL`: precomposition with a continuous `β`-Hölder map of constant
-  `K` into `HolderSpace (α * β)`, of operator norm at most `max 1 (K ^ α)`.
-* `TauCeti.HolderSpace.compLipschitzL`: precomposition with a `K`-Lipschitz map (the `β = 1`
-  special case of `compHolderL`), of operator norm at most `max 1 (K ^ α)`, and
-  `TauCeti.HolderSpace.compIsometryEquivLIE`, precomposition with an isometric equivalence, as a
+* {forward}`TauCeti.HolderSpace`: bounded continuous globally $`\alpha`-Hölder functions.
+* {forward}`TauCeti.HolderSpace.instNormedAddCommGroup`: the supremum-plus-Hölder normed group
+  structure.
+* {forward}`TauCeti.HolderSpace.instCompleteSpace`: completeness when the codomain is complete.
+* {forward}`TauCeti.HolderSpace.holderWith`, {forward}`TauCeti.HolderSpace.holderWith_nnnorm`: the
+  Hölder bound with the canonical seminorm, and with the Hölder-space norm.
+* {forward}`TauCeti.HolderSpace.holderOnWith_of_apply_eq`: a function agreeing on $`s` with an
+  element of the Hölder space of $`s` is Hölder on $`s` with constant its Hölder-space norm.
+* {forward}`TauCeti.HolderSpace.exists_holderOnWith_closure`: for a positive exponent and a complete
+  codomain, an element of the Hölder space of $`s` extends to a function Hölder on the closure of
+  $`s`, with constant its Hölder-space norm.
+  {forward}`TauCeti.HolderSpace.exists_holderOnWith_closure_and_norm_le` adds that the extension is
+  bounded on the closure by that norm.
+* {forward}`TauCeti.supportedHolderSubmodule`: the Hölder subspace supported in a prescribed set,
+  which is closed ({forward}`TauCeti.isClosed_supportedHolderSubmodule`) and hence complete for a
+  complete codomain. Its elements have compact support when the set is compact
+  ({forward}`TauCeti.hasCompactSupport_of_mem_supportedHolderSubmodule`).
+* {forward}`TauCeti.HolderSpace.constL`, {forward}`TauCeti.HolderSpace.evalCLM`, and
+  {forward}`TauCeti.HolderSpace.toBoundedContinuousFunctionCLM`: continuous linear maps for
+  constants, evaluation, and inclusion, with operator-norm bounds.
+* {forward}`TauCeti.HolderSpace.holderWith_evalCLM`: evaluation is $`\alpha`-Hölder in the point,
+  with constant one, in the operator norm, hence continuous in the point for $`\alpha > 0`
+  ({forward}`TauCeti.HolderSpace.continuous_evalCLM`).
+* {forward}`TauCeti.HolderSpace.castLIE`: transport along an equality of Hölder exponents as a
   linear isometric equivalence.
-* `TauCeti.HolderSpace.compLeftL`: postcomposition with a continuous linear map `g`, of operator
-  norm at most `‖g‖`, and norm-preserving when `g` is a linear isometry; an element of
-  `HolderSpace α X (ι → Y)` is determined by its coordinates
-  (`TauCeti.HolderSpace.ext_compLeftL_proj`), and `TauCeti.HolderSpace.piEquivL` identifies it
-  with the family of its coordinates.
-* `TauCeti.HolderSpace.prodMkL`: the pairing of two Hölder functions into the Hölder space of the
-  product, as a continuous linear map.
-* `TauCeti.HolderSpace.norm_le_mul_norm_of_apply_eq`: an element whose values are those of `g`
-  followed by a continuous linear map `L` has norm at most `‖L‖ * ‖g‖`.
-* `TauCeti.HolderSpace.norm_le_norm_of_apply_comp`: an element whose values are those of `F` along
-  a map `ι` with `edist (ι x) (ι y) ^ β ≤ edist x y ^ α` has norm at most `‖F‖`.
-* `TauCeti.HolderSpace.ofHolderOnWith`: promotes a `HolderOnWith` map (`0 < α`) on a bounded set
-  to `HolderSpace`.
-* `TauCeti.HolderSpace.exists_apply_eq_and_norm_le_of_holderOnWith`: a bounded `HolderOnWith` map
-  (`0 < α`) on any set agrees there with an element of `HolderSpace` of its closure.
+* {forward}`TauCeti.HolderSpace.compHolderL`: precomposition with a continuous $`\beta`-Hölder map
+  of constant $`K` into {forward_lean (ns := TauCeti.HolderSpace)}`HolderSpace (α * β)`, of operator
+  norm at most $`\max 1 (K^{\alpha})`.
+* {forward}`TauCeti.HolderSpace.compLipschitzL`: precomposition with a $`K`-Lipschitz map (the
+  $`\beta = 1` special case of {forward (full := TauCeti.HolderSpace.compHolderL)}`compHolderL`), of
+  operator norm at most $`\max 1 (K^{\alpha})`, and
+  {forward}`TauCeti.HolderSpace.compIsometryEquivLIE`, precomposition with an isometric equivalence,
+  as a linear isometric equivalence.
+* {forward}`TauCeti.HolderSpace.compLeftL`: postcomposition with a continuous linear map $`g`, of
+  operator norm at most $`\|g\|`, and norm-preserving when $`g` is a linear isometry; an element of
+  $`\operatorname{HolderSpace}(\alpha, X, \iota \to Y)` is determined by its coordinates
+  ({forward}`TauCeti.HolderSpace.ext_compLeftL_proj`), and {forward}`TauCeti.HolderSpace.piEquivL`
+  identifies it with the family of its coordinates.
+* {forward}`TauCeti.HolderSpace.prodMkL`: the pairing of two Hölder functions into the Hölder space
+  of the product, as a continuous linear map.
+* {forward}`TauCeti.HolderSpace.norm_le_mul_norm_of_apply_eq`: an element whose values are those of
+  $`g` followed by a continuous linear map $`L` has norm at most $`\|L\| \cdot \|g\|`.
+* {forward}`TauCeti.HolderSpace.norm_le_norm_of_apply_comp`: an element whose values are those of
+  $`F` along a map $`\iota` with
+  $`\operatorname{edist}(\iota(x), \iota(y))^{\beta} \le \operatorname{edist}(x, y)^{\alpha}` has
+  norm at most $`\|F\|`.
+* {forward}`TauCeti.HolderSpace.ofHolderOnWith`: promotes a {name}`HolderOnWith` map ($`0 < \alpha`)
+  on a bounded set to {forward (full := TauCeti.HolderSpace)}`HolderSpace`.
+* {forward}`TauCeti.HolderSpace.exists_apply_eq_and_norm_le_of_holderOnWith`: a bounded
+  {name}`HolderOnWith` map ($`0 < \alpha`) on any set agrees there with an element of
+  {forward (full := TauCeti.HolderSpace)}`HolderSpace` of its closure.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 5.1; D. Gilbarg and N. Trudinger,
-*Elliptic Partial Differential Equations of Second Order*, Section 4.1.
+L. C. Evans, _Partial Differential Equations_, Section 5.1; D. Gilbarg and N. Trudinger,
+_Elliptic Partial Differential Equations of Second Order_, Section 4.1.
 -/
 
 public section
@@ -92,7 +101,7 @@ universe u v
 variable (α : ℝ≥0) (X : Type u) (Y : Type v) [MetricSpace X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- The space of bounded continuous globally `α`-Hölder functions, equipped below with the
+/-- The space of bounded continuous globally {lean}`α`-Hölder functions, equipped below with the
 supremum-plus-Hölder norm. The wrapper separates this norm from the inherited supremum norm on
 the underlying submodule. -/
 structure HolderSpace where
@@ -255,7 +264,7 @@ theorem norm_def (f : HolderSpace α X Y) :
       nnHolderNorm α (f.toBoundedContinuousFunction : X → Y) := by
   rw [norm_eq_holderNorm, holderNorm_def]
 
-/-- The supremum-plus-Hölder norm makes `HolderSpace α X Y` a normed additive commutative
+/-- The supremum-plus-Hölder norm makes {lean}`HolderSpace α X Y` a normed additive commutative
 group. -/
 instance instNormedAddCommGroup : NormedAddCommGroup (HolderSpace α X Y) :=
   let core : NormedSpace.Core ℝ (HolderSpace α X Y) :=
@@ -286,7 +295,8 @@ instance instNormedAddCommGroup : NormedAddCommGroup (HolderSpace α X Y) :=
           exact holderNorm_zero α }
   NormedAddCommGroup.ofCore core
 
-/-- The supremum-plus-Hölder norm makes `HolderSpace α X Y` a normed space over `ℝ`. -/
+/-- The supremum-plus-Hölder norm makes {lean}`HolderSpace α X Y` a normed space over $`\mathbb{R}`.
+-/
 instance instNormedSpace : NormedSpace ℝ (HolderSpace α X Y) :=
   { toModule := inferInstance
     norm_smul_le := fun c f ↦ by
@@ -338,12 +348,12 @@ theorem norm_apply_le (f : HolderSpace α X Y) (x : X) : ‖f x‖ ≤ ‖f‖ :
   simpa using (f.toBoundedContinuousFunction.norm_coe_le_norm x).trans
     f.norm_toBoundedContinuousFunction_le
 
-/-- A scalar Hölder function is bounded pointwise by its norm: `|c(p)| ≤ ‖c‖`. -/
+/-- A scalar Hölder function is bounded pointwise by its norm: $`|c(p)| \le \|c\|`. -/
 theorem abs_apply_le_norm (c : HolderSpace α X ℝ) (p : X) : |c p| ≤ ‖c‖ :=
   (Real.norm_eq_abs _).symm.trans_le (norm_apply_le c p)
 
-/-- A Hölder function bounded pointwise by `M` and `α`-Hölder with constant `K` has
-supremum-plus-Hölder norm at most `M + K`. -/
+/-- A Hölder function bounded pointwise by {lean}`M` and {lean}`α`-Hölder with constant {lean}`K`
+has supremum-plus-Hölder norm at most $`M + K`. -/
 theorem norm_le_of_norm_le_of_holderWith {f : HolderSpace α X Y} {M : ℝ} {K : ℝ≥0}
     (hM0 : 0 ≤ M) (hM : ∀ x, ‖f x‖ ≤ M) (hK : HolderWith K α f) : ‖f‖ ≤ M + K := by
   rw [norm_def]
@@ -351,8 +361,9 @@ theorem norm_le_of_norm_le_of_holderWith {f : HolderSpace α X Y} {M : ℝ} {K :
   · exact (BoundedContinuousFunction.norm_le hM0).mpr fun x ↦ by simpa using hM x
   · simpa using hK.nnholderNorm_le
 
-/-- A Hölder function bounded pointwise by `M` whose differences satisfy
-`‖f x - f y‖ ≤ C dist(x, y)^α` has supremum-plus-Hölder norm at most `M + C`. -/
+/-- A Hölder function bounded pointwise by {lean}`M` whose differences satisfy
+$`\|f x - f y\| \le C \operatorname{dist}(x, y)^{\alpha}` has supremum-plus-Hölder norm at most
+$`M + C`. -/
 theorem norm_le_of_norm_le_of_norm_sub_le {f : HolderSpace α X Y} {M C : ℝ} (hM0 : 0 ≤ M)
     (hC0 : 0 ≤ C) (hM : ∀ x, ‖f x‖ ≤ M) (hC : ∀ x y, ‖f x - f y‖ ≤ C * dist x y ^ (α : ℝ)) :
     ‖f‖ ≤ M + C := by
@@ -361,8 +372,9 @@ theorem norm_le_of_norm_le_of_norm_sub_le {f : HolderSpace α X Y} {M C : ℝ} (
   · simpa [Real.coe_toNNReal C hC0, dist_eq_norm] using hC x y
   · rw [Real.coe_toNNReal C hC0]
 
-/-- An element of the `α`-Hölder space, `α ≤ 1`, on a subset of a normed group, bounded pointwise
-by `M` and with `‖f z - f w‖ ≤ L ‖z - w‖`, has supremum-plus-Hölder norm at most `3 M + L`. -/
+/-- An element of the {lean}`α`-Hölder space, $`\alpha \le 1`, on a subset of a normed group,
+bounded pointwise by {lean}`M` and with $`\|f z - f w\| \le L \|z - w\|`, has supremum-plus-Hölder
+norm at most {lean}`3 * M + L`. -/
 theorem norm_le_of_norm_le_of_lipschitz {V : Type*} [NormedAddCommGroup V] {s : Set V}
     (f : HolderSpace α s Y) {L M : ℝ} (hα : α ≤ 1) (hL0 : 0 ≤ L) (hM0 : 0 ≤ M)
     (hM : ∀ z, ‖f z‖ ≤ M) (hL : ∀ z w, ‖f z - f w‖ ≤ L * ‖(z : V) - w‖) : ‖f‖ ≤ 3 * M + L := by
@@ -404,7 +416,7 @@ private theorem norm_sub_limit_toBoundedContinuousFunction_le
     _ ≤ ‖u n - u N‖ := norm_toBoundedContinuousFunction_le _
     _ ≤ C := hbound n hn
 
-/-- The limit in `X →ᵇ Y` of a Cauchy sequence of Hölder functions is Hölder. -/
+/-- The limit in {lean}`X →ᵇ Y` of a Cauchy sequence of Hölder functions is Hölder. -/
 private theorem memHolder_of_tendsto_of_cauchySeq {u : ℕ → HolderSpace α X Y} {F : X →ᵇ Y}
     (hu : CauchySeq u) (hF : Tendsto (fun n ↦ (u n).toBoundedContinuousFunction) atTop (𝓝 F)) :
     MemHolder α (F : X → Y) := by
@@ -419,8 +431,8 @@ private theorem memHolder_of_tendsto_of_cauchySeq {u : ℕ → HolderSpace α X 
     exact sub_add_cancel (F x) (u N x)
   rwa [heq] at h
 
-/-- If `‖u n - u N‖ ≤ C` for all `n ≥ N` and `u` converges to `F` in `X →ᵇ Y`, then `u N` is within
-`2 * C` of the Hölder limit of `u`. -/
+/-- If $`\|u n - u N\| \le C` for all $`n \ge N` and {lean}`u` converges to {lean}`F` in
+{lean}`X →ᵇ Y`, then {lean}`u N` is within $`2 \cdot C` of the Hölder limit of {lean}`u`. -/
 private theorem norm_sub_ofBoundedContinuousFunction_le {u : ℕ → HolderSpace α X Y} {F : X →ᵇ Y}
     (hF : Tendsto (fun n ↦ (u n).toBoundedContinuousFunction) atTop (𝓝 F))
     (hholderF : MemHolder α (F : X → Y)) (N : ℕ) (C : ℝ≥0) (hbound : ∀ n ≥ N, ‖u n - u N‖ ≤ C) :
@@ -440,7 +452,7 @@ private theorem norm_sub_ofBoundedContinuousFunction_le {u : ℕ → HolderSpace
     _ ≤ (C : ℝ) + C := add_le_add hsup (by exact_mod_cast hseminorm)
     _ = 2 * (C : ℝ) := by ring
 
-/-- Bounded global `α`-Hölder functions form a Banach space when the codomain is Banach. -/
+/-- Bounded global {lean}`α`-Hölder functions form a Banach space when the codomain is Banach. -/
 instance instCompleteSpace [CompleteSpace Y] : CompleteSpace (HolderSpace α X Y) :=
   Metric.complete_of_cauchySeq_tendsto fun u hu ↦ by
     have hu' : CauchySeq (fun n ↦ (u n).toBoundedContinuousFunction) :=
@@ -476,9 +488,9 @@ theorem nnHolderNorm_le (f : HolderSpace α X Y) :
 theorem holderWith_nnnorm (f : HolderSpace α X Y) : HolderWith ‖f‖₊ α f :=
   f.holderWith.mono f.nnHolderNorm_le
 
-/-- Evaluation depends `α`-Hölder continuously on the point, with constant one, in the operator
-norm: `‖evalCLM x - evalCLM y‖ ≤ dist x y ^ α`, since every element of the space is `α`-Hölder
-with constant its norm. -/
+/-- Evaluation depends {lean}`α`-Hölder continuously on the point, with constant one, in the
+operator norm: {lean}`∀ x y : X, ‖evalCLM (α := α) (Y := Y) x - evalCLM y‖ ≤ dist x y ^ (α : ℝ)`,
+since every element of the space is {lean}`α`-Hölder with constant its norm. -/
 theorem holderWith_evalCLM : HolderWith 1 α (evalCLM (α := α) (X := X) (Y := Y)) :=
   holderOnWith_univ.mp <| HolderOnWith.of_dist_le fun x _ y _ ↦ by
     rw [dist_eq_norm, NNReal.coe_one, one_mul]
@@ -490,9 +502,9 @@ theorem continuous_evalCLM (hα : 0 < α) :
     Continuous (evalCLM (α := α) (X := X) (Y := Y)) :=
   holderWith_evalCLM.continuous hα
 
-/-- A function equal on `s` to an element `f` of the Hölder space of `s` is `α`-Hölder on `s` with
-constant the Hölder-space norm of `f`. This reads Hölder bounds on a subset off Hölder-space
-elements on that subset. -/
+/-- A function equal on {lean}`s` to an element {lean}`f` of the Hölder space of {lean}`s` is
+{lean}`α`-Hölder on {lean}`s` with constant the Hölder-space norm of {lean}`f`. This reads Hölder
+bounds on a subset off Hölder-space elements on that subset. -/
 theorem holderOnWith_of_apply_eq {s : Set X} {g : X → Y} (f : HolderSpace α s Y)
     (hf : ∀ x : s, f x = g x) : HolderOnWith ‖f‖₊ α g s := by
   rw [← HolderWith.restrict_iff]
@@ -500,9 +512,9 @@ theorem holderOnWith_of_apply_eq {s : Set X} {g : X → Y} (f : HolderSpace α s
   rw [he]
   exact f.holderWith_nnnorm
 
-/-- An element `f` of the Hölder space of a set `s`, with a positive exponent and complete values,
-extends to a function on `X` which is `α`-Hölder on the closure of `s` with constant the
-Hölder-space norm of `f`. -/
+/-- An element {lean}`f` of the Hölder space of a set {lean}`s`, with a positive exponent and
+complete values, extends to a function on {lean}`X` which is {lean}`α`-Hölder on the closure of
+{lean}`s` with constant the Hölder-space norm of {lean}`f`. -/
 theorem exists_holderOnWith_closure [CompleteSpace Y] (hα : 0 < α) {s : Set X}
     (f : HolderSpace α s Y) :
     ∃ g : X → Y, (∀ x : s, g x = f x) ∧ HolderOnWith ‖f‖₊ α g (closure s) := by
@@ -512,9 +524,9 @@ theorem exists_holderOnWith_closure [CompleteSpace Y] (hα : 0 < α) {s : Set X}
     (f.holderOnWith_of_apply_eq fun x ↦ (hg₀ x).symm).exists_eqOn_holderOnWith_closure hα
   exact ⟨g, fun x ↦ (hgg₀ x.property).trans (hg₀ x), hg⟩
 
-/-- An element `f` of the Hölder space of a set `s`, with a positive exponent and complete values,
-extends to a function on `X` which is `α`-Hölder on the closure of `s` with constant the
-Hölder-space norm of `f`, and bounded there by that norm. -/
+/-- An element {lean}`f` of the Hölder space of a set {lean}`s`, with a positive exponent and
+complete values, extends to a function on {lean}`X` which is {lean}`α`-Hölder on the closure of
+{lean}`s` with constant the Hölder-space norm of {lean}`f`, and bounded there by that norm. -/
 theorem exists_holderOnWith_closure_and_norm_le [CompleteSpace Y] (hα : 0 < α) {s : Set X}
     (f : HolderSpace α s Y) :
     ∃ g : X → Y, (∀ x : s, g x = f x) ∧ HolderOnWith ‖f‖₊ α g (closure s) ∧
@@ -621,7 +633,8 @@ theorem evalCLM_comp_constL (x : X) :
   ext y
   simp
 
-/-- Changing the Hölder exponent along an equality `α = β`, as a linear isometric equivalence. -/
+/-- Changing the Hölder exponent along an equality $`\alpha = \beta`, as a linear isometric
+equivalence. -/
 def castLIE {β : ℝ≥0} (h : α = β) : HolderSpace α X Y ≃ₗᵢ[ℝ] HolderSpace β X Y where
   toFun f := ofBoundedContinuousFunction f.toBoundedContinuousFunction (h ▸ f.memHolder)
   invFun f := ofBoundedContinuousFunction f.toBoundedContinuousFunction (h.symm ▸ f.memHolder)
@@ -649,8 +662,8 @@ section compHolder
 
 variable {X' : Type*} [MetricSpace X'] {K β : ℝ≥0}
 
-/-- Precomposition with a continuous `β`-Hölder map of constant `K`, as a continuous linear map
-from `HolderSpace α X Y` to `HolderSpace (α * β) X' Y`. -/
+/-- Precomposition with a continuous {lean}`β`-Hölder map of constant {lean}`K`, as a continuous
+linear map from {lean}`HolderSpace α X Y` to {lean}`HolderSpace (α * β) X' Y`. -/
 def compHolderL (g : X' → X) (hg_cont : Continuous g) (hg : HolderWith K β g) :
     HolderSpace α X Y →L[ℝ] HolderSpace (α * β) X' Y :=
   LinearMap.mkContinuous
@@ -689,26 +702,26 @@ theorem toBoundedContinuousFunction_compHolderL (hg_cont : Continuous g) (hg : H
     (f : HolderSpace α X Y) : (compHolderL g hg_cont hg f).toBoundedContinuousFunction =
       f.toBoundedContinuousFunction.compContinuous ⟨g, hg_cont⟩ := (rfl)
 
-/-- Precomposition with a continuous `β`-Hölder map of constant `K` has operator norm at most
-`max 1 (K ^ α)`. -/
+/-- Precomposition with a continuous {lean}`β`-Hölder map of constant {lean}`K` has operator norm at
+most $`\max 1 (K^{\alpha})`. -/
 theorem norm_compHolderL_le (hg_cont : Continuous g) (hg : HolderWith K β g) :
     ‖compHolderL (α := α) (Y := Y) g hg_cont hg‖ ≤ max 1 ((K : ℝ) ^ (α : ℝ)) :=
   LinearMap.mkContinuous_norm_le _ (le_max_of_le_left zero_le_one) _
 
-/-- Precomposition with a continuous `β`-Hölder map of constant `1` does not increase the
+/-- Precomposition with a continuous {lean}`β`-Hölder map of constant $`1` does not increase the
 Hölder-space norm. -/
 theorem norm_compHolderL_le_one (hg_cont : Continuous g) (hg : HolderWith 1 β g) :
     ‖compHolderL (α := α) (Y := Y) g hg_cont hg‖ ≤ 1 := by
   simpa using norm_compHolderL_le (α := α) (Y := Y) hg_cont hg
 
-/-- Precomposing a Hölder function with a continuous `β`-Hölder map of constant `1` does not
+/-- Precomposing a Hölder function with a continuous {lean}`β`-Hölder map of constant $`1` does not
 increase its norm. -/
 theorem norm_compHolderL_apply_le (hg_cont : Continuous g) (hg : HolderWith 1 β g)
     (f : HolderSpace α X Y) :
     ‖compHolderL g hg_cont hg f‖ ≤ ‖f‖ := by
   simpa using (compHolderL g hg_cont hg).le_of_opNorm_le (norm_compHolderL_le_one hg_cont hg) f
 
-/-- Precomposition with a `K`-Lipschitz map, as a continuous linear map between bounded Hölder
+/-- Precomposition with a {lean}`K`-Lipschitz map, as a continuous linear map between bounded Hölder
 spaces of the same exponent. -/
 def compLipschitzL (g : X' → X) (hg : LipschitzWith K g) :
     HolderSpace α X Y →L[ℝ] HolderSpace α X' Y :=
@@ -729,7 +742,8 @@ theorem toBoundedContinuousFunction_compLipschitzL (hg : LipschitzWith K g)
     (f : HolderSpace α X Y) : (compLipschitzL g hg f).toBoundedContinuousFunction =
       f.toBoundedContinuousFunction.compContinuous ⟨g, hg.continuous⟩ := (rfl)
 
-/-- Precomposition with a `K`-Lipschitz map has operator norm at most `max 1 (K ^ α)`. -/
+/-- Precomposition with a {lean}`K`-Lipschitz map has operator norm at most $`\max 1 (K^{\alpha})`.
+-/
 theorem norm_compLipschitzL_le (hg : LipschitzWith K g) :
     ‖compLipschitzL (α := α) (Y := Y) g hg‖ ≤ max 1 ((K : ℝ) ^ (α : ℝ)) := by
   refine ContinuousLinearMap.opNorm_le_bound _ (le_max_of_le_left zero_le_one) fun f ↦ ?_
@@ -737,21 +751,21 @@ theorem norm_compLipschitzL_le (hg : LipschitzWith K g) :
     (compHolderL (α := α) (Y := Y) g hg.continuous (holderWith_one.2 hg)).le_of_opNorm_le
       (norm_compHolderL_le hg.continuous (holderWith_one.2 hg)) f
 
-/-- Precomposition with a `1`-Lipschitz map, for instance an isometry or the inclusion of a
+/-- Precomposition with a $`1`-Lipschitz map, for instance an isometry or the inclusion of a
 subspace, does not increase the Hölder-space norm. -/
 theorem norm_compLipschitzL_le_one (hg : LipschitzWith 1 g) :
     ‖compLipschitzL (α := α) (Y := Y) g hg‖ ≤ 1 := by
   simpa using norm_compLipschitzL_le (α := α) (Y := Y) hg
 
-/-- Precomposing a Hölder function with a `1`-Lipschitz map does not increase its norm. -/
+/-- Precomposing a Hölder function with a $`1`-Lipschitz map does not increase its norm. -/
 theorem norm_compLipschitzL_apply_le (hg : LipschitzWith 1 g) (f : HolderSpace α X Y) :
     ‖compLipschitzL g hg f‖ ≤ ‖f‖ := by
   simpa using (compLipschitzL g hg).le_of_opNorm_le (norm_compLipschitzL_le_one hg) f
 
 variable (α Y) in
-/-- Precomposition with an isometric equivalence `g : X' ≃ᵢ X`, as a linear isometric equivalence
-between bounded Hölder spaces of the same exponent. Its inverse is precomposition with
-`g.symm`. -/
+/-- Precomposition with an isometric equivalence {lean}`g : X' ≃ᵢ X`, as a linear isometric
+equivalence between bounded Hölder spaces of the same exponent. Its inverse is precomposition with
+{lean}`g.symm`. -/
 def compIsometryEquivLIE (g : X' ≃ᵢ X) : HolderSpace α X Y ≃ₗᵢ[ℝ] HolderSpace α X' Y :=
   LinearIsometryEquiv.ofBounds
     { (compLipschitzL (α := α) (Y := Y) g g.isometry.lipschitzWith).toLinearMap with
@@ -769,8 +783,8 @@ theorem compIsometryEquivLIE_apply (g : X' ≃ᵢ X) (f : HolderSpace α X Y) (x
 theorem compIsometryEquivLIE_symm (g : X' ≃ᵢ X) :
     (compIsometryEquivLIE α Y g).symm = compIsometryEquivLIE α Y g.symm := (rfl)
 
-/-- Precomposing with an isometric equivalence agrees with `compLipschitzL` for its Lipschitz
-constant `1`. -/
+/-- Precomposing with an isometric equivalence agrees with {name}`compLipschitzL` for its Lipschitz
+constant $`1`. -/
 theorem compIsometryEquivLIE_eq_compLipschitzL (g : X' ≃ᵢ X) (f : HolderSpace α X Y) :
     compIsometryEquivLIE α Y g f = compLipschitzL g g.isometry.lipschitzWith f := (rfl)
 
@@ -780,8 +794,8 @@ section compLeft
 
 variable {Y' : Type*} [NormedAddCommGroup Y'] [NormedSpace ℝ Y']
 
-/-- Postcomposition with a continuous linear map `g`, as a continuous linear map between bounded
-Hölder spaces of the same exponent. -/
+/-- Postcomposition with a continuous linear map {lean}`g`, as a continuous linear map between
+bounded Hölder spaces of the same exponent. -/
 def compLeftL (g : Y →L[ℝ] Y') : HolderSpace α X Y →L[ℝ] HolderSpace α X Y' :=
   LinearMap.mkContinuous
     { toFun f := ofBoundedContinuousFunction
@@ -815,7 +829,7 @@ theorem compLeftL_apply (g : Y →L[ℝ] Y') (f : HolderSpace α X Y) (x : X) :
     compLeftL g f x = g (f x) := by
   simp [compLeftL, ofBoundedContinuousFunction_apply]
 
-/-- Postcomposition with a continuous linear map `g` has operator norm at most `‖g‖`. -/
+/-- Postcomposition with a continuous linear map {lean}`g` has operator norm at most $`\|g\|`. -/
 theorem norm_compLeftL_le (g : Y →L[ℝ] Y') : ‖compLeftL (α := α) (X := X) g‖ ≤ ‖g‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg g) _
 
@@ -833,8 +847,8 @@ theorem norm_compLeftL_linearIsometry (e : Y →ₗᵢ[ℝ] Y') (f : HolderSpace
   rw [norm_def, norm_def, hsup, hcoe, nnHolderNorm, nnHolderNorm, eHolderNorm, eHolderNorm]
   simp only [HolderWith, Function.comp_apply, LinearIsometry.edist_map]
 
-/-- If the values of `f` are those of `g` under a `1`-Lipschitz map `e` that does not increase
-norms, then `‖f‖ ≤ ‖g‖`. The map `e` need not be linear. -/
+/-- If the values of {lean}`f` are those of {lean}`g` under a $`1`-Lipschitz map {lean}`e` that does
+not increase norms, then $`\|f\| \le \|g\|`. The map {lean}`e` need not be linear. -/
 theorem norm_le_norm_of_apply_eq_comp {f : HolderSpace α X Y'} {g : HolderSpace α X Y}
     {e : Y → Y'} (he : LipschitzWith 1 e) (hn : ∀ y, ‖e y‖ ≤ ‖y‖) (h : ∀ x, f x = e (g x)) :
     ‖f‖ ≤ ‖g‖ := by
@@ -847,15 +861,15 @@ theorem norm_le_norm_of_apply_eq_comp {f : HolderSpace α X Y'} {g : HolderSpace
     rw [h, h]
     exact he'.trans (g.holderWith x y)
 
-/-- If the values of `f` are those of `g` followed by a continuous linear map `L`, then
-`‖f‖ ≤ ‖L‖ * ‖g‖`. -/
+/-- If the values of {lean}`f` are those of {lean}`g` followed by a continuous linear map {lean}`L`,
+then $`\|f\| \le \|L\| \cdot \|g\|`. -/
 theorem norm_le_mul_norm_of_apply_eq (L : Y →L[ℝ] Y') {f : HolderSpace α X Y'}
     {g : HolderSpace α X Y} (h : ∀ x, f x = L (g x)) : ‖f‖ ≤ ‖L‖ * ‖g‖ := by
   rw [show f = compLeftL L g from ext fun x ↦ by rw [h, compLeftL_apply]]
   exact (compLeftL L).le_of_opNorm_le (norm_compLeftL_le L) g
 
-/-- The pairing `(f, g) ↦ (x ↦ (f x, g x))` of two bounded Hölder functions, as a continuous
-linear map into the bounded Hölder space of the product. -/
+/-- The pairing $`(f, g) \mapsto (x \mapsto (f x, g x))` of two bounded Hölder functions, as a
+continuous linear map into the bounded Hölder space of the product. -/
 def prodMkL : HolderSpace α X Y × HolderSpace α X Y' →L[ℝ] HolderSpace α X (Y × Y') :=
   compLeftL (.inl ℝ Y Y') ∘L .fst ℝ _ _ + compLeftL (.inr ℝ Y Y') ∘L .snd ℝ _ _
 
@@ -864,7 +878,7 @@ theorem prodMkL_apply (q : HolderSpace α X Y × HolderSpace α X Y') (x : X) :
     prodMkL q x = (q.1 x, q.2 x) := by
   simp [prodMkL]
 
-/-- An element of `HolderSpace α X (ι → Y)` is determined by its coordinates. -/
+/-- An element of {lean}`HolderSpace α X (ι → Y)` is determined by its coordinates. -/
 theorem ext_compLeftL_proj {ι : Type*} [Fintype ι] {f f' : HolderSpace α X (ι → Y)}
     (h : ∀ i, compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ Y) i) f =
       compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ Y) i) f') :
@@ -875,24 +889,25 @@ section Pi
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The `i`-th coordinate of the element of `HolderSpace α X (ι → Y)` with coordinates `f j` is
-`f i`. -/
+/-- The {lean}`i`-th coordinate of the element of {lean}`HolderSpace α X (ι → Y)` with coordinates
+$`f(j)` is {lean}`f i`. -/
 theorem compLeftL_proj_sum_compLeftL_single (f : ι → HolderSpace α X Y) (i : ι) :
     compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ Y) i)
       (∑ j, compLeftL (.single ℝ (fun _ ↦ Y) j) (f j)) = f i :=
   ext fun x ↦ by simp [sum_apply, Pi.single_apply]
 
-/-- An element of `HolderSpace α X (ι → Y)` is the sum of its coordinates, each put back in its
-place. -/
+/-- An element of {lean}`HolderSpace α X (ι → Y)` is the sum of its coordinates, each put back in
+its place. -/
 theorem sum_compLeftL_single_compLeftL_proj (f : HolderSpace α X (ι → Y)) :
     ∑ i, compLeftL (.single ℝ (fun _ ↦ Y) i)
       (compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ Y) i) f) = f :=
   ext_compLeftL_proj fun i ↦ compLeftL_proj_sum_compLeftL_single _ i
 
 variable (α X Y ι) in
-/-- A Hölder map into a finite product `ι → Y` is the family of its coordinates: postcomposition
-with the coordinate projections is a continuous linear equivalence from `HolderSpace α X (ι → Y)`
-onto `ι → HolderSpace α X Y`, whose inverse puts the coordinates back in their places. -/
+/-- A Hölder map into a finite product $`\iota \to Y` is the family of its coordinates:
+postcomposition with the coordinate projections is a continuous linear equivalence from
+{lean}`HolderSpace α X (ι → Y)` onto {lean}`ι → HolderSpace α X Y`, whose inverse puts the
+coordinates back in their places. -/
 def piEquivL : HolderSpace α X (ι → Y) ≃L[ℝ] (ι → HolderSpace α X Y) :=
   .ofContinuousLinearMap
     (ContinuousLinearMap.pi fun i ↦ compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ Y) i))
@@ -901,13 +916,15 @@ def piEquivL : HolderSpace α X (ι → Y) ≃L[ℝ] (ι → HolderSpace α X Y)
       simpa using compLeftL_proj_sum_compLeftL_single f i)
     (ContinuousLinearMap.ext fun f ↦ by simpa using sum_compLeftL_single_compLeftL_proj f)
 
-/-- The `i`-th component of `TauCeti.HolderSpace.piEquivL` is the `i`-th coordinate. -/
+/-- The {lean}`i`-th component of {name}`TauCeti.HolderSpace.piEquivL` is the {lean}`i`-th
+coordinate. -/
 @[simp]
 theorem piEquivL_apply (f : HolderSpace α X (ι → Y)) (i : ι) :
     piEquivL α X Y ι f i = compLeftL (.proj (R := ℝ) (φ := fun _ : ι ↦ Y) i) f :=
   (rfl)
 
-/-- The inverse of `TauCeti.HolderSpace.piEquivL` puts the coordinates back in their places. -/
+/-- The inverse of {name}`TauCeti.HolderSpace.piEquivL` puts the coordinates back in their places.
+-/
 @[simp]
 theorem piEquivL_symm_apply (f : ι → HolderSpace α X Y) :
     (piEquivL α X Y ι).symm f = ∑ i, compLeftL (.single ℝ (fun _ ↦ Y) i) (f i) := by
@@ -917,8 +934,9 @@ end Pi
 
 end compLeft
 
-/-- If the values of `f` are those of `F` along a map `ι : X → Z` satisfying
-`edist (ι x) (ι y) ^ β ≤ edist x y ^ α`, then `‖f‖ ≤ ‖F‖`. -/
+/-- If the values of {lean}`f` are those of {lean}`F` along a map $`\iota : X \to Z` satisfying
+$`\operatorname{edist}(\iota(x), \iota(y))^{\beta} \le \operatorname{edist}(x, y)^{\alpha}`, then
+$`\|f\| \le \|F\|`. -/
 theorem norm_le_norm_of_apply_comp {β : ℝ≥0} {Z : Type*} [MetricSpace Z]
     {f : HolderSpace α X Y} {F : HolderSpace β Z Y} {ι : X → Z} (h : ∀ x, f x = F (ι x))
     (hedist : ∀ x y, edist (ι x) (ι y) ^ (β : ℝ) ≤ edist x y ^ (α : ℝ)) :
@@ -932,8 +950,8 @@ theorem norm_le_norm_of_apply_comp {β : ℝ≥0} {Z : Type*} [MetricSpace Z]
 
 section ofHolderOnWith
 
-/-- Promote an `α`-Hölder map (`0 < α`) on a bounded set `s : Set X` to an element of
-`HolderSpace α s Y`; such a map is bounded on `s`. -/
+/-- Promote an {lean}`α`-Hölder map ($`0 < \alpha`) on a bounded set {lean}`s : Set X` to an element
+of {lean}`HolderSpace α s Y`; such a map is bounded on {lean}`s`. -/
 def ofHolderOnWith (hα : 0 < α) {s : Set X} (hs : Bornology.IsBounded s) {K : ℝ≥0} {f : X → Y}
     (hf : HolderOnWith K α f s) : HolderSpace α s Y :=
   ofBoundedContinuousFunction
@@ -947,17 +965,18 @@ theorem ofHolderOnWith_apply (hα : 0 < α) {s : Set X} (hs : Bornology.IsBounde
     {f : X → Y} (hf : HolderOnWith K α f s) (x : s) :
     ofHolderOnWith hα hs hf x = f x := (rfl)
 
-/-- If `f` is bounded in norm by `M` (`0 ≤ M`) and `α`-Hölder with constant `K` on a bounded set
-`s`, then `‖ofHolderOnWith hα hs hf‖ ≤ M + K`. -/
+/-- If {lean}`f` is bounded in norm by {lean}`M` ($`0 \le M`) and {lean}`α`-Hölder with constant
+{lean}`K` on a bounded set {lean}`s`, then {lean}`‖ofHolderOnWith hα hs hf‖ ≤ M + K`. -/
 theorem norm_ofHolderOnWith_le (hα : 0 < α) {s : Set X} (hs : Bornology.IsBounded s) {M : ℝ}
     {K : ℝ≥0} {f : X → Y} (hM0 : 0 ≤ M) (hM : ∀ x ∈ s, ‖f x‖ ≤ M) (hf : HolderOnWith K α f s) :
     ‖ofHolderOnWith hα hs hf‖ ≤ M + K :=
   norm_le_of_norm_le_of_holderWith hM0 (fun x ↦ by simpa using hM x x.property) fun x y ↦ by
     simpa [Subtype.edist_eq] using hf x x.property y y.property
 
-/-- A map that is `α`-Hölder with constant `K` (`0 < α`) and bounded in norm by `M` on a set `s`,
-with complete values, agrees on `s` with an element of the Hölder space of the closure of `s` of
-norm at most `M + K`. Unlike `ofHolderOnWith`, the set `s` need not be bounded. -/
+/-- A map that is {lean}`α`-Hölder with constant {lean}`K` ($`0 < \alpha`) and bounded in norm by
+{lean}`M` on a set {lean}`s`, with complete values, agrees on {lean}`s` with an element of the
+Hölder space of the closure of {lean}`s` of norm at most $`M + K`. Unlike {name}`ofHolderOnWith`,
+the set {lean}`s` need not be bounded. -/
 theorem exists_apply_eq_and_norm_le_of_holderOnWith [CompleteSpace Y] (hα : 0 < α) {s : Set X}
     {M : ℝ} {K : ℝ≥0} {f : X → Y} (hM0 : 0 ≤ M) (hM : ∀ x ∈ s, ‖f x‖ ≤ M)
     (hf : HolderOnWith K α f s) :

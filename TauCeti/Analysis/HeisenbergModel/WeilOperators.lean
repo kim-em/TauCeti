@@ -7,58 +7,76 @@ module
 
 public import TauCeti.Analysis.HeisenbergModel.Model
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil operators of a multiplier
 
-Let `G` act on `W` by automorphisms that preserve the Heisenberg datum `β` and the Haar measure `μ`,
-let `Δ` be a multiplier for this action and `e` a vacuum. The *Weil operator* of `g ∈ G` on the
-reproducing model `M(β, e)` is `ω(g) v = Δ g • ∫ v y • ϱ (g • y) e dμ(y)`.
+Let $`G` act on $`W` by automorphisms that preserve the Heisenberg datum $`\beta` and the Haar
+measure $`\mu`, let $`\Delta` be a multiplier for this action and $`e` a vacuum. The _Weil operator_
+of $`g \in G` on the reproducing model $`M(\beta, e)` is
+$`\omega(g) v = \Delta(g) \cdot \int v(y) \cdot \varrho(g \cdot y) e \, d\mu(y)`.
 
-Since `g` preserves `β` and `μ`, `ω(g)` carries `ϱ x` to `ϱ (g • x)`; so `ω((gh)⁻¹) ω(g) ω(h)`
-commutes with the Heisenberg operators and is, by Schur's lemma, the scalar read off at the vacuum:
-the cocycle `c g h` of `Δ` (`TauCeti.ReproducingModel.weilOp_inv_mul_weilOp_mul_weilOp`). This
-replaces the usual comparison with a Schrödinger model on a parabolic subgroup. When `c = 1`, the
-Weil operators form a representation `TauCeti.ReproducingModel.weilRep` that preserves `⟨·, ·⟩`,
-intertwines `ϱ x` with `ϱ (g • x)`, has operator norm at most `‖e‖ * ‖Δ g‖`, and is jointly
-continuous when `G` is first countable.
+Since $`g` preserves $`\beta` and $`\mu`, $`\omega(g)` carries $`\varrho x` to
+$`\varrho (g \cdot x)`; so $`\omega((gh)^{-1}) \omega(g) \omega(h)` commutes with the Heisenberg
+operators and is, by Schur's lemma, the scalar read off at the vacuum: the cocycle $`c(g, h)` of
+$`\Delta` ({forward}`TauCeti.ReproducingModel.weilOp_inv_mul_weilOp_mul_weilOp`). This replaces the
+usual comparison with a Schrödinger model on a parabolic subgroup. When $`c = 1`, the Weil operators
+form a representation {forward}`TauCeti.ReproducingModel.weilRep` that preserves
+$`\langle \cdot, \cdot \rangle`, intertwines $`\varrho x` with $`\varrho (g \cdot x)`, has operator
+norm at most $`\|e\| \cdot \|\Delta(g)\|`, and is jointly continuous when $`G` is first countable.
 
 ## Main definitions
 
-* `TauCeti.HeisenbergDatum.Representation.twist`: the representation `x ↦ ϱ (g • x)`.
-* `TauCeti.ReproducingModel.weilOp`: the Weil operator `ω(g)` of a multiplier.
-* `TauCeti.ReproducingModel.cocycleRadical`: the subgroup of the `s` with `c g s = 1` for all `g`.
-* `TauCeti.ReproducingModel.weilRep`: the Weil representation of a multiplier with cocycle `1`.
+* {forward}`TauCeti.HeisenbergDatum.Representation.twist`: the representation
+  $`x \mapsto \varrho (g \cdot x)`.
+* {forward}`TauCeti.ReproducingModel.weilOp`: the Weil operator $`\omega(g)` of a multiplier.
+* {forward}`TauCeti.ReproducingModel.cocycleRadical`: the subgroup of the $`s` with $`c(g, s) = 1`
+  for all $`g`.
+* {forward}`TauCeti.ReproducingModel.weilRep`: the Weil representation of a multiplier with cocycle
+  $`1`.
 
 ## Main results
 
-* `TauCeti.ReproducingModel.weilOp_inv_mul_weilOp_mul_weilOp`: `ω((gh)⁻¹) ω(g) ω(h) = c g h`.
-* `TauCeti.ReproducingModel.weilOp_mul`, `TauCeti.ReproducingModel.innerSL_weilOp`: if
-  `c g 1 = 1` for all `g`, then `ω(g) ω(h) = c g h • ω(gh)` and `ω(g)` preserves `⟨·, ·⟩`.
-* `TauCeti.ReproducingModel.innerSL_heisenbergRep_weilOp`: the Heisenberg coefficients of a Weil
-  operator, `⟨u, ϱ(x) ω(g) w⟩ = Δ g * ∫ w (g⁻¹ • z) * β x z * conj (u (x + z)) dμ(z)`.
-* `TauCeti.ReproducingModel.innerSL_weilOp_inv`: `ω(g⁻¹)` is the adjoint of `ω(g)`.
-* `TauCeti.ReproducingModel.innerSL_weilRep_inv`: the same for the Weil representation.
-* `TauCeti.ReproducingModel.weilRep_heisenbergRep`, `TauCeti.ReproducingModel.weilRep_apply`,
-  `TauCeti.ReproducingModel.weilRep_apply_of_vacuum`,
-  `TauCeti.ReproducingModel.conj_mul_weilRep_vacuum_apply_zero`,
-  `TauCeti.ReproducingModel.norm_weilRep_le`, `TauCeti.ReproducingModel.continuous_weilRep`:
-  the properties of the Weil representation.
-* `TauCeti.ReproducingModel.hom_ext_weilRep`: bounded maps out of the model are determined by
-  their values on the vectors `ω(g) ϱ(y) e` for one `g`.
+* {forward}`TauCeti.ReproducingModel.weilOp_inv_mul_weilOp_mul_weilOp`:
+  $`\omega((gh)^{-1}) \omega(g) \omega(h) = c g h`.
+* {forward}`TauCeti.ReproducingModel.weilOp_mul`,
+  {forward}`TauCeti.ReproducingModel.innerSL_weilOp`: if $`c(g, 1) = 1` for all $`g`, then
+  $`\omega(g) \omega(h) = c g h \cdot \omega(gh)` and $`\omega(g)` preserves
+  $`\langle \cdot, \cdot \rangle`.
+* {forward}`TauCeti.ReproducingModel.innerSL_heisenbergRep_weilOp`: the Heisenberg coefficients of a
+  Weil operator,
+  $`\langle u, \varrho(x) \omega(g) w \rangle = \Delta(g) \cdot \int w(g^{-1} \cdot z) \cdot \beta(x, z) \cdot \overline{u(x + z)} \, d\mu(z)`.
+* {forward}`TauCeti.ReproducingModel.innerSL_weilOp_inv`: $`\omega(g^{-1})` is the adjoint of
+  $`\omega(g)`.
+* {forward}`TauCeti.ReproducingModel.innerSL_weilRep_inv`: the same for the Weil representation.
+* {forward}`TauCeti.ReproducingModel.weilRep_heisenbergRep`,
+  {forward}`TauCeti.ReproducingModel.weilRep_apply`,
+  {forward}`TauCeti.ReproducingModel.weilRep_apply_of_vacuum`,
+  {forward}`TauCeti.ReproducingModel.conj_mul_weilRep_vacuum_apply_zero`,
+  {forward}`TauCeti.ReproducingModel.norm_weilRep_le`,
+  {forward}`TauCeti.ReproducingModel.continuous_weilRep`: the properties of the Weil representation.
+* {forward}`TauCeti.ReproducingModel.hom_ext_weilRep`: bounded maps out of the model are determined
+  by their values on the vectors $`\omega(g) \varrho(y) e` for one $`g`.
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), file `src/Lib/Weil/Construction/WeilOperators.lean` (`New.Heisenberg.Rep.moveBy`,
-`New.Heisenberg.IsVacuum.weilOp`, `New.Heisenberg.IsVacuum.weilOp_inv_mul_weilOp_mul_weilOp`,
-`New.Heisenberg.IsVacuum.weilOp_mul`, `New.Heisenberg.IsVacuum.modelInner_weilOp`,
-`New.Heisenberg.IsVacuum.cocycleRadical`, `New.Heisenberg.IsVacuum.weilRep` and its lemmas).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC), file src/Lib/Weil/Construction/WeilOperators.lean (the source's moveBy (here
+{forward}`TauCeti.HeisenbergDatum.Representation.twist`), the source's weilOp (here
+{forward}`TauCeti.ReproducingModel.weilOp`), the source's cocycle relation (here
+{forward}`TauCeti.ReproducingModel.weilOp_inv_mul_weilOp_mul_weilOp`), the source's multiplication
+law (here {forward}`TauCeti.ReproducingModel.weilOp_mul`), the source's inner-product invariance
+lemma (here {forward}`TauCeti.ReproducingModel.innerSL_weilOp`), the source's cocycleRadical (here
+{forward}`TauCeti.ReproducingModel.cocycleRadical`), the source's weilRep (here
+{forward}`TauCeti.ReproducingModel.weilRep`) and its lemmas).
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
-* S. Kudla, *Notes on the local theta correspondence*, lectures at the European School in Group
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+* S. Kudla, _Notes on the local theta correspondence_, lectures at the European School in Group
   Theory (1996).
 -/
 
@@ -78,7 +96,8 @@ namespace HeisenbergDatum.Representation
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] (ϱ : β.Representation X)
   (Δ : β.Multiplier μ G) (g : G)
 
-/-- The representation `x ↦ ϱ (g • x)` of `β`, for `g` in a group whose action preserves `β`. -/
+/-- The representation $`x \mapsto \varrho (g \cdot x)` of {lean}`β`, for {lean}`g` in a group whose
+action preserves {lean}`β`. -/
 def twist : β.Representation X where
   toFun x := ϱ (g • x)
   apply_apply' x y v := by rw [ϱ.apply_apply, Δ.apply_smul_smul, smul_add]
@@ -103,8 +122,10 @@ variable [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] [h
   [μ.IsAddLeftInvariant] (Δ : β.Multiplier μ G) (g h : G) (x : W) (v w : ReproducingModel β μ e)
 
 variable (e) in
-/-- The *Weil operator* `ω(g) v = Δ g • ∫ v y • ϱ (g • y) e dμ(y)` of a multiplier `Δ` on the
-reproducing model, where `ϱ` is the Heisenberg representation and `e` the vacuum vector. -/
+/-- The _Weil operator_
+$`\omega(g) v = \Delta(g) \cdot \int v(y) \cdot \varrho(g \cdot y) e \, d\mu(y)` of a multiplier
+{lean}`Δ` on the reproducing model, where $`\varrho` is the Heisenberg representation and {lean}`e`
+the vacuum vector. -/
 def weilOp : ReproducingModel β μ e →L[ℂ] ReproducingModel β μ e :=
   Δ g • (((heisenbergRep (β := β) (μ := μ) (e := e)).twist Δ g).integrated μ e).flip vacuum
 
@@ -113,19 +134,22 @@ theorem weilOp_apply_eq : weilOp e Δ g v =
   simp [weilOp]
 
 /-- The value of a Weil operator at a point:
-`(ω(g) v) x = Δ g * ∫ v y * (β (g • y) x * e (x - g • y)) dμ(y)`. -/
+$`(\omega(g) v)(x) = \Delta(g) \cdot \int v(y) \cdot (\beta(g \cdot y, x) \cdot e(x - g \cdot y)) \, d\mu(y)`.
+-/
 theorem weilOp_apply : weilOp e Δ g v x = Δ g * ∫ y, v y * (β (g • y) x * e (x - g • y)) ∂μ := by
   simp [weilOp_apply_eq, integrated_apply_apply]
 
 /-- A bounded functional applied to the twisted integrated action:
-`T (∫ w y • ϱ (g • y) v dμ(y)) = ∫ w (g⁻¹ • y) * T (ϱ y v) dμ(y)`. -/
+$`T\left(\int w(y) \cdot \varrho(g \cdot y) v \, d\mu(y)\right) = \int w(g^{-1} \cdot y) \cdot T(\varrho(y) v) \, d\mu(y)`.
+-/
 theorem map_integrated_twist (T : ReproducingModel β μ e →L[ℂ] ℂ) :
     T (((heisenbergRep (β := β) (μ := μ) (e := e)).twist Δ g).integrated μ e w v) =
       ∫ y, w (g⁻¹ • y) * T (heisenbergRep y v) ∂μ := by
   rw [← (Δ.measurePreserving_smul g).integral_comp' (f := .smul g)]
   simp [map_integrated]
 
-/-- `P_g (P_k w v) = P_{gk} w ∘ P_g v` at every point, where `P_g w = ∫ w y • ϱ (g • y) dμ(y)`. -/
+/-- $`P_g(P_k(w, v)) = P_{gk}(w) \circ P_g(v)` at every point, where
+$`P_g(w) = \int w(y) \cdot \varrho(g \cdot y) \, d\mu(y)`. -/
 private theorem integrated_twist_integrated (k : G) (u : ReproducingModel β μ e) :
     ((heisenbergRep (β := β) (μ := μ) (e := e)).twist Δ g).integrated μ e
         (((heisenbergRep (β := β) (μ := μ) (e := e)).twist Δ k).integrated μ e w v) u =
@@ -135,7 +159,8 @@ private theorem integrated_twist_integrated (k : G) (u : ReproducingModel β μ 
   · rfl
   · simp [mul_smul]
 
-/-- The Weil operators move the Heisenberg operators: `ω(g) ϱ(x) = ϱ(g • x) ω(g)`. -/
+/-- The Weil operators move the Heisenberg operators:
+$`\omega(g) \varrho(x) = \varrho(g \cdot x) \omega(g)`. -/
 theorem weilOp_heisenbergRep :
     weilOp e Δ g (heisenbergRep x v) = heisenbergRep (g • x) (weilOp e Δ g v) := by
   simp [weilOp_apply_eq]
@@ -174,7 +199,7 @@ private theorem weilOp_inv_mul_weilOp_mul_weilOp_vacuum :
       rw [hP_one, smul_apply, vacuum_apply, he.apply_zero, mul_one, h_value,
         HeisenbergDatum.Multiplier.cocycle_def]
 
-/-- The *cocycle relation*: `ω((gh)⁻¹) ω(g) ω(h)` is the scalar `c g h`. -/
+/-- The _cocycle relation_: $`\omega((gh)^{-1}) \omega(g) \omega(h)` is the scalar $`c(g, h)`. -/
 theorem weilOp_inv_mul_weilOp_mul_weilOp :
     weilOp e Δ (g * h)⁻¹ * weilOp e Δ g * weilOp e Δ h = Δ.cocycle e g h • 1 := by
   have h_move (k : G) (y : W) :
@@ -188,8 +213,8 @@ theorem weilOp_inv_mul_weilOp_mul_weilOp :
     simp only [mul_assoc]
   rw [eq_smul_one_of_commute _ h_commute, weilOp_inv_mul_weilOp_mul_weilOp_vacuum]
 
-/-- If `c g 1 = 1` for every `g`, the Weil operators multiply up to the cocycle:
-`ω(g) ω(h) = c g h • ω(gh)`. -/
+/-- If $`c(g, 1) = 1` for every {lean}`g`, the Weil operators multiply up to the cocycle:
+$`\omega(g) \omega(h) = c g h \cdot \omega(gh)`. -/
 theorem weilOp_mul (hc : ∀ g, Δ.cocycle e g 1 = 1) :
     weilOp e Δ g * weilOp e Δ h = Δ.cocycle e g h • weilOp e Δ (g * h) := by
   have h_inv : weilOp e Δ (g * h) * weilOp e Δ (g * h)⁻¹ = 1 := by
@@ -197,8 +222,9 @@ theorem weilOp_mul (hc : ∀ g, Δ.cocycle e g 1 = 1) :
   rw [← mul_smul_one, ← weilOp_inv_mul_weilOp_mul_weilOp Δ g h, ← mul_assoc, ← mul_assoc, h_inv,
     one_mul]
 
-/-- The *Heisenberg coefficients* of a Weil operator as an integral:
-`⟨u, ϱ(x) ω(g) w⟩ = Δ g * ∫ w (g⁻¹ • z) * β x z * conj (u (x + z)) dμ(z)`. -/
+/-- The _Heisenberg coefficients_ of a Weil operator as an integral:
+$`\langle u, \varrho(x) \omega(g) w \rangle = \Delta(g) \cdot \int w(g^{-1} \cdot z) \cdot \beta(x, z) \cdot \overline{u(x + z)} \, d\mu(z)`.
+-/
 theorem innerSL_heisenbergRep_weilOp (u : ReproducingModel β μ e) :
     innerSL u (heisenbergRep x (weilOp e Δ g w)) =
       Δ g * ∫ z, w (g⁻¹ • z) * (β x z * conj (u (x + z))) ∂μ := by
@@ -210,7 +236,8 @@ theorem innerSL_heisenbergRep_weilOp (u : ReproducingModel β μ e) :
   simp only [ContinuousLinearMap.comp_apply, h_coeff] at h
   rw [weilOp_apply_eq, map_smul, map_smul, h, smul_eq_mul]
 
-/-- `ω(g⁻¹)` is the adjoint of `ω(g)` for any multiplier: `⟨ω(g⁻¹) v, w⟩ = ⟨v, ω(g) w⟩`. -/
+/-- $`\omega(g^{-1})` is the adjoint of $`\omega(g)` for any multiplier:
+$`\langle\omega(g^{-1}) v, w\rangle = \langle v, \omega(g) w\rangle`. -/
 theorem innerSL_weilOp_inv :
     innerSL (weilOp e Δ g⁻¹ v) w = innerSL v (weilOp e Δ g w) := by
   have hL := innerSL_heisenbergRep_weilOp Δ g⁻¹ 0 v w
@@ -221,8 +248,8 @@ theorem innerSL_weilOp_inv :
     ← (Δ.measurePreserving_smul g⁻¹).integral_comp' (f := .smul g⁻¹)]
   simp only [MeasurableEquiv.smul_apply, map_mul, Complex.conj_conj, smul_inv_smul, mul_comm]
 
-/-- If `c g 1 = 1`, the Weil operator `ω(g)` preserves `⟨·, ·⟩`: `ω(g⁻¹)` is both a left inverse
-and an adjoint of `ω(g)`. -/
+/-- If $`c(g, 1) = 1`, the Weil operator $`\omega(g)` preserves $`\langle \cdot, \cdot \rangle`:
+$`\omega(g^{-1})` is both a left inverse and an adjoint of $`\omega(g)`. -/
 theorem innerSL_weilOp (hc : Δ.cocycle e g 1 = 1) :
     innerSL (weilOp e Δ g v) (weilOp e Δ g w) = innerSL v w := by
   have h_inv : weilOp e Δ g⁻¹ (weilOp e Δ g v) = v := by
@@ -230,9 +257,9 @@ theorem innerSL_weilOp (hc : Δ.cocycle e g 1 = 1) :
       DFunLike.congr_fun (weilOp_inv_mul_weilOp_mul_weilOp (e := e) Δ g 1) v
   rw [← innerSL_weilOp_inv, h_inv]
 
-/-- For a multiplier with `c g 1 = 1` for every `g`, the subgroup of the `s ∈ G` with `c g s = 1`
-for every `g`. It is closed under products and inverses by the cocycle identity of `c`, which
-follows from associativity of the Weil operators. -/
+/-- For a multiplier with $`c(g, 1) = 1` for every $`g`, the subgroup of the $`s \in G` with
+$`c(g, s) = 1` for every $`g`. It is closed under products and inverses by the cocycle identity of
+$`c`, which follows from associativity of the Weil operators. -/
 def cocycleRadical (hc : ∀ g, Δ.cocycle e g 1 = 1) : Subgroup G :=
   have h_cocycle (g h k : G) :
       Δ.cocycle e g h * Δ.cocycle e (g * h) k = Δ.cocycle e h k * Δ.cocycle e g (h * k) := by
@@ -259,8 +286,8 @@ section WeilRep
 variable (hc : ∀ g h, Δ.cocycle e g h = 1)
 
 variable (e) in
-/-- The *Weil representation* of a multiplier `Δ` with cocycle `1`: the homomorphism `g ↦ ω(g)`
-from `G` to the bounded operators on the reproducing model. -/
+/-- The _Weil representation_ of a multiplier {lean}`Δ` with cocycle $`1`: the homomorphism
+$`g \mapsto \omega(g)` from {lean}`G` to the bounded operators on the reproducing model. -/
 def weilRep : G →* ReproducingModel β μ e →L[ℂ] ReproducingModel β μ e where
   toFun := weilOp e Δ
   map_one' := weilOp_one Δ
@@ -268,29 +295,31 @@ def weilRep : G →* ReproducingModel β μ e →L[ℂ] ReproducingModel β μ e
 
 theorem weilRep_apply_eq : weilRep e Δ hc g v = weilOp e Δ g v := (rfl)
 
-/-- The Weil representation carries `ϱ x` to `ϱ (g • x)`. -/
+/-- The Weil representation carries $`\varrho x` to $`\varrho (g \cdot x)`. -/
 theorem weilRep_heisenbergRep :
     weilRep e Δ hc g (heisenbergRep x v) = heisenbergRep (g • x) (weilRep e Δ hc g v) :=
   weilOp_heisenbergRep Δ g x v
 
-/-- The Weil representation preserves `⟨·, ·⟩`. -/
+/-- The Weil representation preserves $`\langle \cdot, \cdot \rangle`. -/
 @[simp]
 theorem innerSL_weilRep : innerSL (weilRep e Δ hc g v) (weilRep e Δ hc g w) = innerSL v w :=
   innerSL_weilOp Δ g v w (hc g 1)
 
-/-- `ω(g⁻¹)` is the adjoint of `ω(g)` in the Weil representation:
-`⟨ω(g⁻¹) v, w⟩ = ⟨v, ω(g) w⟩`. -/
+/-- $`\omega(g^{-1})` is the adjoint of $`\omega(g)` in the Weil representation:
+$`\langle\omega(g^{-1}) v, w\rangle = \langle v, \omega(g) w\rangle`. -/
 theorem innerSL_weilRep_inv :
     innerSL (weilRep e Δ hc g⁻¹ v) w = innerSL v (weilRep e Δ hc g w) :=
   innerSL_weilOp_inv Δ g v w
 
-/-- `(ω(g) v) x = Δ g * ∫ v y * (β (g • y) x * e (x - g • y)) dμ(y)`. -/
+/-- $`(\omega(g) v)(x) = \Delta(g) \cdot \int v(y) \cdot K(y, x) \, d\mu(y)`, where
+$`K(y, x) = \beta(g \cdot y, x) \cdot e(x - g \cdot y)`.
+-/
 theorem weilRep_apply :
     weilRep e Δ hc g v x = Δ g * ∫ y, v y * (β (g • y) x * e (x - g • y)) ∂μ :=
   weilOp_apply Δ g x v
 
-/-- An element `g` that fixes the vacuum acts by substitution times its multiplier:
-`(ω(g) v) x = Δ g * v (g⁻¹ • x)`. -/
+/-- An element {lean}`g` that fixes the vacuum acts by substitution times its multiplier:
+$`(\omega(g) v)(x) = \Delta(g) \cdot v(g^{-1} \cdot x)`. -/
 theorem weilRep_apply_of_vacuum (hg : ∀ y, e (g • y) = e y) :
     weilRep e Δ hc g v x = Δ g * v (g⁻¹ • x) := by
   have h_kernel (y : W) : β (g • y) x * e (x - g • y) = β y (g⁻¹ • x) * e (g⁻¹ • x - y) := by
@@ -298,8 +327,8 @@ theorem weilRep_apply_of_vacuum (hg : ∀ y, e (g • y) = e y) :
   rw [weilRep_apply]
   simp_rw [h_kernel, v.integral_mul_kernel]
 
-/-- The overlap of `ω(g) e` with the vacuum is the inverse of `conj (Δ g)`:
-`conj (Δ g) * (ω(g) e) 0 = 1`. -/
+/-- The overlap of $`\omega(g) e` with the vacuum is the inverse of {lean}`conj (Δ g)`:
+$`\overline{\Delta(g)} \cdot (\omega(g) e)(0) = 1`. -/
 theorem conj_mul_weilRep_vacuum_apply_zero : conj (Δ g) * weilRep e Δ hc g vacuum 0 = 1 := by
   -- `ω(g)` is unitary and moves `ϱ y` to `ϱ (g • y)`; applying it to `integrated_eq_smul` gives
   -- `∫ e y • ϱ (g • y) e dμ(y) = conj ((ω(g) e) 0) • ω(g) e`.
@@ -335,15 +364,15 @@ private theorem norm_integrated_twist_le :
   exact ((ContinuousLinearMap.le_opNorm _ _).trans
     (mul_le_mul_of_nonneg_right (norm_integrated_le _ v) (norm_nonneg _)))
 
-/-- The operator norm bound `‖ω(g)‖ ≤ ‖e‖ * ‖Δ g‖`. -/
+/-- The operator norm bound $`\|\omega(g)\| \le \|e\| \cdot \|\Delta(g)\|`. -/
 theorem norm_weilRep_le : ‖weilRep e Δ hc g‖ ≤ ‖(vacuum : ReproducingModel β μ e)‖ * ‖Δ g‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
   rw [weilRep_apply_eq, weilOp_apply_eq, norm_smul, mul_comm ‖vacuum‖, mul_assoc]
   exact mul_le_mul_of_nonneg_left (norm_integrated_twist_le Δ g v) (norm_nonneg _)
 
-/-- For a first countable group `G`, the Weil representation is jointly continuous: the integral
-defining `ω(g) v` is Lipschitz in `v` uniformly in `g`, and continuous in `g` for fixed `v` by
-dominated convergence. -/
+/-- For a first countable group {lean}`G`, the Weil representation is jointly continuous: the
+integral defining $`\omega(g) v` is Lipschitz in $`v` uniformly in $`g`, and continuous in $`g` for
+fixed $`v` by dominated convergence. -/
 theorem continuous_weilRep [FirstCountableTopology G] :
     Continuous fun p : G × ReproducingModel β μ e ↦ weilRep e Δ hc p.1 p.2 := by
   let L (g : G) := (((heisenbergRep (β := β) (μ := μ) (e := e)).twist Δ g).integrated μ e).flip
@@ -363,9 +392,9 @@ theorem continuous_weilRep [FirstCountableTopology G] :
   refine h.congr fun p ↦ ?_
   simp [L, weilRep_apply_eq, weilOp_apply_eq]
 
-/-- Two bounded maps out of the model that agree on the moved translates `ω(g) ϱ(y) e` of the
-vacuum vector, for one `g`, are equal: `ω(g)` is invertible, and the maps composed with it agree
-on the translates `ϱ(y) e`. -/
+/-- Two bounded maps out of the model that agree on the moved translates $`\omega(g) \varrho(y) e`
+of the vacuum vector, for one {lean}`g`, are equal: $`\omega(g)` is invertible, and the maps
+composed with it agree on the translates $`\varrho(y) e`. -/
 theorem hom_ext_weilRep {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
     {L L' : ReproducingModel β μ e →L[ℂ] X}
     (h : ∀ y, L (weilRep e Δ hc g (heisenbergRep y vacuum)) =

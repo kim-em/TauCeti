@@ -6,68 +6,76 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completing the square for a weighted sum of squared distances
 
-In a real inner product space, a weighted sum `a ‖y‖² + b ‖x - y‖²` of the squared distances from
-`y` to the two points `0` and `x` is, as a function of `y`, a multiple of the squared distance
-from `y` to the weighted centre `(b / (a + b)) • x`, plus a constant:
+In a real inner product space, a weighted sum $`a \|y\|^2 + b \|x - y\|^2` of the squared distances
+from $`y` to the two points $`0` and $`x` is, as a function of $`y`, a multiple of the squared
+distance from $`y` to the weighted centre $`(b / (a + b)) \cdot x`, plus a constant:
 
-`a ‖y‖² + b ‖x - y‖² = (a + b) ‖y - (b / (a + b)) • x‖² + (a b / (a + b)) ‖x‖²`
+$`a \|y\|^2 + b \|x - y\|^2 = (a + b) \|y - (b / (a + b)) \cdot x\|^2 + (a b / (a + b)) \|x\|^2`
 
-whenever `a + b ≠ 0`. This is the identity behind products of Gaussians being Gaussians.
+whenever $`a + b \ne 0`. This is the identity behind products of Gaussians being Gaussians.
 
-Specialized to the weights `1 - t` and `t` for `t ∈ [0, 1]`, it is the identity
-`d(x, (1 - t) a + t b) ^ 2 + t (1 - t) d(a, b) ^ 2 = (1 - t) d(x, a) ^ 2 + t d(x, b) ^ 2`,
-which we record in `ℝ≥0∞` for use in extended-valued integral estimates.
+Specialized to the weights $`1 - t` and $`t` for $`t \in [0, 1]`, it is the identity
+$`d(x, (1 - t) a + t b)^2 + t (1 - t) d(a, b)^2 = (1 - t) d(x, a)^2 + t d(x, b)^2`,
+which we record in $`\mathbb{R}\ge0\infty` for use in extended-valued integral estimates.
 
-The squared norm of `‖x‖ • y - ‖x‖⁻¹ • x` also has the polynomial expansion
-`‖x‖² ‖y‖² - 2 ⟪x, y⟫ + 1` when `‖x‖ ≠ 0`. This normalized reflection identity is used in
-spherical inversion.
+The squared norm of $`\|x\| \cdot y - \|x\|^{-1} \cdot x` also has the polynomial expansion
+$`\|x\|^2 \|y\|^2 - 2 \langle x, y \rangle + 1` when $`\|x\| \ne 0`. This normalized reflection
+identity is used in spherical inversion.
 
-Along a line `t ↦ x + t • ξ`, the squared distance to a point `y` is the quadratic polynomial
-`‖x - y‖² + 2 ⟪ξ, x - y⟫ t + ‖ξ‖² t²` in `t`. Factoring `‖q - q₀‖²` out of `‖q - (q₀ + h)‖²` when
-`q ≠ q₀` writes the displaced squared distance in terms of the dimensionless quadratic perturbation
-`(2 ⟪q - q₀, h⟫ - ‖h‖²) / ‖q - q₀‖²`, bounded in absolute value by `2 (‖h‖ / δ) + (‖h‖ / δ)²`
-whenever `‖q - q₀‖ ≥ δ > 0`.
+Along a line $`t \mapsto x + t \cdot \xi`, the squared distance to a point $`y` is the quadratic
+polynomial $`\|x - y\|^2 + 2 \langle \xi, x - y \rangle t + \|\xi\|^2 t^2` in $`t`. Factoring
+$`\|q - q_0\|^2` out of $`\|q - (q_0 + h)\|^2` when $`q \ne q_0` writes the displaced squared
+distance in terms of the dimensionless quadratic perturbation
+$`(2 \langle q - q_0, h \rangle - \|h\|^2) / \|q - q_0\|^2`, bounded in absolute value by
+$`2 (\|h\| / \delta) + (\|h\| / \delta)^2` whenever $`\|q - q_0\| \ge \delta > 0`.
 
 ## Main declarations
 
-* `TauCeti.mul_norm_sq_add_mul_norm_sub_sq`: the completed-square identity above.
-* `TauCeti.sub_one_mul_norm_sub_center_sq`: the translated identity for weights `r` and `-1`
-  when the two reference points have squared separation `(r - 1) ^ 2 * ρ ^ 2`.
-* `TauCeti.norm_sq_div_two_add_norm_sub_sq_div`: its case `a = 1 / 2`, `b = 1 / (2τ)`. For
-  `τ > 0` this objective is minimized exactly at `x / (1 + τ)`, the proximal point of
-  `‖·‖² / 2` at `x`.
-* `TauCeti.norm_smul_add_smul_sq_of_add_eq_one`: for weights `a + b = 1`, the squared norm of
-  `a • x + b • y` is `a ‖x‖² + b ‖y‖² - a b ‖x - y‖²`.
-* `TauCeti.edist_smul_add_smul_sq_add`: the convex-combination form of the identity, for extended
-  distances.
-* `TauCeti.norm_sq_norm_smul_sub_inv_norm_smul`: the squared norm of the normalized reflection
-  vector as a polynomial.
-* `TauCeti.norm_add_smul_sub_sq`: the squared distance along a line as a quadratic polynomial.
-* `TauCeti.norm_smul_add_smul_sq_real_inner`: the squared norm of `a • x + b • y` as a quadratic
-  polynomial in `a` and `b`.
-* `TauCeti.monotoneOn_norm_smul_sub`: along a ray `t ↦ t • a`, `t ≥ 1`, the distance to a point
-  `b` with `‖b‖ ≤ ‖a‖` increases.
-* `TauCeti.norm_add_smul_sub_sq_sub_sq_of_inner_eq_zero`: along a line tangent at `q` to the sphere
-  `‖x - c‖ = R`, the function `‖x - c‖² - R²` is `t² ‖v‖²`.
-* `TauCeti.norm_sub_mul_inner_div_smul_sq_le`: if `‖h‖ ≠ 0` and `γ ‖r‖ ‖h‖ ≤ |⟪r, h⟫|` with
-  `γ ≥ 0`, then removing `ν ∈ [0, 2]` times the projection of `r` on `h` multiplies `‖r‖²` by
-  at most `1 - ν (2 - ν) γ²`.
-* `TauCeti.norm_sub_add_sq_eq`: the factored squared distance `‖q - (q₀ + h)‖²` for `q ≠ q₀`.
-* `TauCeti.abs_two_mul_inner_sub_norm_sq_div_le`: Cauchy–Schwarz bound on
-  `|(2 ⟪w, h⟫ - ‖h‖²) / ‖w‖²|` when `‖w‖ ≥ δ > 0`.
-* `TauCeti.norm_sub_le_add_div_sub_inner`: for unit vectors `a` and `ν`, the distance `‖a - ν‖`
-  is bounded by `η / 2 + 1 / η - 1 / η * ⟪ν, a⟫` for every `η > 0`.
-* `TauCeti.one_sub_div_mul_norm_sq_sub_le_norm_sub_sq`: if `‖q‖ ≤ a r` with `0 ≤ a ≤ L`, then
-  `(1 - a / L) ‖p‖² - (L - a) a r² ≤ ‖p - q‖²`.
-* `Finset.sum_mul_norm_sub_sq_eq` and `Finset.sum_mul_edist_sq_eq`: for finitely many points
-  `x i` and weights `w i` summing to `1`, the weighted sum of the squared distances from `y` is
-  the squared distance from `y` to the weighted mean `m = ∑ i, w i • x i` plus the weighted sum
-  of the squared distances from `m`. This is the weighted variance decomposition in a real inner
-  product space, of which the two-point identity above is the case of two points.
+* {forward}`TauCeti.mul_norm_sq_add_mul_norm_sub_sq`: the completed-square identity above.
+* {forward}`TauCeti.sub_one_mul_norm_sub_center_sq`: the translated identity for weights $`r` and
+  $`-1` when the two reference points have squared separation $`(r - 1)^2 \cdot \rho^2`.
+* {forward}`TauCeti.norm_sq_div_two_add_norm_sub_sq_div`: its case $`a = 1 / 2`, $`b = 1 / (2\tau)`.
+  For $`\tau > 0` this objective is minimized exactly at $`x / (1 + \tau)`, the proximal point of
+  $`\|\cdot\|^2 / 2` at $`x`.
+* {forward}`TauCeti.norm_smul_add_smul_sq_of_add_eq_one`: for weights $`a + b = 1`, the squared norm
+  of $`a \cdot x + b \cdot y` is $`a \|x\|^2 + b \|y\|^2 - a b \|x - y\|^2`.
+* {forward}`TauCeti.edist_smul_add_smul_sq_add`: the convex-combination form of the identity, for
+  extended distances.
+* {forward}`TauCeti.norm_sq_norm_smul_sub_inv_norm_smul`: the squared norm of the normalized
+  reflection vector as a polynomial.
+* {forward}`TauCeti.norm_add_smul_sub_sq`: the squared distance along a line as a quadratic
+  polynomial.
+* {forward}`TauCeti.norm_smul_add_smul_sq_real_inner`: the squared norm of $`a \cdot x + b \cdot y`
+  as a quadratic polynomial in $`a` and $`b`.
+* {forward}`TauCeti.monotoneOn_norm_smul_sub`: along a ray $`t \mapsto t \cdot a`, $`t \ge 1`, the
+  distance to a point $`b` with $`\|b\| \le \|a\|` increases.
+* {forward}`TauCeti.norm_add_smul_sub_sq_sub_sq_of_inner_eq_zero`: along a line tangent at $`q` to
+  the sphere $`\|x - c\| = R`, the function $`\|x - c\|^2 - R^2` is $`t^2 \|v\|^2`.
+* {forward}`TauCeti.norm_sub_mul_inner_div_smul_sq_le`: if $`\|h\| \ne 0` and
+  $`\gamma \|r\| \|h\| \le |\langle r, h \rangle|` with $`\gamma \ge 0`, then removing
+  $`\nu \in [0, 2]` times the projection of $`r` on $`h` multiplies $`\|r\|^2` by at most
+  $`1 - \nu (2 - \nu) \gamma^2`.
+* {forward}`TauCeti.norm_sub_add_sq_eq`: the factored squared distance $`\|q - (q_0 + h)\|^2` for
+  $`q \ne q_0`.
+* {forward}`TauCeti.abs_two_mul_inner_sub_norm_sq_div_le`: Cauchy–Schwarz bound on
+  $`|(2 \langle w, h \rangle - \|h\|^2) / \|w\|^2|` when $`\|w\| \ge \delta > 0`.
+* {forward}`TauCeti.norm_sub_le_add_div_sub_inner`: for unit vectors $`a` and $`\nu`, the distance
+  $`\|a - \nu\|` is bounded by $`\eta / 2 + 1 / \eta - 1 / \eta \cdot \langle \nu, a \rangle` for
+  every $`\eta > 0`.
+* {forward}`TauCeti.one_sub_div_mul_norm_sq_sub_le_norm_sub_sq`: if $`\|q\| \le a r` with
+  $`0 \le a \le L`, then $`(1 - a / L) \|p\|^2 - (L - a) a r^2 \le \|p - q\|^2`.
+* {forward}`Finset.sum_mul_norm_sub_sq_eq` and {forward}`Finset.sum_mul_edist_sq_eq`: for finitely
+  many points $`x_i` and weights $`w_i` summing to $`1`, the weighted sum of the squared distances
+  from $`y` is the squared distance from $`y` to the weighted mean $`m = \sum_i w_i \cdot x_i` plus
+  the weighted sum of the squared distances from $`m`. This is the weighted variance decomposition
+  in a real inner product space, of which the two-point identity above is the case of two points.
 -/
 
 public section
@@ -80,25 +88,26 @@ open scoped RealInnerProductSpace
 
 variable {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The squared seminorm of `‖x‖ • y - x / ‖x‖` expands to a polynomial in `x` and `y`.
-Its seminorm is `‖x‖ ‖y - x*‖` for the reflection `x* = x / ‖x‖²` of `x` through the unit
-sphere. The polynomial is defined at `x = 0` as well. -/
+/-- The squared seminorm of $`\|x\| \cdot y - x / \|x\|` expands to a polynomial in {lean}`x` and
+{lean}`y`. Its seminorm is $`\|x\| \|y - x\cdot\|` for the reflection $`x^* = x / \|x\|^2` of
+{lean}`x` through the unit sphere. The polynomial is defined at $`x = 0` as well. -/
 theorem norm_sq_norm_smul_sub_inv_norm_smul {x : F} (hx : ‖x‖ ≠ 0) (y : F) :
     ‖‖x‖ • y - ‖x‖⁻¹ • x‖ ^ 2 = ‖x‖ ^ 2 * ‖y‖ ^ 2 - 2 * ⟪x, y⟫ + 1 := by
   rw [norm_sub_sq_real, real_inner_smul_left, real_inner_smul_right, real_inner_comm x y]
   simp only [norm_smul, Real.norm_eq_abs, abs_norm, abs_inv, mul_pow, inv_pow]
   field_simp
 
-/-- Along the line `t ↦ x + t • ξ`, the squared distance to `y` is the quadratic polynomial
-`‖x - y‖ ^ 2 + 2 * ⟪ξ, x - y⟫ * t + ‖ξ‖ ^ 2 * t ^ 2` in `t`. -/
+/-- Along the line $`t \mapsto x + t \cdot \xi`, the squared distance to {lean}`y` is the quadratic
+polynomial {lean}`‖x - y‖ ^ 2 + 2 * ⟪ξ, x - y⟫ * t + ‖ξ‖ ^ 2 * t ^ 2` in {lean}`t`. -/
 theorem norm_add_smul_sub_sq (x ξ y : F) (t : ℝ) :
     ‖x + t • ξ - y‖ ^ 2 = ‖x - y‖ ^ 2 + 2 * ⟪ξ, x - y⟫ * t + ‖ξ‖ ^ 2 * t ^ 2 := by
   rw [add_sub_right_comm, norm_add_sq_real, real_inner_smul_right, real_inner_comm, norm_smul,
     mul_pow, Real.norm_eq_abs, sq_abs]
   ring
 
-/-- **Tangent lines to a sphere.** If `‖q - c‖ = R` and `v ⊥ q - c`, then along the tangent line
-`q + t v` the function `‖x - c‖² - R²`, which defines the sphere, is `t² ‖v‖²`. -/
+/-- *Tangent lines to a sphere.* If $`\|q - c\| = R` and $`v \bot q - c`, then along the tangent
+line {lean}`q + t • v` the function $`\|x - c\|^2 - R^2`, which defines the sphere, is
+$`t^2 \|v\|^2`. -/
 theorem norm_add_smul_sub_sq_sub_sq_of_inner_eq_zero {c q v : F} {R : ℝ} (hq : ‖q - c‖ = R)
     (hv : ⟪q - c, v⟫ = 0) (t : ℝ) :
     ‖q + t • v - c‖ ^ 2 - R ^ 2 = t ^ 2 * ‖v‖ ^ 2 := by
@@ -106,9 +115,10 @@ theorem norm_add_smul_sub_sq_sub_sq_of_inner_eq_zero {c q v : F} {R : ℝ} (hq :
   ring
 
 /-- A shrunken projection step along a correlated direction contracts the squared norm. If
-`‖h‖ ≠ 0` and `γ ‖r‖ ‖h‖ ≤ |⟪r, h⟫|` with `γ ≥ 0`, then for `0 ≤ ν ≤ 2` the step
-`r - ν (⟪r, h⟫ / ‖h‖²) h`, which removes `ν` times the projection of `r` on `h`, has squared
-norm at most `(1 - ν (2 - ν) γ²) ‖r‖²`. -/
+$`\|h\| \ne 0` and $`\gamma \|r\| \|h\| \le |\langle r, h \rangle|` with $`\gamma \ge 0`, then for
+$`0 \le \nu \le 2` the step $`r - \nu (\langle r, h \rangle / \|h\|^2) h`, which removes {lean}`ν`
+times the projection of {lean}`r` on {lean}`h`, has squared norm at most
+$`(1 - \nu (2 - \nu) \gamma^2) \|r\|^2`. -/
 theorem norm_sub_mul_inner_div_smul_sq_le {r h : F} {γ ν : ℝ} (hγ : 0 ≤ γ) (hν : 0 ≤ ν)
     (hν2 : ν ≤ 2) (hcorr : γ * ‖r‖ * ‖h‖ ≤ |⟪r, h⟫|) (hh : ‖h‖ ≠ 0) :
     ‖r - (ν * (⟪r, h⟫ / ‖h‖ ^ 2)) • h‖ ^ 2 ≤ (1 - ν * (2 - ν) * γ ^ 2) * ‖r‖ ^ 2 := by
@@ -131,8 +141,8 @@ theorem norm_sub_mul_inner_div_smul_sq_le {r h : F} {γ ν : ℝ} (hγ : 0 ≤ �
   rw [hid]
   linarith
 
-/-- The squared norm of a linear combination `a • x + b • y` is a quadratic polynomial in the
-coefficients. -/
+/-- The squared norm of a linear combination $`a \cdot x + b \cdot y` is a quadratic polynomial in
+the coefficients. -/
 theorem norm_smul_add_smul_sq_real_inner (a b : ℝ) (x y : F) :
     ‖a • x + b • y‖ ^ 2 = a ^ 2 * ‖x‖ ^ 2 + 2 * (a * b) * ⟪x, y⟫ + b ^ 2 * ‖y‖ ^ 2 := by
   simp only [norm_add_sq_real, real_inner_smul_left, real_inner_smul_right, norm_smul,
@@ -157,7 +167,7 @@ theorem monotone_inner_add_smul_self_right (a u : F) :
   simp only [inner_add_smul_self_right]
   gcongr
 
-/-- The inner product with a direction vector of nonzero seminorm, `‖u‖ ≠ 0`, is strictly
+/-- The inner product with a direction vector of nonzero seminorm, $`\|u\| \ne 0`, is strictly
 monotone along an affine line. -/
 theorem strictMono_inner_add_smul_self_right (a : F) {u : F} (hu : ‖u‖ ≠ 0) :
     StrictMono fun t : ℝ ↦ inner ℝ (a + t • u) u := by
@@ -178,8 +188,8 @@ theorem monotoneOn_norm_add_smul_of_inner_nonneg {a u : F} (hout : 0 ≤ inner �
     mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hs hst 2) (sq_nonneg _)
   exact add_le_add (add_le_add_right hlinear _) hquad
 
-/-- Along the ray `t ↦ t • a`, the distance `‖t • a - b‖` to a point `b` with `‖b‖ ≤ ‖a‖`
-increases for `t ≥ 1`. -/
+/-- Along the ray $`t \mapsto t \cdot a`, the distance $`\|t \cdot a - b\|` to a point {lean}`b`
+with $`\|b\| \le \|a\|` increases for $`t \ge 1`. -/
 theorem monotoneOn_norm_smul_sub {a b : F} (hab : ‖b‖ ≤ ‖a‖) :
     MonotoneOn (fun t : ℝ ↦ ‖t • a - b‖) (Set.Ici 1) := by
   have hab' : ⟪a, b⟫ ≤ ‖a‖ ^ 2 :=
@@ -202,7 +212,7 @@ theorem norm_le_norm_add_smul_of_inner_nonneg {a u : F} (hout : 0 ≤ inner ℝ 
   simpa only [zero_smul, add_zero] using
     monotoneOn_norm_add_smul_of_inner_nonneg hout Set.self_mem_Ici hs hs
 
-/-- `-2 t ≤ a² / 2 + 2 t² / a²` for `t = ⟪g, ε⟫` and `a = ‖g‖`. -/
+/-- $`-2 t \le a^2 / 2 + 2 t^2 / a^2` for $`t = \langle g, \varepsilon \rangle` and $`a = \|g\|`. -/
 theorem neg_two_mul_inner_le (g ε : F) :
     -2 * ⟪g, ε⟫ ≤ ‖g‖ ^ 2 / 2 + 2 * (⟪g, ε⟫ ^ 2 / ‖g‖ ^ 2) := by
   by_cases hg' : ‖g‖ = 0
@@ -218,8 +228,8 @@ theorem neg_two_mul_inner_le (g ε : F) :
     ring
   linarith
 
-/-- **Completing the square** for a weighted sum of squared distances: if `a + b ≠ 0`, then
-`a ‖y‖² + b ‖x - y‖² = (a + b) ‖y - (b / (a + b)) • x‖² + (a b / (a + b)) ‖x‖²`. -/
+/-- *Completing the square* for a weighted sum of squared distances: if $`a + b \ne 0`, then
+$`a \|y\|^2 + b \|x - y\|^2 = (a + b) \|y - (b / (a + b)) \cdot x\|^2 + (a b / (a + b)) \|x\|^2`. -/
 theorem mul_norm_sq_add_mul_norm_sub_sq {a b : ℝ} (hab : a + b ≠ 0) (x y : F) :
     a * ‖y‖ ^ 2 + b * ‖x - y‖ ^ 2 =
       (a + b) * ‖y - (b / (a + b)) • x‖ ^ 2 + a * b / (a + b) * ‖x‖ ^ 2 := by
@@ -228,8 +238,8 @@ theorem mul_norm_sq_add_mul_norm_sub_sq {a b : ℝ} (hab : a + b ≠ 0) (x y : F
   field_simp
   ring
 
-/-- The completed square for the weighted difference between the squared distances to `a`
-and `b`, when their squared separation is `(r - 1) ^ 2 * ρ ^ 2`. -/
+/-- The completed square for the weighted difference between the squared distances to {lean}`a`
+and {lean}`b`, when their squared separation is $`(r - 1)^2 \cdot \rho^2`. -/
 theorem sub_one_mul_norm_sub_center_sq (x a b : F) (ρ r : ℝ)
     (hr : r - 1 ≠ 0) (hab : ‖b - a‖ ^ 2 = (r - 1) ^ 2 * ρ ^ 2) :
     (r - 1) * ‖x - (a + (-1 / (r - 1)) • (b - a))‖ ^ 2 =
@@ -246,9 +256,9 @@ theorem sub_one_mul_norm_sub_center_sq (x a b : F) (ρ r : ℝ)
   rw [hconst] at h
   linarith only [h]
 
-/-- **Completing the square** for `‖y‖² / 2 + ‖x - y‖² / (2τ)`: if `τ ≠ 0` and `1 + τ ≠ 0`, it is
-`‖x‖² / (2 (1 + τ))` plus `(1 + τ) / (2τ)` times the squared distance from `y` to
-`x / (1 + τ)`. -/
+/-- *Completing the square* for $`\|y\|^2 / 2 + \|x - y\|^2 / (2\tau)`: if $`\tau \ne 0` and
+$`1 + \tau \ne 0`, it is $`\|x\|^2 / (2 (1 + \tau))` plus $`(1 + \tau) / (2\tau)` times the squared
+distance from {lean}`y` to $`x / (1 + \tau)`. -/
 theorem norm_sq_div_two_add_norm_sub_sq_div {τ : ℝ} (hτ : τ ≠ 0) (hτ' : 1 + τ ≠ 0) (x y : F) :
     ‖y‖ ^ 2 / 2 + ‖x - y‖ ^ 2 / (2 * τ) =
       ‖x‖ ^ 2 / (2 * (1 + τ)) + (1 + τ) / (2 * τ) * ‖y - (1 + τ)⁻¹ • x‖ ^ 2 := by
@@ -260,8 +270,8 @@ theorem norm_sq_div_two_add_norm_sub_sq_div {τ : ℝ} (hτ : τ ≠ 0) (hτ' : 
   field_simp at h ⊢
   linear_combination h
 
-/-- For weights `a` and `b` summing to `1`, the squared norm of the affine combination
-`a • x + b • y` is `a * ‖x‖ ^ 2 + b * ‖y‖ ^ 2 - a * b * ‖x - y‖ ^ 2`. -/
+/-- For weights {lean}`a` and {lean}`b` summing to $`1`, the squared norm of the affine combination
+$`a \cdot x + b \cdot y` is $`a \cdot \|x\|^2 + b \cdot \|y\|^2 - a \cdot b \cdot \|x - y\|^2`. -/
 theorem norm_smul_add_smul_sq_of_add_eq_one {a b : ℝ} (hab : a + b = 1) (x y : F) :
     ‖a • x + b • y‖ ^ 2 = a * ‖x‖ ^ 2 + b * ‖y‖ ^ 2 - a * b * ‖x - y‖ ^ 2 := by
   rw [norm_add_sq_real, norm_sub_sq_real, norm_smul, norm_smul,
@@ -269,8 +279,9 @@ theorem norm_smul_add_smul_sq_of_add_eq_one {a b : ℝ} (hab : a + b = 1) (x y :
   simp only [Real.norm_eq_abs, mul_pow, sq_abs]
   linear_combination (a * ‖x‖ ^ 2 + b * ‖y‖ ^ 2) * hab
 
-/-- The completed square at the weights `1 - t` and `t`, for extended distances: for `t ∈ [0, 1]`,
-`d(x, (1 - t) a + t b) ^ 2 + t (1 - t) d(a, b) ^ 2 = (1 - t) d(x, a) ^ 2 + t d(x, b) ^ 2`. -/
+/-- The completed square at the weights $`1 - t` and {lean}`t`, for extended distances: for
+$`t \in [0, 1]`, $`d(x, (1 - t) a + t b)^2 + t (1 - t) d(a, b)^2 = (1 - t) d(x, a)^2 + t d(x, b)^2`.
+-/
 theorem edist_smul_add_smul_sq_add {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) (x a b : F) :
     edist x ((1 - t) • a + t • b) ^ 2 + ENNReal.ofReal (t * (1 - t)) * edist a b ^ 2 =
       ENNReal.ofReal (1 - t) * edist x a ^ 2 + ENNReal.ofReal t * edist x b ^ 2 := by
@@ -288,9 +299,9 @@ theorem edist_smul_add_smul_sq_add {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) (x
   congr 1
   linarith
 
-/-- For unit vectors `a` and `ν` and `η > 0`, `‖a - ν‖ ≤ η / 2 + 1 / η - 1 / η * ⟪ν, a⟫`. The
-distance between two unit vectors is thus bounded by a constant plus a multiple of the deficit
-`1 - ⟪ν, a⟫` of their inner product. -/
+/-- For unit vectors {lean}`a` and {lean}`ν` and $`\eta > 0`,
+{lean}`‖a - ν‖ ≤ η / 2 + 1 / η - 1 / η * ⟪ν, a⟫`. The distance between two unit vectors is thus
+bounded by a constant plus a multiple of the deficit {lean}`1 - ⟪ν, a⟫` of their inner product. -/
 theorem norm_sub_le_add_div_sub_inner {a ν : F} {η : ℝ} (ha : ‖a‖ = 1) (hν : ‖ν‖ = 1)
     (hη : 0 < η) : ‖a - ν‖ ≤ η / 2 + 1 / η - 1 / η * ⟪ν, a⟫ := by
   -- For unit vectors, `‖a - ν‖² = 2 (1 - ⟪a, ν⟫)`, and `2 η ‖a - ν‖ ≤ η² + ‖a - ν‖²`.
@@ -302,9 +313,9 @@ theorem norm_sub_le_add_div_sub_inner {a ν : F} {η : ℝ} (ha : ‖a‖ = 1) (
   rw [heq, le_div_iff₀ (by positivity)]
   nlinarith [sq_nonneg (‖a - ν‖ - η)]
 
-/-- **A lower bound for `‖p - q‖²` when `q` is small.** If `‖q‖ ≤ a r` with `0 ≤ a ≤ L`, then
-`(1 - a / L) ‖p‖² - (L - a) a r² ≤ ‖p - q‖²`. After multiplying by `L a`, the difference of
-the two sides is at least the square `(a ‖p‖ - L ‖q‖)²`. -/
+/-- *A lower bound for $`\|p - q\|^2` when {lean}`q` is small.* If $`\|q\| \le a r` with
+$`0 \le a \le L`, then $`(1 - a / L) \|p\|^2 - (L - a) a r^2 \le \|p - q\|^2`. After multiplying by
+{lean}`L * a`, the difference of the two sides is at least the square $`(a \|p\| - L \|q\|)^2`. -/
 theorem one_sub_div_mul_norm_sq_sub_le_norm_sub_sq {a L r : ℝ} (ha0 : 0 ≤ a) (haL : a ≤ L)
     {p q : F} (hq : ‖q‖ ≤ a * r) :
     (1 - a / L) * ‖p‖ ^ 2 - (L - a) * a * r ^ 2 ≤ ‖p - q‖ ^ 2 := by
@@ -331,8 +342,8 @@ theorem one_sub_div_mul_norm_sq_sub_le_norm_sub_sq {a L r : ℝ} (ha0 : 0 ≤ a)
   rw [hsplit]
   nlinarith
 
-/-- Factoring out `‖q - q₀‖²` from the squared distance to a displaced point `q₀ + h` when
-`q ≠ q₀`. -/
+/-- Factoring out $`\|q - q_0\|^2` from the squared distance to a displaced point $`q_0 + h` when
+$`q \ne q_0`. -/
 theorem norm_sub_add_sq_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {q q₀ : E} (hq : q ≠ q₀) (h : E) :
     ‖q - (q₀ + h)‖ ^ 2 =
@@ -341,8 +352,8 @@ theorem norm_sub_add_sq_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
   rw [sub_add_eq_sub_sub, norm_sub_sq_real, mul_sub, mul_one, mul_div_cancel₀ _ hw]
   ring
 
-/-- Uniform Cauchy–Schwarz bound on the dimensionless perturbation `(2 ⟪w, h⟫ - ‖h‖²) / ‖w‖²`
-when `‖w‖ ≥ δ > 0`. -/
+/-- Uniform Cauchy–Schwarz bound on the dimensionless perturbation
+$`(2 \langle w, h \rangle - \|h\|^2) / \|w\|^2` when $`\|w\| \ge \delta > 0`. -/
 theorem abs_two_mul_inner_sub_norm_sq_div_le {w h : F} {δ : ℝ} (hδ : 0 < δ) (hw : δ ≤ ‖w‖) :
     |(2 * ⟪w, h⟫ - ‖h‖ ^ 2) / ‖w‖ ^ 2| ≤ 2 * (‖h‖ / δ) + (‖h‖ / δ) ^ 2 := by
   have hw₀ : 0 < ‖w‖ := hδ.trans_le hw
@@ -368,10 +379,11 @@ open scoped RealInnerProductSpace
 
 variable {ι F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The weighted variance decomposition** in a real inner product space. If the weights `w i`
-sum to `1` over `s`, then for every `y` the weighted sum `∑ i ∈ s, w i * ‖y - x i‖ ^ 2` equals
-`‖y - m‖ ^ 2 + ∑ i ∈ s, w i * ‖m - x i‖ ^ 2`, where `m = ∑ i ∈ s, w i • x i` is the weighted
-mean of the `x i`. The weights may be negative. -/
+/-- *The weighted variance decomposition* in a real inner product space. If the weights $`w_i` sum
+to $`1` over {lean}`s`, then for every {lean}`y` the weighted sum
+{lean}`∑ i ∈ s, w i * ‖y - x i‖ ^ 2` equals $`\|y - m\|^2 + \sum_{i \in s} w_i \|m - x_i\|^2`, where
+$`m = \sum_{i \in s} w_i \cdot x_i` is the weighted mean of the $`x_i`. The weights may be negative.
+-/
 theorem sum_mul_norm_sub_sq_eq (s : Finset ι) {w : ι → ℝ} (hw : ∑ i ∈ s, w i = 1) (y : F)
     (x : ι → F) :
     ∑ i ∈ s, w i * ‖y - x i‖ ^ 2 =
@@ -388,11 +400,11 @@ theorem sum_mul_norm_sub_sq_eq (s : Finset ι) {w : ι → ℝ} (hw : ∑ i ∈ 
     ← mul_sum, ← inner_sum, hdev, inner_zero_right]
   ring
 
-/-- **The weighted variance decomposition** for extended distances. If the nonnegative weights
-`w i` sum to `1` over `s`, then for every `y`,
-`∑ i ∈ s, w i * d(y, x i) ^ 2 = d(y, m) ^ 2 + ∑ i ∈ s, w i * d(m, x i) ^ 2`, where
-`m = ∑ i ∈ s, w i • x i` is the weighted mean of the `x i`. This is the form in which the
-identity enters lower Lebesgue integrals. -/
+/-- *The weighted variance decomposition* for extended distances. If the nonnegative weights $`w_i`
+sum to $`1` over {lean}`s`, then for every {lean}`y`,
+$`\sum_{i \in s} w_i \, d(y, x_i)^2 = d(y, m)^2 + \sum_{i \in s} w_i \, d(m, x_i)^2`, where
+$`m = \sum_{i \in s} w_i \cdot x_i` is the weighted mean of the $`x_i`. This is the form in which
+the identity enters lower Lebesgue integrals. -/
 theorem sum_mul_edist_sq_eq (s : Finset ι) {w : ι → ℝ≥0} (hw : ∑ i ∈ s, w i = 1) (y : F)
     (x : ι → F) :
     ∑ i ∈ s, (w i : ℝ≥0∞) * edist y (x i) ^ 2 =

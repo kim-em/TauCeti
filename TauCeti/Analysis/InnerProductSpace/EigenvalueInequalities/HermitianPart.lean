@@ -11,39 +11,46 @@ import TauCeti.Analysis.InnerProductSpace.Positive.Definite
 import TauCeti.Analysis.InnerProductSpace.SchurHorn
 import TauCeti.Analysis.Matrix.Eigenvalues.Schur.Basic
 import TauCeti.RingTheory.Polynomial.Vieta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ky Fan's majorization of the real parts of eigenvalues
 
-Let `T` be an endomorphism of a finite-dimensional inner product space `E` over `𝕜 = ℝ, ℂ`, and
-let `H` be its Hermitian part, the symmetric operator with `2 • H = T + T†`. If the
-characteristic polynomial of `T` splits with roots `α₀, …, αₙ₋₁`, the tuple of real parts
-`(re αⱼ)ⱼ` is majorized by the eigenvalues of `H`: it lies in the convex hull of the
-rearrangements of the eigenvalues of `H`. The same holds when `α` enumerates `finrank 𝕜 E`
-characteristic roots with multiplicity, which forces the characteristic polynomial to split; over
-`ℂ` this covers every enumeration of the eigenvalues of `T`.
+Let $`T` be an endomorphism of a finite-dimensional inner product space $`E` over
+$`\mathbb{k} = \mathbb{R}, \mathbb{C}`, and let $`H` be its Hermitian part, the symmetric operator
+with $`2 \cdot H = T + T^\dagger`. If the characteristic polynomial of $`T` splits with roots
+$`\alpha_0, \ldots, \alpha_{n-1}`, the tuple of real parts $`(re \alpha_j)_j` is majorized by the
+eigenvalues of $`H`: it lies in the convex hull of the rearrangements of the eigenvalues of $`H`.
+The same holds when $`\alpha` enumerates $`\operatorname{finrank}(\mathbb{k}, E)` characteristic
+roots with multiplicity, which forces the characteristic polynomial to split; over $`\mathbb{C}`
+this covers every enumeration of the eigenvalues of $`T`.
 
-In an orthonormal basis that triangularizes `T` with diagonal `α`, the diagonal entries of `H`
-have real parts `re αⱼ`; the statement is therefore Schur's theorem on the diagonal of a
+In an orthonormal basis that triangularizes $`T` with diagonal $`\alpha`, the diagonal entries of
+$`H` have real parts $`re \alpha_j`; the statement is therefore Schur's theorem on the diagonal of a
 symmetric operator, transported along Schur triangularization. Concretely, the proof takes the
-triangularizing basis from `LinearMap.exists_orthonormalBasis_isUpperTriangular_diag_iff`,
-compares the real quadratic forms of `H` and `T` using
-`ContinuousLinearMap.re_inner_two_inv_smul_add_adjoint_apply`, and concludes with Schur's
-diagonal theorem `LinearMap.IsSymmetric.re_inner_apply_self_mem_convexHull_eigenvalues_comp_perm`.
+triangularizing basis from {name}`LinearMap.exists_orthonormalBasis_isUpperTriangular_diag_iff`,
+compares the real quadratic forms of $`H` and $`T` using
+{name}`ContinuousLinearMap.re_inner_two_inv_smul_add_adjoint_apply`, and concludes with Schur's
+diagonal theorem
+{name}`LinearMap.IsSymmetric.re_inner_apply_self_mem_convexHull_eigenvalues_comp_perm`.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.re_eigenvalues_mem_convexHull_of_charpoly_eq_prod`: Ky Fan's
-  majorization over `𝕜`, for an operator whose characteristic polynomial is `∏ (X - αⱼ)`.
-* `LinearMap.IsSymmetric.re_eigenvalues_mem_convexHull`: **Ky Fan's real-part majorization**
-  over `𝕜`, for an enumeration of `finrank 𝕜 E` characteristic roots with multiplicity.
+* {forward}`LinearMap.IsSymmetric.re_eigenvalues_mem_convexHull_of_charpoly_eq_prod`: Ky Fan's
+  majorization over $`\mathbb{k}`, for an operator whose characteristic polynomial is
+  $`\prod (X - \alpha_j)`.
+* {forward}`LinearMap.IsSymmetric.re_eigenvalues_mem_convexHull`: *Ky Fan's real-part majorization*
+  over $`\mathbb{k}`, for an enumeration of $`\operatorname{finrank}(\mathbb{k}, E)` characteristic
+  roots with multiplicity.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997:
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997:
   Proposition III.5.3 (p. 74).
 * K. Fan, *Maximum properties and inequalities for the eigenvalues of completely continuous
-  operators*, Proc. Nat. Acad. Sci. U.S.A. **37** (1951), 760–766.
+  operators*, Proc. Nat. Acad. Sci. U.S.A. *37* (1951), 760–766.
 -/
 
 public section
@@ -56,9 +63,10 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E]
 
-/-- **Ky Fan's majorization of real parts.** Let `H` be the Hermitian part of `T`, given by
-`2 • H = T + T†`. If the characteristic polynomial of `T` is `∏ⱼ (X - αⱼ)`, the real parts
-`re αⱼ` lie in the convex hull of the rearrangements of the eigenvalues of `H`. -/
+/-- *Ky Fan's majorization of real parts.* Let {lean}`H` be the Hermitian part of {lean}`T`, given
+by $`2 \cdot H = T + T^\dagger`. If the characteristic polynomial of {lean}`T` is
+$`\prod_j (X - \alpha_j)`, the real parts $`re \alpha_j` lie in the convex hull of the
+rearrangements of the eigenvalues of {lean}`H`. -/
 theorem re_eigenvalues_mem_convexHull_of_charpoly_eq_prod {T H : E →ₗ[𝕜] E}
     (hH : H.IsSymmetric) (hHT : (2 : 𝕜) • H = T + adjoint T) {n : ℕ} (hn : finrank 𝕜 E = n)
     {α : Fin n → 𝕜} (hα : T.charpoly = ∏ j, (X - C (α j))) :
@@ -78,10 +86,11 @@ theorem re_eigenvalues_mem_convexHull_of_charpoly_eq_prod {T H : E →ₗ[𝕜] 
     simp [hre, ← hdiag, toMatrix_apply, OrthonormalBasis.repr_apply_apply]
   simpa only [hdiag'] using hH.re_inner_apply_self_mem_convexHull_eigenvalues_comp_perm hn e
 
-/-- **Ky Fan's real-part majorization.** Let `H` be the Hermitian part of `T`, given by
-`2 • H = T + T†`. If `α` enumerates `finrank 𝕜 E` roots of the characteristic polynomial of `T`
-with multiplicity, the real parts `re αⱼ` lie in the convex hull of the rearrangements of the
-eigenvalues of `H`. Over `ℂ` this applies to every enumeration of the eigenvalues of `T`. -/
+/-- *Ky Fan's real-part majorization.* Let {lean}`H` be the Hermitian part of {lean}`T`, given by
+$`2 \cdot H = T + T^\dagger`. If {lean}`α` enumerates {lean}`finrank 𝕜 E` roots of the
+characteristic polynomial of {lean}`T` with multiplicity, the real parts $`re \alpha_j` lie in the
+convex hull of the rearrangements of the eigenvalues of {lean}`H`. Over $`\mathbb{C}` this applies
+to every enumeration of the eigenvalues of {lean}`T`. -/
 theorem re_eigenvalues_mem_convexHull {T H : E →ₗ[𝕜] E} (hH : H.IsSymmetric)
     (hHT : (2 : 𝕜) • H = T + adjoint T) {n : ℕ} (hn : finrank 𝕜 E = n) {α : Fin n → 𝕜}
     (hα : Multiset.map α Finset.univ.val = T.charpoly.roots) :

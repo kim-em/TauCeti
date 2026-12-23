@@ -10,26 +10,30 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.MetricSpace.Holder
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder difference estimates near the diagonal
 
-For `α ≤ 1`, these lemmas express local `α`-Hölder bounds as asymptotic estimates
-`φ z - φ w = O(dist z w ^ α)` along `𝓝 z₀ ×ˢ 𝓝 z₀`, the form taken by the hypotheses of
-Mathlib's `FormalMultilinearSeries.taylorComp_sub_taylorComp_isBigO`, and convert such an
-estimate back into a Hölder bound on a ball.
+For $`\alpha \le 1`, these lemmas express local $`\alpha`-Hölder bounds as asymptotic estimates
+$`\varphi z - \varphi w = O(\operatorname{dist} z w^{\alpha})` along the product filter
+$`\mathcal{N}(z_0) \times \mathcal{N}(z_0)`, the form taken by the hypotheses of Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno")}`FormalMultilinearSeries.taylorComp_sub_taylorComp_isBigO`,
+and convert such an estimate back into a Hölder bound on a ball.
 
 ## Main results
 
-* `TauCeti.isBigO_sub_dist_rpow`: the difference of two points.
-* `HasStrictFDerivAt.isBigO_sub_dist_rpow`, `ContDiffAt.isBigO_sub_dist_rpow`: the differences of
-  a map that is strictly differentiable, or `C^n` with `n ≠ 0`, at `z₀`.
-* `HolderOnWith.isBigO_comp_sub_dist_rpow_of_lipschitzOnWith`: an eventual Lipschitz bound
+* {forward}`TauCeti.isBigO_sub_dist_rpow`: the difference of two points.
+* {forward}`HasStrictFDerivAt.isBigO_sub_dist_rpow`, {forward}`ContDiffAt.isBigO_sub_dist_rpow`: the
+  differences of a map that is strictly differentiable, or $`C^n` with $`n \ne 0`, at $`z_0`.
+* {forward}`HolderOnWith.isBigO_comp_sub_dist_rpow_of_lipschitzOnWith`: an eventual Lipschitz bound
   for the inner map and a Hölder bound for the outer map control differences along a
   product filter.
-* `HolderOnWith.isBigO_comp_sub_dist_rpow`: the same for `τ` that is `C^1` at `z₀`.
-* `Asymptotics.IsBigO.exists_holderOnWith_ball`: conversely, such an estimate gives a Hölder bound
-  on a ball around `z₀`.
+* {forward}`HolderOnWith.isBigO_comp_sub_dist_rpow`: the same for $`\tau` that is $`C^1` at $`z_0`.
+* {forward}`Asymptotics.IsBigO.exists_holderOnWith_ball`: conversely, such an estimate gives a
+  Hölder bound on a ball around $`z_0`.
 -/
 
 public section
@@ -39,7 +43,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- Near the diagonal, the difference of two points is `O(‖z - w‖ ^ α)` for `α ≤ 1`. -/
+/-- Near the diagonal, the difference of two points is $`O(\|z - w\|^{\alpha})` for $`\alpha \le 1`.
+-/
 theorem isBigO_sub_dist_rpow {E : Type*} [SeminormedAddCommGroup E] {α : ℝ≥0} (hα : α ≤ 1)
     (z₀ : E) :
     (fun a : E × E ↦ a.1 - a.2) =O[𝓝 z₀ ×ˢ 𝓝 z₀] fun a ↦ dist a.1 a.2 ^ (α : ℝ) := by
@@ -53,8 +58,8 @@ theorem isBigO_sub_dist_rpow {E : Type*} [SeminormedAddCommGroup E] {α : ℝ≥
 
 end TauCeti
 
-/-- A map that is strictly differentiable at `z₀` has differences `O(‖z - w‖ ^ α)` near
-`(z₀, z₀)` for `α ≤ 1`. -/
+/-- A map that is strictly differentiable at {lean}`z₀` has differences $`O(\|z - w\|^{\alpha})`
+near $`(z_0, z_0)` for $`\alpha \le 1`. -/
 theorem HasStrictFDerivAt.isBigO_sub_dist_rpow {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {φ : E → F} {φ' : E →L[𝕜] F} {z₀ : E} (hφ : HasStrictFDerivAt φ φ' z₀)
@@ -65,8 +70,8 @@ theorem HasStrictFDerivAt.isBigO_sub_dist_rpow {𝕜 : Type*} [NontriviallyNorme
   rw [nhds_prod_eq]
   exact TauCeti.isBigO_sub_dist_rpow hα z₀
 
-/-- A map that is `C^n` at `z₀`, for some `n ≠ 0`, has differences `O(‖z - w‖ ^ α)` near
-`(z₀, z₀)` for `α ≤ 1`. -/
+/-- A map that is $`C^n` at {lean}`z₀`, for some $`n \ne 0`, has differences
+$`O(\|z - w\|^{\alpha})` near $`(z_0, z_0)` for $`\alpha \le 1`. -/
 theorem ContDiffAt.isBigO_sub_dist_rpow {𝕜 : Type*} [RCLike 𝕜] {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {φ : E → F} {z₀ : E} {n : WithTop ℕ∞} (hφ : ContDiffAt 𝕜 n φ z₀) (hn : n ≠ 0)
@@ -74,9 +79,9 @@ theorem ContDiffAt.isBigO_sub_dist_rpow {𝕜 : Type*} [RCLike 𝕜] {E F : Type
     (fun a : E × E ↦ φ a.1 - φ a.2) =O[𝓝 z₀ ×ˢ 𝓝 z₀] fun a ↦ dist a.1 a.2 ^ (α : ℝ) :=
   (hφ.hasStrictFDerivAt_fderiv hn).isBigO_sub_dist_rpow hα
 
-/-- A map `ψ` that is `α`-Hölder on a set `K`, composed with a map `τ` that is eventually Lipschitz
-for a filter and eventually maps into `K`, has differences `O(dist z w ^ α)` along the product
-of that filter with itself. -/
+/-- A map {lean}`ψ` that is {lean}`α`-Hölder on a set {lean}`K`, composed with a map {lean}`τ` that
+is eventually Lipschitz for a filter and eventually maps into {lean}`K`, has differences
+$`O(\operatorname{dist} z w^{\alpha})` along the product of that filter with itself. -/
 theorem HolderOnWith.isBigO_comp_sub_dist_rpow_of_lipschitzOnWith {X Y G : Type*}
     [PseudoMetricSpace X] [PseudoMetricSpace Y] [SeminormedAddCommGroup G] {ψ : Y → G}
     {C α : ℝ≥0} {K : Set Y} (hH : HolderOnWith C α ψ K) {τ : X → Y} {l : Filter X} {L : ℝ≥0}
@@ -91,8 +96,9 @@ theorem HolderOnWith.isBigO_comp_sub_dist_rpow_of_lipschitzOnWith {X Y G : Type*
   gcongr
   exact hτ.dist_le_mul _ ha.1.1 _ ha.2.1
 
-/-- A map `ψ` that is `α`-Hölder on a set `K`, composed with a map `τ` that is `C^1` at `z₀` and
-maps a neighbourhood of `z₀` into `K`, has differences `O(‖z - w‖ ^ α)` near `(z₀, z₀)`. -/
+/-- A map {lean}`ψ` that is {lean}`α`-Hölder on a set {lean}`K`, composed with a map {lean}`τ` that
+is $`C^1` at {lean}`z₀` and maps a neighbourhood of {lean}`z₀` into {lean}`K`, has differences
+$`O(\|z - w\|^{\alpha})` near $`(z_0, z_0)`. -/
 theorem HolderOnWith.isBigO_comp_sub_dist_rpow {𝕜 : Type*} [RCLike 𝕜] {E F G : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [SeminormedAddCommGroup G] {ψ : F → G} {C α : ℝ≥0} {K : Set F}
@@ -146,8 +152,8 @@ theorem Asymptotics.IsBigO.exists_holderOnWith_inter_ball {X G : Type*} [PseudoM
   have h := hub z (hru ⟨hz.2, hz.1⟩) w (hru ⟨hw.2, hw.1⟩)
   rwa [Real.norm_of_nonneg (by positivity), ← dist_eq_norm] at h
 
-/-- An estimate `φ z - φ w = O(dist z w ^ α)` near `(z₀, z₀)` gives an `α`-Hölder bound for `φ`
-on a ball around `z₀`. -/
+/-- An estimate $`\varphi z - \varphi w = O(\operatorname{dist} z w^{\alpha})` near $`(z_0, z_0)`
+gives an {lean}`α`-Hölder bound for {lean}`φ` on a ball around {lean}`z₀`. -/
 theorem Asymptotics.IsBigO.exists_holderOnWith_ball {X G : Type*} [PseudoMetricSpace X]
     [SeminormedAddCommGroup G] {φ : X → G} {α : ℝ≥0} {z₀ : X}
     (h : (fun a : X × X ↦ φ a.1 - φ a.2) =O[𝓝 z₀ ×ˢ 𝓝 z₀] fun a ↦ dist a.1 a.2 ^ (α : ℝ)) :

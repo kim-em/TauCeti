@@ -6,14 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints of scalar operators
 
-On the scalar field `𝕜`, viewed as a one-dimensional inner product space over itself, the adjoint
-of an operator `T : 𝕜 →L[𝕜] 𝕜` is its conjugate, `T† w = star (T (star w))`
-(`ContinuousLinearMap.adjoint_apply_eq_star_apply_star`). So on scalar operators the
-Hilbert-space adjoint agrees with Mathlib's intrinsic star `LinearMap.intrinsicStar`.
+On the scalar field $`\mathbb{k}`, viewed as a one-dimensional inner product space over itself, the
+adjoint of an operator a continuous $`\mathbb{k}`-linear map $`T` from $`\mathbb{k}` to itself is
+its conjugate, $`T^\dagger(w) = \operatorname{star}(T(\operatorname{star}(w)))`
+({forward}`ContinuousLinearMap.adjoint_apply_eq_star_apply_star`). So on scalar operators the
+Hilbert-space adjoint agrees with Mathlib's intrinsic star
+{name (scope := "Mathlib.Algebra.Star.LinearMap")}`LinearMap.intrinsicStar`.
 -/
 
 public section
@@ -22,8 +27,8 @@ namespace ContinuousLinearMap
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The adjoint of a scalar operator `T : 𝕜 →L[𝕜] 𝕜` is its conjugate,
-`T† w = star (T (star w))`. -/
+/-- The adjoint of a scalar operator {lean}`T : 𝕜 →L[𝕜] 𝕜` is its conjugate,
+$`T^\dagger(w) = \operatorname{star}(T(\operatorname{star}(w)))`. -/
 theorem adjoint_apply_eq_star_apply_star (T : 𝕜 →L[𝕜] 𝕜) (w : 𝕜) :
     adjoint T w = star (T (star w)) := by
   have h : star (adjoint T w) = T 1 * star w := by

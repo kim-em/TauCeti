@@ -8,60 +8,68 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Gaussian.LatticeSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer points in Euclidean balls
 
-This file defines the lattice point `TauCeti.latticePoint j` of `EuclideanSpace ℝ ι` with integer
-coordinates `j : ι → ℤ`. A closed ball of radius `R ≥ 0` about the origin contains finitely many
-lattice points, and at most `(e (1 + √π R / √n))ⁿ` of them, where `n` is the cardinality of `ι`.
-For `R` of order at least `√n` this is of order `(C R / √n)ⁿ`, like the volume of the ball, while
-the packing bound for `1`-separated points only gives `(1 + 2 R)ⁿ`. Counts of this kind bound the
-size of nets made of normalized integer points.
+This file defines the lattice point {forward_lean}`TauCeti.latticePoint j` of
+{forward_lean}`EuclideanSpace ℝ ι` with integer coordinates $`j : \iota \to \mathbb{Z}`. A closed
+ball of radius $`R \ge 0` about the origin contains finitely many lattice points, and at most
+$`(e (1 + \sqrt{\pi} R / \sqrt{n}))^n` of them, where $`n` is the cardinality of $`\iota`. For $`R`
+of order at least $`\sqrt{n}` this is of order $`(C R / \sqrt{n})^n`, like the volume of the ball,
+while the packing bound for $`1`-separated points only gives $`(1 + 2 R)^n`. Counts of this kind
+bound the size of nets made of normalized integer points.
 
-The proof uses an exponential weight. Each lattice point `latticePoint p` of the ball has
-`1 ≤ exp (t (R² - ‖latticePoint p‖²))` for `t ≥ 0`. The sum of these weights over the integer
-points of a box is `exp (t R²)` times the `n`-th power of a one-dimensional Gaussian sum, which
-`Real.sum_exp_neg_mul_int_sq_le` bounds by `1 + √(π / t)`. The choice `t = n / R²` gives the
-bound.
+The proof uses an exponential weight. Each lattice point
+{forward_lean (ns := TauCeti)}`latticePoint p` of the ball has
+$`1 \le \exp(t(R^2 - \|\operatorname{latticePoint}(p)\|^2))` for $`t \ge 0`. The sum of these
+weights over the integer points of a box is $`\exp(t(R^2))` times the $`n`-th power of a
+one-dimensional Gaussian sum, which {name}`Real.sum_exp_neg_mul_int_sq_le` bounds by
+$`1 + \sqrt{\pi / t}`. The choice $`t = n / R^2` gives the bound.
 
-Rounding the coordinates of a real vector `x` gives an integer point at squared distance at most
-`(1 / 8) * ∑ k, (1 - cos (2π x k))` from `x`, so `x` is close to the integer lattice wherever this
-sum is small. In small-ball estimates, a product of moduli of characteristic functions is bounded
-by an average, over a symmetrization variable `w`, of the exponential of minus such a sum. For each
-fixed `w`, the frequencies at which the sum is small are therefore those whose dilation is close to
-the integer lattice. This is how small-ball estimates reach the arithmetic structure of the
+Rounding the coordinates of a real vector $`x` gives an integer point at squared distance at most
+$`(1 / 8) \sum_k (1 - \cos(2\pi x(k)))` from $`x`, so $`x` is close to the integer lattice wherever
+this sum is small. In small-ball estimates, a product of moduli of characteristic functions is
+bounded by an average, over a symmetrization variable $`w`, of the exponential of minus such a sum.
+For each fixed $`w`, the frequencies at which the sum is small are therefore those whose dilation is
+close to the integer lattice. This is how small-ball estimates reach the arithmetic structure of the
 coefficients.
 
 ## Main definitions
 
-* `TauCeti.latticePoint j`: the point of `EuclideanSpace ℝ ι` with integer coordinates `j`.
+* {forward_lean}`TauCeti.latticePoint j`: the point of {forward_lean}`EuclideanSpace ℝ ι` with
+  integer coordinates $`j`.
 
 ## Main results
 
-* `TauCeti.latticePoint_injective`: distinct integer vectors have distinct lattice points.
-* `TauCeti.latticePoint_single`: the lattice point of `m eᵢ` is `m eᵢ`.
-* `TauCeti.tendsto_inv_smul_latticePoint_floor`: as `R → ∞`, the lower corners `R⁻¹ ⌊R x⌋` of
-  the cells of side `R⁻¹` containing `x` tend to `x`.
-* `TauCeti.norm_smul_latticePoint_floor_sub_le`: the corner `ε ⌊ε⁻¹ ξ⌋` of the cell of side
-  `ε > 0` containing `ξ` lies within `√n ε` of `ξ`.
-* `TauCeti.injective_of_norm_latticePoint_eq_two_pow`: integer points whose lattice points have
-  the norms `2^j` are distinct.
-* `TauCeti.norm_le_norm_latticePoint` and `TauCeti.norm_latticePoint_le`: the supremum norm of
-  `j : ι → ℤ` is at most the Euclidean norm of its lattice point, which is at most `card ι` times
-  the supremum norm.
-* `TauCeti.finite_setOf_norm_latticePoint_le`: a closed ball contains finitely many lattice
+* {forward}`TauCeti.latticePoint_injective`: distinct integer vectors have distinct lattice points.
+* {forward}`TauCeti.latticePoint_single`: the lattice point of $`m e_i` is $`m e_i`.
+* {forward}`TauCeti.tendsto_inv_smul_latticePoint_floor`: as $`R \to \infty`, the lower corners
+  $`R^{-1} \lfloor R x\rfloor` of the cells of side $`R^{-1}` containing $`x` tend to $`x`.
+* {forward}`TauCeti.norm_smul_latticePoint_floor_sub_le`: the corner
+  $`\varepsilon \lfloor\varepsilon^{-1} \xi\rfloor` of the cell of side $`\varepsilon > 0`
+  containing $`\xi` lies within $`\sqrt{n} \varepsilon` of $`\xi`.
+* {forward}`TauCeti.injective_of_norm_latticePoint_eq_two_pow`: integer points whose lattice points
+  have the norms $`2^j` are distinct.
+* {forward}`TauCeti.norm_le_norm_latticePoint` and {forward}`TauCeti.norm_latticePoint_le`: the
+  supremum norm of $`j : \iota \to \mathbb{Z}` is at most the Euclidean norm of its lattice point,
+  which is at most $`\operatorname{card} \iota` times the supremum norm.
+* {forward}`TauCeti.finite_setOf_norm_latticePoint_le`: a closed ball contains finitely many lattice
   points.
-* `TauCeti.card_le_of_forall_norm_latticePoint_le`: the bound `(e (1 + √π R / √n))ⁿ`.
-* `TauCeti.exists_finset_le_card_and_forall_norm_latticePoint_mem`: conversely, for
-  `R ≥ 8 √n` the annulus `3R/4 ≤ ‖latticePoint p‖ ≤ R` contains at least `(R / (8 √n))ⁿ` lattice
-  points.
-* `EuclideanSpace.eight_mul_norm_sub_latticePoint_round_sq_le_sum_one_sub_cos`: the distance to
-  the rounded integer point through `∑ k, (1 - cos (2π x k))`.
+* {forward}`TauCeti.card_le_of_forall_norm_latticePoint_le`: the bound
+  $`(e (1 + \sqrt{\pi} R / \sqrt{n}))^n`.
+* {forward}`TauCeti.exists_finset_le_card_and_forall_norm_latticePoint_mem`: conversely, for
+  $`R \ge 8 \sqrt{n}` the annulus $`3R/4 \le \|\operatorname{latticePoint}(p)\| \le R` contains at
+  least $`(R / (8 \sqrt{n}))^n` lattice points.
+* {forward}`EuclideanSpace.eight_mul_norm_sub_latticePoint_round_sq_le_sum_one_sub_cos`: the
+  distance to the rounded integer point through $`\sum_k (1 - \cos(2\pi x(k)))`.
 
 ## References
 
-* M. Rudelson and R. Vershynin, *Smallest singular value of a random rectangular matrix*,
+* M. Rudelson and R. Vershynin, _Smallest singular value of a random rectangular matrix_,
   Comm. Pure Appl. Math. 62 (2009), proof of Lemma 4.7, where a bound of this order is used.
 -/
 
@@ -71,7 +79,7 @@ open Finset Real
 
 namespace TauCeti
 
-/-- The point of `EuclideanSpace ℝ ι` with integer coordinates `j`. -/
+/-- The point of {lean}`EuclideanSpace ℝ ι` with integer coordinates {lean}`j`. -/
 noncomputable def latticePoint {ι : Type*} (j : ι → ℤ) : EuclideanSpace ℝ ι :=
   WithLp.toLp 2 fun i ↦ (j i : ℝ)
 
@@ -90,7 +98,7 @@ theorem latticePoint_zero {ι : Type*} : latticePoint (0 : ι → ℤ) = 0 := by
   ext i
   simp
 
-/-- The lattice point of `-j` is the negative of the lattice point of `j`. -/
+/-- The lattice point of $`-j` is the negative of the lattice point of {lean}`j`. -/
 theorem latticePoint_neg {ι : Type*} (j : ι → ℤ) : latticePoint (-j) = -latticePoint j := by
   ext i
   simp
@@ -104,7 +112,8 @@ theorem latticePoint_injective {ι : Type*} : Function.Injective (latticePoint (
 theorem latticePoint_eq_zero_iff {ι : Type*} {j : ι → ℤ} : latticePoint j = 0 ↔ j = 0 :=
   latticePoint_injective.eq_iff' latticePoint_zero
 
-/-- The lattice point of the integer vector `m eᵢ` is the vector `m eᵢ` of `EuclideanSpace ℝ ι`. -/
+/-- The lattice point of the integer vector $`m e_i` is the vector $`m e_i` of
+{lean}`EuclideanSpace ℝ ι`. -/
 @[simp]
 theorem latticePoint_single {ι : Type*} [DecidableEq ι] (i : ι) (m : ℤ) :
     latticePoint (Pi.single i m) = EuclideanSpace.single i (m : ℝ) := by
@@ -114,14 +123,14 @@ theorem latticePoint_single {ι : Type*} [DecidableEq ι] (i : ι) (m : ℤ) :
     simp
   · simp [h]
 
-/-- Integer points `ν j` whose lattice points have norms `‖latticePoint (ν j)‖ = 2^j` are distinct,
-since their norms are. -/
+/-- Integer points $`\nu j` whose lattice points have norms
+$`\|\operatorname{latticePoint}(\nu(j))\| = 2^j` are distinct, since their norms are. -/
 theorem injective_of_norm_latticePoint_eq_two_pow {ι : Type*} [Fintype ι] {ν : ℕ → ι → ℤ}
     (hν : ∀ j, ‖latticePoint (ν j)‖ = 2 ^ j) : Function.Injective ν := fun j k h ↦
   Nat.pow_right_injective le_rfl (by exact_mod_cast (hν j).symm.trans (h ▸ hν k))
 
-/-- The lattice point with coordinates `j` is the integer combination `∑ i, j i • eᵢ` of the
-standard basis vectors. -/
+/-- The lattice point with coordinates {lean}`j` is the integer combination $`\sum_i j(i) \cdot e_i`
+of the standard basis vectors. -/
 theorem latticePoint_eq_sum {ι : Type*} [Fintype ι] (j : ι → ℤ) :
     latticePoint j = ∑ i, (j i : ℝ) • EuclideanSpace.basisFun ι ℝ i := by
   classical
@@ -129,8 +138,8 @@ theorem latticePoint_eq_sum {ι : Type*} [Fintype ι] (j : ι → ℤ) :
   simp [EuclideanSpace.basisFun_apply, Pi.single_apply]
 
 open Filter Topology in
-/-- As `R → ∞`, the lower corners `R⁻¹ ⌊R x⌋` of the cells `∏ᵢ [nᵢ / R, (nᵢ + 1) / R)` containing
-`x` tend to `x`. -/
+/-- As $`R \to \infty`, the lower corners $`R^{-1} \lfloor R x\rfloor` of the cells
+$`\prod_i [n_i / R, (n_i + 1) / R)` containing {lean}`x` tend to {lean}`x`. -/
 theorem tendsto_inv_smul_latticePoint_floor {ι α : Type*} {l : Filter α} {R : α → ℝ}
     (hR : Tendsto R l atTop) (x : EuclideanSpace ℝ ι) :
     Tendsto (fun k ↦ (R k)⁻¹ • latticePoint fun i ↦ ⌊R k * x i⌋) l (𝓝 x) := by
@@ -154,8 +163,9 @@ theorem tendsto_inv_smul_latticePoint_floor {ι α : Type*} {l : Filter α} {R :
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The corner `ε ⌊ε⁻¹ ξ⌋` of the lattice cell containing `ξ` at mesh `ε > 0` lies within `√n ε` of
-`ξ`, where `n` is the cardinality of `ι`. -/
+/-- The corner $`\varepsilon \lfloor\varepsilon^{-1} \xi\rfloor` of the lattice cell containing
+{lean}`ξ` at mesh $`\varepsilon > 0` lies within $`\sqrt{n} \varepsilon` of {lean}`ξ`, where $`n` is
+the cardinality of {lean}`ι`. -/
 theorem norm_smul_latticePoint_floor_sub_le {ε : ℝ} (hε : 0 < ε) (ξ : EuclideanSpace ℝ ι) :
     ‖ε • latticePoint (fun i ↦ ⌊ε⁻¹ * ξ i⌋) - ξ‖ ≤ √(Fintype.card ι) * ε := by
   have hcoord (i : ι) : ‖(ε • latticePoint (fun i ↦ ⌊ε⁻¹ * ξ i⌋) - ξ) i‖ ^ 2 ≤ ε ^ 2 := by
@@ -180,8 +190,8 @@ theorem norm_le_norm_latticePoint (j : ι → ℤ) : ‖j‖ ≤ ‖latticePoint
   (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i ↦ by
     simpa [Int.norm_eq_abs] using PiLp.norm_apply_le (latticePoint j) i
 
-/-- The Euclidean norm of a lattice point is at most `card ι` times the supremum norm of its integer
-coordinates. -/
+/-- The Euclidean norm of a lattice point is at most $`\operatorname{card} \iota` times the supremum
+norm of its integer coordinates. -/
 theorem norm_latticePoint_le (j : ι → ℤ) : ‖latticePoint j‖ ≤ Fintype.card ι * ‖j‖ := by
   rw [latticePoint_eq_sum]
   refine (norm_sum_le _ _).trans ?_
@@ -190,10 +200,10 @@ theorem norm_latticePoint_le (j : ι → ℤ) : ‖latticePoint j‖ ≤ Fintype
           simpa [norm_smul, Int.norm_eq_abs] using norm_le_pi_norm j i
     _ = Fintype.card ι * ‖j‖ := by simp
 
-/-- Rounding the coordinates of a real vector `x` gives the integer point
-`latticePoint fun k ↦ round (x k)`, at squared distance at most
-`(1 / 8) * ∑ k, (1 - cos (2π x k))` from `x`. So `x` is close to an integer point wherever this
-trigonometric sum is small. -/
+/-- Rounding the coordinates of a real vector {lean}`x` gives the integer point
+{lean}`latticePoint fun k ↦ round (x k)`, at squared distance at most
+$`(1 / 8) \sum_k (1 - \cos(2\pi x(k)))` from {lean}`x`. So {lean}`x` is close to an integer point
+wherever this trigonometric sum is small. -/
 theorem _root_.EuclideanSpace.eight_mul_norm_sub_latticePoint_round_sq_le_sum_one_sub_cos
     (x : EuclideanSpace ℝ ι) :
     8 * ‖x - latticePoint fun k ↦ round (x k)‖ ^ 2 ≤ ∑ k, (1 - cos (2 * π * x k)) := by
@@ -211,8 +221,8 @@ theorem _root_.EuclideanSpace.eight_mul_norm_sub_latticePoint_round_sq_le_sum_on
   simp only [PiLp.sub_apply, latticePoint_apply]
   linarith
 
-/-- The coordinates of a lattice point of the closed ball of radius `R` about the origin lie in
-`[-⌈R⌉₊, ⌈R⌉₊]`. -/
+/-- The coordinates of a lattice point of the closed ball of radius {lean}`R` about the origin lie
+in $`[-\lceil R\rceil_+, \lceil R\rceil_+]`. -/
 private theorem mem_Icc_of_norm_latticePoint_le {p : ι → ℤ} {R : ℝ}
     (hp : ‖latticePoint p‖ ≤ R) (i : ι) :
     p i ∈ Icc (-(⌈R⌉₊ : ℤ)) ⌈R⌉₊ := by
@@ -220,16 +230,16 @@ private theorem mem_Icc_of_norm_latticePoint_le {p : ι → ℤ} {R : ℝ}
   rw [latticePoint_apply, Real.norm_eq_abs, ← Int.cast_abs] at hi
   exact mem_Icc.2 (abs_le.1 (by exact_mod_cast hi))
 
-/-- A closed ball about the origin of `EuclideanSpace ℝ ι` contains finitely many lattice
+/-- A closed ball about the origin of {lean}`EuclideanSpace ℝ ι` contains finitely many lattice
 points. -/
 theorem finite_setOf_norm_latticePoint_le (R : ℝ) :
     {p : ι → ℤ | ‖latticePoint p‖ ≤ R}.Finite :=
   (Set.Finite.pi' fun _ ↦ (Icc (-(⌈R⌉₊ : ℤ)) ⌈R⌉₊).finite_toSet).subset
     fun _ hp i ↦ mem_Icc_of_norm_latticePoint_le hp i
 
-/-- A finite set of lattice points of the closed ball of radius `R ≥ 0` about the origin of
-`EuclideanSpace ℝ ι` has at most `(e (1 + √π R / √n))ⁿ` elements, where `n` is the cardinality
-of `ι`. -/
+/-- A finite set of lattice points of the closed ball of radius $`R \ge 0` about the origin of
+{lean}`EuclideanSpace ℝ ι` has at most $`(e (1 + \sqrt{\pi} R / \sqrt{n}))^n` elements, where $`n`
+is the cardinality of {lean}`ι`. -/
 theorem card_le_of_forall_norm_latticePoint_le {s : Finset (ι → ℤ)} {R : ℝ} (hR : 0 ≤ R)
     (hs : ∀ p ∈ s, ‖latticePoint p‖ ≤ R) :
     (s.card : ℝ) ≤ (rexp 1 * (1 + √π * R / √(Fintype.card ι))) ^ Fintype.card ι := by
@@ -280,9 +290,11 @@ theorem card_le_of_forall_norm_latticePoint_le {s : Finset (ι → ℤ)} {R : �
         _ = 1 + √π * R / √n := by rw [hπt, Real.sqrt_sq (by positivity)]
     _ = (rexp 1 * (1 + √π * R / √n)) ^ n := by rw [htR, mul_pow, exp_one_pow]
 
-/-- A box of lattice points in a thick annulus. If `ι` is nonempty of cardinality `d` and
-`R ≥ 8 √d`, there are at least `(R / (8 √d))^d` integer points `n` with
-`3R/4 ≤ ‖latticePoint n‖ ≤ R`: those whose coordinates all lie in `[3t/4, t]`, `t = R / √d`. -/
+/-- A box of lattice points in a thick annulus. If {lean}`ι` is nonempty of cardinality $`d` and
+$`R \ge 8 \sqrt{d}`, there are at least $`(R / (8 \sqrt{d}))^d` integer points $`n` with
+$`3R/4 \le \|\operatorname{latticePoint}(n)\| \le R`: those whose coordinates all lie in
+$`[3t/4, t]`, $`t = R / \sqrt{d}`.
+-/
 theorem exists_finset_le_card_and_forall_norm_latticePoint_mem [Nonempty ι] {R : ℝ}
     (hR : 8 * √(Fintype.card ι : ℝ) ≤ R) :
     ∃ s : Finset (ι → ℤ), (R / (8 * √(Fintype.card ι : ℝ))) ^ Fintype.card ι ≤ s.card ∧

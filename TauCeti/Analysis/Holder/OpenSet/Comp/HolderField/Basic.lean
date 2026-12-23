@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Holder.OpenSet.Closure
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Topology.MetricSpace.Holder
 
+set_option doc.verso true
+
 /-!
 # Restriction of a differentiable coefficient to a bounded Hölder field
 
@@ -59,7 +61,7 @@ private theorem norm_compHolderField_le (hk : 1 ≤ k) (a : CkHolderSpaceOn k β
     (fun x ↦ (compHolderField_apply hΩ p hp hk a x) ▸ a.norm_apply_le _) hdiff).trans_eq (by ring)
 
 /-- Restriction to a bounded Hölder field taking values in a convex open domain as a continuous
-linear map on coefficients of class at least `C¹`. -/
+linear map on coefficients of class at least $`C^1`. -/
 def compHolderFieldL (hk : 1 ≤ k) : CkHolderSpaceOn k β Ω F →L[ℝ] HolderSpace α X F :=
   LinearMap.mkContinuous
     { toFun := compHolderField hΩ p hp hk
@@ -76,8 +78,8 @@ theorem norm_compHolderFieldL_le (hk : 1 ≤ k) :
     ‖compHolderFieldL (β := β) (F := F) hΩ p hp hk‖ ≤ 1 + ‖p‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) (norm_compHolderField_le hΩ p hp hk)
 
-/-- Assuming every cross-translate `p x + v y` lies in `Ω`, displacing the restriction field
-changes the operator by at most `(2 + ‖p‖) * ‖v‖`. -/
+/-- Assuming every cross-translate {lean}`fun x y : X => p x + v y` lies in {lean}`Ω`, displacing
+the restriction field changes the operator by at most $`(2 + \|p\|) \cdot \|v\|`. -/
 theorem norm_compHolderFieldL_add_sub_compHolderFieldL_le (hk : 2 ≤ k) (v : HolderSpace α X E)
     (hdom : ∀ x y, p x + v y ∈ Ω) :
     ‖compHolderFieldL (β := β) (F := F) hΩ (p + v) (fun x ↦ by simpa using hdom x x)

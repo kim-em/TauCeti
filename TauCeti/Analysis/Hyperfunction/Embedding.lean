@@ -9,68 +9,78 @@ public import TauCeti.Analysis.Hyperfunction.Localization
 import TauCeti.Analysis.Complex.Runge.Approximation
 import TauCeti.Analysis.Complex.Runge.Basic
 import TauCeti.Analysis.Distribution.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The embedding of distributions into one-dimensional hyperfunctions
 
-Let `U ⊆ ℝ` be open and let `B(U) = O(ℂ ∖ ℝ) / O(W(U))`, `W(U) = ℂ ∖ (ℝ ∖ U)`, be the space of
-one-dimensional hyperfunctions on `U` (`TauCeti.Hyperfunction.OneDimBoundaryQuotient`). On an open
-set `V` whose closure is a compact subset of `U`, a distribution `u` on `U` already has a class in
-`B(V)`: the class of its Cauchy transform `(2πi)⁻¹ ⟨u_t, χ(t) / (t - z)⟩` with a cutoff `χ` equal to
-one on `V` (`TauCeti.Hyperfunction.cauchyClass`). This file constructs the complex-linear map
+Let $`U \subseteq \mathbb{R}` be open and let
+$`B(U) = O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))`,
+$`W(U) = \mathbb{C} \setminus (\mathbb{R} \setminus U)`, be the space of one-dimensional
+hyperfunctions on $`U` ({name}`TauCeti.Hyperfunction.OneDimBoundaryQuotient`). On an open set $`V`
+whose closure is a compact subset of $`U`, a distribution $`u` on $`U` already has a class in
+$`B(V)`: the class of its Cauchy transform $`(2\pi i)^{-1} \langle u_t, \chi(t) / (t - z) \rangle`
+with a cutoff $`\chi` equal to one on $`V` ({name}`TauCeti.Hyperfunction.cauchyClass`). This file
+constructs the complex-linear map
 
-`TauCeti.Hyperfunction.distributionToOneDimBoundary U : 𝓓'(U) → B(U)`,
+{forward_lean (ns := TauCeti.Hyperfunction)}`distributionToOneDimBoundary U`
+$`: \mathcal{D}'(U) \to B(U)`,
 
-characterized by restricting to these local Cauchy classes on every such `V`
-(`TauCeti.Hyperfunction.oneDimBoundaryRestrict_distributionToOneDimBoundary`). It is the
-**embedding of distributions into hyperfunctions** in dimension one:
+characterized by restricting to these local Cauchy classes on every such $`V`
+({forward}`TauCeti.Hyperfunction.oneDimBoundaryRestrict_distributionToOneDimBoundary`). It is the
+*embedding of distributions into hyperfunctions* in dimension one:
 
-* it is injective; more precisely, its restriction to an open `V ⊆ U` vanishes exactly when `u`
-  vanishes on `V`
-  (`TauCeti.Hyperfunction.oneDimBoundaryRestrict_distributionToOneDimBoundary_eq_zero_iff`), so
-  the largest open set on which the hyperfunction vanishes is the complement of the support of
-  `u`;
+* it is injective; more precisely, its restriction to an open $`V \subseteq U` vanishes exactly when
+  $`u` vanishes on $`V`
+  ({forward}`TauCeti.Hyperfunction.oneDimBoundaryRestrict_distributionToOneDimBoundary_eq_zero_iff`),
+  so the largest open set on which the hyperfunction vanishes is the complement of the support of
+  $`u`;
 * it commutes with restriction of distributions and of hyperfunctions to open subsets
-  (`TauCeti.Hyperfunction.distributionToOneDimBoundary_restrictCLM`);
-* for a distribution with compact support in `U`, it is the class of the Cauchy transform with any
-  cutoff equal to one near the support (`TauCeti.Hyperfunction.distributionToOneDimBoundary_eq_mk`).
+  ({forward}`TauCeti.Hyperfunction.distributionToOneDimBoundary_restrictCLM`);
+* for a distribution with compact support in $`U`, it is the class of the Cauchy transform with any
+  cutoff equal to one near the support
+  ({forward}`TauCeti.Hyperfunction.distributionToOneDimBoundary_eq_mk`).
 
-The last two properties characterize the embedding. A family of maps `𝓓'(U) → B(U)` that commutes
-with restriction and sends every compactly supported distribution on `ℝ` to the class of its Cauchy
-transform (`TauCeti.Hyperfunction.IsCauchyEmbedding`) is `distributionToOneDimBoundary`
-(`TauCeti.Hyperfunction.IsCauchyEmbedding.eq_distributionToOneDimBoundary`), so there is exactly one
-(`TauCeti.Hyperfunction.existsUnique_isCauchyEmbedding`), and it is injective
-(`TauCeti.Hyperfunction.IsCauchyEmbedding.injective`).
+The last two properties characterize the embedding. A family of maps $`\mathcal{D}'(U) \to B(U)`
+that commutes with restriction and sends every compactly supported distribution on $`\mathbb{R}` to
+the class of its Cauchy transform ({forward}`TauCeti.Hyperfunction.IsCauchyEmbedding`) is
+{forward (full := TauCeti.Hyperfunction.distributionToOneDimBoundary)}`distributionToOneDimBoundary`
+({forward}`TauCeti.Hyperfunction.IsCauchyEmbedding.eq_distributionToOneDimBoundary`), so there is
+exactly one ({forward}`TauCeti.Hyperfunction.existsUnique_isCauchyEmbedding`), and it is injective
+({forward}`TauCeti.Hyperfunction.IsCauchyEmbedding.injective`).
 
 ## Construction
 
-Uniqueness holds because `B` is a separated presheaf and the relatively compact open subsets
-cover `U` (`TauCeti.Hyperfunction.eq_of_forall_oneDimBoundaryRestrict_eq`, in
-`TauCeti/Analysis/Hyperfunction/OneDimensional.lean`). Existence does not use
-the gluing property of `B`; it is a Mittag-Leffler argument. Exhaust `W(U)` by the compact sets
-`Lₙ` of `TauCeti.filledExhaustion`, which form Runge compact pairs with `W(U)`, and let
-`Kₙ = Lₙ ∩ ℝ`, a compact exhaustion of `U`. Choose cutoffs `ψₙ` equal to one near `Kₙ` and let
-`Cₙ` be the Cauchy transform of `u` with cutoff `ψₙ`. The difference `Cₙ₊₁ - Cₙ` extends
-holomorphically across the open set where `ψₙ = ψₙ₊₁ = 1`, which contains `Kₙ`, hence to a
-neighbourhood of `Lₙ`. By Runge's theorem it is within `2⁻ⁿ` on `Lₙ` of a function `Rₙ` holomorphic
-on `W(U)`. The series
+Uniqueness holds because $`B` is a separated presheaf and the relatively compact open subsets cover
+$`U` ({name}`TauCeti.Hyperfunction.eq_of_forall_oneDimBoundaryRestrict_eq`, in
+{module}`TauCeti.Analysis.Hyperfunction.OneDimensional`). Existence does not use the gluing property
+of $`B`; it is a Mittag-Leffler argument. Exhaust $`W(U)` by the compact sets $`L_n` of
+{name}`TauCeti.filledExhaustion`, which form Runge compact pairs with $`W(U)`, and let
+$`K_n = L_n \cap \mathbb{R}`, a compact exhaustion of $`U`. Choose cutoffs $`\psi_n` equal to one
+near $`K_n` and let $`C_n` be the Cauchy transform of $`u` with cutoff $`\psi_n`. The difference
+$`C_{n+1} - C_n` extends holomorphically across the open set where $`\psi_n = \psi_{n+1} = 1`, which
+contains $`K_n`, hence to a neighbourhood of $`L_n`. By Runge's theorem it is within $`2^{-n}` on
+$`L_n` of a function $`R_n` holomorphic on $`W(U)`. The series
 
-`F = C₀ + ∑ₙ (Cₙ₊₁ - Cₙ - Rₙ)`
+$`F = C_0 + \sum_n (C_{n+1} - C_n - R_n)`
 
-converges locally uniformly on `ℂ ∖ ℝ`, and `F - Cₘ₊₁ = -∑_{n ≤ m} Rₙ + ∑_{n > m} (Cₙ₊₁ - Cₙ - Rₙ)`
-extends holomorphically across the interior of `Kₘ₊₁`. So the class of `F` restricts to the Cauchy
-class of `u` on every relatively compact `V`.
+converges locally uniformly on $`\mathbb{C} \setminus \mathbb{R}`, and
+$`F - C_{m+1} = -\sum_{n \le m} R_n + \sum_{n > m} (C_{n+1} - C_n - R_n)` extends holomorphically
+across the interior of $`K_{m+1}`. So the class of $`F` restricts to the Cauchy class of $`u` on
+every relatively compact $`V`.
 
-Every Cauchy embedding is determined on the open sets `V` with compact closure in `U`: there a
-distribution agrees with the extension by zero to `ℝ` of its product with a cutoff equal to one on
-`V` (`Distribution.restrictCLM_cutoffCLM_of_eqOn_one`), which has compact support.
+Every Cauchy embedding is determined on the open sets $`V` with compact closure in $`U`: there a
+distribution agrees with the extension by zero to $`\mathbb{R}` of its product with a cutoff equal
+to one on $`V` ({name}`Distribution.restrictCLM_cutoffCLM_of_eqOn_one`), which has compact support.
 
 ## References
 
-* H. Komatsu, *An introduction to the theory of hyperfunctions*, in *Hyperfunctions and
+* H. Komatsu, _An introduction to the theory of hyperfunctions_, in *Hyperfunctions and
   pseudo-differential equations*, Lecture Notes in Mathematics 287 (1973), 3–40, §1.
-* A. Kaneko, *Introduction to hyperfunctions*, Chapter 1.
-* L. Hörmander, *The analysis of linear partial differential operators I*, §3.1 and §9.1.
+* A. Kaneko, _Introduction to hyperfunctions_, Chapter 1.
+* L. Hörmander, _The analysis of linear partial differential operators I_, §3.1 and §9.1.
 -/
 
 public section
@@ -82,17 +92,18 @@ open scoped Distributions Topology
 
 namespace TauCeti.Hyperfunction
 
-/-! ### The exhaustions of `W(U)` and of `U` -/
+/-! ### The exhaustions of $`W(U)` and of $`U` -/
 
 section Stages
 
 variable (U : Opens ℝ)
 
-/-- The `n`-th stage `Lₙ` of the filled exhaustion of `W(U)`. -/
+/-- The {lean}`n`-th stage $`L_n` of the filled exhaustion of $`W(U)`. -/
 private abbrev complexStage (n : ℕ) : Set ℂ :=
   filledExhaustion (complexNeighborhood U : Set ℂ) n
 
-/-- The real points `Kₙ = Lₙ ∩ ℝ` of the `n`-th stage of the filled exhaustion of `W(U)`. -/
+/-- The real points $`K_n = L_n \cap \mathbb{R}` of the {lean}`n`-th stage of the filled exhaustion
+of $`W(U)`. -/
 private abbrev realStage (n : ℕ) : Set ℝ :=
   ((↑) : ℝ → ℂ) ⁻¹' complexStage U n
 
@@ -105,8 +116,8 @@ private theorem realStage_subset (n : ℕ) : realStage U n ⊆ U := fun x hx ↦
 private theorem realStage_mono {m n : ℕ} (h : m ≤ n) : realStage U m ⊆ realStage U n :=
   preimage_mono (filledExhaustion_mono h)
 
-/-- A stage of the exhaustion of `W(U)` lies in `W(O)` for every real open `O` containing its real
-points. -/
+/-- A stage of the exhaustion of $`W(U)` lies in $`W(O)` for every real open {lean}`O` containing
+its real points. -/
 private theorem complexStage_subset_complexNeighborhood {n : ℕ} {O : Opens ℝ}
     (h : realStage U n ⊆ O) : complexStage U n ⊆ complexNeighborhood O := by
   intro z hz
@@ -117,7 +128,7 @@ private theorem complexStage_subset_complexNeighborhood {n : ℕ} {O : Opens ℝ
     exact hz
   · exact mem_complexNeighborhood_iff.2 (Or.inl him)
 
-/-- Every compact subset of `U` lies in the interior of some `Kₙ`. -/
+/-- Every compact subset of {lean}`U` lies in the interior of some $`K_n`. -/
 private theorem exists_subset_interior_realStage {C : Set ℝ} (hC : IsCompact C)
     (hCU : C ⊆ U) : ∃ n, C ⊆ interior (realStage U n) := by
   obtain ⟨n, hn⟩ := (complexNeighborhood U).isOpen.exists_subset_interior_filledExhaustion
@@ -131,9 +142,10 @@ end Stages
 
 variable {U : Opens ℝ}
 
-/-- The data of the Mittag-Leffler construction: cutoffs `ψₙ` equal to one near `Kₙ`, holomorphic
-extensions `Gₙ` of the differences `Cₙ₊₁ - Cₙ` of the Cauchy transforms across real open sets
-`Oₙ ⊇ Kₙ`, and Runge approximations `Rₙ` of `Gₙ` on `Lₙ` by functions holomorphic on `W(U)`. -/
+/-- The data of the Mittag-Leffler construction: cutoffs $`\psi_n` equal to one near $`K_n`,
+holomorphic extensions $`G_n` of the differences $`C_{n+1} - C_n` of the Cauchy transforms across
+real open sets $`O_n \supseteq K_n`, and Runge approximations $`R_n` of $`G_n` on $`L_n` by
+functions holomorphic on $`W(U)`. -/
 private theorem exists_cauchyTransform_runge (u : 𝓓'(U, ℂ)) :
     ∃ (ψ : ℕ → 𝓓(U, ℝ)) (O : ℕ → Opens ℝ) (G R : ℕ → ℂ → ℂ),
       (∀ n, ∀ᶠ t in 𝓝ˢ (realStage U n), ψ n t = 1) ∧ (∀ n, realStage U n ⊆ O n) ∧
@@ -166,9 +178,9 @@ private theorem exists_cauchyTransform_runge (u : 𝓓'(U, ℂ)) :
   choose R hRd hRb using hR
   exact ⟨ψ, O, G, R, hψ, hO, hGd, hGe, hRd, hRb⟩
 
-/-- **The telescoping step.** Off the real line, the Mittag-Leffler sum
-`F = C₀ + ∑ₖ (Gₖ - Rₖ)` minus `Cₘ₊₁` agrees with a function holomorphic on `W(int Kₘ₊₁)`, namely
-`∑_{k > m} (Gₖ - Rₖ) - ∑_{k ≤ m} Rₖ`. -/
+/-- *The telescoping step.* Off the real line, the Mittag-Leffler sum
+$`F = C_0 + \sum_k (G_k - R_k)` minus $`C_{m+1}` agrees with a function holomorphic on
+$`W(\operatorname{int} K_{m+1})`, namely $`\sum_{k > m} (G_k - R_k) - \sum_{k \le m} R_k`. -/
 private theorem exists_differentiableOn_eq_tsum_sub (u : 𝓓'(U, ℂ)) {ψ : ℕ → 𝓓(U, ℝ)}
     {O : ℕ → Opens ℝ} {G R : ℕ → ℂ → ℂ} (hO : ∀ n, realStage U n ⊆ O n)
     (hGd : ∀ n, DifferentiableOn ℂ (G n) (complexNeighborhood (O n)))
@@ -208,9 +220,9 @@ private theorem exists_differentiableOn_eq_tsum_sub (u : 𝓓'(U, ℂ)) {ψ : �
   rw [← hs.sum_add_tsum_nat_add (m + 1), htel]
   ring
 
-/-- **Existence of the hyperfunction of a distribution.** Every distribution `u` on an open set
-`U ⊆ ℝ` has a one-dimensional hyperfunction on `U` whose restriction to each open `V` with compact
-closure in `U` is the Cauchy class of `u` on `V`. -/
+/-- *Existence of the hyperfunction of a distribution.* Every distribution {lean}`u` on an open set
+$`U \subseteq \mathbb{R}` has a one-dimensional hyperfunction on {lean}`U` whose restriction to each
+open $`V` with compact closure in {lean}`U` is the Cauchy class of {lean}`u` on $`V`. -/
 private theorem exists_forall_oneDimBoundaryRestrict_eq_cauchyClass (u : 𝓓'(U, ℂ)) :
     ∃ q : OneDimBoundaryQuotient U, ∀ (V : Opens ℝ) (h : V ≤ U)
       (hV : IsCompact (closure (V : Set ℝ))) (hVU : closure (V : Set ℝ) ⊆ U),
@@ -249,18 +261,19 @@ private theorem exists_forall_oneDimBoundaryRestrict_eq_cauchyClass (u : 𝓓'(U
 
 /-! ### The embedding -/
 
-/-- The defining property of `distributionToOneDimBoundary U u`. -/
+/-- The defining property of {lean}`distributionToOneDimBoundary U u`. -/
 private theorem spec_choose (u : 𝓓'(U, ℂ)) (V : Opens ℝ) (h : V ≤ U)
     (hV : IsCompact (closure (V : Set ℝ))) (hVU : closure (V : Set ℝ) ⊆ U) :
     oneDimBoundaryRestrict h (exists_forall_oneDimBoundaryRestrict_eq_cauchyClass u).choose =
       cauchyClass V hV hVU u :=
   (exists_forall_oneDimBoundaryRestrict_eq_cauchyClass u).choose_spec V h hV hVU
 
-/-- The **embedding of distributions into one-dimensional hyperfunctions** on an open set
-`U ⊆ ℝ`: the unique hyperfunction on `U` whose restriction to every open `V` with compact closure in
-`U` is the class of the Cauchy transform `(2πi)⁻¹ ⟨u_t, χ(t) / (t - z)⟩`, `χ` a cutoff equal to one
-on `V` (`oneDimBoundaryRestrict_distributionToOneDimBoundary`). It is injective
-(`distributionToOneDimBoundary_injective`). -/
+/-- The *embedding of distributions into one-dimensional hyperfunctions* on an open set
+$`U \subseteq \mathbb{R}`: the unique hyperfunction on {lean}`U` whose restriction to every open
+$`V` with compact closure in {lean}`U` is the class of the Cauchy transform
+$`(2\pi i)^{-1} \langle u_t, \chi(t) / (t - z) \rangle`, $`\chi` a cutoff equal to one on $`V`
+({forward}`oneDimBoundaryRestrict_distributionToOneDimBoundary`). It is injective
+({forward}`distributionToOneDimBoundary_injective`). -/
 def distributionToOneDimBoundary (U : Opens ℝ) : 𝓓'(U, ℂ) →ₗ[ℂ] OneDimBoundaryQuotient U where
   toFun u := (exists_forall_oneDimBoundaryRestrict_eq_cauchyClass u).choose
   map_add' u v := eq_of_forall_oneDimBoundaryRestrict_eq fun V h hV hVU ↦ by
@@ -270,16 +283,17 @@ def distributionToOneDimBoundary (U : Opens ℝ) : 𝓓'(U, ℂ) →ₗ[ℂ] One
     rw [map_smul, spec_choose _ V h hV hVU, spec_choose _ V h hV hVU, map_smul,
       RingHom.id_apply]
 
-/-- **The local form of the embedding.** On an open set `V` whose closure is a compact subset of
-`U`, the hyperfunction of `u` restricts to the Cauchy class of `u` on `V`. -/
+/-- *The local form of the embedding.* On an open set {lean}`V` whose closure is a compact subset of
+{lean}`U`, the hyperfunction of {lean}`u` restricts to the Cauchy class of {lean}`u` on {lean}`V`.
+-/
 theorem oneDimBoundaryRestrict_distributionToOneDimBoundary (V : Opens ℝ) (h : V ≤ U)
     (hV : IsCompact (closure (V : Set ℝ))) (hVU : closure (V : Set ℝ) ⊆ U) (u : 𝓓'(U, ℂ)) :
     oneDimBoundaryRestrict h (distributionToOneDimBoundary U u) = cauchyClass V hV hVU u :=
   spec_choose u V h hV hVU
 
-/-- **Characterization of the embedding.** A hyperfunction on `U` is the hyperfunction of `u` if and
-only if its restriction to every open set `V` with compact closure in `U` is the Cauchy class of `u`
-on `V`. -/
+/-- *Characterization of the embedding.* A hyperfunction on {lean}`U` is the hyperfunction of
+{lean}`u` if and only if its restriction to every open set $`V` with compact closure in {lean}`U` is
+the Cauchy class of {lean}`u` on $`V`. -/
 theorem eq_distributionToOneDimBoundary_iff {q : OneDimBoundaryQuotient U} {u : 𝓓'(U, ℂ)} :
     q = distributionToOneDimBoundary U u ↔
       ∀ (V : Opens ℝ) (h : V ≤ U) (hV : IsCompact (closure (V : Set ℝ)))
@@ -289,8 +303,9 @@ theorem eq_distributionToOneDimBoundary_iff {q : OneDimBoundaryQuotient U} {u : 
   · rw [hq, oneDimBoundaryRestrict_distributionToOneDimBoundary]
   · rw [hq V h hV hVU, oneDimBoundaryRestrict_distributionToOneDimBoundary]
 
-/-- **Naturality.** The embedding commutes with restriction: for open `U' ⊆ U`, the hyperfunction of
-the restriction `u|_{U'}` is the restriction to `U'` of the hyperfunction of `u`. -/
+/-- *Naturality.* The embedding commutes with restriction: for open $`U' \subseteq U`, the
+hyperfunction of the restriction $`u|_{U'}` is the restriction to {lean}`U'` of the hyperfunction of
+{lean}`u`. -/
 theorem distributionToOneDimBoundary_restrictCLM {U' : Opens ℝ} (h : U' ≤ U) (u : 𝓓'(U, ℂ)) :
     distributionToOneDimBoundary U' (restrictCLM u) =
       oneDimBoundaryRestrict h (distributionToOneDimBoundary U u) := by
@@ -298,9 +313,9 @@ theorem distributionToOneDimBoundary_restrictCLM {U' : Opens ℝ} (h : U' ≤ U)
   rw [oneDimBoundaryRestrict_oneDimBoundaryRestrict, cauchyClass_restrictCLM V hV h hVU',
     oneDimBoundaryRestrict_distributionToOneDimBoundary]
 
-/-- **Compactly supported distributions.** If a cutoff `χ` on `U` equals one near the support of
-`u` (so that `u` has compact support in `U`), the hyperfunction of `u` is the class of the Cauchy
-transform of `u` with cutoff `χ`. -/
+/-- *Compactly supported distributions.* If a cutoff {lean}`χ` on {lean}`U` equals one near the
+support of {lean}`u` (so that {lean}`u` has compact support in {lean}`U`), the hyperfunction of
+{lean}`u` is the class of the Cauchy transform of {lean}`u` with cutoff {lean}`χ`. -/
 theorem distributionToOneDimBoundary_eq_mk (u : 𝓓'(U, ℂ)) {χ : 𝓓(U, ℝ)}
     (hχ : ∀ᶠ t in 𝓝ˢ (dsupport u), χ t = 1) :
     distributionToOneDimBoundary U u =
@@ -309,8 +324,9 @@ theorem distributionToOneDimBoundary_eq_mk (u : 𝓓'(U, ℂ)) {χ : 𝓓(U, ℝ
   rw [oneDimBoundaryRestrict_mk,
     cauchyClass_eq_mk V hV hVU u (hχ.filter_mono (nhdsSet_mono inter_subset_right))]
 
-/-- **The support of the hyperfunction of a distribution.** The hyperfunction of `u` vanishes on an
-open set `V ⊆ U` exactly when `u` vanishes on `V`, that is, when `V` does not meet `dsupport u`. -/
+/-- *The support of the hyperfunction of a distribution.* The hyperfunction of {lean}`u` vanishes on
+an open set $`V \subseteq U` exactly when {lean}`u` vanishes on {lean}`V`, that is, when {lean}`V`
+does not meet {lean}`dsupport u`. -/
 theorem oneDimBoundaryRestrict_distributionToOneDimBoundary_eq_zero_iff {V : Opens ℝ} (h : V ≤ U)
     (u : 𝓓'(U, ℂ)) :
     oneDimBoundaryRestrict h (distributionToOneDimBoundary U u) = 0 ↔
@@ -335,7 +351,7 @@ theorem oneDimBoundaryRestrict_distributionToOneDimBoundary_eq_zero_iff {V : Ope
       cauchyClass_eq_zero_iff]
     exact hd.mono_left (subset_closure.trans hV'V)
 
-/-- The hyperfunction of `u` is zero exactly when `u` is zero. -/
+/-- The hyperfunction of {lean}`u` is zero exactly when {lean}`u` is zero. -/
 @[simp]
 theorem distributionToOneDimBoundary_eq_zero_iff {u : 𝓓'(U, ℂ)} :
     distributionToOneDimBoundary U u = 0 ↔ u = 0 := by
@@ -345,43 +361,46 @@ theorem distributionToOneDimBoundary_eq_zero_iff {u : 𝓓'(U, ℂ)} :
   refine ContinuousLinearMap.ext fun φ ↦ ?_
   exact (isVanishingOn_iff_disjoint_dsupport u U.isOpen).2 hd φ φ.tsupport_subset
 
-/-- **The embedding of distributions into one-dimensional hyperfunctions is injective.** -/
+/-- *The embedding of distributions into one-dimensional hyperfunctions is injective.* -/
 theorem distributionToOneDimBoundary_injective (U : Opens ℝ) :
     Function.Injective (distributionToOneDimBoundary U) :=
   (injective_iff_map_eq_zero _).2 fun _ ↦ distributionToOneDimBoundary_eq_zero_iff.1
 
 /-! ### Characterization by naturality and compact supports -/
 
-/-- A family of complex-linear maps `ι U : 𝓓'(U) → O(ℂ ∖ ℝ) / O(W(U))`, one for each open set
-`U ⊆ ℝ`, is a **Cauchy embedding** if it commutes with restriction to open subsets and sends every
-compactly supported distribution `u` on `ℝ` to the class of its Cauchy transform
-`(2πi)⁻¹ ⟨u_t, χ(t) / (t - z)⟩`, where `χ` is a cutoff equal to one near the support of `u`. Such a
-cutoff exists exactly when the support of `u` is compact, and all of them give the same class
-(`Distribution.cauchyTransform_sub_mem_throughReal`).
+/-- A family of complex-linear maps
+$`\iota U : \mathcal{D}'(U) \to O(\mathbb{C} \setminus \mathbb{R}) / O(W(U))`, one for each open set
+$`U \subseteq \mathbb{R}`, is a *Cauchy embedding* if it commutes with restriction to open subsets
+and sends every compactly supported distribution $`u` on $`\mathbb{R}` to the class of its Cauchy
+transform $`(2\pi i)^{-1} \langle u_t, \chi(t) / (t - z) \rangle`, where $`\chi` is a cutoff equal
+to one near the support of $`u`. Such a cutoff exists exactly when the support of $`u` is compact,
+and all of them give the same class ({name}`Distribution.cauchyTransform_sub_mem_throughReal`).
 
-The embedding `distributionToOneDimBoundary` is a Cauchy embedding
-(`isCauchyEmbedding_distributionToOneDimBoundary`), and it is the only one
-(`IsCauchyEmbedding.eq_distributionToOneDimBoundary`). -/
+The embedding {name}`distributionToOneDimBoundary` is a Cauchy embedding
+({forward}`isCauchyEmbedding_distributionToOneDimBoundary`), and it is the only one
+({forward}`IsCauchyEmbedding.eq_distributionToOneDimBoundary`). -/
 structure IsCauchyEmbedding (ι : ∀ U : Opens ℝ, 𝓓'(U, ℂ) →ₗ[ℂ] OneDimBoundaryQuotient U) :
     Prop where
-  /-- `ι` commutes with restriction of distributions and of hyperfunctions to an open subset. -/
+  /-- {lean}`ι` commutes with restriction of distributions and of hyperfunctions to an open subset.
+-/
   apply_restrictCLM {U V : Opens ℝ} (h : U ≤ V) (u : 𝓓'(V, ℂ)) :
     ι U (restrictCLM u) = oneDimBoundaryRestrict h (ι V u)
-  /-- `ι` sends a compactly supported distribution on `ℝ` to the class of its Cauchy transform
-  with a cutoff equal to one near its support. -/
+  /-- {lean}`ι` sends a compactly supported distribution on $`\mathbb{R}` to the class of its Cauchy
+  transform with a cutoff equal to one near its support. -/
   apply_eq_mk (u : 𝓓'((⊤ : Opens ℝ), ℂ)) {χ : 𝓓((⊤ : Opens ℝ), ℝ)}
     (hχ : ∀ᶠ t in 𝓝ˢ (dsupport u), χ t = 1) :
     ι ⊤ u = Submodule.Quotient.mk ⟨cauchyTransform u χ, cauchyTransform_mem_holomorphicSections u χ⟩
 
-/-- **Existence of the Cauchy embedding.** The embedding of distributions into one-dimensional
+/-- *Existence of the Cauchy embedding.* The embedding of distributions into one-dimensional
 hyperfunctions is a Cauchy embedding. -/
 theorem isCauchyEmbedding_distributionToOneDimBoundary :
     IsCauchyEmbedding distributionToOneDimBoundary where
   apply_restrictCLM h u := distributionToOneDimBoundary_restrictCLM h u
   apply_eq_mk u _ hχ := distributionToOneDimBoundary_eq_mk u hχ
 
-/-- **Uniqueness of the Cauchy embedding.** Naturality and the values on compactly supported
-distributions on `ℝ` determine a Cauchy embedding: it is `distributionToOneDimBoundary`. -/
+/-- *Uniqueness of the Cauchy embedding.* Naturality and the values on compactly supported
+distributions on $`\mathbb{R}` determine a Cauchy embedding: it is
+{name}`distributionToOneDimBoundary`. -/
 theorem IsCauchyEmbedding.eq_distributionToOneDimBoundary
     {ι : ∀ U : Opens ℝ, 𝓓'(U, ℂ) →ₗ[ℂ] OneDimBoundaryQuotient U} (hι : IsCauchyEmbedding ι) :
     ι = distributionToOneDimBoundary := by
@@ -405,14 +424,14 @@ theorem IsCauchyEmbedding.eq_distributionToOneDimBoundary
   rw [← hι.apply_restrictCLM, ← distributionToOneDimBoundary_restrictCLM, ← hvu,
     hι.apply_restrictCLM le_top, hv, distributionToOneDimBoundary_restrictCLM le_top]
 
-/-- **The distribution embedding in dimension one exists and is unique**: there is exactly one
+/-- *The distribution embedding in dimension one exists and is unique*: there is exactly one
 Cauchy embedding. -/
 theorem existsUnique_isCauchyEmbedding :
     ∃! ι : ∀ U : Opens ℝ, 𝓓'(U, ℂ) →ₗ[ℂ] OneDimBoundaryQuotient U, IsCauchyEmbedding ι :=
   ⟨_, isCauchyEmbedding_distributionToOneDimBoundary,
     fun _ hι ↦ hι.eq_distributionToOneDimBoundary⟩
 
-/-- **A Cauchy embedding is injective.** -/
+/-- *A Cauchy embedding is injective.* -/
 theorem IsCauchyEmbedding.injective
     {ι : ∀ U : Opens ℝ, 𝓓'(U, ℂ) →ₗ[ℂ] OneDimBoundaryQuotient U} (hι : IsCauchyEmbedding ι)
     (U : Opens ℝ) : Function.Injective (ι U) := by

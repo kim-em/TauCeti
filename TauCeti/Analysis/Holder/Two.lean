@@ -8,35 +8,38 @@ module
 public import TauCeti.Analysis.Holder.One
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded `C^{2,α}` maps
+# Bounded $`C^{2,\alpha}` maps
 
 This file constructs the normed space of bounded twice continuously differentiable maps whose
 first derivative is bounded and whose second derivative is bounded and globally Hölder continuous,
 and proves that it is Banach when the codomain is Banach. Its max norm is equivalent to the usual
-`C^{2,α}` norm
+$`C^{2,\alpha}` norm
 
-`‖f‖_∞ + ‖Df‖_∞ + ‖D²f‖_∞ + [D²f]_α`.
+$`\|f\|_\infty + \|Df\|_\infty + \|D^2 f\|_\infty + [D^2 f]_\alpha`.
 
-An element is represented recursively by a bounded value field and a `C^{1,α}` first-derivative
-field, subject to the Fréchet derivative identity. The derivative data is therefore uniquely
-determined. The identity is closed under uniform convergence, which makes the resulting space
-complete when the codomain is complete. This is the bounded global `C^{2,α}` target space used by
-Schauder estimates.
+An element is represented recursively by a bounded value field and a $`C^{1,\alpha}`
+first-derivative field, subject to the Fréchet derivative identity. The derivative data is therefore
+uniquely determined. The identity is closed under uniform convergence, which makes the resulting
+space complete when the codomain is complete. This is the bounded global $`C^{2,\alpha}` target
+space used by Schauder estimates.
 
 ## Main declarations
 
-* `TauCeti.C2HolderSpace`: bounded `C²` maps with bounded first derivative and bounded globally
-  `α`-Hölder second derivative.
-* `TauCeti.C2HolderSpace.fderiv`: the bounded continuous first derivative field.
-* `TauCeti.C2HolderSpace.secondFDeriv`: the globally Hölder second derivative field.
-* `TauCeti.C2HolderSpace.instCompleteSpace`: completeness when the codomain is complete.
+* {forward}`TauCeti.C2HolderSpace`: bounded $`C^2` maps with bounded first derivative and bounded
+  globally $`\alpha`-Hölder second derivative.
+* {forward}`TauCeti.C2HolderSpace.fderiv`: the bounded continuous first derivative field.
+* {forward}`TauCeti.C2HolderSpace.secondFDeriv`: the globally Hölder second derivative field.
+* {forward}`TauCeti.C2HolderSpace.instCompleteSpace`: completeness when the codomain is complete.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 6.3; D. Gilbarg and N. Trudinger,
-*Elliptic Partial Differential Equations of Second Order*, Section 4.1.
+L. C. Evans, _Partial Differential Equations_, Section 6.3; D. Gilbarg and N. Trudinger,
+_Elliptic Partial Differential Equations of Second Order_, Section 4.1.
 -/
 
 public section
@@ -56,13 +59,13 @@ variable (α : ℝ≥0) (E : Type u) (F : Type v)
 
 namespace C2HolderSpace
 
-/-- The ambient second-order jet of a bounded `C^{2,α}` map. -/
+/-- The ambient second-order jet of a bounded $`C^{2,\alpha}` map. -/
 private abbrev C2HolderJet := (E →ᵇ F) × C1HolderSpace α E (E →L[ℝ] F)
 
-/-- The space of bounded `C²` maps whose first derivative is bounded and whose second derivative
-is bounded and globally `α`-Hölder. Its inherited product norm is
+/-- The space of bounded $`C^2` maps whose first derivative is bounded and whose second derivative
+is bounded and globally {lean}`α`-Hölder. Its inherited product norm is
 
-`max ‖f‖_∞ (max ‖Df‖_∞ (‖D²f‖_∞ + [D²f]_α))`.
+$`\max(\|f\|_\infty, \max(\|Df\|_\infty, \|D^2 f\|_\infty + [D^2 f]_\alpha))`.
 -/
 -- The module system requires exposure while the declarations below construct and project through
 -- this graph alias. The final `irreducible` attribute restores the abstraction boundary.
@@ -112,7 +115,8 @@ private theorem norm_toJet (f : C2HolderSpace α E F) : ‖toJet f‖ = ‖f‖ 
 /-- The underlying bounded continuous function. -/
 def toBoundedContinuousFunction (f : C2HolderSpace α E F) : E →ᵇ F := f.val.1
 
-/-- A bounded `C^{2,α}` element coerces to its underlying function from `E` to `F`. -/
+/-- A bounded $`C^{2,\alpha}` element coerces to its underlying function from {lean}`E` to
+{lean}`F`. -/
 instance instCoeFun : CoeFun (C2HolderSpace α E F) fun _ ↦ E → F :=
   ⟨fun f ↦ f.val.1⟩
 
@@ -124,7 +128,7 @@ theorem toBoundedContinuousFunction_apply (f : C2HolderSpace α E F) (x : E) :
   rw [instCoeFun]
   rfl
 
-/-- The first derivative field, retaining its `C^{1,α}` structure. -/
+/-- The first derivative field, retaining its $`C^{1,\alpha}` structure. -/
 def fderivC1 (f : C2HolderSpace α E F) : C1HolderSpace α E (E →L[ℝ] F) := f.val.2
 
 /-- The first derivative as a bounded continuous field. -/
@@ -151,7 +155,7 @@ private theorem toBoundedContinuousFunction_eq_fst (f : C2HolderSpace α E F) :
 private theorem fderivC1_eq_snd (f : C2HolderSpace α E F) :
     f.fderivC1 = (toJet f).2 := rfl
 
-/-- Construct a bounded `C^{2,α}` map from a function and two compatible derivative fields. -/
+/-- Construct a bounded $`C^{2,\alpha}` map from a function and two compatible derivative fields. -/
 def mk (f : E →ᵇ F) (f' : E →ᵇ (E →L[ℝ] F))
     (f'' : HolderSpace α E (E →L[ℝ] E →L[ℝ] F))
     (hf : ∀ x, HasFDerivAt (f : E → F) (f' x) x)
@@ -187,7 +191,7 @@ theorem secondFDeriv_mk (f : E →ᵇ F) (f' : E →ᵇ (E →L[ℝ] F))
     secondFDeriv (mk f f' f'' hf hf') = f'' := by
   rw [secondFDeriv, fderivC1_mk, C1HolderSpace.fderivL_apply, C1HolderSpace.fderiv_mk]
 
-/-- The constant map as a bounded `C^{2,α}` map. -/
+/-- The constant map as a bounded $`C^{2,\alpha}` map. -/
 def const (c : F) : C2HolderSpace α E F :=
   mk (BoundedContinuousFunction.const E c)
     (BoundedContinuousFunction.const E (0 : E →L[ℝ] F)) 0
@@ -222,7 +226,7 @@ theorem hasFDerivAt (f : C2HolderSpace α E F) (x : E) :
   rw [instCoeFun, fderiv]
   exact f.property x
 
-/-- The first derivative accessor agrees with Mathlib's `fderiv`. -/
+/-- The first derivative accessor agrees with Mathlib's {name}`fderiv`. -/
 @[simp]
 theorem fderiv_eq (f : C2HolderSpace α E F) (x : E) :
     _root_.fderiv ℝ (f : E → F) x = f.fderiv x :=
@@ -233,7 +237,7 @@ theorem fderiv_eq_fderiv (f : C2HolderSpace α E F) :
     _root_.fderiv ℝ (f : E → F) = (f.fderiv : E → E →L[ℝ] F) :=
   funext f.fderiv_eq
 
-/-- A bounded `C^{2,α}` map is differentiable. -/
+/-- A bounded $`C^{2,\alpha}` map is differentiable. -/
 theorem differentiable (f : C2HolderSpace α E F) : Differentiable ℝ (f : E → F) :=
   fun x ↦ (hasFDerivAt f x).differentiableAt
 
@@ -256,7 +260,7 @@ theorem fderiv_fderiv_eq (f : C2HolderSpace α E F) (x : E) :
     _root_.fderiv ℝ (f.fderiv : E → E →L[ℝ] F) x = f.secondFDeriv x :=
   (hasFDerivAt_fderiv f x).fderiv
 
-/-- A bounded `C^{2,α}` map is twice continuously differentiable. -/
+/-- A bounded $`C^{2,\alpha}` map is twice continuously differentiable. -/
 theorem contDiff_two (f : C2HolderSpace α E F) : ContDiff ℝ 2 (f : E → F) := by
   rw [← one_add_one_eq_two, contDiff_succ_iff_fderiv]
   refine ⟨f.differentiable, by simp, ?_⟩
@@ -264,7 +268,7 @@ theorem contDiff_two (f : C2HolderSpace α E F) : ContDiff ℝ 2 (f : E → F) :
   rw [f.fderiv_eq_fderivC1_coe]
   exact C1HolderSpace.contDiff_one f.fderivC1
 
-/-- The second Fréchet derivative of the underlying function is globally `α`-Hölder. -/
+/-- The second Fréchet derivative of the underlying function is globally {lean}`α`-Hölder. -/
 theorem memHolder_secondFDeriv (f : C2HolderSpace α E F) :
     MemHolder α (fun x ↦ _root_.fderiv ℝ
       (_root_.fderiv ℝ (f : E → F)) x) := by
@@ -272,14 +276,14 @@ theorem memHolder_secondFDeriv (f : C2HolderSpace α E F) :
   rw [f.fderiv_eq_fderivC1_coe]
   exact C1HolderSpace.memHolder_fderiv f.fderivC1
 
-/-- The canonical second iterated Fréchet derivative is globally `α`-Hölder. -/
+/-- The canonical second iterated Fréchet derivative is globally {lean}`α`-Hölder. -/
 theorem memHolder_iteratedFDeriv_two (f : C2HolderSpace α E F) :
     MemHolder α (iteratedFDeriv ℝ 2 (f : E → F)) := by
   obtain ⟨C, hC⟩ := f.memHolder_secondFDeriv
   exact ⟨C, holderOnWith_univ.1 <|
     (holderOnWith_fderiv_fderiv_iff_iteratedFDeriv_two _).1 (holderOnWith_univ.2 hC)⟩
 
-/-- Two bounded `C^{2,α}` maps are equal when their underlying functions agree pointwise. -/
+/-- Two bounded $`C^{2,\alpha}` maps are equal when their underlying functions agree pointwise. -/
 @[ext]
 theorem ext {f g : C2HolderSpace α E F} (h : ∀ x, f x = g x) : f = g := by
   have hvalue : f.toBoundedContinuousFunction = g.toBoundedContinuousFunction := by
@@ -303,7 +307,7 @@ theorem ext {f g : C2HolderSpace α E F} (h : ∀ x, f x = g x) : f = g := by
   apply Subtype.ext
   exact Prod.ext hvalue hderivative
 
-/-- Returning the `C^{1,α}` first-derivative field is a continuous linear map. -/
+/-- Returning the $`C^{1,\alpha}` first-derivative field is a continuous linear map. -/
 def fderivC1L : C2HolderSpace α E F →L[ℝ] C1HolderSpace α E (E →L[ℝ] F) :=
   (ContinuousLinearMap.snd ℝ (E →ᵇ F) (C1HolderSpace α E (E →L[ℝ] F))).comp (by
     unfold C2HolderSpace
@@ -444,7 +448,7 @@ theorem smul_apply (c : ℝ) (f : C2HolderSpace α E F) (x : E) :
   rw [← toBoundedContinuousFunction_apply, toBoundedContinuousFunction_smul,
     _root_.smul_apply, toBoundedContinuousFunction_apply]
 
-/-- The `C^{2,α}` norm is the maximum of the two supremum norms and the second-derivative
+/-- The $`C^{2,\alpha}` norm is the maximum of the two supremum norms and the second-derivative
 Hölder norm. -/
 theorem norm_eq_max (f : C2HolderSpace α E F) :
     ‖f‖ = max ‖f.toBoundedContinuousFunction‖
@@ -454,23 +458,23 @@ theorem norm_eq_max (f : C2HolderSpace α E F) :
   rw [fderiv, secondFDeriv, C1HolderSpace.valueL_apply,
     C1HolderSpace.fderivL_apply]
 
-/-- The supremum norm of the function is controlled by its `C^{2,α}` norm. -/
+/-- The supremum norm of the function is controlled by its $`C^{2,\alpha}` norm. -/
 theorem norm_toBoundedContinuousFunction_le (f : C2HolderSpace α E F) :
     ‖f.toBoundedContinuousFunction‖ ≤ ‖f‖ := by
   rw [norm_eq_max]
   exact le_max_left _ _
 
-/-- The supremum norm of the first derivative is controlled by its `C^{2,α}` norm. -/
+/-- The supremum norm of the first derivative is controlled by its $`C^{2,\alpha}` norm. -/
 theorem norm_fderiv_le (f : C2HolderSpace α E F) : ‖f.fderiv‖ ≤ ‖f‖ := by
   rw [norm_eq_max]
   exact le_trans (le_max_left _ _) (le_max_right _ _)
 
-/-- The Hölder norm of the second derivative is controlled by its `C^{2,α}` norm. -/
+/-- The Hölder norm of the second derivative is controlled by its $`C^{2,\alpha}` norm. -/
 theorem norm_secondFDeriv_le (f : C2HolderSpace α E F) : ‖f.secondFDeriv‖ ≤ ‖f‖ := by
   rw [norm_eq_max]
   exact le_trans (le_max_right _ _) (le_max_right _ _)
 
-/-- The second-order derivative graph defining `C2HolderSpace` is closed. -/
+/-- The second-order derivative graph defining {name}`C2HolderSpace` is closed. -/
 private theorem isClosed_c2HolderSpace :
     IsClosed {J : C2HolderJet α E F |
       ∀ x, HasFDerivAt (J.1 : E → F) (C1HolderSpace.valueL J.2 x) x} := by
@@ -488,7 +492,7 @@ private theorem isClosed_c2HolderSpace :
   rw [hset]
   exact (isClosed_setOf_hasFDerivAt (E := E) (Y := F)).preimage hcontinuous
 
-/-- Bounded `C^{2,α}` maps into a Banach space form a Banach space. -/
+/-- Bounded $`C^{2,\alpha}` maps into a Banach space form a Banach space. -/
 noncomputable instance instCompleteSpace [CompleteSpace F] :
     CompleteSpace (C2HolderSpace α E F) := by
   unfold C2HolderSpace

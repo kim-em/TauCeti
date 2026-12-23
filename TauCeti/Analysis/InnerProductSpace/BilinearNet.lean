@@ -8,23 +8,26 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
 public import TauCeti.Analysis.Normed.Group.Cover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator norms and sphere nets
 
 Finite nets on the unit spheres of real normed spaces reduce an operator norm into a real inner
-product space to finitely many bilinear evaluations. For two nets of radius `η < 1 / 2`, the loss
-is the factor `(1 - 2η)⁻¹`, which is `2` when `η = 1 / 4`.
+product space to finitely many bilinear evaluations. For two nets of radius $`\eta < 1 / 2`, the
+loss is the factor $`(1 - 2\eta)^{-1}`, which is $`2` when $`\eta = 1 / 4`.
 
 ## Main results
 
-* `ContinuousLinearMap.abs_real_inner_sub_le`: perturbation estimate for the bilinear form
-  `(v, x) ↦ ⟪v, T x⟫` on pairs of nearby points.
-* `ContinuousLinearMap.opNorm_le_of_isCover_sphere`: the bilinear `η`-net bound for the operator
-  norm.
-* `ContinuousLinearMap.one_sub_two_mul_opNorm_le_sup'_of_isCover_sphere`: the same bound by the
-  maximum of `⟪v, T u⟫` without absolute values, for a net of the codomain sphere closed under
-  negation.
+* {forward}`ContinuousLinearMap.abs_real_inner_sub_le`: perturbation estimate for the bilinear form
+  $`(v, x) \mapsto \langle v, T(x) \rangle` on pairs of nearby points.
+* {forward}`ContinuousLinearMap.opNorm_le_of_isCover_sphere`: the bilinear $`\eta`-net bound for the
+  operator norm.
+* {forward}`ContinuousLinearMap.one_sub_two_mul_opNorm_le_sup'_of_isCover_sphere`: the same bound by
+  the maximum of $`\langle v, T(u) \rangle` without absolute values, for a net of the codomain
+  sphere closed under negation.
 -/
 
 public section
@@ -33,8 +36,9 @@ open Metric
 
 namespace ContinuousLinearMap
 
-/-- Perturbation estimate for the bilinear form `(v, x) ↦ ⟪v, T x⟫`: if `‖x‖ ≤ 1`, `‖v‖ ≤ 1`,
-`‖x - u‖ ≤ η` and `‖y - v‖ ≤ η`, then `⟪y, T x⟫` and `⟪v, T u⟫` differ by at most `2 η ‖T‖`. -/
+/-- Perturbation estimate for the bilinear form $`(v, x) \mapsto \langle v, T(x) \rangle`: if
+$`\|x\| \le 1`, $`\|v\| \le 1`, $`\|x - u\| \le \eta` and $`\|y - v\| \le \eta`, then
+$`\langle y, T(x) \rangle` and $`\langle v, T(u) \rangle` differ by at most $`2 \eta \|T\|`. -/
 theorem abs_real_inner_sub_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] (T : E →L[ℝ] F) {η : ℝ} {x u : E}
     {y v : F} (hx : ‖x‖ ≤ 1) (hv : ‖v‖ ≤ 1) (hxu : ‖x - u‖ ≤ η) (hyv : ‖y - v‖ ≤ η) :
@@ -59,10 +63,11 @@ theorem abs_real_inner_sub_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace 
         (mul_le_mul hv hTdiff (norm_nonneg _) zero_le_one)
     _ = 2 * η * ‖T‖ := by ring
 
-/-- A bilinear `η`-net bound for the operator norm. If `Nₙ` and `Nₚ` cover the unit spheres in
-the domain and codomain with radius `η < 1 / 2`, the points of `Nₚ` lie in the closed unit ball,
-and `M ≥ 0` bounds `|⟪v, T u⟫|` over `u ∈ Nₙ` and `v ∈ Nₚ`, then `‖T‖ ≤ (1 - 2η)⁻¹ * M`.
-In particular, `η = 1 / 4` gives the factor `2`. -/
+/-- A bilinear {lean}`η`-net bound for the operator norm. If {lean}`Nₙ` and {lean}`Nₚ` cover the
+unit spheres in the domain and codomain with radius $`\eta < 1 / 2`, the points of {lean}`Nₚ` lie in
+the closed unit ball, and $`M \ge 0` bounds $`|\langle v, T(u) \rangle|` over $`u \in N_n` and
+$`v \in N_p`, then $`\|T\| \le (1 - 2\eta)^{-1} \cdot M`. In particular, $`\eta = 1 / 4` gives the
+factor $`2`. -/
 theorem opNorm_le_of_isCover_sphere {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] (T : E →L[ℝ] F)
     {η : NNReal} (hη : η < (1 / 2 : NNReal)) {Nₙ : Set E} {Nₚ : Set F} {M : ℝ} (hM0 : 0 ≤ M)
@@ -104,10 +109,10 @@ theorem opNorm_le_of_isCover_sphere {E F : Type*} [NormedAddCommGroup E]
     _ ≤ (1 - 2 * (η : ℝ))⁻¹ * M :=
       mul_le_mul_of_nonneg_left hsolve (inv_nonneg.mpr hden.le)
 
-/-- A bilinear `η`-net bound for the operator norm by a maximum. If `N` and `P` cover the unit
-spheres in the domain and codomain with radius `η < 1 / 2`, and `P` lies in the closed unit ball
-and is closed under negation, then `(1 - 2η) ‖T‖` is at most the maximum of `⟪v, T u⟫` over
-`u ∈ N` and `v ∈ P`. -/
+/-- A bilinear {lean}`η`-net bound for the operator norm by a maximum. If {lean}`N` and {lean}`P`
+cover the unit spheres in the domain and codomain with radius $`\eta < 1 / 2`, and {lean}`P` lies in
+the closed unit ball and is closed under negation, then $`(1 - 2\eta) \|T\|` is at most the maximum
+of $`\langle v, T(u) \rangle` over $`u \in N` and $`v \in P`. -/
 theorem one_sub_two_mul_opNorm_le_sup'_of_isCover_sphere {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] (T : E →L[ℝ] F)
     {η : NNReal} (hη : η < (1 / 2 : NNReal)) {N : Finset E} {P : Finset F}

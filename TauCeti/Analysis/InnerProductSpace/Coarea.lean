@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 
+set_option doc.verso true
+
 /-!
 # Jacobians in coarea coordinates
 
@@ -29,8 +31,8 @@ variable {E F K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ F] [NormedAddCommGroup K] [InnerProductSpace ℝ K]
   [FiniteDimensional ℝ K]
 
-/-- In chart coordinates, `e ∘ C` is lower triangular with identity on the fiber block, so its
-determinant is that of `L ∘ L†`, where `L` is the first coordinate of `e`. -/
+/-- In chart coordinates, $`e \circ C` is lower triangular with identity on the fiber block, so its
+determinant is that of $`L \circ L^\dagger`, where $`L` is the first coordinate of {lean}`e`. -/
 private lemma det_comp_coprod_adjoint_fst (e : E ≃L[ℝ] WithLp 2 (F × K)) :
     (e.toLinearMap ∘ₗ (((WithLp.fstₗ 2 ℝ F K) ∘ₗ e.toLinearMap).adjoint.coprod
       (e.symm.toLinearMap ∘ₗ (WithLp.linearEquiv 2 ℝ (F × K)).symm.toLinearMap ∘ₗ

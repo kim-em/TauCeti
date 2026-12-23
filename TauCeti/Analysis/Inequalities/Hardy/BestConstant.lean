@@ -11,40 +11,44 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The best constant in Hardy's inequality for series
 
-For `p > 1` the constant `(p / (p - 1)) ^ p` in Hardy's inequality
-`∑ₙ ((a₀ + ⋯ + aₙ) / (n + 1)) ^ p ≤ (p / (p - 1)) ^ p ∑ₙ aₙ ^ p` is best possible: for every
-smaller constant `c` some sequence violates the inequality with `c` in place of
-`(p / (p - 1)) ^ p`. The finite-section statement covers all real `p`, and the series statement
-covers all `p > 0`, under the same hypothesis on `c`. For `p ≤ 1` this hypothesis uses Lean's
-total real-power operation, including its values at negative bases and at zero; it does not
-express failure for every constant. At `p = 0` the finite-section constant is `1`, and no
-sequence has `∑ₙ aₙ ^ 0 < ∞` in `ℝ≥0∞`.
+For $`p > 1` the constant $`(p / (p - 1))^p` in Hardy's inequality
+$`\sum_n \left(\frac{a_0 + \cdots + a_n}{n + 1}\right)^p \le \left(\frac{p}{p - 1}\right)^p \sum_n a_n^p`
+is best possible: for every smaller constant $`c` some sequence violates the inequality with $`c` in
+place of $`(p / (p - 1))^p`. The finite-section statement covers all real $`p`, and the series
+statement covers all $`p > 0`, under the same hypothesis on $`c`. For $`p \le 1` this hypothesis
+uses Lean's total real-power operation, including its values at negative bases and at zero; it does
+not express failure for every constant. At $`p = 0` the finite-section constant is $`1`, and no
+sequence has $`\sum_n a_n^0 < \infty` in $`\mathbb{R}\ge0\infty`.
 
 ## Main results
 
-* `TauCeti.exists_mul_sum_range_lt_sum_range_hardy`: the constant of the finite-section form
-  `TauCeti.sum_range_hardy_le` is best possible.
-* `TauCeti.tsum_hardy_sharp`: the constant of Hardy's inequality for series in `ℝ≥0∞` is best
-  possible.
+* {forward}`TauCeti.exists_mul_sum_range_lt_sum_range_hardy`: the constant of the finite-section
+  form {name}`TauCeti.sum_range_hardy_le` is best possible.
+* {forward}`TauCeti.tsum_hardy_sharp`: the constant of Hardy's inequality for series in
+  $`\mathbb{R}\ge0\infty` is best possible.
 
 ## Proof route
 
-Take `aₖ = (k + 1) ^ (-1 / p)` for `k < N`, so that `∑_{n < N} aₙ ^ p` is the harmonic sum
-`H_N = ∑_{n < N} 1 / (n + 1)`. Comparing the sum `a₀ + ⋯ + aₙ` with an integral, via Bernoulli's
-inequality, bounds the `n`-th average below by `(p / (p - 1)) (n + 1) ^ (-1 / p) uₙ` with
-`uₙ = 1 - (n + 1) ^ (-(p - 1) / p) → 1`. Since `H_N → ∞`, the averages contribute at least
-`(p / (p - 1)) ^ p (1 - ε) H_N` for large `N` (`Asymptotics.IsLittleO.sum_range`). This is the
-argument of Hardy–Littlewood–Pólya, p. 241; the lean-CKMA counterpart is
-`discrete_hardy_constant_le` in `CKMA/Analysis/Inequalities/Hardy.lean`
-(https://github.com/bjbraams/lean-CKMA), with the same test sequence.
+Take $`a_k = (k + 1)^{-1 / p}` for $`k < N`, so that $`\sum_{n < N} a_n^p` is the harmonic sum
+$`H_N = \sum_{n < N} 1 / (n + 1)`. Comparing the sum $`a_0 + \cdots + a_n` with an integral, via
+Bernoulli's inequality, bounds the $`n`-th average below by $`(p / (p - 1)) (n + 1)^{-1 / p} u_n`
+with $`u_n = 1 - (n + 1)^{-(p - 1) / p} \to 1`. Since $`H_N \to \infty`, the averages contribute at
+least $`(p / (p - 1))^p (1 - \varepsilon) H_N` for large $`N`
+({name}`Asymptotics.IsLittleO.sum_range`). This is the argument of Hardy–Littlewood–Pólya, p. 241;
+the lean-CKMA counterpart is the source's lemma on the Hardy constant in its file
+CKMA/Analysis/Inequalities/Hardy.lean (https://github.com/bjbraams/lean-CKMA), with the same test
+sequence.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorem 326, p. 239, and its proof, p. 241.
 -/
 
@@ -55,8 +59,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- For `p > 1` and `m = n + 1`, the average of `aₖ = (k + 1) ^ (-1 / p)`, `k ≤ n`, satisfies
-`((a₀ + ⋯ + aₙ) / m) ^ p ≥ (p / (p - 1)) ^ p (1 - m ^ (-(1 - 1 / p))) ^ p / m`. -/
+/-- For $`p > 1` and $`m = n + 1`, the average of $`a_k = (k + 1)^{-1 / p}`, $`k \le n`, satisfies
+$`((a_0 + \cdots + a_n) / m)^p \ge (p / (p - 1))^p (1 - m^{-(1 - 1 / p)})^p / m`. -/
 private theorem le_hardy_average_rpow_neg_inv {p : ℝ} (hp : 1 < p) (n : ℕ) :
     (p / (p - 1)) ^ p * ((1 - ((n : ℝ) + 1) ^ (-(1 - p⁻¹))) ^ p * ((n : ℝ) + 1)⁻¹) ≤
       ((∑ k ∈ range (n + 1), ((k : ℝ) + 1) ^ (-p⁻¹)) / ((n : ℝ) + 1)) ^ p := by
@@ -95,9 +99,9 @@ private theorem le_hardy_average_rpow_neg_inv {p : ℝ} (hp : 1 < p) (n : ℕ) :
   rw [inv_mul_le_iff₀ hβ0]
   exact hsum
 
-/-- For `p > 1` and `ε > 0` there is `N` with `H_N = ∑_{n < N} 1 / (n + 1) > 0` and
-`(1 - ε) H_N ≤ ∑_{n < N} (1 - (n + 1) ^ (-(1 - 1 / p))) ^ p / (n + 1)`: the factors tend to `1`
-and the harmonic sums diverge. -/
+/-- For $`p > 1` and $`\varepsilon > 0` there is $`N` with $`H_N = \sum_{n < N} 1 / (n + 1) > 0` and
+$`(1 - \varepsilon) H_N \le \sum_{n < N} (1 - (n + 1)^{-(1 - 1 / p)})^p / (n + 1)`: the factors tend
+to $`1` and the harmonic sums diverge. -/
 private theorem exists_one_sub_mul_harmonic_le {p : ℝ} (hp : 1 < p) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, 0 < ∑ n ∈ range N, ((n : ℝ) + 1)⁻¹ ∧ (1 - ε) * ∑ n ∈ range N, ((n : ℝ) + 1)⁻¹ ≤
       ∑ n ∈ range N, (1 - ((n : ℝ) + 1) ^ (-(1 - p⁻¹))) ^ p * ((n : ℝ) + 1)⁻¹ := by
@@ -131,12 +135,12 @@ private theorem exists_one_sub_mul_harmonic_le {p : ℝ} (hp : 1 < p) {ε : ℝ}
   rw [hsplit] at h
   linarith
 
-/-- **The constant in Hardy's inequality for finite sections is best possible.** For every real
-`p` and every `c < (p / (p - 1)) ^ p` there are a nonnegative sequence `a` and an `N` with
-`c ∑_{n < N} aₙ ^ p < ∑_{n < N} ((a₀ + ⋯ + aₙ) / (n + 1)) ^ p`. For `p > 1` this is the
-sharpness of `TauCeti.sum_range_hardy_le`. For `p ≤ 1`, the hypothesis on `c` uses Lean's total
-real-power operation, including its values at negative bases and at zero. At `p = 0` the bound
-on `c` is `c < 1` and both sums equal `N`. -/
+/-- *The constant in Hardy's inequality for finite sections is best possible.* For every real
+{lean}`p` and every $`c < (p / (p - 1))^p` there are a nonnegative sequence $`a` and an $`N` with
+$`c \sum_{n < N} a_n^p < \sum_{n < N} ((a_0 + \cdots + a_n) / (n + 1))^p`. For $`p > 1` this is the
+sharpness of {name}`TauCeti.sum_range_hardy_le`. For $`p \le 1`, the hypothesis on {lean}`c` uses
+Lean's total real-power operation, including its values at negative bases and at zero. At $`p = 0`
+the bound on {lean}`c` is $`c < 1` and both sums equal $`N`. -/
 theorem exists_mul_sum_range_lt_sum_range_hardy {p : ℝ} {c : ℝ}
     (hc : c < (p / (p - 1)) ^ p) :
     ∃ (a : ℕ → ℝ) (N : ℕ), (∀ n, 0 ≤ a n) ∧ c * ∑ n ∈ range N, a n ^ p <
@@ -188,12 +192,13 @@ theorem exists_mul_sum_range_lt_sum_range_hardy {p : ℝ} {c : ℝ}
           rw [mul_sum]
           exact sum_le_sum fun n _ ↦ le_hardy_average_rpow_neg_inv hp n
 
-/-- **The constant in Hardy's inequality for series is best possible.** For `p > 0` and every
-`c < ENNReal.ofReal ((p / (p - 1)) ^ p)` there is a sequence `a : ℕ → ℝ≥0∞` with
-`∑ₙ aₙ ^ p < ∞` and `c ∑ₙ aₙ ^ p < ∑ₙ ((a₀ + ⋯ + aₙ) / (n + 1)) ^ p`.
-See Hardy–Littlewood–Pólya, *Inequalities*, Theorem 326 for `p > 1`. For `0 < p ≤ 1`, the hypothesis
-on `c` uses Lean's total real-power operation and may be unsatisfiable; at `p = 0` every sequence
-has `∑ₙ aₙ ^ 0 = ∞`. -/
+/-- *The constant in Hardy's inequality for series is best possible.* For $`p > 0` and every
+{lean}`c < ENNReal.ofReal ((p / (p - 1)) ^ p)` there is a sequence
+$`a : \mathbb{N} \to \mathbb{R}\ge0\infty` with $`\sum_n a_n^p < \infty` and
+$`c \sum_n a_n^p < \sum_n \left(\frac{a_0 + \cdots + a_n}{n + 1}\right)^p`. See
+Hardy–Littlewood–Pólya, _Inequalities_, Theorem 326 for $`p > 1`. For $`0 < p \le 1`, the hypothesis
+on {lean}`c` uses Lean's total real-power operation and may be unsatisfiable; at $`p = 0` every
+sequence has $`\sum_n a_n^0 = \infty`. -/
 theorem tsum_hardy_sharp {p : ℝ} (hp : 0 < p) {c : ℝ≥0∞}
     (hc : c < ENNReal.ofReal ((p / (p - 1)) ^ p)) :
     ∃ a : ℕ → ℝ≥0∞, ∑' n, a n ^ p ≠ ⊤ ∧

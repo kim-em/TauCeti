@@ -13,71 +13,87 @@ import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Extension
 import TauCeti.Analysis.InnerProductSpace.Symmetric.TwoNonneg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Böhm–Wilking deformation of algebraic curvature tensors
 
-Let `V` be a finite-dimensional real inner product space of dimension `n`. Böhm and Wilking deform
+Let $`V` be a finite-dimensional real inner product space of dimension $`n`. Böhm and Wilking deform
 curvature tensors by rescaling the scalar and trace-free Ricci summands of the orthogonal splitting
-`r = weyl r + tracelessRicciPart r + scalarPart r`. For real parameters `a, b` their linear map is
+$`r = \operatorname{weyl}(r) + \operatorname{tracelessRicciPart}(r) + \operatorname{scalarPart}(r)`.
+For real parameters $`a, b` their linear map is
 
-`ℓ_(a,b)(r) = r + 2 (n - 1) a r_I + (n - 2) b r_Ric₀`,
+$`\ell_{a,b}(r) = r + 2 (n - 1) a r_I + (n - 2) b r_{\operatorname{Ric}_0}`,
 
-where `r_I = scalarPart r` is `(Scal / (n (n - 1))) I`, with `I` the identity curvature
-operator, and `r_Ric₀ = tracelessRicciPart r` is `(2 / (n - 2)) Ric₀ ∧ id` on bivectors. This is
-`TauCeti.FourTensor.boehmWilkingDeformation a b`. It fixes the Weyl part, multiplies the
-trace-free Ricci part by `1 + (n - 2) b` and the scalar part by `1 + 2 (n - 1) a`. Consequently
-these deformations commute and compose by multiplying their eigenfactors, `ℓ_(0,0)` is the
-identity, and `ℓ_(a,b)` is invertible, with inverse again of the form `ℓ_(a',b')`, as soon as both
-eigenfactors are nonzero. The deformation is equivariant under linear isometries and preserves the
-algebraic curvature tensors.
+where $`r_I = \operatorname{scalarPart}(r)` is $`(\operatorname{Scal} / (n (n - 1))) I`, with $`I`
+the identity curvature operator, and
+$`r_{\operatorname{Ric}_0} = \operatorname{tracelessRicciPart}(r)` is
+$`(2 / (n - 2)) \operatorname{Ric}_0 \wedge \operatorname{id}` on bivectors. This is
+{forward}`TauCeti.FourTensor.boehmWilkingDeformation` applied to $`a` and $`b`. It fixes the Weyl
+part, multiplies the trace-free Ricci part by $`1 + (n - 2) b` and the scalar part by
+$`1 + 2 (n - 1) a`. Consequently these deformations commute and compose by multiplying their
+eigenfactors, $`\mathcal{l}_{0,0}` is the identity, and $`\mathcal{l}_{a,b}` is invertible, with
+inverse again of the form $`\mathcal{l}_{a',b'}`, as soon as both eigenfactors are nonzero. The
+deformation is equivariant under linear isometries and preserves the algebraic curvature tensors.
 
-Böhm and Wilking transport a cone `C` of curvature tensors invariant under the reaction ODE
-`R' = Q(R)` to the cone `ℓ_(a,b)(C)` and study the discrepancy `ℓ_(a,b)⁻¹ Q(ℓ_(a,b) R) - Q(R)`;
-the invertible deformation on all four-tensors, `TauCeti.FourTensor.boehmWilkingDeformationEquiv`,
-and its restriction to the algebraic curvature tensors,
-`TauCeti.FourTensor.algebraicCurvatureBoehmWilkingEquiv`, are the maps these constructions use.
+Böhm and Wilking transport a cone $`C` of curvature tensors invariant under the reaction ODE
+$`R' = Q(R)` to the cone $`\mathcal{l}_{a,b}(C)` and study the discrepancy
+$`\mathcal{l}_{a,b}^{-1} Q(\mathcal{l}_{a,b} R) - Q(R)`; the invertible deformation on all
+four-tensors, {forward}`TauCeti.FourTensor.boehmWilkingDeformationEquiv`, and its restriction to the
+algebraic curvature tensors, {forward}`TauCeti.FourTensor.algebraicCurvatureBoehmWilkingEquiv`, are
+the maps these constructions use.
 
-The first family of cones in their pinching path is `ℓ_(a,b)(C₂)`, with `C₂` the cone of
-2-nonnegative curvature operators and `2 a = 2 b + (n - 2) b²`, for
-`0 ≤ b ≤ b_* = (√(2 n (n - 2) + 4) - 2) / (n (n - 2))`. For `n ≥ 4` its endpoint `ℓ_(a,b)(C₂)` at
-`b = b_*` lies in the cone of nonnegative curvature operators, where the later cones of the path
-live. If `-μ < 0` is the smallest eigenvalue of a 2-nonnegative `R`, every other eigenvalue is at
-least `μ`, so `Ric ≥ (n - 3) μ` and `Scal ≥ (n (n - 1) - 4) μ`; the curvature operator
-`R + 2 b Ric ∧ id + 2 (a - b) (Scal / n) I` of `ℓ_(a,b) R` is then at least
-`(-1 + 2 (n - 3) b + 2 (a - b) (n² - n - 4) / n) μ`, which is nonnegative at `b = b_*`.
+The first family of cones in their pinching path is $`\mathcal{l}_{a,b}(C_2)`, with $`C_2` the cone
+of 2-nonnegative curvature operators and $`2 a = 2 b + (n - 2) b^2`, for
+$`0 \le b \le b_* = (\sqrt{2 n (n - 2) + 4} - 2) / (n (n - 2))`. For $`n \ge 4` its endpoint
+$`\mathcal{l}_{a,b}(C_2)` at $`b = b_*` lies in the cone of nonnegative curvature operators, where
+the later cones of the path live. If $`-\mu < 0` is the smallest eigenvalue of a 2-nonnegative $`R`,
+every other eigenvalue is at least $`\mu`, so $`\operatorname{Ric} \ge (n - 3) \mu` and
+$`\operatorname{Scal} \ge (n (n - 1) - 4) \mu`; the curvature operator
+$`R + 2 b \operatorname{Ric} \wedge \operatorname{id} + 2 (a - b) (\operatorname{Scal} / n) I` of
+$`\mathcal{l}_{a,b} R` is then at least $`(-1 + 2 (n - 3) b + 2 (a - b) (n^2 - n - 4) / n) \mu`,
+which is nonnegative at $`b = b_*`.
 
 ## Main definitions
 
-* `TauCeti.FourTensor.boehmWilkingDeformation a b`: the linear map `ℓ_(a,b)` on `FourTensor V`.
-* `TauCeti.FourTensor.boehmWilkingDeformationEquiv`: `ℓ_(a,b)` as a continuous linear
-  automorphism of `FourTensor V` when `1 + 2 (n - 1) a ≠ 0` and `1 + (n - 2) b ≠ 0`.
-* `TauCeti.FourTensor.algebraicCurvatureBoehmWilkingEquiv`: its restriction to
-  `algebraicCurvatureSubmodule V`.
+* {forward}`TauCeti.FourTensor.boehmWilkingDeformation` applied to $`a` and $`b`: the linear map
+  $`\mathcal{l}_{a,b}` on {name}`TauCeti.FourTensor` of $`V`.
+* {forward}`TauCeti.FourTensor.boehmWilkingDeformationEquiv`: $`\mathcal{l}_{a,b}` as a continuous
+  linear automorphism of {name}`TauCeti.FourTensor` of $`V` when $`1 + 2 (n - 1) a \ne 0` and
+  $`1 + (n - 2) b \ne 0`.
+* {forward}`TauCeti.FourTensor.algebraicCurvatureBoehmWilkingEquiv`: its restriction to
+  $`\operatorname{algebraicCurvatureSubmodule}(V)`.
 
 ## Main results
 
-* `TauCeti.FourTensor.boehmWilkingDeformation_eq_weyl_add`: the eigen-decomposition
-  `ℓ_(a,b) r = weyl r + (1 + (n - 2) b) • tracelessRicciPart r + (1 + 2 (n - 1) a) • scalarPart r`.
-* `TauCeti.FourTensor.scalar_boehmWilkingDeformation`,
-  `TauCeti.FourTensor.tracelessRicci_boehmWilkingDeformation` and
-  `TauCeti.FourTensor.ricci_boehmWilkingDeformation`: the contractions of `ℓ_(a,b) r`.
-* `TauCeti.FourTensor.boehmWilkingDeformation_apply_eq_add_kulkarniNomizu`: away from dimension
-  two, `ℓ_(a,b) r = r + (b Ric₀ + (a Scal / n) g) ⊙ g`.
-* `TauCeti.FourTensor.boehmWilkingDeformation_comp`: the composition law.
-* `TauCeti.FourTensor.curvatureEndomorphism_boehmWilkingDeformation`: the bivector operator of
-  `ℓ_(a,b) r` is `R + 2 (n - 1) a (Scal / (n (n - 1))) I + (n - 2) b (2 / (n - 2)) Ric₀ ∧ id`.
-* `LinearIsometryEquiv.boehmWilkingDeformation_compContinuousLinearMap`: `O(n)`-equivariance.
-* `TauCeti.FourTensor.boehmWilkingDeformation_mem_nonnegCurvatureOperatorCone`: `ℓ_(a,b)` maps
-  2-nonnegative curvature operators to nonnegative ones when
-  `n (1 - 2 (n - 3) b) ≤ 2 (a - b) (n² - n - 4)`, `0 ≤ b` and `b ≤ a`.
-* `TauCeti.FourTensor.image_boehmWilkingDeformation_subset_nonnegCurvatureOperatorCone`: for
-  `n ≥ 4`, on the curve `2 a = 2 b + (n - 2) b²` with `n (n - 2) b² + 4 b ≥ 2`, that is
-  `b ≥ b_*`, the deformed cone `ℓ_(a,b)(C₂)` lies in the cone of nonnegative curvature operators.
+* {forward}`TauCeti.FourTensor.boehmWilkingDeformation_eq_weyl_add`: the eigen-decomposition
+  $`\mathcal{l}_{a,b}(r) = \operatorname{weyl}(r) + (1 + (n - 2)(b)) \cdot \operatorname{tracelessRicciPart}(r) + (1 + 2 (n - 1) a) \cdot \operatorname{scalarPart}(r)`.
+* {forward}`TauCeti.FourTensor.scalar_boehmWilkingDeformation`,
+  {forward}`TauCeti.FourTensor.tracelessRicci_boehmWilkingDeformation` and
+  {forward}`TauCeti.FourTensor.ricci_boehmWilkingDeformation`: the contractions of
+  $`\mathcal{l}_{a,b} r`.
+* {forward}`TauCeti.FourTensor.boehmWilkingDeformation_apply_eq_add_kulkarniNomizu`: away from
+  dimension two,
+  $`\ell_{a,b} r = r + (b \operatorname{Ric}_0 + (a \operatorname{Scal} / n) g) \odot g`.
+* {forward}`TauCeti.FourTensor.boehmWilkingDeformation_comp`: the composition law.
+* {forward}`TauCeti.FourTensor.curvatureEndomorphism_boehmWilkingDeformation`: the bivector operator
+  of $`\mathcal{l}_{a,b} r` is
+  $`R + 2 (n - 1) a (\operatorname{Scal} / (n (n - 1))) I + (n - 2) b (2 / (n - 2)) \operatorname{Ric}_0 \wedge \operatorname{id}`.
+* {forward}`LinearIsometryEquiv.boehmWilkingDeformation_compContinuousLinearMap`:
+  $`O(n)`-equivariance.
+* {forward}`TauCeti.FourTensor.boehmWilkingDeformation_mem_nonnegCurvatureOperatorCone`:
+  $`\mathcal{l}_{a,b}` maps 2-nonnegative curvature operators to nonnegative ones when
+  $`n (1 - 2 (n - 3) b) \le 2 (a - b) (n^2 - n - 4)`, $`0 \le b` and $`b \le a`.
+* {forward}`TauCeti.FourTensor.image_boehmWilkingDeformation_subset_nonnegCurvatureOperatorCone`:
+  for $`n \ge 4`, on the curve $`2 a = 2 b + (n - 2) b^2` with $`n (n - 2) b^2 + 4 b \ge 2`, that is
+  $`b \ge b_*`, the deformed cone $`\mathcal{l}_{a,b}(C_2)` lies in the cone of nonnegative
+  curvature operators.
 
 ## References
 
-* C. Böhm and B. Wilking, *Manifolds with positive curvature operators are space forms*,
+* C. Böhm and B. Wilking, _Manifolds with positive curvature operators are space forms_,
   Ann. of Math. 167 (2008), 1079–1097, Section 2, and Section 3, proof of Corollary 3.3.
 -/
 
@@ -91,22 +107,23 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-! ### The deformation map -/
 
-/-- The **Böhm–Wilking deformation** `ℓ_(a,b)(r) = r + 2 (n - 1) a r_I + (n - 2) b r_Ric₀` of
-four-tensors on an `n`-dimensional real inner product space, where `r_I = scalarPart r` and
-`r_Ric₀ = tracelessRicciPart r`. It fixes the Weyl part and rescales the scalar and trace-free
-Ricci parts by `1 + 2 (n - 1) a` and `1 + (n - 2) b`. -/
+/-- The *Böhm–Wilking deformation*
+$`\ell_{a,b}(r) = r + 2 (n - 1) a r_I + (n - 2) b r_{\operatorname{Ric}_0}` of four-tensors on an
+$`n`-dimensional real inner product space, where $`r_I = \operatorname{scalarPart}(r)` and
+$`r_{\operatorname{Ric}_0} = \operatorname{tracelessRicciPart}(r)`. It fixes the Weyl part and
+rescales the scalar and trace-free Ricci parts by $`1 + 2 (n - 1) a` and $`1 + (n - 2) b`. -/
 def boehmWilkingDeformation (a b : ℝ) : FourTensor V →ₗ[ℝ] FourTensor V :=
   LinearMap.id + (2 * ((Module.finrank ℝ V : ℝ) - 1) * a) • scalarPart +
     (((Module.finrank ℝ V : ℝ) - 2) * b) • tracelessRicciPart
 
-/-- Definition of `boehmWilkingDeformation a b r`. -/
+/-- Definition of {lean}`boehmWilkingDeformation a b r`. -/
 theorem boehmWilkingDeformation_apply (a b : ℝ) (r : FourTensor V) :
     boehmWilkingDeformation a b r =
       r + (2 * ((Module.finrank ℝ V : ℝ) - 1) * a) • scalarPart r +
         (((Module.finrank ℝ V : ℝ) - 2) * b) • tracelessRicciPart r := (rfl)
 
-/-- **Eigen-decomposition** of the Böhm–Wilking deformation: `ℓ_(a,b)` fixes the Weyl part and
-multiplies the trace-free Ricci and scalar parts by `1 + (n - 2) b` and `1 + 2 (n - 1) a`. -/
+/-- *Eigen-decomposition* of the Böhm–Wilking deformation: $`\mathcal{l}_{a,b}` fixes the Weyl part
+and multiplies the trace-free Ricci and scalar parts by $`1 + (n - 2) b` and $`1 + 2 (n - 1) a`. -/
 theorem boehmWilkingDeformation_eq_weyl_add (a b : ℝ) (r : FourTensor V) :
     boehmWilkingDeformation a b r =
       weyl r + (1 + ((Module.finrank ℝ V : ℝ) - 2) * b) • tracelessRicciPart r +
@@ -114,24 +131,26 @@ theorem boehmWilkingDeformation_eq_weyl_add (a b : ℝ) (r : FourTensor V) :
   rw [boehmWilkingDeformation_apply, weyl_apply]
   module
 
-/-- `ℓ_(a,b)` fixes the Weyl part. -/
+/-- $`\mathcal{l}_{a,b}` fixes the Weyl part. -/
 @[simp] theorem weyl_boehmWilkingDeformation (a b : ℝ) (r : FourTensor V) :
     weyl (boehmWilkingDeformation a b r) = weyl r := by
   simp [boehmWilkingDeformation_apply]
 
-/-- `ℓ_(a,b)` multiplies the scalar part by `1 + 2 (n - 1) a`. -/
+/-- $`\mathcal{l}_{a,b}` multiplies the scalar part by $`1 + 2 (n - 1) a`. -/
 @[simp] theorem scalarPart_boehmWilkingDeformation (a b : ℝ) (r : FourTensor V) :
     scalarPart (boehmWilkingDeformation a b r) =
       (1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a) • scalarPart r := by
   simp [boehmWilkingDeformation_apply, add_smul]
 
-/-- `ℓ_(a,b)` multiplies the trace-free Ricci part by `1 + (n - 2) b`. -/
+/-- $`\mathcal{l}_{a,b}` multiplies the trace-free Ricci part by $`1 + (n - 2) b`. -/
 @[simp] theorem tracelessRicciPart_boehmWilkingDeformation (a b : ℝ) (r : FourTensor V) :
     tracelessRicciPart (boehmWilkingDeformation a b r) =
       (1 + ((Module.finrank ℝ V : ℝ) - 2) * b) • tracelessRicciPart r := by
   simp [boehmWilkingDeformation_apply, add_smul]
 
-/-- `ℓ_(a,b)` multiplies the scalar contraction by `1 + 2 (n - 1) a`, in every dimension. -/
+/-- $`\mathcal{l}_{a,b}` multiplies the scalar contraction by $`1 + 2 (n - 1) a`, in every
+dimension.
+-/
 @[simp] theorem scalar_boehmWilkingDeformation (a b : ℝ) (r : FourTensor V) :
     scalar (boehmWilkingDeformation a b r) =
       (1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a) * scalar r := by
@@ -140,7 +159,7 @@ theorem boehmWilkingDeformation_eq_weyl_add (a b : ℝ) (r : FourTensor V) :
   · simp [boehmWilkingDeformation_apply, scalar_scalarPart h1]
     ring
 
-/-- `ℓ_(a,b)` multiplies the trace-free Ricci contraction by `1 + (n - 2) b`, in every
+/-- $`\mathcal{l}_{a,b}` multiplies the trace-free Ricci contraction by $`1 + (n - 2) b`, in every
 dimension. -/
 @[simp] theorem tracelessRicci_boehmWilkingDeformation (a b : ℝ) (r : FourTensor V) :
     tracelessRicci (boehmWilkingDeformation a b r) =
@@ -149,8 +168,9 @@ dimension. -/
   · simp [boehmWilkingDeformation_apply, h2]
   · simp [boehmWilkingDeformation_apply, tracelessRicci_tracelessRicciPart h2, add_smul]
 
-/-- The Ricci contraction of `ℓ_(a,b) r` is
-`(1 + (n - 2) b) Ric₀ + (1 + 2 (n - 1) a) (Scal / n) g`, in every dimension. -/
+/-- The Ricci contraction of $`\mathcal{l}_{a,b} r` is
+$`(1 + (n - 2) b) \operatorname{Ric}_0 + (1 + 2 (n - 1) a) (\operatorname{Scal} / n) g`, in every
+dimension. -/
 theorem ricci_boehmWilkingDeformation (a b : ℝ) (r : FourTensor V) :
     ricci (boehmWilkingDeformation a b r) =
       (1 + ((Module.finrank ℝ V : ℝ) - 2) * b) • tracelessRicci r +
@@ -160,8 +180,9 @@ theorem ricci_boehmWilkingDeformation (a b : ℝ) (r : FourTensor V) :
     tracelessRicci_apply]
   abel
 
-/-- Away from dimension two, the Böhm–Wilking deformation adds a Kulkarni–Nomizu product with
-the inner product: `ℓ_(a,b)(r) = r + (b Ric₀ + (a Scal / n) g) ⊙ g`. -/
+/-- Away from dimension two, the Böhm–Wilking deformation adds a Kulkarni–Nomizu product with the
+inner product:
+$`\ell_{a,b}(r) = r + (b \operatorname{Ric}_0 + (a \operatorname{Scal} / n) g) \odot g`. -/
 theorem boehmWilkingDeformation_apply_eq_add_kulkarniNomizu (hn : Module.finrank ℝ V ≠ 2)
     (a b : ℝ) (r : FourTensor V) :
     boehmWilkingDeformation a b r = r + kulkarniNomizu (b • tracelessRicci r +
@@ -185,15 +206,15 @@ theorem boehmWilkingDeformation_apply_eq_add_kulkarniNomizu (hn : Module.finrank
   -- Compare the coefficients of `r`, `Ric₀ ⊙ g` and `g ⊙ g`.
   match_scalars <;> field_simp
 
-/-- `ℓ_(a,b)` fixes every four-tensor with vanishing Ricci contraction, in particular every Weyl
-curvature tensor. -/
+/-- $`\mathcal{l}_{a,b}` fixes every four-tensor with vanishing Ricci contraction, in particular
+every Weyl curvature tensor. -/
 theorem boehmWilkingDeformation_apply_of_ricci_eq_zero (a b : ℝ) {r : FourTensor V}
     (hr : ricci r = 0) : boehmWilkingDeformation a b r = r := by
   have hs : scalar r = 0 := by rw [scalar_apply, hr, map_zero]
   have ht : tracelessRicci r = 0 := by rw [tracelessRicci_apply, hr, hs]; ext; simp
   simp [boehmWilkingDeformation_apply, scalarPart_apply, tracelessRicciPart_apply, hs, ht]
 
-/-- `ℓ_(a,b)` multiplies the constant-curvature tensor by `1 + 2 (n - 1) a`. -/
+/-- $`\mathcal{l}_{a,b}` multiplies the constant-curvature tensor by $`1 + 2 (n - 1) a`. -/
 @[simp] theorem boehmWilkingDeformation_constantCurvature (a b : ℝ) :
     boehmWilkingDeformation a b (constantCurvature V) =
       (1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a) • constantCurvature V := by
@@ -207,8 +228,11 @@ theorem boehmWilkingDeformation_apply_of_ricci_eq_zero (a b : ℝ) {r : FourTens
     rw [← hs, tracelessRicciPart_scalarPart]
   rw [boehmWilkingDeformation_apply, hs, ht, smul_zero, add_zero, add_smul, one_smul]
 
-/-- The bivector operator of `ℓ_(a,b) r` is `R + 2 (n - 1) a R_I + (n - 2) b R_Ric₀`, with
-`R_I = (Scal / (n (n - 1))) • (id ∧ id)` and `R_Ric₀ = (2 / (n - 2)) • (Ric₀♯ ∧ id)`. -/
+/-- The bivector operator of $`\mathcal{l}_{a,b} r` is
+$`R + 2 (n - 1) a R_I + (n - 2) b R_{\operatorname{Ric}_0}`, with
+$`R_I = (\operatorname{Scal} / (n (n - 1))) \cdot (\operatorname{id} \wedge \operatorname{id})` and
+$`R_{\operatorname{Ric}_0} = (2 / (n - 2)) \cdot (\operatorname{Ric}_0^\sharp \wedge \operatorname{id})`.
+-/
 theorem curvatureEndomorphism_boehmWilkingDeformation (a b : ℝ) (r : FourTensor V) :
     curvatureEndomorphism (boehmWilkingDeformation a b r) =
       curvatureEndomorphism r +
@@ -223,15 +247,15 @@ theorem curvatureEndomorphism_boehmWilkingDeformation (a b : ℝ) (r : FourTenso
 
 /-! ### Composition and invertibility -/
 
-/-- `ℓ_(0,0)` is the identity. -/
+/-- $`\mathcal{l}_{0,0}` is the identity. -/
 @[simp] theorem boehmWilkingDeformation_zero_zero :
     boehmWilkingDeformation (V := V) 0 0 = LinearMap.id := by
   ext1 r
   simp [boehmWilkingDeformation_apply]
 
-/-- **Composition law**: `ℓ_(a,b) ∘ ℓ_(a',b') = ℓ_(a'',b'')`, where the eigenfactors multiply,
-`1 + 2 (n - 1) a'' = (1 + 2 (n - 1) a) (1 + 2 (n - 1) a')` and
-`1 + (n - 2) b'' = (1 + (n - 2) b) (1 + (n - 2) b')`. -/
+/-- *Composition law*: $`\mathcal{l}_{a,b} \circ \mathcal{l}_{a',b'} = \mathcal{l}_{a'',b''}`, where
+the eigenfactors multiply, $`1 + 2 (n - 1) a'' = (1 + 2 (n - 1) a) (1 + 2 (n - 1) a')` and
+$`1 + (n - 2) b'' = (1 + (n - 2) b) (1 + (n - 2) b')`. -/
 theorem boehmWilkingDeformation_comp (a b a' b' : ℝ) :
     boehmWilkingDeformation (V := V) a b ∘ₗ boehmWilkingDeformation a' b' =
       boehmWilkingDeformation (a + a' + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a * a')
@@ -249,8 +273,8 @@ theorem boehmWilkingDeformation_comp_comm (a b a' b' : ℝ) :
   rw [boehmWilkingDeformation_comp, boehmWilkingDeformation_comp]
   congr 1 <;> ring
 
-/-- `ℓ_(-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b))` is a right inverse of `ℓ_(a,b)` when both
-eigenfactors are nonzero. -/
+/-- $`\mathcal{l}_{-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b)}` is a right inverse of
+$`\mathcal{l}_{a,b}` when both eigenfactors are nonzero. -/
 theorem boehmWilkingDeformation_comp_inv {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
     (hb : 1 + ((Module.finrank ℝ V : ℝ) - 2) * b ≠ 0) :
@@ -263,8 +287,8 @@ theorem boehmWilkingDeformation_comp_inv {a b : ℝ}
   · linear_combination (-a) * mul_inv_cancel₀ ha
   · linear_combination (-b) * mul_inv_cancel₀ hb
 
-/-- `ℓ_(-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b))` is a left inverse of `ℓ_(a,b)` when both
-eigenfactors are nonzero. -/
+/-- $`\mathcal{l}_{-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b)}` is a left inverse of
+$`\mathcal{l}_{a,b}` when both eigenfactors are nonzero. -/
 theorem boehmWilkingDeformation_inv_comp {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
     (hb : 1 + ((Module.finrank ℝ V : ℝ) - 2) * b ≠ 0) :
@@ -274,9 +298,9 @@ theorem boehmWilkingDeformation_inv_comp {a b : ℝ}
       boehmWilkingDeformation a b = LinearMap.id := by
   rw [boehmWilkingDeformation_comp_comm, boehmWilkingDeformation_comp_inv ha hb]
 
-/-- The Böhm–Wilking deformation `ℓ_(a,b)` as a continuous linear automorphism of `FourTensor V`,
-for parameters whose eigenfactors `1 + 2 (n - 1) a` and `1 + (n - 2) b` are nonzero. Its inverse
-is `ℓ_(-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b))`. -/
+/-- The Böhm–Wilking deformation $`\mathcal{l}_{a,b}` as a continuous linear automorphism of
+{lean}`FourTensor V`, for parameters whose eigenfactors $`1 + 2 (n - 1) a` and $`1 + (n - 2) b` are
+nonzero. Its inverse is $`\mathcal{l}_{-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b)}`. -/
 def boehmWilkingDeformationEquiv {a b : ℝ} (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
     (hb : 1 + ((Module.finrank ℝ V : ℝ) - 2) * b ≠ 0) : FourTensor V ≃L[ℝ] FourTensor V :=
   (LinearEquiv.ofLinearMap (boehmWilkingDeformation a b)
@@ -285,14 +309,14 @@ def boehmWilkingDeformationEquiv {a b : ℝ} (ha : 1 + 2 * ((Module.finrank ℝ 
     (boehmWilkingDeformation_comp_inv ha hb)
     (boehmWilkingDeformation_inv_comp ha hb)).toContinuousLinearEquiv
 
-/-- `boehmWilkingDeformationEquiv` applies `ℓ_(a,b)`. -/
+/-- {name}`boehmWilkingDeformationEquiv` applies $`\mathcal{l}_{a,b}`. -/
 @[simp] theorem boehmWilkingDeformationEquiv_apply {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
     (hb : 1 + ((Module.finrank ℝ V : ℝ) - 2) * b ≠ 0) (r : FourTensor V) :
     boehmWilkingDeformationEquiv ha hb r = boehmWilkingDeformation a b r := (rfl)
 
-/-- The inverse of `boehmWilkingDeformationEquiv` applies
-`ℓ_(-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b))`. -/
+/-- The inverse of {name}`boehmWilkingDeformationEquiv` applies
+$`\mathcal{l}_{-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b)}`. -/
 @[simp] theorem boehmWilkingDeformationEquiv_symm_apply {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
     (hb : 1 + ((Module.finrank ℝ V : ℝ) - 2) * b ≠ 0) (r : FourTensor V) :
@@ -302,7 +326,7 @@ def boehmWilkingDeformationEquiv {a b : ℝ} (ha : 1 + 2 * ((Module.finrank ℝ 
 
 /-! ### Algebraic curvature tensors -/
 
-/-- `ℓ_(a,b)` maps algebraic curvature tensors to algebraic curvature tensors. -/
+/-- $`\mathcal{l}_{a,b}` maps algebraic curvature tensors to algebraic curvature tensors. -/
 theorem IsAlgebraicCurvature.boehmWilkingDeformation {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (a b : ℝ) :
     IsAlgebraicCurvature (FourTensor.boehmWilkingDeformation a b r) :=
@@ -312,8 +336,9 @@ theorem IsAlgebraicCurvature.boehmWilkingDeformation {r : FourTensor V}
         (mem_algebraicCurvatureSubmodule.mpr (isAlgebraicCurvature_scalarPart r))))
     (Submodule.smul_mem _ _ (mem_algebraicCurvatureSubmodule.mpr hr.tracelessRicciPart))
 
-/-- The Böhm–Wilking deformation `ℓ_(a,b)` restricted to a continuous linear automorphism of
-`algebraicCurvatureSubmodule V`, for nonzero eigenfactors `1 + 2 (n - 1) a` and `1 + (n - 2) b`. -/
+/-- The Böhm–Wilking deformation $`\mathcal{l}_{a,b}` restricted to a continuous linear automorphism
+of {lean}`algebraicCurvatureSubmodule V`, for nonzero eigenfactors $`1 + 2 (n - 1) a` and
+$`1 + (n - 2) b`. -/
 def algebraicCurvatureBoehmWilkingEquiv {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
     (hb : 1 + ((Module.finrank ℝ V : ℝ) - 2) * b ≠ 0) :
@@ -327,7 +352,7 @@ def algebraicCurvatureBoehmWilkingEquiv {a b : ℝ}
         (mem_algebraicCurvatureSubmodule.mp hr).boehmWilkingDeformation _ _,
       (boehmWilkingDeformationEquiv ha hb).apply_symm_apply r⟩
 
-/-- `algebraicCurvatureBoehmWilkingEquiv` applies `ℓ_(a,b)`. -/
+/-- {name}`algebraicCurvatureBoehmWilkingEquiv` applies $`\mathcal{l}_{a,b}`. -/
 @[simp] theorem coe_algebraicCurvatureBoehmWilkingEquiv_apply {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
     (hb : 1 + ((Module.finrank ℝ V : ℝ) - 2) * b ≠ 0) (r : algebraicCurvatureSubmodule V) :
@@ -335,8 +360,8 @@ def algebraicCurvatureBoehmWilkingEquiv {a b : ℝ}
       boehmWilkingDeformation a b r := by
   simp [algebraicCurvatureBoehmWilkingEquiv]
 
-/-- The inverse of `algebraicCurvatureBoehmWilkingEquiv` applies
-`ℓ_(-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b))`. -/
+/-- The inverse of {name}`algebraicCurvatureBoehmWilkingEquiv` applies
+$`\mathcal{l}_{-a / (1 + 2 (n - 1) a), -b / (1 + (n - 2) b)}`. -/
 @[simp] theorem coe_algebraicCurvatureBoehmWilkingEquiv_symm_apply {a b : ℝ}
     (ha : 1 + 2 * ((Module.finrank ℝ V : ℝ) - 1) * a ≠ 0)
     (hb : 1 + ((Module.finrank ℝ V : ℝ) - 2) * b ≠ 0) (r : algebraicCurvatureSubmodule V) :
@@ -351,8 +376,9 @@ section TwoNonneg
 
 open scoped RealInnerProductSpace
 
-/-- If the curvature operator of `r` satisfies `⟪R ω, ω⟫ ≥ μ (‖ω‖² - 2 ⟪v, ω⟫²)` with `μ ≥ 0` and
-`‖v‖ ≤ 1`, then `Ric(u, u) ≥ (n - 3) μ ‖u‖²`. -/
+/-- If the curvature operator of {lean}`r` satisfies
+$`\langle R \omega, \omega \rangle \ge \mu (\|\omega\|^2 - 2 \langle v, \omega \rangle^2)` with
+$`\mu \ge 0` and $`\|v\| \le 1`, then $`\operatorname{Ric}(u, u) \ge (n - 3) \mu \|u\|^2`. -/
 private theorem mul_norm_sq_le_ricci_of_le_inner_curvatureEndomorphism {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {μ : ℝ} (hμ : 0 ≤ μ) {v : ⋀[ℝ]^2 V} (hv : ‖v‖ ≤ 1)
     (hR : ∀ ω, μ * (‖ω‖ ^ 2 - 2 * ⟪v, ω⟫ ^ 2) ≤ ⟪curvatureEndomorphism r ω, ω⟫) (u : V) :
@@ -393,8 +419,9 @@ private theorem mul_norm_sq_le_ricci_of_le_inner_curvatureEndomorphism {r : Four
   push_cast at hsum ⊢
   nlinarith
 
-/-- If the curvature operator of `r` satisfies `⟪R ω, ω⟫ ≥ μ (‖ω‖² - 2 ⟪v, ω⟫²)` with `μ ≥ 0` and
-`‖v‖ ≤ 1`, then `Scal ≥ (n (n - 1) - 4) μ`. -/
+/-- If the curvature operator of {lean}`r` satisfies
+$`\langle R \omega, \omega \rangle \ge \mu (\|\omega\|^2 - 2 \langle v, \omega \rangle^2)` with
+$`\mu \ge 0` and $`\|v\| \le 1`, then $`\operatorname{Scal} \ge (n (n - 1) - 4) \mu`. -/
 private theorem mul_le_scalar_of_le_inner_curvatureEndomorphism {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {μ : ℝ} (hμ : 0 ≤ μ) {v : ⋀[ℝ]^2 V} (hv : ‖v‖ ≤ 1)
     (hR : ∀ ω, μ * (‖ω‖ ^ 2 - 2 * ⟪v, ω⟫ ^ 2) ≤ ⟪curvatureEndomorphism r ω, ω⟫) :
@@ -413,10 +440,11 @@ private theorem mul_le_scalar_of_le_inner_curvatureEndomorphism {r : FourTensor 
   rw [hN] at hterm
   nlinarith [mul_le_mul_of_nonneg_left (pow_le_one₀ (norm_nonneg v) hv : ‖v‖ ^ 2 ≤ 1) hμ]
 
-/-- **The Böhm–Wilking deformation of a 2-nonnegative curvature operator** (Böhm–Wilking, proof of
-Corollary 3.3). Let `r` be an algebraic curvature tensor with 2-nonnegative curvature operator on a
-space of dimension `n`. If `0 ≤ b ≤ a` and `n (1 - 2 (n - 3) b) ≤ 2 (a - b) (n² - n - 4)`, then
-`ℓ_(a,b)(r)` has nonnegative curvature operator. The parameter condition forces `n ≠ 1, 2`. -/
+/-- *The Böhm–Wilking deformation of a 2-nonnegative curvature operator* (Böhm–Wilking, proof of
+Corollary 3.3). Let {lean}`r` be an algebraic curvature tensor with 2-nonnegative curvature operator
+on a space of dimension $`n`. If $`0 \le b \le a` and
+$`n (1 - 2 (n - 3) b) \le 2 (a - b) (n^2 - n - 4)`, then $`\mathcal{l}_{a,b}(r)` has nonnegative
+curvature operator. The parameter condition forces $`n \ne 1, 2`. -/
 theorem boehmWilkingDeformation_mem_nonnegCurvatureOperatorCone
     {r : algebraicCurvatureSubmodule V} (hr : r ∈ twoNonnegCurvatureOperatorCone V) {a b : ℝ}
     (hb : 0 ≤ b) (hab : b ≤ a)
@@ -474,13 +502,15 @@ theorem boehmWilkingDeformation_mem_nonnegCurvatureOperatorCone
     nlinarith [mul_le_mul_of_nonneg_left hs (sub_nonneg.mpr hab), mul_le_mul_of_nonneg_left h hμ]
   nlinarith [mul_nonneg hb h1, mul_nonneg hcoef (sq_nonneg ‖ω‖), mul_le_mul_of_nonneg_left hvω hμ]
 
-/-- **The endpoint of the Böhm–Wilking deformation of the 2-nonnegative cone** (Böhm–Wilking,
-proof of Corollary 3.3). In dimension `n ≥ 4`, on the parameter curve `2 a = 2 b + (n - 2) b²` with
-`0 ≤ b` and `n (n - 2) b² + 4 b ≥ 2`, that is `b ≥ (√(2 n (n - 2) + 4) - 2) / (n (n - 2))`, the
-deformation `ℓ_(a,b)` maps the cone of 2-nonnegative curvature operators into the cone of
-nonnegative curvature operators. At `b = (√(2 n (n - 2) + 4) - 2) / (n (n - 2))` this cone
-`ℓ_(a,b)(C₂)` is also invariant under the reaction ODE once `C₂` is
-(`TauCeti.FourTensor.isReactionInvariant_image_boehmWilkingDeformation`). -/
+/-- *The endpoint of the Böhm–Wilking deformation of the 2-nonnegative cone* (Böhm–Wilking, proof of
+Corollary 3.3). In dimension $`n \ge 4`, on the parameter curve $`2 a = 2 b + (n - 2) b^2` with
+$`0 \le b` and $`n (n - 2) b^2 + 4 b \ge 2`, that is
+$`b \ge (\sqrt{2 n (n - 2) + 4} - 2) / (n (n - 2))`, the deformation $`\mathcal{l}_{a,b}` maps the
+cone of 2-nonnegative curvature operators into the cone of nonnegative curvature operators. At
+$`b = (\sqrt{2 n (n - 2) + 4} - 2) / (n (n - 2))` this cone $`\mathcal{l}_{a,b}(C_2)` is also
+invariant under the reaction ODE once $`C_2` is
+({name (scope := "TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Reaction.DeformedCone")}`TauCeti.FourTensor.isReactionInvariant_image_boehmWilkingDeformation`).
+-/
 theorem image_boehmWilkingDeformation_subset_nonnegCurvatureOperatorCone
     (hn : 4 ≤ Module.finrank ℝ V) {a b : ℝ} (hb : 0 ≤ b)
     (hab : 2 * a = 2 * b + ((Module.finrank ℝ V : ℝ) - 2) * b ^ 2)
@@ -512,7 +542,7 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
 
 /-- The Böhm–Wilking deformation is equivariant under linear isometric equivalences; in
-particular it commutes with the action of the orthogonal group `O(n)`. -/
+particular it commutes with the action of the orthogonal group $`O(n)`. -/
 theorem boehmWilkingDeformation_compContinuousLinearMap (e : W ≃ₗᵢ[ℝ] V) (a b : ℝ)
     (r : FourTensor V) :
     boehmWilkingDeformation a b

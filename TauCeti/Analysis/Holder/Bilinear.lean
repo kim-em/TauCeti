@@ -8,30 +8,34 @@ module
 public import TauCeti.Analysis.Holder.Normed
 public import TauCeti.Analysis.Normed.Operator.Holder
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous bilinear operations on Hölder spaces
 
-A continuous bilinear map `B : E →L[ℝ] F →L[ℝ] G` acts pointwise on bounded Hölder functions.
-The resulting bilinear map has norm at most `‖B‖`, and exactly `‖B‖` on a nonempty domain.
-This supplies multiplication and scalar multiplication in Hölder spaces with the usual
-supremum-plus-Hölder norm, without replacing the existing space or its norm. When the second
-factor vanishes off a set on which the first is small, the first factor enters the norm of the
-product only through that bound and its Hölder seminorm
-(`ContinuousLinearMap.norm_compHolder₂_apply_le_of_eq_zero`), or more generally through any Hölder
-constant of the first factor on that set
-(`ContinuousLinearMap.norm_compHolder₂_apply_le_of_holderOnWith_of_eq_zero`).
+A continuous bilinear map $`B \colon E \to_{L[\mathbb{R}]} F \to_{L[\mathbb{R}]} G` acts pointwise
+on bounded Hölder functions. The resulting bilinear map has norm at most $`\|B\|`, and exactly
+$`\|B\|` on a nonempty domain. This supplies multiplication and scalar multiplication in Hölder
+spaces with the usual supremum-plus-Hölder norm, without replacing the existing space or its norm.
+When the second factor vanishes off a set on which the first is small, the first factor enters the
+norm of the product only through that bound and its Hölder seminorm
+({forward}`ContinuousLinearMap.norm_compHolder₂_apply_le_of_eq_zero`), or more generally through any
+Hölder constant of the first factor on that set
+({forward}`ContinuousLinearMap.norm_compHolder₂_apply_le_of_holderOnWith_of_eq_zero`).
 
-If the second factor `f` vanishes off a set `s`, the first factor need only be a Hölder function
-`g` on `s`: the function equal to `B (g x) (f x)` on `s` and to zero off `s` is Hölder on the whole
-space and vanishes off `s`. This gives a bounded operator
-`ContinuousLinearMap.compHolder₂ExtendByZero` from Hölder functions on `s` to the Hölder
-functions supported in `s`, of norm at most `‖B‖ * ‖f‖`; it is how a coefficient supported in a
-disc multiplies a function known only on that disc.
+If the second factor $`f` vanishes off a set $`s`, the first factor need only be a Hölder function
+$`g` on $`s`: the function equal to $`B(g(x))(f(x))` on $`s` and to zero off $`s` is Hölder on the
+whole space and vanishes off $`s`. This gives a bounded operator
+{forward}`ContinuousLinearMap.compHolder₂ExtendByZero` from Hölder functions on $`s` to the Hölder
+functions supported in $`s`, of norm at most $`\|B\| \cdot \|f\|`; it is how a coefficient supported
+in a disc multiplies a function known only on that disc.
 
-The construction generalizes the scalar-multiplication operator `boundedHolderSpaceSmu` in
-[DifferentialGeometry, Holder/Bilinear.lean](https://github.com/qinz1yang/differential-geometry/blob/7a48598d35109aa99d1cc678e2724c213cdf4ff3/DifferentialGeometry/Analysis/Schauder/Holder/Bilinear.lean).
-Keeping the supremum and Hölder terms separate improves its factor `3` to `1`.
+The construction generalizes the scalar-multiplication operator (named boundedHolderSpaceSmu there)
+in [DifferentialGeometry,
+Holder/Bilinear.lean](https://github.com/qinz1yang/differential-geometry/blob/7a48598d35109aa99d1cc678e2724c213cdf4ff3/DifferentialGeometry/Analysis/Schauder/Holder/Bilinear.lean).
+Keeping the supremum and Hölder terms separate improves its factor $`3` to $`1`.
 -/
 
 public section
@@ -134,7 +138,7 @@ theorem norm_id_compHolder₂_apply_le (f : HolderSpace α X (F →L[ℝ] G)) (g
   (norm_compHolder₂_apply_le _ f g).trans (mul_le_mul_of_nonneg_right
     (mul_le_of_le_one_left (norm_nonneg f) ContinuousLinearMap.norm_id_le) (norm_nonneg g))
 
-/-- Multiplication by a scalar Hölder function `f` has operator norm at most `‖f‖`. -/
+/-- Multiplication by a scalar Hölder function {lean}`f` has operator norm at most $`\|f\|`. -/
 theorem norm_mul_compHolder₂_le (f : HolderSpace α X ℝ) :
     ‖(ContinuousLinearMap.mul ℝ ℝ).compHolder₂ f‖ ≤ ‖f‖ :=
   ((ContinuousLinearMap.mul ℝ ℝ).compHolder₂.le_opNorm f).trans
@@ -148,9 +152,10 @@ theorem norm_lsmul_compHolder₂_const_le (f : HolderSpace α X ℝ) (c : F) :
     (mul_le_of_le_one_left (norm_nonneg f) ContinuousLinearMap.opNorm_lsmul_le)
     (HolderSpace.norm_const_le c) (norm_nonneg _) (norm_nonneg f))
 
-/-- If `g` vanishes off a set `s` on which `‖f‖ ≤ M` and `f` is `K`-Hölder, then `f` enters the
-norm of the product only through `M` and `K`: `‖B (f, g)‖ ≤ ‖B‖ (M ‖g‖ + K ‖g‖_∞)`. Nothing about
-`f` off `s` is used. -/
+/-- If {lean}`g` vanishes off a set {lean}`s` on which $`\|f\| \le M` and {lean}`f` is
+{lean}`K`-Hölder, then {lean}`f` enters the norm of the product only through {lean}`M` and
+{lean}`K`: $`\|B (f, g)\| \le \|B\| (M \|g\| + K \|g\|_{\infty})`. Nothing about {lean}`f` off
+{lean}`s` is used. -/
 theorem norm_compHolder₂_apply_le_of_holderOnWith_of_eq_zero (B : E →L[ℝ] F →L[ℝ] G)
     (f : HolderSpace α X E) (g : HolderSpace α X F) {s : Set X} {K M : ℝ≥0}
     (hfK : HolderOnWith K α (f : X → E) s) (hf : ∀ x ∈ s, ‖f x‖ ≤ M)
@@ -184,9 +189,10 @@ theorem norm_compHolder₂_apply_le_of_holderOnWith_of_eq_zero (B : E →L[ℝ] 
   simp only [HolderSpace.coe_toBoundedContinuousFunction] at hsemi ⊢
   linarith
 
-/-- If `g` vanishes off a set `s` on which `‖f‖ ≤ δ`, then `f` enters the norm of the product only
-through `δ` and its Hölder seminorm: `‖B (f, g)‖ ≤ ‖B‖ (δ ‖g‖ + [f]_α ‖g‖_∞)`. This is the
-estimate for freezing a coefficient field on the support of a localized function. -/
+/-- If {lean}`g` vanishes off a set {lean}`s` on which $`\|f\| \le \delta`, then {lean}`f` enters
+the norm of the product only through {lean}`δ` and its Hölder seminorm:
+$`\|B (f, g)\| \le \|B\| (\delta \|g\| + [f]_{\alpha} \|g\|_{\infty})`. This is the estimate for
+freezing a coefficient field on the support of a localized function. -/
 theorem norm_compHolder₂_apply_le_of_eq_zero (B : E →L[ℝ] F →L[ℝ] G) (f : HolderSpace α X E)
     (g : HolderSpace α X F) {s : Set X} {δ : ℝ≥0} (hf : ∀ x ∈ s, ‖f x‖ ≤ δ)
     (hg : ∀ x ∉ s, g x = 0) :
@@ -234,7 +240,8 @@ section ExtendByZero
 variable {s : Set X}
 
 open Classical in
-/-- The extension by zero of a function on `s`; it is Hölder on `s` but not, in general, on `X`. -/
+/-- The extension by zero of a function on {lean}`s`; it is Hölder on {lean}`s` but not, in general,
+on {lean}`X`. -/
 private def extendByZeroFun (g : HolderSpace α s E) : X → E :=
   fun x ↦ if hx : x ∈ s then g ⟨x, hx⟩ else 0
 
@@ -262,9 +269,9 @@ private theorem continuousOn_extendByZeroFun (g : HolderSpace α s E) :
   funext x
   exact extendByZeroFun_of_mem g x.property
 
-/-- Applying `B` to the zero extension of a function on `s` and a function vanishing off `s`
-gives a continuous function: near points where the second factor vanishes the product is small,
-and elsewhere `s` is a neighbourhood. -/
+/-- Applying {lean}`B` to the zero extension of a function on {lean}`s` and a function vanishing off
+{lean}`s` gives a continuous function: near points where the second factor vanishes the product is
+small, and elsewhere {lean}`s` is a neighbourhood. -/
 private theorem continuous_comp₂_extendByZeroFun (B : E →L[ℝ] F →L[ℝ] G)
     (f : supportedHolderSubmodule (Y := F) α s) (g : HolderSpace α s E) :
     Continuous fun x ↦ B (extendByZeroFun g x) ((f : HolderSpace α X F) x) := by
@@ -339,11 +346,11 @@ private theorem norm_compHolder₂ExtendByZeroFun_le (B : E →L[ℝ] F →L[ℝ
       (mul_nonneg (NNReal.coe_nonneg (nnHolderNorm α (f' : X → F)))
         (NNReal.coe_nonneg (nnHolderNorm α (g : s → E))))]
 
-/-- For `f` vanishing off `s`, pointwise application `x ↦ B (g x) (f x)` of a continuous bilinear
-map to a bounded Hölder function `g` given only on `s`, extended by zero off `s`. The result is
-Hölder on the whole space because `f` vanishes across the boundary of `s`, and it again vanishes
-off `s`. Its operator norm is at most `‖B‖ * ‖f‖`
-(`ContinuousLinearMap.norm_compHolder₂ExtendByZero_le`). -/
+/-- For {lean}`f` vanishing off {lean}`s`, pointwise application $`x \mapsto B(g(x))(f(x))` of a
+continuous bilinear map to a bounded Hölder function $`g` given only on {lean}`s`, extended by zero
+off {lean}`s`. The result is Hölder on the whole space because {lean}`f` vanishes across the
+boundary of {lean}`s`, and it again vanishes off {lean}`s`. Its operator norm is at most
+$`\|B\| \cdot \|f\|` ({forward}`ContinuousLinearMap.norm_compHolder₂ExtendByZero_le`). -/
 def compHolder₂ExtendByZero (B : E →L[ℝ] F →L[ℝ] G)
     (f : supportedHolderSubmodule (Y := F) α s) :
     HolderSpace α s E →L[ℝ] supportedHolderSubmodule (Y := G) α s :=
@@ -362,7 +369,7 @@ def compHolder₂ExtendByZero (B : E →L[ℝ] F →L[ℝ] G)
       rw [← Submodule.norm_coe]
       exact norm_compHolder₂ExtendByZeroFun_le B f g
 
-/-- On `s`, the zero-extended product is pointwise application of the bilinear map. -/
+/-- On {lean}`s`, the zero-extended product is pointwise application of the bilinear map. -/
 @[simp]
 theorem compHolder₂ExtendByZero_apply_of_mem (B : E →L[ℝ] F →L[ℝ] G)
     (f : supportedHolderSubmodule (Y := F) α s) (g : HolderSpace α s E) {x : X} (hx : x ∈ s) :
@@ -370,14 +377,14 @@ theorem compHolder₂ExtendByZero_apply_of_mem (B : E →L[ℝ] F →L[ℝ] G)
       B (g ⟨x, hx⟩) ((f : HolderSpace α X F) x) := by
   simp [compHolder₂ExtendByZero, compHolder₂ExtendByZeroFun_apply, extendByZeroFun_of_mem g hx]
 
-/-- Off `s`, the zero-extended product vanishes. -/
+/-- Off {lean}`s`, the zero-extended product vanishes. -/
 @[simp]
 theorem compHolder₂ExtendByZero_apply_of_notMem (B : E →L[ℝ] F →L[ℝ] G)
     (f : supportedHolderSubmodule (Y := F) α s) (g : HolderSpace α s E) {x : X} (hx : x ∉ s) :
     (B.compHolder₂ExtendByZero f g : HolderSpace α X G) x = 0 :=
   mem_supportedHolderSubmodule_iff.mp (B.compHolder₂ExtendByZero f g).property x hx
 
-/-- The zero-extended product has operator norm at most `‖B‖ * ‖f‖`. -/
+/-- The zero-extended product has operator norm at most $`\|B\| \cdot \|f\|`. -/
 theorem norm_compHolder₂ExtendByZero_le (B : E →L[ℝ] F →L[ℝ] G)
     (f : supportedHolderSubmodule (Y := F) α s) :
     ‖B.compHolder₂ExtendByZero (E := E) f‖ ≤ ‖B‖ * ‖f‖ :=

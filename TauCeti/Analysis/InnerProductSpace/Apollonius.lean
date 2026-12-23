@@ -8,24 +8,28 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of the regions of Apollonius
 
-In a real inner product space the function `y ↦ a ‖y - p‖² + b ‖y - q‖²` is
-`(a + b) ‖y‖²` plus an affine function of `y`, so it is convex when `0 ≤ a + b`. Its sublevel sets
-include the regions of Apollonius `{y | ‖y - p‖ < ρ ‖y - q‖}` of the points whose distance to `p`
-is less than `ρ` times their distance to `q`. For `0 < ρ` and `0 < ‖p - q‖`, these regions are
-an open ball when `ρ < 1`, an open half-space when `ρ = 1`, and the complement of a closed ball
-when `ρ > 1`. The region is empty for `ρ ≤ 0`. When `‖p - q‖ = 0`, it is empty for `ρ ≤ 1`
-and equals `{y | 0 < ‖y - q‖}` for `ρ > 1`. Hence these regions are convex for `ρ ≤ 1`.
+In a real inner product space the function $`y \mapsto a \|y - p\|^2 + b \|y - q\|^2` is
+$`(a + b) \|y\|^2` plus an affine function of $`y`, so it is convex when $`0 \le a + b`. Its
+sublevel sets include the regions of Apollonius $`\{y \mid \|y - p\| < \rho \|y - q\|\}` of the
+points whose distance to $`p` is less than $`\rho` times their distance to $`q`. For $`0 < \rho` and
+$`0 < \|p - q\|`, these regions are an open ball when $`\rho < 1`, an open half-space when
+$`\rho = 1`, and the complement of a closed ball when $`\rho > 1`. The region is empty for
+$`\rho \le 0`. When $`\|p - q\| = 0`, it is empty for $`\rho \le 1` and equals
+$`\{y \mid 0 < \|y - q\|\}` for $`\rho > 1`. Hence these regions are convex for $`\rho \le 1`.
 
 ## Main results
 
-* `TauCeti.convexOn_mul_norm_sub_sq_add_mul_norm_sub_sq`: for `0 ≤ a + b`, the function
-  `y ↦ a ‖y - p‖² + b ‖y - q‖²` is convex.
-* `TauCeti.convex_setOf_norm_sub_lt_mul_norm_sub`: for `ρ ≤ 1` the set
-  `{y | ‖y - p‖ < ρ ‖y - q‖}` is convex.
+* {forward}`TauCeti.convexOn_mul_norm_sub_sq_add_mul_norm_sub_sq`: for $`0 \le a + b`, the function
+  $`y \mapsto a \|y - p\|^2 + b \|y - q\|^2` is convex.
+* {forward}`TauCeti.convex_setOf_norm_sub_lt_mul_norm_sub`: for $`\rho \le 1` the set
+  $`\{y \mid \|y - p\| < \rho \|y - q\|\}` is convex.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- For `0 ≤ a + b`, the function `y ↦ a ‖y - p‖² + b ‖y - q‖²` on a real inner product space is
-convex: it is `(a + b) ‖y‖²` plus an affine function. -/
+/-- For $`0 \le a + b`, the function $`y \mapsto a \|y - p\|^2 + b \|y - q\|^2` on a real inner
+product space is convex: it is $`(a + b) \|y\|^2` plus an affine function. -/
 theorem convexOn_mul_norm_sub_sq_add_mul_norm_sub_sq {a b : ℝ} (hab : 0 ≤ a + b) (p q : E) :
     ConvexOn ℝ Set.univ fun y : E ↦ a * ‖y - p‖ ^ 2 + b * ‖y - q‖ ^ 2 := by
   have h₁ : ConvexOn ℝ Set.univ fun y : E ↦ (a + b) * ‖y‖ ^ 2 :=
@@ -51,8 +55,9 @@ theorem convexOn_mul_norm_sub_sq_add_mul_norm_sub_sq {a b : ℝ} (hab : 0 ≤ a 
     innerₗ_apply_apply, smul_eq_mul, norm_sub_sq_real]
   ring
 
-/-- **The regions of Apollonius are convex.** For `ρ ≤ 1`, the set of the points `y` of a
-real inner product space with `‖y - p‖ < ρ ‖y - q‖` is convex. It is empty for `ρ ≤ 0`. -/
+/-- *The regions of Apollonius are convex.* For $`\rho \le 1`, the set of the points {lean}`y` of a
+real inner product space with $`\|y - p\| < \rho \|y - q\|` is convex. It is empty for
+$`\rho \le 0`. -/
 theorem convex_setOf_norm_sub_lt_mul_norm_sub {ρ : ℝ} (hρ : ρ ≤ 1) (p q : E) :
     Convex ℝ {y : E | ‖y - p‖ < ρ * ‖y - q‖} := by
   rcases lt_or_ge ρ 0 with h | h

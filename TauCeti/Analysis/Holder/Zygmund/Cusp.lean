@@ -7,48 +7,56 @@ module
 
 public import TauCeti.Analysis.Holder.Little.Cusp
 public import TauCeti.Analysis.Holder.Zygmund.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth functions are not dense in the Hölder–Zygmund space `𝒞^α`
+# Smooth functions are not dense in the Hölder–Zygmund space $`\mathcal{C}^{\alpha}`
 
-Let `0 < α < 1` and let `u ∈ 𝒞^α = B^α_{∞,∞}` be represented by a bounded continuous function `f`
-with `‖f x‖ = ‖x‖ ^ α` near `0`, such as the cusp truncated at height `1`. This file shows that
-there is `c > 0` with `‖u - v‖_{𝒞^α} ≥ c` for every `v ∈ 𝒞^α` represented by a bounded continuous
-function `g` whose `α`-Hölder difference quotients at `0` tend to `0`
-(`TauCeti.BesovSpace.exists_pos_forall_le_norm_sub_of_eqOn_norm_rpow`), and in particular for
-every `v` represented by a function differentiable at `0`
-(`TauCeti.BesovSpace.exists_pos_forall_le_norm_sub_of_differentiableAt`). Hence the elements of
-`𝒞^α` represented by functions differentiable at `0`, in particular by smooth functions, are not
-dense in `𝒞^α` (`TauCeti.BesovSpace.not_dense_setOf_differentiableAt`).
+Let $`0 < \alpha < 1` and let $`u \in \mathcal{C}^{\alpha} = B^{\alpha}_{\infty,\infty}` be
+represented by a bounded continuous function $`f` with $`\|f x\| = \|x\|^{\alpha}` near $`0`, such
+as the cusp truncated at height $`1`. This file shows that there is $`c > 0` with
+$`\|u - v\|_{\mathcal{C}^{\alpha}} \ge c` for every $`v \in \mathcal{C}^{\alpha}` represented by a
+bounded continuous function $`g` whose $`\alpha`-Hölder difference quotients at $`0` tend to $`0`
+({forward}`TauCeti.BesovSpace.exists_pos_forall_le_norm_sub_of_eqOn_norm_rpow`), and in particular
+for every $`v` represented by a function differentiable at $`0`
+({forward}`TauCeti.BesovSpace.exists_pos_forall_le_norm_sub_of_differentiableAt`). Hence the
+elements of $`\mathcal{C}^{\alpha}` represented by functions differentiable at $`0`, in particular
+by smooth functions, are not dense in $`\mathcal{C}^{\alpha}`
+({forward}`TauCeti.BesovSpace.not_dense_setOf_differentiableAt`).
 
-The bound for elements whose weighted blocks `2^{jα} ‖Δⱼ v‖_∞` tend to `0`
-(`TauCeti.BesovSpace.exists_pos_forall_le_norm_heatSemigroup_sub_of_eqOn_norm_rpow`) asks for
-regularity of `v` at small scales everywhere. Here only the behaviour of `g` at `0` matters, and no
-bound on its derivatives is assumed: the cusp has `α`-Hölder difference quotient `1` at `0`, which a
-function regular at `0` cannot cancel.
+The bound for elements whose weighted blocks $`2^{j\alpha} \|\Delta_j v\|_\infty` tend to $`0`
+({name (scope := "TauCeti.Analysis.PDE.HeatKernel.Zygmund")}`TauCeti.BesovSpace.exists_pos_forall_le_norm_heatSemigroup_sub_of_eqOn_norm_rpow`)
+asks for regularity of $`v` at small scales everywhere. Here only the behaviour of $`g` at $`0`
+matters, and no bound on its derivatives is assumed: the cusp has $`\alpha`-Hölder difference
+quotient $`1` at $`0`, which a function regular at $`0` cannot cancel.
 
 ## The argument
 
-The inclusion `𝒞^α ⊆ C^{0,α}` (`TauCeti.BesovSpace.toHolderSpace`) is a bounded linear map, and it
-sends `u` and `v` to their bounded continuous representatives `f` and `g`. In the Hölder norm,
-`f - g` is at distance at least `1` from `0`, because the `α`-Hölder constant of `f - g` near `0`
-is at least `1` (`TauCeti.one_le_of_holderOnWith_sub`). So `1 ≤ ‖toHolderSpace‖ ‖u - v‖_{𝒞^α}`.
+The inclusion $`\mathcal{C}^{\alpha} \subseteq C^{0,\alpha}`
+({name}`TauCeti.BesovSpace.toHolderSpace`) is a bounded linear map, and it sends $`u` and $`v` to
+their bounded continuous representatives $`f` and $`g`. In the Hölder norm, $`f - g` is at distance
+at least $`1` from $`0`, because the $`\alpha`-Hölder constant of $`f - g` near $`0` is at least
+$`1` ({name}`TauCeti.one_le_of_holderOnWith_sub`). So
+$`1 \le \|\operatorname{toHolderSpace}\| \, \|u - v\|_{\mathcal{C}^{\alpha}}`.
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.exists_pos_forall_le_norm_sub_of_eqOn_norm_rpow`: the cusp is at distance at
-  least `c > 0` from every element represented by a function with vanishing `α`-Hölder quotients
-  at `0`.
-* `TauCeti.BesovSpace.exists_pos_forall_le_norm_sub_of_differentiableAt`: the same for every
-  element represented by a function differentiable at `0`.
-* `TauCeti.BesovSpace.not_dense_setOf_differentiableAt`: the elements represented by functions
-  differentiable at `0`, among them the smooth ones, are not dense in `𝒞^α`.
+* {forward}`TauCeti.BesovSpace.exists_pos_forall_le_norm_sub_of_eqOn_norm_rpow`: the cusp is at
+  distance at least $`c > 0` from every element represented by a function with vanishing
+  $`\alpha`-Hölder quotients at $`0`.
+* {forward}`TauCeti.BesovSpace.exists_pos_forall_le_norm_sub_of_differentiableAt`: the same for
+  every element represented by a function differentiable at $`0`.
+* {forward}`TauCeti.BesovSpace.not_dense_setOf_differentiableAt`: the elements represented by
+  functions differentiable at $`0`, among them the smooth ones, are not dense in
+  $`\mathcal{C}^{\alpha}`.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Section 2.7.
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser,
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser,
   1995, Chapter 0.
 -/
 
@@ -67,11 +75,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   {φ : ContDiffBump (0 : E)} {α : ℝ≥0}
 
-/-- **The cusp is a fixed distance from every function regular at the origin.** Let `0 < α < 1`
-and let `u ∈ 𝒞^α` be represented by a bounded continuous function `f` with `‖f x‖ = ‖x‖ ^ α` near
-`0`. There is `c > 0` such that `‖u - v‖_{𝒞^α} ≥ c` for every `v ∈ 𝒞^α` represented by a bounded
-continuous function `g` whose `α`-Hölder difference quotients `dist (g x) (g 0) / ‖x‖ ^ α` tend
-to `0` at `0`. -/
+/-- *The cusp is a fixed distance from every function regular at the origin.* Let $`0 < \alpha < 1`
+and let $`u \in \mathcal{C}^{\alpha}` be represented by a bounded continuous function {lean}`f` with
+$`\|f x\| = \|x\|^{\alpha}` near $`0`. There is $`c > 0` such that
+$`\|u - v\|_{\mathcal{C}^{\alpha}} \ge c` for every $`v \in \mathcal{C}^{\alpha}` represented by a
+bounded continuous function $`g` whose {lean}`α`-Hölder difference quotients
+$`\operatorname{dist} (g x) (g 0) / \|x\|^{\alpha}` tend to $`0` at $`0`. -/
 theorem exists_pos_forall_le_norm_sub_of_eqOn_norm_rpow [Nontrivial E] (hα0 : 0 < α)
     (hα1 : α < 1) {u : BesovSpace F φ α ∞ ∞} {f : E →ᵇ F}
     (hf : (toLpTop volume ℂ f : 𝓢'(E, F)) = u.toDistr) {r : ℝ} (hr : 0 < r)
@@ -102,10 +111,11 @@ theorem exists_pos_forall_le_norm_sub_of_eqOn_norm_rpow [Nontrivial E] (hα0 : 0
   rw [inv_le_iff_one_le_mul₀ (by positivity)]
   nlinarith [norm_nonneg (u - v)]
 
-/-- **Functions differentiable at the origin do not approximate the cusp.** Let `0 < α < 1` and let
-`u ∈ 𝒞^α` be represented by a bounded continuous function `f` with `‖f x‖ = ‖x‖ ^ α` near `0`.
-There is `c > 0` such that `‖u - v‖_{𝒞^α} ≥ c` for every `v ∈ 𝒞^α` represented by a bounded
-continuous function differentiable at `0`, in particular by every smooth one. -/
+/-- *Functions differentiable at the origin do not approximate the cusp.* Let $`0 < \alpha < 1` and
+let $`u \in \mathcal{C}^{\alpha}` be represented by a bounded continuous function {lean}`f` with
+$`\|f x\| = \|x\|^{\alpha}` near $`0`. There is $`c > 0` such that
+$`\|u - v\|_{\mathcal{C}^{\alpha}} \ge c` for every $`v \in \mathcal{C}^{\alpha}` represented by a
+bounded continuous function differentiable at $`0`, in particular by every smooth one. -/
 theorem exists_pos_forall_le_norm_sub_of_differentiableAt [Nontrivial E] (hα0 : 0 < α)
     (hα1 : α < 1) {u : BesovSpace F φ α ∞ ∞} {f : E →ᵇ F}
     (hf : (toLpTop volume ℂ f : 𝓢'(E, F)) = u.toDistr) {r : ℝ} (hr : 0 < r)
@@ -116,11 +126,11 @@ theorem exists_pos_forall_le_norm_sub_of_differentiableAt [Nontrivial E] (hα0 :
   exact ⟨c, hc, fun v g hg hd ↦ h v g hg (hd.tendsto_dist_div_rpow_nhdsNE hα1)⟩
 
 variable (F φ) in
-/-- **Functions differentiable at the origin are not dense in `𝒞^α`.** For `0 < α < 1`, on a
-nontrivial space and with nontrivial values, the elements of the Hölder–Zygmund space
-`𝒞^α = B^α_{∞,∞}` represented by bounded continuous functions differentiable at `0`, in particular
-by smooth bounded functions, are not dense: the truncated cusp is at positive distance from all of
-them. -/
+/-- *Functions differentiable at the origin are not dense in $`\mathcal{C}^{\alpha}`.* For
+$`0 < \alpha < 1`, on a nontrivial space and with nontrivial values, the elements of the
+Hölder–Zygmund space $`\mathcal{C}^{\alpha} = B^{\alpha}_{\infty,\infty}` represented by bounded
+continuous functions differentiable at $`0`, in particular by smooth bounded functions, are not
+dense: the truncated cusp is at positive distance from all of them. -/
 theorem not_dense_setOf_differentiableAt [Nontrivial E] [Nontrivial F] (hα0 : 0 < α)
     (hα1 : α < 1) :
     ¬ Dense {v : BesovSpace F φ α ∞ ∞ |

@@ -7,27 +7,34 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.HyperplaneReflection
 public import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hyperplane reflections of `ℝ^{m+1} = ℝ × ℝ^m`
+# Hyperplane reflections of $`\mathbb{R}^{m+1} = \mathbb{R} \times \mathbb{R}^m`
 
-Splitting off the first coordinate identifies `ℝ^{m+1}` with `ℝ × ℝ^m`
-(`EuclideanSpace.consEquivL`). A hyperplane of `ℝ^{m+1}` with normal `(0, ν)` is the product of
-`ℝ` with a hyperplane of `ℝ^m` with normal `ν`, and the reflection in it
-(`TauCeti.hyperplaneReflection`) leaves the first coordinate alone.
+Splitting off the first coordinate identifies $`\mathbb{R}^{m+1}` with
+$`\mathbb{R} \times \mathbb{R}^m` ({name}`EuclideanSpace.consEquivL`). A hyperplane of
+$`\mathbb{R}^{m+1}` with normal $`(0, \nu)` is the product of $`\mathbb{R}` with a hyperplane of
+$`\mathbb{R}^m` with normal $`\nu`, and the reflection in it ({name}`TauCeti.hyperplaneReflection`)
+leaves the first coordinate alone.
 
 ## Main declarations
 
-* `TauCeti.hyperplaneReflection_consEquivL`: on `ℝ^{m+1} = ℝ × ℝ^m`, the reflection in a
-  hyperplane with normal `(0, ν)` is the reflection with normal `ν` in the last `m` coordinates.
+* {forward}`TauCeti.hyperplaneReflection_consEquivL`: on
+  $`\mathbb{R}^{m+1} = \mathbb{R} \times \mathbb{R}^m`, the reflection in a hyperplane with normal
+  $`(0, \nu)` is the reflection with normal $`\nu` in the last $`m` coordinates.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- On `ℝ^{m+1} = ℝ × ℝ^m`, the reflection in the hyperplane `{y | ⟪y, (0, ν)⟫ = c}` is the
-reflection in `{x | ⟪x, ν⟫ = c}` of `ℝ^m`, acting on the last `m` coordinates only. -/
+/-- On $`\mathbb{R}^{m+1} = \mathbb{R} \times \mathbb{R}^m`, the reflection in the hyperplane
+$`\{y \mid \langle y, (0, \nu) \rangle = c\}` is the reflection in
+$`\{x \mid \langle x, \nu \rangle = c\}` of $`\mathbb{R}^m`, acting on the last {lean}`m`
+coordinates only. -/
 theorem hyperplaneReflection_consEquivL {m : ℕ} (ν : EuclideanSpace ℝ (Fin m)) (c : ℝ)
     (z : ℝ × EuclideanSpace ℝ (Fin m)) :
     hyperplaneReflection (EuclideanSpace.consEquivL ℝ m (0, ν)) c

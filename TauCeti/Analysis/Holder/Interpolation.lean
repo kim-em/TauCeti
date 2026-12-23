@@ -17,6 +17,9 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Holder.Jet.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation inequalities for derivatives
@@ -25,103 +28,110 @@ This file proves the supremum-norm interpolation inequalities that control an in
 derivative by a small multiple of a higher one plus a large multiple of the function. They are
 used to absorb lower-order terms in Schauder estimates, elliptic and parabolic.
 
-The basic estimate is a first-order Taylor bound: if `g` has derivative `g'` and `g'` is
-`α`-Hölder with constant `H` on a segment from `x` to `x + w`, then
-`‖g (x + w) - g x - g' x w‖ ≤ H ‖w‖^(1 + α)`
-(`HolderOnWith.norm_image_sub_sub_le_of_hasFDerivWithinAt`, in
-`TauCeti.Analysis.Calculus.FDeriv.Remainder`). Hence
+The basic estimate is a first-order Taylor bound: if $`g` has derivative $`g'` and $`g'` is
+$`\alpha`-Hölder with constant $`H` on a segment from $`x` to $`x + w`, then
+$`\|g (x + w) - g x - g' x w\| \le H \|w\|^{1 + \alpha}`
+({name}`HolderOnWith.norm_image_sub_sub_le_of_hasFDerivWithinAt`, in
+{module}`TauCeti.Analysis.Calculus.FDeriv.Remainder`). Hence
 
-`‖g' x w‖ ≤ ‖g (x + w)‖ + ‖g x‖ + H ‖w‖^(1 + α)`.
+$`\|g' x w\| \le \|g (x + w)\| + \|g x\| + H \|w\|^{1 + \alpha}`.
 
-Choosing `‖w‖ = ε` in every direction gives, on the whole space,
+Choosing $`\|w\| = \varepsilon` in every direction gives, on the whole space,
 
-`‖D^(k+1) f‖_∞ ≤ 2 ε⁻¹ ‖D^k f‖_∞ + ε^α [D^(k+1) f]_α`
+$`\|D^{k+1} f\|_{\infty} \le 2 \varepsilon^{-1} \|D^k f\|_{\infty} + \varepsilon^{\alpha} [D^{k+1} f]_{\alpha}`
 
-for every `ε > 0`. For `α = 1` this is the Landau-type inequality
-`‖D^(k+1) f‖_∞ ≤ 2 ε⁻¹ ‖D^k f‖_∞ + ε ‖D^(k+2) f‖_∞`. Combining the two and absorbing the
-supremum of `D^(k+2) f`, which is finite because `D^(k+2) f` is Hölder and `D^k f` is bounded
-(`HolderWith.bddAbove_norm_iteratedFDeriv_add_two`), gives
+for every $`\varepsilon > 0`. For $`\alpha = 1` this is the Landau-type inequality
+$`\|D^{k+1} f\|_{\infty} \le 2 \varepsilon^{-1} \|D^k f\|_{\infty} + \varepsilon \|D^{k+2} f\|_{\infty}`.
+Combining the two and absorbing the supremum of $`D^{k+2} f`, which is finite because $`D^{k+2} f`
+is Hölder and $`D^k f` is bounded ({forward}`HolderWith.bddAbove_norm_iteratedFDeriv_add_two`),
+gives
 
-`‖D^(k+2) f‖_∞ ≤ 32 ε⁻² ‖D^k f‖_∞ + 2 ε^α [D^(k+2) f]_α`.
+$`\|D^{k+2} f\|_{\infty} \le 32 \varepsilon^{-2} \|D^k f\|_{\infty} + 2 \varepsilon^{\alpha} [D^{k+2} f]_{\alpha}`.
 
-All constants are absolute: they depend neither on the dimension nor on `α`.
+All constants are absolute: they depend neither on the dimension nor on $`\alpha`.
 
-Interior estimates need local bounds, which use the second derivative. If `g''` is `α`-Hölder with
-constant `H` on `s`, the second-order Taylor remainder of `g` along a segment in `s` is at most
-`H ‖w‖^(2 + α)`. In the symmetric difference `g (x + w) - g (x - w)` the second-order terms cancel,
-so at the centre `x` of a closed ball of radius `ε` in `s`, with `‖g‖ ≤ M` there,
+Interior estimates need local bounds, which use the second derivative. If $`g''` is $`\alpha`-Hölder
+with constant $`H` on $`s`, the second-order Taylor remainder of $`g` along a segment in $`s` is at
+most $`H \|w\|^{2 + \alpha}`. In the symmetric difference $`g(x + w) - g(x - w)` the second-order
+terms cancel, so at the centre $`x` of a closed ball of radius $`\varepsilon` in $`s`, with
+$`\|g\| \le M` there,
 
-`‖g' x‖ ≤ M / ε + H ε^(1 + α)`,
+$`\|g' x\| \le M / \varepsilon + H \varepsilon^{1 + \alpha}`,
 
-and at the centre of a closed ball of radius `2 ε` in `s`, `‖g'' x‖ ≤ 2 M / ε² + 3 H ε^α`. Only
-the values of `g` and the Hölder constant of `g''` on `s` enter. For a function which is `C²` on
-an open set containing `s`, with `D²u` `α`-Hölder on `s`, these are bounds on `‖Du‖` and `‖D²u‖`.
+and at the centre of a closed ball of radius $`2 \varepsilon` in $`s`,
+$`\|g'' x\| \le 2 M / \varepsilon^2 + 3 H \varepsilon^{\alpha}`. Only the values of $`g` and the
+Hölder constant of $`g''` on $`s` enter. For a function which is $`C^2` on an open set containing
+$`s`, with $`D^2u` $`\alpha`-Hölder on $`s`, these are bounds on $`\|Du\|` and $`\|D^2u\|`.
 
-On a closed interval `[a, b]` the same argument applies to one-sided derivatives within
-`[a, b]`, for steps `h` with `2 h ≤ b - a`, since from each point of `[a, b]` a step of length `h`
-in one of the two directions stays in the interval. With temporal Hölder exponent `α / 2` and
-`h = ε²`, this is the estimate for time derivatives on a slab used in parabolic Hölder spaces.
+On a closed interval $`[a, b]` the same argument applies to one-sided derivatives within $`[a, b]`,
+for steps $`h` with $`2 h \le b - a`, since from each point of $`[a, b]` a step of length $`h` in
+one of the two directions stays in the interval. With temporal Hölder exponent $`\alpha / 2` and
+$`h = \varepsilon^2`, this is the estimate for time derivatives on a slab used in parabolic Hölder
+spaces.
 
-For a function `u (x, t)` of space and time, the same Taylor bound at the spatial scale
-`h = √|t - s|`, applied to the difference `u (·, t) - u (·, s)`, gives
+For a function $`u(x, t)` of space and time, the same Taylor bound at the spatial scale
+$`h = \sqrt{|}t - s|`, applied to the difference $`u (\cdot, t) - u (\cdot, s)`, gives
 
-`‖D_x u (x, t) - D_x u (x, s)‖ ≤ (C₂ + Cₜ) |t - s|^((1 + α) / 2)`,
+$`\|D_x u (x, t) - D_x u (x, s)\| \le (C_2 + C_t) |t - s|^{(1 + \alpha) / 2}`,
 
-where `C₂` is the `α / 2`-Hölder constant in time of `D_x² u` and `Cₜ` is the `α`-Hölder constant
-in space of `∂ₜ u`. The increment of the difference over a spatial step of length `h` is
-controlled by the mean value inequality in time and the spatial Hölder bound on `∂ₜ u`, and its
-linear approximation error by the difference of the Hessians.
+where $`C_2` is the $`\alpha / 2`-Hölder constant in time of $`D_x^2 u` and $`C_t` is the
+$`\alpha`-Hölder constant in space of $`\partial_t u`. The increment of the difference over a
+spatial step of length $`h` is controlled by the mean value inequality in time and the spatial
+Hölder bound on $`\partial_t u`, and its linear approximation error by the difference of the
+Hessians.
 
 ## Main declarations
 
-* `HolderOnWith.norm_sub_fderiv_le_of_mem_ball`: the Taylor remainder on a ball for the
+* {forward}`HolderOnWith.norm_sub_fderiv_le_of_mem_ball`: the Taylor remainder on a ball for the
   derivative of a differentiable function.
-* `Differentiable.tendstoUniformly_inv_smul_comp_add_smul_sub`: difference quotients of a function
-  with uniformly continuous derivative converge uniformly to its directional derivative, by the
-  Taylor bound at Hölder exponent `0`.
-* `HolderOnWith.norm_apply_le_of_hasFDerivWithinAt`: the resulting bound on a directional
+* {forward}`Differentiable.tendstoUniformly_inv_smul_comp_add_smul_sub`: difference quotients of a
+  function with uniformly continuous derivative converge uniformly to its directional derivative, by
+  the Taylor bound at Hölder exponent $`0`.
+* {forward}`HolderOnWith.norm_apply_le_of_hasFDerivWithinAt`: the resulting bound on a directional
   derivative.
-* `HolderOnWith.norm_le_of_hasFDerivWithinAt_ball`: the local interpolation inequality on a
+* {forward}`HolderOnWith.norm_le_of_hasFDerivWithinAt_ball`: the local interpolation inequality on a
   ball, also applicable to differences of two functions.
-* `HolderOnWith.norm_fderiv_sub_fderiv_le_of_norm_sub_le_ball`: comparison of two derivatives
-  from uniform function error and possibly different Hölder constants.
-* `HolderWith.norm_le_of_hasFDerivAt`, `HolderWith.norm_fderiv_le_of_norm_le` and
-  `HolderWith.norm_iteratedFDeriv_succ_le_of_norm_le`: the interpolation inequality on the whole
-  space.
-* `ContDiff.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_le`: the Landau-type inequality.
-* `HolderWith.bddAbove_norm_iteratedFDeriv_add_two`: the top derivative `D^(k+2) f` of a function
-  with bounded `D^k f` and Hölder `D^(k+2) f` is bounded.
-* `HolderWith.norm_iteratedFDeriv_add_two_le_of_norm_le` and
-  `HolderWith.norm_iteratedFDeriv_succ_le_of_contDiff_of_norm_le`: the absorbed bounds on the two
-  derivatives above `D^k f`, and
-  `HolderWith.norm_iteratedFDeriv_succ_le_and_norm_iteratedFDeriv_add_two_le`: both bounds with
-  one constant, for scales `ε ≤ 1`, and `HolderWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le`:
-  its specialisation to `k = 0`, stated for a function bounded in norm.
-* `HolderOnWith.norm_image_sub_sub_sub_le_of_hasFDerivWithinAt`: the second-order Taylor bound
-  for a Hölder second derivative.
-* `ContDiff.norm_add_sub_two_smul_sub_iteratedFDeriv_two_le`: its consequence that the symmetric
-  second difference `f (x + h) + f (x - h) - 2 f x` differs from `D²f(x)(h, h)` by at most
-  `2 H ‖h‖^(2 + α)`, by adding the bounds at `±h`, whose first-order terms cancel.
-* `HolderOnWith.norm_le_of_hasFDerivWithinAt_of_closedBall_subset` and
-  `HolderOnWith.norm_le_of_hasFDerivWithinAt_of_closedBall_two_mul_subset`: the local
+* {forward}`HolderOnWith.norm_fderiv_sub_fderiv_le_of_norm_sub_le_ball`: comparison of two
+  derivatives from uniform function error and possibly different Hölder constants.
+* {forward}`HolderWith.norm_le_of_hasFDerivAt`, {forward}`HolderWith.norm_fderiv_le_of_norm_le` and
+  {forward}`HolderWith.norm_iteratedFDeriv_succ_le_of_norm_le`: the interpolation inequality on the
+  whole space.
+* {forward}`ContDiff.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_le`: the Landau-type
+  inequality.
+* {forward}`HolderWith.bddAbove_norm_iteratedFDeriv_add_two`: the top derivative $`D^{k+2} f` of a
+  function with bounded $`D^k f` and Hölder $`D^{k+2} f` is bounded.
+* {forward}`HolderWith.norm_iteratedFDeriv_add_two_le_of_norm_le` and
+  {forward}`HolderWith.norm_iteratedFDeriv_succ_le_of_contDiff_of_norm_le`: the absorbed bounds on
+  the two derivatives above $`D^k f`, and
+  {forward}`HolderWith.norm_iteratedFDeriv_succ_le_and_norm_iteratedFDeriv_add_two_le`: both bounds
+  with one constant, for scales $`\varepsilon \le 1`, and
+  {forward}`HolderWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le`: its specialisation to
+  $`k = 0`, stated for a function bounded in norm.
+* {forward}`HolderOnWith.norm_image_sub_sub_sub_le_of_hasFDerivWithinAt`: the second-order Taylor
+  bound for a Hölder second derivative.
+* {forward}`ContDiff.norm_add_sub_two_smul_sub_iteratedFDeriv_two_le`: its consequence that the
+  symmetric second difference $`f(x + h) + f(x - h) - 2 f(x)` differs from $`D^2f(x)(h, h)` by at
+  most $`2 H \|h\|^{2 + \alpha}`, by adding the bounds at $`\pm h`, whose first-order terms cancel.
+* {forward}`HolderOnWith.norm_le_of_hasFDerivWithinAt_of_closedBall_subset` and
+  {forward}`HolderOnWith.norm_le_of_hasFDerivWithinAt_of_closedBall_two_mul_subset`: the local
   interpolation inequalities for the first and second derivatives on a ball.
-* `HolderOnWith.norm_fderiv_le_of_contDiffOn` and
-  `HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn`: the same for a `C²` function.
-* `HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn_of_mem` and
-  `HolderOnWith.norm_fderiv_le_of_contDiffOn_of_segment_subset`: the same at a point joined by a
-  segment to the centre of such a ball, as needed up to the boundary of a domain.
-* `HolderOnWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_closedBall_subset`: both
+* {forward}`HolderOnWith.norm_fderiv_le_of_contDiffOn` and
+  {forward}`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn`: the same for a $`C^2` function.
+* {forward}`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn_of_mem` and
+  {forward}`HolderOnWith.norm_fderiv_le_of_contDiffOn_of_segment_subset`: the same at a point joined
+  by a segment to the centre of such a ball, as needed up to the boundary of a domain.
+* {forward}`HolderOnWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_closedBall_subset`: both
   bounds, with the constants simplified, at any point of such a ball.
-* `HolderOnWith.norm_le_of_hasDerivWithinAt_Icc`: the interpolation inequality for derivatives
-  within a closed interval.
-* `TauCeti.holderOnWith_Icc_of_hasFDerivAt_of_hasDerivWithinAt`: the temporal
-  `(1 + α) / 2`-Hölder continuity of the spatial derivative.
+* {forward}`HolderOnWith.norm_le_of_hasDerivWithinAt_Icc`: the interpolation inequality for
+  derivatives within a closed interval.
+* {forward}`TauCeti.holderOnWith_Icc_of_hasFDerivAt_of_hasDerivWithinAt`: the temporal
+  $`(1 + \alpha) / 2`-Hölder continuity of the spatial derivative.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.8 (interpolation inequalities).
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Chapter 0.
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Chapter 0.
 * O. A. Ladyzhenskaya, V. A. Solonnikov, N. N. Ural'tseva, *Linear and Quasi-linear Equations of
   Parabolic Type*, Chapter II (parabolic Hölder spaces).
 -/
@@ -136,9 +146,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace HolderOnWith
 
-/-- **Taylor remainder on a ball.** A differentiable function whose derivative is `(H, α)`-Hölder
-on a ball satisfies `‖g y - g x - Dg(x)(y - x)‖ ≤ H ‖y - x‖^α ‖y - x‖` at its centre `x`.
-Neither finite dimensionality, completeness nor a positive exponent is required. -/
+/-- *Taylor remainder on a ball.* A differentiable function whose derivative is
+$`(H, \alpha)`-Hölder on a ball satisfies
+$`\|g(y) - g(x) - Dg(x)(y - x)\| \le H \|y - x\|^{\alpha} \|y - x\|` at its centre {lean}`x`.
+Neither finite dimensionality, completeness nor a positive exponent is required.
+-/
 theorem norm_sub_fderiv_le_of_mem_ball {g : E → F} {H α : ℝ≥0} {x y : E} {r : ℝ}
     (hH : HolderOnWith H α (fderiv ℝ g) (Metric.ball x r))
     (hg : DifferentiableOn ℝ g (Metric.ball x r)) (hy : y ∈ Metric.ball x r) :
@@ -154,10 +166,10 @@ theorem norm_sub_fderiv_le_of_mem_ball {g : E → F} {H α : ℝ≥0} {x y : E} 
     Real.rpow_one] at hTaylor
   simpa only [mul_assoc] using hTaylor
 
-/-- **Interpolation along a segment.** If `g` has derivative `g'` within `s` and `g'` is
-`α`-Hölder with constant `H` on `s`, then for a segment from `x` to `x + w` contained in `s`,
-the derivative in the direction `w` is bounded by the values of `g` at the endpoints and the
-Hölder constant. -/
+/-- *Interpolation along a segment.* If {lean}`g` has derivative {lean}`g'` within {lean}`s` and
+{lean}`g'` is {lean}`α`-Hölder with constant {lean}`H` on {lean}`s`, then for a segment from
+{lean}`x` to $`x + w` contained in {lean}`s`, the derivative in the direction {lean}`w` is bounded
+by the values of {lean}`g` at the endpoints and the Hölder constant. -/
 theorem norm_apply_le_of_hasFDerivWithinAt {s : Set E} {g : E → F} {g' : E → E →L[ℝ] F}
     {H α : ℝ≥0} (hH : HolderOnWith H α g' s) (hg : ∀ y ∈ s, HasFDerivWithinAt g (g' y) s y)
     {x w : E} (hxw : segment ℝ x (x + w) ⊆ s) :
@@ -168,10 +180,10 @@ theorem norm_apply_le_of_hasFDerivWithinAt {s : Set E} {g : E → F} {g' : E →
     _ ≤ ‖g (x + w)‖ + ‖g x‖ + H * ‖w‖ ^ (1 + (α : ℝ)) := by
       linarith [norm_sub_le (g (x + w)) (g x)]
 
-/-- **Local interpolation inequality.** On a ball of radius `ε`, a function bounded by `M`
-whose derivative is `(H, α)`-Hölder has derivative norm at the centre at most
-`4 M / ε + H ε^α`. Applying the estimate to a difference compares derivatives using only
-uniform function errors and Hölder derivative bounds. -/
+/-- *Local interpolation inequality.* On a ball of radius {lean}`ε`, a function bounded by {lean}`M`
+whose derivative is $`(H, \alpha)`-Hölder has derivative norm at the centre at most
+$`4 M / \varepsilon + H \varepsilon^{\alpha}`. Applying the estimate to a difference compares
+derivatives using only uniform function errors and Hölder derivative bounds. -/
 theorem norm_le_of_hasFDerivWithinAt_ball {g : E → F} {g' : E → E →L[ℝ] F}
     {H α : ℝ≥0} {x : E} {ε M : ℝ} (hH : HolderOnWith H α g' (Metric.ball x ε))
     (hg : ∀ y ∈ Metric.ball x ε, HasFDerivWithinAt g (g' y) (Metric.ball x ε) y)
@@ -197,10 +209,11 @@ theorem norm_le_of_hasFDerivWithinAt_ball {g : E → F} {g' : E → E →L[ℝ] 
     nlinarith
   nlinarith [hM (x + w) hxw, hM x hx]
 
-/-- **Derivative comparison on a ball.** If two differentiable functions differ by at most `M`
-on a ball of radius `ε`, and their derivatives have Hölder constants `H` and `K` with a common
-exponent `α`, their derivatives at the centre differ by at most `4 M / ε + (H + K) ε^α`.
-Neither completeness nor a positive exponent is required. -/
+/-- *Derivative comparison on a ball.* If two differentiable functions differ by at most {lean}`M`
+on a ball of radius {lean}`ε`, and their derivatives have Hölder constants {lean}`H` and {lean}`K`
+with a common exponent {lean}`α`, their derivatives at the centre differ by at most
+$`4 M / \varepsilon + (H + K) \varepsilon^{\alpha}`. Neither completeness nor a positive exponent is
+required. -/
 theorem norm_fderiv_sub_fderiv_le_of_norm_sub_le_ball {g f : E → F} {H K α : ℝ≥0}
     {x : E} {ε M : ℝ} (hH : HolderOnWith H α (fderiv ℝ g) (Metric.ball x ε))
     (hK : HolderOnWith K α (fderiv ℝ f) (Metric.ball x ε))
@@ -213,10 +226,11 @@ theorem norm_fderiv_sub_fderiv_le_of_norm_sub_le_ball {g f : E → F} {H K α : 
       ((hf y hy).differentiableAt (Metric.isOpen_ball.mem_nhds hy)).hasFDerivAt).hasFDerivWithinAt)
     hM hε
 
-/-- **Interpolation inequality on an interval.** Let `f` have derivative `f'` within `[a, b]`,
-with `f'` `β`-Hölder with constant `H` on `[a, b]` and `‖f‖ ≤ M` there. Then for every step
-`h > 0` with `2 h ≤ b - a`, the derivative satisfies `‖f' t‖ ≤ 2 M / h + H h^β` on `[a, b]`.
-With `β = α / 2` and `h = ε²` this reads `‖f'‖ ≤ 2 ε⁻² M + ε^α H`. -/
+/-- *Interpolation inequality on an interval.* Let {lean}`f` have derivative {lean}`f'` within
+$`[a, b]`, with {lean}`f'` {lean}`β`-Hölder with constant {lean}`H` on $`[a, b]` and $`\|f\| \le M`
+there. Then for every step $`h > 0` with $`2 h \le b - a`, the derivative satisfies
+$`\|f' t\| \le 2 M / h + H h^{\beta}` on $`[a, b]`. With $`\beta = \alpha / 2` and
+$`h = \varepsilon^2` this reads $`\|f'\| \le 2 \varepsilon^{-2} M + \varepsilon^{\alpha} H`. -/
 theorem norm_le_of_hasDerivWithinAt_Icc {f f' : ℝ → F} {a b : ℝ} {H β : ℝ≥0}
     (hH : HolderOnWith H β f' (Icc a b))
     (hf : ∀ t ∈ Icc a b, HasDerivWithinAt f (f' t) (Icc a b) t) {M : ℝ}
@@ -244,10 +258,11 @@ theorem norm_le_of_hasDerivWithinAt_Icc {f f' : ℝ → F} {a b : ℝ} {H β : �
   rw [div_add' _ _ _ hh.ne', le_div_iff₀ hh]
   nlinarith [hM t ht, hM (t + w) hwmem]
 
-/-- **Second-order Taylor bound for a Hölder second derivative.** If `g` has derivative `g'`
-within `s`, `g'` has derivative `g''` within `s`, and `g''` is `α`-Hölder with constant `H` on
-`s`, then for a segment from `x` to `x + w` contained in `s`, the error of the second-order Taylor
-polynomial is at most `H ‖w‖^(2 + α)`. -/
+/-- *Second-order Taylor bound for a Hölder second derivative.* If {lean}`g` has derivative
+{lean}`g'` within {lean}`s`, {lean}`g'` has derivative {lean}`g''` within {lean}`s`, and {lean}`g''`
+is {lean}`α`-Hölder with constant {lean}`H` on {lean}`s`, then for a segment from {lean}`x` to
+$`x + w` contained in {lean}`s`, the error of the second-order Taylor polynomial is at most
+$`H \|w\|^{2 + \alpha}`. -/
 theorem norm_image_sub_sub_sub_le_of_hasFDerivWithinAt {s : Set E} {g : E → F}
     {g' : E → E →L[ℝ] F} {g'' : E → E →L[ℝ] E →L[ℝ] F} {H α : ℝ≥0}
     (hH : HolderOnWith H α g'' s) (hg : ∀ y ∈ s, HasFDerivWithinAt g (g' y) s y)
@@ -304,11 +319,13 @@ theorem norm_image_sub_sub_sub_le_of_hasFDerivWithinAt {s : Set E} {g : E → F}
   rw [← hψ]
   simpa using hmv
 
-/-- **Interpolation of the first derivative on a ball.** If `g` has derivative `g'` within `s`,
-`g'` has derivative `g''` within `s`, `g''` is `α`-Hölder with constant `H` on `s` and `‖g‖ ≤ M`
-on `s`, then `‖g' x‖ ≤ M / ε + H ε^(1 + α)` at every centre `x` of a closed ball of radius
-`ε > 0` contained in `s`. The symmetric difference `g (x + w) - g (x - w)` approximates `2 g' x w`
-up to `2 H ‖w‖^(2 + α)`, since the second-order terms cancel. -/
+/-- *Interpolation of the first derivative on a ball.* If {lean}`g` has derivative {lean}`g'` within
+{lean}`s`, {lean}`g'` has derivative {lean}`g''` within {lean}`s`, {lean}`g''` is {lean}`α`-Hölder
+with constant {lean}`H` on {lean}`s` and $`\|g\| \le M` on {lean}`s`, then
+$`\|g' x\| \le M / \varepsilon + H \varepsilon^{1 + \alpha}` at every centre {lean}`x` of a closed
+ball of radius $`\varepsilon > 0` contained in {lean}`s`. The symmetric difference
+$`g(x + w) - g(x - w)` approximates $`2 g'(x) w` up to $`2 H \|w\|^{2 + \alpha}`, since the
+second-order terms cancel. -/
 theorem norm_le_of_hasFDerivWithinAt_of_closedBall_subset {s : Set E} {g : E → F}
     {g' : E → E →L[ℝ] F} {g'' : E → E →L[ℝ] E →L[ℝ] F} {H α : ℝ≥0}
     (hH : HolderOnWith H α g'' s) (hg : ∀ y ∈ s, HasFDerivWithinAt g (g' y) s y)
@@ -351,11 +368,13 @@ theorem norm_le_of_hasFDerivWithinAt_of_closedBall_subset {s : Set E} {g : E →
   rw [Real.rpow_add' hε.le (by positivity), Real.rpow_two, sq] at h2
   linarith
 
-/-- **Interpolation of the second derivative on a ball.** If `g` has derivative `g'` within `s`,
-`g'` has derivative `g''` within `s`, `g''` is `α`-Hölder with constant `H` on `s` and `‖g‖ ≤ M`
-on `s`, then `‖g'' x‖ ≤ 2 M / ε² + 3 H ε^α` at every centre `x` of a closed ball of radius
-`2 ε > 0` contained in `s`. Only `g` and the Hölder constant of `g''` enter, so this is the local
-form of the interpolation inequality used to absorb lower-order terms in interior estimates. -/
+/-- *Interpolation of the second derivative on a ball.* If {lean}`g` has derivative {lean}`g'`
+within {lean}`s`, {lean}`g'` has derivative {lean}`g''` within {lean}`s`, {lean}`g''` is
+{lean}`α`-Hölder with constant {lean}`H` on {lean}`s` and $`\|g\| \le M` on {lean}`s`, then
+$`\|g'' x\| \le 2 M / \varepsilon^2 + 3 H \varepsilon^{\alpha}` at every centre {lean}`x` of a
+closed ball of radius $`2 \varepsilon > 0` contained in {lean}`s`. Only {lean}`g` and the Hölder
+constant of {lean}`g''` enter, so this is the local form of the interpolation inequality used to
+absorb lower-order terms in interior estimates. -/
 theorem norm_le_of_hasFDerivWithinAt_of_closedBall_two_mul_subset {s : Set E} {g : E → F}
     {g' : E → E →L[ℝ] F} {g'' : E → E →L[ℝ] E →L[ℝ] F} {H α : ℝ≥0}
     (hH : HolderOnWith H α g'' s) (hg : ∀ y ∈ s, HasFDerivWithinAt g (g' y) s y)
@@ -388,9 +407,10 @@ theorem norm_le_of_hasFDerivWithinAt_of_closedBall_two_mul_subset {s : Set E} {g
   have hMε : ε * (M / ε) = M := mul_div_cancel₀ M hε.ne'
   nlinarith
 
-/-- **Interpolation of the gradient of a `C²` function on a ball.** Let `u` be `C²` on an open set
-`U ⊇ s`, with `D²u` `α`-Hölder with constant `H` on `s` and `‖u‖ ≤ M` on `s`. Then
-`‖Du(x)‖ ≤ M / ε + H ε^(1 + α)` at every centre `x` of a closed ball of radius `ε > 0` in `s`. -/
+/-- *Interpolation of the gradient of a $`C^2` function on a ball.* Let {lean}`u` be $`C^2` on an
+open set $`U \supseteq s`, with $`D^2u` {lean}`α`-Hölder with constant {lean}`H` on {lean}`s` and
+$`\|u\| \le M` on {lean}`s`. Then $`\|Du(x)\| \le M / \varepsilon + H \varepsilon^{1 + \alpha}` at
+every centre {lean}`x` of a closed ball of radius $`\varepsilon > 0` in {lean}`s`. -/
 theorem norm_fderiv_le_of_contDiffOn {U s : Set E} {u : E → F} (hU : IsOpen U)
     (hu : ContDiffOn ℝ 2 u U) (hsU : s ⊆ U) {H α : ℝ≥0}
     (hH : HolderOnWith H α (iteratedFDeriv ℝ 2 u) s) {M : ℝ} (hM : ∀ y ∈ s, ‖u y‖ ≤ M)
@@ -400,10 +420,10 @@ theorem norm_fderiv_le_of_contDiffOn {U s : Set E} {u : E → F} (hU : IsOpen U)
   have hH' := (TauCeti.holderOnWith_fderiv_fderiv_iff_iteratedFDeriv_two u).2 hH
   exact hH'.norm_le_of_hasFDerivWithinAt_of_closedBall_subset hd1 hd2 hM hε hxs
 
-/-- **Interpolation of the Hessian of a `C²` function on a ball.** Let `u` be `C²` on an open set
-`U ⊇ s`, with `D²u` `α`-Hölder with constant `H` on `s` and `‖u‖ ≤ M` on `s`. Then
-`‖D²u(x)‖ ≤ 2 M / ε² + 3 H ε^α` at every centre `x` of a closed ball of radius `2 ε > 0` in
-`s`. -/
+/-- *Interpolation of the Hessian of a $`C^2` function on a ball.* Let {lean}`u` be $`C^2` on an
+open set $`U \supseteq s`, with $`D^2u` {lean}`α`-Hölder with constant {lean}`H` on {lean}`s` and
+$`\|u\| \le M` on {lean}`s`. Then $`\|D^2u(x)\| \le 2 M / \varepsilon^2 + 3 H \varepsilon^{\alpha}`
+at every centre {lean}`x` of a closed ball of radius $`2 \varepsilon > 0` in {lean}`s`. -/
 theorem norm_iteratedFDeriv_two_le_of_contDiffOn {U s : Set E} {u : E → F} (hU : IsOpen U)
     (hu : ContDiffOn ℝ 2 u U) (hsU : s ⊆ U) {H α : ℝ≥0}
     (hH : HolderOnWith H α (iteratedFDeriv ℝ 2 u) s) {M : ℝ} (hM : ∀ y ∈ s, ‖u y‖ ≤ M)
@@ -414,14 +434,15 @@ theorem norm_iteratedFDeriv_two_le_of_contDiffOn {U s : Set E} {u : E → F} (hU
   rw [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one]
   exact hH'.norm_le_of_hasFDerivWithinAt_of_closedBall_two_mul_subset hd1 hd2 hM hε hxs
 
-/-- **Interpolation of the Hessian away from the centre of a ball.** Let `u` be `C²` on an open
-set `U ⊇ s`, with `D²u` `α`-Hölder with constant `H` on `s` and `‖u‖ ≤ M` on `s`. If a closed ball
-of radius `2 ε > 0` about `y` lies in `s`, then at every `x ∈ s`
+/-- *Interpolation of the Hessian away from the centre of a ball.* Let {lean}`u` be $`C^2` on an
+open set $`U \supseteq s`, with $`D^2u` {lean}`α`-Hölder with constant {lean}`H` on {lean}`s` and
+$`\|u\| \le M` on {lean}`s`. If a closed ball of radius $`2 \varepsilon > 0` about {lean}`y` lies in
+{lean}`s`, then at every $`x \in s`
 
-`‖D²u(x)‖ ≤ 2 M / ε² + 3 H ε^α + H ‖x - y‖^α`.
+$`\|D^2u(x)\| \le 2 M / \varepsilon^2 + 3 H \varepsilon^{\alpha} + H \|x - y\|^{\alpha}`.
 
-Near the boundary of a domain, `x` need not be the centre of a ball in `s`, but a ball nearby
-suffices. -/
+Near the boundary of a domain, {lean}`x` need not be the centre of a ball in {lean}`s`, but a ball
+nearby suffices. -/
 theorem norm_iteratedFDeriv_two_le_of_contDiffOn_of_mem {U s : Set E} {u : E → F}
     (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U) (hsU : s ⊆ U) {H α : ℝ≥0}
     (hH : HolderOnWith H α (iteratedFDeriv ℝ 2 u) s) {M : ℝ} (hM : ∀ y ∈ s, ‖u y‖ ≤ M)
@@ -433,14 +454,16 @@ theorem norm_iteratedFDeriv_two_le_of_contDiffOn_of_mem {U s : Set E} {u : E →
   rw [dist_eq_norm] at hxy
   linarith [norm_le_norm_add_norm_sub' (iteratedFDeriv ℝ 2 u x) (iteratedFDeriv ℝ 2 u y)]
 
-/-- **Interpolation of the gradient away from the centre of a ball.** Let `u` be `C²` on an open
-set `U ⊇ s`, with `D²u` `α`-Hölder with constant `H` on `s` and `‖u‖ ≤ M` on `s`. If a closed ball
-of radius `2 ε > 0` about `y` lies in `s`, then at every `x` joined to `y` by a segment in `s`
+/-- *Interpolation of the gradient away from the centre of a ball.* Let {lean}`u` be $`C^2` on an
+open set $`U \supseteq s`, with $`D^2u` {lean}`α`-Hölder with constant {lean}`H` on {lean}`s` and
+$`\|u\| \le M` on {lean}`s`. If a closed ball of radius $`2 \varepsilon > 0` about {lean}`y` lies in
+{lean}`s`, then at every {lean}`x` joined to {lean}`y` by a segment in {lean}`s`
 
-`‖Du(x)‖ ≤ M / ε + H ε^(1 + α) + ‖x - y‖ (2 M / ε² + 3 H ε^α + H ‖x - y‖^α)`:
+$`\|Du(x)\| \le M / \varepsilon + H \varepsilon^{1 + \alpha} + \|x - y\| (2 M / \varepsilon^2 + 3 H \varepsilon^{\alpha} + H \|x - y\|^{\alpha})`:
 
-the gradient at `y` is controlled by interpolation on the ball, and its change along the segment
-by the Hessian bound of `HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn_of_mem`. -/
+the gradient at {lean}`y` is controlled by interpolation on the ball, and its change along the
+segment by the Hessian bound of
+{name}`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn_of_mem`. -/
 theorem norm_fderiv_le_of_contDiffOn_of_segment_subset {U s : Set E} {u : E → F}
     (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U) (hsU : s ⊆ U) {H α : ℝ≥0}
     (hH : HolderOnWith H α (iteratedFDeriv ℝ 2 u) s) {M : ℝ} (hM : ∀ y ∈ s, ‖u y‖ ≤ M)
@@ -469,10 +492,11 @@ theorem norm_fderiv_le_of_contDiffOn_of_segment_subset {U s : Set E} {u : E → 
   linarith [mul_comm (dist x y)
     (2 * M / ε ^ 2 + 3 * H * ε ^ (α : ℝ) + H * dist x y ^ (α : ℝ))]
 
-/-- **Interpolation on a closed ball.** Let `u` be `C²` on an open set `U ⊇ s`, with `D²u`
-`α`-Hölder with constant `H` on `s`, `α ≤ 1`, and `‖u‖ ≤ M` on `s`. If `x` lies in a closed ball
-of radius `2 ε` about `y` contained in `s`, then
-`‖Du(x)‖ ≤ 5 M / ε + 11 H ε^(1 + α)` and `‖D²u(x)‖ ≤ 2 M / ε² + 5 H ε^α`. -/
+/-- *Interpolation on a closed ball.* Let {lean}`u` be $`C^2` on an open set $`U \supseteq s`, with
+$`D^2u` {lean}`α`-Hölder with constant {lean}`H` on {lean}`s`, $`\alpha \le 1`, and $`\|u\| \le M`
+on {lean}`s`. If {lean}`x` lies in a closed ball of radius $`2 \varepsilon` about {lean}`y`
+contained in {lean}`s`, then $`\|Du(x)\| \le 5 M / \varepsilon + 11 H \varepsilon^{1 + \alpha}` and
+$`\|D^2u(x)\| \le 2 M / \varepsilon^2 + 5 H \varepsilon^{\alpha}`. -/
 theorem norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_closedBall_subset {U s : Set E}
     {u : E → F} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U) (hsU : s ⊆ U) {H α : ℝ≥0}
     (hα1 : α ≤ 1) (hH : HolderOnWith H α (iteratedFDeriv ℝ 2 u) s) {M : ℝ}
@@ -517,9 +541,9 @@ theorem norm_fderiv_le_and_norm_iteratedFDeriv_two_le_of_closedBall_subset {U s 
 
 end HolderOnWith
 
-/-- **Difference quotients converge uniformly.** If `u` is differentiable with a uniformly
-continuous derivative, then for every direction `v` the difference quotients
-`t⁻¹ (u(x + t v) - u(x))` converge to `Du(x) v` uniformly in `x` as `t → 0`. -/
+/-- *Difference quotients converge uniformly.* If {lean}`u` is differentiable with a uniformly
+continuous derivative, then for every direction {lean}`v` the difference quotients
+$`t^{-1} (u(x + t v) - u(x))` converge to $`Du(x) v` uniformly in $`x` as $`t \to 0`. -/
 theorem Differentiable.tendstoUniformly_inv_smul_comp_add_smul_sub {u : E → F}
     (hu : Differentiable ℝ u) (huc : UniformContinuous (fderiv ℝ u)) (v : E) :
     TendstoUniformly (fun (t : ℝ) x => t⁻¹ • (u (x + t • v) - u x)) (fun x => fderiv ℝ u x v)
@@ -562,10 +586,11 @@ theorem Differentiable.tendstoUniformly_inv_smul_comp_add_smul_sub {u : E → F}
 
 namespace HolderWith
 
-/-- **Interpolation inequality.** If `g` has derivative `g'` everywhere, `‖g‖ ≤ M`, and `g'` is
-globally `α`-Hölder with constant `H`, then `‖g' x‖ ≤ 2 M / ε + H ε^α` for every `ε > 0`. With
-`α = 1` this is the Landau-type inequality `‖g' x‖ ≤ 2 M / ε + L ε` for a derivative that is
-Lipschitz with constant `L`. -/
+/-- *Interpolation inequality.* If {lean}`g` has derivative {lean}`g'` everywhere, $`\|g\| \le M`,
+and {lean}`g'` is globally {lean}`α`-Hölder with constant {lean}`H`, then
+$`\|g' x\| \le 2 M / \varepsilon + H \varepsilon^{\alpha}` for every $`\varepsilon > 0`. With
+$`\alpha = 1` this is the Landau-type inequality $`\|g' x\| \le 2 M / \varepsilon + L \varepsilon`
+for a derivative that is Lipschitz with constant $`L`. -/
 theorem norm_le_of_hasFDerivAt {g : E → F} {g' : E → E →L[ℝ] F} {H α : ℝ≥0}
     (hH : HolderWith H α g') (hg : ∀ y, HasFDerivAt g (g' y) y) {M : ℝ} (hM : ∀ y, ‖g y‖ ≤ M)
     {ε : ℝ} (hε : 0 < ε) (x : E) :
@@ -591,17 +616,17 @@ theorem norm_le_of_hasFDerivAt {g : E → F} {g' : E → E →L[ℝ] F} {H α : 
   rw [hrhs, le_div_iff₀ hc, mul_comm]
   linarith [hM (x + c • v), hM x]
 
-/-- **Interpolation inequality.** If `g` is differentiable with `‖g‖ ≤ M` and its derivative is
-globally `α`-Hölder with constant `H`, then `‖fderiv ℝ g x‖ ≤ 2 M / ε + H ε^α` for every
-`ε > 0`. -/
+/-- *Interpolation inequality.* If {lean}`g` is differentiable with $`\|g\| \le M` and its
+derivative is globally {lean}`α`-Hölder with constant {lean}`H`, then
+{lean}`‖fderiv ℝ g x‖ ≤ 2 * M / ε + H * ε ^ (α : ℝ)` for every $`\varepsilon > 0`. -/
 theorem norm_fderiv_le_of_norm_le {g : E → F} {H α : ℝ≥0} (hH : HolderWith H α (fderiv ℝ g))
     (hg : Differentiable ℝ g) {M : ℝ} (hM : ∀ y, ‖g y‖ ≤ M) {ε : ℝ} (hε : 0 < ε) (x : E) :
     ‖fderiv ℝ g x‖ ≤ 2 * M / ε + H * ε ^ (α : ℝ) :=
   hH.norm_le_of_hasFDerivAt (fun y => (hg y).hasFDerivAt) hM hε x
 
-/-- **Interpolation inequality for iterated derivatives.** If `‖D^k f‖ ≤ M` and `D^(k+1) f` is
-globally `α`-Hölder with constant `H`, then `‖D^(k+1) f x‖ ≤ 2 M / ε + H ε^α` for every
-`ε > 0`. -/
+/-- *Interpolation inequality for iterated derivatives.* If $`\|D^k f\| \le M` and $`D^{k+1} f` is
+globally {lean}`α`-Hölder with constant {lean}`H`, then
+$`\|D^{k+1} f x\| \le 2 M / \varepsilon + H \varepsilon^{\alpha}` for every $`\varepsilon > 0`. -/
 theorem norm_iteratedFDeriv_succ_le_of_norm_le {f : E → F} {k : ℕ} {H α : ℝ≥0}
     (hH : HolderWith H α (iteratedFDeriv ℝ (k + 1) f))
     (hf : Differentiable ℝ (iteratedFDeriv ℝ k f)) {M : ℝ}
@@ -617,8 +642,9 @@ end HolderWith
 
 namespace ContDiff
 
-/-- **Landau-type interpolation inequality.** If `f` is `C^(k+2)` with `‖D^k f‖ ≤ M₀` and
-`‖D^(k+2) f‖ ≤ M₂`, then `‖D^(k+1) f x‖ ≤ 2 M₀ / ε + M₂ ε` for every `ε > 0`. -/
+/-- *Landau-type interpolation inequality.* If {lean}`f` is $`C^{k+2}` with $`\|D^k f\| \le M_0` and
+$`\|D^{k+2} f\| \le M_2`, then $`\|D^{k+1} f x\| \le 2 M_0 / \varepsilon + M_2 \varepsilon` for
+every $`\varepsilon > 0`. -/
 theorem norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_le {f : E → F} {k : ℕ}
     (hf : ContDiff ℝ (k + 2) f) {M₀ M₂ : ℝ} (hM₀ : ∀ y, ‖iteratedFDeriv ℝ k f y‖ ≤ M₀)
     (hM₂ : ∀ y, ‖iteratedFDeriv ℝ (k + 2) f y‖ ≤ M₂) {ε : ℝ} (hε : 0 < ε) (x : E) :
@@ -630,10 +656,10 @@ theorem norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_le {f : E → F} {k :
     (hf.differentiable_iteratedFDeriv (by norm_cast; omega)) hM₀ hε x
   simpa [Real.coe_toNNReal _ hM₂0] using h
 
-/-- **Second-order Taylor bound for a Hölder second derivative.** If `f` is `C²` and its second
-derivative is `α`-Hölder with constant `H` on the closed ball of radius `‖h‖` about `x`, then the
-symmetric second difference `f (x + h) + f (x - h) - 2 f x` differs from `D²f(x)(h, h)` by at most
-`2 H ‖h‖^(2 + α)`. -/
+/-- *Second-order Taylor bound for a Hölder second derivative.* If {lean}`f` is $`C^2` and its
+second derivative is {lean}`α`-Hölder with constant {lean}`H` on the closed ball of radius $`\|h\|`
+about {lean}`x`, then the symmetric second difference $`f(x + h) + f(x - h) - 2 f(x)` differs from
+$`D^2f(x)(h, h)` by at most $`2 H \|h\|^{2 + \alpha}`. -/
 theorem norm_add_sub_two_smul_sub_iteratedFDeriv_two_le {f : E → F} {H α : ℝ≥0} {x h : E}
     (hf : ContDiff ℝ 2 f)
     (hH : HolderOnWith H α (iteratedFDeriv ℝ 2 f) (Metric.closedBall x ‖h‖)) :
@@ -667,8 +693,8 @@ end ContDiff
 
 namespace HolderWith
 
-/-- **Boundedness of the top derivative.** If `f` is `C^(k+2)` with `‖D^k f‖ ≤ M` and `D^(k+2) f`
-is globally Hölder, then `‖D^(k+2) f‖` is bounded above. -/
+/-- *Boundedness of the top derivative.* If {lean}`f` is $`C^{k+2}` with $`\|D^k f\| \le M` and
+$`D^{k+2} f` is globally Hölder, then $`\|D^{k+2} f\|` is bounded above. -/
 theorem bddAbove_norm_iteratedFDeriv_add_two {f : E → F} {k : ℕ} {H α : ℝ≥0}
     (hH : HolderWith H α (iteratedFDeriv ℝ (k + 2) f)) (hf : ContDiff ℝ (k + 2) f) {M : ℝ}
     (hM : ∀ y, ‖iteratedFDeriv ℝ k f y‖ ≤ M) :
@@ -682,7 +708,7 @@ theorem bddAbove_norm_iteratedFDeriv_add_two {f : E → F} {k : ℕ} {H α : ℝ
     rw [TauCeti.norm_iteratedFDeriv_iteratedFDeriv, add_comm] at h
     simpa using h⟩
 
-/-- The supremum of `‖D^(k+2) f‖` satisfies the absorbed interpolation bound. -/
+/-- The supremum of $`\|D^{k+2} f\|` satisfies the absorbed interpolation bound. -/
 private theorem iSup_norm_iteratedFDeriv_add_two_le {f : E → F} {k : ℕ} {H α : ℝ≥0}
     (hH : HolderWith H α (iteratedFDeriv ℝ (k + 2) f)) (hf : ContDiff ℝ (k + 2) f) {M : ℝ}
     (hM : ∀ y, ‖iteratedFDeriv ℝ k f y‖ ≤ M) {ε : ℝ} (hε : 0 < ε) :
@@ -708,9 +734,10 @@ private theorem iSup_norm_iteratedFDeriv_add_two_le {f : E → F} {k : ℕ} {H �
   rw [h32]
   linarith
 
-/-- **Absorbed interpolation inequality for the top derivative.** If `f` is `C^(k+2)` with
-`‖D^k f‖ ≤ M` and `D^(k+2) f` is globally `α`-Hölder with constant `H`, then
-`‖D^(k+2) f x‖ ≤ 32 M / ε² + 2 H ε^α` for every `ε > 0`. -/
+/-- *Absorbed interpolation inequality for the top derivative.* If {lean}`f` is $`C^{k+2}` with
+$`\|D^k f\| \le M` and $`D^{k+2} f` is globally {lean}`α`-Hölder with constant {lean}`H`, then
+$`\|D^{k+2} f x\| \le 32 M / \varepsilon^2 + 2 H \varepsilon^{\alpha}` for every $`\varepsilon > 0`.
+-/
 theorem norm_iteratedFDeriv_add_two_le_of_norm_le {f : E → F} {k : ℕ} {H α : ℝ≥0}
     (hH : HolderWith H α (iteratedFDeriv ℝ (k + 2) f)) (hf : ContDiff ℝ (k + 2) f) {M : ℝ}
     (hM : ∀ y, ‖iteratedFDeriv ℝ k f y‖ ≤ M) {ε : ℝ} (hε : 0 < ε) (x : E) :
@@ -718,9 +745,10 @@ theorem norm_iteratedFDeriv_add_two_le_of_norm_le {f : E → F} {k : ℕ} {H α 
   (le_ciSup (hH.bddAbove_norm_iteratedFDeriv_add_two hf hM) x).trans
     (hH.iSup_norm_iteratedFDeriv_add_two_le hf hM hε)
 
-/-- **Absorbed interpolation inequality for the intermediate derivative.** If `f` is `C^(k+2)`
-with `‖D^k f‖ ≤ M` and `D^(k+2) f` is globally `α`-Hölder with constant `H`, then
-`‖D^(k+1) f x‖ ≤ 34 M / ε + 2 H ε^(1 + α)` for every `ε > 0`. -/
+/-- *Absorbed interpolation inequality for the intermediate derivative.* If {lean}`f` is $`C^{k+2}`
+with $`\|D^k f\| \le M` and $`D^{k+2} f` is globally {lean}`α`-Hölder with constant {lean}`H`, then
+$`\|D^{k+1} f x\| \le 34 M / \varepsilon + 2 H \varepsilon^{1 + \alpha}` for every
+$`\varepsilon > 0`. -/
 theorem norm_iteratedFDeriv_succ_le_of_contDiff_of_norm_le {f : E → F} {k : ℕ} {H α : ℝ≥0}
     (hH : HolderWith H α (iteratedFDeriv ℝ (k + 2) f)) (hf : ContDiff ℝ (k + 2) f) {M : ℝ}
     (hM : ∀ y, ‖iteratedFDeriv ℝ k f y‖ ≤ M) {ε : ℝ} (hε : 0 < ε) (x : E) :
@@ -739,10 +767,10 @@ theorem norm_iteratedFDeriv_succ_le_of_contDiff_of_norm_le {f : E → F} {k : �
     _ ≤ 2 * M / ε + (32 * M / ε ^ 2 + 2 * H * ε ^ (α : ℝ)) * ε := by gcongr
     _ = 34 * M / ε + 2 * H * ε ^ (1 + (α : ℝ)) := heq
 
-/-- **Absorbed interpolation inequalities with one constant.** If `f` is `C^(k+2)` with
-`‖D^k f‖ ≤ M` and `D^(k+2) f` is globally `α`-Hölder with constant `H`, then for every
-scale `0 < ε ≤ 1` both `‖D^(k+1) f x‖` and `‖D^(k+2) f x‖` are at most
-`(34 / ε + 32 / ε²) M + 2 H ε^α`. -/
+/-- *Absorbed interpolation inequalities with one constant.* If {lean}`f` is $`C^{k+2}` with
+$`\|D^k f\| \le M` and $`D^{k+2} f` is globally {lean}`α`-Hölder with constant {lean}`H`, then for
+every scale $`0 < \varepsilon \le 1` both $`\|D^{k+1} f x\|` and $`\|D^{k+2} f x\|` are at most
+$`(34 / \varepsilon + 32 / \varepsilon^2) M + 2 H \varepsilon^{\alpha}`. -/
 theorem norm_iteratedFDeriv_succ_le_and_norm_iteratedFDeriv_add_two_le {f : E → F} {k : ℕ}
     {H α : ℝ≥0} (hH : HolderWith H α (iteratedFDeriv ℝ (k + 2) f)) (hf : ContDiff ℝ (k + 2) f)
     {M : ℝ} (hM : ∀ y, ‖iteratedFDeriv ℝ k f y‖ ≤ M) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
@@ -762,9 +790,10 @@ theorem norm_iteratedFDeriv_succ_le_and_norm_iteratedFDeriv_add_two_le {f : E �
   · nlinarith [H.coe_nonneg]
   · linarith
 
-/-- **Absorbed interpolation inequalities for the first two derivatives.** If `f` is `C²` with
-`‖f‖ ≤ M`, and `D²f` is globally `α`-Hölder with constant `H`, then for every scale `0 < ε ≤ 1`
-both `‖Df x‖` and `‖D²f x‖` are at most `(34 / ε + 32 / ε²) M + 2 H ε^α`. -/
+/-- *Absorbed interpolation inequalities for the first two derivatives.* If {lean}`f` is $`C^2` with
+$`\|f\| \le M`, and $`D^2f` is globally {lean}`α`-Hölder with constant {lean}`H`, then for every
+scale $`0 < \varepsilon \le 1` both $`\|Df x\|` and $`\|D^2f x\|` are at most
+$`(34 / \varepsilon + 32 / \varepsilon^2) M + 2 H \varepsilon^{\alpha}`. -/
 theorem norm_fderiv_le_and_norm_iteratedFDeriv_two_le {f : E → F} {H α : ℝ≥0}
     (hH : HolderWith H α (iteratedFDeriv ℝ 2 f)) (hf : ContDiff ℝ 2 f) {M : ℝ}
     (hM : ∀ y, ‖f y‖ ≤ M) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
@@ -783,15 +812,16 @@ end HolderWith
 
 namespace TauCeti
 
-/-- **Temporal Hölder continuity of the spatial derivative.** Let `u (x, t)` be twice
-differentiable in `x ∈ E` and differentiable in `t ∈ [a, b]` within `[a, b]`, with spatial
-derivatives `u'`, `u''` and time derivative `uₜ`. If the Hessian `u'' (x, ·)` is `α / 2`-Hölder in
-time with constant `C₂` and the time derivative `uₜ (·, t)` is `α`-Hölder in space with constant
-`Cₜ`, then the gradient `u' (x, ·)` is `(1 + α) / 2`-Hölder in time with constant `C₂ + Cₜ`.
+/-- *Temporal Hölder continuity of the spatial derivative.* Let $`u(x, t)` be twice differentiable
+in $`x \in E` and differentiable in $`t \in [a, b]` within $`[a, b]`, with spatial derivatives
+{lean}`u'`, {lean}`u''` and time derivative {lean}`uₜ`. If the Hessian $`u'' (x, \cdot)` is
+$`\alpha / 2`-Hölder in time with constant {lean}`C₂` and the time derivative $`u_t (\cdot, t)` is
+{lean}`α`-Hölder in space with constant {lean}`Cₜ`, then the gradient $`u' (x, \cdot)` is
+$`(1 + \alpha) / 2`-Hölder in time with constant $`C_2 + C_t`.
 
-This controls the temporal `(1 + α) / 2` seminorm of the spatial gradient, which appears in the
-norm of the parabolic Hölder space `C^{2+α, 1+α/2}`, by the parabolic seminorms of the Hessian
-and of the time derivative. -/
+This controls the temporal $`(1 + \alpha) / 2` seminorm of the spatial gradient, which appears in
+the norm of the parabolic Hölder space $`C^{2+\alpha, 1+\alpha/2}`, by the parabolic seminorms of
+the Hessian and of the time derivative. -/
 theorem holderOnWith_Icc_of_hasFDerivAt_of_hasDerivWithinAt {u : E → ℝ → F}
     {u' : E → ℝ → E →L[ℝ] F} {u'' : E → ℝ → E →L[ℝ] E →L[ℝ] F} {uₜ : E → ℝ → F}
     {a b : ℝ} {C₂ Cₜ α : ℝ≥0}

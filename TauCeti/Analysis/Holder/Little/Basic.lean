@@ -17,72 +17,83 @@ import TauCeti.Analysis.Calculus.BumpFunction.HolderApproximation
 import TauCeti.Analysis.Calculus.ContDiff.Convolution
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Little Hölder spaces
 
-A function `f` is *little `α`-Hölder* (`TauCeti.MemLittleHolder α f`) when its `α`-Hölder
-difference quotients tend to zero at small scales: for every `ε > 0` there is `δ > 0` with
-`dist (f x) (f y) ≤ ε * dist x y ^ α` whenever `dist x y < δ`. The little Hölder space
-`h^{0,α}` is the subspace `TauCeti.HolderSpace.littleHolder` of these functions in the Banach space
-`TauCeti.HolderSpace α X Y` of bounded `α`-Hölder functions. For every order `k`, the little Hölder
-space `h^{k,α}` is the subspace `TauCeti.CkHolderSpace.littleHolder` of the Banach space
-`TauCeti.CkHolderSpace k α E F` of bounded `C^{k,α}` maps whose `k`-th derivative is little
-`α`-Hölder. On a finite-dimensional real normed space, `h^{k,α}` lies in the closure of the
-smooth maps with bounded derivatives, with equality when `α < 1`, so a bounded operator that sends
-those smooth maps into a little Hölder space sends all of `h^{k,α}` there.
+A function $`f` is _little $`\alpha`-Hölder_ ({forward_lean}`TauCeti.MemLittleHolder α f`) when its
+$`\alpha`-Hölder difference quotients tend to zero at small scales: for every $`\varepsilon > 0`
+there is $`\delta > 0` with
+$`\operatorname{dist}(f(x), f(y)) \le \varepsilon \cdot \operatorname{dist}(x, y)^{\alpha}` whenever
+$`\operatorname{dist} x y < \delta`. The little Hölder space $`h^{0,\alpha}` is the subspace
+{forward}`TauCeti.HolderSpace.littleHolder` of these functions in the Banach space
+{forward_lean}`TauCeti.HolderSpace α X Y` of bounded $`\alpha`-Hölder functions. For every
+order $`k`, the little Hölder space $`h^{k,\alpha}` is the subspace
+{forward}`TauCeti.CkHolderSpace.littleHolder` of the Banach space
+{forward_lean}`TauCeti.CkHolderSpace k α E F` of bounded $`C^{k,\alpha}` maps whose $`k`-th
+derivative is little $`\alpha`-Hölder. On a finite-dimensional real normed space, $`h^{k,\alpha}`
+lies in the closure of the smooth maps with bounded derivatives, with equality when $`\alpha < 1`,
+so a bounded operator that sends those smooth maps into a little Hölder space sends all of
+$`h^{k,\alpha}` there.
 
 ## Main results
 
-* `HolderWith.memLittleHolder`: a function that is Hölder of a larger exponent `β > α` is little
-  `α`-Hölder; in particular so is every Lipschitz function when `α < 1`
-  (`LipschitzWith.memLittleHolder`).
-* `TauCeti.memLittleHolder_iteratedFDeriv_sum_comp_left`: finite sums of linear images of maps
-  with little Hölder `n`-th derivative on a set have little Hölder `n`-th derivative there.
-* `IsCompact.memLittleHolder_domRestrict`: small-scale Hölder bounds near the points of a compact
-  set glue into a uniform one, so a function little Hölder on a neighbourhood of every point of a
-  compact set `K` is little Hölder on `K`.
-* `TauCeti.HolderSpace.isClosed_littleHolder`: the little Hölder space is closed in the
+* {forward}`HolderWith.memLittleHolder`: a function that is Hölder of a larger exponent
+  $`\beta > \alpha` is little $`\alpha`-Hölder; in particular so is every Lipschitz function when
+  $`\alpha < 1` ({forward}`LipschitzWith.memLittleHolder`).
+* {forward}`TauCeti.memLittleHolder_iteratedFDeriv_sum_comp_left`: finite sums of linear images of
+  maps with little Hölder $`n`-th derivative on a set have little Hölder $`n`-th derivative there.
+* {forward}`IsCompact.memLittleHolder_domRestrict`: small-scale Hölder bounds near the points of a
+  compact set glue into a uniform one, so a function little Hölder on a neighbourhood of every point
+  of a compact set $`K` is little Hölder on $`K`.
+* {forward}`TauCeti.HolderSpace.isClosed_littleHolder`: the little Hölder space is closed in the
   supremum-plus-Hölder norm.
-* `TauCeti.HolderSpace.exists_contDiff_lipschitzWith_norm_sub_lt` and
-  `TauCeti.HolderSpace.littleHolder_eq_closure`: on a finite-dimensional real normed space, a
-  little Hölder function is approximated by its convolutions with normalized bumps at small
-  scales, which are smooth and Lipschitz. For `α < 1` Lipschitz functions are conversely little
-  Hölder, so the little Hölder space is the closure of the smooth Lipschitz functions, and the
-  Banach space `h^{0,α}` is the completion of the smooth Lipschitz functions in the `C^{0,α}`
-  norm.
-* `TauCeti.not_memLittleHolder_of_eqOn_norm_rpow`, `TauCeti.not_memLittleHolder_norm_rpow` and
-  `TauCeti.HolderSpace.littleHolder_ne_top`: the cusp `x ↦ ‖x‖ ^ α`, `0 < α ≤ 1`, is `α`-Hölder
-  (`TauCeti.holderWith_norm_rpow`) but has difference quotient `1` between `0` and every other
-  point, so no function agreeing with it near `0` is little Hölder. Truncated at height `1`, and
-  taken along a unit vector of any nontrivial target (`TauCeti.HolderSpace.truncatedCusp`), it
-  is a bounded Hölder function with constant `1` (`TauCeti.HolderSpace.holderWith_truncatedCusp`)
-  outside `h^{0,α}`. So for `α < 1`, in positive dimension, the
-  smooth Lipschitz functions are not dense in the full Hölder space.
-* `TauCeti.CkHolderSpace.isClosed_littleHolder`: `h^{k,α}` is closed in the `C^{k,α}` norm, hence
-  a Banach space when `F` is complete.
-* `TauCeti.CkHolderSpace.exists_mem_smoothBoundedDerivatives_norm_sub_lt`,
-  `TauCeti.CkHolderSpace.littleHolder_subset_closure` and
-  `TauCeti.CkHolderSpace.littleHolder_eq_closure`: on a finite-dimensional real normed space, an
-  element of `h^{k,α}` is approximated in the `C^{k,α}` norm by its convolutions with normalized
-  bumps, which lie in the subspace `TauCeti.CkHolderSpace.smoothBoundedDerivatives` of smooth maps
-  with bounded derivatives of every order. Convolution commutes with the derivatives through order
-  `k`, so the lower derivatives converge uniformly, being Lipschitz, and the top one converges in
-  the Hölder norm as in the case `k = 0`. For `α < 1` smooth maps with
-  bounded derivatives have Lipschitz `k`-th derivative, so `h^{k,α}` is exactly their closure,
-  and the Banach space `h^{k,α}` is their completion in the `C^{k,α}` norm.
-* `TauCeti.CkHolderSpace.exists_mem_smoothBoundedDerivatives_tsupport_subset_norm_sub_lt` and
-  `CkHolderSpace.exists_mem_smoothBoundedDerivatives_hasCompactSupport_tsupport_subset_norm_sub_lt`:
-  the approximants can be supported within any distance `r > 0` of the support, so a compactly
-  supported element of `h^{k,α}` inside an open set `U` is a limit of compactly supported smooth
-  maps inside `U`.
-* `TauCeti.CkHolderSpace.mapsTo_littleHolder`: on a finite-dimensional real normed space, a
-  bounded operator of spaces of bounded `C^{k,α}` maps sending the smooth maps with bounded
-  derivatives into `h^{k',α'}` sends all of `h^{k,α}` into `h^{k',α'}`.
+* {forward}`TauCeti.HolderSpace.exists_contDiff_lipschitzWith_norm_sub_lt` and
+  {forward}`TauCeti.HolderSpace.littleHolder_eq_closure`: on a finite-dimensional real normed space,
+  a little Hölder function is approximated by its convolutions with normalized bumps at small
+  scales, which are smooth and Lipschitz. For $`\alpha < 1` Lipschitz functions are conversely
+  little Hölder, so the little Hölder space is the closure of the smooth Lipschitz functions, and
+  the Banach space $`h^{0,\alpha}` is the completion of the smooth Lipschitz functions in the
+  $`C^{0,\alpha}` norm.
+* {forward}`TauCeti.not_memLittleHolder_of_eqOn_norm_rpow`,
+  {forward}`TauCeti.not_memLittleHolder_norm_rpow` and
+  {forward}`TauCeti.HolderSpace.littleHolder_ne_top`: the cusp $`x \mapsto \|x\|^{\alpha}`,
+  $`0 < \alpha \le 1`, is $`\alpha`-Hölder ({name}`TauCeti.holderWith_norm_rpow`) but has difference
+  quotient $`1` between $`0` and every other point, so no function agreeing with it near $`0` is
+  little Hölder. Truncated at height $`1`, and taken along a unit vector of any nontrivial target
+  ({forward}`TauCeti.HolderSpace.truncatedCusp`), it is a bounded Hölder function with constant $`1`
+  ({forward}`TauCeti.HolderSpace.holderWith_truncatedCusp`) outside $`h^{0,\alpha}`. So for
+  $`\alpha < 1`, in positive dimension, the smooth Lipschitz functions are not dense in the full
+  Hölder space.
+* {forward}`TauCeti.CkHolderSpace.isClosed_littleHolder`: $`h^{k,\alpha}` is closed in the
+  $`C^{k,\alpha}` norm, hence a Banach space when $`F` is complete.
+* {forward}`TauCeti.CkHolderSpace.exists_mem_smoothBoundedDerivatives_norm_sub_lt`,
+  {forward}`TauCeti.CkHolderSpace.littleHolder_subset_closure` and
+  {forward}`TauCeti.CkHolderSpace.littleHolder_eq_closure`: on a finite-dimensional real normed
+  space, an element of $`h^{k,\alpha}` is approximated in the $`C^{k,\alpha}` norm by its
+  convolutions with normalized bumps, which lie in the subspace
+  {forward}`TauCeti.CkHolderSpace.smoothBoundedDerivatives` of smooth maps with bounded derivatives
+  of every order. Convolution commutes with the derivatives through order $`k`, so the lower
+  derivatives converge uniformly, being Lipschitz, and the top one converges in the Hölder norm as
+  in the case $`k = 0`. For $`\alpha < 1` smooth maps with bounded derivatives have Lipschitz
+  $`k`-th derivative, so $`h^{k,\alpha}` is exactly their closure, and the Banach space
+  $`h^{k,\alpha}` is their completion in the $`C^{k,\alpha}` norm.
+* {forward}`TauCeti.CkHolderSpace.exists_mem_smoothBoundedDerivatives_tsupport_subset_norm_sub_lt`
+  and
+  {forward (full := TauCeti.CkHolderSpace.exists_mem_smoothBoundedDerivatives_hasCompactSupport_tsupport_subset_norm_sub_lt)}`CkHolderSpace.exists_mem_smoothBoundedDerivatives_hasCompactSupport_tsupport_subset_norm_sub_lt`:
+  the approximants can be supported within any distance $`r > 0` of the support, so a compactly
+  supported element of $`h^{k,\alpha}` inside an open set $`U` is a limit of compactly supported
+  smooth maps inside $`U`.
+* {forward}`TauCeti.CkHolderSpace.mapsTo_littleHolder`: on a finite-dimensional real normed space, a
+  bounded operator of spaces of bounded $`C^{k,\alpha}` maps sending the smooth maps with bounded
+  derivatives into $`h^{k',\alpha'}` sends all of $`h^{k,\alpha}` into $`h^{k',\alpha'}`.
 
 ## References
 
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser
   (1995), Chapter 0, for little Hölder spaces as closures of smooth functions and their
   characterization by vanishing small-scale Hölder quotients.
 -/
@@ -100,21 +111,24 @@ section Predicate
 
 variable {X Y : Type*} [PseudoMetricSpace X]
 
-/-- A function is **little `α`-Hölder** if its `α`-Hölder difference quotients tend to zero at
-small scales: for every `ε > 0` there is `δ > 0` such that
-`dist (f x) (f y) ≤ ε * dist x y ^ α` whenever `dist x y < δ`. -/
+/-- A function is *little {lean}`α`-Hölder* if its {lean}`α`-Hölder difference quotients tend to
+zero at small scales: for every $`\varepsilon > 0` there is $`\delta > 0` such that
+$`\operatorname{dist}(f(x), f(y)) \le \varepsilon \cdot \operatorname{dist}(x, y)^{\alpha}` whenever
+$`\operatorname{dist} x y < \delta`. -/
 def MemLittleHolder [PseudoMetricSpace Y] (α : ℝ≥0) (f : X → Y) : Prop :=
   ∀ ε > 0, ∃ δ > 0, ∀ x y, dist x y < δ → dist (f x) (f y) ≤ ε * dist x y ^ (α : ℝ)
 
-/-- Characterization of `MemLittleHolder`: for every `ε > 0` there is `δ > 0` such that
-`dist (f x) (f y) ≤ ε * dist x y ^ α` whenever `dist x y < δ`. -/
+/-- Characterization of {name}`MemLittleHolder`: for every $`\varepsilon > 0` there is $`\delta > 0`
+such that
+$`\operatorname{dist}(f(x), f(y)) \le \varepsilon \cdot \operatorname{dist}(x, y)^{\alpha}` whenever
+$`\operatorname{dist} x y < \delta`. -/
 theorem memLittleHolder_iff [PseudoMetricSpace Y] {α : ℝ≥0} {f : X → Y} :
     MemLittleHolder α f ↔
       ∀ ε > 0, ∃ δ > 0, ∀ x y, dist x y < δ → dist (f x) (f y) ≤ ε * dist x y ^ (α : ℝ) :=
   Iff.rfl
 
-/-- The `α`-Hölder difference quotients of a little `α`-Hölder function at every point tend to
-`0`. -/
+/-- The {lean}`α`-Hölder difference quotients of a little {lean}`α`-Hölder function at every point
+tend to $`0`. -/
 theorem MemLittleHolder.tendsto_dist_div_rpow_nhdsNE [PseudoMetricSpace Y] {α : ℝ≥0} {f : X → Y}
     (hf : MemLittleHolder α f) (x₀ : X) :
     Tendsto (fun x ↦ dist (f x) (f x₀) / dist x x₀ ^ (α : ℝ)) (𝓝[≠] x₀) (𝓝 0) := by
@@ -126,7 +140,8 @@ theorem MemLittleHolder.tendsto_dist_div_rpow_nhdsNE [PseudoMetricSpace Y] {α :
   rw [Real.dist_0_eq_abs, abs_of_nonneg (by positivity)]
   linarith
 
-/-- A Hölder function of exponent `β` is little Hölder of every smaller exponent `α < β`. -/
+/-- A Hölder function of exponent {lean}`β` is little Hölder of every smaller exponent
+$`\alpha < \beta`. -/
 theorem _root_.HolderWith.memLittleHolder [PseudoMetricSpace Y] {C α β : ℝ≥0} {f : X → Y}
     (hf : HolderWith C β f) (hαβ : α < β) : MemLittleHolder α f := by
   intro ε hε
@@ -143,7 +158,7 @@ theorem _root_.HolderWith.memLittleHolder [PseudoMetricSpace Y] {C α β : ℝ�
       rw [mul_assoc, ← Real.rpow_add_of_nonneg dist_nonneg hαβ'.le α.coe_nonneg, sub_add_cancel]
     _ ≤ ε * dist x y ^ (α : ℝ) := by gcongr; exact (hδε hd).le
 
-/-- For `α < 1`, a Lipschitz function is little `α`-Hölder. -/
+/-- For $`\alpha < 1`, a Lipschitz function is little {lean}`α`-Hölder. -/
 theorem _root_.LipschitzWith.memLittleHolder [PseudoMetricSpace Y] {K α : ℝ≥0} {f : X → Y}
     (hf : LipschitzWith K f) (hα : α < 1) : MemLittleHolder α f :=
   hf.holderWith.memLittleHolder hα
@@ -193,9 +208,10 @@ theorem MemLittleHolder.domRestrict_of_subset [PseudoMetricSpace Y] {α : ℝ≥
   hf.comp_lipschitzWith (e := Set.inclusion hst) (K := 1)
     (LipschitzWith.of_dist_le_mul fun _ _ ↦ by simp [Subtype.dist_eq])
 
-/-- **Gluing small-scale Hölder bounds over a compact set.** If a function is little `α`-Hölder on
-a neighbourhood of every point of a compact set `K`, then it is little `α`-Hölder on every subset
-of `K`: the scale below which its `α`-Hölder quotients are at most `ε` can be chosen uniformly. -/
+/-- *Gluing small-scale Hölder bounds over a compact set.* If a function is little {lean}`α`-Hölder
+on a neighbourhood of every point of a compact set {lean}`K`, then it is little {lean}`α`-Hölder on
+every subset of {lean}`K`: the scale below which its {lean}`α`-Hölder quotients are at most
+{lean}`ε` can be chosen uniformly. -/
 theorem _root_.IsCompact.memLittleHolder_domRestrict [PseudoMetricSpace Y] {α : ℝ≥0} {f : X → Y}
     {K s : Set X} (hK : IsCompact K) (hsK : s ⊆ K)
     (h : ∀ x ∈ K, ∃ N ∈ 𝓝 x, MemLittleHolder α (N.domRestrict f)) :
@@ -258,8 +274,8 @@ theorem MemLittleHolder.sub (hf : MemLittleHolder α f) (hg : MemLittleHolder α
     MemLittleHolder α (f - g) := by
   simpa only [sub_eq_add_neg] using hf.add hg.neg
 
-/-- A map has little `α`-Hölder zeroth iterated derivative if and only if it is little
-`α`-Hölder. -/
+/-- A map has little {lean}`α`-Hölder zeroth iterated derivative if and only if it is little
+{lean}`α`-Hölder. -/
 theorem memLittleHolder_iteratedFDeriv_zero_iff {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {α : ℝ≥0} {f : E → F} :
@@ -267,10 +283,10 @@ theorem memLittleHolder_iteratedFDeriv_zero_iff {𝕜 E F : Type*} [Nontrivially
   simp only [memLittleHolder_iff, iteratedFDeriv_zero_eq_comp, Function.comp_apply,
     LinearIsometryEquiv.dist_map]
 
-/-- **Little Hölder derivatives of a sum of linear images, on any set.** If each `g l` is `Cⁿ` at
-every point of `s` and its `n`-th derivative is little `α`-Hölder on `s`, then so is the `n`-th
-derivative of `x ↦ ∑ l, A l (g l x)` for continuous linear maps `A l`. The set `s` need not be
-open. -/
+/-- *Little Hölder derivatives of a sum of linear images, on any set.* If each $`g(l)` is $`C^n` at
+every point of {lean}`s` and its {lean}`n`-th derivative is little {lean}`α`-Hölder on {lean}`s`,
+then so is the {lean}`n`-th derivative of {lean}`fun x ↦ ∑ l, A l (g l x)` for continuous linear
+maps $`A(l)`. The set {lean}`s` need not be open. -/
 theorem memLittleHolder_iteratedFDeriv_sum_comp_left {ι E Y Z : Type*} [Fintype ι]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] {α : ℝ≥0} {n : ℕ} (A : ι → Y →L[ℝ] Z)
@@ -299,9 +315,9 @@ section Cusp
 
 variable {E : Type*} {α : ℝ≥0}
 
-/-- A real function that agrees with the cusp `x ↦ ‖x‖ ^ α`, `α > 0`, on a ball about `0` is not
-little Hölder: its `α`-Hölder difference quotient between `0` and every other point of the ball is
-`1`, so its quotients do not tend to zero at small scales. -/
+/-- A real function that agrees with the cusp $`x \mapsto \|x\|^{\alpha}`, $`\alpha > 0`, on a ball
+about $`0` is not little Hölder: its {lean}`α`-Hölder difference quotient between $`0` and every
+other point of the ball is $`1`, so its quotients do not tend to zero at small scales. -/
 theorem not_memLittleHolder_of_eqOn_norm_rpow [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Nontrivial E] (hα : 0 < α) {f : E → ℝ} {r : ℝ} (hr : 0 < r)
     (hf : EqOn f (fun x ↦ ‖x‖ ^ (α : ℝ)) (ball 0 r)) : ¬ MemLittleHolder α f := by
@@ -320,9 +336,9 @@ theorem not_memLittleHolder_of_eqOn_norm_rpow [NormedAddCommGroup E] [NormedSpac
   rw [hfx, hf0, Real.dist_eq, sub_zero, abs_of_pos hpos, dist_zero_right, hx] at key
   linarith
 
-/-- **The cusp is not little Hölder.** For `α > 0` the function `x ↦ ‖x‖ ^ α` has `α`-Hölder
-difference quotient `1` between `0` and every other point, so its quotients do not tend to zero at
-small scales. -/
+/-- *The cusp is not little Hölder.* For $`\alpha > 0` the function $`x \mapsto \|x\|^{\alpha}` has
+{lean}`α`-Hölder difference quotient $`1` between $`0` and every other point, so its quotients do
+not tend to zero at small scales. -/
 theorem not_memLittleHolder_norm_rpow [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]
     (hα : 0 < α) :
     ¬ MemLittleHolder α (fun x : E ↦ ‖x‖ ^ (α : ℝ)) :=
@@ -338,8 +354,8 @@ section MetricSpace
 
 variable (α : ℝ≥0) (X Y : Type*) [MetricSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- The **little Hölder space** `h^{0,α}`: the bounded `α`-Hölder functions whose `α`-Hölder
-difference quotients tend to zero at small scales. -/
+/-- The *little Hölder space* $`h^{0,\alpha}`: the bounded {lean}`α`-Hölder functions whose
+{lean}`α`-Hölder difference quotients tend to zero at small scales. -/
 def littleHolder : Submodule ℝ (HolderSpace α X Y) where
   carrier := {f | MemLittleHolder α f}
   zero_mem' := memLittleHolder_zero
@@ -352,7 +368,7 @@ variable {α X Y}
 theorem mem_littleHolder_iff {f : HolderSpace α X Y} :
     f ∈ littleHolder α X Y ↔ MemLittleHolder α f := Iff.rfl
 
-/-- **The little Hölder space is closed** in the supremum-plus-Hölder norm. -/
+/-- *The little Hölder space is closed* in the supremum-plus-Hölder norm. -/
 theorem isClosed_littleHolder : IsClosed (littleHolder α X Y : Set (HolderSpace α X Y)) := by
   refine isClosed_of_closure_subset fun f hf ε hε ↦ ?_
   obtain ⟨g, hg, hfg⟩ := Metric.mem_closure_iff.1 hf (ε / 2) (half_pos hε)
@@ -380,7 +396,7 @@ section Mollification
 variable {α : ℝ≥0} {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
 
-/-- **Mollification approximates little Hölder functions.** A little `α`-Hölder
+/-- *Mollification approximates little Hölder functions.* A little {lean}`α`-Hölder
 function on a finite-dimensional space is approximated in the supremum-plus-Hölder norm by smooth
 Lipschitz functions: its convolutions with normalized bumps at small enough scales. -/
 theorem exists_contDiff_lipschitzWith_norm_sub_lt (f : HolderSpace α E Y)
@@ -435,9 +451,9 @@ theorem exists_contDiff_lipschitzWith_norm_sub_lt (f : HolderSpace α E Y)
   rw [norm_def]
   linarith
 
-/-- **Smooth Lipschitz functions are dense in the little Hölder space.** For `α < 1` and a
-finite-dimensional real normed space `E`, the little Hölder space `h^{0,α}(E)` is the closure, in
-the supremum-plus-Hölder norm, of the smooth Lipschitz functions. -/
+/-- *Smooth Lipschitz functions are dense in the little Hölder space.* For $`\alpha < 1` and a
+finite-dimensional real normed space {lean}`E`, the little Hölder space $`h^{0,\alpha}(E)` is the
+closure, in the supremum-plus-Hölder norm, of the smooth Lipschitz functions. -/
 theorem littleHolder_eq_closure (hα : α < 1) :
     (littleHolder α E Y : Set (HolderSpace α E Y)) =
       closure {g : HolderSpace α E Y | ContDiff ℝ ∞ g ∧ ∃ K, LipschitzWith K g} := by
@@ -452,8 +468,8 @@ section TruncatedCusp
 
 variable {α : ℝ≥0} {E Y : Type*} [NormedAddCommGroup E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- The **truncated cusp** along a unit vector `v`: the bounded `α`-Hölder function
-`x ↦ min (‖x‖ ^ α) 1 • v`, for `0 < α ≤ 1`. -/
+/-- The *truncated cusp* along a unit vector {lean}`v`: the bounded {lean}`α`-Hölder function
+$`x \mapsto \min (\|x\|^{\alpha}) 1 \cdot v`, for $`0 < \alpha \le 1`. -/
 def truncatedCusp (hα0 : 0 < α) (hα1 : α ≤ 1) {v : Y} (hv : ‖v‖ = 1) : HolderSpace α E Y :=
   ofBoundedContinuousFunction (.ofNormedAddCommGroup _
       ((holderWith_min_norm_rpow_smul hα1 hv).continuous hα0) 1 fun x ↦ by
@@ -466,29 +482,29 @@ theorem truncatedCusp_apply (hα0 : 0 < α) (hα1 : α ≤ 1) {v : Y} (hv : ‖v
     truncatedCusp hα0 hα1 hv x = min (‖x‖ ^ (α : ℝ)) 1 • v :=
   (ofBoundedContinuousFunction_apply _ _ x).trans (by simp)
 
-/-- The norm of the truncated cusp is the cusp truncated at height `1`. -/
+/-- The norm of the truncated cusp is the cusp truncated at height $`1`. -/
 theorem norm_truncatedCusp_apply (hα0 : 0 < α) (hα1 : α ≤ 1) {v : Y} (hv : ‖v‖ = 1) (x : E) :
     ‖truncatedCusp hα0 hα1 hv x‖ = min (‖x‖ ^ (α : ℝ)) 1 := by
   rw [truncatedCusp_apply, norm_smul, hv, mul_one,
     Real.norm_of_nonneg (le_min (by positivity) zero_le_one)]
 
-/-- Below height `1` the norm of the truncated cusp is the cusp. -/
+/-- Below height $`1` the norm of the truncated cusp is the cusp. -/
 theorem eqOn_norm_truncatedCusp (hα0 : 0 < α) (hα1 : α ≤ 1) {v : Y} (hv : ‖v‖ = 1) :
     EqOn (fun x : E ↦ ‖truncatedCusp hα0 hα1 hv x‖) (fun x ↦ ‖x‖ ^ (α : ℝ)) (ball 0 1) :=
   fun x hx ↦ (norm_truncatedCusp_apply hα0 hα1 hv x).trans
     (min_eq_left (Real.rpow_le_one (norm_nonneg x) (mem_ball_zero_iff.1 hx).le α.coe_nonneg))
 
-/-- The truncated cusp is `α`-Hölder with constant `1`. -/
+/-- The truncated cusp is {lean}`α`-Hölder with constant $`1`. -/
 theorem holderWith_truncatedCusp (hα0 : 0 < α) (hα1 : α ≤ 1) {v : Y} (hv : ‖v‖ = 1) :
     HolderWith 1 α (truncatedCusp hα0 hα1 hv : E → Y) :=
   funext (truncatedCusp_apply (E := E) hα0 hα1 hv) ▸ holderWith_min_norm_rpow_smul hα1 hv
 
 end TruncatedCusp
 
-/-- **The little Hölder space is a proper subspace** in positive dimension, for `0 < α ≤ 1` and
-every nontrivial target: for a unit vector `v`, the cusp truncated at height `1` along `v`
-(`TauCeti.HolderSpace.truncatedCusp`) is a bounded `α`-Hölder function whose Hölder quotients do
-not tend to zero at small scales. -/
+/-- *The little Hölder space is a proper subspace* in positive dimension, for $`0 < \alpha \le 1`
+and every nontrivial target: for a unit vector $`v`, the cusp truncated at height $`1` along $`v`
+({name}`TauCeti.HolderSpace.truncatedCusp`) is a bounded {lean}`α`-Hölder function whose Hölder
+quotients do not tend to zero at small scales. -/
 theorem littleHolder_ne_top {α : ℝ≥0} {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Nontrivial E] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [Nontrivial Y] (hα0 : 0 < α)
     (hα1 : α ≤ 1) : littleHolder α E Y ≠ ⊤ := by
@@ -509,55 +525,55 @@ section Definition
 variable (k : ℕ) (α : ℝ≥0) (E F : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **little Hölder space** `h^{k,α}`: the bounded `C^{k,α}` maps whose `k`-th iterated
-derivative has `α`-Hölder difference quotients tending to zero at small scales. It is the preimage
-of the little Hölder space `HolderSpace.littleHolder` of derivative fields under the `k`-th
-derivative map `CkHolderSpace.iteratedFDerivHolderL`. -/
+/-- The *little Hölder space* $`h^{k,\alpha}`: the bounded $`C^{k,\alpha}` maps whose {lean}`k`-th
+iterated derivative has {lean}`α`-Hölder difference quotients tending to zero at small scales. It is
+the preimage of the little Hölder space {name}`HolderSpace.littleHolder` of derivative fields under
+the {lean}`k`-th derivative map {name}`CkHolderSpace.iteratedFDerivHolderL`. -/
 def littleHolder : Submodule ℝ (CkHolderSpace k α E F) :=
   (HolderSpace.littleHolder α E (E [×k]→L[ℝ] F)).comap
     (iteratedFDerivHolderL : CkHolderSpace k α E F →L[ℝ] _).toLinearMap
 
 variable {k α E F}
 
-/-- A bounded `C^{k,α}` map lies in `h^{k,α}` exactly when its `k`-th derivative is little
-`α`-Hölder. -/
+/-- A bounded $`C^{k,\alpha}` map lies in $`h^{k,\alpha}` exactly when its {lean}`k`-th derivative
+is little {lean}`α`-Hölder. -/
 @[simp]
 theorem mem_littleHolder_iff {f : CkHolderSpace k α E F} :
     f ∈ littleHolder k α E F ↔ MemLittleHolder α (_root_.iteratedFDeriv ℝ k f) := by
   simp [littleHolder]
 
-/-- **The little Hölder space `h^{k,α}` is closed** in the `C^{k,α}` norm. -/
+/-- *The little Hölder space $`h^{k,\alpha}` is closed* in the $`C^{k,\alpha}` norm. -/
 theorem isClosed_littleHolder :
     IsClosed (littleHolder k α E F : Set (CkHolderSpace k α E F)) := by
   rw [littleHolder, Submodule.comap_coe, ContinuousLinearMap.coe_coe]
   exact HolderSpace.isClosed_littleHolder.preimage iteratedFDerivHolderL.continuous
 
-/-- The little Hölder space `h^{k,α}` of a complete space is a Banach space. -/
+/-- The little Hölder space $`h^{k,\alpha}` of a complete space is a Banach space. -/
 instance [CompleteSpace F] : CompleteSpace (littleHolder k α E F) :=
   isClosed_littleHolder.completeSpace_coe
 
 variable (k α E F) in
-/-- The bounded `C^{k,α}` maps that are smooth with all derivatives bounded, as a subspace of
-`CkHolderSpace k α E F`: the preimage of `TauCeti.smoothBoundedDerivatives` under the coercion to
-functions. On a finite-dimensional space, `h^{k,α}` lies in their closure
-(`CkHolderSpace.littleHolder_subset_closure`), with equality when `α < 1`
-(`CkHolderSpace.littleHolder_eq_closure`). -/
+/-- The bounded $`C^{k,\alpha}` maps that are smooth with all derivatives bounded, as a subspace of
+{lean}`CkHolderSpace k α E F`: the preimage of {name}`TauCeti.smoothBoundedDerivatives` under the
+coercion to functions. On a finite-dimensional space, $`h^{k,\alpha}` lies in their closure
+({forward}`CkHolderSpace.littleHolder_subset_closure`), with equality when $`\alpha < 1`
+({forward}`CkHolderSpace.littleHolder_eq_closure`). -/
 def smoothBoundedDerivatives : Submodule ℝ (CkHolderSpace k α E F) :=
   (TauCeti.smoothBoundedDerivatives ℝ E F).comap
     ({ toFun := (⇑)
        map_add' := coe_add
        map_smul' := coe_smul } : CkHolderSpace k α E F →ₗ[ℝ] E → F)
 
-/-- Membership in `smoothBoundedDerivatives` is smoothness together with a global bound on each
-derivative. -/
+/-- Membership in {name}`smoothBoundedDerivatives` is smoothness together with a global bound on
+each derivative. -/
 @[simp]
 theorem mem_smoothBoundedDerivatives_iff {g : CkHolderSpace k α E F} :
     g ∈ smoothBoundedDerivatives k α E F ↔
       ContDiff ℝ ∞ g ∧ ∀ i, ∃ C, ∀ x, ‖_root_.iteratedFDeriv ℝ i g x‖ ≤ C :=
   TauCeti.mem_smoothBoundedDerivatives ℝ E F
 
-/-- For `α < 1`, a bounded `C^{k,α}` map that is `C^{k+1}` with bounded `(k+1)`-th derivative
-lies in `h^{k,α}`, since its `k`-th derivative is Lipschitz. -/
+/-- For $`\alpha < 1`, a bounded $`C^{k,\alpha}` map that is $`C^{k+1}` with bounded $`(k+1)`-th
+derivative lies in $`h^{k,\alpha}`, since its {lean}`k`-th derivative is Lipschitz. -/
 theorem mem_littleHolder_of_contDiff_succ (hα : α < 1) {g : CkHolderSpace k α E F}
     (hg : ContDiff ℝ (k + 1) g) {C : ℝ}
     (hC : ∀ x, ‖_root_.iteratedFDeriv ℝ (k + 1) g x‖ ≤ C) : g ∈ littleHolder k α E F :=
@@ -574,9 +590,9 @@ variable {k : ℕ} {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSp
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- The convolution of a bounded `C^{k,α}` map `f` with a normalized bump is a smooth bounded
-`C^{k,α}` map `g` with bounded derivatives of every order, and the derivatives of `f - g` through
-order `k` are those of `f` minus their convolutions with the bump. -/
+/-- The convolution of a bounded $`C^{k,\alpha}` map {lean}`f` with a normalized bump is a smooth
+bounded $`C^{k,\alpha}` map $`g` with bounded derivatives of every order, and the derivatives of
+$`f - g` through order {lean}`k` are those of {lean}`f` minus their convolutions with the bump. -/
 private theorem exists_contDiff_iteratedFDeriv_sub_eq [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] (f : CkHolderSpace k α E F) (ρ : ContDiffBump (0 : E)) :
     ∃ g ∈ smoothBoundedDerivatives k α E F, ⇑g = ρ.normed μ ⋆[lsmul ℝ ℝ, μ] ⇑f ∧
@@ -607,12 +623,12 @@ private theorem exists_contDiff_iteratedFDeriv_sub_eq [MeasurableSpace E] [Borel
   have hgi : ContDiff ℝ i g₀ := hg₀.of_le (by exact_mod_cast le_top)
   rw [coe_sub, hg, iteratedFDeriv_sub hfi hgi, hD i hi]
 
-/-- **Mollification approximates elements of `h^{k,α}` with support control.** An element `f` of
-the little Hölder space `h^{k,α}` on a finite-dimensional space is approximated in the `C^{k,α}`
-norm by smooth maps `g` all of whose derivatives are bounded, supported within any prescribed
-distance `r > 0` of the support of `f`: its convolutions with normalized bumps at small enough
-scales. In particular a compactly supported `f` is approximated by smooth maps supported in
-any given neighbourhood of its support. -/
+/-- *Mollification approximates elements of $`h^{k,\alpha}` with support control.* An element
+{lean}`f` of the little Hölder space $`h^{k,\alpha}` on a finite-dimensional space is approximated
+in the $`C^{k,\alpha}` norm by smooth maps $`g` all of whose derivatives are bounded, supported
+within any prescribed distance $`r > 0` of the support of {lean}`f`: its convolutions with
+normalized bumps at small enough scales. In particular a compactly supported {lean}`f` is
+approximated by smooth maps supported in any given neighbourhood of its support. -/
 theorem exists_mem_smoothBoundedDerivatives_tsupport_subset_norm_sub_lt
     (f : CkHolderSpace k α E F) (hf : f ∈ littleHolder k α E F) {ε : ℝ} (hε : 0 < ε) {r : ℝ}
     (hr : 0 < r) :
@@ -669,9 +685,10 @@ theorem exists_mem_smoothBoundedDerivatives_tsupport_subset_norm_sub_lt
         rw [div_lt_iff₀ (by positivity)]
         nlinarith [(k.cast_nonneg : (0 : ℝ) ≤ k)]
 
-/-- **Mollification approximates elements of `h^{k,α}`.** An element of the little Hölder space
-`h^{k,α}` on a finite-dimensional space is approximated in the `C^{k,α}` norm by smooth maps all
-of whose derivatives are bounded: its convolutions with normalized bumps at small enough scales. -/
+/-- *Mollification approximates elements of $`h^{k,\alpha}`.* An element of the little Hölder space
+$`h^{k,\alpha}` on a finite-dimensional space is approximated in the $`C^{k,\alpha}` norm by smooth
+maps all of whose derivatives are bounded: its convolutions with normalized bumps at small enough
+scales. -/
 theorem exists_mem_smoothBoundedDerivatives_norm_sub_lt (f : CkHolderSpace k α E F)
     (hf : f ∈ littleHolder k α E F) {ε : ℝ} (hε : 0 < ε) :
     ∃ g ∈ smoothBoundedDerivatives k α E F, ‖f - g‖ < ε :=
@@ -679,11 +696,11 @@ theorem exists_mem_smoothBoundedDerivatives_norm_sub_lt (f : CkHolderSpace k α 
     exists_mem_smoothBoundedDerivatives_tsupport_subset_norm_sub_lt f hf hε one_pos
   ⟨g, hg, hfg⟩
 
-/-- **Compactly supported elements of `h^{k,α}` are limits of compactly supported smooth maps.**
-On a finite-dimensional space, an element `f` of the little Hölder space `h^{k,α}` whose support
-is compact and lies in an open set `U` is approximated in the `C^{k,α}` norm by smooth maps with
-bounded derivatives whose supports are compact and lie in `U`. This is the Euclidean step in
-approximating sections of a vector bundle chart by chart after a cutoff. -/
+/-- *Compactly supported elements of $`h^{k,\alpha}` are limits of compactly supported smooth maps.*
+On a finite-dimensional space, an element {lean}`f` of the little Hölder space $`h^{k,\alpha}` whose
+support is compact and lies in an open set {lean}`U` is approximated in the $`C^{k,\alpha}` norm by
+smooth maps with bounded derivatives whose supports are compact and lie in {lean}`U`. This is the
+Euclidean step in approximating sections of a vector bundle chart by chart after a cutoff. -/
 theorem exists_mem_smoothBoundedDerivatives_hasCompactSupport_tsupport_subset_norm_sub_lt
     (f : CkHolderSpace k α E F) (hf : f ∈ littleHolder k α E F) (hfc : HasCompactSupport f)
     {U : Set E} (hU : IsOpen U) (hfU : tsupport f ⊆ U) {ε : ℝ} (hε : 0 < ε) :
@@ -695,9 +712,9 @@ theorem exists_mem_smoothBoundedDerivatives_hasCompactSupport_tsupport_subset_no
   exact ⟨g, hg, (IsCompact.cthickening hfc).of_isClosed_subset (isClosed_tsupport _) hgr,
     hgr.trans hrU, hfg⟩
 
-/-- **Smooth maps are dense in the little Hölder space.** On a finite-dimensional real normed
-space `E`, every element of the little Hölder space `h^{k,α}(E, F)` is a limit, in the `C^{k,α}`
-norm, of smooth maps all of whose derivatives are bounded. -/
+/-- *Smooth maps are dense in the little Hölder space.* On a finite-dimensional real normed space
+{lean}`E`, every element of the little Hölder space $`h^{k,\alpha}(E, F)` is a limit, in the
+$`C^{k,\alpha}` norm, of smooth maps all of whose derivatives are bounded. -/
 theorem littleHolder_subset_closure :
     (littleHolder k α E F : Set (CkHolderSpace k α E F)) ⊆
       closure (smoothBoundedDerivatives k α E F) := fun f hf ↦
@@ -705,10 +722,10 @@ theorem littleHolder_subset_closure :
     have ⟨g, hg, hfg⟩ := exists_mem_smoothBoundedDerivatives_norm_sub_lt f hf hε
     ⟨g, hg, by rwa [dist_eq_norm]⟩
 
-/-- **The little Hölder space is the closure of the smooth maps.** For `α < 1` and a
-finite-dimensional real normed space `E`, the little Hölder space `h^{k,α}(E, F)` is the closure,
-in the `C^{k,α}` norm, of the smooth maps all of whose derivatives are bounded. So `h^{k,α}` is the
-completion of these smooth maps in the `C^{k,α}` norm. -/
+/-- *The little Hölder space is the closure of the smooth maps.* For $`\alpha < 1` and a
+finite-dimensional real normed space {lean}`E`, the little Hölder space $`h^{k,\alpha}(E, F)` is the
+closure, in the $`C^{k,\alpha}` norm, of the smooth maps all of whose derivatives are bounded. So
+$`h^{k,\alpha}` is the completion of these smooth maps in the $`C^{k,\alpha}` norm. -/
 theorem littleHolder_eq_closure (hα : α < 1) :
     (littleHolder k α E F : Set (CkHolderSpace k α E F)) =
       closure (smoothBoundedDerivatives k α E F) := by
@@ -718,10 +735,10 @@ theorem littleHolder_eq_closure (hα : α < 1) :
   obtain ⟨C, hC⟩ := hgb (k + 1)
   exact mem_littleHolder_of_contDiff_succ hα (hg.of_le (by exact_mod_cast le_top)) hC
 
-/-- **Bounded operators restrict to the little Hölder spaces.** On a finite-dimensional real
-normed space `E`, a continuous linear map between spaces of bounded `C^{k,α}` maps that sends
-every smooth map with bounded derivatives into the little Hölder space `h^{k',α'}` sends all of
-`h^{k,α}` into `h^{k',α'}`. -/
+/-- *Bounded operators restrict to the little Hölder spaces.* On a finite-dimensional real normed
+space {lean}`E`, a continuous linear map between spaces of bounded $`C^{k,\alpha}` maps that sends
+every smooth map with bounded derivatives into the little Hölder space $`h^{k',\alpha'}` sends all
+of $`h^{k,\alpha}` into $`h^{k',\alpha'}`. -/
 theorem mapsTo_littleHolder {k' : ℕ} {α' : ℝ≥0} {E' F' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup F'] [NormedSpace ℝ F']
     (T : CkHolderSpace k α E F →L[ℝ] CkHolderSpace k' α' E' F')

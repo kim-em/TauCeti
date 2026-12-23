@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Orientation
 public import TauCeti.LinearAlgebra.Density.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume density of a real inner product space
 
-A finite-dimensional real inner product space `V` of dimension `n` carries a canonical density of
-degree `n`, with no choice of orientation: on an `n`-tuple `v` it is the square root of the Gram
-determinant, `√(det ⟪vᵢ, vⱼ⟫)`. It is the absolute value of the volume form of either orientation
-(`TauCeti.volumeDensity_apply_eq_abs_volumeForm`), it is the density of that volume form
-(`TauCeti.toDensity_volumeForm`), and it takes the value `1` on every orthonormal basis
-(`TauCeti.volumeDensity_apply_orthonormal`). Fibrewise on tangent spaces it gives the Riemannian
-density of a Riemannian manifold.
+A finite-dimensional real inner product space $`V` of dimension $`n` carries a canonical density of
+degree $`n`, with no choice of orientation: on an $`n`-tuple $`v` it is the square root of the Gram
+determinant, $`\sqrt{\det \langle v_i, v_j \rangle}`. It is the absolute value of the volume form of
+either orientation ({forward}`TauCeti.volumeDensity_apply_eq_abs_volumeForm`), it is the density of
+that volume form ({forward}`TauCeti.toDensity_volumeForm`), and it takes the value $`1` on every
+orthonormal basis ({forward}`TauCeti.volumeDensity_apply_orthonormal`). Fibrewise on tangent spaces
+it gives the Riemannian density of a Riemannian manifold.
 
 ## Main definitions
 
-* `TauCeti.volumeDensity V n`: the density `v ↦ √(det ⟪vᵢ, vⱼ⟫)` of degree `n = dim V`.
+* {forward}`TauCeti.volumeDensity` of $`V` and $`n`: the density
+  $`v \mapsto \sqrt{\det \langle v_i, v_j \rangle}` of degree $`n = \dim V`.
 
 ## Main results
 
-* `TauCeti.volumeDensity_apply_eq_abs_volumeForm`: `volumeDensity V n v = |o.volumeForm v|`.
-* `TauCeti.toDensity_volumeForm`: the density of the volume form of any orientation is the volume
-  density.
-* `TauCeti.volumeDensity_apply_orthonormal`: the value on an orthonormal basis is `1`.
+* {forward}`TauCeti.volumeDensity_apply_eq_abs_volumeForm`:
+  $`\operatorname{volumeDensity}(V, n)(v) = |\operatorname{volumeForm}_o(v)|`.
+* {forward}`TauCeti.toDensity_volumeForm`: the density of the volume form of any orientation is the
+  volume density.
+* {forward}`TauCeti.volumeDensity_apply_orthonormal`: the value on an orthonormal basis is $`1`.
 -/
 
 public section
@@ -42,8 +47,9 @@ namespace TauCeti
 variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] (n : ℕ)
   [Fact (finrank ℝ V = n)]
 
-/-- The volume density of a real inner product space of dimension `n`: on an `n`-tuple `v` its
-value is `√(det ⟪vᵢ, vⱼ⟫)`, the absolute value of the volume form of either orientation. -/
+/-- The volume density of a real inner product space of dimension {lean}`n`: on an {lean}`n`-tuple
+$`v` its value is $`\sqrt{\det \langle v_i, v_j \rangle}`, the absolute value of the volume form of
+either orientation. -/
 def volumeDensity : Density V n where
   toFun v := √(Matrix.gram ℝ v).det
   map_comp T v := by
@@ -59,7 +65,7 @@ def volumeDensity : Density V n where
 
 variable {V n}
 
-/-- The volume density of `v` is the square root of the Gram determinant of `v`. -/
+/-- The volume density of {lean}`v` is the square root of the Gram determinant of {lean}`v`. -/
 theorem volumeDensity_apply (v : Fin n → V) : volumeDensity V n v = √(Matrix.gram ℝ v).det :=
   (rfl)
 
@@ -84,7 +90,7 @@ theorem toDensity_volumeForm [FiniteDimensional ℝ V] (o : Orientation ℝ V (F
   · exact o.volumeForm_apply_eq_sqrt_det_gram b hb
   · rw [o.volumeForm_apply_eq_neg_sqrt_det_gram b hb, neg_neg]
 
-/-- The volume density takes the value `1` on every orthonormal basis. -/
+/-- The volume density takes the value $`1` on every orthonormal basis. -/
 @[simp]
 theorem volumeDensity_apply_orthonormal (b : OrthonormalBasis (Fin n) ℝ V) :
     volumeDensity V n b = 1 := by

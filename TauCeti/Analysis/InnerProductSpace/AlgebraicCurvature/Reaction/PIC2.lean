@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Isotropic.ZeroExtension
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Reaction.ODE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PIC preservation by the reaction ODE gives PIC2 preservation
 
-Let `V` be a finite-dimensional real inner product space of dimension at least four and `U` one of
-dimension at least two. The reaction `Q` commutes with zero extension from `V` to `V × U`
-(`TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_fstL`), and PIC2 on `V` is nonnegative
-isotropic curvature of the zero extension
-(`TauCeti.FourTensor.isPICFourFrame_compContinuousLinearMap_fstL_iff`). So invariance of
-nonnegative isotropic curvature under the ODE `R' = Q(R)` on `V × U` gives invariance of PIC2 on
-`V`.
+Let $`V` be a finite-dimensional real inner product space of dimension at least four and $`U` one of
+dimension at least two. The reaction $`Q` commutes with zero extension from $`V` to $`V \times U`
+({name}`TauCeti.FourTensor.reactionTensor_compContinuousLinearMap_fstL`), and PIC2 on $`V` is
+nonnegative isotropic curvature of the zero extension
+({name}`TauCeti.FourTensor.isPICFourFrame_compContinuousLinearMap_fstL_iff`). So invariance of
+nonnegative isotropic curvature under the ODE $`R' = Q(R)` on $`V \times U` gives invariance of PIC2
+on $`V`.
 
 ## Main results
 
-* `TauCeti.FourTensor.isReactionInvariant_isPIC2FourFrame_of_isReactionInvariant_isPICFourFrame`:
+* {forward}`TauCeti.FourTensor.isReactionInvariant_isPIC2FourFrame_of_isReactionInvariant_isPICFourFrame`:
   PIC preservation by the reaction ODE gives PIC2 preservation.
 
 ## References
 
-* S. Brendle and R. Schoen, *Manifolds with 1/4-pinched curvature are space forms*,
+* S. Brendle and R. Schoen, _Manifolds with 1/4-pinched curvature are space forms_,
   J. Amer. Math. Soc. 22 (2009), 287–307, Proposition 21.
 -/
 
@@ -41,10 +44,10 @@ namespace TauCeti.FourTensor
 variable {V U : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup U] [InnerProductSpace ℝ U]
 
-/-- **PIC preservation gives PIC2 preservation.** The reaction `Q` commutes with zero extension,
-so if the algebraic curvature tensors with nonnegative isotropic curvature on `V × U` are
-invariant under `R' = Q(R)`, for `U` of dimension at least two, then so are the algebraic curvature
-tensors satisfying PIC2 on `V`, in dimension at least four. -/
+/-- *PIC preservation gives PIC2 preservation.* The reaction $`Q` commutes with zero extension, so
+if the algebraic curvature tensors with nonnegative isotropic curvature on $`V \times U` are
+invariant under $`R' = Q(R)`, for {lean}`U` of dimension at least two, then so are the algebraic
+curvature tensors satisfying PIC2 on {lean}`V`, in dimension at least four. -/
 theorem isReactionInvariant_isPIC2FourFrame_of_isReactionInvariant_isPICFourFrame
     [FiniteDimensional ℝ V] [FiniteDimensional ℝ U] (hn : 4 ≤ Module.finrank ℝ V)
     (hU : 2 ≤ Module.finrank ℝ U)

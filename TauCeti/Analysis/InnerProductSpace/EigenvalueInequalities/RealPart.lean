@@ -8,37 +8,40 @@ module
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 import TauCeti.Analysis.InnerProductSpace.Polar.Finite
 import TauCeti.Analysis.InnerProductSpace.Polar.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of the Hermitian part and comparison by a unitary
 
-Let `T` be an endomorphism of a finite-dimensional inner product space `E` over `𝕜 = ℝ, ℂ`, and
-let `H` be its Hermitian part, the symmetric operator with `2 • H = T + T†`. The decreasingly
-sorted eigenvalues of `H` are bounded by the singular values of `T`, index by index. Two
-symmetric operators whose sorted eigenvalues are comparable index by index are comparable in the
-Loewner order after conjugating the larger one by a unitary; together, the Hermitian part of `T`
-is below a unitary conjugate of the modulus `|T|`.
+Let $`T` be an endomorphism of a finite-dimensional inner product space $`E` over
+$`\mathbb{k} = \mathbb{R}, \mathbb{C}`, and let $`H` be its Hermitian part, the symmetric operator
+with $`2 H = T + T^\dagger`. The decreasingly sorted eigenvalues of $`H` are bounded by the singular
+values of $`T`, index by index. Two symmetric operators whose sorted eigenvalues are comparable
+index by index are comparable in the Loewner order after conjugating the larger one by a unitary;
+together, the Hermitian part of $`T` is below a unitary conjugate of the modulus $`|T|`.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.eigenvalues_le_singularValues_of_two_smul_eq`: the **Fan–Hoffman
-  inequality** `λⱼ(H) ≤ sⱼ(T)`.
-* `LinearMap.exists_unitary_le_conj_operatorAbs_of_two_smul_eq`: `H ≤ U |T| U⁻¹` for some
-  unitary `U`.
-* `LinearMap.exists_unitary_operatorAbs_add_le`: **Thompson’s triangle inequality**
-  `|A + B| ≤ U |A| U⁻¹ + V |B| V⁻¹` for some unitaries `U` and `V`.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_le_singularValues_of_two_smul_eq`: the *Fan–Hoffman
+  inequality* $`\lambda_j(H) \le s_j(T)`.
+* {forward}`LinearMap.exists_unitary_le_conj_operatorAbs_of_two_smul_eq`: $`H \le U |T| U^{-1}` for
+  some unitary $`U`.
+* {forward}`LinearMap.exists_unitary_operatorAbs_add_le`: *Thompson’s triangle inequality*
+  $`|A + B| \le U |A| U^{-1} + V |B| V^{-1}` for some unitaries $`U` and $`V`.
 
-The Hermitian part is the symmetric part `2⁻¹ • (T + T†)` of `T` regarded as a continuous
-operator, so it is symmetric and has the real quadratic form of `T`
-(`ContinuousLinearMap.isSymmetric_two_inv_smul_add_adjoint` and
-`ContinuousLinearMap.re_inner_two_inv_smul_add_adjoint_apply`, in
-`TauCeti.Analysis.InnerProductSpace.Adjoint`); the comparison by a unitary is
-`LinearMap.IsSymmetric.exists_unitary_le_conj_of_eigenvalues_le`, in
-`TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic`.
+The Hermitian part is the symmetric part $`2^{-1} (T + T^\dagger)` of $`T` regarded as a continuous
+operator, so it is symmetric and has the real quadratic form of $`T`
+({name}`ContinuousLinearMap.isSymmetric_two_inv_smul_add_adjoint` and
+{name}`ContinuousLinearMap.re_inner_two_inv_smul_add_adjoint_apply`, in
+{module}`TauCeti.Analysis.InnerProductSpace.Adjoint`); the comparison by a unitary is
+{name}`LinearMap.IsSymmetric.exists_unitary_le_conj_of_eigenvalues_le`, in
+{module}`TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Springer, 1997: Proposition III.5.1 (p. 73) and
+* R. Bhatia, _Matrix Analysis_, Springer, 1997: Proposition III.5.1 (p. 73) and
   Exercise III.5.5 and Theorem III.5.6 (p. 74).
 * A. W. Marshall, I. Olkin and B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer, 2011: 9.F.4 (p. 327).
@@ -54,8 +57,8 @@ variable {𝕜 E : Type*} [RCLike 𝕜]
 
 namespace LinearMap
 
-/-- A solution `H` of `2 • H = T + T†` is the symmetric part of `T` regarded as a continuous
-operator. -/
+/-- A solution {lean}`H` of $`2 H = T + T^\dagger` is the symmetric part of {lean}`T` regarded as a
+continuous operator. -/
 private theorem eq_two_inv_smul_add_adjoint_of_two_smul_eq [CompleteSpace E] {T H : E →ₗ[𝕜] E}
     (hHT : (2 : 𝕜) • H = T + adjoint T) :
     H = (((2⁻¹ : 𝕜) • (T.toContinuousLinearMap + T.toContinuousLinearMap.adjoint) :
@@ -65,8 +68,9 @@ private theorem eq_two_inv_smul_add_adjoint_of_two_smul_eq [CompleteSpace E] {T 
 
 namespace IsSymmetric
 
-/-- **Fan–Hoffman inequality.** If `H` is the Hermitian part of `T`, given by `2 • H = T + T†`,
-then the `j`-th largest eigenvalue of `H` is at most the `j`-th singular value of `T`. -/
+/-- *Fan–Hoffman inequality.* If {lean}`H` is the Hermitian part of {lean}`T`, given by
+$`2 H = T + T^\dagger`, then the {lean}`j`-th largest eigenvalue of {lean}`H` is at most the
+{lean}`j`-th singular value of {lean}`T`. -/
 theorem eigenvalues_le_singularValues_of_two_smul_eq {T H : E →ₗ[𝕜] E} (hH : H.IsSymmetric)
     (hHT : (2 : 𝕜) • H = T + adjoint T) {n : ℕ} (hn : finrank 𝕜 E = n) (j : Fin n) :
     hH.eigenvalues hn j ≤ T.singularValues j := by
@@ -85,8 +89,8 @@ theorem eigenvalues_le_singularValues_of_two_smul_eq {T H : E →ₗ[𝕜] E} (h
 
 end IsSymmetric
 
-/-- The Hermitian part `H` of `T`, given by `2 • H = T + T†`, satisfies `H ≤ U |T| U⁻¹` for some
-unitary `U`. -/
+/-- The Hermitian part {lean}`H` of {lean}`T`, given by $`2 H = T + T^\dagger`, satisfies
+$`H \le U |T| U^{-1}` for some unitary $`U`. -/
 theorem exists_unitary_le_conj_operatorAbs_of_two_smul_eq {T H : E →ₗ[𝕜] E}
     (hHT : (2 : 𝕜) • H = T + adjoint T) :
     ∃ U : E ≃ₗᵢ[𝕜] E,
@@ -98,10 +102,10 @@ theorem exists_unitary_le_conj_operatorAbs_of_two_smul_eq {T H : E →ₗ[𝕜] 
     rw [T.isPositive_operatorAbs.eigenvalues_eq_singularValues, singularValues_operatorAbs]
     exact hH.eigenvalues_le_singularValues_of_two_smul_eq hHT rfl j
 
-/-- **Thompson’s triangle inequality.** For endomorphisms `A` and `B` of a finite-dimensional inner
-product space over `ℝ` or `ℂ`, there are unitaries `U` and `V` with
-`|A + B| ≤ U |A| U⁻¹ + V |B| V⁻¹` in the Loewner order.
-See Bhatia, *Matrix Analysis*, Theorem III.5.6. -/
+/-- *Thompson’s triangle inequality.* For endomorphisms {lean}`A` and {lean}`B` of a
+finite-dimensional inner product space over $`\mathbb{R}` or $`\mathbb{C}`, there are unitaries $`U`
+and $`V` with $`|A + B| \le U |A| U^{-1} + V |B| V^{-1}` in the Loewner order. See Bhatia, _Matrix
+Analysis_, Theorem III.5.6. -/
 theorem exists_unitary_operatorAbs_add_le (A B : E →ₗ[𝕜] E) :
     ∃ U V : E ≃ₗᵢ[𝕜] E,
       ((U : E →ₗ[𝕜] E) ∘ₗ A.operatorAbs ∘ₗ (U.symm : E →ₗ[𝕜] E) +

@@ -16,22 +16,30 @@ import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis
 import TauCeti.Geometry.Symplectic.Finrank
 import TauCeti.LinearAlgebra.Multilinear.SectionalPolarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Berger's mixed-component estimate, strict quarter pinching, and Fubini–Study sharpness
 
-For an algebraic curvature tensor `r : FourTensor V`, Berger's polarization estimate gives
-`|r(f₀, f₁, f₂, f₃)| ≤ (2 / 3) (b - a)` whenever sectional curvatures in `span(f)` lie in `[a, b]`,
-yielding `min a ((4 a - b) / 3) * (1 + l²) * (1 + m²) ≤ pic2Expression r f l m`. Weak quarter
-pinching implies `IsPIC2FourFrame r`, strict quarter pinching places `r` in `interior {q |
-IsPIC2FourFrame q.1}`, and `fubiniStudy J` witnesses sharpness on the boundary.
+For an algebraic curvature tensor $`r` of type {name}`TauCeti.FourTensor` $`V`, Berger's
+polarization estimate gives $`|r(f_0, f_1, f_2, f_3)| \le (2 / 3) (b - a)` whenever sectional
+curvatures in $`\operatorname{span}(f)` lie in $`[a, b]`, yielding
+$`\min(a, (4 a - b) / 3) (1 + l^2) (1 + m^2) \le \operatorname{pic2Expression}(r, f, l, m)`. Weak
+quarter pinching implies {name}`TauCeti.FourTensor.IsPIC2FourFrame` of $`r`, strict quarter pinching
+places $`r` in the interior of the set of $`q` for which {name}`TauCeti.FourTensor.IsPIC2FourFrame`
+holds, and {name}`TauCeti.FourTensor.fubiniStudy` $`J` witnesses sharpness on the boundary.
 
 ## Main definitions & statements
 
-* `fubiniStudy`, `IsAlgebraicCurvature.abs_apply_orthonormal_le`,
-  `IsAlgebraicCurvature.pic2Expression_pos_of_strict_quarterPinching`,
-  `mem_interior_isPIC2FourFrame_of_quarterPinched`, `IsPIC2FourFrame.apply_self_nonneg`,
-  `notMem_interior_isPIC2FourFrame_fubiniStudy`, `exists_isPIC2FourFrame_notMem_interior_fin_four`.
+* {forward (full := TauCeti.FourTensor.fubiniStudy)}`fubiniStudy`,
+  {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.abs_apply_orthonormal_le)}`IsAlgebraicCurvature.abs_apply_orthonormal_le`,
+  {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.pic2Expression_pos_of_strict_quarterPinching)}`IsAlgebraicCurvature.pic2Expression_pos_of_strict_quarterPinching`,
+  {forward (full := TauCeti.FourTensor.mem_interior_isPIC2FourFrame_of_quarterPinched)}`mem_interior_isPIC2FourFrame_of_quarterPinched`,
+  {forward (full := TauCeti.FourTensor.IsPIC2FourFrame.apply_self_nonneg)}`IsPIC2FourFrame.apply_self_nonneg`,
+  {forward (full := TauCeti.FourTensor.notMem_interior_isPIC2FourFrame_fubiniStudy)}`notMem_interior_isPIC2FourFrame_fubiniStudy`,
+  {forward (full := TauCeti.FourTensor.exists_isPIC2FourFrame_notMem_interior_fin_four)}`exists_isPIC2FourFrame_notMem_interior_fin_four`.
 
 ## References
 
@@ -78,8 +86,9 @@ private theorem apply_add_smul_self_mem_Icc_of_span {r : FourTensor V} {f : Fin 
     ← mul_assoc, ← mul_assoc, ← mul_assoc, hpow] at hbds
   exact ⟨by linarith, by linarith⟩
 
-/-- **Berger's mixed-component estimate (localized to `span(f)`).** If `a ≤ r ![u, v, u, v] ≤ b` on
-orthonormal pairs in `span(range f)`, then `|r ![f 0, f 1, f 2, f 3]| ≤ (2 / 3) * (b - a)`. -/
+/-- *Berger's mixed-component estimate (localized to $`\operatorname{span}(f)`).* If
+$`a \le r(u, v, u, v) \le b` on orthonormal pairs in {lean}`Submodule.span ℝ (Set.range f)`, then
+{lean}`|r ![f 0, f 1, f 2, f 3]| ≤ (2 / 3) * (b - a)`. -/
 theorem IsAlgebraicCurvature.abs_apply_orthonormal_le_of_span {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {f : Fin 4 → V} (hf : Orthonormal ℝ f) {a b : ℝ}
     (hsec : ∀ u v : V, u ∈ Submodule.span ℝ (range f) → v ∈ Submodule.span ℝ (range f) →
@@ -104,23 +113,24 @@ theorem IsAlgebraicCurvature.abs_apply_orthonormal_le_of_span {r : FourTensor V}
     ← sub_eq_add_neg] at b1 b2 b3 b4 b5 b6 b7 b8
   rw [abs_le]; exact ⟨by linarith, by linarith⟩
 
-/-- **Berger's mixed-component estimate.** Sectional curvatures in `[a, b]` imply
-`|r ![f 0, f 1, f 2, f 3]| ≤ (2 / 3) * (b - a)` on orthonormal four-frames `f`. -/
+/-- *Berger's mixed-component estimate.* Sectional curvatures in $`[a, b]` imply
+{lean}`|r ![f 0, f 1, f 2, f 3]| ≤ (2 / 3) * (b - a)` on orthonormal four-frames {lean}`f`. -/
 theorem IsAlgebraicCurvature.abs_apply_orthonormal_le {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {f : Fin 4 → V} (hf : Orthonormal ℝ f) {a b : ℝ}
     (hsec : ∀ u v : V, Orthonormal ℝ ![u, v] → a ≤ r ![u, v, u, v] ∧ r ![u, v, u, v] ≤ b) :
     |r ![f 0, f 1, f 2, f 3]| ≤ (2 / 3) * (b - a) :=
   hr.abs_apply_orthonormal_le_of_span hf fun u v _ _ huv ↦ hsec u v huv
 
-/-- Berger's estimate in terms of `sectionalMin r` and `sectionalMax r`. -/
+/-- Berger's estimate in terms of {lean}`sectionalMin r` and {lean}`sectionalMax r`. -/
 theorem IsAlgebraicCurvature.abs_apply_orthonormal_le_sectionalMax_sub_sectionalMin
     {r : FourTensor V} (hr : IsAlgebraicCurvature r) {f : Fin 4 → V} (hf : Orthonormal ℝ f) :
     |r ![f 0, f 1, f 2, f 3]| ≤ (2 / 3) * (sectionalMax r - sectionalMin r) :=
   hr.abs_apply_orthonormal_le hf fun _ _ huv ↦
     ⟨sectionalMin_le_of_orthonormal r huv, le_sectionalMax_of_orthonormal r huv⟩
 
-/-- **Quantitative lower bound on `pic2Expression` from sectional bounds.** Sectional curvatures in
-`[a, b]` imply `min a ((4 * a - b) / 3) * (1 + l ^ 2) * (1 + m ^ 2) ≤ pic2Expression r f l m`. -/
+/-- *Quantitative lower bound on {name}`pic2Expression` from sectional bounds.* Sectional curvatures
+in $`[a, b]` imply
+{lean}`min a ((4 * a - b) / 3) * (1 + l ^ 2) * (1 + m ^ 2) ≤ pic2Expression r f l m`. -/
 theorem IsAlgebraicCurvature.le_pic2Expression_of_sectional_mem_Icc {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {a b : ℝ}
     (hsec : ∀ u v : V, Orthonormal ℝ ![u, v] → a ≤ r ![u, v, u, v] ∧ r ![u, v, u, v] ≤ b)
@@ -141,8 +151,8 @@ theorem IsAlgebraicCurvature.le_pic2Expression_of_sectional_mem_Icc {r : FourTen
     mul_le_mul_of_nonneg_left (h 1 2 (by decide)).1 (sq_nonneg m),
     mul_le_mul_of_nonneg_left (h 1 3 (by decide)).1 (mul_nonneg (sq_nonneg l) (sq_nonneg m))]
 
-/-- **Weak quarter pinching gives `PIC2`.** Sectional curvatures in `[a, b]` with `0 ≤ a` and
-`b ≤ 4 * a` imply `IsPIC2FourFrame r`. -/
+/-- *Weak quarter pinching gives PIC2.* Sectional curvatures in $`[a, b]` with $`0 \le a` and
+$`b \le 4 \cdot a` imply {lean}`IsPIC2FourFrame r`. -/
 theorem IsAlgebraicCurvature.isPIC2FourFrame_of_weak_quarterPinching {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {a b : ℝ} (ha : 0 ≤ a) (hab : b ≤ 4 * a)
     (hsec : ∀ u v : V, Orthonormal ℝ ![u, v] → a ≤ r ![u, v, u, v] ∧ r ![u, v, u, v] ≤ b) :
@@ -150,8 +160,8 @@ theorem IsAlgebraicCurvature.isPIC2FourFrame_of_weak_quarterPinching {r : FourTe
   (mul_nonneg (mul_nonneg (le_min ha (by linarith)) (by positivity)) (by positivity)).trans
     (hr.le_pic2Expression_of_sectional_mem_Icc hsec hf l m)
 
-/-- **Strict quarter pinching gives strict `PIC2`** (Brendle–Schoen). Sectional curvatures in
-`[a, b]` with `0 < a` and `b < 4 * a` imply `0 < pic2Expression r f l m`. -/
+/-- *Strict quarter pinching gives strict PIC2* (Brendle–Schoen). Sectional curvatures in
+$`[a, b]` with $`0 < a` and $`b < 4 \cdot a` imply {lean}`0 < pic2Expression r f l m`. -/
 theorem IsAlgebraicCurvature.pic2Expression_pos_of_strict_quarterPinching {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {a b : ℝ} (ha : 0 < a) (hab : b < 4 * a)
     (hsec : ∀ u v : V, Orthonormal ℝ ![u, v] → a ≤ r ![u, v, u, v] ∧ r ![u, v, u, v] ≤ b)
@@ -159,8 +169,8 @@ theorem IsAlgebraicCurvature.pic2Expression_pos_of_strict_quarterPinching {r : F
   (mul_pos (mul_pos (lt_min ha (by linarith)) (by positivity)) (by positivity)).trans_le
     (hr.le_pic2Expression_of_sectional_mem_Icc hsec hf l m)
 
-/-- Strict quarter pinching with `0 < a` and `b < 4 * a` places `r` in
-`interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.1}`. -/
+/-- Strict quarter pinching with $`0 < a` and $`b < 4 \cdot a` places {lean}`r` in
+{lean}`interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.1}`. -/
 theorem mem_interior_isPIC2FourFrame_of_sectional_mem_Icc (r : algebraicCurvatureSubmodule V)
     {a b : ℝ} (ha : 0 < a) (hab : b < 4 * a)
     (hsec : ∀ u v : V, Orthonormal ℝ ![u, v] → a ≤ r.val ![u, v, u, v] ∧ r.val ![u, v, u, v] ≤ b) :
@@ -173,7 +183,8 @@ theorem mem_interior_isPIC2FourFrame_of_sectional_mem_Icc (r : algebraicCurvatur
     (mem_algebraicCurvatureSubmodule.1 r.property).le_pic2Expression_of_sectional_mem_Icc
       hsec hf l m
 
-/-- When `4 ≤ finrank ℝ V`, every four-tensor in `IsPIC2FourFrame` has `0 ≤ sectionalMin r`. -/
+/-- When $`4 \le \operatorname{finrank}(\mathbb{R}, V)`, every four-tensor in
+{name}`IsPIC2FourFrame` has {lean}`0 ≤ sectionalMin r`. -/
 theorem IsPIC2FourFrame.sectionalMin_nonneg {r : FourTensor V} (hpic : IsPIC2FourFrame r)
     (hn : 4 ≤ Module.finrank ℝ V) : 0 ≤ sectionalMin r := by
   rw [sectionalMin_def]; refine Real.sInf_nonneg ?_; rintro _ ⟨u, hu, rfl⟩
@@ -181,8 +192,8 @@ theorem IsPIC2FourFrame.sectionalMin_nonneg {r : FourTensor V} (hpic : IsPIC2Fou
   simpa only [pic2Expression_zero_zero, h0, h2] using
     (isPIC2FourFrame_def r).1 hpic f hf 0 (by norm_num) 0 (by norm_num)
 
-/-- When `4 ≤ finrank ℝ V`, every algebraic curvature tensor in `IsPIC2FourFrame` has
-`0 ≤ r ![u, v, u, v]` on all pairs `(u, v)`. -/
+/-- When $`4 \le \operatorname{finrank}(\mathbb{R}, V)`, every algebraic curvature tensor in
+{name}`IsPIC2FourFrame` has {lean}`0 ≤ r ![u, v, u, v]` on all pairs $`(u, v)`. -/
 theorem IsPIC2FourFrame.apply_self_nonneg {r : FourTensor V} (hr : IsAlgebraicCurvature r)
     (hpic : IsPIC2FourFrame r) (hn : 4 ≤ Module.finrank ℝ V) (u v : V) :
     0 ≤ r ![u, v, u, v] := by
@@ -200,8 +211,8 @@ section FiniteDimensional
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- In dimension `≥ 2`, pointwise positivity of `r ![u, v, u, v] / det(Gram(u, v))` implies
-`0 < sectionalMin r`. -/
+/-- In dimension $`\ge 2`, pointwise positivity of
+$`r(u, v, u, v) / \det(\operatorname{Gram}(u, v))` implies {lean}`0 < sectionalMin r`. -/
 theorem sectionalMin_pos_of_quarterPinched (hn : 2 ≤ Module.finrank ℝ V) (r : FourTensor V)
     (hpos : ∀ u v : V, LinearIndependent ℝ ![u, v] →
       0 < r ![u, v, u, v] / (Matrix.gram ℝ ![u, v]).det) : 0 < sectionalMin r := by
@@ -209,8 +220,8 @@ theorem sectionalMin_pos_of_quarterPinched (hn : 2 ≤ Module.finrank ℝ V) (r 
   have hp₀ := hpos u₀ v₀ h₀.linearIndependent
   rwa [Matrix.gram_eq_one_iff_orthonormal.2 h₀, Matrix.det_one, div_one, hmin] at hp₀
 
-/-- In dimension `≥ 2`, pointwise strict quarter pinching gives
-`sectionalMax r < 4 * sectionalMin r`. -/
+/-- In dimension $`\ge 2`, pointwise strict quarter pinching gives
+{lean}`sectionalMax r < 4 * sectionalMin r`. -/
 theorem sectionalMax_lt_four_mul_sectionalMin_of_quarterPinched
     (hn : 2 ≤ Module.finrank ℝ V) (r : FourTensor V)
     (hpinch : ∀ u v u' v' : V, LinearIndependent ℝ ![u, v] → LinearIndependent ℝ ![u', v'] →
@@ -223,8 +234,8 @@ theorem sectionalMax_lt_four_mul_sectionalMin_of_quarterPinched
   rwa [Matrix.gram_eq_one_iff_orthonormal.2 h₀, Matrix.gram_eq_one_iff_orthonormal.2 h₁,
     Matrix.det_one, div_one, div_one, hmin, hmax] at hp
 
-/-- Unquantified pointwise strict quarter pinching places `r` in
-`interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.1}`. -/
+/-- Unquantified pointwise strict quarter pinching places {lean}`r` in
+{lean}`interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.1}`. -/
 theorem mem_interior_isPIC2FourFrame_of_quarterPinched (r : algebraicCurvatureSubmodule V)
     (hpinch : ∀ u v u' v' : V, LinearIndependent ℝ ![u, v] → LinearIndependent ℝ ![u', v'] →
       0 < r.val ![u, v, u, v] / (Matrix.gram ℝ ![u, v]).det ∧
@@ -244,8 +255,8 @@ theorem mem_interior_isPIC2FourFrame_of_quarterPinched (r : algebraicCurvatureSu
 
 /-! ### Constant holomorphic sectional curvature (Fubini–Study) and sharpness -/
 
-/-- Fubini–Study four-tensor of `J`; for orthogonal `J`, it is an algebraic curvature tensor of
-constant holomorphic sectional curvature `4`. -/
+/-- Fubini–Study four-tensor of {lean}`J`; for orthogonal {lean}`J`, it is an algebraic curvature
+tensor of constant holomorphic sectional curvature $`4`. -/
 def fubiniStudy (J : AlmostComplexStructure V) : FourTensor V :=
   ofLinearMap₄ <| LinearMap.mk₂ ℝ
     (fun u v ↦ LinearMap.mk₂ ℝ
@@ -267,7 +278,7 @@ theorem fubiniStudy_apply (J : AlmostComplexStructure V) (u v z w : V) :
       ⟪J u, z⟫_ℝ * ⟪J v, w⟫_ℝ - ⟪J u, w⟫_ℝ * ⟪J v, z⟫_ℝ + 2 * ⟪J u, v⟫_ℝ * ⟪J z, w⟫_ℝ := by
   simp [fubiniStudy]
 
-/-- For orthogonal `J`, `fubiniStudy J` is an algebraic curvature tensor. -/
+/-- For orthogonal {lean}`J`, {lean}`fubiniStudy J` is an algebraic curvature tensor. -/
 theorem isAlgebraicCurvature_fubiniStudy {J : AlmostComplexStructure V}
     (hJ : ∀ u v, ⟪J u, J v⟫_ℝ = ⟪u, v⟫_ℝ) : IsAlgebraicCurvature (fubiniStudy J) := by
   refine ⟨fun u v z w ↦ ?_, fun u v z w ↦ ?_, fun u v z w ↦ ?_, fun u v z w ↦ ?_⟩ <;>
@@ -281,7 +292,9 @@ theorem isAlgebraicCurvature_fubiniStudy {J : AlmostComplexStructure V}
       J.inner_apply_left_eq_neg_swap hJ v u, J.inner_apply_left_eq_neg_swap hJ z u,
       J.inner_apply_left_eq_neg_swap hJ z v]; ring
 
-/-- With orthogonal `J`, `fubiniStudy J ![u, v, u, v] = ‖u‖² ‖v‖² - ⟪u, v⟫² + 3 ⟪J u, v⟫²`. -/
+/-- With orthogonal {lean}`J`,
+$`\operatorname{fubiniStudy}(J)(u, v, u, v) = \|u\|^2 \|v\|^2 - \langle u, v\rangle^2 + 3 \langle J(u), v\rangle^2`.
+-/
 theorem fubiniStudy_apply_self {J : AlmostComplexStructure V}
     (hJ : ∀ u v, ⟪J u, J v⟫_ℝ = ⟪u, v⟫_ℝ) (u v : V) :
     fubiniStudy J ![u, v, u, v] = ‖u‖ ^ 2 * ‖v‖ ^ 2 - ⟪u, v⟫_ℝ ^ 2 + 3 * ⟪J u, v⟫_ℝ ^ 2 := by
@@ -289,7 +302,8 @@ theorem fubiniStudy_apply_self {J : AlmostComplexStructure V}
     J.inner_apply_left_eq_neg_swap hJ v u, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq,
     real_inner_comm u v]; ring
 
-/-- On an orthonormal pair `(u, v)`, `1 ≤ fubiniStudy J ![u, v, u, v] ≤ 4`. -/
+/-- On an orthonormal pair $`(u, v)`,
+{lean}`1 ≤ fubiniStudy J ![u, v, u, v] ∧ fubiniStudy J ![u, v, u, v] ≤ 4`. -/
 theorem fubiniStudy_sectional_mem_Icc {J : AlmostComplexStructure V}
     (hJ : ∀ u v, ⟪J u, J v⟫_ℝ = ⟪u, v⟫_ℝ) {u v : V} (huv : Orthonormal ℝ ![u, v]) :
     1 ≤ fubiniStudy J ![u, v, u, v] ∧ fubiniStudy J ![u, v, u, v] ≤ 4 := by
@@ -300,7 +314,8 @@ theorem fubiniStudy_sectional_mem_Icc {J : AlmostComplexStructure V}
   rw [fubiniStudy_apply_self hJ, hu, hv, h0]
   exact ⟨by nlinarith [sq_nonneg ⟪J u, v⟫_ℝ], by linarith⟩
 
-/-- On a holomorphic unit pair `(u, J u)`, `![u, J u]` is orthonormal with curvature `4`. -/
+/-- On a holomorphic unit pair {lean}`(u, J u)`, {lean}`![u, J u]` is orthonormal with curvature
+$`4`. -/
 theorem fubiniStudy_apply_holomorphic {J : AlmostComplexStructure V}
     (hJ : ∀ u v, ⟪J u, J v⟫_ℝ = ⟪u, v⟫_ℝ) {u : V} (hu : ‖u‖ = 1) :
     Orthonormal ℝ ![u, J u] ∧ fubiniStudy J ![u, J u, u, J u] = 4 := by
@@ -309,8 +324,8 @@ theorem fubiniStudy_apply_holomorphic {J : AlmostComplexStructure V}
   rw [fubiniStudy_apply_self hJ, hu, J.norm_apply hJ, h0, real_inner_self_eq_norm_sq,
     J.norm_apply hJ, hu]; norm_num
 
-/-- **Sharpness of Berger's bound.** On a unitary orthonormal four-frame `![X, J X, Y, J Y]`,
-`fubiniStudy J ![X, J X, Y, J Y] = 2` and `pic2Expression (fubiniStudy J) _ 1 1 = 0`. -/
+/-- *Sharpness of Berger's bound.* On a unitary orthonormal four-frame {lean}`![X, J X, Y, J Y]`,
+{lean}`fubiniStudy J ![X, J X, Y, J Y] = 2` and {lean}`pic2Expression (fubiniStudy J) _ 1 1 = 0`. -/
 theorem fubiniStudy_apply_unitary {J : AlmostComplexStructure V}
     (hJ : ∀ u v, ⟪J u, J v⟫_ℝ = ⟪u, v⟫_ℝ) {X Y : V} (hf : Orthonormal ℝ ![X, J X, Y, J Y]) :
     fubiniStudy J ![X, J X, Y, J Y] = 2 ∧
@@ -326,14 +341,16 @@ theorem fubiniStudy_apply_unitary {J : AlmostComplexStructure V}
     fubiniStudy_apply_self hJ, J.apply_apply, J.norm_apply hJ, hX, hY, hXY, hXJY, hJXY, hJXJY,
     inner_neg_left]; ring
 
-/-- `fubiniStudy J` lies in `IsPIC2FourFrame` for an orthogonal almost complex structure `J`. -/
+/-- {lean}`fubiniStudy J` lies in {name}`IsPIC2FourFrame` for an orthogonal almost complex structure
+{lean}`J`. -/
 theorem isPIC2FourFrame_fubiniStudy {J : AlmostComplexStructure V}
     (hJ : ∀ u v, ⟪J u, J v⟫_ℝ = ⟪u, v⟫_ℝ) : IsPIC2FourFrame (fubiniStudy J) :=
   (isAlgebraicCurvature_fubiniStudy hJ).isPIC2FourFrame_of_weak_quarterPinching
     zero_le_one (by norm_num) (fun _ _ huv ↦ fubiniStudy_sectional_mem_Icc hJ huv)
 
-/-- **Weak quarter pinching does not imply `PIC2` interior.** In dimension `≥ 4`, `fubiniStudy J`
-lies outside `interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.1}`. -/
+/-- *Weak quarter pinching does not imply PIC2 interior.* In dimension $`\ge 4`,
+{lean}`fubiniStudy J` lies outside
+{lean}`interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.1}`. -/
 theorem notMem_interior_isPIC2FourFrame_fubiniStudy {J : AlmostComplexStructure V}
     (hJ : ∀ u v, ⟪J u, J v⟫_ℝ = ⟪u, v⟫_ℝ) (hn : 4 ≤ Module.finrank ℝ V) :
     (⟨fubiniStudy J, mem_algebraicCurvatureSubmodule.2 (isAlgebraicCurvature_fubiniStudy hJ)⟩ :
@@ -349,8 +366,9 @@ theorem notMem_interior_isPIC2FourFrame_fubiniStudy {J : AlmostComplexStructure 
   linarith [(mem_interior_isPIC2FourFrame_iff_forall_pos.1 hint) _ hf 1 (by norm_num) 1
     (by norm_num), (fubiniStudy_apply_unitary hJ hf).2]
 
-/-- Four-dimensional boundary witness on `EuclideanSpace ℝ (Fin 4)`: an algebraic curvature tensor
-with sectional curvatures in `[1, 4]` lying in `IsPIC2FourFrame` but not in its interior. -/
+/-- Four-dimensional boundary witness on {lean}`EuclideanSpace ℝ (Fin 4)`: an algebraic curvature
+tensor with sectional curvatures in $`[1, 4]` lying in {name}`IsPIC2FourFrame` but not in its
+interior. -/
 theorem exists_isPIC2FourFrame_notMem_interior_fin_four :
     ∃ r : algebraicCurvatureSubmodule (EuclideanSpace ℝ (Fin 4)),
       IsPIC2FourFrame r.val ∧ (∀ u v, Orthonormal ℝ ![u, v] →

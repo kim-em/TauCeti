@@ -9,23 +9,27 @@ public import TauCeti.Analysis.Holder.Localization
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence in the supported Hölder norm after a fixed cutoff
 
-Local uniform convergence through order `k + 1` gives convergence in the native `C^{k,α}`
-norm after multiplication by a fixed compactly supported `C^{k+1}` cutoff. Only the jets on
+Local uniform convergence through order $`k + 1` gives convergence in the native $`C^{k,\alpha}`
+norm after multiplication by a fixed compactly supported $`C^{k+1}` cutoff. Only the jets on
 the support of the cutoff enter the estimate. The global Hölder seminorm follows from the
 supremum norms of the top jet and its next derivative.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpace.exists_supported_cutoff_of_contDiffOn`: a `C^{k+1}` map multiplied by
-  a cutoff supported in its domain of regularity defines an element of the supported submodule.
-* `TauCeti.CkHolderSpace.exists_tendsto_supported_cutoff_of_tendstoUniformlyOn_iteratedFDeriv`:
+* {forward}`TauCeti.CkHolderSpace.exists_supported_cutoff_of_contDiffOn`: a $`C^{k+1}` map
+  multiplied by a cutoff supported in its domain of regularity defines an element of the supported
+  submodule.
+* {forward}`TauCeti.CkHolderSpace.exists_tendsto_supported_cutoff_of_tendstoUniformlyOn_iteratedFDeriv`:
   convergence in that submodule from uniform jet convergence on the support.
-* `TauCeti.CkHolderSpace.exists_tendsto_supported_cutoff_rescale`: the same conclusion after
-  rescaling by one fixed real factor.
+* {forward}`TauCeti.CkHolderSpace.exists_tendsto_supported_cutoff_rescale`: the same conclusion
+  after rescaling by one fixed real factor.
 -/
 
 public noncomputable section
@@ -39,8 +43,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {k : ℕ} {α : ℝ≥0} {U s : Set E} {χ : E → ℝ}
 
-/-- Multiplying local `C^{k+1}` data by a compactly supported `C^{k+1}` cutoff gives an element
-of the native supported `C^{k,α}` space for `α ≤ 1`. -/
+/-- Multiplying local $`C^{k+1}` data by a compactly supported $`C^{k+1}` cutoff gives an element
+of the native supported $`C^{k,\alpha}` space for $`\alpha \le 1`. -/
 theorem exists_supported_cutoff_of_contDiffOn (hα : α ≤ 1) (hU : IsOpen U)
     (hχ : ContDiff ℝ (k + 1 : ℕ) χ) (hc : HasCompactSupport χ) (hχU : tsupport χ ⊆ U)
     (hs : tsupport χ ⊆ s) {f : E → F} (hf : ContDiffOn ℝ (k + 1 : ℕ) f U) :
@@ -91,10 +95,10 @@ private theorem norm_le_of_cutoff_sub {f g : E → F} {d : CkHolderSpace k α E 
     gcongr
     norm_num
 
-/-- Suppose the iterated derivatives through order `k + 1` converge uniformly on the support
-of a fixed compactly supported cutoff. The localized maps converge in the native supported
-`C^{k,α}` space for every `α ≤ 1`. The approximating maps need only be `C^{k+1}` eventually
-on one open neighborhood of the support. -/
+/-- Suppose the iterated derivatives through order $`k + 1` converge uniformly on the support of a
+fixed compactly supported cutoff. The localized maps converge in the native supported
+$`C^{k,\alpha}` space for every $`\alpha \le 1`. The approximating maps need only be $`C^{k+1}`
+eventually on one open neighborhood of the support. -/
 theorem exists_tendsto_supported_cutoff_of_tendstoUniformlyOn_iteratedFDeriv {ι : Type*}
     {l : Filter ι} {f : ι → E → F} {g : E → F}
     (hα : α ≤ 1) (hU : IsOpen U) (hχ : ContDiff ℝ (k + 1 : ℕ) χ)

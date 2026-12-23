@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.Holder.CompLinear
 import TauCeti.Analysis.Holder.Translation
 
+set_option doc.verso true
+
 /-!
 # Fixed-time slices of bounded Hölder functions
 
-This file defines the fixed-time spatial trace of a bounded `C^{k,α}` function on a
-product of normed spaces. The pointwise rule evaluates the function at `(x, t)`, and its
+This file defines the fixed-time spatial trace of a bounded $`C^{k,\alpha}` function on a
+product of normed spaces. The pointwise rule evaluates the function at $`(x, t)`, and its
 iterated derivatives are obtained by restricting each derivative slot to the spatial
 direction. The trace is a contraction, so estimates on a space-time function give
 corresponding estimates on each time slice.
@@ -36,7 +38,7 @@ def restrictTimeSliceL (t : T) : CkHolderSpace k α (E × T) F →L[ℝ] CkHolde
   (compLinearL (ContinuousLinearMap.inl ℝ E T)).comp
     (translateLIE k α F (0, t)).toLinearIsometry.toContinuousLinearMap
 
-/-- The restriction evaluates `f` at the given spatial point and fixed time. -/
+/-- The restriction evaluates {lean}`f` at the given spatial point and fixed time. -/
 @[simp]
 theorem restrictTimeSliceL_apply (f : CkHolderSpace k α (E × T) F) (t : T) (x : E) :
     restrictTimeSliceL t f x = f (x, t) := by
@@ -75,7 +77,7 @@ theorem norm_restrictTimeSliceL_le_one (t : T) :
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
     ((mul_le_mul hcomp htranslate (norm_nonneg _) zero_le_one).trans_eq (mul_one _))
 
-/-- The bounded `C^{k,α}` norm of a fixed-time slice is at most that of `f`. -/
+/-- The bounded $`C^{k,\alpha}` norm of a fixed-time slice is at most that of {lean}`f`. -/
 theorem norm_restrictTimeSliceL_apply_le (f : CkHolderSpace k α (E × T) F) (t : T) :
     ‖restrictTimeSliceL t f‖ ≤ ‖f‖ :=
   ((restrictTimeSliceL t).le_of_opNorm_le (norm_restrictTimeSliceL_le_one t) f).trans_eq

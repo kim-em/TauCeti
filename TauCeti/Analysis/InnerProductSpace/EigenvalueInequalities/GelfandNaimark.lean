@@ -9,35 +9,40 @@ public import Mathlib.Analysis.InnerProductSpace.SingularValues
 import TauCeti.Analysis.InnerProductSpace.EigenvalueInequalities.Wielandt
 import TauCeti.Analysis.InnerProductSpace.SingularValues
 import TauCeti.Analysis.InnerProductSpace.SingularValues.Compression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfand–Naimark inequalities for singular values of products
 
-For linear maps `B : E →ₗ[𝕜] F` and `A : F →ₗ[𝕜] G` between finite-dimensional inner product
-spaces and indices `i 0 < ⋯ < i (k-1)`, the singular values satisfy
-`∏ⱼ s_{i j}(A B) ≤ ∏ⱼ s_{i j}(B) · ∏_{j < k} sⱼ(A)`.
-For `i j = j` this is Horn's product inequality `LinearMap.prod_singularValues_comp_le`, which the
-proof uses. Indices at or beyond `dim E` give `0` on the left. Applied to the adjoints, it gives
-the companion bound `∏ⱼ s_{i j}(A B) ≤ ∏ⱼ s_{i j}(A) · ∏_{j < k} sⱼ(B)`.
+For linear maps $`B` from $`E` to $`F` and $`A` from $`F` to $`G` (both $`\mathbb{k}`-linear)
+between finite-dimensional inner product spaces and indices $`i 0 < \cdots < i (k-1)`, the singular
+values satisfy $`\prod_j s_{i(j)}(A B) \le \prod_j s_{i(j)}(B) \cdot \prod_{j < k} s_j(A)`. For
+$`i(j) = j` this is Horn's product inequality {name}`LinearMap.prod_singularValues_comp_le`, which
+the proof uses. Indices at or beyond $`\dim E` give $`0` on the left. Applied to the adjoints, it
+gives the companion bound
+$`\prod_j s_{i(j)}(A B) \le \prod_j s_{i(j)}(A) \cdot \prod_{j < k} s_j(B)`.
 
-The squares `s_l(T) ^ 2` are the eigenvalues of `T† T`. Wielandt's principle for compressions
-(`LinearMap.IsSymmetric.wielandt_minimax_compression`), with `Φ` the product, applied to
-`P = (A B)† (A B)` gives a flag `M` on which every family `x` has
-`∏ⱼ λ_{i j}(P) ≤ det` of the compression of `P` to the span of `x`; applied to `Q = B† B` it gives
-an orthonormal family `x` in `M` with the determinant of the compression of `Q` at most
-`∏ⱼ λ_{i j}(Q)`. With `ι` the isometry from `𝕜ᵏ` onto the span of `x`, these compressions are
-`(A B ι)† (A B ι)` and `(B ι)† (B ι)`, whose eigenvalues are the squares of the singular values of
-`A B ι` and `B ι`, and Horn's inequality for `A` and `B ι` compares them.
+The squares $`s_l(T)^2` are the eigenvalues of $`T^\dagger T`. Wielandt's principle for compressions
+({name}`LinearMap.IsSymmetric.wielandt_minimax_compression`), with $`\Phi` the product, applied to
+$`P = (A B)^\dagger (A B)` gives a flag $`M` on which every family $`x` has
+$`\prod_j \lambda_{i(j)}(P) \le \det` of the compression of $`P` to the span of $`x`; applied to
+$`Q = B^\dagger B` it gives an orthonormal family $`x` in $`M` with the determinant of the
+compression of $`Q` at most $`\prod_j \lambda_{i(j)}(Q)`. With $`\iota` the isometry from
+$`\mathbb{k}^k` onto the span of $`x`, these compressions are $`(A B \iota)^\dagger (A B \iota)` and
+$`(B \iota)^\dagger (B \iota)`, whose eigenvalues are the squares of the singular values of
+$`A B \iota` and $`B \iota`, and Horn's inequality for $`A` and $`B \iota` compares them.
 
 ## Main results
 
-* `LinearMap.prod_singularValues_comp_le_of_strictMono`: the Gelfand–Naimark inequality.
-* `LinearMap.prod_singularValues_comp_le_of_strictMono_left`: the same inequality with the indices
-  on the left factor `A`.
+* {forward}`LinearMap.prod_singularValues_comp_le_of_strictMono`: the Gelfand–Naimark inequality.
+* {forward}`LinearMap.prod_singularValues_comp_le_of_strictMono_left`: the same inequality with the
+  indices on the left factor $`A`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Springer GTM 169 (1997), Theorem III.4.5, (III.17)–(III.18),
+* R. Bhatia, _Matrix Analysis_, Springer GTM 169 (1997), Theorem III.4.5, (III.17)–(III.18),
   pp. 71–72.
 * A. W. Marshall, I. Olkin and B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer, 2011, 9.H.1.c, p. 340.
@@ -56,8 +61,9 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
-/-- **The Gelfand–Naimark inequality.** For `B : E →ₗ[𝕜] F`, `A : F →ₗ[𝕜] G` and indices
-`i 0 < ⋯ < i (k-1)`, `∏ⱼ s_{i j}(A B) ≤ ∏ⱼ s_{i j}(B) · ∏_{j < k} sⱼ(A)`. -/
+/-- *The Gelfand–Naimark inequality.* For {lean}`B : E →ₗ[𝕜] F`, {lean}`A : F →ₗ[𝕜] G` and indices
+$`i 0 < \cdots < i (k-1)`,
+$`\prod_j s_{i(j)}(A B) \le \prod_j s_{i(j)}(B) \cdot \prod_{j < k} s_j(A)`. -/
 theorem prod_singularValues_comp_le_of_strictMono (A : F →ₗ[𝕜] G) (B : E →ₗ[𝕜] F) {k : ℕ}
     {i : Fin k → ℕ} (hi : StrictMono i) :
     ∏ j, (A ∘ₗ B).singularValues (i j) ≤
@@ -111,9 +117,9 @@ theorem prod_singularValues_comp_le_of_strictMono (A : F →ₗ[𝕜] G) (B : E 
   exact (pow_le_pow_iff_left₀ (prod_nonneg fun j _ ↦ T.singularValues_nonneg _) hR
     two_ne_zero).1 hsq
 
-/-- **The Gelfand–Naimark inequality, with the indices on the left factor.** For
-`B : E →ₗ[𝕜] F`, `A : F →ₗ[𝕜] G` and indices `i 0 < ⋯ < i (k-1)`,
-`∏ⱼ s_{i j}(A B) ≤ ∏ⱼ s_{i j}(A) · ∏_{j < k} sⱼ(B)`. -/
+/-- *The Gelfand–Naimark inequality, with the indices on the left factor.* For
+{lean}`B : E →ₗ[𝕜] F`, {lean}`A : F →ₗ[𝕜] G` and indices $`i 0 < \cdots < i (k-1)`,
+$`\prod_j s_{i(j)}(A B) \le \prod_j s_{i(j)}(A) \cdot \prod_{j < k} s_j(B)`. -/
 theorem prod_singularValues_comp_le_of_strictMono_left (A : F →ₗ[𝕜] G) (B : E →ₗ[𝕜] F) {k : ℕ}
     {i : Fin k → ℕ} (hi : StrictMono i) :
     ∏ j, (A ∘ₗ B).singularValues (i j) ≤

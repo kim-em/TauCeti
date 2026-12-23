@@ -13,71 +13,79 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Integral.Lebesgue.InvAdd
 public import TauCeti.MeasureTheory.Measure.IntegerSlabs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert's inequality for integrals and series
 
-For conjugate exponents `p` and `q` and nonnegative functions `f`, `g` on `(0, ∞)`, Hilbert's
-inequality is
-`∫₀^∞ ∫₀^∞ f(x) g(y) / (x + y) dy dx ≤ π / sin (π / p) ‖f‖_p ‖g‖_q`,
-and for nonnegative sequences `a`, `b` it is
-`∑ₘ ∑ₙ aₘ bₙ / (m + n + 1) ≤ π / sin (π / p) ‖a‖_p ‖b‖_q`; in both the constant
-`π / sin (π / p)` is best possible. All quantities are in `ℝ≥0∞`, so no integrability or
-summability hypothesis is needed.
+For conjugate exponents $`p` and $`q` and nonnegative functions $`f`, $`g` on $`(0, \infty)`,
+Hilbert's inequality is
+$`\int_0^\infty \int_0^\infty f(x) g(y) / (x + y) \, dy \, dx \le \pi / \sin(\pi / p) \|f\|_p \|g\|_q`,
+and for nonnegative sequences $`a`, $`b` it is
+$`\sum_m \sum_n a_m b_n / (m + n + 1) \le \pi / \sin(\pi / p) \|a\|_p \|b\|_q`; in both the constant
+$`\pi / \sin (\pi / p)` is best possible. All quantities are in $`\mathbb{R}\ge0\infty`, so no
+integrability or summability hypothesis is needed.
 
 ## Main results
 
-* `TauCeti.kernelConstant_hilbert`: the Hilbert kernel `1 / (x + y)` has constant
-  `∫₀^∞ x^(-1/p) / (1 + x) dx = π / sin (π / p)` for `p > 1`;
-* `TauCeti.hilbert_lintegral_le`: Hilbert's inequality for integrals
+* {forward}`TauCeti.kernelConstant_hilbert`: the Hilbert kernel $`1 / (x + y)` has constant
+  $`\int_0^\infty x^{-1/p} / (1 + x) \, dx = \pi / \sin(\pi / p)` for $`p > 1`;
+* {forward}`TauCeti.hilbert_lintegral_le`: Hilbert's inequality for integrals
   (Hardy–Littlewood–Pólya, Theorem 316);
-* `TauCeti.hilbert_lintegral_sharp`: for every `c < π / sin (π / p)` there are measurable `f`, `g`
-  with finite norms for which the bilinear form exceeds `c ‖f‖_p ‖g‖_q`
+* {forward}`TauCeti.hilbert_lintegral_sharp`: for every $`c < \pi / \sin (\pi / p)` there are
+  measurable $`f`, $`g` with finite norms for which the bilinear form exceeds $`c \|f\|_p \|g\|_q`
   (Hardy–Littlewood–Pólya, Theorem 317);
-* `TauCeti.hilbert_tsum_le`: Hilbert's inequality for series with denominator `m + n + 1`
+* {forward}`TauCeti.hilbert_tsum_le`: Hilbert's inequality for series with denominator $`m + n + 1`
   (Hardy–Littlewood–Pólya, Theorem 323);
-* `TauCeti.hilbert_tsum_lt`: the series form is strict for nonzero sequences with `∑ aₘ^p` and
-  `∑ bₙ^q` finite (Hardy–Littlewood–Pólya, Theorems 315 and 323);
-* `TauCeti.inv_natCast_add_add_one_lt_setLIntegral_Ioc`,
-  `TauCeti.lintegral_stepOfSeq_mul_div_eq_tsum`, `TauCeti.tsum_tsum_mul_setLIntegral_Ioc_le`: the
-  strict comparison of `1 / (m + n + 1)` with the integral of the kernel over a unit cell, and
-  the integral form for step functions as a double series over the cells;
-* `TauCeti.hilbert_tsum_rpow_le`: the Hilbert kernel with the same denominator has operator
-  bound `π / sin (π / p)` at exponent `p`;
-* `TauCeti.hilbert_tsum_sharp`: the constant `π / sin (π / p)` of the series form is best
-  possible (Hardy–Littlewood–Pólya, Theorem 323).
+* {forward}`TauCeti.hilbert_tsum_lt`: the series form is strict for nonzero sequences with
+  $`\sum a_m^p` and $`\sum b_n^q` finite (Hardy–Littlewood–Pólya, Theorems 315 and 323);
+* {forward}`TauCeti.inv_natCast_add_add_one_lt_setLIntegral_Ioc`,
+  {forward}`TauCeti.lintegral_stepOfSeq_mul_div_eq_tsum`,
+  {forward}`TauCeti.tsum_tsum_mul_setLIntegral_Ioc_le`: the strict comparison of $`1 / (m + n + 1)`
+  with the integral of the kernel over a unit cell, and the integral form for step functions as a
+  double series over the cells;
+* {forward}`TauCeti.hilbert_tsum_rpow_le`: the Hilbert kernel with the same denominator has operator
+  bound $`\pi / \sin (\pi / p)` at exponent $`p`;
+* {forward}`TauCeti.hilbert_tsum_sharp`: the constant $`\pi / \sin (\pi / p)` of the series form is
+  best possible (Hardy–Littlewood–Pólya, Theorem 323).
 
 ## Method
 
-The constant is Euler's second beta integral `TauCeti.integral_rpow_div_add` together with the
-reflection formula, and the inequality is the bilinear form `TauCeti.lintegral_lintegral_kernel_le`
-for kernels homogeneous of degree `-1`. For sharpness the test functions are `x^(-1/p)` and
-`y^(-1/q)` on `[1, N]`: both norms raised to their exponents equal `log N`, while the bilinear form
-is at least `π / sin (π / p) log N - p² - q²`, since the weighted column integral of the kernel is
-`x^(-1/q) π / sin (π / p)` (`TauCeti.lintegral_kernel_mul_rpow_neg_inv_eq`) and the parts of it
-over `(0, 1)` and `(N, ∞)` are bounded explicitly.
+The constant is Euler's second beta integral {name}`TauCeti.integral_rpow_div_add` together with the
+reflection formula, and the inequality is the bilinear form
+{name}`TauCeti.lintegral_lintegral_kernel_le` for kernels homogeneous of degree $`-1`. For sharpness
+the test functions are $`x^{-1/p}` and $`y^{-1/q}` on $`[1, N]`: both norms raised to their
+exponents equal $`\log N`, while the bilinear form is at least
+$`\pi / \sin (\pi / p) \log N - p^2 - q^2`, since the weighted column integral of the kernel is
+$`x^{-1/q} \pi / \sin (\pi / p)` ({name}`TauCeti.lintegral_kernel_mul_rpow_neg_inv_eq`) and the
+parts of it over $`(0, 1)` and $`(N, \infty)` are bounded explicitly.
 
-The sharpness proof follows the truncated test functions of `CKMA.hilbert_integral_lower` and
-`CKMA.hilbertConstant_le_of_hilbert_integral_le` in the file
-`CKMA/Analysis/Inequalities/Hilbert.lean` of lean-CKMA (https://github.com/bjbraams/lean-CKMA),
-recast in `ℝ≥0∞`; the column bound `rpow_mul_le_lintegral_hilbertTest` is the counterpart of the
-truncated slice estimate `CKMA.Hilbert.ofReal_pi_div_sin_le_lintegral_Ioo` in the file
-`CKMA/Analysis/Inequalities/Hilbert/Kernel.lean` of the same project.
+The sharpness proof follows the truncated test functions of the lean-CKMA lower bound for the
+Hilbert integral and the lean-CKMA bound of the Hilbert constant by any constant of the integral
+inequality in the file
+[CKMA/Analysis/Inequalities/Hilbert.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Analysis/Inequalities/Hilbert.lean)
+of lean-CKMA (https://github.com/bjbraams/lean-CKMA), recast in $`\mathbb{R}\ge0\infty`; the column
+bound {forward}`TauCeti.rpow_mul_le_lintegral_hilbertTest` is the counterpart of the truncated slice
+estimate (a lower bound by $`\pi / \sin(\pi / p)` of an integral over an open interval) in the file
+[CKMA/Analysis/Inequalities/Hilbert/Kernel.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Analysis/Inequalities/Hilbert/Kernel.lean)
+of the same project.
 
 For series (Hardy–Littlewood–Pólya, p. 234) the sequences become the step functions
-`TauCeti.stepOfSeq`, equal to `aₘ` on `(m, m + 1]`; strict convexity of `t ↦ 1 / t` gives
-`1 / (m + n + 1) < ∫ₘ^(m+1) ∫ₙ^(n+1) dy dx / (x + y)`, so the series is at most the integral
-form for the step functions, whose norms are those of the sequences, and strictly below it when
-some product `aₘ bₙ` is nonzero and the series is finite. Conversely, the integral form
-for the test functions `x^(-1/p)`, `y^(-1/q)` on `[1, K]` is at most the series for
-their values at the integers, whose norms raised to their exponents equal the harmonic number
-`H_K ≤ 1 + log K`, which gives the sharpness of the series form.
+{name}`TauCeti.stepOfSeq`, equal to $`a_m` on $`(m, m + 1]`; strict convexity of $`t \mapsto 1 / t`
+gives $`1 / (m + n + 1) < \int_m^{m+1} \int_n^{n+1} dy \, dx / (x + y)`, so the series is at most
+the integral form for the step functions, whose norms are those of the sequences, and strictly below
+it when some product $`a_m b_n` is nonzero and the series is finite. Conversely, the integral form
+for the test functions $`x^{-1/p}`, $`y^{-1/q}` on $`[1, K]` is at most the series for their values
+at the integers, whose norms raised to their exponents equal the harmonic number
+$`H_K \le 1 + \log K`, which gives the sharpness of the series form.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood, and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorems 315, 316, 317 and 323, pp. 226 and 234.
-* D. J. H. Garling, *Inequalities: A Journey into Linear Analysis*, Cambridge University Press,
+* D. J. H. Garling, _Inequalities: A Journey into Linear Analysis_, Cambridge University Press,
   2007, §5.10 and Theorem 5.10.1, pp. 65–66.
 -/
 
@@ -88,19 +96,19 @@ open scoped ENNReal Real
 
 namespace TauCeti
 
-/-- The Hilbert kernel `(x, y) ↦ 1 / (x + y)` is jointly measurable. -/
+/-- The Hilbert kernel $`(x, y) \mapsto 1 / (x + y)` is jointly measurable. -/
 private theorem measurable_hilbertKernel :
     Measurable (Function.uncurry fun x y : ℝ ↦ (ENNReal.ofReal (x + y))⁻¹) :=
   (measurable_fst.add measurable_snd).ennreal_ofReal.inv
 
-/-- The Hilbert kernel `(x, y) ↦ 1 / (x + y)` is homogeneous of degree `-1`. -/
+/-- The Hilbert kernel $`(x, y) \mapsto 1 / (x + y)` is homogeneous of degree $`-1`. -/
 private theorem hilbertKernel_mul_mul {c : ℝ} (hc : 0 ≤ c) (x y : ℝ) :
     (ENNReal.ofReal (c * x + c * y))⁻¹ = (ENNReal.ofReal c)⁻¹ * (ENNReal.ofReal (x + y))⁻¹ := by
   rw [← mul_add, ENNReal.ofReal_mul hc,
     ENNReal.mul_inv (Or.inr ENNReal.ofReal_ne_top) (Or.inl ENNReal.ofReal_ne_top)]
 
-/-- **The Hilbert constant**: for `p > 1` the kernel `1 / (x + y)` has constant
-`∫₀^∞ x^(-1/p) / (1 + x) dx = π / sin (π / p)`. -/
+/-- *The Hilbert constant*: for $`p > 1` the kernel $`1 / (x + y)` has constant
+$`\int_0^\infty x^{-1/p} / (1 + x) \, dx = \pi / \sin(\pi / p)`. -/
 theorem kernelConstant_hilbert {p : ℝ} (hp : 1 < p) :
     kernelConstant (fun x y ↦ (ENNReal.ofReal (x + y))⁻¹) p =
       ENNReal.ofReal (π / Real.sin (π / p)) := by
@@ -114,9 +122,10 @@ theorem kernelConstant_hilbert {p : ℝ} (hp : 1 < p) :
   refine setLIntegral_congr_fun measurableSet_Ioi fun x (hx : 0 < x) ↦ ?_
   rw [ENNReal.ofReal_div_of_pos (by linarith), div_eq_mul_inv, mul_comm]
 
-/-- **Hilbert's inequality for integrals** (Hardy–Littlewood–Pólya, Theorem 316): for conjugate
-exponents `p` and `q`,
-`∫₀^∞ ∫₀^∞ f(x) g(y) / (x + y) dy dx ≤ π / sin (π / p) ‖f‖_p ‖g‖_q`. -/
+/-- *Hilbert's inequality for integrals* (Hardy–Littlewood–Pólya, Theorem 316): for conjugate
+exponents {lean}`p` and {lean}`q`,
+$`\int_0^\infty \int_0^\infty f(x) g(y) / (x + y) \, dy \, dx \le \pi / \sin(\pi / p) \|f\|_p \|g\|_q`.
+-/
 theorem hilbert_lintegral_le {p q : ℝ} (hpq : p.HolderConjugate q) {f g : ℝ → ℝ≥0∞}
     (hf : AEMeasurable f (volume.restrict (Ioi 0)))
     (hg : AEMeasurable g (volume.restrict (Ioi 0))) :
@@ -130,7 +139,7 @@ theorem hilbert_lintegral_le {p q : ℝ} (hpq : p.HolderConjugate q) {f g : ℝ 
   rw [div_eq_mul_inv]
   ring
 
-/-- The truncated power `x^(-r)` on `[1, N]`, the test function for the sharpness of Hilbert's
+/-- The truncated power $`x^{-r}` on $`[1, N]`, the test function for the sharpness of Hilbert's
 inequality. -/
 private noncomputable def hilbertTest (N r : ℝ) : ℝ → ℝ≥0∞ :=
   (Icc 1 N).indicator fun x ↦ ENNReal.ofReal (x ^ (-r))
@@ -138,7 +147,8 @@ private noncomputable def hilbertTest (N r : ℝ) : ℝ → ℝ≥0∞ :=
 private theorem measurable_hilbertTest (N r : ℝ) : Measurable (hilbertTest N r) :=
   (measurable_id.pow_const _).ennreal_ofReal.indicator measurableSet_Icc
 
-/-- The `r`-th power of the test function `x^(-1/r)` on `[1, N]` is `x⁻¹` on `[1, N]`. -/
+/-- The {lean}`r`-th power of the test function $`x^{-1/r}` on $`[1, N]` is $`x^{-1}` on $`[1, N]`.
+-/
 private theorem hilbertTest_inv_rpow (N : ℝ) {r : ℝ} (hr : 0 < r) :
     (fun x ↦ hilbertTest N r⁻¹ x ^ r) = (Icc 1 N).indicator fun x ↦ ENNReal.ofReal x⁻¹ := by
   ext x
@@ -149,8 +159,8 @@ private theorem hilbertTest_inv_rpow (N : ℝ) {r : ℝ} (hr : 0 < r) :
       inv_mul_cancel₀ hr.ne', Real.rpow_neg_one]
   · rw [hilbertTest, indicator_of_notMem hx, indicator_of_notMem hx, ENNReal.zero_rpow_of_pos hr]
 
-/-- The test function `x^(-1/r)` on `[1, N]` has `∫₀^∞ f^r = log N` (both sides vanish for
-`N < 1`). -/
+/-- The test function $`x^{-1/r}` on $`[1, N]` has $`\int_0^\infty f^r = \log N` (both sides vanish
+for $`N < 1`). -/
 private theorem lintegral_hilbertTest_rpow {N r : ℝ} (hN : 0 ≤ N) (hr : 0 < r) :
     ∫⁻ x in Ioi 0, hilbertTest N r⁻¹ x ^ r = ENNReal.ofReal (Real.log N) := by
   rw [hilbertTest_inv_rpow N hr, setLIntegral_indicator measurableSet_Icc,
@@ -160,10 +170,10 @@ private theorem lintegral_hilbertTest_rpow {N r : ℝ} (hN : 0 ≤ N) (hr : 0 < 
       ENNReal.ofReal_of_nonpos (Real.log_nonpos hN hN1.le)]
   rw [setLIntegral_Icc_ofReal_inv one_pos hN1, Real.log_one, sub_zero]
 
-/-- The kernel bound behind the sharpness: for `x > 0` and `N > 0`, the weighted column integral
-`x^(-1/q) π / sin (π / p)` of the Hilbert kernel exceeds the integral of `g(y) / (x + y)` for the
-test function `g = y^(-1/q) 1_{[1, N]}` by at most `p / x + q N^(-1/q)`; for `x ≤ 0` the right
-side is `∞`. -/
+/-- The kernel bound behind the sharpness: for $`x > 0` and $`N > 0`, the weighted column integral
+$`x^{-1/q} \pi / \sin (\pi / p)` of the Hilbert kernel exceeds the integral of $`g(y) / (x + y)` for
+the test function $`g = y^{-1/q} 1_{[1, N]}` by at most $`p / x + q N^{-1/q}`; for $`x \le 0` the
+right side is $`\infty`. -/
 private theorem rpow_mul_le_lintegral_hilbertTest {p q : ℝ} (hpq : p.HolderConjugate q) {N : ℝ}
     (hN0 : 0 < N) (x : ℝ) :
     ENNReal.ofReal (x ^ (-q⁻¹)) * ENNReal.ofReal (π / Real.sin (π / p)) ≤
@@ -218,8 +228,8 @@ private theorem rpow_mul_le_lintegral_hilbertTest {p q : ℝ} (hpq : p.HolderCon
         simp only [Pi.add_apply] at h
         rw [h, lintegral_add_left hA, hleft, hright]
 
-/-- The integral over `(0, ∞)` against the test function `x^(-1/p) 1_{[1, N]}` is the integral
-over `[1, N]` against `x^(-1/p)`. -/
+/-- The integral over $`(0, \infty)` against the test function $`x^{-1/p} 1_{[1, N]}` is the
+integral over $`[1, N]` against $`x^{-1/p}`. -/
 private theorem setLIntegral_Ioi_hilbertTest_mul (N r : ℝ) (h : ℝ → ℝ≥0∞) :
     ∫⁻ x in Ioi 0, hilbertTest N r x * h x = ∫⁻ x in Icc 1 N, ENNReal.ofReal (x ^ (-r)) * h x := by
   simp_rw [hilbertTest, ← indicator_mul_left]
@@ -227,7 +237,8 @@ private theorem setLIntegral_Ioi_hilbertTest_mul (N r : ℝ) (h : ℝ → ℝ≥
     inter_eq_left.2 fun _ (hx : _ ∈ Icc 1 N) ↦ zero_lt_one.trans_le hx.1]
 
 /-- The error terms of the sharpness proof:
-`∫₁^N x^(-1/p) (p / x + q N^(-1/q)) dx ≤ p² + q²` (the left side vanishes for `N < 1`). -/
+$`\int_1^N x^{-1/p} (p / x + q N^{-1/q}) \, dx \le p^2 + q^2` (the left side vanishes for $`N < 1`).
+-/
 private theorem lintegral_hilbertTest_error_le {p q : ℝ} (hpq : p.HolderConjugate q) (N : ℝ) :
     ∫⁻ x in Ioi 0, hilbertTest N p⁻¹ x *
         (ENNReal.ofReal p * (ENNReal.ofReal x)⁻¹ + ENNReal.ofReal (q * N ^ (-q⁻¹))) ≤
@@ -269,8 +280,9 @@ private theorem lintegral_hilbertTest_error_le {p q : ℝ} (hpq : p.HolderConjug
           lintegral_const_mul _ (by fun_prop)]
     _ ≤ _ := add_le_add (mul_le_mul_right h1 _) ((mul_le_mul_right h2 _).trans_eq h3)
 
-/-- The lower bound on the bilinear form of the test functions: for `N ≥ 0`,
-`π / sin (π / p) log N ≤ ∫₀^∞ ∫₀^∞ f(x) g(y) / (x + y) dy dx + p² + q²`. -/
+/-- The lower bound on the bilinear form of the test functions: for $`N \ge 0`,
+$`\pi / \sin(\pi / p) \log N \le \int_0^\infty \int_0^\infty f(x) g(y) / (x + y) \, dy \, dx + p^2 + q^2`.
+-/
 private theorem lintegral_hilbertTest_lower {p q : ℝ} (hpq : p.HolderConjugate q) {N : ℝ}
     (hN : 0 ≤ N) :
     ENNReal.ofReal (π / Real.sin (π / p)) * ENNReal.ofReal (Real.log N) ≤
@@ -316,10 +328,10 @@ private theorem lintegral_hilbertTest_lower {p q : ℝ} (hpq : p.HolderConjugate
         rw [lintegral_const_mul' _ _ (hft x)]
     _ ≤ _ := add_le_add_right (lintegral_hilbertTest_error_le hpq N) _
 
-/-- **The constant of Hilbert's inequality is best possible** (Hardy–Littlewood–Pólya,
-Theorem 317): for conjugate exponents `p` and `q` and every `c < π / sin (π / p)` there are
-measurable `f`, `g` with `∫₀^∞ f^p` and `∫₀^∞ g^q` finite such that
-`c ‖f‖_p ‖g‖_q < ∫₀^∞ ∫₀^∞ f(x) g(y) / (x + y) dy dx`. -/
+/-- *The constant of Hilbert's inequality is best possible* (Hardy–Littlewood–Pólya, Theorem 317):
+for conjugate exponents {lean}`p` and {lean}`q` and every $`c < \pi / \sin (\pi / p)` there are
+measurable $`f`, $`g` with $`\int_0^\infty f^p` and $`\int_0^\infty g^q` finite such that
+$`c \|f\|_p \|g\|_q < \int_0^\infty \int_0^\infty f(x) g(y) / (x + y) \, dy \, dx`. -/
 theorem hilbert_lintegral_sharp {p q : ℝ} (hpq : p.HolderConjugate q) {c : ℝ≥0∞}
     (hc : c < ENNReal.ofReal (π / Real.sin (π / p))) :
     ∃ f g : ℝ → ℝ≥0∞, Measurable f ∧ Measurable g ∧
@@ -351,8 +363,10 @@ theorem hilbert_lintegral_sharp {p q : ℝ} (hpq : p.HolderConjugate q) {c : ℝ
 
 /-! ### Hilbert's inequality for series -/
 
-/-- **The strict cell bound for the Hilbert kernel** (Hardy–Littlewood–Pólya, p. 234): by strict
-convexity of `t ↦ t⁻¹`, `(m + n + 1)⁻¹ < ∫ₘ^(m+1) ∫ₙ^(n+1) (x + y)⁻¹ dy dx` for all `m n : ℕ`. -/
+/-- *The strict cell bound for the Hilbert kernel* (Hardy–Littlewood–Pólya, p. 234): by strict
+convexity of $`t \mapsto t^{-1}`,
+$`(m + n + 1)^{-1} < \int_m^{m+1} \int_n^{n+1} (x + y)^{-1} \, dy \, dx` for all
+$`m n : \mathbb{N}`. -/
 theorem inv_natCast_add_add_one_lt_setLIntegral_Ioc (m n : ℕ) :
     ((m : ℝ≥0∞) + n + 1)⁻¹ < ∫⁻ x in Ioc (m : ℝ) (m + 1),
       ∫⁻ y in Ioc (n : ℝ) (n + 1), (ENNReal.ofReal (x + y))⁻¹ := by
@@ -367,9 +381,9 @@ theorem inv_natCast_add_add_one_lt_setLIntegral_Ioc (m n : ℕ) :
   calc (ENNReal.ofReal (n + 2⁻¹ + x))⁻¹ = (ENNReal.ofReal (x + n + 2⁻¹))⁻¹ := by ring_nf
     _ ≤ _ := inv_ofReal_le_setLIntegral_Ioc _ _
 
-/-- The bilinear form of Hilbert's kernel on the step functions `TauCeti.stepOfSeq a` and
-`TauCeti.stepOfSeq b` is the double series of `aₘ bₙ` times the integral of the kernel over the
-cell `(m, m + 1] × (n, n + 1]`. -/
+/-- The bilinear form of Hilbert's kernel on the step functions {lean}`TauCeti.stepOfSeq a` and
+{lean}`TauCeti.stepOfSeq b` is the double series of $`a_m b_n` times the integral of the kernel over
+the cell $`(m, m + 1] \times (n, n + 1]`. -/
 theorem lintegral_stepOfSeq_mul_div_eq_tsum (a b : ℕ → ℝ≥0∞) :
     ∫⁻ x in Ioi 0, ∫⁻ y in Ioi 0, stepOfSeq a x * stepOfSeq b y / ENNReal.ofReal (x + y) =
       ∑' m : ℕ, ∑' n : ℕ, a m * b n * ∫⁻ x in Ioc (m : ℝ) (m + 1),
@@ -391,9 +405,9 @@ theorem lintegral_stepOfSeq_mul_div_eq_tsum (a b : ℕ → ℝ≥0∞) :
         lintegral_tsum fun n ↦ ((hK n).const_mul _).aemeasurable
     _ = _ := tsum_congr fun n ↦ lintegral_const_mul _ (hK n)
 
-/-- Hilbert's inequality for integrals, applied to step functions: for conjugate exponents `p`
-and `q`, the double series of `aₘ bₙ` times the integral of `(x + y)⁻¹` over the cell
-`(m, m + 1] × (n, n + 1]` is at most `π / sin (π / p) ‖a‖_p ‖b‖_q`. -/
+/-- Hilbert's inequality for integrals, applied to step functions: for conjugate exponents {lean}`p`
+and {lean}`q`, the double series of $`a_m b_n` times the integral of $`(x + y)^{-1}` over the cell
+$`(m, m + 1] \times (n, n + 1]` is at most $`\pi / \sin (\pi / p) \|a\|_p \|b\|_q`. -/
 theorem tsum_tsum_mul_setLIntegral_Ioc_le {p q : ℝ} (hpq : p.HolderConjugate q)
     (a b : ℕ → ℝ≥0∞) :
     ∑' m : ℕ, ∑' n : ℕ, a m * b n * ∫⁻ x in Ioc (m : ℝ) (m + 1),
@@ -404,27 +418,27 @@ theorem tsum_tsum_mul_setLIntegral_Ioc_le {p q : ℝ} (hpq : p.HolderConjugate q
   exact hilbert_lintegral_le hpq (measurable_stepOfSeq a).aemeasurable
     (measurable_stepOfSeq b).aemeasurable
 
-/-- Each term `aₘ bₙ / (m + n + 1)` of Hilbert's double series is at most `aₘ bₙ` times the
-integral of `(x + y)⁻¹` over the cell `(m, m + 1] × (n, n + 1]`. -/
+/-- Each term $`a_m b_n / (m + n + 1)` of Hilbert's double series is at most $`a_m b_n` times the
+integral of $`(x + y)^{-1}` over the cell $`(m, m + 1] \times (n, n + 1]`. -/
 private theorem mul_div_natCast_add_add_one_le (a b : ℕ → ℝ≥0∞) (m n : ℕ) :
     a m * b n / ((m : ℝ≥0∞) + n + 1) ≤ a m * b n * ∫⁻ x in Ioc (m : ℝ) (m + 1),
       ∫⁻ y in Ioc (n : ℝ) (n + 1), (ENNReal.ofReal (x + y))⁻¹ := by
   rw [div_eq_mul_inv]
   exact mul_le_mul_right (inv_natCast_add_add_one_lt_setLIntegral_Ioc m n).le _
 
-/-- **Hilbert's inequality for series** (Hardy–Littlewood–Pólya, Theorem 323): for conjugate
-exponents `p` and `q`,
-`∑ₘ ∑ₙ aₘ bₙ / (m + n + 1) ≤ π / sin (π / p) ‖a‖_p ‖b‖_q`. -/
+/-- *Hilbert's inequality for series* (Hardy–Littlewood–Pólya, Theorem 323): for conjugate
+exponents {lean}`p` and {lean}`q`,
+$`\sum_m \sum_n a_m b_n / (m + n + 1) \le \pi / \sin(\pi / p) \|a\|_p \|b\|_q`. -/
 theorem hilbert_tsum_le {p q : ℝ} (hpq : p.HolderConjugate q) (a b : ℕ → ℝ≥0∞) :
     ∑' m : ℕ, ∑' n : ℕ, a m * b n / ((m : ℝ≥0∞) + n + 1) ≤
       ENNReal.ofReal (π / Real.sin (π / p)) * (∑' m, a m ^ p) ^ p⁻¹ * (∑' n, b n ^ q) ^ q⁻¹ :=
   (tsum_le_tsum fun m ↦ tsum_le_tsum fun n ↦ mul_div_natCast_add_add_one_le a b m n).trans
     (tsum_tsum_mul_setLIntegral_Ioc_le hpq a b)
 
-/-- **Hilbert's inequality for series is strict** (Hardy–Littlewood–Pólya, Theorems 315 and
-323): for conjugate exponents `p` and `q` and nonzero sequences `a`, `b` with `∑ aₘ^p` and
-`∑ bₙ^q` finite,
-`∑ₘ ∑ₙ aₘ bₙ / (m + n + 1) < π / sin (π / p) ‖a‖_p ‖b‖_q`. -/
+/-- *Hilbert's inequality for series is strict* (Hardy–Littlewood–Pólya, Theorems 315 and 323): for
+conjugate exponents {lean}`p` and {lean}`q` and nonzero sequences {lean}`a`, {lean}`b` with
+$`\sum a_m^p` and $`\sum b_n^q` finite,
+$`\sum_m \sum_n a_m b_n / (m + n + 1) < \pi / \sin(\pi / p) \|a\|_p \|b\|_q`. -/
 theorem hilbert_tsum_lt {p q : ℝ} (hpq : p.HolderConjugate q) {a b : ℕ → ℝ≥0∞}
     (ha : ∑' m, a m ^ p ≠ ⊤) (hb : ∑' n, b n ^ q ≠ ⊤) (ha0 : a ≠ 0) (hb0 : b ≠ 0) :
     ∑' m : ℕ, ∑' n : ℕ, a m * b n / ((m : ℝ≥0∞) + n + 1) <
@@ -447,9 +461,9 @@ theorem hilbert_tsum_lt {p q : ℝ} (hpq : p.HolderConjugate q) {a b : ℕ → �
   exact ENNReal.mul_lt_mul_right (mul_ne_zero hm₀ hn₀) (ENNReal.mul_ne_top ham hbn)
     (inv_natCast_add_add_one_lt_setLIntegral_Ioc m₀ n₀)
 
-/-- **The Hilbert series operator bound.** For `p > 1`, the sequence
-`n ↦ ∑' m, a m / (m + n + 1)` has its sum of `p`-th powers bounded by
-`(π / sin (π / p)) ^ p * ∑' m, a m ^ p`. -/
+/-- *The Hilbert series operator bound.* For $`p > 1`, the sequence
+{lean}`fun n : ℕ ↦ ∑' m, a m / (m + n + 1)` has its sum of {lean}`p`-th powers bounded by
+{lean}`ENNReal.ofReal (π / Real.sin (π / p)) ^ p * ∑' m, a m ^ p`. -/
 theorem hilbert_tsum_rpow_le {p : ℝ} (hp : 1 < p) (a : ℕ → ℝ≥0∞) :
     ∑' n : ℕ, (∑' m : ℕ, a m / ((m : ℝ≥0∞) + n + 1)) ^ p ≤
       ENNReal.ofReal (π / Real.sin (π / p)) ^ p * ∑' m, a m ^ p := by
@@ -458,7 +472,8 @@ theorem hilbert_tsum_rpow_le {p : ℝ} (hp : 1 < p) (a : ℕ → ℝ≥0∞) :
   refine ENNReal.tsum_rpow_tsum_mul_le_of_forall_tsum_tsum_mul_le hpq fun b _ ↦ ?_
   simpa only [div_eq_mul_inv, mul_comm, mul_assoc, mul_left_comm] using hilbert_tsum_le hpq a b
 
-/-- On the cell `[m, m + 1)` the test function `x^(-r)` on `[1, N]` is at most its value at `m`. -/
+/-- On the cell $`[m, m + 1)` the test function $`x^{-r}` on $`[1, N]` is at most its value at
+{lean}`m`. -/
 private theorem hilbertTest_le_of_mem_Ico {N r x : ℝ} {m : ℕ} (hr : 0 ≤ r)
     (hx : x ∈ Ico (m : ℝ) (m + 1)) : hilbertTest N r x ≤ hilbertTest N r m := by
   by_cases hxN : x ∈ Icc 1 N
@@ -472,7 +487,7 @@ private theorem hilbertTest_le_of_mem_Ico {N r x : ℝ} {m : ℕ} (hr : 0 ≤ r)
     exact zero_le
 
 /-- The bilinear form of the test functions is at most the double series of their values at the
-integers `m + 1`, `n + 1`. -/
+integers $`m + 1`, $`n + 1`. -/
 private theorem lintegral_hilbertTest_le_tsum (N r s : ℝ) (hr : 0 ≤ r) (hs : 0 ≤ s) :
     ∫⁻ x in Ioi 0, ∫⁻ y in Ioi 0, hilbertTest N r x * hilbertTest N s y / ENNReal.ofReal (x + y) ≤
       ∑' m : ℕ, ∑' n : ℕ,
@@ -508,8 +523,8 @@ private theorem lintegral_hilbertTest_le_tsum (N r s : ℝ) (hr : 0 ≤ r) (hs :
         rw [hmn]
         exact ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- The `r`-th powers of the test sequence `(m + 1)^(-1/r)` for `m + 1 ≤ K` sum to the harmonic
-number `H_K`. -/
+/-- The {lean}`r`-th powers of the test sequence $`(m + 1)^{-1/r}` for $`m + 1 \le K` sum to the
+harmonic number $`H_K`. -/
 private theorem tsum_hilbertTest_rpow (K : ℕ) {r : ℝ} (hr : 0 < r) :
     ∑' m : ℕ, hilbertTest K r⁻¹ (m + 1) ^ r = ENNReal.ofReal (harmonic K : ℝ) := by
   have h (x : ℝ) := congrFun (hilbertTest_inv_rpow (K : ℝ) hr) x
@@ -523,10 +538,10 @@ private theorem tsum_hilbertTest_rpow (K : ℕ) {r : ℝ} (hr : 0 < r) :
   · have : (K : ℝ) ≤ m := by exact_mod_cast not_lt.1 (Finset.mem_range.not.1 hm)
     linarith [hK.2]
 
-/-- **The constant of Hilbert's inequality for series is best possible**
-(Hardy–Littlewood–Pólya, Theorem 323 and p. 234): for conjugate exponents `p` and `q` and every
-`c < π / sin (π / p)` there are sequences `a`, `b` with `∑ aₘ^p` and `∑ bₙ^q` finite such that
-`c ‖a‖_p ‖b‖_q < ∑ₘ ∑ₙ aₘ bₙ / (m + n + 1)`. -/
+/-- *The constant of Hilbert's inequality for series is best possible* (Hardy–Littlewood–Pólya,
+Theorem 323 and p. 234): for conjugate exponents {lean}`p` and {lean}`q` and every
+$`c < \pi / \sin (\pi / p)` there are sequences $`a`, $`b` with $`\sum a_m^p` and $`\sum b_n^q`
+finite such that $`c \|a\|_p \|b\|_q < \sum_m \sum_n a_m b_n / (m + n + 1)`. -/
 theorem hilbert_tsum_sharp {p q : ℝ} (hpq : p.HolderConjugate q) {c : ℝ≥0∞}
     (hc : c < ENNReal.ofReal (π / Real.sin (π / p))) :
     ∃ a b : ℕ → ℝ≥0∞, ∑' m, a m ^ p ≠ ⊤ ∧ ∑' n, b n ^ q ≠ ⊤ ∧

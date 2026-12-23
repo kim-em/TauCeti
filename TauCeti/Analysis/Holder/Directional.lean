@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Holder.CompLinear
 public import TauCeti.Analysis.Holder.Jet.Bounds
 
+set_option doc.verso true
+
 /-!
 # Reconstructing Hölder jets from directional derivatives
 
@@ -15,9 +17,10 @@ A finite family of directions with a continuous linear decomposition of each vec
 an entire derivative field through its directional derivatives. Such a decomposition includes
 coordinates in a finite basis and does not require the directions to be independent.
 
-Adapted from `locally_holderOnWith_iteratedFDeriv_succ_of_fderiv_apply` in
-[`ForTauCeti/Analysis/Holder/LocalJets.lean`][directional-source]. This formulation replaces
-an orthonormal basis by finite linear reconstruction and an open domain by an arbitrary set.
+Adapted from the source's local Hölder bound for the next iterated derivative in terms of
+directional derivatives, in [ForTauCeti/Analysis/Holder/LocalJets.lean][directional-source].
+This formulation replaces an orthonormal basis by finite linear reconstruction and an open
+domain by an arbitrary set.
 
 [directional-source]: https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/96305d612c48c122cb81e152fd0268a609fe8b37/ForTauCeti/Analysis/Holder/LocalJets.lean
 -/

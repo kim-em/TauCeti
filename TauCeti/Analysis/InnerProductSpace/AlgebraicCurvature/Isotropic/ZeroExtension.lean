@@ -8,29 +8,32 @@ module
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Isotropic.ComplexSectional
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PIC2 as PIC of the zero extension
 
-Let `r` be an algebraic curvature tensor on a real inner product space `V` of dimension at least
-four. This file proves that the real four-frame condition `TauCeti.FourTensor.IsPIC2FourFrame r`
-is **nonnegative isotropic curvature of the zero extension** of `r` to `V × U`, the pullback of `r`
-along the projection `WithLp.fstL 2 ℝ V U`, for any `U` of dimension at least two (for instance
-`U = ℝ²`). One direction is the pullback stability of PIC2
-(`TauCeti.FourTensor.IsPIC2FourFrame.compContinuousLinearMap`), which rests on PIC2 being
-nonnegative complex sectional curvature; the other evaluates the zero extension on a frame of
-`V × U` built from an orthonormal four-frame of `V` and two orthonormal vectors of `U`.
+Let $`r` be an algebraic curvature tensor on a real inner product space $`V` of dimension at least
+four. This file proves that the real four-frame condition {name}`TauCeti.FourTensor.IsPIC2FourFrame`
+applied to $`r` is *nonnegative isotropic curvature of the zero extension* of $`r` to $`V \times U`,
+the pullback of $`r` along the projection $`\operatorname{fstL} : V \times U \to V`, for any $`U` of
+dimension at least two (for instance $`U = \mathbb{R}^2`). One direction is the pullback stability
+of PIC2 ({name}`TauCeti.FourTensor.IsPIC2FourFrame.compContinuousLinearMap`), which rests on PIC2
+being nonnegative complex sectional curvature; the other evaluates the zero extension on a frame of
+$`V \times U` built from an orthonormal four-frame of $`V` and two orthonormal vectors of $`U`.
 
 ## Main results
 
-* `TauCeti.FourTensor.isPIC2FourFrame_of_isPICFourFrame_compContinuousLinearMap_fstL`: if the zero
-  extension has nonnegative isotropic curvature, then `r` satisfies PIC2.
-* `TauCeti.FourTensor.isPICFourFrame_compContinuousLinearMap_fstL_iff`: PIC2 is nonnegative
+* {forward}`TauCeti.FourTensor.isPIC2FourFrame_of_isPICFourFrame_compContinuousLinearMap_fstL`: if
+  the zero extension has nonnegative isotropic curvature, then $`r` satisfies PIC2.
+* {forward}`TauCeti.FourTensor.isPICFourFrame_compContinuousLinearMap_fstL_iff`: PIC2 is nonnegative
   isotropic curvature of the zero extension.
 
 ## References
 
-* S. Brendle and R. Schoen, *Manifolds with 1/4-pinched curvature are space forms*,
+* S. Brendle and R. Schoen, _Manifolds with 1/4-pinched curvature are space forms_,
   J. Amer. Math. Soc. 22 (2009), 287–307, Proposition 21.
 -/
 
@@ -47,8 +50,8 @@ section ZeroExtension
 variable {V U : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup U] [InnerProductSpace ℝ U]
 
-/-- If the zero extension of `r` from `V` to `V × U`, with `U` of dimension at least two, has
-nonnegative isotropic curvature, then `r` satisfies PIC2. -/
+/-- If the zero extension of {lean}`r` from {lean}`V` to $`V \times U`, with {lean}`U` of dimension
+at least two, has nonnegative isotropic curvature, then {lean}`r` satisfies PIC2. -/
 theorem isPIC2FourFrame_of_isPICFourFrame_compContinuousLinearMap_fstL {r : FourTensor V}
     (hU : 2 ≤ Module.finrank ℝ U)
     (h : IsPICFourFrame (r.compContinuousLinearMap fun _ ↦ WithLp.fstL 2 ℝ V U)) :
@@ -84,9 +87,9 @@ theorem isPIC2FourFrame_of_isPICFourFrame_compContinuousLinearMap_fstL {r : Four
   rwa [isotropicExpression_def, pic2Expression_compContinuousLinearMap, hπF,
     ← isotropicExpression_def, ← pic2Expression_eq_isotropicExpression] at this
 
-/-- **PIC2 is nonnegative isotropic curvature of the zero extension.** In dimension at least four,
-an algebraic curvature tensor `r` on `V` satisfies PIC2 exactly when its zero extension to `V × U`,
-for any `U` of dimension at least two, has nonnegative isotropic curvature. -/
+/-- *PIC2 is nonnegative isotropic curvature of the zero extension.* In dimension at least four, an
+algebraic curvature tensor {lean}`r` on {lean}`V` satisfies PIC2 exactly when its zero extension to
+$`V \times U`, for any {lean}`U` of dimension at least two, has nonnegative isotropic curvature. -/
 theorem isPICFourFrame_compContinuousLinearMap_fstL_iff {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (hn : 4 ≤ Module.finrank ℝ V) (hU : 2 ≤ Module.finrank ℝ U) :
     IsPICFourFrame (r.compContinuousLinearMap fun _ ↦ WithLp.fstL 2 ℝ V U) ↔ IsPIC2FourFrame r :=

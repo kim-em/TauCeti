@@ -11,19 +11,22 @@ import TauCeti.Algebra.ArraySymmetry
 import TauCeti.LinearAlgebra.Matrix.Gram.Contraction
 import TauCeti.LinearAlgebra.Matrix.Trace.TransposeMul
 
+set_option doc.verso true
+
 /-!
 # Curvature reaction contractions
 
-First Bianchi identifies the quadratic curvature reaction with its formula in
-terms of crossed curvature contractions. The ordered-pair action on a skew array `U` has
-entries `∑ a, ∑ b, R e f a b * U a b`. It counts both orientations of every pair, so for a
-curvature tensor it is twice `FourTensor.curvatureAction` on the corresponding two-form.
-Contracting the reaction separates the crossed term and the squared transpose action. Pair
+First Bianchi identifies the quadratic curvature reaction with its formula in terms of crossed
+curvature contractions. The ordered-pair action on a skew array $`U` has entries
+$`\sum_a \sum_b R(e, f, a, b) \cdot U(a, b)`. It counts both orientations of every pair, so for a
+curvature tensor it is twice
+{name (full := TauCeti.FourTensor.curvatureAction)}`FourTensor.curvatureAction` on the corresponding
+two-form. Contracting the reaction separates the crossed term and the squared transpose action. Pair
 symmetry identifies the transpose action with the ordered-pair action for curvature tensors.
 
 ## References
 
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, Section 2.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture

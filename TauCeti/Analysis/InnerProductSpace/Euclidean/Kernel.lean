@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subspaces as kernels of surjections onto Euclidean spaces
 
-Every subspace `S` of a finite-dimensional normed space `E` over `ℝ` or `ℂ` is the kernel of a
-continuous linear surjection onto a Euclidean space
-(`Submodule.exists_continuousLinearMap_surjective_ker_eq`): the quotient map `E → E ⧸ S`
-followed by a linear equivalence `E ⧸ S ≃ 𝕜ᵏ`. A submanifold cut out as the preimage of `S` under
-a map with surjective differential is thus also cut out as the preimage of `0`.
+Every subspace $`S` of a finite-dimensional normed space $`E` over $`\mathbb{R}` or $`\mathbb{C}` is
+the kernel of a continuous linear surjection onto a Euclidean space
+({forward}`Submodule.exists_continuousLinearMap_surjective_ker_eq`): the quotient map $`E \to E / S`
+followed by a linear equivalence $`E / S \simeq \mathbb{k}^k`. A submanifold cut out as the preimage
+of $`S` under a map with surjective differential is thus also cut out as the preimage of $`0`.
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace Submodule
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
-/-- A subspace `S` of a finite-dimensional space `E` is the kernel of a continuous linear
-surjection `L` onto a Euclidean space, `E → E ⧸ S ≃ 𝕜ᵏ`. -/
+/-- A subspace {lean}`S` of a finite-dimensional space {lean}`E` is the kernel of a continuous
+linear surjection $`L` onto a Euclidean space, $`E \to E / S \simeq \mathbb{k}^k`. -/
 theorem exists_continuousLinearMap_surjective_ker_eq (S : Submodule 𝕜 E) :
     ∃ (k : ℕ) (L : E →L[𝕜] EuclideanSpace 𝕜 (Fin k)), Function.Surjective L ∧
       LinearMap.ker (L : E →ₗ[𝕜] EuclideanSpace 𝕜 (Fin k)) = S := by

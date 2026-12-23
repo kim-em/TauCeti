@@ -9,16 +9,21 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radial chart of the Euclidean unit ball in coordinates
 
-The radial chart `z ↦ z / √(1 + ∑ j, z j ^ 2)` (`TauCeti.radialChart`) is an open partial
-homeomorphism from `Fin n → ℝ` onto the open Euclidean unit ball `{z | ∑ j, z j ^ 2 < 1}`, with
-inverse `z ↦ z / √(1 - ∑ j, z j ^ 2)`. It is Mathlib's `OpenPartialHomeomorph.univUnitBall` for the
-Euclidean norm, read through `EuclideanSpace.equiv`, so it is smooth in both directions
-(`TauCeti.contDiff_radialChart`, `TauCeti.contDiffOn_radialChart_symm`). It commutes with changes of
-sign of the coordinates (`TauCeti.radialChart_smul`).
+The radial chart $`z \mapsto z / \sqrt{1 + \sum_j z_j^2}` ({forward}`TauCeti.radialChart`) is an
+open partial homeomorphism from {forward_lean}`Fin n → ℝ` onto the open Euclidean unit ball
+{forward_lean (ns := TauCeti)}`{z : Fin n → ℝ | ∑ j, z j ^ 2 < 1}`, with inverse
+$`z \mapsto z / \sqrt{1 - \sum_j z_j^2}`. It is Mathlib's {name}`OpenPartialHomeomorph.univUnitBall`
+for the Euclidean norm, read through {name}`EuclideanSpace.equiv`, so it is smooth in both
+directions ({forward}`TauCeti.contDiff_radialChart`,
+{forward}`TauCeti.contDiffOn_radialChart_symm`). It commutes with changes of sign of the coordinates
+({forward}`TauCeti.radialChart_smul`).
 -/
 
 public section
@@ -30,31 +35,32 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The radial chart `z ↦ (1 + ∑ j, z j ^ 2) ^ (-1 / 2) • z`, an open partial homeomorphism from
-`Fin n → ℝ` onto the open Euclidean unit ball. It is `OpenPartialHomeomorph.univUnitBall` read
-through `EuclideanSpace.equiv`. -/
+/-- The radial chart {lean}`fun z : Fin n → ℝ => (1 + ∑ j, z j ^ 2) ^ (-1 / 2 : ℝ) • z`, an open
+partial homeomorphism from {lean}`Fin n → ℝ` onto the open Euclidean unit ball. It is
+{name}`OpenPartialHomeomorph.univUnitBall` read through {name}`EuclideanSpace.equiv`. -/
 noncomputable def radialChart : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ) :=
   ((EuclideanSpace.equiv (Fin n) ℝ).symm.toHomeomorph.toOpenPartialHomeomorph.trans
     OpenPartialHomeomorph.univUnitBall).trans
     (EuclideanSpace.equiv (Fin n) ℝ).toHomeomorph.toOpenPartialHomeomorph
 
-/-- The radial chart is defined on all of `Fin n → ℝ`. -/
+/-- The radial chart is defined on all of {lean}`Fin n → ℝ`. -/
 @[simp]
 theorem radialChart_source : (radialChart (n := n)).source = univ := by
   simp only [radialChart, OpenPartialHomeomorph.trans_source,
     Homeomorph.toOpenPartialHomeomorph_source, preimage_univ, inter_univ]
   exact univ_inter _
 
-/-- The radial chart is `OpenPartialHomeomorph.univUnitBall` read through
-`EuclideanSpace.equiv`. -/
+/-- The radial chart is {name}`OpenPartialHomeomorph.univUnitBall` read through
+{name}`EuclideanSpace.equiv`. -/
 theorem coe_radialChart : ⇑(radialChart (n := n)) =
     EuclideanSpace.equiv (Fin n) ℝ ∘ OpenPartialHomeomorph.univUnitBall ∘
       (EuclideanSpace.equiv (Fin n) ℝ).symm := by
   simp only [radialChart, OpenPartialHomeomorph.coe_trans, Homeomorph.toOpenPartialHomeomorph_apply,
     ContinuousLinearEquiv.coe_toHomeomorph]
 
-/-- The inverse of the radial chart is `OpenPartialHomeomorph.univUnitBall.symm` read through
-`EuclideanSpace.equiv`. -/
+/-- The inverse of the radial chart is
+{lean}`(OpenPartialHomeomorph.univUnitBall (E := EuclideanSpace ℝ (Fin n))).symm` read through
+{name}`EuclideanSpace.equiv`. -/
 theorem coe_radialChart_symm : ⇑(radialChart (n := n)).symm =
     EuclideanSpace.equiv (Fin n) ℝ ∘ OpenPartialHomeomorph.univUnitBall.symm ∘
       (EuclideanSpace.equiv (Fin n) ℝ).symm := by
@@ -70,14 +76,14 @@ theorem radialChart_target : (radialChart (n := n)).target = {z | ∑ j, z j ^ 2
   simp [radialChart, OpenPartialHomeomorph.univUnitBall_target, ← sq_lt_one_iff₀ (norm_nonneg _),
     EuclideanSpace.norm_sq_eq]
 
-/-- The radial chart is `z ↦ z / √(1 + ∑ j, z j ^ 2)`. -/
+/-- The radial chart is $`z \mapsto z / \sqrt{1 + \sum_j z_j^2}`. -/
 @[simp]
 theorem radialChart_apply (z : Fin n → ℝ) :
     radialChart z = (√(1 + ∑ j, z j ^ 2))⁻¹ • z := by
   simp [coe_radialChart, OpenPartialHomeomorph.univUnitBall_apply, EuclideanSpace.norm_sq_eq,
     PiLp.coe_continuousLinearEquiv]
 
-/-- The inverse of the radial chart is `z ↦ z / √(1 - ∑ j, z j ^ 2)`. -/
+/-- The inverse of the radial chart is $`z \mapsto z / \sqrt{1 - \sum_j z_j^2}`. -/
 @[simp]
 theorem radialChart_symm_apply (z : Fin n → ℝ) :
     radialChart.symm z = (√(1 - ∑ j, z j ^ 2))⁻¹ • z := by

@@ -7,45 +7,52 @@ module
 
 public import TauCeti.Analysis.Convex.FiniteMean
 public import TauCeti.Analysis.InnerProductSpace.Frame.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centered scatter operator of a finite family
 
-Let `z : ι → E` be a finite family of points in an inner product space over `ℝ` or `ℂ`, with
-mean `m = TauCeti.finiteMean 𝕜 z`. Its (unnormalized) *centered scatter operator* is
+Let $`z : \iota \to E` be a finite family of points in an inner product space over $`\mathbb{R}` or
+$`\mathbb{C}`, with mean $`m = \operatorname{finiteMean}(\mathbb{k}, z)`. Its (unnormalized)
+_centered scatter operator_ is
 
-`S(z) = ∑ᵢ (zᵢ - m) ⊗ (zᵢ - m)`, that is `S(z) x = ∑ᵢ ⟪zᵢ - m, x⟫ (zᵢ - m)`.
+$`S(z) = \sum_i (z_i - m) \otimes (z_i - m)`, that is
+$`S(z)(x) = \sum_i \langle z_i - m, x \rangle (z_i - m)`.
 
-Divided by the number of points it is the empirical covariance operator of the sample `z`. It is
-the frame operator of the centered family `zᵢ - m`, so it is positive with quadratic form
-`Re ⟪S(z) x, x⟫ = ∑ᵢ ‖⟪zᵢ - m, x⟫‖²`.
+Divided by the number of points it is the empirical covariance operator of the sample $`z`. It is
+the frame operator of the centered family $`z_i - m`, so it is positive with quadratic form
+$`\operatorname{Re} \langle S(z)(x), x \rangle = \sum_i \lVert \langle z_i - m, x \rangle \rVert^2`.
 
-The main identity is the exact rank-one update when a point `y` is appended to a family `z` of
-`n` points: writing `(z, y)` for the extended family `Fin.snoc z y`,
+The main identity is the exact rank-one update when a point $`y` is appended to a family $`z` of
+$`n` points: writing $`(z, y)` for the extended family {forward_lean}`Fin.snoc z y`,
 
-`S(z, y) = S(z) + n / (n + 1) · (y - m) ⊗ (y - m)`,
+$`S(z, y) = S(z) + n / (n + 1) \cdot (y - m) \otimes (y - m)`,
 
 so the scatter operator only grows, in the Loewner order, as points are added. It comes from the
-decomposition of the scatter about an arbitrary centre `p`,
-`∑ᵢ (zᵢ - p) ⊗ (zᵢ - p) = S(z) + card ι · (m - p) ⊗ (m - p)` (the König–Huygens identity),
-together with the update `m + (n + 1)⁻¹ (y - m)` of the mean (`TauCeti.finiteMean_snoc`).
+decomposition of the scatter about an arbitrary centre $`p`,
+$`\sum_i (z_i - p) \otimes (z_i - p) = S(z) + \operatorname{card}(\iota) \cdot (m - p) \otimes (m - p)`
+(the König–Huygens identity), together with the update $`m + (n + 1)^{-1} (y - m)` of the mean
+({name}`TauCeti.finiteMean_snoc`).
 
 ## Main declarations
 
-* `TauCeti.centeredScatter`: the centered scatter operator `S(z)`.
-* `TauCeti.toLinearMap_centeredScatter`: `S(z)` is the frame operator of the centered family.
-* `TauCeti.sum_rankOne_sub_eq_centeredScatter_add`: the scatter about an arbitrary centre.
-* `TauCeti.re_inner_centeredScatter_apply_self`, `TauCeti.isPositive_centeredScatter`: the
-  quadratic form of `S(z)`, and its positivity.
-* `TauCeti.centeredScatter_snoc`: the rank-one update when a point is appended.
-* `TauCeti.re_inner_centeredScatter_snoc_apply_self`: the corresponding update of the quadratic
-  form.
-* `TauCeti.centeredScatter_le_centeredScatter_snoc`: appending a point increases `S(z)` in the
-  Loewner order.
+* {forward}`TauCeti.centeredScatter`: the centered scatter operator $`S(z)`.
+* {forward}`TauCeti.toLinearMap_centeredScatter`: $`S(z)` is the frame operator of the centered
+  family.
+* {forward}`TauCeti.sum_rankOne_sub_eq_centeredScatter_add`: the scatter about an arbitrary centre.
+* {forward}`TauCeti.re_inner_centeredScatter_apply_self`,
+  {forward}`TauCeti.isPositive_centeredScatter`: the quadratic form of $`S(z)`, and its positivity.
+* {forward}`TauCeti.centeredScatter_snoc`: the rank-one update when a point is appended.
+* {forward}`TauCeti.re_inner_centeredScatter_snoc_apply_self`: the corresponding update of the
+  quadratic form.
+* {forward}`TauCeti.centeredScatter_le_centeredScatter_snoc`: appending a point increases $`S(z)` in
+  the Loewner order.
 
 ## References
 
-* K. V. Mardia, J. T. Kent, J. M. Bibby, *Multivariate Analysis*, Academic Press (1979), §1.4
+* K. V. Mardia, J. T. Kent, J. M. Bibby, _Multivariate Analysis_, Academic Press (1979), §1.4
   (the sample covariance matrix).
 -/
 
@@ -59,8 +66,9 @@ namespace TauCeti
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι]
 
 variable (𝕜) in
-/-- The centered scatter operator `∑ᵢ (zᵢ - m) ⊗ (zᵢ - m)` of a finite family `z`, where
-`m = finiteMean 𝕜 z` is its mean: it sends `x` to `∑ᵢ ⟪zᵢ - m, x⟫ (zᵢ - m)`. -/
+/-- The centered scatter operator $`\sum_i (z_i - m) \otimes (z_i - m)` of a finite family
+{lean}`z`, where $`m = \operatorname{finiteMean}(\mathbb{k}, z)` is its mean: it sends $`x` to
+$`\sum_i \langle z_i - m, x \rangle (z_i - m)`. -/
 noncomputable def centeredScatter (z : ι → E) : E →L[𝕜] E :=
   ∑ i, rankOne 𝕜 (z i - finiteMean 𝕜 z) (z i - finiteMean 𝕜 z)
 
@@ -73,16 +81,16 @@ theorem centeredScatter_apply (z : ι → E) (x : E) :
     centeredScatter 𝕜 z x = ∑ i, ⟪z i - finiteMean 𝕜 z, x⟫_𝕜 • (z i - finiteMean 𝕜 z) := by
   simp only [centeredScatter_def, _root_.sum_apply, rankOne_apply]
 
-/-- The centered scatter operator is the frame operator of the centered family `zᵢ - m`,
-where `m` is the mean of `z`. -/
+/-- The centered scatter operator is the frame operator of the centered family $`z_i - m`,
+where $`m` is the mean of {lean}`z`. -/
 theorem toLinearMap_centeredScatter (z : ι → E) :
     (centeredScatter 𝕜 z : E →ₗ[𝕜] E) = frameOperator 𝕜 fun i ↦ z i - finiteMean 𝕜 z := by
   ext x
   simp
 
-/-- **The scatter about an arbitrary centre** (König–Huygens). Measured from a point `p`, the
-scatter of a finite family exceeds the centered scatter by `card ι` times the rank-one operator
-of the displacement `m - p` of the mean. -/
+/-- *The scatter about an arbitrary centre* (König–Huygens). Measured from a point {lean}`p`, the
+scatter of a finite family exceeds the centered scatter by $`\operatorname{card} \iota` times the
+rank-one operator of the displacement $`m - p` of the mean. -/
 theorem sum_rankOne_sub_eq_centeredScatter_add (z : ι → E) (p : E) :
     ∑ i, rankOne 𝕜 (z i - p) (z i - p) =
       centeredScatter 𝕜 z +
@@ -96,8 +104,9 @@ theorem sum_rankOne_sub_eq_centeredScatter_add (z : ι → E) (p : E) :
   simp_rw [hz, map_add, add_apply, sum_add_distrib, ← _root_.sum_apply, ← map_sum, hsum]
   simp [← Nat.cast_smul_eq_nsmul 𝕜]
 
-/-- **The quadratic form of the centered scatter operator.**
-`Re ⟪S(z) x, x⟫ = ∑ᵢ ‖⟪zᵢ - m, x⟫‖²`, where `m` is the mean of `z`. -/
+/-- *The quadratic form of the centered scatter operator.*
+$`\operatorname{Re} \langle S(z)(x), x \rangle = \sum_i \lVert \langle z_i - m, x \rangle \rVert^2`,
+where $`m` is the mean of {lean}`z`. -/
 theorem re_inner_centeredScatter_apply_self (z : ι → E) (x : E) :
     RCLike.re ⟪centeredScatter 𝕜 z x, x⟫_𝕜 = ∑ i, ‖⟪z i - finiteMean 𝕜 z, x⟫_𝕜‖ ^ 2 := by
   rw [← ContinuousLinearMap.coe_coe, toLinearMap_centeredScatter,
@@ -108,14 +117,14 @@ theorem isPositive_centeredScatter (z : ι → E) : (centeredScatter 𝕜 z).IsP
   rw [← ContinuousLinearMap.isPositive_toLinearMap_iff, toLinearMap_centeredScatter]
   exact isPositive_frameOperator _
 
-/-- The weight `n / (n + 1)` of the rank-one update is real. -/
+/-- The weight $`n / (n + 1)` of the rank-one update is real. -/
 private theorem natCast_div_natCast_add_one_eq_ofReal (n : ℕ) :
     (n : 𝕜) / ((n : 𝕜) + 1) = ((n / (n + 1) : ℝ) : 𝕜) := by
   simp only [RCLike.ofReal_div, RCLike.ofReal_add, RCLike.ofReal_natCast, RCLike.ofReal_one]
 
-/-- **Appending a point to a family.** If `y` is appended to a family `z` of `n` points with
-mean `m`, the centered scatter operator grows by the rank-one operator
-`n / (n + 1) · (y - m) ⊗ (y - m)`. -/
+/-- *Appending a point to a family.* If {lean}`y` is appended to a family {lean}`z` of {lean}`n`
+points with mean $`m`, the centered scatter operator grows by the rank-one operator
+$`n / (n + 1) \cdot (y - m) \otimes (y - m)`. -/
 theorem centeredScatter_snoc {n : ℕ} (z : Fin n → E) (y : E) :
     centeredScatter 𝕜 (Fin.snoc z y : Fin (n + 1) → E) =
       centeredScatter 𝕜 z +
@@ -140,9 +149,9 @@ theorem centeredScatter_snoc {n : ℕ} (z : Fin n → E) (y : E) :
   field_simp
   ring
 
-/-- **The quadratic form after appending a point.** Appending `y` to a family `z` of `n` points
-with mean `m` adds `n / (n + 1) · ‖⟪y - m, x⟫‖²` to the quadratic form of the centered scatter
-operator. -/
+/-- *The quadratic form after appending a point.* Appending {lean}`y` to a family {lean}`z` of
+{lean}`n` points with mean $`m` adds $`n / (n + 1) \cdot \lVert \langle y - m, x \rangle \rVert^2`
+to the quadratic form of the centered scatter operator. -/
 theorem re_inner_centeredScatter_snoc_apply_self {n : ℕ} (z : Fin n → E) (y x : E) :
     RCLike.re ⟪centeredScatter 𝕜 (Fin.snoc z y : Fin (n + 1) → E) x, x⟫_𝕜 =
       RCLike.re ⟪centeredScatter 𝕜 z x, x⟫_𝕜 +
@@ -152,7 +161,7 @@ theorem re_inner_centeredScatter_snoc_apply_self {n : ℕ} (z : Fin n → E) (y 
     RCLike.conj_ofReal, RCLike.conj_mul, map_add]
   norm_cast
 
-/-- **Monotonicity of the scatter.** Appending a point to a family increases its centered scatter
+/-- *Monotonicity of the scatter.* Appending a point to a family increases its centered scatter
 operator in the Loewner order. -/
 theorem centeredScatter_le_centeredScatter_snoc {n : ℕ} (z : Fin n → E) (y : E) :
     centeredScatter 𝕜 z ≤ centeredScatter 𝕜 (Fin.snoc z y : Fin (n + 1) → E) := by

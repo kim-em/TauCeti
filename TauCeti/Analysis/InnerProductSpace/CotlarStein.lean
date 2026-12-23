@@ -13,56 +13,64 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cotlar–Stein almost-orthogonality lemma
 
-Let `T i : E →L[𝕜] F` be bounded operators between Hilbert spaces. If
-`∑ j, √‖(T i)† ∘L T j‖ ≤ A` and `∑ j, √‖T i ∘L (T j)†‖ ≤ A` for every `i`, then the operator
-norm of `∑ i, T i` is at most `A`, although the triangle inequality only gives the bound
-`∑ i, ‖T i‖`, which may be as large as `A` times the number of summands.
-For infinitely many operators the series `∑ i, T i x` then converges for every `x`, and its
-sum is a bounded operator of norm at most `A`.
+Let $`T(i)`, continuous $`\Bbbk`-linear maps from $`E` to $`F`, be bounded operators between Hilbert
+spaces. If $`\sum_j \sqrt{\|T(i)^\dagger \circ T(j)\|} \le A` and
+$`\sum_j \sqrt{\|T(i) \circ T(j)^\dagger\|} \le A` for every $`i`, then the operator norm of
+$`\sum_i T(i)` is at most $`A`, although the triangle inequality only gives the bound
+$`\sum_i \|T(i)\|`, which may be as large as $`A` times the number of summands. For infinitely many
+operators the series $`\sum_i T(i)(x)` then converges for every $`x`, and its sum is a bounded
+operator of norm at most $`A`.
 
-This is the almost-orthogonality principle behind the `L²` boundedness of
+This is the almost-orthogonality principle behind the $`L^2` boundedness of
 pseudodifferential operators with symbols of order zero (Calderón–Vaillancourt): such an
 operator is decomposed dyadically, and the pieces are almost orthogonal in the above sense.
 
 The simplest almost-orthogonality bound, for vectors rather than operators, expands a square:
-if `y` is a limit of finite partial sums `∑_{k ∈ s a} xₖ` of a family `x`,
-then `‖y‖² ≤ ∑_{i, j} |⟪xᵢ, xⱼ⟫|`.
+if $`y` is a limit of finite partial sums $`\sum_{k \in s a} x_k` of a family $`x`,
+then $`\|y\|^2 \le \sum_{i, j} |\langle x_i, x_j \rangle|`.
 
 ## Main results
 
-* `TauCeti.norm_sum_le_of_almost_orthogonal`: the finite Cotlar–Stein lemma.
-* `TauCeti.exists_hasSum_apply_of_almost_orthogonal`: the Cotlar–Stein lemma for an arbitrary
-  family; the series converges in the strong operator topology to an operator of norm at
-  most `A`.
-* `TauCeti.enorm_rpow_two_le_tsum_tsum_enorm_inner`: `‖y‖² ≤ ∑_{i, j} |⟪xᵢ, xⱼ⟫|` for a limit `y`
-  of finite partial sums of `x : ι → V`.
+* {forward}`TauCeti.norm_sum_le_of_almost_orthogonal`: the finite Cotlar–Stein lemma.
+* {forward}`TauCeti.exists_hasSum_apply_of_almost_orthogonal`: the Cotlar–Stein lemma for an
+  arbitrary family; the series converges in the strong operator topology to an operator of norm at
+  most $`A`.
+* {forward}`TauCeti.enorm_rpow_two_le_tsum_tsum_enorm_inner`:
+  $`\|y\|^2 \le \sum_{i, j} |\langle x_i, x_j \rangle|` for a limit $`y` of finite partial sums of
+  $`x : \iota \to V`.
 
 ## Implementation notes
 
-For a finite family with sum `S`, the C⋆-identity gives `‖S‖ ^ (2 * 2 ^ k) = ‖(S† S) ^ 2 ^ k‖`.
-Expanding `(S† S) ^ n = (∑ i j, (T i)† T j) ^ n` gives a sum of words
-`(T i₁)† T j₁ ⋯ (T iₙ)† T jₙ`. The norm of each word is bounded both by the product of the
-norms of its factors `(T iₘ)† T jₘ` and by `‖T i₁‖ ‖T j₁ (T i₂)†‖ ⋯ ‖T jₙ‖`, hence by the
-geometric mean of these two bounds. Summing the geometric means one index at a time bounds
-`‖(S† S) ^ n‖` by `card ι * A ^ (2 * n)`, and letting `n → ∞` removes the factor `card ι`.
+For a finite family with sum $`S`, the C⋆-identity gives
+$`\|S\|^{2 \cdot 2^k} = \|(S^\dagger S)^{2^k}\|`. Expanding
+$`(S^\dagger S)^n = \left(\sum_{i, j} T(i)^\dagger T(j)\right)^n` gives a sum of words
+$`T(i_1)^\dagger T(j_1) \cdots T(i_n)^\dagger T(j_n)`. The norm of each word is bounded both by the
+product of the norms of its factors $`T(i_m)^\dagger T(j_m)` and by
+$`\|T(i_1)\| \, \|T(j_1) T(i_2)^\dagger\| \cdots \|T(j_n)\|`, hence by the geometric mean of these
+two bounds. Summing the geometric means one index at a time bounds $`\|(S^\dagger S)^n\|` by
+$`\operatorname{card} \iota \cdot A^{2 \cdot n}`, and letting $`n \to \infty` removes the factor
+$`\operatorname{card} \iota`.
 
-For an infinite family, the vectors on which the series converges form a closed subspace, by
-the uniform bound on the finite partial sums
-(`ContinuousLinearMap.isClosed_setOf_summable_apply`). It contains the range of every `(T j)†`,
-on which the series converges absolutely, so its orthogonal complement is killed by every `T j`,
-hence is zero.
+For an infinite family, the vectors on which the series converges form a closed subspace, by the
+uniform bound on the finite partial sums
+({name}`ContinuousLinearMap.isClosed_setOf_summable_apply`). It contains the range of every
+$`T(j)^\dagger`, on which the series converges absolutely, so its orthogonal complement is killed by
+every $`T(j)`, hence is zero.
 
 ## References
 
-* M. Cotlar, *A combinatorial inequality and its applications to L²-spaces*,
+* M. Cotlar, _A combinatorial inequality and its applications to L²-spaces_,
   Rev. Mat. Cuyana 1 (1955), 41–55.
-* A. W. Knapp and E. M. Stein, *Intertwining operators for semisimple groups*,
+* A. W. Knapp and E. M. Stein, _Intertwining operators for semisimple groups_,
   Ann. of Math. 93 (1971), 489–578.
-* E. M. Stein, *Harmonic Analysis*, Princeton University Press, 1993, Chapter VII, §2.
+* E. M. Stein, _Harmonic Analysis_, Princeton University Press, 1993, Chapter VII, §2.
 -/
 
 public section
@@ -72,8 +80,8 @@ open scoped InnerProduct InnerProductSpace Topology
 
 namespace TauCeti
 
-/-- If `y` is a limit of finite partial sums `∑_{k ∈ s a} xₖ`, then
-`‖y‖² ≤ ∑_{i, j} |⟪xᵢ, xⱼ⟫|`. -/
+/-- If {lean}`y` is a limit of finite partial sums $`\sum_{k \in s a} x_k`, then
+$`\|y\|^2 \le \sum_{i, j} |\langle x_i, x_j \rangle|`. -/
 theorem enorm_rpow_two_le_tsum_tsum_enorm_inner {𝕜 V ι α : Type*} [RCLike 𝕜]
     [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] (x : ι → V) {y : V} {s : α → Finset ι}
     {l : Filter α} [l.NeBot] (hy : Tendsto (fun a ↦ ∑ k ∈ s a, x k) l (𝓝 y)) :
@@ -96,12 +104,14 @@ variable {𝕜 E F ι : Type*} [RCLike 𝕜]
 
 variable (T : ι → E →L[𝕜] F)
 
-/-- The word `(T i₁)† T j₁ ⋯ (T iₙ)† T jₙ` attached to `w = ((i₁, j₁), …, (iₙ, jₙ))`. -/
+/-- The word $`T(i_1)^\dagger T(j_1) \cdots T(i_n)^\dagger T(j_n)` attached to
+$`w = ((i_1, j_1), \ldots, (i_n, j_n))`. -/
 private noncomputable def wordOp : (n : ℕ) → (Fin n → ι × ι) → E →L[𝕜] E
   | 0, _ => .id 𝕜 E
   | n + 1, w => (T (w 0).1)† ∘L T (w 0).2 ∘L wordOp n (Fin.tail w)
 
-/-- The bound `‖T k (T i₁)†‖ ‖T j₁ (T i₂)†‖ ⋯ ‖T jₙ‖` for `T k` followed by a word. -/
+/-- The bound $`\|T(k) T(i_1)^\dagger\| \, \|T(j_1) T(i_2)^\dagger\| \cdots \|T(j_n)\|` for $`T(k)`
+followed by a word. -/
 private noncomputable def chainBound : (n : ℕ) → ι → (Fin n → ι × ι) → ℝ
   | 0, k, _ => ‖T k‖
   | n + 1, k, w => ‖T k ∘L (T (w 0).1)†‖ * chainBound n (w 0).2 (Fin.tail w)
@@ -158,7 +168,7 @@ private lemma norm_le_of_sum_le (h₁ : ∀ i, ∑ j, √‖(T i)† ∘L T j‖
     _ ≤ A := h₁ i
 
 /-- One step of the summation of the geometric-mean bounds: splitting off the first pair of
-indices of the words of length `n + 1` that follow an operator with norms `f i`. -/
+indices of the words of length $`n + 1` that follow an operator with norms $`f(i)`. -/
 private lemma sum_sqrt_mul_sqrt_succ_le {n : ℕ} {C : ℝ} (hC : 0 ≤ C)
     (h₁ : ∀ i, ∑ j, √‖(T i)† ∘L T j‖ ≤ A)
     (ih : ∀ k, ∑ w : Fin n → ι × ι,
@@ -191,7 +201,7 @@ private lemma sum_sqrt_mul_sqrt_succ_le {n : ℕ} {C : ℝ} (hC : 0 ≤ C)
         mul_le_mul_of_nonneg_left
           (sum_le_sum fun j _ ↦ mul_le_mul_of_nonneg_left (h₁ j) (Real.sqrt_nonneg _)) hC
 
-/-- Summing the geometric-mean bounds of the words that follow `T k`, one index at a time. -/
+/-- Summing the geometric-mean bounds of the words that follow {lean}`T k`, one index at a time. -/
 private lemma sum_sqrt_mul_sqrt_chainBound_le (hA : 0 ≤ A)
     (h₁ : ∀ i, ∑ j, √‖(T i)† ∘L T j‖ ≤ A) (h₂ : ∀ i, ∑ j, √‖T i ∘L (T j)†‖ ≤ A) :
     ∀ (n : ℕ) (k : ι), ∑ w : Fin n → ι × ι,
@@ -212,8 +222,8 @@ private lemma sum_sqrt_mul_sqrt_chainBound_le (hA : 0 ≤ A)
           rw [pow_succ]
           ring
 
-/-- The key estimate: the sum of the norms of the words of length `n + 1` is at most
-`card ι * A ^ (2 * (n + 1))`. -/
+/-- The key estimate: the sum of the norms of the words of length $`n + 1` is at most
+$`\operatorname{card} \iota \cdot A^{2 \cdot (n + 1)}`. -/
 private lemma sum_norm_wordOp_le (hA : 0 ≤ A)
     (h₁ : ∀ i, ∑ j, √‖(T i)† ∘L T j‖ ≤ A) (h₂ : ∀ i, ∑ j, √‖T i ∘L (T j)†‖ ≤ A) (n : ℕ) :
     ∑ w : Fin (n + 1) → ι × ι, ‖wordOp T (n + 1) w‖ ≤ Fintype.card ι * (A ^ 2) ^ (n + 1) := by
@@ -268,9 +278,10 @@ private lemma norm_sum_le_of_almost_orthogonal_fintype (hA : 0 ≤ A)
 
 omit [Fintype ι]
 
-/-- **The Cotlar–Stein lemma**, finite form. If the operators `T i`, `i ∈ s`, between Hilbert
-spaces are almost orthogonal in the sense that `∑ j ∈ s, √‖(T i)† ∘L T j‖ ≤ A` and
-`∑ j ∈ s, √‖T i ∘L (T j)†‖ ≤ A` for every `i ∈ s`, then `‖∑ i ∈ s, T i‖ ≤ A`. -/
+/-- *The Cotlar–Stein lemma*, finite form. If the operators $`T(i)`, $`i \in s`, between Hilbert
+spaces are almost orthogonal in the sense that {lean}`∀ i ∈ s, ∑ j ∈ s, √‖(T i)† ∘L T j‖ ≤ A` and
+{lean}`∀ i ∈ s, ∑ j ∈ s, √‖T i ∘L (T j)†‖ ≤ A` for every $`i \in s`, then
+{lean}`‖∑ i ∈ s, T i‖ ≤ A`. -/
 theorem norm_sum_le_of_almost_orthogonal (s : Finset ι) (hA : 0 ≤ A)
     (h₁ : ∀ i ∈ s, ∑ j ∈ s, √‖(T i)† ∘L T j‖ ≤ A)
     (h₂ : ∀ i ∈ s, ∑ j ∈ s, √‖T i ∘L (T j)†‖ ≤ A) :
@@ -280,8 +291,9 @@ theorem norm_sum_le_of_almost_orthogonal (s : Finset ι) (hA : 0 ≤ A)
   · simpa only [sum_coe_sort s (fun j ↦ √‖(T i)† ∘L T j‖)] using h₁ i i.property
   · simpa only [sum_coe_sort s (fun j ↦ √‖T i ∘L (T j)†‖)] using h₂ i i.property
 
-/-- On the range of `(T j)†`, the series `∑ i, T i x` converges absolutely: the norm of
-`T i ∘L (T j)†` is at most `A * √‖T j ∘L (T i)†‖` when every `‖T i‖ ≤ A`. -/
+/-- On the range of {lean}`(T j)†`, the series $`\sum_i T(i)(x)` converges absolutely: the norm of
+$`T(i) \circ T(j)^\dagger` is at most $`A \sqrt{\|T(j) \circ T(i)^\dagger\|}` when every
+$`\|T i\| \le A`. -/
 private lemma summable_apply_adjoint_apply (hA : 0 ≤ A) (hnorm : ∀ i, ‖T i‖ ≤ A) {j : ι}
     (h₂ : ∀ s : Finset ι, ∑ i ∈ s, √‖T j ∘L (T i)†‖ ≤ A) (y : F) :
     Summable fun i ↦ T i (((T j)†) y) := by
@@ -304,11 +316,11 @@ private lemma summable_apply_adjoint_apply (hA : 0 ≤ A) (hnorm : ∀ i, ‖T i
               rw [hsym, Real.mul_self_sqrt (norm_nonneg _)]
           _ ≤ A * √‖T j ∘L (T i)†‖ := mul_le_mul_of_nonneg_right hsqrt (Real.sqrt_nonneg _)
 
-/-- **The Cotlar–Stein lemma**. Let `T i` be operators between Hilbert spaces which are almost
-orthogonal in the sense that `∑ j, √‖(T i)† ∘L T j‖ ≤ A` and `∑ j, √‖T i ∘L (T j)†‖ ≤ A` for
-every `i`, the sums over `j` being taken over arbitrary finite sets. Then for every `x` the
-series `∑ i, T i x` converges unconditionally, and its sum is a bounded operator of norm at
-most `A`. -/
+/-- *The Cotlar–Stein lemma*. Let $`T(i)` be operators between Hilbert spaces which are almost
+orthogonal in the sense that $`\sum_j \sqrt{\|T(i)^\dagger \circ T(j)\|} \le A` and
+$`\sum_j \sqrt{\|T(i) \circ T(j)^\dagger\|} \le A` for every $`i`, the sums over $`j` being taken
+over arbitrary finite sets. Then for every $`x` the series $`\sum_i T(i)(x)` converges
+unconditionally, and its sum is a bounded operator of norm at most {lean}`A`. -/
 theorem exists_hasSum_apply_of_almost_orthogonal (hA : 0 ≤ A)
     (h₁ : ∀ i (s : Finset ι), ∑ j ∈ s, √‖(T i)† ∘L T j‖ ≤ A)
     (h₂ : ∀ i (s : Finset ι), ∑ j ∈ s, √‖T i ∘L (T j)†‖ ≤ A) :

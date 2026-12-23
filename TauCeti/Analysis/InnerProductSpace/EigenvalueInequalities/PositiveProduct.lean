@@ -8,33 +8,38 @@ module
 public import TauCeti.Analysis.InnerProductSpace.EigenvalueInequalities.WeylMajorant
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of a product of positive operators
 
-For positive operators `A` and `B` on a finite-dimensional complex inner product space of
-dimension `n`, every eigenvalue of `A B` is a nonnegative real number, and the decreasing list of
-eigenvalue moduli of `A B` is log-majorized by the products `λᵢ(A) λᵢ(B)` of the decreasing
-eigenvalues: `∏_{i < k} |λ|ᵢ(A B) ≤ ∏_{i < k} λᵢ(A) λᵢ(B)` for every `k`, with equality for
-`k = n` (Bhatia, Corollary III.4.6, right half of (III.21)).
+For positive operators $`A` and $`B` on a finite-dimensional complex inner product space of
+dimension $`n`, every eigenvalue of $`A B` is a nonnegative real number, and the decreasing list of
+eigenvalue moduli of $`A B` is log-majorized by the products $`\lambda_i(A) \lambda_i(B)` of the
+decreasing eigenvalues:
+$`\prod_{i < k} |\lambda|_i(A B) \le \prod_{i < k} \lambda_i(A) \lambda_i(B)` for every $`k`, with
+equality for $`k = n` (Bhatia, Corollary III.4.6, right half of (III.21)).
 
-The eigenvalues are real and nonnegative because an eigenvector `v` of `A B` with eigenvalue `z`
-either lies in the kernel of `B`, and then `z = 0`, or gives `z ⟪B v, v⟫ = ⟪B v, A (B v)⟫` with
-`⟪B v, v⟫ > 0`. The product bound is Weyl's majorant theorem followed by Horn's product
-inequality, since the singular values of a positive operator are its eigenvalues; the full
-products agree because both are `|det (A B)| = det A det B`.
+The eigenvalues are real and nonnegative because an eigenvector $`v` of $`A B` with eigenvalue $`z`
+either lies in the kernel of $`B`, and then $`z = 0`, or gives
+$`z \langle B v, v \rangle = \langle B v, A(B v) \rangle` with $`\langle B v, v \rangle > 0`. The
+product bound is Weyl's majorant theorem followed by Horn's product inequality, since the singular
+values of a positive operator are its eigenvalues; the full products agree because both are
+$`|\det(A B)| = \det A \det B`.
 
 ## Main results
 
-* `LinearMap.IsPositive.im_eq_zero_and_re_nonneg_of_mem_roots_charpoly_comp`: the eigenvalues of
-  `A B` are nonnegative reals.
-* `LinearMap.IsPositive.prod_eigenvalueModuli_comp_le`: the weak log-majorization.
-* `LinearMap.IsPositive.prod_eigenvalueModuli_comp_eq`: equality of the full products.
-* `LinearMap.eigenvalueModuli_comp_le_of_isPositive`: the three statements together.
+* {forward}`LinearMap.IsPositive.im_eq_zero_and_re_nonneg_of_mem_roots_charpoly_comp`: the
+  eigenvalues of $`A B` are nonnegative reals.
+* {forward}`LinearMap.IsPositive.prod_eigenvalueModuli_comp_le`: the weak log-majorization.
+* {forward}`LinearMap.IsPositive.prod_eigenvalueModuli_comp_eq`: equality of the full products.
+* {forward}`LinearMap.eigenvalueModuli_comp_le_of_isPositive`: the three statements together.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Corollary
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Corollary
   III.4.6, (III.21), p. 73.
 * A. W. Marshall, I. Olkin, B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer, 2011, 9.H.1.d, p. 340.
@@ -50,7 +55,7 @@ namespace LinearMap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
   {A B : E →ₗ[ℂ] E}
 
-/-- Every eigenvalue of the product `A B` of two positive operators is a nonnegative real
+/-- Every eigenvalue of the product $`A B` of two positive operators is a nonnegative real
 number. -/
 theorem IsPositive.im_eq_zero_and_re_nonneg_of_mem_roots_charpoly_comp (hA : A.IsPositive)
     (hB : B.IsPositive) {z : ℂ} (hz : z ∈ (A ∘ₗ B).charpoly.roots) : z.im = 0 ∧ 0 ≤ z.re := by
@@ -78,8 +83,9 @@ theorem IsPositive.im_eq_zero_and_re_nonneg_of_mem_roots_charpoly_comp (hA : A.I
     · exact absurd h hcre.ne'
   exact ⟨him, nonneg_of_mul_nonneg_left hdre hcre⟩
 
-/-- **Log-majorization of the eigenvalues of a product of positive operators.** The product of
-the `k` largest eigenvalue moduli of `A B` is at most `∏_{i < k} λᵢ(A) λᵢ(B)`. -/
+/-- *Log-majorization of the eigenvalues of a product of positive operators.* The product of the
+{lean}`k` largest eigenvalue moduli of $`A B` is at most $`\prod_{i < k} \lambda_i(A) \lambda_i(B)`.
+-/
 theorem IsPositive.prod_eigenvalueModuli_comp_le (hA : A.IsPositive) (hB : B.IsPositive) {n : ℕ}
     (hn : finrank ℂ E = n) (k : ℕ) :
     ∏ i ∈ Finset.range k, (A ∘ₗ B).eigenvalueModuli i ≤
@@ -109,8 +115,8 @@ theorem IsPositive.prod_eigenvalueModuli_comp_le (hA : A.IsPositive) (hB : B.IsP
     exact hle.trans (h0.trans_le (prod_nonneg fun i _ ↦
       mul_nonneg (A.singularValues_nonneg i) (B.singularValues_nonneg i)))
 
-/-- The product of all eigenvalue moduli of `A B` is `∏ᵢ λᵢ(A) λᵢ(B)`, both being
-`|det (A B)| = det A det B`. -/
+/-- The product of all eigenvalue moduli of $`A B` is $`\prod_i \lambda_i(A) \lambda_i(B)`, both
+being $`|\det(A B)| = \det A \det B`. -/
 theorem IsPositive.prod_eigenvalueModuli_comp_eq (hA : A.IsPositive) (hB : B.IsPositive) {n : ℕ}
     (hn : finrank ℂ E = n) :
     ∏ i ∈ Finset.range n, (A ∘ₗ B).eigenvalueModuli i =
@@ -124,9 +130,9 @@ theorem IsPositive.prod_eigenvalueModuli_comp_eq (hA : A.IsPositive) (hB : B.IsP
   rw [hn] at h
   rw [h, det_comp, norm_mul, hdet hA, hdet hB, prod_mul_distrib]
 
-/-- **Lidskii's theorem for products of positive operators** (Bhatia, Corollary III.4.6). The
-eigenvalues of `A B` are nonnegative reals, and their decreasing list of moduli is log-majorized
-by `λ(A) λ(B)`: weakly for every `k`, with equality of the full products. -/
+/-- *Lidskii's theorem for products of positive operators* (Bhatia, Corollary III.4.6). The
+eigenvalues of $`A B` are nonnegative reals, and their decreasing list of moduli is log-majorized
+by $`\lambda(A) \lambda(B)`: weakly for every $`k`, with equality of the full products. -/
 theorem eigenvalueModuli_comp_le_of_isPositive (hA : A.IsPositive) (hB : B.IsPositive) {n : ℕ}
     (hn : finrank ℂ E = n) :
     (∀ z ∈ (A ∘ₗ B).charpoly.roots, z.im = 0 ∧ 0 ≤ z.re) ∧

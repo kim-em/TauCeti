@@ -14,34 +14,38 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative localization of finite-order Hölder maps
 
-A globally smooth supported cutoff turns local `C^{k,α}` data on an open convex set into an
-actual bounded `C^{k,α}` map on the ambient space. Only the top source jet needs an explicit
+A globally smooth supported cutoff turns local $`C^{k,\alpha}` data on an open convex set into an
+actual bounded $`C^{k,\alpha}` map on the ambient space. Only the top source jet needs an explicit
 Hölder hypothesis; the lower jets are controlled by the mean-value inequality.
 
-Convexity of the open set is only needed near the support of the cutoff: when the `δ`-thickening
-of `tsupport χ` lies in the open set, the Leibniz bound on balls of radius `δ` centred in the
-support, together with the supremum bound at larger distances, makes the top derivative of the
-cutoff product globally Hölder
-(`TauCeti.holderWith_iteratedFDeriv_cutoff_smul_of_thickening_subset`).
+Convexity of the open set is only needed near the support of the cutoff: when the
+$`\delta`-thickening of $`\operatorname{tsupport}(\chi)` lies in the open set, the Leibniz bound on
+balls of radius $`\delta` centred in the support, together with the supremum bound at larger
+distances, makes the top derivative of the cutoff product globally Hölder
+({forward}`TauCeti.holderWith_iteratedFDeriv_cutoff_smul_of_thickening_subset`).
 
-This thickening result rests on the Leibniz rule `TauCeti.holderOnWith_iteratedFDeriv_smul`
-(through its convex specialization `TauCeti.holderOnWith_iteratedFDeriv_smul_of_convex`), which
-bounds the Hölder constant of the `k`-th derivative of `χ f` by the bounds and Hölder constants of
-the derivatives of the two factors, and on
-`TauCeti.dist_iteratedFDeriv_cutoff_smul_le_of_forall_mem_tsupport`, which reduces a Hölder
-bound for the cutoff product to pairs of points the first of which lies in the support of `χ`.
+This thickening result rests on the Leibniz rule {forward}`TauCeti.holderOnWith_iteratedFDeriv_smul`
+(through its convex specialization {forward}`TauCeti.holderOnWith_iteratedFDeriv_smul_of_convex`),
+which bounds the Hölder constant of the $`k`-th derivative of $`\chi f` by the bounds and Hölder
+constants of the derivatives of the two factors, and on
+{forward}`TauCeti.dist_iteratedFDeriv_cutoff_smul_le_of_forall_mem_tsupport`, which reduces a Hölder
+bound for the cutoff product to pairs of points the first of which lies in the support of $`\chi`.
 
-On a proper space, a compactly supported `C^{k+1}` cutoff times a `C^k` map with globally
-`β`-Hölder `k`-th derivative lies in `C_b^{k,β}` (`TauCeti.CkHolderSpace.exists_coe_eq_smul`).
+On a proper space, a compactly supported $`C^{k+1}` cutoff times a $`C^k` map with globally
+$`\beta`-Hölder $`k`-th derivative lies in $`C_b^{k,\beta}`
+({forward}`TauCeti.CkHolderSpace.exists_coe_eq_smul`).
 
-On a finite-dimensional space, a smooth bump turns a `C¹` map whose derivative is `α`-Hölder on the
-whole space into one that agrees with it on a given ball and whose derivative is bounded and
-`β`-Hölder on the whole space for every `β ≤ min α 1`
-(`ContDiff.exists_eqOn_ball_holderWith_fderiv`).
+On a finite-dimensional space, a smooth bump turns a $`C^1` map whose derivative is $`\alpha`-Hölder
+on the whole space into one that agrees with it on a given ball and whose derivative is bounded and
+$`\beta`-Hölder on the whole space for every $`\beta \le \min \alpha 1`
+({forward}`ContDiff.exists_eqOn_ball_holderWith_fderiv`).
 -/
 
 public section
@@ -86,7 +90,7 @@ theorem norm_iteratedFDeriv_cutoff_smul_le {k j : ℕ} {s : Set E} {f : E → F}
     simpa using hnonneg
 
 /-- The top derivative of a cutoff product is globally Hölder. The constant involves only the
-source jet bound, its top Hölder constant, and the cutoff jets through order `k + 1`. -/
+source jet bound, its top Hölder constant, and the cutoff jets through order $`k + 1`. -/
 theorem holderWith_iteratedFDeriv_cutoff_smul {k : ℕ} {s : Set E} {f : E → F} {χ : E → ℝ}
     {M N H α : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hχ : ContDiff ℝ (k + 1) χ)
     (hs : IsOpen s) (hc : Convex ℝ s) (hχs : tsupport χ ⊆ s) (hα : α ≤ 1)
@@ -110,10 +114,11 @@ theorem holderWith_iteratedFDeriv_cutoff_smul {k : ℕ} {s : Set E} {f : E → F
       gcongr
     _ = _ := by ring
 
-/-- The Leibniz rule for the Hölder constant of a product `χ f` on an open set `s`: if the
-derivatives through order `k` of `χ` and `f` are bounded on `s` by `N` and `M` and `α`-Hölder there
-with constants `A` and `B`, then the `k`-th derivative of `χ f` is `α`-Hölder on `s` with constant
-`2^k (N B + M A)`. -/
+/-- The Leibniz rule for the Hölder constant of a product $`\chi f` on an open set {lean}`s`: if the
+derivatives through order {lean}`k` of {lean}`χ` and {lean}`f` are bounded on {lean}`s` by {lean}`N`
+and {lean}`M` and {lean}`α`-Hölder there with constants {lean}`A` and {lean}`B`, then the
+{lean}`k`-th derivative of $`\chi f` is {lean}`α`-Hölder on {lean}`s` with constant
+{lean}`2 ^ k * (N * B + M * A)`. -/
 theorem holderOnWith_iteratedFDeriv_smul {k : ℕ} {s : Set E} {f : E → F} {χ : E → ℝ}
     {M N A B α : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hχ : ContDiffOn ℝ k χ s) (hs : IsOpen s)
     (hfb : ∀ i ≤ k, ∀ x ∈ s, ‖iteratedFDeriv ℝ i f x‖ ≤ M)
@@ -134,10 +139,11 @@ theorem holderOnWith_iteratedFDeriv_smul {k : ℕ} {s : Set E} {f : E → F} {χ
     _ ≤ (2 : ℝ≥0) ^ k * 1 * (N * B + M * A) := by gcongr
     _ = _ := by ring
 
-/-- On a convex open set `s` on which `f` is `C^k`, with derivatives through order `k` bounded
-by `M` and `k`-th derivative `α`-Hölder with constant `H`, the `k`-th derivative of the product
-`χ f` with a `C^{k+1}` function `χ` whose derivatives through order `k + 1` are bounded by `N` is
-`α`-Hölder on `s` with constant `2^k N (H + 6 M)`. -/
+/-- On a convex open set {lean}`s` on which {lean}`f` is $`C^k`, with derivatives through order
+{lean}`k` bounded by {lean}`M` and {lean}`k`-th derivative {lean}`α`-Hölder with constant {lean}`H`,
+the {lean}`k`-th derivative of the product $`\chi f` with a $`C^{k+1}` function {lean}`χ` whose
+derivatives through order $`k + 1` are bounded by {lean}`N` is {lean}`α`-Hölder on {lean}`s` with
+constant $`2^k N (H + 6 M)`. -/
 theorem holderOnWith_iteratedFDeriv_smul_of_convex {k : ℕ} {s : Set E} {f : E → F}
     {χ : E → ℝ} {M N H α : ℝ≥0} (hf : ContDiffOn ℝ k f s) (hχ : ContDiff ℝ (k + 1) χ)
     (hs : IsOpen s) (hc : Convex ℝ s) (hα : α ≤ 1)
@@ -153,9 +159,9 @@ theorem holderOnWith_iteratedFDeriv_smul_of_convex {k : ℕ} {s : Set E} {f : E 
     (le_of_eq ?_)
   ring
 
-/-- A bound on the `k`-th derivative of a cutoff product `χ f` between points at distance less
-than `ρ` holds as soon as it holds whenever the first point lies in the support of `χ`, since the
-derivative vanishes outside that support. -/
+/-- A bound on the {lean}`k`-th derivative of a cutoff product $`\chi f` between points at distance
+less than {lean}`ρ` holds as soon as it holds whenever the first point lies in the support of
+{lean}`χ`, since the derivative vanishes outside that support. -/
 theorem dist_iteratedFDeriv_cutoff_smul_le_of_forall_mem_tsupport {k : ℕ} {f : E → F}
     {χ : E → ℝ} {C ρ r : ℝ} (hC : 0 ≤ C)
     (h : ∀ x ∈ tsupport χ, ∀ y, dist x y < ρ →
@@ -175,11 +181,11 @@ theorem dist_iteratedFDeriv_cutoff_smul_le_of_forall_mem_tsupport {k : ℕ} {f :
   rw [hzero x hx, hzero y hy, dist_self]
   positivity
 
-/-- The `k`-th derivative of a cutoff product `χ f` is globally `α`-Hölder when the
-`δ`-thickening of the support of the cutoff lies in an open set `s` on which `f` is `C^k`, with
-derivatives through order `k` bounded by `M` and `k`-th derivative `α`-Hölder with constant `H`.
-No convexity of `s` is needed: the lower derivatives of `f` are only used on balls of radius `δ`
-centred in the support of `χ`. -/
+/-- The {lean}`k`-th derivative of a cutoff product $`\chi f` is globally {lean}`α`-Hölder when the
+{lean}`δ`-thickening of the support of the cutoff lies in an open set {lean}`s` on which {lean}`f`
+is $`C^k`, with derivatives through order {lean}`k` bounded by {lean}`M` and {lean}`k`-th derivative
+{lean}`α`-Hölder with constant {lean}`H`. No convexity of {lean}`s` is needed: the lower derivatives
+of {lean}`f` are only used on balls of radius {lean}`δ` centred in the support of {lean}`χ`. -/
 theorem holderWith_iteratedFDeriv_cutoff_smul_of_thickening_subset {k : ℕ} {s : Set E}
     {f : E → F} {χ : E → ℝ} {M N H α δ : ℝ≥0} (hf : ContDiffOn ℝ k f s)
     (hχ : ContDiff ℝ (k + 1) χ) (hs : IsOpen s) (hδ : 0 < δ)
@@ -212,11 +218,12 @@ theorem holderWith_iteratedFDeriv_cutoff_smul_of_thickening_subset {k : ℕ} {s 
   refine holderOnWith_univ.mp (h.mono_const (le_of_eq ?_))
   ring
 
-/-- **Localizing a `C^{1,α}` map to a ball.** On a finite-dimensional space, a `C¹` map whose
-derivative is `α`-Hölder agrees on the ball `B(c, r)` with a `C¹` map whose derivative is `β`-Hölder
-on the whole space and bounded by some `M`, for every `β ≤ min α 1`: the product `χ f` with a smooth
-bump `χ` equal to one on the ball. The cutoff is what allows the smaller exponent, since an
-`α`-Hölder derivative may grow like `‖x‖^α` and so need not be `β`-Hölder for `β < α`. -/
+/-- *Localizing a $`C^{1,\alpha}` map to a ball.* On a finite-dimensional space, a $`C^1` map whose
+derivative is {lean}`α`-Hölder agrees on the ball $`B(c, r)` with a $`C^1` map whose derivative is
+{lean}`β`-Hölder on the whole space and bounded by some $`M`, for every {lean}`β ≤ min α 1`: the
+product $`\chi f` with a smooth bump $`\chi` equal to one on the ball. The cutoff is what allows the
+smaller exponent, since an {lean}`α`-Hölder derivative may grow like $`\|x\|^{\alpha}` and so need
+not be {lean}`β`-Hölder for $`\beta < \alpha`. -/
 theorem _root_.ContDiff.exists_eqOn_ball_holderWith_fderiv [FiniteDimensional ℝ E] {f : E → F}
     (hf : ContDiff ℝ 1 f) {K α β : ℝ≥0} (hK : HolderWith K α (fderiv ℝ f)) (hβα : β ≤ α)
     (hβ1 : β ≤ 1) (c : E) {r : ℝ} (hr : 0 < r) :
@@ -281,7 +288,7 @@ variable {k : ℕ} {s : Set E} {f : E → F} {χ : E → ℝ} {M N H α : ℝ≥
     (hχb : ∀ i ≤ k + 1, ∀ x, ‖_root_.iteratedFDeriv ℝ i χ x‖ ≤ N)
     (hfH : HolderOnWith H α (_root_.iteratedFDeriv ℝ k f) s)
 
-/-- Globalize local `C^{k,α}` data by multiplication by a supported `C^{k + 1}` cutoff.
+/-- Globalize local $`C^{k,\alpha}` data by multiplication by a supported $`C^{k + 1}` cutoff.
 The result is the actual product, with its actual iterated Fréchet derivatives. -/
 noncomputable def cutoff : CkHolderSpace k α E F :=
   ofContDiff (fun x => χ x • f x)
@@ -361,9 +368,10 @@ theorem iteratedFDeriv_cutoff_eq {x : E} (hχone : χ =ᶠ[𝓝 x] 1) (j : ℕ) 
 
 end CkHolderSpace
 
-/-- **A cutoff times a `C^{k,β}` map lies in `C_b^{k,β}`.** For `β ≤ 1`, a `C^k` map `f` on a
-proper space whose `k`-th derivative is `β`-Hölder, and a compactly supported `C^{k+1}` function
-`χ`, the map `x ↦ χ(x) • f(x)` lies in `C_b^{k,β}`. -/
+/-- *A cutoff times a $`C^{k,\beta}` map lies in $`C_b^{k,\beta}`.* For $`\beta \le 1`, a $`C^k` map
+{lean}`f` on a proper space whose {lean}`k`-th derivative is {lean}`β`-Hölder, and a compactly
+supported $`C^{k+1}` function {lean}`χ`, the map $`x \mapsto \chi(x) \cdot f(x)` lies in
+$`C_b^{k,\beta}`. -/
 theorem CkHolderSpace.exists_coe_eq_smul [ProperSpace E] (k : ℕ) {C β : ℝ≥0} (hβ : β ≤ 1)
     {f : E → F} {χ : E → ℝ} (hf : ContDiff ℝ k f)
     (hD : HolderWith C β (_root_.iteratedFDeriv ℝ k f))

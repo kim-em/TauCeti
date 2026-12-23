@@ -19,63 +19,74 @@ import TauCeti.Analysis.LocallyConvex.WithSeminorms
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The local Hölder spaces `C^{k,α}_loc(Ω)`
+# The local Hölder spaces $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`
 
-For an open set `Ω` of a real normed space `E`, an integer `k ≥ 0` and an exponent `α`, this file
-constructs the space `C^{k,α}_loc(Ω, F)` of maps that are `C^k` on `Ω` and whose `k`-th iterated
-Fréchet derivative is `α`-Hölder on every compact subset of `Ω`. Its topology is that of uniform
-convergence on compact subsets of `Ω` of all derivatives through order `k`, together with the
-Hölder quotients of the `k`-th one. This is the space in which interior regularity is stated:
-interior Schauder estimates bound a solution in `C^{2,α}` on compact subsets of its domain, with
-no bound up to the boundary.
+For an open set $`\Omega` of a real normed space $`E`, an integer $`k \ge 0` and an exponent
+$`\alpha`, this file constructs the space $`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)` of maps that are
+$`C^k` on $`\Omega` and whose $`k`-th iterated Fréchet derivative is $`\alpha`-Hölder on every
+compact subset of $`\Omega`. Its topology is that of uniform convergence on compact subsets of
+$`\Omega` of all derivatives through order $`k`, together with the Hölder quotients of the $`k`-th
+one. This is the space in which interior regularity is stated: interior Schauder estimates bound a
+solution in $`C^{2,\alpha}` on compact subsets of its domain, with no bound up to the boundary.
 
-Nothing global is imposed. For `α ≤ 1`, `1 / x` on `(0, 1)` lies in `C^{k,α}_loc((0, 1))` for every
-`k`, although it is unbounded, and `sign x` on `(-1, 0) ∪ (0, 1)` lies in every
-`C^{k,α}_loc((-1, 0) ∪ (0, 1))`, although its Hölder quotients between the two components are
-unbounded; both follow from `TauCeti.CkHolderLocSpace.exists_eqOn_of_contDiffOn_succ`. So
-`C^{k,α}_loc(Ω)` is not the Banach space of bounded `C^{k,α}` maps on `Ω`, and its topology is
-given by a family of seminorms rather than by one norm: for each compact `K ⊆ Ω`,
+Nothing global is imposed. For $`\alpha \le 1`, $`1 / x` on $`(0, 1)` lies in
+$`C^{k,\alpha}_{\mathrm{loc}}((0, 1))` for every $`k`, although it is unbounded, and
+$`\operatorname{sign}(x)` on $`(-1, 0) \cup (0, 1)` lies in every
+$`C^{k,\alpha}_{\mathrm{loc}}((-1, 0) \cup (0, 1))`, although its Hölder quotients between the two
+components are unbounded; both follow from
+{forward}`TauCeti.CkHolderLocSpace.exists_eqOn_of_contDiffOn_succ`. So
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is not the Banach space of bounded $`C^{k,\alpha}` maps on
+$`\Omega`, and its topology is given by a family of seminorms rather than by one norm: for each
+compact $`K \subseteq \Omega`,
 
-`p_K(f) = ∑_{i ≤ k} sup_{x ∈ K} ‖D^i f x‖ + [D^k f]_{α, K}`
+$`p_K(f) = \sum_{i \le k} \sup_{x \in K} \|D^i f x\| + [D^k f]_{\alpha, K}`
 
-(`TauCeti.CkHolderLocSpace.seminorm_eq`). When `E` is finite-dimensional, the space is a Fréchet
-space: its topology is already given by the countably many seminorms of a compact exhaustion of
-`Ω`, and it is complete when `F` is.
+({forward}`TauCeti.CkHolderLocSpace.seminorm_eq`). When $`E` is finite-dimensional, the space is a
+Fréchet space: its topology is already given by the countably many seminorms of a compact exhaustion
+of $`\Omega`, and it is complete when $`F` is.
 
-An element is a map `f : E → F` that vanishes off `Ω`, so that it is determined by its values on
-`Ω`. Its derivatives at points of `Ω` are Mathlib's `iteratedFDeriv ℝ i f`, which only depend on
-the values of `f` near the point.
+An element is a map $`f : E \to F` that vanishes off $`\Omega`, so that it is determined by its
+values on $`\Omega`. Its derivatives at points of $`\Omega` are Mathlib's
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, i, f)`, which only depend on the values of $`f` near the
+point.
 
 ## Main declarations
 
-* `TauCeti.CkHolderLocSpace k α Ω F`: the maps in `C^{k,α}_loc(Ω, F)`, vanishing off `Ω`.
-* `TauCeti.CkHolderLocSpace.ofContDiffOn`: the element agreeing on `Ω` with a map that is `C^k` on
-  `Ω` with `k`-th derivative `α`-Hölder on compact subsets of `Ω`; and
-  `TauCeti.CkHolderLocSpace.exists_eqOn_of_contDiffOn_succ`: for `α ≤ 1`, every map of class
-  `C^{k+1}` on `Ω` gives one.
-* `TauCeti.CkHolderLocSpace.restrictBCFL` and `TauCeti.CkHolderLocSpace.restrictHolderL`: the
-  derivative field of order `i ≤ k` on a compact `K ⊆ Ω`, as a continuous linear map into the
-  bounded continuous fields on `K`, and the `k`-th one into the bounded Hölder space of `K`.
-* `TauCeti.CkHolderLocSpace.seminorm` and `TauCeti.CkHolderLocSpace.seminorm_eq`: the seminorm
-  `p_K` of a compact `K ⊆ Ω`.
-* `TauCeti.CkHolderLocSpace.withSeminorms` and `TauCeti.CkHolderLocSpace.tendsto_nhds`: the
-  topology is that of the seminorms `p_K`, and convergence means convergence in every `p_K`.
-* `TauCeti.CkHolderLocSpace.withSeminorms_compactExhaustion` and
-  `TauCeti.CkHolderLocSpace.instFirstCountableTopology`: the seminorms of the compact sets of a
-  compact exhaustion of `Ω` suffice, so for finite-dimensional `E` the space is first countable;
-  `TauCeti.CkHolderLocSpace.instMetrizableSpace`: it is then metrizable.
-* `TauCeti.CkHolderLocSpace.instCompleteSpace`: completeness when `E` is finite-dimensional and
-  `F` is complete.
-* `TauCeti.CkHolderSpaceOn.toCkHolderLocSpaceCLM`: the injective continuous linear inclusion of
-  the Banach space `C^{k,α}(Ω)` of `TauCeti.CkHolderSpaceOn` into `C^{k,α}_loc(Ω)`.
+* {forward}`TauCeti.CkHolderLocSpace` applied to k, α, Ω and F: the maps in
+  $`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)`, vanishing off $`\Omega`.
+* {forward}`TauCeti.CkHolderLocSpace.ofContDiffOn`: the element agreeing on $`\Omega` with a map
+  that is $`C^k` on $`\Omega` with $`k`-th derivative $`\alpha`-Hölder on compact subsets of
+  $`\Omega`; and {forward}`TauCeti.CkHolderLocSpace.exists_eqOn_of_contDiffOn_succ`: for
+  $`\alpha \le 1`, every map of class $`C^{k+1}` on $`\Omega` gives one.
+* {forward}`TauCeti.CkHolderLocSpace.restrictBCFL` and
+  {forward}`TauCeti.CkHolderLocSpace.restrictHolderL`: the derivative field of order $`i \le k` on a
+  compact $`K \subseteq \Omega`, as a continuous linear map into the bounded continuous fields on
+  $`K`, and the $`k`-th one into the bounded Hölder space of $`K`.
+* {forward}`TauCeti.CkHolderLocSpace.seminorm` and {forward}`TauCeti.CkHolderLocSpace.seminorm_eq`:
+  the seminorm $`p_K` of a compact $`K \subseteq \Omega`.
+* {forward}`TauCeti.CkHolderLocSpace.withSeminorms` and
+  {forward}`TauCeti.CkHolderLocSpace.tendsto_nhds`: the topology is that of the seminorms $`p_K`,
+  and convergence means convergence in every $`p_K`.
+* {forward}`TauCeti.CkHolderLocSpace.withSeminorms_compactExhaustion` and
+  {forward}`TauCeti.CkHolderLocSpace.instFirstCountableTopology`: the seminorms of the compact sets
+  of a compact exhaustion of $`\Omega` suffice, so for finite-dimensional $`E` the space is first
+  countable; {forward}`TauCeti.CkHolderLocSpace.instMetrizableSpace`: it is then metrizable.
+* {forward}`TauCeti.CkHolderLocSpace.instCompleteSpace`: completeness when $`E` is
+  finite-dimensional and $`F` is complete.
+* {forward}`TauCeti.CkHolderSpaceOn.toCkHolderLocSpaceCLM`: the injective continuous linear
+  inclusion of the Banach space $`C^{k,\alpha}(\Omega)` of {name}`TauCeti.CkHolderSpaceOn` into
+  $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 4.1 (the spaces `C^{k,α}(Ω)` of maps whose derivatives through order `k` are Hölder on
-  compact subsets of `Ω`).
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Section
+  4.1 (the spaces $`C^{k,\alpha}(\Omega)` of maps whose derivatives through order $`k` are Hölder on
+  compact subsets of $`\Omega`).
 -/
 public section
 
@@ -86,9 +97,9 @@ open scoped NNReal BoundedContinuousFunction Uniformity
 
 namespace TauCeti
 
-/-- The local Hölder space `C^{k,α}_loc(Ω, F)`: maps `E → F` vanishing off the open set `Ω`, of
-class `C^k` on `Ω`, whose `k`-th iterated Fréchet derivative is `α`-Hölder on every compact subset
-of `Ω`. -/
+/-- The local Hölder space $`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)`: maps $`E \to F` vanishing off
+the open set {lean}`Ω`, of class $`C^k` on {lean}`Ω`, whose {lean}`k`-th iterated Fréchet derivative
+is {lean}`α`-Hölder on every compact subset of {lean}`Ω`. -/
 structure CkHolderLocSpace {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (k : ℕ)
     (α : ℝ≥0) (Ω : Opens E) (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] where
   /-- The underlying map. Use the coercion instead. -/
@@ -103,15 +114,16 @@ namespace CkHolderLocSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ} {α : ℝ≥0} {Ω : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on a compact set of
-`E`. Without it, instance search for the norm of these fields, indexed by the order `n`, exceeds
-the default synthesis depth. It is local, so the instance path outside this file is unchanged. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on a compact set
+of {lean}`E`. Without it, instance search for the norm of these fields, indexed by the order
+{lean}`n`, exceeds the default synthesis depth. It is local, so the instance path outside this file
+is unchanged. -/
 local instance instNormedAddCommGroupBCF (K : Compacts E) (n : ℕ) :
     NormedAddCommGroup (K →ᵇ (E [×n]→L[ℝ] F)) :=
   inferInstance
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on a compact set of
-`E`, local for the same reason. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on a compact set
+of {lean}`E`, local for the same reason. -/
 local instance instNormedSpaceBCF (K : Compacts E) (n : ℕ) :
     NormedSpace ℝ (K →ᵇ (E [×n]→L[ℝ] F)) :=
   inferInstance
@@ -131,24 +143,25 @@ theorem ext {f g : CkHolderLocSpace k α Ω F} (h : ∀ x ∈ Ω, f x = g x) : f
   · exact h x hx
   · rw [← toFun_eq_coe, ← toFun_eq_coe, f.eq_zero_of_notMem' x hx, g.eq_zero_of_notMem' x hx]
 
-/-- An element is of class `C^k` on `Ω`. -/
+/-- An element is of class $`C^k` on {lean}`Ω`. -/
 theorem contDiffOn (f : CkHolderLocSpace k α Ω F) : ContDiffOn ℝ k f Ω :=
   f.contDiffOn'
 
-/-- The `k`-th derivative of an element is `α`-Hölder on each compact subset of `Ω`. -/
+/-- The {lean}`k`-th derivative of an element is {lean}`α`-Hölder on each compact subset of
+{lean}`Ω`. -/
 theorem exists_holderOnWith (f : CkHolderLocSpace k α Ω F) {K : Set E} (hKΩ : K ⊆ Ω)
     (hK : IsCompact K) : ∃ C, HolderOnWith C α (iteratedFDeriv ℝ k f) K :=
   f.holderOnWith' K hKΩ hK
 
-/-- An element vanishes off `Ω`. -/
+/-- An element vanishes off {lean}`Ω`. -/
 theorem apply_eq_zero_of_notMem (f : CkHolderLocSpace k α Ω F) {x : E} (hx : x ∉ Ω) : f x = 0 :=
   f.eq_zero_of_notMem' x hx
 
-/-- An element is of class `C^k` at each point of `Ω`. -/
+/-- An element is of class $`C^k` at each point of {lean}`Ω`. -/
 theorem contDiffAt (f : CkHolderLocSpace k α Ω F) {x : E} (hx : x ∈ Ω) : ContDiffAt ℝ k f x :=
   f.contDiffOn.contDiffAt (Ω.isOpen.mem_nhds hx)
 
-/-- The derivatives of an element through order `k` are continuous on `Ω`. -/
+/-- The derivatives of an element through order {lean}`k` are continuous on {lean}`Ω`. -/
 theorem continuousOn_iteratedFDeriv (f : CkHolderLocSpace k α Ω F) {i : ℕ} (hi : i ≤ k) :
     ContinuousOn (iteratedFDeriv ℝ i f) Ω :=
   ContinuousOn.continuousOn_iteratedFDeriv f.contDiffOn Ω.isOpen (by exact_mod_cast hi)
@@ -259,7 +272,7 @@ instance instAddCommGroup : AddCommGroup (CkHolderLocSpace k α Ω F) :=
 
 instance instModule : Module ℝ (CkHolderLocSpace k α Ω F) := fast_instance% FunLike.module
 
-/-- The derivatives of an element through order `k` are additive at points of `Ω`. -/
+/-- The derivatives of an element through order {lean}`k` are additive at points of {lean}`Ω`. -/
 theorem iteratedFDeriv_add_apply (f g : CkHolderLocSpace k α Ω F) {i : ℕ} (hi : i ≤ k) {x : E}
     (hx : x ∈ Ω) :
     iteratedFDeriv ℝ i ⇑(f + g) x = iteratedFDeriv ℝ i f x + iteratedFDeriv ℝ i g x := by
@@ -267,21 +280,23 @@ theorem iteratedFDeriv_add_apply (f g : CkHolderLocSpace k α Ω F) {i : ℕ} (h
   exact _root_.iteratedFDeriv_add_apply ((f.contDiffAt hx).of_le (by exact_mod_cast hi))
     ((g.contDiffAt hx).of_le (by exact_mod_cast hi))
 
-/-- The derivatives of an element through order `k` are homogeneous at points of `Ω`. -/
+/-- The derivatives of an element through order {lean}`k` are homogeneous at points of {lean}`Ω`. -/
 theorem iteratedFDeriv_smul_apply (c : ℝ) (f : CkHolderLocSpace k α Ω F) {i : ℕ} (hi : i ≤ k)
     {x : E} (hx : x ∈ Ω) :
     iteratedFDeriv ℝ i ⇑(c • f) x = c • iteratedFDeriv ℝ i f x := by
   rw [FunLike.coe_smul]
   exact iteratedFDeriv_const_smul_apply ((f.contDiffAt hx).of_le (by exact_mod_cast hi))
 
-/-! ### Elements from maps on `Ω` -/
+/-! ### Elements from maps on $`\Omega` -/
 
 section OfContDiffOn
 
 variable {g : E → F}
 
-/-- The element of `C^{k,α}_loc(Ω)` agreeing on `Ω` with a map `g` that is `C^k` on `Ω` and whose
-`k`-th derivative is `α`-Hölder on each compact subset of `Ω`. -/
+/-- The element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` agreeing on {lean}`Ω` with a map {lean}`g`
+that is $`C^k` on {lean}`Ω` and whose {lean}`k`-th derivative is {lean}`α`-Hölder on each compact
+subset of {lean}`Ω`.
+-/
 def ofContDiffOn (g : E → F) (hg : ContDiffOn ℝ k g Ω)
     (hH : ∀ K ⊆ (Ω : Set E), IsCompact K → ∃ C, HolderOnWith C α (iteratedFDeriv ℝ k g) K) :
     CkHolderLocSpace k α Ω F where
@@ -298,37 +313,37 @@ def ofContDiffOn (g : E → F) (hg : ContDiffOn ℝ k g Ω)
 variable {hg : ContDiffOn ℝ k g Ω}
   {hH : ∀ K ⊆ (Ω : Set E), IsCompact K → ∃ C, HolderOnWith C α (iteratedFDeriv ℝ k g) K}
 
-/-- `ofContDiffOn g` is the indicator of `Ω` applied to `g`. -/
+/-- {lean}`ofContDiffOn g` is the indicator of {lean}`Ω` applied to {lean}`g`. -/
 theorem coe_ofContDiffOn : ⇑(ofContDiffOn g hg hH) = (Ω : Set E).indicator g :=
   (rfl)
 
-/-- `ofContDiffOn g` agrees with `g` on `Ω`. -/
+/-- {lean}`ofContDiffOn g` agrees with {lean}`g` on {lean}`Ω`. -/
 @[simp]
 theorem ofContDiffOn_apply_of_mem {x : E} (hx : x ∈ Ω) : ofContDiffOn g hg hH x = g x := by
   rw [coe_ofContDiffOn]
   exact indicator_of_mem hx g
 
-/-- `ofContDiffOn g` vanishes off `Ω`. -/
+/-- {lean}`ofContDiffOn g` vanishes off {lean}`Ω`. -/
 @[simp]
 theorem ofContDiffOn_apply_of_notMem {x : E} (hx : x ∉ Ω) : ofContDiffOn g hg hH x = 0 := by
   rw [coe_ofContDiffOn]
   exact indicator_of_notMem hx g
 
-/-- `ofContDiffOn g` has the derivatives of `g` at points of `Ω`. -/
+/-- {lean}`ofContDiffOn g` has the derivatives of {lean}`g` at points of {lean}`Ω`. -/
 @[simp]
 theorem iteratedFDeriv_ofContDiffOn (i : ℕ) {x : E} (hx : x ∈ Ω) :
     iteratedFDeriv ℝ i (ofContDiffOn g hg hH) x = iteratedFDeriv ℝ i g x := by
   rw [coe_ofContDiffOn]
   exact iteratedFDeriv_indicator_of_mem_nhds (Ω.isOpen.mem_nhds hx) i
 
-/-- Every element is `ofContDiffOn` of its own underlying map. -/
+/-- Every element is {name}`ofContDiffOn` of its own underlying map. -/
 @[simp]
 theorem ofContDiffOn_coe (f : CkHolderLocSpace k α Ω F) :
     ofContDiffOn f f.contDiffOn (fun _ hKΩ hK ↦ f.exists_holderOnWith hKΩ hK) = f :=
   ext fun _ hx ↦ ofContDiffOn_apply_of_mem hx
 
-/-- For `α ≤ 1`, every map of class `C^{k+1}` on `Ω` agrees on `Ω` with an element of
-`C^{k,α}_loc(Ω)`. -/
+/-- For $`\alpha \le 1`, every map of class $`C^{k+1}` on {lean}`Ω` agrees on {lean}`Ω` with an
+element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`. -/
 theorem exists_eqOn_of_contDiffOn_succ (hα : α ≤ 1) (hg : ContDiffOn ℝ (k + 1) g Ω) :
     ∃ f : CkHolderLocSpace k α Ω F, EqOn f g Ω :=
   ⟨ofContDiffOn g (hg.of_le (by exact_mod_cast k.le_succ))
@@ -343,8 +358,8 @@ section Restrict
 
 variable (K : Compacts E) (hK : (K : Set E) ⊆ Ω)
 
-/-- The `i`-th derivative field of an element, for `i ≤ k`, on a compact set `K ⊆ Ω`, as a bounded
-continuous field on `K`. -/
+/-- The {lean}`i`-th derivative field of an element, for $`i \le k`, on a compact set
+$`K \subseteq \Omega`, as a bounded continuous field on {lean}`K`. -/
 def restrictBCF {i : ℕ} (hi : i ≤ k) (f : CkHolderLocSpace k α Ω F) : K →ᵇ (E [×i]→L[ℝ] F) :=
   BoundedContinuousFunction.mkOfCompact
     ⟨fun x ↦ iteratedFDeriv ℝ i f x,
@@ -356,20 +371,21 @@ theorem restrictBCF_apply {i : ℕ} (hi : i ≤ k) (f : CkHolderLocSpace k α Ω
     restrictBCF K hK hi f x = iteratedFDeriv ℝ i f x :=
   (rfl)
 
-/-- `restrictBCF` is the restriction of the `i`-th derivative to `K`. -/
+/-- {name}`restrictBCF` is the restriction of the {lean}`i`-th derivative to {lean}`K`. -/
 theorem coe_restrictBCF {i : ℕ} (hi : i ≤ k) (f : CkHolderLocSpace k α Ω F) :
     ⇑(restrictBCF K hK hi f) = (K : Set E).domRestrict (iteratedFDeriv ℝ i f) :=
   funext (restrictBCF_apply K hK hi f)
 
-/-- The `k`-th derivative field of an element on a compact set `K ⊆ Ω` is `α`-Hölder. -/
+/-- The {lean}`k`-th derivative field of an element on a compact set $`K \subseteq \Omega` is
+{lean}`α`-Hölder. -/
 theorem memHolder_restrictBCF (f : CkHolderLocSpace k α Ω F) :
     MemHolder α (restrictBCF K hK le_rfl f : K → E [×k]→L[ℝ] F) := by
   obtain ⟨C, hC⟩ := f.exists_holderOnWith hK K.isCompact
   rw [coe_restrictBCF]
   exact ⟨C, hC.holderWith⟩
 
-/-- The `k`-th derivative field of an element on a compact set `K ⊆ Ω`, as an element of the
-bounded Hölder space of `K`. -/
+/-- The {lean}`k`-th derivative field of an element on a compact set $`K \subseteq \Omega`, as an
+element of the bounded Hölder space of {lean}`K`. -/
 def restrictHolder (f : CkHolderLocSpace k α Ω F) : HolderSpace α K (E [×k]→L[ℝ] F) :=
   HolderSpace.ofBoundedContinuousFunction (restrictBCF K hK le_rfl f)
     (memHolder_restrictBCF K hK f)
@@ -379,12 +395,13 @@ theorem restrictHolder_apply (f : CkHolderLocSpace k α Ω F) (x : K) :
     restrictHolder K hK f x = iteratedFDeriv ℝ k f x :=
   HolderSpace.ofBoundedContinuousFunction_apply _ _ _
 
-/-- The bounded continuous field underlying `restrictHolder` is `restrictBCF` at order `k`. -/
+/-- The bounded continuous field underlying {name}`restrictHolder` is {name}`restrictBCF` at order
+{lean}`k`. -/
 theorem toBoundedContinuousFunction_restrictHolder (f : CkHolderLocSpace k α Ω F) :
     (restrictHolder K hK f).toBoundedContinuousFunction = restrictBCF K hK le_rfl f :=
   HolderSpace.toBoundedContinuousFunction_ofBoundedContinuousFunction _ _
 
-/-- `restrictBCF` as a linear map. -/
+/-- {name}`restrictBCF` as a linear map. -/
 private def restrictBCFₗ {i : ℕ} (hi : i ≤ k) :
     CkHolderLocSpace k α Ω F →ₗ[ℝ] (K →ᵇ (E [×i]→L[ℝ] F)) where
   toFun := restrictBCF K hK hi
@@ -397,7 +414,7 @@ private def restrictBCFₗ {i : ℕ} (hi : i ≤ k) :
     simpa only [restrictBCF_apply, FunLike.coe_smul, Pi.smul_apply, RingHom.id_apply] using
       iteratedFDeriv_smul_apply c f hi (hK x.property)
 
-/-- `restrictHolder` as a linear map. -/
+/-- {name}`restrictHolder` as a linear map. -/
 private def restrictHolderₗ :
     CkHolderLocSpace k α Ω F →ₗ[ℝ] HolderSpace α K (E [×k]→L[ℝ] F) where
   toFun := restrictHolder K hK
@@ -408,26 +425,27 @@ private def restrictHolderₗ :
     simp only [restrictHolder_apply, HolderSpace.smul_apply, RingHom.id_apply]
     exact iteratedFDeriv_smul_apply c f le_rfl (hK x.property)
 
-/-- The seminorm `p_K(f) = ∑_{i ≤ k} sup_{x ∈ K} ‖D^i f x‖ + [D^k f]_{α, K}` of a compact set
-`K ⊆ Ω` (`TauCeti.CkHolderLocSpace.seminorm_eq`). -/
+/-- The seminorm $`p_K(f) = \sum_{i \le k} \sup_{x \in K} \|D^i f x\| + [D^k f]_{\alpha, K}` of a
+compact set $`K \subseteq \Omega` ({forward}`TauCeti.CkHolderLocSpace.seminorm_eq`). -/
 protected def seminorm : Seminorm ℝ (CkHolderLocSpace k α Ω F) :=
   ∑ i : Fin k, (normSeminorm ℝ (K →ᵇ (E [×i]→L[ℝ] F))).comp (restrictBCFₗ K hK i.is_lt.le) +
     (normSeminorm ℝ (HolderSpace α K (E [×k]→L[ℝ] F))).comp (restrictHolderₗ K hK)
 
-/-- The seminorm `p_K` as the sum of the norms of the derivative fields on `K`, the top one in the
-bounded Hölder space of `K`. -/
+/-- The seminorm $`p_K` as the sum of the norms of the derivative fields on {lean}`K`, the top one
+in the bounded Hölder space of {lean}`K`. -/
 theorem seminorm_apply (f : CkHolderLocSpace k α Ω F) :
     CkHolderLocSpace.seminorm K hK f =
       ∑ i : Fin k, ‖restrictBCF K hK i.is_lt.le f‖ + ‖restrictHolder K hK f‖ := by
   simp [CkHolderLocSpace.seminorm, restrictBCFₗ, restrictHolderₗ]
 
-/-- `restrictHolder` is the restriction of the `k`-th derivative to `K`. -/
+/-- {name}`restrictHolder` is the restriction of the {lean}`k`-th derivative to {lean}`K`. -/
 theorem coe_restrictHolder (f : CkHolderLocSpace k α Ω F) :
     ⇑(restrictHolder K hK f) = (K : Set E).domRestrict (iteratedFDeriv ℝ k f) :=
   funext (restrictHolder_apply K hK f)
 
-/-- The seminorm of a compact set `K ⊆ Ω` is the sum of the supremum norms on `K` of the
-derivatives through order `k` and the `α`-Hölder seminorm on `K` of the `k`-th one. -/
+/-- The seminorm of a compact set $`K \subseteq \Omega` is the sum of the supremum norms on
+{lean}`K` of the derivatives through order {lean}`k` and the {lean}`α`-Hölder seminorm on {lean}`K`
+of the {lean}`k`-th one. -/
 theorem seminorm_eq (f : CkHolderLocSpace k α Ω F) :
     CkHolderLocSpace.seminorm K hK f =
       ∑ i : Fin k, ‖restrictBCF K hK i.is_lt.le f‖ + ‖restrictBCF K hK le_rfl f‖ +
@@ -435,8 +453,8 @@ theorem seminorm_eq (f : CkHolderLocSpace k α Ω F) :
   rw [seminorm_apply, HolderSpace.norm_def, toBoundedContinuousFunction_restrictHolder,
     coe_restrictBCF, add_assoc]
 
-/-- On a compact set `K ⊆ Ω`, the seminorm `p_K f` bounds the supremum norms of the derivative
-fields of `f` through order `k`. -/
+/-- On a compact set $`K \subseteq \Omega`, the seminorm $`p_K f` bounds the supremum norms of the
+derivative fields of {lean}`f` through order {lean}`k`. -/
 theorem norm_restrictBCF_le_seminorm (f : CkHolderLocSpace k α Ω F) {i : ℕ} (hi : i ≤ k) :
     ‖restrictBCF K hK hi f‖ ≤ CkHolderLocSpace.seminorm K hK f := by
   have hsum : ‖restrictBCF K hK hi f‖ ≤
@@ -453,20 +471,21 @@ theorem norm_restrictBCF_le_seminorm (f : CkHolderLocSpace k α Ω F) {i : ℕ} 
   rw [seminorm_eq]
   exact le_add_of_le_of_nonneg hsum (NNReal.coe_nonneg _)
 
-/-- On a compact set `K ⊆ Ω`, the seminorm `p_K f` bounds the derivatives of `f` through order
-`k`. -/
+/-- On a compact set $`K \subseteq \Omega`, the seminorm $`p_K f` bounds the derivatives of
+{lean}`f` through order {lean}`k`. -/
 theorem norm_iteratedFDeriv_le_seminorm (f : CkHolderLocSpace k α Ω F) {i : ℕ} (hi : i ≤ k)
     {x : E} (hx : x ∈ K) : ‖iteratedFDeriv ℝ i f x‖ ≤ CkHolderLocSpace.seminorm K hK f :=
   ((restrictBCF K hK hi f).norm_coe_le_norm ⟨x, hx⟩).trans (norm_restrictBCF_le_seminorm K hK f hi)
 
-/-- The seminorm `p_K f` bounds the norm of the `k`-th derivative field in the bounded Hölder
-space of `K`. -/
+/-- The seminorm $`p_K f` bounds the norm of the {lean}`k`-th derivative field in the bounded Hölder
+space of {lean}`K`. -/
 theorem norm_restrictHolder_le_seminorm (f : CkHolderLocSpace k α Ω F) :
     ‖restrictHolder K hK f‖ ≤ CkHolderLocSpace.seminorm K hK f := by
   rw [seminorm_apply]
   exact le_add_of_nonneg_left (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)
 
-/-- On a compact set `K ⊆ Ω`, the seminorm `p_K f` is a Hölder constant of the `k`-th derivative. -/
+/-- On a compact set $`K \subseteq \Omega`, the seminorm $`p_K f` is a Hölder constant of the
+{lean}`k`-th derivative. -/
 theorem holderOnWith_seminorm (f : CkHolderLocSpace k α Ω F) :
     HolderOnWith (CkHolderLocSpace.seminorm K hK f).toNNReal α (iteratedFDeriv ℝ k f) K := by
   rw [← HolderWith.restrict_iff, ← coe_restrictHolder]
@@ -496,7 +515,7 @@ end Restrict
 section Topology
 
 variable (k α Ω F) in
-/-- The family of the seminorms `p_K` of the compact sets `K ⊆ Ω`. -/
+/-- The family of the seminorms $`p_K` of the compact sets $`K \subseteq \Omega`. -/
 def seminormFamily :
     SeminormFamily ℝ (CkHolderLocSpace k α Ω F) {K : Compacts E // (K : Set E) ⊆ Ω} :=
   fun K ↦ CkHolderLocSpace.seminorm K.val K.property
@@ -506,12 +525,12 @@ theorem seminormFamily_apply (K : {K : Compacts E // (K : Set E) ⊆ Ω}) :
     seminormFamily k α Ω F K = CkHolderLocSpace.seminorm K.val K.property :=
   (rfl)
 
-/-- The topology of `C^{k,α}_loc(Ω)`: the locally convex topology of the seminorms `p_K` of the
-compact sets `K ⊆ Ω`. -/
+/-- The topology of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`: the locally convex topology of the
+seminorms $`p_K` of the compact sets $`K \subseteq \Omega`. -/
 instance instTopologicalSpace : TopologicalSpace (CkHolderLocSpace k α Ω F) :=
   (seminormFamily k α Ω F).moduleFilterBasis.topology'
 
-/-- The topology of `C^{k,α}_loc(Ω)` is induced by the seminorms `p_K`. -/
+/-- The topology of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is induced by the seminorms $`p_K`. -/
 theorem withSeminorms : WithSeminorms (seminormFamily k α Ω F) :=
   ⟨rfl⟩
 
@@ -530,8 +549,8 @@ instance instIsUniformAddGroup : IsUniformAddGroup (CkHolderLocSpace k α Ω F) 
 instance instLocallyConvexSpace : LocallyConvexSpace ℝ (CkHolderLocSpace k α Ω F) :=
   (withSeminorms (k := k) (α := α) (Ω := Ω) (F := F)).toLocallyConvexSpace
 
-/-- `C^{k,α}_loc(Ω)` is T1, hence Hausdorff as a topological group: the seminorms of the points
-of `Ω` already separate elements. -/
+/-- $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is T1, hence Hausdorff as a topological group: the
+seminorms of the points of {lean}`Ω` already separate elements. -/
 instance instT1Space : T1Space (CkHolderLocSpace k α Ω F) := by
   refine (withSeminorms (k := k) (α := α) (Ω := Ω) (F := F)).T1_of_separating fun f hf ↦ ?_
   obtain ⟨x, hx, hfx⟩ : ∃ x ∈ Ω, f x ≠ 0 := by
@@ -544,8 +563,8 @@ instance instT1Space : T1Space (CkHolderLocSpace k α Ω F) := by
   rw [seminormFamily_apply] at h0
   exact norm_le_zero_iff.1 (h.trans_eq h0)
 
-/-- Convergence in `C^{k,α}_loc(Ω)` is convergence in the seminorm `p_K` of every compact set
-`K ⊆ Ω`. -/
+/-- Convergence in $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is convergence in the seminorm $`p_K` of
+every compact set $`K \subseteq \Omega`. -/
 theorem tendsto_nhds {ι : Type*} {l : Filter ι} {u : ι → CkHolderLocSpace k α Ω F}
     {f : CkHolderLocSpace k α Ω F} :
     Tendsto u l (𝓝 f) ↔ ∀ (K : Compacts E) (hK : (K : Set E) ⊆ Ω),
@@ -557,8 +576,8 @@ section Restrict
 
 variable (K : Compacts E) (hK : (K : Set E) ⊆ Ω)
 
-/-- The `i`-th derivative field, `i ≤ k`, on a compact set `K ⊆ Ω`, as a continuous linear map
-into the bounded continuous fields on `K`. -/
+/-- The {lean}`i`-th derivative field, $`i \le k`, on a compact set $`K \subseteq \Omega`, as a
+continuous linear map into the bounded continuous fields on {lean}`K`. -/
 def restrictBCFL {i : ℕ} (hi : i ≤ k) :
     CkHolderLocSpace k α Ω F →L[ℝ] (K →ᵇ (E [×i]→L[ℝ] F)) where
   toLinearMap := restrictBCFₗ K hK hi
@@ -573,8 +592,8 @@ theorem restrictBCFL_apply {i : ℕ} (hi : i ≤ k) (f : CkHolderLocSpace k α �
     restrictBCFL K hK hi f = restrictBCF K hK hi f :=
   (rfl)
 
-/-- The `k`-th derivative field on a compact set `K ⊆ Ω`, as a continuous linear map into the
-bounded Hölder space of `K`. -/
+/-- The {lean}`k`-th derivative field on a compact set $`K \subseteq \Omega`, as a continuous linear
+map into the bounded Hölder space of {lean}`K`. -/
 def restrictHolderL : CkHolderLocSpace k α Ω F →L[ℝ] HolderSpace α K (E [×k]→L[ℝ] F) where
   toLinearMap := restrictHolderₗ K hK
   cont := WithSeminorms.continuous_normedSpace_rng (HolderSpace α K (E [×k]→L[ℝ] F))
@@ -589,13 +608,13 @@ theorem restrictHolderL_apply (f : CkHolderLocSpace k α Ω F) :
     restrictHolderL K hK f = restrictHolder K hK f :=
   (rfl)
 
-/-- `restrictBCF` sends differences to differences. -/
+/-- {name}`restrictBCF` sends differences to differences. -/
 @[simp]
 theorem restrictBCF_sub {i : ℕ} (hi : i ≤ k) (f g : CkHolderLocSpace k α Ω F) :
     restrictBCF K hK hi (f - g) = restrictBCF K hK hi f - restrictBCF K hK hi g :=
   map_sub (restrictBCFL K hK hi) f g
 
-/-- `restrictHolder` sends differences to differences. -/
+/-- {name}`restrictHolder` sends differences to differences. -/
 @[simp]
 theorem restrictHolder_sub (f g : CkHolderLocSpace k α Ω F) :
     restrictHolder K hK (f - g) = restrictHolder K hK f - restrictHolder K hK g :=
@@ -603,8 +622,8 @@ theorem restrictHolder_sub (f g : CkHolderLocSpace k α Ω F) :
 
 end Restrict
 
-/-- The seminorms of the compact sets of a compact exhaustion of `Ω` already induce the topology of
-`C^{k,α}_loc(Ω)`. -/
+/-- The seminorms of the compact sets of a compact exhaustion of {lean}`Ω` already induce the
+topology of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`. -/
 theorem withSeminorms_compactExhaustion (K : CompactExhaustion Ω) :
     WithSeminorms fun n : ℕ ↦ (CkHolderLocSpace.seminorm (k := k) (α := α) (F := F)
       ⟨Subtype.val '' K n, (K.isCompact n).image continuous_subtypeVal⟩
@@ -619,14 +638,16 @@ theorem withSeminorms_compactExhaustion (K : CompactExhaustion Ω) :
   refine seminorm_mono L.val L.property _ (fun x hx ↦ ?_) f
   exact ⟨⟨x, L.property hx⟩, hn hx, rfl⟩
 
-/-- For finite-dimensional `E`, `C^{k,α}_loc(Ω)` is first countable, hence metrizable. -/
+/-- For finite-dimensional {lean}`E`, $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is first countable,
+hence metrizable. -/
 instance instFirstCountableTopology [FiniteDimensional ℝ E] :
     FirstCountableTopology (CkHolderLocSpace k α Ω F) :=
   have := Ω.isOpen.locallyCompactSpace
   (withSeminorms_compactExhaustion (CompactExhaustion.choice Ω)).firstCountableTopology
 
-/-- For finite-dimensional `E`, `C^{k,α}_loc(Ω)` is metrizable; with completeness for complete `F`
-(`TauCeti.CkHolderLocSpace.instCompleteSpace`), it is a Fréchet space. -/
+/-- For finite-dimensional {lean}`E`, $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is metrizable; with
+completeness for complete {lean}`F` ({forward}`TauCeti.CkHolderLocSpace.instCompleteSpace`), it is a
+Fréchet space. -/
 instance instMetrizableSpace [FiniteDimensional ℝ E] :
     MetrizableSpace (CkHolderLocSpace k α Ω F) :=
   have : (𝓤 (CkHolderLocSpace k α Ω F)).IsCountablyGenerated :=
@@ -637,17 +658,18 @@ end Topology
 
 /-! ### Completeness
 
-The derivative fields of a Cauchy sequence converge uniformly on compact subsets of `Ω`, in
-`K →ᵇ (E [×i]→L[ℝ] F)` and, for the top order, in the bounded Hölder space of `K`. Locally
-uniform limits of Taylor series are Taylor series
-(`HasFTaylorSeriesUpToOn.of_tendstoLocallyUniformlyOn`), so the limit fields are the derivatives
-of the limit function on `Ω`; it lies in `C^{k,α}_loc(Ω)` and is the limit in every seminorm. -/
+The derivative fields of a Cauchy sequence converge uniformly on compact subsets of $`\Omega`, in
+the space of bounded continuous maps from $`K` to the continuous $`i`-multilinear maps from $`E` to
+$`F` and, for the top order, in the bounded Hölder space of $`K`. Locally uniform limits of Taylor
+series are Taylor series ({name}`HasFTaylorSeriesUpToOn.of_tendstoLocallyUniformlyOn`), so the limit
+fields are the derivatives of the limit function on $`\Omega`; it lies in
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega)` and is the limit in every seminorm. -/
 
 section Complete
 
 variable [CompleteSpace F] {u : ℕ → CkHolderLocSpace k α Ω F}
 
-/-- The pointwise limit of the `i`-th derivatives of a sequence. -/
+/-- The pointwise limit of the {lean}`i`-th derivatives of a sequence. -/
 private def limitField (u : ℕ → CkHolderLocSpace k α Ω F) (i : ℕ) (x : E) : E [×i]→L[ℝ] F :=
   limUnder atTop fun n ↦ iteratedFDeriv ℝ i (u n) x
 
@@ -671,7 +693,8 @@ private theorem exists_tendsto_restrictBCF_eq (hu : CauchySeq u) (K : Compacts E
   exact ⟨φ, hφ, fun x ↦ tendsto_nhds_unique (((continuous_eval_const x).tendsto _).comp hφ)
     (tendsto_limitField hu hi (hK x.property))⟩
 
-/-- The limit function of a Cauchy sequence: its pointwise limit on `Ω`, and `0` off `Ω`. -/
+/-- The limit function of a Cauchy sequence: its pointwise limit on {lean}`Ω`, and $`0` off
+{lean}`Ω`. -/
 private def limitFun (u : ℕ → CkHolderLocSpace k α Ω F) : E → F :=
   (Ω : Set E).indicator fun x ↦ (limitField u 0 x).curry0
 
@@ -692,8 +715,8 @@ private theorem tendstoLocallyUniformlyOn_limitField (hu : CauchySeq u) {i : ℕ
   rw [show ⇑φ = limitField u i ∘ (↑) from funext hφG] at h
   exact tendstoUniformlyOn_iff_tendstoUniformly_comp_coe.2 h
 
-/-- The limit fields form a Taylor series of the limit function on `Ω`, as locally uniform limits
-of the Taylor series of the elements of the sequence. -/
+/-- The limit fields form a Taylor series of the limit function on {lean}`Ω`, as locally uniform
+limits of the Taylor series of the elements of the sequence. -/
 private theorem hasFTaylorSeriesUpToOn_limitFun (hu : CauchySeq u) :
     HasFTaylorSeriesUpToOn (k : ℕ∞) (limitFun u) (fun x m ↦ limitField u m x) Ω :=
   HasFTaylorSeriesUpToOn.of_tendstoLocallyUniformlyOn Ω.isOpen
@@ -727,7 +750,7 @@ private theorem holderOnWith_limitFun (hu : CauchySeq u) {K : Set E} (hKΩ : K �
   have h := ψ.holderWith ⟨x, hx⟩ ⟨y, hy⟩
   rwa [hψ, hψ] at h
 
-/-- The limit of a Cauchy sequence in `C^{k,α}_loc(Ω)`. -/
+/-- The limit of a Cauchy sequence in $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`. -/
 private def limit (hu : CauchySeq u) : CkHolderLocSpace k α Ω F where
   toFun := limitFun u
   contDiffOn' := (hasFTaylorSeriesUpToOn_limitFun hu).contDiffOn
@@ -757,8 +780,8 @@ private theorem tendsto_limit (hu : CauchySeq u) : Tendsto u atTop (𝓝 (limit 
   simp_rw [seminorm_apply]
   simpa using (tendsto_finsetSum Finset.univ fun (j : Fin k) _ ↦ hBCF j.is_lt.le).add hHolder
 
-/-- For finite-dimensional `E` and complete `F`, `C^{k,α}_loc(Ω, F)` is complete: a Fréchet
-space. -/
+/-- For finite-dimensional {lean}`E` and complete {lean}`F`,
+$`C^{k,\alpha}_{\mathrm{loc}}(\Omega, F)` is complete: a Fréchet space. -/
 instance instCompleteSpace : CompleteSpace (CkHolderLocSpace k α Ω F) := by
   have : (𝓤 (CkHolderLocSpace k α Ω F)).IsCountablyGenerated :=
     IsUniformAddGroup.uniformity_countably_generated
@@ -768,14 +791,16 @@ end Complete
 
 end CkHolderLocSpace
 
-/-! ### The inclusion of `C^{k,α}(Ω)` -/
+/-! ### The inclusion of $`C^{k,\alpha}(\Omega)` -/
 
 namespace CkHolderSpaceOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ} {α : ℝ≥0} {Ω : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- An element of `C^{k,α}(Ω)` as an element of `C^{k,α}_loc(Ω)`: its extension by zero. -/
+/-- An element of $`C^{k,\alpha}(\Omega)` as an element of $`C^{k,\alpha}_{\mathrm{loc}}(\Omega)`:
+its extension by zero.
+-/
 private def toCkHolderLocSpace (f : CkHolderSpaceOn k α Ω F) : CkHolderLocSpace k α Ω F :=
   CkHolderLocSpace.ofContDiffOn f.extend f.contDiffOn_extend
     fun _ hKΩ _ ↦ ⟨_, f.holderOnWith_iteratedFDeriv_extend.mono hKΩ⟩
@@ -789,8 +814,8 @@ private theorem iteratedFDeriv_toCkHolderLocSpace (f : CkHolderSpaceOn k α Ω F
     _root_.iteratedFDeriv ℝ i (toCkHolderLocSpace f) x = _root_.iteratedFDeriv ℝ i f.extend x :=
   CkHolderLocSpace.iteratedFDeriv_ofContDiffOn i hx
 
-/-- The seminorm `p_K` of a compact set `K ⊆ Ω` of the inclusion of `f ∈ C^{k,α}(Ω)` is at most
-`(k + 2) ‖f‖`. -/
+/-- The seminorm $`p_K` of a compact set $`K \subseteq \Omega` of the inclusion of
+$`f \in C^{k,\alpha}(\Omega)` is at most $`(k + 2) \|f\|`. -/
 private theorem seminorm_toCkHolderLocSpace_le (K : Compacts E) (hK : (K : Set E) ⊆ Ω)
     (f : CkHolderSpaceOn k α Ω F) :
     CkHolderLocSpace.seminorm K hK (toCkHolderLocSpace f) ≤ (k + 2) * ‖f‖ := by
@@ -817,7 +842,7 @@ private theorem seminorm_toCkHolderLocSpace_le (K : Compacts E) (hK : (K : Set E
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-/-- `toCkHolderLocSpace` as a linear map. -/
+/-- {name}`toCkHolderLocSpace` as a linear map. -/
 private def toCkHolderLocSpaceₗ : CkHolderSpaceOn k α Ω F →ₗ[ℝ] CkHolderLocSpace k α Ω F where
   toFun := toCkHolderLocSpace
   map_add' f g := CkHolderLocSpace.ext fun x hx ↦ by
@@ -826,8 +851,8 @@ private def toCkHolderLocSpaceₗ : CkHolderSpaceOn k α Ω F →ₗ[ℝ] CkHold
     simp only [toCkHolderLocSpace_apply_of_mem _ hx, FunLike.coe_smul, Pi.smul_apply, coe_smul,
       RingHom.id_apply]
 
-/-- The inclusion `C^{k,α}(Ω) → C^{k,α}_loc(Ω)`, sending an element to its extension by zero, as a
-continuous linear map. -/
+/-- The inclusion $`C^{k,\alpha}(\Omega) \to C^{k,\alpha}_{\mathrm{loc}}(\Omega)`, sending an
+element to its extension by zero, as a continuous linear map. -/
 def toCkHolderLocSpaceCLM : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderLocSpace k α Ω F where
   toLinearMap := toCkHolderLocSpaceₗ
   cont := WithSeminorms.continuous_normedSpace_dom (CkHolderSpaceOn k α Ω F)
@@ -836,19 +861,21 @@ def toCkHolderLocSpaceCLM : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderLocSpace
         smul_eq_mul, CkHolderLocSpace.seminormFamily_apply]
       exact_mod_cast seminorm_toCkHolderLocSpace_le K.val K.property f⟩
 
-/-- The inclusion `C^{k,α}(Ω) → C^{k,α}_loc(Ω)` does not change the values on `Ω`. -/
+/-- The inclusion $`C^{k,\alpha}(\Omega) \to C^{k,\alpha}_{\mathrm{loc}}(\Omega)` does not change
+the values on {lean}`Ω`. -/
 @[simp]
 theorem toCkHolderLocSpaceCLM_apply_of_mem (f : CkHolderSpaceOn k α Ω F) {x : E} (hx : x ∈ Ω) :
     toCkHolderLocSpaceCLM f x = f ⟨x, hx⟩ :=
   toCkHolderLocSpace_apply_of_mem f hx
 
-/-- The inclusion `C^{k,α}(Ω) → C^{k,α}_loc(Ω)` does not change the derivatives on `Ω`. -/
+/-- The inclusion $`C^{k,\alpha}(\Omega) \to C^{k,\alpha}_{\mathrm{loc}}(\Omega)` does not change
+the derivatives on {lean}`Ω`. -/
 theorem iteratedFDeriv_toCkHolderLocSpaceCLM (f : CkHolderSpaceOn k α Ω F) (i : Fin (k + 1))
     {x : E} (hx : x ∈ Ω) :
     _root_.iteratedFDeriv ℝ i (toCkHolderLocSpaceCLM f) x = f.iteratedFDeriv i ⟨x, hx⟩ :=
   (iteratedFDeriv_toCkHolderLocSpace f i hx).trans (f.iteratedFDeriv_extend i ⟨x, hx⟩)
 
-/-- The inclusion `C^{k,α}(Ω) → C^{k,α}_loc(Ω)` is injective. -/
+/-- The inclusion $`C^{k,\alpha}(\Omega) \to C^{k,\alpha}_{\mathrm{loc}}(\Omega)` is injective. -/
 theorem toCkHolderLocSpaceCLM_injective :
     Function.Injective (toCkHolderLocSpaceCLM (k := k) (α := α) (Ω := Ω) (F := F)) :=
   fun f g h ↦ ext fun x ↦ by

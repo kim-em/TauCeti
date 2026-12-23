@@ -8,33 +8,38 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import TauCeti.LinearAlgebra.LinearIndependent.SpanEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spans of orthonormal subfamilies
 
-For a finite-index orthonormal basis and a set of indices, `spanIndices` is the
-subspace spanned by the corresponding basis vectors.
+For a finite-index orthonormal basis and a set of indices,
+{forward (full := OrthonormalBasis.spanIndices)}`spanIndices` is the subspace spanned by the
+corresponding basis vectors.
 
 ## Main results
 
-* `OrthonormalBasis.spanIndices_eq_span`: the explicit span characterization.
-* `OrthonormalBasis.span_range_comp_subtypeVal_eq_spanIndices`: the restriction
-  `b ∘ (↑) : s → E` of the basis to the coordinate block `s`, an orthonormal family by
-  `Orthonormal.comp`, spans the selected subspace.
-* `OrthonormalBasis.spanIndices_mono`: monotonicity under index-set inclusion.
-* `OrthonormalBasis.mem_spanIndices_of_mem`: selected basis vectors belong to the span.
-* `OrthonormalBasis.mem_spanIndices_iff`: membership means coordinates vanish
+* {forward}`OrthonormalBasis.spanIndices_eq_span`: the explicit span characterization.
+* {forward}`OrthonormalBasis.span_range_comp_subtypeVal_eq_spanIndices`: the restriction
+  $`b \circ (\uparrow) : s \to E` of the basis to the coordinate block $`s`, an orthonormal family
+  by {name}`Orthonormal.comp`, spans the selected subspace.
+* {forward}`OrthonormalBasis.spanIndices_mono`: monotonicity under index-set inclusion.
+* {forward}`OrthonormalBasis.mem_spanIndices_of_mem`: selected basis vectors belong to the span.
+* {forward}`OrthonormalBasis.mem_spanIndices_iff`: membership means coordinates vanish
   outside the selected indices.
-* `OrthonormalBasis.finrank_spanIndices_set`: dimension as set cardinality.
-* `OrthonormalBasis.finrank_spanIndices`: the dimension for a finset of indices.
-* `OrthonormalBasis.orthogonal_spanIndices`: orthogonal complement by index complement.
+* {forward}`OrthonormalBasis.finrank_spanIndices_set`: dimension as set cardinality.
+* {forward}`OrthonormalBasis.finrank_spanIndices`: the dimension for a finset of indices.
+* {forward}`OrthonormalBasis.orthogonal_spanIndices`: orthogonal complement by index complement.
 
 ## Source
 
-Adapted from `ForTauCeti/Analysis/InnerProductSpace/BasisSpan.lean` in the
-[AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
-(Kitware, Inc.; Apache-2.0). The selected-span construction originates in the
-Courant--Fischer development.
+Adapted from
+[ForTauCeti/Analysis/InnerProductSpace/BasisSpan.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/BasisSpan.lean)
+in the [AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
+(Kitware, Inc.; Apache-2.0). The selected-span construction originates in the Courant--Fischer
+development.
 -/
 
 public section
@@ -47,19 +52,19 @@ open scoped InnerProductSpace
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [Fintype ι]
 
-/-- The subspace spanned by the orthonormal basis vectors `b i` for indices
-`i ∈ s`. -/
+/-- The subspace spanned by the orthonormal basis vectors $`b(i)` for indices
+$`i \in s`. -/
 noncomputable def spanIndices (b : OrthonormalBasis ι 𝕜 E) (s : Set ι) :
     Submodule 𝕜 E :=
   Submodule.span 𝕜 (b '' s)
 
 /-- The selected subspace is the span of its basis vectors.
-Use this identity to apply `Submodule.span`'s induction or universal property. -/
+Use this identity to apply {name}`Submodule.span`'s induction or universal property. -/
 theorem spanIndices_eq_span (b : OrthonormalBasis ι 𝕜 E) (s : Set ι) :
     b.spanIndices s = Submodule.span 𝕜 (b '' s) := (rfl)
 
-/-- The basis vectors indexed by the coordinate block `s`, as a family indexed by `s`, span the
-selected subspace. -/
+/-- The basis vectors indexed by the coordinate block {lean}`s`, as a family indexed by {lean}`s`,
+span the selected subspace. -/
 theorem span_range_comp_subtypeVal_eq_spanIndices (b : OrthonormalBasis ι 𝕜 E) (s : Set ι) :
     Submodule.span 𝕜 (Set.range (b ∘ ((↑) : s → ι))) = b.spanIndices s := by
   rw [spanIndices_eq_span, Set.range_comp, Subtype.range_coe]
@@ -104,7 +109,7 @@ theorem finrank_spanIndices (b : OrthonormalBasis ι 𝕜 E) (s : Finset ι) :
     finrank 𝕜 (b.spanIndices ↑s) = s.card := by
   rw [b.finrank_spanIndices_set, Set.ncard_coe_finset]
 
-/-- The span of the basis vectors with index below `n` has rank at most `n`. -/
+/-- The span of the basis vectors with index below {lean}`n` has rank at most {lean}`n`. -/
 theorem rank_spanIndices_val_lt_le {m : ℕ} (b : OrthonormalBasis (Fin m) 𝕜 E) (n : ℕ) :
     Module.rank 𝕜 (b.spanIndices ↑({i | (i : ℕ) < n} : Finset (Fin m))) ≤ n := by
   let := Module.Finite.of_basis b.toBasis
@@ -141,7 +146,7 @@ theorem starProjection_spanIndices_apply_self (b : OrthonormalBasis ι 𝕜 E) (
   · rw [ite_eq_right hj, Submodule.starProjection_apply_eq_zero_iff, b.orthogonal_spanIndices]
     exact b.mem_spanIndices_of_mem hj
 
-/-- A vector orthogonal to the first `n` basis vectors lies in the remaining span. -/
+/-- A vector orthogonal to the first {lean}`n` basis vectors lies in the remaining span. -/
 theorem mem_spanIndices_le_of_mem_orthogonal {m : ℕ} (b : OrthonormalBasis (Fin m) 𝕜 E)
     {n : ℕ} {x : E}
     (hx : x ∈ (b.spanIndices ↑({i | (i : ℕ) < n} : Finset (Fin m)))ᗮ) :

@@ -17,57 +17,63 @@ import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Reparam
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opial's inequality
 
-If `g` is absolutely continuous on `[0, a]` with `g 0 = 0`, then
+If $`g` is absolutely continuous on $`[0, a]` with $`g(0) = 0`, then
 
-`∫₀^a |g g'| ≤ (a / 2) ∫₀^a g'²`,
+$`\int_0^a |g g'| \le \frac{a}{2} \int_0^a g'^2`,
 
-and if `f` is absolutely continuous on `[0, h]` with `f 0 = f h = 0`, then
+and if $`f` is absolutely continuous on $`[0, h]` with $`f(0) = f(h) = 0`, then
 
-`∫₀^h |f f'| ≤ (h / 4) ∫₀^h f'²`.
+$`\int_0^h |f f'| \le \frac{h}{4} \int_0^h f'^2`.
 
-The integrals are lower Lebesgue integrals over `(0, a]` and `(0, h]`, so no integrability
-hypothesis on `g'²` is needed; for `a ≤ 0` or `h ≤ 0` both sides vanish. Equality holds in the
-first inequality exactly when `g x = c x` on `[0, a]` for some real `c`, and in the second exactly
-when `f x = c min(x, h - x)` on `[0, h]`. Equality forces `∫₀^a g'²` to be finite, since the left
-sides are always finite; for `a ≤ 0` or `h ≤ 0` both sides of each equivalence hold.
+The integrals are lower Lebesgue integrals over $`(0, a]` and $`(0, h]`, so no integrability
+hypothesis on $`g'^2` is needed; for $`a \le 0` or $`h \le 0` both sides vanish. Equality holds in
+the first inequality exactly when $`g(x) = c x` on $`[0, a]` for some real $`c`, and in the second
+exactly when $`f(x) = c \min(x, h - x)` on $`[0, h]`. Equality forces $`\int_0^a g'^2` to be finite,
+since the left sides are always finite; for $`a \le 0` or $`h \le 0` both sides of each equivalence
+hold.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.opial_half`: Opial's inequality for a function vanishing at `0`.
-* `AbsolutelyContinuousOnInterval.opial_half_eq_iff`: its equality case, the linear functions.
-* `AbsolutelyContinuousOnInterval.opial`: Opial's inequality for a function vanishing at both
-  endpoints.
-* `AbsolutelyContinuousOnInterval.opial_eq_iff`: its equality case, the multiples of the tent
-  function `min x (h - x)`.
+* {forward}`AbsolutelyContinuousOnInterval.opial_half`: Opial's inequality for a function vanishing
+  at $`0`.
+* {forward}`AbsolutelyContinuousOnInterval.opial_half_eq_iff`: its equality case, the linear
+  functions.
+* {forward}`AbsolutelyContinuousOnInterval.opial`: Opial's inequality for a function vanishing at
+  both endpoints.
+* {forward}`AbsolutelyContinuousOnInterval.opial_eq_iff`: its equality case, the multiples of the
+  tent function $`\min(x, h - x)`.
 
 ## Proof route
 
-Mallows' proof. With `H x = ∫₀ˣ |g'|`, `|g| ≤ H` on `[0, a]`
-(`AbsolutelyContinuousOnInterval.norm_sub_le_integral_norm_deriv_sub`), so
-`∫₀^a |g g'| ≤ ∫₀^a H |g'| = H(a)² / 2` (`IntervalIntegrable.integral_mul_pow_integral`), and
-`H(a)² ≤ a ∫₀^a g'²` by the Cauchy–Schwarz inequality (`MeasureTheory.sq_lintegral_le`).
-Opial's inequality applies the one-endpoint form on `[0, h / 2]` to `f` and to `y ↦ f (h - y)`,
-which is absolutely continuous (`AbsolutelyContinuousOnInterval.comp_affine`); the reflection
-`y ↦ h - y`, which preserves Lebesgue measure
-(`MeasureTheory.Measure.measurePreserving_sub_left`), moves the second half of `(0, h]` onto
-`(0, h / 2]`
-(`MeasureTheory.MeasurePreserving.setLIntegral_comp_preimage_emb`).
+Mallows' proof. With $`H(x) = \int_0^x |g'|`, $`|g| \le H` on $`[0, a]`
+({name}`AbsolutelyContinuousOnInterval.norm_sub_le_integral_norm_deriv_sub`), so
+$`\int_0^a |g g'| \le \int_0^a H |g'| = H(a)^2 / 2`
+({name}`IntervalIntegrable.integral_mul_pow_integral`), and $`H(a)^2 \le a \int_0^a g'^2` by the
+Cauchy–Schwarz inequality ({name}`MeasureTheory.sq_lintegral_le`). Opial's inequality applies the
+one-endpoint form on $`[0, h / 2]` to $`f` and to $`y \mapsto f (h - y)`, which is absolutely
+continuous ({name}`AbsolutelyContinuousOnInterval.comp_affine`); the reflection $`y \mapsto h - y`,
+which preserves Lebesgue measure ({name}`MeasureTheory.Measure.measurePreserving_sub_left`), moves
+the second half of $`(0, h]` onto $`(0, h / 2]`
+({name}`MeasureTheory.MeasurePreserving.setLIntegral_comp_preimage_emb`).
 
-For the equality case, equality in the Cauchy–Schwarz step makes `|g'|` a.e. equal to its average
-`k = H(a) / a` (`MeasureTheory.MemLp.sq_integral_eq_measureReal_univ_mul_integral_sq_iff`), so
-`H x = k x`. If `k = 0`, the majorant gives `g = 0`. If `k ≠ 0`, the factor `|g'| = k` cancels from
-equality in the first step, which gives `|g| = H` a.e., hence everywhere on `[0, a]` by continuity.
-In both cases `|g x| = k x` on `[0, a]`, and `g x = ± k x` there by continuity
-(`ContinuousOn.forall_eq_mul_or_forall_eq_neg_mul_of_abs_eq_mul`). For Opial's
-inequality, equality forces equality on both halves, and the two linear pieces agree at `h / 2`.
+For the equality case, equality in the Cauchy–Schwarz step makes $`|g'|` a.e. equal to its average
+$`k = H(a) / a` ({name}`MeasureTheory.MemLp.sq_integral_eq_measureReal_univ_mul_integral_sq_iff`),
+so $`H(x) = k x`. If $`k = 0`, the majorant gives $`g = 0`. If $`k \ne 0`, the factor $`|g'| = k`
+cancels from equality in the first step, which gives $`|g| = H` a.e., hence everywhere on $`[0, a]`
+by continuity. In both cases $`|g(x)| = k x` on $`[0, a]`, and $`g x = \pm k x` there by continuity
+({name}`ContinuousOn.forall_eq_mul_or_forall_eq_neg_mul_of_abs_eq_mul`). For Opial's inequality,
+equality forces equality on both halves, and the two linear pieces agree at $`h / 2`.
 
 ## References
 
-* D. S. Mitrinović, *Analytic Inequalities*, Grundlehren 165, Springer, Berlin, 1970, §2.23.2,
+* D. S. Mitrinović, _Analytic Inequalities_, Grundlehren 165, Springer, Berlin, 1970, §2.23.2,
   Theorems 1, 2 and 2′, p. 154; Mallows' proof, p. 155.
 -/
 
@@ -157,9 +163,9 @@ private theorem ofReal_sq_integral_abs_deriv_div_two_le (ha : 0 ≤ a) :
         rw [← mul_assoc, ← ENNReal.ofReal_mul (by norm_num)]
         ring_nf
 
-/-- **Opial's inequality with one endpoint.** If `g` is absolutely continuous on `[0, a]` and
-`g 0 = 0`, then `∫₀^a |g g'| ≤ (a / 2) ∫₀^a g'²`, the integrals being lower integrals over
-`(0, a]`. -/
+/-- *Opial's inequality with one endpoint.* If {lean}`g` is absolutely continuous on $`[0, a]` and
+{lean}`g 0 = 0`, then $`\int_0^a |g g'| \le \frac{a}{2} \int_0^a g'^2`, the integrals being lower
+integrals over $`(0, a]`. -/
 theorem opial_half (hg : AbsolutelyContinuousOnInterval g 0 a) (hg0 : g 0 = 0) :
     ∫⁻ x in Ioc 0 a, ‖g x * deriv g x‖ₑ ≤
       ENNReal.ofReal (a / 2) * ∫⁻ x in Ioc 0 a, ‖deriv g x‖ₑ ^ 2 := by
@@ -290,9 +296,9 @@ private theorem opial_half_eq_of_eq_mul {c : ℝ} (hgc : ∀ x ∈ Icc 0 a, g x 
   rw [hleft, hright]
   ring
 
-/-- **The equality case of Opial's inequality with one endpoint.** If `g` is absolutely
-continuous on `[0, a]` and `g 0 = 0`, then `∫₀^a |g g'| = (a / 2) ∫₀^a g'²` if and only if
-`g x = c x` on `[0, a]` for some real `c`. For `a ≤ 0` both sides hold. -/
+/-- *The equality case of Opial's inequality with one endpoint.* If {lean}`g` is absolutely
+continuous on $`[0, a]` and {lean}`g 0 = 0`, then $`\int_0^a |g g'| = \frac{a}{2} \int_0^a g'^2` if
+and only if $`g(x) = c x` on $`[0, a]` for some real $`c`. For $`a \le 0` both sides hold. -/
 theorem opial_half_eq_iff (hg : AbsolutelyContinuousOnInterval g 0 a) (hg0 : g 0 = 0) :
     ∫⁻ x in Ioc 0 a, ‖g x * deriv g x‖ₑ =
       ENNReal.ofReal (a / 2) * ∫⁻ x in Ioc 0 a, ‖deriv g x‖ₑ ^ 2 ↔
@@ -355,8 +361,9 @@ private theorem opial_split :
     hrefl, hrefl', hquarter, mul_add]
   exact ⟨rfl, rfl⟩
 
-/-- **Opial's inequality.** If `f` is absolutely continuous on `[0, h]` and `f 0 = f h = 0`, then
-`∫₀^h |f f'| ≤ (h / 4) ∫₀^h f'²`, the integrals being lower integrals over `(0, h]`. -/
+/-- *Opial's inequality.* If {lean}`f` is absolutely continuous on $`[0, h]` and $`f(0) = f(h) = 0`,
+then $`\int_0^h |f f'| \le \frac{h}{4} \int_0^h f'^2`, the integrals being lower integrals over
+$`(0, h]`. -/
 theorem opial (hf : AbsolutelyContinuousOnInterval f 0 h) (hf0 : f 0 = 0) (hfh : f h = 0) :
     ∫⁻ x in Ioc 0 h, ‖f x * deriv f x‖ₑ ≤
       ENNReal.ofReal (h / 4) * ∫⁻ x in Ioc 0 h, ‖deriv f x‖ₑ ^ 2 := by
@@ -365,9 +372,9 @@ theorem opial (hf : AbsolutelyContinuousOnInterval f 0 h) (hf0 : f 0 = 0) (hfh :
   exact add_le_add (opial_half (absolutelyContinuousOnInterval_half hf) hf0)
     (opial_half (absolutelyContinuousOnInterval_sub_half hf) (by simpa using hfh))
 
-/-- **The equality case of Opial's inequality.** If `f` is absolutely continuous on `[0, h]` and
-`f 0 = f h = 0`, then `∫₀^h |f f'| = (h / 4) ∫₀^h f'²` if and only if `f x = c min(x, h - x)` on
-`[0, h]` for some real `c`. For `h ≤ 0` both sides hold. -/
+/-- *The equality case of Opial's inequality.* If {lean}`f` is absolutely continuous on $`[0, h]`
+and $`f(0) = f(h) = 0`, then $`\int_0^h |f f'| = \frac{h}{4} \int_0^h f'^2` if and only if
+$`f(x) = c \min(x, h - x)` on $`[0, h]` for some real $`c`. For $`h \le 0` both sides hold. -/
 theorem opial_eq_iff (hf : AbsolutelyContinuousOnInterval f 0 h) (hf0 : f 0 = 0)
     (hfh : f h = 0) :
     ∫⁻ x in Ioc 0 h, ‖f x * deriv f x‖ₑ =

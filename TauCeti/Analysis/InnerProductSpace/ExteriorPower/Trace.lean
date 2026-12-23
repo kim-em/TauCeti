@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 public import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered-pair contractions on the exterior square
 
-For an orthonormal basis `b`, the wedges `b i ∧ b j` indexed by all ordered pairs form a
+For an orthonormal basis $`b`, the wedges $`b i \land b j` indexed by all ordered pairs form a
 redundant family: each increasing pair occurs twice, with opposite signs, and diagonal wedges
-vanish. Consequently their rank-one operators sum to twice the identity on `Λ² E`.
+vanish. Consequently their rank-one operators sum to twice the identity on $`\Lambda^2 E`.
 
 This gives a trace formula using all ordered pairs instead of the increasing pairs indexing
-Mathlib's `OrthonormalBasis.exteriorPower`. It applies to arbitrary endomorphisms, without a
+Mathlib's {name}`OrthonormalBasis.exteriorPower`. It applies to arbitrary endomorphisms, without a
 self-adjointness assumption, and fixes the factor of two in curvature contractions.
 
 Evaluated on a two-vector, the same identity gives its coordinates over all ordered pairs,
-`∑ₚ ∑_q ⟪x, bₚ ∧ b_q⟫ • (bₚ ∧ b_q) = 2 • x` (`OrthonormalBasis.sum_sum_inner_smul_ιMulti_two`),
-and the inner product `∑ₚ ∑_q ⟪x, bₚ ∧ b_q⟫ ⟪y, bₚ ∧ b_q⟫ = 2 ⟪x, y⟫`
-(`OrthonormalBasis.sum_sum_inner_ιMulti_two_mul_inner_ιMulti_two`). Through the skew endomorphism
-`A_X = TauCeti.twoVectorContraction X`, the latter says that the inner product of `⋀² E` is the
-trace form `-½ tr (A_X A_Y)` of the orthogonal Lie algebra
-(`TauCeti.trace_twoVectorContraction_mul_twoVectorContraction`).
+$`\sum_p \sum_q \langle x, b_p \wedge b_q \rangle \cdot (b_p \wedge b_q) = 2 \cdot x`
+({forward}`OrthonormalBasis.sum_sum_inner_smul_ιMulti_two`), and the inner product
+$`\sum_p \sum_q \langle x, b_p \wedge b_q \rangle \langle y, b_p \wedge b_q \rangle = 2 \langle x, y \rangle`
+({forward}`OrthonormalBasis.sum_sum_inner_ιMulti_two_mul_inner_ιMulti_two`). Through the skew
+endomorphism $`A_X` = {forward}`TauCeti.twoVectorContraction` $`X`, the latter says that the inner
+product of $`\bigwedge^2 E` is the trace form $`-\frac{1}{2} \operatorname{tr}(A_X A_Y)` of the
+orthogonal Lie algebra ({forward}`TauCeti.trace_twoVectorContraction_mul_twoVectorContraction`).
 -/
 
 public section
@@ -84,15 +88,18 @@ theorem sum_inner_ιMulti_two_eq_two_mul_trace (b : OrthonormalBasis ι ℝ E)
     LinearMap.comp_smul, LinearMap.comp_id, map_smul, smul_eq_mul,
     real_inner_comm] using h
 
-/-- **Coordinates of a two-vector over all ordered pairs.** For an orthonormal basis `b` of `E`,
-`∑ₚ ∑_q ⟪x, bₚ ∧ b_q⟫ • (bₚ ∧ b_q) = 2 • x`: each unordered pair `{p, q}` contributes twice. -/
+/-- *Coordinates of a two-vector over all ordered pairs.* For an orthonormal basis {lean}`b` of
+{lean}`E`, $`\sum_p \sum_q \langle x, b_p \wedge b_q \rangle \cdot (b_p \wedge b_q) = 2 \cdot x`:
+each unordered pair $`\{p, q\}` contributes twice. -/
 theorem sum_sum_inner_smul_ιMulti_two (b : OrthonormalBasis ι ℝ E) (x : ⋀[ℝ]^2 E) :
     ∑ p, ∑ q, ⟪x, ιMulti ℝ 2 ![b p, b q]⟫ • ιMulti ℝ 2 ![b p, b q] = (2 : ℝ) • x := by
   simpa [LinearMap.sum_apply, InnerProductSpace.rankOne_apply, real_inner_comm] using
     LinearMap.congr_fun b.sum_rankOne_ιMulti_two x
 
-/-- **The inner product of two-vectors in coordinates over all ordered pairs.** For an orthonormal
-basis `b` of `E`, `∑ₚ ∑_q ⟪x, bₚ ∧ b_q⟫ ⟪y, bₚ ∧ b_q⟫ = 2 ⟪x, y⟫`. -/
+/-- *The inner product of two-vectors in coordinates over all ordered pairs.* For an orthonormal
+basis {lean}`b` of {lean}`E`,
+$`\sum_p \sum_q \langle x, b_p \wedge b_q \rangle \langle y, b_p \wedge b_q \rangle = 2 \langle x, y \rangle`.
+-/
 theorem sum_sum_inner_ιMulti_two_mul_inner_ιMulti_two (b : OrthonormalBasis ι ℝ E)
     (x y : ⋀[ℝ]^2 E) :
     ∑ p, ∑ q, ⟪x, ιMulti ℝ 2 ![b p, b q]⟫ * ⟪y, ιMulti ℝ 2 ![b p, b q]⟫ = 2 * ⟪x, y⟫ := by
@@ -109,8 +116,9 @@ open exteriorPower
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The inner product of bivectors is the trace form of `so(V)`**:
-`tr (A_X A_Y) = -2 ⟪X, Y⟫`, that is `⟪X, Y⟫ = -½ tr (A_X A_Y)`. -/
+/-- *The inner product of bivectors is the trace form of $`\operatorname{so}(V)`*:
+$`\operatorname{tr}(A_X A_Y) = -2 \langle X, Y \rangle`, that is
+$`\langle X, Y \rangle = -\frac{1}{2} \operatorname{tr}(A_X A_Y)`. -/
 theorem trace_twoVectorContraction_mul_twoVectorContraction (X Y : ⋀[ℝ]^2 V) :
     LinearMap.trace ℝ V (twoVectorContraction X * twoVectorContraction Y) = -2 * ⟪X, Y⟫ := by
   let b := stdOrthonormalBasis ℝ V

@@ -10,39 +10,48 @@ public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Least
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `k`-volume growth of a linear map
+# The $`k`-volume growth of a linear map
 
-For a continuous linear map `B : E →L[ℝ] F` between finite-dimensional real inner product spaces,
-`ContinuousLinearMap.wedgeNorm k B` is the operator norm `‖⋀ᵏB‖` of the `k`-th exterior power
-`exteriorPower.map k B` on Mathlib's inner product spaces `⋀[ℝ]^k E` and `⋀[ℝ]^k F`. It is the
-largest factor by which `B` multiplies `k`-dimensional volumes, and it is the product
-`σ₀(B) ⋯ σ_{k-1}(B)` of the `k` largest singular values of `B`
-(`LinearMap.norm_exteriorPower_map_eq_prod_singularValues`). This file records the consequences of
-that product formula used for volume growth along linear cocycles.
+For a continuous linear map $`B : E \to F` between finite-dimensional real inner product spaces,
+{forward}`ContinuousLinearMap.wedgeNorm` applied to $`k` and $`B` is the operator norm
+$`\|\bigwedge^k B\|` of the $`k`-th exterior power {name}`exteriorPower.map` applied to $`k` and
+$`B` on Mathlib's inner product spaces $`\bigwedge^k_{\mathbb{R}} E` and
+$`\bigwedge^k_{\mathbb{R}} F`. It is the largest factor by which $`B` multiplies $`k`-dimensional
+volumes, and it is the product $`\sigma_0(B) \cdots \sigma_{k-1}(B)` of the $`k` largest singular
+values of $`B` ({name}`LinearMap.norm_exteriorPower_map_eq_prod_singularValues`). This file records
+the consequences of that product formula used for volume growth along linear cocycles.
 
 ## Main results
 
-* `ContinuousLinearMap.wedgeNorm_eq_prod_singularValues`: `‖⋀ᵏB‖ = ∏_{i < k} σᵢ(B)`.
-* `ContinuousLinearMap.wedgeNorm_one`: `‖⋀¹B‖ = ‖B‖`, and
-  `ContinuousLinearMap.wedgeNorm_le_norm_pow`: `‖⋀ᵏB‖ ≤ ‖B‖ᵏ`.
-* `ContinuousLinearMap.wedgeNorm_finrank_eq_normDet`: `‖⋀ᵈB‖ = normDet B` for `d = dim E`, and
-  `ContinuousLinearMap.wedgeNorm_finrank`: `‖⋀ᵈB‖ = |det B|` for an endomorphism.
-* `ContinuousLinearMap.wedgeNorm_mul_wedgeNorm_le_sq`: the log-concavity
-  `‖⋀ᵏB‖ ‖⋀ᵏ⁺²B‖ ≤ ‖⋀ᵏ⁺¹B‖²`.
-* `ContinuousLinearMap.wedgeNorm_pos_iff`: `0 < ‖⋀ᵏB‖` exactly when `k` is at most the rank of
-  `B`, and `ContinuousLinearMap.wedgeNorm_pos`: an injective `B` has `0 < ‖⋀ᵏB‖` for `k ≤ dim E`.
-* `ContinuousLinearMap.abs_log_wedgeNorm_le`: `|log ‖⋀ᵏB‖| ≤ k (log⁺ ‖B‖ + log⁺ ‖B'‖)` for a left
-  inverse `B'` of `B`.
-* `ContinuousLinearMap.wedgeNorm_finrank_sub_one_mul_minimalStretch`: the least singular value
-  times `‖⋀ᵈ⁻¹B‖` is `‖⋀ᵈB‖`, for `d = dim E > 0`; hence
-  `ContinuousLinearMap.log_inv_norm_inverse_eq_sub`: `log ‖B⁻¹‖⁻¹ = log ‖⋀ᵈB‖ - log ‖⋀ᵈ⁻¹B‖` for
-  an invertible endomorphism.
+* {forward}`ContinuousLinearMap.wedgeNorm_eq_prod_singularValues`:
+  $`\|\bigwedge^k B\| = \prod_{i < k} \sigma_i(B)`.
+* {forward}`ContinuousLinearMap.wedgeNorm_one`: $`\|\bigwedge^1 B\| = \|B\|`, and
+  {forward}`ContinuousLinearMap.wedgeNorm_le_norm_pow`: $`\|\bigwedge^k B\| \le \|B\|^k`.
+* {forward}`ContinuousLinearMap.wedgeNorm_finrank_eq_normDet`:
+  $`\|\bigwedge^d B\| = \operatorname{normDet}(B)` for $`d = \dim E`, and
+  {forward}`ContinuousLinearMap.wedgeNorm_finrank`: $`\|\bigwedge^d B\| = |\det B|` for an
+  endomorphism.
+* {forward}`ContinuousLinearMap.wedgeNorm_mul_wedgeNorm_le_sq`: the log-concavity
+  $`\|\bigwedge^k B\| \, \|\bigwedge^{k+2} B\| \le \|\bigwedge^{k+1} B\|^2`.
+* {forward}`ContinuousLinearMap.wedgeNorm_pos_iff`: $`0 < \|\bigwedge^k B\|` exactly when $`k` is at
+  most the rank of $`B`, and {forward}`ContinuousLinearMap.wedgeNorm_pos`: an injective $`B` has
+  $`0 < \|\bigwedge^k B\|` for $`k \le \dim E`.
+* {forward}`ContinuousLinearMap.abs_log_wedgeNorm_le`:
+  $`|\log \|\bigwedge^k B\|| \le k (\log^+ \|B\| + \log^+ \|B'\|)` for a left inverse $`B'` of $`B`.
+* {forward}`ContinuousLinearMap.wedgeNorm_finrank_sub_one_mul_minimalStretch`: the least singular
+  value times $`\|\bigwedge^{d-1} B\|` is $`\|\bigwedge^d B\|`, for $`d = \dim E > 0`; hence
+  {forward}`ContinuousLinearMap.log_inv_norm_inverse_eq_sub`:
+  $`\log \|B^{-1}\|^{-1} = \log \|\bigwedge^d B\| - \log \|\bigwedge^{d-1} B\|` for an invertible
+  endomorphism.
 
 ## References
 
-* L. Barreira, *Lyapunov Exponents*, Birkhäuser, 2017, (7.1) and (7.2), pp. 137–138.
+* L. Barreira, _Lyapunov Exponents_, Birkhäuser, 2017, (7.1) and (7.2), pp. 137–138.
 -/
 
 public section
@@ -57,18 +66,21 @@ namespace ContinuousLinearMap
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The `k`-volume growth `‖⋀ᵏB‖` of a continuous linear map `B` between finite-dimensional real
-inner product spaces: the operator norm of its `k`-th exterior power `exteriorPower.map k B`, for
-Mathlib's inner products on `⋀[ℝ]^k E` and `⋀[ℝ]^k F`. -/
+/-- The {lean}`k`-volume growth $`\|\bigwedge^k B\|` of a continuous linear map {lean}`B` between
+finite-dimensional real inner product spaces: the operator norm of its {lean}`k`-th exterior power
+{name}`exteriorPower.map` applied to $`k` and $`B`, for Mathlib's inner products on {lean}`⋀[ℝ]^k E`
+and {lean}`⋀[ℝ]^k F`. -/
 def wedgeNorm (k : ℕ) (B : E →L[ℝ] F) : ℝ :=
   ‖LinearMap.toContinuousLinearMap (exteriorPower.map k (B : E →ₗ[ℝ] F))‖
 
-/-- Unfolding `wedgeNorm`: the operator norm of `exteriorPower.map k B`. -/
+/-- Unfolding {name}`wedgeNorm`: the operator norm of {name}`exteriorPower.map` applied to $`k` and
+$`B`. -/
 theorem wedgeNorm_def (k : ℕ) (B : E →L[ℝ] F) :
     wedgeNorm k B = ‖LinearMap.toContinuousLinearMap (exteriorPower.map k (B : E →ₗ[ℝ] F))‖ :=
   (rfl)
 
-/-- The `k`-volume growth of `B` is the product of the `k` largest singular values of `B`. -/
+/-- The {lean}`k`-volume growth of {lean}`B` is the product of the {lean}`k` largest singular values
+of {lean}`B`. -/
 theorem wedgeNorm_eq_prod_singularValues (k : ℕ) (B : E →L[ℝ] F) :
     wedgeNorm k B = ∏ i ∈ range k, (B : E →ₗ[ℝ] F).singularValues i :=
   LinearMap.norm_exteriorPower_map_eq_prod_singularValues _ k
@@ -79,7 +91,7 @@ theorem continuous_wedgeNorm (k : ℕ) : Continuous fun B : E →L[ℝ] F ↦ we
   simp only [wedgeNorm_eq_prod_singularValues, ← singularValue_eq_linearMap_singularValues]
   exact continuous_finsetProd _ fun i _ ↦ NNReal.continuous_coe.comp (continuous_singularValue i)
 
-/-- The `k`-volume growth is nonnegative. -/
+/-- The {lean}`k`-volume growth is nonnegative. -/
 theorem wedgeNorm_nonneg (k : ℕ) (B : E →L[ℝ] F) : 0 ≤ wedgeNorm k B :=
   opNorm_nonneg _
 
@@ -91,7 +103,7 @@ theorem wedgeNorm_comp_le {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 
     LinearMap.norm_exteriorPower_map_comp_le (C : F →ₗ[ℝ] G) (B : E →ₗ[ℝ] F) k
 
 /-- Logarithmic volume growth is subadditive under composition whenever the composite
-has positive volume growth in degree `k`. -/
+has positive volume growth in degree {lean}`k`. -/
 theorem log_wedgeNorm_comp_le {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G]
     [FiniteDimensional ℝ G] {k : ℕ} {C : F →L[ℝ] G} {B : E →L[ℝ] F}
     (h : 0 < wedgeNorm k (C.comp B)) :
@@ -101,10 +113,10 @@ theorem log_wedgeNorm_comp_le {G : Type*} [NormedAddCommGroup G] [InnerProductSp
   rw [← Real.log_mul hC hB]
   exact Real.log_le_log h hle
 
-/-- Precomposing with a map `B` that has a right inverse `B'` changes the logarithmic volume
-growth by at most a constant depending only on `B` and `B'`; for an invertible `B` take
-`B' = B⁻¹`. No positivity is assumed: `‖⋀ᵏC‖` and `‖⋀ᵏ(C ∘ B)‖` vanish together, and then both
-logarithms are `0`. -/
+/-- Precomposing with a map {lean}`B` that has a right inverse {lean}`B'` changes the logarithmic
+volume growth by at most a constant depending only on {lean}`B` and {lean}`B'`; for an invertible
+{lean}`B` take $`B' = B^{-1}`. No positivity is assumed: $`\|\bigwedge^k C\|` and
+$`\|\bigwedge^k (C \circ B)\|` vanish together, and then both logarithms are $`0`. -/
 theorem abs_log_wedgeNorm_comp_sub_log_wedgeNorm_le {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℝ G] [FiniteDimensional ℝ G] (k : ℕ) (C : F →L[ℝ] G) {B : E →L[ℝ] F}
     {B' : F →L[ℝ] E} (hB : B.comp B' = ContinuousLinearMap.id ℝ F) :
@@ -124,18 +136,19 @@ theorem abs_log_wedgeNorm_comp_sub_log_wedgeNorm_le {G : Type*} [NormedAddCommGr
     rw [hC] at h₂
     grind
 
-/-- The `0`-th exterior power multiplies `0`-dimensional volumes by `1`. -/
+/-- The $`0`-th exterior power multiplies $`0`-dimensional volumes by $`1`. -/
 @[simp]
 theorem wedgeNorm_zero_left (B : E →L[ℝ] F) : wedgeNorm 0 B = 1 := by
   simp [wedgeNorm_eq_prod_singularValues]
 
 /-- Raising the degree by one multiplies the volume growth by the next singular value:
-`‖⋀ᵏ⁺¹B‖ = ‖⋀ᵏB‖ σₖ(B)`. -/
+$`\|\bigwedge^{k+1} B\| = \|\bigwedge^k B\| \, \sigma_k(B)`. -/
 theorem wedgeNorm_succ (k : ℕ) (B : E →L[ℝ] F) :
     wedgeNorm (k + 1) B = wedgeNorm k B * (B : E →ₗ[ℝ] F).singularValues k := by
   simp only [wedgeNorm_eq_prod_singularValues, prod_range_succ]
 
-/-- **Degree one.** The first exterior power recovers the operator norm: `‖⋀¹B‖ = ‖B‖`. -/
+/-- *Degree one.* The first exterior power recovers the operator norm: $`\|\bigwedge^1 B\| = \|B\|`.
+-/
 @[simp]
 theorem wedgeNorm_one (B : E →L[ℝ] F) : wedgeNorm 1 B = ‖B‖ := by
   rw [wedgeNorm_succ, wedgeNorm_zero_left, one_mul,
@@ -143,7 +156,8 @@ theorem wedgeNorm_one (B : E →L[ℝ] F) : wedgeNorm 1 B = ‖B‖ := by
   -- The inverse of `toContinuousLinearMap` forgets continuity, so the round trip is the identity.
   rw [← LinearMap.coe_toContinuousLinearMap_symm, LinearEquiv.apply_symm_apply]
 
-/-- The `k`-volume growth is at most the `k`-th power of the operator norm: `‖⋀ᵏB‖ ≤ ‖B‖ᵏ`. -/
+/-- The {lean}`k`-volume growth is at most the {lean}`k`-th power of the operator norm:
+$`\|\bigwedge^k B\| \le \|B\|^k`. -/
 theorem wedgeNorm_le_norm_pow (k : ℕ) (B : E →L[ℝ] F) : wedgeNorm k B ≤ ‖B‖ ^ k := by
   set A : E →ₗ[ℝ] F := (B : E →ₗ[ℝ] F)
   rw [wedgeNorm_eq_prod_singularValues, ← wedgeNorm_one, wedgeNorm_eq_prod_singularValues,
@@ -153,20 +167,20 @@ theorem wedgeNorm_le_norm_pow (k : ℕ) (B : E →L[ℝ] F) : wedgeNorm k B ≤ 
           fun i _ ↦ A.singularValues_antitone (Nat.zero_le i)
     _ = A.singularValues 0 ^ k := by rw [prod_const, card_range]
 
-/-- **Top degree.** The `dim E`-th exterior power of `B : E →L[ℝ] F` multiplies volumes by the
-Jacobian `LinearMap.normDet B`. -/
+/-- *Top degree.* The $`\dim E`-th exterior power of {lean}`B : E →L[ℝ] F` multiplies volumes by the
+Jacobian {lean}`LinearMap.normDet (B : E →ₗ[ℝ] F)`. -/
 theorem wedgeNorm_finrank_eq_normDet (B : E →L[ℝ] F) :
     wedgeNorm (finrank ℝ E) B = (B : E →ₗ[ℝ] F).normDet := by
   rw [wedgeNorm_eq_prod_singularValues, LinearMap.normDet_eq_prod_singularValues]
 
-/-- **Top degree, endomorphisms.** The top exterior power of an endomorphism multiplies volumes by
-`|det B|`. -/
+/-- *Top degree, endomorphisms.* The top exterior power of an endomorphism multiplies volumes by
+{lean}`|det B|`. -/
 theorem wedgeNorm_finrank (B : E →L[ℝ] E) :
     wedgeNorm (finrank ℝ E) B = |LinearMap.det (B : E →ₗ[ℝ] E)| := by
   rw [wedgeNorm_finrank_eq_normDet, LinearMap.normDet_eq_abs_det]
 
-/-- **Log-concavity.** `‖⋀ᵏB‖ ‖⋀ᵏ⁺²B‖ ≤ ‖⋀ᵏ⁺¹B‖²`, so `k ↦ log ‖⋀ᵏB‖` is concave where it is
-finite. -/
+/-- *Log-concavity.* $`\|\bigwedge^k B\| \, \|\bigwedge^{k+2} B\| \le \|\bigwedge^{k+1} B\|^2`, so
+$`k \mapsto \log \|\bigwedge^k B\|` is concave where it is finite. -/
 theorem wedgeNorm_mul_wedgeNorm_le_sq (k : ℕ) (B : E →L[ℝ] F) :
     wedgeNorm k B * wedgeNorm (k + 2) B ≤ wedgeNorm (k + 1) B ^ 2 := by
   set A : E →ₗ[ℝ] F := (B : E →ₗ[ℝ] F)
@@ -177,8 +191,8 @@ theorem wedgeNorm_mul_wedgeNorm_le_sq (k : ℕ) (B : E →L[ℝ] F) :
   rw [wedgeNorm_succ (k + 1), wedgeNorm_succ]
   linear_combination h
 
-/-- **Positivity.** The `k`-volume growth of `B` is positive exactly when `k` is at most the rank
-of `B`. -/
+/-- *Positivity.* The {lean}`k`-volume growth of {lean}`B` is positive exactly when {lean}`k` is at
+most the rank of {lean}`B`. -/
 theorem wedgeNorm_pos_iff {k : ℕ} {B : E →L[ℝ] F} :
     0 < wedgeNorm k B ↔ k ≤ finrank ℝ (LinearMap.range (B : E →ₗ[ℝ] F)) := by
   set A : E →ₗ[ℝ] F := (B : E →ₗ[ℝ] F)
@@ -188,33 +202,35 @@ theorem wedgeNorm_pos_iff {k : ℕ} {B : E →L[ℝ] F} :
   rw [mem_range, ← A.singularValues_pos_iff_lt_finrank_range,
     (A.singularValues_nonneg i).lt_iff_ne']
 
-/-- The `k`-volume growth of `B` vanishes exactly when `k` exceeds the rank of `B`; in particular
-it vanishes for `k > dim E`. -/
+/-- The {lean}`k`-volume growth of {lean}`B` vanishes exactly when {lean}`k` exceeds the rank of
+{lean}`B`; in particular it vanishes for $`k > \dim E`. -/
 @[simp]
 theorem wedgeNorm_eq_zero_iff {k : ℕ} {B : E →L[ℝ] F} :
     wedgeNorm k B = 0 ↔ finrank ℝ (LinearMap.range (B : E →ₗ[ℝ] F)) < k := by
   rw [← not_le, ← wedgeNorm_pos_iff, (wedgeNorm_nonneg k B).lt_iff_ne', not_not]
 
-/-- Beyond the dimension of the source the `k`-volume growth vanishes, since `⋀ᵏE = 0`. -/
+/-- Beyond the dimension of the source the {lean}`k`-volume growth vanishes, since
+$`\bigwedge^k E = 0`. -/
 theorem wedgeNorm_eq_zero_of_finrank_lt {k : ℕ} (B : E →L[ℝ] F) (hk : finrank ℝ E < k) :
     wedgeNorm k B = 0 :=
   wedgeNorm_eq_zero_iff.2 ((LinearMap.finrank_range_le (B : E →ₗ[ℝ] F)).trans_lt hk)
 
-/-- **Positivity for injective maps.** An injective `B` has positive `k`-volume growth for every
-`k ≤ dim E`. -/
+/-- *Positivity for injective maps.* An injective {lean}`B` has positive {lean}`k`-volume growth for
+every $`k \le \dim E`. -/
 theorem wedgeNorm_pos {B : E →L[ℝ] F} (hB : Function.Injective B) {k : ℕ}
     (hk : k ≤ finrank ℝ E) : 0 < wedgeNorm k B := by
   rwa [wedgeNorm_pos_iff, LinearMap.finrank_range_of_inj (f := (B : E →ₗ[ℝ] F)) hB]
 
-/-- On a nonzero space of dimension `d`, the volume growth in the top degree is the volume growth
-in degree `d - 1` times the least singular value: `‖⋀ᵈ⁻¹B‖ ℓ(B) = ‖⋀ᵈB‖`. -/
+/-- On a nonzero space of dimension $`d`, the volume growth in the top degree is the volume growth
+in degree $`d - 1` times the least singular value:
+$`\|\bigwedge^{d-1} B\| \, \ell(B) = \|\bigwedge^d B\|`. -/
 theorem wedgeNorm_finrank_sub_one_mul_minimalStretch [Nontrivial E] (B : E →L[ℝ] F) :
     wedgeNorm (finrank ℝ E - 1) B * (B : E →ₗ[ℝ] F).minimalStretch = wedgeNorm (finrank ℝ E) B := by
   rw [LinearMap.minimalStretch_def, ← wedgeNorm_succ, Nat.sub_add_cancel finrank_pos]
 
-/-- The logarithmic volume growth in degree `k` of a map `B` with a left inverse `B'` is at most
-`k (log⁺ ‖B‖ + log⁺ ‖B'‖)` in absolute value. For `k > dim E` the left-hand side is `0` by the
-convention `Real.log 0 = 0`. -/
+/-- The logarithmic volume growth in degree {lean}`k` of a map {lean}`B` with a left inverse
+{lean}`B'` is at most $`k (\log^+ \|B\| + \log^+ \|B'\|)` in absolute value. For $`k > \dim E` the
+left-hand side is $`0` by the convention {lean}`Real.log 0 = 0`. -/
 theorem abs_log_wedgeNorm_le (k : ℕ) {B : E →L[ℝ] F} {B' : F →L[ℝ] E}
     (hB : B'.comp B = ContinuousLinearMap.id ℝ E) :
     |Real.log (wedgeNorm k B)| ≤ k * (Real.posLog ‖B‖ + Real.posLog ‖B'‖) := by
@@ -236,9 +252,9 @@ theorem abs_log_wedgeNorm_le (k : ℕ) {B : E →L[ℝ] F} {B' : F →L[ℝ] E}
   exact add_le_add (Real.posLog_le_posLog (by linarith) (wedgeNorm_le_norm_pow k B))
     (Real.posLog_le_posLog (by linarith [inv_pos.2 hpos]) hinv)
 
-/-- The logarithm of the conorm `‖B⁻¹‖⁻¹` of an invertible endomorphism is the difference of its
-logarithmic volume growths in the degrees `dim E` and `dim E - 1`. On the zero space both sides
-are `0`. -/
+/-- The logarithm of the conorm $`\|B^{-1}\|^{-1}` of an invertible endomorphism is the difference
+of its logarithmic volume growths in the degrees $`\dim E` and $`\dim E - 1`. On the zero space both
+sides are $`0`. -/
 theorem log_inv_norm_inverse_eq_sub {B : E →L[ℝ] E} (hB : IsUnit B) :
     Real.log ‖B⁻¹ʳ‖⁻¹ =
       Real.log (wedgeNorm (finrank ℝ E) B) - Real.log (wedgeNorm (finrank ℝ E - 1) B) := by

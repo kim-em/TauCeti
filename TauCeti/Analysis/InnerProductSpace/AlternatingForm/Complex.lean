@@ -11,87 +11,100 @@ public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Complex
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.VectorValued
 public import TauCeti.Topology.Algebra.Module.Alternating.AlmostComplexType
 public import TauCeti.Topology.Algebra.Module.Alternating.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermitian Gram product and Hodge star of complex-valued forms, and their types
 
-Let `V` be a finite-dimensional real inner product space. The fibres of the bundle of
-complex-valued differential `k`-forms are the continuous real alternating maps
-`V [⋀^Fin k]→L[ℝ] ℂ`. Complexifying the metric identification `TauCeti.alternatingFormEquiv` of
-real forms with `⋀ᵏ V` identifies them with the complexified exterior power `ℂ ⊗[ℝ] ⋀ᵏ V`: the
-complexified `k`-vector `z ⊗ x` is sent to the form `v ↦ z ⟪x, v₁ ∧ ⋯ ∧ vₖ⟫`
-(`TauCeti.complexAlternatingFormEquiv`). Transporting the Hermitian Gram metric of
-`ℂ ⊗[ℝ] ⋀ᵏ V`, the sesquilinear complexification of the inner product of `⋀ᵏ V`, defines the
-**Hermitian Gram product** of complex-valued forms (`TauCeti.complexAlternatingFormInner`),
-conjugate-linear in the first argument. Writing forms by their real and imaginary parts,
+Let $`V` be a finite-dimensional real inner product space. The fibres of the bundle of
+complex-valued differential $`k`-forms are the continuous real alternating maps from $`V^k` to
+$`\mathbb{C}`. Complexifying the metric identification {name}`TauCeti.alternatingFormEquiv` of real
+forms with $`\bigwedge^k V` identifies them with the complexified exterior power
+$`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge^k V`: the complexified $`k`-vector $`z \otimes x` is
+sent to the form $`v \mapsto z \langle x, v_1 \wedge \cdots \wedge v_k \rangle`
+({forward}`TauCeti.complexAlternatingFormEquiv`). Transporting the Hermitian Gram metric of
+$`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge^k V`, the sesquilinear complexification of the inner
+product of $`\bigwedge^k V`, defines the *Hermitian Gram product* of complex-valued forms
+({forward}`TauCeti.complexAlternatingFormInner`), conjugate-linear in the first argument. Writing
+forms by their real and imaginary parts,
 
-`h(a + i b, c + i d) = ⟨a, c⟩ + ⟨b, d⟩ + i (⟨a, d⟩ - ⟨b, c⟩)`
+$`h(a + i b, c + i d) = \langle a, c\rangle + \langle b, d\rangle + i (\langle a, d\rangle - \langle b, c\rangle)`
 
-for the inner product `⟨·, ·⟩` of real forms (`TauCeti.alternatingFormInner`). It is Hermitian
-and positive definite.
+for the inner product $`\langle \cdot, \cdot \rangle` of real forms
+({name}`TauCeti.alternatingFormInner`). It is Hermitian and positive definite.
 
-For a skew-adjoint endomorphism `J` of `V`, for instance an orthogonal complex structure, the
-identification exchanges the types: a complexified `k`-vector of type `(q,p)`
-(`exteriorPower.typeSubmodule`) is sent to a form of type `(p,q)`
-(`ContinuousAlternatingMap.IsOfType`), and conversely
-(`TauCeti.isOfType_complexAlternatingFormEquiv_iff`). Indeed the derivation action of `J` on the
-form of `x` is the form of `-J • x`, because `J` acts skew-adjointly on `⋀ᵏ V`. Since distinct
-types of complexified `k`-vectors are orthogonal
-(`exteriorPower.sesqComplexification_eq_zero_of_mem_typeSubmodule`), **forms of distinct types
-are orthogonal** for the Hermitian Gram product
-(`ContinuousAlternatingMap.IsOfType.complexAlternatingFormInner_eq_zero`). For a complex
-structure, `J² = -1`, every form is the sum of its components of each type, so the type
-decomposition of `k`-forms is an orthogonal splitting
-(`TauCeti.complexAlternatingFormInner_eq_sum_typeProjection`) and the type projections are
-orthogonal projections (`TauCeti.complexAlternatingFormInner_typeProjection_left_eq_right`).
+For a skew-adjoint endomorphism $`J` of $`V`, for instance an orthogonal complex structure, the
+identification exchanges the types: a complexified $`k`-vector of type $`(q,p)`
+({name}`exteriorPower.typeSubmodule`) is sent to a form of type $`(p,q)`
+({name}`ContinuousAlternatingMap.IsOfType`), and conversely
+({forward}`TauCeti.isOfType_complexAlternatingFormEquiv_iff`). Indeed the derivation action of $`J`
+on the form of $`x` is the form of $`-J \cdot x`, because $`J` acts skew-adjointly on
+$`\bigwedge^k V`. Since distinct types of complexified $`k`-vectors are orthogonal
+({name}`exteriorPower.sesqComplexification_eq_zero_of_mem_typeSubmodule`), *forms of distinct types
+are orthogonal* for the Hermitian Gram product
+({forward}`ContinuousAlternatingMap.IsOfType.complexAlternatingFormInner_eq_zero`). For a complex
+structure, $`J^2 = -1`, every form is the sum of its components of each type, so the type
+decomposition of $`k`-forms is an orthogonal splitting
+({forward}`TauCeti.complexAlternatingFormInner_eq_sum_typeProjection`) and the type projections are
+orthogonal projections
+({forward}`TauCeti.complexAlternatingFormInner_typeProjection_left_eq_right`).
 
 These are the pointwise metric facts behind the orthogonal type splitting of complex-valued
-differential forms on a Hermitian manifold, through which the formal adjoint of `∂bar` is the
-component of the formal adjoint of `d` of the right type.
+differential forms on a Hermitian manifold, through which the formal adjoint of $`\bar\partial` is
+the component of the formal adjoint of $`d` of the right type.
 
-For an orientation of `V`, transporting the complex-linear Hodge star
-`Orientation.complexHodgeStar` of `ℂ ⊗[ℝ] ⋀ V` along the same identification gives the
-**complex-linear Hodge star of complex-valued forms** (`Orientation.complexFormHodgeStar`), which
-acts on real and imaginary parts by the Hodge star `Orientation.formHodgeStar` of real forms. Since
-the identification exchanges the types, the type law of `Orientation.complexHodgeStar` becomes the
-**type law** for forms (`Orientation.isOfType_complexFormHodgeStar_iff`): for skew-adjoint `J` and
-`finrank ℝ V = 2 * m`, `⋆` maps the forms of type `(p,q)` onto those of type `(m - q, m - p)`. This
-is the fibre of the type law of the Hodge star of complex-valued differential forms.
+For an orientation of $`V`, transporting the complex-linear Hodge star
+{name}`Orientation.complexHodgeStar` of $`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge V` along the
+same identification gives the *complex-linear Hodge star of complex-valued forms*
+({forward}`Orientation.complexFormHodgeStar`), which acts on real and imaginary parts by the Hodge
+star {name}`Orientation.formHodgeStar` of real forms. Since the identification exchanges the types,
+the type law of {name}`Orientation.complexHodgeStar` becomes the *type law* for forms
+({forward}`Orientation.isOfType_complexFormHodgeStar_iff`): for skew-adjoint $`J` and
+$`\operatorname{finrank}(\mathbb{R}, V) = 2 \cdot m`, $`\star` maps the forms of type $`(p,q)` onto
+those of type $`(m - q, m - p)`. This is the fibre of the type law of the Hodge star of
+complex-valued differential forms.
 
 ## Main definitions
 
-* `TauCeti.complexAlternatingFormEquiv`: the complex-linear equivalence
-  `ℂ ⊗[ℝ] ⋀ᵏ V ≃ₗ[ℂ] V [⋀^Fin k]→L[ℝ] ℂ`.
-* `TauCeti.complexAlternatingFormInner`: the Hermitian Gram product of complex-valued `k`-forms.
-* `Orientation.complexFormHodgeStar`: the complex-linear Hodge star of complex-valued forms.
+* {forward}`TauCeti.complexAlternatingFormEquiv`: the complex-linear equivalence
+  $`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge^k V \simeq_{\mathbb{C}} \operatorname{Alt}^k_{\mathbb{R}}(V, \mathbb{C})`
+  onto the continuous real alternating $`k`-forms on $`V` with values in $`\mathbb{C}`.
+* {forward}`TauCeti.complexAlternatingFormInner`: the Hermitian Gram product of complex-valued
+  $`k`-forms.
+* {forward}`Orientation.complexFormHodgeStar`: the complex-linear Hodge star of complex-valued
+  forms.
 
 ## Main results
 
-* `TauCeti.complexAlternatingFormInner_eq`: the Hermitian Gram product through real and imaginary
-  parts.
-* `TauCeti.complexAlternatingFormInner_conj`, `TauCeti.complexAlternatingFormInner_self`,
-  `TauCeti.complexAlternatingFormInner_self_pos`,
-  `TauCeti.complexAlternatingFormInner_self_eq_zero`: it is Hermitian and positive definite,
-  transported from the sesquilinear complexification.
-* `TauCeti.isOfType_complexAlternatingFormEquiv_iff`,
-  `TauCeti.isOfType_iff_complexAlternatingFormEquiv_symm_mem_typeSubmodule`: for skew-adjoint `J`,
-  the identification sends the complexified `k`-vectors of type `(q,p)` to the forms of type
-  `(p,q)`.
-* `ContinuousAlternatingMap.IsOfType.complexAlternatingFormInner_eq_zero`: forms of distinct
-  types are orthogonal.
-* `TauCeti.complexAlternatingFormInner_eq_sum_typeProjection`,
-  `TauCeti.complexAlternatingFormInner_typeProjection_left_eq_right`: for an orthogonal complex
-  structure the type decomposition is an orthogonal splitting.
-* `Orientation.compContinuousAlternatingMap_complexFormHodgeStar`: real-linear functionals of the
-  coefficients commute with `⋆`, so `⋆(a + i b) = ⋆a + i ⋆b`.
-* `Orientation.vectorFormHodgeStar_continuousAlternatingMapLinearEquiv_complex`: `⋆` is the Hodge
-  star `Orientation.vectorFormHodgeStar` of vector-valued forms with values in `ℂ`.
-* `Orientation.isOfType_complexFormHodgeStar_iff`: the type law of the complex Hodge star.
+* {forward}`TauCeti.complexAlternatingFormInner_eq`: the Hermitian Gram product through real and
+  imaginary parts.
+* {forward}`TauCeti.complexAlternatingFormInner_conj`,
+  {forward}`TauCeti.complexAlternatingFormInner_self`,
+  {forward}`TauCeti.complexAlternatingFormInner_self_pos`,
+  {forward}`TauCeti.complexAlternatingFormInner_self_eq_zero`: it is Hermitian and positive
+  definite, transported from the sesquilinear complexification.
+* {forward}`TauCeti.isOfType_complexAlternatingFormEquiv_iff`,
+  {forward}`TauCeti.isOfType_iff_complexAlternatingFormEquiv_symm_mem_typeSubmodule`: for
+  skew-adjoint $`J`, the identification sends the complexified $`k`-vectors of type $`(q,p)` to the
+  forms of type $`(p,q)`.
+* {forward}`ContinuousAlternatingMap.IsOfType.complexAlternatingFormInner_eq_zero`: forms of
+  distinct types are orthogonal.
+* {forward}`TauCeti.complexAlternatingFormInner_eq_sum_typeProjection`,
+  {forward}`TauCeti.complexAlternatingFormInner_typeProjection_left_eq_right`: for an orthogonal
+  complex structure the type decomposition is an orthogonal splitting.
+* {forward}`Orientation.compContinuousAlternatingMap_complexFormHodgeStar`: real-linear functionals
+  of the coefficients commute with $`\star`, so $`\star(a + i b) = \star a + i \star b`.
+* {forward}`Orientation.vectorFormHodgeStar_continuousAlternatingMapLinearEquiv_complex`: $`\star`
+  is the Hodge star {name}`Orientation.vectorFormHodgeStar` of vector-valued forms with values in
+  $`\mathbb{C}`.
+* {forward}`Orientation.isOfType_complexFormHodgeStar_iff`: the type law of the complex Hodge star.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005, Section 1.2.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter VI, §5.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005, Section 1.2.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter VI, §5.
 -/
 
 public section
@@ -106,10 +119,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 namespace TauCeti
 
-/-! ### Complex-valued forms as complexified `k`-vectors -/
+/-! ### Complex-valued forms as complexified $`k`-vectors -/
 
 variable (V k) in
-/-- The real-linear map sending `x ∈ ⋀ᵏ V` to the complex-valued form `v ↦ ⟪x, v₁ ∧ ⋯ ∧ vₖ⟫`. -/
+/-- The real-linear map sending $`x \in \bigwedge^k V` to the complex-valued form
+$`v \mapsto \langle x, v_1 \wedge \cdots \wedge v_k \rangle`. -/
 private def ofRealAlternatingForm : ⋀[ℝ]^k V →ₗ[ℝ] V [⋀^Fin k]→L[ℝ] ℂ where
   toFun x := ofRealCLM.compContinuousAlternatingMap (alternatingFormEquiv V k x)
   map_add' x y := by
@@ -123,8 +137,8 @@ private theorem ofRealAlternatingForm_apply (x : ⋀[ℝ]^k V) (v : Fin k → V)
     ofRealAlternatingForm V k x v = (⟪x, ιMulti ℝ k v⟫ : ℂ) := by
   simp [ofRealAlternatingForm]
 
-/-- The form of `1 ⊗ a + I ⊗ b` is `α` when `a` and `b` represent the real and imaginary parts of
-`α`. -/
+/-- The form of $`1 \otimes a + I \otimes b` is {lean}`α` when $`a` and $`b` represent the real and
+imaginary parts of {lean}`α`. -/
 private theorem liftBaseChange_ofRealAlternatingForm_re_add_im (α : V [⋀^Fin k]→L[ℝ] ℂ) :
     (ofRealAlternatingForm V k).liftBaseChange ℂ
         (1 ⊗ₜ (alternatingFormEquiv V k).symm (reCLM.compContinuousAlternatingMap α) +
@@ -149,28 +163,30 @@ private theorem liftBaseChange_ofRealAlternatingForm_bijective :
   · exact fun α ↦ ⟨_, liftBaseChange_ofRealAlternatingForm_re_add_im α⟩
 
 variable (V k) in
-/-- **Complex-valued forms are complexified `k`-vectors.** The complex-linear equivalence
-`ℂ ⊗[ℝ] ⋀ᵏ V ≃ₗ[ℂ] V [⋀^Fin k]→L[ℝ] ℂ` complexifying `TauCeti.alternatingFormEquiv`: it sends
-`z ⊗ x` to the form `v ↦ z ⟪x, v₁ ∧ ⋯ ∧ vₖ⟫`. -/
+/-- *Complex-valued forms are complexified {lean}`k`-vectors.* The complex-linear equivalence
+between $`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge^k V` and the continuous real alternating maps
+from $`V^k` to $`\mathbb{C}` complexifying {name}`TauCeti.alternatingFormEquiv`: it sends
+$`z \otimes x` to the form $`v \mapsto z \langle x, v_1 \wedge \cdots \wedge v_k \rangle`. -/
 def complexAlternatingFormEquiv : ℂ ⊗[ℝ] ⋀[ℝ]^k V ≃ₗ[ℂ] V [⋀^Fin k]→L[ℝ] ℂ :=
   LinearEquiv.ofBijective _ liftBaseChange_ofRealAlternatingForm_bijective
 
-/-- The form of `z ⊗ x` evaluates on `(v₁, …, vₖ)` as `z ⟪x, v₁ ∧ ⋯ ∧ vₖ⟫`. -/
+/-- The form of $`z \otimes x` evaluates on $`(v_1, \ldots, v_k)` as
+$`z \langle x, v_1 \wedge \cdots \wedge v_k \rangle`. -/
 @[simp]
 theorem complexAlternatingFormEquiv_tmul_apply (z : ℂ) (x : ⋀[ℝ]^k V) (v : Fin k → V) :
     complexAlternatingFormEquiv V k (z ⊗ₜ x) v = z * ⟪x, ιMulti ℝ k v⟫ := by
   simp [complexAlternatingFormEquiv, ofRealAlternatingForm_apply]
 
-/-- On real `k`-vectors, the identification is the real one, `TauCeti.alternatingFormEquiv`,
-followed by the inclusion of real-valued forms. -/
+/-- On real {lean}`k`-vectors, the identification is the real one,
+{name}`TauCeti.alternatingFormEquiv`, followed by the inclusion of real-valued forms. -/
 theorem complexAlternatingFormEquiv_one_tmul (x : ⋀[ℝ]^k V) :
     complexAlternatingFormEquiv V k (1 ⊗ₜ x) =
       ofRealCLM.compContinuousAlternatingMap (alternatingFormEquiv V k x) := by
   ext v
   simp
 
-/-- The complexified `k`-vector representing a complex-valued form `α` is `a + i b`, where `a`
-and `b` represent the real and imaginary parts of `α`. -/
+/-- The complexified {lean}`k`-vector representing a complex-valued form {lean}`α` is $`a + i b`,
+where $`a` and $`b` represent the real and imaginary parts of {lean}`α`. -/
 theorem complexAlternatingFormEquiv_symm_apply (α : V [⋀^Fin k]→L[ℝ] ℂ) :
     (complexAlternatingFormEquiv V k).symm α =
       1 ⊗ₜ (alternatingFormEquiv V k).symm (reCLM.compContinuousAlternatingMap α) +
@@ -180,9 +196,11 @@ theorem complexAlternatingFormEquiv_symm_apply (α : V [⋀^Fin k]→L[ℝ] ℂ)
 
 /-! ### Types under the identification -/
 
-/-- **The derivation action under the identification.** For a skew-adjoint endomorphism `J` of
-`V`, the derivation action of `J` on the form of a complexified `k`-vector `x` is the form of
-`-J • x`, where `J` acts on `ℂ ⊗[ℝ] ⋀ᵏ V` by the complexified derivation `exteriorPower.lieMap`. -/
+/-- *The derivation action under the identification.* For a skew-adjoint endomorphism {lean}`J` of
+{lean}`V`, the derivation action of {lean}`J` on the form of a complexified {lean}`k`-vector
+{lean}`x` is the form of $`-J \cdot x`, where {lean}`J` acts on
+$`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge^k V` by the complexified derivation
+{name}`exteriorPower.lieMap`. -/
 theorem alternatingDerivation_complexAlternatingFormEquiv {J : V →L[ℝ] V}
     (hJ : ∀ u v, ⟪J u, v⟫ = -⟪u, J v⟫) (x : ℂ ⊗[ℝ] ⋀[ℝ]^k V) :
     J.alternatingDerivation (complexAlternatingFormEquiv V k x) =
@@ -200,9 +218,9 @@ theorem alternatingDerivation_complexAlternatingFormEquiv {J : V →L[ℝ] V}
     push_cast
     rw [mul_neg, neg_neg, Finset.mul_sum]
 
-/-- **The identification exchanges the types.** For a skew-adjoint endomorphism `J` of `V` and
-`p + q = k`, the form of a complexified `k`-vector `x` has type `(p,q)` exactly when `x` has type
-`(q,p)`. -/
+/-- *The identification exchanges the types.* For a skew-adjoint endomorphism {lean}`J` of {lean}`V`
+and $`p + q = k`, the form of a complexified {lean}`k`-vector {lean}`x` has type $`(p,q)` exactly
+when {lean}`x` has type $`(q,p)`. -/
 theorem isOfType_complexAlternatingFormEquiv_iff {J : V →L[ℝ] V}
     (hJ : ∀ u v, ⟪J u, v⟫ = -⟪u, J v⟫) {p q : ℕ} (hpq : p + q = k) {x : ℂ ⊗[ℝ] ⋀[ℝ]^k V} :
     (complexAlternatingFormEquiv V k x).IsOfType J p q ↔
@@ -214,9 +232,9 @@ theorem isOfType_complexAlternatingFormEquiv_iff {J : V →L[ℝ] V}
   rw [neg_eq_iff_eq_neg, ← map_smul, ← map_neg, (complexAlternatingFormEquiv V k).injective.eq_iff,
     ← neg_smul, ← neg_mul, neg_sub]
 
-/-- **The identification exchanges the types**, read from the forms: for a skew-adjoint
-endomorphism `J` of `V` and `p + q = k`, a complex-valued `k`-form has type `(p,q)` exactly when
-the complexified `k`-vector representing it has type `(q,p)`. -/
+/-- *The identification exchanges the types*, read from the forms: for a skew-adjoint endomorphism
+{lean}`J` of {lean}`V` and $`p + q = k`, a complex-valued {lean}`k`-form has type $`(p,q)` exactly
+when the complexified {lean}`k`-vector representing it has type $`(q,p)`. -/
 theorem isOfType_iff_complexAlternatingFormEquiv_symm_mem_typeSubmodule {J : V →L[ℝ] V}
     (hJ : ∀ u v, ⟪J u, v⟫ = -⟪u, J v⟫) {p q : ℕ} (hpq : p + q = k) {α : V [⋀^Fin k]→L[ℝ] ℂ} :
     α.IsOfType J p q ↔
@@ -226,11 +244,12 @@ theorem isOfType_iff_complexAlternatingFormEquiv_symm_mem_typeSubmodule {J : V �
 /-! ### The Hermitian Gram product -/
 
 variable (V k) in
-/-- **The Hermitian Gram product of complex-valued `k`-forms**, conjugate-linear in the first
-argument: the Hermitian Gram metric of `ℂ ⊗[ℝ] ⋀ᵏ V`, the sesquilinear complexification of the
-inner product of `⋀ᵏ V`, transported along `TauCeti.complexAlternatingFormEquiv`. Through real
-and imaginary parts it is `h(a + i b, c + i d) = ⟨a, c⟩ + ⟨b, d⟩ + i (⟨a, d⟩ - ⟨b, c⟩)`
-(`TauCeti.complexAlternatingFormInner_eq`). -/
+/-- *The Hermitian Gram product of complex-valued {lean}`k`-forms*, conjugate-linear in the first
+argument: the Hermitian Gram metric of $`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge^k V`, the
+sesquilinear complexification of the inner product of $`\bigwedge^k V`, transported along
+{name}`TauCeti.complexAlternatingFormEquiv`. Through real and imaginary parts it is
+$`h(a + i b, c + i d) = \langle a, c\rangle + \langle b, d\rangle + i (\langle a, d\rangle - \langle b, c\rangle)`
+({forward}`TauCeti.complexAlternatingFormInner_eq`). -/
 def complexAlternatingFormInner :
     (V [⋀^Fin k]→L[ℝ] ℂ) →ₗ⋆[ℂ] (V [⋀^Fin k]→L[ℝ] ℂ) →ₗ[ℂ] ℂ :=
   ((LinearMap.BilinForm.sesqComplexification (innerₗ (⋀[ℝ]^k V))).comp
@@ -243,8 +262,9 @@ theorem complexAlternatingFormInner_apply (α β : V [⋀^Fin k]→L[ℝ] ℂ) :
         ((complexAlternatingFormEquiv V k).symm α) ((complexAlternatingFormEquiv V k).symm β) :=
   (rfl)
 
-/-- The identification `ℂ ⊗[ℝ] ⋀ᵏ V ≃ₗ[ℂ] V [⋀^Fin k]→L[ℝ] ℂ` is an isometry for the Hermitian
-Gram products. -/
+/-- The identification between $`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge^k V` and the continuous
+real alternating maps from $`V^k` to $`\mathbb{C}` is an isometry for the Hermitian Gram products.
+-/
 @[simp]
 theorem complexAlternatingFormInner_complexAlternatingFormEquiv (x y : ℂ ⊗[ℝ] ⋀[ℝ]^k V) :
     complexAlternatingFormInner V k (complexAlternatingFormEquiv V k x)
@@ -252,8 +272,9 @@ theorem complexAlternatingFormInner_complexAlternatingFormEquiv (x y : ℂ ⊗[�
       LinearMap.BilinForm.sesqComplexification (innerₗ (⋀[ℝ]^k V)) x y := by
   simp [complexAlternatingFormInner_apply]
 
-/-- **The Hermitian Gram product through real and imaginary parts**:
-`h(α, β) = ⟨Re α, Re β⟩ + ⟨Im α, Im β⟩ + i (⟨Re α, Im β⟩ - ⟨Im α, Re β⟩)`. -/
+/-- *The Hermitian Gram product through real and imaginary parts*:
+$`h(\alpha, \beta) = \langle\operatorname{Re} \alpha, \operatorname{Re} \beta\rangle + \langle\operatorname{Im} \alpha, \operatorname{Im} \beta\rangle + i(\langle\operatorname{Re} \alpha, \operatorname{Im} \beta\rangle - \langle\operatorname{Im} \alpha, \operatorname{Re} \beta\rangle)`.
+-/
 theorem complexAlternatingFormInner_eq (α β : V [⋀^Fin k]→L[ℝ] ℂ) :
     complexAlternatingFormInner V k α β =
       ((alternatingFormInner V k (reCLM.compContinuousAlternatingMap α)
@@ -280,12 +301,15 @@ theorem complexAlternatingFormInner_ofRealCLM (a b : V [⋀^Fin k]→L[ℝ] ℝ)
       alternatingFormInner V k a b := by
   simp [complexAlternatingFormInner_eq]
 
-/-- **The Hermitian Gram product is Hermitian**: `conj h(α, β) = h(β, α)`. -/
+/-- *The Hermitian Gram product is Hermitian*:
+$`\operatorname{conj}(h(\alpha, \beta)) = h(\beta, \alpha)`. -/
 theorem complexAlternatingFormInner_conj (α β : V [⋀^Fin k]→L[ℝ] ℂ) :
     conj (complexAlternatingFormInner V k α β) = complexAlternatingFormInner V k β α :=
   isSymm_innerₗ.sesqComplexification.eq _ _
 
-/-- The Hermitian Gram square of a form is the real number `⟨Re α, Re α⟩ + ⟨Im α, Im α⟩`. -/
+/-- The Hermitian Gram square of a form is the real number
+$`\langle\operatorname{Re} \alpha, \operatorname{Re} \alpha\rangle + \langle\operatorname{Im} \alpha, \operatorname{Im} \alpha\rangle`.
+-/
 theorem complexAlternatingFormInner_self (α : V [⋀^Fin k]→L[ℝ] ℂ) :
     complexAlternatingFormInner V k α α =
       ((alternatingFormInner V k (reCLM.compContinuousAlternatingMap α)
@@ -309,7 +333,7 @@ theorem complexAlternatingFormInner_self_nonneg (α : V [⋀^Fin k]→L[ℝ] ℂ
   · simp
   · exact (complexAlternatingFormInner_self_pos hα).le
 
-/-- **The Hermitian Gram product is positive definite.** -/
+/-- *The Hermitian Gram product is positive definite.* -/
 @[simp]
 theorem complexAlternatingFormInner_self_eq_zero {α : V [⋀^Fin k]→L[ℝ] ℂ} :
     complexAlternatingFormInner V k α α = 0 ↔ α = 0 :=
@@ -322,9 +346,9 @@ end TauCeti
 
 open TauCeti
 
-/-- **Forms of distinct types are orthogonal.** For a skew-adjoint endomorphism `J` of `V`, such
-as an orthogonal complex structure, complex-valued `k`-forms of distinct types `(p,q) ≠ (r,s)`
-are orthogonal for the Hermitian Gram product. -/
+/-- *Forms of distinct types are orthogonal.* For a skew-adjoint endomorphism {lean}`J` of
+{lean}`V`, such as an orthogonal complex structure, complex-valued {lean}`k`-forms of distinct types
+$`(p,q) \ne (r,s)` are orthogonal for the Hermitian Gram product. -/
 theorem ContinuousAlternatingMap.IsOfType.complexAlternatingFormInner_eq_zero {J : V →L[ℝ] V}
     (hJ : ∀ u v, ⟪J u, v⟫ = -⟪u, J v⟫) {α β : V [⋀^Fin k]→L[ℝ] ℂ} {p q r s : ℕ}
     (hα : α.IsOfType J p q) (hβ : β.IsOfType J r s) (hne : (p, q) ≠ (r, s)) :
@@ -340,8 +364,8 @@ namespace TauCeti
 
 variable {J : V →L[ℝ] V}
 
-/-- The Hermitian Gram product of the type-`(p,q)` component of `α` with `β` only sees the
-type-`(p,q)` component of `β`. -/
+/-- The Hermitian Gram product of the type-$`(p,q)` component of {lean}`α` with {lean}`β` only sees
+the type-$`(p,q)` component of {lean}`β`. -/
 private theorem complexAlternatingFormInner_typeProjection_typeProjection
     (hJ : ∀ u v, ⟪J u, v⟫ = -⟪u, J v⟫) (hJJ : ∀ v, J (J v) = -v) {p q : ℕ} (hpq : p + q = k)
     (α β : V [⋀^Fin k]→L[ℝ] ℂ) :
@@ -354,9 +378,9 @@ private theorem complexAlternatingFormInner_typeProjection_typeProjection
   exact (J.isOfType_typeProjection hJJ hpq α).complexAlternatingFormInner_eq_zero hJ
     (J.isOfType_typeProjection hJJ (Finset.mem_antidiagonal.1 ‹_›) β) (Ne.symm hrs)
 
-/-- **The type decomposition is an orthogonal splitting.** For an orthogonal complex structure
-`J`, the Hermitian Gram product of two complex-valued `k`-forms is the sum of the products of their
-components of each type. -/
+/-- *The type decomposition is an orthogonal splitting.* For an orthogonal complex structure
+{lean}`J`, the Hermitian Gram product of two complex-valued {lean}`k`-forms is the sum of the
+products of their components of each type. -/
 theorem complexAlternatingFormInner_eq_sum_typeProjection (hJ : ∀ u v, ⟪J u, v⟫ = -⟪u, J v⟫)
     (hJJ : ∀ v, J (J v) = -v) (α β : V [⋀^Fin k]→L[ℝ] ℂ) :
     complexAlternatingFormInner V k α β =
@@ -367,8 +391,9 @@ theorem complexAlternatingFormInner_eq_sum_typeProjection (hJ : ∀ u v, ⟪J u,
   exact Finset.sum_congr rfl fun pq hpq ↦ complexAlternatingFormInner_typeProjection_typeProjection
     hJ hJJ (Finset.mem_antidiagonal.1 hpq) α β
 
-/-- **The type projections are orthogonal projections.** For an orthogonal complex structure `J`,
-the projection onto the forms of type `(p,q)` is self-adjoint for the Hermitian Gram product. -/
+/-- *The type projections are orthogonal projections.* For an orthogonal complex structure
+{lean}`J`, the projection onto the forms of type $`(p,q)` is self-adjoint for the Hermitian Gram
+product. -/
 theorem complexAlternatingFormInner_typeProjection_left_eq_right
     (hJ : ∀ u v, ⟪J u, v⟫ = -⟪u, J v⟫) (hJJ : ∀ v, J (J v) = -v) (p q : ℕ)
     (α β : V [⋀^Fin k]→L[ℝ] ℂ) :
@@ -391,17 +416,19 @@ open TauCeti
 
 variable {n : ℕ} [Fact (finrank ℝ V = n)] (o : Orientation ℝ V (Fin n)) {l : ℕ}
 
-/-- The **complex-linear Hodge star of complex-valued alternating forms**, `k`-forms to `l`-forms
-for `k + l = finrank ℝ V`: the complex-linear Hodge star `Orientation.complexHodgeStar` of
-`ℂ ⊗[ℝ] ⋀ᵏ V` transported along `TauCeti.complexAlternatingFormEquiv`. It acts on real and
-imaginary parts by the Hodge star `Orientation.formHodgeStar` of real forms,
-`⋆(a + i b) = ⋆a + i ⋆b` (`Orientation.compContinuousAlternatingMap_complexFormHodgeStar`). -/
+/-- The *complex-linear Hodge star of complex-valued alternating forms*, {lean}`k`-forms to
+{lean}`l`-forms for {lean}`k + l = finrank ℝ V`: the complex-linear Hodge star
+{name}`Orientation.complexHodgeStar` of $`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge^k V` transported
+along {name}`TauCeti.complexAlternatingFormEquiv`. It acts on real and imaginary parts by the Hodge
+star {name}`Orientation.formHodgeStar` of real forms, $`\star(a + i b) = \star a + i \star b`
+({forward}`Orientation.compContinuousAlternatingMap_complexFormHodgeStar`). -/
 def complexFormHodgeStar (hkl : k + l = finrank ℝ V) :
     (V [⋀^Fin k]→L[ℝ] ℂ) ≃ₗ[ℂ] V [⋀^Fin l]→L[ℝ] ℂ :=
   ((complexAlternatingFormEquiv V k).symm.trans (o.complexHodgeStar hkl)).trans
     (complexAlternatingFormEquiv V l)
 
-/-- The complex Hodge star of the form of a complexified `k`-vector `x` is the form of `⋆x`. -/
+/-- The complex Hodge star of the form of a complexified {lean}`k`-vector {lean}`x` is the form of
+$`\star x`. -/
 @[simp]
 theorem complexFormHodgeStar_complexAlternatingFormEquiv (hkl : k + l = finrank ℝ V)
     (x : ℂ ⊗[ℝ] ⋀[ℝ]^k V) :
@@ -409,8 +436,8 @@ theorem complexFormHodgeStar_complexAlternatingFormEquiv (hkl : k + l = finrank 
       complexAlternatingFormEquiv V l (o.complexHodgeStar hkl x) := by
   simp [complexFormHodgeStar]
 
-/-- The complexified `l`-vector representing `⋆α` is the complex Hodge star of the complexified
-`k`-vector representing `α`. -/
+/-- The complexified {lean}`l`-vector representing $`\star \alpha` is the complex Hodge star of the
+complexified {lean}`k`-vector representing {lean}`α`. -/
 @[simp]
 theorem complexAlternatingFormEquiv_symm_complexFormHodgeStar (hkl : k + l = finrank ℝ V)
     (α : V [⋀^Fin k]→L[ℝ] ℂ) :
@@ -418,8 +445,9 @@ theorem complexAlternatingFormEquiv_symm_complexFormHodgeStar (hkl : k + l = fin
       o.complexHodgeStar hkl ((complexAlternatingFormEquiv V k).symm α) := by
   simp [complexFormHodgeStar]
 
-/-- A real-linear functional `T` of the coefficients commutes with the Hodge star,
-`T ∘ ⋆α = ⋆(T ∘ α)`. For `T = re, im` this says that `⋆(a + i b) = ⋆a + i ⋆b`. -/
+/-- A real-linear functional {lean}`T` of the coefficients commutes with the Hodge star,
+$`T \circ \star\alpha = \star(T \circ \alpha)`. For $`T = \operatorname{re}, \operatorname{im}` this
+says that $`\star(a + i b) = \star a + i \star b`. -/
 @[simp]
 theorem compContinuousAlternatingMap_complexFormHodgeStar (hkl : k + l = finrank ℝ V)
     (T : ℂ →L[ℝ] ℝ) (α : V [⋀^Fin k]→L[ℝ] ℂ) :
@@ -441,8 +469,8 @@ theorem compContinuousAlternatingMap_complexFormHodgeStar (hkl : k + l = finrank
     rw [complexFormHodgeStar_complexAlternatingFormEquiv, complexHodgeStar_tmul, hT, hT,
       map_smul, formHodgeStar_alternatingFormEquiv]
 
-/-- On complex-valued forms, read as real-linear maps on `⋀ᵏ V`, the Hodge star
-`Orientation.vectorFormHodgeStar` of vector-valued forms is the complex-linear Hodge star of
+/-- On complex-valued forms, read as real-linear maps on $`\bigwedge^k V`, the Hodge star
+{name}`Orientation.vectorFormHodgeStar` of vector-valued forms is the complex-linear Hodge star of
 complex-valued forms. -/
 @[simp]
 theorem vectorFormHodgeStar_continuousAlternatingMapLinearEquiv_complex
@@ -464,10 +492,12 @@ theorem vectorFormHodgeStar_continuousAlternatingMapLinearEquiv_complex
       compContinuousAlternatingMap_complexFormHodgeStar]
   exact LinearMap.ext fun x ↦ Complex.ext congr($(h reCLM) x) congr($(h imCLM) x)
 
-/-- **The type law for the complex Hodge star of complex-valued forms.** For a skew-adjoint
-endomorphism `J` of `V`, such as an orthogonal complex structure, `⋆` maps the `k`-forms of type
-`(p,q)` (`ContinuousAlternatingMap.IsOfType`) onto the `l`-forms of type `(p',q')` whenever
-`p' - q' = p - q`. If `finrank ℝ V = 2 * m` and `p, q ≤ m`, this is `(p', q') = (m - q, m - p)`. -/
+/-- *The type law for the complex Hodge star of complex-valued forms.* For a skew-adjoint
+endomorphism {lean}`J` of {lean}`V`, such as an orthogonal complex structure, $`\star` maps the
+{lean}`k`-forms of type $`(p,q)` ({name}`ContinuousAlternatingMap.IsOfType`) onto the
+{lean}`l`-forms of type $`(p',q')` whenever $`p' - q' = p - q`. If
+$`\operatorname{finrank}(\mathbb{R}, V) = 2 \cdot m` and $`p, q \le m`, this is
+$`(p', q') = (m - q, m - p)`. -/
 theorem isOfType_complexFormHodgeStar_iff (hkl : k + l = finrank ℝ V) {J : V →L[ℝ] V}
     (hJ : ∀ u v, ⟪J u, v⟫ = -⟪u, J v⟫) {p q p' q' : ℕ} (hpq : p + q = k) (hpq' : p' + q' = l)
     (h : p + q' = p' + q) {α : V [⋀^Fin k]→L[ℝ] ℂ} :

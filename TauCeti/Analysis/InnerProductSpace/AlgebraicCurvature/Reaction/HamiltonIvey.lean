@@ -11,31 +11,36 @@ public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.ThreeDimensi
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.ODE.ScalarComparison
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hamilton–Ivey estimate for the three-dimensional reaction system
 
-For ordered curvature eigenvalues `-x ≤ y ≤ z`, the reaction system is
-`x' = -2 (x² + yz)`, `y' = 2 (y² - xz)`, and `z' = 2 (z² - xy)`.
-If the initial least eigenvalue is at least `-1` and its value `ν` at time `t`
+For ordered curvature eigenvalues $`-x \le y \le z`, the reaction system is
+$`x' = -2 (x^2 + yz)`, $`y' = 2 (y^2 - xz)`, and $`z' = 2 (z^2 - xy)`.
+If the initial least eigenvalue is at least $`-1` and its value $`\nu` at time $`t`
 is negative, the scalar contraction satisfies
-`R ≥ 2(-ν) (log(-ν) + log(1 + 2t) - 3)`.
+$`R \ge 2(-\nu) (\log(-\nu) + \log(1 + 2t) - 3)`.
 
 ## Main results
 
-* `TauCeti.hamiltonIvey_of_orderedReaction` bounds `-x b + y b + z b` at time `b`
-  when `x 0 ≤ 1` and `0 < x b`.
-* `TauCeti.FourTensor.isReactionInvariant_ricci_diagonal_finThree` shows that
+* {forward}`TauCeti.hamiltonIvey_of_orderedReaction` bounds $`-x(b) + y(b) + z(b)` at time $`b`
+  when $`x 0 \le 1` and $`0 < x(b)`.
+* {forward}`TauCeti.FourTensor.isReactionInvariant_ricci_diagonal_finThree` shows that
   Ricci diagonality persists in a fixed three-dimensional orthonormal basis.
-* `TauCeti.FourTensor.hamiltonIvey_of_reactionTensor_diagonal` applies the
+* {forward}`TauCeti.FourTensor.hamiltonIvey_of_reactionTensor_diagonal` applies the
   estimate to a tensor trajectory with initially ordered eigenvalues.
-* `TauCeti.FourTensor.scalar_ge_hamiltonIvey_of_reactionTensor` gives the
+* {forward}`TauCeti.FourTensor.scalar_ge_hamiltonIvey_of_reactionTensor` gives the
   resulting scalar curvature bound.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 4.32.
-* The formalizations in `frenzymath/lean-eval-submissions` and `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 4.32.
+* The formalizations in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -114,9 +119,9 @@ private theorem hamiltonIveyBarrier_nonneg_at_threshold {x y z t : ℝ}
   unfold hamiltonIveyBarrier
   linarith
 
-/-- For an ordered real reaction system `-x ≤ y ≤ z`, if `x 0 ≤ 1` and `0 < x b`,
-then the sum `-x b + y b + z b` at time `b` is at least
-`x b * (log (x b) + log (1 + 2 * b) - 3)`. -/
+/-- For an ordered real reaction system $`-x \le y \le z`, if {lean}`x 0 ≤ 1` and {lean}`0 < x b`,
+then the sum {lean}`-x b + y b + z b` at time {lean}`b` is at least
+$`x(b) \cdot (\log(x(b)) + \log(1 + 2 \cdot b) - 3)`. -/
 theorem hamiltonIvey_of_orderedReaction {x y z : ℝ → ℝ} {b : ℝ} (hb : 0 ≤ b)
     (hxc : ContinuousOn x (Icc 0 b)) (hyc : ContinuousOn y (Icc 0 b))
     (hzc : ContinuousOn z (Icc 0 b))
@@ -244,11 +249,12 @@ theorem hamiltonIvey_of_reactionTensor_diagonal {R : ℝ → FourTensor V} {b : 
     (by simpa only [Pi.neg_apply, Right.neg_pos_iff, k] using hneg)
   simpa only [Pi.neg_apply, neg_neg, k] using hpinch
 
-/-- Along a trajectory of the reaction ODE `R' = Q(R)` on `[0, b]`, the scalar
-contraction `scalar (R b)` satisfies the Hamilton–Ivey bound in terms of the least
-eigenvalue `ν b`. Write `ν t`, `μ t`, and `λ t` for `(R t).sectionalFinThree e i` at
-indices `0`, `1`, and `2`, respectively. The basis `e` is initially Ricci-diagonal, with
-`ν 0 ≤ μ 0 ≤ λ 0`, `ν 0 ≥ -1`, and `ν b < 0`. -/
+/-- Along a trajectory of the reaction ODE $`R' = Q(R)` on $`[0, b]`, the scalar contraction
+{lean}`scalar (R b)` satisfies the Hamilton–Ivey bound in terms of the least eigenvalue $`\nu b`.
+Write $`\nu t`, $`\mu t`, and $`\lambda t` for
+{lean}`fun t (i : Fin 3) => (R t).sectionalFinThree e i` at indices $`0`, $`1`, and $`2`,
+respectively. The basis {lean}`e` is initially Ricci-diagonal, with
+$`\nu 0 \le \mu 0 \le \lambda 0`, $`\nu 0 \ge -1`, and $`\nu b < 0`. -/
 theorem scalar_ge_hamiltonIvey_of_reactionTensor {R : ℝ → FourTensor V} {b : ℝ}
     (e : OrthonormalBasis (Fin 3) ℝ V) (hb : 0 ≤ b)
     (hR : ContinuousOn R (Icc 0 b))

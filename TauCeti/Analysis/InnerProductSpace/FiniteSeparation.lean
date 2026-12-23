@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.GroupTheory.CosetCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating finite families by an inner product
 
-`TauCeti.exists_injective_inner_right` separates a finite family of distinct vectors by a
-single real inner product functional. The argument follows B. Braams, `lean-NASC`,
-`NASC/SplinesAndKernels/PositiveDefiniteKernels.lean`
-(<https://github.com/bjbraams/lean-NASC>).
+{forward}`TauCeti.exists_injective_inner_right` separates a finite family of distinct vectors by a
+single real inner product functional. The argument follows B. Braams, lean-NASC,
+the file NASC/SplinesAndKernels/PositiveDefiniteKernels.lean
+({url}`https://github.com/bjbraams/lean-NASC`).
 -/
 
 public section

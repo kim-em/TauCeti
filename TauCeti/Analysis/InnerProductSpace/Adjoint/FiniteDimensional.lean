@@ -9,12 +9,14 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso true
+
 /-!
 # Surjectivity of an adjoint onto a finite-dimensional submodule
 
-If `A` and `B` are adjoint on submodules `S` and `P`, mapping `S` into `P` and back, the
-injectivity of `A` on the finite-dimensional source `S` makes the round trip surjective on `S`.
-In particular, `B` maps `P` onto `S` even when `P` is infinite-dimensional.
+If $`A` and $`B` are adjoint on submodules $`S` and $`P`, mapping $`S` into $`P` and back, the
+injectivity of $`A` on the finite-dimensional source $`S` makes the round trip surjective on $`S`.
+In particular, $`B` maps $`P` onto $`S` even when $`P` is infinite-dimensional.
 -/
 
 public section
@@ -27,8 +29,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- An adjoint `B` of a forward map `A` between `S` and `P` maps `P` onto `S` if `S` is
-finite-dimensional and `A` is injective on `S`. The adjoint identity is only needed on `S × P`. -/
+/-- An adjoint {lean}`B` of a forward map {lean}`A` between {lean}`S` and {lean}`P` maps {lean}`P`
+onto {lean}`S` if {lean}`S` is finite-dimensional and {lean}`A` is injective on {lean}`S`. The
+adjoint identity is only needed on $`S \times P`. -/
 theorem map_eq_of_adjoint_of_injOn (P : Submodule 𝕜 F) {S : Submodule 𝕜 E}
     [FiniteDimensional 𝕜 S] {A : E →ₗ[𝕜] F} {B : F →ₗ[𝕜] E}
     (h : ∀ x ∈ S, ∀ z ∈ P, ⟪A x, z⟫_𝕜 = ⟪x, B z⟫_𝕜)

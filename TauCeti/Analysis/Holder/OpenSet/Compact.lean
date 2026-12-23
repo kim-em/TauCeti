@@ -12,65 +12,76 @@ import TauCeti.Analysis.Holder.OpenSet.Closure
 import TauCeti.Analysis.Normed.Operator.Compact.Domination
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.UniformSpace.UniformEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the Hölder inclusions on open sets
 
-Let `Ω` be a totally bounded convex open set of a real normed space `E`, such as a bounded convex
-open set of a finite-dimensional space, for instance the open unit disc. Let `F` be a proper normed
-space, such as a finite-dimensional one, and `α < 1`. This file proves that the inclusion
-`C^{1,α}(Ω, F) → C^{0,α}(Ω, F)` (`TauCeti.CkHolderSpaceOn.inclusionSuccL`) is a compact operator
-(`TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionSuccL`). It also proves that on a totally
-bounded open set `Ω` the inclusion `C^{0,α}(Ω, F) → C^{0,β}(Ω, F)` of a smaller exponent `β < α`
-is compact (`TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionL`), by the Arzelà–Ascoli
+Let $`\Omega` be a totally bounded convex open set of a real normed space $`E`, such as a bounded
+convex open set of a finite-dimensional space, for instance the open unit disc. Let $`F` be a proper
+normed space, such as a finite-dimensional one, and $`\alpha < 1`. This file proves that the
+inclusion $`C^{1,\alpha}(\Omega, F) \to C^{0,\alpha}(\Omega, F)`
+({name}`TauCeti.CkHolderSpaceOn.inclusionSuccL`) is a compact operator
+({forward}`TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionSuccL`). It also proves that on a
+totally bounded open set $`\Omega` the inclusion
+$`C^{0,\alpha}(\Omega, F) \to C^{0,\beta}(\Omega, F)` of a smaller exponent $`\beta < \alpha` is
+compact ({forward}`TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionL`), by the Arzelà–Ascoli
 compactness of the Hölder inclusion of bounded functions
-(`TauCeti.HolderSpace.isCompactOperator_inclusionL_of_totallyBounded`). For `E` and `F`
-finite-dimensional, `Ω` moreover convex and `α ≤ 1`, the inclusion
-`C^{k,α}(Ω, F) → C^{k,β}(Ω, F)` is compact for every order `k`
-(`TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionL_of_convex`).
+({name}`TauCeti.HolderSpace.isCompactOperator_inclusionL_of_totallyBounded`). For $`E` and $`F`
+finite-dimensional, $`\Omega` moreover convex and $`\alpha \le 1`, the inclusion
+$`C^{k,\alpha}(\Omega, F) \to C^{k,\beta}(\Omega, F)` is compact for every order $`k`
+({forward}`TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionL_of_convex`).
 
-On a convex set an element `f` of `C^{1,α}(Ω)` is Lipschitz on `Ω` with constant `‖f‖`
-(`TauCeti.CkHolderSpaceOn.lipschitzOnWith_extend`), so the inclusion factors through the space
-`C^{0,1}(Ω)` of bounded Lipschitz functions on `Ω`. The inclusion `C^{0,1}(Ω) → C^{0,α}(Ω)` is
-compact on the totally bounded space `Ω`
-(`TauCeti.HolderSpace.isCompactOperator_inclusionL_of_totallyBounded`).
+On a convex set an element $`f` of $`C^{1,\alpha}(\Omega)` is Lipschitz on $`\Omega` with constant
+$`\|f\|` ({name}`TauCeti.CkHolderSpaceOn.lipschitzOnWith_extend`), so the inclusion factors through
+the space $`C^{0,1}(\Omega)` of bounded Lipschitz functions on $`\Omega`. The inclusion
+$`C^{0,1}(\Omega) \to C^{0,\alpha}(\Omega)` is compact on the totally bounded space $`\Omega`
+({name}`TauCeti.HolderSpace.isCompactOperator_inclusionL_of_totallyBounded`).
 
-For the higher orders, every derivative field `D^i f`, `i ≤ k`, of an element `f` of `C^{k,α}(Ω)`
-is `α`-Hölder on the convex set `Ω`, with constant `3 ‖f‖`
-(`TauCeti.CkHolderSpaceOn.holderOnWith_iteratedFDeriv_of_le`). So `f ↦ D^i f` is a bounded map
-into the Hölder space `C^{0,α}(Ω, E [×i]→L[ℝ] F)` of bounded functions
-(`TauCeti.CkHolderSpaceOn.iteratedFDerivHolderOfConvexL`), which is followed by the
-compact inclusion into `C^{0,β}(Ω, E [×i]→L[ℝ] F)`; its codomain is proper because `E` and `F` are
-finite-dimensional. The `C^{k,β}(Ω)` norm of `f` is at most twice the sum of the norms of these
-`k + 1` compact images, so the inclusion is compact
-(`IsCompactOperator.of_norm_le_mul_sum`). Convexity is used only for the fields below the top
-order; across a slit the bound on `D^{i+1} f` does not control the oscillation of `D^i f`.
+For the higher orders, every derivative field $`D^i f`, $`i \le k`, of an element $`f` of
+$`C^{k,\alpha}(\Omega)` is $`\alpha`-Hölder on the convex set $`\Omega`, with constant $`3 \|f\|`
+({name}`TauCeti.CkHolderSpaceOn.holderOnWith_iteratedFDeriv_of_le`). So $`f \mapsto D^i f` is a
+bounded map into the Hölder space $`C^{0,\alpha}(\Omega)` with values in the continuous
+$`\mathbb{R}`-multilinear maps $`E^i \to F` of bounded functions
+({name}`TauCeti.CkHolderSpaceOn.iteratedFDerivHolderOfConvexL`), which is followed by the compact
+inclusion into $`C^{0,\beta}(\Omega)` with values in the continuous $`\mathbb{R}`-multilinear maps
+$`E^i \to F`; its codomain is proper because $`E` and $`F` are finite-dimensional. The
+$`C^{k,\beta}(\Omega)` norm of $`f` is at most twice the sum of the norms of these $`k + 1` compact
+images, so the inclusion is compact ({name}`IsCompactOperator.of_norm_le_mul_sum`). Convexity is
+used only for the fields below the top order; across a slit the bound on $`D^{i+1} f` does not
+control the oscillation of $`D^i f`.
 
 This is what makes a zero-order term a compact perturbation of a first-order operator in Hölder
-spaces: multiplication by a coefficient `B ∈ C^{0,α}(Ω, F →L[ℝ] F)` is bounded on `C^{0,α}(Ω, F)`,
-so `u ↦ B u` is compact from `C^{1,α}(Ω, F)` to `C^{0,α}(Ω, F)`, and adding it to a Fredholm
-operator keeps the Fredholm property and the index.
+spaces: multiplication by a coefficient $`B \in C^{0,\alpha}(\Omega)` with values in the continuous
+$`\mathbb{R}`-linear maps from $`F` to $`F` is bounded on $`C^{0,\alpha}(\Omega, F)`, so
+$`u \mapsto B u` is compact from $`C^{1,\alpha}(\Omega, F)` to $`C^{0,\alpha}(\Omega, F)`, and
+adding it to a Fredholm operator keeps the Fredholm property and the index.
 
-The hypotheses on `Ω` and `F` cannot be dropped. For an infinite-dimensional `F` the constant maps
-with values in the unit sphere of `F` form a bounded set of `C^{1,α}(Ω, F)`, whose distances in
-`C^{0,α}(Ω, F)` are those of their values, so by Riesz's lemma it contains a sequence with no
-convergent subsequence. On `Ω = ℝ` the translates of one bump function supported in `[0, 1]` by the
-integers form a bounded set of `C^{1,α}(ℝ)` whose elements are at supremum distance at least the
-height of the bump from each other.
+The hypotheses on $`\Omega` and $`F` cannot be dropped. For an infinite-dimensional $`F` the
+constant maps with values in the unit sphere of $`F` form a bounded set of
+$`C^{1,\alpha}(\Omega, F)`, whose distances in $`C^{0,\alpha}(\Omega, F)` are those of their values,
+so by Riesz's lemma it contains a sequence with no convergent subsequence. On $`\Omega = \mathbb{R}`
+the translates of one bump function supported in $`[0, 1]` by the integers form a bounded set of
+$`C^{1,\alpha}(\mathbb{R})` whose elements are at supremum distance at least the height of the bump
+from each other.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionSuccL`: the inclusion
-  `C^{1,α}(Ω, F) → C^{0,α}(Ω, F)` is compact.
-* `TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionL`: on a totally bounded open set, the
-  inclusion `C^{0,α}(Ω, F) → C^{0,β}(Ω, F)` is compact for `β < α`.
-* `TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionL_of_convex`: on a totally bounded convex
-  open set of a finite-dimensional space, with finite-dimensional values and `α ≤ 1`, the
-  inclusion `C^{k,α}(Ω, F) → C^{k,β}(Ω, F)` is compact for `β < α` and every `k`.
+* {forward}`TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionSuccL`: the inclusion
+  $`C^{1,\alpha}(\Omega, F) \to C^{0,\alpha}(\Omega, F)` is compact.
+* {forward}`TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionL`: on a totally bounded open set,
+  the inclusion $`C^{0,\alpha}(\Omega, F) \to C^{0,\beta}(\Omega, F)` is compact for
+  $`\beta < \alpha`.
+* {forward}`TauCeti.CkHolderSpaceOn.isCompactOperator_inclusionL_of_convex`: on a totally bounded
+  convex open set of a finite-dimensional space, with finite-dimensional values and $`\alpha \le 1`,
+  the inclusion $`C^{k,\alpha}(\Omega, F) \to C^{k,\beta}(\Omega, F)` is compact for
+  $`\beta < \alpha` and every $`k`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 6.33.
 -/
 
@@ -86,8 +97,8 @@ open scoped NNReal
 variable {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- On a convex open set, an element of `C^{1,α}(Ω)` as a bounded Lipschitz function on `Ω`, an
-element of `C^{0,1}(Ω)`. -/
+/-- On a convex open set, an element of $`C^{1,\alpha}(\Omega)` as a bounded Lipschitz function on
+{lean}`Ω`, an element of $`C^{0,1}(\Omega)`. -/
 private def toLipschitz (hconv : Convex ℝ (Ω : Set E)) (f : CkHolderSpaceOn 1 α Ω F) :
     HolderSpace 1 Ω F :=
   HolderSpace.ofBoundedContinuousFunction f.toBoundedContinuousFunction
@@ -98,7 +109,8 @@ private theorem toLipschitz_apply (hconv : Convex ℝ (Ω : Set E)) (f : CkHolde
     (x : Ω) : toLipschitz hconv f x = f x := by
   rw [toLipschitz, HolderSpace.ofBoundedContinuousFunction_apply, coe_toBoundedContinuousFunction]
 
-/-- On a convex open set, the inclusion `C^{1,α}(Ω) → C^{0,1}(Ω)`, of norm at most `2`. -/
+/-- On a convex open set, the inclusion $`C^{1,\alpha}(\Omega) \to C^{0,1}(\Omega)`, of norm at most
+$`2`. -/
 private def toLipschitzL (hconv : Convex ℝ (Ω : Set E)) :
     CkHolderSpaceOn 1 α Ω F →L[ℝ] HolderSpace 1 Ω F :=
   LinearMap.mkContinuous
@@ -115,14 +127,14 @@ private def toLipschitzL (hconv : Convex ℝ (Ω : Set E)) :
     · rw [coe_nnNorm]
       ring
 
-/-- The inclusion `toLipschitzL` does not change values. -/
+/-- The inclusion {name}`toLipschitzL` does not change values. -/
 private theorem toLipschitzL_apply (hconv : Convex ℝ (Ω : Set E)) (f : CkHolderSpaceOn 1 α Ω F)
     (x : Ω) : toLipschitzL hconv f x = f x := by
   simp [toLipschitzL, toLipschitz_apply]
 
-/-- **Compactness of `C^{1,α}(Ω) → C^{0,α}(Ω)`.** On a totally bounded convex open set `Ω`, with
-values in a proper space and for `α < 1`, the inclusion `C^{1,α}(Ω, F) → C^{0,α}(Ω, F)` is a compact
-operator. -/
+/-- *Compactness of $`C^{1,\alpha}(\Omega) \to C^{0,\alpha}(\Omega)`.* On a totally bounded convex
+open set {lean}`Ω`, with values in a proper space and for $`\alpha < 1`, the inclusion
+$`C^{1,\alpha}(\Omega, F) \to C^{0,\alpha}(\Omega, F)` is a compact operator. -/
 theorem isCompactOperator_inclusionSuccL [ProperSpace F] (hΩ : TotallyBounded (Ω : Set E))
     (hconv : Convex ℝ (Ω : Set E)) (hα : α < 1) :
     IsCompactOperator (inclusionSuccL (k := 0) (F := F) hconv hα.le) := by
@@ -136,9 +148,10 @@ theorem isCompactOperator_inclusionSuccL [ProperSpace F] (hΩ : TotallyBounded (
   exact ((HolderSpace.isCompactOperator_inclusionL_of_totallyBounded hΩ' hα).comp_clm
     (toLipschitzL hconv)).clm_comp _
 
-/-- **Compactness of `C^{0,α}(Ω) → C^{0,β}(Ω)`.** On a totally bounded open set `Ω`, with values
-in a proper space, the inclusion `C^{0,α}(Ω, F) → C^{0,β}(Ω, F)` is a compact operator for every
-`β < α`. -/
+/-- *Compactness of $`C^{0,\alpha}(\Omega) \to C^{0,\beta}(\Omega)`.* On a totally bounded open set
+{lean}`Ω`, with values in a proper space, the inclusion
+$`C^{0,\alpha}(\Omega, F) \to C^{0,\beta}(\Omega, F)` is a compact operator for every
+$`\beta < \alpha`. -/
 theorem isCompactOperator_inclusionL [ProperSpace F] (hΩ : TotallyBounded (Ω : Set E))
     {β : ℝ≥0} (hβα : β < α) :
     IsCompactOperator (inclusionL (k := 0) (Ω := Ω) (F := F) hβα.le) := by
@@ -152,9 +165,10 @@ theorem isCompactOperator_inclusionL [ProperSpace F] (hΩ : TotallyBounded (Ω :
   rw [h, ContinuousLinearMap.coe_comp]
   exact ((HolderSpace.isCompactOperator_inclusionL_of_totallyBounded hΩ' hβα).comp_clm _).clm_comp _
 
-/-- **Compactness of `C^{k,α}(Ω) → C^{k,β}(Ω)`.** On a totally bounded convex open set `Ω` of a
-finite-dimensional space, with values in a finite-dimensional space and for `α ≤ 1`, the inclusion
-`C^{k,α}(Ω, F) → C^{k,β}(Ω, F)` is a compact operator for every `β < α` and every order `k`. -/
+/-- *Compactness of $`C^{k,\alpha}(\Omega) \to C^{k,\beta}(\Omega)`.* On a totally bounded convex
+open set {lean}`Ω` of a finite-dimensional space, with values in a finite-dimensional space and for
+$`\alpha \le 1`, the inclusion $`C^{k,\alpha}(\Omega, F) \to C^{k,\beta}(\Omega, F)` is a compact
+operator for every $`\beta < \alpha` and every order {lean}`k`. -/
 theorem isCompactOperator_inclusionL_of_convex [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {k : ℕ} (hΩ : TotallyBounded (Ω : Set E)) (hconv : Convex ℝ (Ω : Set E)) (hα : α ≤ 1)
     {β : ℝ≥0} (hβα : β < α) :

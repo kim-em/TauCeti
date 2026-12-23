@@ -8,42 +8,56 @@ module
 public import TauCeti.Analysis.Holder.Iterated
 public import TauCeti.Analysis.Holder.Two
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bounded `C^{k,α}` spaces of order at most two
+# The bounded $`C^{k,\alpha}` spaces of order at most two
 
-The bounded `C^{k,α}` space `CkHolderSpace k α E F` exists for every order `k` and carries the sum
-norm `∑_{i ≤ k} ‖D^i f‖_∞ + [D^k f]_α`, with derivatives taken as continuous multilinear maps. For
-`k ≤ 2` the bounded Hölder spaces `HolderSpace`, `C1HolderSpace` and `C2HolderSpace` describe the
-same functions, with derivatives taken in curried form and with the recursive maximum norms
+The bounded $`C^{k,\alpha}` space
+{name (full := TauCeti.CkHolderSpace)}`CkHolderSpace` exists for every order $`k` and
+carries the sum norm $`\sum_{i \le k} \|D^i f\|_{\infty} + [D^k f]_{\alpha}`, with derivatives
+taken as continuous multilinear maps. For $`k \le 2` the bounded Hölder spaces
+{forward_lean (ns := TauCeti.CkHolderSpace)}`HolderSpace`,
+{forward_lean (ns := TauCeti.CkHolderSpace)}`C1HolderSpace` and
+{forward_lean (ns := TauCeti.CkHolderSpace)}`C2HolderSpace` describe the same functions, with
+derivatives taken in curried form and with the recursive maximum norms
 
-* `‖f‖_∞ + [f]_α` for `HolderSpace`,
-* `max ‖f‖_∞ (‖Df‖_∞ + [Df]_α)` for `C1HolderSpace`,
-* `max ‖f‖_∞ (max ‖Df‖_∞ (‖D²f‖_∞ + [D²f]_α))` for `C2HolderSpace`.
+* $`\|f\|_{\infty} + [f]_{\alpha}` for {forward_lean (ns := TauCeti.CkHolderSpace)}`HolderSpace`,
+* $`\max(\|f\|_{\infty}, \|Df\|_{\infty} + [Df]_{\alpha})` for
+  {forward_lean (ns := TauCeti.CkHolderSpace)}`C1HolderSpace`,
+* $`\max(\|f\|_{\infty}, \max(\|Df\|_{\infty}, \|D^2 f\|_{\infty} + [D^2 f]_{\alpha}))` for
+  {forward_lean (ns := TauCeti.CkHolderSpace)}`C2HolderSpace`.
 
-This file identifies the two families, preserving the underlying function. At order zero the
-two norms agree; at orders one and two the sum norm is the sum of the terms whose maximum is the
-recursive norm, so the norms are equivalent with constants `1` and `k + 1`. In general they are
+This file identifies the two families, preserving the underlying function. At order zero the two
+norms agree; at orders one and two the sum norm is the sum of the terms whose maximum is the
+recursive norm, so the norms are equivalent with constants $`1` and $`k + 1`. In general they are
 not equal: at order one the sum norm exceeds the maximum norm by the smaller of its two terms
-(`TauCeti.CkHolderSpace.norm_eq_norm_equivC1HolderSpace_add_min`), which for `α ≤ 1` is
-`‖sin‖_∞ = 1` when `f = sin` on `ℝ`.
+({forward}`TauCeti.CkHolderSpace.norm_eq_norm_equivC1HolderSpace_add_min`), which for
+$`\alpha \le 1` is $`\|\sin\|_{\infty} = 1` when $`f = \sin` on $`\mathbb{R}`.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpace.equivHolderSpace`: the isometric identification of
-  `CkHolderSpace 0 α E F` with `HolderSpace α E F`.
-* `TauCeti.CkHolderSpace.equivC1HolderSpace`: the identification of `CkHolderSpace 1 α E F` with
-  `C1HolderSpace α E F`, with the norm identities `CkHolderSpace.norm_eq_norm_add_norm_fderiv` and
-  `CkHolderSpace.norm_eq_norm_equivC1HolderSpace_add_min` and the bounds
-  `‖e f‖ ≤ ‖f‖ ≤ 2 ‖e f‖`.
-* `TauCeti.CkHolderSpace.equivC2HolderSpace`: the identification of `CkHolderSpace 2 α E F` with
-  `C2HolderSpace α E F`, with the norm identity
-  `CkHolderSpace.norm_eq_norm_add_norm_fderiv_add_norm_secondFDeriv` and the bounds
-  `‖e f‖ ≤ ‖f‖ ≤ 3 ‖e f‖`.
+* {forward}`TauCeti.CkHolderSpace.equivHolderSpace`: the isometric identification of
+  {name (full := TauCeti.CkHolderSpace)}`CkHolderSpace` at order $`0` with
+  {name (full := TauCeti.HolderSpace)}`HolderSpace`.
+* {forward}`TauCeti.CkHolderSpace.equivC1HolderSpace`: the identification of
+  {name (full := TauCeti.CkHolderSpace)}`CkHolderSpace` at order $`1` with
+  {name (full := TauCeti.C1HolderSpace)}`C1HolderSpace`, with the norm identities
+  {forward (full := TauCeti.CkHolderSpace.norm_eq_norm_add_norm_fderiv)}`CkHolderSpace.norm_eq_norm_add_norm_fderiv`
+  and
+  {forward (full := TauCeti.CkHolderSpace.norm_eq_norm_equivC1HolderSpace_add_min)}`CkHolderSpace.norm_eq_norm_equivC1HolderSpace_add_min`
+  and the bounds $`\|e f\| \le \|f\| \le 2 \|e f\|`.
+* {forward}`TauCeti.CkHolderSpace.equivC2HolderSpace`: the identification of
+  {name (full := TauCeti.CkHolderSpace)}`CkHolderSpace` at order $`2` with
+  {name (full := TauCeti.C2HolderSpace)}`C2HolderSpace`, with the norm identity
+  {forward (full := TauCeti.CkHolderSpace.norm_eq_norm_add_norm_fderiv_add_norm_secondFDeriv)}`CkHolderSpace.norm_eq_norm_add_norm_fderiv_add_norm_secondFDeriv`
+  and the bounds $`\|e f\| \le \|f\| \le 3 \|e f\|`.
 
 ## References
 
-D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
 Section 4.1.
 -/
 
@@ -66,13 +80,13 @@ variable {k : ℕ} {α : ℝ≥0} {E : Type u} {F : Type v}
 
 /-! ### Order zero -/
 
-/-- A bounded `C^{0,α}` map as an element of the bounded Hölder space. -/
+/-- A bounded $`C^{0,\alpha}` map as an element of the bounded Hölder space. -/
 private def toHolderSpace (f : CkHolderSpace 0 α E F) : HolderSpace α E F :=
   HolderSpace.compLeftL
     (continuousMultilinearCurryFin0 ℝ E F).toLinearIsometry.toContinuousLinearMap
     f.iteratedFDerivHolder
 
-/-- An element of the bounded Hölder space as a bounded `C^{0,α}` map. -/
+/-- An element of the bounded Hölder space as a bounded $`C^{0,\alpha}` map. -/
 private def ofHolderSpace (g : HolderSpace α E F) : CkHolderSpace 0 α E F :=
   ofContDiff g (by simpa [contDiff_zero] using g.continuous)
     (fun i hi ↦ ⟨‖g‖, fun x ↦ by
@@ -96,8 +110,9 @@ private theorem norm_toHolderSpace (f : CkHolderSpace 0 α E F) : ‖toHolderSpa
     Fin.sum_univ_one]
   rfl
 
-/-- The bounded `C^{0,α}` maps are the bounded `α`-Hölder functions, and the sum norm
-`‖D⁰f‖_∞ + [D⁰f]_α` is the supremum-plus-Hölder norm `‖f‖_∞ + [f]_α`. -/
+/-- The bounded $`C^{0,\alpha}` maps are the bounded {lean}`α`-Hölder functions, and the sum norm
+$`\|D^0f\|_{\infty} + [D^0f]_{\alpha}` is the supremum-plus-Hölder norm
+$`\|f\|_{\infty} + [f]_{\alpha}`. -/
 def equivHolderSpace : CkHolderSpace 0 α E F ≃ₗᵢ[ℝ] HolderSpace α E F where
   toFun := toHolderSpace
   invFun := ofHolderSpace
@@ -121,7 +136,7 @@ theorem coe_equivHolderSpace_symm (g : HolderSpace α E F) :
 
 /-! ### Order one -/
 
-/-- The derivative of a bounded `C^{1,α}` map, as an element of the bounded Hölder space. -/
+/-- The derivative of a bounded $`C^{1,\alpha}` map, as an element of the bounded Hölder space. -/
 private def fderivHolder (f : CkHolderSpace 1 α E F) : HolderSpace α E (E →L[ℝ] F) :=
   HolderSpace.compLeftL
     (continuousMultilinearCurryFin1 ℝ E F).toLinearIsometry.toContinuousLinearMap
@@ -140,7 +155,7 @@ private theorem norm_fderivHolder (f : CkHolderSpace 1 α E F) :
     toBoundedContinuousFunction_iteratedFDerivHolder, coe_iteratedFDeriv]
   rfl
 
-/-- A bounded `C^{1,α}` map, in the sum-norm space, as an element of `C1HolderSpace`. -/
+/-- A bounded $`C^{1,\alpha}` map, in the sum-norm space, as an element of {name}`C1HolderSpace`. -/
 private def toC1HolderSpace (f : CkHolderSpace 1 α E F) : C1HolderSpace α E F :=
   C1HolderSpace.mk f.toBoundedContinuousFunction (fderivHolder f) fun x ↦ by
     rw [coe_toBoundedContinuousFunction, fderivHolder_apply, ← coe_fderivBCF]
@@ -151,7 +166,7 @@ private theorem toC1HolderSpace_apply (f : CkHolderSpace 1 α E F) (x : E) :
   rw [← C1HolderSpace.toBoundedContinuousFunction_apply, toC1HolderSpace,
     C1HolderSpace.toBoundedContinuousFunction_mk, coe_toBoundedContinuousFunction]
 
-/-- An element of `C1HolderSpace` as a bounded `C^{1,α}` map in the sum-norm space. -/
+/-- An element of {name}`C1HolderSpace` as a bounded $`C^{1,\alpha}` map in the sum-norm space. -/
 private def ofC1HolderSpace (g : C1HolderSpace α E F) : CkHolderSpace 1 α E F :=
   ofContDiff g (by exact_mod_cast g.contDiff_one)
     (fun i hi ↦ ⟨‖g‖, fun x ↦ by
@@ -168,8 +183,8 @@ private def ofC1HolderSpace (g : C1HolderSpace α E F) : CkHolderSpace 1 α E F 
 private theorem coe_ofC1HolderSpace (g : C1HolderSpace α E F) : ⇑(ofC1HolderSpace g) = g := by
   rw [ofC1HolderSpace, coe_ofContDiff]
 
-/-- The sum norm of a bounded `C^{1,α}` map is the sum of the two terms whose maximum is its
-`C1HolderSpace` norm. -/
+/-- The sum norm of a bounded $`C^{1,\alpha}` map is the sum of the two terms whose maximum is its
+{name}`C1HolderSpace` norm. -/
 private theorem norm_eq_toC1HolderSpace (f : CkHolderSpace 1 α E F) :
     ‖f‖ = ‖C1HolderSpace.toBoundedContinuousFunction (toC1HolderSpace f)‖ +
       ‖C1HolderSpace.fderiv (toC1HolderSpace f)‖ := by
@@ -194,10 +209,10 @@ private theorem norm_ofC1HolderSpace_le (g : C1HolderSpace α E F) :
   rw [norm_eq_toC1HolderSpace, toC1HolderSpace_ofC1HolderSpace, two_mul]
   exact add_le_add g.norm_toBoundedContinuousFunction_le g.norm_fderiv_le
 
-/-- The bounded `C^{1,α}` maps of the sum-norm scale are the elements of `C1HolderSpace`. The
-identification preserves the underlying function; the norms are equivalent by
-`CkHolderSpace.norm_equivC1HolderSpace_le` and
-`CkHolderSpace.norm_le_two_mul_norm_equivC1HolderSpace`. -/
+/-- The bounded $`C^{1,\alpha}` maps of the sum-norm scale are the elements of
+{name}`C1HolderSpace`. The identification preserves the underlying function; the norms are
+equivalent by {forward}`CkHolderSpace.norm_equivC1HolderSpace_le` and
+{forward}`CkHolderSpace.norm_le_two_mul_norm_equivC1HolderSpace`. -/
 def equivC1HolderSpace : CkHolderSpace 1 α E F ≃L[ℝ] C1HolderSpace α E F :=
   LinearEquiv.toContinuousLinearEquivOfBounds
     { toFun := toC1HolderSpace
@@ -208,39 +223,39 @@ def equivC1HolderSpace : CkHolderSpace 1 α E F ≃L[ℝ] C1HolderSpace α E F :
       right_inv := toC1HolderSpace_ofC1HolderSpace }
     1 2 (fun f ↦ by simpa using norm_toC1HolderSpace_le f) norm_ofC1HolderSpace_le
 
-/-- The identification with `C1HolderSpace` preserves the underlying function. -/
+/-- The identification with {name}`C1HolderSpace` preserves the underlying function. -/
 @[simp]
 theorem equivC1HolderSpace_apply (f : CkHolderSpace 1 α E F) (x : E) :
     equivC1HolderSpace f x = f x :=
   toC1HolderSpace_apply f x
 
-/-- The inverse identification with `C1HolderSpace` preserves the underlying function. -/
+/-- The inverse identification with {name}`C1HolderSpace` preserves the underlying function. -/
 @[simp]
 theorem coe_equivC1HolderSpace_symm (g : C1HolderSpace α E F) :
     ⇑(equivC1HolderSpace.symm g) = g :=
   coe_ofC1HolderSpace g
 
-/-- The sum norm `‖f‖_∞ + ‖Df‖_∞ + [Df]_α` of a bounded `C^{1,α}` map is the sum of the two
-terms whose maximum is its `C1HolderSpace` norm. -/
+/-- The sum norm $`\|f\|_{\infty} + \|Df\|_{\infty} + [Df]_{\alpha}` of a bounded $`C^{1,\alpha}`
+map is the sum of the two terms whose maximum is its {name}`C1HolderSpace` norm. -/
 theorem norm_eq_norm_add_norm_fderiv (f : CkHolderSpace 1 α E F) :
     ‖f‖ = ‖C1HolderSpace.toBoundedContinuousFunction (equivC1HolderSpace f)‖ +
       ‖C1HolderSpace.fderiv (equivC1HolderSpace f)‖ :=
   norm_eq_toC1HolderSpace f
 
-/-- The `C1HolderSpace` norm is at most the sum norm. -/
+/-- The {name}`C1HolderSpace` norm is at most the sum norm. -/
 theorem norm_equivC1HolderSpace_le (f : CkHolderSpace 1 α E F) :
     ‖equivC1HolderSpace f‖ ≤ ‖f‖ :=
   norm_toC1HolderSpace_le f
 
-/-- The sum norm is at most twice the `C1HolderSpace` norm. -/
+/-- The sum norm is at most twice the {name}`C1HolderSpace` norm. -/
 theorem norm_le_two_mul_norm_equivC1HolderSpace (f : CkHolderSpace 1 α E F) :
     ‖f‖ ≤ 2 * ‖equivC1HolderSpace f‖ := by
   have h := norm_ofC1HolderSpace_le (toC1HolderSpace f)
   rw [ofC1HolderSpace_toC1HolderSpace] at h
   exact h
 
-/-- The sum norm exceeds the `C1HolderSpace` norm by the smaller of the two terms whose maximum is
-the `C1HolderSpace` norm. -/
+/-- The sum norm exceeds the {name}`C1HolderSpace` norm by the smaller of the two terms whose
+maximum is the {name}`C1HolderSpace` norm. -/
 theorem norm_eq_norm_equivC1HolderSpace_add_min (f : CkHolderSpace 1 α E F) :
     ‖f‖ = ‖equivC1HolderSpace f‖ +
       min ‖C1HolderSpace.toBoundedContinuousFunction (equivC1HolderSpace f)‖
@@ -249,7 +264,7 @@ theorem norm_eq_norm_equivC1HolderSpace_add_min (f : CkHolderSpace 1 α E F) :
 
 /-! ### Order two -/
 
-/-- The second derivative of a bounded `C^{2,α}` map, in curried form, as an element of the
+/-- The second derivative of a bounded $`C^{2,\alpha}` map, in curried form, as an element of the
 bounded Hölder space. -/
 private def secondFDerivHolder (f : CkHolderSpace 2 α E F) :
     HolderSpace α E (E →L[ℝ] E →L[ℝ] F) :=
@@ -271,7 +286,7 @@ private theorem norm_secondFDerivHolder (f : CkHolderSpace 2 α E F) :
     toBoundedContinuousFunction_iteratedFDerivHolder, coe_iteratedFDeriv]
   rfl
 
-/-- A bounded `C^{2,α}` map, in the sum-norm space, as an element of `C2HolderSpace`. -/
+/-- A bounded $`C^{2,\alpha}` map, in the sum-norm space, as an element of {name}`C2HolderSpace`. -/
 private def toC2HolderSpace (f : CkHolderSpace 2 α E F) : C2HolderSpace α E F :=
   C2HolderSpace.mk f.toBoundedContinuousFunction f.fderivBCF (secondFDerivHolder f)
     (fun x ↦ by
@@ -286,7 +301,7 @@ private theorem toC2HolderSpace_apply (f : CkHolderSpace 2 α E F) (x : E) :
   rw [← C2HolderSpace.toBoundedContinuousFunction_apply, toC2HolderSpace,
     C2HolderSpace.toBoundedContinuousFunction_mk, coe_toBoundedContinuousFunction]
 
-/-- An element of `C2HolderSpace` as a bounded `C^{2,α}` map in the sum-norm space. -/
+/-- An element of {name}`C2HolderSpace` as a bounded $`C^{2,\alpha}` map in the sum-norm space. -/
 private def ofC2HolderSpace (g : C2HolderSpace α E F) : CkHolderSpace 2 α E F :=
   ofContDiff g (by exact_mod_cast g.contDiff_two)
     (fun i hi ↦ ⟨‖g‖, fun x ↦ by
@@ -303,8 +318,8 @@ private def ofC2HolderSpace (g : C2HolderSpace α E F) : CkHolderSpace 2 α E F 
 private theorem coe_ofC2HolderSpace (g : C2HolderSpace α E F) : ⇑(ofC2HolderSpace g) = g := by
   rw [ofC2HolderSpace, coe_ofContDiff]
 
-/-- The sum norm of a bounded `C^{2,α}` map is the sum of the three terms whose maximum is its
-`C2HolderSpace` norm. -/
+/-- The sum norm of a bounded $`C^{2,\alpha}` map is the sum of the three terms whose maximum is its
+{name}`C2HolderSpace` norm. -/
 private theorem norm_eq_toC2HolderSpace (f : CkHolderSpace 2 α E F) :
     ‖f‖ = ‖(toC2HolderSpace f).toBoundedContinuousFunction‖ + ‖(toC2HolderSpace f).fderiv‖ +
       ‖(toC2HolderSpace f).secondFDeriv‖ := by
@@ -332,10 +347,10 @@ private theorem norm_ofC2HolderSpace_le (g : C2HolderSpace α E F) :
   rw [norm_eq_toC2HolderSpace, toC2HolderSpace_ofC2HolderSpace]
   linarith [g.norm_toBoundedContinuousFunction_le, g.norm_fderiv_le, g.norm_secondFDeriv_le]
 
-/-- The bounded `C^{2,α}` maps of the sum-norm scale are the elements of `C2HolderSpace`. The
-identification preserves the underlying function; the norms are equivalent by
-`CkHolderSpace.norm_equivC2HolderSpace_le` and
-`CkHolderSpace.norm_le_three_mul_norm_equivC2HolderSpace`. -/
+/-- The bounded $`C^{2,\alpha}` maps of the sum-norm scale are the elements of
+{name}`C2HolderSpace`. The identification preserves the underlying function; the norms are
+equivalent by {forward}`CkHolderSpace.norm_equivC2HolderSpace_le` and
+{forward}`CkHolderSpace.norm_le_three_mul_norm_equivC2HolderSpace`. -/
 def equivC2HolderSpace : CkHolderSpace 2 α E F ≃L[ℝ] C2HolderSpace α E F :=
   LinearEquiv.toContinuousLinearEquivOfBounds
     { toFun := toC2HolderSpace
@@ -346,31 +361,32 @@ def equivC2HolderSpace : CkHolderSpace 2 α E F ≃L[ℝ] C2HolderSpace α E F :
       right_inv := toC2HolderSpace_ofC2HolderSpace }
     1 3 (fun f ↦ by simpa using norm_toC2HolderSpace_le f) norm_ofC2HolderSpace_le
 
-/-- The identification with `C2HolderSpace` preserves the underlying function. -/
+/-- The identification with {name}`C2HolderSpace` preserves the underlying function. -/
 @[simp]
 theorem equivC2HolderSpace_apply (f : CkHolderSpace 2 α E F) (x : E) :
     equivC2HolderSpace f x = f x :=
   toC2HolderSpace_apply f x
 
-/-- The inverse identification with `C2HolderSpace` preserves the underlying function. -/
+/-- The inverse identification with {name}`C2HolderSpace` preserves the underlying function. -/
 @[simp]
 theorem coe_equivC2HolderSpace_symm (g : C2HolderSpace α E F) :
     ⇑(equivC2HolderSpace.symm g) = g :=
   coe_ofC2HolderSpace g
 
-/-- The sum norm `‖f‖_∞ + ‖Df‖_∞ + ‖D²f‖_∞ + [D²f]_α` of a bounded `C^{2,α}` map is the sum of
-the three terms whose maximum is its `C2HolderSpace` norm. -/
+/-- The sum norm $`\|f\|_{\infty} + \|Df\|_{\infty} + \|D^2 f\|_{\infty} + [D^2 f]_{\alpha}` of a
+bounded $`C^{2,\alpha}` map is the sum of the three terms whose maximum is its {name}`C2HolderSpace`
+norm. -/
 theorem norm_eq_norm_add_norm_fderiv_add_norm_secondFDeriv (f : CkHolderSpace 2 α E F) :
     ‖f‖ = ‖(equivC2HolderSpace f).toBoundedContinuousFunction‖ +
       ‖(equivC2HolderSpace f).fderiv‖ + ‖(equivC2HolderSpace f).secondFDeriv‖ :=
   norm_eq_toC2HolderSpace f
 
-/-- The `C2HolderSpace` norm is at most the sum norm. -/
+/-- The {name}`C2HolderSpace` norm is at most the sum norm. -/
 theorem norm_equivC2HolderSpace_le (f : CkHolderSpace 2 α E F) :
     ‖equivC2HolderSpace f‖ ≤ ‖f‖ :=
   norm_toC2HolderSpace_le f
 
-/-- The sum norm is at most three times the `C2HolderSpace` norm. -/
+/-- The sum norm is at most three times the {name}`C2HolderSpace` norm. -/
 theorem norm_le_three_mul_norm_equivC2HolderSpace (f : CkHolderSpace 2 α E F) :
     ‖f‖ ≤ 3 * ‖equivC2HolderSpace f‖ := by
   have h := norm_ofC2HolderSpace_le (toC2HolderSpace f)

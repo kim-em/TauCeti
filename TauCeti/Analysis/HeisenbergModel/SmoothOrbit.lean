@@ -10,6 +10,8 @@ public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.LocallyConstant.Compact
 
+set_option doc.verso true
+
 /-!
 # Locally constant Heisenberg orbits
 
@@ -17,12 +19,13 @@ For a locally constant bicharacter and a locally constant vector of compact supp
 Heisenberg translation is locally constant as a map into the space of vectors, not just
 at each evaluation point. Compactness makes the phase comparison uniform on the support.
 This is the local constancy input to the rational-translation step of
-`New.Parameters.exists_rational_translate_eq` in
-[lsernau/grh-lean, `New/Derivatives/Vacuum/IntegralVacuum.lean`][short-proof]. The
+[New.Parameters.exists\_rational\_translate\_eq][IntegralVacuum-536] in
+[lsernau/grh-lean, New/Derivatives/Vacuum/IntegralVacuum.lean][short-proof]. The
 formalization is adapted from [TauCeti#50322](https://github.com/TauCetiProject/TauCeti/pull/50322)
 by sqrt-of-2.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean
+[IntegralVacuum-536]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L536
 -/
 
 public section

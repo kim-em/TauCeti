@@ -8,60 +8,67 @@ module
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Reaction.Basic
 public import TauCeti.Analysis.ODE.ConvexInvariance
 import TauCeti.Analysis.ODE.ExistUnique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reaction ODE `R' = Q(R)` on four-tensors
+# The reaction ODE $`R' = Q(R)` on four-tensors
 
 Hamilton's maximum principle for systems reduces the preservation of a curvature condition under
 Ricci flow to the invariance of a closed convex set of algebraic curvature tensors under the
-reaction ODE `R' = Q(R)`, where `Q = TauCeti.FourTensor.reactionTensor`. This file sets up that ODE
-on the four-tensors `FourTensor V` of a finite-dimensional real inner product space `V`, and the
-notion of an invariant set.
+reaction ODE $`R' = Q(R)`, where $`Q` = {name}`TauCeti.FourTensor.reactionTensor`. This file sets up
+that ODE on the four-tensors {name}`TauCeti.FourTensor` $`V` of a finite-dimensional real inner
+product space $`V`, and the notion of an invariant set.
 
-Since `Q` is locally Lipschitz, solutions exist locally from every initial tensor
-(`LocallyLipschitz.exists_eq_forall_mem_Icc_hasDerivWithinAt` applied to
-`TauCeti.FourTensor.locallyLipschitz_reactionTensor`) and are unique
-(`TauCeti.FourTensor.eqOn_Icc_of_hasDerivWithinAt_reactionTensor`). Since `Q` is homogeneous of
-degree two, the rescaling `τ ↦ c R(c τ)` of a solution is again a solution. The space of
-four-tensors carries the operator norm, which is not an inner product norm; invariance of closed
-convex sets is nevertheless characterized by Nagumo's tangency condition, through its
-finite-dimensional normed form
-`Convex.forall_mem_posTangentConeAt_iff_forall_mapsTo_Icc_of_finiteDimensional`. In particular the
-algebraic curvature tensors form an invariant subspace, since `Q` preserves them.
+Since $`Q` is locally Lipschitz, solutions exist locally from every initial tensor
+({name}`LocallyLipschitz.exists_eq_forall_mem_Icc_hasDerivWithinAt` applied to
+{name}`TauCeti.FourTensor.locallyLipschitz_reactionTensor`) and are unique
+({forward}`TauCeti.FourTensor.eqOn_Icc_of_hasDerivWithinAt_reactionTensor`). Since $`Q` is
+homogeneous of degree two, the rescaling $`\tau \mapsto c R(c \tau)` of a solution is again a
+solution. The space of four-tensors carries the operator norm, which is not an inner product norm;
+invariance of closed convex sets is nevertheless characterized by Nagumo's tangency condition,
+through its finite-dimensional normed form
+{name}`Convex.forall_mem_posTangentConeAt_iff_forall_mapsTo_Icc_of_finiteDimensional`. In particular
+the algebraic curvature tensors form an invariant subspace, since $`Q` preserves them.
 
-On the round line, with `n = dim V` and `I` the constant-curvature tensor of curvature one,
-`Q(κ I) = 2 (n - 1) κ² I`, so the solution from `κ₀ I` at time `a` is
-`κ₀ / (1 - 2 (n - 1) κ₀ (t - a)) • I`: it stays round, and for `n ≥ 2` and `κ₀ > 0` it blows up
-at time `a + 1 / (2 (n - 1) κ₀)`, the lifetime of the round sphere of curvature `κ₀`.
+On the round line, with $`n = \dim V` and $`I` the constant-curvature tensor of curvature one,
+$`Q(\kappa I) = 2 (n - 1) \kappa^2 I`, so the solution from $`\kappa_0 I` at time $`a` is
+$`\kappa_0 / (1 - 2 (n - 1) \kappa_0 (t - a)) \cdot I`: it stays round, and for $`n \ge 2` and
+$`\kappa_0 > 0` it blows up at time $`a + 1 / (2 (n - 1) \kappa_0)`, the lifetime of the round
+sphere of curvature $`\kappa_0`.
 
 ## Main definitions
 
-* `TauCeti.FourTensor.IsReactionInvariant`: a set of four-tensors is invariant under `R' = Q(R)`
-  if every forward solution starting in it stays in it.
+* {forward}`TauCeti.FourTensor.IsReactionInvariant`: a set of four-tensors is invariant under
+  $`R' = Q(R)` if every forward solution starting in it stays in it.
 
 ## Main statements
 
-* `TauCeti.FourTensor.isReactionInvariant_iff_forall_mem_posTangentConeAt`: Nagumo's criterion
-  for `Q`: a closed convex set is invariant exactly when `Q` is a positive tangent vector of the set
-  at each of its points.
-* `TauCeti.FourTensor.isReactionInvariant_algebraicCurvatureSubmodule`: solutions starting at an
-  algebraic curvature tensor remain algebraic curvature tensors.
-* `TauCeti.FourTensor.IsReactionInvariant.smul`: invariance is preserved by nonnegative scaling.
-* `TauCeti.FourTensor.eqOn_Icc_of_hasDerivWithinAt_reactionTensor`: uniqueness of solutions.
-* `TauCeti.FourTensor.continuousOn_and_hasDerivWithinAt_smul_comp_mul_reactionTensor`: for
-  `c > 0` the rescaling `τ ↦ c R(c τ)` of a solution on `[a, b]` is a solution on `[a / c, b / c]`.
-* `TauCeti.FourTensor.mul_sub_lt_one_of_hasDerivWithinAt_reactionTensor` and
-  `TauCeti.FourTensor.eqOn_smul_constantCurvature_of_hasDerivWithinAt_reactionTensor`: a solution
-  from `κ₀ I` is the explicit round solution, and exists on `[a, b]` only if
-  `2 (n - 1) κ₀ (b - a) < 1`.
-* `TauCeti.FourTensor.isReactionInvariant_setOf_smul_constantCurvature`: the nonnegative round ray
-  is invariant.
+* {forward}`TauCeti.FourTensor.isReactionInvariant_iff_forall_mem_posTangentConeAt`: Nagumo's
+  criterion for $`Q`: a closed convex set is invariant exactly when $`Q` is a positive tangent
+  vector of the set at each of its points.
+* {forward}`TauCeti.FourTensor.isReactionInvariant_algebraicCurvatureSubmodule`: solutions starting
+  at an algebraic curvature tensor remain algebraic curvature tensors.
+* {forward}`TauCeti.FourTensor.IsReactionInvariant.smul`: invariance is preserved by nonnegative
+  scaling.
+* {forward}`TauCeti.FourTensor.eqOn_Icc_of_hasDerivWithinAt_reactionTensor`: uniqueness of
+  solutions.
+* {forward}`TauCeti.FourTensor.continuousOn_and_hasDerivWithinAt_smul_comp_mul_reactionTensor`: for
+  $`c > 0` the rescaling $`\tau \mapsto c R(c \tau)` of a solution on $`[a, b]` is a solution on
+  $`[a / c, b / c]`.
+* {forward}`TauCeti.FourTensor.mul_sub_lt_one_of_hasDerivWithinAt_reactionTensor` and
+  {forward}`TauCeti.FourTensor.eqOn_smul_constantCurvature_of_hasDerivWithinAt_reactionTensor`: a
+  solution from $`\kappa_0 I` is the explicit round solution, and exists on $`[a, b]` only if
+  $`2 (n - 1) \kappa_0 (b - a) < 1`.
+* {forward}`TauCeti.FourTensor.isReactionInvariant_setOf_smul_constantCurvature`: the nonnegative
+  round ray is invariant.
 
 ## References
 
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, Section 4.
-* C. Böhm and B. Wilking, *Manifolds with positive curvature operators are space forms*, Ann. of
+* C. Böhm and B. Wilking, _Manifolds with positive curvature operators are space forms_, Ann. of
   Math. (2) 167 (2008), 1079–1097, Section 1.
 -/
 
@@ -80,8 +87,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-! ### Solutions and the round line -/
 
-/-- **Uniqueness for the reaction ODE.** Two solutions of `R' = Q(R)` on `[a, b]` which agree at
-`a` agree on `[a, b]`. -/
+/-- *Uniqueness for the reaction ODE.* Two solutions of $`R' = Q(R)` on $`[a, b]` which agree at
+{lean}`a` agree on $`[a, b]`. -/
 theorem eqOn_Icc_of_hasDerivWithinAt_reactionTensor {f g : ℝ → FourTensor V} {a b : ℝ}
     (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ t ∈ Ico a b, HasDerivWithinAt f (reactionTensor (f t)) (Ici t) t)
@@ -90,8 +97,9 @@ theorem eqOn_Icc_of_hasDerivWithinAt_reactionTensor {f g : ℝ → FourTensor V}
     (ha : f a = g a) : EqOn f g (Icc a b) :=
   locallyLipschitz_reactionTensor.eqOn_Icc_of_hasDerivWithinAt hf hf' hg hg' ha
 
-/-- **Parabolic rescaling.** If `R` solves `R' = Q(R)` at time `c t`, then `τ ↦ c • R (c τ)` solves
-it at time `t`, since `Q` is homogeneous of degree two. -/
+/-- *Parabolic rescaling.* If {lean}`R` solves $`R' = Q(R)` at time {lean}`c * t`, then
+{lean}`fun τ ↦ c • R (c * τ)` solves it at time {lean}`t`, since $`Q` is homogeneous of degree two.
+-/
 theorem hasDerivWithinAt_smul_comp_mul_reactionTensor {R : ℝ → FourTensor V} {s : Set ℝ}
     {c t : ℝ} (h : HasDerivWithinAt R (reactionTensor (R (c * t))) s (c * t)) :
     HasDerivWithinAt (fun τ ↦ c • R (c * τ)) (reactionTensor (c • R (c * t))) ((c * ·) ⁻¹' s)
@@ -101,8 +109,8 @@ theorem hasDerivWithinAt_smul_comp_mul_reactionTensor {R : ℝ → FourTensor V}
   rw [reactionTensor_smul, sq, mul_smul]
   exact (h.scomp t hlin (mapsTo_preimage _ _)).const_smul c
 
-/-- **Parabolic rescaling of a solution.** For `c > 0`, if `R` solves `R' = Q(R)` on `[a, b]`,
-then `τ ↦ c • R (c τ)` solves it on `[a / c, b / c]`. -/
+/-- *Parabolic rescaling of a solution.* For $`c > 0`, if {lean}`R` solves $`R' = Q(R)` on
+$`[a, b]`, then {lean}`fun τ ↦ c • R (c * τ)` solves it on $`[a / c, b / c]`. -/
 theorem continuousOn_and_hasDerivWithinAt_smul_comp_mul_reactionTensor {R : ℝ → FourTensor V}
     {a b c : ℝ} (hc : 0 < c) (hR : ContinuousOn R (Icc a b))
     (hR' : ∀ t ∈ Ico a b, HasDerivWithinAt R (reactionTensor (R t)) (Ici t) t) :
@@ -117,10 +125,10 @@ theorem continuousOn_and_hasDerivWithinAt_smul_comp_mul_reactionTensor {R : ℝ 
     simpa [preimage_const_mul_Ici₀ _ hc, mul_div_cancel_left₀ _ hc.ne'] using
       hasDerivWithinAt_smul_comp_mul_reactionTensor (hR' _ hτ)
 
-/-- **The round solution.** With `n = dim V`, the curve
-`τ ↦ κ₀ / (1 - 2 (n - 1) κ₀ (τ - a)) • I` through `κ₀ I` at time `a`, where `I` is the
-constant-curvature tensor of curvature one, solves `R' = Q(R)` wherever its denominator does not
-vanish. -/
+/-- *The round solution.* With $`n = \dim V`, the curve
+$`\tau \mapsto \kappa_0 / (1 - 2 (n - 1) \kappa_0 (\tau - a)) \cdot I` through $`\kappa_0 I` at time
+{lean}`a`, where $`I` is the constant-curvature tensor of curvature one, solves $`R' = Q(R)`
+wherever its denominator does not vanish. -/
 theorem hasDerivAt_div_smul_constantCurvature {κ₀ a t : ℝ}
     (ht : 1 - 2 * ((Module.finrank ℝ V : ℝ) - 1) * κ₀ * (t - a) ≠ 0) :
     HasDerivAt
@@ -137,15 +145,15 @@ theorem hasDerivAt_div_smul_constantCurvature {κ₀ a t : ℝ}
   field_simp
   ring
 
-/-- The quadruple `(e₀, e₁, e₀, e₁)` built from the first two vectors `e₀, e₁` of the standard
-orthonormal basis, on which a four-tensor is evaluated to read off its sectional curvature along
-the plane spanned by `e₀, e₁`. -/
+/-- The quadruple $`(e_0, e_1, e_0, e_1)` built from the first two vectors $`e_0, e_1` of the
+standard orthonormal basis, on which a four-tensor is evaluated to read off its sectional curvature
+along the plane spanned by $`e_0, e_1`. -/
 private def stdOrthonormalBasisQuad (hn : 2 ≤ Module.finrank ℝ V) : Fin 4 → V :=
   ![stdOrthonormalBasis ℝ V ⟨0, by omega⟩, stdOrthonormalBasis ℝ V ⟨1, by omega⟩,
     stdOrthonormalBasis ℝ V ⟨0, by omega⟩, stdOrthonormalBasis ℝ V ⟨1, by omega⟩]
 
-/-- On the quadruple `(e₀, e₁, e₀, e₁)` built from the first two vectors of the standard
-orthonormal basis, the tensor `κ I` takes the value `κ`. -/
+/-- On the quadruple $`(e_0, e_1, e_0, e_1)` built from the first two vectors of the standard
+orthonormal basis, the tensor $`\kappa I` takes the value {lean}`κ`. -/
 private theorem smul_constantCurvature_apply_stdOrthonormalBasisQuad
     (hn : 2 ≤ Module.finrank ℝ V) (κ : ℝ) :
     (κ • constantCurvature V) (stdOrthonormalBasisQuad hn) = κ := by
@@ -153,16 +161,16 @@ private theorem smul_constantCurvature_apply_stdOrthonormalBasisQuad
     (by simp [Fin.ext_iff])
   simp [stdOrthonormalBasisQuad, h01]
 
-/-- The denominator `1 - c (τ - a)` of the round solution is positive on `[a, b]` once
-`c (b - a) < 1`. -/
+/-- The denominator $`1 - c (\tau - a)` of the round solution is positive on $`[a, b]` once
+$`c(b - a) < 1`. -/
 private theorem one_sub_mul_sub_pos {a b c τ : ℝ} (hτ : τ ∈ Icc a b) (hb : c * (b - a) < 1) :
     0 < 1 - c * (τ - a) := by
   rcases le_total c 0 with hc | hc
   · nlinarith [hτ.1]
   · nlinarith [mul_le_mul_of_nonneg_left (sub_le_sub_right hτ.2 a) hc]
 
-/-- A solution from `κ₀ I` is the round solution on `[a, b]` as long as the denominator of the
-round solution stays positive there. -/
+/-- A solution from $`\kappa_0 I` is the round solution on $`[a, b]` as long as the denominator of
+the round solution stays positive there. -/
 private theorem eqOn_smul_constantCurvature_of_mul_sub_lt_one {f : ℝ → FourTensor V}
     {a b κ₀ : ℝ} (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ t ∈ Ico a b, HasDerivWithinAt f (reactionTensor (f t)) (Ici t) t)
@@ -177,8 +185,8 @@ private theorem eqOn_smul_constantCurvature_of_mul_sub_lt_one {f : ℝ → FourT
       (one_sub_mul_sub_pos (Ico_subset_Icc_self hτ) hb).ne').hasDerivWithinAt)
     (by simp [ha])
 
-/-- For `c, κ₀ > 0` the coefficient `κ₀ / (1 - c (t - a))` of the round solution tends to `+∞` as
-`t` increases to `a + c⁻¹`. -/
+/-- For $`c, \kappa_0 > 0` the coefficient $`\kappa_0 / (1 - c (t - a))` of the round solution tends
+to $`+\infty` as $`t` increases to $`a + c^{-1}`. -/
 private theorem tendsto_div_one_sub_mul_sub_atTop {a c κ₀ : ℝ} (hc : 0 < c) (hκ₀ : 0 < κ₀) :
     Tendsto (fun t ↦ κ₀ / (1 - c * (t - a))) (𝓝[<] (a + c⁻¹)) atTop := by
   have hden : Tendsto (fun t ↦ 1 - c * (t - a)) (𝓝[<] (a + c⁻¹)) (𝓝[>] 0) := by
@@ -190,10 +198,10 @@ private theorem tendsto_div_one_sub_mul_sub_atTop {a c κ₀ : ℝ} (hc : 0 < c)
       exact sub_pos.2 this
   simpa [div_eq_mul_inv] using (tendsto_inv_nhdsGT_zero.comp hden).const_mul_atTop hκ₀
 
-/-- **Lifetime of the round solution.** With `n = dim V`, if the reaction ODE `R' = Q(R)` has a
-solution on `[a, b]` starting from `κ₀ I`, then `2 (n - 1) κ₀ (b - a) < 1`. For `n ≥ 2` and
-`κ₀ > 0` this says that `b - a` is less than the lifetime `1 / (2 (n - 1) κ₀)` of the round
-solution, which blows up at that time. -/
+/-- *Lifetime of the round solution.* With $`n = \dim V`, if the reaction ODE $`R' = Q(R)` has a
+solution on $`[a, b]` starting from $`\kappa_0 I`, then $`2 (n - 1) \kappa_0 (b - a) < 1`. For
+$`n \ge 2` and $`\kappa_0 > 0` this says that $`b - a` is less than the lifetime
+$`1 / (2 (n - 1) \kappa_0)` of the round solution, which blows up at that time. -/
 theorem mul_sub_lt_one_of_hasDerivWithinAt_reactionTensor [Nontrivial V] {f : ℝ → FourTensor V}
     {a b κ₀ : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ t ∈ Ico a b, HasDerivWithinAt f (reactionTensor (f t)) (Ici t) t)
@@ -243,9 +251,9 @@ theorem mul_sub_lt_one_of_hasDerivWithinAt_reactionTensor [Nontrivial V] {f : �
   -- But it tends to `+∞`.
   exact not_tendsto_nhds_of_tendsto_atTop (tendsto_div_one_sub_mul_sub_atTop hc hκ₀) _ hlim
 
-/-- **Solutions from the round line stay round.** With `n = dim V`, a solution of the reaction ODE
-`R' = Q(R)` on `[a, b]` starting from `κ₀ I` is the round solution
-`t ↦ κ₀ / (1 - 2 (n - 1) κ₀ (t - a)) • I` on all of `[a, b]`. -/
+/-- *Solutions from the round line stay round.* With $`n = \dim V`, a solution of the reaction ODE
+$`R' = Q(R)` on $`[a, b]` starting from $`\kappa_0 I` is the round solution
+$`t \mapsto \kappa_0 / (1 - 2 (n - 1) \kappa_0 (t - a)) \cdot I` on all of $`[a, b]`. -/
 theorem eqOn_smul_constantCurvature_of_hasDerivWithinAt_reactionTensor {f : ℝ → FourTensor V}
     {a b κ₀ : ℝ} (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ t ∈ Ico a b, HasDerivWithinAt f (reactionTensor (f t)) (Ici t) t)
@@ -264,31 +272,31 @@ theorem eqOn_smul_constantCurvature_of_hasDerivWithinAt_reactionTensor {f : ℝ 
 
 /-! ### Invariant sets -/
 
-/-- A set `K` of four-tensors is *invariant under the reaction ODE* `R' = Q(R)` if every forward
-solution on an interval `[a, b]` which starts in `K` stays in `K`. -/
+/-- A set {lean}`K` of four-tensors is _invariant under the reaction ODE_ $`R' = Q(R)` if every
+forward solution on an interval $`[a, b]` which starts in {lean}`K` stays in {lean}`K`. -/
 def IsReactionInvariant (K : Set (FourTensor V)) : Prop :=
   ∀ (R : ℝ → FourTensor V) (a b : ℝ), ContinuousOn R (Icc a b) →
     (∀ t ∈ Ico a b, HasDerivWithinAt R (reactionTensor (R t)) (Ici t) t) →
       R a ∈ K → MapsTo R (Icc a b) K
 
-/-- Unfolding `IsReactionInvariant`: every forward solution of `R' = Q(R)` on an interval `[a, b]`
-which starts in `K` stays in `K`. -/
+/-- Unfolding {name}`IsReactionInvariant`: every forward solution of $`R' = Q(R)` on an interval
+$`[a, b]` which starts in {lean}`K` stays in {lean}`K`. -/
 theorem isReactionInvariant_iff {K : Set (FourTensor V)} :
     IsReactionInvariant K ↔ ∀ (R : ℝ → FourTensor V) (a b : ℝ), ContinuousOn R (Icc a b) →
       (∀ t ∈ Ico a b, HasDerivWithinAt R (reactionTensor (R t)) (Ici t) t) →
         R a ∈ K → MapsTo R (Icc a b) K :=
   Iff.rfl
 
-/-- A solution of the reaction ODE on `[a, b]` which starts in an invariant set stays in it. -/
+/-- A solution of the reaction ODE on $`[a, b]` which starts in an invariant set stays in it. -/
 theorem IsReactionInvariant.mapsTo {K : Set (FourTensor V)} (hK : IsReactionInvariant K)
     {R : ℝ → FourTensor V} {a b : ℝ} (hR : ContinuousOn R (Icc a b))
     (hR' : ∀ t ∈ Ico a b, HasDerivWithinAt R (reactionTensor (R t)) (Ici t) t) (ha : R a ∈ K) :
     MapsTo R (Icc a b) K :=
   hK R a b hR hR' ha
 
-/-- **Nagumo's criterion for the reaction ODE.** A closed convex set `K` of four-tensors is
-invariant under `R' = Q(R)` if and only if `Q(r)` is a positive tangent vector of `K` at every
-`r ∈ K`. -/
+/-- *Nagumo's criterion for the reaction ODE.* A closed convex set {lean}`K` of four-tensors is
+invariant under $`R' = Q(R)` if and only if $`Q(r)` is a positive tangent vector of {lean}`K` at
+every $`r \in K`. -/
 theorem isReactionInvariant_iff_forall_mem_posTangentConeAt {K : Set (FourTensor V)}
     (hKc : Convex ℝ K) (hK : IsClosed K) :
     IsReactionInvariant K ↔ ∀ r ∈ K, reactionTensor r ∈ posTangentConeAt K r :=
@@ -315,8 +323,8 @@ theorem isReactionInvariant_iInter {ι : Sort*} {K : ι → Set (FourTensor V)}
     (hK : ∀ i, IsReactionInvariant (K i)) : IsReactionInvariant (⋂ i, K i) :=
   fun _ _ _ hR hR' ha ↦ mapsTo_iInter.2 fun i ↦ (hK i).mapsTo hR hR' (mem_iInter.1 ha i)
 
-/-- Invariance under the reaction ODE is preserved by scaling by `c ≥ 0`, since the rescaling
-`τ ↦ c⁻¹ • R (c⁻¹ τ)` of a solution `R` is again a solution. -/
+/-- Invariance under the reaction ODE is preserved by scaling by $`c \ge 0`, since the rescaling
+$`\tau \mapsto c^{-1} \cdot R(c^{-1} \tau)` of a solution {lean}`R` is again a solution. -/
 theorem IsReactionInvariant.smul {K : Set (FourTensor V)} (hK : IsReactionInvariant K) {c : ℝ}
     (hc : 0 ≤ c) : IsReactionInvariant (c • K) := by
   intro R a b hR hR' ha
@@ -339,8 +347,9 @@ theorem IsReactionInvariant.smul {K : Set (FourTensor V)} (hK : IsReactionInvari
     div_le_div_of_nonneg_right ht.2 hc'.le⟩, ?_⟩
   simp [hinv, smul_smul, mul_inv_cancel₀ hc.ne']
 
-/-- **The nonnegative round ray is invariant.** The set of the tensors `κ I` with `κ ≥ 0`, where
-`I` is the constant-curvature tensor of curvature one, is invariant under the reaction ODE. -/
+/-- *The nonnegative round ray is invariant.* The set of the tensors $`\kappa I` with
+$`\kappa \ge 0`, where $`I` is the constant-curvature tensor of curvature one, is invariant under
+the reaction ODE. -/
 theorem isReactionInvariant_setOf_smul_constantCurvature :
     IsReactionInvariant {r : FourTensor V | ∃ κ : ℝ, 0 ≤ κ ∧ r = κ • constantCurvature V} := by
   rintro R a b hR hR' ⟨κ₀, hκ₀, ha⟩ t ht

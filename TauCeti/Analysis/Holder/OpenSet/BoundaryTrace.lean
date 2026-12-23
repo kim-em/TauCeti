@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Holder.OpenSet.Closure
 public import TauCeti.Analysis.Holder.OpenSet.Frontier
 
+set_option doc.verso true
+
 /-!
 # The boundary trace as the continuous extension to the frontier
 
-When two bounded `C^{k,α}` functions converge to their closure extensions on the frontier,
+When two bounded $`C^{k,\alpha}` functions converge to their closure extensions on the frontier,
 they have the same class modulo functions vanishing on the frontier precisely when those
 extensions agree there. In particular, this holds on convex open sets in positive derivative
 order with Banach values.

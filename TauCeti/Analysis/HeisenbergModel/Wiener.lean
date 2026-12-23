@@ -11,35 +11,42 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wiener's bound for the reproducing model
 
-Let `T` be a bounded map from the reproducing model `M(β, e)` to a Banach space and `u` an element
-with `u 0 ≠ 0`. Suppose that along a continuous homomorphism `κ : W₁ → W` from a locally compact
-group, the norms `‖T (ϱ (z + κ x) u)‖` are those of the translates of one integrable function `g`
-on `W₁`. Then the sum of `‖T (ϱ (κ (φ i)) v)‖` over a homomorphism `φ : I → W₁` is bounded by
-`#φ⁻¹(B) * M * ‖v‖`, for a compact `B ⊂ W₁` and a constant `M` that do not depend on `I`, `φ` or
-`v` (`TauCeti.ReproducingModel.exists_isCompact_tsum_enorm_le`). This is a bound of the type of
-Wiener's amalgam bound: superposition writes `v` as an integral of translates of `u`, and the
-translates of a compact neighbourhood of `0` by the points of `φ` meet in at most `#φ⁻¹(B)` points.
+Let $`T` be a bounded map from the reproducing model $`M(\beta, e)` to a Banach space and $`u` an
+element with $`u 0 \ne 0`. Suppose that along a continuous homomorphism $`\kappa : W_1 \to W` from a
+locally compact group, the norms $`\|T (\varrho (z + \kappa x) u)\|` are those of the translates of
+one integrable function $`g` on $`W_1`. Then the sum of $`\|T (\varrho (\kappa (\varphi i)) v)\|`
+over a homomorphism $`\varphi : I \to W_1` is bounded by $`\#\varphi^{-1}(B) \cdot M \cdot \|v\|`,
+for a compact $`B \subset W_1` and a constant $`M` that do not depend on $`I`, $`\varphi` or $`v`
+({forward}`TauCeti.ReproducingModel.exists_isCompact_tsum_enorm_le`). This is a bound of the type of
+Wiener's amalgam bound: superposition writes $`v` as an integral of translates of $`u`, and the
+translates of a compact neighbourhood of $`0` by the points of $`\varphi` meet in at most
+$`\#\varphi^{-1}(B)` points.
 
-For `φ : I → W` with finite preimages of compact sets, applied to `T = ⟨u, ·⟩` this makes the
-coefficients `⟨u, ϱ (φ γ) f⟩` absolutely summable, with sum of norms at most `C · ‖f‖`
-(`TauCeti.ReproducingModel.exists_summable_norm_innerSL_and_tsum_le`,
-`TauCeti.ReproducingModel.summable_norm_innerSL`).
+For $`\varphi : I \to W` with finite preimages of compact sets, applied to
+$`T = \langle u, \cdot\rangle` this makes the coefficients
+$`\langle u, \varrho(\varphi(\gamma)) f \rangle` absolutely summable, with sum of norms at most
+$`C \cdot \|f\|` ({forward}`TauCeti.ReproducingModel.exists_summable_norm_innerSL_and_tsum_le`,
+{forward}`TauCeti.ReproducingModel.summable_norm_innerSL`).
 
 ## Provenance
 
-Adapted from `New.Heisenberg.IsVacuum.wiener_bound` in grh-lean
+Adapted from the source's Wiener bound theorem for vacuum vectors in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Weil/Construction/WeilOperators.lean`. Its counting step (`h_encard_le` there) is
-`Set.encard_setOf_sub_mem_le` in `TauCeti/Algebra/Group/Pointwise/Set/Card.lean`.
+[src/Lib/Weil/Construction/WeilOperators.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Construction/WeilOperators.lean).
+Its counting step (the source's auxiliary cardinality bound there) is
+{name}`Set.encard_setOf_sub_mem_le` in {module}`TauCeti.Algebra.Group.Pointwise.Set.Card`.
 
 ## References
 
-* N. Wiener, *Tauberian theorems*, Ann. of Math. 33 (1932), 1–100.
-* H. G. Feichtinger, *Banach convolution algebras of Wiener type*, in *Functions, series,
+* N. Wiener, _Tauberian theorems_, Ann. of Math. 33 (1932), 1–100.
+* H. G. Feichtinger, _Banach convolution algebras of Wiener type_, in *Functions, series,
   operators* (Budapest, 1980), Colloq. Math. Soc. János Bolyai 35, North-Holland (1983), 509–524.
 -/
 
@@ -56,8 +63,8 @@ variable {W W₁ : Type*} [AddCommGroup W] [TopologicalSpace W] [MeasurableSpace
   {β : HeisenbergDatum W} {μ : Measure W} {e : W → ℂ} [μ.IsAddHaarMeasure] [β.IsVacuum μ e]
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
 
-/-- Superposition bounds one term: `‖u (-κ s)‖ * ‖T (ϱ (κ x) v)‖` is at most
-`∫ ‖v z‖ * ‖T (ϱ (z + κ (x + s)) u)‖ dμ(z)`. -/
+/-- Superposition bounds one term: $`\|u(-\kappa s)\| \cdot \|T(\varrho(\kappa x) v)\|` is at most
+$`\int \|v(z)\| \cdot \|T(\varrho(z + \kappa (x + s)) u)\| \, d\mu(z)`. -/
 private theorem enorm_mul_enorm_le (T : ReproducingModel β μ e →L[ℂ] X)
     (u v : ReproducingModel β μ e) (κ : W₁ →ₜ+ W) (x s : W₁) :
     ‖u (-κ s)‖ₑ * ‖T (heisenbergRep (κ x) v)‖ₑ ≤
@@ -85,7 +92,9 @@ variable [MeasurableSpace W₁] [IsTopologicalAddGroup W₁] [BorelSpace W₁]
   [LocallyCompactSpace W]
 
 omit [CompleteSpace X] in
-/-- The integral over `W₁` of `s ↦ ∫ ‖v z‖ * ‖T (ϱ (z + κ s) u)‖ dμ(z)` is `‖g‖₁ * ‖v‖`. -/
+/-- The integral over {lean}`W₁` of
+$`s \mapsto \int \|v(z)\| \cdot \|T(\varrho(z + \kappa s) u)\| \, d\mu(z)` is
+$`\|g\|_1 \cdot \|v\|`. -/
 private theorem lintegral_lintegral_enorm_eq (T : ReproducingModel β μ e →L[ℂ] X)
     (u v : ReproducingModel β μ e) (κ : W₁ →ₜ+ W) {g : W₁ → X} (t : W → W₁)
     (h_enorm : ∀ z x, ‖T (heisenbergRep (z + κ x) u)‖ₑ = ‖g (t z + x)‖ₑ) :
@@ -101,9 +110,9 @@ private theorem lintegral_lintegral_enorm_eq (T : ReproducingModel β μ e →L[
   simp
 
 omit [SecondCountableTopology W₁] [LocallyCompactSpace W₁] [LocallyCompactSpace W] in
-/-- Averaging the bound of `enorm_mul_enorm_le` over a set `K` of positive mass:
-`‖T (ϱ (κ a) v)‖ ≤ r * ∫_{a + K} ∫ ‖v z‖ * ‖T (ϱ (z + κ s) u)‖ dμ(z) dμ₁(s)` when
-`1 < r * ∫_K ‖u (-κ s)‖ dμ₁(s)`. -/
+/-- Averaging the bound of {name}`enorm_mul_enorm_le` over a set {lean}`K` of positive mass:
+$`\|T(\varrho(\kappa a) v)\| \le r \cdot \int_{a + K} \int \|v(z)\| \cdot \|T(\varrho(z + \kappa s) u)\| \, d\mu(z) \, d\mu_1(s)`
+when $`1 < r \cdot \int_K \|u(-\kappa s)\| \, d\mu_1(s)`. -/
 private theorem enorm_le_mul_setLIntegral (T : ReproducingModel β μ e →L[ℂ] X)
     (u v : ReproducingModel β μ e) (κ : W₁ →ₜ+ W) {K : Set W₁} {r : ℕ}
     (hr : 1 < r * ∫⁻ s in K, ‖u (-κ s)‖ₑ ∂μ₁) (a : W₁) :
@@ -120,12 +129,13 @@ private theorem enorm_le_mul_setLIntegral (T : ReproducingModel β μ e →L[ℂ
       exact enorm_mul_enorm_le T u v κ a s
     _ = _ := by simp [preimage]
 
-/-- *Wiener's bound*. Let `T` be a bounded map from the model to a Banach space, `u` an element of
-the model with `u 0 ≠ 0`, `κ : W₁ → W` a continuous homomorphism from a locally compact Hausdorff
-group, `g` an integrable function on `W₁` and `t : W → W₁` a function with
-`‖T (ϱ (z + κ x) u)‖ = ‖g (t z + x)‖` for all `z` and `x`. There are a compact `B ⊂ W₁` and a
-constant `M` such that, for every additive group `I`, every homomorphism `φ : I → W₁` and every
-`v`, `∑ ‖T (ϱ (κ (φ i)) v)‖ ≤ #φ⁻¹(B) * M * ‖v‖`. -/
+/-- _Wiener's bound_. Let {lean}`T` be a bounded map from the model to a Banach space, {lean}`u` an
+element of the model with {lean}`u 0 ≠ 0`, $`\kappa : W_1 \to W` a continuous homomorphism from a
+locally compact Hausdorff group, {lean}`g` an integrable function on {lean}`W₁` and $`t : W \to W_1`
+a function with $`\|T (\varrho (z + \kappa x) u)\| = \|g (t z + x)\|` for all $`z` and $`x`. There
+are a compact $`B \subset W_1` and a constant $`M` such that, for every additive group $`I`, every
+homomorphism $`\varphi : I \to W_1` and every $`v`,
+$`\sum_i \|T(\varrho(\kappa(\varphi(i))) v)\| \le \#\varphi^{-1}(B) \cdot M \cdot \|v\|`. -/
 theorem exists_isCompact_tsum_enorm_le [T2Space W₁] (T : ReproducingModel β μ e →L[ℂ] X)
     {u : ReproducingModel β μ e} (hu : u 0 ≠ 0) (κ : W₁ →ₜ+ W) {g : W₁ → X}
     (hg : Integrable g μ₁) (t : W → W₁)
@@ -177,9 +187,10 @@ theorem exists_isCompact_tsum_enorm_le [T2Space W₁] (T : ReproducingModel β �
 
 variable [T2Space W] {I : Type*} [AddCommGroup I] {φ : I →+ W}
 
-/-- **Wiener's bound for a lattice**: for `φ` with finite preimages of compact sets and `u` in the
-model, the coefficients `⟨u, ϱ (φ γ) f⟩` are absolutely summable, with sum of norms at most
-`C · ‖f‖` for a constant `C` that depends only on `u`. -/
+/-- *Wiener's bound for a lattice*: for {lean}`φ` with finite preimages of compact sets and
+{lean}`u` in the model, the coefficients $`\langle u, \varrho(\varphi(\gamma)) f \rangle` are
+absolutely summable, with sum of norms at most $`C \cdot \|f\|` for a constant $`C` that depends
+only on {lean}`u`. -/
 theorem exists_summable_norm_innerSL_and_tsum_le (hφ : ∀ K, IsCompact K → (φ ⁻¹' K).Finite)
     (u : ReproducingModel β μ e) :
     ∃ C : ℝ, ∀ f : ReproducingModel β μ e,
@@ -204,8 +215,8 @@ theorem exists_summable_norm_innerSL_and_tsum_le (hφ : ∀ K, IsCompact K → (
   push_cast [NNReal.coe_tsum] at h'
   exact h'
 
-/-- For `φ` with finite preimages of compact sets, the coefficients `⟨u, ϱ (φ γ) f⟩` are
-absolutely summable. -/
+/-- For {lean}`φ` with finite preimages of compact sets, the coefficients
+$`\langle u, \varrho(\varphi(\gamma)) f \rangle` are absolutely summable. -/
 theorem summable_norm_innerSL (hφ : ∀ K, IsCompact K → (φ ⁻¹' K).Finite)
     (u f : ReproducingModel β μ e) :
     Summable fun γ ↦ ‖innerSL u (heisenbergRep (φ γ) f)‖ :=

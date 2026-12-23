@@ -13,54 +13,63 @@ public import TauCeti.Analysis.InnerProductSpace.Euclidean.IntegerPoints
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.Normed.Module.Normalize
 import TauCeti.Topology.MetricSpace.CoveringNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential least common denominator of a real vector
 
-For tolerances `α γ : ℝ`, the essential least common denominator `LCD_{α,γ}(a)` of a vector
-`a ∈ ℝⁿ` is the infimum of the dilations `θ > 0` for which `θ • a` lies within distance
-`min (γ ‖θ • a‖) α` of an integer point `TauCeti.latticePoint p`. The relative tolerance
-`γ ‖θ • a‖` only admits integer points in a cone around the direction of `a`. For `γ < 1`, a small
-LCD means that a moderate multiple of `a` is close to a nonzero integer vector, so that the
-coordinates of `a` have a strong arithmetic structure. The small-ball probability of a weighted
-sum `∑ aₖ ξₖ` of independent random variables is controlled by the reciprocal of the LCD of the
+For tolerances $`\alpha \gamma : \mathbb{R}`, the essential least common denominator
+$`\operatorname{LCD}_{\alpha,\gamma}(a)` of a vector $`a \in \mathbb{R}^n` is the infimum of the
+dilations $`\theta > 0` for which $`\theta \cdot a` lies within distance
+$`\min (\gamma \|\theta \cdot a\|) \alpha` of an integer point
+{forward_lean}`TauCeti.latticePoint p`. The relative tolerance $`\gamma \|\theta \cdot a\|` only
+admits integer points in a cone around the direction of $`a`. For $`\gamma < 1`, a small LCD means
+that a moderate multiple of $`a` is close to a nonzero integer vector, so that the coordinates of
+$`a` have a strong arithmetic structure. The small-ball probability of a weighted sum
+$`\sum a_k \xi_k` of independent random variables is controlled by the reciprocal of the LCD of the
 weights. This is how the LCD enters the lower bounds for the least singular value of square random
-matrices. The LCD is `⊤` when no dilation qualifies, as for `a = 0`.
+matrices. The LCD is {lean}`(⊤ : ENNReal)` when no dilation qualifies, as for $`a = 0`.
 
 This file proves three deterministic facts about the LCD.
 
-* An incompressible unit vector, in the sense of `TauCeti.IsIncompressibleVector k ρ`, has LCD at
-  least `√(k + 1) / 2` whenever `γ ≤ ρ`. For `ρ ≥ 0`, its coordinates of norm at most
-  `1 / √(k + 1)` carry squared mass more than `ρ²`, and they stay within `1 / 2` of `0` under
-  dilations by at most `√(k + 1) / 2`. For `ρ < 0` the relative tolerance is negative, so no
-  dilation qualifies.
-* If the LCD of `a ≠ 0` is at least `L > 0`, `γ > 0` and `2t < α`, the recurrence set of the
-  dilations `θ ∈ [-T, T]` bringing `θ • a` within `t` of an integer point has measure at most
-  `(4T / L + 1) * (2t / (γ ‖a‖))`. This is the estimate through which the LCD controls the
-  integral of a characteristic function in the small-ball inequality.
-* A set of unit vectors whose LCDs lie in `[D, 2D)` has a `4α/D`-net inside the set with at most
-  `(e (1 + √π (2D + α) / √n))ⁿ` points. Each such vector is within `2α/D` of a normalized integer
-  point of norm at most `2D + α`.
+* An incompressible unit vector, in the sense of {name}`TauCeti.IsIncompressibleVector` with
+  parameters $`k` and $`\rho`, has LCD at least $`\sqrt{k + 1} / 2` whenever $`\gamma \le \rho`. For
+  $`\rho \ge 0`, its coordinates of norm at most $`1 / \sqrt{k + 1}` carry squared mass more than
+  $`\rho^2`, and they stay within $`1 / 2` of $`0` under dilations by at most $`\sqrt{k + 1} / 2`.
+  For $`\rho < 0` the relative tolerance is negative, so no dilation qualifies.
+* If the LCD of $`a \ne 0` is at least $`L > 0`, $`\gamma > 0` and $`2t < \alpha`, the recurrence
+  set of the dilations $`\theta \in [-T, T]` bringing $`\theta \cdot a` within $`t` of an integer
+  point has measure at most $`(4T / L + 1) \cdot (2t / (\gamma \|a\|))`. This is the estimate
+  through which the LCD controls the integral of a characteristic function in the small-ball
+  inequality.
+* A set of unit vectors whose LCDs lie in $`[D, 2D)` has a $`4\alpha/D`-net inside the set with at
+  most $`(e (1 + \sqrt{\pi} (2D + \alpha) / \sqrt{n}))^n` points. Each such vector is within
+  $`2\alpha/D` of a normalized integer point of norm at most $`2D + \alpha`.
 
 ## Main definitions
 
-* `TauCeti.leastCommonDenominator`: the essential least common denominator `LCD_{α,γ}`.
+* {forward}`TauCeti.leastCommonDenominator`: the essential least common denominator
+  $`\operatorname{LCD}_{\alpha,\gamma}`.
 
 ## Main results
 
-* `TauCeti.IsIncompressibleVector.ofReal_sqrt_div_two_le_leastCommonDenominator`: the lower bound
-  for incompressible vectors.
-* `TauCeti.volume_setOf_mem_Icc_exists_norm_smul_sub_le_le`: the measure of recurrence sets.
-* `TauCeti.exists_finset_isCover_of_forall_leastCommonDenominator_mem_Ico`: nets of the level sets
-  of the LCD.
+* {forward}`TauCeti.IsIncompressibleVector.ofReal_sqrt_div_two_le_leastCommonDenominator`: the lower
+  bound for incompressible vectors.
+* {forward}`TauCeti.volume_setOf_mem_Icc_exists_norm_smul_sub_le_le`: the measure of recurrence
+  sets.
+* {forward}`TauCeti.exists_finset_isCover_of_forall_leastCommonDenominator_mem_Ico`: nets of the
+  level sets of the LCD.
 
 ## References
 
-* M. Rudelson and R. Vershynin, *Smallest singular value of a random rectangular matrix*,
-  Comm. Pure Appl. Math. 62 (2009), §3 (the definition of the LCD, Lemmas 3.5 and 3.6) and
-  Lemma 4.7. Their Lemma 3.5 bounds recurrence sets for the `m`-dimensional LCD; the
-  one-dimensional case is proved here, for dilations in an arbitrary interval `[-T, T]`. Their
-  Lemma 3.6 assumes `γ < ρ² √δ / 2`, where `δ n` plays the role of `k`; here `γ ≤ ρ` suffices.
+* M. Rudelson and R. Vershynin, _Smallest singular value of a random rectangular matrix_, Comm. Pure
+  Appl. Math. 62 (2009), §3 (the definition of the LCD, Lemmas 3.5 and 3.6) and Lemma 4.7. Their
+  Lemma 3.5 bounds recurrence sets for the $`m`-dimensional LCD; the one-dimensional case is proved
+  here, for dilations in an arbitrary interval $`[-T, T]`. Their Lemma 3.6 assumes
+  $`\gamma < \rho^2 \sqrt{\delta} / 2`, where $`\delta n` plays the role of $`k`; here
+  $`\gamma \le \rho` suffices.
 -/
 
 public section
@@ -74,17 +83,18 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The **essential least common denominator** `LCD_{α,γ}(a)` of a real vector `a`: the infimum
-of the dilations `θ > 0` for which `θ • a` lies within distance `min (γ * ‖θ • a‖) α` of an integer
-point. It is `⊤` when no dilation qualifies. -/
+/-- The *essential least common denominator* $`\operatorname{LCD}_{\alpha,\gamma}(a)` of a real
+vector {lean}`a`: the infimum of the dilations $`\theta > 0` for which $`\theta \cdot a` lies within
+distance $`\min(\gamma \|\theta \cdot a\|, \alpha)` of an integer point. It is {lean}`(⊤ : ENNReal)`
+when no dilation qualifies. -/
 def leastCommonDenominator (α γ : ℝ) (a : EuclideanSpace ℝ ι) : ℝ≥0∞ :=
   ⨅ (θ : ℝ) (_ : 0 < θ ∧ ∃ p : ι → ℤ,
     ‖θ • a - latticePoint p‖ < min (γ * ‖θ • a‖) α), ENNReal.ofReal θ
 
 variable {α γ : ℝ} {a : EuclideanSpace ℝ ι}
 
-/-- The LCD is less than `D` exactly when some dilation `0 < θ < D` brings `θ • a` within
-`min (γ * ‖θ • a‖) α` of an integer point. -/
+/-- The LCD is less than {lean}`D` exactly when some dilation $`0 < \theta < D` brings
+$`\theta \cdot a` within $`\min(\gamma \|\theta \cdot a\|, \alpha)` of an integer point. -/
 theorem leastCommonDenominator_lt_ofReal_iff {D : ℝ} :
     leastCommonDenominator α γ a < ENNReal.ofReal D ↔ ∃ θ, 0 < θ ∧ θ < D ∧ ∃ p : ι → ℤ,
       ‖θ • a - latticePoint p‖ < min (γ * ‖θ • a‖) α := by
@@ -95,22 +105,22 @@ theorem leastCommonDenominator_lt_ofReal_iff {D : ℝ} :
   · rintro ⟨θ, hθ, hθD, hp⟩
     exact ⟨θ, ⟨hθ, hp⟩, ENNReal.ofReal_lt_ofReal_iff'.2 ⟨hθD, hθ.trans hθD⟩⟩
 
-/-- The LCD is at least `D` exactly when no dilation `0 < θ < D` brings `θ • a` within
-`min (γ * ‖θ • a‖) α` of an integer point. -/
+/-- The LCD is at least {lean}`D` exactly when no dilation $`0 < \theta < D` brings
+$`\theta \cdot a` within $`\min(\gamma \|\theta \cdot a\|, \alpha)` of an integer point. -/
 theorem ofReal_le_leastCommonDenominator_iff {D : ℝ} :
     ENNReal.ofReal D ≤ leastCommonDenominator α γ a ↔ ∀ θ, 0 < θ → θ < D → ∀ p : ι → ℤ,
       min (γ * ‖θ • a‖) α ≤ ‖θ • a - latticePoint p‖ := by
   rw [← not_lt, leastCommonDenominator_lt_ofReal_iff]
   simp only [not_exists, not_and, not_lt]
 
-/-- A dilation `θ > 0` that brings `θ • a` within `min (γ * ‖θ • a‖) α` of an integer point bounds
-the LCD. -/
+/-- A dilation $`\theta > 0` that brings $`\theta \cdot a` within {lean}`min (γ * ‖θ • a‖) α` of an
+integer point bounds the LCD. -/
 theorem leastCommonDenominator_le_ofReal {θ : ℝ} (hθ : 0 < θ) (p : ι → ℤ)
     (hp : ‖θ • a - latticePoint p‖ < min (γ * ‖θ • a‖) α) :
     leastCommonDenominator α γ a ≤ ENNReal.ofReal θ :=
   iInf₂_le θ ⟨hθ, p, hp⟩
 
-/-- No dilation of the zero vector qualifies, so its LCD is `⊤`. -/
+/-- No dilation of the zero vector qualifies, so its LCD is {lean}`(⊤ : ENNReal)`. -/
 @[simp]
 theorem leastCommonDenominator_zero (α γ : ℝ) :
     leastCommonDenominator α γ (0 : EuclideanSpace ℝ ι) = ⊤ := by
@@ -118,14 +128,15 @@ theorem leastCommonDenominator_zero (α γ : ℝ) :
   rw [smul_zero, norm_zero, mul_zero]
   exact (min_le_left _ _).trans (norm_nonneg _)
 
-/-- Larger tolerances `α` and `γ` admit more dilations, so they give a smaller LCD. -/
+/-- Larger tolerances {lean}`α` and {lean}`γ` admit more dilations, so they give a smaller LCD. -/
 theorem leastCommonDenominator_anti {α' γ' : ℝ} (hα : α ≤ α') (hγ : γ ≤ γ') :
     leastCommonDenominator α' γ' a ≤ leastCommonDenominator α γ a :=
   le_iInf₂ fun _ ⟨hθ, p, hp⟩ ↦ leastCommonDenominator_le_ofReal hθ p <|
     hp.trans_le (min_le_min (mul_le_mul_of_nonneg_right hγ (norm_nonneg _)) hα)
 
-/-- A dilation `θ • x` of an incompressible unit vector, with `0 < θ ≤ √(k + 1) / 2`, is farther
-than `ρ * θ` from every integer point. -/
+/-- A dilation $`\theta \cdot x` of an incompressible unit vector, with
+$`0 < \theta \le \sqrt{k + 1} / 2`, is farther than $`\rho \cdot \theta` from every integer point.
+-/
 theorem IsIncompressibleVector.mul_lt_norm_smul_sub {k : ℕ} {ρ θ : ℝ}
     {x : EuclideanSpace ℝ ι} (hx : IsIncompressibleVector k ρ x) (hθ : 0 < θ)
     (hθk : θ ≤ √(k + 1) / 2) (p : ι → ℤ) :
@@ -167,8 +178,9 @@ theorem IsIncompressibleVector.mul_lt_norm_smul_sub {k : ℕ} {ρ θ : ℝ}
     _ = _ := by simp [EuclideanSpace.real_norm_sq_eq]
   exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) hsq
 
-/-- **The LCD of incompressible vectors.** An incompressible unit vector with sparsity parameter
-`k` and radius `ρ` has LCD at least `√(k + 1) / 2` for every `γ ≤ ρ` and every `α`. -/
+/-- *The LCD of incompressible vectors.* An incompressible unit vector with sparsity parameter
+{lean}`k` and radius {lean}`ρ` has LCD at least $`\sqrt{k + 1} / 2` for every $`\gamma \le \rho` and
+every {lean}`α`. -/
 theorem IsIncompressibleVector.ofReal_sqrt_div_two_le_leastCommonDenominator {k : ℕ} {ρ : ℝ}
     {x : EuclideanSpace ℝ ι} (hx : IsIncompressibleVector k ρ x) (hγ : γ ≤ ρ) :
     ENNReal.ofReal (√(k + 1) / 2) ≤ leastCommonDenominator α γ x := by
@@ -180,8 +192,9 @@ theorem IsIncompressibleVector.ofReal_sqrt_div_two_le_leastCommonDenominator {k 
     _ ≤ ρ * θ := mul_le_mul_of_nonneg_right hγ hθ.le
     _ ≤ _ := (hx.mul_lt_norm_smul_sub hθ hθk.le p).le
 
-/-- Two dilations that are closer than a lower bound `L` of the LCD, and that each bring `a`
-within `t` of an integer point with `2t < α`, are within `2t / (γ ‖a‖)` of each other. -/
+/-- Two dilations that are closer than a lower bound {lean}`L` of the LCD, and that each bring
+{lean}`a` within {lean}`t` of an integer point with $`2t < \alpha`, are within
+$`2t / (\gamma \|a\|)` of each other. -/
 private theorem abs_sub_le_of_ofReal_le_leastCommonDenominator {L t θ₁ θ₂ : ℝ}
     (hLa : ENNReal.ofReal L ≤ leastCommonDenominator α γ a) (htα : 2 * t < α)
     (hγa : 0 < γ * ‖a‖) {p₁ p₂ : ι → ℤ}
@@ -210,9 +223,10 @@ private theorem abs_sub_le_of_ofReal_le_leastCommonDenominator {L t θ₁ θ₂ 
   rw [le_div_iff₀ hγa]
   linarith [(min_le_iff.1 (hmin.trans hdiff)).resolve_right (by linarith)]
 
-/-- **Recurrence sets and the LCD.** Let `L > 0` be at most the LCD of a vector `a ≠ 0`, with
-`γ > 0` and `2t < α`. Then the dilations `θ ∈ [-T, T]` that bring `θ • a` within `t` of an integer
-point form a set of measure at most `(4T / L + 1) * (2t / (γ ‖a‖))`. -/
+/-- *Recurrence sets and the LCD.* Let $`L > 0` be at most the LCD of a vector $`a \ne 0`, with
+$`\gamma > 0` and $`2t < \alpha`. Then the dilations $`\theta \in [-T, T]` that bring
+$`\theta \cdot a` within {lean}`t` of an integer point form a set of measure at most
+$`(4T / L + 1) \cdot (2t / (\gamma \|a\|))`. -/
 theorem volume_setOf_mem_Icc_exists_norm_smul_sub_le_le {L T t : ℝ} (hL : 0 < L) (hγ : 0 < γ)
     (ha : a ≠ 0) (htα : 2 * t < α) (hLa : ENNReal.ofReal L ≤ leastCommonDenominator α γ a) :
     volume {θ ∈ Icc (-T) T | ∃ p : ι → ℤ, ‖θ • a - latticePoint p‖ ≤ t} ≤
@@ -266,9 +280,10 @@ theorem volume_setOf_mem_Icc_exists_norm_smul_sub_le_le {L T t : ℝ} (hL : 0 < 
       push_cast
       linarith [Nat.floor_le hTL]
 
-/-- **Nets of the level sets of the LCD.** A set `S` of unit vectors whose LCDs lie in `[D, 2D)`
-has a `4α/D`-net contained in `S` with at most `(e (1 + √π (2D + α) / √n))ⁿ` points, where `n` is
-the cardinality of `ι`. -/
+/-- *Nets of the level sets of the LCD.* A set {lean}`S` of unit vectors whose LCDs lie in
+$`[D, 2D)` has a $`4\alpha/D`-net contained in {lean}`S` with at most
+$`(e (1 + \sqrt{\pi} (2D + \alpha) / \sqrt{n}))^n` points, where $`n` is the cardinality of
+{lean}`ι`. -/
 theorem exists_finset_isCover_of_forall_leastCommonDenominator_mem_Ico {α D : ℝ≥0} {γ : ℝ}
     {S : Set (EuclideanSpace ℝ ι)}
     (hS : ∀ x ∈ S, ‖x‖ = 1 ∧ leastCommonDenominator α γ x ∈ Ico (D : ℝ≥0∞) (2 * D)) :

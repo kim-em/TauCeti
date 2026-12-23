@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign changes of Euclidean coordinates
 
-A family of signs `ε : ι → ℤˣ` acts on the coordinates of a real Euclidean vector, negating some
-of them. This is an isometry: it preserves the Euclidean norm, and so the spheres centred at the
-origin. These are the lifts to the sphere of the sign changes of homogeneous coordinates of real
-projective space.
+A family of signs $`\varepsilon : \iota \to \mathbb{Z}^x` acts on the coordinates of a real
+Euclidean vector, negating some of them. This is an isometry: it preserves the Euclidean norm, and
+so the spheres centred at the origin. These are the lifts to the sphere of the sign changes of
+homogeneous coordinates of real projective space.
 
 ## Main results
 
-* `EuclideanSpace.norm_toLp_signs_smul`: changing the signs of the coordinates preserves the norm.
-* `EuclideanSpace.toLp_signs_smul_mem_sphere_zero_iff`: it preserves the spheres centred at the
-  origin.
+* {forward}`EuclideanSpace.norm_toLp_signs_smul`: changing the signs of the coordinates preserves
+  the norm.
+* {forward}`EuclideanSpace.toLp_signs_smul_mem_sphere_zero_iff`: it preserves the spheres centred at
+  the origin.
 -/
 
 public section

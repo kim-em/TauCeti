@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import TauCeti.Analysis.Normed.Operator.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # The continuous bilinear Gram operator
 

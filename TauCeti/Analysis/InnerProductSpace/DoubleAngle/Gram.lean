@@ -9,22 +9,25 @@ public import TauCeti.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arcsin
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rectangular double-angle Gram identities
 
-For rectangular linear maps `T : K₁ → K₀` and `C : K₀ → L`, suppose
-`C† C = 1 - T T†`. The Gram operator of their composite is
-`(CT)†(CT) = M - M²`, where `M = T†T`. Thus doubling the composite gives
-`(2 CT)†(2 CT) = 4 (M - M²)`, the squared operator form of
-`sin (2θ) = 2 sin θ cos θ`.
+For rectangular linear maps $`T : K_1 \to K_0` and $`C : K_0 \to L`, suppose
+$`C^\dagger C = 1 - T T^\dagger`. The Gram operator of their composite is
+$`(CT)^\dagger (CT) = M - M^2`, where $`M = T^\dagger T`. Thus doubling the composite gives
+$`(2 CT)^\dagger (2 CT) = 4 (M - M^2)`, the squared operator form of
+$`\sin (2\theta) = 2 \sin \theta \cos \theta`.
 
 The identities use no equality-of-dimensions assumption. They also apply to
 complementary coordinate blocks (including partial isometries) and to a reflected
 cross block, as in the Davis--Kahan double-angle argument.
 
 The complementary-block Pythagorean identity
-`LinearIsometry.adjoint_comp_self_adjoint_comp_eq_id_sub_comp_adjoint`
+{forward}`LinearIsometry.adjoint_comp_self_adjoint_comp_eq_id_sub_comp_adjoint`
 supplies the Gram hypothesis for the reflected cross-block formula below.
 
 ## Provenance
@@ -32,11 +35,11 @@ supplies the Gram hypothesis for the reflected cross-block formula below.
 Adapted from the maintained
 [AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
 (Apache-2.0),
-`ForTauCeti/Analysis/InnerProductSpace/DoubleAngle/Gram.lean`.
+file ForTauCeti/Analysis/InnerProductSpace/DoubleAngle/Gram.lean.
 
 ## Reference
 
-C. Davis and W. Kahan, *The rotation of eigenvectors by a perturbation. III*,
+C. Davis and W. Kahan, _The rotation of eigenvectors by a perturbation. III_,
 SIAM Journal on Numerical Analysis 7 (1970), 1--46, Section 7.
 -/
 
@@ -54,13 +57,13 @@ variable {K₀ K₁ L : Type*}
   [NormedAddCommGroup K₁] [InnerProductSpace 𝕜 K₁] [FiniteDimensional 𝕜 K₁]
   [NormedAddCommGroup L] [InnerProductSpace 𝕜 L] [FiniteDimensional 𝕜 L]
 
-/-- **The rectangular double-angle Gram identity.**  If `C⋆C = 1 - T T⋆` then
-the Gram operator of the composite `C ∘ T` is `M - M²` for `M = T⋆T`.
+/-- *The rectangular double-angle Gram identity.*  If $`C^\star C = 1 - T T^\star` then
+the Gram operator of the composite $`C \circ T` is $`M - M^2` for $`M = T^\star T`.
 
-The three spaces are independent: `T : K₁ →ₗ K₀` and `C : K₀ →ₗ L` need not have
-equal-dimensional domains and codomains, and no direct rotation between them is
-assumed.  This is what makes the `sin 2θ` estimate survive the dimension
-mismatch `dim 𝔛(E₀) < dim 𝔛(F₀)` of Davis--Kahan 1970. -/
+The three spaces are independent: {lean}`(T : K₁ →ₗ[𝕜] K₀)` and {lean}`(C : K₀ →ₗ[𝕜] L)` need not
+have equal-dimensional domains and codomains, and no direct rotation between them is assumed. This
+is what makes the $`\sin 2\theta` estimate survive the dimension mismatch
+$`\dim \mathfrak{X}(E_0) < \dim \mathfrak{X}(F_0)` of Davis--Kahan 1970. -/
 theorem adjoint_comp_self_comp_eq_sub_of_adjoint_comp_self_eq_id_sub
     {C : K₀ →ₗ[𝕜] L} {T : K₁ →ₗ[𝕜] K₀}
     (hC : LinearMap.adjoint C ∘ₗ C = LinearMap.id - T ∘ₗ LinearMap.adjoint T) :
@@ -73,8 +76,8 @@ theorem adjoint_comp_self_comp_eq_sub_of_adjoint_comp_self_eq_id_sub
   rw [LinearMap.adjoint_comp]
   simp only [LinearMap.comp_apply, LinearMap.sub_apply, hx, map_sub]
 
-/-- The Gram operator of `2 (C ∘ T)` is `4 (M - M²)`, `M = T⋆T`: the operator
-form of `sin 2θ = 2 sin θ cos θ`, squared. -/
+/-- The Gram operator of $`2 (C \circ T)` is $`4 (M - M^2)`, $`M = T^\star T`: the operator
+form of $`\sin 2\theta = 2 \sin \theta \cos \theta`, squared. -/
 theorem adjoint_comp_self_two_smul_comp_of_adjoint_comp_self_eq_id_sub
     {C : K₀ →ₗ[𝕜] L} {T : K₁ →ₗ[𝕜] K₀}
     (hC : LinearMap.adjoint C ∘ₗ C = LinearMap.id - T ∘ₗ LinearMap.adjoint T) :
@@ -88,10 +91,10 @@ theorem adjoint_comp_self_two_smul_comp_of_adjoint_comp_self_eq_id_sub
     adjoint_comp_self_comp_eq_sub_of_adjoint_comp_self_eq_id_sub hC, smul_smul]
   norm_num
 
-/-- **Squared double-angle Gram action.** If `x` satisfies `M x = s² • x` for
-`M = T⋆T` and `-1 ≤ s ≤ 1`, then the Gram operator of `2 (C ∘ T)` acts on `x`
-by `sin (2 * arcsin s)²`. This statement also includes negative `s` and `x = 0`.
-For `x ≠ 0`, the corresponding singular value is `|sin (2 * arcsin s)|`. -/
+/-- *Squared double-angle Gram action.* If {lean}`x` satisfies $`M x = s^2 \cdot x` for
+$`M = T^\star T` and $`-1 \le s \le 1`, then the Gram operator of $`2 (C \circ T)` acts on {lean}`x`
+by $`\sin(2 \arcsin s)^2`. This statement also includes negative {lean}`s` and $`x = 0`.
+For $`x \ne 0`, the corresponding singular value is $`|\sin(2 \arcsin s)|`. -/
 theorem adjoint_comp_self_two_smul_comp_apply_of_adjoint_comp_self_eq_id_sub_of_apply_eq_smul
     {C : K₀ →ₗ[𝕜] L} {T : K₁ →ₗ[𝕜] K₀}
     (hC : LinearMap.adjoint C ∘ₗ C = LinearMap.id - T ∘ₗ LinearMap.adjoint T)
@@ -123,10 +126,10 @@ variable {K₀ K₁ L : Type*}
   [NormedAddCommGroup L] [InnerProductSpace 𝕜 L] [FiniteDimensional 𝕜 L]
 
 omit [FiniteDimensional 𝕜 K₁] in
-/-- **Cross-block identity under orthogonality.** For arbitrary linear maps
-`E₀`, `F₀`, and `F₁` with `F₀⋆F₁ = 0`, the adjoint cross block of
-`(2 E₀E₀⋆ - 1) F₀` equals `2 (F₀⋆E₀)(E₀⋆F₁)`.
-For general `E₀` the operator `2 E₀E₀⋆ - 1` need not be a reflection. -/
+/-- *Cross-block identity under orthogonality.* For arbitrary linear maps
+{lean}`E₀`, {lean}`F₀`, and {lean}`F₁` with $`F_0^\star F_1 = 0`, the adjoint cross block of
+$`(2 E_0 E_0^\star - 1) F_0` equals $`2 (F_0^\star E_0)(E_0^\star F_1)`.
+For general {lean}`E₀` the operator $`2 E_0 E_0^\star - 1` need not be a reflection. -/
 theorem LinearMap.adjoint_two_smul_comp_adjoint_sub_id_comp_comp_eq_of_adjoint_comp_eq_zero
     (E₀ : K₀ →ₗ[𝕜] E) (F₀ : L →ₗ[𝕜] E) (F₁ : K₁ →ₗ[𝕜] E)
     (horth : LinearMap.adjoint F₀ ∘ₗ F₁ = 0) :
@@ -149,10 +152,10 @@ theorem LinearMap.adjoint_two_smul_comp_adjoint_sub_id_comp_comp_eq_of_adjoint_c
 
 namespace LinearIsometry
 
-/-- **Pythagorean Gram identity for complementary linear blocks.** If the ranges
-of linear maps `F₀` and `F₁` satisfy `F₀F₀⋆ + F₁F₁⋆ = 1` and `E₀` is an
-isometry, then `(F₀⋆E₀)⋆(F₀⋆E₀) = 1 - (E₀⋆F₁)(E₀⋆F₁)⋆`.
-No isometry hypothesis on `F₀` or `F₁` is needed. -/
+/-- *Pythagorean Gram identity for complementary linear blocks.* If the ranges of linear maps
+{lean}`F₀` and {lean}`F₁` satisfy $`F_0 F_0^\star + F_1 F_1^\star = 1` and {lean}`E₀` is an
+isometry, then $`(F_0^\star E_0)^\star (F_0^\star E_0) = 1 - (E_0^\star F_1)(E_0^\star F_1)^\star`.
+No isometry hypothesis on {lean}`F₀` or {lean}`F₁` is needed. -/
 theorem adjoint_comp_self_adjoint_comp_eq_id_sub_comp_adjoint
     (E₀ : K₀ →ₗᵢ[𝕜] E)
     (F₀ : L →ₗ[𝕜] E) (F₁ : K₁ →ₗ[𝕜] E)
@@ -173,12 +176,12 @@ theorem adjoint_comp_self_adjoint_comp_eq_id_sub_comp_adjoint
   rw [eq_sub_iff_add_eq, ← map_add, hx]
   exact E₀.adjoint_apply_apply x
 
-/-- **Reflected cross-block Gram identity for linear blocks.** If `E₀` is an
-isometry and `F₀`, `F₁` are linear maps with complementary final operators
+/-- *Reflected cross-block Gram identity for linear blocks.* If {lean}`E₀` is an
+isometry and {lean}`F₀`, {lean}`F₁` are linear maps with complementary final operators
 and orthogonal cross block, the reflected cross block has Gram operator
-`4 (M - M²)` for `M = T⋆T` and `T = E₀⋆F₁`.
-For arbitrary `F₁`, complementarity alone does not imply orthogonality,
-so `F₀⋆F₁ = 0` is explicitly assumed; it follows if `F₁` is a partial isometry. -/
+$`4 (M - M^2)` for $`M = T^\star T` and $`T = E_0^\star F_1`.
+For arbitrary {lean}`F₁`, complementarity alone does not imply orthogonality,
+so $`F_0^\star F_1 = 0` is explicitly assumed; it follows if {lean}`F₁` is a partial isometry. -/
 theorem adjoint_comp_self_adjoint_two_smul_comp_adjoint_sub_id_comp_comp_of_adjoint_comp_eq_zero
     (E₀ : K₀ →ₗᵢ[𝕜] E) (F₀ : L →ₗ[𝕜] E) (F₁ : K₁ →ₗ[𝕜] E)
     (hF : F₀ ∘ₗ LinearMap.adjoint F₀ +

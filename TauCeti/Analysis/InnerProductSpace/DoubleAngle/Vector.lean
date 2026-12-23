@@ -9,47 +9,51 @@ public import TauCeti.Analysis.InnerProductSpace.QuadraticForm.TwoVector
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.InnerProductSpace.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Per-eigenvector Davis sin 2θ and off-diagonal tan 2θ bounds
 
-Let `T` and `H` be symmetric operators on a real or complex inner-product space. Suppose
-`U` is invariant under `T`, and `T` has two separated quadratic-form bounds: at least
-`b * ‖u‖²` on `U` and at most `a * ‖z‖²` on `Uᗮ`. For a unit eigenvector `x` of `T + H`,
-write `x = y + z` with `y ∈ U` and `z ∈ Uᗮ`.
+Let $`T` and $`H` be symmetric operators on a real or complex inner-product space. Suppose $`U` is
+invariant under $`T`, and $`T` has two separated quadratic-form bounds: at least $`b \cdot \|u\|^2`
+on $`U` and at most $`a \cdot \|z\|^2` on $`U^\perp`. For a unit eigenvector $`x` of $`T + H`, write
+$`x = y + z` with $`y \in U` and $`z \in U^\perp`.
 
-The sharp **per-eigenvector** double-angle product estimate is
-`(b-a) * ‖y‖ * ‖z‖ ≤ ε` when `‖H v‖ ≤ ε * ‖v‖`.
-With an orthogonal projection onto `U`, `θ = arccos ‖P_U x‖` gives the angle form
-`(b-a) * sin (2θ) ≤ 2ε`. If `b > a`, these imply the usual divided
-bound `sin (2θ) ≤ 2ε / (b-a)`; positivity of the gap is required for division.
+The sharp *per-eigenvector* double-angle product estimate is
+$`(b-a) \cdot \|y\| \cdot \|z\| \le \varepsilon` when $`\|H(v)\| \le \varepsilon \cdot \|v\|`.
+With an orthogonal projection onto $`U`, $`\theta = \arccos \|P_U(x)\|` gives the angle form
+$`(b-a) \cdot \sin (2\theta) \le 2\varepsilon`. If $`b > a`, these imply the usual divided
+bound $`\sin (2\theta) \le 2\varepsilon / (b-a)`; positivity of the gap is required for division.
 
-If the two diagonal blocks of `H` with respect to `U ⊕ Uᗮ` vanish, the sharper,
-**homogeneous** off-diagonal product estimate is
-`(b-a) * ‖y‖ * ‖z‖ ≤ |‖y‖² - ‖z‖²| * ε`.
-For a *unit* vector, `b > a`, and `cos (2θ) ≠ 0`, this implies the absolute tangent
-bound `|tan (2θ)| ≤ 2ε / (b-a)`. The product estimate itself requires neither
+If the two diagonal blocks of $`H` with respect to $`U \oplus U^\perp` vanish, the sharper,
+*homogeneous* off-diagonal product estimate is
+$`(b-a) \cdot \|y\| \cdot \|z\| \le |\|y\|^2 - \|z\|^2| \cdot \varepsilon`.
+For a _unit_ vector, $`b > a`, and $`\cos (2\theta) \ne 0`, this implies the absolute tangent
+bound $`|\tan (2\theta)| \le 2\varepsilon / (b-a)`. The product estimate itself requires neither
 unit normalization nor a tangent pole restriction.
 
-These are eigenvector bounds, **not** the finite-dimensional unitarily invariant
-subspace `sin 2Θ` theorem or the general `sin Θ` theorems.
+These are eigenvector bounds, *not* the finite-dimensional unitarily invariant
+subspace $`\sin 2\Theta` theorem or the general $`\sin \Theta` theorems.
 They do not require finite-dimensionality. The proof uses a phase-free block-energy
 identity and real two-vector quadratic-form identities.
 
 ## Main declarations
 
-* `LinearMap.IsSymmetric.sin_two_theta_le_of_mem` and
-  `LinearMap.IsSymmetric.sin_two_theta_le`.
-* `LinearMap.IsSymmetric.sin_two_arccos_le`.
-* `LinearMap.IsSymmetric.tan_two_theta_le_of_mem` and `LinearMap.IsSymmetric.tan_two_theta_le`.
+* {forward}`LinearMap.IsSymmetric.sin_two_theta_le_of_mem` and
+  {forward}`LinearMap.IsSymmetric.sin_two_theta_le`.
+* {forward}`LinearMap.IsSymmetric.sin_two_arccos_le`.
+* {forward}`LinearMap.IsSymmetric.tan_two_theta_le_of_mem` and
+  {forward}`LinearMap.IsSymmetric.tan_two_theta_le`.
 
 ## References and provenance
 
-* C. Davis, *The rotation of eigenvectors by a perturbation*, J. Math. Anal. Appl.
-  **6** (1963), 159–173.
-* C. Davis and W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1–46.
-* Adapted from `ForTauCeti/Analysis/InnerProductSpace/DoubleAngle/Vector.lean` in the
+* C. Davis, _The rotation of eigenvectors by a perturbation_, J. Math. Anal. Appl.
+  *6* (1963), 159–173.
+* C. Davis and W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1–46.
+* Adapted from the file ForTauCeti/Analysis/InnerProductSpace/DoubleAngle/Vector.lean in the
   [AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
   (Apache-2.0); attribution retained in the source header.
 -/
@@ -62,14 +66,13 @@ open scoped InnerProductSpace
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {T H : E →ₗ[𝕜] E}
 
-/-- **The block energy identity** (phase-free form of Davis's 2×2 compression).  If
-`y ∈ U`, `z ∈ Uᗮ` for a `T`-invariant subspace `U` of a symmetric operator,
-and `y + z` is an eigenvector of `T + H` with real eigenvalue `μ`, then
+/-- *The block energy identity* (phase-free form of Davis's 2×2 compression).  If
+$`y \in U`, {lean}`z ∈ Uᗮ` for a {lean}`T`-invariant subspace {lean}`U` of a symmetric operator,
+and $`y + z` is an eigenvector of $`T + H` with real eigenvalue {lean}`μ`, then
 
-`‖z‖² re ⟪y, T y⟫ - ‖y‖² re ⟪z, T z⟫ + ‖z‖² re ⟪y, H y⟫ - ‖y‖² re ⟪z, H z⟫
-+ (‖z‖² - ‖y‖²) re ⟪y, H z⟫ = 0`.
+$`\|z\|^2 \operatorname{re}\langle y, T(y)\rangle - \|y\|^2 \operatorname{re}\langle z, T(z)\rangle + \|z\|^2 \operatorname{re}\langle y, H(y)\rangle - \|y\|^2 \operatorname{re}\langle z, H(z)\rangle + (\|z\|^2 - \|y\|^2) \operatorname{re}\langle y, H(z)\rangle = 0`.
 
-The eigenvalue `μ` is eliminated; no location assumption on it is ever used.
+The eigenvalue {lean}`μ` is eliminated; no location assumption on it is ever used.
 This identity is the shared engine of both the sin 2θ and the tan 2θ theorem
 below. -/
 private theorem eigenvector_block_energy_identity (hT : T.IsSymmetric) (hH : H.IsSymmetric)
@@ -109,9 +112,10 @@ private theorem eigenvector_block_energy_identity (hT : T.IsSymmetric) (hH : H.I
   set s₂ : ℝ := ‖z‖ ^ 2
   linear_combination s₂ * e1 - c₂ * e2 + c₂ * hW
 
-/-- A lower quadratic-form bound `b * ‖y‖ ^ 2 ≤ re ⟪T y, y⟫` weighted by `‖z‖ ^ 2` and an upper
-bound `re ⟪T z, z⟫ ≤ a * ‖z‖ ^ 2` weighted by `‖y‖ ^ 2` bound the weighted gap
-`‖z‖ ^ 2 * re ⟪y, T y⟫ - ‖y‖ ^ 2 * re ⟪z, T z⟫` below by `‖y‖ ^ 2 * ‖z‖ ^ 2 * (b - a)`. -/
+/-- A lower quadratic-form bound {lean}`b * ‖y‖ ^ 2 ≤ RCLike.re ⟪T y, y⟫_𝕜` weighted by $`\|z\|^2`
+and an upper bound {lean}`RCLike.re ⟪T z, z⟫_𝕜 ≤ a * ‖z‖ ^ 2` weighted by $`\|y\|^2` bound the
+weighted gap {lean}`‖z‖ ^ 2 * RCLike.re ⟪y, T y⟫_𝕜 - ‖y‖ ^ 2 * RCLike.re ⟪z, T z⟫_𝕜` below by
+$`\|y\|^2 \cdot \|z\|^2 \cdot (b - a)`. -/
 private theorem sq_mul_sq_mul_sub_le_re_inner_map {T : E →ₗ[𝕜] E} {a b : ℝ} {y z : E}
     (hy : b * ‖y‖ ^ 2 ≤ RCLike.re ⟪T y, y⟫_𝕜) (hz : RCLike.re ⟪T z, z⟫_𝕜 ≤ a * ‖z‖ ^ 2) :
     ‖y‖ ^ 2 * ‖z‖ ^ 2 * (b - a)
@@ -120,19 +124,19 @@ private theorem sq_mul_sq_mul_sub_le_re_inner_map {T : E →ₗ[𝕜] E} {a b : 
   linarith [mul_le_mul_of_nonneg_left hy (sq_nonneg ‖z‖),
     mul_le_mul_of_nonneg_left hz (sq_nonneg ‖y‖)]
 
-/-- **Davis's sin 2θ theorem, orthogonal-decomposition form.**  Let `T`, `H`
-be symmetric, `U` a `T`-invariant subspace with the quadratic form of `T` at
-least `b * ‖·‖ ^ 2` on `U` and at most `a * ‖·‖ ^ 2` on `Uᗮ`, and let
-`y + z` (`y ∈ U`, `z ∈ Uᗮ`) be a unit eigenvector of `T + H` with real
-eigenvalue `μ` — **no location assumption on `μ`**.  If `‖H v‖ ≤ ε * ‖v‖` for
-all `v`, then
+/-- *Davis's sin 2θ theorem, orthogonal-decomposition form.* Let {lean}`T`, {lean}`H` be symmetric,
+{lean}`U` a {lean}`T`-invariant subspace with the quadratic form of {lean}`T` at least
+$`b \cdot \|\cdot\|^2` on {lean}`U` and at most $`a \cdot \|\cdot\|^2` on {lean}`Uᗮ`, and let
+$`y + z` ($`y \in U`, {lean}`z ∈ Uᗮ`) be a unit eigenvector of $`T + H` with real eigenvalue
+{lean}`μ` — *no location assumption on {lean}`μ`*. If $`\|H(v)\| \le \varepsilon \cdot \|v\|` for
+all $`v`, then
 
-`(b - a) * (‖y‖ * ‖z‖) ≤ ε`.
+$`(b - a) \cdot (\|y\| \cdot \|z\|) \le \varepsilon`.
 
-For the angle `θ` of the unit eigenvector with `U`, `2 * ‖y‖ * ‖z‖ = sin (2θ)`.
-**Only when `b > a`** can the product inequality be divided by the spectral gap to
-obtain `sin (2θ) ≤ 2ε / (b-a)`. The product statement also holds for `b ≤ a` and
-does not require an orthogonal projection onto `U`. -/
+For the angle $`\theta` of the unit eigenvector with {lean}`U`,
+$`2 \cdot \|y\| \cdot \|z\| = \sin (2\theta)`. *Only when $`b > a`* can the product inequality be
+divided by the spectral gap to obtain $`\sin (2\theta) \le 2\varepsilon / (b-a)`. The product
+statement also holds for $`b \le a` and does not require an orthogonal projection onto {lean}`U`. -/
 theorem sin_two_theta_le_of_mem (hT : T.IsSymmetric) (hH : H.IsSymmetric)
     {U : Submodule 𝕜 E} (hUinv : ∀ u ∈ U, T u ∈ U) {a b ε : ℝ}
     (hb : ∀ u ∈ U, b * ‖u‖ ^ 2 ≤ RCLike.re ⟪T u, u⟫_𝕜)
@@ -202,14 +206,14 @@ theorem sin_two_theta_le_of_mem (hT : T.IsSymmetric) (hH : H.IsSymmetric)
   refine le_of_mul_le_mul_left ?_ (mul_pos four_pos (mul_pos (pow_pos hc 2) (pow_pos hs 2)))
   linarith
 
-/-- **Davis's sin 2θ theorem, per-eigenvector product form.**  Under the
-hypotheses of `sin_two_theta_le_of_mem`, for a unit eigenvector `x` of
-`T + H` and `P = U.starProjection`,
+/-- *Davis's sin 2θ theorem, per-eigenvector product form.*  Under the
+hypotheses of {name}`sin_two_theta_le_of_mem`, for a unit eigenvector {lean}`x` of
+$`T + H` and $`P` = {lean}`U.starProjection`,
 
-`(b - a) * (‖P x‖ * ‖x - P x‖) ≤ ε`,
+$`(b - a) \cdot (\|P(x)\| \cdot \|x - P(x)\|) \le \varepsilon`,
 
-When `b > a`, this implies the divided `sin (2θ) ≤ 2ε / (b-a)` bound for
-the angle `θ` between `x` and `U`. -/
+When $`b > a`, this implies the divided $`\sin (2\theta) \le 2\varepsilon / (b-a)` bound for
+the angle $`\theta` between {lean}`x` and {lean}`U`. -/
 theorem sin_two_theta_le (hT : T.IsSymmetric) (hH : H.IsSymmetric)
     {U : Submodule 𝕜 E} [U.HasOrthogonalProjection]
     (hUinv : ∀ u ∈ U, T u ∈ U) {a b ε : ℝ}
@@ -223,11 +227,11 @@ theorem sin_two_theta_le (hT : T.IsSymmetric) (hH : H.IsSymmetric)
     (U.starProjection_apply_mem x) (U.sub_starProjection_mem_orthogonal x)
     (by rw [hxsum]; exact hx) (by rw [hxsum]; exact hμ)
 
-/-- **Davis's sin 2θ theorem, angle form.**  Under the hypotheses of
-`sin_two_theta_le`, with `θ = arccos ‖P x‖` the angle between the unit
-eigenvector `x` and the invariant subspace `U`,
+/-- *Davis's sin 2θ theorem, angle form.*  Under the hypotheses of
+{name}`sin_two_theta_le`, with $`\theta = \arccos \|P(x)\|` the angle between the unit
+eigenvector {lean}`x` and the invariant subspace {lean}`U`,
 
-`(b - a) * sin (2θ) ≤ 2 * ε`, with no division by `b-a`. -/
+$`(b - a) \cdot \sin (2\theta) \le 2 \cdot \varepsilon`, with no division by $`b-a`. -/
 theorem sin_two_arccos_le (hT : T.IsSymmetric) (hH : H.IsSymmetric)
     {U : Submodule 𝕜 E} [U.HasOrthogonalProjection]
     (hUinv : ∀ u ∈ U, T u ∈ U) {a b ε : ℝ}
@@ -256,15 +260,15 @@ theorem sin_two_arccos_le (hT : T.IsSymmetric) (hH : H.IsSymmetric)
   rw [hsqrt]
   nlinarith [hmain]
 
-/-- **Off-diagonal double-angle product bound**. Suppose the diagonal
-blocks of `H` relative to `U ⊕ Uᗮ` vanish. For any (possibly nonunit) eigenvector
-`y+z` of `T+H`, with `y ∈ U` and `z ∈ Uᗮ`,
+/-- *Off-diagonal double-angle product bound*. Suppose the diagonal
+blocks of {lean}`H` relative to {lean}`U ⊕ Uᗮ` vanish. For any (possibly nonunit) eigenvector
+$`y+z` of $`T+H`, with $`y \in U` and {lean}`z ∈ Uᗮ`,
 
-`(b-a) * ‖y‖ * ‖z‖ ≤ |‖y‖² - ‖z‖²| * ε`.
+$`(b-a) \cdot \|y\| \cdot \|z\| \le |\|y\|^2 - \|z\|^2| \cdot \varepsilon`.
 
 The result is homogeneous and has no positivity-of-gap or transversality side conditions.
-For unit eigenvectors, with `b>a` and `cos (2θ) ≠ 0`, it yields
-`|tan (2θ)| ≤ 2ε/(b-a)`; the absolute value and the pole exclusion are essential.
+For unit eigenvectors, with $`b>a` and $`\cos (2\theta) \ne 0`, it yields
+$`|\tan (2\theta)| \le 2\varepsilon/(b-a)`; the absolute value and the pole exclusion are essential.
 The proof uses the same block-energy identity as the sine estimate. -/
 theorem tan_two_theta_le_of_mem (hT : T.IsSymmetric) (hH : H.IsSymmetric)
     {U : Submodule 𝕜 E} (hUinv : ∀ u ∈ U, T u ∈ U) {a b ε : ℝ}
@@ -318,14 +322,14 @@ theorem tan_two_theta_le_of_mem (hT : T.IsSymmetric) (hH : H.IsSymmetric)
       linear_combination hchain
     exact le_of_mul_le_mul_left hh hn
 
-/-- **Off-diagonal double-angle product bound, projection form**.
-Under the hypotheses of `tan_two_theta_le_of_mem`, for any eigenvector `x` of
-`T+H` and `P=U.starProjection`,
+/-- *Off-diagonal double-angle product bound, projection form*.
+Under the hypotheses of {name}`tan_two_theta_le_of_mem`, for any eigenvector {lean}`x` of
+$`T+H` and $`P` = {lean}`U.starProjection`,
 
-`(b-a) * ‖P x‖ * ‖x-P x‖ ≤ |‖P x‖² - ‖x-P x‖²| * ε`.
+$`(b-a) \cdot \|P(x)\| \cdot \|x-P(x)\| \le |\|P(x)\|^2 - \|x-P(x)\|^2| \cdot \varepsilon`.
 
-The statement is homogeneous: `‖x‖=1` is not required. For unit `x`, `b>a`,
-and away from `cos (2θ)=0`, this gives the absolute `tan (2θ)` bound. -/
+The statement is homogeneous: $`\|x\|=1` is not required. For unit {lean}`x`, $`b>a`,
+and away from $`\cos (2\theta)=0`, this gives the absolute $`\tan (2\theta)` bound. -/
 theorem tan_two_theta_le (hT : T.IsSymmetric) (hH : H.IsSymmetric)
     {U : Submodule 𝕜 E} [U.HasOrthogonalProjection]
     (hUinv : ∀ u ∈ U, T u ∈ U) {a b ε : ℝ}

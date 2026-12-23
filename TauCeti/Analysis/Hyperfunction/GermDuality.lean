@@ -13,58 +13,67 @@ import TauCeti.Analysis.Analytic.Constructions
 import TauCeti.Analysis.Contour.Cycle.Grid
 import TauCeti.Analysis.Contour.Cycle.HomologyCauchy
 import TauCeti.Analysis.Complex.SeparationOfSingularities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Köthe duality: analytic functionals on a compact subset of the plane
 
-Let `K ⊆ ℂ` be compact. The space `A[K]` of germs along `K` of holomorphic functions
-(`TauCeti.HolomorphicGermSpace K`) carries its inductive-limit topology, and its continuous linear
-functionals are the *analytic functionals* carried by `K`. This file identifies them with the space
-`O₀(ℂ ∖ K)` of holomorphic functions on `ℂ ∖ K` vanishing at infinity
-(`TauCeti.Hyperfunction.zeroAtInftyHolomorphicSections K`), by the contour pairing
+Let $`K \subseteq \mathbb{C}` be compact. The space $`A[K]` of germs along $`K` of holomorphic
+functions ({name}`TauCeti.HolomorphicGermSpace` applied to $`K`) carries its inductive-limit
+topology, and its continuous linear functionals are the _analytic functionals_ carried by $`K`. This
+file identifies them with the space $`O_0(\mathbb{C} \setminus K)` of holomorphic functions on
+$`\mathbb{C} \setminus K` vanishing at infinity
+({forward_lean}`TauCeti.Hyperfunction.zeroAtInftyHolomorphicSections K`), by the contour pairing
 
-`⟨h, φ⟩ = ∮_Γ h(z) φ(z) dz`,
+$`\langle h, \varphi \rangle = \oint_\Gamma h(z) \varphi(z)\, dz`,
 
-where `φ` is holomorphic on an open neighbourhood `U` of `K` and `Γ` is a cycle in `U ∖ K`,
-null-homologous in `U` and winding once around every point of `K`; by Cauchy's theorem the integral
-depends neither on the representative `φ` nor on the cycle `Γ`.
+where $`\varphi` is holomorphic on an open neighbourhood $`U` of $`K` and $`\Gamma` is a cycle in
+$`U \setminus K`, null-homologous in $`U` and winding once around every point of $`K`; by Cauchy's
+theorem the integral depends neither on the representative $`\varphi` nor on the cycle $`\Gamma`.
 
-* `TauCeti.Hyperfunction.zeroAtInftyToGermDual K` is the pairing, as a complex-linear map
-  `O₀(ℂ ∖ K) → A[K]′`, with its contour-integral formula
-  `TauCeti.Hyperfunction.zeroAtInftyToGermDual_apply`.
-* **Fantappiè inversion**: pairing `h` with the germ of the Cauchy kernel `z ↦ (w - z)⁻¹`
-  (`TauCeti.HolomorphicGermSpace.cauchyKernel`) gives `2πi h(w)`
-  (`TauCeti.Hyperfunction.zeroAtInftyToGermDual_cauchyKernel`), so the Fantappiè transform of the
-  pairing with `h` is `h` (`TauCeti.Hyperfunction.fantappieTransform_zeroAtInftyToGermDual`). Hence
-  the pairing is injective.
-* Conversely, the **Fantappiè transform** `w ↦ (2πi)⁻¹ T((w - ·)⁻¹)` of an analytic functional
-  `T` (`TauCeti.Hyperfunction.fantappieTransform`) is holomorphic off `K` and vanishes at infinity,
-  and its pairing is `T`. Writing a germ as an `H^∞`-valued Cauchy integral of Cauchy kernels
-  (`TauCeti.BoundedHolomorphicFunctions.eqOn_extend_integral_smul_cauchyKernel`) moves `T` inside
-  the integral.
-* `TauCeti.Hyperfunction.zeroAtInftyEquivGermDual K : O₀(ℂ ∖ K) ≃ₗ[ℂ] A[K]′` is the resulting
-  **Köthe duality**, and `TauCeti.Hyperfunction.quotientEquivGermDual` composes it with
-  `O₀(ℂ ∖ K) ≃ O(V ∖ K) / O(V)` (`TauCeti.Hyperfunction.zeroAtInftyEquiv`): the dual of `A[K]` is
-  the space of singular parts along `K`, paired by the same contour integral
-  (`TauCeti.Hyperfunction.quotientEquivGermDual_mk_apply`).
-* The duality is natural: restricting singular parts to a smaller neighbourhood `V' ⊆ V` of `K`
-  does not change their functionals (`TauCeti.Hyperfunction.quotientEquivGermDual_mapQ`), and for
-  compact `K ⊆ L ⊆ V` the map `O(V ∖ K) / O(V) → O(V ∖ L) / O(V)` restricting to `V ∖ L` is the
-  transpose of the restriction of germs `A[L] → A[K]`
-  (`TauCeti.Hyperfunction.quotientEquivGermDual_mk_holomorphicRestrict`).
+* {forward_lean}`TauCeti.Hyperfunction.zeroAtInftyToGermDual K` is the pairing, as a complex-linear
+  map $`O_0(\mathbb{C} \setminus K) \to A[K]'`, with its contour-integral formula
+  {forward}`TauCeti.Hyperfunction.zeroAtInftyToGermDual_apply`.
+* *Fantappiè inversion*: pairing $`h` with the germ of the Cauchy kernel $`z \mapsto (w - z)^{-1}`
+  ({name}`TauCeti.HolomorphicGermSpace.cauchyKernel`) gives $`2\pi i\, h(w)`
+  ({forward}`TauCeti.Hyperfunction.zeroAtInftyToGermDual_cauchyKernel`), so the Fantappiè transform
+  of the pairing with $`h` is $`h`
+  ({forward}`TauCeti.Hyperfunction.fantappieTransform_zeroAtInftyToGermDual`). Hence the pairing is
+  injective.
+* Conversely, the *Fantappiè transform* $`w \mapsto (2\pi i)^{-1} T((w - \cdot)^{-1})` of an
+  analytic functional $`T` ({forward}`TauCeti.Hyperfunction.fantappieTransform`) is holomorphic off
+  $`K` and vanishes at infinity, and its pairing is $`T`. Writing a germ as an $`H^{\infty}`-valued
+  Cauchy integral of Cauchy kernels
+  ({name}`TauCeti.BoundedHolomorphicFunctions.eqOn_extend_integral_smul_cauchyKernel`) moves $`T`
+  inside the integral.
+* {forward}`TauCeti.Hyperfunction.zeroAtInftyEquivGermDual`, the $`\mathbb{C}`-linear equivalence
+  between $`O_0(\mathbb{C} \setminus K)` and $`A[K]'`, is the resulting *Köthe duality*, and
+  {forward}`TauCeti.Hyperfunction.quotientEquivGermDual` composes it with
+  $`O_0(\mathbb{C} \setminus K) \simeq O(V \setminus K) / O(V)`
+  ({name}`TauCeti.Hyperfunction.zeroAtInftyEquiv`): the dual of $`A[K]` is the space of singular
+  parts along $`K`, paired by the same contour integral
+  ({forward}`TauCeti.Hyperfunction.quotientEquivGermDual_mk_apply`).
+* The duality is natural: restricting singular parts to a smaller neighbourhood $`V' \subseteq V` of
+  $`K` does not change their functionals
+  ({forward}`TauCeti.Hyperfunction.quotientEquivGermDual_mapQ`), and for compact
+  $`K \subseteq L \subseteq V` the map $`O(V \setminus K) / O(V) \to O(V \setminus L) / O(V)`
+  restricting to $`V \setminus L` is the transpose of the restriction of germs $`A[L] \to A[K]`
+  ({forward}`TauCeti.Hyperfunction.quotientEquivGermDual_mk_holomorphicRestrict`).
 
-For `K` contained in the real line, `O₀(ℂ ∖ K)` is the space of one-dimensional hyperfunctions
-supported in `K` (`TauCeti.Hyperfunction.zeroAtInftyEquivSupported`), so this is the
-one-dimensional case of the duality between hyperfunctions with compact support and analytic
-functionals. With this normalization the class of `z^(-k-1)` pairs with the germ of `z^m` to
-`2πi δ_(km)` when `K = {0}`.
+For $`K` contained in the real line, $`O_0(\mathbb{C} \setminus K)` is the space of one-dimensional
+hyperfunctions supported in $`K` ({name}`TauCeti.Hyperfunction.zeroAtInftyEquivSupported`), so this
+is the one-dimensional case of the duality between hyperfunctions with compact support and analytic
+functionals. With this normalization the class of $`z^{-k-1}` pairs with the germ of $`z^m` to
+$`2\pi i\, \delta_{km}` when $`K = \{0\}`.
 
 ## References
 
-* G. Köthe, *Dualität in der Funktionentheorie*, J. Reine Angew. Math. **191** (1953), 30–49.
-* H. Komatsu, *An introduction to the theory of hyperfunctions*, in *Hyperfunctions and
+* G. Köthe, _Dualität in der Funktionentheorie_, J. Reine Angew. Math. *191* (1953), 30–49.
+* H. Komatsu, _An introduction to the theory of hyperfunctions_, in *Hyperfunctions and
   pseudo-differential equations*, Lecture Notes in Mathematics 287 (1973), 3–40, §1.
-* A. Kaneko, *Introduction to hyperfunctions*, Chapter 1.
+* A. Kaneko, _Introduction to hyperfunctions_, Chapter 1.
 -/
 
 public section
@@ -82,15 +91,15 @@ open HolomorphicGermSpace
 
 variable {K : Compacts ℂ}
 
-/-- A representative of a germ along `K`: a function `f` holomorphic on an open neighbourhood `U` of
-`K` with germ `g`, together with a cycle `Γ` in `U ∖ K`, null-homologous in `U` and winding once
-around every point of `K`. -/
+/-- A representative of a germ along {lean}`K`: a function $`f` holomorphic on an open neighbourhood
+$`U` of {lean}`K` with germ {lean}`g`, together with a cycle $`\Gamma` in $`U \setminus K`,
+null-homologous in $`U` and winding once around every point of {lean}`K`. -/
 private structure GermData (K : Compacts ℂ) (g : HolomorphicGermSpace (K : Set ℂ)) where
-  /-- The open neighbourhood of `K` on which the representative is defined. -/
+  /-- The open neighbourhood of {lean}`K` on which the representative is defined. -/
   U : Set ℂ
   /-- The representative function. -/
   f : ℂ → ℂ
-  /-- The cycle around `K`. -/
+  /-- The cycle around {lean}`K`. -/
   Γ : Cycle
   isOpen : IsOpen U
   subset : (K : Set ℂ) ⊆ U
@@ -100,7 +109,7 @@ private structure GermData (K : Compacts ℂ) (g : HolomorphicGermSpace (K : Set
   isNullHomologous : Γ.IsNullHomologous U
   windingNumber_eq : ∀ z ∈ (K : Set ℂ), Cycle.windingNumber z Γ = 1
 
-/-- A representative of a germ on an open neighbourhood of `K`, completed by a cycle. -/
+/-- A representative of a germ on an open neighbourhood of {lean}`K`, completed by a cycle. -/
 private def GermData.ofOpen {g : HolomorphicGermSpace (K : Set ℂ)} {U : Set ℂ} (hU : IsOpen U)
     (hKU : (K : Set ℂ) ⊆ U) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) (hfg : toGerm g = f) :
     GermData K g :=
@@ -115,8 +124,9 @@ private theorem nonempty_germData (g : HolomorphicGermSpace (K : Set ℂ)) :
     mem_holomorphicGerms_iff_exists_open.1 (equivHolomorphicGerms g).property
   exact ⟨.ofOpen hU hKU hf (by rw [← coe_equivHolomorphicGerms, hfg])⟩
 
-/-- **Independence of the representative and of the cycle.** For `h` holomorphic off `K`, the
-contour integral `∮_Γ h f` is the same for all representatives `(U, f, Γ)` of a germ along `K`. -/
+/-- *Independence of the representative and of the cycle.* For {lean}`h` holomorphic off {lean}`K`,
+the contour integral $`\oint_\Gamma h f` is the same for all representatives $`(U, f, \Gamma)` of a
+germ along {lean}`K`. -/
 private theorem integral_mul_eq_of_germData {h : ℂ → ℂ}
     (hh : DifferentiableOn ℂ h (K : Set ℂ)ᶜ) {g : HolomorphicGermSpace (K : Set ℂ)}
     (p q : GermData K g) :
@@ -137,7 +147,7 @@ private theorem integral_mul_eq_of_germData {h : ℂ → ℂ}
   exact Cycle.integral_congr fun z hz ↦ by
     rw [hWf ((Cycle.isIn_iff.1 hΓ hz).1.2 : z ∈ W)]
 
-/-- The pairing of `h` with a germ along `K`, computed on a chosen representative. -/
+/-- The pairing of {lean}`h` with a germ along {lean}`K`, computed on a chosen representative. -/
 private def pairing (K : Compacts ℂ) (h : ℂ → ℂ) (g : HolomorphicGermSpace (K : Set ℂ)) : ℂ :=
   Cycle.integral (fun z ↦ h z * (nonempty_germData g).some.f z) (nonempty_germData g).some.Γ
 
@@ -146,12 +156,13 @@ private theorem pairing_eq {h : ℂ → ℂ} (hh : DifferentiableOn ℂ h (K : S
     pairing K h g = Cycle.integral (fun z ↦ h z * p.f z) p.Γ :=
   integral_mul_eq_of_germData hh _ p
 
-/-- Off `K` an element of `O₀(ℂ ∖ K)` is holomorphic. -/
+/-- Off {lean}`K` an element of $`O_0(\mathbb{C} \setminus K)` is holomorphic. -/
 private theorem differentiableOn_compl (h : zeroAtInftyHolomorphicSections K) :
     DifferentiableOn ℂ (h : ℂ → ℂ) (K : Set ℂ)ᶜ :=
   (mem_zeroAtInftyHolomorphicSections_iff_differentiableOn.1 h.property).1
 
-/-- On the trace of a cycle off `K`, the product of `h` with a representative is continuous. -/
+/-- On the trace of a cycle off {lean}`K`, the product of {lean}`h` with a representative is
+continuous. -/
 private theorem continuousOn_mul_of_germData (h : zeroAtInftyHolomorphicSections K)
     {g : HolomorphicGermSpace (K : Set ℂ)} (p : GermData K g) :
     ContinuousOn (fun z ↦ (h : ℂ → ℂ) z * p.f z) (Cycle.trace p.Γ) :=
@@ -196,7 +207,7 @@ private theorem pairing_smul (h : zeroAtInftyHolomorphicSections K) (c : ℂ)
   rw [pairing_eq hh q, pairing_eq hh p, ← Cycle.integral_smul]
   exact Cycle.integral_congr fun z _ ↦ mul_left_comm _ c _
 
-/-- The pairing with `h`, as a linear functional on `A[K]`. -/
+/-- The pairing with {lean}`h`, as a linear functional on $`A[K]`. -/
 private def pairingₗ (h : zeroAtInftyHolomorphicSections K) :
     HolomorphicGermSpace (K : Set ℂ) →ₗ[ℂ] ℂ where
   toFun := pairing K h
@@ -207,8 +218,8 @@ private theorem pairingₗ_apply (h : zeroAtInftyHolomorphicSections K)
     (g : HolomorphicGermSpace (K : Set ℂ)) : pairingₗ h g = pairing K h g :=
   (rfl)
 
-/-- The pairing with `h` is continuous for the inductive-limit topology: on each stage `H^∞(U)` it
-is bounded by the length of a fixed cycle times the supremum of `|h|` on it. -/
+/-- The pairing with {lean}`h` is continuous for the inductive-limit topology: on each stage
+$`H^{\infty}(U)` it is bounded by the length of a fixed cycle times the supremum of $`|h|` on it. -/
 private theorem continuous_pairingₗ (h : zeroAtInftyHolomorphicSections K) :
     Continuous (pairingₗ h) := by
   refine (continuous_iff_continuous_comp_ofBounded _).2 fun U hKU ↦ ?_
@@ -246,20 +257,24 @@ private theorem pairing_smul_left (c : ℂ) (h : zeroAtInftyHolomorphicSections 
     ← Cycle.integral_smul]
   simp only [Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, mul_assoc]
 
-/-- **The analytic functional of a holomorphic function vanishing at infinity.** For compact
-`K ⊆ ℂ` and `h ∈ O₀(ℂ ∖ K)`, the continuous linear functional on `A[K]` sending the germ of `f`,
-holomorphic on an open neighbourhood `U` of `K`, to `∮_Γ h(z) f(z) dz`, for any cycle `Γ` in
-`U ∖ K` that is null-homologous in `U` and winds once around every point of `K`
-(`TauCeti.Hyperfunction.zeroAtInftyToGermDual_apply`). -/
+/-- *The analytic functional of a holomorphic function vanishing at infinity.* For compact
+$`K \subseteq \mathbb{C}` and $`h \in O_0(\mathbb{C} \setminus K)`, the continuous linear functional
+on $`A[K]` sending the germ of {name (full := TauCeti.Hyperfunction.GermData.f)}`f`, holomorphic on
+an open neighbourhood {name (full := TauCeti.Hyperfunction.GermData.U)}`U` of {lean}`K`, to
+$`\oint_\Gamma h(z) f(z)\, dz`, for any cycle {name (full := TauCeti.Hyperfunction.GermData.Γ)}`Γ`
+in $`U \setminus K` that is null-homologous in {name (full := TauCeti.Hyperfunction.GermData.U)}`U`
+and winds once around every point of {lean}`K`
+({forward}`TauCeti.Hyperfunction.zeroAtInftyToGermDual_apply`). -/
 def zeroAtInftyToGermDual (K : Compacts ℂ) :
     zeroAtInftyHolomorphicSections K →ₗ[ℂ] StrongDual ℂ (HolomorphicGermSpace (K : Set ℂ)) where
   toFun h := ⟨pairingₗ h, continuous_pairingₗ h⟩
   map_add' h₁ h₂ := ContinuousLinearMap.ext (pairing_add_left h₁ h₂)
   map_smul' c h := ContinuousLinearMap.ext (pairing_smul_left c h)
 
-/-- **The pairing is a contour integral.** If `f` is holomorphic on an open neighbourhood `U` of
-`K` and has germ `g` along `K`, and `Γ` is a cycle in `U ∖ K`, null-homologous in `U` and winding
-once around every point of `K`, then `⟨h, g⟩ = ∮_Γ h(z) f(z) dz`. -/
+/-- *The pairing is a contour integral.* If {lean}`f` is holomorphic on an open neighbourhood
+{lean}`U` of {lean}`K` and has germ {lean}`g` along {lean}`K`, and {lean}`Γ` is a cycle in
+$`U \setminus K`, null-homologous in {lean}`U` and winding once around every point of {lean}`K`,
+then $`\langle h, g \rangle = \oint_\Gamma h(z) f(z)\, dz`. -/
 theorem zeroAtInftyToGermDual_apply (h : zeroAtInftyHolomorphicSections K)
     {g : HolomorphicGermSpace (K : Set ℂ)} {U : Set ℂ} (hU : IsOpen U) (hKU : (K : Set ℂ) ⊆ U)
     {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) (hfg : toGerm g = f) {Γ : Cycle}
@@ -268,8 +283,8 @@ theorem zeroAtInftyToGermDual_apply (h : zeroAtInftyHolomorphicSections K)
     zeroAtInftyToGermDual K h g = Cycle.integral (fun z ↦ (h : ℂ → ℂ) z * f z) Γ :=
   pairing_eq (differentiableOn_compl h) ⟨U, f, Γ, hU, hKU, hf, hfg, hΓ, hΓU, hΓK⟩
 
-/-- **Fantappiè inversion.** Pairing `h ∈ O₀(ℂ ∖ K)` with the germ of the Cauchy kernel
-`z ↦ (w - z)⁻¹` gives `2πi h(w)`. For `w ∈ K` both sides vanish. -/
+/-- *Fantappiè inversion.* Pairing $`h \in O_0(\mathbb{C} \setminus K)` with the germ of the Cauchy
+kernel $`z \mapsto (w - z)^{-1}` gives $`2\pi i\, h(w)`. For $`w \in K` both sides vanish. -/
 @[simp]
 theorem zeroAtInftyToGermDual_cauchyKernel (h : zeroAtInftyHolomorphicSections K) (w : ℂ) :
     zeroAtInftyToGermDual K h (cauchyKernel K w) = 2 * π * I * (h : ℂ → ℂ) w := by
@@ -290,8 +305,8 @@ theorem zeroAtInftyToGermDual_cauchyKernel (h : zeroAtInftyHolomorphicSections K
     (fun z _ ↦ by simp) hΓ hΓU hΓK hwΓ (Cycle.isNullHomologous_iff.1 hΓU w (by simp))]
   simp
 
-/-- The pairing `O₀(ℂ ∖ K) → A[K]′` is injective: by Fantappiè inversion, `h` is recovered from
-its values on the germs of Cauchy kernels. -/
+/-- The pairing $`O_0(\mathbb{C} \setminus K) \to A[K]'` is injective: by Fantappiè inversion, $`h`
+is recovered from its values on the germs of Cauchy kernels. -/
 theorem zeroAtInftyToGermDual_injective (K : Compacts ℂ) :
     Function.Injective (zeroAtInftyToGermDual K) := by
   refine (injective_iff_map_eq_zero _).2 fun h hh ↦ Subtype.ext (funext fun w ↦ ?_)
@@ -299,9 +314,9 @@ theorem zeroAtInftyToGermDual_injective (K : Compacts ℂ) :
   rw [hh] at this
   simpa [Real.pi_ne_zero, I_ne_zero, eq_comm] using this
 
-/-- The **Fantappiè transform** `w ↦ (2πi)⁻¹ T((w - ·)⁻¹)` of an analytic functional `T` carried by
-`K`: `(2πi)⁻¹` times the value of `T` on the germ of the Cauchy kernel with pole `w`. It vanishes on
-`K`. -/
+/-- The *Fantappiè transform* $`w \mapsto (2\pi i)^{-1} T((w - \cdot)^{-1})` of an analytic
+functional {lean}`T` carried by {lean}`K`: $`(2\pi i)^{-1}` times the value of {lean}`T` on the germ
+of the Cauchy kernel with pole {lean}`w`. It vanishes on {lean}`K`. -/
 def fantappieTransform (K : Set ℂ) (T : StrongDual ℂ (HolomorphicGermSpace K)) (w : ℂ) : ℂ :=
   (2 * π * I)⁻¹ * T (cauchyKernel K w)
 
@@ -309,14 +324,14 @@ theorem fantappieTransform_def (K : Set ℂ) (T : StrongDual ℂ (HolomorphicGer
     fantappieTransform K T w = (2 * π * I)⁻¹ * T (cauchyKernel K w) :=
   (rfl)
 
-/-- The Fantappiè transform vanishes on `K`. -/
+/-- The Fantappiè transform vanishes on {lean}`K`. -/
 @[simp]
 theorem fantappieTransform_of_mem {K : Set ℂ} (T : StrongDual ℂ (HolomorphicGermSpace K)) {w : ℂ}
     (hw : w ∈ K) : fantappieTransform K T w = 0 := by
   rw [fantappieTransform, cauchyKernel_of_mem hw, map_zero, mul_zero]
 
-/-- **Fantappiè inversion.** The Fantappiè transform of the contour pairing with
-`h ∈ O₀(ℂ ∖ K)` is `h`. -/
+/-- *Fantappiè inversion.* The Fantappiè transform of the contour pairing with
+$`h \in O_0(\mathbb{C} \setminus K)` is {lean}`h`. -/
 @[simp]
 theorem fantappieTransform_zeroAtInftyToGermDual (h : zeroAtInftyHolomorphicSections K) :
     fantappieTransform K (zeroAtInftyToGermDual K h) = h := by
@@ -324,8 +339,8 @@ theorem fantappieTransform_zeroAtInftyToGermDual (h : zeroAtInftyHolomorphicSect
   rw [fantappieTransform_def, zeroAtInftyToGermDual_cauchyKernel, ← mul_assoc,
     inv_mul_cancel₀ (by simp [Real.pi_ne_zero, I_ne_zero]), one_mul]
 
-/-- On a neighbourhood `U` of `K`, the Fantappiè transform is computed by the bounded Cauchy
-kernel on `U`. -/
+/-- On a neighbourhood {lean}`U` of {lean}`K`, the Fantappiè transform is computed by the bounded
+Cauchy kernel on {lean}`U`. -/
 private theorem fantappieTransform_eq_ofBounded {K : Set ℂ}
     (T : StrongDual ℂ (HolomorphicGermSpace K)) {U : Opens ℂ} (hKU : K ⊆ U)
     {w : ℂ} (hw : w ∉ closure (U : Set ℂ)) :
@@ -333,8 +348,8 @@ private theorem fantappieTransform_eq_ofBounded {K : Set ℂ}
       (2 * π * I)⁻¹ * T (ofBounded hKU (BoundedHolomorphicFunctions.cauchyKernel U w)) := by
   rw [fantappieTransform, ofBounded_cauchyKernel hKU hw]
 
-/-- The Fantappiè transform of an analytic functional carried by a closed set `K` is holomorphic
-off `K`. -/
+/-- The Fantappiè transform of an analytic functional carried by a closed set {lean}`K` is
+holomorphic off {lean}`K`. -/
 theorem differentiableOn_fantappieTransform {K : Set ℂ} (hK : IsClosed K)
     (T : StrongDual ℂ (HolomorphicGermSpace K)) :
     DifferentiableOn ℂ (fantappieTransform K T) Kᶜ := by
@@ -356,7 +371,7 @@ theorem differentiableOn_fantappieTransform {K : Set ℂ} (hK : IsClosed K)
   filter_upwards [ball_mem_nhds w₀ hr] with w hw
   exact fantappieTransform_eq_ofBounded T hKU (hcl w hw)
 
-/-- The Fantappiè transform of an analytic functional carried by a bounded set `K` vanishes at
+/-- The Fantappiè transform of an analytic functional carried by a bounded set {lean}`K` vanishes at
 infinity. -/
 theorem tendsto_fantappieTransform_cocompact {K : Set ℂ} (hK : Bornology.IsBounded K)
     (T : StrongDual ℂ (HolomorphicGermSpace K)) :
@@ -389,7 +404,8 @@ theorem tendsto_fantappieTransform_cocompact {K : Set ℂ} (hK : Bornology.IsBou
   filter_upwards [tendsto_norm_cocompact_atTop.eventually_gt_atTop ρ] with w hw
   simpa [sub_eq_add_neg] using hbound w hw
 
-/-- The Fantappiè transform of an analytic functional carried by `K` lies in `O₀(ℂ ∖ K)`. -/
+/-- The Fantappiè transform of an analytic functional carried by {lean}`K` lies in
+$`O_0(\mathbb{C} \setminus K)`. -/
 theorem fantappieTransform_mem (K : Compacts ℂ)
     (T : StrongDual ℂ (HolomorphicGermSpace (K : Set ℂ))) :
     fantappieTransform K T ∈ zeroAtInftyHolomorphicSections K :=
@@ -398,8 +414,8 @@ theorem fantappieTransform_mem (K : Compacts ℂ)
       fun _ hw ↦ fantappieTransform_of_mem T hw,
       tendsto_fantappieTransform_cocompact K.isCompact.isBounded T⟩
 
-/-- An analytic functional applied to the germ of an `H^∞`-valued Cauchy integral is the contour
-integral of its Fantappiè transform against the integrand. -/
+/-- An analytic functional applied to the germ of an $`H^{\infty}`-valued Cauchy integral is the
+contour integral of its Fantappiè transform against the integrand. -/
 private theorem apply_ofBounded_integral_eq {K : Set ℂ}
     (T : StrongDual ℂ (HolomorphicGermSpace K)) {V : Opens ℂ} (hKV : K ⊆ V) {f : ℂ → ℂ}
     {Γ : Cycle} (hf : ContinuousOn f (Cycle.trace Γ))
@@ -427,8 +443,8 @@ private theorem apply_ofBounded_integral_eq {K : Set ℂ}
   rw [map_smul, map_smul, hcomm, hcongr, Cycle.integral_smul,
     inv_smul_smul₀ (by simp [Real.pi_ne_zero, I_ne_zero])]
 
-/-- **Every analytic functional is a contour pairing.** The pairing of the Fantappiè transform of
-an analytic functional `T` carried by `K` is `T`. -/
+/-- *Every analytic functional is a contour pairing.* The pairing of the Fantappiè transform of
+an analytic functional {lean}`T` carried by {lean}`K` is {lean}`T`. -/
 theorem zeroAtInftyToGermDual_fantappieTransform (K : Compacts ℂ)
     (T : StrongDual ℂ (HolomorphicGermSpace (K : Set ℂ))) :
     zeroAtInftyToGermDual K ⟨_, fantappieTransform_mem K T⟩ = T := by
@@ -454,10 +470,11 @@ theorem zeroAtInftyToGermDual_fantappieTransform (K : Compacts ℂ)
     apply_ofBounded_integral_eq T _ (hf.continuousOn.mono fun ζ hζ ↦ (htr hζ).1)
       fun ζ hζ ↦ (htr hζ).2]
 
-/-- **Köthe duality.** For compact `K ⊆ ℂ`, the contour pairing identifies the space `O₀(ℂ ∖ K)`
-of holomorphic functions on `ℂ ∖ K` vanishing at infinity with the space of analytic functionals
-carried by `K`, the continuous dual of `A[K]`. Its inverse is the Fantappiè transform
-(`TauCeti.Hyperfunction.coe_zeroAtInftyEquivGermDual_symm_apply`). -/
+/-- *Köthe duality.* For compact $`K \subseteq \mathbb{C}`, the contour pairing identifies the space
+$`O_0(\mathbb{C} \setminus K)` of holomorphic functions on $`\mathbb{C} \setminus K` vanishing at
+infinity with the space of analytic functionals carried by {lean}`K`, the continuous dual of
+$`A[K]`. Its inverse is the Fantappiè transform
+({forward}`TauCeti.Hyperfunction.coe_zeroAtInftyEquivGermDual_symm_apply`). -/
 def zeroAtInftyEquivGermDual (K : Compacts ℂ) :
     zeroAtInftyHolomorphicSections K ≃ₗ[ℂ] StrongDual ℂ (HolomorphicGermSpace (K : Set ℂ)) :=
   LinearEquiv.ofBijective (zeroAtInftyToGermDual K)
@@ -475,17 +492,18 @@ theorem coe_zeroAtInftyEquivGermDual_symm_apply
   exact congrArg Subtype.val ((LinearEquiv.symm_apply_eq (zeroAtInftyEquivGermDual K)).2
     (zeroAtInftyToGermDual_fantappieTransform K T).symm)
 
-/-- **Cauchy duality for singular parts.** For compact `K` contained in an open `V ⊆ ℂ`, the
-quotient `O(V ∖ K) / O(V)` of holomorphic functions on `V ∖ K` by those extending across `K` is
-the space of analytic functionals carried by `K`, by the contour pairing
-(`TauCeti.Hyperfunction.quotientEquivGermDual_mk_apply`). -/
+/-- *Cauchy duality for singular parts.* For compact {lean}`K` contained in an open
+$`V \subseteq \mathbb{C}`, the quotient $`O(V \setminus K) / O(V)` of holomorphic functions on
+$`V \setminus K` by those extending across {lean}`K` is the space of analytic functionals carried by
+{lean}`K`, by the contour pairing ({forward}`TauCeti.Hyperfunction.quotientEquivGermDual_mk_apply`).
+-/
 def quotientEquivGermDual {V : Opens ℂ} (hKV : (K : Set ℂ) ⊆ V) :
     (holomorphicSections (V ⊓ K.toCloseds.compl) ⧸ throughCompact K V) ≃ₗ[ℂ]
       StrongDual ℂ (HolomorphicGermSpace (K : Set ℂ)) :=
   (zeroAtInftyEquiv hKV).symm.trans (zeroAtInftyEquivGermDual K)
 
-/-- The singular part corresponding to an analytic functional `T` is the class of the restriction
-to `V ∖ K` of its Fantappiè transform. -/
+/-- The singular part corresponding to an analytic functional {lean}`T` is the class of the
+restriction to $`V \setminus K` of its Fantappiè transform. -/
 theorem quotientEquivGermDual_symm_apply {V : Opens ℂ} (hKV : (K : Set ℂ) ⊆ V)
     (T : StrongDual ℂ (HolomorphicGermSpace (K : Set ℂ))) :
     (quotientEquivGermDual hKV).symm T =
@@ -495,9 +513,10 @@ theorem quotientEquivGermDual_symm_apply {V : Opens ℂ} (hKV : (K : Set ℂ) �
   congr 1
   exact Subtype.ext (coe_zeroAtInftyEquivGermDual_symm_apply T)
 
-/-- The pairing of the class of `f ∈ O(V ∖ K)` with the germ of `φ`, holomorphic on an open
-neighbourhood `U` of `K`, is `∮_Γ f(z) φ(z) dz` for any cycle `Γ` in `(U ∩ V) ∖ K`,
-null-homologous in `U ∩ V` and winding once around every point of `K`. -/
+/-- The pairing of the class of $`f \in O(V \setminus K)` with the germ of {lean}`φ`, holomorphic on
+an open neighbourhood {lean}`U` of {lean}`K`, is $`\oint_\Gamma f(z) \varphi(z)\, dz` for any cycle
+{lean}`Γ` in $`(U \cap V) \setminus K`, null-homologous in $`U \cap V` and winding once around every
+point of {lean}`K`. -/
 theorem quotientEquivGermDual_mk_apply {V : Opens ℂ} (hKV : (K : Set ℂ) ⊆ V)
     (f : holomorphicSections (V ⊓ K.toCloseds.compl)) {g : HolomorphicGermSpace (K : Set ℂ)}
     {U : Set ℂ} (hU : IsOpen U) (hKU : (K : Set ℂ) ⊆ U) {φ : ℂ → ℂ}
@@ -537,8 +556,8 @@ theorem quotientEquivGermDual_mk_apply {V : Opens ℂ} (hKV : (K : Set ℂ) ⊆ 
     zeroAtInftyToGermDual_apply h hUV (subset_inter hKU hKV) (hφ.mono inter_subset_left) hφg hΓ
       hΓU hΓK, hf, Cycle.integral_sub c₁ c₂, h₀, sub_zero]
 
-/-- **Naturality in `V`.** For compact `K ⊆ V' ⊆ V`, restricting singular parts from `V ∖ K` to
-`V' ∖ K` does not change the analytic functionals they define. -/
+/-- *Naturality in {lean}`V`.* For compact $`K \subseteq V' \subseteq V`, restricting singular parts
+from $`V \setminus K` to $`V' \setminus K` does not change the analytic functionals they define. -/
 @[simp]
 theorem quotientEquivGermDual_mapQ {V' V : Opens ℂ} (hKV' : (K : Set ℂ) ⊆ V') (h : V' ≤ V)
     (q : holomorphicSections (V ⊓ K.toCloseds.compl) ⧸ throughCompact K V) :
@@ -550,10 +569,11 @@ theorem quotientEquivGermDual_mapQ {V' V : Opens ℂ} (hKV' : (K : Set ℂ) ⊆ 
     LinearEquiv.trans_apply, LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply,
     LinearEquiv.symm_apply_apply]
 
-/-- **Naturality in `K`: the support map is the transpose of restriction of germs.** For compact
-`K ⊆ L ⊆ V` and `f` holomorphic on `V ∖ K`, the analytic functional on `A[L]` defined by the class
-of the restriction of `f` to `V ∖ L` is the functional on `A[K]` defined by the class of `f`,
-composed with the restriction of germs `A[L] → A[K]`. -/
+/-- *Naturality in {lean}`K`: the support map is the transpose of restriction of germs.* For compact
+$`K \subseteq L \subseteq V` and {lean}`f` holomorphic on $`V \setminus K`, the analytic functional
+on $`A[L]` defined by the class of the restriction of {lean}`f` to $`V \setminus L` is the
+functional on $`A[K]` defined by the class of {lean}`f`, composed with the restriction of germs
+$`A[L] \to A[K]`. -/
 theorem quotientEquivGermDual_mk_holomorphicRestrict {L : Compacts ℂ} {V : Opens ℂ}
     (hKL : (K : Set ℂ) ⊆ L) (hLV : (L : Set ℂ) ⊆ V)
     (f : holomorphicSections (V ⊓ K.toCloseds.compl)) :

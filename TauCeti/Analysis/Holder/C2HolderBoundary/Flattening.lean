@@ -10,36 +10,43 @@ public import TauCeti.Analysis.Holder.C2HolderBoundary.Basic
 public import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables
 import TauCeti.Analysis.InnerProductSpace.Graph.Patch
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Flattening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flattening charts at the boundary of a domain with `C^{2,α}` boundary
+# Flattening charts at the boundary of a domain with $`C^{2,\alpha}` boundary
 
-Let `Ω` be a set with `C^{2,α}` boundary (`Set.HasC2HolderBoundary Ω α`) in a finite-dimensional
-real inner product space `E`: near each frontier point `z`, in a ball `B(z, r)`, `Ω` is the region
-`{x | γ x < ⟪x, ν⟫}` above the graph of a `C^{2,α}` function `γ` over the hyperplane `ν^⊥`. The
-shear `Φ = shearAlong γ ν`, `Φ y = y + γ y ν`, flattens this region: it carries the half-space
-`{0 < ⟪y, ν⟫}` onto `{γ x < ⟪x, ν⟫}` and the hyperplane `{⟪y, ν⟫ = 0}` onto the graph, and its
-inverse is the shear `Ψ = shearAlong (-γ) ν` (`TauCeti.shearAlong_neg_shearAlong`).
+Let $`\Omega` be a set with $`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary` Ω α) in a
+finite-dimensional real inner product space $`E`: near each frontier point $`z`, in a ball
+$`B(z, r)`, $`\Omega` is the region $`\{x \mid \gamma(x) < \langle x, \nu \rangle\}` above the graph
+of a $`C^{2,\alpha}` function $`\gamma` over the hyperplane $`\nu^\perp`. The shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)`, $`\Phi y = y + \gamma y \nu`, flattens this
+region: it carries the half-space $`\{0 < \langle y, \nu \rangle\}` onto
+$`\{\gamma(x) < \langle x, \nu \rangle\}` and the hyperplane $`\{\langle y, \nu \rangle = 0\}` onto
+the graph, and its inverse is the shear $`\Psi = \operatorname{shearAlong}(-\gamma, \nu)`
+({name}`TauCeti.shearAlong_neg_shearAlong`).
 
 This file packages these shears, which are changes of variables of order two
-(`TauCeti.Wkp.isChangeOfVariables_shearAlong`), as the charts in which boundary regularity is
+({name}`TauCeti.Wkp.isChangeOfVariables_shearAlong`), as the charts in which boundary regularity is
 proved by flattening the boundary (Gilbarg–Trudinger, Section 6.2; Evans, §6.3.2):
 
-* `Set.HasC2HolderBoundary.exists_isChangeOfVariables_halfSpace`: every frontier point `z` of a
-  set with `C^{2,α}` boundary lies in an open set `U` with a pair of mutually inverse changes of
-  variables of order two `Φ : U' → U`, `Ψ : U → U'`, whose second derivatives are `α`-Hölder, such
-  that `Φ` maps the part of `U'` in a half-space `{0 < ⟪y, ν⟫}` onto `Ω ∩ U` and the part of `U'`
-  in the hyperplane `{⟪y, ν⟫ = 0}` onto `frontier Ω ∩ U`.
+* {forward}`Set.HasC2HolderBoundary.exists_isChangeOfVariables_halfSpace`: every frontier point $`z`
+  of a set with $`C^{2,\alpha}` boundary lies in an open set $`U` with a pair of mutually inverse
+  changes of variables of order two $`\Phi : U' \to U`, $`\Psi : U \to U'`, whose second derivatives
+  are $`\alpha`-Hölder, such that $`\Phi` maps the part of $`U'` in a half-space
+  $`\{0 < \langle y, \nu \rangle\}` onto $`\Omega \cap U` and the part of $`U'` in the hyperplane
+  $`\{\langle y, \nu \rangle = 0\}` onto $`\operatorname{frontier}(\Omega) \cap U`.
 
-The Hölder continuity of `D²Ψ` is what keeps the coefficients of a divergence-form equation
-pulled back along `Φ` in `C^{1,α}`, so that a `C^{2,α}` estimate on the flat side transfers back to
-`Ω`.
+The Hölder continuity of $`D^2\Psi` is what keeps the coefficients of a divergence-form equation
+pulled back along $`\Phi` in $`C^{1,\alpha}`, so that a $`C^{2,\alpha}` estimate on the flat side
+transfers back to $`\Omega`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Appendix C.1 and §6.3.2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Appendix C.1 and §6.3.2.
 -/
 
 public section
@@ -55,13 +62,16 @@ open TauCeti
 
 variable {Ω : Set E} {α : ℝ≥0}
 
-/-- **Flattening charts at the boundary of a domain with `C^{2,α}` boundary.** Let `Ω` have
-`C^{2,α}` boundary and let `z` be a frontier point of `Ω`. Then there are open sets `U ∋ z` and
-`U'`, mutually inverse changes of variables of order two `Φ : U' → U` and `Ψ : U → U'` with
-Jacobian lower bound one (`1 ≤ |det DΦ|`, `1 ≤ |det DΨ|`) and `α`-Hölder second derivatives, and a
-unit vector `ν`, such that `Φ` maps the part of `U'` in the half-space `{0 < ⟪y, ν⟫}` onto `Ω ∩ U`
-and the part of `U'` in the hyperplane `{⟪y, ν⟫ = 0}` onto `frontier Ω ∩ U`. The charts are the
-shears by the boundary graph: `Φ = shearAlong γ ν` and `Ψ = shearAlong (-γ) ν`. -/
+/-- *Flattening charts at the boundary of a domain with $`C^{2,\alpha}` boundary.* Let {lean}`Ω`
+have $`C^{2,\alpha}` boundary and let {lean}`z` be a frontier point of {lean}`Ω`. Then there are
+open sets $`U \ni z` and $`U'`, mutually inverse changes of variables of order two
+$`\Phi : U' \to U` and $`\Psi : U \to U'` with Jacobian lower bound one ($`1 \le |\det D\Phi|`,
+$`1 \le |\det D\Psi|`) and {lean}`α`-Hölder second derivatives, and a unit vector $`\nu`, such that
+$`\Phi` maps the part of $`U'` in the half-space $`\{0 < \langle y, \nu \rangle\}` onto
+$`\Omega \cap U` and the part of $`U'` in the hyperplane $`\{\langle y, \nu \rangle = 0\}` onto
+$`\operatorname{frontier}(\Omega) \cap U`. The charts are the shears by the boundary graph:
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)` and
+$`\Psi = \operatorname{shearAlong}(-\gamma, \nu)`. -/
 theorem exists_isChangeOfVariables_halfSpace (h : Ω.HasC2HolderBoundary α) {z : E}
     (hz : z ∈ frontier Ω) :
     ∃ (U' U : Opens E) (Φ Ψ : E → E) (L : ℝ) (K : ℝ≥0) (ν : E),

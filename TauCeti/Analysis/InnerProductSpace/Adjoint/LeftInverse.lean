@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
+set_option doc.verso true
+
 /-!
 # Norm bounds for adjoints of left inverses
 
@@ -23,8 +25,8 @@ variable {𝕜 H W : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
   [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] [CompleteSpace W]
 
-/-- If `E` is a left inverse of `J` between Hilbert spaces, then the operator norm of `J`
-times `‖E.adjoint u‖` bounds `‖u‖` from above. -/
+/-- If {lean}`E` is a left inverse of {lean}`J` between Hilbert spaces, then the operator norm of
+{lean}`J` times {lean}`‖E.adjoint u‖` bounds $`\|u\|` from above. -/
 theorem ContinuousLinearMap.norm_le_mul_norm_adjoint_apply_of_leftInverse (J : H →L[𝕜] W)
     {E : W →L[𝕜] H} (hJ : Function.LeftInverse E J) (u : H) : ‖u‖ ≤ ‖J‖ * ‖E.adjoint u‖ := by
   have hcomp : E ∘L J = ContinuousLinearMap.id 𝕜 H := ContinuousLinearMap.ext hJ

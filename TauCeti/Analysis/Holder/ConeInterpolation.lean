@@ -9,46 +9,53 @@ public import TauCeti.Analysis.Holder.Interpolation
 public import TauCeti.Analysis.InnerProductSpace.Graph.Patch
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Normed.Operator.BallBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation inequalities up to the boundary
 
-The local interpolation inequalities of `TauCeti.Analysis.Holder.Interpolation` bound `Du` and
-`D²u` at the centre of a ball on which `u` is bounded and `D²u` is Hölder. At a point of the
-boundary of a domain no such ball exists. A point `x` of a set `s` that *sees* a closed ball
-`closedBall p ρ` through `s`, in the sense that every segment from `x` to a point of the ball lies
-in `s`, is enough.
+The local interpolation inequalities of {module}`TauCeti.Analysis.Holder.Interpolation` bound $`Du`
+and $`D^2u` at the centre of a ball on which $`u` is bounded and $`D^2u` is Hölder. At a point of
+the boundary of a domain no such ball exists. A point $`x` of a set $`s` that _sees_ a closed ball
+$`\operatorname{closedBall}(p, \rho)` through $`s`, in the sense that every segment from $`x` to a
+point of the ball lies in $`s`, is enough.
 
-Along a segment from `x` to `x + w` in `s`, comparing the second-order Taylor expansions at
-`x + w / 2` and at `x + w` gives `‖D²u(x) w w‖ ≤ 16 M + 12 H ‖w‖^(2 + α)`, where `|u| ≤ M` on `s`
-and `D²u` is `α`-Hölder with constant `H` there
-(`HolderOnWith.norm_apply_apply_le_of_hasFDerivWithinAt`). This bounds the quadratic form of
-`D²u(x)` on the closed ball of directions `closedBall (p - x) ρ`, and by polarization
-(`ContinuousLinearMap.opNorm_le_of_forall_mem_closedBall_norm_apply_self_le`) the whole
-symmetric bilinear map: with `dist x p + ρ ≤ R`,
+Along a segment from $`x` to $`x + w` in $`s`, comparing the second-order Taylor expansions at
+$`x + w / 2` and at $`x + w` gives $`\|D^2u(x) w w\| \le 16 M + 12 H \|w\|^{2 + \alpha}`, where
+$`|u| \le M` on $`s` and $`D^2u` is $`\alpha`-Hölder with constant $`H` there
+({forward}`HolderOnWith.norm_apply_apply_le_of_hasFDerivWithinAt`). This bounds the quadratic form
+of $`D^2u(x)` on the closed ball of directions $`\operatorname{closedBall}(p - x, \rho)`, and by
+polarization ({name}`ContinuousLinearMap.opNorm_le_of_forall_mem_closedBall_norm_apply_self_le`) the
+whole symmetric bilinear map: with $`\operatorname{dist} x p + \rho \le R`,
 
-`‖D²u(x)‖ ≤ (64 M + 48 H R^(2 + α)) / ρ²`
+$`\|D^2u(x)\| \le (64 M + 48 H R^{2 + \alpha}) / \rho^2`
 
-(`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn_of_forall_segment_subset`), and similarly
+({forward}`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn_of_forall_segment_subset`), and
+similarly
 
-`‖Du(x)‖ ≤ (4 M + ‖D²u(x)‖ R² + 2 H R^(2 + α)) / ρ`
+$`\|Du(x)\| \le (4 M + \|D^2u(x)\| R^2 + 2 H R^{2 + \alpha}) / \rho`
 
-(`HolderOnWith.norm_fderiv_le_of_contDiffOn_of_forall_segment_subset`).
+({forward}`HolderOnWith.norm_fderiv_le_of_contDiffOn_of_forall_segment_subset`).
 
-On the closure of a bounded domain with Lipschitz graph boundary (`Set.HasLipschitzGraphBoundary`)
-the uniform cone condition (`TauCeti.exists_forall_segment_subset_closure`) supplies such a ball
-at every point, at every small scale `ε`, with `ρ = θ ε` and `R = 2 ε` for a fixed aperture `θ`.
-This gives the interpolation inequalities on `closure Ω`
-(`TauCeti.exists_forall_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_closure`):
+On the closure of a bounded domain with Lipschitz graph boundary
+({name}`Set.HasLipschitzGraphBoundary`) the uniform cone condition
+({name}`TauCeti.exists_forall_segment_subset_closure`) supplies such a ball at every point, at every
+small scale $`\varepsilon`, with $`\rho = \theta \varepsilon` and $`R = 2 \varepsilon` for a fixed
+aperture $`\theta`. This gives the interpolation inequalities on $`\operatorname{closure}(\Omega)`
+({forward}`TauCeti.exists_forall_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_closure`):
 
-`‖Du‖ ≤ C (M / ε + H ε^(1 + α))` and `‖D²u‖ ≤ C (M / ε² + H ε^α)`
+$`\|Du\| \le C (M / \varepsilon + H \varepsilon^{1 + \alpha})` and
+$`\|D^2u\| \le C (M / \varepsilon^2 + H \varepsilon^{\alpha})`
 
-for all `ε ≤ ε₀`, with `C` and `ε₀` depending only on `Ω` and `α`. They remove the norms of `Du`
-and `D²u` from global Schauder estimates, as in Gilbarg–Trudinger's Lemma 6.35.
+for all $`\varepsilon \le \varepsilon_0`, with $`C` and $`\varepsilon_0` depending only on $`\Omega`
+and $`\alpha`. They remove the norms of $`Du` and $`D^2u` from global Schauder estimates, as in
+Gilbarg–Trudinger's Lemma 6.35.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.8 (interpolation inequalities, Lemma 6.35).
 -/
 
@@ -64,10 +71,11 @@ section Segment
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The second derivative along a segment.** If `g` has derivative `g'` within `s`, `g'` has
-derivative `g''` within `s`, `g''` is `α`-Hölder with constant `H` on `s` and `‖g‖ ≤ M` on `s`, then
-for a segment from `x` to `x + w` contained in `s`,
-`‖g'' x w w‖ ≤ 16 M + 12 H ‖w‖^(2 + α)`. -/
+/-- *The second derivative along a segment.* If {lean}`g` has derivative {lean}`g'` within
+{lean}`s`, {lean}`g'` has derivative {lean}`g''` within {lean}`s`, {lean}`g''` is {lean}`α`-Hölder
+with constant {lean}`H` on {lean}`s` and $`\|g\| \le M` on {lean}`s`, then for a segment from
+{lean}`x` to $`x + w` contained in {lean}`s`, $`\|g'' x w w\| \le 16 M + 12 H \|w\|^{2 + \alpha}`.
+-/
 theorem norm_apply_apply_le_of_hasFDerivWithinAt {s : Set E} {g : E → F}
     {g' : E → E →L[ℝ] F} {g'' : E → E →L[ℝ] E →L[ℝ] F} {H α : ℝ≥0}
     (hH : HolderOnWith H α g'' s) (hg : ∀ y ∈ s, HasFDerivWithinAt g (g' y) s y)
@@ -107,10 +115,11 @@ theorem norm_apply_apply_le_of_hasFDerivWithinAt {s : Set E} {g : E → F}
   rw [norm_smul, Real.norm_two] at h1 h4
   nlinarith [mul_le_mul_of_nonneg_left hy H.coe_nonneg]
 
-/-- **Interpolation of the Hessian at a point seeing a ball.** Let `u` be `C²` on an open set
-`U ⊇ s`, with `D²u` `α`-Hölder with constant `H` on `s` and `‖u‖ ≤ M` on `s`. If every segment
-from `x` to a point of `closedBall p ρ` lies in `s`, and `dist x p + ρ ≤ R`, then
-`‖D²u(x)‖ ≤ (64 M + 48 H R^(2 + α)) / ρ²`. -/
+/-- *Interpolation of the Hessian at a point seeing a ball.* Let {lean}`u` be $`C^2` on an open set
+$`U \supseteq s`, with $`D^2u` {lean}`α`-Hölder with constant {lean}`H` on {lean}`s` and
+$`\|u\| \le M` on {lean}`s`. If every segment from {lean}`x` to a point of {lean}`closedBall p ρ`
+lies in {lean}`s`, and {lean}`dist x p + ρ ≤ R`, then
+$`\|D^2u(x)\| \le (64 M + 48 H R^{2 + \alpha}) / \rho^2`. -/
 theorem norm_iteratedFDeriv_two_le_of_contDiffOn_of_forall_segment_subset {U s : Set E}
     {u : E → F} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U) (hsU : s ⊆ U) {H α : ℝ≥0}
     (hH : HolderOnWith H α (iteratedFDeriv ℝ 2 u) s) {M : ℝ} (hM : ∀ y ∈ s, ‖u y‖ ≤ M)
@@ -131,10 +140,11 @@ theorem norm_iteratedFDeriv_two_le_of_contDiffOn_of_forall_segment_subset {U s :
   refine (hH'.norm_apply_apply_le_of_hasFDerivWithinAt hd1 hd2 hM (hseg _ hxw)).trans ?_
   gcongr
 
-/-- **Interpolation of the gradient at a point seeing a ball.** Let `u` be `C²` on an open set
-`U ⊇ s`, with `D²u` `α`-Hölder with constant `H` on `s` and `‖u‖ ≤ M` on `s`. If every segment
-from `x` to a point of `closedBall p ρ` lies in `s`, and `dist x p + ρ ≤ R`, then
-`‖Du(x)‖ ≤ (4 M + ‖D²u(x)‖ R² + 2 H R^(2 + α)) / ρ`. -/
+/-- *Interpolation of the gradient at a point seeing a ball.* Let {lean}`u` be $`C^2` on an open set
+$`U \supseteq s`, with $`D^2u` {lean}`α`-Hölder with constant {lean}`H` on {lean}`s` and
+$`\|u\| \le M` on {lean}`s`. If every segment from {lean}`x` to a point of {lean}`closedBall p ρ`
+lies in {lean}`s`, and {lean}`dist x p + ρ ≤ R`, then
+$`\|Du(x)\| \le (4 M + \|D^2u(x)\| R^2 + 2 H R^{2 + \alpha}) / \rho`. -/
 theorem norm_fderiv_le_of_contDiffOn_of_forall_segment_subset {U s : Set E}
     {u : E → F} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U) (hsU : s ⊆ U) {H α : ℝ≥0}
     (hH : HolderOnWith H α (iteratedFDeriv ℝ 2 u) s) {M : ℝ} (hM : ∀ y ∈ s, ‖u y‖ ≤ M)
@@ -180,15 +190,18 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Interpolation inequalities on a bounded domain.** Let `Ω` be a bounded set in a proper real
-inner product space with Lipschitz graph boundary (`Set.HasLipschitzGraphBoundary`): near each
-frontier point `x`, `ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫}` for a unit vector `ν`, a radius
-`r > 0` and a Lipschitz function `γ` invariant along `ν`. Let `α ≥ 0`. There are `C ≥ 0` and
-`ε₀ > 0`, depending only on `Ω` and `α`, such that for every `0 < ε ≤ ε₀` and every `u` that is
-`C²` on an open set containing `closure Ω`, with `‖u‖ ≤ M` on `closure Ω` and `D²u` `α`-Hölder
-with constant `H` there,
+/-- *Interpolation inequalities on a bounded domain.* Let {lean}`Ω` be a bounded set in a proper
+real inner product space with Lipschitz graph boundary ({name}`Set.HasLipschitzGraphBoundary`): near
+each frontier point $`x`,
+$`\operatorname{ball}(x, r) \cap \Omega = \operatorname{ball}(x, r) \cap \{z \mid \gamma(z) < \langle z, \nu \rangle\}`
+for a unit vector $`\nu`, a radius $`r > 0` and a Lipschitz function $`\gamma` invariant along
+$`\nu`. Let $`\alpha \ge 0`. There are $`C \ge 0` and $`\varepsilon_0 > 0`, depending only on
+{lean}`Ω` and {lean}`α`, such that for every $`0 < \varepsilon \le \varepsilon_0` and every $`u`
+that is $`C^2` on an open set containing {lean}`closure Ω`, with $`\|u\| \le M` on {lean}`closure Ω`
+and $`D^2u` {lean}`α`-Hölder with constant $`H` there,
 
-`‖Du‖ ≤ C (M / ε + H ε^(1 + α))` and `‖D²u‖ ≤ C (M / ε² + H ε^α)` on `closure Ω`. -/
+$`\|Du\| \le C (M / \varepsilon + H \varepsilon^{1 + \alpha})` and
+$`\|D^2u\| \le C (M / \varepsilon^2 + H \varepsilon^{\alpha})` on {lean}`closure Ω`. -/
 theorem exists_forall_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_closure {Ω : Set E}
     (hΩ : Bornology.IsBounded Ω) (hbdry : Ω.HasLipschitzGraphBoundary) (α : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε, 0 < ε → ε ≤ ε₀ →

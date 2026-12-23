@@ -9,21 +9,25 @@ public import TauCeti.Analysis.Holder.Iterated
 public import TauCeti.Analysis.SpecialFunctions.Sigmoid
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The derivatives of the sigmoid in the bounded Hölder spaces `C_b^{k,α}(ℝ)`
+# The derivatives of the sigmoid in the bounded Hölder spaces $`C_b^{k,\alpha}(\mathbb{R})`
 
-Every derivative of the sigmoid `σ x = 1 / (1 + exp (-x))` is a polynomial in `σ`, hence bounded,
-and Lipschitz since the next derivative is bounded too
-(`Real.exists_abs_iteratedDeriv_sigmoid_le`, `Real.memHolder_iteratedDeriv_sigmoid`). So for
-`α ≤ 1` every derivative `σ⁽ⁿ⁾` lies in `C_b^{k,α}(ℝ)` for every `k`
-(`TauCeti.CkHolderSpace.exists_coe_eq_iteratedDeriv_sigmoid`).
+Every derivative of the sigmoid $`\sigma x = 1 / (1 + \exp (-x))` is a polynomial in $`\sigma`,
+hence bounded, and Lipschitz since the next derivative is bounded too
+({name}`Real.exists_abs_iteratedDeriv_sigmoid_le`, {name}`Real.memHolder_iteratedDeriv_sigmoid`). So
+for $`\alpha \le 1` every derivative $`\sigma^{(n)}` lies in $`C_b^{k,\alpha}(\mathbb{R})` for every
+$`k` ({forward}`TauCeti.CkHolderSpace.exists_coe_eq_iteratedDeriv_sigmoid`).
 
-Since `σ` is the derivative of `x ↦ log (1 + exp x)`, this says that the logarithm of the weight
-`1 + exp x`, which is unbounded, has derivatives of every positive order in `C_b^{k,α}(ℝ)`. This is
-the hypothesis under which, at every order, multiplication by this weight identifies the
-unweighted space `C_{par,b}^{k+2+α}` with the weighted class `u / (1 + exp x) ∈ C_{par,b}^{k+2+α}`,
-while the conjugated coefficients remain in the unweighted coefficient space `C_{par,b}^{k+α}`.
+Since $`\sigma` is the derivative of {lean}`fun x : ℝ => Real.log (1 + Real.exp x)`, this says that
+the logarithm of the weight $`1 + \exp x`, which is unbounded, has derivatives of every positive
+order in $`C_b^{k,\alpha}(\mathbb{R})`. This is the hypothesis under which, at every order,
+multiplication by this weight identifies the unweighted space $`C_{\mathrm{par},b}^{k+2+\alpha}`
+with the weighted class $`u / (1 + \exp x) \in C_{\mathrm{par},b}^{k+2+\alpha}`, while the
+conjugated coefficients remain in the unweighted coefficient space $`C_{\mathrm{par},b}^{k+\alpha}`.
 -/
 
 public section
@@ -37,8 +41,8 @@ namespace TauCeti.CkHolderSpace
 
 variable {k : ℕ} {α : ℝ≥0}
 
-/-- For `α ≤ 1`, every derivative `σ⁽ⁿ⁾` of the sigmoid is a bounded `C^{k,α}` map on `ℝ` for
-every `k`. -/
+/-- For $`\alpha \le 1`, every derivative $`\sigma^{(n)}` of the sigmoid is a bounded
+$`C^{k,\alpha}` map on $`\mathbb{R}` for every {lean}`k`. -/
 theorem exists_coe_eq_iteratedDeriv_sigmoid (hα : α ≤ 1) (n : ℕ) :
     ∃ f : CkHolderSpace k α ℝ ℝ, ⇑f = iteratedDeriv n sigmoid := by
   have hd (i : ℕ) : iteratedDeriv i (iteratedDeriv n sigmoid) = iteratedDeriv (i + n) sigmoid := by

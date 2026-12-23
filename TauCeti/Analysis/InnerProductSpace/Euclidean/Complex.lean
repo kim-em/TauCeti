@@ -8,39 +8,46 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Complex.CoordinateRealification
 public import TauCeti.LinearAlgebra.Complex.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Euclidean coordinates of complex Euclidean space
 
-`TauCeti.complexEuclideanRealLinearIsometryEquiv` identifies complex Euclidean space, regarded
-as a real inner product space, with real Euclidean space of twice the dimension. Each real part
-is immediately followed by its imaginary part, including in dimension zero.
+{forward}`TauCeti.complexEuclideanRealLinearIsometryEquiv` identifies complex Euclidean space,
+regarded as a real inner product space, with real Euclidean space of twice the dimension. Each real
+part is immediately followed by its imaginary part, including in dimension zero.
 
-The construction uses Mathlib's `Pi.orthonormalBasis` and `Complex.orthonormalBasisOneI`
-together with the norm-preserving reindexing `LinearIsometryEquiv.piLpCongrLeft`. Because this
-basis ordering agrees with `Module.Basis.complexToReal` reindexed by
-`TauCeti.complexRealIndexEquiv`, the coordinate equivalence carries the canonical real orientation
-`TauCeti.complexOrientation` of `EuclideanSpace ℂ (Fin n)` to the standard orientation of
-`EuclideanSpace ℝ (Fin (2 * n))`
-(`TauCeti.map_complexEuclideanRealLinearIsometryEquiv_complexOrientation`). The resulting isometry
-can transport real manifold models and orientations without changing their chart carriers.
+The construction uses Mathlib's {name}`Pi.orthonormalBasis` and {name}`Complex.orthonormalBasisOneI`
+together with the norm-preserving reindexing {name}`LinearIsometryEquiv.piLpCongrLeft`. Because this
+basis ordering agrees with {name}`Module.Basis.complexToReal` reindexed by
+{name}`TauCeti.complexRealIndexEquiv`, the coordinate equivalence carries the canonical real
+orientation {name}`TauCeti.complexOrientation` of {forward_lean}`EuclideanSpace ℂ (Fin n)` to the
+standard orientation of {forward_lean}`EuclideanSpace ℝ (Fin (2 * n))`
+({forward}`TauCeti.map_complexEuclideanRealLinearIsometryEquiv_complexOrientation`). The resulting
+isometry can transport real manifold models and orientations without changing their chart carriers.
 
-`TauCeti.complexEuclideanEquivRealProd` keeps the real and imaginary parts in separate blocks.
-For any index type `ι`, the map `z ↦ (Re z, Im z)` is a continuous real-linear equivalence
-from `EuclideanSpace ℂ ι` to `EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` in the product topology.
-When `ι` is finite, its inverse `(x, y) ↦ x + i y` carries the sum of the real inner products to
-`Re ⟪·, ·⟫_ℂ` (`TauCeti.real_inner_complexEuclideanEquivRealProd_symm`), and in particular
-`‖x‖² + ‖y‖²` to `‖x + i y‖²` (`TauCeti.norm_complexEuclideanEquivRealProd_symm_sq`).
+{forward}`TauCeti.complexEuclideanEquivRealProd` keeps the real and imaginary parts in separate
+blocks. For any index type $`\iota`, the map $`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)`
+is a continuous real-linear equivalence from {forward_lean}`EuclideanSpace ℂ ι` to
+{forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` in the product topology. When $`\iota` is
+finite, its inverse $`(x, y) \mapsto x + i y` carries the sum of the real inner products to
+$`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+({forward}`TauCeti.real_inner_complexEuclideanEquivRealProd_symm`), and in particular
+$`\|x\|^2 + \|y\|^2` to $`\|x + i y\|^2`
+({forward}`TauCeti.norm_complexEuclideanEquivRealProd_symm_sq`).
 
-In dimension two, `TauCeti.euclideanULiftComplexEquiv` reads the Euclidean plane
-`EuclideanSpace ℝ (ULift (Fin 2))` as `ℂ` through `x ↦ x₀ + x₁ i`, sending the standard basis to
-the basis `(1, i)`; its inverse has coordinates the real and imaginary parts.
+In dimension two, {forward}`TauCeti.euclideanULiftComplexEquiv` reads the Euclidean plane
+{lean}`EuclideanSpace ℝ (ULift (Fin 2))` as $`\mathbb{C}` through $`x \mapsto x_0 + x_1 i`, sending
+the standard basis to the basis $`(1, i)`; its inverse has coordinates the real and imaginary parts.
 
-Its components and the embedding `x ↦ x + i 0` are also available separately, as the continuous
-real-linear maps `EuclideanSpace.reCLM`, `EuclideanSpace.imCLM : EuclideanSpace ℂ ι →L[ℝ]
-EuclideanSpace ℝ ι` and `EuclideanSpace.ofRealCLM : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℂ ι`,
-each of operator norm at most `1` when `ι` is finite. They pass real operators on spaces of
-`ℝⁿ`-valued functions to complex ones.
+Its components and the embedding $`x \mapsto x + i 0` are also available separately, as the
+continuous real-linear maps {forward}`EuclideanSpace.reCLM`,
+{forward_lean}`(EuclideanSpace.imCLM : EuclideanSpace ℂ ι →L[ℝ] EuclideanSpace ℝ ι)` and
+{forward_lean}`(EuclideanSpace.ofRealCLM : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℂ ι)`, each of
+operator norm at most $`1` when $`\iota` is finite. They pass real operators on spaces of
+$`\mathbb{R}^n`-valued functions to complex ones.
 -/
 
 public section
@@ -55,8 +62,8 @@ noncomputable def complexEuclideanRealLinearIsometryEquiv (n : ℕ) :
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
       ((Equiv.sigmaEquivProd (Fin n) (Fin 2)).trans (complexRealIndexEquiv n)))
 
-/-- The coordinates are read through the real basis `(1, I)` of `ℂ`. At an interleaved index,
-`simp` uses this formula before the general quotient and remainder formula. -/
+/-- The coordinates are read through the real basis $`(1, I)` of $`\mathbb{C}`. At an interleaved
+index, {tactic}`simp` uses this formula before the general quotient and remainder formula. -/
 @[simp↓ high]
 theorem complexEuclideanRealLinearIsometryEquiv_apply_complexRealIndexEquiv {n : ℕ}
     (v : EuclideanSpace ℂ (Fin n)) (j : Fin n) (a : Fin 2) :
@@ -69,8 +76,8 @@ theorem complexEuclideanRealLinearIsometryEquiv_apply_complexRealIndexEquiv {n :
     Complex.coe_basisOneI_repr] using
     (Pi.orthonormalBasis_repr (fun _ : Fin n ↦ Complex.orthonormalBasisOneI) v.ofLp ⟨j, a⟩)
 
-/-- The coordinate at index `k` is the real or imaginary part selected by its remainder modulo
-`2`, of the complex coordinate selected by its quotient by `2`. -/
+/-- The coordinate at index {lean}`k` is the real or imaginary part selected by its remainder modulo
+$`2`, of the complex coordinate selected by its quotient by $`2`. -/
 @[simp↓]
 theorem complexEuclideanRealLinearIsometryEquiv_apply {n : ℕ}
     (v : EuclideanSpace ℂ (Fin n)) (k : Fin (2 * n)) :
@@ -121,9 +128,10 @@ theorem complexEuclideanRealLinearIsometryEquiv_symm_apply {n : ℕ}
   rw [LinearIsometryEquiv.symm_apply_apply, complexEuclideanRealLinearIsometryEquiv_apply_re,
     complexEuclideanRealLinearIsometryEquiv_apply_im, Complex.re_add_im]
 
-/-- Under `complexEuclideanRealLinearIsometryEquiv n`, the real basis `(e₀, I • e₀, e₁, I • e₁, …)`
-underlying the standard complex basis of `EuclideanSpace ℂ (Fin n)` maps to the standard real basis
-of `EuclideanSpace ℝ (Fin (2 * n))`. -/
+/-- Under {lean}`complexEuclideanRealLinearIsometryEquiv n`, the real basis
+$`(e_0, I \cdot e_0, e_1, I \cdot e_1, \ldots)` underlying the standard complex basis of
+{lean}`EuclideanSpace ℂ (Fin n)` maps to the standard real basis of
+{lean}`EuclideanSpace ℝ (Fin (2 * n))`. -/
 theorem basis_map_complexEuclideanRealLinearIsometryEquiv (n : ℕ) :
     (((EuclideanSpace.basisFun (Fin n) ℂ).toBasis.complexToReal).reindex
       (complexRealIndexEquiv n)).map (complexEuclideanRealLinearIsometryEquiv n).toLinearEquiv =
@@ -142,9 +150,9 @@ theorem basis_map_complexEuclideanRealLinearIsometryEquiv (n : ℕ) :
     fin_cases a <;> fin_cases a' <;> simp
   · simp [hj]
 
-/-- After reindexing the canonical real orientation of `EuclideanSpace ℂ (Fin n)` to `Fin (2 * n)`,
-`complexEuclideanRealLinearIsometryEquiv n` maps it directly to the standard orientation of
-`EuclideanSpace ℝ (Fin (2 * n))`. -/
+/-- After reindexing the canonical real orientation of {lean}`EuclideanSpace ℂ (Fin n)` to
+{lean}`Fin (2 * n)`, {lean}`complexEuclideanRealLinearIsometryEquiv n` maps it directly to the
+standard orientation of {lean}`EuclideanSpace ℝ (Fin (2 * n))`. -/
 theorem map_complexEuclideanRealLinearIsometryEquiv_reindex_complexOrientation (n : ℕ) :
     Orientation.map _ (complexEuclideanRealLinearIsometryEquiv n).toLinearEquiv
         (Orientation.reindex ℝ _ (finCongr (by rw [finrank_euclideanSpace_fin]))
@@ -155,9 +163,10 @@ theorem map_complexEuclideanRealLinearIsometryEquiv_reindex_complexOrientation (
     ← Module.Basis.orientation_reindex, ← Module.Basis.orientation_map,
     basis_map_complexEuclideanRealLinearIsometryEquiv n]
 
-/-- `complexEuclideanRealLinearIsometryEquiv n` carries the canonical real orientation of
-`EuclideanSpace ℂ (Fin n)` to the standard orientation of `EuclideanSpace ℝ (Fin (2 * n))`, up to
-the index cast from `finrank ℂ (EuclideanSpace ℂ (Fin n)) = n`. -/
+/-- {lean}`complexEuclideanRealLinearIsometryEquiv n` carries the canonical real orientation of
+{lean}`EuclideanSpace ℂ (Fin n)` to the standard orientation of
+{lean}`EuclideanSpace ℝ (Fin (2 * n))`, up to the index cast from
+{lean}`Module.finrank ℂ (EuclideanSpace ℂ (Fin n)) = n`. -/
 @[simp]
 theorem map_complexEuclideanRealLinearIsometryEquiv_complexOrientation (n : ℕ) :
     Orientation.map _ (complexEuclideanRealLinearIsometryEquiv n).toLinearEquiv
@@ -169,7 +178,7 @@ theorem map_complexEuclideanRealLinearIsometryEquiv_complexOrientation (n : ℕ)
   exact ((Orientation.reindex ℝ _
     (finCongr (by rw [finrank_euclideanSpace_fin]))).symm_apply_apply _).symm
 
-/-! ### Real and imaginary parts -/
+/-! ## Real and imaginary parts -/
 
 section RealProd
 
@@ -177,9 +186,9 @@ open scoped InnerProductSpace
 
 variable (ι : Type*)
 
-/-- The real and imaginary parts `z ↦ (Re z, Im z)` of complex Euclidean space, as a continuous
-real-linear equivalence with the doubled real Euclidean space. Its inverse is the identification
-`(x, y) ↦ x + i y`. -/
+/-- The real and imaginary parts $`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)` of complex
+Euclidean space, as a continuous real-linear equivalence with the doubled real Euclidean space. Its
+inverse is the identification $`(x, y) \mapsto x + i y`. -/
 def complexEuclideanEquivRealProd :
     EuclideanSpace ℂ ι ≃L[ℝ] EuclideanSpace ℝ ι × EuclideanSpace ℝ ι where
   toFun z := (WithLp.toLp 2 fun i ↦ (z i).re, WithLp.toLp 2 fun i ↦ (z i).im)
@@ -193,33 +202,34 @@ def complexEuclideanEquivRealProd :
 
 variable {ι}
 
-/-- The first component of `TauCeti.complexEuclideanEquivRealProd` is the real part. -/
+/-- The first component of {name}`TauCeti.complexEuclideanEquivRealProd` is the real part. -/
 @[simp]
 theorem complexEuclideanEquivRealProd_apply_fst (z : EuclideanSpace ℂ ι) (i : ι) :
     (complexEuclideanEquivRealProd ι z).1 i = (z i).re :=
   (rfl)
 
-/-- The second component of `TauCeti.complexEuclideanEquivRealProd` is the imaginary part. -/
+/-- The second component of {name}`TauCeti.complexEuclideanEquivRealProd` is the imaginary part. -/
 @[simp]
 theorem complexEuclideanEquivRealProd_apply_snd (z : EuclideanSpace ℂ ι) (i : ι) :
     (complexEuclideanEquivRealProd ι z).2 i = (z i).im :=
   (rfl)
 
-/-- The inverse of `TauCeti.complexEuclideanEquivRealProd` is `(x, y) ↦ x + i y`. -/
+/-- The inverse of {name}`TauCeti.complexEuclideanEquivRealProd` is $`(x, y) \mapsto x + i y`. -/
 @[simp]
 theorem complexEuclideanEquivRealProd_symm_apply
     (p : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (i : ι) :
     (complexEuclideanEquivRealProd ι).symm p i = p.1 i + p.2 i * Complex.I :=
   (rfl)
 
-/-- The complex coordinate `q i + p i * I` of a pair `(q, p)` of real vectors, bundled as a
+/-- The complex coordinate $`q(i) + p(i) \cdot I` of a pair $`(q, p)` of real vectors, bundled as a
 continuous real-linear map. -/
 noncomputable def complexCoordCLM (i : ι) :
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) →L[ℝ] ℂ :=
   ((EuclideanSpace.proj (𝕜 := ℂ) i).restrictScalars ℝ).comp
     (complexEuclideanEquivRealProd ι).symm.toContinuousLinearMap
 
-/-- Applying `complexCoordCLM i` reads coordinate `i` of the reconstructed complex vector. -/
+/-- Applying {lean}`complexCoordCLM i` reads coordinate {lean}`i` of the reconstructed complex
+vector. -/
 @[simp]
 theorem complexCoordCLM_apply (i : ι) (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     complexCoordCLM i x = (complexEuclideanEquivRealProd ι).symm x i := by
@@ -229,8 +239,9 @@ section Fintype
 
 variable [Fintype ι]
 
-/-- The identification `(x, y) ↦ x + i y` carries the sum of the real inner products of the two
-factors to the real inner product `Re ⟪·, ·⟫_ℂ`. -/
+/-- The identification $`(x, y) \mapsto x + i y` carries the sum of the real inner products of the
+two factors to the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. -/
 theorem real_inner_complexEuclideanEquivRealProd_symm
     (u w : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     ⟪(complexEuclideanEquivRealProd ι).symm u, (complexEuclideanEquivRealProd ι).symm w⟫_ℝ =
@@ -239,7 +250,8 @@ theorem real_inner_complexEuclideanEquivRealProd_symm
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp [Complex.inner, Complex.mul_re]
 
-/-- The identification `(x, y) ↦ x + i y` carries `‖x‖² + ‖y‖²` to `‖x + i y‖²`. -/
+/-- The identification $`(x, y) \mapsto x + i y` carries $`\|x\|^2 + \|y\|^2` to $`\|x + i y\|^2`.
+-/
 theorem norm_complexEuclideanEquivRealProd_symm_sq (p : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     ‖(complexEuclideanEquivRealProd ι).symm p‖ ^ 2 = ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2 := by
   rw [← real_inner_self_eq_norm_sq, real_inner_complexEuclideanEquivRealProd_symm,
@@ -249,7 +261,7 @@ end Fintype
 
 end RealProd
 
-/-! ### The Euclidean plane as `ℂ` -/
+/-! ### The Euclidean plane as $`\mathbb{C}` -/
 
 section Plane
 
@@ -257,21 +269,23 @@ universe w
 
 open Module
 
-/-- The Euclidean plane `EuclideanSpace ℝ (ULift (Fin 2))` read as `ℂ`, through `x ↦ x₀ + x₁ i`:
-the linear equivalence sending the standard basis to the basis `(1, i)` of `ℂ`. -/
+/-- The Euclidean plane {lean}`EuclideanSpace ℝ (ULift (Fin 2))` read as $`\mathbb{C}`, through
+$`x \mapsto x_0 + x_1 i`: the linear equivalence sending the standard basis to the basis $`(1, i)`
+of $`\mathbb{C}`. -/
 noncomputable def euclideanULiftComplexEquiv :
     EuclideanSpace ℝ (ULift.{w} (Fin 2)) ≃L[ℝ] ℂ :=
   (((EuclideanSpace.basisFun (ULift.{w} (Fin 2)) ℝ).reindex Equiv.ulift).toBasis.equiv
     Complex.basisOneI (Equiv.refl _)).toContinuousLinearEquiv
 
-/-- Reading `ℂ` back as the Euclidean plane carries the basis `(1, i)` to the standard basis. -/
+/-- Reading $`\mathbb{C}` back as the Euclidean plane carries the basis $`(1, i)` to the standard
+basis. -/
 lemma basisOneI_map_euclideanULiftComplexEquiv_symm :
     Complex.basisOneI.map euclideanULiftComplexEquiv.{w}.symm.toLinearEquiv =
       ((EuclideanSpace.basisFun (ULift.{w} (Fin 2)) ℝ).reindex Equiv.ulift).toBasis := by
   -- `Basis.equiv_symm` and `Basis.map_equiv`: the map of a basis along `Basis.equiv`.
   simp [euclideanULiftComplexEquiv]
 
-/-- The Euclidean plane read as `ℂ` sends `x` to `x₀ + x₁ i`. -/
+/-- The Euclidean plane read as $`\mathbb{C}` sends {lean}`x` to $`x_0 + x_1 i`. -/
 @[simp]
 lemma euclideanULiftComplexEquiv_apply (x : EuclideanSpace ℝ (ULift.{w} (Fin 2))) :
     euclideanULiftComplexEquiv x = x ⟨0⟩ + x ⟨1⟩ * Complex.I := by
@@ -285,14 +299,14 @@ lemma euclideanULiftComplexEquiv_apply (x : EuclideanSpace ℝ (ULift.{w} (Fin 2
   conv_lhs => rw [← b.sum_repr x]
   simp [b, Fin.sum_univ_two, h0, h1, mul_comm]
 
-/-- The first coordinate of `ℂ` read as the Euclidean plane is the real part. -/
+/-- The first coordinate of $`\mathbb{C}` read as the Euclidean plane is the real part. -/
 @[simp]
 lemma euclideanULiftComplexEquiv_symm_apply_zero (z : ℂ) :
     euclideanULiftComplexEquiv.{w}.symm z ⟨0⟩ = z.re := by
   simpa using (congrArg Complex.re
     (euclideanULiftComplexEquiv_apply.{w} (euclideanULiftComplexEquiv.symm z))).symm
 
-/-- The second coordinate of `ℂ` read as the Euclidean plane is the imaginary part. -/
+/-- The second coordinate of $`\mathbb{C}` read as the Euclidean plane is the imaginary part. -/
 @[simp]
 lemma euclideanULiftComplexEquiv_symm_apply_one (z : ℂ) :
     euclideanULiftComplexEquiv.{w}.symm z ⟨1⟩ = z.im := by
@@ -311,33 +325,35 @@ open TauCeti
 
 variable {ι : Type*}
 
-/-- The componentwise real part `EuclideanSpace ℂ ι →L[ℝ] EuclideanSpace ℝ ι`, the first component
-of `TauCeti.complexEuclideanEquivRealProd`. -/
+/-- The componentwise real part {lean}`EuclideanSpace ℂ ι →L[ℝ] EuclideanSpace ℝ ι`, the first
+component of {name}`TauCeti.complexEuclideanEquivRealProd`. -/
 noncomputable def reCLM : EuclideanSpace ℂ ι →L[ℝ] EuclideanSpace ℝ ι :=
   (ContinuousLinearMap.fst ℝ _ _).comp (complexEuclideanEquivRealProd ι).toContinuousLinearMap
 
-/-- The componentwise imaginary part `EuclideanSpace ℂ ι →L[ℝ] EuclideanSpace ℝ ι`, the second
-component of `TauCeti.complexEuclideanEquivRealProd`. -/
+/-- The componentwise imaginary part {lean}`EuclideanSpace ℂ ι →L[ℝ] EuclideanSpace ℝ ι`, the second
+component of {name}`TauCeti.complexEuclideanEquivRealProd`. -/
 noncomputable def imCLM : EuclideanSpace ℂ ι →L[ℝ] EuclideanSpace ℝ ι :=
   (ContinuousLinearMap.snd ℝ _ _).comp (complexEuclideanEquivRealProd ι).toContinuousLinearMap
 
-/-- The componentwise embedding `EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℂ ι`, `x ↦ x + i 0` under
-`TauCeti.complexEuclideanEquivRealProd`. -/
+/-- The componentwise embedding {lean}`EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℂ ι`,
+$`x \mapsto x + i 0` under {name}`TauCeti.complexEuclideanEquivRealProd`. -/
 noncomputable def ofRealCLM : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℂ ι :=
   (complexEuclideanEquivRealProd ι).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.inl ℝ _ _)
 
-/-- The coordinates of `EuclideanSpace.reCLM z` are the real parts of those of `z`. -/
+/-- The coordinates of {lean}`EuclideanSpace.reCLM z` are the real parts of those of {lean}`z`. -/
 @[simp]
 theorem reCLM_apply (z : EuclideanSpace ℂ ι) (i : ι) : reCLM z i = (z i).re := by
   simp [reCLM]
 
-/-- The coordinates of `EuclideanSpace.imCLM z` are the imaginary parts of those of `z`. -/
+/-- The coordinates of {lean}`EuclideanSpace.imCLM z` are the imaginary parts of those of {lean}`z`.
+-/
 @[simp]
 theorem imCLM_apply (z : EuclideanSpace ℂ ι) (i : ι) : imCLM z i = (z i).im := by
   simp [imCLM]
 
-/-- The coordinates of `EuclideanSpace.ofRealCLM x` are those of `x`, read as complex numbers. -/
+/-- The coordinates of {lean}`EuclideanSpace.ofRealCLM x` are those of {lean}`x`, read as complex
+numbers. -/
 @[simp]
 theorem ofRealCLM_apply (x : EuclideanSpace ℝ ι) (i : ι) :
     ofRealCLM x i = (x i : ℂ) := by
@@ -348,13 +364,14 @@ theorem _root_.TauCeti.complexEuclideanEquivRealProd_apply (z : EuclideanSpace �
     complexEuclideanEquivRealProd ι z = (reCLM z, imCLM z) := by
   ext <;> simp
 
-/-- The real and imaginary parts of `ofRealCLM x + i ofRealCLM y` are `x` and `y`. -/
+/-- The real and imaginary parts of {lean}`ofRealCLM x` + $`i` {lean}`ofRealCLM y` are {lean}`x` and
+{lean}`y`. -/
 theorem ofRealCLM_add_I_smul (x y : EuclideanSpace ℝ ι) :
     ofRealCLM x + Complex.I • ofRealCLM y = (complexEuclideanEquivRealProd ι).symm (x, y) := by
   ext i
   simp [mul_comm Complex.I]
 
-/-- Every complex vector is its real part plus `i` times its imaginary part. -/
+/-- Every complex vector is its real part plus $`i` times its imaginary part. -/
 theorem ofRealCLM_reCLM_add_I_smul (z : EuclideanSpace ℂ ι) :
     ofRealCLM (reCLM z) + Complex.I • ofRealCLM (imCLM z) = z := by
   rw [ofRealCLM_add_I_smul, ← complexEuclideanEquivRealProd_apply,
@@ -384,13 +401,17 @@ theorem imCLM_comp_ofRealCLM :
     imCLM.comp ofRealCLM = (0 : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι) :=
   ContinuousLinearMap.ext imCLM_ofRealCLM
 
-/-- The real part of a complex multiple: `Re (c z) = Re c Re z - Im c Im z`. -/
+/-- The real part of a complex multiple:
+$`\operatorname{Re}(c z) = \operatorname{Re} c \operatorname{Re} z - \operatorname{Im} c \operatorname{Im} z`.
+-/
 theorem reCLM_smul (c : ℂ) (z : EuclideanSpace ℂ ι) :
     reCLM (c • z) = c.re • reCLM z - c.im • imCLM z := by
   ext i
   simp
 
-/-- The imaginary part of a complex multiple: `Im (c z) = Im c Re z + Re c Im z`. -/
+/-- The imaginary part of a complex multiple:
+$`\operatorname{Im}(c z) = \operatorname{Im} c \operatorname{Re} z + \operatorname{Re} c \operatorname{Im} z`.
+-/
 theorem imCLM_smul (c : ℂ) (z : EuclideanSpace ℂ ι) :
     imCLM (c • z) = c.im • reCLM z + c.re • imCLM z := by
   ext i
@@ -400,12 +421,12 @@ section Norm
 
 variable [Fintype ι]
 
-/-- For real vectors `x, y`, `‖x + i y‖² = ‖x‖² + ‖y‖²`. -/
+/-- For real vectors $`x, y`, $`\|x + i y\|^2 = \|x\|^2 + \|y\|^2`. -/
 theorem norm_ofRealCLM_add_I_smul_sq (x y : EuclideanSpace ℝ ι) :
     ‖ofRealCLM x + Complex.I • ofRealCLM y‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
   rw [ofRealCLM_add_I_smul, norm_complexEuclideanEquivRealProd_symm_sq]
 
-/-- The embedding `EuclideanSpace ℝ ι → EuclideanSpace ℂ ι` preserves the Euclidean norm. -/
+/-- The embedding {lean}`EuclideanSpace ℝ ι → EuclideanSpace ℂ ι` preserves the Euclidean norm. -/
 @[simp]
 theorem norm_ofRealCLM (x : EuclideanSpace ℝ ι) : ‖ofRealCLM x‖ = ‖x‖ := by
   simpa using norm_ofRealCLM_add_I_smul_sq x 0
@@ -422,19 +443,19 @@ theorem norm_imCLM_le (z : EuclideanSpace ℂ ι) : ‖imCLM z‖ ≤ ‖z‖ :=
   rw [ofRealCLM_reCLM_add_I_smul] at h
   nlinarith [norm_nonneg (imCLM z), norm_nonneg z, sq_nonneg ‖reCLM z‖]
 
-/-- The componentwise real part has operator norm at most `1`. -/
+/-- The componentwise real part has operator norm at most $`1`. -/
 theorem opNorm_reCLM_le : ‖(reCLM : EuclideanSpace ℂ ι →L[ℝ] _)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun z => by
     rw [one_mul]
     exact norm_reCLM_le z
 
-/-- The componentwise imaginary part has operator norm at most `1`. -/
+/-- The componentwise imaginary part has operator norm at most $`1`. -/
 theorem opNorm_imCLM_le : ‖(imCLM : EuclideanSpace ℂ ι →L[ℝ] _)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun z => by
     rw [one_mul]
     exact norm_imCLM_le z
 
-/-- The embedding `EuclideanSpace ℝ ι → EuclideanSpace ℂ ι` has operator norm at most `1`. -/
+/-- The embedding {lean}`EuclideanSpace ℝ ι → EuclideanSpace ℂ ι` has operator norm at most $`1`. -/
 theorem opNorm_ofRealCLM_le : ‖(ofRealCLM : EuclideanSpace ℝ ι →L[ℝ] _)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by rw [one_mul, norm_ofRealCLM]
 

@@ -12,59 +12,74 @@ import TauCeti.Analysis.Holder.CompLinear
 import TauCeti.Analysis.Holder.Translation
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sine and cosine plane waves in the bounded Hölder spaces `C_b^{k,α}`
+# Sine and cosine plane waves in the bounded Hölder spaces $`C_b^{k,\alpha}`
 
-The sine function is the basic calibrating element of the spaces `C_b^{k,α}(ℝ)` of bounded `C^k`
-maps with bounded derivatives and globally `α`-Hölder `k`-th derivative
-(`TauCeti.CkHolderSpace`), whose norm is the sum norm
+The sine function is the basic calibrating element of the spaces $`C_b^{k,\alpha}(\mathbb{R})` of
+bounded $`C^k` maps with bounded derivatives and globally $`\alpha`-Hölder $`k`-th derivative
+({name}`TauCeti.CkHolderSpace`), whose norm is the sum norm
 
-`‖f‖ = ∑_{i ≤ k} ‖Dⁱf‖_∞ + [Dᵏf]_α`.
+$`\|f\| = \sum_{i \le k} \|D^if\|_{\infty} + [D^kf]_{\alpha}`.
 
-Every derivative of `sin` is `±sin` or `±cos`. So each supremum norm equals `1`, and the `α`-Hölder
-seminorm of `Dᵏ sin` lies between `2 / π^α` and `2^(1 - α)` for `0 ≤ α ≤ 1`. The upper bound
-interpolates between the Lipschitz bound `|Dᵏ sin x - Dᵏ sin y| ≤ |x - y|` and the oscillation
-bound `2`. The lower bound is the difference quotient between two points at distance `π`, where
-`Dᵏ sin` takes opposite values of absolute value `1`. Hence `sin ∈ C_b^{k,α}(ℝ)` with norm
-`k + 1 + [Dᵏ sin]_α`, which is at most `k + 3` and exceeds `k + 2` as soon as `π^α < 2`.
+Every derivative of $`\sin` is $`\pm\sin` or $`\pm\cos`. So each supremum norm equals $`1`, and the
+$`\alpha`-Hölder seminorm of $`D^k \sin` lies between $`2 / \pi^{\alpha}` and $`2^{1 - \alpha}` for
+$`0 \le \alpha \le 1`. The upper bound interpolates between the Lipschitz bound
+$`|D^k \sin x - D^k \sin y| \le |x - y|` and the oscillation bound $`2`. The lower bound is the
+difference quotient between two points at distance $`\pi`, where $`D^k \sin` takes opposite values
+of absolute value $`1`. Hence $`\sin \in C_b^{k,\alpha}(\mathbb{R})` with norm
+$`k + 1 + [D^k \sin]_{\alpha}`, which is at most $`k + 3` and exceeds $`k + 2` as soon as
+$`\pi^{\alpha} < 2`.
 
-At `k = 1` the space `C_b^{1,α}(ℝ)` is identified with `TauCeti.C1HolderSpace`, whose norm is the
-maximum `max(‖f‖_∞, ‖f'‖_∞ + [f']_α)` rather than the sum. The two norms are equivalent with
-constants `1` and `2` (`TauCeti.CkHolderSpace.norm_equivC1HolderSpace_le`,
-`TauCeti.CkHolderSpace.norm_le_two_mul_norm_equivC1HolderSpace`), and the sine function shows they
-are never equal: its sum norm is its `C1HolderSpace` norm plus one. By the bounds above, for
-`α = 1/2` the sum norm lies between `2 + 2 / √π` and `2 + √2`, and the maximum norm between
-`1 + 2 / √π` and `1 + √2`.
+At $`k = 1` the space $`C_b^{1,\alpha}(\mathbb{R})` is identified with
+{name}`TauCeti.C1HolderSpace`, whose norm is the maximum
+$`\max(\|f\|_{\infty}, \|f'\|_{\infty} + [f']_{\alpha})` rather than the sum. The two norms are
+equivalent with constants $`1` and $`2` ({name}`TauCeti.CkHolderSpace.norm_equivC1HolderSpace_le`,
+{name}`TauCeti.CkHolderSpace.norm_le_two_mul_norm_equivC1HolderSpace`), and the sine function shows
+they are never equal: its sum norm is its
+{forward_lean (ns := TauCeti.CkHolderSpace)}`C1HolderSpace` norm plus one. By the bounds above, for
+$`\alpha = 1/2` the sum norm lies between $`2 + 2 / \sqrt{\pi}` and $`2 + \sqrt{2}`, and the maximum
+norm between $`1 + 2 / \sqrt{\pi}` and $`1 + \sqrt{2}`.
 
-By contrast `x ↦ x²` lies in no `C_b^{k,α}(ℝ)`, since it is unbounded.
+By contrast $`x \mapsto x^2` lies in no $`C_b^{k,\alpha}(\mathbb{R})`, since it is unbounded.
 
-Translating `sin` by `π / 2` and composing with a continuous linear functional `ℓ` puts every
-cosine plane wave `x ↦ cos (ℓ x)` on a real normed space in `C_b^{k,α}`. On a real inner product
-space these include the waves `x ↦ cos ⟪ξ, x⟫`, the initial data whose heat flow is
-`exp (-t ‖ξ‖²) cos ⟪ξ, x⟫`.
+Translating $`\sin` by $`\pi / 2` and composing with a continuous linear functional $`\mathcal{l}`
+puts every cosine plane wave $`x \mapsto \cos(\mathcal{l}(x))` on a real normed space in
+$`C_b^{k,\alpha}`. On a real inner product space these include the waves
+$`x \mapsto \cos\langle \xi, x\rangle`, the initial data whose heat flow is
+$`\exp(-t \|\xi\|^2) \cos\langle \xi, x\rangle`.
 
 ## Main declarations
 
-* `TauCeti.holderWith_iteratedFDeriv_sin`, `TauCeti.nnHolderNorm_iteratedFDeriv_sin_le`,
-  `TauCeti.two_div_pi_rpow_le_nnHolderNorm_iteratedFDeriv_sin`: the Hölder bounds for `Dᵏ sin`.
-* `TauCeti.CkHolderSpace.exists_coe_eq_sin`: `sin ∈ C_b^{k,α}(ℝ)` for `α ≤ 1`.
-* `TauCeti.CkHolderSpace.norm_eq_of_coe_eq_sin`: its norm is `k + 1 + [Dᵏ sin]_α`.
-* `TauCeti.CkHolderSpace.norm_le_add_three_of_coe_eq_sin`,
-  `TauCeti.CkHolderSpace.add_two_lt_norm_of_coe_eq_sin`: the norm is at most `k + 3`, and exceeds
-  `k + 2` when `π^α < 2`.
-* `TauCeti.CkHolderSpace.norm_eq_norm_equivC1HolderSpace_add_one_of_coe_eq_sin`: at `k = 1` the
-  sum norm of `sin` is its `C1HolderSpace` norm plus one.
-* `TauCeti.CkHolderSpace.exists_coe_eq_cos_comp`: `cos ∘ ℓ ∈ C_b^{k,α}(E)` for a continuous linear
-  functional `ℓ` and `α ≤ 1`, and `TauCeti.CkHolderSpace.exists_coe_eq_cos_inner`, its case
-  `cos ⟪ξ, ·⟫`.
-* `TauCeti.CkHolderSpace.norm_le_of_coe_eq_cos_inner`: its norm is at most
-  `(k + 3) max(1, ‖ξ‖)^(k + 1)`.
-* `TauCeti.CkHolderSpace.not_exists_coe_eq_sq`: `x ↦ x²` is not in `C_b^{k,α}(ℝ)`.
+* {forward}`TauCeti.holderWith_iteratedFDeriv_sin`,
+  {forward}`TauCeti.nnHolderNorm_iteratedFDeriv_sin_le`,
+  {forward}`TauCeti.two_div_pi_rpow_le_nnHolderNorm_iteratedFDeriv_sin`: the Hölder bounds for
+  $`D^k \sin`.
+* {forward}`TauCeti.CkHolderSpace.exists_coe_eq_sin`: $`\sin \in C_b^{k,\alpha}(\mathbb{R})` for
+  $`\alpha \le 1`.
+* {forward}`TauCeti.CkHolderSpace.norm_eq_of_coe_eq_sin`: its norm is
+  $`k + 1 + [D^k \sin]_{\alpha}`.
+* {forward}`TauCeti.CkHolderSpace.norm_le_add_three_of_coe_eq_sin`,
+  {forward}`TauCeti.CkHolderSpace.add_two_lt_norm_of_coe_eq_sin`: the norm is at most $`k + 3`, and
+  exceeds $`k + 2` when $`\pi^{\alpha} < 2`.
+* {forward}`TauCeti.CkHolderSpace.norm_eq_norm_equivC1HolderSpace_add_one_of_coe_eq_sin`: at
+  $`k = 1` the sum norm of $`\sin` is its
+  {forward_lean (ns := TauCeti.CkHolderSpace)}`C1HolderSpace` norm plus one.
+* {forward}`TauCeti.CkHolderSpace.exists_coe_eq_cos_comp`:
+  $`\cos \circ \mathcal{l} \in C_b^{k,\alpha}(E)` for a continuous linear functional $`\mathcal{l}`
+  and $`\alpha \le 1`, and {forward}`TauCeti.CkHolderSpace.exists_coe_eq_cos_inner`, its case
+  $`\cos\langle \xi, \cdot\rangle`.
+* {forward}`TauCeti.CkHolderSpace.norm_le_of_coe_eq_cos_inner`: its norm is at most
+  $`(k + 3) \max(1, \|\xi\|)^{k + 1}`.
+* {forward}`TauCeti.CkHolderSpace.not_exists_coe_eq_sq`: $`x \mapsto x^2` is not in
+  $`C_b^{k,\alpha}(\mathbb{R})`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 4.1 (the Hölder spaces and their norms).
 -/
 
@@ -79,8 +94,8 @@ namespace TauCeti
 
 variable {α : ℝ≥0}
 
-/-- For `α ≤ 1`, every iterated derivative of `sin` is `α`-Hölder with constant `2^(1 - α)`: it is
-`1`-Lipschitz and its values lie in `[-1, 1]`. -/
+/-- For $`\alpha \le 1`, every iterated derivative of {name}`sin` is {lean}`α`-Hölder with constant
+$`2^{1 - \alpha}`: it is $`1`-Lipschitz and its values lie in $`[-1, 1]`. -/
 theorem holderWith_iteratedFDeriv_sin (hα : α ≤ 1) (k : ℕ) :
     HolderWith ((2 : ℝ≥0) ^ (1 - (α : ℝ))) α (iteratedFDeriv ℝ k sin) := by
   rw [iteratedFDeriv_eq_equiv_comp, (LinearIsometryEquiv.isometry _).holderWith_comp_iff]
@@ -91,17 +106,17 @@ theorem holderWith_iteratedFDeriv_sin (hα : α ≤ 1) (k : ℕ) :
   have h := h₁.interpolate h₀ (add_tsub_cancel_of_le hα)
   simpa [NNReal.coe_sub hα] using h
 
-/-- For `α ≤ 1`, the `α`-Hölder seminorm of every iterated derivative of `sin` is at most
-`2^(1 - α)`. -/
+/-- For $`\alpha \le 1`, the {lean}`α`-Hölder seminorm of every iterated derivative of {name}`sin`
+is at most $`2^{1 - \alpha}`. -/
 theorem nnHolderNorm_iteratedFDeriv_sin_le (hα : α ≤ 1) (k : ℕ) :
     (nnHolderNorm α (iteratedFDeriv ℝ k sin) : ℝ) ≤ 2 ^ (1 - (α : ℝ)) := by
   have h := (holderWith_iteratedFDeriv_sin hα k).nnholderNorm_le
   rw [← NNReal.coe_le_coe, NNReal.coe_rpow, NNReal.coe_ofNat] at h
   exact h
 
-/-- For `α ≤ 1`, the `α`-Hölder seminorm of every iterated derivative of `sin` is at least
-`2 / π^α`: at two points at distance `π` the derivative takes opposite values of absolute
-value `1`. -/
+/-- For $`\alpha \le 1`, the {lean}`α`-Hölder seminorm of every iterated derivative of {name}`sin`
+is at least $`2 / \pi^{\alpha}`: at two points at distance $`\pi` the derivative takes opposite
+values of absolute value $`1`. -/
 theorem two_div_pi_rpow_le_nnHolderNorm_iteratedFDeriv_sin (hα : α ≤ 1) (k : ℕ) :
     2 / π ^ (α : ℝ) ≤ nnHolderNorm α (iteratedFDeriv ℝ k sin) := by
   set C := nnHolderNorm α (iteratedFDeriv ℝ k sin)
@@ -125,13 +140,15 @@ namespace CkHolderSpace
 
 variable {k : ℕ}
 
-/-- For `α ≤ 1`, the sine function is a bounded `C^{k,α}` map on `ℝ` for every `k`. -/
+/-- For $`\alpha \le 1`, the sine function is a bounded $`C^{k,\alpha}` map on $`\mathbb{R}` for
+every {lean}`k`. -/
 theorem exists_coe_eq_sin (hα : α ≤ 1) : ∃ f : CkHolderSpace k α ℝ ℝ, ⇑f = sin :=
   ⟨ofContDiff sin contDiff_sin (fun i _ ↦ ⟨1, norm_iteratedFDeriv_sin_le_one i⟩)
     (holderWith_iteratedFDeriv_sin hα k).memHolder, coe_ofContDiff _ _ _ _⟩
 
-/-- For `α ≤ 1` and a continuous linear functional `ℓ` on a real normed space `E`, the cosine
-plane wave `x ↦ cos (ℓ x)` is a bounded `C^{k,α}` map on `E` for every `k`. -/
+/-- For $`\alpha \le 1` and a continuous linear functional {lean}`ℓ` on a real normed space
+{lean}`E`, the cosine plane wave {lean}`fun x ↦ cos (ℓ x)` is a bounded $`C^{k,\alpha}` map on
+{lean}`E` for every {lean}`k`. -/
 theorem exists_coe_eq_cos_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hα : α ≤ 1) (ℓ : E →L[ℝ] ℝ) : ∃ f : CkHolderSpace k α E ℝ, ⇑f = fun x ↦ cos (ℓ x) := by
   -- `cos (ℓ x) = sin (ℓ x + π / 2)`: translate `sin`, then compose with `ℓ`.
@@ -139,13 +156,15 @@ theorem exists_coe_eq_cos_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   refine ⟨compLinearL ℓ (translateLIE k α ℝ (π / 2) f), funext fun x ↦ ?_⟩
   rw [compLinearL_apply, translateLIE_apply, hf, sin_add_pi_div_two]
 
-/-- For `α ≤ 1` and a vector `ξ` of a real inner product space `E`, the cosine plane wave
-`x ↦ cos ⟪ξ, x⟫` is a bounded `C^{k,α}` map on `E` for every `k`. -/
+/-- For $`\alpha \le 1` and a vector {lean}`ξ` of a real inner product space {lean}`E`, the cosine
+plane wave {lean}`fun x ↦ cos ⟪ξ, x⟫` is a bounded $`C^{k,\alpha}` map on {lean}`E` for every
+{lean}`k`. -/
 theorem exists_coe_eq_cos_inner {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (hα : α ≤ 1) (ξ : E) : ∃ f : CkHolderSpace k α E ℝ, ⇑f = fun x ↦ cos ⟪ξ, x⟫ := by
   simpa only [innerSL_apply_apply] using exists_coe_eq_cos_comp (k := k) hα (innerSL ℝ ξ)
 
-/-- Every derivative field of `sin` in `C_b^{k,α}(ℝ)` has supremum norm `1`. -/
+/-- Every derivative field of {name}`sin` in $`C_b^{k,\alpha}(\mathbb{R})` has supremum norm $`1`.
+-/
 theorem norm_iteratedFDeriv_eq_one_of_coe_eq_sin {f : CkHolderSpace k α ℝ ℝ} (hf : ⇑f = sin)
     (i : Fin (k + 1)) : ‖f.iteratedFDeriv i‖ = 1 := by
   have hval (x : ℝ) : ‖f.iteratedFDeriv i x‖ = |iteratedDeriv i sin x| := by
@@ -157,14 +176,14 @@ theorem norm_iteratedFDeriv_eq_one_of_coe_eq_sin {f : CkHolderSpace k α ℝ ℝ
     rw [← hx, ← hval]
     exact (f.iteratedFDeriv i).norm_coe_le_norm x
 
-/-- The `C^{k,α}` norm of `sin` is `k + 1 + [Dᵏ sin]_α`: each of the `k + 1` supremum norms is
-`1`. -/
+/-- The $`C^{k,\alpha}` norm of {name}`sin` is $`k + 1 + [D^k \sin]_{\alpha}`: each of the $`k + 1`
+supremum norms is $`1`. -/
 theorem norm_eq_of_coe_eq_sin {f : CkHolderSpace k α ℝ ℝ} (hf : ⇑f = sin) :
     ‖f‖ = k + 1 + nnHolderNorm α (_root_.iteratedFDeriv ℝ k sin) := by
   rw [norm_eq, hf]
   simp [norm_iteratedFDeriv_eq_one_of_coe_eq_sin hf]
 
-/-- For `α ≤ 1`, the `C^{k,α}` norm of `sin` is at most `k + 3`. -/
+/-- For $`\alpha \le 1`, the $`C^{k,\alpha}` norm of {name}`sin` is at most $`k + 3`. -/
 theorem norm_le_add_three_of_coe_eq_sin (hα : α ≤ 1) {f : CkHolderSpace k α ℝ ℝ}
     (hf : ⇑f = sin) : ‖f‖ ≤ k + 3 := by
   have h : (2 : ℝ) ^ (1 - (α : ℝ)) ≤ 2 ^ (1 : ℝ) :=
@@ -172,9 +191,9 @@ theorem norm_le_add_three_of_coe_eq_sin (hα : α ≤ 1) {f : CkHolderSpace k α
   rw [norm_eq_of_coe_eq_sin hf]
   linarith [nnHolderNorm_iteratedFDeriv_sin_le hα k, Real.rpow_one (2 : ℝ)]
 
-/-- For `α ≤ 1`, the `C^{k,α}` norm of the cosine plane wave `x ↦ cos ⟪ξ, x⟫` on a real inner
-product space is at most `(k + 3) max(1, ‖ξ‖)^(k + 1)`: it grows at most polynomially in the
-frequency. -/
+/-- For $`\alpha \le 1`, the $`C^{k,\alpha}` norm of the cosine plane wave
+{lean}`fun x ↦ cos ⟪ξ, x⟫` on a real inner product space is at most
+$`(k + 3) \max(1, \|\xi\|)^{k + 1}`: it grows at most polynomially in the frequency. -/
 theorem norm_le_of_coe_eq_cos_inner {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (hα : α ≤ 1) {ξ : E} {f : CkHolderSpace k α E ℝ} (hf : ⇑f = fun x ↦ cos ⟪ξ, x⟫) :
     ‖f‖ ≤ (k + 3) * max 1 ‖ξ‖ ^ (k + 1) := by
@@ -200,7 +219,8 @@ theorem norm_le_of_coe_eq_cos_inner {E : Type*} [NormedAddCommGroup E] [InnerPro
         · exact norm_le_add_three_of_coe_eq_sin hα hg
     _ = (k + 3) * max 1 ‖ξ‖ ^ (k + 1) := by ring
 
-/-- The `C^{k,α}` norm of `sin` exceeds `k + 2` when `π^α < 2`, that is for small `α`. -/
+/-- The $`C^{k,\alpha}` norm of {name}`sin` exceeds $`k + 2` when $`\pi^{\alpha} < 2`, that is for
+small {lean}`α`. -/
 theorem add_two_lt_norm_of_coe_eq_sin (hα : π ^ (α : ℝ) < 2) {f : CkHolderSpace k α ℝ ℝ}
     (hf : ⇑f = sin) : k + 2 < ‖f‖ := by
   have hα₁ : α ≤ 1 := by
@@ -215,9 +235,9 @@ theorem add_two_lt_norm_of_coe_eq_sin (hα : π ^ (α : ℝ) < 2) {f : CkHolderS
   rw [norm_eq_of_coe_eq_sin hf]
   linarith [two_div_pi_rpow_le_nnHolderNorm_iteratedFDeriv_sin hα₁ k]
 
-/-- At `k = 1` the sum norm of `sin` is its `C1HolderSpace` norm plus one. So the sum norm of
-`C_b^{1,α}(ℝ)` and the maximum norm of `C1HolderSpace` are never equal on `sin`, although they are
-equivalent with constants `1` and `2`. -/
+/-- At $`k = 1` the sum norm of {name}`sin` is its {name}`C1HolderSpace` norm plus one. So the sum
+norm of $`C_b^{1,\alpha}(\mathbb{R})` and the maximum norm of {name}`C1HolderSpace` are never equal
+on {name}`sin`, although they are equivalent with constants $`1` and $`2`. -/
 theorem norm_eq_norm_equivC1HolderSpace_add_one_of_coe_eq_sin {f : CkHolderSpace 1 α ℝ ℝ}
     (hf : ⇑f = sin) : ‖f‖ = ‖equivC1HolderSpace f‖ + 1 := by
   have hbcf : C1HolderSpace.toBoundedContinuousFunction (equivC1HolderSpace f) =
@@ -235,7 +255,8 @@ theorem norm_eq_norm_equivC1HolderSpace_add_one_of_coe_eq_sin {f : CkHolderSpace
   · linarith [norm_eq_norm_add_norm_fderiv f,
       (nnHolderNorm α (_root_.iteratedFDeriv ℝ 1 sin)).coe_nonneg]
 
-/-- The function `x ↦ x²` is not a bounded `C^{k,α}` map on `ℝ`, being unbounded. -/
+/-- The function $`x \mapsto x^2` is not a bounded $`C^{k,\alpha}` map on $`\mathbb{R}`, being
+unbounded. -/
 theorem not_exists_coe_eq_sq : ¬∃ f : CkHolderSpace k α ℝ ℝ, ⇑f = fun x ↦ x ^ 2 := by
   rintro ⟨f, hf⟩
   have h := f.norm_apply_le (‖f‖ + 1)

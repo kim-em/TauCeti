@@ -13,41 +13,47 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Holder.Localization
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuous second derivatives under a smooth change of variables
 
-Let `g` be `C²` on a bounded convex open set `t` with `α`-Hölder second derivative there, and let
-`τ` and `c` be `C³` on a neighbourhood of the closure of a bounded convex open set `s`, with
-`τ` mapping `s` into `t`. This file proves that the second derivative of `x ↦ c x • g (τ x)` is
-`α`-Hölder on all of `s`, for `α ≤ 1`
-(`TauCeti.exists_holderOnWith_iteratedFDeriv_two_smul_comp`). The Hölder bound holds on the
-whole of `s`, not only on balls inside it, so it reaches the frontier of `s`: this is how a
-`C^{2,α}` estimate up to a boundary is carried along a change of variables which is smooth up to
-the boundary, such as an inversion in a sphere followed by a Kelvin factor.
+Let $`g` be $`C^2` on a bounded convex open set $`t` with $`\alpha`-Hölder second derivative there,
+and let $`\tau` and $`c` be $`C^3` on a neighbourhood of the closure of a bounded convex open set
+$`s`, with $`\tau` mapping $`s` into $`t`. This file proves that the second derivative of
+$`x \mapsto c(x) \cdot g(\tau(x))` is $`\alpha`-Hölder on all of $`s`, for $`\alpha \le 1`
+({forward}`TauCeti.exists_holderOnWith_iteratedFDeriv_two_smul_comp`). The Hölder bound holds on the
+whole of $`s`, not only on balls inside it, so it reaches the frontier of $`s`: this is how a
+$`C^{2,\alpha}` estimate up to a boundary is carried along a change of variables which is smooth up
+to the boundary, such as an inversion in a sphere followed by a Kelvin factor.
 
-The argument is the second-order chain rule `D²(g ∘ τ)(x) = D²g(τ x)(Dτ x, Dτ x) + Dg(τ x) ∘ D²τ(x)`
-(`TauCeti.fderiv_fderiv_comp`). On the convex bounded set `t`, the Hölder second derivative of `g`
-is bounded, so `Dg` and `g` are Lipschitz and bounded there
-(`ContDiffOn.exists_norm_iteratedFDeriv_le_of_holderOnWith`). On the compact closure of `s` the
-derivatives of `τ` and `c` through order three are bounded, so their derivatives through order two
-are Lipschitz on the convex set `s`, and `τ` maps `s` into `t` in a Lipschitz way. Each term of the
-chain rule is then a bounded bilinear expression in Hölder factors
-(`ContinuousLinearMap.holderOnWith_bilinearComp`, `ContinuousLinearMap.holderOnWith_comp₂`), and the
-Leibniz rule (`TauCeti.holderOnWith_iteratedFDeriv_smul`) multiplies by `c`.
+The argument is the second-order chain rule
+$`D^2(g \circ \tau)(x) = D^2 g(\tau(x))(D\tau(x), D\tau(x)) + Dg(\tau(x)) \circ D^2\tau(x)`
+({name}`TauCeti.fderiv_fderiv_comp`). On the convex bounded set $`t`, the Hölder second derivative
+of $`g` is bounded, so $`Dg` and $`g` are Lipschitz and bounded there
+({name}`ContDiffOn.exists_norm_iteratedFDeriv_le_of_holderOnWith`). On the compact closure of $`s`
+the derivatives of $`\tau` and $`c` through order three are bounded, so their derivatives through
+order two are Lipschitz on the convex set $`s`, and $`\tau` maps $`s` into $`t` in a Lipschitz way.
+Each term of the chain rule is then a bounded bilinear expression in Hölder factors
+({name}`ContinuousLinearMap.holderOnWith_bilinearComp`,
+{name}`ContinuousLinearMap.holderOnWith_comp₂`), and the Leibniz rule
+({name}`TauCeti.holderOnWith_iteratedFDeriv_smul`) multiplies by $`c`.
 
 ## Main declarations
 
-* `TauCeti.norm_iteratedFDeriv_comp_le_of_le_two`: bounds on the derivatives of `g ∘ τ` through
-  order two from bounds on those of `g` and `τ`.
-* `TauCeti.exists_bounds_and_holderOnWith_iteratedFDeriv_two_comp`: `g ∘ τ` and its first two
-  derivatives are bounded on `s`, and its second derivative is `α`-Hölder on `s`.
-* `TauCeti.exists_holderOnWith_iteratedFDeriv_two_smul_comp`: the same for `c • (g ∘ τ)`.
+* {forward}`TauCeti.norm_iteratedFDeriv_comp_le_of_le_two`: bounds on the derivatives of
+  $`g \circ \tau` through order two from bounds on those of $`g` and $`\tau`.
+* {forward}`TauCeti.exists_bounds_and_holderOnWith_iteratedFDeriv_two_comp`: $`g \circ \tau` and its
+  first two derivatives are bounded on $`s`, and its second derivative is $`\alpha`-Hölder on $`s`.
+* {forward}`TauCeti.exists_holderOnWith_iteratedFDeriv_two_smul_comp`: the same for
+  $`c \cdot (g \circ \tau)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 6.2, where the `C^{2,α}` norms on a domain are compared along a `C^{2,α}` change of
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Section
+  6.2, where the $`C^{2,\alpha}` norms on a domain are compared along a $`C^{2,\alpha}` change of
   variables.
 -/
 
@@ -61,15 +67,17 @@ namespace TauCeti
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- Bounds on the first two derivatives of `f` at `x`, from bounds on its iterated derivatives. -/
+/-- Bounds on the first two derivatives of {lean}`f` at {lean}`x`, from bounds on its iterated
+derivatives. -/
 private theorem norm_fderiv_le_and_norm_fderiv_fderiv_le {f : E → F} {x : E} {M : ℝ}
     (h : ∀ i ≤ 2, ‖iteratedFDeriv ℝ i f x‖ ≤ M) :
     ‖fderiv ℝ f x‖ ≤ M ∧ ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ M :=
   ⟨by rw [← norm_iteratedFDeriv_one]; exact h 1 (by norm_num),
     by rw [norm_fderiv_fderiv]; exact h 2 le_rfl⟩
 
-/-- The bounds on the derivatives of `g ∘ τ` through order two at a point of `s`, from the bounds
-`Mg` on those of `g` on `t ⊇ τ(s)` and `Mτ` on those of `τ` on `s`. -/
+/-- The bounds on the derivatives of $`g \circ \tau` through order two at a point of {lean}`s`, from
+the bounds {lean}`Mg` on those of {lean}`g` on $`t \supseteq \tau(s)` and {lean}`Mτ` on those of
+{lean}`τ` on {lean}`s`. -/
 theorem norm_iteratedFDeriv_comp_le_of_le_two {s : Set E} {t : Set F} {τ : E → F} {g : F → G}
     {Mg Mτ : ℝ≥0} {i : ℕ} {x : E} (hs : IsOpen s) (ht : IsOpen t) (hτ : ContDiffOn ℝ 2 τ s)
     (hg : ContDiffOn ℝ 2 g t) (hst : MapsTo τ s t)
@@ -108,9 +116,9 @@ theorem norm_iteratedFDeriv_comp_le_of_le_two {s : Set E} {t : Set F} {τ : E �
     push_cast
     linarith [Mg.coe_nonneg]
 
-/-- The Hölder bound for the second derivative of `g ∘ τ` on a convex open set `s`, from the
-bounds `Mg` on the derivatives of `g` on the convex open set `t ⊇ τ(s)` and `Mτ` on those of `τ`
-on `s`. -/
+/-- The Hölder bound for the second derivative of $`g \circ \tau` on a convex open set {lean}`s`,
+from the bounds {lean}`Mg` on the derivatives of {lean}`g` on the convex open set
+$`t \supseteq \tau(s)` and {lean}`Mτ` on those of {lean}`τ` on {lean}`s`. -/
 private theorem exists_holderOnWith_iteratedFDeriv_two_comp_of_bounds {s : Set E} {t : Set F}
     {τ : E → F} {g : F → G} {α K Mg Mτ : ℝ≥0} (hα : α ≤ 1) (hs : IsOpen s) (hsc : Convex ℝ s)
     (ht : IsOpen t) (htc : Convex ℝ t) (hτ : ContDiffOn ℝ 3 τ s) (hg : ContDiffOn ℝ 2 g t)
@@ -162,11 +170,11 @@ private theorem exists_holderOnWith_iteratedFDeriv_two_comp_of_bounds {s : Set E
   exact ⟨_, (holderOnWith_fderiv_fderiv_iff_iteratedFDeriv_two _).1 (hH2.congr fun x hx ↦
     (fderiv_fderiv_comp (hg.contDiffAt (ht.mem_nhds (hst hx))) (hcdτ x hx)).symm)⟩
 
-/-- **Second derivatives after a smooth change of variables.** Let `α ≤ 1`, let `s` be a
-bounded convex open set, let `τ` be `C³` on an open set containing the closure of `s` and map `s`
-into a bounded convex open set `t`, and let `g` be `C²` on `t` with `α`-Hölder second derivative
-there. Then `g ∘ τ` and its first two derivatives are bounded on `s`, and its second derivative
-is `α`-Hölder on all of `s`. -/
+/-- *Second derivatives after a smooth change of variables.* Let $`\alpha \le 1`, let {lean}`s` be a
+bounded convex open set, let {lean}`τ` be $`C^3` on an open set containing the closure of {lean}`s`
+and map {lean}`s` into a bounded convex open set {lean}`t`, and let {lean}`g` be $`C^2` on {lean}`t`
+with {lean}`α`-Hölder second derivative there. Then $`g \circ \tau` and its first two derivatives
+are bounded on {lean}`s`, and its second derivative is {lean}`α`-Hölder on all of {lean}`s`. -/
 theorem exists_bounds_and_holderOnWith_iteratedFDeriv_two_comp [FiniteDimensional ℝ E]
     {s O : Set E} {t : Set F} {τ : E → F} {g : F → G} {α K : ℝ≥0} (hα : α ≤ 1) (hs : IsOpen s)
     (hsc : Convex ℝ s) (hsb : Bornology.IsBounded s) (hO : IsOpen O) (hsO : closure s ⊆ O)
@@ -188,11 +196,12 @@ theorem exists_bounds_and_holderOnWith_iteratedFDeriv_two_comp [FiniteDimensiona
   exact ⟨_, L, fun i hi x hx ↦ norm_iteratedFDeriv_comp_le_of_le_two hs ht (hτs.of_le (by norm_num))
     hg hst hMg (fun i hi ↦ hMτ i (by omega)) hi hx, hL⟩
 
-/-- **Second derivatives after a smooth change of variables and a smooth factor.** Let `α ≤ 1`,
-let `s` be a bounded convex open set, let `τ` and `c` be `C³` on an open set containing the closure
-of `s`, with `τ` mapping `s` into a bounded convex open set `t`, and let `g` be `C²` on `t` with
-`α`-Hölder second derivative there. Then the second derivative of `x ↦ c x • g (τ x)` is
-`α`-Hölder on all of `s`. -/
+/-- *Second derivatives after a smooth change of variables and a smooth factor.* Let
+$`\alpha \le 1`, let {lean}`s` be a bounded convex open set, let {lean}`τ` and {lean}`c` be $`C^3`
+on an open set containing the closure of {lean}`s`, with {lean}`τ` mapping {lean}`s` into a bounded
+convex open set {lean}`t`, and let {lean}`g` be $`C^2` on {lean}`t` with {lean}`α`-Hölder second
+derivative there. Then the second derivative of $`x \mapsto c(x) \cdot g(\tau(x))` is
+{lean}`α`-Hölder on all of {lean}`s`. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_smul_comp [FiniteDimensional ℝ E] {s O : Set E}
     {t : Set F} {τ : E → F} {c : E → ℝ} {g : F → G} {α K : ℝ≥0} (hα : α ≤ 1) (hs : IsOpen s)
     (hsc : Convex ℝ s) (hsb : Bornology.IsBounded s) (hO : IsOpen O) (hsO : closure s ⊆ O)

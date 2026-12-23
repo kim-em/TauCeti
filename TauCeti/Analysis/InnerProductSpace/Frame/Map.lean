@@ -7,23 +7,31 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Frame.Basic
 
+set_option doc.verso true
+
 /-!
 # Frame operators on integral submodules
 
 If the vectors of a finite family are integral, a single multiplier clearing the denominators of
 their pairings with integral vectors makes the scaled frame operator preserve the integral
-submodule. Transporting a tight frame along a bounded map `G`
-(`ContinuousLinearMap.frameOperator_comp`) then proves integrality of a multiple of `G G†`
-without requiring `G†` itself to preserve integral vectors.
+submodule. Transporting a tight frame along a bounded map $`G`
+({name}`ContinuousLinearMap.frameOperator_comp`) then proves integrality of a multiple of
+$`G G^\dagger` without requiring $`G^\dagger` itself to preserve integral vectors.
 
 ## Provenance
 
-* The integrality argument of `New.Data.comparisonOp_mem_integralForms` in
-  `grh/src/New/OneLift/LiftVolumeHeight.lean` of
+* The integrality argument of
+  [New.Data.comparisonOp_mem_integralForms][LiftVolumeHeight-407] in
+  [grh/src/New/OneLift/LiftVolumeHeight.lean][LiftVolumeHeight] of
   [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #48990](https://github.com/TauCetiProject/TauCeti/pull/48990).
+
+[LiftVolumeHeight]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean
+[LiftVolumeHeight-407]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L407
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -49,10 +57,10 @@ theorem mapsTo_smul_frameOperator {R : Subring 𝕜} (M : Submodule R F) {a : �
   simpa only [SetLike.mem_coe, Subring.smul_def, smul_smul] using M.sum_smul_mem (t := Finset.univ)
     (fun i ↦ (⟨a * ⟪v i, x⟫_𝕜, hpair i x hx⟩ : R)) (fun i _ ↦ hv i)
 
-/-- If a family resolves `b` times the identity, the scaled operator `(a * b) • G G†` of a
-bounded map `G` preserves the integral submodule whenever the images of the frame vectors are
-integral and `a` clears the denominators in their pairings with integral vectors. No inverse of
-`b` is needed. -/
+/-- If a family resolves {lean}`b` times the identity, the scaled operator
+$`(a b) \cdot G G^\dagger` of a bounded map {lean}`G` preserves the integral submodule whenever the
+images of the frame vectors are integral and {lean}`a` clears the denominators in their pairings
+with integral vectors. No inverse of {lean}`b` is needed. -/
 theorem mapsTo_smul_self_comp_adjoint_of_frameOperator_eq_smul_id [CompleteSpace E]
     [CompleteSpace F] {R : Subring 𝕜} (M : Submodule R F) (G : E →L[𝕜] F) {a b : 𝕜} {v : ι → E}
     (hframe : frameOperator 𝕜 v = b • LinearMap.id)
@@ -66,7 +74,8 @@ theorem mapsTo_smul_self_comp_adjoint_of_frameOperator_eq_smul_id [CompleteSpace
   exact M.mapsTo_smul_frameOperator hv hpair
 
 /-- The finite-dimensional form of
-`Submodule.mapsTo_smul_self_comp_adjoint_of_frameOperator_eq_smul_id`, for a linear map `G`. -/
+{name}`Submodule.mapsTo_smul_self_comp_adjoint_of_frameOperator_eq_smul_id`, for a linear map
+{lean}`G`. -/
 theorem mapsTo_smul_self_comp_adjoint_of_frameOperator_eq_smul_id_of_finiteDimensional
     [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] {R : Subring 𝕜} (M : Submodule R F)
     (G : E →ₗ[𝕜] F) {a b : 𝕜} {v : ι → E} (hframe : frameOperator 𝕜 v = b • LinearMap.id)

@@ -15,41 +15,45 @@ import TauCeti.Analysis.MeanInequalities.Pow
 import Mathlib.Analysis.Complex.Hadamard
 import TauCeti.Analysis.SpecialFunctions.Pow.PowSign
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise Clarkson inequalities
 
-For `2 ≤ q` and vectors `a`, `b` of a normed group whose norm satisfies the parallelogram
-identity (`InnerProductSpaceable`), in particular of any real or complex inner product space,
+For $`2 \le q` and vectors $`a`, $`b` of a normed group whose norm satisfies the parallelogram
+identity ({name}`InnerProductSpaceable`), in particular of any real or complex inner product space,
 
-`‖a + b‖ ^ q + ‖a - b‖ ^ q ≤ 2 ^ (q - 1) * (‖a‖ ^ q + ‖b‖ ^ q)`.
+$`\|a + b\|^q + \|a - b\|^q \le 2^{q - 1} \cdot (\|a\|^q + \|b\|^q)`.
 
-At `q = 2` this is the parallelogram identity, read as an inequality. For larger `q` it follows
-from the parallelogram identity, superadditivity of `t ↦ t ^ (q / 2)` on `[0, ∞)`, and the power
-mean inequality `(s + t) ^ r ≤ 2 ^ (r - 1) * (s ^ r + t ^ r)`. Integrating it gives Clarkson's
-inequality for `Lᵖ` spaces, `2 ≤ p < ∞`, and with it their uniform convexity.
+At $`q = 2` this is the parallelogram identity, read as an inequality. For larger $`q` it follows
+from the parallelogram identity, superadditivity of $`t \mapsto t^{q / 2}` on $`[0, \infty)`, and
+the power mean inequality $`(s + t)^r \le 2^{r - 1} \cdot (s^r + t^r)`. Integrating it gives
+Clarkson's inequality for $`L^p` spaces, $`2 \le p < \infty`, and with it their uniform convexity.
 
-For `0 ≤ q ≤ 2`, the parallelogram identity together with concavity and subadditivity of
-`t ↦ t ^ (q / 2)` gives instead the upper bound
-`‖a + b‖ ^ q + ‖a - b‖ ^ q ≤ 2 * (‖a‖ ^ q + ‖b‖ ^ q)`.
+For $`0 \le q \le 2`, the parallelogram identity together with concavity and subadditivity of
+$`t \mapsto t^{q / 2}` gives instead the upper bound
+$`\|a + b\|^q + \|a - b\|^q \le 2 \cdot (\|a\|^q + \|b\|^q)`.
 
-For complex scalars and Hölder conjugates `1 < p ≤ 2` and `q`, the second inequality
-`‖a + b‖ ^ q + ‖a - b‖ ^ q ≤ 2 * (‖a‖ ^ p + ‖b‖ ^ p) ^ (q - 1)` feeds the scalar `Lᵖ` bound.
+For complex scalars and Hölder conjugates $`1 < p \le 2` and $`q`, the second inequality
+$`\|a + b\|^q + \|a - b\|^q \le 2 \cdot (\|a\|^p + \|b\|^p)^{q - 1}` feeds the scalar $`L^p` bound.
 Unlike Clarkson's original proof, this argument uses three-lines interpolation with
-`TauCeti.powSign`, the triangle and parallelogram bounds at the endpoints, and duality.
+{name}`TauCeti.powSign`, the triangle and parallelogram bounds at the endpoints, and duality.
 
 ## Main statements
 
-* `TauCeti.norm_add_rpow_add_norm_sub_rpow_le`: the pointwise Clarkson inequality for `2 ≤ q`.
-* `TauCeti.norm_add_rpow_add_norm_sub_rpow_le_two_mul`: the pointwise Clarkson inequality for
-  `q ≤ 2`.
-* `Complex.norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate`: the pointwise second
+* {forward}`TauCeti.norm_add_rpow_add_norm_sub_rpow_le`: the pointwise Clarkson inequality for
+  $`2 \le q`.
+* {forward}`TauCeti.norm_add_rpow_add_norm_sub_rpow_le_two_mul`: the pointwise Clarkson inequality
+  for $`q \le 2`.
+* {forward}`Complex.norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate`: the pointwise second
   Clarkson inequality for complex scalars.
 
 ## References
 
-* J. A. Clarkson, *Uniformly convex spaces*, Trans. Amer. Math. Soc. 40 (1936), 396–414.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* J. A. Clarkson, _Uniformly convex spaces_, Trans. Amer. Math. Soc. 40 (1936), 396–414.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 4.10.
 -/
 
@@ -59,9 +63,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpaceable E]
 
-/-- **The pointwise Clarkson inequality.** For `2 ≤ q` and vectors `a`, `b` of a normed group
-satisfying the parallelogram identity,
-`‖a + b‖ ^ q + ‖a - b‖ ^ q ≤ 2 ^ (q - 1) * (‖a‖ ^ q + ‖b‖ ^ q)`. -/
+/-- *The pointwise Clarkson inequality.* For $`2 \le q` and vectors {lean}`a`, {lean}`b` of a normed
+group satisfying the parallelogram identity,
+$`\|a + b\|^q + \|a - b\|^q \le 2^{q - 1} \cdot (\|a\|^q + \|b\|^q)`. -/
 theorem norm_add_rpow_add_norm_sub_rpow_le {q : ℝ} (hq : 2 ≤ q) (a b : E) :
     ‖a + b‖ ^ q + ‖a - b‖ ^ q ≤ 2 ^ (q - 1) * (‖a‖ ^ q + ‖b‖ ^ q) := by
   have hr : 1 ≤ q / 2 := by linarith
@@ -81,9 +85,9 @@ theorem norm_add_rpow_add_norm_sub_rpow_le {q : ℝ} (hq : 2 ≤ q) (a b : E) :
       rw [← mul_assoc, ← Real.rpow_add zero_lt_two, hsq a, hsq b]
       ring_nf
 
-/-- **The pointwise Clarkson inequality for `q ≤ 2`.** For `0 ≤ q ≤ 2` and vectors `a`, `b` of a
-normed group satisfying the parallelogram identity,
-`‖a + b‖ ^ q + ‖a - b‖ ^ q ≤ 2 * (‖a‖ ^ q + ‖b‖ ^ q)`. -/
+/-- *The pointwise Clarkson inequality for $`q \le 2`.* For $`0 \le q \le 2` and vectors {lean}`a`,
+{lean}`b` of a normed group satisfying the parallelogram identity,
+$`\|a + b\|^q + \|a - b\|^q \le 2 \cdot (\|a\|^q + \|b\|^q)`. -/
 theorem norm_add_rpow_add_norm_sub_rpow_le_two_mul {q : ℝ} (hq₀ : 0 ≤ q) (hq : q ≤ 2)
     (a b : E) : ‖a + b‖ ^ q + ‖a - b‖ ^ q ≤ 2 * (‖a‖ ^ q + ‖b‖ ^ q) := by
   have hs₀ : 0 ≤ q / 2 := by linarith
@@ -180,7 +184,7 @@ private theorem norm_hadamard_pairing_le {p q : ℝ} (hpq : p.HolderConjugate q)
   simpa only [G, hval, ofReal_re, clarkson_interp_bound hpq hS] using hi
 
 /-- The pointwise second Clarkson inequality for complex scalars with Hölder conjugate
-exponents `p` and `q` and `p ≤ 2`. -/
+exponents {lean}`p` and {lean}`q` and $`p \le 2`. -/
 theorem _root_.Complex.norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate
     {p q : ℝ} (hpq : p.HolderConjugate q) (hp : p ≤ 2) (a b : ℂ) :
     ‖a + b‖ ^ q + ‖a - b‖ ^ q ≤ 2 * (‖a‖ ^ p + ‖b‖ ^ p) ^ (q - 1) := by

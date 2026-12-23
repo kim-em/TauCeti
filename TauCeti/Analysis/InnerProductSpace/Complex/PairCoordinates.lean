@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+
 /-!
 # Complex coordinates in a pair of vectors
 
@@ -29,7 +31,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 def innerPairCoordinates (s : Fin 2 → V) (v : V) : ℂ :=
   ⟨inner ℝ (s 0) v, inner ℝ (s 1) v⟩
 
-/-- The complex coordinate is the real component plus the imaginary component times `I`. -/
+/-- The complex coordinate is the real component plus the imaginary component times $`I`. -/
 theorem innerPairCoordinates_eq_inner_add_mul_I (s : Fin 2 → V) (v : V) :
     innerPairCoordinates s v = (inner ℝ (s 0) v : ℂ) +
       (inner ℝ (s 1) v : ℂ) * Complex.I :=

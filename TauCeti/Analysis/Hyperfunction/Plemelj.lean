@@ -14,74 +14,83 @@ import TauCeti.Analysis.Distribution.Regularization
 import TauCeti.Analysis.Distribution.Support
 import TauCeti.Probability.Distributions.Cauchy.ApproximateIdentity
 import TauCeti.Topology.Instances.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sokhotski–Plemelj jump of the Cauchy transform
 
-Let `u` be a complex-valued distribution on the real line with compact support and let `χ` be a
-real test function equal to one near the support of `u`. The Cauchy transform
-`C(z) = (2πi)⁻¹ ⟨u_t, χ(t) / (t - z)⟩` (`Distribution.cauchyTransform`) is holomorphic on
-`ℂ ∖ ℝ`. This file proves that `u` is the jump of `C` across the real line, in the sense of
-distributions:
+Let $`u` be a complex-valued distribution on the real line with compact support and let $`\chi` be a
+real test function equal to one near the support of $`u`. The Cauchy transform
+$`C(z) = (2\pi i)^{-1} \langle u_t, \chi(t) / (t - z) \rangle`
+({name}`Distribution.cauchyTransform`) is holomorphic on $`\mathbb{C} \setminus \mathbb{R}`. This
+file proves that $`u` is the jump of $`C` across the real line, in the sense of distributions:
 
-`∫ φ(x) (C(x + iε) - C(x - iε)) dx → ⟨u, φ⟩` as `ε → 0⁺`,
+$`\int \varphi(x) (C(x + i\varepsilon) - C(x - i\varepsilon)) \, dx \to \langle u, \varphi \rangle`
+as $`\varepsilon \to 0^+`,
 
-for every real test function `φ`. This is the relation `bv₊ C - bv₋ C = u` with boundary values
-taken in the sense of distributions, the identity behind representing `u` as a one-dimensional
-hyperfunction by the class of `C`.
+for every real test function $`\varphi`. This is the relation $`bv_+ C - bv_- C = u` with boundary
+values taken in the sense of distributions, the identity behind representing $`u` as a
+one-dimensional hyperfunction by the class of $`C`.
 
 The proof has three steps.
 
-* **The jump is a Poisson regularization.** Since
-  `1 / (t - x - iγ) - 1 / (t - x + iγ) = 2iγ / ((t - x) ^ 2 + γ ^ 2)`, the jump
-  `C(x + iγ) - C(x - iγ)` is `u` paired with `χ` times the Cauchy density of location `x` and
-  scale `γ`, the Poisson kernel of the upper half-plane at height `γ`
-  (`Distribution.cauchyTransform_add_mul_I_sub_cauchyTransform_sub_mul_I`). This holds on every
-  open `Ω ⊆ ℝ`.
-* **Exchange of `u` and the integral.** Near the support of `u` the kernel `χ(t) P_γ(t - x)`
-  agrees with the translate by `x` of a fixed compactly supported truncation `ρ_γ = b P_γ` of the
-  Poisson kernel, where `b` is a bump function equal to one on a large ball. Hence the integral of
-  the jump against `φ` is `u` applied to the convolution `φ ⋆ ρ_γ`
-  (`Distribution.apply_eq_integral_smul_translatePairing`).
-* **Approximate identity.** The derivatives of `φ ⋆ ρ_γ` are `ρ_γ ⋆ φ⁽ⁱ⁾`, which converge to
-  `φ⁽ⁱ⁾` uniformly because the truncated Poisson kernels form an approximate identity
-  (`TauCeti.Probability.tendstoUniformly_integral_mul_cauchyPDFReal_smul`). All of these test
-  functions are supported in one compact set, on which `u` has finite order, so
-  `u (φ ⋆ ρ_γ) → u φ`.
+* *The jump is a Poisson regularization.* Since
+  $`1 / (t - x - i\gamma) - 1 / (t - x + i\gamma) = 2i\gamma / ((t - x)^2 + \gamma^2)`, the jump
+  $`C(x + i\gamma) - C(x - i\gamma)` is $`u` paired with $`\chi` times the Cauchy density of
+  location $`x` and scale $`\gamma`, the Poisson kernel of the upper half-plane at height $`\gamma`
+  ({forward}`Distribution.cauchyTransform_add_mul_I_sub_cauchyTransform_sub_mul_I`). This holds on
+  every open $`\Omega \subseteq \mathbb{R}`.
+* *Exchange of $`u` and the integral.* Near the support of $`u` the kernel
+  $`\chi(t) P_{\gamma}(t - x)` agrees with the translate by $`x` of a fixed compactly supported
+  truncation $`\rho_{\gamma} = b P_{\gamma}` of the Poisson kernel, where $`b` is a bump function
+  equal to one on a large ball. Hence the integral of the jump against $`\varphi` is $`u` applied to
+  the convolution $`\varphi \star \rho_{\gamma}`
+  ({name}`Distribution.apply_eq_integral_smul_translatePairing`).
+* *Approximate identity.* The derivatives of $`\varphi \star \rho_{\gamma}` are
+  $`\rho_{\gamma} \star \varphi^{(i)}`, which converge to $`\varphi^{(i)}` uniformly because the
+  truncated Poisson kernels form an approximate identity
+  ({name}`TauCeti.Probability.tendstoUniformly_integral_mul_cauchyPDFReal_smul`). All of these test
+  functions are supported in one compact set, on which $`u` has finite order, so
+  $`u(\varphi \star \rho_{\gamma}) \to u(\varphi)`.
 
-The limit theorem is stated for distributions on all of `ℝ`, where every translate of `ρ_γ` is a
-test function; the jump identity itself holds on every open subset of `ℝ`.
+The limit theorem is stated for distributions on all of $`\mathbb{R}`, where every translate of
+$`\rho_{\gamma}` is a test function; the jump identity itself holds on every open subset of
+$`\mathbb{R}`.
 
 ## The support of the Cauchy representative
 
-As a consequence, the class of `C` in the space `O(ℂ ∖ ℝ) / O(W(V))` of hyperfunctions on an open
-`V ⊆ ℝ` vanishes exactly when `V` does not meet the support of `u`. One direction is
-`Distribution.cauchyTransform_mem_throughReal`. Conversely, if `C` extends to a holomorphic `g` on
-`W(V)`, then for a test function `φ` supported in `V` the integral of `φ` against the jump
-`g(x + iε) - g(x - iε)` is continuous in `ε` and vanishes at `ε = 0`, so its limit `u φ` is zero.
-Taking `V = ℝ`, the transform extends to an entire function only for `u = 0`. For a distribution
-`u` on an open set `Ω ⊆ ℝ` and a cutoff `χ` equal to one on `V`, the same criterion follows by
-extending `χ u` by zero to `ℝ`, which does not change the Cauchy transform.
+As a consequence, the class of $`C` in the space $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(V))` of
+hyperfunctions on an open $`V \subseteq \mathbb{R}` vanishes exactly when $`V` does not meet the
+support of $`u`. One direction is {name}`Distribution.cauchyTransform_mem_throughReal`. Conversely,
+if $`C` extends to a holomorphic $`g` on $`W(V)`, then for a test function $`\varphi` supported in
+$`V` the integral of $`\varphi` against the jump $`g(x + i\varepsilon) - g(x - i\varepsilon)` is
+continuous in $`\varepsilon` and vanishes at $`\varepsilon = 0`, so its limit $`u \varphi` is zero.
+Taking $`V = \mathbb{R}`, the transform extends to an entire function only for $`u = 0`. For a
+distribution $`u` on an open set $`\Omega \subseteq \mathbb{R}` and a cutoff $`\chi` equal to one on
+$`V`, the same criterion follows by extending $`\chi u` by zero to $`\mathbb{R}`, which does not
+change the Cauchy transform.
 
 ## Main declarations
 
-* `Distribution.cauchyTransform_add_mul_I_sub_cauchyTransform_sub_mul_I`: the jump of the Cauchy
-  transform at height `γ` is `u` paired with `χ` times the Poisson kernel.
-* `Distribution.tendsto_integral_smul_cauchyTransform_sub`: the Sokhotski–Plemelj formula
-  `bv₊ C - bv₋ C = u` for a compactly supported distribution on `ℝ`.
-* `Distribution.cauchyTransform_mem_throughReal_iff`: `C` extends holomorphically across an open
-  `V ⊆ ℝ` exactly when `V` does not meet the support of `u`.
-* `Distribution.cauchyTransform_mem_throughReal_iff_of_eqOn_one`: the same criterion for a
-  distribution on an open set `Ω ⊆ ℝ` and a cutoff equal to one on `V`.
-* `Distribution.cauchyTransform_mem_throughReal_top_iff`: `C` extends to an entire function exactly
-  when `u = 0`.
+* {forward}`Distribution.cauchyTransform_add_mul_I_sub_cauchyTransform_sub_mul_I`: the jump of the
+  Cauchy transform at height $`\gamma` is $`u` paired with $`\chi` times the Poisson kernel.
+* {forward}`Distribution.tendsto_integral_smul_cauchyTransform_sub`: the Sokhotski–Plemelj formula
+  $`bv_+ C - bv_- C = u` for a compactly supported distribution on $`\mathbb{R}`.
+* {forward}`Distribution.cauchyTransform_mem_throughReal_iff`: $`C` extends holomorphically across
+  an open $`V \subseteq \mathbb{R}` exactly when $`V` does not meet the support of $`u`.
+* {forward}`Distribution.cauchyTransform_mem_throughReal_iff_of_eqOn_one`: the same criterion for a
+  distribution on an open set $`\Omega \subseteq \mathbb{R}` and a cutoff equal to one on $`V`.
+* {forward}`Distribution.cauchyTransform_mem_throughReal_top_iff`: $`C` extends to an entire
+  function exactly when $`u = 0`.
 
 ## References
 
-* H. Komatsu, *An introduction to the theory of hyperfunctions*, in *Hyperfunctions and
+* H. Komatsu, _An introduction to the theory of hyperfunctions_, in *Hyperfunctions and
   pseudo-differential equations*, Lecture Notes in Mathematics 287 (1973), 3–40, §1.
-* L. Hörmander, *The analysis of linear partial differential operators I*, §3.1.
-* A. Kaneko, *Introduction to hyperfunctions*, Chapter 1.
+* L. Hörmander, _The analysis of linear partial differential operators I_, §3.1.
+* A. Kaneko, _Introduction to hyperfunctions_, Chapter 1.
 -/
 
 public section
@@ -97,10 +106,11 @@ namespace Distribution
 
 variable {Ω : Opens ℝ}
 
-/-- **The jump of the Cauchy transform is a Poisson regularization.** For a real `x` and a scale
-`γ ≥ 0`, the difference `C(x + iγ) - C(x - iγ)` of the Cauchy transform of `u` with cutoff `χ` is
-`u` paired with `χ` times the Cauchy density `t ↦ γ / (π ((t - x) ^ 2 + γ ^ 2))` of location `x`
-and scale `γ`, the Poisson kernel of the upper half-plane at the point `x + iγ`. -/
+/-- *The jump of the Cauchy transform is a Poisson regularization.* For a real {lean}`x` and a scale
+$`\gamma \ge 0`, the difference $`C(x + i\gamma) - C(x - i\gamma)` of the Cauchy transform of
+{lean}`u` with cutoff {lean}`χ` is {lean}`u` paired with {lean}`χ` times the Cauchy density
+$`t \mapsto \gamma / (\pi ((t - x)^2 + \gamma^2))` of location {lean}`x` and scale {lean}`γ`, the
+Poisson kernel of the upper half-plane at the point $`x + i\gamma`. -/
 theorem cauchyTransform_add_mul_I_sub_cauchyTransform_sub_mul_I (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ))
     (x : ℝ) (γ : ℝ≥0) :
     cauchyTransform u χ (x + (γ : ℝ) * I) - cauchyTransform u χ (x - (γ : ℝ) * I) =
@@ -137,8 +147,8 @@ theorem cauchyTransform_add_mul_I_sub_cauchyTransform_sub_mul_I (u : 𝓓'(Ω, �
 
 /-! ### The Sokhotski–Plemelj formula -/
 
-/-- The Poisson kernel `cauchyPDFReal 0 γ` of the half-plane, truncated by a bump function `b`,
-as a test function on `ℝ`. -/
+/-- The Poisson kernel {lean}`cauchyPDFReal 0 γ` of the half-plane, truncated by a bump function
+{lean}`b`, as a test function on $`\mathbb{R}`. -/
 private def truncatedPoissonKernel (b : ContDiffBump (0 : ℝ)) (γ : ℝ≥0) :
     𝓓((⊤ : Opens ℝ), ℝ) where
   toFun s := b s * cauchyPDFReal 0 γ s
@@ -149,8 +159,8 @@ private def truncatedPoissonKernel (b : ContDiffBump (0 : ℝ)) (γ : ℝ≥0) :
 private theorem truncatedPoissonKernel_apply (b : ContDiffBump (0 : ℝ)) (γ : ℝ≥0) (s : ℝ) :
     truncatedPoissonKernel b γ s = b s * cauchyPDFReal 0 γ s := (rfl)
 
-/-- The regularization `φ ⋆ ρ_γ` of a test function `φ` by the truncated Poisson kernel
-`ρ_γ = b P_γ`, as a test function on `ℝ`. -/
+/-- The regularization $`\varphi \star \rho_{\gamma}` of a test function {lean}`φ` by the truncated
+Poisson kernel $`\rho_{\gamma} = b P_{\gamma}`, as a test function on $`\mathbb{R}`. -/
 private def poissonRegularization (φ : 𝓓((⊤ : Opens ℝ), ℝ)) (b : ContDiffBump (0 : ℝ))
     (γ : ℝ≥0) : 𝓓((⊤ : Opens ℝ), ℝ) where
   toFun := (φ : ℝ → ℝ) ⋆[lsmul ℝ ℝ, volume] truncatedPoissonKernel b γ
@@ -165,7 +175,8 @@ private theorem coe_poissonRegularization (φ : 𝓓((⊤ : Opens ℝ), ℝ)) (b
     ⇑(poissonRegularization φ b γ) = (φ : ℝ → ℝ) ⋆[lsmul ℝ ℝ, volume] truncatedPoissonKernel b γ :=
   (rfl)
 
-/-- The derivatives of `φ ⋆ ρ_γ` are the weighted Poisson integrals `ρ_γ ⋆ φ⁽ⁱ⁾`. -/
+/-- The derivatives of $`\varphi \star \rho_{\gamma}` are the weighted Poisson integrals
+$`\rho_{\gamma} \star \varphi^{(i)}`. -/
 private theorem iteratedFDeriv_poissonRegularization (φ : 𝓓((⊤ : Opens ℝ), ℝ))
     (b : ContDiffBump (0 : ℝ)) (γ : ℝ≥0) (i : ℕ) (t : ℝ) :
     iteratedFDeriv ℝ i (poissonRegularization φ b γ) t =
@@ -192,10 +203,10 @@ private theorem tsupport_poissonRegularization_subset (φ : 𝓓((⊤ : Opens �
   have hs' : b s ≠ 0 := fun h0 ↦ hs (by rw [truncatedPoissonKernel_apply, h0, zero_mul])
   exact ball_subset_closedBall (b.support_eq ▸ Function.mem_support.2 hs')
 
-/-- **The truncated Poisson regularizations converge in the space of test functions.** Every
-distribution `T` on `ℝ` satisfies `T (φ ⋆ ρ_γ) → T φ` as `γ → 0⁺`: all of these test functions
-are supported in one compact set, on which `T` has finite order, and their derivatives converge
-uniformly. -/
+/-- *The truncated Poisson regularizations converge in the space of test functions.* Every
+distribution {lean}`T` on $`\mathbb{R}` satisfies $`T(\varphi \star \rho_{\gamma}) \to T(\varphi)`
+as $`\gamma \to 0^+`: all of these test functions are supported in one compact set, on which
+{lean}`T` has finite order, and their derivatives converge uniformly. -/
 private theorem tendsto_apply_poissonRegularization {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (T : 𝓓'((⊤ : Opens ℝ), F)) (φ : 𝓓((⊤ : Opens ℝ), ℝ))
     (b : ContDiffBump (0 : ℝ)) :
@@ -234,9 +245,10 @@ private theorem tendsto_apply_poissonRegularization {F : Type*} [NormedAddCommGr
   · rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
     nlinarith
 
-/-- **Exchange of `u` and the integral.** If `χ` equals one near the support of `u`, the bump `b`
-equals one on a ball containing `tsupport χ - tsupport φ`, then the integral of the jump of the
-Cauchy transform against `φ` is `u (φ ⋆ ρ_γ)`. -/
+/-- *Exchange of {lean}`u` and the integral.* If {lean}`χ` equals one near the support of {lean}`u`,
+the bump {lean}`b` equals one on a ball containing {lean}`tsupport χ - tsupport φ`, then the
+integral of the jump of the Cauchy transform against {lean}`φ` is $`u(\varphi \star \rho_{\gamma})`.
+-/
 private theorem integral_smul_cauchyTransform_sub_eq (u : 𝓓'((⊤ : Opens ℝ), ℂ))
     {χ : 𝓓((⊤ : Opens ℝ), ℝ)} (hχ : ∀ᶠ t in 𝓝ˢ (dsupport u), χ t = 1)
     (φ : 𝓓((⊤ : Opens ℝ), ℝ)) {A B : ℝ} (hA : tsupport χ ⊆ closedBall 0 A)
@@ -277,12 +289,13 @@ private theorem integral_smul_cauchyTransform_sub_eq (u : 𝓓'((⊤ : Opens ℝ
   · rw [cauchyTransform_add_mul_I_sub_cauchyTransform_sub_mul_I, htrans x hx]
   · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- **The Sokhotski–Plemelj formula.** Let `u` be a complex-valued distribution on `ℝ` and `χ` a
-real test function equal to one near the support of `u` (so that `u` has compact support). Then
-`u` is the difference of the boundary values of its Cauchy transform `C` from the upper and the
-lower half-plane: for every real test function `φ`,
+/-- *The Sokhotski–Plemelj formula.* Let {lean}`u` be a complex-valued distribution on $`\mathbb{R}`
+and {lean}`χ` a real test function equal to one near the support of {lean}`u` (so that {lean}`u` has
+compact support). Then {lean}`u` is the difference of the boundary values of its Cauchy transform
+$`C` from the upper and the lower half-plane: for every real test function {lean}`φ`,
 
-`∫ φ(x) (C(x + iε) - C(x - iε)) dx → u φ` as `ε → 0⁺`. -/
+$`\int \varphi(x) (C(x + i\varepsilon) - C(x - i\varepsilon)) \, dx \to u(\varphi)` as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_integral_smul_cauchyTransform_sub (u : 𝓓'((⊤ : Opens ℝ), ℂ))
     {χ : 𝓓((⊤ : Opens ℝ), ℝ)} (hχ : ∀ᶠ t in 𝓝ˢ (dsupport u), χ t = 1)
     (φ : 𝓓((⊤ : Opens ℝ), ℝ)) :
@@ -300,11 +313,12 @@ theorem tendsto_integral_smul_cauchyTransform_sub (u : 𝓓'((⊤ : Opens ℝ), 
 
 /-! ### The support of the Cauchy representative -/
 
-/-- **The support of the Cauchy representative.** Let `u` be a complex-valued distribution on `ℝ`
-and `χ` a real test function equal to one near the support of `u`. The Cauchy transform of `u`
-extends holomorphically from `ℂ ∖ ℝ` across an open set `V ⊆ ℝ` exactly when `u` vanishes on `V`.
-Equivalently, the class of the Cauchy transform in the space `O(ℂ ∖ ℝ) / O(W(V))` of
-hyperfunctions on `V` is zero exactly when `V` does not meet `dsupport u`. -/
+/-- *The support of the Cauchy representative.* Let {lean}`u` be a complex-valued distribution on
+$`\mathbb{R}` and {lean}`χ` a real test function equal to one near the support of {lean}`u`. The
+Cauchy transform of {lean}`u` extends holomorphically from $`\mathbb{C} \setminus \mathbb{R}` across
+an open set $`V \subseteq \mathbb{R}` exactly when {lean}`u` vanishes on {lean}`V`. Equivalently,
+the class of the Cauchy transform in the space $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(V))` of
+hyperfunctions on {lean}`V` is zero exactly when {lean}`V` does not meet {lean}`dsupport u`. -/
 theorem cauchyTransform_mem_throughReal_iff (u : 𝓓'((⊤ : Opens ℝ), ℂ))
     {χ : 𝓓((⊤ : Opens ℝ), ℝ)} (hχ : ∀ᶠ t in 𝓝ˢ (dsupport u), χ t = 1) {V : Opens ℝ} :
     ⟨cauchyTransform u χ, cauchyTransform_mem_holomorphicSections u χ⟩ ∈ throughReal V ↔
@@ -345,9 +359,10 @@ theorem cauchyTransform_mem_throughReal_iff (u : 𝓓'((⊤ : Opens ℝ), ℂ))
   rw [hgf (mem_nonRealOpen_iff.2 (by simpa using hε.ne')),
     hgf (mem_nonRealOpen_iff.2 (by simpa using hε.ne'))]
 
-/-- **Injectivity of the Cauchy representative.** For a distribution `u` on `ℝ` and a cutoff `χ`
-equal to one near its support, the Cauchy transform of `u` extends to an entire function exactly
-when `u = 0`: the class of the transform in `O(ℂ ∖ ℝ) / O(ℂ)` determines `u`. -/
+/-- *Injectivity of the Cauchy representative.* For a distribution {lean}`u` on $`\mathbb{R}` and a
+cutoff {lean}`χ` equal to one near its support, the Cauchy transform of {lean}`u` extends to an
+entire function exactly when $`u = 0`: the class of the transform in
+$`O(\mathbb{C} \setminus \mathbb{R}) / O(\mathbb{C})` determines {lean}`u`. -/
 theorem cauchyTransform_mem_throughReal_top_iff (u : 𝓓'((⊤ : Opens ℝ), ℂ))
     {χ : 𝓓((⊤ : Opens ℝ), ℝ)} (hχ : ∀ᶠ t in 𝓝ˢ (dsupport u), χ t = 1) :
     ⟨cauchyTransform u χ, cauchyTransform_mem_holomorphicSections u χ⟩ ∈ throughReal ⊤ ↔
@@ -356,12 +371,13 @@ theorem cauchyTransform_mem_throughReal_top_iff (u : 𝓓'((⊤ : Opens ℝ), �
     dsupport_eq_empty_iff]
   exact ⟨fun h ↦ ContinuousLinearMap.ext (congrFun h), fun h ↦ by simp [h]⟩
 
-/-- **The support of the Cauchy representative on an open set.** Let `u` be a complex-valued
-distribution on an open set `Ω ⊆ ℝ` and `χ` a real test function on `Ω` equal to one on an open
-set `V ⊆ ℝ`. The Cauchy transform of `u` with cutoff `χ` extends holomorphically from `ℂ ∖ ℝ`
-across `V` exactly when `u` vanishes on `V`. Equivalently, the class of the transform in the space
-`O(ℂ ∖ ℝ) / O(W(V))` of hyperfunctions on `V` is zero exactly when `V` does not meet
-`dsupport u`. -/
+/-- *The support of the Cauchy representative on an open set.* Let {lean}`u` be a complex-valued
+distribution on an open set $`\Omega \subseteq \mathbb{R}` and {lean}`χ` a real test function on
+{lean}`Ω` equal to one on an open set $`V \subseteq \mathbb{R}`. The Cauchy transform of {lean}`u`
+with cutoff {lean}`χ` extends holomorphically from $`\mathbb{C} \setminus \mathbb{R}` across
+{lean}`V` exactly when {lean}`u` vanishes on {lean}`V`. Equivalently, the class of the transform in
+the space $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(V))` of hyperfunctions on {lean}`V` is zero
+exactly when {lean}`V` does not meet {lean}`dsupport u`. -/
 theorem cauchyTransform_mem_throughReal_iff_of_eqOn_one (u : 𝓓'(Ω, ℂ)) {χ : 𝓓(Ω, ℝ)}
     {V : Opens ℝ} (hχ : EqOn χ 1 V) :
     ⟨cauchyTransform u χ, cauchyTransform_mem_holomorphicSections u χ⟩ ∈ throughReal V ↔

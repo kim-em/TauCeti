@@ -12,59 +12,69 @@ public import TauCeti.Analysis.Normed.Module.Complexification
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert-space complexification of a real inner product space
 
-For a real inner product space `X`, the complexification `X_ℂ = X ⊕ i X`
-(`TauCeti.Complexification X`) carries the complex inner product
+For a real inner product space $`X`, the complexification $`X_{\mathbb{C}} = X \oplus i X`
+({forward_lean}`TauCeti.Complexification X`) carries the complex inner product
 
-`⟪x + i y, u + i v⟫ = (⟪x, u⟫ + ⟪y, v⟫) + i (⟪x, v⟫ - ⟪y, u⟫)`,
+$`\langle x + i y, u + i v\rangle = (\langle x, u\rangle + \langle y, v\rangle) + i (\langle x, v\rangle - \langle y, u\rangle)`,
 
-whose norm is the `L²` norm `‖x + i y‖ = √(‖x‖² + ‖y‖²)`. This is not the Taylor norm that
-`TauCeti.Analysis.Normed.Module.Complexification` puts on `Complexification X`: the two norms are
-equivalent but differ in general (for orthogonal unit vectors `x` and `y`, the Taylor norm of
-`x + i y` is `1` and its `L²` norm is `√2`). The Hilbert structure therefore lives on the type
-synonym `WithLp 2 (Complexification X)`, just as Mathlib's `L²` product of two inner product
-spaces lives on `WithLp 2 (E × F)`. As a real normed space, `X_ℂ` is isometric to the `L²`
-product `WithLp 2 (X × X)`, so it is complete whenever `X` is.
+whose norm is the $`L^2` norm $`\|x + i y\| = \sqrt{\|x\|^2 + \|y\|^2}`. This is not the Taylor norm
+that {module}`TauCeti.Analysis.Normed.Module.Complexification` puts on
+{forward_lean (ns := TauCeti.Complexification)}`Complexification X`: the two norms are equivalent
+but differ in general (for orthogonal unit vectors $`x` and $`y`, the Taylor norm of $`x + i y` is
+$`1` and its $`L^2` norm is $`\sqrt{2}`). The Hilbert structure therefore lives on the type synonym
+{forward_lean (ns := TauCeti.Complexification)}`WithLp 2 (Complexification X)`, just as Mathlib's
+$`L^2` product of two inner product spaces lives on {forward_lean}`WithLp 2 (E × F)`. As a real
+normed space, $`X_{\mathbb{C}}` is isometric to the $`L^2` product {forward_lean}`WithLp 2 (X × X)`,
+so it is complete whenever $`X` is.
 
-A bounded real operator `T : X →L[ℝ] Y` complexifies to the bounded complex operator
-`T_ℂ (x + i y) = T x + i T y`, the `WithLp` lift of `ContinuousLinearMap.complexify`. For the
-`L²` norm, complexification is isometric and commutes with composition and with adjoints. For a
-real Hilbert space `X`, it is therefore an isometric `⋆`-algebra embedding of the real
-`C⋆`-algebra `X →L[ℝ] X` into the complex `C⋆`-algebra `X_ℂ →L[ℂ] X_ℂ`. This is the standard
-device for transferring complex spectral theory, such as the continuous functional calculus of a
+A bounded real operator $`T`, a continuous $`\mathbb{R}`-linear map from $`X` to $`Y`, complexifies
+to the bounded complex operator $`T_{\mathbb{C}}(x + i y) = T(x) + i T(y)`, the {name}`WithLp` lift
+of {name}`ContinuousLinearMap.complexify`. For the $`L^2` norm, complexification is isometric and
+commutes with composition and with adjoints. For a real Hilbert space $`X`, it is therefore an
+isometric $`\star`-algebra embedding of the real $`C^\star`-algebra of continuous
+$`\mathbb{R}`-linear maps from $`X` to $`X` into the complex $`C^\star`-algebra of continuous
+$`\mathbb{C}`-linear maps from $`X_{\mathbb{C}}` to $`X_{\mathbb{C}}`. This is the standard device
+for transferring complex spectral theory, such as the continuous functional calculus of a
 self-adjoint operator, to operators on real Hilbert spaces.
 
 ## Main declarations
 
-* `WithLp.instComplexificationInnerProductSpace`: the complex inner product space
-  `WithLp 2 (Complexification X)`, with `WithLp.complexification_re_inner` and
-  `WithLp.complexification_im_inner` computing the inner product from real and imaginary parts.
-* `WithLp.complexification_norm_sq_eq`: `‖x + i y‖² = ‖x‖² + ‖y‖²`.
-* `WithLp.complexificationEquivProd`: the real-linear isometric equivalence
-  `WithLp 2 (Complexification X) ≃ₗᵢ[ℝ] WithLp 2 (X × X)`,
-  `WithLp.complexificationOfRealₗᵢ`: the real-linear isometric inclusion
-  `X →ₗᵢ[ℝ] WithLp 2 (Complexification X)`, and
-  `WithLp.instComplexificationCompleteSpace` as a consequence.
-* `WithLp.finrank_complexification`: the complexification of a finite-dimensional space has
-  complex dimension the real dimension of `X`.
-* `TauCeti.Complexification.exists_norm_eq_one_inner_smul_re_smul_im_eq_zero`: every vector of
-  the complexification has a unit-modulus multiple with orthogonal real and imaginary parts, the
+* {forward}`WithLp.instComplexificationInnerProductSpace`: the complex inner product space
+  {forward_lean (ns := TauCeti.Complexification)}`WithLp 2 (Complexification X)`, with
+  {forward}`WithLp.complexification_re_inner` and {forward}`WithLp.complexification_im_inner`
+  computing the inner product from real and imaginary parts.
+* {forward}`WithLp.complexification_norm_sq_eq`: $`\|x + i y\|^2 = \|x\|^2 + \|y\|^2`.
+* {forward}`WithLp.complexificationEquivProd`: the real-linear isometric equivalence between
+  {forward_lean (ns := TauCeti.Complexification)}`WithLp 2 (Complexification X)` and
+  {forward_lean}`WithLp 2 (X × X)`, {forward}`WithLp.complexificationOfRealₗᵢ`: the real-linear
+  isometric inclusion from $`X` into
+  {forward_lean (ns := TauCeti.Complexification)}`WithLp 2 (Complexification X)`, and
+  {forward}`WithLp.instComplexificationCompleteSpace` as a consequence.
+* {forward}`WithLp.finrank_complexification`: the complexification of a finite-dimensional space has
+  complex dimension the real dimension of $`X`.
+* {forward}`TauCeti.Complexification.exists_norm_eq_one_inner_smul_re_smul_im_eq_zero`: every vector
+  of the complexification has a unit-modulus multiple with orthogonal real and imaginary parts, the
   real part the longer one.
-* `ContinuousLinearMap.complexifyL2`: the complexification of a bounded real operator, with
-  `ContinuousLinearMap.eq_complexifyL2_iff` (it is the unique complex-linear extension),
-  `ContinuousLinearMap.norm_complexifyL2_apply_le`, `ContinuousLinearMap.norm_complexifyL2`,
-  `ContinuousLinearMap.complexifyL2_comp` and `ContinuousLinearMap.adjoint_complexifyL2`.
-* `ContinuousLinearMap.complexifyL2ₗᵢ`: complexification as a real-linear isometry of operator
-  spaces.
-* `ContinuousLinearMap.complexifyL2StarAlgHom`: complexification of the bounded operators on a
-  real Hilbert space, as a `⋆`-algebra homomorphism over `ℝ`.
-* `ContinuousLinearMap.isClosedEmbedding_complexifyL2StarAlgHom`: complexification of bounded
-  operators is a closed embedding.
-* `ContinuousLinearMap.isSelfAdjoint_complexifyL2_iff`: complexification preserves and reflects
-  self-adjointness.
+* {forward}`ContinuousLinearMap.complexifyL2`: the complexification of a bounded real operator, with
+  {forward}`ContinuousLinearMap.eq_complexifyL2_iff` (it is the unique complex-linear extension),
+  {forward}`ContinuousLinearMap.norm_complexifyL2_apply_le`,
+  {forward}`ContinuousLinearMap.norm_complexifyL2`, {forward}`ContinuousLinearMap.complexifyL2_comp`
+  and {forward}`ContinuousLinearMap.adjoint_complexifyL2`.
+* {forward}`ContinuousLinearMap.complexifyL2ₗᵢ`: complexification as a real-linear isometry of
+  operator spaces.
+* {forward}`ContinuousLinearMap.complexifyL2StarAlgHom`: complexification of the bounded operators
+  on a real Hilbert space, as a $`\star`-algebra homomorphism over $`\mathbb{R}`.
+* {forward}`ContinuousLinearMap.isClosedEmbedding_complexifyL2StarAlgHom`: complexification of
+  bounded operators is a closed embedding.
+* {forward}`ContinuousLinearMap.isSelfAdjoint_complexifyL2_iff`: complexification preserves and
+  reflects self-adjointness.
 
 Orthogonal complementation, orthogonal projections and the projection gap also
 commute with Hilbert complexification, without ambient completeness.
@@ -80,14 +90,14 @@ commute with Hilbert complexification, without ambient completeness.
 Copyright (c) 2026 Kitware, Inc. All rights reserved. The adapted projection
 transport below retains its original Apache-2.0 licence.
 
-The Hilbert-space complexification, the complexification of bounded operators and its
-compatibility with adjoints also appear in `ForTauCeti/Analysis/InnerProductSpace/Complexification/`
-of the [AIQ DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
-(Kitware, Inc.; Apache-2.0), on the carrier `WithLp 2 (E × E)`. This file builds the same
-structure on top of Tau Ceti's algebraic `Complexification`. The orthogonal
-projection transport is adapted from DKPS
-`DavisKahan/SpectralTheory/Complexification/Subspace.lean`
-(Jon Crall and Claude Opus 5; Kitware 2026, Apache-2.0).
+The Hilbert-space complexification, the complexification of bounded operators and its compatibility
+with adjoints also appear in the directory ForTauCeti/Analysis/InnerProductSpace/Complexification of
+the [AIQ DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization) (Kitware, Inc.;
+Apache-2.0), on the carrier {forward_lean}`WithLp 2 (E × E)`. This file builds the same structure on
+top of Tau Ceti's algebraic {forward_lean (ns := TauCeti.Complexification)}`Complexification`. The
+orthogonal projection transport is adapted from DKPS file
+DavisKahan/SpectralTheory/Complexification/Subspace.lean (Jon Crall and Claude Opus 5; Kitware 2026,
+Apache-2.0).
 -/
 
 public section
@@ -103,8 +113,8 @@ section Norm
 
 variable {X : Type*} [NormedAddCommGroup X]
 
-/-- The `L²` norm `‖x + i y‖ = √(‖x‖² + ‖y‖²)` on the complexification, induced from the `L²`
-product `WithLp 2 (X × X)` along the coordinates `z ↦ (re z, im z)`. -/
+/-- The $`L^2` norm $`\|x + i y\| = \sqrt{\|x\|^2 + \|y\|^2}` on the complexification, induced from
+the $`L^2` product {lean}`WithLp 2 (X × X)` along the coordinates $`z \mapsto (re z, im z)`. -/
 instance instComplexificationNormedAddCommGroup :
     NormedAddCommGroup (WithLp 2 (Complexification X)) :=
   NormedAddCommGroup.induced _ _
@@ -114,16 +124,16 @@ instance instComplexificationNormedAddCommGroup :
     fun _ _ h ↦ ofLp_injective 2 (Complexification.ext (congrArg (fun p ↦ p.ofLp.1) h)
       (congrArg (fun p ↦ p.ofLp.2) h))
 
-/-- The `L²` norm of `x + i y` is the norm of `(x, y)` in the `L²` product. -/
+/-- The $`L^2` norm of $`x + i y` is the norm of $`(x, y)` in the $`L^2` product. -/
 theorem complexification_norm_eq (z : WithLp 2 (Complexification X)) :
     ‖z‖ = ‖toLp 2 (z.ofLp.re, z.ofLp.im)‖ := (rfl)
 
-/-- The squared `L²` norm of `x + i y` is `‖x‖² + ‖y‖²`. -/
+/-- The squared $`L^2` norm of $`x + i y` is $`\|x\|^2 + \|y\|^2`. -/
 theorem complexification_norm_sq_eq (z : WithLp 2 (Complexification X)) :
     ‖z‖ ^ 2 = ‖z.ofLp.re‖ ^ 2 + ‖z.ofLp.im‖ ^ 2 := by
   simp [complexification_norm_eq, prod_norm_sq_eq_of_L2]
 
-/-- The real embedding `x ↦ x + i 0` is isometric for the `L²` norm. -/
+/-- The real embedding $`x \mapsto x + i 0` is isometric for the $`L^2` norm. -/
 @[simp]
 theorem complexification_norm_toLp_ofReal (x : X) :
     ‖toLp 2 (Complexification.ofReal x)‖ = ‖x‖ := by
@@ -133,8 +143,9 @@ theorem complexification_norm_toLp_ofReal (x : X) :
 variable [NormedSpace ℝ X]
 
 variable (X) in
-/-- As a real normed space, the `L²` complexification of `X` is the `L²` product `X × X`, via
-`x + i y ↦ (x, y)`. Real scalars act on the complexification by restricting the complex ones. -/
+/-- As a real normed space, the $`L^2` complexification of {lean}`X` is the $`L^2` product
+$`X \times X`, via $`x + i y \mapsto (x, y)`. Real scalars act on the complexification by
+restricting the complex ones. -/
 def complexificationEquivProd : WithLp 2 (Complexification X) ≃ₗᵢ[ℝ] WithLp 2 (X × X) where
   toFun z := toLp 2 (z.ofLp.re, z.ofLp.im)
   invFun p := toLp 2 ⟨p.ofLp.1, p.ofLp.2⟩
@@ -152,15 +163,16 @@ theorem complexificationEquivProd_apply (z : WithLp 2 (Complexification X)) :
 theorem complexificationEquivProd_symm_apply (p : WithLp 2 (X × X)) :
     (complexificationEquivProd X).symm p = toLp 2 ⟨p.ofLp.1, p.ofLp.2⟩ := (rfl)
 
-/-- The `L²` complexification of a real Banach space is complete. -/
+/-- The $`L^2` complexification of a real Banach space is complete. -/
 instance instComplexificationCompleteSpace [CompleteSpace X] :
     CompleteSpace (WithLp 2 (Complexification X)) :=
   (complexificationEquivProd X).toIsometryEquiv.completeSpace
 
-/-- Complex scalars act continuously on the `L²` complexification of a real normed space: in the
-real coordinates `x + i y ↦ (x, y)`, multiplication by `c` is `(x, y) ↦ (c.re x - c.im y,
-c.im x + c.re y)`. For a real inner product space this also follows from the complex normed space
-structure; it is not an instance, to avoid a second instance path in that case. -/
+/-- Complex scalars act continuously on the $`L^2` complexification of a real normed space: in the
+real coordinates $`x + i y \mapsto (x, y)`, multiplication by {lean}`c` is
+$`(x, y) \mapsto (\operatorname{re}(c) x - \operatorname{im}(c) y, \operatorname{im}(c) x + \operatorname{re}(c) y)`.
+For a real inner product space this also follows from the complex normed space structure; it is not
+an instance, to avoid a second instance path in that case. -/
 theorem complexification_continuous_const_smul (c : ℂ) :
     Continuous fun z : WithLp 2 (Complexification X) ↦ c • z := by
   have h : Continuous fun z : WithLp 2 (Complexification X) ↦ (z.ofLp.re, z.ofLp.im) := by
@@ -175,8 +187,8 @@ theorem complexification_continuous_const_smul (c : ℂ) :
     ((h.fst.const_smul _).add (h.snd.const_smul _))
 
 variable (X) in
-/-- The real-linear isometric inclusion `x ↦ x + i 0` of a real normed space `X` into its `L²`
-complexification `WithLp 2 (Complexification X)`. -/
+/-- The real-linear isometric inclusion $`x \mapsto x + i 0` of a real normed space {lean}`X` into
+its $`L^2` complexification {lean}`WithLp 2 (Complexification X)`. -/
 def complexificationOfRealₗᵢ : X →ₗᵢ[ℝ] WithLp 2 (Complexification X) where
   toFun x := toLp 2 (Complexification.ofReal x)
   map_add' x y := by
@@ -192,24 +204,26 @@ theorem complexificationOfRealₗᵢ_apply (x : X) :
     complexificationOfRealₗᵢ X x = toLp 2 (Complexification.ofReal x) := (rfl)
 
 variable (X) in
-/-- The real part `x + i y ↦ x` of the `L²` complexification, as a continuous real-linear map. It
-is a left inverse of `WithLp.complexificationOfRealₗᵢ`. -/
+/-- The real part $`x + i y \mapsto x` of the $`L^2` complexification, as a continuous real-linear
+map. It is a left inverse of {name}`WithLp.complexificationOfRealₗᵢ`. -/
 def complexificationReCLM : WithLp 2 (Complexification X) →L[ℝ] X :=
   ContinuousLinearMap.fst ℝ X X ∘L
     (WithLp.prodContinuousLinearEquiv 2 ℝ X X).toContinuousLinearMap ∘L
       (complexificationEquivProd X).toContinuousLinearEquiv.toContinuousLinearMap
 
-/-- The real part of `z` is the real part of the underlying element of the complexification. -/
+/-- The real part of {lean}`z` is the real part of the underlying element of the complexification.
+-/
 @[simp]
 theorem complexificationReCLM_apply (z : WithLp 2 (Complexification X)) :
     complexificationReCLM X z = z.ofLp.re := (rfl)
 
-/-- The real part is a left inverse of the real embedding `x ↦ x + i 0`. -/
+/-- The real part is a left inverse of the real embedding $`x \mapsto x + i 0`. -/
 theorem complexificationReCLM_complexificationOfRealₗᵢ (x : X) :
     complexificationReCLM X (complexificationOfRealₗᵢ X x) = x := by
   simp
 
-/-- The complex dimension of the complexification of `X` is the real dimension of `X`. -/
+/-- The complex dimension of the complexification of {lean}`X` is the real dimension of {lean}`X`.
+-/
 @[simp]
 theorem finrank_complexification [FiniteDimensional ℝ X] :
     Module.finrank ℂ (WithLp 2 (Complexification X)) = Module.finrank ℝ X := by
@@ -225,7 +239,7 @@ section InnerProductSpace
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 
-/-- Complex scaling multiplies the `L²` norm of the complexification by the modulus. -/
+/-- Complex scaling multiplies the $`L^2` norm of the complexification by the modulus. -/
 theorem complexification_norm_smul (c : ℂ) (z : WithLp 2 (Complexification X)) :
     ‖c • z‖ = ‖c‖ * ‖z‖ := by
   rw [← sq_eq_sq₀ (norm_nonneg _) (by positivity), mul_pow, complexification_norm_sq_eq,
@@ -236,8 +250,9 @@ theorem complexification_norm_smul (c : ℂ) (z : WithLp 2 (Complexification X))
     sq_abs]
   ring
 
-/-- The complex inner product `⟪x + i y, u + i v⟫ = (⟪x, u⟫ + ⟪y, v⟫) + i (⟪x, v⟫ - ⟪y, u⟫)` on
-the complexification of a real inner product space, whose norm is the `L²` norm. -/
+/-- The complex inner product
+$`\langle x + i y, u + i v\rangle = (\langle x, u\rangle + \langle y, v\rangle) + i (\langle x, v\rangle - \langle y, u\rangle)`
+on the complexification of a real inner product space, whose norm is the $`L^2` norm. -/
 instance instComplexificationInnerProductSpace :
     InnerProductSpace ℂ (WithLp 2 (Complexification X)) where
   norm_smul_le c z := (complexification_norm_smul c z).le
@@ -265,7 +280,7 @@ theorem complexification_re_inner (z w : WithLp 2 (Complexification X)) :
 theorem complexification_im_inner (z w : WithLp 2 (Complexification X)) :
     (⟪z, w⟫_ℂ).im = ⟪z.ofLp.re, w.ofLp.im⟫_ℝ - ⟪z.ofLp.im, w.ofLp.re⟫_ℝ := (rfl)
 
-/-- The complex inner product of two real vectors in the `L²` complexification is their real inner
+/-- The complex inner product of two real vectors in the $`L^2` complexification is their real inner
 product. -/
 @[simp]
 theorem complexification_inner_toLp_ofReal (x y : X) :
@@ -273,7 +288,7 @@ theorem complexification_inner_toLp_ofReal (x y : X) :
       (⟪x, y⟫_ℝ : ℂ) := by
   apply Complex.ext <;> simp
 
-/-- `complexificationOfRealₗᵢ` preserves inner products, sending the real inner product to the
+/-- {name}`complexificationOfRealₗᵢ` preserves inner products, sending the real inner product to the
 complex inner product. -/
 theorem inner_complexificationOfRealₗᵢ (x y : X) :
     ⟪complexificationOfRealₗᵢ X x, complexificationOfRealₗᵢ X y⟫_ℂ = (⟪x, y⟫_ℝ : ℂ) :=
@@ -287,10 +302,11 @@ namespace TauCeti.Complexification
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 
-/-- **Phase normalization.** Every vector `z` of the complexification has a unit-modulus multiple
-`ω z` whose real and imaginary parts are orthogonal, with the real part the longer one: choose `ω`
-with `ω² g(z, z) ≥ 0` for the complex bilinear square
-`g(z, z) = ‖z.re‖² - ‖z.im‖² + 2 i ⟪z.re, z.im⟫`. -/
+/-- *Phase normalization.* Every vector {lean}`z` of the complexification has a unit-modulus
+multiple $`\omega z` whose real and imaginary parts are orthogonal, with the real part the longer
+one: choose $`\omega` with $`\omega^2 g(z, z) \ge 0` for the complex bilinear square
+$`g(z, z) = \|\operatorname{re}(z)\|^2 - \|\operatorname{im}(z)\|^2 + 2 i \langle \operatorname{re}(z), \operatorname{im}(z)\rangle`.
+-/
 theorem exists_norm_eq_one_inner_smul_re_smul_im_eq_zero (z : Complexification X) :
     ∃ ω : ℂ, ‖ω‖ = 1 ∧ ⟪(ω • z).re, (ω • z).im⟫_ℝ = 0 ∧ ‖(ω • z).im‖ ≤ ‖(ω • z).re‖ := by
   obtain ⟨ω, hω, hγω⟩ := Complex.exists_norm_eq_one_mul_sq_eq_neg_norm
@@ -360,7 +376,8 @@ section NormedSpace
 variable {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y]
   [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
-/-- The bound `‖T x + i T y‖ ≤ ‖T‖ ‖x + i y‖` behind `ContinuousLinearMap.complexifyL2`. -/
+/-- The bound $`\|T x + i T y\| \le \|T\| \|x + i y\|` behind
+{forward}`ContinuousLinearMap.complexifyL2`. -/
 private theorem norm_toLp_complexify_le (T : X →L[ℝ] Y) (z : WithLp 2 (Complexification X)) :
     ‖toLp 2 (T.complexify z.ofLp)‖ ≤ ‖T‖ * ‖z‖ := by
   have h (x : X) : ‖T x‖ ^ 2 ≤ ‖T‖ ^ 2 * ‖x‖ ^ 2 := by
@@ -369,30 +386,31 @@ private theorem norm_toLp_complexify_le (T : X →L[ℝ] Y) (z : WithLp 2 (Compl
     WithLp.complexification_norm_sq_eq, WithLp.complexification_norm_sq_eq, mul_add]
   simpa using add_le_add (h z.ofLp.re) (h z.ofLp.im)
 
-/-- The complexification `T_ℂ (x + i y) = T x + i T y` of a bounded real operator, as a bounded
-complex-linear operator between the `L²` complexifications. -/
+/-- The complexification $`T_{\mathbb{C}}(x + i y) = T(x) + i T(y)` of a bounded real operator, as a
+bounded complex-linear operator between the $`L^2` complexifications. -/
 def complexifyL2 (T : X →L[ℝ] Y) :
     WithLp 2 (Complexification X) →L[ℂ] WithLp 2 (Complexification Y) :=
   (LinearMap.withLpMap 2 (T.complexify : Complexification X →ₗ[ℂ] Complexification Y)).mkContinuous
     ‖T‖ (norm_toLp_complexify_le T)
 
-/-- **The complexification of `T` multiplies `L²` norms by at most `‖T‖`**:
-`‖T x + i T y‖ ≤ ‖T‖ ‖x + i y‖`. This holds for all real normed spaces `X` and `Y`. The
-equality `‖T.complexifyL2‖ = ‖T‖` (`ContinuousLinearMap.norm_complexifyL2`) is proved when `X`
-and `Y` are real inner product spaces. -/
+/-- *The complexification of {lean}`T` multiplies $`L^2` norms by at most $`\|T\|`*:
+$`\|T x + i T y\| \le \|T\| \|x + i y\|`. This holds for all real normed spaces {lean}`X` and
+{lean}`Y`. The equality $`\|\operatorname{complexifyL2}(T)\| = \|T\|`
+({forward}`ContinuousLinearMap.norm_complexifyL2`) is proved when {lean}`X` and {lean}`Y` are real
+inner product spaces. -/
 theorem norm_complexifyL2_apply_le (T : X →L[ℝ] Y) (z : WithLp 2 (Complexification X)) :
     ‖T.complexifyL2 z‖ ≤ ‖T‖ * ‖z‖ :=
   norm_toLp_complexify_le T z
 
-/-- The complexification acts on the underlying vector of `WithLp 2 (Complexification X)` by
-`ContinuousLinearMap.complexify`. -/
+/-- The complexification acts on the underlying vector of {lean}`WithLp 2 (Complexification X)` by
+{name}`ContinuousLinearMap.complexify`. -/
 @[simp]
 theorem ofLp_complexifyL2_apply (T : X →L[ℝ] Y) (z : WithLp 2 (Complexification X)) :
     (T.complexifyL2 z).ofLp = T.complexify z.ofLp := (rfl)
 
-/-- As a linear map, the complexification is `ContinuousLinearMap.complexify` transported along
-the identifications `WithLp.linearEquiv` of the `L²` complexifications with their underlying
-spaces. -/
+/-- As a linear map, the complexification is {name}`ContinuousLinearMap.complexify` transported
+along the identifications {name}`WithLp.linearEquiv` of the $`L^2` complexifications with their
+underlying spaces. -/
 theorem coe_complexifyL2 (T : X →L[ℝ] Y) :
     (T.complexifyL2 : WithLp 2 (Complexification X) →ₗ[ℂ] WithLp 2 (Complexification Y)) =
       (WithLp.linearEquiv 2 ℂ (Complexification X)).symm.arrowCongr
@@ -401,14 +419,14 @@ theorem coe_complexifyL2 (T : X →L[ℝ] Y) :
   ext z
   exact WithLp.ofLp_injective 2 <| by simp [complexify_apply, LinearMap.complexify_apply]
 
-/-- The complexification agrees with `T` on real vectors. -/
+/-- The complexification agrees with {lean}`T` on real vectors. -/
 @[simp]
 theorem complexifyL2_toLp_ofReal (T : X →L[ℝ] Y) (x : X) :
     T.complexifyL2 (toLp 2 (ofReal x)) = toLp 2 (ofReal (T x)) := by
   apply ofLp_injective 2
   simp
 
-/-- The complexification is the unique complex-linear extension of `T`. -/
+/-- The complexification is the unique complex-linear extension of {lean}`T`. -/
 theorem eq_complexifyL2_iff (T : X →L[ℝ] Y)
     (S : WithLp 2 (Complexification X) →L[ℂ] WithLp 2 (Complexification Y)) :
     S = T.complexifyL2 ↔ ∀ x, S (toLp 2 (ofReal x)) = toLp 2 (ofReal (T x)) := by
@@ -490,7 +508,7 @@ def complexifyL2ₗᵢ :
   norm_map' := norm_complexifyL2
 
 /-- Complexification of the bounded operators on a real Hilbert space, as a homomorphism of
-real `⋆`-algebras. -/
+real $`\star`-algebras. -/
 def complexifyL2StarAlgHom [CompleteSpace X] :
     (X →L[ℝ] X) →⋆ₐ[ℝ]
       (WithLp 2 (Complexification X) →L[ℂ] WithLp 2 (Complexification X)) where

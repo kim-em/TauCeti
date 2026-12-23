@@ -12,26 +12,30 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 public import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Contraction
 public import TauCeti.Analysis.InnerProductSpace.ProdL2
 public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Sqrt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary dilation of a self-adjoint contraction
 
-For an operator `F` on a complex Hilbert space `H`, the doubling operator
-`ContinuousLinearMap.doublingOperator F` is the block operator
-`[[F, √(1 - F²)], [√(1 - F²), -F]]` on the Hilbert direct sum `H ⊕ H`, whose upper left corner is
-`F` (`ContinuousLinearMap.fstL_comp_doublingOperator_comp_inlL2`). When `F` is self-adjoint it
-is self-adjoint (`ContinuousLinearMap.isSelfAdjoint_doublingOperator`), and when `F` is moreover
-a contraction it is an involution (`ContinuousLinearMap.doublingOperator_mul_self`), because
-`√(1 - F²)` commutes with `F` and `F² + √(1 - F²)² = 1`. So a self-adjoint contraction is the
-compression of a self-adjoint unitary.
+For an operator $`F` on a complex Hilbert space $`H`, the doubling operator
+{forward}`ContinuousLinearMap.doublingOperator` applied to $`F` is the block operator
+$`[[F, \sqrt{1 - F^2}], [\sqrt{1 - F^2}, -F]]` on the Hilbert direct sum $`H \oplus H`, whose upper
+left corner is $`F` ({forward}`ContinuousLinearMap.fstL_comp_doublingOperator_comp_inlL2`). When
+$`F` is self-adjoint it is self-adjoint
+({forward}`ContinuousLinearMap.isSelfAdjoint_doublingOperator`), and when $`F` is moreover a
+contraction it is an involution ({forward}`ContinuousLinearMap.doublingOperator_mul_self`), because
+$`\sqrt{1 - F^2}` commutes with $`F` and $`F^2 + \sqrt{1 - F^2}^2 = 1`. So a self-adjoint
+contraction is the compression of a self-adjoint unitary.
 
-The commutator of the doubling operator with `X ⊕ 0` is the block operator
-`[[[F, X], -X √(1 - F²)], [√(1 - F²) X, 0]]`
-(`ContinuousLinearMap.doublingOperator_mul_withLpProdMap_zero_sub_withLpProdMap_zero_mul`).
+The commutator of the doubling operator with $`X \oplus 0` is the block operator
+$`[[[F, X], -X \sqrt{1 - F^2}], [\sqrt{1 - F^2} X, 0]]`
+({forward}`ContinuousLinearMap.doublingOperator_mul_withLpProdMap_zero_sub_withLpProdMap_zero_mul`).
 
 ## References
 
-* N. Higson, J. Roe, *Analytic K-Homology*, Oxford Mathematical Monographs (2000), §8.3
+* N. Higson, J. Roe, _Analytic K-Homology_, Oxford Mathematical Monographs (2000), §8.3
   (Lemma 8.3.8).
 -/
 
@@ -43,10 +47,11 @@ namespace ContinuousLinearMap
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The **doubling operator** of `F`: the operator `[[F, √(1 - F²)], [√(1 - F²), -F]]` on the
-Hilbert direct sum `H ⊕ H`. For a self-adjoint contraction `F` it is a self-adjoint involution
-(`ContinuousLinearMap.isSelfAdjoint_doublingOperator`,
-`ContinuousLinearMap.doublingOperator_mul_self`) whose upper left corner is `F`. -/
+/-- The *doubling operator* of {lean}`F`: the operator
+$`[[F, \sqrt{1 - F^2}], [\sqrt{1 - F^2}, -F]]` on the Hilbert direct sum $`H \oplus H`. For a
+self-adjoint contraction {lean}`F` it is a self-adjoint involution
+({forward}`ContinuousLinearMap.isSelfAdjoint_doublingOperator`,
+{forward}`ContinuousLinearMap.doublingOperator_mul_self`) whose upper left corner is {lean}`F`. -/
 def doublingOperator (F : H →L[ℂ] H) : WithLp 2 (H × H) →L[ℂ] WithLp 2 (H × H) :=
   WithLp.blockL2 F (CFC.sqrt (1 - F * F)) (CFC.sqrt (1 - F * F)) (-F)
 
@@ -56,7 +61,7 @@ theorem doublingOperator_def (F : H →L[ℂ] H) :
       WithLp.blockL2 F (CFC.sqrt (1 - F * F)) (CFC.sqrt (1 - F * F)) (-F) :=
   (rfl)
 
-/-- The upper left corner of the doubling operator of `F` is `F`. -/
+/-- The upper left corner of the doubling operator of {lean}`F` is {lean}`F`. -/
 @[simp]
 theorem fstL_comp_doublingOperator_comp_inlL2 (F : H →L[ℂ] H) :
     WithLp.fstL 2 ℂ H H ∘L doublingOperator F ∘L WithLp.inlL2 ℂ H H = F :=
@@ -68,8 +73,8 @@ theorem isSelfAdjoint_doublingOperator {F : H →L[ℂ] H} (hF : IsSelfAdjoint F
   have hS : IsSelfAdjoint (CFC.sqrt (1 - F * F)) := (CFC.sqrt_nonneg _).isSelfAdjoint
   simp [IsSelfAdjoint, doublingOperator, ← star_eq_adjoint, hS.star_eq, hF.star_eq]
 
-/-- **The doubling operator is an involution.** For a self-adjoint contraction `F`,
-`[[F, √(1 - F²)], [√(1 - F²), -F]]² = 1`. -/
+/-- *The doubling operator is an involution.* For a self-adjoint contraction {lean}`F`,
+$`[[F, \sqrt{1 - F^2}], [\sqrt{1 - F^2}, -F]]^2 = 1`. -/
 theorem doublingOperator_mul_self {F : H →L[ℂ] H} (hF : IsSelfAdjoint F) (hF₁ : ‖F‖ ≤ 1) :
     doublingOperator F * doublingOperator F = 1 := by
   rw [doublingOperator, WithLp.blockL2_mul_blockL2, ← withLpProdMap_one (p := 2),
@@ -80,8 +85,9 @@ theorem doublingOperator_mul_self {F : H →L[ℂ] H} (hF : IsSelfAdjoint F) (hF
   simp only [← mul_def, mul_neg, neg_mul, neg_neg, hSS, hFS, WithLp.blockL2_inj]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> abel
 
-/-- **The commutator with the doubling operator.** The commutator of the doubling operator of `F`
-with `X ⊕ 0` is the block operator `[[[F, X], -X √(1 - F²)], [√(1 - F²) X, 0]]`. -/
+/-- *The commutator with the doubling operator.* The commutator of the doubling operator of
+{lean}`F` with $`X \oplus 0` is the block operator
+$`[[[F, X], -X \sqrt{1 - F^2}], [\sqrt{1 - F^2} X, 0]]`. -/
 theorem doublingOperator_mul_withLpProdMap_zero_sub_withLpProdMap_zero_mul (F X : H →L[ℂ] H) :
     doublingOperator F * X.withLpProdMap 2 (0 : H →L[ℂ] H) -
         X.withLpProdMap 2 (0 : H →L[ℂ] H) * doublingOperator F =

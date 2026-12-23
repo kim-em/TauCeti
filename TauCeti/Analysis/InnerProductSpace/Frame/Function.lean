@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.LinearAlgebra.Basis.SMul
 
+set_option doc.verso true
+
 /-!
 # Finite-dimensional frame functions
 
@@ -34,7 +36,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- A frame function on a finite-dimensional space, with real values and basis sum `w`. -/
+/-- A frame function on a finite-dimensional space, with real values and basis sum {lean}`w`. -/
 def IsFrameFunction (f : {v : E // ‖v‖ = 1} → ℝ) (w : ℝ) : Prop :=
   FiniteDimensional ℂ E ∧
     ∀ b : OrthonormalBasis (Fin (Module.finrank ℂ E)) ℂ E,
@@ -167,7 +169,7 @@ theorem apply_eq_weight_of_finrank_one (hf : IsFrameFunction f w)
 end IsFrameFunction
 
 /-- In dimension zero the empty orthonormal basis forces exactly weight zero. It is not
-`@[simp]`: the simp lemma `isFrameFunction_iff` already rewrites its left-hand side. -/
+{attr}`@[simp]`: the simp lemma {name}`isFrameFunction_iff` already rewrites its left-hand side. -/
 theorem isFrameFunction_iff_of_finrank_zero [FiniteDimensional ℂ E]
     (f : {v : E // ‖v‖ = 1} → ℝ) (w : ℝ)
     (hd : Module.finrank ℂ E = 0) : IsFrameFunction f w ↔ w = 0 := by
@@ -310,7 +312,7 @@ theorem IsFrameFunction.trace_eq {T : E →ₗ[ℂ] E} {w : ℝ}
     _ = (w : ℂ) := by exact_mod_cast hf.2 b
 
 /-- In dimension one the frame condition says exactly that the function is constant. It is not
-`@[simp]`: the simp lemma `isFrameFunction_iff` already rewrites its left-hand side. -/
+{attr}`@[simp]`: the simp lemma {name}`isFrameFunction_iff` already rewrites its left-hand side. -/
 theorem isFrameFunction_iff_of_finrank_one [FiniteDimensional ℂ E]
     (f : {v : E // ‖v‖ = 1} → ℝ) (w : ℝ)
     (hd : Module.finrank ℂ E = 1) : IsFrameFunction f w ↔ ∀ v, f v = w := by

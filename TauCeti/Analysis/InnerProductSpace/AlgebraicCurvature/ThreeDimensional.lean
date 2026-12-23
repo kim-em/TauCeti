@@ -15,77 +15,89 @@ import TauCeti.Analysis.InnerProductSpace.ExteriorPower.ThreeDimensional
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Extension
 import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic curvature tensors in dimension three
 
-On a three-dimensional real inner product space `V`, the curvature operator
-`R = curvatureEndomorphism r` of a pair-antisymmetric four-tensor `r` and its Ricci contraction
-determine each other's positivity. The space of bivectors `⋀² V` is three-dimensional, and every
-plane in it is `e ∧ V` for a unit vector `e`: for the unit normal `ω₃` of the plane, the skew map
-`u ↦ u ⌟ ω₃` of the odd-dimensional space `V` has a kernel, and a unit `e` in it makes `e ∧ V`
-orthogonal to `ω₃`. In an orthonormal basis `e, b₁, b₂` the trace of `R` on `e ∧ V` is
-`r(e, b₁, e, b₁) + r(e, b₂, e, b₂) = Ric(e, e)`. Hence the sums `⟪R ω₁, ω₁⟫ + ⟪R ω₂, ω₂⟫` over
-orthonormal pairs of bivectors are exactly the values `Ric(e, e)` on unit vectors. So the curvature
-operator is 2-nonnegative exactly when the Ricci contraction is nonnegative, and 2-positive exactly
-when it is positive definite. In particular the 2-nonnegative cone and the nonnegative-Ricci cone
-coincide in dimension three.
+On a three-dimensional real inner product space $`V`, the curvature operator
+$`R = \operatorname{curvatureEndomorphism}(r)` of a pair-antisymmetric four-tensor $`r` and its
+Ricci contraction determine each other's positivity. The space of bivectors $`\bigwedge^2 V` is
+three-dimensional, and every plane in it is $`e \land V` for a unit vector $`e`: for the unit normal
+$`\omega_3` of the plane, the skew map $`u \mapsto u \lrcorner \omega_3` of the odd-dimensional
+space $`V` has a kernel, and a unit $`e` in it makes $`e \land V` orthogonal to $`\omega_3`. In an
+orthonormal basis $`e, b_1, b_2` the trace of $`R` on $`e \land V` is
+$`r(e, b_1, e, b_1) + r(e, b_2, e, b_2) = \operatorname{Ric}(e, e)`. Hence the sums
+$`\langle R \omega_1, \omega_1 \rangle + \langle R \omega_2, \omega_2 \rangle` over orthonormal
+pairs of bivectors are exactly the values $`\operatorname{Ric}(e, e)` on unit vectors. So the
+curvature operator is 2-nonnegative exactly when the Ricci contraction is nonnegative, and
+2-positive exactly when it is positive definite. In particular the 2-nonnegative cone and the
+nonnegative-Ricci cone coincide in dimension three.
 
-The second result is the dimension-three identity. An orthonormal basis `b` of `V` gives the
-orthonormal basis `b 1 ∧ b 2`, `b 2 ∧ b 0`, `b 0 ∧ b 1` of `⋀² V`, and in it the curvature
-operator of a bivector-symmetric four-tensor has the matrix
+The second result is the dimension-three identity. An orthonormal basis $`b` of $`V` gives the
+orthonormal basis $`b 1 \land b 2`, $`b 2 \land b 0`, $`b 0 \land b 1` of $`\bigwedge^2 V`, and in
+it the curvature operator of a bivector-symmetric four-tensor has the matrix
 
-`⟪R (b (i + 1) ∧ b (i + 2)), b (j + 1) ∧ b (j + 2)⟫ = (Scal / 2) δᵢⱼ - Ric(b i, b j)`,
+$`\langle R (b(i + 1) \land b(i + 2)), b(j + 1) \land b(j + 2) \rangle = (\operatorname{Scal} / 2) \delta_{ij} - \operatorname{Ric}(b(i), b(j))`,
 
-so `R` is determined by the Ricci contraction. When `b` diagonalizes `Ric` with eigenvalues
-`ρ₀, ρ₁, ρ₂`, the operator is diagonal with eigenvalues `(Scal / 2) - ρᵢ`.
+so $`R` is determined by the Ricci contraction. When $`b` diagonalizes $`\operatorname{Ric}` with
+eigenvalues $`\rho_0, \rho_1, \rho_2`, the operator is diagonal with eigenvalues
+$`(\operatorname{Scal} / 2) - \rho_i`.
 
 The third result is Hamilton's computation of the reaction term on the boundary of the
-nonnegative-Ricci cone. For an algebraic curvature tensor `r` and an orthonormal basis
-`b₀, b₁, b₂` with `Ric(b₀, b₀) = 0`,
+nonnegative-Ricci cone. For an algebraic curvature tensor $`r` and an orthonormal basis
+$`b_0, b_1, b_2` with $`\operatorname{Ric}(b_0, b_0) = 0`,
 
-`Ric(Q(r))(b₀, b₀) = (Ric(b₁, b₁) - Ric(b₂, b₂))² + 4 Ric(b₁, b₂)²`,
+$`\operatorname{Ric}(Q(r))(b_0, b_0) = (\operatorname{Ric}(b_1, b_1) - \operatorname{Ric}(b_2, b_2))^2 + 4 \operatorname{Ric}(b_1, b_2)^2`,
 
-where `Q = reactionTensor`. So `Ric(Q(r))(e, e) ≥ 0` at every null vector `e` of the Ricci
-contraction. For a tensor with nonnegative Ricci curvature these null vectors are where it meets
-the boundary of the nonnegative-Ricci cone, so this is the boundary inequality on which the
-invariance of that cone under the reaction equation `R' = Q(R)`, and of nonnegative Ricci curvature
-under the three-dimensional Ricci flow, rests.
+where $`Q` = {name}`TauCeti.FourTensor.reactionTensor`. So $`\operatorname{Ric}(Q(r))(e, e) \ge 0`
+at every null vector $`e` of the Ricci contraction. For a tensor with nonnegative Ricci curvature
+these null vectors are where it meets the boundary of the nonnegative-Ricci cone, so this is the
+boundary inequality on which the invariance of that cone under the reaction equation $`R' = Q(R)`,
+and of nonnegative Ricci curvature under the three-dimensional Ricci flow, rests.
 
 ## Main results
 
-All in the namespace `TauCeti.FourTensor`:
+All in the namespace {name}`TauCeti.FourTensor`:
 
-* `IsBivectorSymmetric.inner_curvatureEndomorphism_ιMulti_two_add_one_add_two`: the matrix of the
-  curvature operator in the bivector basis of an orthonormal basis is `(Scal / 2) I - Ric`.
-* `exists_norm_eq_one_inner_curvatureEndomorphism_add_inner_eq_ricci_of_antisymm` and
-  `exists_orthonormal_inner_curvatureEndomorphism_add_inner_eq_ricci_of_antisymm`: the sums over
-  orthonormal pairs of bivectors are the Ricci curvatures of unit vectors.
-* `forall_inner_curvatureEndomorphism_add_inner_nonneg_iff_forall_ricci_nonneg_of_antisymm` and
-  `forall_inner_curvatureEndomorphism_add_inner_pos_iff_forall_ricci_pos_of_antisymm`:
+* {forward (full := TauCeti.FourTensor.IsBivectorSymmetric.inner_curvatureEndomorphism_ιMulti_two_add_one_add_two)}`IsBivectorSymmetric.inner_curvatureEndomorphism_ιMulti_two_add_one_add_two`:
+  the matrix of the curvature operator in the bivector basis of an orthonormal basis is
+  $`(\operatorname{Scal} / 2) I - \operatorname{Ric}`.
+* {forward (full := TauCeti.FourTensor.exists_norm_eq_one_inner_curvatureEndomorphism_add_inner_eq_ricci_of_antisymm)}`exists_norm_eq_one_inner_curvatureEndomorphism_add_inner_eq_ricci_of_antisymm`
+  and
+  {forward (full := TauCeti.FourTensor.exists_orthonormal_inner_curvatureEndomorphism_add_inner_eq_ricci_of_antisymm)}`exists_orthonormal_inner_curvatureEndomorphism_add_inner_eq_ricci_of_antisymm`:
+  the sums over orthonormal pairs of bivectors are the Ricci curvatures of unit vectors.
+* {forward (full := TauCeti.FourTensor.forall_inner_curvatureEndomorphism_add_inner_nonneg_iff_forall_ricci_nonneg_of_antisymm)}`forall_inner_curvatureEndomorphism_add_inner_nonneg_iff_forall_ricci_nonneg_of_antisymm`
+  and
+  {forward (full := TauCeti.FourTensor.forall_inner_curvatureEndomorphism_add_inner_pos_iff_forall_ricci_pos_of_antisymm)}`forall_inner_curvatureEndomorphism_add_inner_pos_iff_forall_ricci_pos_of_antisymm`:
   2-nonnegativity and 2-positivity of the curvature operator in terms of the Ricci contraction.
-* `twoNonnegCurvatureOperatorCone_eq_nonnegRicciCone`: the two cones agree.
-* `IsAlgebraicCurvature.scalar_eq_sectionalFinThree`: the scalar contraction is twice the
-  sum of the three cyclic sectional curvatures.
-* `IsBivectorSymmetric.ricci_reactionTensor_apply_self_finThree`: the Ricci reaction in an
-  arbitrary orthonormal basis has diagonal entries `(b - c)^2 + a(b + c) + 4 Ric₁₂²`, where
-  `Ric₁₂` is the complementary mixed entry.
-* `IsAlgebraicCurvature.sectionalFinThree_reactionTensor_of_ricci_diagonal` and
-  `IsAlgebraicCurvature.ricci_reactionTensor_apply_eq_zero_of_ricci_diagonal_finThree`:
+* {forward (full := TauCeti.FourTensor.twoNonnegCurvatureOperatorCone_eq_nonnegRicciCone)}`twoNonnegCurvatureOperatorCone_eq_nonnegRicciCone`:
+  the two cones agree.
+* {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.scalar_eq_sectionalFinThree)}`IsAlgebraicCurvature.scalar_eq_sectionalFinThree`:
+  the scalar contraction is twice the sum of the three cyclic sectional curvatures.
+* {forward (full := TauCeti.FourTensor.IsBivectorSymmetric.ricci_reactionTensor_apply_self_finThree)}`IsBivectorSymmetric.ricci_reactionTensor_apply_self_finThree`:
+  the Ricci reaction in an arbitrary orthonormal basis has diagonal entries
+  $`(b - c)^2 + a(b + c) + 4 \operatorname{Ric}_{12}^2`, where $`\operatorname{Ric}_{12}` is the
+  complementary mixed entry.
+* {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.sectionalFinThree_reactionTensor_of_ricci_diagonal)}`IsAlgebraicCurvature.sectionalFinThree_reactionTensor_of_ricci_diagonal`
+  and
+  {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.ricci_reactionTensor_apply_eq_zero_of_ricci_diagonal_finThree)}`IsAlgebraicCurvature.ricci_reactionTensor_apply_eq_zero_of_ricci_diagonal_finThree`:
   the reaction on a Ricci-diagonal basis preserves that diagonality and has cyclic sectional
-  components `2 (λ² + μν)`.
-* `IsBivectorSymmetric.ricci_reactionTensor_apply_self_of_ricci_apply_self_eq_zero` and
-  `IsBivectorSymmetric.ricci_reactionTensor_apply_self_nonneg_of_ricci_apply_self_eq_zero`:
-  Hamilton's formula and inequality for the reaction term at a null vector of the Ricci
-  contraction.
+  components $`2 (\lambda^2 + \mu\nu)`.
+* {forward (full := TauCeti.FourTensor.IsBivectorSymmetric.ricci_reactionTensor_apply_self_of_ricci_apply_self_eq_zero)}`IsBivectorSymmetric.ricci_reactionTensor_apply_self_of_ricci_apply_self_eq_zero`
+  and
+  {forward (full := TauCeti.FourTensor.IsBivectorSymmetric.ricci_reactionTensor_apply_self_nonneg_of_ricci_apply_self_eq_zero)}`IsBivectorSymmetric.ricci_reactionTensor_apply_self_nonneg_of_ricci_apply_self_eq_zero`:
+  Hamilton's formula and inequality for the reaction term at a null vector of the Ricci contraction.
 
 ## References
 
-* R. S. Hamilton, *Three-manifolds with positive Ricci curvature*, J. Differential Geom. 17
+* R. S. Hamilton, _Three-manifolds with positive Ricci curvature_, J. Differential Geom. 17
   (1982), 255–306.
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179.
-* P. Topping, *Lectures on the Ricci flow*, LMS Lecture Note Series 325, Cambridge University
+* P. Topping, _Lectures on the Ricci flow_, LMS Lecture Note Series 325, Cambridge University
   Press (2006), Chapter 9.
 -/
 
@@ -102,11 +114,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-! ### The curvature operator in a bivector basis -/
 
-/-- **The dimension-three identity.** For a bivector-symmetric four-tensor `r` on a space with an
-orthonormal basis `b` indexed by `Fin 3`, the matrix of the curvature operator in the orthonormal
-bivector basis `b 1 ∧ b 2, b 2 ∧ b 0, b 0 ∧ b 1` (see
-`Orthonormal.orthonormal_ιMulti_two_add_one_add_two`) is `(Scal / 2) I - Ric`:
-`⟪R (b (i + 1) ∧ b (i + 2)), b (j + 1) ∧ b (j + 2)⟫ = (Scal / 2) ⟪b i, b j⟫ - Ric(b i, b j)`. -/
+/-- *The dimension-three identity.* For a bivector-symmetric four-tensor {lean}`r` on a space with
+an orthonormal basis {lean}`b` indexed by {lean}`Fin 3`, the matrix of the curvature operator in the
+orthonormal bivector basis $`b 1 \land b 2, b 2 \land b 0, b 0 \land b 1` (see
+{name}`Orthonormal.orthonormal_ιMulti_two_add_one_add_two`) is
+$`(\operatorname{Scal} / 2) I - \operatorname{Ric}`:
+$`\langle R (b(i + 1) \land b(i + 2)), b(j + 1) \land b(j + 2) \rangle = (\operatorname{Scal} / 2) \langle b(i), b(j) \rangle - \operatorname{Ric}(b(i), b(j))`.
+-/
 theorem IsBivectorSymmetric.inner_curvatureEndomorphism_ιMulti_two_add_one_add_two
     {r : FourTensor V} (hr : IsBivectorSymmetric r) (b : OrthonormalBasis (Fin 3) ℝ V)
     (i j : Fin 3) :
@@ -137,16 +151,17 @@ theorem IsBivectorSymmetric.inner_curvatureEndomorphism_ιMulti_two_add_one_add_
 /-! ### Ricci curvature and pairs of bivectors -/
 
 omit [FiniteDimensional ℝ V] in
-/-- The vectors of an orthonormal basis indexed by `Fin 3`, listed as `![b 0, b 1, b 2]`, are
-orthonormal. -/
+/-- The vectors of an orthonormal basis indexed by {lean}`Fin 3`, listed as
+{lean}`![b 0, b 1, b 2]`, are orthonormal. -/
 private theorem orthonormal_vecCons_orthonormalBasis (b : OrthonormalBasis (Fin 3) ℝ V) :
     Orthonormal ℝ ![b 0, b 1, b 2] := by
   have h := b.orthonormal
   -- `FinVec.etaExpand ⇑b` unfolds to `![b 0, b 1, b 2]`.
   rwa [← FinVec.etaExpand_eq ⇑b] at h
 
-/-- In an orthonormal basis `b₀, b₁, b₂` of a three-dimensional space, the Ricci curvature of `b₀`
-is the sum of the values of the curvature operator on `b₀ ∧ b₁` and `b₀ ∧ b₂`. -/
+/-- In an orthonormal basis $`b_0, b_1, b_2` of a three-dimensional space, the Ricci curvature of
+$`b_0` is the sum of the values of the curvature operator on $`b_0 \land b_1` and $`b_0 \land b_2`.
+-/
 private theorem inner_add_inner_eq_ricci_of_antisymm {r : FourTensor V}
     (h₁ : ∀ u v z w, r ![u, v, z, w] = -r ![v, u, z, w])
     (h₂ : ∀ u v z w, r ![u, v, z, w] = -r ![u, v, w, z]) (b : OrthonormalBasis (Fin 3) ℝ V) :
@@ -161,8 +176,9 @@ private theorem inner_add_inner_eq_ricci_of_antisymm {r : FourTensor V}
     inner_curvatureEndomorphism_ιMulti_of_antisymm h₁ h₂,
     inner_curvatureEndomorphism_ιMulti_of_antisymm h₁ h₂, zero_add]
 
-/-- In dimension three, the Ricci curvature `Ric(e, e)` of every unit vector `e` is the sum
-`⟪R ω₁, ω₁⟫ + ⟪R ω₂, ω₂⟫` of the curvature operator over some orthonormal pair of bivectors. -/
+/-- In dimension three, the Ricci curvature $`\operatorname{Ric}(e, e)` of every unit vector
+{lean}`e` is the sum $`\langle R \omega_1, \omega_1 \rangle + \langle R \omega_2, \omega_2 \rangle`
+of the curvature operator over some orthonormal pair of bivectors. -/
 theorem exists_orthonormal_inner_curvatureEndomorphism_add_inner_eq_ricci_of_antisymm
     (hV : finrank ℝ V = 3) {r : FourTensor V}
     (h₁ : ∀ u v z w, r ![u, v, z, w] = -r ![v, u, z, w])
@@ -173,8 +189,10 @@ theorem exists_orthonormal_inner_curvatureEndomorphism_add_inner_eq_ricci_of_ant
   exact ⟨_, _, exteriorPower.orthonormal_ιMulti_two_of_orthonormal
     (orthonormal_vecCons_orthonormalBasis b), inner_add_inner_eq_ricci_of_antisymm h₁ h₂ b⟩
 
-/-- In dimension three, the sum `⟪R ω₁, ω₁⟫ + ⟪R ω₂, ω₂⟫` of the curvature operator over an
-orthonormal pair of bivectors is the Ricci curvature `Ric(e, e)` of some unit vector `e`. -/
+/-- In dimension three, the sum
+$`\langle R \omega_1, \omega_1 \rangle + \langle R \omega_2, \omega_2 \rangle` of the curvature
+operator over an orthonormal pair of bivectors is the Ricci curvature $`\operatorname{Ric}(e, e)` of
+some unit vector $`e`. -/
 theorem exists_norm_eq_one_inner_curvatureEndomorphism_add_inner_eq_ricci_of_antisymm
     (hV : finrank ℝ V = 3) {r : FourTensor V}
     (h₁ : ∀ u v z w, r ![u, v, z, w] = -r ![v, u, z, w])
@@ -216,9 +234,9 @@ theorem exists_norm_eq_one_inner_curvatureEndomorphism_add_inner_eq_ricci_of_ant
 
 /-! ### 2-nonnegativity and 2-positivity -/
 
-/-- In dimension three, the curvature operator of a pair-antisymmetric four-tensor is
-2-nonnegative, `⟪R ω₁, ω₁⟫ + ⟪R ω₂, ω₂⟫ ≥ 0` for every orthonormal pair of bivectors, exactly
-when its Ricci contraction is nonnegative. -/
+/-- In dimension three, the curvature operator of a pair-antisymmetric four-tensor is 2-nonnegative,
+$`\langle R \omega_1, \omega_1 \rangle + \langle R \omega_2, \omega_2 \rangle \ge 0` for every
+orthonormal pair of bivectors, exactly when its Ricci contraction is nonnegative. -/
 theorem forall_inner_curvatureEndomorphism_add_inner_nonneg_iff_forall_ricci_nonneg_of_antisymm
     (hV : finrank ℝ V = 3) {r : FourTensor V}
     (h₁ : ∀ u v z w, r ![u, v, z, w] = -r ![v, u, z, w])
@@ -239,8 +257,8 @@ theorem forall_inner_curvatureEndomorphism_add_inner_nonneg_iff_forall_ricci_non
     exact he ▸ h e
 
 /-- In dimension three, the curvature operator of a pair-antisymmetric four-tensor is 2-positive,
-`⟪R ω₁, ω₁⟫ + ⟪R ω₂, ω₂⟫ > 0` for every orthonormal pair of bivectors, exactly when its Ricci
-contraction is positive definite. -/
+$`\langle R \omega_1, \omega_1 \rangle + \langle R \omega_2, \omega_2 \rangle > 0` for every
+orthonormal pair of bivectors, exactly when its Ricci contraction is positive definite. -/
 theorem forall_inner_curvatureEndomorphism_add_inner_pos_iff_forall_ricci_pos_of_antisymm
     (hV : finrank ℝ V = 3) {r : FourTensor V}
     (h₁ : ∀ u v z w, r ![u, v, z, w] = -r ![v, u, z, w])
@@ -287,9 +305,9 @@ private theorem IsBivectorSymmetric.ricci_reactionTensor_apply_self_zero
     hac.swap_first_last (b 2) (b 1) (b 2) (b 1), hr.swap_pairs (b 0) (b 2) (b 0) (b 1)]
   ring
 
-/-- In any three-dimensional orthonormal basis, the diagonal Ricci reaction in direction `i`
-is `(b - c)^2 + a * (b + c) + 4 * d^2`, where `a` is the Ricci entry in that direction,
-`b` and `c` are the other diagonal entries, and `d` is their mixed Ricci entry. -/
+/-- In any three-dimensional orthonormal basis, the diagonal Ricci reaction in direction {lean}`i`
+is $`(b - c)^2 + a \cdot (b + c) + 4 \cdot d^2`, where $`a` is the Ricci entry in that direction,
+$`b` and $`c` are the other diagonal entries, and $`d` is their mixed Ricci entry. -/
 theorem IsBivectorSymmetric.ricci_reactionTensor_apply_self_finThree
     {r : FourTensor V} (hr : IsBivectorSymmetric r) (e : OrthonormalBasis (Fin 3) ℝ V)
     (i : Fin 3) :
@@ -303,10 +321,11 @@ theorem IsBivectorSymmetric.ricci_reactionTensor_apply_self_finThree
   simpa only [h, add_zero] using
     hr.ricci_reactionTensor_apply_self_zero (e.reindex (Equiv.addLeft i).symm)
 
-/-- **Hamilton's formula.** For a bivector-symmetric tensor `r` and an orthonormal basis
-`b₀, b₁, b₂` of a three-dimensional space with `Ric(b₀, b₀) = 0`, the Ricci contraction of the
-reaction term `Q(r)` at `b₀` is
-`Ric(Q(r))(b₀, b₀) = (Ric(b₁, b₁) - Ric(b₂, b₂))² + 4 Ric(b₁, b₂)²`. -/
+/-- *Hamilton's formula.* For a bivector-symmetric tensor {lean}`r` and an orthonormal basis
+$`b_0, b_1, b_2` of a three-dimensional space with $`\operatorname{Ric}(b_0, b_0) = 0`, the Ricci
+contraction of the reaction term $`Q(r)` at $`b_0` is
+$`\operatorname{Ric}(Q(r))(b_0, b_0) = (\operatorname{Ric}(b_1, b_1) - \operatorname{Ric}(b_2, b_2))^2 + 4 \operatorname{Ric}(b_1, b_2)^2`.
+-/
 theorem IsBivectorSymmetric.ricci_reactionTensor_apply_self_of_ricci_apply_self_eq_zero
     {r : FourTensor V} (hr : IsBivectorSymmetric r) (b : OrthonormalBasis (Fin 3) ℝ V)
     (h₀ : ricci r (b 0) (b 0) = 0) :
@@ -314,9 +333,9 @@ theorem IsBivectorSymmetric.ricci_reactionTensor_apply_self_of_ricci_apply_self_
       (ricci r (b 1) (b 1) - ricci r (b 2) (b 2)) ^ 2 + 4 * ricci r (b 1) (b 2) ^ 2 := by
   simpa [h₀] using hr.ricci_reactionTensor_apply_self_finThree b 0
 
-/-- **Hamilton's inequality.** In dimension three, at every null vector `e` of the Ricci
-contraction of a bivector-symmetric tensor `r`, the reaction term has nonnegative Ricci
-curvature: `Ric(Q(r))(e, e) ≥ 0`. -/
+/-- *Hamilton's inequality.* In dimension three, at every null vector {lean}`e` of the Ricci
+contraction of a bivector-symmetric tensor {lean}`r`, the reaction term has nonnegative Ricci
+curvature: $`\operatorname{Ric}(Q(r))(e, e) \ge 0`. -/
 theorem IsBivectorSymmetric.ricci_reactionTensor_apply_self_nonneg_of_ricci_apply_self_eq_zero
     (hV : finrank ℝ V = 3) {r : FourTensor V} (hr : IsBivectorSymmetric r) {e : V}
     (he : ricci r e e = 0) : 0 ≤ ricci (FourTensor.reactionTensor r) e e := by
@@ -335,14 +354,14 @@ theorem IsBivectorSymmetric.ricci_reactionTensor_apply_self_nonneg_of_ricci_appl
 /-! ### The reaction in a Ricci-diagonal basis -/
 
 omit [FiniteDimensional ℝ V] in
-/-- Continuous linear evaluation on the cyclic coordinate plane opposite basis index `i`. -/
+/-- Continuous linear evaluation on the cyclic coordinate plane opposite basis index {lean}`i`. -/
 def sectionalFinThreeCLM (e : OrthonormalBasis (Fin 3) ℝ V) (i : Fin 3) :
     FourTensor V →L[ℝ] ℝ :=
   ContinuousMultilinearMap.apply ℝ (fun _ : Fin 4 ↦ V) ℝ
     ![e (i + 1), e (i + 2), e (i + 1), e (i + 2)]
 
 omit [FiniteDimensional ℝ V] in
-/-- The sectional curvature of the cyclic coordinate plane opposite basis index `i`. -/
+/-- The sectional curvature of the cyclic coordinate plane opposite basis index {lean}`i`. -/
 def sectionalFinThree (r : FourTensor V) (e : OrthonormalBasis (Fin 3) ℝ V)
     (i : Fin 3) : ℝ :=
   sectionalFinThreeCLM e i r

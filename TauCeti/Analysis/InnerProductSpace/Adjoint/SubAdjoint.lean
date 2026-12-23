@@ -7,20 +7,27 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Entries of `A - A†`
+# Entries of $`A - A^\dagger`
 
-For a bounded operator `A` on a Hilbert space, the antisymmetrized entry
-`⟪e, A w⟫ - ⟪A e, w⟫` is the entry `⟪e, (A - A†) w⟫` of `A - A†`
-(`ContinuousLinearMap.inner_apply_sub_inner_apply_eq_inner_sub_adjoint`), so it is bounded by
-`‖A - A†‖ ‖e‖ ‖w‖` (`ContinuousLinearMap.norm_inner_apply_sub_inner_apply_le`).
+For a bounded operator $`A` on a Hilbert space, the antisymmetrized entry
+$`\langle e, A(w)\rangle - \langle A(e), w\rangle` is the entry
+$`\langle e, (A - A^\dagger)(w)\rangle` of $`A - A^\dagger`
+({forward}`ContinuousLinearMap.inner_apply_sub_inner_apply_eq_inner_sub_adjoint`), so it is bounded
+by $`\|A - A^\dagger\| \, \|e\| \, \|w\|`
+({forward}`ContinuousLinearMap.norm_inner_apply_sub_inner_apply_le`).
 
-For a function `U` with values in the operators on a real inner product space and unit vectors
-`e` and `w`, the antisymmetrized entry `x ↦ ⟪e, U x w⟫ - ⟪w, U x e⟫`, regarded as a complex
-function, therefore has `Lᵖ` norm at most that of `x ↦ U x - (U x)†`
-(`MeasureTheory.MemLp.eLpNorm_compLp_sub_compLp_le`). When `U` is the derivative of a vector field
-`u`, these are the entries `∂_w uₑ - ∂ₑ u_w` of the vorticity tensor of `u`.
+For a function $`U` with values in the operators on a real inner product space and unit vectors $`e`
+and $`w`, the antisymmetrized entry
+$`x \mapsto \langle e, U(x)(w)\rangle - \langle w, U(x)(e)\rangle`, regarded as a complex function,
+therefore has $`L^p` norm at most that of $`x \mapsto U(x) - U(x)^\dagger`
+({forward}`MeasureTheory.MemLp.eLpNorm_compLp_sub_compLp_le`). When $`U` is the derivative of a
+vector field $`u`, these are the entries $`\partial_w u_e - \partial_e u_w` of the vorticity tensor
+of $`u`.
 -/
 
 public section
@@ -32,13 +39,14 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
 
-/-- The antisymmetrized entry `⟪e, A w⟫ - ⟪A e, w⟫` of an operator is the entry of `A - A†`. -/
+/-- The antisymmetrized entry $`\langle e, A(w)\rangle - \langle A(e), w\rangle` of an operator is
+the entry of $`A - A^\dagger`. -/
 theorem inner_apply_sub_inner_apply_eq_inner_sub_adjoint (A : E →L[𝕜] E) (e w : E) :
     ⟪e, A w⟫_𝕜 - ⟪A e, w⟫_𝕜 = ⟪e, (A - adjoint A) w⟫_𝕜 := by
   rw [sub_apply, inner_sub_right, adjoint_inner_right]
 
-/-- The antisymmetrized entry `⟪e, A w⟫ - ⟪A e, w⟫` of an operator is bounded by the operator norm
-of `A - A†`. -/
+/-- The antisymmetrized entry $`\langle e, A(w)\rangle - \langle A(e), w\rangle` of an operator is
+bounded by the operator norm of $`A - A^\dagger`. -/
 theorem norm_inner_apply_sub_inner_apply_le (A : E →L[𝕜] E) (e w : E) :
     ‖⟪e, A w⟫_𝕜 - ⟪A e, w⟫_𝕜‖ ≤ ‖A - adjoint A‖ * ‖e‖ * ‖w‖ := by
   rw [inner_apply_sub_inner_apply_eq_inner_sub_adjoint]
@@ -53,9 +61,10 @@ namespace MeasureTheory.MemLp
 variable {α E : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [CompleteSpace E] {q : ℝ≥0∞} {U : α → E →L[ℝ] E}
 
-/-- For `U ∈ L^q` with values in the operators on a real inner product space and unit vectors `e`
-and `w`, the antisymmetrized entry `⟪e, U w⟫ - ⟪w, U e⟫` of `U`, regarded as a complex function,
-has `Lᵖ` norm at most that of `U - U†`, for every `p`. -/
+/-- For $`U \in L^q` with values in the operators on a real inner product space and unit vectors
+{lean}`e` and {lean}`w`, the antisymmetrized entry
+$`\langle e, U(w)\rangle - \langle w, U(e)\rangle` of {lean}`U`, regarded as a complex function, has
+$`L^p` norm at most that of $`U - U^\dagger`, for every {lean}`p`. -/
 theorem eLpNorm_compLp_sub_compLp_le (hU : MemLp U q μ) {e w : E} (he : ‖e‖ = 1) (hw : ‖w‖ = 1)
     (p : ℝ≥0∞) :
     eLpNorm (((Complex.ofRealCLM ∘L innerSL ℝ e) ∘L apply ℝ E w).compLp (hU.toLp U) -

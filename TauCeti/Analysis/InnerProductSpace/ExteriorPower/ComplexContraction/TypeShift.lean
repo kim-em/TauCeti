@@ -8,33 +8,39 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ExteriorPower.ComplexContraction.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.AlmostComplexType
 public import TauCeti.RingTheory.KoszulComplex.LieMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex wedge and contraction shift the exterior type
 
-Let `V` be a real inner product space and `f` an endomorphism of `V`, such as an orthogonal
-complex structure `J`. Its complexified derivation action on `ℂ ⊗[ℝ] ⋀[ℝ]^n V` satisfies Leibniz
-rules with exterior multiplication `e_θ` (`TauCeti.complexWedgeLeft`) and, for skew-adjoint `f`,
-with contraction `i_θ` (`TauCeti.complexContraction`):
+Let $`V` be a real inner product space and $`f` an endomorphism of $`V`, such as an orthogonal
+complex structure $`J`. Its complexified derivation action on
+$`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge^n_{\mathbb{R}} V` satisfies Leibniz rules with exterior
+multiplication $`e_{\theta}` ({name}`TauCeti.complexWedgeLeft`) and, for skew-adjoint $`f`, with
+contraction $`i_{\theta}` ({name}`TauCeti.complexContraction`):
 
-* `TauCeti.lieMap_baseChange_complexWedgeLeft`: `D (θ ∧ x) = f θ ∧ x + θ ∧ D x`;
-* `TauCeti.lieMap_baseChange_complexContraction`: `D (i_θ y) = i_θ (D y) + i_{f θ} y`.
+* {forward}`TauCeti.lieMap_baseChange_complexWedgeLeft`:
+  $`D (\theta \land x) = f \theta \land x + \theta \land D x`;
+* {forward}`TauCeti.lieMap_baseChange_complexContraction`:
+  $`D(i_{\theta}(y)) = i_{\theta}(D(y)) + i_{f(\theta)}(y)`.
 
-They come from the real Leibniz rules `exteriorPower.lieMap_wedgeLeft` and
-`exteriorPower.lieMap_koszulDifferential`. Hence wedge and contraction by an eigenvector of `f`
-shift eigenvalues (`TauCeti.complexWedgeLeft_mem_eigenspace_lieMap`,
-`TauCeti.complexContraction_mem_eigenspace_lieMap`; contraction shifts by the conjugate
-eigenvalue, being conjugate-linear in `θ`). For the type decomposition
-(`exteriorPower.typeSubmodule`): exterior multiplication by a vector of type `(1,0)` raises the
-type `(p,q)` to `(p + 1, q)`, and by a vector of type `(0,1)` to `(p, q + 1)`; contraction lowers
-it correspondingly (`TauCeti.complexWedgeLeft_mem_typeSubmodule_add_one_left` and its
-companions, special cases of `TauCeti.complexWedgeLeft_mem_typeSubmodule` and
-`TauCeti.complexContraction_mem_typeSubmodule`).
+They come from the real Leibniz rules {name}`exteriorPower.lieMap_wedgeLeft` and
+{name}`exteriorPower.lieMap_koszulDifferential`. Hence wedge and contraction by an eigenvector of
+$`f` shift eigenvalues ({forward}`TauCeti.complexWedgeLeft_mem_eigenspace_lieMap`,
+{forward}`TauCeti.complexContraction_mem_eigenspace_lieMap`; contraction shifts by the conjugate
+eigenvalue, being conjugate-linear in $`\theta`). For the type decomposition
+({name}`exteriorPower.typeSubmodule`): exterior multiplication by a vector of type $`(1,0)` raises
+the type $`(p,q)` to $`(p + 1, q)`, and by a vector of type $`(0,1)` to $`(p, q + 1)`; contraction
+lowers it correspondingly ({forward}`TauCeti.complexWedgeLeft_mem_typeSubmodule_add_one_left` and
+its companions, special cases of {forward}`TauCeti.complexWedgeLeft_mem_typeSubmodule` and
+{forward}`TauCeti.complexContraction_mem_typeSubmodule`).
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Section 1.2.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter VI, §5.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Section 1.2.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter VI, §5.
 -/
 
 public section
@@ -48,8 +54,9 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- **The Leibniz rule for complex exterior multiplication**: the complexified derivation action
-`D` of an endomorphism `f` satisfies `D (θ ∧ x) = f θ ∧ x + θ ∧ D x`. -/
+/-- *The Leibniz rule for complex exterior multiplication*: the complexified derivation action $`D`
+of an endomorphism {lean}`f` satisfies $`D (\theta \land x) = f \theta \land x + \theta \land D x`.
+-/
 theorem lieMap_baseChange_complexWedgeLeft (f : Module.End ℝ V) (n : ℕ) (θ : ℂ ⊗[ℝ] V)
     (x : ℂ ⊗[ℝ] ⋀[ℝ]^n V) :
     (lieMap (n + 1) f).baseChange ℂ (complexWedgeLeft n θ x) =
@@ -67,9 +74,9 @@ theorem lieMap_baseChange_complexWedgeLeft (f : Module.End ℝ V) (n : ℕ) (θ 
     | tmul d x =>
       simp [lieMap_wedgeLeft, TensorProduct.tmul_add, TensorProduct.smul_tmul']
 
-/-- If `θ` is a `w`-eigenvector of the complexification of an endomorphism `f` and `x` is a
-`μ`-eigenvector of the complexified derivation action of `f`, then `θ ∧ x` is a
-`(w + μ)`-eigenvector of that action. -/
+/-- If {lean}`θ` is a {lean}`w`-eigenvector of the complexification of an endomorphism {lean}`f` and
+{lean}`x` is a {lean}`μ`-eigenvector of the complexified derivation action of {lean}`f`, then
+$`\theta \land x` is a $`(w + \mu)`-eigenvector of that action. -/
 theorem complexWedgeLeft_mem_eigenspace_lieMap {f : Module.End ℝ V} {n : ℕ} {θ : ℂ ⊗[ℝ] V}
     {x : ℂ ⊗[ℝ] ⋀[ℝ]^n V} {w μ : ℂ} (hθ : θ ∈ Module.End.eigenspace (f.baseChange ℂ) w)
     (hx : x ∈ Module.End.eigenspace ((lieMap n f).baseChange ℂ) μ) :
@@ -78,9 +85,10 @@ theorem complexWedgeLeft_mem_eigenspace_lieMap {f : Module.End ℝ V} {n : ℕ} 
   rw [lieMap_baseChange_complexWedgeLeft, hθ, hx]
   simp [add_smul]
 
-/-- Exterior multiplication by a `w`-eigenvector of the complexification of `f` sends the vectors
-of type `(p,q)` (`exteriorPower.typeSubmodule`) to vectors of type `(p',q')`, provided the
-eigenvalues and degrees match: `w + (p - q) i = (p' - q') i` and `p' + q' = p + q + 1`. -/
+/-- Exterior multiplication by a {lean}`w`-eigenvector of the complexification of {lean}`f` sends
+the vectors of type $`(p,q)` ({name}`exteriorPower.typeSubmodule`) to vectors of type $`(p',q')`,
+provided the eigenvalues and degrees match: $`w + (p - q) i = (p' - q') i` and
+$`p' + q' = p + q + 1`. -/
 theorem complexWedgeLeft_mem_typeSubmodule {f : Module.End ℝ V} {n p q p' q' : ℕ}
     {θ : ℂ ⊗[ℝ] V} {w : ℂ} (hθ : θ ∈ Module.End.eigenspace (f.baseChange ℂ) w)
     (hw : w + ((p : ℂ) - q) * Complex.I = ((p' : ℂ) - q') * Complex.I)
@@ -93,26 +101,27 @@ theorem complexWedgeLeft_mem_typeSubmodule {f : Module.End ℝ V} {n p q p' q' :
   · rw [typeSubmodule_eq_bot h, Submodule.mem_bot] at hx
     simp [hx]
 
-/-- Exterior multiplication by a vector of type `(1,0)`, an `I`-eigenvector of the
-complexification of `f`, sends the vectors of type `(p,q)` (`exteriorPower.typeSubmodule`) to
-vectors of type `(p + 1, q)`. -/
+/-- Exterior multiplication by a vector of type $`(1,0)`, an $`I`-eigenvector of the
+complexification of {lean}`f`, sends the vectors of type $`(p,q)`
+({name}`exteriorPower.typeSubmodule`) to vectors of type $`(p + 1, q)`. -/
 theorem complexWedgeLeft_mem_typeSubmodule_add_one_left {f : Module.End ℝ V} {n p q : ℕ}
     {θ : ℂ ⊗[ℝ] V} (hθ : θ ∈ Module.End.eigenspace (f.baseChange ℂ) Complex.I)
     {x : ℂ ⊗[ℝ] ⋀[ℝ]^n V} (hx : x ∈ typeSubmodule n f p q) :
     complexWedgeLeft n θ x ∈ typeSubmodule (n + 1) f (p + 1) q :=
   complexWedgeLeft_mem_typeSubmodule hθ (by push_cast; ring) (by omega) hx
 
-/-- Exterior multiplication by a vector of type `(0,1)`, a `-I`-eigenvector of the
-complexification of `f`, sends the vectors of type `(p,q)` (`exteriorPower.typeSubmodule`) to
-vectors of type `(p, q + 1)`. -/
+/-- Exterior multiplication by a vector of type $`(0,1)`, a $`-I`-eigenvector of the
+complexification of {lean}`f`, sends the vectors of type $`(p,q)`
+({name}`exteriorPower.typeSubmodule`) to vectors of type $`(p, q + 1)`. -/
 theorem complexWedgeLeft_mem_typeSubmodule_add_one_right {f : Module.End ℝ V} {n p q : ℕ}
     {θ : ℂ ⊗[ℝ] V} (hθ : θ ∈ Module.End.eigenspace (f.baseChange ℂ) (-Complex.I))
     {x : ℂ ⊗[ℝ] ⋀[ℝ]^n V} (hx : x ∈ typeSubmodule n f p q) :
     complexWedgeLeft n θ x ∈ typeSubmodule (n + 1) f p (q + 1) :=
   complexWedgeLeft_mem_typeSubmodule hθ (by push_cast; ring) (by omega) hx
 
-/-- **The Leibniz rule for complex contraction**: for a skew-adjoint endomorphism `f`, the
-complexified derivation action `D` of `f` satisfies `D (i_θ y) = i_θ (D y) + i_{f θ} y`. -/
+/-- *The Leibniz rule for complex contraction*: for a skew-adjoint endomorphism {lean}`f`, the
+complexified derivation action $`D` of {lean}`f` satisfies
+$`D(i_{\theta}(y)) = i_{\theta}(D(y)) + i_{f(\theta)}(y)`. -/
 theorem lieMap_baseChange_complexContraction {f : V →ₗ[ℝ] V}
     (hf : ∀ v w, ⟪f v, w⟫ = -⟪v, f w⟫) (n : ℕ) (θ : ℂ ⊗[ℝ] V) (y : ℂ ⊗[ℝ] ⋀[ℝ]^(n + 1) V) :
     (lieMap n f).baseChange ℂ (complexContraction n θ y) =
@@ -133,9 +142,10 @@ theorem lieMap_baseChange_complexContraction {f : V →ₗ[ℝ] V}
       simp [lieMap_koszulDifferential, hφ, TensorProduct.tmul_add,
         sub_eq_add_neg, TensorProduct.smul_tmul']
 
-/-- If `θ` is a `w`-eigenvector of the complexification of a skew-adjoint endomorphism `f` and
-`y` is a `μ`-eigenvector of the complexified derivation action of `f`, then `i_θ y` is a
-`(μ + conj w)`-eigenvector of that action. -/
+/-- If {lean}`θ` is a {lean}`w`-eigenvector of the complexification of a skew-adjoint endomorphism
+{lean}`f` and {lean}`y` is a {lean}`μ`-eigenvector of the complexified derivation action of
+{lean}`f`, then $`i_{\theta} y` is a $`(\mu + \operatorname{conj}(w))`-eigenvector of that action.
+-/
 theorem complexContraction_mem_eigenspace_lieMap {f : V →ₗ[ℝ] V}
     (hf : ∀ v w, ⟪f v, w⟫ = -⟪v, f w⟫) {n : ℕ} {θ : ℂ ⊗[ℝ] V} {y : ℂ ⊗[ℝ] ⋀[ℝ]^(n + 1) V}
     {w μ : ℂ} (hθ : θ ∈ Module.End.eigenspace (f.baseChange ℂ) w)
@@ -146,9 +156,10 @@ theorem complexContraction_mem_eigenspace_lieMap {f : V →ₗ[ℝ] V}
   rw [lieMap_baseChange_complexContraction hf, hθ, hy]
   simp [add_smul]
 
-/-- Contraction by a `w`-eigenvector of the complexification of a skew-adjoint `f` sends the
-vectors of type `(p,q)` (`exteriorPower.typeSubmodule`) to vectors of type `(p',q')`, provided the
-eigenvalues and degrees match: `(p - q) i + conj w = (p' - q') i` and `p + q = p' + q' + 1`. -/
+/-- Contraction by a {lean}`w`-eigenvector of the complexification of a skew-adjoint {lean}`f` sends
+the vectors of type $`(p,q)` ({name}`exteriorPower.typeSubmodule`) to vectors of type $`(p',q')`,
+provided the eigenvalues and degrees match: $`(p - q)(i) + \operatorname{conj}(w) = (p' - q')(i)`
+and $`p + q = p' + q' + 1`. -/
 theorem complexContraction_mem_typeSubmodule {f : V →ₗ[ℝ] V}
     (hf : ∀ v w, ⟪f v, w⟫ = -⟪v, f w⟫) {n p q p' q' : ℕ} {θ : ℂ ⊗[ℝ] V} {w : ℂ}
     (hθ : θ ∈ Module.End.eigenspace (f.baseChange ℂ) w)
@@ -163,9 +174,9 @@ theorem complexContraction_mem_typeSubmodule {f : V →ₗ[ℝ] V}
   · rw [typeSubmodule_eq_bot (by omega), Submodule.mem_bot] at hy
     simp [hy]
 
-/-- Contraction by a vector of type `(1,0)`, an `I`-eigenvector of the complexification of a
-skew-adjoint `f`, sends the vectors of type `(p + 1, q)` (`exteriorPower.typeSubmodule`) to
-vectors of type `(p, q)`. -/
+/-- Contraction by a vector of type $`(1,0)`, an $`I`-eigenvector of the complexification of a
+skew-adjoint {lean}`f`, sends the vectors of type $`(p + 1, q)`
+({name}`exteriorPower.typeSubmodule`) to vectors of type $`(p, q)`. -/
 theorem complexContraction_mem_typeSubmodule_of_add_one_left {f : V →ₗ[ℝ] V}
     (hf : ∀ v w, ⟪f v, w⟫ = -⟪v, f w⟫) {n p q : ℕ} {θ : ℂ ⊗[ℝ] V}
     (hθ : θ ∈ Module.End.eigenspace (f.baseChange ℂ) Complex.I)
@@ -174,9 +185,9 @@ theorem complexContraction_mem_typeSubmodule_of_add_one_left {f : V →ₗ[ℝ] 
   complexContraction_mem_typeSubmodule hf hθ (by rw [Complex.conj_I]; push_cast; ring)
     (by omega) hy
 
-/-- Contraction by a vector of type `(0,1)`, a `-I`-eigenvector of the complexification of a
-skew-adjoint `f`, sends the vectors of type `(p, q + 1)` (`exteriorPower.typeSubmodule`) to
-vectors of type `(p, q)`. -/
+/-- Contraction by a vector of type $`(0,1)`, a $`-I`-eigenvector of the complexification of a
+skew-adjoint {lean}`f`, sends the vectors of type $`(p, q + 1)`
+({name}`exteriorPower.typeSubmodule`) to vectors of type $`(p, q)`. -/
 theorem complexContraction_mem_typeSubmodule_of_add_one_right {f : V →ₗ[ℝ] V}
     (hf : ∀ v w, ⟪f v, w⟫ = -⟪v, f w⟫) {n p q : ℕ} {θ : ℂ ⊗[ℝ] V}
     (hθ : θ ∈ Module.End.eigenspace (f.baseChange ℂ) (-Complex.I))

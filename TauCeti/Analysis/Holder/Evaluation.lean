@@ -10,36 +10,40 @@ public import TauCeti.Analysis.Holder.Normed
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating a family of Hölder functions at a moving point
 
-Let `s` be a subset of a real normed space `V`, let `Ψ : P → C^{0,α}(s, Y)` be a family of bounded
-`α`-Hölder functions (`TauCeti.HolderSpace`) depending on a parameter `p` in a real normed space
-`P`, and let `u p w = Ψ p w` for `w ∈ s`. Evaluation at a fixed point is a continuous linear map,
-so for each fixed `w` the map `p ↦ u p w` is as regular as `Ψ`. This file shows how regular the
-map `(p, w) ↦ u p w` is jointly. For `α > 0` the evaluations depend Hölder continuously on the
-point in the operator norm (`TauCeti.HolderSpace.holderWith_evalCLM`), and this is the only input
-to the differentiability statements beyond the regularity of `Ψ` and of the slices `u p`.
+Let $`s` be a subset of a real normed space $`V`, let $`\Psi : P \to C^{0,\alpha}(s, Y)` be a family
+of bounded $`\alpha`-Hölder functions ({name}`TauCeti.HolderSpace`) depending on a parameter $`p` in
+a real normed space $`P`, and let $`u p w = \Psi p w` for $`w \in s`. Evaluation at a fixed point is
+a continuous linear map, so for each fixed $`w` the map $`p \mapsto u p w` is as regular as $`\Psi`.
+This file shows how regular the map $`(p, w) \mapsto u p w` is jointly. For $`\alpha > 0` the
+evaluations depend Hölder continuously on the point in the operator norm
+({name}`TauCeti.HolderSpace.holderWith_evalCLM`), and this is the only input to the
+differentiability statements beyond the regularity of $`\Psi` and of the slices $`u p`.
 
-* **Continuity.** If `Ψ` is continuous on `t`, then `(p, w) ↦ u p w` is continuous on `t ×ˢ s`
-  (`TauCeti.HolderSpace.continuousOn_uncurry_of_apply_eq`), for any exponent; this needs only a
-  topology on the parameter space and a metric on `V`.
-* **Differentiability.** If `Ψ` has derivative `Ψ'` at `p` and the slice `u p` has derivative `D`
-  at a point `w` of the interior of `s`, then `(p, w) ↦ u p w` has derivative
-  `(h, k) ↦ (Ψ' h)(w) + D k` at `(p, w)`
-  (`TauCeti.HolderSpace.hasFDerivAt_uncurry_of_apply_eq`). The only term not controlled by the
-  two partial derivatives is `(Ψ' h)(w + k) - (Ψ' h)(w)`, of norm at most `‖Ψ'‖ ‖h‖ ‖k‖^α`, which
-  is `o(‖(h, k)‖)` because `α > 0`.
-* **Continuous differentiability.** If `Ψ` is `C¹` at `p` and the slices are differentiable near
-  `(p, w)` with derivatives depending continuously on `(p, w)`, then `(p, w) ↦ u p w` is `C¹` at
-  `(p, w)` (`TauCeti.HolderSpace.contDiffAt_one_uncurry_of_apply_eq`). When the derivatives of
-  the slices are themselves the values of a continuous family of Hölder functions, their joint
-  continuity is the continuity statement above.
+* *Continuity.* If $`\Psi` is continuous on $`t`, then $`(p, w) \mapsto u p w` is continuous on
+  {forward_lean}`t ×ˢ s` ({forward}`TauCeti.HolderSpace.continuousOn_uncurry_of_apply_eq`), for any
+  exponent; this needs only a topology on the parameter space and a metric on $`V`.
+* *Differentiability.* If $`\Psi` has derivative $`\Psi'` at $`p` and the slice $`u p` has
+  derivative $`D` at a point $`w` of the interior of $`s`, then $`(p, w) \mapsto u p w` has
+  derivative $`(h, k) \mapsto (\Psi' h)(w) + D k` at $`(p, w)`
+  ({forward}`TauCeti.HolderSpace.hasFDerivAt_uncurry_of_apply_eq`). The only term not controlled by
+  the two partial derivatives is $`(\Psi' h)(w + k) - (\Psi' h)(w)`, of norm at most
+  $`\|\Psi'\| \|h\| \|k\|^{\alpha}`, which is $`o(\|(h, k)\|)` because $`\alpha > 0`.
+* *Continuous differentiability.* If $`\Psi` is $`C^1` at $`p` and the slices are differentiable
+  near $`(p, w)` with derivatives depending continuously on $`(p, w)`, then $`(p, w) \mapsto u p w`
+  is $`C^1` at $`(p, w)` ({forward}`TauCeti.HolderSpace.contDiffAt_one_uncurry_of_apply_eq`). When
+  the derivatives of the slices are themselves the values of a continuous family of Hölder
+  functions, their joint continuity is the continuity statement above.
 
-The differentiability statements need `α > 0`: for `α = 0` the space contains every bounded
-continuous function, and evaluations at distinct points are not close in the operator norm, however
-close the points are.
+The differentiability statements need $`\alpha > 0`: for $`\alpha = 0` the space contains every
+bounded continuous function, and evaluations at distinct points are not close in the operator norm,
+however close the points are.
 
 Families of solutions of elliptic equations, such as pseudoholomorphic discs, are produced by the
 implicit function theorem as smooth families of Hölder fields; these results turn them into jointly
@@ -57,10 +61,10 @@ namespace TauCeti
 
 namespace HolderSpace
 
-/-- **Joint continuity of a continuous family of Hölder functions.** If `Ψ` is continuous on `t`
-and `u p w = Ψ p w` for `p ∈ t` and `w ∈ s`, then `(p, w) ↦ u p w` is continuous on `t ×ˢ s`.
-This needs no positivity of the exponent: it is the joint continuity of evaluation on bounded
-continuous functions. -/
+/-- *Joint continuity of a continuous family of Hölder functions.* If {lean}`Ψ` is continuous on
+{lean}`t` and $`u p w = \Psi p w` for $`p \in t` and $`w \in s`, then $`(p, w) \mapsto u p w` is
+continuous on {lean}`t ×ˢ s`. This needs no positivity of the exponent: it is the joint continuity
+of evaluation on bounded continuous functions. -/
 theorem continuousOn_uncurry_of_apply_eq {α : ℝ≥0} {P V Y : Type*} [TopologicalSpace P]
     [MetricSpace V] [NormedAddCommGroup Y] [NormedSpace ℝ Y] {s : Set V} {u : P → V → Y}
     {Ψ : P → HolderSpace α s Y} {t : Set P}
@@ -81,10 +85,10 @@ variable {α : ℝ≥0} {P V Y : Type*} [NormedAddCommGroup P] [NormedSpace ℝ 
   [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   {s : Set V} {u : P → V → Y}
 
-/-- **Joint differentiability of a differentiable family of Hölder functions.** Let `Ψ` have
-derivative `Ψ'` at `p`, let `u q w = Ψ q w` for `q` near `p` and `w ∈ s`, and let the slice `u p`
-have derivative `D` at a point `w` with `s ∈ 𝓝 w`. Then `(q, v) ↦ u q v` has derivative
-`(h, k) ↦ (Ψ' h)(w) + D k` at `(p, w)`. -/
+/-- *Joint differentiability of a differentiable family of Hölder functions.* Let {lean}`Ψ` have
+derivative {lean}`Ψ'` at {lean}`p`, let $`u q w = \Psi q w` for $`q` near {lean}`p` and $`w \in s`,
+and let the slice {lean}`u p` have derivative {lean}`D` at a point {lean}`w` with {lean}`s ∈ 𝓝 w`.
+Then $`(q, v) \mapsto u q v` has derivative $`(h, k) \mapsto (\Psi' h)(w) + D k` at $`(p, w)`. -/
 theorem hasFDerivAt_uncurry_of_apply_eq (hα : 0 < α) {Ψ : P → HolderSpace α s Y}
     {Ψ' : P →L[ℝ] HolderSpace α s Y} {D : V →L[ℝ] Y} {p : P} {w : V} (hw : s ∈ 𝓝 w)
     (hΨ : HasFDerivAt Ψ Ψ' p) (hu : ∀ᶠ q in 𝓝 p, ∀ v (hv : v ∈ s), u q v = Ψ q ⟨v, hv⟩)
@@ -138,10 +142,10 @@ theorem hasFDerivAt_uncurry_of_apply_eq (hα : 0 < α) {Ψ : P → HolderSpace �
         · exact hcr.trans (mul_le_mul_of_nonneg_right hcx (norm_nonneg _))
     _ ≤ c * ‖(q, v) - (p, w)‖ := by nlinarith
 
-/-- **`C¹` dependence of a `C¹` family of Hölder functions on the parameter and the point.** Let
-`Ψ` be `C¹` at `p`, let `u q v = Ψ q v` for `q` near `p` and `v ∈ s`, and let `s ∈ 𝓝 w`. If near
-`(p, w)` the slices `u q` have derivatives `D q v` at `v`, depending continuously on `(q, v)`, then
-`(q, v) ↦ u q v` is `C¹` at `(p, w)`. -/
+/-- *$`C^1` dependence of a $`C^1` family of Hölder functions on the parameter and the point.* Let
+{lean}`Ψ` be $`C^1` at {lean}`p`, let $`u q v = \Psi q v` for $`q` near {lean}`p` and $`v \in s`,
+and let {lean}`s ∈ 𝓝 w`. If near $`(p, w)` the slices $`u q` have derivatives $`D q v` at $`v`,
+depending continuously on $`(q, v)`, then $`(q, v) \mapsto u q v` is $`C^1` at $`(p, w)`. -/
 theorem contDiffAt_one_uncurry_of_apply_eq (hα : 0 < α) {Ψ : P → HolderSpace α s Y}
     {D : P → V → V →L[ℝ] Y} {p : P} {w : V} (hw : s ∈ 𝓝 w) (hΨ : ContDiffAt ℝ 1 Ψ p)
     (hu : ∀ᶠ q in 𝓝 p, ∀ v (hv : v ∈ s), u q v = Ψ q ⟨v, hv⟩)

@@ -10,40 +10,46 @@ public import TauCeti.Analysis.Holder.OpenSet.Basic
 import TauCeti.Analysis.Holder.Leibniz
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products in higher-order Hölder spaces
 
-A continuous bilinear map acts pointwise on `CkHolderSpace`. For `α ≤ 1`, the lifted map
-`ContinuousLinearMap.compCkHolder₂` is continuous bilinear, with operator norm at most
-`(k + 7) * 2^k * ‖B‖`. In particular this supplies bounded multiplication by coefficients,
-scalar multiplication, and application of operator-valued coefficient fields in every order.
-The constant is not sharp; it is independent of the exponent, spaces and functions.
+A continuous bilinear map acts pointwise on {name (full := TauCeti.CkHolderSpace)}`CkHolderSpace`.
+For $`\alpha \le 1`, the lifted map {forward}`ContinuousLinearMap.compCkHolder₂` is continuous
+bilinear, with operator norm at most $`(k + 7) \cdot 2^k \cdot \|B\|`. In particular this supplies
+bounded multiplication by coefficients, scalar multiplication, and application of operator-valued
+coefficient fields in every order. The constant is not sharp; it is independent of the exponent,
+spaces and functions.
 
-On the spaces `CkHolderSpaceOn k α Ω` of an open set `Ω`, the same construction needs the
-derivative fields below the top order to be `α`-Hölder on `Ω`, and this depends on the geometry of
-`Ω`: on a slit annulus in the plane the angle function `θ` lies in `C^{1,α}`, since its gradient
-is the restriction of a smooth field on the full annulus, but `θ²` does not, since the derivative
-`2 θ ∇θ` jumps across the slit (`TauCeti.exists_ckHolderSpaceOn_one_eq_arg`,
-`TauCeti.not_exists_ckHolderSpaceOn_one_eq_arg_sq`). Given constants `C` and `D` such that
-every derivative field through order `k` of every `f ∈ C^{k,α}(Ω, E)` is `α`-Hölder with
-constant `C ‖f‖`, and of every `g ∈ C^{k,α}(Ω, F)` with constant `D ‖g‖`, the lifted map
-`ContinuousLinearMap.compCkHolderOn₂OfHolderOnWith` is continuous bilinear with operator norm at
-most `(k + 1 + C + D) 2^k ‖B‖`. On a convex open set the mean value inequality gives `C = D = 3`,
-hence the order-`k` Leibniz estimate
-`‖B (f, g)‖_{C^{k,α}(Ω)} ≤ (k + 7) 2^k ‖B‖ ‖f‖_{C^{k,α}(Ω)} ‖g‖_{C^{k,α}(Ω)}`
-(`ContinuousLinearMap.compCkHolderOn₂`), which gives bounded multiplication by coefficients in
-`C^{k,α}(Ω)`. The case of a bounded Lipschitz domain is
-`ContinuousLinearMap.compCkHolderOn₂OfIsLipschitzDomain`.
+On the spaces $`C^{k,\alpha}(\Omega)` of an open set $`\Omega`, the same construction needs the
+derivative fields below the top order to be $`\alpha`-Hölder on $`\Omega`, and this depends on the
+geometry of $`\Omega`: on a slit annulus in the plane the angle function $`\theta` lies in
+$`C^{1,\alpha}`, since its gradient is the restriction of a smooth field on the full annulus, but
+$`\theta^2` does not, since the derivative $`2 \theta \nabla\theta` jumps across the slit
+({name (scope := "TauCeti.Analysis.Holder.OpenSet.SlitAnnulus")}`TauCeti.exists_ckHolderSpaceOn_one_eq_arg`,
+{name (scope := "TauCeti.Analysis.Holder.OpenSet.SlitAnnulus")}`TauCeti.not_exists_ckHolderSpaceOn_one_eq_arg_sq`).
+Given constants $`C` and $`D` such that every derivative field through order $`k` of every
+$`f \in C^{k,\alpha}(\Omega, E)` is $`\alpha`-Hölder with constant $`C \|f\|`, and of every
+$`g \in C^{k,\alpha}(\Omega, F)` with constant $`D \|g\|`, the lifted map
+{forward}`ContinuousLinearMap.compCkHolderOn₂OfHolderOnWith` is continuous bilinear with operator
+norm at most $`(k + 1 + C + D) 2^k \|B\|`. On a convex open set the mean value inequality gives
+$`C = D = 3`, hence the order-$`k` Leibniz estimate
+$`\|B(f, g)\|_{C^{k,\alpha}(\Omega)} \le (k + 7) 2^k \|B\| \|f\|_{C^{k,\alpha}(\Omega)} \|g\|_{C^{k,\alpha}(\Omega)}`
+({forward}`ContinuousLinearMap.compCkHolderOn₂`), which gives bounded multiplication by coefficients
+in $`C^{k,\alpha}(\Omega)`. The case of a bounded Lipschitz domain is
+{name (scope := "TauCeti.Analysis.Holder.LipschitzDomain")}`ContinuousLinearMap.compCkHolderOn₂OfIsLipschitzDomain`.
 
 The norm is the existing sum of the supremum norms of all derivative fields and the Hölder
 seminorm of the top field. We use Mathlib's bilinear Leibniz bound for the supremum terms and
-`ContinuousLinearMap.holderWith_iteratedFDeriv_of_tsupport_subset_right`, respectively
-`ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp₂`, for the top seminorm.
+{name}`ContinuousLinearMap.holderWith_iteratedFDeriv_of_tsupport_subset_right`, respectively
+{name}`ContinuousLinearMap.holderOnWith_iteratedFDeriv_comp₂`, for the top seminorm.
 
 ## References
 
-D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*, §4.1.
+D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_, §4.1.
 -/
 
 public section
@@ -59,9 +65,9 @@ variable {X E F G : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] {k : ℕ} {α : ℝ≥0}
 
-/-- The binomial sum in the bilinear Leibniz bound at an order `j ≤ k` is at most
-`2 ^ k * ‖B‖ * M * N` when the derivative norms of the two factors are bounded by `M` and `N`
-through order `k`. -/
+/-- The binomial sum in the bilinear Leibniz bound at an order $`j \le k` is at most
+$`2^k \cdot \|B\| \cdot M \cdot N` when the derivative norms of the two factors are bounded by
+{lean}`M` and {lean}`N` through order {lean}`k`. -/
 private theorem norm_mul_sum_choose_le (B : E →L[ℝ] F →L[ℝ] G) {j : ℕ} (hj : j ≤ k)
     {a b : ℕ → ℝ} {M N : ℝ} (ha0 : ∀ i, 0 ≤ a i) (hb0 : ∀ i, 0 ≤ b i)
     (ha : ∀ i ≤ k, a i ≤ M) (hb : ∀ i ≤ k, b i ≤ N) :
@@ -148,7 +154,7 @@ private def ckHolderBilinearLinear (B : E →L[ℝ] F →L[ℝ] G) (hα : α ≤
     (fun f g₁ g₂ ↦ CkHolderSpace.ext fun x ↦ by simp)
     (fun c f g ↦ CkHolderSpace.ext fun x ↦ by simp)
 
-/-- Pointwise application of a continuous bilinear map to bounded `C^{k,α}` functions.
+/-- Pointwise application of a continuous bilinear map to bounded $`C^{k,\alpha}` functions.
 Fixing the first argument gives bounded multiplication by a coefficient field. -/
 def compCkHolder₂ (B : E →L[ℝ] F →L[ℝ] G) (hα : α ≤ 1) :
     CkHolderSpace k α X E →L[ℝ] CkHolderSpace k α X F →L[ℝ] CkHolderSpace k α X G :=
@@ -162,13 +168,13 @@ theorem compCkHolder₂_apply (B : E →L[ℝ] F →L[ℝ] G) (hα : α ≤ 1)
     B.compCkHolder₂ hα f g x = B (f x) (g x) := by
   simp [compCkHolder₂, ckHolderBilinearLinear]
 
-/-- The lifted bilinear map has an operator norm bound depending only on the order and `‖B‖`.
+/-- The lifted bilinear map has an operator norm bound depending only on the order and $`\|B\|`.
 This estimate uses the supremum-plus-Hölder sum norm, not an equivalent renorming. -/
 theorem norm_compCkHolder₂_le (B : E →L[ℝ] F →L[ℝ] G) (hα : α ≤ 1) :
     ‖B.compCkHolder₂ (k := k) (X := X) hα‖ ≤ (k + 7) * 2 ^ k * ‖B‖ :=
   LinearMap.mkContinuous₂_norm_le _ (by positivity) _
 
-/-- The order-`k` Hölder product estimate, with an explicit order-dependent constant. -/
+/-- The order-{lean}`k` Hölder product estimate, with an explicit order-dependent constant. -/
 theorem norm_compCkHolder₂_apply_le (B : E →L[ℝ] F →L[ℝ] G) (hα : α ≤ 1)
     (f : CkHolderSpace k α X E) (g : CkHolderSpace k α X F) :
     ‖B.compCkHolder₂ hα f g‖ ≤ (k + 7) * 2 ^ k * ‖B‖ * ‖f‖ * ‖g‖ :=
@@ -180,8 +186,8 @@ section OpenSet
 
 variable {Ω : Opens X}
 
-/-- The bilinear Leibniz bound for the derivative fields on `Ω` of the pointwise product of two
-maps agreeing on `Ω` with elements of `C^{k,α}(Ω)`. -/
+/-- The bilinear Leibniz bound for the derivative fields on {lean}`Ω` of the pointwise product of
+two maps agreeing on {lean}`Ω` with elements of $`C^{k,\alpha}(\Omega)`. -/
 private theorem norm_iteratedFDeriv_comp₂_le_of_ckHolderSpaceOn (B : E →L[ℝ] F →L[ℝ] G)
     (f : CkHolderSpaceOn k α Ω E) (g : CkHolderSpaceOn k α Ω F) {f' : X → E} {g' : X → F}
     (hf : ∀ x : Ω, f' x = f x) (hg : ∀ x : Ω, g' x = g x) {j : ℕ} (hj : j ≤ k) (x : Ω) :
@@ -201,9 +207,10 @@ private theorem norm_iteratedFDeriv_comp₂_le_of_ckHolderSpaceOn (B : E →L[�
 
 variable {C D : ℝ≥0}
 
-/-- The Hölder bound on `Ω` for the top derivative of the pointwise product of the extensions by
-zero of `f ∈ C^{k,α}(Ω)` and `g ∈ C^{k,α}(Ω)`, when their derivative fields through order `k` are
-`α`-Hölder on `Ω` with constants `C ‖f‖` and `D ‖g‖`. -/
+/-- The Hölder bound on {lean}`Ω` for the top derivative of the pointwise product of the extensions
+by zero of $`f \in C^{k,\alpha}(\Omega)` and $`g \in C^{k,\alpha}(\Omega)`, when their derivative
+fields through order {lean}`k` are {lean}`α`-Hölder on {lean}`Ω` with constants $`C \|f\|` and
+$`D \|g\|`. -/
 private theorem holderOnWith_iteratedFDeriv_comp₂_extend (B : E →L[ℝ] F →L[ℝ] G)
     (f : CkHolderSpaceOn k α Ω E) (g : CkHolderSpaceOn k α Ω F)
     (hf : ∀ j ≤ k, HolderOnWith (C * ‖f‖₊) α (iteratedFDeriv ℝ j f.extend) Ω)
@@ -216,8 +223,9 @@ private theorem holderOnWith_iteratedFDeriv_comp₂_extend (B : E →L[ℝ] F �
     (fun j hj x hx ↦ g.norm_iteratedFDeriv_apply_le g.extend_apply hj ⟨x, hx⟩) hf hg
   convert h using 1; ring
 
-/-- The pointwise product of two elements of `C^{k,α}(Ω)`, as an element of `C^{k,α}(Ω)`, computed
-from their extensions by zero, which agree with them on `Ω`. -/
+/-- The pointwise product of two elements of $`C^{k,\alpha}(\Omega)`, as an element of
+$`C^{k,\alpha}(\Omega)`, computed from their extensions by zero, which agree with them on {lean}`Ω`.
+-/
 private def ckHolderOnBilinear (B : E →L[ℝ] F →L[ℝ] G)
     (hC : ∀ (f : CkHolderSpaceOn k α Ω E) {j : ℕ}, j ≤ k →
       HolderOnWith (C * ‖f‖₊) α (iteratedFDeriv ℝ j f.extend) Ω)
@@ -275,11 +283,12 @@ private def ckHolderOnBilinearLinear (B : E →L[ℝ] F →L[ℝ] G)
     (fun f g₁ g₂ ↦ CkHolderSpaceOn.ext fun x ↦ by simp)
     (fun c f g ↦ CkHolderSpaceOn.ext fun x ↦ by simp)
 
-/-- Pointwise application of a continuous bilinear map to `C^{k,α}` functions on an open set `Ω`,
-given constants `C` and `D` such that every derivative field through order `k` of (the extension
-by zero of) every `f ∈ C^{k,α}(Ω, E)` is `α`-Hölder on `Ω` with constant `C ‖f‖`, and of every
-`g ∈ C^{k,α}(Ω, F)` with constant `D ‖g‖`. Such bounds depend on the geometry of `Ω`:
-`ContinuousLinearMap.compCkHolderOn₂` supplies them on convex open sets. -/
+/-- Pointwise application of a continuous bilinear map to $`C^{k,\alpha}` functions on an open set
+{lean}`Ω`, given constants {lean}`C` and {lean}`D` such that every derivative field through order
+{lean}`k` of (the extension by zero of) every $`f \in C^{k,\alpha}(\Omega, E)` is {lean}`α`-Hölder
+on {lean}`Ω` with constant $`C \|f\|`, and of every $`g \in C^{k,\alpha}(\Omega, F)` with constant
+$`D \|g\|`. Such bounds depend on the geometry of {lean}`Ω`:
+{forward}`ContinuousLinearMap.compCkHolderOn₂` supplies them on convex open sets. -/
 def compCkHolderOn₂OfHolderOnWith (B : E →L[ℝ] F →L[ℝ] G) (C D : ℝ≥0)
     (hC : ∀ (f : CkHolderSpaceOn k α Ω E) {j : ℕ}, j ≤ k →
       HolderOnWith (C * ‖f‖₊) α (iteratedFDeriv ℝ j f.extend) Ω)
@@ -300,8 +309,8 @@ theorem compCkHolderOn₂OfHolderOnWith_apply (B : E →L[ℝ] F →L[ℝ] G) (C
     B.compCkHolderOn₂OfHolderOnWith C D hC hD f g x = B (f x) (g x) := by
   simp [compCkHolderOn₂OfHolderOnWith, ckHolderOnBilinearLinear]
 
-/-- The lifted bilinear map built from Hölder bounds with constants `C ‖f‖` and `D ‖g‖` has
-operator norm at most `(k + 1 + C + D) 2^k ‖B‖`. -/
+/-- The lifted bilinear map built from Hölder bounds with constants $`C \|f\|` and $`D \|g\|` has
+operator norm at most $`(k + 1 + C + D) 2^k \|B\|`. -/
 theorem norm_compCkHolderOn₂OfHolderOnWith_le (B : E →L[ℝ] F →L[ℝ] G) (C D : ℝ≥0)
     (hC : ∀ (f : CkHolderSpaceOn k α Ω E) {j : ℕ}, j ≤ k →
       HolderOnWith (C * ‖f‖₊) α (iteratedFDeriv ℝ j f.extend) Ω)
@@ -310,30 +319,30 @@ theorem norm_compCkHolderOn₂OfHolderOnWith_le (B : E →L[ℝ] F →L[ℝ] G) 
     ‖B.compCkHolderOn₂OfHolderOnWith C D hC hD‖ ≤ (k + 1 + C + D) * 2 ^ k * ‖B‖ :=
   LinearMap.mkContinuous₂_norm_le _ (by positivity) _
 
-/-- Pointwise application of a continuous bilinear map to `C^{k,α}` functions on a convex open
-set `Ω`. Fixing the first argument gives bounded multiplication by a coefficient field in
-`C^{k,α}(Ω)`. -/
+/-- Pointwise application of a continuous bilinear map to $`C^{k,\alpha}` functions on a convex open
+set {lean}`Ω`. Fixing the first argument gives bounded multiplication by a coefficient field in
+$`C^{k,\alpha}(\Omega)`. -/
 def compCkHolderOn₂ (B : E →L[ℝ] F →L[ℝ] G) (hΩ : Convex ℝ (Ω : Set X)) (hα : α ≤ 1) :
     CkHolderSpaceOn k α Ω E →L[ℝ] CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderSpaceOn k α Ω G :=
   B.compCkHolderOn₂OfHolderOnWith 3 3
     (fun f _ hj ↦ f.holderOnWith_iteratedFDeriv_of_le f.extend_apply hΩ hα hj)
     (fun g _ hj ↦ g.holderOnWith_iteratedFDeriv_of_le g.extend_apply hΩ hα hj)
 
-/-- The lifted bilinear operation on `C^{k,α}(Ω)` is pointwise the original one. -/
+/-- The lifted bilinear operation on $`C^{k,\alpha}(\Omega)` is pointwise the original one. -/
 @[simp]
 theorem compCkHolderOn₂_apply (B : E →L[ℝ] F →L[ℝ] G) (hΩ : Convex ℝ (Ω : Set X))
     (hα : α ≤ 1) (f : CkHolderSpaceOn k α Ω E) (g : CkHolderSpaceOn k α Ω F) (x : Ω) :
     B.compCkHolderOn₂ hΩ hα f g x = B (f x) (g x) :=
   compCkHolderOn₂OfHolderOnWith_apply _ _ _ _ _ f g x
 
-/-- The lifted bilinear map on `C^{k,α}(Ω)` has an operator norm bound depending only on the order
-and `‖B‖`. -/
+/-- The lifted bilinear map on $`C^{k,\alpha}(\Omega)` has an operator norm bound depending only on
+the order and $`\|B\|`. -/
 theorem norm_compCkHolderOn₂_le (B : E →L[ℝ] F →L[ℝ] G) (hΩ : Convex ℝ (Ω : Set X))
     (hα : α ≤ 1) : ‖B.compCkHolderOn₂ (k := k) hΩ hα‖ ≤ (k + 7) * 2 ^ k * ‖B‖ :=
   (norm_compCkHolderOn₂OfHolderOnWith_le _ _ _ _ _).trans_eq (by push_cast; ring)
 
-/-- The order-`k` Leibniz estimate in `C^{k,α}(Ω)` for a convex open set `Ω`, with an explicit
-order-dependent constant. -/
+/-- The order-{lean}`k` Leibniz estimate in $`C^{k,\alpha}(\Omega)` for a convex open set {lean}`Ω`,
+with an explicit order-dependent constant. -/
 theorem norm_compCkHolderOn₂_apply_le (B : E →L[ℝ] F →L[ℝ] G) (hΩ : Convex ℝ (Ω : Set X))
     (hα : α ≤ 1) (f : CkHolderSpaceOn k α Ω E) (g : CkHolderSpaceOn k α Ω F) :
     ‖B.compCkHolderOn₂ hΩ hα f g‖ ≤ (k + 7) * 2 ^ k * ‖B‖ * ‖f‖ * ‖g‖ :=

@@ -7,37 +7,41 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.InnerProductSpace.ConjOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinatewise conjugation in an orthonormal basis
 
 There is no canonical conjugation on an abstract inner product space, so this file attaches one to
-an orthonormal basis `e` by conjugating the coordinates in it:
-`e.conjugation x = ∑ i, conj ⟪e i, x⟫ • e i`. It is a conjugate-linear isometric involution of `V`
-(`OrthonormalBasis.conjugation`, `OrthonormalBasis.conjugation_conjugation`), and conjugating an
-operator by it, `A ↦ J ∘ A ∘ J` (`OrthonormalBasis.conjCLM`), is the coordinate-free description
-of conjugating the matrix of `A` entrywise.
+an orthonormal basis $`e` by conjugating the coordinates in it:
+$`J(x) = \sum_i \operatorname{conj}\langle e(i), x\rangle \cdot e(i)`. It is a conjugate-linear
+isometric involution of $`V` ({forward}`OrthonormalBasis.conjugation`,
+{forward}`OrthonormalBasis.conjugation_conjugation`), and conjugating an operator by it,
+$`A \mapsto J \circ A \circ J` ({forward}`OrthonormalBasis.conjCLM`), is the coordinate-free
+description of conjugating the matrix of $`A` entrywise.
 
 ## Main definitions
 
-* `OrthonormalBasis.conjugation`: the conjugate-linear isometric involution attached to an
+* {forward}`OrthonormalBasis.conjugation`: the conjugate-linear isometric involution attached to an
   orthonormal basis.
-* `OrthonormalBasis.conjCLM`: conjugation of continuous linear operators, `A ↦ J ∘ A ∘ J`, itself
-  a conjugate-linear isometric involution of the operators.
+* {forward}`OrthonormalBasis.conjCLM`: conjugation of continuous linear operators,
+  $`A \mapsto J \circ A \circ J`, itself a conjugate-linear isometric involution of the operators.
 
 ## Main statements
 
-* `OrthonormalBasis.conjugation_conjugation` and
-  `OrthonormalBasis.inner_conjugation_conjugation`: conjugation is an involution, and reverses
-  the inner product.
-* `OrthonormalBasis.conjugation_basis`: the basis it is attached to is fixed vector by vector,
-  which is what makes it *the* conjugation of that basis.
-* `OrthonormalBasis.inner_conjugation_left_basis`: pairing a conjugate against a basis vector
-  swaps the two arguments of the inner product.
-* `OrthonormalBasis.conjCLM_one`, `OrthonormalBasis.conjCLM_mul` and
-  `OrthonormalBasis.conjCLM_conjCLM`: conjugation of operators is a multiplicative involution
-  fixing the identity, so with its conjugate-linearity it is a conjugate-linear ring involution of
-  the operators.
+* {forward}`OrthonormalBasis.conjugation_conjugation` and
+  {forward}`OrthonormalBasis.inner_conjugation_conjugation`: conjugation is an involution, and
+  reverses the inner product.
+* {forward}`OrthonormalBasis.conjugation_basis`: the basis it is attached to is fixed vector by
+  vector, which is what makes it _the_ conjugation of that basis.
+* {forward}`OrthonormalBasis.inner_conjugation_left_basis`: pairing a conjugate against a basis
+  vector swaps the two arguments of the inner product.
+* {forward}`OrthonormalBasis.conjCLM_one`, {forward}`OrthonormalBasis.conjCLM_mul` and
+  {forward}`OrthonormalBasis.conjCLM_conjCLM`: conjugation of operators is a multiplicative
+  involution fixing the identity, so with its conjugate-linearity it is a conjugate-linear ring
+  involution of the operators.
 -/
 
 public section
@@ -51,8 +55,8 @@ section Conjugation
 variable {𝕜 ι V : Type*} [RCLike 𝕜] [Fintype ι]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 
-/-- **Coordinatewise conjugation in an orthonormal basis.** A conjugate-linear isometric involution
-of `V`, which on coordinates is `x i ↦ conj (x i)`. -/
+/-- *Coordinatewise conjugation in an orthonormal basis.* A conjugate-linear isometric involution
+of {lean}`V`, which on coordinates is $`x(i) \mapsto \operatorname{conj}(x(i))`. -/
 noncomputable def conjugation (e : OrthonormalBasis ι 𝕜 V) : V ≃ₗᵢ⋆[𝕜] V :=
   let J : V →ₗ⋆[𝕜] V :=
     { toFun x := ∑ i, (starRingEnd 𝕜) ⟪e i, x⟫_𝕜 • e i
@@ -95,8 +99,8 @@ theorem conjugation_symm : e.conjugation.symm = e.conjugation :=
   LinearIsometryEquiv.ext fun x ↦
     e.conjugation.symm_apply_eq.mpr (e.conjugation_conjugation x).symm
 
-/-- **Conjugation fixes the basis it is attached to.** Coordinatewise conjugation is the identity
-on the vectors whose coordinates are `0` and `1`. -/
+/-- *Conjugation fixes the basis it is attached to.* Coordinatewise conjugation is the identity
+on the vectors whose coordinates are $`0` and $`1`. -/
 @[simp]
 theorem conjugation_basis (j : ι) : e.conjugation (e j) = e j := by
   classical
@@ -112,9 +116,9 @@ theorem inner_conjugation_conjugation (x y : V) :
   rw [← inner_conj_symm (e.conjugation x) (e i), inner_conjugation, inner_conjugation, map_mul,
     inner_conj_symm]
 
-/-- **Pairing a conjugate against a basis vector swaps the arguments.** Conjugation fixes `e j`, so
-the reversal of the inner product turns `⟪J x, e j⟫` into `⟪e j, x⟫`. This is the form in which the
-conjugation is contracted against a coordinate. -/
+/-- *Pairing a conjugate against a basis vector swaps the arguments.* Conjugation fixes {lean}`e j`,
+so the reversal of the inner product turns $`\langle J(x), e(j)\rangle` into {lean}`⟪e j, x⟫_𝕜`.
+This is the form in which the conjugation is contracted against a coordinate. -/
 @[simp]
 theorem inner_conjugation_left_basis (x : V) (j : ι) :
     ⟪e.conjugation x, e j⟫_𝕜 = ⟪e j, x⟫_𝕜 := by
@@ -128,11 +132,11 @@ section ConjugateOperator
 variable {𝕜 ι V : Type*} [RCLike 𝕜] [Fintype ι]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 
-/-- **Conjugation of continuous linear operators**, `A ↦ J ∘ A ∘ J` for `J` the conjugation of
-`e`: the conjugation `LinearIsometryEquiv.conjOperator` of operators by the conjugate-linear
-isometric involution `J`. The two conjugate-linearities of `J` cancel, so `J ∘ A ∘ J` is again
-`𝕜`-linear, and it has the norm of `A` because `J` is isometric. As a map of operators it is itself
-a conjugate-linear isometric involution. -/
+/-- *Conjugation of continuous linear operators*, $`A \mapsto J \circ A \circ J` for $`J` the
+conjugation of {lean}`e`: the conjugation {name}`LinearIsometryEquiv.conjOperator` of operators by
+the conjugate-linear isometric involution $`J`. The two conjugate-linearities of $`J` cancel, so
+$`J \circ A \circ J` is again {lean}`𝕜`-linear, and it has the norm of $`A` because $`J` is
+isometric. As a map of operators it is itself a conjugate-linear isometric involution. -/
 noncomputable def conjCLM (e : OrthonormalBasis ι 𝕜 V) : (V →L[𝕜] V) ≃ₗᵢ⋆[𝕜] (V →L[𝕜] V) :=
   e.conjugation.conjOperator
 
@@ -144,12 +148,12 @@ theorem conjCLM_apply (A : V →L[𝕜] V) (x : V) :
     e.conjCLM A x = e.conjugation (A (e.conjugation x)) := by
   simp [conjCLM]
 
-/-- Conjugation fixes the identity, because `J` is an involution. -/
+/-- Conjugation fixes the identity, because $`J` is an involution. -/
 @[simp]
 theorem conjCLM_one : e.conjCLM 1 = 1 :=
   e.conjugation.conjOperator_one
 
-/-- Conjugation is multiplicative, again because `J` is an involution: the two inner copies of `J`
+/-- Conjugation is multiplicative, again because $`J` is an involution: the two inner copies of $`J`
 cancel. -/
 @[simp]
 theorem conjCLM_mul (A B : V →L[𝕜] V) : e.conjCLM (A * B) = e.conjCLM A * e.conjCLM B :=
@@ -160,7 +164,7 @@ theorem conjCLM_mul (A B : V →L[𝕜] V) : e.conjCLM (A * B) = e.conjCLM A * e
 theorem conjCLM_symm : e.conjCLM.symm = e.conjCLM := by
   rw [conjCLM, LinearIsometryEquiv.conjOperator_symm, conjugation_symm]
 
-/-- Conjugation of operators is an involution, because `J` is. -/
+/-- Conjugation of operators is an involution, because $`J` is. -/
 @[simp]
 theorem conjCLM_conjCLM (A : V →L[𝕜] V) : e.conjCLM (e.conjCLM A) = A := by
   simpa only [conjCLM_symm] using e.conjCLM.symm_apply_apply A

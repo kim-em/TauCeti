@@ -9,35 +9,39 @@ public import TauCeti.Analysis.InnerProductSpace.HyperplaneReflection
 public import TauCeti.Topology.MetricSpace.Holder
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Affine.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity up to a hyperplane
 
-Let `v` be a unit vector of a real inner product space and let `S` be a convex set in the closed
-half-space `0 ≤ ⟪x, v⟫`. This file collects two ways of proving that a function is Hölder
-continuous on `S` up to the hyperplane `⟪x, v⟫ = 0`, as needed for boundary regularity at a flat
-boundary.
+Let $`v` be a unit vector of a real inner product space and let $`S` be a convex set in the closed
+half-space $`0 \le \langle x, v\rangle`. This file collects two ways of proving that a function is
+Hölder continuous on $`S` up to the hyperplane $`\langle x, v\rangle = 0`, as needed for boundary
+regularity at a flat boundary.
 
-* **From weighted derivative bounds**
-  (`TauCeti.holderOnWith_of_norm_fderiv_le_mul_rpow`). Let `0 < α ≤ 1`. If `φ` is `α`-Hölder on the
-  hyperplane, its values differ from those at the foot `x - ⟪x, v⟫ v` by at most `K ⟪x, v⟫^α`, and
-  its derivative is at most `K ⟪x, v⟫^(α - 1)` above the hyperplane, then `φ` is `α`-Hölder on `S`
-  with constant `5 K`. The derivative may blow up at the hyperplane, at the rate allowed by the
-  exponent. This is the classical criterion behind Hölder estimates up to the boundary for
-  functions built from the derivatives of harmonic extensions.
-* **Odd reflection**
-  (`TauCeti.holderOnWith_ite_neg_comp_hyperplaneReflection`). If `φ` is `α`-Hölder on the part
-  of a convex reflection-invariant set `S` in the closed half-space and vanishes on the hyperplane,
-  then its odd reflection, `φ` above the hyperplane and `-φ ∘ ρ` below it, is `α`-Hölder on all of
-  `S` with constant `2 K`.
+* *From weighted derivative bounds* ({forward}`TauCeti.holderOnWith_of_norm_fderiv_le_mul_rpow`).
+  Let $`0 < \alpha \le 1`. If $`\varphi` is $`\alpha`-Hölder on the hyperplane, its values differ
+  from those at the foot $`x - \langle x, v\rangle v` by at most $`K \langle x, v\rangle^{\alpha}`,
+  and its derivative is at most $`K \langle x, v\rangle^{\alpha - 1}` above the hyperplane, then
+  $`\varphi` is $`\alpha`-Hölder on $`S` with constant $`5 K`. The derivative may blow up at the
+  hyperplane, at the rate allowed by the exponent. This is the classical criterion behind Hölder
+  estimates up to the boundary for functions built from the derivatives of harmonic extensions.
+* *Odd reflection* ({forward}`TauCeti.holderOnWith_ite_neg_comp_hyperplaneReflection`). If
+  $`\varphi` is $`\alpha`-Hölder on the part of a convex reflection-invariant set $`S` in the closed
+  half-space and vanishes on the hyperplane, then its odd reflection, $`\varphi` above the
+  hyperplane and $`-\varphi \circ \rho` below it, is $`\alpha`-Hölder on all of $`S` with constant
+  $`2 K`.
 
 ## The argument
 
-For the first criterion, let `x, y ∈ S` at distance `d`. If both heights are at most `2 d`, pass
-through the feet `x'`, `y'` of `x` and `y`, which are at distance at most `d`, and use the bound at
-the feet and the Hölder bound on the hyperplane. Otherwise one of them, say `x`, has height
-`⟪x, v⟫ > 2 d`; then the whole segment `[x, y]` lies at height at least `d`, where the derivative
-is at most `K d^(α - 1)`, and the mean value theorem gives `K d^α`.
+For the first criterion, let $`x, y \in S` at distance $`d`. If both heights are at most $`2 d`,
+pass through the feet $`x'`, $`y'` of $`x` and $`y`, which are at distance at most $`d`, and use the
+bound at the feet and the Hölder bound on the hyperplane. Otherwise one of them, say $`x`, has
+height $`\langle x, v\rangle > 2 d`; then the whole segment $`[x, y]` lies at height at least $`d`,
+where the derivative is at most $`K d^{\alpha - 1}`, and the mean value theorem gives
+$`K d^{\alpha}`.
 -/
 
 public section
@@ -53,8 +57,9 @@ namespace TauCeti
 variable {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [NormedAddCommGroup G]
   [NormedSpace ℝ G] {v : F}
 
-/-- The case of the Hölder criterion in which `x` lies at height above twice its distance to `y`:
-the segment `[x, y]` stays at height at least `dist x y`, where the derivative is controlled. -/
+/-- The case of the Hölder criterion in which {lean}`x` lies at height above twice its distance to
+{lean}`y`: the segment $`[x, y]` stays at height at least {lean}`dist x y`, where the derivative is
+controlled. -/
 private theorem dist_le_of_two_mul_dist_lt {v : F} (hv : ‖v‖ = 1) {α : ℝ≥0} (hα1 : α ≤ 1)
     {S : Set F} (hS : Convex ℝ S) {φ : F → G} {K : ℝ≥0}
     (hd : ∀ x ∈ S, 0 < ⟪x, v⟫ →
@@ -84,12 +89,14 @@ private theorem dist_le_of_two_mul_dist_lt {v : F} (hv : ‖v‖ = 1) {α : ℝ�
   refine hmvt.trans_eq ?_
   rw [← dist_eq_norm, dist_comm, mul_assoc, ← Real.rpow_add_one hxy.ne', sub_add_cancel]
 
-/-- **Hölder continuity from weighted derivative bounds.** Let `v` be a unit vector, `0 < α ≤ 1`,
-and let `S` be a convex set in the closed half-space `0 ≤ ⟪x, v⟫` containing the foot
-`x - ⟪x, v⟫ v` of each of its points. Suppose that `φ` is `α`-Hölder with constant `K` on the part
-of `S` on the hyperplane, that `‖φ x - φ (x - ⟪x, v⟫ v)‖ ≤ K ⟪x, v⟫^α` on `S`, and that above the
-hyperplane `φ` is differentiable with `‖Dφ x‖ ≤ K ⟪x, v⟫^(α - 1)`. Then `φ` is `α`-Hölder on `S`
-with constant `5 K`. -/
+/-- *Hölder continuity from weighted derivative bounds.* Let {lean}`v` be a unit vector,
+$`0 < \alpha \le 1`, and let {lean}`S` be a convex set in the closed half-space {lean}`0 ≤ ⟪x, v⟫`
+containing the foot $`x - \langle x, v\rangle v` of each of its points. Suppose that {lean}`φ` is
+{lean}`α`-Hölder with constant {lean}`K` on the part of {lean}`S` on the hyperplane, that
+$`\|\varphi(x) - \varphi(x - \langle x, v\rangle v)\| \le K \langle x, v\rangle^{\alpha}` on
+{lean}`S`, and that above the hyperplane {lean}`φ` is differentiable with
+$`\|D\varphi(x)\| \le K \langle x, v\rangle^{\alpha - 1}`. Then {lean}`φ` is {lean}`α`-Hölder on
+{lean}`S` with constant $`5 K`. -/
 theorem holderOnWith_of_norm_fderiv_le_mul_rpow (hv : ‖v‖ = 1) {α : ℝ≥0} (hα1 : α ≤ 1)
     {S : Set F} (hS : Convex ℝ S) (hS0 : ∀ x ∈ S, 0 ≤ ⟪x, v⟫)
     (hfoot : ∀ x ∈ S, x - ⟪x, v⟫ • v ∈ S) {φ : F → G} {K : ℝ≥0}
@@ -164,7 +171,7 @@ theorem holderOnWith_of_norm_fderiv_le_mul_rpow (hv : ‖v‖ = 1) {α : ℝ≥0
         ring
 
 omit [NormedSpace ℝ G] in
-/-- The odd reflection of a function across the hyperplane `⟪x, v⟫ = 0`, in the case of points
+/-- The odd reflection of a function across the hyperplane {lean}`⟪x, v⟫ = 0`, in the case of points
 on opposite sides: passing through the point of the segment on the hyperplane. -/
 private theorem dist_ite_neg_comp_hyperplaneReflection_le {v : F} (hv : v ≠ 0) {α : ℝ≥0}
     {S : Set F} (hS : Convex ℝ S) {φ : F → G} {K : ℝ≥0}
@@ -215,11 +222,12 @@ private theorem dist_ite_neg_comp_hyperplaneReflection_le {v : F} (hv : v ≠ 0)
     _ = 2 * K * dist x y ^ (α : ℝ) := by ring
 
 omit [NormedSpace ℝ G] in
-/-- **Hölder continuity of an odd reflection.** Let `v` be a nonzero vector and `ρ` the reflection
-in the hyperplane `⟪x, v⟫ = 0`. Let `S` be convex with `ρ S ⊆ S`, and let `φ` be `α`-Hölder with
-constant `K` on the part of `S` in the closed half-space `0 ≤ ⟪x, v⟫` and vanish on the
-hyperplane. Then the odd reflection of `φ`, equal to `φ` on the closed half-space and to `-φ ∘ ρ`
-on the other side, is `α`-Hölder on `S` with constant `2 K`. -/
+/-- *Hölder continuity of an odd reflection.* Let {lean}`v` be a nonzero vector and $`\rho` the
+reflection in the hyperplane {lean}`⟪x, v⟫ = 0`. Let {lean}`S` be convex with $`\rho S \subseteq S`,
+and let {lean}`φ` be {lean}`α`-Hölder with constant {lean}`K` on the part of {lean}`S` in the closed
+half-space {lean}`0 ≤ ⟪x, v⟫` and vanish on the hyperplane. Then the odd reflection of {lean}`φ`,
+equal to {lean}`φ` on the closed half-space and to $`-\varphi \circ \rho` on the other side, is
+{lean}`α`-Hölder on {lean}`S` with constant $`2 K`. -/
 theorem holderOnWith_ite_neg_comp_hyperplaneReflection (hv : v ≠ 0) {α : ℝ≥0} {S : Set F}
     (hS : Convex ℝ S) (hρS : ∀ x ∈ S, hyperplaneReflection v 0 x ∈ S) {φ : F → G} {K : ℝ≥0}
     (hφ : HolderOnWith K α φ (S ∩ {x | 0 ≤ ⟪x, v⟫}))

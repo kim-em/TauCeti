@@ -13,6 +13,8 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Osekowski
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Affine supports for the Hilbert-space Burkholder function
 
@@ -21,16 +23,18 @@ Burkholder function along every differentially subordinate increment. The two va
 may belong to different real Hilbert spaces. The support includes zero radii; at exponent
 two it is the usual support for the difference of squared norms.
 
-The affine estimate can be integrated conditionally against a mean-zero increment. Unlike
-concavity on individual lines, it uses a single pair of supporting vectors for all subordinate
-directions at a given base point. The construction uses `osekKernel_add_le` and the
-scalar evaluations `integral_osekowski_lt_two` and `integral_osekowski_gt_two`.
+The affine estimate can be integrated conditionally against a mean-zero increment. Unlike concavity
+on individual lines, it uses a single pair of supporting vectors for all subordinate directions at a
+given base point. The construction uses
+{name (full := TauCeti.osekKernel_add_le)}`osekKernel_add_le` and the scalar evaluations
+{name (full := TauCeti.integral_osekowski_lt_two)}`integral_osekowski_lt_two` and
+{name (full := TauCeti.integral_osekowski_gt_two)}`integral_osekowski_gt_two`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, Propositions 4.5.19–4.5.22.
-* A. Osękowski, *Sharp Martingale and Semimartingale Inequalities*, Birkhäuser, 2012.
+* A. Osękowski, _Sharp Martingale and Semimartingale Inequalities_, Birkhäuser, 2012.
 -/
 
 public section

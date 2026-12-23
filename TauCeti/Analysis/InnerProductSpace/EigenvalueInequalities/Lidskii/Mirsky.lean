@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Gauge
 import TauCeti.Analysis.InnerProductSpace.EigenvalueInequalities.Lidskii.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lidskii–Mirsky inequalities in unitarily invariant seminorms
 
-For symmetric operators `T` and `S` on an `n`-dimensional inner product space, with eigenvalues
-`λ↓(T)` and `λ↓(S)` in decreasing order and `λ↑(S)` in increasing order, and for every unitarily
-invariant seminorm `N` with symmetric gauge `g = N.gauge`,
-`g(λ↓(T) - λ↓(S)) ≤ N(T - S) ≤ g(λ↓(T) - λ↑(S))`.
+For symmetric operators $`T` and $`S` on an $`n`-dimensional inner product space, with eigenvalues
+$`\lambda^{\downarrow}(T)` and $`\lambda^{\downarrow}(S)` in decreasing order and
+$`\lambda^{\uparrow}(S)` in increasing order, and for every unitarily invariant seminorm $`N` with
+symmetric gauge $`g`, the {name}`TauCeti.UnitarilyInvariantSeminorm.gauge` of $`N`,
+$`g(\lambda^{\downarrow}(T) - \lambda^{\downarrow}(S)) \le N(T - S) \le g(\lambda^{\downarrow}(T) - \lambda^{\uparrow}(S))`.
 
-Both bounds come from majorization. A symmetric operator `A` is the diagonal sum
-`∑ᵢ λᵢ(A) eᵢ ⊗ eᵢ` over an orthonormal eigenbasis, so `N A = g(λ(A))`; and a symmetric gauge,
-being convex and invariant under permutations, is bounded on the convex hull of the permutations
-of a tuple by its value at the tuple. For the lower bound, Lidskii's theorem places
-`λ↓(T) - λ↓(S)` in the convex hull of the permutations of `λ(T - S)`. For the upper bound, Ky Fan's
-inequality `∑_{i<k} λᵢ(T + S') ≤ ∑_{i<k} λᵢ(T) + ∑_{i<k} λᵢ(S')` for `S' = -S`, whose decreasing
-eigenvalues are `-λ↑(S)`, places `λ(T - S)` in the convex hull of the permutations of
-`λ↓(T) - λ↑(S)`.
+Both bounds come from majorization. A symmetric operator $`A` is the diagonal sum
+$`\sum_i \lambda_i(A)\, e_i \otimes e_i` over an orthonormal eigenbasis, so $`N(A) = g(\lambda(A))`;
+and a symmetric gauge, being convex and invariant under permutations, is bounded on the convex hull
+of the permutations of a tuple by its value at the tuple. For the lower bound, Lidskii's theorem
+places $`\lambda^{\downarrow}(T) - \lambda^{\downarrow}(S)` in the convex hull of the permutations
+of $`\lambda(T - S)`. For the upper bound, Ky Fan's inequality
+$`\sum_{i<k} \lambda_i(T + S') \le \sum_{i<k} \lambda_i(T) + \sum_{i<k} \lambda_i(S')` for
+$`S' = -S`, whose decreasing eigenvalues are $`-\lambda^{\uparrow}(S)`, places $`\lambda(T - S)` in
+the convex hull of the permutations of $`\lambda^{\downarrow}(T) - \lambda^{\uparrow}(S)`.
 
 ## Main result
 
-* `LinearMap.IsSymmetric.gauge_eigenvalues_sub_le`: the two-sided Lidskii–Mirsky bound.
+* {forward}`LinearMap.IsSymmetric.gauge_eigenvalues_sub_le`: the two-sided Lidskii–Mirsky bound.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Theorem III.4.4
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Theorem III.4.4
   and Theorem IV.3.4.
-* L. Mirsky, *Symmetric gauge functions and unitarily invariant norms*, Quart. J. Math. Oxford
-  Ser. (2) **11** (1960), 50–59.
+* L. Mirsky, _Symmetric gauge functions and unitarily invariant norms_, Quart. J. Math. Oxford
+  Ser. (2) *11* (1960), 50–59.
 -/
 
 public section
@@ -48,10 +53,11 @@ namespace LinearMap.IsSymmetric
 
 variable {T S : E →ₗ[𝕜] E}
 
-/-- **The Lidskii–Mirsky inequalities in unitarily invariant seminorms.** For symmetric `T` and
-`S` and every unitarily invariant seminorm `N` with symmetric gauge `g = N.gauge`,
-`g(λ↓(T) - λ↓(S)) ≤ N(T - S) ≤ g(λ↓(T) - λ↑(S))`, the gauge being indexed by
-`min (dim E) (dim E) = n`. -/
+/-- *The Lidskii–Mirsky inequalities in unitarily invariant seminorms.* For symmetric {lean}`T` and
+{lean}`S` and every unitarily invariant seminorm {lean}`N` with symmetric gauge
+$`g = \operatorname{gauge}(N)`,
+$`g(\lambda^{\downarrow}(T) - \lambda^{\downarrow}(S)) \le N(T - S) \le g(\lambda^{\downarrow}(T) - \lambda^{\uparrow}(S))`,
+the gauge being indexed by $`\min(\dim E, \dim E) = n`. -/
 theorem gauge_eigenvalues_sub_le (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) (N : TauCeti.UnitarilyInvariantSeminorm 𝕜 E E) :
     let e : Fin (min (finrank 𝕜 E) (finrank 𝕜 E)) ≃ Fin n := finCongr (by simp [hn])

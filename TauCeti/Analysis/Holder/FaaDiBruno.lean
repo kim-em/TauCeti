@@ -9,42 +9,49 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Analysis.Holder.IsBigO
 import TauCeti.Analysis.Normed.Operator.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity of the top derivative of a composite
 
-Let `τ` be `C^{k+1}` near a point `z₀` and `g` be `C^k`, with `k`th derivative `α`-Hölder near
-`τ z₀`, for some `α ≤ 1`. Then the `k`th derivative of `g ∘ τ` is `α`-Hölder on a ball around
-`z₀` (`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp`).
+Let $`\tau` be $`C^{k+1}` near a point $`z_0` and $`g` be $`C^k`, with $`k`th derivative
+$`\alpha`-Hölder near $`\tau z_0`, for some $`\alpha \le 1`. Then the $`k`th derivative of
+$`g \circ \tau` is $`\alpha`-Hölder on a ball around $`z_0`
+({forward}`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp`).
 
-By the Faà di Bruno formula (`iteratedFDerivWithin_comp`), the `k`th derivative of `g ∘ τ` is a
-sum of multilinear expressions in the derivatives of `g` at `τ z` of order at most `k` and in the
-derivatives of `τ` at `z` of order at most `k`, and Mathlib's
-`FormalMultilinearSeries.taylorComp_sub_taylorComp_isBigO` reduces the Hölder estimate to Hölder
-estimates for those factors. The derivatives of `τ`, and those of `g` of order less than `k`, are
-`C^1`, hence locally Lipschitz, and a Lipschitz bound gives an `α`-Hölder bound at distances at
-most one (`ContDiffAt.isBigO_sub_dist_rpow`). The derivative of order `k` of `g` is Hölder by
-hypothesis, and `τ` is locally Lipschitz (`HolderOnWith.isBigO_comp_sub_dist_rpow`). The
-resulting estimate gives a Hölder bound on a ball (`Asymptotics.IsBigO.exists_holderOnWith_ball`).
+By the Faà di Bruno formula ({name}`iteratedFDerivWithin_comp`), the $`k`th derivative of
+$`g \circ \tau` is a sum of multilinear expressions in the derivatives of $`g` at $`\tau z` of order
+at most $`k` and in the derivatives of $`\tau` at $`z` of order at most $`k`, and Mathlib's
+{name}`FormalMultilinearSeries.taylorComp_sub_taylorComp_isBigO` reduces the Hölder estimate to
+Hölder estimates for those factors. The derivatives of $`\tau`, and those of $`g` of order less than
+$`k`, are $`C^1`, hence locally Lipschitz, and a Lipschitz bound gives an $`\alpha`-Hölder bound at
+distances at most one ({name}`ContDiffAt.isBigO_sub_dist_rpow`). The derivative of order $`k` of
+$`g` is Hölder by hypothesis, and $`\tau` is locally Lipschitz
+({name}`HolderOnWith.isBigO_comp_sub_dist_rpow`). The resulting estimate gives a Hölder bound on a
+ball ({name}`Asymptotics.IsBigO.exists_holderOnWith_ball`).
 
 On a convex source that need only be relatively open, positive-order composition
-also preserves the Hölder exponent when both factors are only `C^k` with Hölder
-top derivative (`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp_of_convex`).
+also preserves the Hölder exponent when both factors are only $`C^k` with Hölder
+top derivative ({forward}`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp_of_convex`).
 The lower derivative factors use the real mean-value estimate within the source.
 This is the local counterpart of the positive-order composition estimate in
 de la Llave and Obaya, *Regularity of the composition operator in spaces of
 Hölder functions*, §4.
 
-This is the estimate behind the independence of the Hölder spaces `C^{k,α}` of a compact manifold
-from the choice of charts: with `τ` a transition map between two charts.
+This is the estimate behind the independence of the Hölder spaces $`C^{k,\alpha}` of a compact
+manifold from the choice of charts: with $`\tau` a transition map between two charts.
 
-In the other order, a `C²` map `g` after a `C¹` map `p` with `α`-Hölder derivative has
-`α`-Hölder derivative on a ball (`TauCeti.exists_ball_contDiffOn_holderOnWith_fderiv_comp`): the
-derivative `Dg(p x) ∘ Dp(x)` is a bilinear expression in the factor `Dg ∘ p`, which is `C¹` and
-hence Lipschitz on a closed ball, and in the Hölder factor `Dp`. This is how a coefficient field
-built from `C^{1,α}` functions by smooth operations stays of class `C^{1,α}`. Conversely, for a
-`C²` map `τ` and a `β`-Hölder field of linear maps `Φ`, the chain-rule field
-`y ↦ Φ (τ y) ∘ Dτ y` is `β`-Hölder on a ball (`TauCeti.exists_holderOnWith_comp_comp_fderiv`).
+In the other order, a $`C^2` map $`g` after a $`C^1` map $`p` with $`\alpha`-Hölder derivative has
+$`\alpha`-Hölder derivative on a ball
+({forward}`TauCeti.exists_ball_contDiffOn_holderOnWith_fderiv_comp`): the derivative
+$`Dg(p(x)) \circ Dp(x)` is a bilinear expression in the factor $`Dg \circ p`, which is $`C^1` and
+hence Lipschitz on a closed ball, and in the Hölder factor $`Dp`. This is how a coefficient field
+built from $`C^{1,\alpha}` functions by smooth operations stays of class $`C^{1,\alpha}`.
+Conversely, for a $`C^2` map $`\tau` and a $`\beta`-Hölder field of linear maps $`\Phi`, the
+chain-rule field $`y \mapsto \Phi(\tau(y)) \circ D\tau(y)` is $`\beta`-Hölder on a ball
+({forward}`TauCeti.exists_holderOnWith_comp_comp_fderiv`).
 -/
 
 public section
@@ -95,8 +102,8 @@ private theorem isBigO_iteratedFDerivWithin_comp_of_factors {l : Filter E} (hs :
   rw [iteratedFDerivWithin_comp (hg _ (hst ha.1)) (hτ _ ha.1) hut hus ha.1 hst le_rfl,
     iteratedFDerivWithin_comp (hg _ (hst ha.2)) (hτ _ ha.2) hut hus ha.2 hst le_rfl]
 
-/-- The Hölder estimate for the top derivative of a composite on an open set `u`, in the form
-`D z - D w = O(dist z w ^ α)` near `(z₀, z₀)`. -/
+/-- The Hölder estimate for the top derivative of a composite on an open set {lean}`u`, in the form
+$`D z - D w = O(\operatorname{dist} z w^{\alpha})` near $`(z_0, z_0)`. -/
 private theorem isBigO_iteratedFDerivWithin_comp_sub {u : Set E} (hα : α ≤ 1) (hu : IsOpen u)
     (hz₀ : z₀ ∈ u) (hut : UniqueDiffOn 𝕜 t) (hτ : ContDiffOn 𝕜 (k + 1) τ u)
     (hg : ContDiffOn 𝕜 k g t) (hst : MapsTo τ u t) {K : Set F} (hτK : ∀ᶠ z in 𝓝 z₀, τ z ∈ K)
@@ -129,10 +136,11 @@ private theorem isBigO_iteratedFDerivWithin_comp_sub {u : Set E} (hα : α ≤ 1
       · exact hH.isBigO_comp_sub_dist_rpow ((hτ.of_le (by simp) z₀ hz₀).contDiffAt hu') hτK)
     (fun m hm ↦ (hτm m hm).isBigO_sub_dist_rpow one_ne_zero hα)
 
-/-- **The Hölder chain rule for the top derivative.** Let `τ` be `C^{k+1}` on a neighbourhood `s`
-of `z₀`, mapping it into a set `t` of unique differentiability on which `g` is `C^k`. If the `k`th
-derivative of `g` within `t` is `α`-Hölder on a neighbourhood of `τ z₀` within `t`, with `α ≤ 1`,
-then the `k`th derivative of `g ∘ τ` within `s` is `α`-Hölder on a ball around `z₀`. -/
+/-- *The Hölder chain rule for the top derivative.* Let {lean}`τ` be $`C^{k+1}` on a neighbourhood
+{lean}`s` of {lean}`z₀`, mapping it into a set {lean}`t` of unique differentiability on which
+{lean}`g` is $`C^k`. If the {lean}`k`th derivative of {lean}`g` within {lean}`t` is {lean}`α`-Hölder
+on a neighbourhood of {lean}`τ z₀` within {lean}`t`, with $`\alpha \le 1`, then the {lean}`k`th
+derivative of $`g \circ \tau` within {lean}`s` is {lean}`α`-Hölder on a ball around {lean}`z₀`. -/
 theorem exists_holderOnWith_iteratedFDerivWithin_comp (hα : α ≤ 1) (hs : s ∈ 𝓝 z₀)
     (hut : UniqueDiffOn 𝕜 t) (hτ : ContDiffOn 𝕜 (k + 1) τ s) (hg : ContDiffOn 𝕜 k g t)
     (hst : MapsTo τ s t) {K : Set F} (hK : K ∈ 𝓝[t] (τ z₀)) {C : ℝ≥0}
@@ -203,9 +211,10 @@ theorem exists_holderOnWith_iteratedFDerivWithin_comp_of_convex (hk : 0 < k) (h�
 
 end Relative
 
-/-- **A `C²` map after a `C^{1,α}` map is `C^{1,α}`.** If `p` is `C¹` on a neighbourhood `s` of
-`z₀` with `α`-Hölder derivative there, `α ≤ 1`, and `g` is `C²` at `p z₀`, then `g ∘ p` is `C¹`
-with `α`-Hölder derivative on a ball around `z₀`. -/
+/-- *A $`C^2` map after a $`C^{1,\alpha}` map is $`C^{1,\alpha}`.* If {lean}`p` is $`C^1` on a
+neighbourhood {lean}`s` of {lean}`z₀` with {lean}`α`-Hölder derivative there, $`\alpha \le 1`, and
+{lean}`g` is $`C^2` at {lean}`p z₀`, then $`g \circ p` is $`C^1` with {lean}`α`-Hölder derivative on
+a ball around {lean}`z₀`. -/
 theorem exists_ball_contDiffOn_holderOnWith_fderiv_comp {E V W : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
     [NormedSpace ℝ W] {g : V → W} {p : E → V} {s : Set E} {z₀ : E} {α C : ℝ≥0} (hα : α ≤ 1)
@@ -252,11 +261,12 @@ theorem exists_ball_contDiffOn_holderOnWith_fderiv_comp {E V W : Type*} [NormedA
     (hgt'.contDiffAt (isOpen_interior.mem_nhds (hball hx).2)).differentiableAt two_ne_zero
   simp [fderiv_comp x hgx hpx]
 
-/-- **The Hölder chain rule for a derivative field.** Let `τ` be `C²` at `y₀` and let `Φ` be a
-`β`-Hölder field of linear maps on a set `t`, `β ≤ 1`. If `τ` takes values in `t` near `y₀` within
-a set `S`, then `y ↦ Φ (τ y) ∘ Dτ y` is `β`-Hölder on `B(y₀, ρ) ∩ S` for some `ρ > 0`. With
-`Φ = Dg` this is the derivative of `g ∘ τ`; the field `Φ` need not be a derivative on an open
-set, which allows derivatives within a closed region. -/
+/-- *The Hölder chain rule for a derivative field.* Let {lean}`τ` be $`C^2` at {lean}`y₀` and let
+{lean}`Φ` be a {lean}`β`-Hölder field of linear maps on a set {lean}`t`, $`\beta \le 1`. If
+{lean}`τ` takes values in {lean}`t` near {lean}`y₀` within a set {lean}`S`, then
+$`y \mapsto \Phi(\tau(y)) \circ D\tau(y)` is {lean}`β`-Hölder on $`B(y_0, \rho) \cap S` for some
+$`\rho > 0`. With $`\Phi = Dg` this is the derivative of $`g \circ \tau`; the field {lean}`Φ` need
+not be a derivative on an open set, which allows derivatives within a closed region. -/
 theorem exists_holderOnWith_comp_comp_fderiv {V W G : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup G]
     [NormedSpace ℝ G] {τ : V → W} {y₀ : V} (hτ : ContDiffAt ℝ 2 τ y₀) {Φ : W → W →L[ℝ] G}

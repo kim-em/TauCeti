@@ -11,32 +11,51 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Compact
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexified curvature, isotropic curvature, and the PIC2 cone
 
-For `r : FourTensor V`, its complex-multilinear extension `r.complexify` to
-`TauCeti.Complexification V` satisfies `r_ℂ(f₀ + i m f₁, f₂ + i l f₃, conj _, conj _) =
-pic2Expression r f l m` for algebraic curvature tensors (and `isotropicExpression r f` at
-`l = m = 1`). For a bivector-symmetric `r`, `r_ℂ(ζ, η, conj ζ, conj η)` only depends on the complex
-plane spanned by `ζ` and `η`, up to the factor `|a d - b c|²` of a change of basis, and
-`pic2Expression r f l m` is the isotropic expression of the rescaled tuple `(f₀, m f₁, f₂, l f₃)`.
-Nonnegativity on orthonormal four-frames (and `l, m ∈ [-1, 1]`) defines the closed
-convex `O(V)`-invariant cones `IsPICFourFrame` and `IsPIC2FourFrame` (matching geometric `PIC2`
-in finite dimension `≥ 4`, and vacuous when no orthonormal four-frame exists). In finite
-dimensions, `interior {q | IsPIC2FourFrame q.1}` is characterized by strict positivity of
-`pic2Expression` and by `0 < pic2Min r` when `4 ≤ finrank ℝ V`.
+For $`r` in {name (full := TauCeti.FourTensor)}`FourTensor` of $`V`, its complex-multilinear
+extension {name}`TauCeti.FourTensor.complexify` of $`r` to
+{forward_lean}`TauCeti.Complexification V` satisfies
+$`r_{\mathbb{C}}(f_0 + i m f_1, f_2 + i l f_3, \operatorname{conj}(\_), \operatorname{conj}(\_)) = \operatorname{pic2Expression}(r, f, l, m)`
+for algebraic curvature tensors (and $`\operatorname{isotropicExpression}(r, f)` at $`l = m = 1`).
+For a bivector-symmetric $`r`,
+$`r_{\mathbb{C}}(\zeta, \eta, \operatorname{conj}(\zeta), \operatorname{conj}(\eta))` only depends
+on the complex plane spanned by $`\zeta` and $`\eta`, up to the factor $`|a d - b c|^2` of a change
+of basis, and $`\operatorname{pic2Expression}(r, f, l, m)` is the isotropic expression of the
+rescaled tuple $`(f_0, m f_1, f_2, l f_3)`. Nonnegativity on orthonormal four-frames (and
+$`l, m \in [-1, 1]`) defines the closed convex $`O(V)`-invariant cones
+{forward (full := TauCeti.FourTensor.IsPICFourFrame)}`IsPICFourFrame` and
+{forward (full := TauCeti.FourTensor.IsPIC2FourFrame)}`IsPIC2FourFrame` (matching geometric PIC2 in
+finite dimension $`\ge 4`, and vacuous when no orthonormal four-frame exists). In finite dimensions,
+the interior of the set of algebraic curvature tensors $`q` satisfying
+{forward (full := TauCeti.FourTensor.IsPIC2FourFrame)}`IsPIC2FourFrame` is characterized by strict
+positivity of {forward (full := TauCeti.FourTensor.pic2Expression)}`pic2Expression` and by
+$`0 < \operatorname{pic2Min}(r)` when $`4 \le \operatorname{finrank}(\mathbb{R}, V)`.
 
 ## Main definitions & statements
 
-* `complexify`, `eq_complexify_iff`, `complexify_apply_four`, `pic2Expression`,
-  `isotropicExpression`, `pic2Min`, `IsPICFourFrame`, `IsPIC2FourFrame`, `lipschitzWith_pic2Min`,
-  `IsAlgebraicCurvature.complexify_apply_conj`,
-  `IsBivectorSymmetric.complexify_smul_add_smul_conj`,
-  `IsAlgebraicCurvature.isotropicExpression_smul_add_smul`,
-  `pic2Expression_eq_isotropicExpression`, `mem_interior_isPIC2FourFrame_iff_forall_pos`,
-  `mem_interior_isPIC2FourFrame_iff_exists_pos_le`, `mem_interior_isPIC2FourFrame_iff_pic2Min_pos`,
-  `isotropicExpression_kulkarniNomizu_innerₗ`.
+* {forward (full := TauCeti.FourTensor.complexify)}`complexify`,
+  {forward (full := TauCeti.FourTensor.eq_complexify_iff)}`eq_complexify_iff`,
+  {forward (full := TauCeti.FourTensor.complexify_apply_four)}`complexify_apply_four`,
+  {forward (full := TauCeti.FourTensor.pic2Expression)}`pic2Expression`,
+  {forward (full := TauCeti.FourTensor.isotropicExpression)}`isotropicExpression`,
+  {forward (full := TauCeti.FourTensor.pic2Min)}`pic2Min`,
+  {forward (full := TauCeti.FourTensor.IsPICFourFrame)}`IsPICFourFrame`,
+  {forward (full := TauCeti.FourTensor.IsPIC2FourFrame)}`IsPIC2FourFrame`,
+  {forward (full := TauCeti.FourTensor.lipschitzWith_pic2Min)}`lipschitzWith_pic2Min`,
+  {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.complexify_apply_conj)}`IsAlgebraicCurvature.complexify_apply_conj`,
+  {forward (full := TauCeti.FourTensor.IsBivectorSymmetric.complexify_smul_add_smul_conj)}`IsBivectorSymmetric.complexify_smul_add_smul_conj`,
+  {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.isotropicExpression_smul_add_smul)}`IsAlgebraicCurvature.isotropicExpression_smul_add_smul`,
+  {forward (full := TauCeti.FourTensor.pic2Expression_eq_isotropicExpression)}`pic2Expression_eq_isotropicExpression`,
+  {forward (full := TauCeti.FourTensor.mem_interior_isPIC2FourFrame_iff_forall_pos)}`mem_interior_isPIC2FourFrame_iff_forall_pos`,
+  {forward (full := TauCeti.FourTensor.mem_interior_isPIC2FourFrame_iff_exists_pos_le)}`mem_interior_isPIC2FourFrame_iff_exists_pos_le`,
+  {forward (full := TauCeti.FourTensor.mem_interior_isPIC2FourFrame_iff_pic2Min_pos)}`mem_interior_isPIC2FourFrame_iff_pic2Min_pos`,
+  {forward (full := TauCeti.FourTensor.isotropicExpression_kulkarniNomizu_innerₗ)}`isotropicExpression_kulkarniNomizu_innerₗ`.
 
 ## References
 
@@ -60,7 +79,7 @@ section NormedSpace
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- Complex-multilinear extension of `r : FourTensor V` to `Complexification V`. -/
+/-- Complex-multilinear extension of {lean}`r : FourTensor V` to {lean}`Complexification V`. -/
 def complexify (r : FourTensor V) :
     ContinuousMultilinearMap ℂ (fun _ : Fin 4 ↦ Complexification V) ℂ :=
   (MultilinearMap.mk'
@@ -104,12 +123,12 @@ def complexify (r : FourTensor V) :
     refine (r.le_opNorm _).trans ?_; gcongr with j
     cases b j; exacts [Complexification.norm_re_le _, Complexification.norm_im_le _]
 
-/-- Expansion of `r.complexify m` into the `16`-term sum over real and imaginary parts. -/
+/-- Expansion of {lean}`r.complexify m` into the $`16`-term sum over real and imaginary parts. -/
 theorem complexify_apply (r : FourTensor V) (m : Fin 4 → Complexification V) :
     r.complexify m = ∑ b : Fin 4 → Bool, (∏ j : Fin 4, if b j then (Complex.I : ℂ) else 1) *
       (r (fun j ↦ if b j then (m j).im else (m j).re) : ℂ) := (rfl)
 
-/-- Four-variable real/imaginary expansion of `r.complexify ![z₀, z₁, z₂, z₃]`. -/
+/-- Four-variable real/imaginary expansion of {lean}`r.complexify ![z₀, z₁, z₂, z₃]`. -/
 theorem complexify_apply_four (r : FourTensor V) (z₀ z₁ z₂ z₃ : Complexification V) :
     r.complexify ![z₀, z₁, z₂, z₃] =
       ∑ b₀ : Bool, ∑ b₁ : Bool, ∑ b₂ : Bool, ∑ b₃ : Bool,
@@ -125,7 +144,8 @@ theorem complexify_apply_four (r : FourTensor V) (z₀ z₁ z₂ z₃ : Complexi
   rw [Fin.prod_univ_four]; dsimp [e]
   exact congrArg (_ * ·) <| congrArg (Complex.ofReal ∘ r) <| by ext j; fin_cases j <;> rfl
 
-/-- On real vectors embedded into `Complexification V`, `r.complexify` agrees with `r`. -/
+/-- On real vectors embedded into {lean}`Complexification V`, {lean}`r.complexify` agrees with
+{lean}`r`. -/
 @[simp]
 theorem complexify_ofReal (r : FourTensor V) (u v z w : V) :
     r.complexify ![Complexification.ofReal u, Complexification.ofReal v,
@@ -134,8 +154,8 @@ theorem complexify_ofReal (r : FourTensor V) (u v z w : V) :
   simp only [Fintype.sum_bool, ↓reduceIte, Bool.false_eq_true, Complexification.ofReal_re,
     Complexification.ofReal_im, map_zero, LinearMap.zero_apply, Complex.ofReal_zero]; simp
 
-/-- `r.complexify` is the unique complex-multilinear form agreeing with `r` on embedded real
-four-tuples. -/
+/-- {lean}`r.complexify` is the unique complex-multilinear form agreeing with {lean}`r` on embedded
+real four-tuples. -/
 theorem eq_complexify_iff (r : FourTensor V)
     (S : ContinuousMultilinearMap ℂ (fun _ : Fin 4 ↦ Complexification V) ℂ) :
     S = r.complexify ↔ ∀ u v z w : V, S ![Complexification.ofReal u, Complexification.ofReal v,
@@ -153,7 +173,7 @@ theorem eq_complexify_iff (r : FourTensor V)
     funext j; fin_cases j <;> rfl
   rw [hp, S.map_smul_univ, r.complexify.map_smul_univ, hv, h, complexify_ofReal]
 
-/-- Complexifying the zero four-tensor gives `0`. -/
+/-- Complexifying the zero four-tensor gives $`0`. -/
 @[simp] theorem complexify_zero : (0 : FourTensor V).complexify = 0 :=
   ((eq_complexify_iff 0 0).2 fun _ _ _ _ ↦ by simp).symm
 
@@ -162,92 +182,95 @@ theorem eq_complexify_iff (r : FourTensor V)
 theorem complexify_add (r q : FourTensor V) : (r + q).complexify = r.complexify + q.complexify :=
   ((eq_complexify_iff _ _).2 fun _ _ _ _ ↦ by simp).symm
 
-/-- Complexification of four-tensors is `ℝ`-homogeneous. -/
+/-- Complexification of four-tensors is $`\mathbb{R}`-homogeneous. -/
 @[simp]
 theorem complexify_smul (c : ℝ) (r : FourTensor V) : (c • r).complexify = (c : ℂ) • r.complexify :=
   ((eq_complexify_iff _ _).2 fun _ _ _ _ ↦ by simp).symm
 
 /-- Two-parameter isotropic-curvature expression
-`r₀₂₀₂ + l² r₀₃₀₃ + m² r₁₂₁₂ + l² m² r₁₃₁₃ - 2 l m r₀₁₂₃`. -/
+$`r_{0202} + l^2 r_{0303} + m^2 r_{1212} + l^2 m^2 r_{1313} - 2 l m r_{0123}`. -/
 def pic2Expression (r : FourTensor V) (f : Fin 4 → V) (l m : ℝ) : ℝ :=
   r ![f 0, f 2, f 0, f 2] + l ^ 2 * r ![f 0, f 3, f 0, f 3] + m ^ 2 * r ![f 1, f 2, f 1, f 2] +
     l ^ 2 * m ^ 2 * r ![f 1, f 3, f 1, f 3] - 2 * l * m * r ![f 0, f 1, f 2, f 3]
 
-/-- Defining formula for `pic2Expression`. -/
+/-- Defining formula for {name}`pic2Expression`. -/
 theorem pic2Expression_def (r : FourTensor V) (f : Fin 4 → V) (l m : ℝ) :
     pic2Expression r f l m = r ![f 0, f 2, f 0, f 2] + l ^ 2 * r ![f 0, f 3, f 0, f 3] +
       m ^ 2 * r ![f 1, f 2, f 1, f 2] + l ^ 2 * m ^ 2 * r ![f 1, f 3, f 1, f 3] -
       2 * l * m * r ![f 0, f 1, f 2, f 3] := (rfl)
 
-/-- The unit-parameter isotropic-curvature expression `pic2Expression r f 1 1`. -/
+/-- The unit-parameter isotropic-curvature expression {lean}`pic2Expression r f 1 1`. -/
 def isotropicExpression (r : FourTensor V) (f : Fin 4 → V) : ℝ := pic2Expression r f 1 1
 
-/-- `isotropicExpression` is `pic2Expression` at `l = 1` and `m = 1`. -/
+/-- {name}`isotropicExpression` is {name}`pic2Expression` at $`l = 1` and $`m = 1`. -/
 theorem isotropicExpression_def (r : FourTensor V) (f : Fin 4 → V) :
     isotropicExpression r f = pic2Expression r f 1 1 := (rfl)
 
-/-- Explicit expansion of `isotropicExpression`. -/
+/-- Explicit expansion of {name}`isotropicExpression`. -/
 theorem isotropicExpression_apply (r : FourTensor V) (f : Fin 4 → V) :
     isotropicExpression r f = r ![f 0, f 2, f 0, f 2] + r ![f 0, f 3, f 0, f 3] +
       r ![f 1, f 2, f 1, f 2] + r ![f 1, f 3, f 1, f 3] - 2 * r ![f 0, f 1, f 2, f 3] := by
   simp only [isotropicExpression_def, pic2Expression_def]; ring
 
-/-- The zero four-tensor has zero `pic2Expression`. -/
+/-- The zero four-tensor has zero {name}`pic2Expression`. -/
 @[simp] theorem pic2Expression_zero (f : Fin 4 → V) (l m : ℝ) :
     pic2Expression (0 : FourTensor V) f l m = 0 := by simp [pic2Expression_def]
 
-/-- `pic2Expression` is additive in the four-tensor. -/
+/-- {name}`pic2Expression` is additive in the four-tensor. -/
 @[simp] theorem pic2Expression_add (r q : FourTensor V) (f : Fin 4 → V) (l m : ℝ) :
     pic2Expression (r + q) f l m = pic2Expression r f l m + pic2Expression q f l m := by
   simp only [pic2Expression_def, add_apply]; ring
 
-/-- `pic2Expression` preserves subtraction in the four-tensor. -/
+/-- {name}`pic2Expression` preserves subtraction in the four-tensor. -/
 @[simp] theorem pic2Expression_sub (r q : FourTensor V) (f : Fin 4 → V) (l m : ℝ) :
     pic2Expression (r - q) f l m = pic2Expression r f l m - pic2Expression q f l m := by
   simp only [pic2Expression_def, sub_apply]; ring
 
-/-- `pic2Expression` is homogeneous in the four-tensor. -/
+/-- {name}`pic2Expression` is homogeneous in the four-tensor. -/
 @[simp] theorem pic2Expression_smul (c : ℝ) (r : FourTensor V) (f : Fin 4 → V) (l m : ℝ) :
     pic2Expression (c • r) f l m = c * pic2Expression r f l m := by
   simp only [pic2Expression_def, smul_apply, smul_eq_mul]; ring
 
-/-- The zero four-tensor has zero `isotropicExpression`. -/
+/-- The zero four-tensor has zero {name}`isotropicExpression`. -/
 @[simp] theorem isotropicExpression_zero (f : Fin 4 → V) :
     isotropicExpression (0 : FourTensor V) f = 0 := pic2Expression_zero f 1 1
 
-/-- `isotropicExpression` is additive in the four-tensor. -/
+/-- {name}`isotropicExpression` is additive in the four-tensor. -/
 @[simp] theorem isotropicExpression_add (r q : FourTensor V) (f : Fin 4 → V) :
     isotropicExpression (r + q) f = isotropicExpression r f + isotropicExpression q f :=
   pic2Expression_add r q f 1 1
 
-/-- `isotropicExpression` preserves subtraction in the four-tensor. -/
+/-- {name}`isotropicExpression` preserves subtraction in the four-tensor. -/
 @[simp] theorem isotropicExpression_sub (r q : FourTensor V) (f : Fin 4 → V) :
     isotropicExpression (r - q) f = isotropicExpression r f - isotropicExpression q f :=
   pic2Expression_sub r q f 1 1
 
-/-- `isotropicExpression` is homogeneous in the four-tensor. -/
+/-- {name}`isotropicExpression` is homogeneous in the four-tensor. -/
 @[simp] theorem isotropicExpression_smul (c : ℝ) (r : FourTensor V) (f : Fin 4 → V) :
     isotropicExpression (c • r) f = c * isotropicExpression r f :=
   pic2Expression_smul c r f 1 1
 
-/-- `isotropicExpression` is odd in the four-tensor. -/
+/-- {name}`isotropicExpression` is odd in the four-tensor. -/
 @[simp] theorem isotropicExpression_neg (r : FourTensor V) (f : Fin 4 → V) :
     isotropicExpression (-r) f = -isotropicExpression r f := by
   rw [← neg_one_smul ℝ r, isotropicExpression_smul, neg_one_mul]
 
-/-- At `l = 0` and `m = 0`, `pic2Expression r f 0 0` reduces to `r ![f 0, f 2, f 0, f 2]`. -/
+/-- At $`l = 0` and $`m = 0`, {lean}`pic2Expression r f 0 0` reduces to
+{lean}`r ![f 0, f 2, f 0, f 2]`. -/
 @[simp] theorem pic2Expression_zero_zero (r : FourTensor V) (f : Fin 4 → V) :
     pic2Expression r f 0 0 = r ![f 0, f 2, f 0, f 2] := by simp [pic2Expression_def]
 
-/-- Pulling `r` back along a continuous linear map `L` evaluates `pic2Expression` on `L ∘ f`. -/
+/-- Pulling {lean}`r` back along a continuous linear map {lean}`L` evaluates {name}`pic2Expression`
+on $`L \circ f`. -/
 @[simp]
 theorem pic2Expression_compContinuousLinearMap (r : FourTensor V) (L : W →L[ℝ] V)
     (f : Fin 4 → W) (l m : ℝ) :
     pic2Expression (r.compContinuousLinearMap fun _ ↦ L) f l m = pic2Expression r (L ∘ f) l m := by
   simp only [pic2Expression_def, compContinuousLinearMap_apply_vec, Function.comp_apply]
 
-/-- **Complexified isotropic-curvature identity.** For an algebraic curvature tensor `r`,
-`r_ℂ(f₀ + i m f₁, f₂ + i l f₃, conj _, conj _) = pic2Expression r f l m`. -/
+/-- *Complexified isotropic-curvature identity.* For an algebraic curvature tensor {lean}`r`,
+$`r_{\mathbb{C}}(f_0 + i m f_1, f_2 + i l f_3, \operatorname{conj}(\_), \operatorname{conj}(\_)) = \operatorname{pic2Expression}(r, f, l, m)`.
+-/
 theorem IsAlgebraicCurvature.complexify_apply_conj {r : FourTensor V} (hr : IsAlgebraicCurvature r)
     (f : Fin 4 → V) (l m : ℝ) :
     r.complexify ![⟨f 0, m • f 1⟩, ⟨f 2, l • f 3⟩, Complexification.conj V ⟨f 0, m • f 1⟩,
@@ -275,7 +298,8 @@ theorem IsAlgebraicCurvature.complexify_apply_conj {r : FourTensor V} (hr : IsAl
     (l : ℂ) ^ 2 * m ^ 2 * r ![f 1, f 3, f 1, f 3] * Complex.I_pow_four
 
 /-- Unit-parameter complexified isotropic-curvature identity:
-`r_ℂ(f₀ + i f₁, f₂ + i f₃, conj _, conj _) = isotropicExpression r f`. -/
+$`r_{\mathbb{C}}(f_0 + i f_1, f_2 + i f_3, \operatorname{conj}(\_), \operatorname{conj}(\_)) =`
+{lean}`isotropicExpression r f`. -/
 theorem IsAlgebraicCurvature.complexify_apply_conj_one {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (f : Fin 4 → V) :
     r.complexify ![⟨f 0, f 1⟩, ⟨f 2, f 3⟩, Complexification.conj V ⟨f 0, f 1⟩,
@@ -291,8 +315,8 @@ private theorem complexify_update_smul_add_smul (r : FourTensor V)
   rw [r.complexify.map_update_add, r.complexify.map_update_smul, r.complexify.map_update_smul,
     smul_eq_mul, smul_eq_mul]
 
-/-- A symmetry `r (m ∘ σ) = c r m` of `r` under a permutation `σ` of its slots, with `c` real,
-passes to `r_ℂ`. -/
+/-- A symmetry $`r (m \circ \sigma) = c r m` of {lean}`r` under a permutation {lean}`σ` of its
+slots, with {lean}`c` real, passes to $`r_{\mathbb{C}}`. -/
 private theorem complexify_comp_perm {r : FourTensor V} {σ : Equiv.Perm (Fin 4)} {c : ℝ}
     (h : ∀ u v z w : V, r (![u, v, z, w] ∘ σ) = c * r ![u, v, z, w])
     (m : Fin 4 → Complexification V) : r.complexify (m ∘ σ) = c * r.complexify m := by
@@ -330,8 +354,8 @@ private theorem complexify_swap_pairs {r : FourTensor V}
   rw [Matrix.vec4_comp_swap_pairs] at this
   simpa using this
 
-/-- In its first two slots, `r_ℂ` is alternating, so it only sees the determinant of a change of
-basis. -/
+/-- In its first two slots, $`r_{\mathbb{C}}` is alternating, so it only sees the determinant of a
+change of basis. -/
 private theorem IsBivectorSymmetric.complexify_smul_add_smul_first {r : FourTensor V}
     (hr : IsBivectorSymmetric r) (a b c d : ℂ) (z w s t : Complexification V) :
     r.complexify ![a • z + b • w, c • z + d • w, s, t] =
@@ -346,9 +370,10 @@ private theorem IsBivectorSymmetric.complexify_smul_add_smul_first {r : FourTens
   rw [h₀, h₁, h₂]
   linear_combination (a * c / 2) * hzz + (b * d / 2) * hww + b * c * hwz
 
-/-- **Complex sectional curvature of a plane.** For a bivector-symmetric four-tensor `r`, the value
-`r_ℂ(ζ, η, conj ζ, conj η)` changes under a change of basis `(ζ, η) ↦ (a ζ + b η, c ζ + d η)` of
-the complex plane they span by the factor `|a d - b c|²`. -/
+/-- *Complex sectional curvature of a plane.* For a bivector-symmetric four-tensor {lean}`r`, the
+value $`r_{\mathbb{C}}(\zeta, \eta, \operatorname{conj}(\zeta), \operatorname{conj}(\eta))` changes
+under a change of basis $`(\zeta, \eta) \mapsto (a \zeta + b \eta, c \zeta + d \eta)` of the complex
+plane they span by the factor $`|a d - b c|^2`. -/
 theorem IsBivectorSymmetric.complexify_smul_add_smul_conj {r : FourTensor V}
     (hr : IsBivectorSymmetric r) (a b c d : ℂ) (z w : Complexification V) :
     r.complexify ![a • z + b • w, c • z + d • w, Complexification.conj V (a • z + b • w),
@@ -362,16 +387,17 @@ theorem IsBivectorSymmetric.complexify_smul_add_smul_conj {r : FourTensor V}
   simp only [map_sub, map_mul]
   ring
 
-/-- The two-parameter expression `pic2Expression r f l m` is the isotropic expression of the
-rescaled frame `(f₀, m f₁, f₂, l f₃)`. -/
+/-- The two-parameter expression {lean}`pic2Expression r f l m` is the isotropic expression of the
+rescaled frame $`(f_0, m f_1, f_2, l f_3)`. -/
 theorem pic2Expression_eq_isotropicExpression (r : FourTensor V) (f : Fin 4 → V) (l m : ℝ) :
     pic2Expression r f l m = isotropicExpression r ![f 0, m • f 1, f 2, l • f 3] := by
   simp only [isotropicExpression_apply, pic2Expression_def, Matrix.cons_val, apply_smul_first,
     apply_smul_second, apply_smul_third, apply_smul_fourth]
   ring
 
-/-- For an algebraic curvature tensor, `r_ℂ(ζ, η, conj ζ, conj η)` is the isotropic expression of
-the real and imaginary parts of `ζ` and `η`. -/
+/-- For an algebraic curvature tensor,
+$`r_{\mathbb{C}}(\zeta, \eta, \operatorname{conj}(\zeta), \operatorname{conj}(\eta))` is the
+isotropic expression of the real and imaginary parts of $`\zeta` and $`\eta`. -/
 private theorem IsAlgebraicCurvature.complexify_conj_eq {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (z w : Complexification V) :
     r.complexify ![z, w, Complexification.conj V z, Complexification.conj V w] =
@@ -379,10 +405,12 @@ private theorem IsAlgebraicCurvature.complexify_conj_eq {r : FourTensor V}
   -- `⟨z.re, z.im⟩ = z` and `⟨w.re, w.im⟩ = w` by structure eta.
   hr.complexify_apply_conj_one ![z.re, z.im, w.re, w.im]
 
-/-- **Complex sectional curvature depends only on the plane, up to scale.** For an algebraic
-curvature tensor `r` and complex vectors `ζ = x + i y`, `η = u + i v`, the isotropic expression of
-`(x, y, u, v)` is `r_ℂ(ζ, η, conj ζ, conj η)`; under the change of basis
-`(ζ, η) ↦ (a ζ + b η, c ζ + d η)` it is multiplied by `|a d - b c|²`. -/
+/-- *Complex sectional curvature depends only on the plane, up to scale.* For an algebraic curvature
+tensor {lean}`r` and complex vectors $`\zeta = x + i y`, $`\eta = u + i v`, the isotropic expression
+of $`(x, y, u, v)` is
+$`r_{\mathbb{C}}(\zeta, \eta, \operatorname{conj}(\zeta), \operatorname{conj}(\eta))`; under the
+change of basis $`(\zeta, \eta) \mapsto (a \zeta + b \eta, c \zeta + d \eta)` it is multiplied by
+$`|a d - b c|^2`. -/
 theorem IsAlgebraicCurvature.isotropicExpression_smul_add_smul {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (a b c d : ℂ) (z w : Complexification V) :
     isotropicExpression r ![(a • z + b • w).re, (a • z + b • w).im, (c • z + d • w).re,
@@ -406,54 +434,54 @@ four-frame exists). -/
 def IsPICFourFrame (r : FourTensor V) : Prop :=
   ∀ f : Fin 4 → V, Orthonormal ℝ f → 0 ≤ isotropicExpression r f
 
-/-- Unfolding characterization of `IsPICFourFrame`. -/
+/-- Unfolding characterization of {name}`IsPICFourFrame`. -/
 theorem isPICFourFrame_def (r : FourTensor V) :
     IsPICFourFrame r ↔ ∀ f : Fin 4 → V, Orthonormal ℝ f → 0 ≤ isotropicExpression r f := Iff.rfl
 
-/-- Real four-frame `PIC2`: `pic2Expression r f l m ≥ 0` on orthonormal four-frames `f` and
-`l, m ∈ [-1, 1]` (vacuous when no orthonormal four-frame exists). -/
+/-- Real four-frame PIC2: $`\operatorname{pic2Expression}(r, f, l, m) \ge 0` on orthonormal
+four-frames $`f` and $`l, m \in [-1, 1]` (vacuous when no orthonormal four-frame exists). -/
 def IsPIC2FourFrame (r : FourTensor V) : Prop :=
   ∀ f : Fin 4 → V, Orthonormal ℝ f → ∀ l ∈ Icc (-1 : ℝ) 1,
     ∀ m ∈ Icc (-1 : ℝ) 1, 0 ≤ pic2Expression r f l m
 
-/-- Unfolding characterization of `IsPIC2FourFrame`. -/
+/-- Unfolding characterization of {name}`IsPIC2FourFrame`. -/
 theorem isPIC2FourFrame_def (r : FourTensor V) :
     IsPIC2FourFrame r ↔ ∀ f : Fin 4 → V, Orthonormal ℝ f → ∀ l ∈ Icc (-1 : ℝ) 1,
       ∀ m ∈ Icc (-1 : ℝ) 1, 0 ≤ pic2Expression r f l m := Iff.rfl
 
-/-- `PIC2` implies `PIC` in the real four-frame formulation (`l = m = 1`). -/
+/-- PIC2 implies PIC in the real four-frame formulation ($`l = m = 1`). -/
 theorem IsPIC2FourFrame.isPICFourFrame {r : FourTensor V} (hr : IsPIC2FourFrame r) :
     IsPICFourFrame r := fun f hf ↦ hr f hf 1 (by norm_num) 1 (by norm_num)
 
-/-- The zero four-tensor satisfies `IsPICFourFrame`. -/
+/-- The zero four-tensor satisfies {name}`IsPICFourFrame`. -/
 @[simp] theorem isPICFourFrame_zero : IsPICFourFrame (0 : FourTensor V) :=
   fun _ _ ↦ by simp [isotropicExpression_def]
 
-/-- The zero four-tensor satisfies `IsPIC2FourFrame`. -/
+/-- The zero four-tensor satisfies {name}`IsPIC2FourFrame`. -/
 @[simp]
 theorem isPIC2FourFrame_zero : IsPIC2FourFrame (0 : FourTensor V) := fun _ _ _ _ _ _ ↦ by simp
 
-/-- `IsPICFourFrame` is closed under addition. -/
+/-- {name}`IsPICFourFrame` is closed under addition. -/
 theorem IsPICFourFrame.add {r q : FourTensor V} (hr : IsPICFourFrame r) (hq : IsPICFourFrame q) :
     IsPICFourFrame (r + q) := fun f hf ↦ by
   rw [isotropicExpression_def, pic2Expression_add]; exact add_nonneg (hr f hf) (hq f hf)
 
-/-- `IsPIC2FourFrame` is closed under addition. -/
+/-- {name}`IsPIC2FourFrame` is closed under addition. -/
 theorem IsPIC2FourFrame.add {r q : FourTensor V} (hr : IsPIC2FourFrame r)
     (hq : IsPIC2FourFrame q) : IsPIC2FourFrame (r + q) := fun f hf l hl m hm ↦ by
   rw [pic2Expression_add]; exact add_nonneg (hr f hf l hl m hm) (hq f hf l hl m hm)
 
-/-- `IsPICFourFrame` is closed under nonnegative scalar multiplication. -/
+/-- {name}`IsPICFourFrame` is closed under nonnegative scalar multiplication. -/
 theorem IsPICFourFrame.smul {r : FourTensor V} (hr : IsPICFourFrame r) {c : ℝ} (hc : 0 ≤ c) :
     IsPICFourFrame (c • r) := fun f hf ↦ by
   rw [isotropicExpression_def, pic2Expression_smul]; exact mul_nonneg hc (hr f hf)
 
-/-- `IsPIC2FourFrame` is closed under nonnegative scalar multiplication. -/
+/-- {name}`IsPIC2FourFrame` is closed under nonnegative scalar multiplication. -/
 theorem IsPIC2FourFrame.smul {r : FourTensor V} (hr : IsPIC2FourFrame r) {c : ℝ} (hc : 0 ≤ c) :
     IsPIC2FourFrame (c • r) := fun f hf l hl m hm ↦ by
   rw [pic2Expression_smul]; exact mul_nonneg hc (hr f hf l hl m hm)
 
-/-- The `ε`-superlevel set of `pic2Expression` is convex in `FourTensor V`. -/
+/-- The {lean}`ε`-superlevel set of {name}`pic2Expression` is convex in {lean}`FourTensor V`. -/
 theorem convex_setOf_le_pic2Expression (ε : ℝ) :
     Convex ℝ {r : FourTensor V | ∀ f : Fin 4 → V, Orthonormal ℝ f → ∀ l ∈ Icc (-1 : ℝ) 1,
       ∀ m ∈ Icc (-1 : ℝ) 1, ε ≤ pic2Expression r f l m} :=
@@ -461,15 +489,16 @@ theorem convex_setOf_le_pic2Expression (ε : ℝ) :
     rw [pic2Expression_add, pic2Expression_smul, pic2Expression_smul, ← one_mul ε, ← hab, add_mul]
     gcongr; exacts [h₁ f hf l hl m hm, h₂ f hf l hl m hm]
 
-/-- The `PIC` four-frame cone is convex in `FourTensor V`. -/
+/-- The PIC four-frame cone is convex in {lean}`FourTensor V`. -/
 theorem convex_setOf_isPICFourFrame : Convex ℝ {r : FourTensor V | IsPICFourFrame r} :=
   fun _ hr _ hq _ _ ha hb _ ↦ (hr.smul ha).add (hq.smul hb)
 
-/-- The `PIC2` four-frame cone is convex in `FourTensor V`. -/
+/-- The PIC2 four-frame cone is convex in {lean}`FourTensor V`. -/
 theorem convex_setOf_isPIC2FourFrame : Convex ℝ {r : FourTensor V | IsPIC2FourFrame r} :=
   convex_setOf_le_pic2Expression 0
 
-/-- Joint continuity of `(r, f, l, m) ↦ pic2Expression r f l m`. -/
+/-- Joint continuity of
+{lean}`fun ((r, f, l, m) : FourTensor V × (Fin 4 → V) × ℝ × ℝ) ↦ pic2Expression r f l m`. -/
 theorem continuous_pic2Expression :
     Continuous fun p : FourTensor V × (Fin 4 → V) × ℝ × ℝ ↦
       pic2Expression p.1 p.2.1 p.2.2.1 p.2.2.2 := by
@@ -480,7 +509,7 @@ theorem continuous_pic2Expression :
       (continuous_pi fun k ↦ by fin_cases k <;> dsimp <;> fun_prop)
   simp only [pic2Expression_def]; fun_prop
 
-/-- The `ε`-superlevel set of `pic2Expression` is closed in `FourTensor V`. -/
+/-- The {lean}`ε`-superlevel set of {name}`pic2Expression` is closed in {lean}`FourTensor V`. -/
 theorem isClosed_setOf_le_pic2Expression (ε : ℝ) :
     IsClosed {r : FourTensor V | ∀ f : Fin 4 → V, Orthonormal ℝ f → ∀ l ∈ Icc (-1 : ℝ) 1,
       ∀ m ∈ Icc (-1 : ℝ) 1, ε ≤ pic2Expression r f l m} := by
@@ -490,24 +519,24 @@ theorem isClosed_setOf_le_pic2Expression (ε : ℝ) :
         (continuous_pic2Expression.comp (Continuous.prodMk_left (f.val, l.val, m.val))) using 1
   ext r; simp only [mem_ofPred_eq, mem_iInter, Subtype.forall, Function.comp_apply]
 
-/-- The `PIC2` four-frame cone is closed in `FourTensor V`. -/
+/-- The PIC2 four-frame cone is closed in {lean}`FourTensor V`. -/
 theorem isClosed_setOf_isPIC2FourFrame : IsClosed {r : FourTensor V | IsPIC2FourFrame r} :=
   isClosed_setOf_le_pic2Expression 0
 
-/-- The `PIC` four-frame cone is closed in `FourTensor V`. -/
+/-- The PIC four-frame cone is closed in {lean}`FourTensor V`. -/
 theorem isClosed_setOf_isPICFourFrame : IsClosed {r : FourTensor V | IsPICFourFrame r} := by
   convert isClosed_iInter fun f : {f : Fin 4 → V // Orthonormal ℝ f} ↦
     isClosed_le (continuous_const (y := (0 : ℝ)))
       (continuous_pic2Expression.comp (Continuous.prodMk_left (f.val, 1, 1))) using 1
   ext r; simp [IsPICFourFrame, isotropicExpression_def]
 
-/-- Pulling back along a linear isometry preserves `IsPIC2FourFrame`. -/
+/-- Pulling back along a linear isometry preserves {name}`IsPIC2FourFrame`. -/
 theorem IsPIC2FourFrame.compContinuousLinearMap_linearIsometry {r : FourTensor V}
     (hr : IsPIC2FourFrame r) (L : W →ₗᵢ[ℝ] V) :
     IsPIC2FourFrame (r.compContinuousLinearMap fun _ ↦ L.toContinuousLinearMap) :=
   fun f hf l hl m hm ↦ by simpa using hr (L ∘ f) (L.orthonormal_comp_iff.2 hf) l hl m hm
 
-/-- Linear isometric equivalences preserve and reflect `IsPIC2FourFrame`. -/
+/-- Linear isometric equivalences preserve and reflect {name}`IsPIC2FourFrame`. -/
 @[simp]
 theorem isPIC2FourFrame_compContinuousLinearMap_linearIsometryEquiv (e : W ≃ₗᵢ[ℝ] V)
     {r : FourTensor V} :
@@ -515,7 +544,7 @@ theorem isPIC2FourFrame_compContinuousLinearMap_linearIsometryEquiv (e : W ≃�
   refine ⟨fun h ↦ ?_, fun h ↦ h.compContinuousLinearMap_linearIsometry e.toLinearIsometry⟩
   convert h.compContinuousLinearMap_linearIsometry e.symm.toLinearIsometry using 1; ext m; simp
 
-/-- Linear isometric equivalences preserve and reflect `IsPICFourFrame`. -/
+/-- Linear isometric equivalences preserve and reflect {name}`IsPICFourFrame`. -/
 @[simp]
 theorem isPICFourFrame_compContinuousLinearMap_linearIsometryEquiv (e : W ≃ₗᵢ[ℝ] V)
     {r : FourTensor V} :
@@ -526,7 +555,7 @@ theorem isPICFourFrame_compContinuousLinearMap_linearIsometryEquiv (e : W ≃ₗ
    fun h f hf ↦ by
     simpa [isotropicExpression_def] using h (e ∘ f) (e.toLinearIsometry.orthonormal_comp_iff.2 hf)⟩
 
-/-- `algebraicCurvatureLinearIsometryEquiv e` preserves and reflects `interior PIC2`. -/
+/-- {lean}`algebraicCurvatureLinearIsometryEquiv e` preserves and reflects the interior of PIC2. -/
 @[simp]
 theorem algebraicCurvatureLinearIsometryEquiv_mem_interior_isPIC2FourFrame_iff (e : W ≃ₗᵢ[ℝ] V)
     {r : algebraicCurvatureSubmodule V} :
@@ -538,7 +567,8 @@ theorem algebraicCurvatureLinearIsometryEquiv_mem_interior_isPIC2FourFrame_iff (
       {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.val} := by ext q; simp [φ]
   rw [← hpre, ← φ.preimage_interior]; rfl
 
-/-- Bound `|pic2Expression r f l m| ≤ 6 * ‖r‖` on orthonormal four-frames and `l, m ∈ [-1, 1]`. -/
+/-- Bound {lean}`|pic2Expression r f l m| ≤ 6 * ‖r‖` on orthonormal four-frames and
+$`l, m \in [-1, 1]`. -/
 theorem abs_pic2Expression_le_six_mul_norm (r : FourTensor V) {f : Fin 4 → V}
     (hf : Orthonormal ℝ f) {l m : ℝ} (hl : l ∈ Icc (-1 : ℝ) 1) (hm : m ∈ Icc (-1 : ℝ) 1) :
     |pic2Expression r f l m| ≤ 6 * ‖r‖ := by
@@ -554,24 +584,26 @@ theorem abs_pic2Expression_le_six_mul_norm (r : FourTensor V) {f : Fin 4 → V}
   have h5 := abs_le.1 (hb (hb hl1 hm1) (he 0 1 2 3))
   rw [pic2Expression_def, abs_le]; exact ⟨by linarith, by linarith⟩
 
-/-- Infimum of `pic2Expression r f l m` over orthonormal four-frames `f` and `l, m ∈ [-1, 1]`. -/
+/-- Infimum of $`\operatorname{pic2Expression}(r, f, l, m)` over orthonormal four-frames $`f` and
+$`l, m \in [-1, 1]`.
+-/
 def pic2Min (r : FourTensor V) : ℝ :=
   sInf ((fun p : (Fin 4 → V) × ℝ × ℝ ↦ pic2Expression r p.1 p.2.1 p.2.2) ''
     ({f : Fin 4 → V | Orthonormal ℝ f} ×ˢ Icc (-1 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 1))
 
-/-- Defining formula for `pic2Min`. -/
+/-- Defining formula for {name}`pic2Min`. -/
 theorem pic2Min_def (r : FourTensor V) :
     pic2Min r = sInf ((fun p : (Fin 4 → V) × ℝ × ℝ ↦ pic2Expression r p.1 p.2.1 p.2.2) ''
       ({f : Fin 4 → V | Orthonormal ℝ f} ×ˢ Icc (-1 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 1)) := (rfl)
 
-/-- `pic2Min` is homogeneous under nonnegative scalar multiplication. -/
+/-- {name}`pic2Min` is homogeneous under nonnegative scalar multiplication. -/
 theorem pic2Min_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c) (r : FourTensor V) :
     pic2Min (c • r) = c * pic2Min r := by
   rw [pic2Min_def, pic2Min_def, ← smul_eq_mul, ← Real.sInf_smul_of_nonneg hc, ← image_smul,
     ← image_comp]
   congr 2; funext p; exact pic2Expression_smul c r p.1 p.2.1 p.2.2
 
-/-- `pic2Min` vanishes on the zero four-tensor. -/
+/-- {name}`pic2Min` vanishes on the zero four-tensor. -/
 @[simp]
 theorem pic2Min_zero : pic2Min (0 : FourTensor V) = 0 := by
   simpa using pic2Min_smul_of_nonneg le_rfl (0 : FourTensor V)
@@ -582,13 +614,15 @@ private theorem bddBelow_pic2Image (r : FourTensor V) :
   ⟨-(6 * ‖r‖), fun _ ⟨⟨_, _, _⟩, ⟨hf, hl, hm⟩, h⟩ ↦ h ▸ neg_le_of_abs_le
     (abs_pic2Expression_le_six_mul_norm r hf hl hm)⟩
 
-/-- `pic2Min r` bounds `pic2Expression r f l m` below on orthonormal four-frames and `[-1, 1]`. -/
+/-- {lean}`pic2Min r` bounds {lean}`pic2Expression r f l m` below on orthonormal four-frames and
+$`[-1, 1]`. -/
 theorem pic2Min_le_pic2Expression (r : FourTensor V) {f : Fin 4 → V} (hf : Orthonormal ℝ f)
     {l m : ℝ} (hl : l ∈ Icc (-1 : ℝ) 1) (hm : m ∈ Icc (-1 : ℝ) 1) :
     pic2Min r ≤ pic2Expression r f l m :=
   csInf_le (bddBelow_pic2Image r) ⟨(f, l, m), ⟨hf, hl, hm⟩, rfl⟩
 
-/-- A uniform lower bound on `pic2Expression` bounds `pic2Min r` below when four-frames exist. -/
+/-- A uniform lower bound on {name}`pic2Expression` bounds {lean}`pic2Min r` below when four-frames
+exist. -/
 theorem le_pic2Min_of_forall_le {r : FourTensor V} {c : ℝ}
     (hne : {f : Fin 4 → V | Orthonormal ℝ f}.Nonempty)
     (hc : ∀ f : Fin 4 → V, Orthonormal ℝ f → ∀ l ∈ Icc (-1 : ℝ) 1,
@@ -597,17 +631,17 @@ theorem le_pic2Min_of_forall_le {r : FourTensor V} {c : ℝ}
   le_csInf ⟨_, ⟨(f₀, 0, 0), ⟨hf₀, by norm_num, by norm_num⟩, rfl⟩⟩
     fun _ ⟨⟨f, l, m⟩, ⟨hf, hl, hm⟩, h⟩ ↦ h ▸ hc f hf l hl m hm
 
-/-- `pic2Min` is `6`-Lipschitz on `FourTensor V`. -/
+/-- {name}`pic2Min` is $`6`-Lipschitz on {lean}`FourTensor V`. -/
 theorem lipschitzWith_pic2Min : LipschitzWith 6 (pic2Min (V := V)) :=
   TauCeti.lipschitzWith_sInf_image bddBelow_pic2Image fun ⟨_, _, _⟩ ⟨hf, hl, hm⟩ ↦
     LipschitzWith.of_dist_le_mul fun r q ↦ by
       simpa only [dist_eq_norm, Real.norm_eq_abs, NNReal.coe_ofNat, ← pic2Expression_sub] using
         abs_pic2Expression_le_six_mul_norm (r - q) hf hl hm
 
-/-- `pic2Min` is continuous on `FourTensor V`. -/
+/-- {name}`pic2Min` is continuous on {lean}`FourTensor V`. -/
 theorem continuous_pic2Min : Continuous (pic2Min (V := V)) := lipschitzWith_pic2Min.continuous
 
-/-- `pic2Min` is invariant under pullback by linear isometric equivalences. -/
+/-- {name}`pic2Min` is invariant under pullback by linear isometric equivalences. -/
 @[simp]
 theorem pic2Min_compContinuousLinearMap_linearIsometryEquiv (e : W ≃ₗᵢ[ℝ] V) (r : FourTensor V) :
     pic2Min (r.compContinuousLinearMap fun _ ↦ (e : W →L[ℝ] V)) = pic2Min r := by
@@ -618,7 +652,8 @@ theorem pic2Min_compContinuousLinearMap_linearIsometryEquiv (e : W ≃ₗᵢ[ℝ
     exact ⟨(e.symm ∘ f, l, m), ⟨e.symm.toLinearIsometry.orthonormal_comp_iff.2 hf, hl, hm⟩,
       by simp [Function.comp_def]⟩
 
-/-- A uniform margin `ε > 0` below `pic2Expression r.1` places `r` in `interior PIC2`. -/
+/-- A uniform margin $`\varepsilon > 0` below {lean}`pic2Expression r.1` places {lean}`r` in
+the interior of PIC2. -/
 theorem mem_interior_isPIC2FourFrame_of_exists_pos_le {r : algebraicCurvatureSubmodule V}
     {ε : ℝ} (hε : 0 < ε)
     (hle : ∀ f : Fin 4 → V, Orthonormal ℝ f → ∀ l ∈ Icc (-1 : ℝ) 1,
@@ -639,7 +674,9 @@ section FiniteDimensional
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- On orthonormal `f`, `pic2Expression (constantCurvature V) f l m = (1 + l²) * (1 + m²)`. -/
+/-- On orthonormal {lean}`f`,
+$`\operatorname{pic2Expression}(\operatorname{constantCurvature}(V), f, l, m) = (1 + l^2)(1 + m^2)`.
+-/
 @[simp]
 theorem pic2Expression_constantCurvature {f : Fin 4 → V} (hf : Orthonormal ℝ f) (l m : ℝ) :
     pic2Expression (constantCurvature V) f l m = (1 + l ^ 2) * (1 + m ^ 2) := by
@@ -649,14 +686,15 @@ theorem pic2Expression_constantCurvature {f : Fin 4 → V} (hf : Orthonormal ℝ
     hd 1 3 (by decide), constantCurvature_apply, hf.2 (by decide : (0 : Fin 4) ≠ 2),
     hf.2 (by decide : (0 : Fin 4) ≠ 3)]; ring
 
-/-- On an orthonormal four-frame `f`, `constantCurvature V` has `isotropicExpression` `4`. -/
+/-- On an orthonormal four-frame {lean}`f`, {lean}`constantCurvature V` has
+{name}`isotropicExpression` $`4`. -/
 @[simp]
 theorem isotropicExpression_constantCurvature {f : Fin 4 → V} (hf : Orthonormal ℝ f) :
     isotropicExpression (constantCurvature V) f = 4 := by
   rw [isotropicExpression_def, pic2Expression_constantCurvature hf]; norm_num
 
-/-- On an orthonormal four-frame `f`, the isotropic expression of the Ricci-type tensor `h ⊙ g`
-is `2 ∑ᵢ h(fᵢ, fᵢ)`. -/
+/-- On an orthonormal four-frame {lean}`f`, the isotropic expression of the Ricci-type tensor
+$`h \odot g` is $`2 \sum_i h(f_i, f_i)`. -/
 theorem isotropicExpression_kulkarniNomizu_innerₗ (h : LinearMap.BilinForm ℝ V) {f : Fin 4 → V}
     (hf : Orthonormal ℝ f) :
     isotropicExpression (kulkarniNomizu h (innerₗ V)) f = 2 * ∑ i, h (f i) (f i) := by
@@ -664,12 +702,13 @@ theorem isotropicExpression_kulkarniNomizu_innerₗ (h : LinearMap.BilinForm ℝ
     orthonormal_iff_ite.mp hf, hf.1, Fin.sum_univ_four]
   ring
 
-/-- Every nonnegative multiple of `constantCurvature V` lies in `IsPIC2FourFrame`. -/
+/-- Every nonnegative multiple of {lean}`constantCurvature V` lies in {name}`IsPIC2FourFrame`. -/
 theorem isPIC2FourFrame_smul_constantCurvature {κ : ℝ} (hκ : 0 ≤ κ) :
     IsPIC2FourFrame (κ • constantCurvature V) := fun _ hf _ _ _ _ ↦ by
   rw [pic2Expression_smul, pic2Expression_constantCurvature hf]; positivity
 
-/-- In dimension `≥ 4`, `κ • constantCurvature V` lies in `IsPIC2FourFrame` iff `0 ≤ κ`. -/
+/-- In dimension $`\ge 4`, {lean}`κ • constantCurvature V` lies in {name}`IsPIC2FourFrame` iff
+$`0 \le \kappa`. -/
 theorem isPIC2FourFrame_smul_constantCurvature_iff (hn : 4 ≤ Module.finrank ℝ V) {κ : ℝ} :
     IsPIC2FourFrame (κ • constantCurvature V) ↔ 0 ≤ κ := by
   refine ⟨fun h ↦ ?_, isPIC2FourFrame_smul_constantCurvature⟩
@@ -677,7 +716,8 @@ theorem isPIC2FourFrame_smul_constantCurvature_iff (hn : 4 ≤ Module.finrank �
   simpa [-pic2Expression_zero_zero, pic2Expression_constantCurvature hf] using
     h f hf 0 (by norm_num) 0 (by norm_num)
 
-/-- In dimension `≥ 4`, `pic2Min r` is attained on an orthonormal four-frame and `[-1, 1]²`. -/
+/-- In dimension $`\ge 4`, {lean}`pic2Min r` is attained on an orthonormal four-frame and
+$`[-1, 1]^2`. -/
 theorem exists_orthonormal_eq_pic2Min (hn : 4 ≤ Module.finrank ℝ V) (r : FourTensor V) :
     ∃ (f : Fin 4 → V) (l m : ℝ), Orthonormal ℝ f ∧ l ∈ Icc (-1 : ℝ) 1 ∧ m ∈ Icc (-1 : ℝ) 1 ∧
       pic2Expression r f l m = pic2Min r := by
@@ -704,8 +744,9 @@ private theorem exists_pos_le_pic2Expression_of_forall_pos {r : FourTensor V}
   · refine ⟨1, zero_lt_one, fun f hf ↦ ?_⟩
     have := hf.linearIndependent.fintype_card_le_finrank; rw [Fintype.card_fin] at this; omega
 
-/-- In finite dimensions, `r ∈ interior PIC2` iff `0 < pic2Expression r.1 f l m` on all orthonormal
-four-frames and `l, m ∈ [-1, 1]`. -/
+/-- In finite dimensions, {lean}`r` lies in the interior of PIC2 iff
+{lean}`∀ (f : Fin 4 → V) (l m : ℝ), 0 < pic2Expression r.1 f l m` on all orthonormal four-frames and
+$`l, m \in [-1, 1]`. -/
 theorem mem_interior_isPIC2FourFrame_iff_forall_pos {r : algebraicCurvatureSubmodule V} :
     r ∈ interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.val} ↔
       ∀ f : Fin 4 → V, Orthonormal ℝ f → ∀ l ∈ Icc (-1 : ℝ) 1,
@@ -726,8 +767,8 @@ theorem mem_interior_isPIC2FourFrame_iff_forall_pos {r : algebraicCurvatureSubmo
   · obtain ⟨ε, hε, hle⟩ := exists_pos_le_pic2Expression_of_forall_pos hpos
     exact mem_interior_isPIC2FourFrame_of_exists_pos_le hε hle
 
-/-- In finite dimensions, `r ∈ interior PIC2` iff a uniform margin `ε > 0` bounds
-`pic2Expression r.1` below. -/
+/-- In finite dimensions, {lean}`r` lies in the interior of PIC2 iff a uniform margin
+$`\varepsilon > 0` bounds {lean}`pic2Expression r.1` below. -/
 theorem mem_interior_isPIC2FourFrame_iff_exists_pos_le {r : algebraicCurvatureSubmodule V} :
     r ∈ interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.val} ↔
       ∃ ε > 0, ∀ f : Fin 4 → V, Orthonormal ℝ f → ∀ l ∈ Icc (-1 : ℝ) 1,
@@ -736,7 +777,7 @@ theorem mem_interior_isPIC2FourFrame_iff_exists_pos_le {r : algebraicCurvatureSu
     (mem_interior_isPIC2FourFrame_iff_forall_pos.1 hint),
     fun ⟨_, hε, hle⟩ ↦ mem_interior_isPIC2FourFrame_of_exists_pos_le hε hle⟩
 
-/-- Every positive multiple of `constantCurvature V` lies in `interior PIC2`. -/
+/-- Every positive multiple of {lean}`constantCurvature V` lies in the interior of PIC2. -/
 theorem smul_roundTensor_mem_interior_isPIC2FourFrame {κ : ℝ} (hκ : 0 < κ) :
     κ • roundTensor V ∈
       interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.val} :=
@@ -745,7 +786,8 @@ theorem smul_roundTensor_mem_interior_isPIC2FourFrame {κ : ℝ} (hκ : 0 < κ) 
       pic2Expression_constantCurvature hf]
     positivity
 
-/-- In dimension `≥ 4`, `r ∈ interior {q | IsPIC2FourFrame q.1}` iff `0 < pic2Min r.1`. -/
+/-- In dimension $`\ge 4`, {lean}`r ∈ interior {q | IsPIC2FourFrame q.1}` iff
+{lean}`0 < pic2Min r.1`. -/
 theorem mem_interior_isPIC2FourFrame_iff_pic2Min_pos (hn : 4 ≤ Module.finrank ℝ V)
     {r : algebraicCurvatureSubmodule V} :
     r ∈ interior {q : algebraicCurvatureSubmodule V | IsPIC2FourFrame q.val} ↔

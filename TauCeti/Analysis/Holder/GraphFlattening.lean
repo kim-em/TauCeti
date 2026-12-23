@@ -13,23 +13,29 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Calculus.GraphFlattening.Extension
 import TauCeti.Analysis.Holder.FaaDiBruno
 import TauCeti.Analysis.Holder.HalfSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extension of `C^{1,β}` functions across a `C²` graph
+# Extension of $`C^{1,\beta}` functions across a $`C^2` graph
 
-Let `γ` be `C²` and invariant along a unit vector `ν`, and let `R = {γ ≤ ⟪·, ν⟫}` be the closed
-region on or above its graph. A function that is `C¹` on `R` near a point `z` of the graph, with
-`β`-Hölder derivative within `R`, agrees on `R` near `z` with a function that is `C¹` on a
-neighbourhood of `z` with `β`-Hölder derivative
-(`TauCeti.exists_contDiffOn_holderOnWith_fderiv_eqOn_setOf_le_inner`). This is the `C^{1,β}`
-counterpart of `TauCeti.exists_contDiff_eventually_eq_of_contDiffOn_setOf_le_inner`, and the local
-step of the extension of `C^{1,β}` functions across a `C^{2,α}` boundary.
+Let $`\gamma` be $`C^2` and invariant along a unit vector $`\nu`, and let
+$`R = \{\gamma \le \langle \cdot, \nu \rangle\}` be the closed region on or above its graph. A
+function that is $`C^1` on $`R` near a point $`z` of the graph, with $`\beta`-Hölder derivative
+within $`R`, agrees on $`R` near $`z` with a function that is $`C^1` on a neighbourhood of $`z` with
+$`\beta`-Hölder derivative
+({forward}`TauCeti.exists_contDiffOn_holderOnWith_fderiv_eqOn_setOf_le_inner`). This is the
+$`C^{1,\beta}` counterpart of
+{name}`TauCeti.exists_contDiff_eventually_eq_of_contDiffOn_setOf_le_inner`, and the local step of
+the extension of $`C^{1,\beta}` functions across a $`C^{2,\alpha}` boundary.
 
 The region is flattened to the closed upper half-space by the flattening coordinates of
-`TauCeti.exists_contDiff_flattening`, the two-term reflection extends across the flattened
-boundary (`TauCeti.HalfSpaceExtension.exists_local_contDiff_holderOnWith_extension_halfSpace`), and
-since the flattening maps are `C²`, composing with them and their derivatives keeps the Hölder
-bounds (`TauCeti.exists_holderOnWith_comp_comp_fderiv`).
+{name}`TauCeti.exists_contDiff_flattening`, the two-term reflection extends across the flattened
+boundary
+({name}`TauCeti.HalfSpaceExtension.exists_local_contDiff_holderOnWith_extension_halfSpace`), and
+since the flattening maps are $`C^2`, composing with them and their derivatives keeps the Hölder
+bounds ({name}`TauCeti.exists_holderOnWith_comp_comp_fderiv`).
 -/
 
 public section
@@ -42,13 +48,14 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **Local `C^{1,β}` extension across a `C²` graph.** Let `γ` be `C²` and invariant along the
-unit vector `ν`, let `R = {γ ≤ ⟪·, ν⟫}` be the closed region on or above its graph, and let
-`z ∈ V` lie on the graph, `V` open. If `u` is `C¹` on `V ∩ R`, with derivative `D x` within `R`
-and `D` `β`-Hölder on `V ∩ R`, then near `z` the function `u` agrees on `R` with a function that
-is `C¹` near `z` with `β`-Hölder derivative. The region is flattened by the shear
-`y ↦ y + γ y ν`, and the two-term reflection extends across the flattened boundary
-(`TauCeti.HalfSpaceExtension.exists_local_contDiff_holderOnWith_extension_halfSpace`). -/
+/-- *Local $`C^{1,\beta}` extension across a $`C^2` graph.* Let {lean}`γ` be $`C^2` and invariant
+along the unit vector {lean}`ν`, let $`R = \{\gamma \le \langle \cdot, \nu \rangle\}` be the closed
+region on or above its graph, and let $`z \in V` lie on the graph, {lean}`V` open. If {lean}`u` is
+$`C^1` on $`V \cap R`, with derivative $`D(x)` within $`R` and {lean}`D` {lean}`β`-Hölder on
+$`V \cap R`, then near {lean}`z` the function {lean}`u` agrees on $`R` with a function that is
+$`C^1` near {lean}`z` with {lean}`β`-Hölder derivative. The region is flattened by the shear
+$`y \mapsto y + \gamma y \nu`, and the two-term reflection extends across the flattened boundary
+({name}`TauCeti.HalfSpaceExtension.exists_local_contDiff_holderOnWith_extension_halfSpace`). -/
 theorem exists_contDiffOn_holderOnWith_fderiv_eqOn_setOf_le_inner [FiniteDimensional ℝ E]
     {ν : E} {γ : E → ℝ} (hν : ‖ν‖ = 1) (hγ : ContDiff ℝ 2 γ)
     (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) {V : Set E} (hV : IsOpen V) {u : E → F}

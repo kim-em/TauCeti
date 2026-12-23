@@ -25,17 +25,19 @@ makes $`\beta_{\varepsilon}` and the Gaussian the orthogonal sum of those of the
 ({forward}`TauCeti.Fock.coordSum`), so the tensor product of
 {name}`TauCeti.HeisenbergDatum.OrthogonalSum` gives the external product
 $`v \otimes w \in \mathcal{F}(\varepsilon)` of $`v \in \mathcal{F}(\varepsilon_1)` and
-$`w \in \mathcal{F}(\varepsilon_2)`, and `v_P ⊗ v_Q = v_{PQ}`.
+$`w \in \mathcal{F}(\varepsilon_2)`, and $`v_P \otimes v_Q = v_{PQ}`.
 
-For a finite type $`T`, the external product `⊗_τ v_τ` of Fock vectors
-$`v_{\tau} \in \mathcal{F}(\varepsilon)` is the function `x ↦ ∏ τ, v_τ (x ⟨τ, ·⟩)` on
-$`T \times \iota \to \mathbb{C}`, a vector of the Fock space of the signs
-$`(\tau, i) \mapsto \varepsilon i`: the reproducing kernel, the Gaussian and the measure all factor
-over the blocks, and an integral over $`T \times \iota \to \mathbb{C}` of a product of functions of
-the blocks is the product of the integrals. The map is a bounded multilinear map with
-`‖⊗ v_τ‖ = ∏ ‖v_τ‖`, `⟨⊗ v_τ, ⊗ w_τ⟩ = ∏ ⟨v_τ, w_τ⟩` and `⊗ v_{P_τ} = v_{∏ P_τ}`. Block diagonal
-elements $`(u_{\tau})` of the unitary group, Mathlib's {name}`Matrix.blockDiagonal` reindexed from
-$`\iota \times T` to $`T \times \iota`, have multiplier `∏ τ, Δ_∞(u_τ)` and act factor by factor:
+For a finite type $`T`, the external product $`\otimes_{\tau} v_{\tau}` of Fock vectors
+$`v_{\tau} \in \mathcal{F}(\varepsilon)` is the function
+$`x \mapsto \prod_{\tau} v_{\tau}(x(\tau, \cdot))` on $`T \times \iota \to \mathbb{C}`, a vector of
+the Fock space of the signs $`(\tau, i) \mapsto \varepsilon i`: the reproducing kernel, the Gaussian
+and the measure all factor over the blocks, and an integral over $`T \times \iota \to \mathbb{C}` of
+a product of functions of the blocks is the product of the integrals. The map is a bounded
+multilinear map with $`\lVert \otimes v_{\tau} \rVert = \prod \lVert v_{\tau} \rVert`,
+$`\langle \otimes v_{\tau}, \otimes w_{\tau} \rangle = \prod \langle v_{\tau}, w_{\tau} \rangle` and
+$`\otimes v_{P_{\tau}} = v_{\prod P_{\tau}}`. Block diagonal elements $`(u_{\tau})` of the unitary
+group, Mathlib's {name}`Matrix.blockDiagonal` reindexed from $`\iota \times T` to $`T \times \iota`,
+have multiplier $`\prod_{\tau} \Delta_{\infty}(u_{\tau})` and act factor by factor:
 $`\omega((u_{\tau})) (\otimes v_{\tau}) = \otimes \omega(u_{\tau}) v_{\tau}`.
 
 ## Main definitions
@@ -45,35 +47,39 @@ $`\omega((u_{\tau})) (\otimes v_{\tau}) = \otimes \omega(u_{\tau}) v_{\tau}`.
 * {forward}`TauCeti.Fock.blockSplitEquiv`: the splitting
   $`S \times \iota_1 \sqcup S \times \iota_2 \simeq S \times \iota` of the block coordinates induced
   by a splitting of the coordinates.
-* {forward}`TauCeti.Fock.piTensor`: the external product `⊗_τ v_τ` of a finite family.
+* {forward}`TauCeti.Fock.piTensor`: the external product $`\otimes_{\tau} v_{\tau}` of a finite
+  family.
 * {forward}`TauCeti.Fock.blockDiagonalHom`,
   {forward (full := TauCeti.Fock.continuous_blockDiagonalHom)}`continuous_blockDiagonalHom`: the
   block diagonal embedding $`U(\varepsilon)^T \to U(\varepsilon \circ pr_2)`, continuous.
 
 ## Main results
 
-* {forward}`TauCeti.Fock.boxProd_polyVector`: `v_P ⊗ v_Q = v_{PQ}`.
+* {forward}`TauCeti.Fock.boxProd_polyVector`: $`v_P \otimes v_Q = v_{PQ}`.
 * {forward}`TauCeti.Fock.integral_gaussian_smul_eq_integral_integral`: a Gaussian integral splits
   into iterated Gaussian integrals along a splitting of the coordinates.
 * {forward}`TauCeti.Fock.norm_piTensor`, {forward}`TauCeti.Fock.innerSL_piTensor`,
-  {forward}`TauCeti.Fock.piTensor_polyVector`: `‖⊗ v_τ‖ = ∏ ‖v_τ‖`, `⟨⊗ v_τ, ⊗ w_τ⟩ = ∏ ⟨v_τ, w_τ⟩`
-  and `⊗ v_{P_τ} = v_{∏ P_τ}`.
+  {forward}`TauCeti.Fock.piTensor_polyVector`:
+  $`\lVert \otimes v_{\tau} \rVert = \prod \lVert v_{\tau} \rVert`,
+  $`\langle \otimes v_{\tau}, \otimes w_{\tau} \rangle = \prod \langle v_{\tau}, w_{\tau} \rangle`
+  and $`\otimes v_{P_{\tau}} = v_{\prod P_{\tau}}`.
 * {forward}`TauCeti.Fock.multiplier_blockDiagonalHom`, {forward}`TauCeti.Fock.weilRep_piTensor`:
-  block diagonal elements have multiplier `∏ τ, Δ_∞(u_τ)` and act factor by factor.
+  block diagonal elements have multiplier $`\prod_{\tau} \Delta_{\infty}(u_{\tau})` and act factor
+  by factor.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file [src/Lib/Weil/Fock/Basic.lean][Basic] (`New.Fock.realCoordSum`, `New.Fock.realBoxProd`,
-`New.Fock.realBoxProd_polyVector`, `New.Fock.pi_normalizedVolume`, `New.Fock.piTensor`,
-`New.Fock.fockInner_piTensor`, `New.Fock.piTensor_polyVector`, `New.Fock.blockMatrix`,
-`New.Fock.blockU`, `New.Fock.realMultiplier_blockU`, `New.Fock.realWeil_piTensor`). The source's
+PBC), file [src/Lib/Weil/Fock/Basic.lean][Basic] (New.Fock.realCoordSum, New.Fock.realBoxProd,
+New.Fock.realBoxProd_polyVector, New.Fock.pi_normalizedVolume, New.Fock.piTensor,
+New.Fock.fockInner_piTensor, New.Fock.piTensor_polyVector, New.Fock.blockMatrix,
+New.Fock.blockU, New.Fock.realMultiplier_blockU, New.Fock.realWeil_piTensor). The source's
 identity of product measures is replaced by the integral identity
 {forward}`TauCeti.Fock.integral_prod_block`, built on {name}`TauCeti.measurePreserving_curry`, and
-its `blockMatrix` by Mathlib's {name}`Matrix.blockDiagonal` reindexed along {name}`Equiv.prodComm`.
+its blockMatrix by Mathlib's {name}`Matrix.blockDiagonal` reindexed along {name}`Equiv.prodComm`.
 
 {forward (full := TauCeti.Fock.integral_gaussian_smul_eq_integral_integral)}`integral_gaussian_smul_eq_integral_integral`
-is the splitting step of `New.Space.Splitting.IsAdapted.map_projReal_eq_integral_frameAt` in
+is the splitting step of New.Space.Splitting.IsAdapted.map\_projReal\_eq\_integral\_frameAt in
 [src/Lib/Weil/MixedModel/RealTheta.lean][RealTheta] of
 https://github.com/leanprover-community/riemann-hypothesis at commit
 [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
@@ -182,7 +188,7 @@ theorem boxProd_apply (v : FockSpace ε₁) (w : FockSpace ε₂) (x : (ι₁ �
   rw [boxProd, HeisenbergDatum.OrthogonalSum.tmul_apply, coordSum_equiv,
     ContinuousAddEquiv.symm_apply_apply]
 
-/-- Along a splitting compatible with the signs, `v_P ⊗ v_Q = v_{PQ}`. -/
+/-- Along a splitting compatible with the signs, $`v_P \otimes v_Q = v_{PQ}`. -/
 theorem boxProd_polyVector (P : MvPolynomial ι₁ ℂ) (Q : MvPolynomial ι₂ ℂ) :
     boxProd he (polyVector ε₁ P) (polyVector ε₂ Q) =
       polyVector ε (rename (e ∘ Sum.inl) P * rename (e ∘ Sum.inr) Q) := by
@@ -200,7 +206,8 @@ omit [DecidableEq ι] [DecidableEq ι₁] [DecidableEq ι₂] in
 variable (e) in
 /-- A Gaussian integral splits along a splitting $`e : \iota_1 \oplus \iota_2 \simeq \iota` of the
 coordinates into iterated Gaussian integrals:
-`∫ e(y) G(y) dμ(y) = ∫ ∫ e(y₁) e(y₂) G(y₁, y₂) dμ(y₂) dμ(y₁)`, when $`e \cdot G` is integrable. -/
+$`\int e(y) G(y)\, d\mu(y) = \int \int e(y_1) e(y_2) G(y_1, y_2)\, d\mu(y_2)\, d\mu(y_1)`, when
+$`e \cdot G` is integrable. -/
 theorem integral_gaussian_smul_eq_integral_integral {Y : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℂ Y] {G : (ι → ℂ) → Y} (hG : Integrable (fun y ↦ gaussian ι y • G y) (measure ι)) :
     ∫ y, gaussian ι y • G y ∂measure ι =
@@ -335,7 +342,7 @@ theorem holomorphicCoord_block (x : T × ι → ℂ) (τ : T) :
     (fun i ↦ holomorphicCoord (blockSign T ε) x (τ, i)) = holomorphicCoord ε fun i ↦ x (τ, i) :=
   funext fun i ↦ by simp only [holomorphicCoord_apply]
 
-/-- The multilinear form `v ↦ ∏ τ, v τ (x ⟨τ, ·⟩)`. -/
+/-- The multilinear form $`v \mapsto \prod_{\tau} v(\tau)(x(\tau, \cdot))`. -/
 private def prodAt (x : T × ι → ℂ) : ((_ : T) → FockSpace ε) →ₘₗ[ℂ] ℂ :=
   (MultilinearMap.mkPiAlgebra ℂ T ℂ).compLinearMap fun τ ↦
     (ReproducingModel.evalCLM (fun i ↦ x (τ, i))).toLinearMap
@@ -375,9 +382,9 @@ private theorem norm_piTensorAux (v : T → FockSpace ε) : ‖piTensorAux v‖ 
   simp only [← ReproducingModel.norm_eq_integral_norm]
 
 variable (T ε) in
-/-- The _external product_ `⊗_τ v_τ` of a family of Fock vectors indexed by a finite type {lean}`T`:
-the Fock vector `x ↦ ∏ τ, v τ (x ⟨τ, ·⟩)` for the signs $`(\tau, i) \mapsto \varepsilon i` on
-$`T \times \iota`, a bounded multilinear map. -/
+/-- The _external product_ $`\otimes_{\tau} v_{\tau}` of a family of Fock vectors indexed by a
+finite type {lean}`T`: the Fock vector $`x \mapsto \prod_{\tau} v(\tau)(x(\tau, \cdot))` for the
+signs $`(\tau, i) \mapsto \varepsilon i` on $`T \times \iota`, a bounded multilinear map. -/
 def piTensor :
     ContinuousMultilinearMap ℂ (fun _ : T ↦ FockSpace ε) (FockSpace (blockSign T ε)) :=
   piTensorAux.mkContinuous 1 fun v ↦ by rw [one_mul, norm_piTensorAux]
@@ -390,14 +397,16 @@ theorem piTensor_apply (v : T → FockSpace ε) (x : T × ι → ℂ) :
 theorem norm_piTensor (v : T → FockSpace ε) : ‖piTensor ε T v‖ = ∏ τ, ‖v τ‖ :=
   norm_piTensorAux v
 
-/-- `⟨⊗ v_τ, ⊗ w_τ⟩ = ∏ τ, ⟨v_τ, w_τ⟩`. -/
+/-- $`\langle \otimes v_{\tau}, \otimes w_{\tau} \rangle =
+\prod_{\tau} \langle v_{\tau}, w_{\tau} \rangle`. -/
 theorem innerSL_piTensor (v w : T → FockSpace ε) :
     ReproducingModel.innerSL (piTensor ε T v) (piTensor ε T w) =
       ∏ τ, ReproducingModel.innerSL (v τ) (w τ) := by
   simp only [ReproducingModel.innerSL_apply, piTensor_apply, map_prod, ← prod_mul_distrib]
   exact integral_prod_block fun τ y ↦ conj (v τ y) * w τ y
 
-/-- `⊗ v_{P_τ} = v_{∏ P_τ}`, each $`P_{\tau}` renamed into the variables $`(\tau, \cdot)`. -/
+/-- $`\otimes v_{P_{\tau}} = v_{\prod P_{\tau}}`, each $`P_{\tau}` renamed into the variables
+$`(\tau, \cdot)`. -/
 theorem piTensor_polyVector (P : T → MvPolynomial ι ℂ) :
     piTensor ε T (fun τ ↦ polyVector ε (P τ)) =
       polyVector (blockSign T ε) (∏ τ, rename (fun i ↦ (τ, i)) (P τ)) := by
@@ -473,7 +482,8 @@ private def negIndexEquiv :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- $`\Delta_{\infty}` is multiplicative on block diagonal elements: `Δ_∞((u_τ)) = ∏ τ, Δ_∞(u_τ)`.
+/-- $`\Delta_{\infty}` is multiplicative on block diagonal elements:
+$`\Delta_{\infty}((u_{\tau})) = \prod_{\tau} \Delta_{\infty}(u_{\tau})`.
 -/
 theorem multiplier_blockDiagonalHom (u : T → unitaryGroup ε) :
     multiplier (blockSign T ε) (blockDiagonalHom T u) = ∏ τ, multiplier ε (u τ) := by

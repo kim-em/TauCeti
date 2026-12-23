@@ -13,19 +13,20 @@ import TauCeti.Analysis.InnerProductSpace.Projection.Block
 import TauCeti.Analysis.InnerProductSpace.QuadraticForm.Reflection
 import TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus
 
+set_option doc.verso true
+
 /-!
 # The strict quarter-angle branch on real and complex Hilbert spaces
 
-Ordered form bounds for an operator and its off-diagonal perturbation force the gap between
-their upper invariant subspaces to be strictly below `√2/2`. The proof uses reflected centered
-operators, a Lyapunov identity, similarity by a positive square root, and the continuous
-functional calculus of the unitary reflection product. No finite-dimensionality or norm
-attainment is assumed.
+Ordered form bounds for an operator and its off-diagonal perturbation force the gap between their
+upper invariant subspaces to be strictly below $`\sqrt{2}/2`. The proof uses reflected centered
+operators, a Lyapunov identity, similarity by a positive square root, and the continuous functional
+calculus of the unitary reflection product. No finite-dimensionality or norm attainment is assumed.
 
-Adapted from `DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean`, Kitware
+Adapted from DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean, Kitware
 DKPS (Jon Crall, OpenAI GPT-5.6 Thinking and Claude Opus 5; Apache-2.0).
 The real transfer is adapted from DKPS
-`DavisKahan/InfiniteDimensional/TanTwoTheta/SelectedBranchSymmetricNormingReal.lean`
+DavisKahan/InfiniteDimensional/TanTwoTheta/SelectedBranchSymmetricNormingReal.lean
 and its subspace/form transport modules (Jon Crall and Claude Opus 5; Kitware 2026,
 Apache-2.0), using the native Hilbert complexification.
 The mathematical argument belongs to the off-diagonal Davis--Kahan tan(2Θ) theory.
@@ -44,7 +45,7 @@ noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
 /-- A positive real-part spectral bound for the product of two subspace reflections
-forces their projection gap to be strictly below `√2/2`. -/
+forces their projection gap to be strictly below $`\sqrt{2}/2`. -/
 theorem projectionGap_lt_sqrt_two_div_two_of_reflection_spectrum
     (U V : Submodule ℂ E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection]
     {α : ℝ} (hα : 0 < α)

@@ -9,42 +9,58 @@ public import TauCeti.Analysis.HeisenbergModel.OrthogonalSum
 public import TauCeti.Analysis.HeisenbergModel.ThetaFunctional
 import TauCeti.Analysis.HeisenbergModel.Wiener
 import TauCeti.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta functionals on orthogonal sums
 
-Let `S` be an orthogonal sum of Heisenberg data with vacua
-(`TauCeti.HeisenbergDatum.OrthogonalSum`), with splitting `S.equiv : W₁ × W₂ ≃ W` and tensor
-product `v ⊗ w` of model vectors, and let `Λ = φ(I)`, `Λ₁ = φ₁(I₁)`, `Λ₂ = φ₂(I₂)` be lattices of
-`W`, `W₁`, `W₂` with `S.equiv (Λ₁ × 0) ⊆ Λ` and `S.equiv (0 × Λ₂) ⊆ Λ`. This file proves that
-theta functionals factor over the tensor product: for theta functionals `θ₁`, `θ₂` of the
-self-dual lattices `Λ₁`, `Λ₂`, every bounded form `ℓ` invariant under `Λ` satisfies
-`ℓ (v ⊗ w) = c · θ₁ v · θ₂ w` for a constant `c`, and `c ≠ 0` when `ℓ` is a theta functional of `Λ`.
+Let $`S` be an orthogonal sum of Heisenberg data with vacua
+({name}`TauCeti.HeisenbergDatum.OrthogonalSum`), with splitting $`W_1 \times W_2 \simeq W`, the
+equivalence {name}`TauCeti.HeisenbergDatum.OrthogonalSum.equiv` of $`S` and tensor product
+$`v \otimes w` of model vectors, and let $`\Lambda = \varphi(I)`, $`\Lambda_1 = \varphi_1(I_1)`,
+$`\Lambda_2 = \varphi_2(I_2)` be lattices of $`W`, $`W_1`, $`W_2` with the splitting maps
+$`\Lambda_1 \times 0` into $`\Lambda` and the splitting maps $`0 \times \Lambda_2` into $`\Lambda`.
+This file proves that theta functionals factor over the tensor product: for theta functionals
+$`\theta_1`, $`\theta_2` of the self-dual lattices $`\Lambda_1`, $`\Lambda_2`, every bounded form
+$`\mathcal{l}` invariant under $`\Lambda` satisfies
+$`\mathcal{l} (v \otimes w) = c \cdot \theta_1 v \cdot \theta_2 w` for a constant $`c`, and
+$`c \ne 0` when $`\mathcal{l}` is a theta functional of $`\Lambda`.
 
-Fixing `w`, the form `v ↦ ℓ (v ⊗ w)` is invariant under `Λ₁`, since `ϱ (λ₁) v ⊗ w` is
-`ϱ (S.equiv (λ₁, 0)) (v ⊗ w)`, so it is a multiple of `θ₁` by uniqueness
-(`TauCeti.ReproducingModel.IsThetaFunctional.eq_smul`); the same holds in `w`. The constant is
-nonzero because `ϱ x e = ϱ x₁ e₁ ⊗ ϱ x₂ e₂`, so `c = 0` would make the theta function of the vacuum
-vanish, against the normalisation of `ℓ`.
+Fixing $`w`, the form $`v \mapsto \mathcal{l} (v \otimes w)` is invariant under $`\Lambda_1`, since
+$`\varrho(\lambda_1) v \otimes w` is $`\varrho(x)(v \otimes w)`, with $`x` the image of
+$`(\lambda_1, 0)` under the splitting, so it is a multiple of $`\theta_1` by uniqueness
+({name}`TauCeti.ReproducingModel.IsThetaFunctional.eq_smul`); the same holds in $`w`. The constant
+is nonzero because $`\varrho x e = \varrho x_1 e_1 \otimes \varrho x_2 e_2`, so $`c = 0` would make
+the theta function of the vacuum vanish, against the normalisation of $`\mathcal{l}`.
 
 ## Main results
 
-* `TauCeti.ReproducingModel.IsLatticeInvariant.exists_apply_tmul`: invariant forms factor over the
-  tensor product.
-* `TauCeti.ReproducingModel.IsThetaFunctional.exists_apply_tmul`: theta functionals factor over
-  the tensor product, with a nonzero constant; only `Λ ⊇ S.equiv (Λ₁ × Λ₂)` is assumed.
-* `TauCeti.ReproducingModel.IsThetaFunctional.exists_norm_eq_one_apply_tmul`: if
-  `Λ = S.equiv (Λ₁ × Λ₂)`, the constant has norm `1`, by comparing the summation formulas.
+* {forward}`TauCeti.ReproducingModel.IsLatticeInvariant.exists_apply_tmul`: invariant forms factor
+  over the tensor product.
+* {forward}`TauCeti.ReproducingModel.IsThetaFunctional.exists_apply_tmul`: theta functionals factor
+  over the tensor product, with a nonzero constant; only that $`\Lambda` contains the image of
+  $`\Lambda_1 \times \Lambda_2` under the splitting is assumed.
+* {forward}`TauCeti.ReproducingModel.IsThetaFunctional.exists_norm_eq_one_apply_tmul`: if
+  $`\Lambda = \operatorname{equiv}_S(\Lambda_1 \times \Lambda_2)`, the constant has norm $`1`, by
+  comparing the summation formulas.
 
 ## Attribution
 
-Adapted from `New.Space.theta_boxProd` in `src/Lib/Weil/Construction/CanonicalTheta.lean` and
-from `New.theta_boxProd_target` and `New.theta_boxProd_source` in
-`src/Lib/Weil/DualPair/FiniteAction.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0, descended
-from https://github.com/lsernau/grh-lean). There the equality is exact, for the canonical theta
-functionals of spaces and of spaces of maps; here the theta functionals are arbitrary, so
-uniqueness gives a constant, and the data are an orthogonal sum of any Heisenberg data.
+Adapted from the source's theta box-product lemma for spaces in
+[src/Lib/Weil/Construction/CanonicalTheta.lean][CanonicalTheta] and from the source's theta
+box-product lemma for the target and the source's theta box-product lemma for the source in
+[src/Lib/Weil/DualPair/FiniteAction.lean][FiniteAction] of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There the equality is exact, for the canonical theta
+functionals of spaces and of spaces of maps; here the theta functionals are arbitrary, so uniqueness
+gives a constant, and the data are an orthogonal sum of any Heisenberg data.
+
+[CanonicalTheta]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/CanonicalTheta.lean
+[FiniteAction]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/FiniteAction.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -74,8 +90,9 @@ namespace IsLatticeInvariant
 
 variable {ℓ : ReproducingModel β μ e →L[ℂ] ℂ}
 
-/-- If `S.equiv (Λ₁ × 0) ⊆ Λ`, then for a form `ℓ` invariant under `Λ` and a vector `w`, the form
-`v ↦ ℓ (v ⊗ w)` is invariant under `Λ₁`. -/
+/-- If the splitting maps $`\Lambda_1 \times 0` into $`\Lambda`, then for a form {lean}`ℓ` invariant
+under $`\Lambda` and a vector {lean}`w`, the form $`v \mapsto \mathcal{l} (v \otimes w)` is
+invariant under $`\Lambda_1`. -/
 theorem comp_flip_tmul (hℓ : IsLatticeInvariant φ ℓ)
     (h₁ : ∀ γ, S.equiv (φ₁ γ, 0) ∈ φ.range) (w : ReproducingModel β₂ μ₂ e₂) :
     IsLatticeInvariant φ₁ (ℓ ∘L (S.tmul (μ₁ := μ₁) μ).flip w) :=
@@ -87,8 +104,9 @@ theorem comp_flip_tmul (hℓ : IsLatticeInvariant φ ℓ)
       exact h.symm)
     fun _ ↦ rfl
 
-/-- If `S.equiv (0 × Λ₂) ⊆ Λ`, then for a form `ℓ` invariant under `Λ` and a vector `v`, the form
-`w ↦ ℓ (v ⊗ w)` is invariant under `Λ₂`. -/
+/-- If the splitting maps $`0 \times \Lambda_2` into $`\Lambda`, then for a form {lean}`ℓ` invariant
+under $`\Lambda` and a vector {lean}`v`, the form $`w \mapsto \mathcal{l} (v \otimes w)` is
+invariant under $`\Lambda_2`. -/
 theorem comp_tmul (hℓ : IsLatticeInvariant φ ℓ)
     (h₂ : ∀ γ, S.equiv (0, φ₂ γ) ∈ φ.range) (v : ReproducingModel β₁ μ₁ e₁) :
     IsLatticeInvariant φ₂ (ℓ ∘L S.tmul (μ₂ := μ₂) μ v) :=
@@ -108,10 +126,11 @@ variable [LocallyCompactSpace W₁] [T2Space W₁] [CompactSpace (W₁ ⧸ φ₁
   {ν₂ : Measure (W₂ ⧸ φ₂.range)} [IsProbabilityMeasure ν₂] [ν₂.IsAddRightInvariant]
   {θ₁ : ReproducingModel β₁ μ₁ e₁ →L[ℂ] ℂ} {θ₂ : ReproducingModel β₂ μ₂ e₂ →L[ℂ] ℂ}
 
-/-- **Invariant forms factor over orthogonal sums.** If `S.equiv (Λ₁ × 0) ⊆ Λ` and
-`S.equiv (0 × Λ₂) ⊆ Λ`,
-and `θ₁`, `θ₂` are theta functionals of the self-dual lattices `Λ₁`, `Λ₂`, then a form `ℓ`
-invariant under `Λ` satisfies `ℓ (v ⊗ w) = c · θ₁ v · θ₂ w` for a constant `c`. -/
+/-- *Invariant forms factor over orthogonal sums.* If the splitting maps $`\Lambda_1 \times 0` into
+$`\Lambda` and the splitting maps $`0 \times \Lambda_2` into $`\Lambda`, and {lean}`θ₁`, {lean}`θ₂`
+are theta functionals of the self-dual lattices $`\Lambda_1`, $`\Lambda_2`, then a form {lean}`ℓ`
+invariant under $`\Lambda` satisfies
+$`\mathcal{l} (v \otimes w) = c \cdot \theta_1 v \cdot \theta_2 w` for a constant $`c`. -/
 theorem exists_apply_tmul (hℓ : IsLatticeInvariant φ ℓ)
     (h₁ : ∀ γ, S.equiv (φ₁ γ, 0) ∈ φ.range) (h₂ : ∀ γ, S.equiv (0, φ₂ γ) ∈ φ.range)
     (hφ₁ : β₁.IsSelfDualLattice φ₁) (hφ₂ : β₂.IsSelfDualLattice φ₂)
@@ -146,10 +165,11 @@ variable [LocallyCompactSpace W₁] [T2Space W₁] [CompactSpace (W₁ ⧸ φ₁
   {ν : Measure (W ⧸ φ.range)} {θ : ReproducingModel β μ e →L[ℂ] ℂ}
   {θ₁ : ReproducingModel β₁ μ₁ e₁ →L[ℂ] ℂ} {θ₂ : ReproducingModel β₂ μ₂ e₂ →L[ℂ] ℂ}
 
-/-- **Theta functionals factor over orthogonal sums.** If `S.equiv (Λ₁ × 0) ⊆ Λ` and
-`S.equiv (0 × Λ₂) ⊆ Λ`,
-and `θ`, `θ₁`, `θ₂` are theta functionals of `Λ` and of the self-dual lattices `Λ₁`, `Λ₂`, then
-`θ (v ⊗ w) = c · θ₁ v · θ₂ w` for a nonzero constant `c`. -/
+/-- *Theta functionals factor over orthogonal sums.* If the splitting maps $`\Lambda_1 \times 0`
+into $`\Lambda` and the splitting maps $`0 \times \Lambda_2` into $`\Lambda`, and {lean}`θ`,
+{lean}`θ₁`, {lean}`θ₂` are theta functionals of $`\Lambda` and of the self-dual lattices
+$`\Lambda_1`, $`\Lambda_2`, then $`\theta (v \otimes w) = c \cdot \theta_1 v \cdot \theta_2 w` for a
+nonzero constant $`c`. -/
 theorem exists_apply_tmul (hθ : IsThetaFunctional φ ν θ)
     (h₁ : ∀ γ, S.equiv (φ₁ γ, 0) ∈ φ.range) (h₂ : ∀ γ, S.equiv (0, φ₂ γ) ∈ φ.range)
     (hφ₁ : β₁.IsSelfDualLattice φ₁) (hφ₂ : β₂.IsSelfDualLattice φ₂)
@@ -163,10 +183,11 @@ theorem exists_apply_tmul (hθ : IsThetaFunctional φ ν θ)
     rw [S.heisenbergRep_equiv_vacuum (μ₁ := μ₁) (μ₂ := μ₂), hc, h, zero_mul, zero_mul]
   simpa [h_zero] using hθ.integral_norm_sq_eq_one
 
-/-- **Theta functionals factor over orthogonal sums, with a unit constant.** If `ψ : I₁ × I₂ ≃ I`
-reads the lattice `Λ = φ(I)` as `S.equiv (Λ₁ × Λ₂)`, and `θ`, `θ₁`, `θ₂` are theta functionals of
-`Λ` and of the self-dual lattices `Λ₁`, `Λ₂`, then `θ (v ⊗ w) = c · θ₁ v · θ₂ w` with
-`‖c‖ = 1`. -/
+/-- *Theta functionals factor over orthogonal sums, with a unit constant.* If
+$`\psi : I_1 \times I_2 \simeq I` reads the lattice $`\Lambda = \varphi(I)` as the image of
+$`\Lambda_1 \times \Lambda_2` under the splitting, and {lean}`θ`, {lean}`θ₁`, {lean}`θ₂` are theta
+functionals of $`\Lambda` and of the self-dual lattices $`\Lambda_1`, $`\Lambda_2`, then
+$`\theta (v \otimes w) = c \cdot \theta_1 v \cdot \theta_2 w` with $`\|c\| = 1`. -/
 theorem exists_norm_eq_one_apply_tmul [LocallyCompactSpace W] [T2Space W]
     [CompactSpace (W ⧸ φ.range)] [OpensMeasurableSpace (W ⧸ φ.range)]
     [MeasurableAdd (W ⧸ φ.range)] [IsProbabilityMeasure ν] [ν.IsAddRightInvariant]

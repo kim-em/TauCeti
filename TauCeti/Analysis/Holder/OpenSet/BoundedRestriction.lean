@@ -11,10 +11,12 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Topology.MetricSpace.Holder
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Restricting locally Hölder differentiable maps to a relatively compact open set
 
-A map between real normed spaces that is locally `C^{k,α}` near the closure of a relatively
+A map between real normed spaces that is locally $`C^{k,\alpha}` near the closure of a relatively
 compact open set restricts to an element of its bounded Hölder space. Compactness gives a single
 Hölder constant for the highest derivative and bounds for all the lower derivatives.
 -/
@@ -33,9 +35,9 @@ namespace CkHolderSpaceOn
 
 variable {Ω : Opens E}
 
-/-- Restrict a locally `C^{k,α}` map near the compact closure of an open set to its bounded
-Hölder space. `IsCompact.exists_holderOnWith_of_forall_mem_nhds_inter` supplies the uniform
-Hölder estimate, and `CkHolderSpaceOn.ofContDiffOn` bundles the restriction from this estimate
+/-- Restrict a locally $`C^{k,\alpha}` map near the compact closure of an open set to its bounded
+Hölder space. {name}`IsCompact.exists_holderOnWith_of_forall_mem_nhds_inter` supplies the uniform
+Hölder estimate, and {name}`CkHolderSpaceOn.ofContDiffOn` bundles the restriction from this estimate
 and the derivative bounds. -/
 def ofContMDiffHolderOnClosure (hΩ : IsCompact (closure (Ω : Set E)))
     (hf : ContMDiffHolderOn 𝓘(ℝ, E) 𝓘(ℝ, F) k α f (closure (Ω : Set E))) :

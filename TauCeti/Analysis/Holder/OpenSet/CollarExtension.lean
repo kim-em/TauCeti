@@ -10,12 +10,14 @@ public import TauCeti.Analysis.Holder.OpenSet.Cutoff
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 
+set_option doc.verso true
+
 /-!
 # Extension of Hölder functions near a compact subset
 
 A smooth cutoff supported inside an open set extends its bounded Hölder functions to the whole
 space. A single continuous linear operator agrees with every input near a prescribed compact
-subset `K`, and all its outputs are supported in one fixed compact subset `S` of the open set,
+subset $`K`, and all its outputs are supported in one fixed compact subset $`S` of the open set,
 independent of the input. For data defined near a sphere, restriction gives an operator into the
 Hölder space on its open ball whose continuous extension to the closure agrees with the input
 on the sphere.
@@ -31,8 +33,8 @@ namespace TauCeti.CkHolderSpaceOn
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ} {α : ℝ≥0} {Ω : Opens E} {K : Set E}
 
-/-- Extend bounded Hölder functions on `Ω` while preserving them near a compact subset `K`.
-The compact support bound and the neighborhood of agreement are uniform in the input. -/
+/-- Extend bounded Hölder functions on {lean}`Ω` while preserving them near a compact subset
+{lean}`K`. The compact support bound and the neighborhood of agreement are uniform in the input. -/
 theorem exists_extensionL_eventuallyEq_extend_of_isCompact (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     (hα : α ≤ 1) :
     ∃ (L : CkHolderSpaceOn k α Ω F →L[ℝ] CkHolderSpace k α E F) (S : Set E),

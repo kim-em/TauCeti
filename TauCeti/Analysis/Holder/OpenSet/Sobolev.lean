@@ -9,32 +9,36 @@ public import TauCeti.Analysis.Holder.OpenSet.Basic
 public import TauCeti.Analysis.Sobolev.Wkp.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.Analysis.Sobolev.Wkp.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^{k,α}` functions are `W^{k,∞}` functions
+# $`C^{k,\alpha}` functions are $`W^{k,\infty}` functions
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `E`. A function `g` that
-agrees on `Ω` with an element `f` of the Hölder space `C^{k,α}(Ω, F)` of
-`TauCeti.CkHolderSpaceOn` is `Cᵏ` on `Ω`, with derivatives through order `k` bounded on `Ω` by the
-supremum norms of the derivative fields of `f`. So for every continuous linear functional `ℓ` on
-`F`, the scalar function `ℓ ∘ g` represents an element of `W^{k,∞}(Ω)`
-(`TauCeti.Wkp.exists_value_ae_eq_of_ckHolderSpaceOn`), of norm at most `‖ℓ‖ ‖f‖`
-(`TauCeti.Wkp.norm_le_of_value_ae_eq_ckHolderSpaceOn`), since the `W^{k,∞}` norm is at most the sum
-of the essential suprema of these derivatives and the `C^{k,α}` norm is at least the sum of their
-suprema. No regularity of `Ω` is needed. This is the inclusion `Cᵏ_B(Ω) ⊆ W^{k,∞}(Ω)` of bounded
-`Cᵏ` functions, through which embeddings into `Cᵏ` spaces become embeddings into `W^{k,∞}`.
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`E`. A function
+$`g` that agrees on $`\Omega` with an element $`f` of the Hölder space $`C^{k,\alpha}(\Omega, F)` of
+{name}`TauCeti.CkHolderSpaceOn` is $`C^k` on $`\Omega`, with derivatives through order $`k` bounded
+on $`\Omega` by the supremum norms of the derivative fields of $`f`. So for every continuous linear
+functional $`\mathcal{l}` on $`F`, the scalar function $`\mathcal{l} \circ g` represents an element
+of $`W^{k,\infty}(\Omega)` ({forward}`TauCeti.Wkp.exists_value_ae_eq_of_ckHolderSpaceOn`), of norm
+at most $`\|\mathcal{l}\| \|f\|` ({forward}`TauCeti.Wkp.norm_le_of_value_ae_eq_ckHolderSpaceOn`),
+since the $`W^{k,\infty}` norm is at most the sum of the essential suprema of these derivatives and
+the $`C^{k,\alpha}` norm is at least the sum of their suprema. No regularity of $`\Omega` is needed.
+This is the inclusion $`C^k_B(\Omega) \subseteq W^{k,\infty}(\Omega)` of bounded $`C^k` functions,
+through which embeddings into $`C^k` spaces become embeddings into $`W^{k,\infty}`.
 
 ## Main results
 
-* `TauCeti.Wkp.exists_value_ae_eq_of_ckHolderSpaceOn`: components of `C^{k,α}` functions are
-  `W^{k,∞}` functions.
-* `TauCeti.Wkp.norm_le_of_value_ae_eq_ckHolderSpaceOn`: their `W^{k,∞}` norms are controlled by
-  the `C^{k,α}` norm.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_of_ckHolderSpaceOn`: components of $`C^{k,\alpha}`
+  functions are $`W^{k,\infty}` functions.
+* {forward}`TauCeti.Wkp.norm_le_of_value_ae_eq_ckHolderSpaceOn`: their $`W^{k,\infty}` norms are
+  controlled by the $`C^{k,\alpha}` norm.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003), §1.29
-  (the spaces `Cᵐ_B(Ω)`) and Theorem 4.12 (embeddings into `W^{j,∞}`).
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003), §1.29
+  (the spaces $`C^m_B(\Omega)`) and Theorem 4.12 (embeddings into $`W^{j,\infty}`).
 -/
 
 public section
@@ -53,14 +57,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace Wkp
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The function `ℓ ∘ g` is `Cᵏ` on `Ω`. -/
+/-- The function $`\mathcal{l} \circ g` is $`C^k` on {lean}`Ω`. -/
 private theorem contDiffOn_clm_comp (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) (ℓ : F →L[ℝ] ℝ) : ContDiffOn ℝ k (fun y ↦ ℓ (g y)) Ω :=
   ℓ.contDiff.comp_contDiffOn (f.contDiffOn hg)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The derivative of order `i ≤ k` of `ℓ ∘ g` is bounded on `Ω` by `‖ℓ‖` times the supremum norm
-of the derivative field of order `i` of `f`. -/
+/-- The derivative of order $`i \le k` of $`\mathcal{l} \circ g` is bounded on {lean}`Ω` by
+$`\|\mathcal{l}\|` times the supremum norm of the derivative field of order {lean}`i` of {lean}`f`.
+-/
 private theorem norm_iteratedFDeriv_clm_comp_le (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) (ℓ : F →L[ℝ] ℝ) (i : Fin (k + 1)) {y : E} (hy : y ∈ Ω) :
     ‖iteratedFDeriv ℝ i (fun y ↦ ℓ (g y)) y‖ ≤ ‖ℓ‖ * ‖f.iteratedFDeriv i‖ := by
@@ -73,7 +78,8 @@ private theorem norm_iteratedFDeriv_clm_comp_le (f : CkHolderSpaceOn k α Ω F) 
     (mul_le_mul_of_nonneg_left ((f.iteratedFDeriv i).norm_coe_le_norm _) (norm_nonneg ℓ))
 
 omit [μ.IsAddHaarMeasure] in
-/-- The derivatives through order `k` of `ℓ ∘ g` are essentially bounded on `Ω`. -/
+/-- The derivatives through order {lean}`k` of $`\mathcal{l} \circ g` are essentially bounded on
+{lean}`Ω`. -/
 private theorem memLp_iteratedFDeriv_clm_comp (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) (ℓ : F →L[ℝ] ℝ) (i : Fin (k + 1)) :
     MemLp (iteratedFDeriv ℝ i fun y ↦ ℓ (g y)) ∞ (μ.restrict Ω) ∧
@@ -90,18 +96,20 @@ private theorem memLp_iteratedFDeriv_clm_comp (f : CkHolderSpaceOn k α Ω F) {g
   rw [← toReal_eLpNorm, eLpNorm_exponent_top hmeas]
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) (eLpNormEssSup_le_of_ae_bound hae)
 
-/-- **`C^{k,α}` functions are `W^{k,∞}` functions.** If `g` agrees on the open set `Ω` with an
-element of `C^{k,α}(Ω, F)`, then for every continuous linear functional `ℓ` on `F` the function
-`ℓ ∘ g` represents an element of `W^{k,∞}(Ω)`. -/
+/-- *$`C^{k,\alpha}` functions are $`W^{k,\infty}` functions.* If {lean}`g` agrees on the open set
+{lean}`Ω` with an element of $`C^{k,\alpha}(\Omega, F)`, then for every continuous linear functional
+{lean}`ℓ` on {lean}`F` the function $`\mathcal{l} \circ g` represents an element of
+$`W^{k,\infty}(\Omega)`. -/
 theorem exists_value_ae_eq_of_ckHolderSpaceOn (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) (ℓ : F →L[ℝ] ℝ) :
     ∃ u : Wkp μ Ω ∞ k, (value k u : E → ℝ) =ᵐ[μ.restrict Ω] fun y ↦ ℓ (g y) :=
   exists_value_ae_eq_of_contDiffOn k (contDiffOn_clm_comp f hg ℓ) fun i hi ↦
     (memLp_iteratedFDeriv_clm_comp f hg ℓ ⟨i, Nat.lt_succ_of_le hi⟩).1
 
-/-- **The `W^{k,∞}` norm of a `C^{k,α}` function.** If `g` agrees on the open set `Ω` with an
-element `f` of `C^{k,α}(Ω, F)` and `ℓ` is a continuous linear functional on `F`, then every element
-of `W^{k,∞}(Ω)` represented by `ℓ ∘ g` has norm at most `‖ℓ‖ ‖f‖`. -/
+/-- *The $`W^{k,\infty}` norm of a $`C^{k,\alpha}` function.* If {lean}`g` agrees on the open set
+{lean}`Ω` with an element {lean}`f` of $`C^{k,\alpha}(\Omega, F)` and {lean}`ℓ` is a continuous
+linear functional on {lean}`F`, then every element of $`W^{k,\infty}(\Omega)` represented by
+$`\mathcal{l} \circ g` has norm at most $`\|\mathcal{l}\| \|f\|`. -/
 theorem norm_le_of_value_ae_eq_ckHolderSpaceOn (f : CkHolderSpaceOn k α Ω F) {g : E → F}
     (hg : ∀ x : Ω, g x = f x) (ℓ : F →L[ℝ] ℝ) {u : Wkp μ Ω ∞ k}
     (hu : (value k u : E → ℝ) =ᵐ[μ.restrict Ω] fun y ↦ ℓ (g y)) : ‖u‖ ≤ ‖ℓ‖ * ‖f‖ := by

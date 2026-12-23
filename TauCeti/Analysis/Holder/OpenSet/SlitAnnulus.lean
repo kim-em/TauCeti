@@ -11,32 +11,41 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Tactic.IntervalCases
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The angle function on a slit annulus
 
-On a convex open set `Ω`, and on a bounded Lipschitz domain, the Hölder spaces `C^{k,α}(Ω)` of
-`TauCeti.CkHolderSpaceOn` satisfy the continuous inclusion `C^{k+1,α}(Ω) ⊆ C^{k,α}(Ω)`
-(`TauCeti.CkHolderSpaceOn.inclusionSuccL`) and the order-`k` Leibniz estimate
-(`ContinuousLinearMap.compCkHolderOn₂`). This file shows that both fail on a general connected
-open set: the inclusion already from `C^{1,α}(Ω)` to `C^{0,α}(Ω)`, and the Leibniz estimate
-already at order `1`. The reason is that the seminorm of `C^{k,α}(Ω)` is global on `Ω`, while
-derivatives only see `Ω` locally.
+On a convex open set $`\Omega`, and on a bounded Lipschitz domain, the Hölder spaces
+$`C^{k,\alpha}(\Omega)` of {name}`TauCeti.CkHolderSpaceOn` satisfy the continuous inclusion
+$`C^{k+1,\alpha}(\Omega) \subseteq C^{k,\alpha}(\Omega)`
+({name}`TauCeti.CkHolderSpaceOn.inclusionSuccL`) and the order-$`k` Leibniz estimate
+({name (scope := "TauCeti.Analysis.Holder.Product")}`ContinuousLinearMap.compCkHolderOn₂`). This
+file shows that both fail on a general connected open set: the inclusion already from
+$`C^{1,\alpha}(\Omega)` to $`C^{0,\alpha}(\Omega)`, and the Leibniz estimate already at order $`1`.
+The reason is that the seminorm of $`C^{k,\alpha}(\Omega)` is global on $`\Omega`, while derivatives
+only see $`\Omega` locally.
 
-The example is the angle function `θ = Complex.arg` on the slit annulus
-`Ω = slitPlane ∩ {1 < ‖z‖ < 2}`, which is connected
-(`TauCeti.isConnected_slitPlane_inter_setOf_lt_norm_lt`). The gradient `v ↦ Im (v / z)` of `θ`
-is the restriction of a field on `{1 < ‖z‖}` that is `1`-Lipschitz and bounded by `1`, so `θ`
-lies in `C^{1,α}(Ω)` for every `α ≤ 1` (`TauCeti.exists_ckHolderSpaceOn_one_eq_arg`). But `θ`
-jumps by `2π` across the slit, so it lies in no `C^{0,α}(Ω)` with `α > 0`
-(`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_arg`), and the gradient `2 θ ∇θ` of `θ²` jumps too,
-so `θ²` lies in no `C^{1,α}(Ω)` with `α > 0`
-(`TauCeti.not_exists_ckHolderSpaceOn_one_eq_arg_sq`), although it is the product of `θ` with
-itself.
+The example is the angle function {forward_lean}`θ = Complex.arg` on the slit annulus
+$`\Omega = \operatorname{slitPlane} \cap \{1 < \|z\| < 2\}`, which is connected
+({name}`TauCeti.isConnected_slitPlane_inter_setOf_lt_norm_lt`). The gradient
+$`v \mapsto \operatorname{Im} (v / z)` of $`\theta` is the restriction of a field on
+$`\{1 < \|z\|\}` that is $`1`-Lipschitz and bounded by $`1`, so $`\theta` lies in
+$`C^{1,\alpha}(\Omega)` for every $`\alpha \le 1`
+({forward}`TauCeti.exists_ckHolderSpaceOn_one_eq_arg`). But $`\theta` jumps by $`2\pi` across the
+slit, so it lies in no $`C^{0,\alpha}(\Omega)` with $`\alpha > 0`
+({forward}`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_arg`), and the gradient
+$`2 \theta \nabla\theta` of $`\theta^2` jumps too, so $`\theta^2` lies in no $`C^{1,\alpha}(\Omega)`
+with $`\alpha > 0` ({forward}`TauCeti.not_exists_ckHolderSpaceOn_one_eq_arg_sq`), although it is the
+product of $`\theta` with itself.
 
 The one-dimensional analogue of the failure of the inclusion, on the disconnected set
-`(-1, 0) ∪ (0, 1)`, is `TauCeti.not_exists_ckHolderSpaceOn_zero_eq_sign` together with
-`TauCeti.exists_ckHolderSpaceOn_eq_sign`.
+$`(-1, 0) \cup (0, 1)`, is
+{name (scope := "TauCeti.Analysis.Holder.Examples")}`TauCeti.not_exists_ckHolderSpaceOn_zero_eq_sign`
+together with
+{name (scope := "TauCeti.Analysis.Holder.Examples")}`TauCeti.exists_ckHolderSpaceOn_eq_sign`.
 -/
 
 public section
@@ -46,10 +55,11 @@ open scoped NNReal Real
 
 namespace TauCeti
 
-/-- **The angle function is `C^{1,α}`.** For every `α ≤ 1` and every open set `Ω` of the slit
-plane outside the closed unit disc, the argument lies in `C^{1,α}(Ω)`. Its gradient is the
-restriction to `Ω` of the field `z ↦ (v ↦ Im (v / z))` on `{1 < ‖z‖}`, which is bounded by `1`
-and `1`-Lipschitz, so its global Hölder seminorm on `Ω` is finite even across the slit. -/
+/-- *The angle function is $`C^{1,\alpha}`.* For every $`\alpha \le 1` and every open set {lean}`Ω`
+of the slit plane outside the closed unit disc, the argument lies in $`C^{1,\alpha}(\Omega)`. Its
+gradient is the restriction to {lean}`Ω` of the field
+$`z \mapsto (v \mapsto \operatorname{Im} (v / z))` on $`\{1 < \|z\|\}`, which is bounded by $`1` and
+$`1`-Lipschitz, so its global Hölder seminorm on {lean}`Ω` is finite even across the slit. -/
 theorem exists_ckHolderSpaceOn_one_eq_arg {Ω : Opens ℂ} {α : ℝ≥0} (hα : α ≤ 1)
     (hΩ : (Ω : Set ℂ) ⊆ slitPlane ∩ {z | 1 < ‖z‖}) :
     ∃ f : CkHolderSpaceOn 1 α Ω ℝ, ∀ z : Ω, f z = arg z := by
@@ -93,13 +103,13 @@ theorem exists_ckHolderSpaceOn_one_eq_arg {Ω : Opens ℂ} {α : ℝ≥0} (hα :
   exact ⟨CkHolderSpaceOn.ofContDiffOn arg hcont hbdd hholder,
     CkHolderSpaceOn.ofContDiffOn_apply _ _ _ _⟩
 
-/-! ### Two points on either side of the slit -/
+/-! ## Two points on either side of the slit -/
 
 section Slit
 
 variable {Ω : Opens ℂ}
 
-/-- For `t² < 1`, the point `-3/2 + t i` lies in the annulus `1 < ‖z‖ < 2`. -/
+/-- For $`t^2 < 1`, the point $`-3/2 + t i` lies in the annulus $`1 < \|z\| < 2`. -/
 private theorem norm_mk_lt {t : ℝ} (ht : t ^ 2 < 1) :
     1 < ‖(⟨-3 / 2, t⟩ : ℂ)‖ ∧ ‖(⟨-3 / 2, t⟩ : ℂ)‖ < 2 := by
   have hsq : ‖(⟨-3 / 2, t⟩ : ℂ)‖ ^ 2 = 9 / 4 + t ^ 2 := by
@@ -109,11 +119,11 @@ private theorem norm_mk_lt {t : ℝ} (ht : t ^ 2 < 1) :
   · nlinarith [norm_nonneg (⟨-3 / 2, t⟩ : ℂ)]
   · nlinarith [norm_nonneg (⟨-3 / 2, t⟩ : ℂ)]
 
-/-- For `t ≠ 0`, the point `-3/2 + t i` lies in the slit plane. -/
+/-- For $`t \ne 0`, the point $`-3/2 + t i` lies in the slit plane. -/
 private theorem mk_mem_slitPlane {t : ℝ} (ht : t ≠ 0) : (⟨-3 / 2, t⟩ : ℂ) ∈ slitPlane :=
   mem_slitPlane_iff.2 (Or.inr ht)
 
-/-- For `0 < t < 1`, the points `-3/2 ± t i` lie in the slit annulus. -/
+/-- For $`0 < t < 1`, the points $`-3/2 \pm t i` lie in the slit annulus. -/
 private theorem mk_mem (hΩ : (Ω : Set ℂ) = slitPlane ∩ {z | 1 < ‖z‖ ∧ ‖z‖ < 2}) {t : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) 1) :
     (⟨-3 / 2, t⟩ : ℂ) ∈ (Ω : Set ℂ) ∧ (⟨-3 / 2, -t⟩ : ℂ) ∈ (Ω : Set ℂ) := by
@@ -131,20 +141,20 @@ private theorem arg_mk_neg {t : ℝ} (ht : 0 < t) :
   · exact absurd h (slitPlane_arg_ne_pi (mk_mem_slitPlane ht.ne'))
   · rfl
 
-/-- Above the slit, the argument exceeds `π / 2`. -/
+/-- Above the slit, the argument exceeds $`\pi / 2`. -/
 private theorem pi_div_two_lt_arg_mk {t : ℝ} (ht : 0 < t) : π / 2 < arg (⟨-3 / 2, t⟩ : ℂ) := by
   have h := (abs_arg_le_pi_div_two_iff (z := ⟨-3 / 2, t⟩)).not.2 (by norm_num)
   rw [not_le, abs_of_nonneg (arg_nonneg_iff.2 ht.le)] at h
   exact h
 
-/-- The two points `-3/2 ± t i` are at distance `2 t`. -/
+/-- The two points $`-3/2 \pm t i` are at distance $`2 t`. -/
 private theorem dist_mk {t : ℝ} (ht : 0 < t) :
     dist (⟨-3 / 2, t⟩ : ℂ) ⟨-3 / 2, -t⟩ = 2 * t := by
   rw [Complex.dist_of_re_eq (z := ⟨-3 / 2, t⟩) (w := ⟨-3 / 2, -t⟩) rfl, Real.dist_eq,
     abs_of_pos (by linarith)]
   ring
 
-/-- For every `K` and `c > 0`, there is `t ∈ (0, 1)` with `K (2 t)^α < c`. -/
+/-- For every {lean}`K` and $`c > 0`, there is $`t \in (0, 1)` with $`K (2 t)^{\alpha} < c`. -/
 private theorem exists_mul_rpow_lt {α : ℝ≥0} (hα : 0 < α) (K : ℝ) {c : ℝ} (hc : 0 < c) :
     ∃ t ∈ Ioo (0 : ℝ) 1, K * (2 * t) ^ (α : ℝ) < c := by
   obtain ⟨t, ht, hKt⟩ := (Filter.Eventually.and (Ioo_mem_nhdsGT one_pos)
@@ -152,10 +162,12 @@ private theorem exists_mul_rpow_lt {α : ℝ≥0} (hα : 0 < α) (K : ℝ) {c : 
   refine ⟨t, ht, ?_⟩
   rwa [Real.mul_rpow zero_le_two ht.1.le, ← mul_assoc]
 
-/-- **The inclusion `C^{1,α} ⊆ C^{0,α}` fails on the slit annulus.** For `α > 0`, the argument is
-not in `C^{0,α}(Ω)` on the connected open set `Ω = slitPlane ∩ {1 < ‖z‖ < 2}`, although it lies in
-`C^{1,α}(Ω)` for `α ≤ 1` (`TauCeti.exists_ckHolderSpaceOn_one_eq_arg`): at the points `-3/2 ± t i`
-its values differ by more than `π`, while their distance `2 t` tends to `0`. -/
+/-- *The inclusion $`C^{1,\alpha} \subseteq C^{0,\alpha}` fails on the slit annulus.* For
+$`\alpha > 0`, the argument is not in $`C^{0,\alpha}(\Omega)` on the connected open set
+$`\Omega = \operatorname{slitPlane} \cap \{1 < \|z\| < 2\}`, although it lies in
+$`C^{1,\alpha}(\Omega)` for $`\alpha \le 1` ({name}`TauCeti.exists_ckHolderSpaceOn_one_eq_arg`): at
+the points $`-3/2 \pm t i` its values differ by more than $`\pi`, while their distance $`2 t` tends
+to $`0`. -/
 theorem not_exists_ckHolderSpaceOn_zero_eq_arg {α : ℝ≥0} (hα : 0 < α)
     (hΩ : (Ω : Set ℂ) = slitPlane ∩ {z | 1 < ‖z‖ ∧ ‖z‖ < 2}) :
     ¬ ∃ f : CkHolderSpaceOn 0 α Ω ℝ, ∀ z : Ω, f z = arg z := by
@@ -171,19 +183,21 @@ theorem not_exists_ckHolderSpaceOn_zero_eq_arg {α : ℝ≥0} (hα : 0 < α)
   rw [hfp, hfm, dist_mk ht.1, arg_mk_neg ht.1, Real.dist_eq] at h
   linarith [le_abs_self (arg (⟨-3 / 2, t⟩ : ℂ) - -arg ⟨-3 / 2, t⟩)]
 
-/-- The derivative of `θ²` in the direction `i` at a point `z` of the slit plane is
-`2 θ(z) Re z / |z|²`. -/
+/-- The derivative of $`\theta^2` in the direction $`i` at a point {lean}`z` of the slit plane is
+$`2 \theta(z) \operatorname{Re} z / |z|^2`. -/
 private theorem fderiv_arg_sq_apply_I {z : ℂ} (hz : z ∈ slitPlane) :
     fderiv ℝ (fun w ↦ arg w ^ 2) z I = 2 * arg z * (z.re / normSq z) := by
   have h := HasFDerivAt.pow (hasFDerivAt_arg hz) 2
   rw [h.fderiv]
   simp [inv_re]
 
-/-- **The Leibniz estimate fails on the slit annulus.** For `α > 0`, the square of the argument is
-not in `C^{1,α}(Ω)` on the connected open set `Ω = slitPlane ∩ {1 < ‖z‖ < 2}`, although the
-argument itself lies in `C^{1,α}(Ω)` for `α ≤ 1` (`TauCeti.exists_ckHolderSpaceOn_one_eq_arg`):
-the derivative `2 θ ∇θ` of `θ²` jumps across the slit, where `θ` does and `∇θ` does not. So for
-`0 < α ≤ 1` pointwise multiplication does not map `C^{1,α}(Ω) × C^{1,α}(Ω)` to `C^{1,α}(Ω)`. -/
+/-- *The Leibniz estimate fails on the slit annulus.* For $`\alpha > 0`, the square of the argument
+is not in $`C^{1,\alpha}(\Omega)` on the connected open set
+$`\Omega = \operatorname{slitPlane} \cap \{1 < \|z\| < 2\}`, although the argument itself lies in
+$`C^{1,\alpha}(\Omega)` for $`\alpha \le 1` ({name}`TauCeti.exists_ckHolderSpaceOn_one_eq_arg`): the
+derivative $`2 \theta \nabla\theta` of $`\theta^2` jumps across the slit, where $`\theta` does and
+$`\nabla\theta` does not. So for $`0 < \alpha \le 1` pointwise multiplication does not map
+$`C^{1,\alpha}(\Omega) \times C^{1,\alpha}(\Omega)` to $`C^{1,\alpha}(\Omega)`. -/
 theorem not_exists_ckHolderSpaceOn_one_eq_arg_sq {α : ℝ≥0} (hα : 0 < α)
     (hΩ : (Ω : Set ℂ) = slitPlane ∩ {z | 1 < ‖z‖ ∧ ‖z‖ < 2}) :
     ¬ ∃ f : CkHolderSpaceOn 1 α Ω ℝ, ∀ z : Ω, f z = arg z ^ 2 := by

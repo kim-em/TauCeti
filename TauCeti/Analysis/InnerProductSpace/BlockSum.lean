@@ -10,13 +10,17 @@ public import TauCeti.Analysis.InnerProductSpace.FanDominance
 public import TauCeti.Data.Set.Card
 import TauCeti.LinearAlgebra.Eigenspace.Transport
 import TauCeti.LinearAlgebra.End.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary-orbit estimates for orthogonal block sums
 
-The orthogonal block sum of `A : E₁ →ₗ[𝕜] F₁` and `B : E₂ →ₗ[𝕜] F₂` is Mathlib's
-`(A.prodMap B).withLpMap 2`, acting componentwise on the Hilbert `L²` products. No separate
-block-sum construction is needed.
+The orthogonal block sum of a $`\Bbbk`-linear map $`A` from $`E_1` to $`F_1` and a $`\Bbbk`-linear
+map $`B` from $`E_2` to $`F_2` is Mathlib's {name}`LinearMap.withLpMap` with exponent $`2` applied
+to {name}`LinearMap.prodMap` of $`A` and $`B`, acting componentwise on the Hilbert $`L^2` products.
+No separate block-sum construction is needed.
 
 Two-sided unitary orbits and their convex hulls are stable under block sums. Consequently,
 Ky Fan domination on each block implies domination of the block sum, both for Ky Fan sums
@@ -26,31 +30,34 @@ bounds on orthogonal pieces without increasing their constants.
 The orbit and orbit-hull statements require neither finite dimension nor completeness.
 Only the consequences using Fan dominance require finite-dimensional spaces.
 
-On the spectral side, the adjoint and the Gram operator are formed blockwise, so the eigenspaces
-of the Gram operator of `A ⊕ B` are products of those of `A` and `B`: every positive singular
-value of `A ⊕ B` occurs as often as in `A` and `B` together. In particular the doubled block
-`A ⊕ A` repeats each singular value of `A` twice, and its Ky Fan sums are `K₂ₖ(A ⊕ A) = 2 Kₖ(A)`.
+On the spectral side, the adjoint and the Gram operator are formed blockwise, so the eigenspaces of
+the Gram operator of $`A \oplus B` are products of those of $`A` and $`B`: every positive singular
+value of $`A \oplus B` occurs as often as in $`A` and $`B` together. In particular the doubled block
+$`A \oplus A` repeats each singular value of $`A` twice, and its Ky Fan sums are
+$`K_{2k}(A \oplus A) = 2 K_k(A)`.
 
 ## Main results
 
-* `LinearMap.prodMap_withLpMap_apply`: a block sum acts componentwise.
-* `LinearMap.prodMap_withLpMap_mem_twoSidedUnitaryOrbitHull`: stability of orbit hulls.
-* `LinearMap.kyFanSum_prodMap_withLpMap_le`: blockwise Ky Fan domination.
-* `TauCeti.UnitarilyInvariantSeminorm.map_prodMap_withLpMap_le`: the sharp block-sum
+* {forward}`LinearMap.prodMap_withLpMap_apply`: a block sum acts componentwise.
+* {forward}`LinearMap.prodMap_withLpMap_mem_twoSidedUnitaryOrbitHull`: stability of orbit hulls.
+* {forward}`LinearMap.kyFanSum_prodMap_withLpMap_le`: blockwise Ky Fan domination.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.map_prodMap_withLpMap_le`: the sharp block-sum
   comparison for all unitarily invariant seminorms.
-* `LinearMap.adjoint_prodMap_withLpMap`: `(A ⊕ B)† = A† ⊕ B†`.
-* `LinearMap.finrank_eigenspace_prodMap_withLpMap`: the eigenspaces of `T₁ ⊕ T₂` have dimension
-  `dim ker(T₁ - μ) + dim ker(T₂ - μ)`.
-* `LinearMap.ncard_ofPred_singularValues_prodMap_withLpMap`: a value occurs among the
-  singular values of `A ⊕ B` as often as among those of `A` and `B` together, counted by
-  `Set.ncard`; for a value `s ≤ 0` both sides are `0` (no negative value occurs, and `0` occurs
-  infinitely often).
-* `LinearMap.singularValues_prodMap_withLpMap_self`: `σᵢ(A ⊕ A) = σ_{⌊i/2⌋}(A)`.
-* `LinearMap.kyFanSum_prodMap_withLpMap_self`: `K₂ₖ(A ⊕ A) = 2 Kₖ(A)`.
+* {forward}`LinearMap.adjoint_prodMap_withLpMap`:
+  $`(A \oplus B)^\dagger = A^\dagger \oplus B^\dagger`.
+* {forward}`LinearMap.finrank_eigenspace_prodMap_withLpMap`: the eigenspaces of $`T_1 \oplus T_2`
+  have dimension $`\dim \ker(T_1 - \mu) + \dim \ker(T_2 - \mu)`.
+* {forward}`LinearMap.ncard_ofPred_singularValues_prodMap_withLpMap`: a value occurs among the
+  singular values of $`A \oplus B` as often as among those of $`A` and $`B` together, counted by
+  {name}`Set.ncard`; for a value $`s \le 0` both sides are $`0` (no negative value occurs, and $`0`
+  occurs infinitely often).
+* {forward}`LinearMap.singularValues_prodMap_withLpMap_self`:
+  $`\sigma_i(A \oplus A) = \sigma_{\lfloor i/2\rfloor}(A)`.
+* {forward}`LinearMap.kyFanSum_prodMap_withLpMap_self`: $`K_{2k}(A \oplus A) = 2 K_k(A)`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997,
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997,
   Sections III.1 and IV.2.
 -/
 
@@ -64,7 +71,7 @@ variable {𝕜 E₁ E₂ F₁ F₂ : Type*} [RCLike 𝕜]
 
 namespace LinearMap
 
-/-- A block sum acts componentwise: `(f ⊕ g) (u, v) = (f u, g v)`. -/
+/-- A block sum acts componentwise: $`(f \oplus g) (u, v) = (f u, g v)`. -/
 theorem prodMap_withLpMap_apply {R V₁ V₂ W₁ W₂ : Type*} [Semiring R] [AddCommGroup V₁]
     [Module R V₁] [AddCommGroup V₂] [Module R V₂] [AddCommGroup W₁] [Module R W₁]
     [AddCommGroup W₂] [Module R W₂] (p : ENNReal) (f : V₁ →ₗ[R] W₁) (g : V₂ →ₗ[R] W₂)
@@ -151,15 +158,16 @@ theorem kyFanSum_prodMap_withLpMap_le
       (mem_twoSidedUnitaryOrbitHull_iff_kyFanSum_le.mpr hA)
       (mem_twoSidedUnitaryOrbitHull_iff_kyFanSum_le.mpr hB))) k
 
-/-- **Adjoint of a block sum.** `(A ⊕ B)† = A† ⊕ B†`. -/
+/-- *Adjoint of a block sum.* $`(A \oplus B)^\dagger = A^\dagger \oplus B^\dagger`. -/
 @[simp]
 theorem adjoint_prodMap_withLpMap (A : E₁ →ₗ[𝕜] F₁) (B : E₂ →ₗ[𝕜] F₂) :
     adjoint ((A.prodMap B).withLpMap 2) = ((adjoint A).prodMap (adjoint B)).withLpMap 2 := by
   refine ((eq_adjoint_iff _ _).mpr fun x y ↦ ?_).symm
   simp [WithLp.map, prodMap_apply, WithLp.prod_inner_apply, adjoint_inner_left]
 
-/-- A value `s` occurs among the singular values of `A ⊕ B` as often as among those of
-`A` and of `B` together (counted by `Set.ncard`, so `0` when infinite, as for `s = 0`). -/
+/-- A value {lean}`s` occurs among the singular values of $`A \oplus B` as often as among those of
+{lean}`A` and of {lean}`B` together (counted by {name}`Set.ncard`, so $`0` when infinite, as for
+$`s = 0`). -/
 theorem ncard_ofPred_singularValues_prodMap_withLpMap (A : E₁ →ₗ[𝕜] F₁) (B : E₂ →ₗ[𝕜] F₂)
     {s : ℝ} :
     {i | ((A.prodMap B).withLpMap 2).singularValues i = s}.ncard =
@@ -172,8 +180,8 @@ theorem ncard_ofPred_singularValues_prodMap_withLpMap (A : E₁ →ₗ[𝕜] F�
     ncard_ofPred_singularValues_eq _ hs, adjoint_prodMap_withLpMap, ← withLpMap_comp,
     prodMap_comp, finrank_eigenspace_prodMap_withLpMap]
 
-/-- **Singular values of a doubled block.** The singular values of `A ⊕ A` are those of `A`, each
-repeated twice: `σᵢ(A ⊕ A) = σ_{⌊i/2⌋}(A)`. -/
+/-- *Singular values of a doubled block.* The singular values of $`A \oplus A` are those of
+{lean}`A`, each repeated twice: $`\sigma_i(A \oplus A) = \sigma_{\lfloor i/2\rfloor}(A)`. -/
 theorem singularValues_prodMap_withLpMap_self (A : E₁ →ₗ[𝕜] F₁) (i : ℕ) :
     ((A.prodMap A).withLpMap 2).singularValues i = A.singularValues (i / 2) := by
   -- The sequence `i ↦ σ_{⌊i/2⌋}(A)` lists every singular value of `A` twice; it vanishes from
@@ -191,7 +199,7 @@ theorem singularValues_prodMap_withLpMap_self (A : E₁ →ₗ[𝕜] F₁) (i : 
   rw [ncard_ofPred_singularValues_prodMap_withLpMap A A, ← mul_two, ← Set.ncard_preimage_div]
   simp only [hd, Set.preimage_ofPred_eq]
 
-/-- **Ky Fan sums of a doubled block.** `K₂ₖ(A ⊕ A) = 2 Kₖ(A)`. -/
+/-- *Ky Fan sums of a doubled block.* $`K_{2k}(A \oplus A) = 2 K_k(A)`. -/
 theorem kyFanSum_prodMap_withLpMap_self (A : E₁ →ₗ[𝕜] F₁) (k : ℕ) :
     ((A.prodMap A).withLpMap 2).kyFanSum (2 * k) = 2 * A.kyFanSum k := by
   induction k with

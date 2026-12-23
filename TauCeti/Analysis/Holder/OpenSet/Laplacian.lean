@@ -7,27 +7,34 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import TauCeti.Analysis.Holder.OpenSet.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplacian on the Hölder space `C^{2,α}(Ω)`
+# The Laplacian on the Hölder space $`C^{2,\alpha}(\Omega)`
 
-Let `Ω` be an open set of a finite-dimensional real inner product space `E`. The Laplacian
-`Δu = ∑ᵢ D²u(eᵢ, eᵢ)`, for an orthonormal basis `(eᵢ)`, is a fixed continuous linear function of
-the second derivative. Applied to the Hölder field `D²u` of an element `u ∈ C^{2,α}(Ω)`, it gives
-a bounded `α`-Hölder function on `Ω`. This file packages the Laplacian as a continuous linear map
-`C^{2,α}(Ω, F) → C^{0,α}(Ω, F)`, the second space being the bounded `α`-Hölder functions on the
-subtype `Ω`, and identifies it with Mathlib's Laplacian of any function on `E` agreeing with `u`
-near the evaluation point. The operator norm is at most `dim E`.
+Let $`\Omega` be an open set of a finite-dimensional real inner product space $`E`. The Laplacian
+$`\Delta u = \sum_i D^2u(e_i, e_i)`, for an orthonormal basis $`(e_i)`, is a fixed continuous linear
+function of the second derivative. Applied to the Hölder field $`D^2u` of an element
+$`u \in C^{2,\alpha}(\Omega)`, it gives a bounded $`\alpha`-Hölder function on $`\Omega`. This file
+packages the Laplacian as a continuous linear map
+$`C^{2,\alpha}(\Omega, F) \to C^{0,\alpha}(\Omega, F)`, the second space being the bounded
+$`\alpha`-Hölder functions on the subtype $`\Omega`, and identifies it with Mathlib's Laplacian of
+any function on $`E` agreeing with $`u` near the evaluation point. The operator norm is at most
+$`\dim E`.
 
-This is the principal part of the linearization at `0` of the minimal graph operator, which the
+This is the principal part of the linearization at $`0` of the minimal graph operator, which the
 implicit-function argument for the small-data Dirichlet problem inverts together with the
 boundary trace.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.laplacianL`: the Laplacian `C^{2,α}(Ω, F) →L[ℝ] C^{0,α}(Ω, F)`.
-* `TauCeti.CkHolderSpaceOn.laplacianL_apply`: it equals `Δ` of a representative of the germ.
-* `TauCeti.CkHolderSpaceOn.norm_laplacianL_le`: its operator norm is at most `dim E`.
+* {forward}`TauCeti.CkHolderSpaceOn.laplacianL`: the Laplacian a continuous $`\mathbb{R}`-linear map
+  from $`C^{2,\alpha}(\Omega, F)` to $`C^{0,\alpha}(\Omega, F)`.
+* {forward}`TauCeti.CkHolderSpaceOn.laplacianL_apply`: it equals $`\Delta` of a representative of
+  the germ.
+* {forward}`TauCeti.CkHolderSpaceOn.norm_laplacianL_le`: its operator norm is at most $`\dim E`.
 -/
 
 public noncomputable section
@@ -41,14 +48,15 @@ variable {α : ℝ≥0} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
   [FiniteDimensional ℝ E] {Ω : Opens E} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 variable (α Ω F) in
-/-- The Laplacian `Δu = ∑ᵢ D²u(eᵢ, eᵢ)` as a continuous linear map from `C^{2,α}(Ω, F)` to the
-bounded `α`-Hölder functions on `Ω`, for the standard orthonormal basis `(eᵢ)` of `E`. -/
+/-- The Laplacian $`\Delta u = \sum_i D^2u(e_i, e_i)` as a continuous linear map from
+$`C^{2,\alpha}(\Omega, F)` to the bounded {lean}`α`-Hölder functions on {lean}`Ω`, for the standard
+orthonormal basis $`(e_i)` of {lean}`E`. -/
 def laplacianL : CkHolderSpaceOn 2 α Ω F →L[ℝ] HolderSpace α Ω F :=
   HolderSpace.compLeftL (∑ i, ContinuousMultilinearMap.apply ℝ (fun _ : Fin 2 ↦ E) F
     ![stdOrthonormalBasis ℝ E i, stdOrthonormalBasis ℝ E i]) ∘L iteratedFDerivHolderL
 
-/-- The Laplacian of an element of `C^{2,α}(Ω)` agrees on `Ω` with the Laplacian of its zero
-extension. -/
+/-- The Laplacian of an element of $`C^{2,\alpha}(\Omega)` agrees on {lean}`Ω` with the Laplacian of
+its zero extension. -/
 theorem laplacianL_apply_eq_laplacian_extend (u : CkHolderSpaceOn 2 α Ω F) (x : Ω) :
     laplacianL α Ω F u x = Δ u.extend x := by
   rw [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
@@ -56,14 +64,15 @@ theorem laplacianL_apply_eq_laplacian_extend (u : CkHolderSpaceOn 2 α Ω F) (x 
   simp only [Fin.val_last] at h
   simp [laplacianL, h]
 
-/-- The Laplacian of an element of `C^{2,α}(Ω)` is determined by its germ at the evaluation
-point. -/
+/-- The Laplacian of an element of $`C^{2,\alpha}(\Omega)` is determined by its germ at the
+evaluation point. -/
 theorem laplacianL_apply (u : CkHolderSpaceOn 2 α Ω F) (x : Ω) {g : E → F}
     (hg : u.extend =ᶠ[𝓝 (x : E)] g) :
     laplacianL α Ω F u x = Δ g x :=
   (laplacianL_apply_eq_laplacian_extend u x).trans (laplacian_congr_nhds hg).eq_of_nhds
 
-/-- The Laplacian `C^{2,α}(Ω) → C^{0,α}(Ω)` has operator norm at most `dim E`. -/
+/-- The Laplacian $`C^{2,\alpha}(\Omega) \to C^{0,\alpha}(\Omega)` has operator norm at most
+$`\dim E`. -/
 theorem norm_laplacianL_le : ‖laplacianL α Ω F‖ ≤ Module.finrank ℝ E := by
   refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
   refine (mul_le_mul (HolderSpace.norm_compLeftL_le _) norm_iteratedFDerivHolderL_le_one

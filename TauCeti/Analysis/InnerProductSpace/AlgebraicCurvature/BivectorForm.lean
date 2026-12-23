@@ -10,43 +10,52 @@ public import TauCeti.LinearAlgebra.BilinearForm.Symmetric
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Bilinear
 import TauCeti.LinearAlgebra.ExteriorPower.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear forms on the exterior square and bivector-symmetric four-tensors
 
-On a finite-dimensional real normed space `V`, `TauCeti.FourTensor.ofExteriorSquareBilin` pulls a
-bilinear form `B` on `⋀[ℝ]^2 V` back to the pair-antisymmetric four-tensor
-`ofExteriorSquareBilin B ![u, v, z, w] = B (u ∧ v) (z ∧ w)`.
+On a finite-dimensional real normed space $`V`, {forward}`TauCeti.FourTensor.ofExteriorSquareBilin`
+pulls a bilinear form $`B` on $`{\textstyle\bigwedge}^2_{\mathbb{R}} V` back to the
+pair-antisymmetric four-tensor
+$`\operatorname{ofExteriorSquareBilin}(B)([u, v, z, w]) = B(u \wedge v, z \wedge w)`.
 
 This map is an injective linear embedding whose range is the space of pair-antisymmetric
-four-tensors, and `ofExteriorSquareBilin B` is bivector-symmetric if and only if `B` is symmetric,
-yielding the linear equivalence `TauCeti.FourTensor.bivectorSymmetricEquivSymmBilin` between
-`bivectorSymmetricSubmodule V` and `LinearMap.BilinForm.symmSubmodule ℝ (⋀[ℝ]^2 V)`. Pulling
-`ofExteriorSquareBilin B` back along a continuous linear map `f : W →L[ℝ] V` precomposes both
-slots of `B` with `exteriorPower.map 2 f.toLinearMap`.
+four-tensors, and $`\operatorname{ofExteriorSquareBilin}(B)` is bivector-symmetric if and only if
+$`B` is symmetric, yielding the linear equivalence
+{forward}`TauCeti.FourTensor.bivectorSymmetricEquivSymmBilin` between
+$`\operatorname{bivectorSymmetricSubmodule}(V)` and
+{name}`LinearMap.BilinForm.symmSubmodule` over $`\mathbb{R}` of
+$`{\textstyle\bigwedge}^2_{\mathbb{R}} V`. Pulling $`\operatorname{ofExteriorSquareBilin}(B)`
+back along a continuous linear map $`f` from $`W` to $`V` precomposes both slots of $`B` with
+{name}`exteriorPower.map` $`2` applied to the linear map {name}`ContinuousLinearMap.toLinearMap` of
+$`f`.
 
 ## Main definitions
 
-* `TauCeti.FourTensor.ofExteriorSquareBilin`: pullback of a bilinear form on `⋀[ℝ]^2 V` to
-  `FourTensor V`.
-* `TauCeti.FourTensor.bivectorSymmetricEquivSymmBilin`: linear equivalence between
-  `bivectorSymmetricSubmodule V` and `LinearMap.BilinForm.symmSubmodule ℝ (⋀[ℝ]^2 V)`.
+* {forward}`TauCeti.FourTensor.ofExteriorSquareBilin`: pullback of a bilinear form on
+  $`{\textstyle\bigwedge}^2_{\mathbb{R}} V` to {name}`TauCeti.FourTensor` $`V`.
+* {forward}`TauCeti.FourTensor.bivectorSymmetricEquivSymmBilin`: linear equivalence between
+  $`\operatorname{bivectorSymmetricSubmodule}(V)` and {name}`LinearMap.BilinForm.symmSubmodule`
+  over $`\mathbb{R}` of $`{\textstyle\bigwedge}^2_{\mathbb{R}} V`.
 
 ## Main results
 
-* `TauCeti.FourTensor.ofExteriorSquareBilin_apply`,
-  `TauCeti.FourTensor.ofExteriorSquareBilin_antisymm_first`,
-  `TauCeti.FourTensor.ofExteriorSquareBilin_antisymm_last`,
-  `TauCeti.FourTensor.ofExteriorSquareBilin_injective`,
-  `TauCeti.FourTensor.mem_range_ofExteriorSquareBilin_iff`,
-  `TauCeti.FourTensor.isBivectorSymmetric_ofExteriorSquareBilin_iff`,
-  `TauCeti.FourTensor.bivectorSymmetricEquivSymmBilin_apply_ιMulti`,
-  `TauCeti.FourTensor.bivectorSymmetricEquivSymmBilin_symm_apply`, and
-  `ContinuousLinearMap.ofExteriorSquareBilin_compContinuousLinearMap`.
+* {forward}`TauCeti.FourTensor.ofExteriorSquareBilin_apply`,
+  {forward}`TauCeti.FourTensor.ofExteriorSquareBilin_antisymm_first`,
+  {forward}`TauCeti.FourTensor.ofExteriorSquareBilin_antisymm_last`,
+  {forward}`TauCeti.FourTensor.ofExteriorSquareBilin_injective`,
+  {forward}`TauCeti.FourTensor.mem_range_ofExteriorSquareBilin_iff`,
+  {forward}`TauCeti.FourTensor.isBivectorSymmetric_ofExteriorSquareBilin_iff`,
+  {forward}`TauCeti.FourTensor.bivectorSymmetricEquivSymmBilin_apply_ιMulti`,
+  {forward}`TauCeti.FourTensor.bivectorSymmetricEquivSymmBilin_symm_apply`, and
+  {forward}`ContinuousLinearMap.ofExteriorSquareBilin_compContinuousLinearMap`.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
 -/
 
 public section
@@ -61,8 +70,8 @@ section FiniteDimensional
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Pullback of a bilinear form on `⋀[ℝ]^2 V` to a four-tensor on `V`, defined by
-`ofExteriorSquareBilin B ![u, v, z, w] = B (u ∧ v) (z ∧ w)`. -/
+/-- Pullback of a bilinear form on {lean}`⋀[ℝ]^2 V` to a four-tensor on {lean}`V`, defined by
+$`\operatorname{ofExteriorSquareBilin}(B)([u, v, z, w]) = B(u \wedge v, z \wedge w)`. -/
 def ofExteriorSquareBilin : BilinForm ℝ (⋀[ℝ]^2 V) →ₗ[ℝ] FourTensor V where
   toFun B := ofLinearMap₄ <| MultilinearMap.toBilinMap
     ((TauCeti.BilinForm.ofExteriorSquareDual.comp B).compMultilinearMap
@@ -70,30 +79,30 @@ def ofExteriorSquareBilin : BilinForm ℝ (⋀[ℝ]^2 V) →ₗ[ℝ] FourTensor 
   map_add' _ _ := ext_vec fun _ _ _ _ ↦ by simp
   map_smul' _ _ := ext_vec fun _ _ _ _ ↦ by simp
 
-/-- Evaluation of `ofExteriorSquareBilin B` on four vectors via pure wedges. -/
+/-- Evaluation of {lean}`ofExteriorSquareBilin B` on four vectors via pure wedges. -/
 @[simp] theorem ofExteriorSquareBilin_apply (B : BilinForm ℝ (⋀[ℝ]^2 V)) (u v z w : V) :
     ofExteriorSquareBilin B ![u, v, z, w] =
       B (exteriorPower.ιMulti ℝ 2 ![u, v]) (exteriorPower.ιMulti ℝ 2 ![z, w]) := by
   simp [ofExteriorSquareBilin]
 
-/-- Every four-tensor pulled back from `⋀[ℝ]^2 V` is antisymmetric in its first pair. -/
+/-- Every four-tensor pulled back from {lean}`⋀[ℝ]^2 V` is antisymmetric in its first pair. -/
 theorem ofExteriorSquareBilin_antisymm_first (B : BilinForm ℝ (⋀[ℝ]^2 V)) (u v z w : V) :
     ofExteriorSquareBilin B ![u, v, z, w] = -ofExteriorSquareBilin B ![v, u, z, w] := by
   simp only [ofExteriorSquareBilin_apply, exteriorPower.ιMulti_two_swap v u, map_neg,
     LinearMap.neg_apply]
 
-/-- Every four-tensor pulled back from `⋀[ℝ]^2 V` is antisymmetric in its last pair. -/
+/-- Every four-tensor pulled back from {lean}`⋀[ℝ]^2 V` is antisymmetric in its last pair. -/
 theorem ofExteriorSquareBilin_antisymm_last (B : BilinForm ℝ (⋀[ℝ]^2 V)) (u v z w : V) :
     ofExteriorSquareBilin B ![u, v, z, w] = -ofExteriorSquareBilin B ![u, v, w, z] := by
   simp only [ofExteriorSquareBilin_apply, exteriorPower.ιMulti_two_swap w z, map_neg]
 
-/-- `ofExteriorSquareBilin` is injective. -/
+/-- {name}`ofExteriorSquareBilin` is injective. -/
 theorem ofExteriorSquareBilin_injective : Function.Injective (ofExteriorSquareBilin (V := V)) :=
   fun _ _ h ↦ exteriorPower.linearMap_ext_ιMulti_two fun u v ↦
     exteriorPower.linearMap_ext_ιMulti_two fun z w ↦ by
       rw [← ofExteriorSquareBilin_apply, ← ofExteriorSquareBilin_apply, h]
 
-/-- The range of `ofExteriorSquareBilin` consists of the pair-antisymmetric four-tensors. -/
+/-- The range of {name}`ofExteriorSquareBilin` consists of the pair-antisymmetric four-tensors. -/
 theorem mem_range_ofExteriorSquareBilin_iff {r : FourTensor V} :
     r ∈ LinearMap.range (ofExteriorSquareBilin (V := V)) ↔
       (∀ u v z w, r ![u, v, z, w] = -r ![v, u, z, w]) ∧
@@ -109,7 +118,7 @@ theorem mem_range_ofExteriorSquareBilin_iff {r : FourTensor V} :
     exact (LinearMap.exteriorSquareBilinear_ιMulti_ιMulti
       (toLinearMap₄ r) _ _ ![u, v] ![z, w]).trans (toLinearMap₄_apply r u v z w)
 
-/-- `ofExteriorSquareBilin B` is bivector-symmetric if and only if `B` is symmetric. -/
+/-- {lean}`ofExteriorSquareBilin B` is bivector-symmetric if and only if {lean}`B` is symmetric. -/
 @[simp] theorem isBivectorSymmetric_ofExteriorSquareBilin_iff {B : BilinForm ℝ (⋀[ℝ]^2 V)} :
     IsBivectorSymmetric (ofExteriorSquareBilin B) ↔ B.IsSymm := by
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨ofExteriorSquareBilin_antisymm_first B,
@@ -124,7 +133,8 @@ theorem mem_range_ofExteriorSquareBilin_iff {r : FourTensor V} :
   · simp only [ofExteriorSquareBilin_apply]
     exact h.eq _ _
 
-/-- Linear equivalence from `bivectorSymmetricSubmodule V` to symmetric forms on `⋀[ℝ]^2 V`. -/
+/-- Linear equivalence from {lean}`bivectorSymmetricSubmodule V` to symmetric forms on
+{lean}`⋀[ℝ]^2 V`. -/
 def bivectorSymmetricEquivSymmBilin :
     bivectorSymmetricSubmodule V ≃ₗ[ℝ] LinearMap.BilinForm.symmSubmodule ℝ (⋀[ℝ]^2 V) :=
   (LinearEquiv.ofBijective
@@ -141,14 +151,16 @@ def bivectorSymmetricEquivSymmBilin :
         have hBsymm : B.IsSymm := isBivectorSymmetric_ofExteriorSquareBilin_iff.mp (hB ▸ hr)
         exact ⟨⟨B, LinearMap.BilinForm.mem_symmSubmodule.mpr hBsymm⟩, Subtype.ext hB⟩⟩).symm
 
-/-- Evaluation of `bivectorSymmetricEquivSymmBilin.symm` on four vectors via pure wedges. -/
+/-- Evaluation of {lean}`(bivectorSymmetricEquivSymmBilin (V := V)).symm` on four vectors via pure
+wedges. -/
 @[simp] theorem bivectorSymmetricEquivSymmBilin_symm_apply
     (B : LinearMap.BilinForm.symmSubmodule ℝ (⋀[ℝ]^2 V)) (u v z w : V) :
     (bivectorSymmetricEquivSymmBilin.symm B).val ![u, v, z, w] =
       B.val (exteriorPower.ιMulti ℝ 2 ![u, v]) (exteriorPower.ιMulti ℝ 2 ![z, w]) :=
   ofExteriorSquareBilin_apply B.val u v z w
 
-/-- Evaluation of `bivectorSymmetricEquivSymmBilin` on pure wedges `u ∧ v` and `z ∧ w`. -/
+/-- Evaluation of {name}`bivectorSymmetricEquivSymmBilin` on pure wedges $`u \land v` and
+$`z \land w`. -/
 @[simp] theorem bivectorSymmetricEquivSymmBilin_apply_ιMulti (r : bivectorSymmetricSubmodule V)
     (u v z w : V) :
     (bivectorSymmetricEquivSymmBilin r).val (exteriorPower.ιMulti ℝ 2 ![u, v])
@@ -166,8 +178,8 @@ open TauCeti TauCeti.FourTensor
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
 
-/-- Pulling back `ofExteriorSquareBilin B` along `f : W →L[ℝ] V` precomposes both slots of `B`
-with `exteriorPower.map 2 f.toLinearMap`. -/
+/-- Pulling back {lean}`ofExteriorSquareBilin B` along {lean}`f : W →L[ℝ] V` precomposes both slots
+of {lean}`B` with {lean}`exteriorPower.map 2 f.toLinearMap`. -/
 theorem ofExteriorSquareBilin_compContinuousLinearMap (f : W →L[ℝ] V)
     (B : BilinForm ℝ (⋀[ℝ]^2 V)) :
     (ofExteriorSquareBilin B).compContinuousLinearMap (fun _ ↦ f) =

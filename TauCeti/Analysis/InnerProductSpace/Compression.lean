@@ -9,23 +9,28 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compressions of operators
 
-For bounded operators `A : E → E` and `X : F → E` between Hilbert spaces, the *compression* of
-`A` along `X` is the operator `X† A X` on `F`, `ContinuousLinearMap.compression A X`. When `X` is
-an isometry it is `A` cut down to the subspace `range X`, read in the coordinates of `F`. This
-file records its basic algebra: it is additive and homogeneous in `A`, commutes with adjoints,
-preserves symmetry, and compressing in two steps is compressing along the composite. Compressing
-to the orthogonal complement of an eigenvector creates no new eigenvalues
-(`ContinuousLinearMap.hasEigenvalue_of_hasEigenvalue_compression_orthogonal_span_singleton`), and
-compressing an operator that commutes with linear isometries eventually shifting a dense set into a
-subspace does not decrease its norm
-(`Submodule.norm_le_norm_orthogonalProjectionOnto_comp_comp_subtypeL`).
+For bounded operators $`A : E \to E` and $`X : F \to E` between Hilbert spaces, the _compression_ of
+$`A` along $`X` is the operator $`X^\dagger A X` on $`F`, {forward}`ContinuousLinearMap.compression`
+applied to $`A` and $`X`. When $`X` is an isometry it is $`A` cut down to the subspace
+$`\operatorname{range}(X)`, read in the coordinates of $`F`. This file records its basic algebra: it
+is additive and homogeneous in $`A`, commutes with adjoints, preserves symmetry, and compressing in
+two steps is compressing along the composite. Compressing to the orthogonal complement of an
+eigenvector creates no new eigenvalues
+({forward}`ContinuousLinearMap.hasEigenvalue_of_hasEigenvalue_compression_orthogonal_span_singleton`),
+and compressing an operator that commutes with linear isometries eventually shifting a dense set
+into a subspace does not decrease its norm
+({forward}`Submodule.norm_le_norm_orthogonalProjectionOnto_comp_comp_subtypeL`).
 
-For an algebraic endomorphism `U` and a subspace `Z` with an orthogonal projection,
-`Submodule.orthogonalCompression Z U` is the restriction of `U` followed by projection onto `Z`.
+For an algebraic endomorphism $`U` and a subspace $`Z` with an orthogonal projection,
+{forward}`Submodule.orthogonalCompression` applied to $`Z` and $`U` is the restriction of $`U`
+followed by projection onto $`Z`.
 
 Compressions model operators on a trial subspace in the Rayleigh–Ritz procedure, and compress
 representations to invariant subspaces.
@@ -45,9 +50,9 @@ namespace ContinuousLinearMap
 
 variable (A : E →L[𝕜] E) (X : F →L[𝕜] E)
 
-/-- The *compression* `X† A X` of an operator `A` on `E` along an operator `X : F →L[𝕜] E`. When
-`X` is an isometry, it is `A` cut down to the trial subspace `range X`, in the coordinates of
-`F`. -/
+/-- The _compression_ $`X^\dagger A X` of an operator {lean}`A` on {lean}`E` along an operator
+{lean}`X : F →L[𝕜] E`. When {lean}`X` is an isometry, it is {lean}`A` cut down to the trial subspace
+$`\operatorname{range}(X)`, in the coordinates of {lean}`F`. -/
 def compression : F →L[𝕜] F :=
   adjoint X ∘L A ∘L X
 
@@ -97,7 +102,8 @@ theorem compression_smul (c : 𝕜) : (c • A).compression X = c • A.compress
   ext x
   simp
 
-/-- The matrix coefficients of the compression are those of `A` on the images under `X`. -/
+/-- The matrix coefficients of the compression are those of {lean}`A` on the images under {lean}`X`.
+-/
 theorem inner_compression_apply (x y : F) :
     ⟪x, A.compression X y⟫_𝕜 = ⟪X x, A (X y)⟫_𝕜 :=
   adjoint_inner_right X x (A (X y))
@@ -112,14 +118,16 @@ theorem compression_id : A.compression (ContinuousLinearMap.id 𝕜 E) = A := by
   ext x
   simp [compression_def, adjoint_id]
 
-/-- The adjoint of a linear isometry cancels it on the left of a composite: `V† (V Y) = Y`. -/
+/-- The adjoint of a linear isometry cancels it on the left of a composite: $`V^\dagger (V Y) = Y`.
+-/
 @[simp]
 theorem _root_.LinearIsometry.adjoint_comp_self_comp (V : F →ₗᵢ[𝕜] E) {G : Type*}
     [TopologicalSpace G] [AddCommMonoid G] [Module 𝕜 G] (Y : G →L[𝕜] F) :
     adjoint V.toContinuousLinearMap ∘L (V.toContinuousLinearMap ∘L Y) = Y := by
   rw [← comp_assoc, LinearIsometry.adjoint_comp_self, one_def, id_comp]
 
-/-- Compressing the identity along a linear isometry gives the identity, since `V† V = 1`. -/
+/-- Compressing the identity along a linear isometry gives the identity, since $`V^\dagger V = 1`.
+-/
 @[simp]
 theorem compression_one (V : F →ₗᵢ[𝕜] E) :
     (1 : E →L[𝕜] E).compression V.toContinuousLinearMap = 1 := by
@@ -163,10 +171,12 @@ theorem compression_comp_of_invariant (B : E →L[𝕜] E) (p : Submodule 𝕜 E
   have h := p.starProjection_eq_self_iff.mpr (hA x x.prop)
   exact congrArg (fun z : E ↦ p.orthogonalProjectionOnto (B z)) h.symm
 
-/-- If `u` is an eigenvector of `A`, with eigenvalue `λ`, then `A` is block upper triangular along
-`E = 𝕜 u ⊕ u^⊥`, so every eigenvalue of the compression of `A` to `u^⊥` is an eigenvalue of `A`.
-An eigenvector `k ∈ u^⊥` of the compression, with eigenvalue `μ`, gives the eigenvector `u` of `A`
-if `μ = λ`, and the eigenvector `k + ⟪u, A k⟫ / (‖u‖² (μ - λ)) • u` of `A` otherwise. -/
+/-- If {lean}`u` is an eigenvector of {lean}`A`, with eigenvalue $`\lambda`, then {lean}`A` is block
+upper triangular along $`E = \Bbbk u \oplus u^\perp`, so every eigenvalue of the compression of
+{lean}`A` to $`u^\perp` is an eigenvalue of {lean}`A`. An eigenvector $`k \in u^\perp` of the
+compression, with eigenvalue {lean}`μ`, gives the eigenvector {lean}`u` of {lean}`A` if
+$`\mu = \lambda`, and the eigenvector
+$`k + \langle u, A(k) \rangle / (\|u\|^2 (\mu - \lambda)) \cdot u` of {lean}`A` otherwise. -/
 theorem hasEigenvalue_of_hasEigenvalue_compression_orthogonal_span_singleton {A : E →L[𝕜] E}
     {u : E} {lam μ : 𝕜} (hu : u ≠ 0) (hAu : A u = lam • u)
     (hμ : Module.End.HasEigenvalue
@@ -208,7 +218,7 @@ end ContinuousLinearMap
 
 namespace Submodule
 
-/-- Compression of an ambient operator to `Z` by orthogonal projection. -/
+/-- Compression of an ambient operator to {lean}`Z` by orthogonal projection. -/
 def orthogonalCompression {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] (Z : Submodule 𝕜 E) [Z.HasOrthogonalProjection]
     (U : Module.End 𝕜 E) : Module.End 𝕜 Z :=
@@ -290,9 +300,10 @@ theorem orthogonalCompression_eq_compression [CompleteSpace V] [CompleteSpace Z]
 
 end OrthogonalCompression
 
-/-- If a family of linear isometries `U` commutes with `M : X →L[𝕜] X` and eventually along a
-non-trivial filter `l` shifts every vector of a dense set `s` into `H`, then compressing `M` to `H`
-does not decrease its operator norm: `‖M‖ ≤ ‖H.orthogonalProjectionOnto ∘L M ∘L H.subtypeL‖`. -/
+/-- If a family of linear isometries {lean}`U` commutes with {lean}`M : X →L[𝕜] X` and eventually
+along a non-trivial filter {lean}`l` shifts every vector of a dense set {lean}`s` into {lean}`H`,
+then compressing {lean}`M` to {lean}`H` does not decrease its operator norm:
+{lean}`‖M‖ ≤ ‖H.orthogonalProjectionOnto ∘L M ∘L H.subtypeL‖`. -/
 theorem norm_le_norm_orthogonalProjectionOnto_comp_comp_subtypeL
     {X ι : Type*} [NormedAddCommGroup X] [InnerProductSpace 𝕜 X]
     (H : Submodule 𝕜 X) [H.HasOrthogonalProjection] (M : X →L[𝕜] X)

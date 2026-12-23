@@ -12,30 +12,36 @@ public import TauCeti.Analysis.Holder.Normed
 
 import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder functions in `Lᵖ`
+# Hölder functions in $`L^p`
 
-This file proves that a Hölder function is bounded at each point by its `Lᵖ` norm on a nearby ball,
-and bundles a globally Hölder function with finite `Lᵖ` norm as an element of the global Hölder
-normed space (a Banach space when the target is complete). The pointwise estimate compares the
-value at a point with the values on the ball: Hölder continuity controls the difference, and the
-`Lᵖ` norm on the ball controls the values there. For a function Hölder on a set, the ball lies in
+This file proves that a Hölder function is bounded at each point by its $`L^p` norm on a nearby
+ball, and bundles a globally Hölder function with finite $`L^p` norm as an element of the global
+Hölder normed space (a Banach space when the target is complete). The pointwise estimate compares
+the value at a point with the values on the ball: Hölder continuity controls the difference, and the
+$`L^p` norm on the ball controls the values there. For a function Hölder on a set, the ball lies in
 the set but need not contain the point, which gives the bound at points of the closure of a
-half-space from a ball inside the open half-space. The bounds hold for every exponent `p ≠ 0`,
-including `p = ∞`, where the volume factor is `1` and the `Lᵖ` norm is the essential supremum.
+half-space from a ball inside the open half-space. The bounds hold for every exponent $`p \ne 0`,
+including $`p = \infty`, where the volume factor is $`1` and the $`L^p` norm is the essential
+supremum.
 
 ## Main declarations
 
-* `HolderOnWith.enorm_le_add_eLpNorm` and `HolderOnWith.norm_le_add_eLpNorm_toReal`: a function
-  Hölder on a set is bounded at each of its points by its `Lᵖ` norm on a nearby ball in the set.
-* `HolderOnWith.norm_le_add_eLpNorm_toReal_of_halfSpace`: a function Hölder on a closed half-space
-  is bounded there by its `Lᵖ` norm on the open half-space.
-* `HolderWith.enorm_le_add_eLpNorm`: a global Hölder function has a pointwise bound by its `Lᵖ`
-  norm.
-* `HolderWith.norm_le_add_eLpNorm_toReal`: the same bound for the real-valued norm.
-* `HolderWith.toHolderSpace`: bundle a global Hölder `Lᵖ` function in `TauCeti.HolderSpace`.
-* `HolderWith.norm_toHolderSpace_le`: the resulting Hölder-space norm estimate.
+* {forward}`HolderOnWith.enorm_le_add_eLpNorm` and
+  {forward}`HolderOnWith.norm_le_add_eLpNorm_toReal`: a function Hölder on a set is bounded at each
+  of its points by its $`L^p` norm on a nearby ball in the set.
+* {forward}`HolderOnWith.norm_le_add_eLpNorm_toReal_of_halfSpace`: a function Hölder on a closed
+  half-space is bounded there by its $`L^p` norm on the open half-space.
+* {forward}`HolderWith.enorm_le_add_eLpNorm`: a global Hölder function has a pointwise bound by its
+  $`L^p` norm.
+* {forward}`HolderWith.norm_le_add_eLpNorm_toReal`: the same bound for the real-valued norm.
+* {forward}`HolderWith.toHolderSpace`: bundle a global Hölder $`L^p` function in
+  {name}`TauCeti.HolderSpace`.
+* {forward}`HolderWith.norm_toHolderSpace_le`: the resulting Hölder-space norm estimate.
 -/
 
 public section
@@ -51,10 +57,11 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [BorelSpace E]
   [ProperSpace E] [NormedAddCommGroup F] {mu : Measure E} [mu.IsAddHaarMeasure] {g : E → F}
   {C α : ℝ≥0} {p : ℝ≥0∞} {s : Set E}
 
-/-- A function that is `α`-Hölder with constant `C` on a set `s` is bounded at each point `x ∈ s`
-by its `Lᵖ` norm on any ball `B(y, ρ) ⊆ s`: the bound is `C (dist x y + ρ)^α` plus that `Lᵖ` norm
-times the reciprocal `p`-th root of the volume of the radius-`ρ` ball. The point `x` need not lie
-in the ball, so this applies at points of the boundary of a half-space, with a ball inside the
+/-- A function that is {lean}`α`-Hölder with constant {lean}`C` on a set {lean}`s` is bounded at
+each point $`x \in s` by its $`L^p` norm on any ball $`B(y, \rho) \subseteq s`: the bound is
+$`C (\operatorname{dist} x y + \rho)^{\alpha}` plus that $`L^p` norm times the reciprocal
+{lean}`p`-th root of the volume of the radius-{lean}`ρ` ball. The point {lean}`x` need not lie in
+the ball, so this applies at points of the boundary of a half-space, with a ball inside the
 half-space. -/
 theorem enorm_le_add_eLpNorm (hg : HolderOnWith C α g s) (hp : p ≠ 0) {x y : E} {ρ : ℝ}
     (hρ : 0 < ρ) (hx : x ∈ s) (hys : ball y ρ ⊆ s) :
@@ -95,8 +102,8 @@ theorem enorm_le_add_eLpNorm (hg : HolderOnWith C α g s) (hp : p ≠ 0) {x y : 
     exact (ENNReal.le_div_iff_mul_le (Or.inl hm0) (Or.inl hmt)).2 hconst
   exact tsub_le_iff_left.1 hdiv
 
-/-- Real-valued form of `HolderOnWith.enorm_le_add_eLpNorm`, for a function with finite `Lᵖ` norm
-on the ball. -/
+/-- Real-valued form of {name}`HolderOnWith.enorm_le_add_eLpNorm`, for a function with finite $`L^p`
+norm on the ball. -/
 theorem norm_le_add_eLpNorm_toReal (hg : HolderOnWith C α g s) (hp : p ≠ 0) {x y : E} {ρ : ℝ}
     (hρ : 0 < ρ) (hx : x ∈ s) (hys : ball y ρ ⊆ s)
     (hfin : eLpNorm g p (mu.restrict (ball y ρ)) ≠ ∞) :
@@ -112,11 +119,12 @@ theorem norm_le_add_eLpNorm_toReal (hg : HolderOnWith C α g s) (hp : p ≠ 0) {
     ENNReal.toReal_ofReal (by positivity)] at hx'
   simpa only [toReal_eNorm] using hx'
 
-/-- A function that is `α`-Hölder with constant `C` on the closed half-space `{z | c ≤ ⟪z, ν⟫}`,
-`ν ≠ 0`, is bounded at each point `x` of it, for every `r > 0`, by `C r^α` plus its `Lᵖ` norm on
-the open half-space `{z | c < ⟪z, ν⟫}` times the reciprocal `p`-th root of the volume of the
-radius-`r / 2` ball: compare `g x` with the values of `g` on the ball of radius `r / 2` in the open
-half-space whose centre is `x + (r / (2 ‖ν‖)) ν`. -/
+/-- A function that is {lean}`α`-Hölder with constant {lean}`C` on the closed half-space
+{lean}`{z : E | c ≤ ⟪z, ν⟫_ℝ}`, $`\nu \ne 0`, is bounded at each point {lean}`x` of it, for every
+$`r > 0`, by $`C r^{\alpha}` plus its $`L^p` norm on the open half-space
+{lean}`{z : E | c < ⟪z, ν⟫_ℝ}` times the reciprocal {lean}`p`-th root of the volume of the
+radius-$`r / 2` ball: compare {lean}`g x` with the values of {lean}`g` on the ball of radius
+$`r / 2` in the open half-space whose centre is $`x + (r / (2 \|\nu\|)) \nu`. -/
 theorem norm_le_add_eLpNorm_toReal_of_halfSpace [InnerProductSpace ℝ E] {ν : E} {c r : ℝ}
     (hν : ν ≠ 0) (hr : 0 < r) (hg : HolderOnWith C α g {z | c ≤ ⟪z, ν⟫_ℝ}) (hp : p ≠ 0)
     (hgLp : MemLp g p (mu.restrict {z | c < ⟪z, ν⟫_ℝ})) {x : E} (hx : c ≤ ⟪x, ν⟫_ℝ) :
@@ -150,9 +158,9 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [BorelSpace E]
   [ProperSpace E] [NormedAddCommGroup F]
   {mu : Measure E} [mu.IsAddHaarMeasure] {g : E → F} {C α : ℝ≥0} {p : ℝ≥0∞}
 
-/-- A globally Hölder function is pointwise bounded by its `Lᵖ` norm. At any positive scale `r`,
-the bound is its Hölder constant times `r^α`, plus the `Lᵖ` norm multiplied by the reciprocal
-`p`-th root of the volume of the radius-`r` ball. -/
+/-- A globally Hölder function is pointwise bounded by its $`L^p` norm. At any positive scale
+{lean}`r`, the bound is its Hölder constant times $`r^{\alpha}`, plus the $`L^p` norm multiplied by
+the reciprocal {lean}`p`-th root of the volume of the radius-{lean}`r` ball. -/
 theorem enorm_le_add_eLpNorm (hg : HolderWith C α g) (hp : p ≠ 0) {r : ℝ} (hr : 0 < r) (x : E) :
     ‖g x‖ₑ ≤ C * ENNReal.ofReal r ^ (α : ℝ) +
       mu (ball (0 : E) r) ^ (-(p.toReal)⁻¹) * eLpNorm g p mu := by
@@ -164,9 +172,9 @@ theorem enorm_le_add_eLpNorm (hg : HolderWith C α g) (hp : p ≠ 0) {r : ℝ} (
   gcongr
   exact Measure.restrict_le_self
 
-/-- Real-valued form of `HolderWith.enorm_le_add_eLpNorm`: a globally Hölder function with finite
-`Lᵖ` norm is pointwise bounded by its Hölder constant times `r ^ α` plus its `Lᵖ` norm times the
-reciprocal `p`-th root of the volume of the radius-`r` ball. -/
+/-- Real-valued form of {name}`HolderWith.enorm_le_add_eLpNorm`: a globally Hölder function with
+finite $`L^p` norm is pointwise bounded by its Hölder constant times $`r^{\alpha}` plus its $`L^p`
+norm times the reciprocal {lean}`p`-th root of the volume of the radius-{lean}`r` ball. -/
 theorem norm_le_add_eLpNorm_toReal (hg : HolderWith C α g) (hp : p ≠ 0) (hgLp : MemLp g p mu)
     {r : ℝ} (hr : 0 < r) (x : E) :
     ‖g x‖ ≤ C * r ^ (α : ℝ) +
@@ -185,7 +193,7 @@ theorem norm_le_add_eLpNorm_toReal (hg : HolderWith C α g) (hp : p ≠ 0) (hgLp
 
 variable [NormedSpace ℝ F]
 
-/-- A global Hölder function in `Lᵖ`, bundled as an element of the Hölder normed space. -/
+/-- A global Hölder function in $`L^p`, bundled as an element of the Hölder normed space. -/
 def toHolderSpace (hg : HolderWith C α g) (hα : 0 < α) (hp : p ≠ 0) (hgLp : MemLp g p mu) :
     TauCeti.HolderSpace α E F := by
   let R : ℝ≥0∞ := C + mu (ball (0 : E) 1) ^ (-(p.toReal)⁻¹) * eLpNorm g p mu

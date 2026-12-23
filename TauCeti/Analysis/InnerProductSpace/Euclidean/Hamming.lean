@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.InformationTheory.Hamming
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Euclidean and Hamming distances on binary vectors
 
@@ -31,8 +33,8 @@ theorem norm_toLp_sub_sq_eq_hammingDist_of_binary {x y : ι → ℝ}
   simp only [PiLp.sub_apply]
   rcases hx i with h | h <;> rcases hy i with h' | h' <;> norm_num [h, h']
 
-/-- The squared Euclidean distance between two binary vectors scaled by `a` is
-`a ^ 2` times their Hamming distance before scaling. -/
+/-- The squared Euclidean distance between two binary vectors scaled by {lean}`a` is
+$`a^2` times their Hamming distance before scaling. -/
 theorem norm_smul_toLp_sub_sq_eq_mul_hammingDist_of_binary {a : ℝ} {x y : ι → ℝ}
     (hx : ∀ i, x i = 0 ∨ x i = 1) (hy : ∀ i, y i = 0 ∨ y i = 1) :
     ‖a • WithLp.toLp 2 x - a • WithLp.toLp 2 y‖ ^ 2 = a ^ 2 * (hammingDist x y : ℝ) := by

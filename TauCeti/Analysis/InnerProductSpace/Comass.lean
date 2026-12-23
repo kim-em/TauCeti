@@ -12,58 +12,72 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comass of forms and mass of `k`-vectors
+# Comass of forms and mass of $`k`-vectors
 
-Let `E` be a finite-dimensional real inner product space. Mathlib equips the `k`-vectors
-`⋀[ℝ]^k E` with the Gram inner product, `⟪v₁ ∧ ⋯ ∧ vₖ, w₁ ∧ ⋯ ∧ wₖ⟫ = det ⟪vⱼ, wᵢ⟫`, so that
-`‖v₁ ∧ ⋯ ∧ vₖ‖` is the `k`-dimensional volume of the parallelepiped spanned by the `vᵢ`. This file
-relates that norm to the two norms of geometric measure theory.
+Let $`E` be a finite-dimensional real inner product space. Mathlib equips the $`k`-vectors
+$`\bigwedge^k E` with the Gram inner product,
+$`\langle v_1 \land \cdots \land v_k, w_1 \land \cdots \land w_k\rangle = \det \langle v_j, w_i\rangle`,
+so that $`\|v_1 \land \cdots \land v_k\|` is the $`k`-dimensional volume of the parallelepiped
+spanned by the $`v_i`. This file relates that norm to the two norms of geometric measure theory.
 
-* The *comass* of a form `ω : E [⋀^Fin k]→L[ℝ] F` is the supremum of `‖ω v‖` over the families `v`
-  whose wedge `v₁ ∧ ⋯ ∧ vₖ` has norm at most one. It is the native operator norm of `ω`:
-  `ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`. One direction is Hadamard's
-  inequality `exteriorPower.norm_ιMulti_le_prod_norm`; the other writes `v` in an orthonormal
-  basis of its span, where `ω` is a multiple of the determinant. Thus the operator norm used for
-  the mass of currents is Federer's comass, and no second norm on forms is needed.
-* The *mass* of a `k`-vector `ξ` is the dual norm of the comass: the norm of `ξ` as a functional
-  on forms, through `exteriorPower.formDualEquiv`. It agrees with the inner product norm on
-  wedges of vectors (`exteriorPower.norm_formDualEquiv_ιMulti`) and is compared with it in general
-  by
-  `‖ξ‖ ≤ ‖ξ‖_mass ≤ √(n choose k) ‖ξ‖` with `n = finrank ℝ E`
-  (`exteriorPower.norm_le_norm_formDualEquiv`, `exteriorPower.norm_formDualEquiv_le`). Dually the
-  comass of the form `v ↦ ⟪η, v₁ ∧ ⋯ ∧ vₖ⟫` is at most `‖η‖`
-  (`TauCeti.norm_alternatingFormEquiv_le`), with equality for simple `η` and in degree one.
-* The *Hilbert norm* of a real form `φ` is `√⟨φ, φ⟩` for the pointwise inner product of forms
-  `TauCeti.alternatingFormInner`, the norm of the `k`-vector representing `φ`. It is comparable
-  with the comass by `‖φ‖ ≤ √⟨φ, φ⟩ ≤ √(n choose k) ‖φ‖`: the lower bound is the previous item,
-  and the upper bound bounds `‖η‖² = ⟪η, η⟫` by the mass of `η` times the comass of its form.
+* The _comass_ of a form $`\omega`, a continuous alternating $`k`-linear map from $`E` to $`F` over
+  $`\mathbb{R}`, is the supremum of $`\|\omega v\|` over the families $`v` whose wedge
+  $`v_1 \land \cdots \land v_k` has norm at most one. It is the native operator norm of $`\omega`:
+  {forward}`ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`. One direction is Hadamard's
+  inequality {name}`exteriorPower.norm_ιMulti_le_prod_norm`; the other writes $`v` in an orthonormal
+  basis of its span, where $`\omega` is a multiple of the determinant. Thus the operator norm used
+  for the mass of currents is Federer's comass, and no second norm on forms is needed.
+* The _mass_ of a $`k`-vector $`\xi` is the dual norm of the comass: the norm of $`\xi` as a
+  functional on forms, through {name}`exteriorPower.formDualEquiv`. It agrees with the inner product
+  norm on wedges of vectors ({forward}`exteriorPower.norm_formDualEquiv_ιMulti`) and is compared
+  with it in general by $`\|\xi\| \le \|\xi\|_{\mathrm{mass}} \le \sqrt{\binom{n}{k}}\,\|\xi\|` with
+  $`n = \operatorname{finrank}(\mathbb{R}, E)` ({forward}`exteriorPower.norm_le_norm_formDualEquiv`,
+  {forward}`exteriorPower.norm_formDualEquiv_le`). Dually the comass of the form
+  $`v \mapsto \langle \eta, v_1 \land \cdots \land v_k\rangle` is at most $`\|\eta\|`
+  ({forward}`TauCeti.norm_alternatingFormEquiv_le`), with equality for simple $`\eta` and in degree
+  one.
+* The _Hilbert norm_ of a real form $`\varphi` is $`\sqrt{\langle}\varphi, \varphi\rangle` for the
+  pointwise inner product of forms {name}`TauCeti.alternatingFormInner`, the norm of the $`k`-vector
+  representing $`\varphi`. It is comparable with the comass by
+  $`\|\varphi\| \le \sqrt{\langle \varphi, \varphi\rangle} \le \sqrt{\binom{n}{k}}\,\|\varphi\|`:
+  the lower bound is the previous item, and the upper bound bounds
+  $`\|\eta\|^2 = \langle \eta, \eta\rangle` by the mass of $`\eta` times the comass of its form.
 
 ## Main results
 
-* `ContinuousAlternatingMap.le_opNorm_mul_norm_ιMulti`: `‖ω v‖ ≤ ‖ω‖ * ‖v₁ ∧ ⋯ ∧ vₖ‖`.
-* `ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`: the operator norm is the comass.
-* `ContinuousAlternatingMap.norm_eq_norm_apply_orthonormalBasis`: the comass of a top-degree form
-  is the norm of its value on an orthonormal basis, over `ℝ` or `ℂ`.
-* `ContinuousAlternatingMap.norm_apply_eq_norm_apply_orthonormalBasis_span`: a form has values of
-  the same norm on an orthonormal family and on any orthonormal basis of its span.
-* `exteriorPower.norm_formDualEquiv_ιMulti`: the mass of a wedge of vectors is its volume.
-* `exteriorPower.formVectorPairing`: the pairing of forms with `k`-vectors as a continuous bilinear
-  map.
-* `exteriorPower.norm_le_norm_formDualEquiv`, `exteriorPower.norm_formDualEquiv_le`: the mass of
-  `k`-vectors is comparable with the inner product norm.
-* `TauCeti.norm_alternatingFormEquiv_ιMulti`, `TauCeti.norm_alternatingFormEquiv_one`: the comass
-  of the form of a simple `k`-vector, or of any `1`-vector, is its norm.
-* `ContinuousAlternatingMap.sqrt_alternatingFormInner_self_one`: in degree one, the Hilbert norm of
-  a real form is its comass.
-* `ContinuousAlternatingMap.norm_le_sqrt_alternatingFormInner_self`,
-  `ContinuousAlternatingMap.sqrt_alternatingFormInner_self_le`: comass and Hilbert norm of real
-  forms are comparable, `‖φ‖ ≤ √⟨φ, φ⟩ ≤ √(n choose k) ‖φ‖`.
+* {forward}`ContinuousAlternatingMap.le_opNorm_mul_norm_ιMulti`:
+  $`\|\omega(v)\| \le \|\omega\| \cdot \|v_1 \land \cdots \land v_k\|`.
+* {forward}`ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`: the operator norm is the
+  comass.
+* {forward}`ContinuousAlternatingMap.norm_eq_norm_apply_orthonormalBasis`: the comass of a
+  top-degree form is the norm of its value on an orthonormal basis, over $`\mathbb{R}` or
+  $`\mathbb{C}`.
+* {forward}`ContinuousAlternatingMap.norm_apply_eq_norm_apply_orthonormalBasis_span`: a form has
+  values of the same norm on an orthonormal family and on any orthonormal basis of its span.
+* {forward}`exteriorPower.norm_formDualEquiv_ιMulti`: the mass of a wedge of vectors is its volume.
+* {forward}`exteriorPower.formVectorPairing`: the pairing of forms with $`k`-vectors as a continuous
+  bilinear map.
+* {forward}`exteriorPower.norm_le_norm_formDualEquiv`,
+  {forward}`exteriorPower.norm_formDualEquiv_le`: the mass of $`k`-vectors is comparable with the
+  inner product norm.
+* {forward}`TauCeti.norm_alternatingFormEquiv_ιMulti`,
+  {forward}`TauCeti.norm_alternatingFormEquiv_one`: the comass of the form of a simple $`k`-vector,
+  or of any $`1`-vector, is its norm.
+* {forward}`ContinuousAlternatingMap.sqrt_alternatingFormInner_self_one`: in degree one, the Hilbert
+  norm of a real form is its comass.
+* {forward}`ContinuousAlternatingMap.norm_le_sqrt_alternatingFormInner_self`,
+  {forward}`ContinuousAlternatingMap.sqrt_alternatingFormInner_self_le`: comass and Hilbert norm of
+  real forms are comparable,
+  $`\|\varphi\| \le \sqrt{\langle \varphi, \varphi\rangle} \le \sqrt{\binom{n}{k}}\,\|\varphi\|`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §1.8.1.
+* H. Federer, _Geometric Measure Theory_, §1.8.1.
 -/
 
 public section
@@ -80,8 +94,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
 
 namespace ContinuousAlternatingMap
 
-/-- **The comass of a top-degree form** is the norm of its value on any orthonormal basis `b`.
-In particular a real top-degree form has comass `|ω b|`. -/
+/-- *The comass of a top-degree form* is the norm of its value on any orthonormal basis {lean}`b`.
+In particular a real top-degree form has comass $`|\omega b|`. -/
 theorem norm_eq_norm_apply_orthonormalBasis {ι : Type*} [Fintype ι] (ω : E [⋀^ι]→L[𝕜] F)
     (b : OrthonormalBasis ι 𝕜 E) : ‖ω‖ = ‖ω b‖ := by
   classical
@@ -109,7 +123,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace ContinuousAlternatingMap
 
-/-- The comass bound for real-valued forms: `|ω v| ≤ ‖ω‖ * ‖v₁ ∧ ⋯ ∧ vₖ‖`. -/
+/-- The comass bound for real-valued forms:
+$`|\omega(v)| \le \|\omega\| \cdot \|v_1 \land \cdots \land v_k\|`. -/
 private theorem abs_apply_le_opNorm_mul_norm_ιMulti (ω : E [⋀^Fin k]→L[ℝ] ℝ) (v : Fin k → E) :
     |ω v| ≤ ‖ω‖ * ‖ιMulti ℝ k v‖ := by
   -- On the span `W` of an independent family `v`, with an orthonormal basis `b`, the form is
@@ -142,8 +157,8 @@ private theorem abs_apply_le_opNorm_mul_norm_ιMulti (ω : E [⋀^Fin k]→L[ℝ
   rw [hf, abs_mul, ← hdet]
   gcongr
 
-/-- The value of a form on `(v₁, …, vₖ)` is bounded by its operator norm times the volume
-`‖v₁ ∧ ⋯ ∧ vₖ‖`, which may be much smaller than `‖v₁‖ ⋯ ‖vₖ‖`. -/
+/-- The value of a form on $`(v_1, \ldots, v_k)` is bounded by its operator norm times the volume
+$`\|v_1 \land \cdots \land v_k\|`, which may be much smaller than $`\|v_1\| \cdots \|v_k\|`. -/
 theorem le_opNorm_mul_norm_ιMulti (ω : E [⋀^Fin k]→L[ℝ] F) (v : Fin k → E) :
     ‖ω v‖ ≤ ‖ω‖ * ‖ιMulti ℝ k v‖ := by
   obtain ⟨g, hg, hgv⟩ := exists_dual_vector'' ℝ (ω v)
@@ -155,17 +170,17 @@ theorem le_opNorm_mul_norm_ιMulti (ω : E [⋀^Fin k]→L[ℝ] F) (v : Fin k �
       abs_apply_le_opNorm_mul_norm_ιMulti _ v
     _ ≤ ‖ω‖ * ‖ιMulti ℝ k v‖ := by gcongr
 
-/-- **The operator norm of a form is its comass**: `‖ω‖ ≤ C` exactly when
-`‖ω v‖ ≤ C ‖v₁ ∧ ⋯ ∧ vₖ‖` for every family `v`, so `‖ω‖` is the supremum of `‖ω v‖` over the
-families whose wedge has norm at most one. -/
+/-- *The operator norm of a form is its comass*: $`\|\omega\| \le C` exactly when
+$`\|\omega v\| \le C \|v_1 \land \cdots \land v_k\|` for every family $`v`, so $`\|\omega\|` is the
+supremum of $`\|\omega v\|` over the families whose wedge has norm at most one. -/
 theorem opNorm_le_iff_le_mul_norm_ιMulti {ω : E [⋀^Fin k]→L[ℝ] F} {C : ℝ} (hC : 0 ≤ C) :
     ‖ω‖ ≤ C ↔ ∀ v : Fin k → E, ‖ω v‖ ≤ C * ‖ιMulti ℝ k v‖ := by
   refine ⟨fun h v ↦ (ω.le_opNorm_mul_norm_ιMulti v).trans (by gcongr), fun h ↦ ?_⟩
   exact ω.opNorm_le_bound hC fun v ↦ (h v).trans (by gcongr; exact norm_ιMulti_le_prod_norm v)
 
 omit [FiniteDimensional ℝ E] in
-/-- A form takes values of the same norm on an orthonormal family `u` and on any orthonormal basis
-`c` of the span of `u`: both are orthonormal bases of that span. -/
+/-- A form takes values of the same norm on an orthonormal family {lean}`u` and on any orthonormal
+basis {lean}`c` of the span of {lean}`u`: both are orthonormal bases of that span. -/
 theorem norm_apply_eq_norm_apply_orthonormalBasis_span {ι : Type*} [Fintype ι]
     (ω : E [⋀^ι]→L[ℝ] F) {u : ι → E} (hu : Orthonormal ℝ u)
     (c : OrthonormalBasis ι ℝ (Submodule.span ℝ (Set.range u))) :
@@ -186,15 +201,17 @@ end ContinuousAlternatingMap
 
 namespace TauCeti
 
-/-- The comass of the form `v ↦ ⟪η, v₁ ∧ ⋯ ∧ vₖ⟫` is at most the norm of `η`. -/
+/-- The comass of the form $`v \mapsto \langle \eta, v_1 \land \cdots \land v_k\rangle` is at most
+the norm of {lean}`η`. -/
 theorem norm_alternatingFormEquiv_le (η : ⋀[ℝ]^k E) : ‖alternatingFormEquiv E k η‖ ≤ ‖η‖ :=
   (alternatingFormEquiv E k η).opNorm_le_bound (norm_nonneg η) fun v ↦ by
     rw [alternatingFormEquiv_apply, Real.norm_eq_abs]
     exact (abs_real_inner_le_norm _ _).trans (by gcongr; exact norm_ιMulti_le_prod_norm v)
 
-/-- **The comass of the form of a simple `k`-vector is its volume**: the form
-`v ↦ ⟪u₁ ∧ ⋯ ∧ uₖ, v₁ ∧ ⋯ ∧ vₖ⟫` has comass `‖u₁ ∧ ⋯ ∧ uₖ‖`, so the bound
-`TauCeti.norm_alternatingFormEquiv_le` is attained. -/
+/-- *The comass of the form of a simple {lean}`k`-vector is its volume*: the form
+$`v \mapsto \langle u_1 \land \cdots \land u_k, v_1 \land \cdots \land v_k\rangle` has comass
+$`\|u_1 \land \cdots \land u_k\|`, so the bound {name}`TauCeti.norm_alternatingFormEquiv_le` is
+attained. -/
 @[simp]
 theorem norm_alternatingFormEquiv_ιMulti (u : Fin k → E) :
     ‖alternatingFormEquiv E k (ιMulti ℝ k u)‖ = ‖ιMulti ℝ k u‖ := by
@@ -208,14 +225,14 @@ theorem norm_alternatingFormEquiv_ιMulti (u : Fin k → E) :
     _ ≤ ‖alternatingFormEquiv E k (ιMulti ℝ k u) u‖ := Real.le_norm_self _
     _ ≤ _ := (alternatingFormEquiv E k (ιMulti ℝ k u)).le_opNorm_mul_norm_ιMulti u
 
-/-- **In degree one, comass and Hilbert norm coincide**: for `η : ⋀[ℝ]^1 E`, the form
-`v ↦ ⟪η, v₁⟫` has comass `‖η‖`. -/
+/-- *In degree one, comass and Hilbert norm coincide*: for {lean}`η : ⋀[ℝ]^1 E`, the form
+$`v \mapsto \langle \eta, v_1\rangle` has comass $`\|\eta\|`. -/
 @[simp]
 theorem norm_alternatingFormEquiv_one (η : ⋀[ℝ]^1 E) : ‖alternatingFormEquiv E 1 η‖ = ‖η‖ := by
   rw [← (oneEquiv ℝ E).symm_apply_apply η, oneEquiv_symm_apply, norm_alternatingFormEquiv_ιMulti]
 
-/-- The linear map on `⋀ᵏ E` induced by the form of a `k`-vector `a` is the inner product with
-`a`. -/
+/-- The linear map on $`\bigwedge^k E` induced by the form of a {lean}`k`-vector {lean}`a` is the
+inner product with {lean}`a`. -/
 theorem continuousAlternatingMapLinearEquiv_alternatingFormEquiv (a : ⋀[ℝ]^k E) :
     continuousAlternatingMapLinearEquiv ℝ E k ℝ (alternatingFormEquiv E k a) =
       innerₗ (⋀[ℝ]^k E) a := by
@@ -226,22 +243,23 @@ end TauCeti
 
 namespace exteriorPower
 
-/-- A `k`-vector `ξ` pairs with the form `v ↦ ⟪η, v₁ ∧ ⋯ ∧ vₖ⟫` to `⟪η, ξ⟫`. -/
+/-- A {lean}`k`-vector {lean}`ξ` pairs with the form
+$`v \mapsto \langle \eta, v_1 \land \cdots \land v_k\rangle` to {lean}`⟪η, ξ⟫`. -/
 @[simp]
 theorem formDualEquiv_alternatingFormEquiv (ξ η : ⋀[ℝ]^k E) :
     formDualEquiv ℝ E k ξ (TauCeti.alternatingFormEquiv E k η) = ⟪η, ξ⟫ := by
   rw [formDualEquiv_apply, TauCeti.continuousAlternatingMapLinearEquiv_alternatingFormEquiv,
     innerₗ_apply_apply]
 
-/-- The inner product pairing is bounded by the mass of `ξ` times the comass of the form
-associated to `η`. -/
+/-- The inner product pairing is bounded by the mass of {lean}`ξ` times the comass of the form
+associated to {lean}`η`. -/
 theorem inner_le_norm_formDualEquiv_mul (ξ η : ⋀[ℝ]^k E) :
     ⟪η, ξ⟫ ≤ ‖formDualEquiv ℝ E k ξ‖ * ‖TauCeti.alternatingFormEquiv E k η‖ := by
   rw [← formDualEquiv_alternatingFormEquiv]
   exact (Real.le_norm_self _).trans ((formDualEquiv ℝ E k ξ).le_opNorm _)
 
-/-- The inner product norm of a `k`-vector is at most its mass, the norm of `ξ` as a functional
-on forms. -/
+/-- The inner product norm of a {lean}`k`-vector is at most its mass, the norm of {lean}`ξ` as a
+functional on forms. -/
 theorem norm_le_norm_formDualEquiv (ξ : ⋀[ℝ]^k E) : ‖ξ‖ ≤ ‖formDualEquiv ℝ E k ξ‖ := by
   rcases (norm_nonneg ξ).eq_or_lt with h | h
   · rw [← h]
@@ -252,8 +270,8 @@ theorem norm_le_norm_formDualEquiv (ξ : ⋀[ℝ]^k E) : ‖ξ‖ ≤ ‖formDua
       inner_le_norm_formDualEquiv_mul ξ ξ
     _ ≤ ‖formDualEquiv ℝ E k ξ‖ * ‖ξ‖ := by gcongr; exact TauCeti.norm_alternatingFormEquiv_le ξ
 
-/-- **The mass of a simple `k`-vector is its volume**: as a functional on forms, `v₁ ∧ ⋯ ∧ vₖ` has
-norm `‖v₁ ∧ ⋯ ∧ vₖ‖`. -/
+/-- *The mass of a simple {lean}`k`-vector is its volume*: as a functional on forms,
+$`v_1 \land \cdots \land v_k` has norm $`\|v_1 \land \cdots \land v_k\|`. -/
 @[simp]
 theorem norm_formDualEquiv_ιMulti (v : Fin k → E) :
     ‖formDualEquiv ℝ E k (ιMulti ℝ k v)‖ = ‖ιMulti ℝ k v‖ := by
@@ -262,8 +280,8 @@ theorem norm_formDualEquiv_ιMulti (v : Fin k → E) :
   rw [formDualEquiv_ιMulti_apply, mul_comm]
   exact ω.le_opNorm_mul_norm_ιMulti v
 
-/-- The mass of a `k`-vector is at most `√(n choose k)` times its inner product norm, where
-`n = finrank ℝ E`. -/
+/-- The mass of a {lean}`k`-vector is at most $`\sqrt{\binom{n}{k}}` times its inner product norm,
+where $`n = \operatorname{finrank}(\mathbb{R}, E)`. -/
 theorem norm_formDualEquiv_le (ξ : ⋀[ℝ]^k E) :
     ‖formDualEquiv ℝ E k ξ‖ ≤ √((finrank ℝ E).choose k) * ‖ξ‖ := by
   set B := (stdOrthonormalBasis ℝ E).exteriorPower k
@@ -296,19 +314,21 @@ theorem norm_formDualEquiv_le (ξ : ⋀[ℝ]^k E) :
     _ = (∑ s, |⟪B s, ξ⟫|) * ‖ω‖ := (Finset.sum_mul _ _ _).symm
     _ ≤ _ := by gcongr
 
-/-- The pairing `⟨ω, ξ⟩` of a real `k`-form with a `k`-vector, with
-`⟨ω, v₁ ∧ ⋯ ∧ vₖ⟩ = ω(v₁, …, vₖ)` (`exteriorPower.formVectorPairing_ιMulti`), as a continuous
-bilinear map. For fixed `ξ` it is the functional `formDualEquiv ℝ E k ξ` whose norm is the mass of
-`ξ`. -/
+/-- The pairing $`\langle\omega, \xi\rangle` of a real {lean}`k`-form with a {lean}`k`-vector, with
+$`\langle\omega, v_1 \land \cdots \land v_k\rangle = \omega(v_1, \ldots, v_k)`
+({forward}`exteriorPower.formVectorPairing_ιMulti`), as a continuous bilinear map. For fixed $`\xi`
+it is the functional $`\operatorname{formDualEquiv}(\mathbb{R}, E, k, \xi)` whose norm is the mass
+of $`\xi`. -/
 noncomputable def formVectorPairing : (E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ⋀[ℝ]^k E →L[ℝ] ℝ :=
   (LinearMap.toContinuousLinearMap (formDualEquiv ℝ E k).toLinearMap).flip
 
-/-- The pairing of a form with `ξ` is the evaluation of `formDualEquiv ℝ E k ξ`. -/
+/-- The pairing of a form with {lean}`ξ` is the evaluation of {lean}`formDualEquiv ℝ E k ξ`. -/
 theorem formVectorPairing_apply (ω : E [⋀^Fin k]→L[ℝ] ℝ) (ξ : ⋀[ℝ]^k E) :
     formVectorPairing ω ξ = formDualEquiv ℝ E k ξ ω := by
   simp [formVectorPairing]
 
-/-- A form pairs with the wedge `v₁ ∧ ⋯ ∧ vₖ` to its value at `(v₁, …, vₖ)`. -/
+/-- A form pairs with the wedge $`v_1 \land \cdots \land v_k` to its value at $`(v_1, \ldots, v_k)`.
+-/
 @[simp]
 theorem formVectorPairing_ιMulti (ω : E [⋀^Fin k]→L[ℝ] ℝ) (v : Fin k → E) :
     formVectorPairing ω (ιMulti ℝ k v) = ω v := by
@@ -318,8 +338,9 @@ end exteriorPower
 
 namespace TauCeti
 
-/-- The norm of a `k`-vector `η` is at most `√(n choose k)` times the comass of its form
-`v ↦ ⟪η, v₁ ∧ ⋯ ∧ vₖ⟫`, where `n = finrank ℝ E`. -/
+/-- The norm of a {lean}`k`-vector {lean}`η` is at most $`\sqrt{\binom{n}{k}}` times the comass of
+its form $`v \mapsto \langle \eta, v_1 \land \cdots \land v_k\rangle`, where
+$`n = \operatorname{finrank}(\mathbb{R}, E)`. -/
 theorem norm_le_sqrt_choose_mul_norm_alternatingFormEquiv (η : ⋀[ℝ]^k E) :
     ‖η‖ ≤ √((finrank ℝ E).choose k) * ‖alternatingFormEquiv E k η‖ := by
   rcases (norm_nonneg η).eq_or_lt with h | h
@@ -340,29 +361,30 @@ namespace ContinuousAlternatingMap
 
 open TauCeti
 
-/-- **Comass is at most the Hilbert norm**: a real form has comass at most `√⟨φ, φ⟩`, its norm
-for the pointwise inner product of forms. -/
+/-- *Comass is at most the Hilbert norm*: a real form has comass at most
+$`\sqrt{\langle}\varphi, \varphi\rangle`, its norm for the pointwise inner product of forms. -/
 theorem norm_le_sqrt_alternatingFormInner_self (φ : E [⋀^Fin k]→L[ℝ] ℝ) :
     ‖φ‖ ≤ √(alternatingFormInner E k φ φ) := by
   rw [sqrt_alternatingFormInner_self]
   simpa using norm_alternatingFormEquiv_le ((alternatingFormEquiv E k).symm φ)
 
-/-- **The Hilbert norm is at most `√(n choose k)` times the comass**: a real `k`-form on a space of
-dimension `n` satisfies `√⟨φ, φ⟩ ≤ √(n choose k) ‖φ‖`. -/
+/-- *The Hilbert norm is at most $`\sqrt{\binom{n}{k}}` times the comass*: a real {lean}`k`-form on
+a space of dimension $`n` satisfies
+$`\sqrt{\langle \varphi, \varphi\rangle} \le \sqrt{\binom{n}{k}}\,\|\varphi\|`. -/
 theorem sqrt_alternatingFormInner_self_le (φ : E [⋀^Fin k]→L[ℝ] ℝ) :
     √(alternatingFormInner E k φ φ) ≤ √((finrank ℝ E).choose k) * ‖φ‖ := by
   rw [sqrt_alternatingFormInner_self]
   simpa using norm_le_sqrt_choose_mul_norm_alternatingFormEquiv ((alternatingFormEquiv E k).symm φ)
 
-/-- In degree one, the `1`-vector representing a real `1`-form has norm equal to the comass of
+/-- In degree one, the $`1`-vector representing a real $`1`-form has norm equal to the comass of
 the form. -/
 @[simp]
 theorem norm_alternatingFormEquiv_symm_one (φ : E [⋀^Fin 1]→L[ℝ] ℝ) :
     ‖(alternatingFormEquiv E 1).symm φ‖ = ‖φ‖ := by
   rw [← norm_alternatingFormEquiv_one, LinearEquiv.apply_symm_apply]
 
-/-- **In degree one, the Hilbert norm of a real form is its comass**: `√⟨φ, φ⟩ = ‖φ‖` for every
-real `1`-form `φ`. -/
+/-- *In degree one, the Hilbert norm of a real form is its comass*:
+$`\sqrt{\langle}\varphi, \varphi\rangle = \|\varphi\|` for every real $`1`-form {lean}`φ`. -/
 @[simp]
 theorem sqrt_alternatingFormInner_self_one (φ : E [⋀^Fin 1]→L[ℝ] ℝ) :
     √(alternatingFormInner E 1 φ φ) = ‖φ‖ := by

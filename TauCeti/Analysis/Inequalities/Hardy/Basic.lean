@@ -12,46 +12,55 @@ import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TauCeti.Analysis.Inequalities.Hardy.WeightedSeries
 import TauCeti.Analysis.MeanInequalities.Young
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hardy's inequality for finite sections and series
 
-For `p > 1`, real numbers `aₙ ≥ 0` and every `N`, the averages `αₙ = (a₀ + ⋯ + aₙ) / (n + 1)`
-satisfy
+For $`p > 1`, real numbers $`a_n \ge 0` and every $`N`, the averages
+$`\alpha_n = (a_0 + \cdots + a_n) / (n + 1)` satisfy
 
-`∑_{n < N} αₙ ^ p ≤ (p / (p - 1)) ^ p ∑_{n < N} aₙ ^ p`.
+$`\sum_{n < N} \alpha_n^p \le (p / (p - 1))^p \sum_{n < N} a_n^p`.
 
-Only the terms `aₙ` with `n < N` enter, so nonnegativity is needed only for them.
-For a nonzero nonnegative sequence with finite `∑ₙ aₙ ^ p`, the series `∑ₙ αₙ ^ p` is finite
-and strictly less than `(p / (p - 1)) ^ p ∑ₙ aₙ ^ p`. The real form is
-`TauCeti.tsum_hardy_lt_real` and the extended nonnegative real form is `TauCeti.tsum_hardy_lt`.
-That the constant `(p / (p - 1)) ^ p` is best possible is proved in
-`TauCeti.Analysis.Inequalities.Hardy.BestConstant`.
+Only the terms $`a_n` with $`n < N` enter, so nonnegativity is needed only for them. For a nonzero
+nonnegative sequence with finite $`\sum_n a_n^p`, the series $`\sum_n \alpha_n^p` is finite and
+strictly less than $`(p / (p - 1))^p \sum_n a_n^p`. The real form is
+{forward}`TauCeti.tsum_hardy_lt_real` and the extended nonnegative real form is
+{forward}`TauCeti.tsum_hardy_lt`. That the constant $`(p / (p - 1))^p` is best possible is proved in
+{module -checked}`TauCeti.Analysis.Inequalities.Hardy.BestConstant`.
 
 ## Main results
 
-* `TauCeti.sum_range_hardy_rpow_le_mul_sum`: Elliott's telescoped inequality
-  `(p - 1) ∑_{n < N} αₙ ^ p ≤ p ∑_{n < N} aₙ αₙ ^ (p - 1)` for `p ≥ 0` when `aₙ ≥ 0` for `n < N`.
-* `TauCeti.sum_range_hardy_le`: Hardy's inequality for finite sections, for `a` nonnegative.
-* `TauCeti.sum_range_hardy_le_of_forall_mem_range`: the same inequality when `aₙ ≥ 0` only for
-  `n < N`.
-* `TauCeti.tsum_hardy_lt_real`: summability and the strict Hardy bound for real series.
-* `TauCeti.tsum_hardy_lt`: strict Hardy inequality for nonzero sequences in `ℝ≥0∞` whose
-  `p`-th powers have finite sum.
-* `TauCeti.rpow_tsum_hardy_lt`: strict Hardy inequality in norm form for conjugate exponents.
-* `TauCeti.tsum_hardy_le`: Hardy's inequality for every sequence in `ℝ≥0∞`.
+* {forward}`TauCeti.sum_range_hardy_rpow_le_mul_sum`: Elliott's telescoped inequality
+  $`(p - 1) \sum_{n < N} \alpha_n^p \le p \sum_{n < N} a_n \alpha_n^{p - 1}` for $`p \ge 0` when
+  $`a_n \ge 0` for $`n < N`.
+* {forward}`TauCeti.sum_range_hardy_le`: Hardy's inequality for finite sections, for $`a`
+  nonnegative.
+* {forward}`TauCeti.sum_range_hardy_le_of_forall_mem_range`: the same inequality when $`a_n \ge 0`
+  only for $`n < N`.
+* {forward}`TauCeti.tsum_hardy_lt_real`: summability and the strict Hardy bound for real series.
+* {forward}`TauCeti.tsum_hardy_lt`: strict Hardy inequality for nonzero sequences in
+  $`\mathbb{R}\ge0\infty` whose $`p`-th powers have finite sum.
+* {forward}`TauCeti.rpow_tsum_hardy_lt`: strict Hardy inequality in norm form for conjugate
+  exponents.
+* {forward}`TauCeti.tsum_hardy_le`: Hardy's inequality for every sequence in
+  $`\mathbb{R}\ge0\infty`.
 
 ## Proof route
 
-The finite sections are the case `wₙ = 1` of Elliott's proof with weights,
-`TauCeti.sum_range_hardy_weighted_rpow_le_mul_sum` and `TauCeti.sum_range_hardy_weighted_le`.
-For the strict inequality for series, normalize `α` by `p / (p - 1)`. The normalized average is
-strictly below `a` at its first nonzero term, making Young's inequality
-(`Real.young_inequality_of_nonneg`) strict there.
+The finite sections are the case $`w_n = 1` of Elliott's proof with weights,
+{name}`TauCeti.sum_range_hardy_weighted_rpow_le_mul_sum` and
+{name}`TauCeti.sum_range_hardy_weighted_le`. For the strict inequality for series, normalize
+$`\alpha` by $`p / (p - 1)`. The normalized average is strictly below $`a` at its first nonzero
+term, making Young's inequality
+({name (scope := "Mathlib.Analysis.MeanInequalities")}`Real.young_inequality_of_nonneg`) strict
+there.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   equation (9.8.4), p. 241, in Elliott's proof of Theorem 326, pp. 240–241.
 -/
 
@@ -62,9 +71,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Elliott's telescoped inequality.** For `p ≥ 0`, every `N` and real numbers `aₙ` with `aₙ ≥ 0`
-for `n < N`, the averages `αₙ = (a₀ + ⋯ + aₙ) / (n + 1)` satisfy
-`(p - 1) ∑_{n < N} αₙ ^ p ≤ p ∑_{n < N} aₙ αₙ ^ (p - 1)`. -/
+/-- *Elliott's telescoped inequality.* For $`p \ge 0`, every {lean}`N` and real numbers $`a_n` with
+$`a_n \ge 0` for $`n < N`, the averages $`\alpha_n = (a_0 + \cdots + a_n) / (n + 1)` satisfy
+$`(p - 1) \sum_{n < N} \alpha_n^p \le p \sum_{n < N} a_n \alpha_n^{p - 1}`. -/
 theorem sum_range_hardy_rpow_le_mul_sum {p : ℝ} (hp : 0 ≤ p) {a : ℕ → ℝ} {N : ℕ}
     (ha : ∀ n ∈ range N, 0 ≤ a n) :
     (p - 1) * ∑ n ∈ range N, ((∑ k ∈ range (n + 1), a k) / ((n : ℝ) + 1)) ^ p ≤
@@ -73,9 +82,9 @@ theorem sum_range_hardy_rpow_le_mul_sum {p : ℝ} (hp : 0 ≤ p) {a : ℕ → �
   simpa only [one_mul, sum_const, card_range, nsmul_eq_mul, mul_one, Nat.cast_add, Nat.cast_one]
     using sum_range_hardy_weighted_rpow_le_mul_sum hp (w := fun _ ↦ 1) (fun _ _ ↦ zero_le_one) ha
 
-/-- **Hardy's inequality for finite sections, local form.** For `p > 1`, every `N` and real
-numbers `aₙ` with `aₙ ≥ 0` for `n < N`,
-`∑_{n < N} ((a₀ + ⋯ + aₙ) / (n + 1)) ^ p ≤ (p / (p - 1)) ^ p ∑_{n < N} aₙ ^ p`. -/
+/-- *Hardy's inequality for finite sections, local form.* For $`p > 1`, every {lean}`N` and real
+numbers $`a_n` with $`a_n \ge 0` for $`n < N`,
+$`\sum_{n < N} ((a_0 + \cdots + a_n) / (n + 1))^p \le (p / (p - 1))^p \sum_{n < N} a_n^p`. -/
 theorem sum_range_hardy_le_of_forall_mem_range {p : ℝ} (hp : 1 < p) {a : ℕ → ℝ} {N : ℕ}
     (ha : ∀ n ∈ range N, 0 ≤ a n) :
     ∑ n ∈ range N, ((∑ k ∈ range (n + 1), a k) / ((n : ℝ) + 1)) ^ p ≤
@@ -84,15 +93,16 @@ theorem sum_range_hardy_le_of_forall_mem_range {p : ℝ} (hp : 1 < p) {a : ℕ �
   simpa only [one_mul, sum_const, card_range, nsmul_eq_mul, mul_one, Nat.cast_add, Nat.cast_one]
     using sum_range_hardy_weighted_le hp (w := fun _ ↦ 1) (fun _ _ ↦ zero_le_one) ha
 
-/-- **Hardy's inequality for finite sections.** For `p > 1`, real numbers `aₙ ≥ 0` and every `N`,
-`∑_{n < N} ((a₀ + ⋯ + aₙ) / (n + 1)) ^ p ≤ (p / (p - 1)) ^ p ∑_{n < N} aₙ ^ p`. -/
+/-- *Hardy's inequality for finite sections.* For $`p > 1`, real numbers $`a_n \ge 0` and every
+{lean}`N`,
+$`\sum_{n < N} ((a_0 + \cdots + a_n) / (n + 1))^p \le (p / (p - 1))^p \sum_{n < N} a_n^p`. -/
 theorem sum_range_hardy_le {p : ℝ} (hp : 1 < p) {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (N : ℕ) :
     ∑ n ∈ range N, ((∑ k ∈ range (n + 1), a k) / ((n : ℝ) + 1)) ^ p ≤
       (p / (p - 1)) ^ p * ∑ n ∈ range N, a n ^ p :=
   sum_range_hardy_le_of_forall_mem_range hp fun n _ ↦ ha n
 
-/-- For `p > 1`, the Hardy averages of a nonzero nonnegative real sequence with summable
-`p`-th powers also have summable `p`-th powers and satisfy the strict Hardy bound. -/
+/-- For $`p > 1`, the Hardy averages of a nonzero nonnegative real sequence with summable
+{lean}`p`-th powers also have summable {lean}`p`-th powers and satisfy the strict Hardy bound. -/
 theorem tsum_hardy_lt_real {p : ℝ} (hp : 1 < p)
     {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hne : a ≠ 0) (hs : Summable (fun n ↦ a n ^ p)) :
     Summable (fun n ↦ ((∑ k ∈ range (n + 1), a k) / ((n : ℝ) + 1)) ^ p) ∧
@@ -140,9 +150,9 @@ theorem tsum_hardy_lt_real {p : ℝ} (hp : 1 < p)
     simpa only [hpow, tsum_mul_left] using mul_lt_mul_of_pos_left hsum (Real.rpow_pos_of_pos hc p)
   exact ⟨hsα, hltα⟩
 
-/-- **Strict Hardy inequality for series.** For `p > 1`, a nonzero sequence in `ℝ≥0∞` with
-finite sum of `p`-th powers satisfies the strict Hardy bound. See Hardy–Littlewood–Pólya,
-*Inequalities*, Theorem 326. -/
+/-- *Strict Hardy inequality for series.* For $`p > 1`, a nonzero sequence in
+$`\mathbb{R}\ge0\infty` with finite sum of {lean}`p`-th powers satisfies the strict Hardy bound. See
+Hardy–Littlewood–Pólya, _Inequalities_, Theorem 326. -/
 theorem tsum_hardy_lt {p : ℝ} (hp : 1 < p) {a : ℕ → ℝ≥0∞} (hne : a ≠ 0)
     (hs : (∑' n, a n ^ p) ≠ ⊤) :
     (∑' n : ℕ, ((∑ k ∈ range (n + 1), a k) / ((n : ℝ≥0∞) + 1)) ^ p) <
@@ -176,8 +186,8 @@ theorem tsum_hardy_lt {p : ℝ} (hp : 1 < p) {a : ℕ → ℝ≥0∞} (hne : a �
   exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (tsum_nonneg fun n ↦
     Real.rpow_nonneg (hα n) _)).2 hlt
 
-/-- Strict Hardy inequality in norm form for the conjugate exponent `q` of `p`: for `u ≠ 0` with
-`∑ₙ uₙ ^ q < ∞`, the Hardy averages satisfy `‖H u‖_q < p ‖u‖_q`. -/
+/-- Strict Hardy inequality in norm form for the conjugate exponent {lean}`q` of {lean}`p`: for
+$`u \ne 0` with $`\sum_n u_n^q < \infty`, the Hardy averages satisfy $`\|H u\|_q < p \|u\|_q`. -/
 theorem rpow_tsum_hardy_lt {p q : ℝ} (hpq : p.HolderConjugate q) {u : ℕ → ℝ≥0∞}
     (hu0 : u ≠ 0) (hu : ∑' n, u n ^ q ≠ ⊤) :
     (∑' n : ℕ, ((∑ k ∈ range (n + 1), u k) / ((n : ℝ≥0∞) + 1)) ^ q) ^ (1 / q) <
@@ -191,8 +201,8 @@ theorem rpow_tsum_hardy_lt {p q : ℝ} (hpq : p.HolderConjugate q) {u : ℕ → 
           (Real.rpow_nonneg hpq.nonneg q) hq0.le, one_div,
           Real.rpow_rpow_inv hpq.nonneg hpq.symm.ne_zero]
 
-/-- **Hardy's inequality for series.** For `p > 1` and every sequence in `ℝ≥0∞`,
-`∑ₙ ((a₀ + ⋯ + aₙ) / (n + 1)) ^ p ≤ (p / (p - 1)) ^ p ∑ₙ aₙ ^ p`. -/
+/-- *Hardy's inequality for series.* For $`p > 1` and every sequence in $`\mathbb{R}\ge0\infty`,
+$`\sum_n ((a_0 + \cdots + a_n) / (n + 1))^p \le (p / (p - 1))^p \sum_n a_n^p`. -/
 theorem tsum_hardy_le {p : ℝ} (hp : 1 < p) (a : ℕ → ℝ≥0∞) :
     (∑' n : ℕ, ((∑ k ∈ range (n + 1), a k) / ((n : ℝ≥0∞) + 1)) ^ p) ≤
       ENNReal.ofReal ((p / (p - 1)) ^ p) * ∑' n, a n ^ p := by

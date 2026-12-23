@@ -7,49 +7,61 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.Sparsity
 import Mathlib.Data.Fin.Tuple.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blocks of decreasing coordinates
 
-The truncation of `x : EuclideanSpace ℝ ι` to a finite set `B` of coordinates is
-`WithLp.toLp 2 ((B : Set ι).indicator (WithLp.ofLp x))`, which replaces the coordinates outside
-`B` by zero; its sparsity and norms, and the decomposition of `x` into its truncations to the
-fibres of a map `ℓ : ι → ℕ`, are in `TauCeti.Analysis.InnerProductSpace.Euclidean.Sparsity`.
+The truncation of $`x : \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` to a finite set $`B` of
+coordinates is
+{forward_lean}`WithLp.toLp 2 ((B : Set ι).indicator (WithLp.ofLp (x : EuclideanSpace ℝ ι)))`, which
+replaces the coordinates outside $`B` by zero; its sparsity and norms, and the decomposition of $`x`
+into its truncations to the fibres of a map $`\mathcal{l} : \iota \to \mathbb{N}`, are in
+{module}`TauCeti.Analysis.InnerProductSpace.Euclidean.Sparsity`.
 
-The block argument of compressive sensing sorts the coordinates of `x` by decreasing absolute
-value and cuts them into consecutive blocks of at most `s` coordinates: the leading block carries
-the `min s (card ι)` largest coordinates of `|x|` (all of them if there are fewer than `s`), and
-every coordinate of a block is at most the average of `|x|` over the preceding block.
-`EuclideanSpace.exists_decreasing_blocks` constructs the block index of every coordinate.
+The block argument of compressive sensing sorts the coordinates of $`x` by decreasing absolute value
+and cuts them into consecutive blocks of at most $`s` coordinates: the leading block carries the
+$`\min(s, \operatorname{card} \iota)` largest coordinates of $`|x|` (all of them if there are fewer
+than $`s`), and every coordinate of a block is at most the average of $`|x|` over the preceding
+block. {forward}`EuclideanSpace.exists_decreasing_blocks` constructs the block index of every
+coordinate.
 
 ## Main results
 
-* `EuclideanSpace.exists_decreasing_blocks`: the decomposition into blocks of decreasing absolute
-  value.
-* `EuclideanSpace.sum_norm_toLp_indicator_succ_le`,
-  `EuclideanSpace.restrictedL1Norm_le_sqrt_mul_norm_toLp_indicator`: the norm estimates of the
-  block argument, `∑ₖ ‖x_{Bₖ₊₁}‖ ≤ ‖x‖₁ / √s` and `‖x_S‖₁ ≤ √s ‖x_{B₀}‖` for `#S ≤ s`.
-* `EuclideanSpace.sum_norm_toLp_indicator_succ_le_add`: the sharpened estimate
-  `∑ₖ ‖x_{Bₖ₊₁}‖ ≤ ‖x_{B₀ᶜ}‖₁ / √s + ‖x_{B₀}‖ / 4`, by square-root lifting.
-* `EuclideanSpace.restrictedL1Norm_le_restrictedL1Norm_block_zero`: `‖x_S‖₁ ≤ ‖x_{B₀}‖₁` for
-  `#S ≤ s`.
-* `EuclideanSpace.exists_add_sum_eq_sparse`: `x = u + ∑ₖ wₖ` with `u` `(#S + t)`-sparse and
-  `‖x_S‖ ≤ ‖u‖`, the `wₖ` `t`-sparse, and `√t ∑ₖ ‖wₖ‖ ≤ ‖x_{Sᶜ}‖₁`.
+* {forward}`EuclideanSpace.exists_decreasing_blocks`: the decomposition into blocks of decreasing
+  absolute value.
+* {forward}`EuclideanSpace.sum_norm_toLp_indicator_succ_le`,
+  {forward}`EuclideanSpace.restrictedL1Norm_le_sqrt_mul_norm_toLp_indicator`: the norm estimates of
+  the block argument, $`\sum_k \|x_{B_{k+1}}\| \le \|x\|_1 / \sqrt{s}` and
+  $`\|x_S\|_1 \le \sqrt{s}\, \|x_{B_0}\|` for $`\#S \le s`.
+* {forward}`EuclideanSpace.sum_norm_toLp_indicator_succ_le_add`: the sharpened estimate
+  $`\sum_k \|x_{B_{k+1}}\| \le \|x_{B_0^c}\|_1 / \sqrt{s} + \|x_{B_0}\| / 4`, by square-root
+  lifting.
+* {forward}`EuclideanSpace.restrictedL1Norm_le_restrictedL1Norm_block_zero`:
+  $`\|x_S\|_1 \le \|x_{B_0}\|_1` for $`\#S \le s`.
+* {forward}`EuclideanSpace.exists_add_sum_eq_sparse`: $`x = u + \sum_k w_k` with $`u`
+  $`(\#S + t)`-sparse and $`\|x_S\| \le \|u\|`, the $`w_k` $`t`-sparse, and
+  $`\sqrt{t} \sum_k \|w_k\| \le \|x_{S^c}\|_1`.
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics: A Non-Asymptotic Viewpoint*, Cambridge
+* M. J. Wainwright, _High-Dimensional Statistics: A Non-Asymptotic Viewpoint_, Cambridge
   University Press, 2019, proof of Prop 7.11 (p. 204).
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser,
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Birkhäuser,
   2013, proofs of Thm 6.9 (p. 141) and Thm 6.13 (p. 144).
 
 The block construction and the two block estimates are adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Nonparametric/SparseRecovery/Nullspace.lean`
-(`exists_decreasing_blocks`, `sum_le_sum_filter_eq_zero_of_decreasing_blocks` and steps of the
-proof of `hasNullspaceProperty_of_hasRestrictedIsometry`), restated for an arbitrary finite index
-type and for truncations instead of block vectors. The sharpened estimate is adapted from
-`sum_norm_blockVector_succ_le` in `CKSD/Nonparametric/SparseRecovery/Robust.lean`, with the block
-maxima as the only auxiliary sequence.
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Nonparametric/SparseRecovery/Nullspace.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Nonparametric/SparseRecovery/Nullspace.lean)
+({forward (full := EuclideanSpace.exists_decreasing_blocks)}`exists_decreasing_blocks`, the source's
+lemma bounding sums over decreasing blocks and steps of the proof of the source's theorem deriving
+the nullspace property from the restricted isometry property), restated for an arbitrary finite
+index type and for truncations instead of block vectors. The sharpened estimate is adapted from the
+source's estimate on the norms of the later block vectors in
+[CKSD/Nonparametric/SparseRecovery/Robust.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Nonparametric/SparseRecovery/Robust.lean),
+with the block maxima as the only auxiliary sequence.
 -/
 
 public section
@@ -62,10 +74,11 @@ namespace EuclideanSpace
 
 variable {ι : Type*}
 
-/-- **The later blocks.** Let `ℓ` cut the coordinates of `x` into blocks of at most `s`
-coordinates, decreasing in `|x|`, every block followed by a nonempty block being full. Then the
-truncations of `x` to the blocks `1, …, N` have norms summing to at most `‖x‖₁ / √s`: every
-coordinate of block `k + 1` is at most the average of `|x|` over block `k`. -/
+/-- *The later blocks.* Let {lean}`ℓ` cut the coordinates of {lean}`x` into blocks of at most
+{lean}`s` coordinates, decreasing in $`|x|`, every block followed by a nonempty block being full.
+Then the truncations of {lean}`x` to the blocks $`1, \ldots, N` have norms summing to at most
+$`\|x\|_1 / \sqrt{s}`: every coordinate of block $`k + 1` is at most the average of $`|x|` over
+block $`k`. -/
 theorem sum_norm_toLp_indicator_succ_le (x : EuclideanSpace ℝ ι) [Fintype ι] {s : ℕ}
     {ℓ : ι → ℕ} (hcmp : ∀ i j, ℓ j < ℓ i → |x i| ≤ |x j|)
     (hcard : ∀ k, #{j | ℓ j = k} ≤ s) (hfull : ∀ k, (∃ i, k < ℓ i) → #{j | ℓ j = k} = s)
@@ -90,11 +103,11 @@ theorem sum_norm_toLp_indicator_succ_le (x : EuclideanSpace ℝ ι) [Fintype ι]
         simp only [restrictedL1Norm_def]
         exact sum_fiberwise_le_sum_of_sum_fiber_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _
 
-/-- **The leading block.** Let `ℓ` cut the coordinates of `x` into blocks decreasing in `|x|`,
-the first block having exactly `s` coordinates if another block is nonempty. Then
-`‖x_S‖₁ ≤ √s ‖x_{B₀}‖` for every set `S` of at most `s` coordinates, where `B₀` is the first
-block: it carries the `s` largest coordinates of `|x|`, or all of them if no other block is
-nonempty. -/
+/-- *The leading block.* Let {lean}`ℓ` cut the coordinates of {lean}`x` into blocks decreasing in
+$`|x|`, the first block having exactly {lean}`s` coordinates if another block is nonempty. Then
+$`\|x_S\|_1 \le \sqrt{s}\, \|x_{B_0}\|` for every set {lean}`S` of at most {lean}`s` coordinates,
+where $`B_0` is the first block: it carries the {lean}`s` largest coordinates of $`|x|`, or all of
+them if no other block is nonempty. -/
 theorem restrictedL1Norm_le_sqrt_mul_norm_toLp_indicator (x : EuclideanSpace ℝ ι) [Fintype ι]
     {s : ℕ} {ℓ : ι → ℕ} (hcmp : ∀ i j, ℓ j < ℓ i → |x i| ≤ |x j|)
     (hfull : (∃ i, 0 < ℓ i) → #{j | ℓ j = 0} = s) {S : Finset ι} (hS : #S ≤ s) :
@@ -113,10 +126,11 @@ theorem restrictedL1Norm_le_sqrt_mul_norm_toLp_indicator (x : EuclideanSpace ℝ
       WithLp.toLp_ofLp]
     exact (x.restrictedL1Norm_le_sqrt_card_mul_norm S).trans (by gcongr)
 
-/-- **Blocks of decreasing coordinates.** For `s > 0` there is a map `ℓ : ι → ℕ`, the index of
-the block of each coordinate, such that the coordinates of `|x|` decrease from block to block,
-every block has at most `s` coordinates, every block followed by a nonempty block has exactly `s`
-coordinates, and all block indices are below the number of coordinates. -/
+/-- *Blocks of decreasing coordinates.* For $`s > 0` there is a map
+$`\mathcal{l} : \iota \to \mathbb{N}`, the index of the block of each coordinate, such that the
+coordinates of $`|x|` decrease from block to block, every block has at most {lean}`s` coordinates,
+every block followed by a nonempty block has exactly {lean}`s` coordinates, and all block indices
+are below the number of coordinates. -/
 theorem exists_decreasing_blocks (x : EuclideanSpace ℝ ι) [Fintype ι] {s : ℕ} (hs : 0 < s) :
     ∃ ℓ : ι → ℕ, (∀ i j, ℓ j < ℓ i → |x i| ≤ |x j|) ∧ (∀ k, #{j | ℓ j = k} ≤ s) ∧
       (∀ k, (∃ i, k < ℓ i) → #{j | ℓ j = k} = s) ∧ ∀ j, ℓ j < Fintype.card ι := by
@@ -164,10 +178,11 @@ theorem exists_decreasing_blocks (x : EuclideanSpace ℝ ι) [Fintype ι] {s : �
             Nat.div_eq_of_lt t.isLt, zero_add]
         · simpa [Fin.ext_iff] using congrArg Fin.val (σ.injective (e.symm.injective h))
 
-/-- **The later blocks, sharpened** (Foucart–Rauhut, proof of Thm 6.13). For `s > 0`, let `ℓ` cut
-the coordinates of `x` into blocks decreasing in `|x|`, every block followed by a nonempty block
-having exactly `s` coordinates. Then the truncations of `x` to the blocks `1, …, N` have norms
-summing to at most `‖x_{B₀ᶜ}‖₁ / √s + ‖x_{B₀}‖ / 4`, where `B₀` is the first block. -/
+/-- *The later blocks, sharpened* (Foucart–Rauhut, proof of Thm 6.13). For $`s > 0`, let {lean}`ℓ`
+cut the coordinates of {lean}`x` into blocks decreasing in $`|x|`, every block followed by a
+nonempty block having exactly {lean}`s` coordinates. Then the truncations of {lean}`x` to the blocks
+$`1, \ldots, N` have norms summing to at most $`\|x_{B_0^c}\|_1 / \sqrt{s} + \|x_{B_0}\| / 4`, where
+$`B_0` is the first block. -/
 theorem sum_norm_toLp_indicator_succ_le_add (x : EuclideanSpace ℝ ι) [Fintype ι] {s : ℕ}
     (hs : 0 < s) {ℓ : ι → ℕ} (hcmp : ∀ i j, ℓ j < ℓ i → |x i| ≤ |x j|)
     (hfull : ∀ k, (∃ i, k < ℓ i) → #{j | ℓ j = k} = s) (N : ℕ) :
@@ -226,10 +241,10 @@ theorem sum_norm_toLp_indicator_succ_le_add (x : EuclideanSpace ℝ ι) [Fintype
     _ ≤ _ := by
       nlinarith [div_le_div_of_nonneg_right hL hq.le, show 0 ≤ mx (N + 1) from NNReal.coe_nonneg _]
 
-/-- **The leading block dominates.** Let `ℓ` cut the coordinates of `x` into blocks decreasing
-in `|x|`, the first block having exactly `s` coordinates if another block is nonempty. Then
-`‖x_S‖₁ ≤ ‖x_{B₀}‖₁` for every set `S` of at most `s` coordinates, where `B₀` is the first
-block. -/
+/-- *The leading block dominates.* Let {lean}`ℓ` cut the coordinates of {lean}`x` into blocks
+decreasing in $`|x|`, the first block having exactly {lean}`s` coordinates if another block is
+nonempty. Then $`\|x_S\|_1 \le \|x_{B_0}\|_1` for every set {lean}`S` of at most {lean}`s`
+coordinates, where $`B_0` is the first block. -/
 theorem restrictedL1Norm_le_restrictedL1Norm_block_zero (x : EuclideanSpace ℝ ι) [Fintype ι]
     {s : ℕ}
     {ℓ : ι → ℕ} (hcmp : ∀ i j, ℓ j < ℓ i → |x i| ≤ |x j|)
@@ -243,9 +258,9 @@ theorem restrictedL1Norm_le_restrictedL1Norm_block_zero (x : EuclideanSpace ℝ 
     rw [filter_true_of_mem fun j _ ↦ Nat.le_zero.1 (h j)]
     exact x.restrictedL1Norm_mono (subset_univ S)
 
-/-- **Blocks off a set of coordinates.** For `t > 0` and a set `S` of coordinates, `x` is the sum
-`u + ∑ₖ wₖ` of a `(#S + t)`-sparse vector `u` with `‖x_S‖ ≤ ‖u‖` and `t`-sparse vectors `wₖ`
-with `√t ∑ₖ ‖wₖ‖ ≤ ‖x_{Sᶜ}‖₁`. -/
+/-- *Blocks off a set of coordinates.* For $`t > 0` and a set {lean}`S` of coordinates, {lean}`x` is
+the sum $`u + \sum_k w_k` of a {lean}`(#S + t)`-sparse vector $`u` with $`\|x_S\| \le \|u\|` and
+{lean}`t`-sparse vectors $`w_k` with $`\sqrt{t} \sum_k \|w_k\| \le \|x_{S^c}\|_1`. -/
 theorem exists_add_sum_eq_sparse [DecidableEq ι] [Fintype ι] (x : EuclideanSpace ℝ ι)
     (S : Finset ι) {t : ℕ} (ht : 0 < t) :
     ∃ (u : EuclideanSpace ℝ ι) (w : ℕ → EuclideanSpace ℝ ι),

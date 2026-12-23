@@ -11,25 +11,34 @@ import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Dimension
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Compact
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extremal sectional curvatures on algebraic curvature tensors
 
-`sectionalMin r` and `sectionalMax r` are the infimum and supremum of `r ![u, v, u, v]` over
-orthonormal two-frames (`0` if none exist); both are `1`-Lipschitz, `O(V)`-invariant, and attained
-in finite dimension `≥ 2`. For algebraic curvature tensors, Gram–Schmidt gives
-`r ![u, v, u, v] = det(Gram(u, v)) * r ![e₀, e₁, e₀, e₁]` and global Gram-determinant bounds.
+{forward}`TauCeti.FourTensor.sectionalMin` $`r` and {forward}`TauCeti.FourTensor.sectionalMax` $`r`
+are the infimum and supremum of $`r(u, v, u, v)` over orthonormal two-frames ($`0` if none exist);
+both are $`1`-Lipschitz, $`O(V)`-invariant, and attained in finite dimension $`\ge 2`. For algebraic
+curvature tensors, Gram–Schmidt gives
+$`r(u, v, u, v) = \det(\operatorname{Gram}(u, v)) \cdot r(e_0, e_1, e_0, e_1)` and global
+Gram-determinant bounds.
 
 ## Main definitions & statements
 
-* `sectionalMin`, `sectionalMax`, `lipschitzWith_sectionalMin`, `lipschitzWith_sectionalMax`,
-  `IsAlgebraicCurvature.exists_orthonormal_apply_self_eq_det_gram_mul`,
-  `IsAlgebraicCurvature.sectionalMin_mul_det_gram_le_and_le_sectionalMax`,
-  `exists_orthonormal_eq_sectionalMin`, `exists_orthonormal_eq_sectionalMax`.
+* {forward (full := TauCeti.FourTensor.sectionalMin)}`sectionalMin`,
+  {forward (full := TauCeti.FourTensor.sectionalMax)}`sectionalMax`,
+  {forward (full := TauCeti.FourTensor.lipschitzWith_sectionalMin)}`lipschitzWith_sectionalMin`,
+  {forward (full := TauCeti.FourTensor.lipschitzWith_sectionalMax)}`lipschitzWith_sectionalMax`,
+  {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.exists_orthonormal_apply_self_eq_det_gram_mul)}`IsAlgebraicCurvature.exists_orthonormal_apply_self_eq_det_gram_mul`,
+  {forward (full := TauCeti.FourTensor.IsAlgebraicCurvature.sectionalMin_mul_det_gram_le_and_le_sectionalMax)}`IsAlgebraicCurvature.sectionalMin_mul_det_gram_le_and_le_sectionalMax`,
+  {forward (full := TauCeti.FourTensor.exists_orthonormal_eq_sectionalMin)}`exists_orthonormal_eq_sectionalMin`,
+  {forward (full := TauCeti.FourTensor.exists_orthonormal_eq_sectionalMax)}`exists_orthonormal_eq_sectionalMax`.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
 -/
 
 public section
@@ -45,51 +54,53 @@ section InnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Infimum of `r ![u 0, u 1, u 0, u 1]` over orthonormal two-frames in `V` (`0` if none exist). -/
+/-- Infimum of $`r(u(0), u(1), u(0), u(1))` over orthonormal two-frames in {lean}`V` ($`0` if none
+exist). -/
 def sectionalMin (r : FourTensor V) : ℝ :=
   sInf ((fun u : Fin 2 → V ↦ r ![u 0, u 1, u 0, u 1]) '' {u : Fin 2 → V | Orthonormal ℝ u})
 
-/-- Supremum of `r ![u 0, u 1, u 0, u 1]` over orthonormal two-frames in `V` (`0` if none exist). -/
+/-- Supremum of $`r(u(0), u(1), u(0), u(1))` over orthonormal two-frames in {lean}`V` ($`0` if none
+exist). -/
 def sectionalMax (r : FourTensor V) : ℝ :=
   sSup ((fun u : Fin 2 → V ↦ r ![u 0, u 1, u 0, u 1]) '' {u : Fin 2 → V | Orthonormal ℝ u})
 
-/-- Defining formula for `sectionalMin`. -/
+/-- Defining formula for {name}`sectionalMin`. -/
 theorem sectionalMin_def (r : FourTensor V) : sectionalMin r = sInf
     ((fun u : Fin 2 → V ↦ r ![u 0, u 1, u 0, u 1]) '' {u : Fin 2 → V | Orthonormal ℝ u}) := (rfl)
 
-/-- Defining formula for `sectionalMax`. -/
+/-- Defining formula for {name}`sectionalMax`. -/
 theorem sectionalMax_def (r : FourTensor V) : sectionalMax r = sSup
     ((fun u : Fin 2 → V ↦ r ![u 0, u 1, u 0, u 1]) '' {u : Fin 2 → V | Orthonormal ℝ u}) := (rfl)
 
-/-- Negation duality between `sectionalMin` and `sectionalMax`. -/
+/-- Negation duality between {name}`sectionalMin` and {name}`sectionalMax`. -/
 @[simp]
 theorem sectionalMin_neg (r : FourTensor V) : sectionalMin (-r) = -sectionalMax r := by
   rw [sectionalMin_def, sectionalMax_def, ← Real.sInf_neg]; congr 1; ext; simp [neg_eq_iff_eq_neg]
 
-/-- `sectionalMax` of `-r` is `-sectionalMin r`. -/
+/-- {name}`sectionalMax` of $`-r` is {lean}`-sectionalMin r`. -/
 @[simp]
 theorem sectionalMax_neg (r : FourTensor V) : sectionalMax (-r) = -sectionalMin r := by
   simpa using (neg_inj.2 (sectionalMin_neg (-r))).symm
 
-/-- `sectionalMin` is homogeneous under nonnegative scalar multiplication. -/
+/-- {name}`sectionalMin` is homogeneous under nonnegative scalar multiplication. -/
 theorem sectionalMin_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c) (r : FourTensor V) :
     sectionalMin (c • r) = c * sectionalMin r := by
   rw [sectionalMin_def, sectionalMin_def, ← smul_eq_mul, ← Real.sInf_smul_of_nonneg hc,
     ← image_smul, ← image_comp]
   exact congrArg sInf (image_congr fun _ _ ↦ by simp only [Function.comp_apply, smul_apply])
 
-/-- `sectionalMax` is homogeneous under nonnegative scalar multiplication. -/
+/-- {name}`sectionalMax` is homogeneous under nonnegative scalar multiplication. -/
 theorem sectionalMax_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c) (r : FourTensor V) :
     sectionalMax (c • r) = c * sectionalMax r := by
   have h := sectionalMin_smul_of_nonneg hc (-r)
   rwa [smul_neg, sectionalMin_neg, sectionalMin_neg, mul_neg, neg_inj] at h
 
-/-- `sectionalMin` vanishes on the zero four-tensor. -/
+/-- {name}`sectionalMin` vanishes on the zero four-tensor. -/
 @[simp]
 theorem sectionalMin_zero : sectionalMin (0 : FourTensor V) = 0 := by
   simpa using sectionalMin_smul_of_nonneg le_rfl (0 : FourTensor V)
 
-/-- `sectionalMax` vanishes on the zero four-tensor. -/
+/-- {name}`sectionalMax` vanishes on the zero four-tensor. -/
 @[simp]
 theorem sectionalMax_zero : sectionalMax (0 : FourTensor V) = 0 := by
   simpa using sectionalMax_smul_of_nonneg le_rfl (0 : FourTensor V)
@@ -104,59 +115,62 @@ private theorem bddAbove_sectionalImage (r : FourTensor V) :
   ⟨‖r‖, fun _ ⟨_, hu, h⟩ ↦ h ▸ (le_abs_self _).trans
     (abs_apply_le_norm_of_norm_eq_one r (hu.1 0) (hu.1 1) (hu.1 0) (hu.1 1))⟩
 
-/-- `sectionalMin r` bounds `r ![u, v, u, v]` below on every orthonormal pair `(u, v)`. -/
+/-- {lean}`sectionalMin r` bounds {lean}`r ![u, v, u, v]` below on every orthonormal pair $`(u, v)`.
+-/
 theorem sectionalMin_le_of_orthonormal (r : FourTensor V) {u v : V}
     (huv : Orthonormal ℝ ![u, v]) : sectionalMin r ≤ r ![u, v, u, v] :=
   csInf_le (bddBelow_sectionalImage r) ⟨![u, v], huv, rfl⟩
 
-/-- `sectionalMax r` bounds `r ![u, v, u, v]` above on every orthonormal pair `(u, v)`. -/
+/-- {lean}`sectionalMax r` bounds {lean}`r ![u, v, u, v]` above on every orthonormal pair $`(u, v)`.
+-/
 theorem le_sectionalMax_of_orthonormal (r : FourTensor V) {u v : V}
     (huv : Orthonormal ℝ ![u, v]) : r ![u, v, u, v] ≤ sectionalMax r :=
   le_csSup (bddAbove_sectionalImage r) ⟨![u, v], huv, rfl⟩
 
-/-- `sectionalMin r ≤ sectionalMax r` for every four-tensor `r`. -/
+/-- {lean}`sectionalMin r ≤ sectionalMax r` for every four-tensor {lean}`r`. -/
 theorem sectionalMin_le_sectionalMax (r : FourTensor V) : sectionalMin r ≤ sectionalMax r := by
   rcases {u : Fin 2 → V | Orthonormal ℝ u}.eq_empty_or_nonempty with h | ⟨u, hu⟩
   · simp [sectionalMin_def, sectionalMax_def, h]
   · exact (csInf_le (bddBelow_sectionalImage r) ⟨u, hu, rfl⟩).trans
       (le_csSup (bddAbove_sectionalImage r) ⟨u, hu, rfl⟩)
 
-/-- A lower bound on all orthonormal pairs bounds `sectionalMin r` below when frames exist. -/
+/-- A lower bound on all orthonormal pairs bounds {lean}`sectionalMin r` below when frames exist. -/
 theorem le_sectionalMin_of_forall_le {r : FourTensor V} {c : ℝ}
     (hne : {u : Fin 2 → V | Orthonormal ℝ u}.Nonempty)
     (hc : ∀ u v : V, Orthonormal ℝ ![u, v] → c ≤ r ![u, v, u, v]) : c ≤ sectionalMin r :=
   let ⟨u₀, hu₀⟩ := hne
   le_csInf ⟨_, ⟨u₀, hu₀, rfl⟩⟩ fun _ ⟨u, hu, h⟩ ↦ h ▸ hc (u 0) (u 1) (hu.pair zero_ne_one)
 
-/-- An upper bound on all orthonormal pairs bounds `sectionalMax r` above when frames exist. -/
+/-- An upper bound on all orthonormal pairs bounds {lean}`sectionalMax r` above when frames exist.
+-/
 theorem sectionalMax_le_of_forall_le {r : FourTensor V} {c : ℝ}
     (hne : {u : Fin 2 → V | Orthonormal ℝ u}.Nonempty)
     (hc : ∀ u v : V, Orthonormal ℝ ![u, v] → r ![u, v, u, v] ≤ c) : sectionalMax r ≤ c := by
   simpa [sectionalMin_neg] using
     le_sectionalMin_of_forall_le (r := -r) (c := -c) hne fun u v huv ↦ by simpa using hc u v huv
 
-/-- `sectionalMin` is `1`-Lipschitz on `FourTensor V`. -/
+/-- {name}`sectionalMin` is $`1`-Lipschitz on {lean}`FourTensor V`. -/
 theorem lipschitzWith_sectionalMin : LipschitzWith 1 (sectionalMin (V := V)) :=
   TauCeti.lipschitzWith_sInf_image bddBelow_sectionalImage fun u hu ↦
     LipschitzWith.of_dist_le_mul fun r q ↦ by
       simpa only [dist_eq_norm, Real.norm_eq_abs, NNReal.coe_one, one_mul, ← sub_apply] using
         abs_apply_le_norm_of_norm_eq_one (r - q) (hu.1 0) (hu.1 1) (hu.1 0) (hu.1 1)
 
-/-- `sectionalMax` is `1`-Lipschitz on `FourTensor V`. -/
+/-- {name}`sectionalMax` is $`1`-Lipschitz on {lean}`FourTensor V`. -/
 theorem lipschitzWith_sectionalMax : LipschitzWith 1 (sectionalMax (V := V)) :=
   LipschitzWith.of_dist_le_mul fun r q ↦ by
     simpa only [sectionalMin_neg, dist_neg_neg, NNReal.coe_one, one_mul] using
       lipschitzWith_sectionalMin.dist_le_mul (-r) (-q)
 
-/-- `sectionalMin` is continuous on `FourTensor V`. -/
+/-- {name}`sectionalMin` is continuous on {lean}`FourTensor V`. -/
 theorem continuous_sectionalMin : Continuous (sectionalMin (V := V)) :=
   lipschitzWith_sectionalMin.continuous
 
-/-- `sectionalMax` is continuous on `FourTensor V`. -/
+/-- {name}`sectionalMax` is continuous on {lean}`FourTensor V`. -/
 theorem continuous_sectionalMax : Continuous (sectionalMax (V := V)) :=
   lipschitzWith_sectionalMax.continuous
 
-/-- `sectionalMin` is invariant under pullback by linear isometric equivalences. -/
+/-- {name}`sectionalMin` is invariant under pullback by linear isometric equivalences. -/
 @[simp]
 theorem sectionalMin_compContinuousLinearMap_linearIsometryEquiv {W : Type*}
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] (e : W ≃ₗᵢ[ℝ] V) (r : FourTensor V) :
@@ -169,7 +183,7 @@ theorem sectionalMin_compContinuousLinearMap_linearIsometryEquiv {W : Type*}
     exact ⟨e.symm ∘ u, e.symm.toLinearIsometry.orthonormal_comp_iff.2 hu,
       by dsimp only; rw [compContinuousLinearMap_apply_vec]; simp⟩
 
-/-- `sectionalMax` is invariant under pullback by linear isometric equivalences. -/
+/-- {name}`sectionalMax` is invariant under pullback by linear isometric equivalences. -/
 @[simp]
 theorem sectionalMax_compContinuousLinearMap_linearIsometryEquiv {W : Type*}
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] (e : W ≃ₗᵢ[ℝ] V) (r : FourTensor V) :
@@ -179,8 +193,9 @@ theorem sectionalMax_compContinuousLinearMap_linearIsometryEquiv {W : Type*}
       -(r.compContinuousLinearMap fun _ ↦ (e : W →L[ℝ] V)) := by ext m; rfl
   rwa [hneg, sectionalMin_neg, sectionalMin_neg, neg_inj] at h
 
-/-- Gram–Schmidt normalization of a linearly independent pair `(u, v)` into an orthonormal pair
-`(e₀, e₁)` in `span {u, v}` with `r ![u, v, u, v] = det(Gram(u, v)) * r ![e₀, e₁, e₀, e₁]`. -/
+/-- Gram–Schmidt normalization of a linearly independent pair $`(u, v)` into an orthonormal pair
+$`(e_0, e_1)` in {lean}`Submodule.span ℝ {u, v}` with
+$`r(u, v, u, v) = \det(\operatorname{Gram}(u, v)) \cdot r(e_0, e_1, e_0, e_1)`. -/
 theorem IsAlgebraicCurvature.exists_orthonormal_apply_self_eq_det_gram_mul {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) {u v : V} (huv : LinearIndependent ℝ ![u, v]) :
     ∃ e₀ e₁ : V, Orthonormal ℝ ![e₀, e₁] ∧
@@ -216,8 +231,9 @@ theorem IsAlgebraicCurvature.exists_orthonormal_apply_self_eq_det_gram_mul {r : 
     Submodule.smul_mem _ _ (Submodule.sub_mem _ (Submodule.subset_span (by simp))
       (Submodule.smul_mem _ _ he₀_mem)), by rw [hgram, hr_eq]⟩
 
-/-- For an algebraic curvature tensor `r`, `sectionalMin r` and `sectionalMax r` bound every
-sectional numerator `r ![u, v, u, v]` against `det(Gram(u, v))`. -/
+/-- For an algebraic curvature tensor {lean}`r`, {lean}`sectionalMin r` and {lean}`sectionalMax r`
+bound every sectional numerator {lean}`r ![u, v, u, v]` against $`\det(\operatorname{Gram}(u, v))`.
+-/
 theorem IsAlgebraicCurvature.sectionalMin_mul_det_gram_le_and_le_sectionalMax {r : FourTensor V}
     (hr : IsAlgebraicCurvature r) (u v : V) :
     sectionalMin r * (Matrix.gram ℝ ![u, v]).det ≤ r ![u, v, u, v] ∧
@@ -238,7 +254,8 @@ section FiniteDimensional
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- In dimension at least two, `sectionalMin r` is attained at an orthonormal pair `(u, v)`. -/
+/-- In dimension at least two, {lean}`sectionalMin r` is attained at an orthonormal pair $`(u, v)`.
+-/
 theorem exists_orthonormal_eq_sectionalMin (hn : 2 ≤ Module.finrank ℝ V) (r : FourTensor V) :
     ∃ u v : V, Orthonormal ℝ ![u, v] ∧ r ![u, v, u, v] = sectionalMin r := by
   have hKne : {u : Fin 2 → V | Orthonormal ℝ u}.Nonempty :=
@@ -250,7 +267,8 @@ theorem exists_orthonormal_eq_sectionalMin (hn : 2 ≤ Module.finrank ℝ V) (r 
     (le_sectionalMin_of_forall_le hKne fun w z hwz ↦ isMinOn_iff.1 hmin ![w, z] hwz)
     (sectionalMin_le_of_orthonormal r (hu.pair zero_ne_one))⟩
 
-/-- In dimension at least two, `sectionalMax r` is attained at an orthonormal pair `(u, v)`. -/
+/-- In dimension at least two, {lean}`sectionalMax r` is attained at an orthonormal pair $`(u, v)`.
+-/
 theorem exists_orthonormal_eq_sectionalMax (hn : 2 ≤ Module.finrank ℝ V) (r : FourTensor V) :
     ∃ u v : V, Orthonormal ℝ ![u, v] ∧ r ![u, v, u, v] = sectionalMax r := by
   obtain ⟨u, v, huv, heq⟩ := exists_orthonormal_eq_sectionalMin hn (-r)

@@ -8,15 +8,18 @@ module
 public import TauCeti.Analysis.Holder.Bilinear
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import Mathlib.Topology.Algebra.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebra of bounded Hölder functions
 
 Bounded Hölder functions with values in a normed real algebra form a normed real algebra under
 pointwise multiplication. The existing supremum-plus-Hölder norm is submultiplicative with constant
-one. Completeness is inherited from `HolderSpace`, so Banach algebra valued functions
-give a Banach algebra. Commutativity and the normalization `‖1‖ = 1` are inherited when available;
-the latter requires a nonempty domain.
+one. Completeness is inherited from {forward_lean (ns := TauCeti.HolderSpace)}`HolderSpace`, so
+Banach algebra valued functions give a Banach algebra. Commutativity and the normalization
+$`\|1\| = 1` are inherited when available; the latter requires a nonempty domain.
 
 Constants, inclusion into bounded continuous functions, and evaluation are continuous algebra
 homomorphisms of operator norm at most one, with equality on nontrivial values and nonempty domains.

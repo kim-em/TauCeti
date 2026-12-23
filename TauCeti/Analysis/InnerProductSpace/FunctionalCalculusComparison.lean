@@ -13,20 +13,23 @@ public import TauCeti.Analysis.InnerProductSpace.PointSpectrum
 public import TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # The finite symmetric calculus and modulus agree with the continuous functional calculus
 
-On a finite-dimensional inner product space `E` over `𝕜 = ℝ` or `ℂ`, there are two functional
-calculi for a symmetric operator `T`: the spectral sum `LinearMap.IsSymmetric.cfc`, defined for
-every real function through an orthonormal eigenbasis, and Mathlib's continuous functional
-calculus `cfc f T` of the self-adjoint bounded operator `T`. Likewise there are two square roots
-of a positive operator and two moduli `√(A† A)` of a linear map. This file proves that the two
-constructions coincide after the identification `LinearMap.toContinuousLinearMap` of linear maps
-with bounded operators, so that results proved for either can be used for both.
+On a finite-dimensional inner product space $`E` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`,
+there are two functional calculi for a symmetric operator $`T`: the spectral sum
+{name}`LinearMap.IsSymmetric.cfc`, defined for every real function through an orthonormal
+eigenbasis, and Mathlib's continuous functional calculus $`\operatorname{cfc}(f, T)` of the
+self-adjoint bounded operator $`T`. Likewise there are two square roots of a positive operator and
+two moduli `√(A† A)` of a linear map. This file proves that the two constructions coincide after the
+identification {name}`LinearMap.toContinuousLinearMap` of linear maps with bounded operators, so
+that results proved for either can be used for both.
 
-The comparison rests on the eigenvector description of the continuous functional calculus.
-The spectrum of a finite-dimensional operator is finite, so `cfc f T` acts on every eigenvector
-of `T` for the eigenvalue `μ` as multiplication by `f μ`
+The comparison rests on the eigenvector description of the continuous functional calculus. The
+spectrum of a finite-dimensional operator is finite, so $`\operatorname{cfc}(f, T)` acts on every
+eigenvector of $`T` for the eigenvalue $`\mu` as multiplication by $`f \mu`
 (`TauCeti.cfc_smul_of_smul_eq_algebraMap_smul`), which characterizes the spectral sum
 (`LinearMap.IsSymmetric.eq_cfc_iff`). In particular no continuity of `f` is needed.
 
@@ -71,9 +74,9 @@ namespace ContinuousLinearMap
 variable [CompleteSpace E] [Algebra ℝ (E →L[𝕜] E)] [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)]
   [ContinuousFunctionalCalculus ℝ (E →L[𝕜] E) IsSelfAdjoint]
 
-/-- **Eigenvector action of the continuous functional calculus.** On a finite-dimensional space,
-if a self-adjoint operator `T` satisfies `T x = μ x`, then `f(T) x = f(μ) x` for every real
-function `f`. -/
+/-- *Eigenvector action of the continuous functional calculus.* On a finite-dimensional space, if a
+self-adjoint operator {lean}`T` satisfies $`T x = \mu x`, then $`f(T) x = f(\mu) x` for every real
+function {lean}`f`. -/
 theorem cfc_apply_of_apply_eq_smul (f : ℝ → ℝ) {T : E →L[𝕜] E} {x : E} {μ : ℝ}
     (hx : T x = (μ : 𝕜) • x) (hT : IsSelfAdjoint T := by cfc_tac) :
     cfc f T x = (f μ : 𝕜) • x := by
@@ -91,9 +94,10 @@ namespace LinearMap
 variable [CompleteSpace E] [Algebra ℝ (E →L[𝕜] E)] [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)]
   [ContinuousFunctionalCalculus ℝ (E →L[𝕜] E) IsSelfAdjoint]
 
-/-- **Agreement of the finite and continuous functional calculi.** For a symmetric operator `T`
-on a finite-dimensional space and any real function `f`, the spectral sum `f(T)` is the
-continuous functional calculus `cfc f T` of `T` viewed as a bounded operator. -/
+/-- *Agreement of the finite and continuous functional calculi.* For a symmetric operator {lean}`T`
+on a finite-dimensional space and any real function {lean}`f`, the spectral sum $`f(T)` is the
+continuous functional calculus $`\operatorname{cfc}(f, T)` of {lean}`T` viewed as a bounded
+operator. -/
 theorem IsSymmetric.toContinuousLinearMap_cfc {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric)
     (f : ℝ → ℝ) : toContinuousLinearMap (hT.cfc f) = _root_.cfc f (toContinuousLinearMap T) := by
   have hT' : IsSelfAdjoint (toContinuousLinearMap T) :=
@@ -108,7 +112,7 @@ variable [StarOrderedRing (E →L[𝕜] E)]
 
 omit [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)] in
 /-- The finite positive square root of a positive operator is the continuous-functional-calculus
-square root `CFC.sqrt`. -/
+square root {name}`CFC.sqrt`. -/
 theorem IsPositive.toContinuousLinearMap_sqrt {T : E →ₗ[𝕜] E} (hT : T.IsPositive) :
     toContinuousLinearMap hT.sqrt = CFC.sqrt (toContinuousLinearMap T) := by
   refine (CFC.sqrt_unique ?_ ?_).symm
@@ -117,8 +121,8 @@ theorem IsPositive.toContinuousLinearMap_sqrt {T : E →ₗ[𝕜] E} (hT : T.IsP
   · exact ContinuousLinearMap.nonneg_iff_isPositive.mpr hT.sqrt_isPositive
 
 omit [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)] in
-/-- The finite modulus `|A|` of a rectangular linear map `A` is the continuous-functional-calculus
-square root of the source Gram operator `A† A`. -/
+/-- The finite modulus $`|A|` of a rectangular linear map {lean}`A` is the
+continuous-functional-calculus square root of the source Gram operator `A† A`. -/
 theorem toContinuousLinearMap_operatorAbs (A : E →ₗ[𝕜] F) :
     toContinuousLinearMap A.operatorAbs =
       CFC.sqrt (toContinuousLinearMap A.adjoint ∘L toContinuousLinearMap A) := by
@@ -127,9 +131,9 @@ theorem toContinuousLinearMap_operatorAbs (A : E →ₗ[𝕜] F) :
     (congrArg CFC.sqrt (by ext; simp))
 
 omit [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)] in
-/-- **The finite modulus is the absolute value.** For an endomorphism `A` of a finite-dimensional
-space, the finite modulus `|A| = √(A† A)` is the absolute value `CFC.abs A` of `A` in the
-bounded operators. -/
+/-- *The finite modulus is the absolute value.* For an endomorphism {lean}`A` of a
+finite-dimensional space, the finite modulus `|A| = √(A† A)` is the absolute value `CFC.abs A` of
+{lean}`A` in the bounded operators. -/
 theorem toContinuousLinearMap_operatorAbs_eq_cfcAbs (A : E →ₗ[𝕜] E) :
     toContinuousLinearMap A.operatorAbs = CFC.abs (toContinuousLinearMap A) := by
   rw [toContinuousLinearMap_operatorAbs, CFC.abs, ContinuousLinearMap.star_eq_adjoint,
@@ -137,7 +141,7 @@ theorem toContinuousLinearMap_operatorAbs_eq_cfcAbs (A : E →ₗ[𝕜] E) :
 
 omit [Algebra ℝ (E →L[𝕜] E)] [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)]
   [ContinuousFunctionalCalculus ℝ (E →L[𝕜] E) IsSelfAdjoint] [StarOrderedRing (E →L[𝕜] E)] in
-/-- **Agreement of the finite and bounded moduli.** For a linear map between
+/-- *Agreement of the finite and bounded moduli.* For a linear map between
 finite-dimensional real or complex inner product spaces, the finite spectral modulus is the
 bounded-operator modulus after converting the maps to continuous linear maps. -/
 theorem toContinuousLinearMap_operatorAbs_eq_modulus [CompleteSpace F]
@@ -157,9 +161,10 @@ namespace ContinuousLinearMap
 variable [CompleteSpace E] [Algebra ℝ (E →L[𝕜] E)] [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)]
   [ContinuousFunctionalCalculus ℝ (E →L[𝕜] E) IsSelfAdjoint]
 
-/-- **The spectral projector is an orthogonal projection.** For a self-adjoint operator `T` on a
-finite-dimensional space and a set `Ω ⊆ ℝ`, `cfc (Ω.indicator 1) T` is the orthogonal projection
-onto the sum of the eigenspaces of `T` at the eigenvalues in `Ω`. -/
+/-- *The spectral projector is an orthogonal projection.* For a self-adjoint operator {lean}`T` on a
+finite-dimensional space and a set $`\Omega \subseteq \mathbb{R}`, {lean}`cfc (Ω.indicator 1) T` is
+the orthogonal projection onto the sum of the eigenspaces of {lean}`T` at the eigenvalues in
+{lean}`Ω`. -/
 theorem cfc_indicator_eq_starProjection (Ω : Set ℝ) {T : E →L[𝕜] E} (hT : IsSelfAdjoint T) :
     cfc (Ω.indicator 1) T =
       (Module.End.pointSpectralSubspace (T : E →ₗ[𝕜] E) Ω).starProjection := by

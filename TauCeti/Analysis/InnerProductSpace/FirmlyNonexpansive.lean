@@ -7,15 +7,21 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import TauCeti.Analysis.Normed.Group.FirmlyNonexpansive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Firm nonexpansiveness in inner product spaces
 
-For use with resolvents, `FirmlyNonexpansiveOn.iff_norm_sub_sq_le_re_inner` bounds the squared
-output distance, and `FirmlyNonexpansiveOn.iff_re_inner_sub_sub_nonneg` expresses monotonicity of
-the relation with pairs `(T x, x - T x)` using the real part of the inner product.
-`FirmlyNonexpansiveOn.iff_lipschitzOnWith_reflection` characterizes firm nonexpansiveness by
-nonexpansiveness of the reflection.
+For use with resolvents,
+{forward (full := TauCeti.FirmlyNonexpansiveOn.iff_norm_sub_sq_le_re_inner)}`FirmlyNonexpansiveOn.iff_norm_sub_sq_le_re_inner`
+bounds the squared output distance, and
+{forward (full := TauCeti.FirmlyNonexpansiveOn.iff_re_inner_sub_sub_nonneg)}`FirmlyNonexpansiveOn.iff_re_inner_sub_sub_nonneg`
+expresses monotonicity of the relation with pairs $`(T(x), x - T(x))` using the real part of the
+inner product.
+{forward (full := TauCeti.FirmlyNonexpansiveOn.iff_lipschitzOnWith_reflection)}`FirmlyNonexpansiveOn.iff_lipschitzOnWith_reflection`
+characterizes firm nonexpansiveness by nonexpansiveness of the reflection.
 -/
 
 public section
@@ -26,7 +32,7 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- Firm nonexpansiveness on `s` is equivalent to bounding the squared output
+/-- Firm nonexpansiveness on {lean}`s` is equivalent to bounding the squared output
 distance by the real part of the inner product of the input and output differences.
 See Bauschke–Combettes, Proposition 4.4. -/
 theorem FirmlyNonexpansiveOn.iff_norm_sub_sq_le_re_inner (T : E → E) (s : Set E) :
@@ -38,8 +44,8 @@ theorem FirmlyNonexpansiveOn.iff_norm_sub_sq_le_re_inner (T : E → E) (s : Set 
   rw [sub_sub_sub_comm x (T x) y (T y), norm_sub_sq (𝕜 := 𝕜) (x - y) (T x - T y)]
   constructor <;> intro h <;> linarith only [h]
 
-/-- Firm nonexpansiveness on `s` is equivalent to monotonicity of the relation
-`(T x, x - T x)` for `x ∈ s`: the real part of the inner product of output and residual
+/-- Firm nonexpansiveness on {lean}`s` is equivalent to monotonicity of the relation
+$`(T(x), x - T(x))` for $`x \in s`: the real part of the inner product of output and residual
 differences is nonnegative. See Bauschke–Combettes, Proposition 4.4. -/
 theorem FirmlyNonexpansiveOn.iff_re_inner_sub_sub_nonneg (T : E → E) (s : Set E) :
     FirmlyNonexpansiveOn T s ↔

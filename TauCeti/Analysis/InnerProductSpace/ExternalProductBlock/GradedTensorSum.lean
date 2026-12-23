@@ -8,42 +8,55 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ExternalProductBlock.Completion
 public import TauCeti.Analysis.InnerProductSpace.HermitianDilation.ContinuousLinearMap
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The external product block is the even-to-odd part of the graded tensor sum
 
-Let `A : V₀ →L[𝕜] V₁` and `B : W₀ →L[𝕜] W₁` be bounded operators between Hilbert spaces, with
-Hermitian dilations `D_A = [[0, A†], [A, 0]]` on `V₀ ⊕ V₁` and `D_B = [[0, B†], [B, 0]]` on
-`W₀ ⊕ W₁` (`ContinuousLinearMap.hermitianDilation`), and grade `V₀ ⊕ V₁` by `Γ = 1 ⊕ -1`. Atiyah
-and Singer form the product of `A` and `B` as the graded tensor sum
+Let $`A` a continuous $`\Bbbk`-linear map from $`V_0` to $`V_1` and $`B` a continuous
+$`\Bbbk`-linear map from $`W_0` to $`W_1` be bounded operators between Hilbert spaces, with
+Hermitian dilations $`D_A = \begin{pmatrix} 0 & A^\dagger \\ A & 0 \end{pmatrix}` on
+$`V_0 \oplus V_1` and $`D_B = \begin{pmatrix} 0 & B^\dagger \\ B & 0 \end{pmatrix}` on
+$`W_0 \oplus W_1` ({name}`ContinuousLinearMap.hermitianDilation`), and grade $`V_0 \oplus V_1` by
+$`\Gamma = 1 \oplus -1`. Atiyah and Singer form the product of $`A` and $`B` as the graded tensor
+sum
 
-`D = D_A ⊗ 1 + Γ ⊗ D_B`
+$`D = D_A \otimes 1 + \Gamma \otimes D_B`
 
-on the completed tensor product `(V₀ ⊕ V₁) ⊗̂ (W₀ ⊕ W₁)`. Split this space into its even part
-`(V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁)` and its odd part `(V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)` for the total grading
-`Γ ⊗ Γ'`, `Γ' = 1 ⊕ -1` (`TensorProduct.evenOddIsometryCompletion`). This file shows that the
-splitting carries `D` to the Hermitian dilation of the external product block
+on the completed tensor product $`(V_0 \oplus V_1) \mathbin{\hat{\otimes}} (W_0 \oplus W_1)`. Split
+this space into its even part
+$`(V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1)` and its odd part
+$`(V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)` for the total grading
+$`\Gamma \otimes \Gamma'`, $`\Gamma' = 1 \oplus -1`
+({name}`TensorProduct.evenOddIsometryCompletion`). This file shows that the splitting carries $`D`
+to the Hermitian dilation of the external product block
 
-`K = [[A ⊗ 1, -(1 ⊗ B†)], [1 ⊗ B, A† ⊗ 1]] : (V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁) → (V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)`
+$`K = \begin{pmatrix} A \otimes 1 & -(1 \otimes B^\dagger) \\ 1 \otimes B & A^\dagger \otimes 1 \end{pmatrix} : (V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1) \to (V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)`
 
-(`ContinuousLinearMap.externalProductBlockCompletion`), that is, `D` becomes `[[0, K†], [K, 0]]`
-(`ContinuousLinearMap.evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add`). So `D` is
-odd for `Γ ⊗ Γ'`, and its even-to-odd part is `K`: `D` maps an even vector `w` to the odd vector
-whose components are `K` applied to those of `w`
-(`evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add_of_eq_self`, in the
-`ContinuousLinearMap` namespace).
-This is the identification of the even-to-odd block of `D` with the displayed matrix of Atiyah and
-Singer, whose index, for Fredholm `A` and `B`, is `index A · index B`
-(`ContinuousLinearMap.index_externalProductBlockCompletion`).
+({name}`ContinuousLinearMap.externalProductBlockCompletion`), that is, $`D` becomes
+$`\begin{pmatrix} 0 & K^\dagger \\ K & 0 \end{pmatrix}`
+({forward}`ContinuousLinearMap.evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add`).
+So $`D` is odd for $`\Gamma \otimes \Gamma'`, and its even-to-odd part is $`K`: $`D` maps an even
+vector $`w` to the odd vector whose components are $`K` applied to those of $`w`
+({forward (full := ContinuousLinearMap.evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add_of_eq_self)}`evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add_of_eq_self`,
+in the {name}`ContinuousLinearMap` namespace). This is the identification of the even-to-odd block
+of $`D` with the displayed matrix of Atiyah and Singer, whose index, for Fredholm $`A` and $`B`, is
+$`\operatorname{index}(A) \cdot \operatorname{index}(B)`
+({name}`ContinuousLinearMap.index_externalProductBlockCompletion`).
 
-On a pure tensor `(x₀, x₁) ⊗ (y₀, y₁)` both sides send the even components `(x₀ ⊗ y₀, x₁ ⊗ y₁)` to
-`(A x₀ ⊗ y₀ - x₁ ⊗ B† y₁, x₀ ⊗ B y₀ + A† x₁ ⊗ y₁)`, and the odd components `(x₁ ⊗ y₀, x₀ ⊗ y₁)` to
-`(A† x₁ ⊗ y₀ + x₀ ⊗ B† y₁, A x₀ ⊗ y₁ - x₁ ⊗ B y₀)`, the latter being `K† = K(A†, -B)`
-(`ContinuousLinearMap.adjoint_externalProductBlockCompletion`).
+On a pure tensor $`(x_0, x_1) \otimes (y_0, y_1)` both sides send the even components
+$`(x_0 \otimes y_0, x_1 \otimes y_1)` to
+$`(A(x_0) \otimes y_0 - x_1 \otimes B^\dagger(y_1), x_0 \otimes B(y_0) + A^\dagger(x_1) \otimes y_1)`,
+and the odd components $`(x_1 \otimes y_0, x_0 \otimes y_1)` to
+$`(A^\dagger(x_1) \otimes y_0 + x_0 \otimes B^\dagger(y_1), A(x_0) \otimes y_1 - x_1 \otimes B(y_0))`,
+the latter being $`K^\dagger = K(A^\dagger, -B)`
+({name}`ContinuousLinearMap.adjoint_externalProductBlockCompletion`).
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §2, p. 490 (the external product of symbol complexes) and §9, pp. 526–530 (the product of two
   elliptic operators).
 -/
@@ -63,10 +76,11 @@ variable {𝕜 V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜]
   [NormedAddCommGroup W₀] [InnerProductSpace 𝕜 W₀] [CompleteSpace W₀]
   [NormedAddCommGroup W₁] [InnerProductSpace 𝕜 W₁] [CompleteSpace W₁]
 
-/-- **The graded tensor sum of two Hermitian dilations is the Hermitian dilation of the external
-product block.** Splitting `(V₀ ⊕ V₁) ⊗̂ (W₀ ⊕ W₁)` into its even and odd parts carries
-`D_A ⊗ 1 + Γ ⊗ D_B`, for `Γ = 1 ⊕ -1`, to `[[0, K†], [K, 0]]`, where `K` is the external product
-block of `A` and `B`. -/
+/-- *The graded tensor sum of two Hermitian dilations is the Hermitian dilation of the external
+product block.* Splitting $`(V_0 \oplus V_1) \mathbin{\hat{\otimes}} (W_0 \oplus W_1)` into its even
+and odd parts carries $`D_A \otimes 1 + \Gamma \otimes D_B`, for $`\Gamma = 1 \oplus -1`, to
+$`\begin{pmatrix} 0 & K^\dagger \\ K & 0 \end{pmatrix}`, where $`K` is the external product block of
+{lean}`A` and {lean}`B`. -/
 theorem evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add (A : V₀ →L[𝕜] V₁)
     (B : W₀ →L[𝕜] W₁) (w : Completion (WithLp 2 (V₀ × V₁) ⊗[𝕜] WithLp 2 (W₀ × W₁))) :
     evenOddIsometryCompletion 𝕜 V₀ V₁ W₀ W₁
@@ -90,11 +104,12 @@ theorem evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add (A : V
       abel
   exact congr($h w)
 
-/-- **The even-to-odd part of the graded tensor sum is the external product block.** The graded
-tensor sum `D_A ⊗ 1 + Γ ⊗ D_B` maps an even vector `w`, one fixed by the total grading
-`(1 ⊕ -1) ⊗ (1 ⊕ -1)`, to the odd vector whose components in `(V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)` are the
-external product block `K` of `A` and `B` applied to the components of `w` in
-`(V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁)`. -/
+/-- *The even-to-odd part of the graded tensor sum is the external product block.* The graded tensor
+sum $`D_A \otimes 1 + \Gamma \otimes D_B` maps an even vector {lean}`w`, one fixed by the total
+grading $`(1 \oplus -1) \otimes (1 \oplus -1)`, to the odd vector whose components in
+$`(V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)` are the external
+product block $`K` of {lean}`A` and {lean}`B` applied to the components of {lean}`w` in
+$`(V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1)`. -/
 theorem evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add_of_eq_self
     (A : V₀ →L[𝕜] V₁) (B : W₀ →L[𝕜] W₁)
     {w : Completion (WithLp 2 (V₀ × V₁) ⊗[𝕜] WithLp 2 (W₀ × W₁))}

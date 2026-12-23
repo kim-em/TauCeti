@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Burkholder.Support
 import TauCeti.Analysis.Normed.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # Measurability and growth of the Burkholder supporting vectors
 
-The affine support for the radial Burkholder function has growth of degree `p - 1`.
+The affine support for the radial Burkholder function has growth of degree $`p - 1`.
 Consequently its evaluation on two Lᵖ functions belongs to the conjugate Lᵖ space.
 This justifies pairing the support with martingale differences using Hölder's inequality,
 without finite-range assumptions. Strong measurability is preserved even in nonseparable
@@ -20,9 +22,9 @@ including at zero radii.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 344–353.
-* A. Osękowski, *Sharp Martingale and Semimartingale Inequalities*, Birkhäuser, 2012.
+* A. Osękowski, _Sharp Martingale and Semimartingale Inequalities_, Birkhäuser, 2012.
 -/
 
 public section
@@ -152,7 +154,7 @@ private theorem norm_burkholderSlope_le_high {p : ℝ} (hp : 2 < p) (x : H) (y :
       rw [add_comm, slope_radial_terms_eq (by linarith) hs]
       ring
 
-/-- The affine supporting vectors have growth of degree `p - 1`, uniformly in the two
+/-- The affine supporting vectors have growth of degree $`p - 1`, uniformly in the two
 Hilbert spaces and including zero radii. -/
 theorem exists_norm_burkholderSlope_le {p : ℝ} (hp : 1 < p) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (H : Type u) (K : Type v)

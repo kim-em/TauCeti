@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Gram.SumNormInnerSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative bound for unit vectors with small inner products
 
-If `n` unit vectors of a real or complex inner product space of finite dimension `d` have
-`‖⟪x i, x j⟫‖ ≤ α` for `i ≠ j` and `d α² < 1`, then `n ≤ d (1 - α²) / (1 - d α²)`.
-The proof rearranges the Welch bound `n ≤ d (1 + (n - 1) α²)`
-(`TauCeti.card_le_finrank_mul_one_add_mul_sq`). Equality holds, for example, for the six
-diagonals of the icosahedron in `ℝ³` with `α = 1/√5`. A real equiangular family of `n` unit
-vectors that spans the space, with `d < n` and a Seidel matrix with exactly two distinct
-eigenvalues, attains equality:
-`TauCeti.IsEquiangular.card_mul_eq_of_ncard_eigenvalues_seidelMatrix_eq_two`.
+If $`n` unit vectors of a real or complex inner product space of finite dimension $`d` have
+$`\|\langle x(i), x(j) \rangle\| \le \alpha` for $`i \ne j` and $`d \alpha^2 < 1`, then
+$`n \le d (1 - \alpha^2) / (1 - d \alpha^2)`. The proof rearranges the Welch bound
+$`n \le d (1 + (n - 1) \alpha^2)` ({name}`TauCeti.card_le_finrank_mul_one_add_mul_sq`). Equality
+holds, for example, for the six diagonals of the icosahedron in $`\mathbb{R}^3` with
+$`\alpha = 1/\sqrt{5}`. A real equiangular family of $`n` unit vectors that spans the space, with
+$`d < n` and a Seidel matrix with exactly two distinct eigenvalues, attains equality:
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Equiangular.Basic")}`TauCeti.IsEquiangular.card_mul_eq_of_ncard_eigenvalues_seidelMatrix_eq_two`.
 
 ## Main statements
 
-* `TauCeti.card_le_relativeBound`: the relative bound.
+* {forward}`TauCeti.card_le_relativeBound`: the relative bound.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of Graphs*, Proposition 10.6.3.
+* A. E. Brouwer, W. H. Haemers, _Spectra of Graphs_, Proposition 10.6.3.
 -/
 
 public section
@@ -38,8 +41,10 @@ namespace TauCeti
 
 variable {E ι : Type*} [NormedAddCommGroup E]
 
-/-- **The relative bound**: `n` unit vectors with `‖⟪x i, x j⟫‖ ≤ α` for `i ≠ j` in a space of
-finite dimension `d` with `d α² < 1` satisfy `n ≤ d (1 - α²) / (1 - d α²)`. -/
+/-- *The relative bound*: $`n` unit vectors with $`\|\langle x(i), x(j) \rangle\| \le \alpha` for
+$`i \ne j` in a space of finite dimension $`d` with $`d \alpha^2 < 1` satisfy
+$`n \le d (1 - \alpha^2) / (1 - d \alpha^2)`.
+-/
 theorem card_le_relativeBound {𝕜 : Type*} [RCLike 𝕜] [InnerProductSpace 𝕜 E]
     [FiniteDimensional 𝕜 E] [Fintype ι] {x : ι → E} (hx : ∀ i, ‖x i‖ = 1) {α : ℝ}
     (hxα : ∀ i j, i ≠ j → ‖⟪x i, x j⟫_𝕜‖ ≤ α) (hd : (finrank 𝕜 E : ℝ) * α ^ 2 < 1) :

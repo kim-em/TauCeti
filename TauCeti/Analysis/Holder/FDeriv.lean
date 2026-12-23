@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import TauCeti.Analysis.Holder.Normed
 import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Differentiability of parametrized families in the Hölder norm
 

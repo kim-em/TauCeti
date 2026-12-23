@@ -11,16 +11,18 @@ import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.Normed.Module.FiniteSpan
 import TauCeti.Analysis.Normed.Module.Normalize
 
+set_option doc.verso true
+
 /-!
 # Compressible and incompressible vectors
 
-A unit vector is compressible if it is within a prescribed distance of a vector supported on
-at most `k` coordinates. The approximating sparse vector need not be a unit vector.
-For `0 ≤ ρ`, incompressibility is characterized by the squared mass outside every set of at most
-`k` coordinates. It forces more than `(k + 1) ρ² / 2` coordinates to have norms between
-`ρ / √(2n)` and `1 / √(k + 1)`, where `n` is the number of coordinates. These facts reduce lower
-bounds for a matrix on incompressible vectors to distances of columns from the spans of the
-other columns.
+A unit vector is compressible if it is within a prescribed distance of a vector supported on at most
+$`k` coordinates. The approximating sparse vector need not be a unit vector. For $`0 \le \rho`,
+incompressibility is characterized by the squared mass outside every set of at most $`k`
+coordinates. It forces more than $`(k + 1) \rho^2 / 2` coordinates to have norms between
+$`\rho / \sqrt{2n}` and $`1 / \sqrt{k + 1}`, where $`n` is the number of coordinates. These facts
+reduce lower bounds for a matrix on incompressible vectors to distances of columns from the spans of
+the other columns.
 
 ## References
 
@@ -36,8 +38,8 @@ namespace TauCeti
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι]
 
-/-- A compressible vector is a unit vector within distance `ρ` of a vector supported on at most
-`k` coordinates. The sparse approximant is not required to have norm one. -/
+/-- A compressible vector is a unit vector within distance {lean}`ρ` of a vector supported on at
+most {lean}`k` coordinates. The sparse approximant is not required to have norm one. -/
 def IsCompressibleVector (k : ℕ) (ρ : ℝ) (x : EuclideanSpace 𝕜 ι) : Prop :=
   ‖x‖ = 1 ∧ ∃ s : Finset ι, s.card ≤ k ∧
     ∃ y : EuclideanSpace 𝕜 ι, (∀ i ∉ s, y i = 0) ∧ ‖x - y‖ ≤ ρ
@@ -48,8 +50,8 @@ def IsIncompressibleVector (k : ℕ) (ρ : ℝ) (x : EuclideanSpace 𝕜 ι) : P
 
 variable {k l : ℕ} {ρ σ : ℝ} {x : EuclideanSpace 𝕜 ι}
 
-/-- Compressibility is equivalent to unit norm and approximation within radius `ρ` by a vector
-supported on at most `k` coordinates. -/
+/-- Compressibility is equivalent to unit norm and approximation within radius {lean}`ρ` by a vector
+supported on at most {lean}`k` coordinates. -/
 theorem isCompressibleVector_iff :
     IsCompressibleVector k ρ x ↔ ‖x‖ = 1 ∧ ∃ s : Finset ι, s.card ≤ k ∧
       ∃ y : EuclideanSpace 𝕜 ι, (∀ i ∉ s, y i = 0) ∧ ‖x - y‖ ≤ ρ := (Iff.rfl)
@@ -110,7 +112,7 @@ theorem IsIncompressibleVector.mono (hx : IsIncompressibleVector l σ x)
   ⟨hx.1, fun h ↦ hx.2 (h.mono hkl hρσ)⟩
 
 /-- Sparse approximation is equivalent to a bound on the squared mass outside a set of at most
-`k` coordinates. This includes zero radius and zero sparsity. -/
+{lean}`k` coordinates. This includes zero radius and zero sparsity. -/
 theorem isCompressibleVector_iff_sum_compl_le [DecidableEq ι] (hρ : 0 ≤ ρ) :
     IsCompressibleVector k ρ x ↔ ‖x‖ = 1 ∧
       ∃ s : Finset ι, s.card ≤ k ∧ (∑ i ∈ sᶜ, ‖x i‖ ^ 2) ≤ ρ ^ 2 := by
@@ -138,8 +140,8 @@ theorem isCompressibleVector_iff_sum_compl_le [DecidableEq ι] (hρ : 0 ≤ ρ) 
       by_cases hi : i ∈ s <;> simp [y, hi]
     rwa [heq]
 
-/-- An incompressible vector has squared mass greater than `ρ²` outside every set of at most
-`k` coordinates. -/
+/-- An incompressible vector has squared mass greater than $`\rho^2` outside every set of at most
+{lean}`k` coordinates. -/
 theorem isIncompressibleVector_iff_sum_compl_gt [DecidableEq ι] (hρ : 0 ≤ ρ) :
     IsIncompressibleVector k ρ x ↔ ‖x‖ = 1 ∧
       ∀ s : Finset ι, s.card ≤ k → ρ ^ 2 < ∑ i ∈ sᶜ, ‖x i‖ ^ 2 := by
@@ -147,7 +149,7 @@ theorem isIncompressibleVector_iff_sum_compl_gt [DecidableEq ι] (hρ : 0 ≤ ρ
   simp only [not_and, not_exists, not_le]
   tauto
 
-/-- At radius zero, compressibility means that the unit vector itself has at most `k` nonzero
+/-- At radius zero, compressibility means that the unit vector itself has at most {lean}`k` nonzero
 coordinates. -/
 theorem isCompressibleVector_zero_right_iff :
     IsCompressibleVector k 0 x ↔ ‖x‖ = 1 ∧ ∃ s : Finset ι, s.card ≤ k ∧ ∀ i ∉ s, x i = 0 := by
@@ -175,7 +177,7 @@ theorem IsCompressibleVector.exists_isCompressibleVector_zero_dist_le
   rw [← dist_eq_norm] at hxy
   exact (NormedSpace.dist_normalize_le_two_mul_dist hn y).trans (by linarith)
 
-/-- At radius zero, an incompressible unit vector has more than `k` nonzero coordinates. -/
+/-- At radius zero, an incompressible unit vector has more than {lean}`k` nonzero coordinates. -/
 theorem isIncompressibleVector_zero_right_iff :
     IsIncompressibleVector k 0 x ↔ ‖x‖ = 1 ∧
       ∀ s : Finset ι, s.card ≤ k → ∃ i ∉ s, x i ≠ 0 := by
@@ -226,8 +228,9 @@ theorem not_isIncompressibleVector_of_one_le (hρ : 1 ≤ ρ) :
     ¬IsIncompressibleVector k ρ x :=
   fun hx ↦ hx.not_isCompressibleVector (isCompressibleVector_of_one_le hx.norm_eq_one hρ)
 
-/-- An incompressible vector is spread: the coordinates with norm in `(a, b]` carry squared mass
-greater than `ρ² - n a²`, provided at most `k` coordinates have norm exceeding `b`. -/
+/-- An incompressible vector is spread: the coordinates with norm in $`(a, b]` carry squared mass
+greater than $`\rho^2 - n a^2`, provided at most {lean}`k` coordinates have norm exceeding
+{lean}`b`. -/
 theorem IsIncompressibleVector.lt_sum_filter_norm (hx : IsIncompressibleVector k ρ x) (hρ : 0 ≤ ρ)
     {a b : ℝ} (hb : (univ.filter fun i ↦ b < ‖x i‖).card ≤ k) :
     ρ ^ 2 - (Fintype.card ι : ℝ) * a ^ 2 <
@@ -257,8 +260,8 @@ theorem IsIncompressibleVector.lt_sum_filter_norm (hx : IsIncompressibleVector k
       _ = _ := by rw [sum_add_distrib]; simp [sum_filter]
   linarith
 
-/-- More than `k` coordinates of an incompressible vector have norm exceeding a threshold `a`
-satisfying `n a² ≤ ρ²`. -/
+/-- More than {lean}`k` coordinates of an incompressible vector have norm exceeding a threshold
+{lean}`a` satisfying $`n a^2 \le \rho^2`. -/
 theorem IsIncompressibleVector.lt_card_filter_norm (hx : IsIncompressibleVector k ρ x) (hρ : 0 ≤ ρ)
     {a : ℝ} (haρ : (Fintype.card ι : ℝ) * a ^ 2 ≤ ρ ^ 2) :
     k < (univ.filter fun i ↦ a < ‖x i‖).card := by
@@ -268,8 +271,8 @@ theorem IsIncompressibleVector.lt_card_filter_norm (hx : IsIncompressibleVector 
   rw [Finset.filter_eq_empty_iff.mpr (fun _ _ hi ↦ hi.1.not_ge hi.2), sum_empty] at hsum
   linarith
 
-/-- An incompressible vector has more than `(k + 1) ρ² / 2` coordinates with norms between
-`ρ / √(2n)` and `1 / √(k + 1)`, where `n` is the number of coordinates.
+/-- An incompressible vector has more than $`(k + 1) \rho^2 / 2` coordinates with norms between
+$`\rho / \sqrt{2n}` and $`1 / \sqrt{k + 1}`, where $`n` is the number of coordinates.
 This is the spread lemma of Rudelson–Vershynin, including zero sparsity. -/
 theorem IsIncompressibleVector.exists_finset_lt_card_and_forall_norm
     (hx : IsIncompressibleVector k ρ x) (hρ : 0 ≤ ρ) :
@@ -306,8 +309,9 @@ theorem IsIncompressibleVector.exists_finset_lt_card_and_forall_norm
   nlinarith
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] in
-/-- A small linear combination with incompressible coefficients forces more than `k` column
-distances to be small. The threshold `a` may be any nonnegative number with `n a² ≤ ρ²`. -/
+/-- A small linear combination with incompressible coefficients forces more than {lean}`k` column
+distances to be small. The threshold {lean}`a` may be any nonnegative number with
+$`n a^2 \le \rho^2`. -/
 theorem IsIncompressibleVector.lt_card_filter_infDist_span_range_ne
     {k : ℕ} {ρ a ε : ℝ} {x : EuclideanSpace 𝕜 ι} (hx : IsIncompressibleVector k ρ x)
     (hρ : 0 ≤ ρ) (ha : 0 ≤ a) (haρ : (Fintype.card ι : ℝ) * a ^ 2 ≤ ρ ^ 2)

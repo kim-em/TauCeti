@@ -8,42 +8,47 @@ module
 public import TauCeti.Analysis.Convex.PermutationOrbit
 public import TauCeti.Analysis.InnerProductSpace.EigenvalueInequalities.Wielandt
 public import TauCeti.Analysis.InnerProductSpace.KyFan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lidskii's theorem
 
-Let `T` and `S` be symmetric operators on an inner product space of finite dimension `n`, with
+Let $`T` and $`S` be symmetric operators on an inner product space of finite dimension $`n`, with
 eigenvalues listed in decreasing order. Lidskii's inequality states that for indices
-`i₀ < ⋯ < i_{k-1}`,
-`∑ⱼ λ_{iⱼ}(T + S) ≤ ∑ⱼ λ_{iⱼ}(T) + (λ₀(S) + ⋯ + λ_{k-1}(S))`.
-For `iⱼ = j` it is the subadditivity of the Ky Fan sums of eigenvalues
-(`LinearMap.IsSymmetric.prefixSum_eigenvalues_add_le`).
+$`i_0 < \cdots < i_{k-1}`,
+$`\sum_j \lambda_{i_j}(T + S) \le \sum_j \lambda_{i_j}(T) + (\lambda_0(S) + \cdots + \lambda_{k-1}(S))`.
+For $`i_j = j` it is the subadditivity of the Ky Fan sums of eigenvalues
+({name}`LinearMap.IsSymmetric.prefixSum_eigenvalues_add_le`).
 
 Together with the equality of traces, Lidskii's inequality says that the vector
-`λ(T + S) - λ(T)` is majorized by `λ(S)`. By Rado's theorem
-(`TauCeti.mem_convexHull_range_comp_perm_iff`), this is Lidskii's theorem: `λ(T + S) - λ(T)` lies
-in the convex hull of the permutations of `λ(S)`.
+$`\lambda(T + S) - \lambda(T)` is majorized by $`\lambda(S)`. By Rado's theorem
+({name}`TauCeti.mem_convexHull_range_comp_perm_iff`), this is Lidskii's theorem:
+$`\lambda(T + S) - \lambda(T)` lies in the convex hull of the permutations of $`\lambda(S)`.
 
 The inequality follows from Wielandt's minimax principle
-(`LinearMap.IsSymmetric.wielandt_minimax`). Take a flag at which Wielandt's principle for `T + S`
-attains its value, and on it an orthonormal family at which `∑ⱼ re ⟪T xⱼ, xⱼ⟫` is at most
-`∑ⱼ λ_{iⱼ}(T)`. The `S` part of `∑ⱼ re ⟪(T + S) xⱼ, xⱼ⟫` is then bounded by Ky Fan's trace
-inequality (`LinearMap.IsSymmetric.sum_re_inner_apply_self_le_sum_eigenvalues`).
+({name}`LinearMap.IsSymmetric.wielandt_minimax`). Take a flag at which Wielandt's principle for
+$`T + S` attains its value, and on it an orthonormal family at which
+$`\sum_j \operatorname{re} \langle T x_j, x_j \rangle` is at most $`\sum_j \lambda_{i_j}(T)`. The
+$`S` part of $`\sum_j \operatorname{re} \langle (T + S) x_j, x_j \rangle` is then bounded by Ky
+Fan's trace inequality ({name}`LinearMap.IsSymmetric.sum_re_inner_apply_self_le_sum_eigenvalues`).
 
 ## Main statements
 
-* `LinearMap.IsSymmetric.sum_eigenvalues_add_le`: Lidskii's inequality for strictly increasing
-  indices.
-* `LinearMap.IsSymmetric.sum_eigenvalues_add_sub_le_prefixSum`: the same for a set `J` of
-  indices, `∑_{j ∈ J} (λⱼ(T + S) - λⱼ(T)) ≤ λ₀(S) + ⋯ + λ_{|J|-1}(S)`.
-* `LinearMap.IsSymmetric.eigenvalues_add_sub_mem_convexHull`: Lidskii's theorem.
-* `LinearMap.IsSymmetric.eigenvalues_sub_mem_convexHull`: Lidskii's theorem in the form
-  `λ(T) - λ(S) ≺ λ(T - S)`, which compares the eigenvalues of two operators with those of their
-  difference.
+* {forward}`LinearMap.IsSymmetric.sum_eigenvalues_add_le`: Lidskii's inequality for strictly
+  increasing indices.
+* {forward}`LinearMap.IsSymmetric.sum_eigenvalues_add_sub_le_prefixSum`: the same for a set $`J` of
+  indices,
+  $`\sum_{j \in J} (\lambda_j(T + S) - \lambda_j(T)) \le \lambda_0(S) + \cdots + \lambda_{|J|-1}(S)`.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_add_sub_mem_convexHull`: Lidskii's theorem.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_sub_mem_convexHull`: Lidskii's theorem in the form
+  $`\lambda(T) - \lambda(S) \prec \lambda(T - S)`, which compares the eigenvalues of two operators
+  with those of their difference.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Springer GTM 169 (1997), Thm III.4.1, p. 69, with the proof
+* R. Bhatia, _Matrix Analysis_, Springer GTM 169 (1997), Thm III.4.1, p. 69, with the proof
   through Wielandt's minimax principle given there, Cor III.4.2 and Ex III.4.3, p. 69.
 * A. W. Marshall, I. Olkin and B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer (2011), 9.G.1.a, p. 329.
@@ -60,9 +65,10 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {T S : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- **Lidskii's inequality.** For symmetric `T`, `S` and indices `i 0 < ⋯ < i (k-1)`,
-`∑ⱼ λ_{i j}(T + S) ≤ ∑ⱼ λ_{i j}(T) + (λ₀(S) + ⋯ + λ_{k-1}(S))`, eigenvalues in decreasing
-order. -/
+/-- *Lidskii's inequality.* For symmetric {lean}`T`, {lean}`S` and indices
+$`i 0 < \cdots < i (k-1)`,
+$`\sum_j \lambda_{i(j)}(T + S) \le \sum_j \lambda_{i(j)}(T) + (\lambda_0(S) + \cdots + \lambda_{k-1}(S))`,
+eigenvalues in decreasing order. -/
 theorem sum_eigenvalues_add_le (hT : T.IsSymmetric) (hS : S.IsSymmetric) (hn : finrank 𝕜 E = n)
     {k : ℕ} {i : Fin k → Fin n} (hi : StrictMono i) :
     ∑ j, (hT.add hS).eigenvalues hn (i j) ≤
@@ -79,9 +85,9 @@ theorem sum_eigenvalues_add_le (hT : T.IsSymmetric) (hS : S.IsSymmetric) (hn : f
       simp only [LinearMap.add_apply, inner_add_left, map_add, sum_add_distrib]
     _ ≤ _ := add_le_add hxT hxS
 
-/-- **Lidskii's inequality** for a set of indices. For symmetric `T`, `S` and a set `J` of
-indices, `∑_{j ∈ J} (λⱼ(T + S) - λⱼ(T))` is at most the sum `λ₀(S) + ⋯ + λ_{|J|-1}(S)` of the
-`|J|` largest eigenvalues of `S`. -/
+/-- *Lidskii's inequality* for a set of indices. For symmetric {lean}`T`, {lean}`S` and a set
+{lean}`J` of indices, $`\sum_{j \in J} (\lambda_j(T + S) - \lambda_j(T))` is at most the sum
+$`\lambda_0(S) + \cdots + \lambda_{|J|-1}(S)` of the $`|J|` largest eigenvalues of {lean}`S`. -/
 theorem sum_eigenvalues_add_sub_le_prefixSum (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) (J : Finset (Fin n)) :
     ∑ j ∈ J, ((hT.add hS).eigenvalues hn j - hT.eigenvalues hn j) ≤
@@ -91,9 +97,9 @@ theorem sum_eigenvalues_add_sub_le_prefixSum (hT : T.IsSymmetric) (hS : S.IsSymm
   rw [← J.map_orderEmbOfFin_univ rfl, sum_map, card_map, card_univ, Fintype.card_fin]
   simpa only [RelEmbedding.coe_toEmbedding] using h
 
-/-- **Lidskii's theorem.** For symmetric `T` and `S`, the vector `λ(T + S) - λ(T)` of differences
-of eigenvalues in decreasing order lies in the convex hull of the permutations of `λ(S)`, that
-is, it is majorized by `λ(S)`. -/
+/-- *Lidskii's theorem.* For symmetric {lean}`T` and {lean}`S`, the vector
+$`\lambda(T + S) - \lambda(T)` of differences of eigenvalues in decreasing order lies in the convex
+hull of the permutations of $`\lambda(S)`, that is, it is majorized by $`\lambda(S)`. -/
 theorem eigenvalues_add_sub_mem_convexHull (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) :
     (fun j ↦ (hT.add hS).eigenvalues hn j - hT.eigenvalues hn j) ∈
@@ -110,9 +116,9 @@ theorem eigenvalues_add_sub_mem_convexHull (hT : T.IsSymmetric) (hS : S.IsSymmet
     simp only [x, sum_sub_distrib, ← re_trace_eq_sum_eigenvalues hn, map_add,
       add_sub_cancel_left]
 
-/-- **Lidskii's theorem** for a difference. For symmetric `T` and `S`, the vector `λ(T) - λ(S)` of
-differences of eigenvalues in decreasing order lies in the convex hull of the permutations of
-`λ(T - S)`. -/
+/-- *Lidskii's theorem* for a difference. For symmetric {lean}`T` and {lean}`S`, the vector
+$`\lambda(T) - \lambda(S)` of differences of eigenvalues in decreasing order lies in the convex hull
+of the permutations of $`\lambda(T - S)`. -/
 theorem eigenvalues_sub_mem_convexHull (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) :
     (fun j ↦ hT.eigenvalues hn j - hS.eigenvalues hn j) ∈
@@ -120,8 +126,9 @@ theorem eigenvalues_sub_mem_convexHull (hT : T.IsSymmetric) (hS : S.IsSymmetric)
   have h := hS.eigenvalues_add_sub_mem_convexHull (hT.sub hS) hn
   rwa [eigenvalues_congr (add_sub_cancel S T) (hS.add (hT.sub hS)) hT hn] at h
 
-/-- **Ky Fan's majorization in convex-hull form.** The decreasing eigenvalues of `T - S` lie in
-the convex hull of the permutations of `λ↓(T) - λ↑(S)`, where `λ↑(S)ᵢ = λ↓(S)_{n-1-i}`. -/
+/-- *Ky Fan's majorization in convex-hull form.* The decreasing eigenvalues of $`T - S` lie in the
+convex hull of the permutations of $`\lambda^\downarrow(T) - \lambda^\uparrow(S)`, where
+$`\lambda^\uparrow(S)_i = \lambda^\downarrow(S)_{n-1-i}`. -/
 theorem eigenvalues_sub_mem_convexHull_sub_rev (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hn : finrank 𝕜 E = n) :
     (hT.sub hS).eigenvalues hn ∈ convexHull ℝ (Set.range fun σ : Equiv.Perm (Fin n) ↦

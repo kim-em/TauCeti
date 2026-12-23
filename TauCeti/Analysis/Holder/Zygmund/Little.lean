@@ -12,79 +12,97 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Lp
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Holder.LowOrder
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Little Hölder–Zygmund spaces and vanishing small-scale moduli
 
-The little Hölder–Zygmund space `c^{k+α}` is `TauCeti.BesovSpace.littleBesov F φ (k + α) ∞`, the
-closure of the Schwartz functions in `𝒞^{k+α} = B^{k+α}_{∞,∞}`. By
-`TauCeti.BesovSpace.mem_littleBesov_iff`, an element `u ∈ 𝒞^{k+α}` belongs to `c^{k+α}` exactly
-when
+The little Hölder–Zygmund space $`c^{k+\alpha}` is
+$`\operatorname{littleBesov}(F, \varphi, k + \alpha, \infty)`, the closure of the Schwartz functions
+in $`\mathcal{C}^{k+\alpha} = B^{k+\alpha}_{\infty,\infty}`. By
+{name}`TauCeti.BesovSpace.mem_littleBesov_iff`, an element $`u \in \mathcal{C}^{k+\alpha}` belongs
+to $`c^{k+\alpha}` exactly when
 
-1. its weighted Littlewood–Paley blocks vanish at high frequency, `2^{(k+α)j} ‖Δⱼ u‖_∞ → 0`, and
-2. every block `Δⱼ u` lies in the `L^∞` closure of the Schwartz functions.
+1. its weighted Littlewood–Paley blocks vanish at high frequency,
+   $`2^{(k+\alpha)j} \|\Delta_j u\|_{\infty} \to 0`, and
+2. every block $`\Delta_j u` lies in the $`L^{\infty}` closure of the Schwartz functions.
 
-This file translates both conditions into classical pointwise properties of the `C_b^{k,α}`
-function representing `u`, for non-integer orders `k + α` (`k : ℕ`, `0 < α < 1`):
+This file translates both conditions into classical pointwise properties of the $`C_b^{k,\alpha}`
+function representing $`u`, for non-integer orders $`k + \alpha` ($`k : \mathbb{N}`,
+$`0 < \alpha < 1`):
 
-* **High-frequency block decay is little Hölder regularity:** `2^{(k+α)j} ‖Δⱼ u‖_∞ → 0` holds
-  exactly when the `k`-th derivative `D^k f` of the representing function `f` is little `α`-Hölder
-  (`TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_iff_memLittleHolder`; and for `k = 0`,
-  `TauCeti.BesovSpace.memLittleHolder_iff_tendsto_rpow_mul_norm_block`). The direction from little
-  Hölder regularity to block decay holds for every `α < 1`, including `α = 0` (uniform continuity).
-* **Membership in `c^{k+α}` is little Hölder regularity plus vanishing at infinity:** `u ∈ c^{k+α}`
-  holds exactly when `D^k f` is little `α`-Hölder and `f` vanishes at infinity along the cocompact
-  filter (`TauCeti.BesovSpace.mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact`).
+* *High-frequency block decay is little Hölder regularity:*
+  $`2^{(k+\alpha)j} \|\Delta_j u\|_{\infty} \to 0` holds exactly when the $`k`-th derivative
+  $`D^k f` of the representing function $`f` is little $`\alpha`-Hölder
+  ({forward}`TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_iff_memLittleHolder`; and for $`k = 0`,
+  {forward}`TauCeti.BesovSpace.memLittleHolder_iff_tendsto_rpow_mul_norm_block`). The direction from
+  little Hölder regularity to block decay holds for every $`\alpha < 1`, including $`\alpha = 0`
+  (uniform continuity).
+* *Membership in $`c^{k+\alpha}` is little Hölder regularity plus vanishing at infinity:*
+  $`u \in c^{k+\alpha}` holds exactly when $`D^k f` is little $`\alpha`-Hölder and $`f` vanishes at
+  infinity along the cocompact filter
+  ({forward}`TauCeti.BesovSpace.mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact`).
 
 ## The argument
 
-A bounded continuous function lies in the `L^∞` closure of the Schwartz functions exactly when it
-vanishes at infinity (`BoundedContinuousFunction.toLpTop_mem_closure_range_schwartz_toLp_top_iff`),
-and Littlewood–Paley blocks preserve this closure
-(`TemperedDistribution.littlewoodPaleyBlock_mem_closure_range_schwartz_toLp`).
+A bounded continuous function lies in the $`L^{\infty}` closure of the Schwartz functions exactly
+when it vanishes at infinity
+({name}`BoundedContinuousFunction.toLpTop_mem_closure_range_schwartz_toLp_top_iff`), and
+Littlewood–Paley blocks preserve this closure
+({name}`TemperedDistribution.littlewoodPaleyBlock_mem_closure_range_schwartz_toLp`).
 
-For `α < 1`, the little Hölder space `h^{k,α}` is the closure in `C_b^{k,α}` of the smooth maps
-with all derivatives bounded (`TauCeti.CkHolderSpace.littleHolder_eq_closure`). Each such smooth
-map has bounded `(k + 1)`-th derivative and therefore lies in `𝒞^{k+1}`; because `k + α < k + 1`,
-its weighted blocks of order `k + α` vanish at high frequency, and this decay passes to the
-`C_b^{k,α}` closure.
+For $`\alpha < 1`, the little Hölder space $`h^{k,\alpha}` is the closure in $`C_b^{k,\alpha}` of
+the smooth maps with all derivatives bounded
+({name}`TauCeti.CkHolderSpace.littleHolder_eq_closure`). Each such smooth map has bounded
+$`(k + 1)`-th derivative and therefore lies in $`\mathcal{C}^{k+1}`; because $`k + \alpha < k + 1`,
+its weighted blocks of order $`k + \alpha` vanish at high frequency, and this decay passes to the
+$`C_b^{k,\alpha}` closure.
 
-Conversely, if `2^{(k+α)j} ‖Δⱼ u‖_∞ → 0` for `0 < α < 1`, then the dyadic partial sums
-`partialSumCLM F φ (k + α) ∞ ∞ N u` converge to `u` in `𝒞^{k+α}`
-(`TauCeti.BesovSpace.tendsto_partialSumCLM_top_of_tendsto`). Each partial sum is band-limited and
-therefore lies in `𝒞^{k+β}` for `β = (α + 1) / 2 > α`
-(`TauCeti.BesovSpace.memBesov_toDistr_partialSumCLM`); its `k`-th derivative is therefore
-`β`-Hölder and hence little `α`-Hölder (`HolderWith.memLittleHolder`). Passing to the limit in
-the closed subspace `TauCeti.HolderSpace.littleHolder` yields little `α`-Hölder regularity of
-`D^k f`.
+Conversely, if $`2^{(k+\alpha)j} \|\Delta_j u\|_{\infty} \to 0` for $`0 < \alpha < 1`, then the
+dyadic partial sums $`\operatorname{partialSumCLM}(F, \varphi, k + \alpha, \infty, \infty, N, u)`
+converge to $`u` in $`\mathcal{C}^{k+\alpha}`
+({name}`TauCeti.BesovSpace.tendsto_partialSumCLM_top_of_tendsto`). Each partial sum is band-limited
+and therefore lies in $`\mathcal{C}^{k+\beta}` for $`\beta = (\alpha + 1) / 2 > \alpha`
+({name}`TauCeti.BesovSpace.memBesov_toDistr_partialSumCLM`); its $`k`-th derivative is therefore
+$`\beta`-Hölder and hence little $`\alpha`-Hölder ({name}`HolderWith.memLittleHolder`). Passing to
+the limit in the closed subspace {name}`TauCeti.HolderSpace.littleHolder` yields little
+$`\alpha`-Hölder regularity of $`D^k f`.
 
 ## Main declarations
 
-* `TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_ofCkHolderSpace` and
-  `TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_ofHolderSpace`: little `α`-Hölder regularity of
-  `D^k f` implies `2^{(k+α)j} ‖Δⱼ f‖_∞ → 0` for every `α < 1`.
-* `TauCeti.BesovSpace.memLittleHolder_iteratedFDeriv_toCkHolderSpace` and
-  `TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_iff_memLittleHolder`: for `0 < α < 1`,
-  `2^{(k+α)j} ‖Δⱼ u‖_∞ → 0` iff `D^k f` is little `α`-Hölder.
-* `TauCeti.BesovSpace.memLittleHolder_iff_tendsto_rpow_mul_norm_block` and
-  `TauCeti.BesovSpace.memLittleHolder_of_mem_littleBesov`: for `0 < α < 1`, a bounded continuous
-  representative of `u ∈ 𝒞^α` is little `α`-Hölder iff `2^{jα} ‖Δⱼ u‖_∞ → 0`, and in particular
-  representatives of `c^α` are little `α`-Hölder.
-* `TauCeti.BesovSpace.not_tendsto_rpow_mul_norm_block_of_eqOn_norm_rpow` and
-  `TauCeti.BesovSpace.notMem_littleBesov_of_eqOn_norm_rpow`: the cusp `x ↦ ‖x‖^α` near `0` has
-  non-vanishing weighted blocks and lies outside `c^α`.
-* `TauCeti.BesovSpace.mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact` and
-  `TauCeti.BesovSpace.mem_littleBesov_iff_mem_littleHolder_and_tendsto_cocompact`: for `0 < α < 1`,
-  `u ∈ c^{k+α}` iff `D^k f` is little `α`-Hölder and `f` vanishes at infinity.
-* `TauCeti.BesovSpace.ofCkHolderSpace_mem_littleBesov_iff` and
-  `TauCeti.BesovSpace.ofHolderSpace_mem_littleBesov_iff`: the corresponding characterisations for
-  `CkHolderSpace` and `HolderSpace` elements.
+* {forward}`TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_ofCkHolderSpace` and
+  {forward}`TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_ofHolderSpace`: little $`\alpha`-Hölder
+  regularity of $`D^k f` implies $`2^{(k+\alpha)j} \|\Delta_j f\|_{\infty} \to 0` for every
+  $`\alpha < 1`.
+* {forward}`TauCeti.BesovSpace.memLittleHolder_iteratedFDeriv_toCkHolderSpace` and
+  {forward}`TauCeti.BesovSpace.tendsto_rpow_mul_norm_block_iff_memLittleHolder`: for
+  $`0 < \alpha < 1`, $`2^{(k+\alpha)j} \|\Delta_j u\|_{\infty} \to 0` iff $`D^k f` is little
+  $`\alpha`-Hölder.
+* {forward}`TauCeti.BesovSpace.memLittleHolder_iff_tendsto_rpow_mul_norm_block` and
+  {forward}`TauCeti.BesovSpace.memLittleHolder_of_mem_littleBesov`: for $`0 < \alpha < 1`, a bounded
+  continuous representative of $`u \in \mathcal{C}^{\alpha}` is little $`\alpha`-Hölder iff
+  $`2^{j\alpha} \|\Delta_j u\|_{\infty} \to 0`, and in particular representatives of $`c^{\alpha}`
+  are little $`\alpha`-Hölder.
+* {forward}`TauCeti.BesovSpace.not_tendsto_rpow_mul_norm_block_of_eqOn_norm_rpow` and
+  {forward}`TauCeti.BesovSpace.notMem_littleBesov_of_eqOn_norm_rpow`: the cusp
+  $`x \mapsto \|x\|^{\alpha}` near $`0` has non-vanishing weighted blocks and lies outside
+  $`c^{\alpha}`.
+* {forward}`TauCeti.BesovSpace.mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact` and
+  {forward}`TauCeti.BesovSpace.mem_littleBesov_iff_mem_littleHolder_and_tendsto_cocompact`: for
+  $`0 < \alpha < 1`, $`u \in c^{k+\alpha}` iff $`D^k f` is little $`\alpha`-Hölder and $`f` vanishes
+  at infinity.
+* {forward}`TauCeti.BesovSpace.ofCkHolderSpace_mem_littleBesov_iff` and
+  {forward}`TauCeti.BesovSpace.ofHolderSpace_mem_littleBesov_iff`: the corresponding
+  characterisations for {forward_lean (ns := TauCeti.BesovSpace)}`CkHolderSpace` and
+  {forward_lean (ns := TauCeti.BesovSpace)}`HolderSpace` elements.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Section 2.7.
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser,
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser,
   1995, Chapter 0.
 -/
 
@@ -108,8 +126,8 @@ namespace BesovSpace
 
 variable (φ : ContDiffBump (0 : E)) {k : ℕ} {α : ℝ≥0}
 
-/-- **Bounded `C^{k,α}` maps with little `α`-Hölder `k`-th derivative have vanishing
-high-frequency blocks**, for every `k : ℕ` and `α < 1`. -/
+/-- *Bounded $`C^{k,\alpha}` maps with little {lean}`α`-Hölder {lean}`k`-th derivative have
+vanishing high-frequency blocks*, for every $`k : \mathbb{N}` and $`\alpha < 1`. -/
 theorem tendsto_rpow_mul_norm_block_ofCkHolderSpace (hα1 : α < 1) {f : CkHolderSpace k α E F}
     (hf : MemLittleHolder α (_root_.iteratedFDeriv ℝ k f)) :
     Tendsto (fun j : ℕ ↦ 2 ^ (((k : ℝ) + α) * j) * ‖(ofCkHolderSpace F φ k α f).block j‖)
@@ -148,7 +166,8 @@ theorem tendsto_rpow_mul_norm_block_ofCkHolderSpace (hα1 : α < 1) {f : CkHolde
   simpa only [Set.mem_ofPred_eq, block_inclusionOfLT, hblock] using
     tendsto_rpow_mul_norm_block ENNReal.one_ne_top (inclusionOfLT F φ ∞ ∞ 1 hlt w)
 
-/-- **Little `α`-Hölder functions have vanishing high-frequency blocks**, for every `α < 1`. -/
+/-- *Little {lean}`α`-Hölder functions have vanishing high-frequency blocks*, for every
+$`\alpha < 1`. -/
 theorem tendsto_rpow_mul_norm_block_ofHolderSpace (hα1 : α < 1) {f : HolderSpace α E F}
     (hf : f ∈ HolderSpace.littleHolder α E F) :
     Tendsto (fun j : ℕ ↦ 2 ^ ((α : ℝ) * j) * ‖(ofHolderSpace F φ α f).block j‖) atTop (𝓝 0) := by
@@ -175,9 +194,10 @@ namespace BesovSpace
 
 variable (φ : ContDiffBump (0 : E)) {k : ℕ} {α : ℝ≥0}
 
-/-- **Vanishing high-frequency blocks imply little Hölder regularity.** For `k : ℕ` and
-`0 < α < 1`, if `u ∈ 𝒞^{k+α}` satisfies `2^{(k+α)j} ‖Δⱼ u‖_∞ → 0`, then the `k`-th derivative of
-`toCkHolderSpace F φ k hα0 hα1 u` is little `α`-Hölder. -/
+/-- *Vanishing high-frequency blocks imply little Hölder regularity.* For $`k : \mathbb{N}` and
+$`0 < \alpha < 1`, if $`u \in \mathcal{C}^{k+\alpha}` satisfies
+$`2^{(k+\alpha)j} \|\Delta_j u\|_{\infty} \to 0`, then the {lean}`k`-th derivative of
+{lean}`toCkHolderSpace F φ k hα0 hα1 u` is little {lean}`α`-Hölder. -/
 theorem memLittleHolder_iteratedFDeriv_toCkHolderSpace (k : ℕ) (hα0 : 0 < α) (hα1 : α < 1)
     {u : BesovSpace F φ (k + α) ∞ ∞}
     (hdecay : Tendsto (fun j : ℕ ↦ 2 ^ (((k : ℝ) + α) * j) * ‖u.block j‖) atTop (𝓝 0)) :
@@ -217,9 +237,10 @@ theorem memLittleHolder_iteratedFDeriv_toCkHolderSpace (k : ℕ) (hα0 : 0 < α)
     CkHolderSpace.iteratedFDerivHolderL_apply, HolderSpace.mem_littleHolder_iff,
     CkHolderSpace.coe_iteratedFDerivHolder] using hLH
 
-/-- **High-frequency block decay characterises little Hölder regularity.** For `k : ℕ` and
-`0 < α < 1`, an element `u ∈ 𝒞^{k+α}` has `2^{(k+α)j} ‖Δⱼ u‖_∞ → 0` exactly when the `k`-th
-derivative of its `C_b^{k,α}` representative is little `α`-Hölder. -/
+/-- *High-frequency block decay characterises little Hölder regularity.* For $`k : \mathbb{N}` and
+$`0 < \alpha < 1`, an element $`u \in \mathcal{C}^{k+\alpha}` has
+$`2^{(k+\alpha)j} \|\Delta_j u\|_{\infty} \to 0` exactly when the {lean}`k`-th derivative of its
+$`C_b^{k,\alpha}` representative is little {lean}`α`-Hölder. -/
 theorem tendsto_rpow_mul_norm_block_iff_memLittleHolder (k : ℕ) (hα0 : 0 < α) (hα1 : α < 1)
     {u : BesovSpace F φ (k + α) ∞ ∞} :
     Tendsto (fun j : ℕ ↦ 2 ^ (((k : ℝ) + α) * j) * ‖u.block j‖) atTop (𝓝 0) ↔
@@ -228,10 +249,11 @@ theorem tendsto_rpow_mul_norm_block_iff_memLittleHolder (k : ℕ) (hα0 : 0 < α
     simpa only [ofCkHolderSpace_toCkHolderSpace] using
       tendsto_rpow_mul_norm_block_ofCkHolderSpace φ hα1 hLH⟩
 
-/-- **Little Hölder continuity is block decay.** Let `0 < α < 1` and let `f` be
-a bounded continuous function representing `u ∈ 𝒞^α = B^α_{∞,∞}`. Then `f` is little
-`α`-Hölder, its `α`-Hölder difference quotients tending to zero at small scales, exactly when the
-weighted blocks of `u` vanish at high frequency, `2^{jα} ‖Δⱼ u‖_∞ → 0`. -/
+/-- *Little Hölder continuity is block decay.* Let $`0 < \alpha < 1` and let {lean}`f` be a bounded
+continuous function representing $`u \in \mathcal{C}^{\alpha} = B^{\alpha}_{\infty,\infty}`. Then
+{lean}`f` is little {lean}`α`-Hölder, its {lean}`α`-Hölder difference quotients tending to zero at
+small scales, exactly when the weighted blocks of {lean}`u` vanish at high frequency,
+$`2^{j\alpha} \|\Delta_j u\|_{\infty} \to 0`. -/
 theorem memLittleHolder_iff_tendsto_rpow_mul_norm_block (hα0 : 0 < α) (hα1 : α < 1)
     {u : BesovSpace F φ α ∞ ∞} {f : E →ᵇ F}
     (hf : (toLpTop volume ℂ f : 𝓢'(E, F)) = u.toDistr) :
@@ -244,19 +266,20 @@ theorem memLittleHolder_iff_tendsto_rpow_mul_norm_block (hα0 : 0 < α) (hα1 : 
     memLittleHolder_iteratedFDeriv_zero_iff] using
     (tendsto_rpow_mul_norm_block_iff_memLittleHolder φ 0 hα0 hα1 (u := u0)).symm
 
-/-- **Elements of the little Hölder–Zygmund space `c^α` are little Hölder.** For `0 < α < 1`, a
-bounded continuous function representing an element of `c^α`, the closure of the Schwartz
-functions in `𝒞^α`, is little `α`-Hölder. -/
+/-- *Elements of the little Hölder–Zygmund space $`c^{\alpha}` are little Hölder.* For
+$`0 < \alpha < 1`, a bounded continuous function representing an element of $`c^{\alpha}`, the
+closure of the Schwartz functions in $`\mathcal{C}^{\alpha}`, is little {lean}`α`-Hölder. -/
 theorem memLittleHolder_of_mem_littleBesov (hα0 : 0 < α) (hα1 : α < 1)
     {u : BesovSpace F φ α ∞ ∞} (hu : u ∈ littleBesov F φ α ∞) {f : E →ᵇ F}
     (hf : (toLpTop volume ℂ f : 𝓢'(E, F)) = u.toDistr) : MemLittleHolder α f :=
   (memLittleHolder_iff_tendsto_rpow_mul_norm_block φ hα0 hα1 hf).2
     (tendsto_rpow_mul_norm_block_of_mem_littleBesov hu)
 
-/-- **The cusp has weighted blocks that do not vanish at high frequency.** Let `0 < α < 1` and let
-`u ∈ 𝒞^α` be represented by a bounded continuous function `f` with `‖f x‖ = ‖x‖ ^ α` near `0`,
-such as the cusp truncated at height `1`. The weighted blocks `2^{jα} ‖Δⱼ u‖_∞` are bounded by
-`‖u‖`, but they do not tend to zero. -/
+/-- *The cusp has weighted blocks that do not vanish at high frequency.* Let $`0 < \alpha < 1` and
+let $`u \in \mathcal{C}^{\alpha}` be represented by a bounded continuous function {lean}`f` with
+$`\|f x\| = \|x\|^{\alpha}` near $`0`, such as the cusp truncated at height $`1`. The weighted
+blocks $`2^{j\alpha} \|\Delta_j u\|_{\infty}` are bounded by $`\|u\|`, but they do not tend to zero.
+-/
 theorem not_tendsto_rpow_mul_norm_block_of_eqOn_norm_rpow [Nontrivial E] (hα0 : 0 < α)
     (hα1 : α < 1) {u : BesovSpace F φ α ∞ ∞} {f : E →ᵇ F}
     (hf : (toLpTop volume ℂ f : 𝓢'(E, F)) = u.toDistr) {r : ℝ} (hr : 0 < r)
@@ -265,9 +288,10 @@ theorem not_tendsto_rpow_mul_norm_block_of_eqOn_norm_rpow [Nontrivial E] (hα0 :
   not_memLittleHolder_of_eqOn_norm_rpow hα0 hr hfr (lipschitzWith_one_norm.comp_memLittleHolder
     ((memLittleHolder_iff_tendsto_rpow_mul_norm_block φ hα0 hα1 hf).2 h))
 
-/-- **The cusp is not in the little Hölder–Zygmund space.** For `0 < α < 1`, an element of `𝒞^α`
-represented by a bounded continuous function `f` with `‖f x‖ = ‖x‖ ^ α` near `0` does not lie in
-`c^α`, the closure of the Schwartz functions in `𝒞^α`. -/
+/-- *The cusp is not in the little Hölder–Zygmund space.* For $`0 < \alpha < 1`, an element of
+$`\mathcal{C}^{\alpha}` represented by a bounded continuous function {lean}`f` with
+$`\|f x\| = \|x\|^{\alpha}` near $`0` does not lie in $`c^{\alpha}`, the closure of the Schwartz
+functions in $`\mathcal{C}^{\alpha}`. -/
 theorem notMem_littleBesov_of_eqOn_norm_rpow [Nontrivial E] (hα0 : 0 < α) (hα1 : α < 1)
     {u : BesovSpace F φ α ∞ ∞} {f : E →ᵇ F} (hf : (toLpTop volume ℂ f : 𝓢'(E, F)) = u.toDistr)
     {r : ℝ} (hr : 0 < r)
@@ -276,12 +300,13 @@ theorem notMem_littleBesov_of_eqOn_norm_rpow [Nontrivial E] (hα0 : 0 < α) (hα
   not_tendsto_rpow_mul_norm_block_of_eqOn_norm_rpow φ hα0 hα1 hf hr hfr
     (tendsto_rpow_mul_norm_block_of_mem_littleBesov hu)
 
-/-! ### Characterisation of the little Hölder–Zygmund space `c^{k+α}` -/
+/-! ### Characterisation of the little Hölder–Zygmund space $`c^{k+\alpha}` -/
 
-/-- **Characterisation of the little Hölder–Zygmund space `c^{k+α}`.** For `k : ℕ` and
-`0 < α < 1`, an element `u ∈ 𝒞^{k+α}` lies in the little space `c^{k+α}` (the closure of the
-Schwartz functions in `𝒞^{k+α}`) exactly when the `k`-th derivative of its `C_b^{k,α}`
-representative `f` is little `α`-Hölder and `f` vanishes at infinity. -/
+/-- *Characterisation of the little Hölder–Zygmund space $`c^{k+\alpha}`.* For $`k : \mathbb{N}` and
+$`0 < \alpha < 1`, an element $`u \in \mathcal{C}^{k+\alpha}` lies in the little space
+$`c^{k+\alpha}` (the closure of the Schwartz functions in $`\mathcal{C}^{k+\alpha}`) exactly when
+the {lean}`k`-th derivative of its $`C_b^{k,\alpha}` representative $`f` is little {lean}`α`-Hölder
+and $`f` vanishes at infinity. -/
 theorem mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact (k : ℕ) (hα0 : 0 < α)
     (hα1 : α < 1) {u : BesovSpace F φ (k + α) ∞ ∞} :
     u ∈ littleBesov F φ (k + α) ∞ ↔
@@ -321,9 +346,9 @@ theorem mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact (k : ℕ) (hα
     exact littlewoodPaleyBlock_mem_closure_range_schwartz_toLp φ hf_cl <| by
       rw [toLpTop_toCkHolderSpace, coe_block]
 
-/-- **Characterisation of the little Hölder–Zygmund space `c^α` at order `0 < α < 1`.** An element
-`u ∈ 𝒞^α` lies in `c^α` exactly when its `C^{0,α}` representative lies in `h^{0,α}` and vanishes
-at infinity. -/
+/-- *Characterisation of the little Hölder–Zygmund space $`c^{\alpha}` at order $`0 < \alpha < 1`.*
+An element $`u \in \mathcal{C}^{\alpha}` lies in $`c^{\alpha}` exactly when its $`C^{0,\alpha}`
+representative lies in $`h^{0,\alpha}` and vanishes at infinity. -/
 theorem mem_littleBesov_iff_mem_littleHolder_and_tendsto_cocompact (hα0 : 0 < α) (hα1 : α < 1)
     {u : BesovSpace F φ α ∞ ∞} :
     u ∈ littleBesov F φ α ∞ ↔
@@ -340,8 +365,9 @@ theorem mem_littleBesov_iff_mem_littleHolder_and_tendsto_cocompact (hα0 : 0 < �
     coe_toCkHolderSpace_zero_inclusion, memLittleHolder_iteratedFDeriv_zero_iff,
     HolderSpace.mem_littleHolder_iff]
 
-/-- A bounded `C^{k,α}` map (`0 < α < 1`) lies in the little Hölder–Zygmund space `c^{k+α}`
-exactly when its `k`-th derivative is little `α`-Hölder and the map vanishes at infinity. -/
+/-- A bounded $`C^{k,\alpha}` map ($`0 < \alpha < 1`) lies in the little Hölder–Zygmund space
+$`c^{k+\alpha}` exactly when its {lean}`k`-th derivative is little {lean}`α`-Hölder and the map
+vanishes at infinity. -/
 theorem ofCkHolderSpace_mem_littleBesov_iff (hα0 : 0 < α) (hα1 : α < 1)
     (f : CkHolderSpace k α E F) :
     ofCkHolderSpace F φ k α f ∈ littleBesov F φ (k + α) ∞ ↔
@@ -350,8 +376,8 @@ theorem ofCkHolderSpace_mem_littleBesov_iff (hα0 : 0 < α) (hα1 : α < 1)
     mem_littleBesov_iff_memLittleHolder_and_tendsto_cocompact φ k hα0 hα1
       (u := ofCkHolderSpace F φ k α f)
 
-/-- A bounded `α`-Hölder function (`0 < α < 1`) lies in the little Hölder–Zygmund space `c^α`
-exactly when it lies in `h^{0,α}` and vanishes at infinity. -/
+/-- A bounded {lean}`α`-Hölder function ($`0 < \alpha < 1`) lies in the little Hölder–Zygmund space
+$`c^{\alpha}` exactly when it lies in $`h^{0,\alpha}` and vanishes at infinity. -/
 theorem ofHolderSpace_mem_littleBesov_iff (hα0 : 0 < α) (hα1 : α < 1) (f : HolderSpace α E F) :
     ofHolderSpace F φ α f ∈ littleBesov F φ α ∞ ↔
       f ∈ HolderSpace.littleHolder α E F ∧ Tendsto f (cocompact E) (𝓝 0) := by

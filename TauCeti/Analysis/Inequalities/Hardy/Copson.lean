@@ -13,38 +13,43 @@ import TauCeti.Analysis.MeanInequalities.Holder
 import TauCeti.Analysis.SpecialFunctions.Pow.Absorb
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Copson's inequality for tails of series
 
-For `p > 1` and a sequence `a` in `ℝ≥0∞`, the tails `Tₙ = ∑_{k ≥ n} a k` satisfy Copson's
-inequality
+For $`p > 1` and a sequence $`a` in $`\mathbb{R}\ge0\infty`, the tails $`T_n = \sum_{k \ge n} a k`
+satisfy Copson's inequality
 
-`∑ₙ Tₙ ^ p ≤ p ^ p ∑ₙ ((n + 1) aₙ) ^ p`,
+$`\sum_n T_n^p \le p^p \sum_n ((n + 1) a_n)^p`,
 
-with strict inequality when `a ≠ 0` and the right side is finite. The indices start at `0`, so
-`n + 1` is the index from `1` of the source.
+with strict inequality when $`a \ne 0` and the right side is finite. The indices start at $`0`, so
+$`n + 1` is the index from $`1` of the source.
 
 ## Main results
 
-* `TauCeti.tsum_copson_le`: Copson's inequality for every sequence in `ℝ≥0∞`, for `p ≥ 1`.
-* `TauCeti.tsum_copson_lt`: the strict inequality for nonzero `a` with finite right side.
+* {forward}`TauCeti.tsum_copson_le`: Copson's inequality for every sequence in
+  $`\mathbb{R}\ge0\infty`, for $`p \ge 1`.
+* {forward}`TauCeti.tsum_copson_lt`: the strict inequality for nonzero $`a` with finite right side.
 
 ## Proof route
 
 Duality with Hardy's inequality (Hardy–Littlewood–Pólya, pp. 246–247). Summation by parts
-(`ENNReal.tsum_mul_tsum_add_eq_tsum_sum_range_mul`) turns `∑ₙ uₙ Tₙ` into
-`∑ₘ (∑_{n ≤ m} uₙ) aₘ`, which Hölder's inequality bounds by `(∑ ((m + 1) aₘ) ^ p) ^ (1 / p)` times
-the `ℓ^q` norm of the Hardy averages of `u`, `q = p / (p - 1)`; Hardy's inequality
-`TauCeti.tsum_hardy_lt` for the exponent `q` bounds that norm by `p ‖u‖_q`. The `ℓ^p` duality
-`ENNReal.rpow_tsum_le_of_forall_tsum_mul_le` then gives the non-strict inequality. For the strict
-one, take `u = T ^ (p - 1)`: with `S = ∑ Tₙ ^ p` and `C = ∑ ((n + 1) aₙ) ^ p`, the strict Hardy
-inequality gives `S < p C ^ (1 / p) S ^ (1 - 1 / p)`, and the factor `S ^ (1 - 1 / p)` is absorbed
-(`ENNReal.lt_rpow_mul_of_lt_mul_rpow_mul_rpow`).
+({name}`ENNReal.tsum_mul_tsum_add_eq_tsum_sum_range_mul`) turns $`\sum_n u_n T_n` into
+$`\sum_m \left(\sum_{n \le m} u_n\right) a_m`, which Hölder's inequality bounds by
+$`\left(\sum ((m + 1) a_m)^p\right)^{1 / p}` times the $`\mathcal{l}^q` norm of the Hardy averages
+of $`u`, $`q = p / (p - 1)`; Hardy's inequality {name}`TauCeti.tsum_hardy_lt` for the exponent $`q`
+bounds that norm by $`p \|u\|_q`. The $`\mathcal{l}^p` duality
+{name}`ENNReal.rpow_tsum_le_of_forall_tsum_mul_le` then gives the non-strict inequality. For the
+strict one, take $`u = T^{p - 1}`: with $`S = \sum T_n^p` and $`C = \sum ((n + 1) a_n)^p`, the
+strict Hardy inequality gives $`S < p C^{1 / p} S^{1 - 1 / p}`, and the factor $`S^{1 - 1 / p}` is
+absorbed ({name}`ENNReal.lt_rpow_mul_of_lt_mul_rpow_mul_rpow`).
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorem 331, p. 246, and its proof, pp. 246–247.
 -/
 
@@ -55,8 +60,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Pairing `u` with the tails of `a` is at most the `ℓᵖ` norm of `((n + 1) aₙ)` times the
-`ℓ^q` norm of the Hardy averages of `u`, for conjugate exponents `p` and `q`. -/
+/-- Pairing {lean}`u` with the tails of {lean}`a` is at most the $`\mathcal{l}^p` norm of
+$`((n + 1) a_n)` times the $`\mathcal{l}^q` norm of the Hardy averages of {lean}`u`, for conjugate
+exponents {lean}`p` and {lean}`q`. -/
 private theorem tsum_mul_tail_le {p q : ℝ} (hpq : p.HolderConjugate q) (u a : ℕ → ℝ≥0∞) :
     ∑' n, u n * ∑' k, a (n + k) ≤ (∑' n : ℕ, (((n : ℝ≥0∞) + 1) * a n) ^ p) ^ (1 / p) *
       (∑' n : ℕ, ((∑ k ∈ range (n + 1), u k) / ((n : ℝ≥0∞) + 1)) ^ q) ^ (1 / q) := by
@@ -65,8 +71,8 @@ private theorem tsum_mul_tail_le {p q : ℝ} (hpq : p.HolderConjugate q) (u a : 
   rw [mul_comm (_ + 1) (a m), mul_assoc, ENNReal.mul_div_cancel (by positivity) (by simp),
     mul_comm]
 
-/-- **Copson's inequality.** For `p ≥ 1` and every sequence `a` in `ℝ≥0∞`, the tails satisfy
-`∑ₙ (∑_{k ≥ n} a k) ^ p ≤ p ^ p ∑ₙ ((n + 1) aₙ) ^ p`. -/
+/-- *Copson's inequality.* For $`p \ge 1` and every sequence {lean}`a` in $`\mathbb{R}\ge0\infty`,
+the tails satisfy $`\sum_n \left(\sum_{k \ge n} a(k)\right)^p \le p^p \sum_n ((n + 1) a_n)^p`. -/
 theorem tsum_copson_le {p : ℝ} (hp : 1 ≤ p) (a : ℕ → ℝ≥0∞) :
     ∑' n : ℕ, (∑' k, a (n + k)) ^ p ≤
       ENNReal.ofReal (p ^ p) * ∑' n : ℕ, (((n : ℝ≥0∞) + 1) * a n) ^ p := by
@@ -97,8 +103,9 @@ theorem tsum_copson_le {p : ℝ} (hp : 1 ≤ p) (a : ℕ → ℝ≥0∞) :
   rwa [ENNReal.rpow_inv_le_iff hp0, ENNReal.mul_rpow_of_nonneg _ _ hp0.le,
     ENNReal.rpow_inv_rpow hp0.ne', ENNReal.ofReal_rpow_of_nonneg hp0.le hp0.le] at h
 
-/-- **Copson's inequality, strict form.** For `p > 1` and a nonzero sequence `a` in `ℝ≥0∞` with
-`∑ₙ ((n + 1) aₙ) ^ p < ∞`, `∑ₙ (∑_{k ≥ n} a k) ^ p < p ^ p ∑ₙ ((n + 1) aₙ) ^ p`. -/
+/-- *Copson's inequality, strict form.* For $`p > 1` and a nonzero sequence {lean}`a` in
+$`\mathbb{R}\ge0\infty` with $`\sum_n ((n + 1) a_n)^p < \infty`,
+$`\sum_n \left(\sum_{k \ge n} a(k)\right)^p < p^p \sum_n ((n + 1) a_n)^p`. -/
 theorem tsum_copson_lt {p : ℝ} (hp : 1 < p) {a : ℕ → ℝ≥0∞}
     (ha : ∑' n : ℕ, (((n : ℝ≥0∞) + 1) * a n) ^ p ≠ ⊤) (ha0 : a ≠ 0) :
     ∑' n : ℕ, (∑' k, a (n + k)) ^ p <

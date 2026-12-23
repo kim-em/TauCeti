@@ -15,78 +15,90 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.FDerivApply
 import TauCeti.Analysis.Distribution.Order
 import TauCeti.Analysis.Distribution.Support
 import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy transform of a distribution on the real line
 
-Let `u` be a complex-valued distribution on an open set `Ω ⊆ ℝ` and `χ` a real test function on
-`Ω`. The **Cauchy transform** of `u` with cutoff `χ` is
+Let $`u` be a complex-valued distribution on an open set $`\Omega \subseteq \mathbb{R}` and $`\chi`
+a real test function on $`\Omega`. The *Cauchy transform* of $`u` with cutoff $`\chi` is
 
-`C(z) = (2πi)⁻¹ ⟨u_t, χ(t) / (t - z)⟩`, `z ∉ ℝ`,
+$`C(z) = (2\pi i)^{-1} \langle u_t, \chi(t) / (t - z)\rangle`, $`z \notin \mathbb{R}`,
 
-where `u` is paired with the complex test function `t ↦ χ(t) / (t - z)` through its complex-linear
-extension `Distribution.complexPairing`. When `u` has compact support and `χ` equals one near it,
-`C` is the classical representative of `u` as a one-dimensional hyperfunction: `u` is the
-difference of the boundary values of `C` from the upper and the lower half-plane. This file
-proves the facts about `C` that do not involve boundary values:
+where $`u` is paired with the complex test function $`t \mapsto \chi(t) / (t - z)` through its
+complex-linear extension {name}`Distribution.complexPairing`. When $`u` has compact support and
+$`\chi` equals one near it, $`C` is the classical representative of $`u` as a one-dimensional
+hyperfunction: $`u` is the difference of the boundary values of $`C` from the upper and the lower
+half-plane. This file proves the facts about $`C` that do not involve boundary values:
 
-* `C` is holomorphic on `ℂ ∖ ℝ`, with derivative `(2πi)⁻¹ ⟨u_t, χ(t) / (t - z)²⟩`;
-* `C` extends holomorphically across every real open set `V` disjoint from
-  `dsupport u ∩ tsupport χ`, so its hyperfunction class vanishes on `V`;
-* `C` depends only on the germ of `χ` along the support of `u`, so for compactly supported `u` it
-  does not depend on the choice of a cutoff equal to one near the support;
-* `C` is complex-linear in `u` and additive in `χ`;
-* `C` commutes with restriction of `u` to an open subset, and the extension by zero of `χ u` has
-  the same transform as `u` with cutoff `χ`;
-* for the Dirac distribution at `a`, `C(z) = (2πi)⁻¹ χ(a) / (a - z)`; in particular
-  `C(z) = -(2πiz)⁻¹` for `δ₀` and `χ(0) = 1`.
+* $`C` is holomorphic on $`\mathbb{C} \setminus \mathbb{R}`, with derivative
+  $`(2\pi i)^{-1} \langle u_t, \chi(t) / (t - z)^2\rangle`;
+* $`C` extends holomorphically across every real open set $`V` disjoint from
+  $`\operatorname{dsupport}(u) \cap \operatorname{tsupport}(\chi)`, so its hyperfunction class
+  vanishes on $`V`;
+* $`C` depends only on the germ of $`\chi` along the support of $`u`, so for compactly supported
+  $`u` it does not depend on the choice of a cutoff equal to one near the support;
+* $`C` is complex-linear in $`u` and additive in $`\chi`;
+* $`C` commutes with restriction of $`u` to an open subset, and the extension by zero of $`\chi u`
+  has the same transform as $`u` with cutoff $`\chi`;
+* for the Dirac distribution at $`a`, $`C(z) = (2\pi i)^{-1} \chi(a) / (a - z)`; in particular
+  $`C(z) = -(2\pi i z)^{-1}` for $`\delta_0` and $`\chi(0) = 1`.
 
-For a measure `μ` on `ℝ`, the analogous transform `∫ (t - z)⁻¹ dμ(t)` without cutoff is Mathlib's
-`MeasureTheory.resolventTransform` (the Stieltjes transform). A distribution need not be a measure,
-and it can only be paired with the kernel after the kernel is cut off to a test function.
+For a measure $`\mu` on $`\mathbb{R}`, the analogous transform $`\int (t - z)^{-1} \, d\mu(t)`
+without cutoff is Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Measure.ResolventTransform")}`MeasureTheory.resolventTransform`
+(the Stieltjes transform). A distribution need not be a measure, and it can only be paired with the
+kernel after the kernel is cut off to a test function.
 
-Extended by zero to `ℝ`, the Cauchy transform is a holomorphic section over `ℂ ∖ ℝ` in
-the ambient-function encoding of `TauCeti/Analysis/Hyperfunction/OneDimensional.lean`
-(`Distribution.cauchyTransform_mem_holomorphicSections`).
+Extended by zero to $`\mathbb{R}`, the Cauchy transform is a holomorphic section over
+$`\mathbb{C} \setminus \mathbb{R}` in the ambient-function encoding of
+{module}`TauCeti.Analysis.Hyperfunction.OneDimensional`
+({forward}`Distribution.cauchyTransform_mem_holomorphicSections`).
 
 ## Holomorphy
 
-The kernel `t ↦ χ(t) / (t - z)` is a test function for every `z ∈ ℂ` off the real support
-`tsupport χ`, real or not, and its pairing with `u` is holomorphic in `z` there. The difference
-quotients of the kernels converge in every `C^k` norm. To see this uniformly in the derivatives,
-the kernel is multiplied by a bump in `z` that equals one near a given point `z₀ ∉ tsupport χ` and
-vanishes near `tsupport χ`. The product is a smooth compactly supported function
-of `(z, t)`, so all `t`-derivatives of its first-order Taylor remainder in `z` are `o(|h|)`
-uniformly in `t` (`HasCompactSupport.exists_norm_iteratedFDeriv_prod_right_sub_sub_le`). Since `u`
-has finite order on the support of `χ` (`Distribution.exists_norm_complexPairing_le`), its pairing
-with the remainder is `o(|h|)` as well.
+The kernel $`t \mapsto \chi(t) / (t - z)` is a test function for every $`z \in \mathbb{C}` off the
+real support $`\operatorname{tsupport}(\chi)`, real or not, and its pairing with $`u` is holomorphic
+in $`z` there. The difference quotients of the kernels converge in every $`C^k` norm. To see this
+uniformly in the derivatives, the kernel is multiplied by a bump in $`z` that equals one near a
+given point $`z_0 \notin \operatorname{tsupport}(\chi)` and vanishes near
+$`\operatorname{tsupport}(\chi)`. The product is a smooth compactly supported function of $`(z, t)`,
+so all $`t`-derivatives of its first-order Taylor remainder in $`z` are $`o(|h|)` uniformly in $`t`
+({name}`HasCompactSupport.exists_norm_iteratedFDeriv_prod_right_sub_sub_le`). Since $`u` has finite
+order on the support of $`\chi` ({name}`Distribution.exists_norm_complexPairing_le`), its pairing
+with the remainder is $`o(|h|)` as well.
 
-Near a real point outside `dsupport u` the cutoff can be changed, without changing `C`, to one that
-vanishes near the point. The pairing with the modified kernel then continues `C` holomorphically
-across that point, and these local continuations glue (`TauCeti.Hyperfunction.throughReal_iSup`).
+Near a real point outside $`\operatorname{dsupport}(u)` the cutoff can be changed, without changing
+$`C`, to one that vanishes near the point. The pairing with the modified kernel then continues $`C`
+holomorphically across that point, and these local continuations glue
+({name}`TauCeti.Hyperfunction.throughReal_iSup`).
 
 ## Main declarations
 
-* `TestFunction.cauchyKernel χ k hz`: the complex test function `t ↦ χ(t) / (t - z) ^ k`
-  for `z` off the real support of `χ`.
-* `Distribution.cauchyTransform u χ`: the Cauchy transform, extended by zero to `ℝ`.
-* `Distribution.hasDerivAt_cauchyTransform`: its complex derivative off `ℝ`.
-* `Distribution.cauchyTransform_mem_holomorphicSections`: it is a holomorphic section
-  over `ℂ ∖ ℝ`.
-* `Distribution.cauchyTransform_congr`: independence of the cutoff near the support.
-* `Distribution.cauchyTransform_restrictCLM`, `Distribution.cauchyTransform_cutoffCLM`:
-  restriction and extension by zero.
-* `Distribution.cauchyTransform_mem_throughReal`: holomorphic extension across the real points
-  off `dsupport u ∩ tsupport χ`.
-* `Distribution.cauchyTransform_sub_mem_throughReal`: cutoffs that agree near the points of `V`
-  in `dsupport u` give the same class in `O(ℂ ∖ ℝ) / O(W(V))`.
-* `Distribution.cauchyTransform_delta`: the transform of a Dirac distribution.
+* {name}`TestFunction.cauchyKernel` applied to χ, k and hz: the complex test function
+  $`t \mapsto \chi(t) / (t - z)^k` for $`z` off the real support of $`\chi`.
+* {forward_lean}`Distribution.cauchyTransform u χ`: the Cauchy transform, extended by zero to
+  $`\mathbb{R}`.
+* {forward}`Distribution.hasDerivAt_cauchyTransform`: its complex derivative off $`\mathbb{R}`.
+* {forward}`Distribution.cauchyTransform_mem_holomorphicSections`: it is a holomorphic section
+  over $`\mathbb{C} \setminus \mathbb{R}`.
+* {forward}`Distribution.cauchyTransform_congr`: independence of the cutoff near the support.
+* {forward}`Distribution.cauchyTransform_restrictCLM`,
+  {forward}`Distribution.cauchyTransform_cutoffCLM`: restriction and extension by zero.
+* {forward}`Distribution.cauchyTransform_mem_throughReal`: holomorphic extension across the real
+  points off $`\operatorname{dsupport}(u) \cap \operatorname{tsupport}(\chi)`.
+* {forward}`Distribution.cauchyTransform_sub_mem_throughReal`: cutoffs that agree near the points of
+  $`V` in $`\operatorname{dsupport}(u)` give the same class in
+  $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(V))`.
+* {forward}`Distribution.cauchyTransform_delta`: the transform of a Dirac distribution.
 
 ## References
 
-* H. Komatsu, *An introduction to the theory of hyperfunctions*, in *Hyperfunctions and
+* H. Komatsu, _An introduction to the theory of hyperfunctions_, in *Hyperfunctions and
   pseudo-differential equations*, Lecture Notes in Mathematics 287 (1973), 3–40, §1.
-* L. Hörmander, *The analysis of linear partial differential operators I*, §3.1 and §9.1.
+* L. Hörmander, _The analysis of linear partial differential operators I_, §3.1 and §9.1.
 -/
 
 public section
@@ -100,10 +112,11 @@ variable {Ω : Opens ℝ}
 
 namespace TestFunction
 
-/-- For a real test function `χ`, a natural number `k` and a point `z ∈ ℂ` off the real support
-of `χ`, the complex test function `t ↦ χ(t) / (t - z) ^ k`. For `k = 1` this is the cutoff Cauchy
-kernel. Every non-real `z` is admissible (`Complex.notMem_image_ofReal_of_im_ne_zero`), and so is
-every real `z` outside `tsupport χ`. -/
+/-- For a real test function {lean}`χ`, a natural number {lean}`k` and a point $`z \in \mathbb{C}`
+off the real support of {lean}`χ`, the complex test function $`t \mapsto \chi(t) / (t - z)^k`. For
+$`k = 1` this is the cutoff Cauchy kernel. Every non-real {lean}`z` is admissible
+({name}`Complex.notMem_image_ofReal_of_im_ne_zero`), and so is every real {lean}`z` outside
+{lean}`tsupport χ`. -/
 def cauchyKernel (χ : 𝓓(Ω, ℝ)) (k : ℕ) {z : ℂ} (hz : z ∉ ((↑) : ℝ → ℂ) '' tsupport χ) :
     𝓓(Ω, ℂ) where
   toFun t := (χ t : ℂ) * (((t : ℂ) - z) ^ k)⁻¹
@@ -128,8 +141,10 @@ end TestFunction
 
 namespace Distribution
 
-/-- The **Cauchy transform** of a complex-valued distribution `u` on an open set `Ω ⊆ ℝ`, with
-cutoff `χ`: the function `z ↦ (2πi)⁻¹ ⟨u_t, χ(t) / (t - z)⟩` on `ℂ ∖ ℝ`, extended by zero to `ℝ`.
+/-- The *Cauchy transform* of a complex-valued distribution {lean}`u` on an open set
+$`\Omega \subseteq \mathbb{R}`, with cutoff {lean}`χ`: the function
+$`z \mapsto (2\pi i)^{-1} \langle u_t, \chi(t) / (t - z)\rangle` on
+$`\mathbb{C} \setminus \mathbb{R}`, extended by zero to $`\mathbb{R}`.
 -/
 def cauchyTransform (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ)) (z : ℂ) : ℂ :=
   (2 * π * I)⁻¹ * if hz : z.im ≠ 0 then
@@ -147,8 +162,8 @@ theorem cauchyTransform_of_im_eq_zero (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ)) 
 
 /-! ### Holomorphy -/
 
-/-- The kernel `(z, t) ↦ ρ(z) χ(t) / (t - z)`, cut off by a bump `ρ` in `z` whose support avoids
-the real support of `χ`, is smooth with compact support. -/
+/-- The kernel $`(z, t) \mapsto \rho(z) \chi(t) / (t - z)`, cut off by a bump {lean}`ρ` in {lean}`z`
+whose support avoids the real support of {lean}`χ`, is smooth with compact support. -/
 private theorem contDiff_hasCompactSupport_bump_mul_cauchyKernel (χ : 𝓓(Ω, ℝ)) {z : ℂ}
     (ρ : ContDiffBump z) (hρ : Disjoint (closedBall z ρ.rOut) (((↑) : ℝ → ℂ) '' tsupport χ)) :
     ContDiff ℝ ∞ (fun q : ℂ × ℝ ↦ (ρ q.1 : ℂ) * ((χ q.2 : ℂ) * ((q.2 : ℂ) - q.1)⁻¹)) ∧
@@ -179,8 +194,8 @@ private theorem contDiff_hasCompactSupport_bump_mul_cauchyKernel (χ : 𝓓(Ω, 
       simp
     · simp [image_eq_zero_of_notMem_tsupport hq]
 
-/-- The real derivative of `(w, t) ↦ χ(t) / (t - w)` at a point `(z, t)` where it is
-differentiable, in the direction `(h, 0)`, is `h χ(t) / (t - z)²`. -/
+/-- The real derivative of $`(w, t) \mapsto \chi(t) / (t - w)` at a point $`(z, t)` where it is
+differentiable, in the direction $`(h, 0)`, is $`h \chi(t) / (t - z)^2`. -/
 private theorem fderiv_cauchyKernel_apply_inl (χ : 𝓓(Ω, ℝ)) {z : ℂ}
     (hz : z ∉ ((↑) : ℝ → ℂ) '' tsupport χ) (t : ℝ)
     (hG : DifferentiableAt ℝ (fun q : ℂ × ℝ ↦ (χ q.2 : ℂ) * ((q.2 : ℂ) - q.1)⁻¹) (z, t))
@@ -203,9 +218,10 @@ private theorem fderiv_cauchyKernel_apply_inl (χ : 𝓓(Ω, ℝ)) {z : ℂ}
   have := congrArg (fun L : ℂ →L[ℝ] ℂ ↦ L h) huniq
   simpa [cauchyKernel_apply, div_eq_mul_inv, mul_comm] using this
 
-/-- Around a point `z` off the real support of `χ`, the Cauchy kernels `t ↦ χ(t) / (t - w)` with
-`w` near `z` are the slices of one smooth compactly supported function `g` of `(w, t)`, whose
-derivative in `w` at `z` is given by the squared kernel. -/
+/-- Around a point {lean}`z` off the real support of {lean}`χ`, the Cauchy kernels
+$`t \mapsto \chi(t) / (t - w)` with $`w` near {lean}`z` are the slices of one smooth compactly
+supported function $`g` of $`(w, t)`, whose derivative in $`w` at {lean}`z` is given by the squared
+kernel. -/
 private theorem exists_contDiff_slice_eq_cauchyKernel (χ : 𝓓(Ω, ℝ)) {z : ℂ}
     (hz : z ∉ ((↑) : ℝ → ℂ) '' tsupport χ) :
     ∃ g : ℂ × ℝ → ℂ, ContDiff ℝ ∞ g ∧ HasCompactSupport g ∧ ∃ r > 0,
@@ -236,14 +252,16 @@ private theorem exists_contDiff_slice_eq_cauchyKernel (χ : 𝓓(Ω, ℝ)) {z : 
       ((hgs.differentiable (by simp) (z, t)).congr_of_eventuallyEq hloc.symm) h
 
 open scoped Classical in
-/-- The pairing `w ↦ ⟨u_t, χ(t) / (t - w)⟩` at the points `w` off the real support of `χ`,
-extended by zero. On `ℂ ∖ ℝ` it is `2πi` times the Cauchy transform. -/
+/-- The pairing $`w \mapsto \langle u_t, \chi(t) / (t - w)\rangle` at the points {lean}`w` off the
+real support of {lean}`χ`, extended by zero. On $`\mathbb{C} \setminus \mathbb{R}` it is $`2\pi i`
+times the Cauchy transform. -/
 private def cauchyPairing (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ)) (w : ℂ) : ℂ :=
   if hw : w ∉ ((↑) : ℝ → ℂ) '' tsupport χ then u.complexPairing (cauchyKernel χ 1 hw) else 0
 
-/-- **Holomorphy of the pairing with the Cauchy kernel.** The map
-`z ↦ ⟨u_t, χ(t) / (t - z)⟩` is complex differentiable at every point `z` off the real support of
-`χ`, with derivative `⟨u_t, χ(t) / (t - z)²⟩`. -/
+/-- *Holomorphy of the pairing with the Cauchy kernel.* The map
+$`z \mapsto \langle u_t, \chi(t) / (t - z)\rangle` is complex differentiable at every point
+{lean}`z` off the real support of {lean}`χ`, with derivative
+$`\langle u_t, \chi(t) / (t - z)^2\rangle`. -/
 private theorem hasDerivAt_cauchyPairing (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ)) {z : ℂ}
     (hz : z ∉ ((↑) : ℝ → ℂ) '' tsupport χ) :
     HasDerivAt (cauchyPairing u χ) (u.complexPairing (cauchyKernel χ 2 hz)) z := by
@@ -279,14 +297,15 @@ private theorem hasDerivAt_cauchyPairing (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ
     simp only [R, cauchyPairing, hS _ hhd, hz, not_false_eq_true, ↓reduceDIte]
     simp
 
-/-- On `ℂ ∖ ℝ` the Cauchy transform is `(2πi)⁻¹` times the pairing with the Cauchy kernel. -/
+/-- On $`\mathbb{C} \setminus \mathbb{R}` the Cauchy transform is $`(2\pi i)^{-1}` times the pairing
+with the Cauchy kernel. -/
 private theorem cauchyTransform_eq_cauchyPairing (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ)) {z : ℂ}
     (hz : z.im ≠ 0) : cauchyTransform u χ z = (2 * π * I)⁻¹ * cauchyPairing u χ z := by
   simp [cauchyTransform_of_im_ne_zero u χ hz, cauchyPairing,
     notMem_image_ofReal_of_im_ne_zero hz]
 
-/-- **The Cauchy transform is holomorphic off the real line**, with derivative
-`(2πi)⁻¹ ⟨u_t, χ(t) / (t - z)²⟩`. -/
+/-- *The Cauchy transform is holomorphic off the real line*, with derivative
+$`(2\pi i)^{-1} \langle u_t, \chi(t) / (t - z)^2\rangle`. -/
 theorem hasDerivAt_cauchyTransform (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ)) {z : ℂ} (hz : z.im ≠ 0) :
     HasDerivAt (cauchyTransform u χ)
       ((2 * π * I)⁻¹ * u.complexPairing
@@ -300,7 +319,8 @@ theorem differentiableOn_cauchyTransform (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ
   (hasDerivAt_cauchyTransform u χ (mem_nonRealOpen_iff.1 hz)).differentiableAt
     |>.differentiableWithinAt
 
-/-- The Cauchy transform, extended by zero to `ℝ`, is a holomorphic section over `ℂ ∖ ℝ`. -/
+/-- The Cauchy transform, extended by zero to $`\mathbb{R}`, is a holomorphic section over
+$`\mathbb{C} \setminus \mathbb{R}`. -/
 theorem cauchyTransform_mem_holomorphicSections (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ)) :
     cauchyTransform u χ ∈ holomorphicSections nonRealOpen :=
   mem_holomorphicSections_iff.2 ⟨differentiableOn_cauchyTransform u χ, fun _ hz ↦
@@ -308,9 +328,9 @@ theorem cauchyTransform_mem_holomorphicSections (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(
 
 /-! ### Cutoff independence, linearity and the Dirac distribution -/
 
-/-- **Independence of the cutoff.** The Cauchy transform depends only on the germ of the cutoff
-along the support of `u`: two cutoffs that agree near `dsupport u`, such as two cutoffs equal to
-one near a compact support, give the same transform. -/
+/-- *Independence of the cutoff.* The Cauchy transform depends only on the germ of the cutoff along
+the support of {lean}`u`: two cutoffs that agree near {lean}`dsupport u`, such as two cutoffs equal
+to one near a compact support, give the same transform. -/
 theorem cauchyTransform_congr (u : 𝓓'(Ω, ℂ)) {χ₁ χ₂ : 𝓓(Ω, ℝ)}
     (h : (χ₁ : ℝ → ℝ) =ᶠ[𝓝ˢ (dsupport u)] χ₂) :
     cauchyTransform u χ₁ = cauchyTransform u χ₂ := by
@@ -361,9 +381,9 @@ theorem cauchyTransform_sub_right (u : 𝓓'(Ω, ℂ)) (χ₁ χ₂ : 𝓓(Ω, �
     cauchyTransform u (χ₁ - χ₂) = cauchyTransform u χ₁ - cauchyTransform u χ₂ := by
   rw [eq_sub_iff_add_eq, ← cauchyTransform_add_right, sub_add_cancel]
 
-/-- **Restriction.** For a distribution `u` on `Ω` and a cutoff `χ` on `Ω' ⊆ Ω`, the Cauchy
-transform of the restriction `u|_{Ω'}` with cutoff `χ` is the Cauchy transform of `u` with the
-extension of `χ` by zero. -/
+/-- *Restriction.* For a distribution {lean}`u` on {lean}`Ω` and a cutoff {lean}`χ` on
+$`\Omega' \subseteq \Omega`, the Cauchy transform of the restriction $`u|_{\Omega'}` with cutoff
+{lean}`χ` is the Cauchy transform of {lean}`u` with the extension of {lean}`χ` by zero. -/
 @[simp]
 theorem cauchyTransform_restrictCLM {Ω' : Opens ℝ} (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω', ℝ)) :
     cauchyTransform (restrictCLM u) χ = cauchyTransform u (monoCLM ℝ χ) := by
@@ -376,10 +396,11 @@ theorem cauchyTransform_restrictCLM {Ω' : Opens ℝ} (u : 𝓓'(Ω, ℂ)) (χ :
     by_cases h : Ω' ≤ Ω <;> simp [h]
   · simp [cauchyTransform_of_im_eq_zero _ _ (not_not.1 hz)]
 
-/-- **Extension by zero.** Let `u` be a distribution and `χ` a cutoff on `Ω`. The distribution
-`φ ↦ u (χ φ)` on an open set `Ω'` (`Distribution.cutoffCLM`), such as the extension by zero of
-`χ u` to `ℝ`, has, with any cutoff `ρ` equal to one where `χ` does not vanish, the Cauchy transform
-of `u` with cutoff `χ`. -/
+/-- *Extension by zero.* Let {lean}`u` be a distribution and {lean}`χ` a cutoff on {lean}`Ω`. The
+distribution $`\varphi \mapsto u(\chi \varphi)` on an open set {lean}`Ω'`
+({name}`Distribution.cutoffCLM`), such as the extension by zero of $`\chi u` to $`\mathbb{R}`, has,
+with any cutoff {lean}`ρ` equal to one where {lean}`χ` does not vanish, the Cauchy transform of
+{lean}`u` with cutoff {lean}`χ`. -/
 theorem cauchyTransform_cutoffCLM {Ω' : Opens ℝ} (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ))
     {ρ : 𝓓(Ω', ℝ)} (hρ : EqOn ρ 1 (Function.support χ)) :
     cauchyTransform (cutoffCLM χ.contDiff (inter_subset_left.trans χ.tsupport_subset) u) ρ =
@@ -395,15 +416,16 @@ theorem cauchyTransform_cutoffCLM {Ω' : Opens ℝ} (u : 𝓓'(Ω, ℂ)) (χ : �
     · simp [hρ ht, div_eq_mul_inv]
   · simp [cauchyTransform_of_im_eq_zero _ _ (not_not.1 hz)]
 
-/-- The Cauchy transform of the Dirac distribution at `a` is `(2πi)⁻¹ χ(a) / (a - z)`. -/
+/-- The Cauchy transform of the Dirac distribution at {lean}`a` is
+$`(2\pi i)^{-1} \chi(a) / (a - z)`. -/
 theorem cauchyTransform_delta (a : ℝ) (χ : 𝓓(Ω, ℝ)) {z : ℂ} (hz : z.im ≠ 0) :
     cauchyTransform (mapCLM ofRealCLM (delta a : 𝓓'(Ω, ℝ))) χ z =
       (2 * π * I)⁻¹ * (χ a / ((a : ℂ) - z)) := by
   rw [cauchyTransform_of_im_ne_zero _ χ hz, complexPairing_mapCLM_ofRealCLM_delta]
   simp only [cauchyKernel_apply, pow_one]
 
-/-- **The normalization of the Cauchy transform.** For a cutoff with `χ(0) = 1`, the Cauchy
-transform of `δ₀` is `-(2πiz)⁻¹` on both half-planes. -/
+/-- *The normalization of the Cauchy transform.* For a cutoff with $`\chi(0) = 1`, the Cauchy
+transform of $`\delta_0` is $`-(2\pi i z)^{-1}` on both half-planes. -/
 theorem cauchyTransform_delta_zero {χ : 𝓓(Ω, ℝ)} (hχ : χ 0 = 1) {z : ℂ} (hz : z.im ≠ 0) :
     cauchyTransform (mapCLM ofRealCLM (delta 0 : 𝓓'(Ω, ℝ))) χ z = -(2 * π * I * z)⁻¹ := by
   rw [cauchyTransform_delta 0 χ hz, hχ]
@@ -412,8 +434,9 @@ theorem cauchyTransform_delta_zero {χ : 𝓓(Ω, ℝ)} (hχ : χ 0 = 1) {z : �
 
 /-! ### Extension across the real points off the support -/
 
-/-- On `W(U)` for an open `U ⊆ ℝ` disjoint from `tsupport χ`, the pairing with the Cauchy kernel is
-defined and holomorphic, so the Cauchy transform extends holomorphically across `U`. -/
+/-- On $`W(U)` for an open $`U \subseteq \mathbb{R}` disjoint from {lean}`tsupport χ`, the pairing
+with the Cauchy kernel is defined and holomorphic, so the Cauchy transform extends holomorphically
+across {lean}`U`. -/
 private theorem cauchyTransform_mem_throughReal_of_disjoint_tsupport (u : 𝓓'(Ω, ℂ))
     (χ : 𝓓(Ω, ℝ)) {U : Opens ℝ} (hU : Disjoint (U : Set ℝ) (tsupport χ)) :
     ⟨cauchyTransform u χ, cauchyTransform_mem_holomorphicSections u χ⟩ ∈ throughReal U := by
@@ -431,8 +454,8 @@ private theorem cauchyTransform_mem_throughReal_of_disjoint_tsupport (u : 𝓓'(
   · rw [indicator_of_mem (nonRealOpen_le_complexNeighborhood U hz)]
     exact (cauchyTransform_eq_cauchyPairing u χ (mem_nonRealOpen_iff.1 hz)).symm
 
-/-- Near a real point `t₀` outside `dsupport u ∩ tsupport χ`, the cutoff `χ` can be replaced by
-one vanishing near `t₀` without changing the Cauchy transform. -/
+/-- Near a real point {lean}`t₀` outside {lean}`dsupport u ∩ tsupport χ`, the cutoff {lean}`χ` can
+be replaced by one vanishing near {lean}`t₀` without changing the Cauchy transform. -/
 private theorem exists_cauchyTransform_eq_and_notMem_tsupport (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ))
     {t₀ : ℝ} (ht₀ : t₀ ∉ dsupport u ∩ tsupport χ) :
     ∃ χ' : 𝓓(Ω, ℝ), cauchyTransform u χ' = cauchyTransform u χ ∧ t₀ ∉ tsupport χ' := by
@@ -455,10 +478,12 @@ private theorem exists_cauchyTransform_eq_and_notMem_tsupport (u : 𝓓'(Ω, ℂ
     filter_upwards [ball_mem_nhds t₀ (by positivity : 0 < r / 4)] with t ht
     simp [hβ, β.one_of_mem_closedBall (ball_subset_closedBall ht)]
 
-/-- **The Cauchy transform extends across the real points off the support.** If an open set
-`V ⊆ ℝ` does not meet `dsupport u ∩ tsupport χ`, the Cauchy transform of `u` with cutoff `χ`
-extends holomorphically from `ℂ ∖ ℝ` across `V`, that is, to `W(V) = ℂ ∖ (ℝ ∖ V)`. Equivalently,
-its class in the space `O(ℂ ∖ ℝ) / O(W(V))` of hyperfunctions on `V` is zero. -/
+/-- *The Cauchy transform extends across the real points off the support.* If an open set
+$`V \subseteq \mathbb{R}` does not meet {lean}`dsupport u ∩ tsupport χ`, the Cauchy transform of
+{lean}`u` with cutoff {lean}`χ` extends holomorphically from $`\mathbb{C} \setminus \mathbb{R}`
+across {lean}`V`, that is, to $`W(V) = \mathbb{C} \setminus (\mathbb{R} \setminus V)`. Equivalently,
+its class in the space $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(V))` of hyperfunctions on
+{lean}`V` is zero. -/
 theorem cauchyTransform_mem_throughReal (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ)) {V : Opens ℝ}
     (hV : Disjoint (V : Set ℝ) (dsupport u ∩ tsupport χ)) :
     ⟨cauchyTransform u χ, cauchyTransform_mem_holomorphicSections u χ⟩ ∈ throughReal V := by
@@ -471,8 +496,8 @@ theorem cauchyTransform_mem_throughReal (u : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℝ)
     (U := ⟨(tsupport (χ' t))ᶜ, (isClosed_tsupport _).isOpen_compl⟩) disjoint_compl_left using 2
   exact (hχ' t).symm
 
-/-- Two cutoffs that agree near the points of `V` in the support of `u` give Cauchy transforms with
-the same class in `O(ℂ ∖ ℝ) / O(W(V))`. -/
+/-- Two cutoffs that agree near the points of {lean}`V` in the support of {lean}`u` give Cauchy
+transforms with the same class in $`O(\mathbb{C} \setminus \mathbb{R}) / O(W(V))`. -/
 theorem cauchyTransform_sub_mem_throughReal (u : 𝓓'(Ω, ℂ)) {χ₁ χ₂ : 𝓓(Ω, ℝ)} {V : Opens ℝ}
     (h : (χ₁ : ℝ → ℝ) =ᶠ[𝓝ˢ ((V : Set ℝ) ∩ dsupport u)] χ₂) :
     (⟨cauchyTransform u χ₁, cauchyTransform_mem_holomorphicSections u χ₁⟩ :

@@ -9,22 +9,26 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.MetricSpace.HolderNorm
 
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder spaces
 
 This file records the carrier and canonical norm estimates for the zeroth-order global Hölder
 space. The carrier is a submodule of bounded continuous maps, using Mathlib's existing
-`MemHolder` predicate and `nnHolderNorm` seminorm.
+{name}`MemHolder` predicate and {name}`nnHolderNorm` seminorm.
 
 ## Main declarations
 
-* `TauCeti.holderNorm`: the supremum-plus-Hölder norm on bounded continuous maps;
-* `TauCeti.holderSubmodule`: the `𝕜`-submodule of bounded continuous Hölder functions;
-* `TauCeti.holderNorm_nonneg`, `TauCeti.norm_le_holderNorm`, and
-  `TauCeti.nnHolderNorm_le_holderNorm`: basic bounds;
-* `TauCeti.holderNorm_add_le`, `TauCeti.holderNorm_smul`, and
-  `TauCeti.holderNorm_sub_le_holderNorm_sub_add_holderNorm_sub`: norm estimates.
+* {forward}`TauCeti.holderNorm`: the supremum-plus-Hölder norm on bounded continuous maps;
+* {forward}`TauCeti.holderSubmodule`: the $`\mathbb{k}`-submodule of bounded continuous Hölder
+  functions;
+* {forward}`TauCeti.holderNorm_nonneg`, {forward}`TauCeti.norm_le_holderNorm`, and
+  {forward}`TauCeti.nnHolderNorm_le_holderNorm`: basic bounds;
+* {forward}`TauCeti.holderNorm_add_le`, {forward}`TauCeti.holderNorm_smul`, and
+  {forward}`TauCeti.holderNorm_sub_le_holderNorm_sub_add_holderNorm_sub`: norm estimates.
 -/
 
 public section
@@ -38,11 +42,12 @@ universe u v
 
 variable {X : Type u} {Y : Type v} [MetricSpace X] [NormedAddCommGroup Y]
 
-/-- The supremum-plus-Hölder norm on bounded continuous maps. For a map that is not `α`-Hölder,
-`nnHolderNorm` takes the junk value `0`, so this is then just the supremum norm. -/
+/-- The supremum-plus-Hölder norm on bounded continuous maps. For a map that is not
+{lean}`α`-Hölder, {name}`nnHolderNorm` takes the junk value $`0`, so this is then just the supremum
+norm. -/
 def holderNorm (α : ℝ≥0) (f : X →ᵇ Y) : ℝ := ‖f‖ + nnHolderNorm α (f : X → Y)
 
-/-- The defining formula for `holderNorm`. -/
+/-- The defining formula for {name}`holderNorm`. -/
 theorem holderNorm_def (α : ℝ≥0) (f : X →ᵇ Y) :
     holderNorm α f = ‖f‖ + nnHolderNorm α (f : X → Y) := by
   rfl
@@ -79,7 +84,7 @@ theorem holderNorm_add_le {α : ℝ≥0} (f g : X →ᵇ Y)
           (‖g‖ + (nnHolderNorm α (g : X → Y) : ℝ)) := add_add_add_comm _ _ _ _
 
 /-- Scalar homogeneity of the supremum-plus-Hölder norm, for every bounded continuous map, whether
-or not it is `α`-Hölder. -/
+or not it is {lean}`α`-Hölder. -/
 @[simp]
 theorem holderNorm_smul {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 Y] [NormSMulClass 𝕜 Y]
     {α : ℝ≥0} (c : 𝕜) (f : X →ᵇ Y) :
@@ -93,7 +98,7 @@ theorem holderNorm_smul {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 Y] [NormSM
     coe_nnNorm, mul_add]
 
 /-- Triangle inequality for the supremum-plus-Hölder norm of a difference through an intermediate
-map `g`. Only the two differences `f - g` and `g - h` need to be `α`-Hölder. -/
+map {lean}`g`. Only the two differences $`f - g` and $`g - h` need to be {lean}`α`-Hölder. -/
 theorem holderNorm_sub_le_holderNorm_sub_add_holderNorm_sub {α : ℝ≥0} (f g h : X →ᵇ Y)
     (hfg : MemHolder α ((f - g : X →ᵇ Y) : X → Y))
     (hgh : MemHolder α ((g - h : X →ᵇ Y) : X → Y)) :
@@ -103,7 +108,7 @@ theorem holderNorm_sub_le_holderNorm_sub_add_holderNorm_sub {α : ℝ≥0} (f g 
 
 variable (𝕜 : Type*) [SeminormedRing 𝕜] [Module 𝕜 Y] [IsBoundedSMul 𝕜 Y]
 
-/-- The `𝕜`-submodule of bounded continuous `α`-Hölder functions. -/
+/-- The {lean}`𝕜`-submodule of bounded continuous {lean}`α`-Hölder functions. -/
 def holderSubmodule (α : ℝ≥0) : Submodule 𝕜 (X →ᵇ Y) where
   carrier := {f | MemHolder α (f : X → Y)}
   zero_mem' := memHolder_zero
@@ -112,7 +117,7 @@ def holderSubmodule (α : ℝ≥0) : Submodule 𝕜 (X →ᵇ Y) where
 
 variable {𝕜}
 
-/-- Membership in `holderSubmodule` is exactly the global Hölder predicate. -/
+/-- Membership in {name}`holderSubmodule` is exactly the global Hölder predicate. -/
 @[simp]
 theorem mem_holderSubmodule_iff {α : ℝ≥0} (f : X →ᵇ Y) :
     f ∈ holderSubmodule 𝕜 α ↔ MemHolder α (f : X → Y) := Iff.rfl
@@ -121,12 +126,13 @@ namespace holderSubmodule
 
 variable {α : ℝ≥0}
 
-/-- An element of `holderSubmodule 𝕜 α` satisfies the global `α`-Hölder condition. -/
+/-- An element of {lean}`holderSubmodule (X := X) (Y := Y) 𝕜 α` satisfies the global
+{lean}`α`-Hölder condition. -/
 theorem memHolder (f : holderSubmodule (X := X) (Y := Y) 𝕜 α) :
     MemHolder α (f : X → Y) := f.property
 
-/-- An element of `holderSubmodule 𝕜 α` is `α`-Hölder with constant equal to its Hölder
-seminorm. -/
+/-- An element of {lean}`holderSubmodule (X := X) (Y := Y) 𝕜 α` is {lean}`α`-Hölder with constant
+equal to its Hölder seminorm. -/
 theorem holderWith (f : holderSubmodule (X := X) (Y := Y) 𝕜 α) :
     HolderWith (nnHolderNorm α (f : X → Y)) α (f : X → Y) :=
   (holderSubmodule.memHolder f).holderWith

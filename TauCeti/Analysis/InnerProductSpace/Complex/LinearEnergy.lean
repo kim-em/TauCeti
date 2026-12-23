@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.TwoDim
 
+set_option doc.verso true
+
 /-!
 # Energy and oriented area of a complex-linear map between planes
 
@@ -14,7 +16,7 @@ For a real-linear map commuting with the positive right-angle rotations, the squ
 of its differential on a rotated pair sum to twice its oriented area on that pair. The identity
 also holds for the zero map, which is the pointwise model for a branch point.
 
-Adapted from Riccardo Brasca's `ForTauCeti` formalization.
+Adapted from Riccardo Brasca's ForTauCeti formalization.
 -/
 
 public section
@@ -44,7 +46,7 @@ theorem two_mul_areaForm_map_eq_norm_sq_add_norm_sq
   ring
 
 /-- A complex-linear map between oriented Euclidean planes is weakly conformal. Its metric
-factor is the squared norm of the image of any unit vector and may be zero. If `F ≠ 0`,
+factor is the squared norm of the image of any unit vector and may be zero. If $`F \ne 0`,
 this factor is positive and the map is conformal. -/
 theorem inner_map_map_eq_norm_sq_mul_inner
     (o : Orientation ℝ V (Fin 2)) (o' : Orientation ℝ W (Fin 2))

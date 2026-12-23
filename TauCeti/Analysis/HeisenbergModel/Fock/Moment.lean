@@ -27,19 +27,19 @@ set_option doc.verso true
 # Moments on the Fock space and approximation by polynomial vectors
 
 For a Fock vector $`v \in \mathcal{F}(\varepsilon)` and $`N \in \mathbb{N}` the _moment_
-$`M_N(v) = \int (1 + \|y\|)^N |v(y)| \, d\mu(y)`, with $`\|y\|` the sup norm on $`\iota \to \mathbb{C}`, is a
-weighted $`L^1` norm with values in $`[0, \infty]`; $`v` has *finite moments* if all of them are
-finite. They play the role of Schwartz seminorms, and the vectors with finite moments form a
-subspace stable under the Heisenberg operators and the Weil representation.
+$`M_N(v) = \int (1 + \|y\|)^N |v(y)| \, d\mu(y)`, with $`\|y\|` the sup norm on
+$`\iota \to \mathbb{C}`, is a weighted $`L^1` norm with values in $`[0, \infty]`; $`v` has *finite
+moments* if all of them are finite. They play the role of Schwartz seminorms, and the vectors with
+finite moments form a subspace stable under the Heisenberg operators and the Weil representation.
 
 The moments grow at most polynomially under the Heisenberg operators and the Weil representation,
 satisfy Minkowski's inequality for Bochner integrals, and are finite on polynomial vectors. A vector
 with finite moments is approximated by polynomial vectors in all moments at once: the superposition
 $`v = \int v(y) \varrho(y) e \, dy` is truncated in the exponential series of the reproducing kernel
-$`e(x) e(y) \exp\left(\sum_i \overline{\zeta(y)_i} \, \zeta(x)_i\right)`, and dominated convergence applies. Finally a continuous
-linear form that is bounded by its differences under Heisenberg translations of size at most $`t` is
-at most $`C \|\mathcal{l}\| t^N` times the $`N`-th moment, by Taylor expansion along the Heisenberg
-derivatives of polynomial vectors and induction on $`N`.
+$`e(x) e(y) \exp\left(\sum_i \overline{\zeta(y)_i} \, \zeta(x)_i\right)`, and dominated convergence
+applies. Finally a continuous linear form that is bounded by its differences under Heisenberg
+translations of size at most $`t` is at most $`C \|\mathcal{l}\| t^N` times the $`N`-th moment, by
+Taylor expansion along the Heisenberg derivatives of polynomial vectors and induction on $`N`.
 
 ## Main definitions
 
@@ -72,15 +72,18 @@ derivatives of polynomial vectors and induction on $`N`.
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file [src/Lib/Weil/Fock/WeightedNorms.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Fock/WeightedNorms.lean) (the source's moment definition, here {forward}`TauCeti.Fock.moment`,
-its predicate of finite moments, here {forward}`TauCeti.Fock.HasFiniteMoments`, its lemma on the zeroth moment, here {forward}`TauCeti.Fock.moment_zero`,
-its moment bound under real Heisenberg operators, its bound of the extended norm by a moment,
-its finiteness of moments of polynomial vectors, its finiteness of moments of the vacuum vector,
-its Minkowski inequality for moments, here {forward}`TauCeti.Fock.moment_integral_le`, its finiteness of moments of integrals, here {forward}`TauCeti.Fock.hasFiniteMoments_integral`,
-its approximation by polynomial vectors in all moments, its moment bound under the real Weil representation,
-its derivative of composed real Heisenberg operators,
-its norm bound for real Heisenberg operators on polynomial vectors,
-its bound of a linear form by a moment from bounded Heisenberg differences).
+PBC), file
+[src/Lib/Weil/Fock/WeightedNorms.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Fock/WeightedNorms.lean)
+(the source's moment definition, here {forward}`TauCeti.Fock.moment`, its predicate of finite
+moments, here {forward}`TauCeti.Fock.HasFiniteMoments`, its lemma on the zeroth moment, here
+{forward}`TauCeti.Fock.moment_zero`, its moment bound under real Heisenberg operators, its bound of
+the extended norm by a moment, its finiteness of moments of polynomial vectors, its finiteness of
+moments of the vacuum vector, its Minkowski inequality for moments, here
+{forward}`TauCeti.Fock.moment_integral_le`, its finiteness of moments of integrals, here
+{forward}`TauCeti.Fock.hasFiniteMoments_integral`, its approximation by polynomial vectors in all
+moments, its moment bound under the real Weil representation, its derivative of composed real
+Heisenberg operators, its norm bound for real Heisenberg operators on polynomial vectors, its bound
+of a linear form by a moment from bounded Heisenberg differences).
 
 ## References
 
@@ -99,8 +102,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 
 /-! ### Moments -/
 
-/-- The _moment_ $`M_N(v) = \int (1 + \|y\|)^N |v(y)| \, d\mu(y) \in [0, \infty]` of a Fock vector, for the sup
-norm $`\|y\|` on $`\iota \to \mathbb{C}` and $`\mu = \pi^{-|\iota|} dy`. -/
+/-- The _moment_ $`M_N(v) = \int (1 + \|y\|)^N |v(y)| \, d\mu(y) \in [0, \infty]` of a Fock vector,
+for the sup norm $`\|y\|` on $`\iota \to \mathbb{C}` and $`\mu = \pi^{-|\iota|} dy`. -/
 def moment (N : ℕ) (v : FockSpace ε) : ℝ≥0∞ := ∫⁻ y, (1 + ‖y‖ₑ) ^ N * ‖v y‖ₑ ∂measure ι
 
 /-- A Fock vector _has finite moments_ if $`M_N(v) < \infty` for every $`N`. -/
@@ -270,8 +273,8 @@ theorem moment_integral_le (N : ℕ) :
             N).aemeasurable.mul h_meas.aemeasurable.eNorm)).symm
   · simp [moment, integral_undef hF]
 
-/-- A strongly measurable family of Fock vectors with $`\int M_N(F) < \infty` for every $`N` is Bochner
-integrable, and its integral has finite moments. -/
+/-- A strongly measurable family of Fock vectors with $`\int M_N(F) < \infty` for every $`N` is
+Bochner integrable, and its integral has finite moments. -/
 theorem hasFiniteMoments_integral (hF_meas : AEStronglyMeasurable F ν)
     (h_fin : ∀ N, ∫⁻ t, moment N (F t) ∂ν ≠ ⊤) :
     Integrable F ν ∧ HasFiniteMoments (∫ t, F t ∂ν) :=
@@ -280,8 +283,8 @@ theorem hasFiniteMoments_integral (hF_meas : AEStronglyMeasurable F ν)
 
 end Integral
 
-/-- If $`M_{N'}(F y) \le C (1 + \|y\|)^N`, then $`\int M_{N'}(v(y) F(y)) \, d\mu(y) \le C M_N(v)`, for Fock
-vectors $`F(y)` of any signature {lean}`η`. -/
+/-- If $`M_{N'}(F y) \le C (1 + \|y\|)^N`, then $`\int M_{N'}(v(y) F(y)) \, d\mu(y) \le C M_N(v)`,
+for Fock vectors $`F(y)` of any signature {lean}`η`. -/
 theorem lintegral_moment_smul_le {κ : Type*} [Fintype κ] [DecidableEq κ] {η : κ → ℤˣ}
     {N N' : ℕ} {C : ℝ≥0∞} {F : (ι → ℂ) → FockSpace η}
     (h_growth : ∀ y, moment N' (F y) ≤ C * (1 + ‖y‖ₑ) ^ N) (v : FockSpace ε) :
@@ -300,7 +303,8 @@ theorem lintegral_moment_smul_le {κ : Type*} [Fintype κ] [DecidableEq κ] {η 
 
 /-! ### The Weil representation -/
 
-/-- The Weil operator as an integral: $`\omega(g) v = \Delta_\infty(g) \int v(y) \varrho(g y) e \, d\mu(y)`. -/
+/-- The Weil operator as an integral:
+$`\omega(g) v = \Delta_\infty(g) \int v(y) \varrho(g y) e \, d\mu(y)`. -/
 private theorem weilRep_eq_integral (g : unitaryGroup ε) (v : FockSpace ε) :
     weilRep ε g v = multiplier ε g • ∫ y, v y •
       ReproducingModel.heisenbergRep (g • y) ReproducingModel.vacuum ∂measure ι := by
@@ -398,7 +402,9 @@ private theorem pow_mul_kernel_le (N : ℕ) (y w : ι → ℂ) :
 private def prodX {k : ℕ} (p : Fin k → ι) : MvPolynomial ι ℂ := ∏ j, MvPolynomial.X (p j)
 
 /-- The {lean}`n`-th partial sum of the exponential series of the reproducing kernel, as an
-operator: $`\sum_{k < n} \frac{1}{k!} \sum_{p : \mathrm{Fin}(k) \to \iota} \langle w_p, \cdot \rangle \, w_p` with $`w_p` the vector of $`\operatorname{prodX}(p)`.
+operator:
+$`\sum_{k < n} \frac{1}{k!} \sum_{p : \mathrm{Fin}(k) \to \iota} \langle w_p, \cdot \rangle \, w_p`
+with $`w_p` the vector of $`\operatorname{prodX}(p)`.
 -/
 private def partialKernelOp (ε : ι → ℤˣ) (n : ℕ) : FockSpace ε →L[ℂ] FockSpace ε :=
   ∑ k ∈ range n, ∑ p : Fin k → ι, ((k.factorial : ℂ)⁻¹) •

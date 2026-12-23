@@ -10,25 +10,26 @@ public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 public import TauCeti.LinearAlgebra.ExteriorPower.NumberOperator
 import Mathlib.Data.Nat.Choose.Cast
 
+set_option doc.verso true
+
 /-!
 # Contraction norm sums
 
-For an orthonormal basis `(eᵢ)`, the squared norms of all single contractions of a
-`p`-vector sum to `p` times its squared norm. The squared norms of the double
-contractions, summed over `i < j`, sum to `p.choose 2` times its squared norm.
-The corresponding identities on continuous alternating forms use the Gram inner
-product `TauCeti.alternatingFormInner`, rather than the operator norm.
+For an orthonormal basis $`(e_i)`, the squared norms of all single contractions of a $`p`-vector sum
+to $`p` times its squared norm. The squared norms of the double contractions, summed over $`i < j`,
+sum to {forward_lean (ns := TauCeti)}`Nat.choose p 2` times its squared norm. The corresponding
+identities on continuous alternating forms use the Gram inner product
+{name}`TauCeti.alternatingFormInner`, rather than the operator norm.
 
-These are the pointwise counting identities for curvature estimates on forms.
-They follow from the algebraic number operators in
-`Module.Basis.sum_wedgeLeft_comp_koszulDifferential_coord` and
-`Module.Basis.sum_wedgeLeft_comp_wedgeLeft_comp_koszulDifferential_comp_koszulDifferential_coord`,
-using the adjoint identity `TauCeti.inner_wedgeLeft_eq_inner_koszulDifferential`.
-The form statements use the existing musical identification `TauCeti.alternatingFormEquiv`.
+These are the pointwise counting identities for curvature estimates on forms. They follow from the
+algebraic number operators in {name}`Module.Basis.sum_wedgeLeft_comp_koszulDifferential_coord` and
+{name}`Module.Basis.sum_wedgeLeft_comp_wedgeLeft_comp_koszulDifferential_comp_koszulDifferential_coord`,
+using the adjoint identity {name}`TauCeti.inner_wedgeLeft_eq_inner_koszulDifferential`. The form
+statements use the existing musical identification {name}`TauCeti.alternatingFormEquiv`.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, §6.1.
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, §6.1.
 -/
 
 public section

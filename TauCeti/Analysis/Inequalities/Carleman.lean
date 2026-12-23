@@ -14,60 +14,64 @@ import Mathlib.Analysis.PSeries
 import TauCeti.Algebra.BigOperators.Field
 import TauCeti.Analysis.SpecialFunctions.Exp.OneAddInvPow
 import TauCeti.Analysis.SpecialFunctions.Log.Factorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carleman's inequality
 
-For a sequence `a : ℕ → ℝ≥0∞`, the geometric means `(a₀ ⋯ aₙ) ^ (1 / (n + 1))` satisfy Pólya's
-bound
+For a sequence $`a : \mathbb{N} \to \mathbb{R}\ge0\infty`, the geometric means
+$`(a_0 \cdots a_n)^{1 / (n + 1)}` satisfy Pólya's bound
 
-`∑ₙ (a₀ ⋯ aₙ) ^ (1 / (n + 1)) ≤ ∑ₙ (1 + 1 / (n + 1)) ^ (n + 1) aₙ`,
+$`\sum_n (a_0 \cdots a_n)^{1 / (n + 1)} \le \sum_n (1 + 1 / (n + 1))^{n + 1} a_n`,
 
-with no summability hypothesis, and the same bound holds for every finite section `n < N`. Since
-`(1 + 1 / (n + 1)) ^ (n + 1) < e`, this gives Carleman's inequality
+with no summability hypothesis, and the same bound holds for every finite section $`n < N`. Since
+$`(1 + 1 / (n + 1))^{n + 1} < e`, this gives Carleman's inequality
 
-`∑ₙ (a₀ ⋯ aₙ) ^ (1 / (n + 1)) < e ∑ₙ aₙ`
+$`\sum_n (a_0 \cdots a_n)^{1 / (n + 1)} < e \sum_n a_n`
 
-for every nonzero `a` with `∑ₙ aₙ < ∞`. The constant `e` is best possible.
+for every nonzero $`a` with $`\sum_n a_n < \infty`. The constant $`e` is best possible.
 
 ## Main results
 
-* `TauCeti.carleman_sum_range_le_sum_one_add_inv_pow`: Pólya's bound for the finite sections
-  `n < N`.
-* `TauCeti.carleman_le_tsum_one_add_inv_pow`: Pólya's bound
-  `∑ₙ (a₀ ⋯ aₙ) ^ (1 / (n + 1)) ≤ ∑ₙ (1 + 1 / (n + 1)) ^ (n + 1) aₙ`.
-* `TauCeti.carleman_lt`: Carleman's inequality `∑ₙ (a₀ ⋯ aₙ) ^ (1 / (n + 1)) < e ∑ₙ aₙ` for
-  nonzero `a` with `∑ₙ aₙ < ∞`.
-* `TauCeti.carleman_sharp`: for every `c < e` some `a` with `∑ₙ aₙ < ∞` has
-  `c ∑ₙ aₙ < ∑ₙ (a₀ ⋯ aₙ) ^ (1 / (n + 1))`.
+* {forward}`TauCeti.carleman_sum_range_le_sum_one_add_inv_pow`: Pólya's bound for the finite
+  sections $`n < N`.
+* {forward}`TauCeti.carleman_le_tsum_one_add_inv_pow`: Pólya's bound
+  $`\sum_n (a_0 \cdots a_n)^{1 / (n + 1)} \le \sum_n (1 + 1 / (n + 1))^{n + 1} a_n`.
+* {forward}`TauCeti.carleman_lt`: Carleman's inequality
+  $`\sum_n (a_0 \cdots a_n)^{1 / (n + 1)} < e \sum_n a_n` for nonzero $`a` with
+  $`\sum_n a_n < \infty`.
+* {forward}`TauCeti.carleman_sharp`: for every $`c < e` some $`a` with $`\sum_n a_n < \infty` has
+  $`c \sum_n a_n < \sum_n (a_0 \cdots a_n)^{1 / (n + 1)}`.
 
 ## Proof route
 
-Pólya's proof. With the weights `c k = (k + 2) ^ (k + 1) / (k + 1) ^ k`, the product
-`c₀ ⋯ cₙ` telescopes to `(n + 2) ^ (n + 1)`, so the weighted AM–GM inequality
-(`ENNReal.geom_mean_le_arith_mean_weighted`) gives
-`(a₀ ⋯ aₙ) ^ (1 / (n + 1)) ≤ ∑_{k ≤ n} c k a k / ((n + 1)(n + 2))`. Exchanging the order of
-summation, the coefficient of `c k a k` is `∑_{k ≤ n < N} 1 / ((n + 1)(n + 2)) ≤ 1 / (k + 1)`, and
-`c k / (k + 1) = (1 + 1 / (k + 1)) ^ (k + 1)`; the telescoping sum is
-`Finset.sum_Ico_inv_add_one_mul_add_two`. The strict inequality uses
-`(1 + 1 / n) ^ n < e` (`Real.one_add_inv_pow_lt_exp`).
+Pólya's proof. With the weights $`c k = (k + 2)^{k + 1} / (k + 1)^k`, the product $`c_0 \cdots c_n`
+telescopes to $`(n + 2)^{n + 1}`, so the weighted AM–GM inequality
+({name}`ENNReal.geom_mean_le_arith_mean_weighted`) gives
+$`(a_0 \cdots a_n)^{1 / (n + 1)} \le \sum_{k \le n} c k a k / ((n + 1)(n + 2))`. Exchanging the
+order of summation, the coefficient of $`c k a k` is
+$`\sum_{k \le n < N} 1 / ((n + 1)(n + 2)) \le 1 / (k + 1)`, and
+$`c k / (k + 1) = (1 + 1 / (k + 1))^{k + 1}`; the telescoping sum is
+{name}`Finset.sum_Ico_inv_add_one_mul_add_two`. The strict inequality uses $`(1 + 1 / n)^n < e`
+({name}`Real.one_add_inv_pow_lt_exp`).
 
-For the best constant, take `aₙ = 1 / (n + 1)` for `n < N` and `aₙ = 0` beyond. Then
-`∑ₙ aₙ = H_N`, the harmonic sum, and the `n`th geometric mean is `((n + 1)!) ^ (-1 / (n + 1))`.
-The logarithmic factorial bound (`Real.log_factorial_le`) gives
-`log (n + 1)! ≤ (n + 1) log (n + 1) - (n + 1) + log (n + 1) / 2 + 1`, so for `0 < d < e`
-the geometric mean is at least
-`d / (n + 1)` for all `n ≥ M`. The geometric means then sum to at least `d (H_N - H_M)`, which
-exceeds `c H_N` for large `N` since `H_N → ∞` (`Real.tendsto_sum_range_one_div_nat_succ_atTop`).
-The test sequence is that of `carleman_constant_le` in lean-CKMA
-(https://github.com/bjbraams/lean-CKMA), which uses the full Stirling asymptotics; here the
-one-sided factorial bound suffices.
+For the best constant, take $`a_n = 1 / (n + 1)` for $`n < N` and $`a_n = 0` beyond. Then
+$`\sum_n a_n = H_N`, the harmonic sum, and the $`n`th geometric mean is
+$`((n + 1)!)^{-1 / (n + 1)}`. The logarithmic factorial bound ({name}`Real.log_factorial_le`) gives
+$`\log (n + 1)! \le (n + 1) \log (n + 1) - (n + 1) + \log (n + 1) / 2 + 1`, so for $`0 < d < e` the
+geometric mean is at least $`d / (n + 1)` for all $`n \ge M`. The geometric means then sum to at
+least $`d (H_N - H_M)`, which exceeds $`c H_N` for large $`N` since $`H_N \to \infty`
+({name}`Real.tendsto_sum_range_one_div_nat_succ_atTop`). The test sequence is that of the lemma
+bounding the Carleman constant from below in lean-CKMA (https://github.com/bjbraams/lean-CKMA),
+which uses the full Stirling asymptotics; here the one-sided factorial bound suffices.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorem 334, p. 249, proof pp. 249–250; the best constant, p. 250.
-* D. J. H. Garling, *Inequalities: A Journey into Linear Analysis*, Cambridge University Press,
+* D. J. H. Garling, _Inequalities: A Journey into Linear Analysis_, Cambridge University Press,
   2007, Theorem 3.2.1 and its proof, p. 22, and Exercise 3.7, p. 23.
 -/
 
@@ -78,11 +82,11 @@ open scoped ENNReal NNReal Nat
 
 namespace TauCeti
 
-/-- Pólya's weights `c k = (k + 2) ^ (k + 1) / (k + 1) ^ k`. -/
+/-- Pólya's weights $`c k = (k + 2)^{k + 1} / (k + 1)^k`. -/
 private noncomputable def polyaWeight (k : ℕ) : ℝ≥0∞ :=
   ((k : ℝ≥0∞) + 2) ^ (k + 1) / ((k : ℝ≥0∞) + 1) ^ k
 
-/-- The product of the first `n + 1` weights telescopes to `(n + 2) ^ (n + 1)`. -/
+/-- The product of the first $`n + 1` weights telescopes to $`(n + 2)^{n + 1}`. -/
 private theorem prod_range_succ_polyaWeight (n : ℕ) :
     ∏ k ∈ range (n + 1), polyaWeight k = ((n : ℝ≥0∞) + 2) ^ (n + 1) := by
   induction n with
@@ -98,7 +102,8 @@ private theorem prod_range_succ_polyaWeight (n : ℕ) :
     push_cast
     ring
 
-/-- The geometric mean of `a₀, …, aₙ` is at most `∑_{k ≤ n} c k a k / ((n + 1)(n + 2))`. -/
+/-- The geometric mean of $`a_0, \ldots, a_n` is at most
+$`\sum_{k \le n} c k a k / ((n + 1)(n + 2))`. -/
 private theorem prod_range_rpow_inv_le (a : ℕ → ℝ≥0∞) (n : ℕ) :
     (∏ k ∈ range (n + 1), a k) ^ ((n : ℝ) + 1)⁻¹ ≤
       (∑ k ∈ range (n + 1), polyaWeight k * a k) / (((n : ℝ≥0∞) + 1) * ((n : ℝ≥0∞) + 2)) := by
@@ -133,7 +138,7 @@ private theorem prod_range_rpow_inv_le (a : ℕ → ℝ≥0∞) (n : ℕ) :
         ring
     _ ≤ ∑ k ∈ range (n + 1), polyaWeight k * a k := key
 
-/-- `∑_{k ≤ n < N} 1 / ((n + 1)(n + 2)) ≤ 1 / (k + 1)` in `ℝ≥0∞`. -/
+/-- $`\sum_{k \le n < N} 1 / ((n + 1)(n + 2)) \le 1 / (k + 1)` in $`\mathbb{R}\ge0\infty`. -/
 private theorem sum_Ico_inv_mul_le (k N : ℕ) :
     ∑ n ∈ Ico k N, (((n : ℝ≥0∞) + 1) * ((n : ℝ≥0∞) + 2))⁻¹ ≤ ((k : ℝ≥0∞) + 1)⁻¹ := by
   rcases le_or_gt k N with hkN | hNk
@@ -150,7 +155,7 @@ private theorem sum_Ico_inv_mul_le (k N : ℕ) :
     linarith
   · simp [Ico_eq_empty_of_le hNk.le]
 
-/-- `c k / (k + 1) = (1 + 1 / (k + 1)) ^ (k + 1)`. -/
+/-- $`c k / (k + 1) = (1 + 1 / (k + 1))^{k + 1}`. -/
 private theorem polyaWeight_mul_inv (k : ℕ) :
     polyaWeight k * ((k : ℝ≥0∞) + 1)⁻¹ = ENNReal.ofReal ((1 + ((k : ℝ) + 1)⁻¹) ^ (k + 1)) := by
   have hne : polyaWeight k * ((k : ℝ≥0∞) + 1)⁻¹ ≠ ⊤ := by
@@ -170,8 +175,9 @@ private theorem polyaWeight_mul_inv (k : ℕ) :
   rw [hbase, div_pow, pow_succ ((k : ℝ) + 1) k]
   field_simp
 
-/-- **Pólya's bound for finite sections.** For every `a : ℕ → ℝ≥0∞` and every `N`,
-`∑_{n < N} (a₀ ⋯ aₙ) ^ (1 / (n + 1)) ≤ ∑_{n < N} (1 + 1 / (n + 1)) ^ (n + 1) aₙ`. -/
+/-- *Pólya's bound for finite sections.* For every $`a : \mathbb{N} \to \mathbb{R}\ge0\infty` and
+every {lean}`N`,
+$`\sum_{n < N} (a_0 \cdots a_n)^{1 / (n + 1)} \le \sum_{n < N} (1 + 1 / (n + 1))^{n + 1} a_n`. -/
 theorem carleman_sum_range_le_sum_one_add_inv_pow (a : ℕ → ℝ≥0∞) (N : ℕ) :
     ∑ n ∈ range N, (∏ k ∈ range (n + 1), a k) ^ ((n : ℝ) + 1)⁻¹ ≤
       ∑ n ∈ range N, ENNReal.ofReal ((1 + ((n : ℝ) + 1)⁻¹) ^ (n + 1)) * a n := by
@@ -199,16 +205,16 @@ theorem carleman_sum_range_le_sum_one_add_inv_pow (a : ℕ → ℝ≥0∞) (N : 
     _ = ∑ n ∈ range N, ENNReal.ofReal ((1 + ((n : ℝ) + 1)⁻¹) ^ (n + 1)) * a n :=
         sum_congr rfl fun k _ ↦ by rw [mul_right_comm, polyaWeight_mul_inv]
 
-/-- **Pólya's bound.** For every `a : ℕ → ℝ≥0∞`,
-`∑ₙ (a₀ ⋯ aₙ) ^ (1 / (n + 1)) ≤ ∑ₙ (1 + 1 / (n + 1)) ^ (n + 1) aₙ`. -/
+/-- *Pólya's bound.* For every $`a : \mathbb{N} \to \mathbb{R}\ge0\infty`,
+$`\sum_n (a_0 \cdots a_n)^{1 / (n + 1)} \le \sum_n (1 + 1 / (n + 1))^{n + 1} a_n`. -/
 theorem carleman_le_tsum_one_add_inv_pow (a : ℕ → ℝ≥0∞) :
     ∑' n : ℕ, (∏ k ∈ range (n + 1), a k) ^ ((n : ℝ) + 1)⁻¹ ≤
       ∑' n : ℕ, ENNReal.ofReal ((1 + ((n : ℝ) + 1)⁻¹) ^ (n + 1)) * a n :=
   ENNReal.tsum_le_of_sum_range_le fun N ↦
     (carleman_sum_range_le_sum_one_add_inv_pow a N).trans (sum_le_tsum _)
 
-/-- **Carleman's inequality.** If `a : ℕ → ℝ≥0∞` is nonzero and `∑ₙ aₙ < ∞`, then
-`∑ₙ (a₀ ⋯ aₙ) ^ (1 / (n + 1)) < e ∑ₙ aₙ`. -/
+/-- *Carleman's inequality.* If $`a : \mathbb{N} \to \mathbb{R}\ge0\infty` is nonzero and
+$`\sum_n a_n < \infty`, then $`\sum_n (a_0 \cdots a_n)^{1 / (n + 1)} < e \sum_n a_n`. -/
 theorem carleman_lt {a : ℕ → ℝ≥0∞} (ha : ∑' n, a n ≠ ⊤) (ha0 : a ≠ 0) :
     ∑' n : ℕ, (∏ k ∈ range (n + 1), a k) ^ ((n : ℝ) + 1)⁻¹ <
       ENNReal.ofReal (Real.exp 1) * ∑' n, a n := by
@@ -232,8 +238,9 @@ theorem carleman_lt {a : ℕ → ℝ≥0∞} (ha : ∑' n, a n ≠ ⊤) (ha0 : a
         ENNReal.tsum_lt_tsum (ne_top_of_le_ne_top hfin (tsum_le_tsum hle)) hle hlt
     _ = ENNReal.ofReal (Real.exp 1) * ∑' n, a n := ENNReal.tsum_mul_left
 
-/-- If `(n + 1)! d ^ (n + 1) ≤ (n + 1) ^ (n + 1)`, then the geometric mean
-`((n + 1)!)⁻¹ ^ (1 / (n + 1))` of `1, 1 / 2, …, 1 / (n + 1)` is at least `d / (n + 1)`. -/
+/-- If $`(n + 1)! d^{n + 1} \le (n + 1)^{n + 1}`, then the geometric mean
+$`((n + 1)!{)^{-1}}^{1 / (n + 1)}` of $`1, 1 / 2, \ldots, 1 / (n + 1)` is at least $`d / (n + 1)`.
+-/
 private theorem mul_inv_le_inv_factorial_succ_rpow {d : ℝ} {n : ℕ}
     (h : ((n + 1)! : ℝ) * d ^ (n + 1) ≤ ((n : ℝ) + 1) ^ (n + 1)) :
     d * ((n : ℝ) + 1)⁻¹ ≤ ((n + 1)! : ℝ)⁻¹ ^ ((n : ℝ) + 1)⁻¹ := by
@@ -249,9 +256,10 @@ private theorem mul_inv_le_inv_factorial_succ_rpow {d : ℝ} {n : ℕ}
   field_simp
   nlinarith only [h]
 
-/-- **The constant `e` in Carleman's inequality is best possible.** For every `c < e` there is
-`a : ℕ → ℝ≥0∞` with `∑ₙ aₙ < ∞` and `c ∑ₙ aₙ < ∑ₙ (a₀ ⋯ aₙ) ^ (1 / (n + 1))`; one may take
-`aₙ = 1 / (n + 1)` for `n < N` and `aₙ = 0` beyond, for `N` large. -/
+/-- *The constant $`e` in Carleman's inequality is best possible.* For every $`c < e` there is
+$`a : \mathbb{N} \to \mathbb{R}\ge0\infty` with $`\sum_n a_n < \infty` and
+$`c \sum_n a_n < \sum_n (a_0 \cdots a_n)^{1 / (n + 1)}`; one may take $`a_n = 1 / (n + 1)` for
+$`n < N` and $`a_n = 0` beyond, for $`N` large. -/
 theorem carleman_sharp {c : ℝ≥0∞} (hc : c < ENNReal.ofReal (Real.exp 1)) :
     ∃ a : ℕ → ℝ≥0∞, ∑' n, a n ≠ ⊤ ∧
       c * ∑' n, a n < ∑' n : ℕ, (∏ k ∈ range (n + 1), a k) ^ ((n : ℝ) + 1)⁻¹ := by
