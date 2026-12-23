@@ -14,77 +14,95 @@ public import TauCeti.RingTheory.RootsOfUnity.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 -- Proof-only: points carried along a field homomorphism.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonsingular points of a singular Weierstrass curve
 
-Let `W` be a Weierstrass curve over a field `F` with a singular point `(x₀, y₀) ∈ F²`. Its
-nonsingular points still form a group, Mathlib's `W.toAffine.Point`, and this file identifies that
-group with the additive or the multiplicative group of `F` (Silverman III.2.5).
+Let $`W` be a Weierstrass curve over a field $`F` with a singular point $`(x_0, y_0) \in F^2`. Its
+nonsingular points still form a group, Mathlib's {name}`WeierstrassCurve.Affine.Point` for
+{name}`WeierstrassCurve.toAffine` of $`W`, and this file identifies that group with the additive or
+the multiplicative group of $`F` (Silverman III.2.5).
 
-Expanded at the singular point, the equation of `W` reads
+Expanded at the singular point, the equation of $`W` reads
 
-`(y - y₀)² + a₁ (x - x₀) (y - y₀) = (x - x₀)³ + (3 x₀ + a₂) (x - x₀)²`
+$`(y - y_0)^2 + a_1 (x - x_0) (y - y_0) = (x - x_0)^3 + (3 x_0 + a_2) (x - x_0)^2`
 
-(`WeierstrassCurve.Affine.equation_iff_of_isSingular`), so the two tangent lines at `(x₀, y₀)` have
-slopes the roots of the **tangent quadratic** `T² + a₁ T - (3 x₀ + a₂)`. Suppose that `α ∈ F` is a
-root; the other root is `β = -a₁ - α`, which is also in `F`.
+({name}`WeierstrassCurve.Affine.equation_iff_of_isSingular`), so the two tangent lines at
+$`(x_0, y_0)` have slopes the roots of the *tangent quadratic* $`T^2 + a_1 T - (3 x_0 + a_2)`.
+Suppose that $`\alpha \in F` is a root; the other root is $`\beta = -a_1 - \alpha`, which is also in
+$`F`.
 
-* At a **cusp**, `α = β`, that is `2 α + a₁ = 0`, and the equation reads `u² = (x - x₀)³` with
-  `u = y - y₀ - α (x - x₀)`. The map `(x, y) ↦ (x - x₀) / u`, sending the point at infinity to `0`,
-  is an isomorphism `W.toAffine.Point ≃+ F` (`WeierstrassCurve.Affine.Point.cuspAddEquiv`).
-* At a **split node**, `α ≠ β`, and the equation reads `u w = (x - x₀)³` with
-  `w = y - y₀ - β (x - x₀)`. The map `(x, y) ↦ u / w`, sending the point at infinity to `1`, is an
-  isomorphism `W.toAffine.Point ≃+ Additive Fˣ` (`WeierstrassCurve.Affine.Point.nodeAddEquiv`).
+* At a *cusp*, $`\alpha = \beta`, that is $`2 \alpha + a_1 = 0`, and the equation reads
+  $`u^2 = (x - x_0)^3` with $`u = y - y_0 - \alpha (x - x_0)`. The map
+  $`(x, y) \mapsto (x - x_0) / u`, sending the point at infinity to $`0`, is an isomorphism
+  $`\operatorname{Point}(W) \simeq_{+} F`, on {name}`WeierstrassCurve.Affine.Point` for
+  {name}`WeierstrassCurve.toAffine` of $`W` ({forward}`WeierstrassCurve.Affine.Point.cuspAddEquiv`).
+* At a *split node*, $`\alpha \ne \beta`, and the equation reads $`u w = (x - x_0)^3` with
+  $`w = y - y_0 - \beta (x - x_0)`. The map $`(x, y) \mapsto u / w`, sending the point at infinity
+  to $`1`, is an isomorphism
+  $`\operatorname{Point}(W) \simeq_{+} \operatorname{Additive}(F^\times)`, on
+  {name}`WeierstrassCurve.Affine.Point` for {name}`WeierstrassCurve.toAffine` of $`W`, with
+  {name}`Additive` of the units of $`F` ({forward}`WeierstrassCurve.Affine.Point.nodeAddEquiv`).
 
 In both cases three points add to zero exactly when they lie on a line, and the line
-`u = m (x - x₀) + c` meets the curve where the parameter `t = (x - x₀) / u`, respectively
-`s = u / w`, satisfies a cubic whose roots sum to `0`, respectively multiply to `1`. The proofs
+$`u = m (x - x_0) + c` meets the curve where the parameter $`t = (x - x_0) / u`, respectively
+$`s = u / w`, satisfies a cubic whose roots sum to $`0`, respectively multiply to $`1`. The proofs
 below verify this on Mathlib's chord-and-tangent formulas after moving the singular point to the
 origin by a change of variables.
 
-When the tangent quadratic has no root in `F`, the singular point is a nonsplit node, or, over an
-imperfect field of characteristic `2`, a cusp whose tangent is not defined over `F`. The group of
-nonsingular points is then a twisted form of `Fˣ` or of `F`, and these cases are not treated here.
+When the tangent quadratic has no root in $`F`, the singular point is a nonsplit node, or, over an
+imperfect field of characteristic $`2`, a cusp whose tangent is not defined over $`F`. The group of
+nonsingular points is then a twisted form of $`F^x` or of $`F`, and these cases are not treated
+here.
 
-As a consequence, for `n` invertible in `F` the number of `n`-torsion points among the nonsingular
-points divides `n` (`WeierstrassCurve.Affine.Point.natCard_torsionBy_dvd_of_isSingular`), since `F`
-has no such torsion and the `n`-th roots of unity in `Fˣ` form a cyclic group of order dividing
-`n`. Passing to an algebraic closure, where every singular point has rational tangent slopes, this
-holds for every Weierstrass curve with vanishing discriminant over any field
-(`WeierstrassCurve.Affine.Point.natCard_torsionBy_dvd_of_Δ_eq_zero`). In the proof of the criterion
-of Néron, Ogg and Shafarevich (Silverman VII.7.1) this bound, applied to the reduced curve,
-excludes bad reduction when the torsion of order prime to the residue characteristic is unramified.
-When moreover `c₄ = 0`, the singular point is a cusp, since `c₄ = (2 α + a₁) ^ 4` for a tangent
-slope `α` (`WeierstrassCurve.Affine.c₄_eq_of_isSingular`), and there is no such torsion at all
-(`WeierstrassCurve.Affine.Point.torsionBy_eq_bot_of_Δ_eq_zero_of_c₄_eq_zero`). Applied to the
-reduced curve, this is what makes the points with nonsingular reduction at additive reduction free
-of torsion prime to the residue characteristic.
+As a consequence, for $`n` invertible in $`F` the number of $`n`-torsion points among the
+nonsingular points divides $`n`
+({forward}`WeierstrassCurve.Affine.Point.natCard_torsionBy_dvd_of_isSingular`), since $`F` has no
+such torsion and the $`n`-th roots of unity in $`F^x` form a cyclic group of order dividing $`n`.
+Passing to an algebraic closure, where every singular point has rational tangent slopes, this holds
+for every Weierstrass curve with vanishing discriminant over any field
+({forward}`WeierstrassCurve.Affine.Point.natCard_torsionBy_dvd_of_Δ_eq_zero`). In the proof of the
+criterion of Néron, Ogg and Shafarevich (Silverman VII.7.1) this bound, applied to the reduced
+curve, excludes bad reduction when the torsion of order prime to the residue characteristic is
+unramified. When moreover $`c_4 = 0`, the singular point is a cusp, since
+$`c_4 = (2 \alpha + a_1)^4` for a tangent slope $`\alpha`
+({name}`WeierstrassCurve.Affine.c₄_eq_of_isSingular`), and there is no such torsion at all
+({forward}`WeierstrassCurve.Affine.Point.torsionBy_eq_bot_of_Δ_eq_zero_of_c₄_eq_zero`). Applied to
+the reduced curve, this is what makes the points with nonsingular reduction at additive reduction
+free of torsion prime to the residue characteristic.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.Point.cuspAddEquiv`: at a cusp with tangent slope `α ∈ F`, the
-  isomorphism `W.toAffine.Point ≃+ F`.
-* `WeierstrassCurve.Affine.Point.nodeAddEquiv`: at a node with tangent slopes in `F`, the
-  isomorphism `W.toAffine.Point ≃+ Additive Fˣ`.
+* {forward}`WeierstrassCurve.Affine.Point.cuspAddEquiv`: at a cusp with tangent slope
+  $`\alpha \in F`, the isomorphism $`\operatorname{Point}(W) \simeq_{+} F`, on
+  {name}`WeierstrassCurve.Affine.Point` for {name}`WeierstrassCurve.toAffine` of $`W`.
+* {forward}`WeierstrassCurve.Affine.Point.nodeAddEquiv`: at a node with tangent slopes in $`F`, the
+  isomorphism $`\operatorname{Point}(W) \simeq_{+} \operatorname{Additive}(F^\times)`, on
+  {name}`WeierstrassCurve.Affine.Point` for {name}`WeierstrassCurve.toAffine` of $`W`, with
+  {name}`Additive` of the units of $`F`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.Point.cuspAddEquiv_some` and
-  `WeierstrassCurve.Affine.Point.val_toMul_nodeAddEquiv_some`: the coordinate formulas.
-* `WeierstrassCurve.Affine.Point.cuspAddEquiv_symm_of_ne_zero` and
-  `WeierstrassCurve.Affine.Point.nodeAddEquiv_symm_of_ne_one`: the points with a given parameter.
-* `WeierstrassCurve.Affine.Point.natCard_torsionBy_dvd_of_isSingular`: when the tangent slopes at
-  a singular point lie in `F`, the number of `n`-torsion points divides `n`, for `n` invertible in
-  `F`.
-* `WeierstrassCurve.Affine.Point.natCard_torsionBy_dvd_of_Δ_eq_zero`: the same divisibility over
-  any field whenever `Δ = 0`.
-* `WeierstrassCurve.Affine.Point.torsionBy_eq_bot_of_Δ_eq_zero_of_c₄_eq_zero`: over any field, if
-  `Δ = 0` and `c₄ = 0` then the `n`-torsion is trivial, for `n` invertible in `F`.
+* {forward}`WeierstrassCurve.Affine.Point.cuspAddEquiv_some` and
+  {forward}`WeierstrassCurve.Affine.Point.val_toMul_nodeAddEquiv_some`: the coordinate formulas.
+* {forward}`WeierstrassCurve.Affine.Point.cuspAddEquiv_symm_of_ne_zero` and
+  {forward}`WeierstrassCurve.Affine.Point.nodeAddEquiv_symm_of_ne_one`: the points with a given
+  parameter.
+* {forward}`WeierstrassCurve.Affine.Point.natCard_torsionBy_dvd_of_isSingular`: when the tangent
+  slopes at a singular point lie in $`F`, the number of $`n`-torsion points divides $`n`, for $`n`
+  invertible in $`F`.
+* {forward}`WeierstrassCurve.Affine.Point.natCard_torsionBy_dvd_of_Δ_eq_zero`: the same divisibility
+  over any field whenever $`\Delta = 0`.
+* {forward}`WeierstrassCurve.Affine.Point.torsionBy_eq_bot_of_Δ_eq_zero_of_c₄_eq_zero`: over any
+  field, if $`\Delta = 0` and $`c_4 = 0` then the $`n`-torsion is trivial, for $`n` invertible in
+  $`F`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.2.5 and VII.7.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.2.5 and VII.7.1.
 -/
 
 public section
@@ -97,11 +115,11 @@ variable {F : Type*} [Field F] {W : WeierstrassCurve F} {α : F}
 
 section Origin
 
-/-- The algebraic heart of the cusp group law, on `u² = x³` with `u = y - α x`. Let `m` be the
-slope in `(x, u)`-coordinates of the line through the points of parameters `t₁` and `t₂`, that is
-of `(1 / tᵢ², 1 / tᵢ³)`, or of the tangent when `t₁ = t₂`. The sum of the two points has
-`x = m² - x₁ - x₂` and `u = -m (x - x₁) - u₁`, and the conclusion `x = (t₁ + t₂) u` says that its
-parameter is `t₁ + t₂`. -/
+/-- The algebraic heart of the cusp group law, on $`u^2 = x^3` with $`u = y - \alpha x`. Let
+{lean}`m` be the slope in $`(x, u)`-coordinates of the line through the points of parameters
+{lean}`t₁` and {lean}`t₂`, that is of $`(1 / t_i^2, 1 / t_i^3)`, or of the tangent when
+$`t_1 = t_2`. The sum of the two points has $`x = m^2 - x_1 - x_2` and $`u = -m (x - x_1) - u_1`,
+and the conclusion $`x = (t_1 + t_2) u` says that its parameter is $`t_1 + t_2`. -/
 private theorem cusp_add_aux {t₁ t₂ m : F} (h₁ : t₁ ≠ 0) (h₂ : t₂ ≠ 0) (h : t₁ + t₂ ≠ 0)
     (hm : m * ((t₁ + t₂) * t₁ * t₂) = t₁ ^ 2 + t₁ * t₂ + t₂ ^ 2) :
     m ^ 2 - 1 / t₁ ^ 2 - 1 / t₂ ^ 2 =
@@ -111,11 +129,12 @@ private theorem cusp_add_aux {t₁ t₂ m : F} (h₁ : t₁ ≠ 0) (h₂ : t₂ 
   field_simp
   ring
 
-/-- The algebraic heart of the node group law, on `u w = x³` with `u - w = d x`. Let `m` be the
-slope in `(x, u)`-coordinates of the line through the points of parameters `s₁` and `s₂`, that is
-of `(d² sᵢ / (sᵢ - 1)², d³ sᵢ² / (sᵢ - 1)³)`, or of the tangent when `s₁ = s₂`. The sum of the two
-points has `x = m (m - d) - x₁ - x₂`, `u = -(m - d) (x - x₁) - w₁` and `w = u - d x`, and the
-conclusion `u = s₁ s₂ w` says that its parameter is `s₁ s₂`. -/
+/-- The algebraic heart of the node group law, on $`u w = x^3` with $`u - w = d x`. Let {lean}`m` be
+the slope in $`(x, u)`-coordinates of the line through the points of parameters {lean}`s₁` and
+{lean}`s₂`, that is of $`(d^2 s_i / (s_i - 1)^2, d^3 s_i^2 / (s_i - 1)^3)`, or of the tangent when
+$`s_1 = s_2`. The sum of the two points has $`x = m (m - d) - x_1 - x_2`,
+$`u = -(m - d) (x - x_1) - w_1` and $`w = u - d x`, and the conclusion $`u = s_1 s_2 w` says that
+its parameter is $`s_1 s_2`. -/
 private theorem node_add_aux {s₁ s₂ d m x₁ x₂ w₁ : F} (hd : d ≠ 0) (h₁ : s₁ - 1 ≠ 0)
     (h₂ : s₂ - 1 ≠ 0) (h : 1 - s₁ * s₂ ≠ 0) (hx₁ : x₁ = d ^ 2 * s₁ / (s₁ - 1) ^ 2)
     (hx₂ : x₂ = d ^ 2 * s₂ / (s₂ - 1) ^ 2) (hw₁ : w₁ = d ^ 3 * s₁ / (s₁ - 1) ^ 3)
@@ -141,7 +160,8 @@ private theorem cusp_coeffs : W.a₁ = -2 * α ∧ W.a₂ = -α ^ 2 ∧ W.a₃ =
   exact ⟨by linear_combination hc, by linear_combination -hα + α * hc, h3, h4⟩
 
 include h0 hα hc in
-/-- A nonsingular point of a cusp is `(1 / t², 1 / t³ + α / t²)` for `t = x / (y - α x)`. -/
+/-- A nonsingular point of a cusp is $`(1 / t^2, 1 / t^3 + \alpha / t^2)` for
+$`t = x / (y - \alpha x)`. -/
 private theorem cusp_param {x y : F} (h : W.toAffine.Nonsingular x y) :
     y - α * x ≠ 0 ∧ x = 1 / (x / (y - α * x)) ^ 2 ∧
       y = 1 / (x / (y - α * x)) ^ 3 + α / (x / (y - α * x)) ^ 2 := by
@@ -164,7 +184,8 @@ private theorem cusp_nonsingular {t : F} (ht : t ≠ 0) :
     ((equation_iff_sq_eq_cube_of_isSingular h0 (by simpa using hα) hc _ _).2 (by field_simp; ring))
     (by simpa using ht)
 
-/-- The parameter `t = x / (y - α x)` of a point of a cusp, with the point at infinity at `0`. -/
+/-- The parameter $`t = x / (y - \alpha x)` of a point of a cusp, with the point at infinity at
+$`0`. -/
 private def cuspFun (α : F) : W.toAffine.Point → F
   | 0 => 0
   | .some x y _ => x / (y - α * x)
@@ -177,8 +198,8 @@ private theorem cuspFun_some {x y : F} (h : W.toAffine.Nonsingular x y) :
 variable [DecidableEq F]
 
 include h0 hα hc in
-/-- The cusp group law along the tangent: doubling a point that is not `2`-torsion doubles its
-parameter. The tangent slope in `(x, u)`-coordinates is `3 / (2 t)`. -/
+/-- The cusp group law along the tangent: doubling a point that is not $`2`-torsion doubles its
+parameter. The tangent slope in $`(x, u)`-coordinates is $`3 / (2 t)`. -/
 private theorem cuspFun_add_self {x₁ y₁ : F} (h₁ : W.toAffine.Nonsingular x₁ y₁)
     (hy : y₁ ≠ W.toAffine.negY x₁ y₁) :
     cuspFun α (.some x₁ y₁ h₁ + .some x₁ y₁ h₁) =
@@ -204,7 +225,7 @@ private theorem cuspFun_add_self {x₁ y₁ : F} (h₁ : W.toAffine.Nonsingular 
   linear_combination key
 
 include h0 hα hc in
-/-- The cusp group law along a chord: two points with distinct `x`-coordinates add their
+/-- The cusp group law along a chord: two points with distinct $`x`-coordinates add their
 parameters. -/
 private theorem cuspFun_add_of_X_ne {x₁ y₁ x₂ y₂ : F} (h₁ : W.toAffine.Nonsingular x₁ y₁)
     (h₂ : W.toAffine.Nonsingular x₂ y₂) (hx : x₁ ≠ x₂) :
@@ -254,7 +275,7 @@ private theorem cuspFun_add (P Q : W.toAffine.Point) :
     exact cuspFun_add_self h0 hα hc h₁ (fun hy ↦ hxy ⟨rfl, hy⟩)
   · exact cuspFun_add_of_X_ne h0 hα hc h₁ h₂ hx
 
-/-- The isomorphism `W.toAffine.Point ≃+ F` at a cusp singular at the origin. -/
+/-- The isomorphism {lean}`W.toAffine.Point ≃+ F` at a cusp singular at the origin. -/
 private def cuspAddEquivOfIsSingularZero : W.toAffine.Point ≃+ F where
   toFun := cuspFun α
   invFun t := if ht : t = 0 then 0 else .some _ _ (cusp_nonsingular h0 hα hc ht)
@@ -297,8 +318,8 @@ private theorem node_coeffs : W.a₂ = α ^ 2 + W.a₁ * α ∧ W.a₃ = 0 ∧ W
   exact ⟨by linear_combination -hα, h3, h4⟩
 
 include h0 hα hn in
-/-- A nonsingular point of a split node is `(D² s / (s - 1)², -D³ s² / (s - 1)³ + α x)` for
-`D = 2 α + a₁` and `s = (y - α x) / (y + (a₁ + α) x) ≠ 1`. -/
+/-- A nonsingular point of a split node is $`(D^2 s / (s - 1)^2, -D^3 s^2 / (s - 1)^3 + \alpha x)`
+for $`D = 2 \alpha + a_1` and $`s = (y - \alpha x) / (y + (a_1 + \alpha) x) \ne 1`. -/
 private theorem node_param {x y : F} (h : W.toAffine.Nonsingular x y) :
     y - α * x ≠ 0 ∧ y + (W.a₁ + α) * x ≠ 0 ∧
       (y - α * x) / (y + (W.a₁ + α) * x) ≠ 1 ∧
@@ -338,8 +359,8 @@ private theorem node_nonsingular {s : F} (hs₀ : s ≠ 0) (hs : s - 1 ≠ 0) :
     ((equation_iff_mul_eq_cube_of_isSingular h0 (by simpa using hα) _ _).2 (by field_simp; ring))
     (div_ne_zero (mul_ne_zero (pow_ne_zero 2 hn) hs₀) (pow_ne_zero 2 hs))
 
-/-- The parameter `s = (y - α x) / (y + (a₁ + α) x)` of a point of a split node, with the point at
-infinity at `1`. -/
+/-- The parameter $`s = (y - \alpha x) / (y + (a_1 + \alpha) x)` of a point of a split node, with
+the point at infinity at $`1`. -/
 private def nodeFun : W.toAffine.Point → Fˣ
   | 0 => 1
   | .some x y h => Units.mk0 ((y - α * x) / (y + (W.a₁ + α) * x))
@@ -353,7 +374,7 @@ private theorem val_nodeFun_some {x y : F} (h : W.toAffine.Nonsingular x y) :
 variable [DecidableEq F]
 
 include h0 hα hn in
-/-- The node group law along the tangent: doubling a point that is not `2`-torsion squares its
+/-- The node group law along the tangent: doubling a point that is not $`2`-torsion squares its
 parameter. -/
 private theorem val_nodeFun_add_self {x₁ y₁ : F} (h₁ : W.toAffine.Nonsingular x₁ y₁)
     (hy : y₁ ≠ W.toAffine.negY x₁ y₁) :
@@ -405,7 +426,7 @@ private theorem val_nodeFun_add_self {x₁ y₁ : F} (h₁ : W.toAffine.Nonsingu
   linear_combination key
 
 include h0 hα hn in
-/-- The node group law along a chord: two points with distinct `x`-coordinates multiply their
+/-- The node group law along a chord: two points with distinct $`x`-coordinates multiply their
 parameters. -/
 private theorem val_nodeFun_add_of_X_ne {x₁ y₁ x₂ y₂ : F} (h₁ : W.toAffine.Nonsingular x₁ y₁)
     (h₂ : W.toAffine.Nonsingular x₂ y₂) (hx : x₁ ≠ x₂) :
@@ -469,7 +490,8 @@ private theorem nodeFun_add (P Q : W.toAffine.Point) :
     exact val_nodeFun_add_self h0 hα hn h₁ (fun hy ↦ hxy ⟨rfl, hy⟩)
   · exact val_nodeFun_add_of_X_ne h0 hα hn h₁ h₂ hx
 
-/-- The isomorphism `W.toAffine.Point ≃+ Additive Fˣ` at a split node singular at the origin. -/
+/-- The isomorphism {lean}`W.toAffine.Point ≃+ Additive Fˣ` at a split node singular at the origin.
+-/
 private def nodeAddEquivOfIsSingularZero : W.toAffine.Point ≃+ Additive Fˣ where
   toFun P := .ofMul (nodeFun h0 hα hn P)
   invFun s := if hs : (s.toMul : F) = 1 then 0 else
@@ -521,8 +543,8 @@ namespace Point
 
 variable {x₀ y₀ : F}
 
-/-- Translating a singular point `(x₀, y₀)` to the origin keeps `a₁` and changes `a₂` to
-`3 x₀ + a₂`, the linear coefficient of the tangent quadratic. -/
+/-- Translating a singular point $`(x_0, y_0)` to the origin keeps {name}`a₁` and changes {name}`a₂`
+to $`3 x_0 + a_2`, the linear coefficient of the tangent quadratic. -/
 private theorem isSingular_zero_translate (h : W.toAffine.IsSingular x₀ y₀) :
     (VariableChange.mk 1 x₀ 0 y₀ • W).toAffine.IsSingular 0 0 ∧
       (VariableChange.mk 1 x₀ 0 y₀ • W).a₁ = W.a₁ ∧
@@ -530,7 +552,7 @@ private theorem isSingular_zero_translate (h : W.toAffine.IsSingular x₀ y₀) 
   ⟨(isSingular_iff_variableChange _ x₀ y₀).1 h, by simp [variableChange_a₁],
     by simp [variableChange_a₂]; ring⟩
 
-/-- A nonsingular point of the model translated to the origin gives one of `W`. -/
+/-- A nonsingular point of the model translated to the origin gives one of {lean}`W`. -/
 private theorem nonsingular_of_translate {x y : F}
     (h : (VariableChange.mk 1 x₀ 0 y₀ • W).toAffine.Nonsingular x y) :
     W.toAffine.Nonsingular (x₀ + x) (y₀ + y) := by
@@ -556,10 +578,11 @@ private theorem addEquivVariableChange_symm_translate_some {x y : F}
   rw [coe_addEquivVariableChange_symm, equivVariableChange_symm_some, Point.some.injEq]
   constructor <;> simp [VariableChange.inv_def] <;> ring
 
-/-- **The nonsingular points at a cusp form the additive group** (Silverman III.2.5). If
-`(x₀, y₀)` is a singular point of `W` whose tangent quadratic `T² + a₁ T - (3 x₀ + a₂)` has the
-double root `α ∈ F`, so that `2 α + a₁ = 0`, then `(x, y) ↦ (x - x₀) / (y - y₀ - α (x - x₀))`, with
-the point at infinity sent to `0`, is a group isomorphism `W.toAffine.Point ≃+ F`. -/
+/-- *The nonsingular points at a cusp form the additive group* (Silverman III.2.5). If $`(x_0, y_0)`
+is a singular point of {lean}`W` whose tangent quadratic $`T^2 + a_1 T - (3 x_0 + a_2)` has the
+double root $`\alpha \in F`, so that $`2 \alpha + a_1 = 0`, then
+$`(x, y) \mapsto (x - x_0) / (y - y_0 - \alpha (x - x_0))`, with the point at infinity sent to $`0`,
+is a group isomorphism {lean}`W.toAffine.Point ≃+ F`. -/
 def cuspAddEquiv (h : W.toAffine.IsSingular x₀ y₀)
     (hα : α ^ 2 + W.a₁ * α - (3 * x₀ + W.a₂) = 0) (hc : 2 * α + W.a₁ = 0) :
     W.toAffine.Point ≃+ F :=
@@ -567,7 +590,7 @@ def cuspAddEquiv (h : W.toAffine.IsSingular x₀ y₀)
   (addEquivVariableChange W (VariableChange.mk 1 x₀ 0 y₀)).symm.trans
     (cuspAddEquivOfIsSingularZero h'.1 (by rw [h'.2.1, h'.2.2]; exact hα) (by rwa [h'.2.1]))
 
-/-- The coordinate formula for `cuspAddEquiv`. -/
+/-- The coordinate formula for {name}`cuspAddEquiv`. -/
 @[simp]
 theorem cuspAddEquiv_some (h : W.toAffine.IsSingular x₀ y₀)
     (hα : α ^ 2 + W.a₁ * α - (3 * x₀ + W.a₂) = 0) (hc : 2 * α + W.a₁ = 0) {x y : F}
@@ -576,8 +599,8 @@ theorem cuspAddEquiv_some (h : W.toAffine.IsSingular x₀ y₀)
   obtain ⟨h', e⟩ := addEquivVariableChange_symm_translate_some (x₀ := x₀) (y₀ := y₀) hxy
   rw [cuspAddEquiv, AddEquiv.trans_apply, e, cuspAddEquivOfIsSingularZero_some]
 
-/-- The inverse of `cuspAddEquiv` sends a parameter `t ≠ 0` to the point
-`(x₀ + 1 / t², y₀ + (1 / t³ + α / t²))`. -/
+/-- The inverse of {name}`cuspAddEquiv` sends a parameter $`t \ne 0` to the point
+$`(x_0 + 1 / t^2, y_0 + (1 / t^3 + \alpha / t^2))`. -/
 @[simp]
 theorem cuspAddEquiv_symm_of_ne_zero (h : W.toAffine.IsSingular x₀ y₀)
     (hα : α ^ 2 + W.a₁ * α - (3 * x₀ + W.a₂) = 0) (hc : 2 * α + W.a₁ = 0) {t : F} (ht : t ≠ 0) :
@@ -589,11 +612,12 @@ theorem cuspAddEquiv_symm_of_ne_zero (h : W.toAffine.IsSingular x₀ y₀)
   rw [cuspAddEquiv, AddEquiv.symm_trans_apply, AddEquiv.symm_symm,
     cuspAddEquivOfIsSingularZero_symm_of_ne_zero _ _ _ ht, addEquivVariableChange_translate_some]
 
-/-- **The nonsingular points at a split node form the multiplicative group** (Silverman III.2.5).
-If `(x₀, y₀)` is a singular point of `W` whose tangent quadratic `T² + a₁ T - (3 x₀ + a₂)` has the
-two distinct roots `α` and `-a₁ - α` in `F`, so that `2 α + a₁ ≠ 0`, then
-`(x, y) ↦ (y - y₀ - α (x - x₀)) / (y - y₀ + (a₁ + α) (x - x₀))`, with the point at infinity sent to
-`1`, is a group isomorphism `W.toAffine.Point ≃+ Additive Fˣ`. -/
+/-- *The nonsingular points at a split node form the multiplicative group* (Silverman III.2.5). If
+$`(x_0, y_0)` is a singular point of {lean}`W` whose tangent quadratic
+$`T^2 + a_1 T - (3 x_0 + a_2)` has the two distinct roots {lean}`α` and $`-a_1 - \alpha` in
+{lean}`F`, so that $`2 \alpha + a_1 \ne 0`, then
+$`(x, y) \mapsto (y - y_0 - \alpha (x - x_0)) / (y - y_0 + (a_1 + \alpha) (x - x_0))`, with the
+point at infinity sent to $`1`, is a group isomorphism {lean}`W.toAffine.Point ≃+ Additive Fˣ`. -/
 def nodeAddEquiv (h : W.toAffine.IsSingular x₀ y₀)
     (hα : α ^ 2 + W.a₁ * α - (3 * x₀ + W.a₂) = 0) (hn : 2 * α + W.a₁ ≠ 0) :
     W.toAffine.Point ≃+ Additive Fˣ :=
@@ -601,7 +625,7 @@ def nodeAddEquiv (h : W.toAffine.IsSingular x₀ y₀)
   (addEquivVariableChange W (VariableChange.mk 1 x₀ 0 y₀)).symm.trans
     (nodeAddEquivOfIsSingularZero h'.1 (by rw [h'.2.1, h'.2.2]; exact hα) (by rwa [h'.2.1]))
 
-/-- The coordinate formula for `nodeAddEquiv`. -/
+/-- The coordinate formula for {name}`nodeAddEquiv`. -/
 @[simp]
 theorem val_toMul_nodeAddEquiv_some (h : W.toAffine.IsSingular x₀ y₀)
     (hα : α ^ 2 + W.a₁ * α - (3 * x₀ + W.a₂) = 0) (hn : 2 * α + W.a₁ ≠ 0) {x y : F}
@@ -612,8 +636,9 @@ theorem val_toMul_nodeAddEquiv_some (h : W.toAffine.IsSingular x₀ y₀)
   rw [nodeAddEquiv, AddEquiv.trans_apply, e, val_toMul_nodeAddEquivOfIsSingularZero_some,
     (isSingular_zero_translate h).2.1]
 
-/-- The inverse of `nodeAddEquiv` sends a parameter `s ≠ 1` to the point
-`(x₀ + D² s / (s - 1)², y₀ + (-D³ s² / (s - 1)³ + α D² s / (s - 1)²))`, where `D = 2 α + a₁`. -/
+/-- The inverse of {name}`nodeAddEquiv` sends a parameter $`s \ne 1` to the point
+$`(x_0 + D^2 s / (s - 1)^2, y_0 + (-D^3 s^2 / (s - 1)^3 + \alpha D^2 s / (s - 1)^2))`, where
+$`D = 2 \alpha + a_1`. -/
 @[simp]
 theorem nodeAddEquiv_symm_of_ne_one (h : W.toAffine.IsSingular x₀ y₀)
     (hα : α ^ 2 + W.a₁ * α - (3 * x₀ + W.a₂) = 0) (hn : 2 * α + W.a₁ ≠ 0) {s : Additive Fˣ}
@@ -631,10 +656,10 @@ theorem nodeAddEquiv_symm_of_ne_one (h : W.toAffine.IsSingular x₀ y₀)
     Point.some.injEq, (isSingular_zero_translate h).2.1]
   exact ⟨rfl, rfl⟩
 
-/-- **Torsion at a singular point with rational tangents.** If `(x₀, y₀)` is a singular point of
-`W` at which the tangent slopes lie in `F`, then for `n` invertible in `F` the number of `n`-torsion
-points divides `n`: the `n`-torsion is trivial at a cusp, and a subgroup of the `n`-th roots of
-unity at a split node. -/
+/-- *Torsion at a singular point with rational tangents.* If $`(x_0, y_0)` is a singular point of
+{lean}`W` at which the tangent slopes lie in {lean}`F`, then for {lean}`n` invertible in {lean}`F`
+the number of {lean}`n`-torsion points divides {lean}`n`: the {lean}`n`-torsion is trivial at a
+cusp, and a subgroup of the {lean}`n`-th roots of unity at a split node. -/
 theorem natCard_torsionBy_dvd_of_isSingular (h : W.toAffine.IsSingular x₀ y₀)
     (hα : α ^ 2 + W.a₁ * α - (3 * x₀ + W.a₂) = 0) {n : ℕ} (hn : (n : F) ≠ 0) :
     Nat.card (AddSubgroup.torsionBy W.toAffine.Point n) ∣ n := by
@@ -653,9 +678,10 @@ theorem natCard_torsionBy_dvd_of_isSingular (h : W.toAffine.IsSingular x₀ y₀
             (Nat.card_congr Additive.toMul)
       _ ∣ n := TauCeti.card_rootsOfUnity_dvd n
 
-/-- **Torsion of a singular cubic.** If `Δ = 0`, then for `n` invertible in `F` the number of
-`n`-torsion points among the nonsingular points divides `n`. In particular the `n`-torsion is not
-`(ℤ / n)²` for `n > 1`, unlike the `n`-torsion of an elliptic curve. -/
+/-- *Torsion of a singular cubic.* If $`\Delta = 0`, then for {lean}`n` invertible in {lean}`F` the
+number of {lean}`n`-torsion points among the nonsingular points divides {lean}`n`. In particular the
+{lean}`n`-torsion is not $`(\mathbb{Z} / n)^2` for $`n > 1`, unlike the {lean}`n`-torsion of an
+elliptic curve. -/
 theorem natCard_torsionBy_dvd_of_Δ_eq_zero (hΔ : W.Δ = 0) {n : ℕ} (hn : (n : F) ≠ 0) :
     Nat.card (AddSubgroup.torsionBy W.toAffine.Point n) ∣ n := by
   classical
@@ -669,10 +695,10 @@ theorem natCard_torsionBy_dvd_of_Δ_eq_zero (hΔ : W.Δ = 0) {n : ℕ} (hn : (n 
   exact (AddSubgroup.card_dvd_of_injective (W.torsionMapAlong f n)
     (W.torsionMapAlong_injective f n)).trans hK
 
-/-- **A cuspidal cubic has no torsion prime to the characteristic.** If `Δ = 0` and `c₄ = 0`, the
-singular point is a cusp, and for `n` invertible in `F` the only nonsingular point killed by `n` is
-the point at infinity. Over an algebraic closure the nonsingular points of a cusp form the
-additive group of the field (Silverman III.2.5), which has no `n`-torsion. -/
+/-- *A cuspidal cubic has no torsion prime to the characteristic.* If $`\Delta = 0` and $`c_4 = 0`,
+the singular point is a cusp, and for {lean}`n` invertible in {lean}`F` the only nonsingular point
+killed by {lean}`n` is the point at infinity. Over an algebraic closure the nonsingular points of a
+cusp form the additive group of the field (Silverman III.2.5), which has no {lean}`n`-torsion. -/
 theorem torsionBy_eq_bot_of_Δ_eq_zero_of_c₄_eq_zero (hΔ : W.Δ = 0) (hc₄ : W.c₄ = 0) {n : ℕ}
     (hn : (n : F) ≠ 0) : AddSubgroup.torsionBy W.toAffine.Point n = ⊥ := by
   classical

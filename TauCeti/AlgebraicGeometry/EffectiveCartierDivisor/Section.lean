@@ -17,47 +17,50 @@ public import TauCeti.RingTheory.Localization.Ideal
 public import TauCeti.RingTheory.Smooth.Section
 import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of smooth relative curves are effective Cartier divisors
 
-Let `f : X ⟶ S` be a morphism of schemes and `s : S ⟶ X` a section of `f`, so that
-`s ≫ f = 𝟙 S`, which is a closed immersion, as it is whenever `f` is separated. Its ideal sheaf
-is `s.ker`. If `s` lands in an open subscheme `U ⊆ X` on which `f` is smooth of relative
-dimension one, for instance the smooth locus of a family of nodal curves, then the image of `s`
-is an effective Cartier divisor on `X`, and indeed a relative effective Cartier divisor over `S`:
-its closed subscheme is isomorphic to `S`. Sections through the smooth locus are the markings of
-pointed curves, and these divisors are the input for the log-canonical sheaf
-`ω_{X/S}(s₁ + ⋯ + sₙ)` of a pointed family.
+Let $`f : X \longrightarrow S` be a morphism of schemes and $`s : S \longrightarrow X` a section of
+$`f`, so that $`s \gg f = 𝟙 S`, which is a closed immersion, as it is whenever $`f` is separated.
+Its ideal sheaf is {name}`AlgebraicGeometry.Scheme.Hom.ker` of $`s`. If $`s` lands in an open
+subscheme $`U \subseteq X` on which $`f` is smooth of relative dimension one, for instance the
+smooth locus of a family of nodal curves, then the image of $`s` is an effective Cartier divisor on
+$`X`, and indeed a relative effective Cartier divisor over $`S`: its closed subscheme is isomorphic
+to $`S`. Sections through the smooth locus are the markings of pointed curves, and these divisors
+are the input for the log-canonical sheaf $`\omega_{X/S}(s_1 + \cdots + s_n)` of a pointed family.
 
-Away from the image of `s`, the ideal sheaf is the unit ideal. Near a point `s y`, choose affine
-opens `W ∋ y` of `S` and `V ∋ s y` of `X` with `s(W) ⊆ V ⊆ f⁻¹(W)` on which `Γ(S, W) → Γ(X, V)`
-is standard smooth of relative dimension one. The restriction of `s` is then an algebra
-retraction `Γ(X, V) → Γ(S, W)`, and
-`Algebra.IsStandardSmoothOfRelativeDimension.exists_isSMulRegular_smul_ker_le_span_singleton`
-gives a nonzerodivisor generating its kernel after inverting a function `r` that is a unit
-along the section.
+Away from the image of $`s`, the ideal sheaf is the unit ideal. Near a point $`s(y)`, choose affine
+opens $`W \ni y` of $`S` and $`V \ni s y` of $`X` with $`s(W) \subseteq V \subseteq f^{-1}(W)` on
+which $`\Gamma(S, W) \to \Gamma(X, V)` is standard smooth of relative dimension one. The restriction
+of $`s` is then an algebra retraction $`\Gamma(X, V) \to \Gamma(S, W)`, and
+{name}`Algebra.IsStandardSmoothOfRelativeDimension.exists_isSMulRegular_smul_ker_le_span_singleton`
+gives a nonzerodivisor generating its kernel after inverting a function $`r` that is a unit along
+the section.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isEffectiveCartier_ker_of_comp_eq_id`: a section which is a
+* {forward}`AlgebraicGeometry.Scheme.Hom.isEffectiveCartier_ker_of_comp_eq_id`: a section which is a
   closed immersion, through an open subscheme that is smooth of relative dimension one over the
   base, is an effective Cartier divisor.
-* `AlgebraicGeometry.Scheme.Hom.isRelativeEffectiveCartier_ker_of_comp_eq_id`: it is a relative
-  effective Cartier divisor over the base.
-* `AlgebraicGeometry.Scheme.Hom.isRelativeEffectiveCartier_ker_of_smoothOfRelativeDimension`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.isRelativeEffectiveCartier_ker_of_comp_eq_id`: it is a
+  relative effective Cartier divisor over the base.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isRelativeEffectiveCartier_ker_of_smoothOfRelativeDimension`:
   the case of a section of a separated smooth relative curve.
-* `AlgebraicGeometry.Scheme.Hom.finrank_ker_comp_eq_one_of_comp_eq_id`: the closed subscheme
-  defined by a closed section has degree one over the base.
-* `AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_prod_ker_pullback_section`:
-  for a flat `f` and finitely many sections through such an open, the divisor `s₁ + ⋯ + sₙ` of the
-  base-changed sections is a relative effective Cartier divisor on `X ×_S T` over `T`, for every
-  `T ⟶ S`. It is the inverse image of the divisor `s₁ + ⋯ + sₙ` on `X`
-  (`AlgebraicGeometry.Scheme.IdealSheafData.prod_ker_pullback_section`).
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_ker_comp_eq_one_of_comp_eq_id`: the closed
+  subscheme defined by a closed section has degree one over the base.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_prod_ker_pullback_section`:
+  for a flat $`f` and finitely many sections through such an open, the divisor $`s_1 + \cdots + s_n`
+  of the base-changed sections is a relative effective Cartier divisor on $`X \times_S T` over $`T`,
+  for every $`T \longrightarrow S`. It is the inverse image of the divisor $`s_1 + \cdots + s_n` on
+  $`X` ({name}`AlgebraicGeometry.Scheme.IdealSheafData.prod_ker_pullback_section`).
 
 ## References
 
-* The Stacks Project, *Divisors*, sections *Regular immersions* and *Relative effective Cartier
+* The Stacks Project, _Divisors_, sections _Regular immersions_ and *Relative effective Cartier
   divisors*: a section of a smooth morphism of relative dimension one is a relative effective
   Cartier divisor.
 -/
@@ -74,8 +77,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} (s : S ⟶ X)
 
-/-- Near a point of a section `s` of `f : X ⟶ S` lying in an open subscheme on which `f` is
-smooth of relative dimension one, the ideal of `s` is generated by a nonzerodivisor. -/
+/-- Near a point of a section {lean}`s` of $`f : X \longrightarrow S` lying in an open subscheme on
+which {lean}`f` is smooth of relative dimension one, the ideal of {lean}`s` is generated by a
+nonzerodivisor. -/
 private lemma exists_ker_ideal_eq_span_singleton (hs : s ≫ f = 𝟙 S) [QuasiCompact s]
     (U : X.Opens) (hU : Set.range s ⊆ U) [SmoothOfRelativeDimension 1 (U.ι ≫ f)] (y : S) :
     ∃ V : X.affineOpens, s y ∈ V.val ∧
@@ -103,10 +107,11 @@ private lemma exists_ker_ideal_eq_span_singleton (hs : s ≫ f = 𝟙 S) [QuasiC
   rw [← s.ker.map_ideal_basicOpen, s.ker_ideal_eq_ker_appLE V.property hsV]
   exact Ideal.map_algebraMap_away_eq_span_singleton ht hle
 
-/-- **A section of a smooth relative curve is an effective Cartier divisor.** Let `s` be a
-section of `f : X ⟶ S` which is a closed immersion (as it is when `f` is separated), and whose
-image lies in an open subscheme `U ⊆ X` on which `f` is smooth of relative dimension one. Then
-the ideal sheaf of `s` is locally generated by a nonzerodivisor. -/
+/-- *A section of a smooth relative curve is an effective Cartier divisor.* Let {lean}`s` be a
+section of $`f : X \longrightarrow S` which is a closed immersion (as it is when {lean}`f` is
+separated), and whose image lies in an open subscheme $`U \subseteq X` on which {lean}`f` is smooth
+of relative dimension one. Then the ideal sheaf of {lean}`s` is locally generated by a
+nonzerodivisor. -/
 theorem isEffectiveCartier_ker_of_comp_eq_id (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s]
     (U : X.Opens) (hU : Set.range s ⊆ U) [SmoothOfRelativeDimension 1 (U.ι ≫ f)] :
     s.ker.IsEffectiveCartier := by
@@ -124,10 +129,11 @@ theorem isEffectiveCartier_ker_of_comp_eq_id (hs : s ≫ f = 𝟙 S) [IsClosedIm
   rw [Scheme.Hom.support_ker, s.isClosedEmbedding.isClosed_range.closure_eq]
   exact Set.disjoint_left.mpr hVs
 
-/-- **A section of a smooth relative curve is a relative effective Cartier divisor.** Let `s`
-be a section of `f : X ⟶ S` which is a closed immersion, and whose image lies in an open
-subscheme `U ⊆ X` on which `f` is smooth of relative dimension one. Then the ideal sheaf of `s`
-is an effective Cartier divisor whose closed subscheme, isomorphic to `S`, is flat over `S`. -/
+/-- *A section of a smooth relative curve is a relative effective Cartier divisor.* Let {lean}`s` be
+a section of $`f : X \longrightarrow S` which is a closed immersion, and whose image lies in an open
+subscheme $`U \subseteq X` on which {lean}`f` is smooth of relative dimension one. Then the ideal
+sheaf of {lean}`s` is an effective Cartier divisor whose closed subscheme, isomorphic to {lean}`S`,
+is flat over {lean}`S`. -/
 theorem isRelativeEffectiveCartier_ker_of_comp_eq_id (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s]
     (U : X.Opens) (hU : Set.range s ⊆ U) [SmoothOfRelativeDimension 1 (U.ι ≫ f)] :
     s.ker.IsRelativeEffectiveCartier f := by
@@ -137,8 +143,8 @@ theorem isRelativeEffectiveCartier_ker_of_comp_eq_id (hs : s ≫ f = 𝟙 S) [Is
   have := isIso_ker_subschemeι_comp s hs
   infer_instance
 
-/-- A section of a separated morphism `f : X ⟶ S` that is smooth of relative dimension one is a
-relative effective Cartier divisor. -/
+/-- A section of a separated morphism $`f : X \longrightarrow S` that is smooth of relative
+dimension one is a relative effective Cartier divisor. -/
 theorem isRelativeEffectiveCartier_ker_of_smoothOfRelativeDimension (hs : s ≫ f = 𝟙 S)
     [IsSeparated f] [SmoothOfRelativeDimension 1 f] :
     s.ker.IsRelativeEffectiveCartier f := by
@@ -158,11 +164,11 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X S T : Scheme.{u}} {f : X ⟶ S}
 
-/-- **Sums of sections of a relative curve commute with base change.** Let finitely many sections
-of `f : X ⟶ S`, each a closed immersion, pass through an open subscheme
-`U ⊆ X` on which `f` is smooth of relative dimension one. For every `g : T ⟶ S`, the divisor
-`s₁ + ⋯ + sₙ` of the base-changed sections `T ⟶ X ×_S T` is a relative effective Cartier
-divisor over `T`. The sections need not be disjoint. -/
+/-- *Sums of sections of a relative curve commute with base change.* Let finitely many sections of
+$`f : X \longrightarrow S`, each a closed immersion, pass through an open subscheme $`U \subseteq X`
+on which {lean}`f` is smooth of relative dimension one. For every $`g : T \longrightarrow S`, the
+divisor $`s_1 + \cdots + s_n` of the base-changed sections $`T \longrightarrow X \times_S T` is a
+relative effective Cartier divisor over {lean}`T`. The sections need not be disjoint. -/
 theorem isRelativeEffectiveCartier_prod_ker_pullback_section {ι : Type*}
     (t : Finset ι) (h : ι → SplitEpi f) [∀ i, IsClosedImmersion (h i).section_] (U : X.Opens)
     (hU : ∀ i ∈ t, Set.range (h i).section_ ⊆ U) [SmoothOfRelativeDimension 1 (U.ι ≫ f)]

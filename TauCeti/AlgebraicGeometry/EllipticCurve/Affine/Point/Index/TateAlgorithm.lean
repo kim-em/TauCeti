@@ -36,86 +36,91 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Type
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 -- Proof-only: membership in the principal maximal ideal.
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point-group index reported by Tate's algorithm
 
-Let `v` be a valuation on a field `F`, let `O` be its valuation ring with maximal ideal generated
-by `ϖ`, and let `W` be an integral Weierstrass equation over `F`. The points with nonsingular
-reduction form the subgroup `E₀(F)` of `W(F)`. When Tate's algorithm stops on the integral model,
-its local index is supposed to equal `[W(F) : E₀(F)]`.
+Let $`v` be a valuation on a field $`F`, let $`O` be its valuation ring with maximal ideal generated
+by $`\varpi`, and let $`W` be an integral Weierstrass equation over $`F`. The points with
+nonsingular reduction form the subgroup $`E_0(F)` of $`W(F)`. When Tate's algorithm stops on the
+integral model, its local index is supposed to equal $`[W(F) : E_0(F)]`.
 
-This file proves that equality for the seven additive symbols outside the family `Iₙ*` with
-`n ≥ 1`. At `II` and `II*`, every point has nonsingular reduction. At `III` and `III*`, the index is
-`2`. At `IV` and `IV*`, both indices are `3` precisely when the relevant residue quadratic has a
-root and are `1` otherwise. The comparison in these two cases uses
-`WeierstrassCurve.hasTateYRoot_iff_exists_residue_root` to identify the root test in the definition
-of `WeierstrassCurve.tateLocalIndex` with the one used in the point-index theorems. At `I₀*`, both
-indices are one more than the number of roots of the residue cubic, and
-`WeierstrassCurve.natCard_tateCubicRoots_eq` identifies the roots in `O ⧸ (ϖ)` counted by the
-local index with the roots in the residue field counted by the point-index theorem.
+This file proves that equality for the seven additive symbols outside the family $`I_n^*` with
+$`n \ge 1`. At {name (full := TauCeti.ReductionSymbol.II)}`II` and $`\mathrm{II}^*`, every point has
+nonsingular reduction. At {name (full := TauCeti.ReductionSymbol.III)}`III` and $`\mathrm{III}^*`,
+the index is $`2`. At {name (full := TauCeti.ReductionSymbol.IV)}`IV` and $`\mathrm{IV}^*`, both
+indices are $`3` precisely when the relevant residue quadratic has a root and are $`1` otherwise.
+The comparison in these two cases uses {name}`WeierstrassCurve.hasTateYRoot_iff_exists_residue_root`
+to identify the root test in the definition of {name}`WeierstrassCurve.tateLocalIndex` with the one
+used in the point-index theorems. At $`I_0^*`, both indices are one more than the number of roots of
+the residue cubic, and {name}`WeierstrassCurve.natCard_tateCubicRoots_eq` identifies the roots in
+$`O / (\varpi)` counted by the local index with the roots in the residue field counted by the
+point-index theorem.
 
-It also proves the equality at the symbols `Iₙ*` with `n ≥ 1`, where both indices are `4` when
-the quadratic at which Step 7 of the algorithm stops has a root in the residue field and `2`
+It also proves the equality at the symbols $`I_n^*` with $`n \ge 1`, where both indices are $`4`
+when the quadratic at which Step 7 of the algorithm stops has a root in the residue field and $`2`
 otherwise; the root tests are compared through
-`WeierstrassCurve.hasTateYRoot_iff_exists_residue_root` and
-`WeierstrassCurve.hasTateXRoot_iff_exists_residue_root`.
+{name}`WeierstrassCurve.hasTateYRoot_iff_exists_residue_root` and
+{name}`WeierstrassCurve.hasTateXRoot_iff_exists_residue_root`.
 
-At the multiplicative symbols `Iₙ`, `n ≥ 1`, with split tangent quadratic `T² + a₁ T − a₂`, the
-index is `n`, the local index the algorithm reports there. The stopping equation only has its node
-at the origin modulo `ϖ`; a translation by elements of the maximal ideal moves the node itself to
-the origin, so that `a₃ = a₄ = 0`, and Hensel's lemma lifts the tangent directions. On that centred
-equation `Δ = -a₆ (b₂³ + 432 a₆)` with the second factor a unit, so `v(a₆) = v(Δ) = v(ϖ)ⁿ`, and the
-index is computed by
-`WeierstrassCurve.Affine.index_nonsingularReduction_eq_of_tangentQuadratic_root`.
-The translation does not change the index, because it is defined over the valuation ring
-(`WeierstrassCurve.Affine.index_nonsingularReduction_baseChange_smul`).
+At the multiplicative symbols $`I_n`, $`n \ge 1`, with split tangent quadratic $`T^2 + a_1 T - a_2`,
+the index is $`n`, the local index the algorithm reports there. The stopping equation only has its
+node at the origin modulo $`\varpi`; a translation by elements of the maximal ideal moves the node
+itself to the origin, so that $`a_3 = a_4 = 0`, and Hensel's lemma lifts the tangent directions. On
+that centred equation $`\Delta = -a_6 (b_2^3 + 432 a_6)` with the second factor a unit, so
+$`v(a_6) = v(\Delta) = v(\varpi)^n`, and the index is computed by
+{name}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_of_tangentQuadratic_root`. The
+translation does not change the index, because it is defined over the valuation ring
+({name}`WeierstrassCurve.Affine.index_nonsingularReduction_baseChange_smul`).
 
 For a Henselian discrete valuation ring with perfect residue field this gives the order of
-`E(F) / E₀(F)` at split multiplicative reduction intrinsically: on a minimal equation it is the
-valuation `v(Δ_min)` of the minimal discriminant (Silverman, *The Arithmetic of Elliptic Curves*,
-VII.6.1), since Tate's algorithm stops at `I_{v(Δ_min)}` after a change of variables over the
-valuation ring.
+$`E(F) / E_0(F)` at split multiplicative reduction intrinsically: on a minimal equation it is the
+valuation $`v(\Delta_{\min})` of the minimal discriminant (Silverman, _The Arithmetic of Elliptic
+Curves_, VII.6.1), since Tate's algorithm stops at $`I_{v(\Delta_{\min})}` after a change of
+variables over the valuation ring.
 
-At the multiplicative symbols `Iₙ` with nonsplit tangent quadratic, the local index is
-`gcd(2, n)`. When `n` is odd every point has nonsingular reduction: a point reducing to the node
-would make `Δ` a unit times a square, while `ϖ` divides `Δ` exactly to the odd power `n`. When `n`
-is even and the residue field is finite, the index is `2`, by
-`Affine.index_nonsingularReduction_eq_two_of_isTateTerminal_I_of_tangentQuadratic_no_roots`.
-At `I₀` the discriminant is a unit and every point has nonsingular reduction. Together with the
+At the multiplicative symbols $`I_n` with nonsplit tangent quadratic, the local index is
+$`\gcd(2, n)`. When $`n` is odd every point has nonsingular reduction: a point reducing to the node
+would make $`\Delta` a unit times a square, while $`\varpi` divides $`\Delta` exactly to the odd
+power $`n`. When $`n` is even and the residue field is finite, the index is $`2`, by
+{name (full := WeierstrassCurve.Affine.index_nonsingularReduction_eq_two_of_isTateTerminal_I_of_tangentQuadratic_no_roots)}`Affine.index_nonsingularReduction_eq_two_of_isTateTerminal_I_of_tangentQuadratic_no_roots`.
+At $`I_0` the discriminant is a unit and every point has nonsingular reduction. Together with the
 cases above this proves the equality at every symbol when the valuation ring is Henselian with
 finite residue field, for instance for the ring of integers of a nonarchimedean local field. The
-index `[W(F) : E₀(F)]` is preserved by changes of variables over the valuation ring, so the local
+index $`[W(F) : E_0(F)]` is preserved by changes of variables over the valuation ring, so the local
 index does not depend on the equation on which the algorithm stops.
 
 ## Main results
 
-* `index_nonsingularReduction_eq_tateLocalIndex_of_ne_I_of_ne_IStar_add_one`, in the namespace
-  `WeierstrassCurve.Affine`: at every additive symbol outside `Iₙ*` with `n ≥ 1`, the point-group
+* {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_eq_tateLocalIndex_of_ne_I_of_ne_IStar_add_one)}`index_nonsingularReduction_eq_tateLocalIndex_of_ne_I_of_ne_IStar_add_one`,
+  in the namespace {name}`WeierstrassCurve.Affine`: at every additive symbol outside $`I_n^*` with
+  $`n \ge 1`, the point-group index is the local index reported by Tate's algorithm.
+* {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_eq_tateLocalIndex_of_isTateTerminal_IStar_add_one)}`index_nonsingularReduction_eq_tateLocalIndex_of_isTateTerminal_IStar_add_one`,
+  in the namespace {name}`WeierstrassCurve.Affine`: at $`I_n^*` with $`n \ge 1`, the point-group
   index is the local index reported by Tate's algorithm.
-* `index_nonsingularReduction_eq_tateLocalIndex_of_isTateTerminal_IStar_add_one`, in the namespace
-  `WeierstrassCurve.Affine`: at `Iₙ*` with `n ≥ 1`, the point-group index is the local index
-  reported by Tate's algorithm.
-* `WeierstrassCurve.Affine.index_nonsingularReduction_eq_of_isTateTerminal_I_of_hasTateTangentRoot`:
-  at `Iₙ` with `n ≥ 1` and split tangent quadratic, the point-group index is `n`.
-* `WeierstrassCurve.Affine.index_nonsingularReduction_eq_localMinimalDiscriminantValuation`: at
-  split multiplicative reduction, the index of `E₀` for a minimal equation is the valuation of the
-  minimal discriminant.
-* `nonsingularReduction_eq_top_of_isTateTerminal_I_of_not_hasTateTangentRoot`, in the namespace
-  `WeierstrassCurve.Affine`: at `Iₙ` with `n` odd and nonsplit tangent quadratic, every point has
-  nonsingular reduction.
-* `WeierstrassCurve.Affine.index_nonsingularReduction_eq_tateLocalIndex`: over a Henselian
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_of_isTateTerminal_I_of_hasTateTangentRoot`:
+  at $`I_n` with $`n \ge 1` and split tangent quadratic, the point-group index is $`n`.
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_localMinimalDiscriminantValuation`:
+  at split multiplicative reduction, the index of $`E_0` for a minimal equation is the valuation of
+  the minimal discriminant.
+* {forward (full := WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_isTateTerminal_I_of_not_hasTateTangentRoot)}`nonsingularReduction_eq_top_of_isTateTerminal_I_of_not_hasTateTangentRoot`,
+  in the namespace {name}`WeierstrassCurve.Affine`: at $`I_n` with $`n` odd and nonsplit tangent
+  quadratic, every point has nonsingular reduction.
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_tateLocalIndex`: over a Henselian
   valuation ring with finite residue field, at every symbol, the point-group index is the local
   index reported by Tate's algorithm.
-* `WeierstrassCurve.IsTateTerminal.tateLocalIndex_smul`: in the same situation, the local index
-  does not depend on the equation on which the algorithm stops.
+* {forward}`WeierstrassCurve.IsTateTerminal.tateLocalIndex_smul`: in the same situation, the local
+  index does not depend on the equation on which the algorithm stops.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, GTM 106, 2nd ed., VII.6.1.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, GTM 106, 2nd ed., VII.6.1.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -125,10 +130,11 @@ open TauCeti.IsLocalRing (isUnit_iff_not_dvd mem_maximalIdeal_iff_dvd)
 
 namespace WeierstrassCurve
 
-/-- **Centring a split stopping equation at `Iₙ`.** Over a Henselian local ring whose maximal ideal
-is generated by `ϖ`, if Tate's algorithm stops on `W` at `Iₙ` with `n ≥ 1` and the tangent
-quadratic has a root modulo `ϖ`, then a translation over the ring makes `a₃ = a₄ = 0`, keeps `b₂` a
-unit, gives the tangent quadratic a root, and makes `a₆` the product of `ϖⁿ` and a unit. -/
+/-- *Centring a split stopping equation at $`I_n`.* Over a Henselian local ring whose maximal ideal
+is generated by {lean}`ϖ`, if Tate's algorithm stops on {lean}`W` at $`I_n` with $`n \ge 1` and the
+tangent quadratic has a root modulo {lean}`ϖ`, then a translation over the ring makes
+$`a_3 = a_4 = 0`, keeps {name}`b₂` a unit, gives the tangent quadratic a root, and makes {name}`a₆`
+the product of $`\varpi^n` and a unit. -/
 private theorem exists_variableChange_of_isTateTerminal_I_of_hasTateTangentRoot {R : Type*}
     [CommRing R] [HenselianLocalRing R] {W : WeierstrassCurve R} {ϖ : R}
     (hϖ : maximalIdeal R = Ideal.span {ϖ}) {n : ℕ} (h : W.IsTateTerminal ϖ (.I (n + 1)))
@@ -173,7 +179,8 @@ namespace Affine
 variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation F Γ₀)
   {W : Affine F} [IsIntegral v.valuationSubring W] [DecidableEq F]
 
-/-- **At the symbol `IV`, Tate's local index is the point-group index.** -/
+/-- *At the symbol {name (full := TauCeti.ReductionSymbol.IV)}`IV`, Tate's local index is the
+point-group index.* -/
 private theorem index_nonsingularReduction_eq_tateLocalIndex_of_isTateTerminal_IV
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
@@ -198,7 +205,7 @@ private theorem index_nonsingularReduction_eq_tateLocalIndex_of_isTateTerminal_I
       AddSubgroup.index_top]
     exact (tateLocalIndex_IV_of_not_hasTateYRoot hr).symm
 
-/-- **At the symbol `IV*`, Tate's local index is the point-group index.** -/
+/-- *At the symbol $`\mathrm{IV}^*`, Tate's local index is the point-group index.* -/
 private theorem index_nonsingularReduction_eq_tateLocalIndex_of_isTateTerminal_IVStar
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
@@ -223,13 +230,15 @@ private theorem index_nonsingularReduction_eq_tateLocalIndex_of_isTateTerminal_I
       AddSubgroup.index_top]
     exact (tateLocalIndex_IVStar_of_not_hasTateYRoot hr).symm
 
-/-- **At every additive symbol outside `Iₙ*` with `n ≥ 1`, Tate's local index is the point-group
-index.** Suppose that `ϖ` generates the maximal ideal of the Henselian valuation ring, its residue
-field is perfect, and Tate's algorithm stops on the integral model at a symbol other than `Iₙ` or
-`Iₙ*` with `n ≥ 1`. Then the reported local index equals `[W(F) : E₀(F)]`.
+/-- *At every additive symbol outside $`I_n^*` with $`n \ge 1`, Tate's local index is the
+point-group index.* Suppose that {lean}`ϖ` generates the maximal ideal of the Henselian valuation
+ring, its residue field is perfect, and Tate's algorithm stops on the integral model at a symbol
+other than $`I_n` or $`I_n^*` with $`n \ge 1`. Then the reported local index equals
+$`[W(F) : E_0(F)]`.
 
-The perfectness assumption is used at the symbol `III`, to lift the double tangent direction; the
-other six symbols are already covered without it by their individual point-index theorems. -/
+The perfectness assumption is used at the symbol {name (full := TauCeti.ReductionSymbol.III)}`III`,
+to lift the double tangent direction; the other six symbols are already covered without it by their
+individual point-index theorems. -/
 theorem index_nonsingularReduction_eq_tateLocalIndex_of_ne_I_of_ne_IStar_add_one
     [HenselianLocalRing v.valuationSubring] [PerfectField (ResidueField v.valuationSubring)]
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
@@ -262,11 +271,12 @@ theorem index_nonsingularReduction_eq_tateLocalIndex_of_ne_I_of_ne_IStar_add_one
       AddSubgroup.index_top]
     exact tateLocalIndex_IIStar.symm
 
-/-- **At the reduction symbol `Iₙ*` with `n ≥ 1`, Tate's local index is the point-group index.**
-Suppose that `ϖ` generates the maximal ideal of the Henselian valuation ring, and that Tate's
-algorithm, run on the integral model with uniformiser `ϖ`, stops with the symbol `Iₙ*` for some
-`n ≥ 1`. Then `[W(F) : E₀(F)]` is the local index that the algorithm reports: `4` if the quadratic
-at which the subprocedure of Step 7 stops has a root in the residue field, and `2` otherwise. -/
+/-- *At the reduction symbol $`I_n^*` with $`n \ge 1`, Tate's local index is the point-group index.*
+Suppose that {lean}`ϖ` generates the maximal ideal of the Henselian valuation ring, and that Tate's
+algorithm, run on the integral model with uniformiser {lean}`ϖ`, stops with the symbol $`I_n^*` for
+some $`n \ge 1`. Then $`[W(F) : E_0(F)]` is the local index that the algorithm reports: $`4` if the
+quadratic at which the subprocedure of Step 7 stops has a root in the residue field, and $`2`
+otherwise. -/
 theorem index_nonsingularReduction_eq_tateLocalIndex_of_isTateTerminal_IStar_add_one
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {n : ℕ}
@@ -297,12 +307,12 @@ theorem index_nonsingularReduction_eq_tateLocalIndex_of_isTateTerminal_IStar_add
     · exact index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_two v hϖ h h₂
         h₄ h₆ fun t ht ↦ hr (hroot.2 ⟨t, ht⟩)
 
-/-- **At split multiplicative reduction `Iₙ`, the point-group index is `n`.** Suppose that `ϖ`
-generates the maximal ideal of the Henselian valuation ring, that Tate's algorithm, run on the
-integral model with uniformiser `ϖ`, stops with the symbol `Iₙ` for some `n ≥ 1`, and that the
-tangent quadratic `T² + a₁ T − a₂` has a root modulo `ϖ`. Then `[W(F) : E₀(F)] = n`, which is the
-local index the algorithm reports there
-(`WeierstrassCurve.tateLocalIndex_I_add_one_of_hasTateTangentRoot`). -/
+/-- *At split multiplicative reduction $`I_n`, the point-group index is {lean}`n`.* Suppose that
+{lean}`ϖ` generates the maximal ideal of the Henselian valuation ring, that Tate's algorithm, run on
+the integral model with uniformiser {lean}`ϖ`, stops with the symbol $`I_n` for some $`n \ge 1`, and
+that the tangent quadratic $`T^2 + a_1 T - a_2` has a root modulo {lean}`ϖ`. Then
+$`[W(F) : E_0(F)] = n`, which is the local index the algorithm reports there
+({name}`WeierstrassCurve.tateLocalIndex_I_add_one_of_hasTateTangentRoot`). -/
 theorem index_nonsingularReduction_eq_of_isTateTerminal_I_of_hasTateTangentRoot
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {n : ℕ}
@@ -334,12 +344,13 @@ theorem index_nonsingularReduction_eq_of_isTateTerminal_I_of_hasTateTangentRoot
     rw [← coe_integralModel_a₆ v, hW, e₆, MulMemClass.coe_mul, map_mul, hw, mul_one,
       SubmonoidClass.coe_pow, map_pow]
 
-/-- **At split multiplicative reduction, `[E(F) : E₀(F)] = v(Δ_min)`** (Silverman, *The Arithmetic
-of Elliptic Curves*, VII.6.1). Let the valuation ring of `v` be a Henselian discrete valuation ring
-with perfect residue field, and let `E` be an elliptic curve over `F` given by a minimal equation
-with split multiplicative reduction. Then the subgroup `E₀(F)` of points with nonsingular reduction
-has index the valuation of the minimal discriminant. Perfectness of the residue field is used only
-to run Tate's algorithm (`WeierstrassCurve.exists_isTateTerminal`) on the minimal equation. -/
+/-- *At split multiplicative reduction, $`[E(F) : E_0(F)] = v(\Delta_{\min})`* (Silverman, *The
+Arithmetic of Elliptic Curves*, VII.6.1). Let the valuation ring of {lean}`v` be a Henselian
+discrete valuation ring with perfect residue field, and let {lean}`E` be an elliptic curve over
+{lean}`F` given by a minimal equation with split multiplicative reduction. Then the subgroup
+$`E_0(F)` of points with nonsingular reduction has index the valuation of the minimal discriminant.
+Perfectness of the residue field is used only to run Tate's algorithm
+({name}`WeierstrassCurve.exists_isTateTerminal`) on the minimal equation. -/
 theorem index_nonsingularReduction_eq_localMinimalDiscriminantValuation
     [IsDiscreteValuationRing v.valuationSubring] [HenselianLocalRing v.valuationSubring]
     [PerfectField (ResidueField v.valuationSubring)] (E : WeierstrassCurve F) [E.IsElliptic]
@@ -372,12 +383,13 @@ theorem index_nonsingularReduction_eq_localMinimalDiscriminantValuation
       (hint ▸ hC) (hint ▸ hroot), ← hC.localMinimalDiscriminantValuation_eq (K := F) hϖ]
   simp only [hCE, localMinimalDiscriminantValuation_smul]
 
-/-- **At nonsplit multiplicative reduction of odd type `I₂ₘ₊₁`, every point has nonsingular
-reduction**: `E₀(F) = W(F)`. Here `ϖ` generates the maximal ideal of the valuation ring, Tate's
-algorithm, run on the integral model with uniformiser `ϖ`, stops with the symbol `I₂ₘ₊₁`, and the
-tangent quadratic `T² + a₁ T − a₂` has no root modulo `ϖ`. This is the nonsplit-node criterion
-`WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_not_splits`: `Δ` is not a unit times a
-square, since `ϖ^(2m+1)` divides `Δ` exactly. -/
+/-- *At nonsplit multiplicative reduction of odd type $`I_{2m+1}`, every point has nonsingular
+reduction*: $`E_0(F) = W(F)`. Here {lean}`ϖ` generates the maximal ideal of the valuation ring,
+Tate's algorithm, run on the integral model with uniformiser {lean}`ϖ`, stops with the symbol
+$`I_{2m+1}`, and the tangent quadratic $`T^2 + a_1 T - a_2` has no root modulo {lean}`ϖ`. This is
+the nonsplit-node criterion
+{name}`WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_not_splits`: {name}`Δ` is not a unit
+times a square, since $`\varpi^{2m+1}` divides {name}`Δ` exactly. -/
 theorem nonsingularReduction_eq_top_of_isTateTerminal_I_of_not_hasTateTangentRoot
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {m : ℕ}
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.I (2 * m + 1)))
@@ -410,16 +422,16 @@ theorem nonsingularReduction_eq_top_of_isTateTerminal_I_of_not_hasTateTangentRoo
   rw [← hz.dvd_iff_dvd_right, show 2 * m + 2 = (m + 1) * 2 by ring, pow_mul]
   exact pow_dvd_pow_of_dvd hz' 2
 
-/-- **Tate's local index is the point-group index** (Silverman, *Advanced Topics*, IV.9, Table 4.1).
-Suppose that the valuation ring of `v` is Henselian with finite residue field, for instance the
-ring of integers of a nonarchimedean local field, and that Tate's algorithm, run on the integral
-model of `W` with a generator `ϖ` of the maximal ideal, stops with the symbol `s`. Then the local
-index the algorithm reports is `[W(F) : E₀(F)]`, the index of the subgroup of points with
-nonsingular reduction.
+/-- *Tate's local index is the point-group index* (Silverman, _Advanced Topics_, IV.9, Table 4.1).
+Suppose that the valuation ring of {lean}`v` is Henselian with finite residue field, for instance
+the ring of integers of a nonarchimedean local field, and that Tate's algorithm, run on the integral
+model of {lean}`W` with a generator {lean}`ϖ` of the maximal ideal, stops with the symbol {lean}`s`.
+Then the local index the algorithm reports is $`[W(F) : E_0(F)]`, the index of the subgroup of
+points with nonsingular reduction.
 
 Finiteness of the residue field is used only at nonsplit multiplicative reduction of even type
-`I₂ₘ`, to find a point with singular reduction; over a general perfect residue field the index can
-be `1` there. -/
+$`I_{2m}`, to find a point with singular reduction; over a general perfect residue field the index
+can be $`1` there. -/
 theorem index_nonsingularReduction_eq_tateLocalIndex
     [HenselianLocalRing v.valuationSubring] [Finite (ResidueField v.valuationSubring)]
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
@@ -458,12 +470,12 @@ theorem index_nonsingularReduction_eq_tateLocalIndex
 
 end Affine
 
-/-- **Tate's local index does not depend on the equation on which the algorithm stops.** Let the
-valuation ring `O` of `v` be Henselian with finite residue field, with maximal ideal generated by
-`ϖ`. If Tate's algorithm stops on an equation `W` over `O` with the symbol `s`, and on `C • W`, for
-a change of variables `C` over `O`, with the symbol `s'`, then the two reported local indices agree:
-both are the index of the points with nonsingular reduction over the fraction field, which a change
-of variables over `O` preserves. -/
+/-- *Tate's local index does not depend on the equation on which the algorithm stops.* Let the
+valuation ring $`O` of {lean}`v` be Henselian with finite residue field, with maximal ideal
+generated by {lean}`ϖ`. If Tate's algorithm stops on an equation {lean}`W` over $`O` with the symbol
+{lean}`s`, and on $`C \cdot W`, for a change of variables {lean}`C` over $`O`, with the symbol
+{lean}`s'`, then the two reported local indices agree: both are the index of the points with
+nonsingular reduction over the fraction field, which a change of variables over $`O` preserves. -/
 theorem IsTateTerminal.tateLocalIndex_smul {F Γ₀ : Type*} [Field F]
     [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation F Γ₀)
     [HenselianLocalRing v.valuationSubring] [Finite (ResidueField v.valuationSubring)]

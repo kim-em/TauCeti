@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Galois.FixedField
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Descent
 
+set_option doc.verso true
+
 /-!
 # Galois descent of Weierstrass function-field maps
 
@@ -22,7 +24,7 @@ field of definition. Pointedness and degree are separate properties of that cons
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2 and III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2 and III.6.
 -/
 
 public section
@@ -35,7 +37,7 @@ variable {F K : Type*} [Field F] [Field K] [Algebra F K] [IsGalois F K]
   (W₁ W₂ : WeierstrassCurve F)
 
 omit [IsGalois F K] in
-/-- A function-field map descended from `F` to `K` commutes with every coefficient
+/-- A function-field map descended from {lean}`F` to {lean}`K` commutes with every coefficient
 automorphism. -/
 theorem functionFieldGaloisAction_comp_eq_of_map_eq
     (g : (W₂⁄K).toAffine.FunctionField →ₐ[K] (W₁⁄K).toAffine.FunctionField)

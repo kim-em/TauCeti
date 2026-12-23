@@ -8,58 +8,66 @@ module
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass curves with a marked point
 
-A pointed Weierstrass curve over a commutative ring `R` is a Weierstrass curve `W` together with an
-element of its point group `W⟮R⟯`, a nonsingular affine point or the point at infinity
-(`TauCeti.PointedWeierstrassCurve`). Changes of variables act on pointed curves: `C` sends
-`(W, P)` to `(C • W, Q)`, where `Q` is the point of `C • W` that the change of variables
-`(x, y) ↦ (u²x + r, u³y + u²sx + t)` carries to `P`. Two pointed curves are isomorphic, in the
-sense that an isomorphism of Weierstrass curves carries one marked point to the other, exactly when
-they lie in the same orbit, so the orbits are the isomorphism classes of pointed curves.
+A pointed Weierstrass curve over a commutative ring $`R` is a Weierstrass curve $`W` together with
+an element of its point group $`W(R)`, a nonsingular affine point or the point at infinity
+({forward}`TauCeti.PointedWeierstrassCurve`). Changes of variables act on pointed curves: $`C` sends
+$`(W, P)` to $`(C \cdot W, Q)`, where $`Q` is the point of $`C \cdot W` that the change of variables
+$`(x, y) \mapsto (u^2x + r, u^3y + u^2sx + t)` carries to $`P`. Two pointed curves are isomorphic,
+in the sense that an isomorphism of Weierstrass curves carries one marked point to the other,
+exactly when they lie in the same orbit, so the orbits are the isomorphism classes of pointed
+curves.
 
 Changes of variables preserve ellipticity over any commutative ring
-(`WeierstrassCurve.isElliptic_smul_iff`). Over a field the bijection of point groups is a group
-isomorphism, so they also preserve the order of the marked point. The pointed elliptic curves whose
-marked point has exact order `N` therefore form a sub-action
-(`TauCeti.PointedWeierstrassCurve.exactOrder`); its orbits are the isomorphism classes of elliptic
-curves with a point of exact order `N`. Here `exactOrder F 0` marks points of infinite order.
-For `N > 0`, such a point is a constant cyclic marking `ℤ/Nℤ ↪ E[N]`, sending `1` to the point.
-This differs from the μ-markings `μ_N ↪ E[N]` of the moduli problem of `Γ₁(N)`; over ℂ, choosing
-a primitive `N`-th root of unity `ζ_N` identifies the two, the marking `α` corresponding to the
-point `α(ζ_N)`.
-Multiplying the marked point by an integer commutes with changes of variables.
-For `M ≠ 0`, the map `P ↦ M • P` lowers exact order from `N * M`
-to `N`; at `N = 0` it preserves infinite order. At positive levels over ℂ, level lowering
-corresponds to the inclusion `Γ₁(N M) ≤ Γ₁(N)`.
+({name}`WeierstrassCurve.isElliptic_smul_iff`). Over a field the bijection of point groups is a
+group isomorphism, so they also preserve the order of the marked point. The pointed elliptic curves
+whose marked point has exact order $`N` therefore form a sub-action
+({forward}`TauCeti.PointedWeierstrassCurve.exactOrder`); its orbits are the isomorphism classes of
+elliptic curves with a point of exact order $`N`. Here
+{forward}`TauCeti.PointedWeierstrassCurve.exactOrder` over $`F` at level $`0` marks points of
+infinite order. For $`N > 0`, such a point is a constant cyclic marking
+$`\mathbb{Z}/N\mathbb{Z} \hookrightarrow E[N]`, sending $`1` to the point. This differs from the
+μ-markings $`\mu_N \hookrightarrow E[N]` of the moduli problem of $`\Gamma_1(N)`; over ℂ, choosing a
+primitive $`N`-th root of unity $`\zeta_N` identifies the two, the marking $`\alpha` corresponding
+to the point $`\alpha(\zeta_N)`. Multiplying the marked point by an integer commutes with changes of
+variables. For $`M \ne 0`, the map $`P \mapsto M \cdot P` lowers exact order from $`N \cdot M` to
+$`N`; at $`N = 0` it preserves infinite order. At positive levels over ℂ, level lowering corresponds
+to the inclusion $`\Gamma_1(N M) \le \Gamma_1(N)`.
 
 The unit action on marked curves is in
-`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Units`; its induced action on
-isomorphism classes is in
-`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Quotient`.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Units`; its induced
+action on isomorphism classes is in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Quotient`.
 
 ## Main definitions
 
-* `TauCeti.PointedWeierstrassCurve R`: a Weierstrass curve over `R` with a marked point.
-* `TauCeti.PointedWeierstrassCurve.instMulActionVariableChange`: the action of changes of variables.
-* `TauCeti.PointedWeierstrassCurve.curveMulActionHom`: the equivariant map forgetting the point.
-* `TauCeti.PointedWeierstrassCurve.exactOrder F N`: over a field `F`, the elliptic curves with a
-  marked point of exact order `N`, as a sub-action.
-* `TauCeti.PointedWeierstrassCurve.nsmulExactOrder N M`: multiplying the marked point by `M`, as
-  an equivariant map from exact order `N * M` to exact order `N`.
+* {forward}`TauCeti.PointedWeierstrassCurve` over $`R`: a Weierstrass curve over $`R` with a marked
+  point.
+* {forward}`TauCeti.PointedWeierstrassCurve.instMulActionVariableChange`: the action of changes of
+  variables.
+* {forward}`TauCeti.PointedWeierstrassCurve.curveMulActionHom`: the equivariant map forgetting the
+  point.
+* {forward}`TauCeti.PointedWeierstrassCurve.exactOrder` for $`F` and $`N`: over a field $`F`, the
+  elliptic curves with a marked point of exact order $`N`, as a sub-action.
+* {forward}`TauCeti.PointedWeierstrassCurve.nsmulExactOrder` for $`N` and $`M`: multiplying the
+  marked point by $`M`, as an equivariant map from exact order $`N \cdot M` to exact order $`N`.
 
 ## Main results
 
-* `TauCeti.PointedWeierstrassCurve.equivVariableChange_smul_point`: the change of variables `C`
-  carries the marked point of `C • X` to that of `X`.
-* `TauCeti.PointedWeierstrassCurve.smul_mk_some_eq_mk_some_iff`: a change of variables between
-  affine pointed curves, in coordinates.
-* `TauCeti.PointedWeierstrassCurve.addOrderOf_smul_point`: over a field, changes of variables
-  preserve the order of the marked point.
-* `TauCeti.PointedWeierstrassCurve.smul_mk_zsmul_point`: over a field, changes of variables
-  commute with multiplying the marked point by `n`.
+* {forward}`TauCeti.PointedWeierstrassCurve.equivVariableChange_smul_point`: the change of variables
+  $`C` carries the marked point of $`C \cdot X` to that of $`X`.
+* {forward}`TauCeti.PointedWeierstrassCurve.smul_mk_some_eq_mk_some_iff`: a change of variables
+  between affine pointed curves, in coordinates.
+* {forward}`TauCeti.PointedWeierstrassCurve.addOrderOf_smul_point`: over a field, changes of
+  variables preserve the order of the marked point.
+* {forward}`TauCeti.PointedWeierstrassCurve.smul_mk_zsmul_point`: over a field, changes of variables
+  commute with multiplying the marked point by $`n`.
 -/
 
 public section
@@ -68,7 +76,7 @@ namespace TauCeti
 
 open WeierstrassCurve WeierstrassCurve.Affine.Point
 
-/-- A **pointed Weierstrass curve** over `R`: a Weierstrass curve together with a point of its
+/-- A *pointed Weierstrass curve* over {lean}`R`: a Weierstrass curve together with a point of its
 point group, that is, a nonsingular affine point or the point at infinity. -/
 structure PointedWeierstrassCurve (R : Type*) [CommRing R] where
   /-- The underlying Weierstrass curve. -/
@@ -92,20 +100,21 @@ theorem ext_cast {X Y : PointedWeierstrassCurve R} (h : X.curve = Y.curve)
   simp_all
 
 /-- Pointed curves with the same underlying curve are equal exactly when their marked points are.
-This is `PointedWeierstrassCurve.mk.injEq` without the heterogeneous equality. -/
+This is {name}`PointedWeierstrassCurve.mk.injEq` without the heterogeneous equality. -/
 theorem mk_inj {W : WeierstrassCurve R} {P Q : W.toAffine.Point} :
     (⟨W, P⟩ : PointedWeierstrassCurve R) = ⟨W, Q⟩ ↔ P = Q := by
   simp
 
-/-- A pointed curve whose curve is `W` has the form `(W, P)`. -/
+/-- A pointed curve whose curve is {lean}`W` has the form $`(W, P)`. -/
 theorem exists_eq_mk {X : PointedWeierstrassCurve R} {W : WeierstrassCurve R}
     (h : X.curve = W) : ∃ P : W.toAffine.Point, X = ⟨W, P⟩ := by
   cases X
   subst h
   exact ⟨_, rfl⟩
 
-/-- Changes of variables act on pointed curves: `C` sends `(W, P)` to `(C • W, Q)`, where `Q`
-is the point of `C • W` that `(x, y) ↦ (u²x + r, u³y + u²sx + t)` carries to `P`. -/
+/-- Changes of variables act on pointed curves: $`C` sends $`(W, P)` to $`(C \cdot W, Q)`, where
+$`Q` is the point of $`C \cdot W` that $`(x, y) \mapsto (u^2x + r, u^3y + u^2sx + t)` carries to
+$`P`. -/
 instance instSMulVariableChange : SMul (VariableChange R) (PointedWeierstrassCurve R) where
   smul C X := ⟨C • X.curve, (equivVariableChange X.curve C).symm X.point⟩
 
@@ -116,26 +125,27 @@ theorem smul_curve : (C • X).curve = C • X.curve := rfl
 
 theorem smul_point : (C • X).point = (equivVariableChange X.curve C).symm X.point := rfl
 
-/-- The change of variables `C` carries the marked point of `C • X` to that of `X`. -/
+/-- The change of variables {lean}`C` carries the marked point of $`C \cdot X` to that of {lean}`X`.
+-/
 @[simp]
 theorem equivVariableChange_smul_point : equivVariableChange X.curve C (C • X).point = X.point :=
   Equiv.apply_symm_apply _ _
 
-/-- The marked point of `C • X` is the point at infinity exactly when that of `X` is. -/
+/-- The marked point of $`C \cdot X` is the point at infinity exactly when that of {lean}`X` is. -/
 @[simp]
 theorem smul_point_eq_zero_iff : (C • X).point = 0 ↔ X.point = 0 := by
   rw [smul_point, Equiv.symm_apply_eq, equivVariableChange_zero]
 
-/-- A change of variables acts on a pointed curve `(W, P)` by `(C • W, Q)`, with `Q` the point
-of `C • W` carried to `P`. -/
+/-- A change of variables acts on a pointed curve $`(W, P)` by $`(C \cdot W, Q)`, with $`Q` the
+point of $`C \cdot W` carried to {lean}`P`. -/
 theorem smul_mk (W : WeierstrassCurve R) (P : W.toAffine.Point) :
     C • (⟨W, P⟩ : PointedWeierstrassCurve R) =
       ⟨C • W, (equivVariableChange W C).symm P⟩ :=
   (rfl)
 
-/-- **Changes of variables between affine pointed curves in coordinates.** `C` carries
-`(W, (x, y))` to `(W', (x', y'))` exactly when `C • W = W'` and
-`(x, y) = (u² x' + r, u³ y' + u² s x' + t)`. -/
+/-- *Changes of variables between affine pointed curves in coordinates.* {lean}`C` carries
+$`(W, (x, y))` to $`(W', (x', y'))` exactly when $`C \cdot W = W'` and
+$`(x, y) = (u^2 x' + r, u^3 y' + u^2 s x' + t)`. -/
 theorem smul_mk_some_eq_mk_some_iff {W W' : WeierstrassCurve R} {x y x' y' : R}
     (h : W.toAffine.Nonsingular x y) (h' : W'.toAffine.Nonsingular x' y') :
     C • (⟨W, .some x y h⟩ : PointedWeierstrassCurve R) = ⟨W', .some x' y' h'⟩ ↔
@@ -150,8 +160,8 @@ theorem smul_mk_some_eq_mk_some_iff {W W' : WeierstrassCurve R} {x y x' y' : R}
     rw [smul_mk, mk_inj, Equiv.symm_apply_eq, equivVariableChange_some, some.injEq]
     exact ⟨hx.symm, hy.symm⟩
 
-/-- **Changes of variables act on pointed curves**, the action of `C * C'` being that of `C'`
-followed by that of `C`. -/
+/-- *Changes of variables act on pointed curves*, the action of $`C \cdot C'` being that of $`C'`
+followed by that of $`C`. -/
 instance instMulActionVariableChange :
     MulAction (VariableChange R) (PointedWeierstrassCurve R) where
   one_smul X := ext_cast (one_smul _ X.curve) (by
@@ -185,9 +195,9 @@ theorem nsmul_smul_point_eq_zero_iff (n : ℕ) : n • (C • X).point = 0 ↔ n
   rw [smul_point, ← coe_addEquivVariableChange_symm, ← map_nsmul, AddEquiv.map_eq_zero_iff]
 
 variable (F) in
-/-- The **elliptic curves over `F` with a marked point of exact order `N`**, as a sub-action of the
-pointed Weierstrass curves. Its orbits under changes of variables are the isomorphism classes of
-such pairs. -/
+/-- The *elliptic curves over {lean}`F` with a marked point of exact order {lean}`N`*, as a
+sub-action of the pointed Weierstrass curves. Its orbits under changes of variables are the
+isomorphism classes of such pairs. -/
 def exactOrder (N : ℕ) : SubMulAction (VariableChange F) (PointedWeierstrassCurve F) where
   carrier := {X | X.curve.IsElliptic ∧ addOrderOf X.point = N}
   smul_mem' C X hX := ⟨(isElliptic_smul_iff C X.curve).mpr hX.1,
@@ -198,7 +208,7 @@ theorem mem_exactOrder_iff {N : ℕ} :
     X ∈ exactOrder F N ↔ X.curve.IsElliptic ∧ addOrderOf X.point = N :=
   Iff.rfl
 
-/-- Over a field, a change of variables commutes with multiplying the marked point by `n`. -/
+/-- Over a field, a change of variables commutes with multiplying the marked point by {lean}`n`. -/
 theorem smul_mk_zsmul_point (n : ℤ) :
     C • (⟨X.curve, n • X.point⟩ : PointedWeierstrassCurve F) =
       ⟨(C • X).curve, n • (C • X).point⟩ := by
@@ -209,8 +219,8 @@ theorem smul_mk_zsmul_point (n : ℤ) :
 
 variable {N : ℕ}
 
-/-- Multiplying a marked point of exact order `N * M` by `M ≠ 0` gives a point of exact order
-`N`. -/
+/-- Multiplying a marked point of exact order $`N \cdot M` by $`M \ne 0` gives a point of exact
+order {lean}`N`. -/
 theorem mk_nsmul_point_mem_exactOrder_of_mem_mul {M : ℕ} (hM : M ≠ 0)
     (hX : X ∈ exactOrder F (N * M)) :
     (⟨X.curve, M • X.point⟩ : PointedWeierstrassCurve F) ∈ exactOrder F N := by
@@ -219,13 +229,15 @@ theorem mk_nsmul_point_mem_exactOrder_of_mem_mul {M : ℕ} (hM : M ≠ 0)
   rw [addOrderOf_nsmul_of_dvd hM (hN ▸ dvd_mul_left M N), hN, Nat.mul_div_cancel _ (by omega)]
 
 variable (N) in
-/-- **Lowering the level**: for `M ≠ 0`, multiplying the marked point by `M` sends an elliptic
-curve with a point of exact order `N * M` to one with a point of exact order `N`. For `N > 0`,
-these points specify constant cyclic markings. Over ℂ at positive levels, the map corresponds to
-`Γ₁(N M) ≤ Γ₁(N)`. Choosing compatible primitive roots `ζ_N = ζ_{NM}^M` identifies the source
-marking `P` with the embedding `α : μ_{NM} ↪ E[NM]` with `α(ζ_{NM}) = P`, and the target
-marking `M • P` with its restriction `μ_N ↪ E[N]`, since `α(ζ_N) = M • P`. The point operation
-commutes with changes of variables also at `N = 0`, where it preserves infinite order. -/
+/-- *Lowering the level*: for $`M \ne 0`, multiplying the marked point by {lean}`M` sends an
+elliptic curve with a point of exact order $`N \cdot M` to one with a point of exact order
+{lean}`N`. For $`N > 0`, these points specify constant cyclic markings. Over ℂ at positive levels,
+the map corresponds to $`\Gamma_1(N M) \le \Gamma_1(N)`. Choosing compatible primitive roots
+$`\zeta_N = \zeta_{NM}^M` identifies the source marking $`P` with the embedding
+$`\alpha : \mu_{NM} \hookrightarrow E[NM]` with $`\alpha(\zeta_{NM}) = P`, and the target marking
+$`M \cdot P` with its restriction $`\mu_N \hookrightarrow E[N]`, since
+$`\alpha(\zeta_N) = M \cdot P`. The point operation commutes with changes of variables also at
+$`N = 0`, where it preserves infinite order. -/
 def nsmulExactOrder (M : ℕ) [NeZero M] :
     exactOrder F (N * M) →[VariableChange F] exactOrder F N where
   toFun X := ⟨⟨X.val.curve, M • X.val.point⟩,
@@ -238,15 +250,15 @@ def nsmulExactOrder (M : ℕ) [NeZero M] :
     exact h.symm
 
 /-- After coercion to a pointed curve, level lowering leaves the curve unchanged and replaces
-the marked point `P` by `M • P`. -/
+the marked point $`P` by $`M \cdot P`. -/
 @[simp]
 theorem val_nsmulExactOrder_apply (M : ℕ) [NeZero M] (X : exactOrder F (N * M)) :
     (nsmulExactOrder N M X : PointedWeierstrassCurve F) =
       ⟨X.val.curve, M • X.val.point⟩ :=
   (rfl)
 
-/-- Lowering by `1` is the identity equivariant map after transporting its source level
-along `Nat.mul_one`. -/
+/-- Lowering by $`1` is the identity equivariant map after transporting its source level
+along {name}`Nat.mul_one`. -/
 @[simp]
 theorem nsmulExactOrder_one :
     (cast (congrArg (fun L ↦ exactOrder F L →[VariableChange F] exactOrder F N)
@@ -258,8 +270,8 @@ theorem nsmulExactOrder_one :
     rw [cast_eq, val_nsmulExactOrder_apply, one_smul]
   exact MulActionHom.ext fun X ↦ Subtype.ext (h N (Nat.mul_one N) X)
 
-/-- Lowering first by `K` and then by `M` agrees with lowering by `M * K`, after
-transporting the source level along `Nat.mul_assoc`. -/
+/-- Lowering first by {lean}`K` and then by {lean}`M` agrees with lowering by $`M \cdot K`, after
+transporting the source level along {name}`Nat.mul_assoc`. -/
 @[simp]
 theorem nsmulExactOrder_comp (M K : ℕ) [NeZero M] [NeZero K] :
     cast (congrArg (fun L ↦ exactOrder F L →[VariableChange F] exactOrder F N)

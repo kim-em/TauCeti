@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 public import TauCeti.NumberTheory.LocalField.Unramified.Reduction
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
+set_option doc.verso true
+
 /-!
 # Torsion on a nodal cubic over finite extensions
 
@@ -25,8 +27,8 @@ at multiplicative reduction. No ellipticity assumption is appropriate for the re
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.2.5 and VII.5.
-* [J.-P. Serre, *Corps Locaux*][serre1968], III, §5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.2.5 and VII.5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], III, §5.
 -/
 
 public section
@@ -95,7 +97,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-- A nodal cubic over the residue field acquires a point of any prescribed order prime to the
 residue characteristic in the residue field of a finite unramified extension. The extension is
-the canonical `unramifiedExtension` of some positive degree; it need not be minimal. -/
+the canonical {name}`unramifiedExtension` of some positive degree; it need not be minimal. -/
 theorem exists_unramifiedExtension_residue_addOrderOf_eq_of_nodal
     (W : WeierstrassCurve 𝓀[K]) (Ω : Type*) [Field Ω] [Algebra K Ω] [IsSepClosed Ω]
     (hΔ : W.Δ = 0) (hc₄ : W.c₄ ≠ 0)

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.FiniteMorphism
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Norm.Basic
 
+set_option doc.verso true
+
 /-!
 # Norms of effective Cartier ideals along finite locally free morphisms
 

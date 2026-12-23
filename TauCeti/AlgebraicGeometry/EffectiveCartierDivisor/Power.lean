@@ -7,12 +7,15 @@ module
 
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic
 import TauCeti.AlgebraicGeometry.IdealSheaf.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of the ideal sheaf of an effective Cartier divisor
 
 The powers of the ideal sheaf of a nonempty effective Cartier divisor are strictly decreasing
-(`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.pow_right_strictAnti`).
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.pow_right_strictAnti`).
 -/
 
 public section
@@ -24,7 +27,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 variable {X : Scheme.{u}} {I : X.IdealSheafData}
 
 /-- The powers of the ideal sheaf of a nonempty effective Cartier divisor are strictly decreasing,
-as for proper nonzero ideals of a Dedekind domain (`Ideal.pow_right_strictAnti`). -/
+as for proper nonzero ideals of a Dedekind domain
+({name (scope := "Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas")}`Ideal.pow_right_strictAnti`). -/
 theorem IsEffectiveCartier.pow_right_strictAnti (hI : I.IsEffectiveCartier) (hne : I ≠ ⊤) :
     StrictAnti (I ^ · : ℕ → X.IdealSheafData) := by
   refine strictAnti_nat_of_succ_lt fun n ↦

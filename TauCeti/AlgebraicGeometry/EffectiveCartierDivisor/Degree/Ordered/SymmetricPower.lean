@@ -16,11 +16,13 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 import TauCeti.AlgebraicGeometry.RationalPoint.Finite.Sections
 import TauCeti.CategoryTheory.EffectiveEpi.Over
 
+set_option doc.verso true
+
 /-!
 # The symmetric power as the scheme of effective divisors
 
 For a proper smooth geometrically integral curve over an integral locally Noetherian base,
-the scheme representing degree-`n` effective divisors is the invariant quotient of the
+the scheme representing degree-$`n` effective divisors is the invariant quotient of the
 ordered power by coordinate permutations. The ordered divisor map is the quotient projection
 under this identification. In particular, permutation-invariant morphisms descend along
 that map to arbitrary targets over the base.
@@ -234,7 +236,7 @@ theorem hasInvariantAffineCover_tensorPowPermAction :
   rw [tensorPowPermAction_asIso_hom, ← Over.comp_left, tensorPow_perm_comp_orderedDivisorCover]
 
 /-- Descending the ordered divisor map through the invariant quotient gives the map to the
-scheme `H n` representing degree-`n` relative effective Cartier divisors. -/
+scheme {lean}`H n` representing degree-{lean}`n` relative effective Cartier divisors. -/
 def symmetricPowerToDivisorScheme : symmetricPower f n ⟶ H n :=
   symmetricPower.desc f n (hasInvariantAffineCover_tensorPowPermAction f n e)
     (orderedDivisorCover f e n) (tensorPow_perm_comp_orderedDivisorCover f e)
@@ -277,8 +279,8 @@ private theorem orderedDivisorCover_comp_divisorSchemeToSymmetricPower :
     (tensorPow_perm_comp_symmetricPowerProjection f n _)
 
 /-- Over an integral locally Noetherian base, the symmetric power of a proper smooth
-geometrically integral curve is canonically isomorphic to the scheme `H n` representing
-degree-`n` relative effective Cartier divisors. -/
+geometrically integral curve is canonically isomorphic to the scheme {lean}`H n` representing
+degree-{lean}`n` relative effective Cartier divisors. -/
 def symmetricPowerIsoDivisorScheme : symmetricPower f n ≅ H n where
   hom := symmetricPowerToDivisorScheme f n e
   inv := divisorSchemeToSymmetricPower f n e

@@ -10,36 +10,43 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Separated
 public import TauCeti.AlgebraicGeometry.Hilbert.RelativeDivisor
 import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.FiniteFlatDescent
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properness of the scheme of effective divisors of a curve
 
-Let `f : X ⟶ S` be proper and smooth of relative dimension one. A scheme `Divᵈ` representing the
-functor of relative effective Cartier divisors of degree `d` on `X` over `S` is proper over `S`,
-provided the divisor functors of all lower degrees are representable as well. It is smooth of
-relative dimension `d` under the same hypothesis, by
-`smoothOfRelativeDimension_of_representableBy_relativeEffectiveCartierDegreeSubfunctor` in the
-namespace `TauCeti.AlgebraicGeometry`.
-Over a field `k` every degree is representable, through the Hilbert scheme of points
-(`TauCeti.AlgebraicGeometry.isRepresentable_relativeEffectiveCartierDegreeSubfunctor`), so the
-chosen representing scheme `Divᵈ` is smooth of relative dimension `d` and proper over `k`.
+Let $`f : X \longrightarrow S` be proper and smooth of relative dimension one. A scheme
+$`\operatorname{Div}^d` representing the functor of relative effective Cartier divisors of degree
+$`d` on $`X` over $`S` is proper over $`S`, provided the divisor functors of all lower degrees are
+representable as well. It is smooth of relative dimension $`d` under the same hypothesis, by
+{name (full := TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_of_representableBy_relativeEffectiveCartierDegreeSubfunctor)}`smoothOfRelativeDimension_of_representableBy_relativeEffectiveCartierDegreeSubfunctor`
+in the namespace TauCeti.AlgebraicGeometry. Over a field $`k` every degree is representable, through
+the Hilbert scheme of points
+({name}`TauCeti.AlgebraicGeometry.isRepresentable_relativeEffectiveCartierDegreeSubfunctor`), so the
+chosen representing scheme $`\operatorname{Div}^d` is smooth of relative dimension $`d` and proper
+over $`k`.
 
-The proof is an induction on `d`. The base `Div⁰` is `S` itself. Adding the graph of a point is a
-finite, flat, finitely presented surjection `Divᵈ ×_S X ⟶ Divᵈ⁺¹`
-(`CategoryTheory.Functor.RepresentableBy.effectiveCartierAddition`), and its source is smooth and
-proper over `S` by induction. Local finite presentation and universal closedness then descend
-from the source to the target, and `Divᵈ⁺¹` is separated as the representing object of a functor
-of closed subschemes.
+The proof is an induction on $`d`. The base $`\operatorname{Div}^0` is $`S` itself. Adding the graph
+of a point is a finite, flat, finitely presented surjection
+$`\operatorname{Div}^d \times_S X \longrightarrow \operatorname{Div}^{d+1}`
+({name}`CategoryTheory.Functor.RepresentableBy.effectiveCartierAddition`), and its source is smooth
+and proper over $`S` by induction. Local finite presentation and universal closedness then descend
+from the source to the target, and $`\operatorname{Div}^{d+1}` is separated as the representing
+object of a functor of closed subschemes.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isProper_of_representableBy_relativeEffectiveCartierDegreeSubfunctor`:
-  a representing scheme of `Divᵈ` is proper over `S` when `Divⁿ` is representable for every
-  `n < d`.
-* The instances `isProper_reprX_relativeEffectiveCartierDegreeSubfunctor` and
-  `smoothOfRelativeDimension_reprX_relativeEffectiveCartierDegreeSubfunctor`, in the namespace
-  `TauCeti.AlgebraicGeometry`: over a field, the chosen representing scheme `Divᵈ` is proper and
-  smooth of relative dimension `d`.
+* {forward}`TauCeti.AlgebraicGeometry.isProper_of_representableBy_relativeEffectiveCartierDegreeSubfunctor`:
+  a representing scheme of $`\operatorname{Div}^d` is proper over $`S` when $`\operatorname{Div}^n`
+  is representable for every $`n < d`.
+* The instances
+  {forward (full := TauCeti.AlgebraicGeometry.isProper_reprX_relativeEffectiveCartierDegreeSubfunctor)}`isProper_reprX_relativeEffectiveCartierDegreeSubfunctor`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_reprX_relativeEffectiveCartierDegreeSubfunctor)}`smoothOfRelativeDimension_reprX_relativeEffectiveCartierDegreeSubfunctor`,
+  in the namespace TauCeti.AlgebraicGeometry: over a field, the chosen representing scheme
+  $`\operatorname{Div}^d` is proper and smooth of relative dimension $`d`.
 
 ## References
 
@@ -60,9 +67,10 @@ section Base
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} [IsProper f] [SmoothOfRelativeDimension 1 f]
 
-/-- **The scheme of effective divisors of a curve is proper.** For `f : X ⟶ S` proper and smooth
-of relative dimension one, a scheme representing the relative effective Cartier divisors of degree
-`d` is proper over `S`, provided the divisors of every lower degree form a representable functor.
+/-- *The scheme of effective divisors of a curve is proper.* For $`f : X \longrightarrow S` proper
+and smooth of relative dimension one, a scheme representing the relative effective Cartier divisors
+of degree {lean}`d` is proper over {lean}`S`, provided the divisors of every lower degree form a
+representable functor.
 -/
 theorem isProper_of_representableBy_relativeEffectiveCartierDegreeSubfunctor (d : ℕ)
     (hd : ∀ n < d, (relativeEffectiveCartierDegreeSubfunctor f n).toFunctor.IsRepresentable)
@@ -102,16 +110,17 @@ section Field
 variable {k : Type u} [Field k] {C : Scheme.{u}} {g : C ⟶ Spec (.of k)}
   [SmoothOfRelativeDimension 1 g] [IsProper g]
 
-/-- Over a field, the chosen scheme `Divᵈ` of effective divisors of degree `d` on a proper curve
-smooth of relative dimension one is proper over `k`. -/
+/-- Over a field, the chosen scheme $`\operatorname{Div}^d` of effective divisors of degree
+{lean}`d` on a proper curve smooth of relative dimension one is proper over {lean}`k`. -/
 instance isProper_reprX_relativeEffectiveCartierDegreeSubfunctor (d : ℕ) :
     IsProper (relativeEffectiveCartierDegreeSubfunctor g d).toFunctor.reprX.hom :=
   isProper_of_representableBy_relativeEffectiveCartierDegreeSubfunctor d
     (fun _ _ ↦ inferInstance)
     (relativeEffectiveCartierDegreeSubfunctor g d).toFunctor.representableBy
 
-/-- Over a field, the chosen scheme `Divᵈ` of effective divisors of degree `d` on a proper curve
-smooth of relative dimension one is smooth of relative dimension `d` over `k`. -/
+/-- Over a field, the chosen scheme $`\operatorname{Div}^d` of effective divisors of degree
+{lean}`d` on a proper curve smooth of relative dimension one is smooth of relative dimension
+{lean}`d` over {lean}`k`. -/
 instance smoothOfRelativeDimension_reprX_relativeEffectiveCartierDegreeSubfunctor (d : ℕ) :
     SmoothOfRelativeDimension d
       (relativeEffectiveCartierDegreeSubfunctor g d).toFunctor.reprX.hom :=

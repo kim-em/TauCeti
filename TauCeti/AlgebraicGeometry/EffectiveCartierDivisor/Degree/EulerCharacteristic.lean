@@ -12,58 +12,65 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Finite
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible
 import TauCeti.AlgebraicGeometry.Curves.Smooth
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler-characteristic degree of an effective Cartier divisor
 
-Let `X` be a scheme over a field `k` and `I ⊆ 𝒪_X` an ideal sheaf whose closed subscheme
-`D = V(I)` is finite over `k`, of rank `dim_k Γ(D, 𝒪_D)`. The exact sequence
-`0 ⟶ I ⟶ 𝒪_X ⟶ ι_* 𝒪_D ⟶ 0` and the vanishing of higher cohomology on the affine Noetherian
-scheme `D` give
+Let $`X` be a scheme over a field $`k` and $`I \subseteq \mathcal{O}_X` an ideal sheaf whose closed
+subscheme $`D = V(I)` is finite over $`k`, of rank $`\dim_k \Gamma(D, \mathcal{O}_D)`. The exact
+sequence $`0 \to I \to \mathcal{O}_X \to \iota_* \mathcal{O}_D \to 0` and the vanishing of higher
+cohomology on the affine Noetherian scheme $`D` give
 
-  `χ(I) = χ(𝒪_X) - dim_k Γ(D, 𝒪_D)`
+  $`\chi(I) = \chi(\mathcal{O}_X) - \dim_k \Gamma(D, \mathcal{O}_D)`
 
-(`Scheme.IdealSheafData.eulerCharBelow_sheaf`, in
-`TauCeti.AlgebraicGeometry.IdealSheaf.EulerCharacteristic`), where `χ` is the degree-`2` truncation
-`dim H⁰ - dim H¹` and `H⁰(X, 𝒪_X)`, `H¹(X, 𝒪_X)` are assumed finite-dimensional. When `I` is the
-ideal sheaf `𝒪_X(-D)` of an effective Cartier divisor `D`, this says that the line bundle `𝒪_X(-D)`
-has Euler-characteristic degree `-dim_k Γ(D, 𝒪_D)`
-(`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_toInvertibleSheaf`).
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.eulerCharBelow_sheaf)}`Scheme.IdealSheafData.eulerCharBelow_sheaf`,
+in {module}`TauCeti.AlgebraicGeometry.IdealSheaf.EulerCharacteristic`), where $`\chi` is the
+degree-$`2` truncation $`\dim H^0 - \dim H^1` and $`H^0(X, \mathcal{O}_X)`, $`H^1(X, \mathcal{O}_X)`
+are assumed finite-dimensional. When $`I` is the ideal sheaf $`\mathcal{O}_X(-D)` of an effective
+Cartier divisor $`D`, this says that the line bundle $`\mathcal{O}_X(-D)` has Euler-characteristic
+degree $`-\dim_k \Gamma(D, \mathcal{O}_D)`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_toInvertibleSheaf)}`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_toInvertibleSheaf`).
 
-Twisting the exact sequence by a line bundle `L` with finite-dimensional `H⁰` and `H¹` gives
-`χ(L ⊗ I) = χ(L) - dim_k Γ(D, 𝒪_D)` (the rank-one case of
-`Scheme.IdealSheafData.eulerCharBelow_tensor_sheaf`), so
-twisting by `𝒪_X(-D)` and by `𝒪_X(D)` is additive on degrees
-(`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_mk_mul_mk_toInvertibleSheaf` and
-`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_mk_mul_inv_mk_toInvertibleSheaf`), without
-any integrality or regularity of `X`. In particular `𝒪_X(D)` has degree `dim_k Γ(D, 𝒪_D)`
-(`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf`); on a connected
-smooth proper curve over `k` the finiteness hypotheses hold automatically
-(`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_of_smooth`).
-This is the classical `deg 𝒪_X(D) = deg D` for effective divisors, with the degree of `D` read off
-as the rank of its closed subscheme, the notion of degree used for relative effective Cartier
-divisors in families.
+Twisting the exact sequence by a line bundle $`L` with finite-dimensional $`H^0` and $`H^1` gives
+$`\chi(L \otimes I) = \chi(L) - \dim_k \Gamma(D, \mathcal{O}_D)` (the rank-one case of
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.eulerCharBelow_tensor_sheaf)}`Scheme.IdealSheafData.eulerCharBelow_tensor_sheaf`),
+so twisting by $`\mathcal{O}_X(-D)` and by $`\mathcal{O}_X(D)` is additive on degrees
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_mk_mul_mk_toInvertibleSheaf)}`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_mk_mul_mk_toInvertibleSheaf`
+and
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_mk_mul_inv_mk_toInvertibleSheaf)}`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_mk_mul_inv_mk_toInvertibleSheaf`),
+without any integrality or regularity of $`X`. In particular $`\mathcal{O}_X(D)` has degree
+$`\dim_k \Gamma(D, \mathcal{O}_D)`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf)}`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf`);
+on a connected smooth proper curve over $`k` the finiteness hypotheses hold automatically
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_of_smooth)}`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_of_smooth`).
+This is the classical $`\deg \mathcal{O}_X(D) = \deg D` for effective divisors, with the degree of
+$`D` read off as the rank of its closed subscheme, the notion of degree used for relative effective
+Cartier divisors in families.
 
-For a divisor mapping isomorphically to `Spec k`, such as a `k`-rational point, the degrees of
-`𝒪_X(-D)` and `𝒪_X(D)` are `-1` and `1`
-(`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_toInvertibleSheaf_eq_neg_one_of_isIso` and
-`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_eq_one_of_isIso`).
+For a divisor mapping isomorphically to $`\operatorname{Spec} k`, such as a $`k`-rational point, the
+degrees of $`\mathcal{O}_X(-D)` and $`\mathcal{O}_X(D)` are $`-1` and $`1`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_toInvertibleSheaf_eq_neg_one_of_isIso)}`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_toInvertibleSheaf_eq_neg_one_of_isIso`
+and
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_eq_one_of_isIso)}`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_eq_one_of_isIso`).
 
-The rank is Mathlib's `Scheme.Hom.finrank` of the finite morphism `D ⟶ Spec k`, evaluated at the
-unique point of `Spec k`; it is `dim_k Γ(D, 𝒪_D)` by
-`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`.
+The rank is Mathlib's {name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank` of
+the finite morphism $`D \longrightarrow \operatorname{Spec} k`, evaluated at the unique point of
+$`\operatorname{Spec} k`; it is $`\dim_k \Gamma(D, \mathcal{O}_D)` by
+{name}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`.
 
 The local-multiplicity version
-`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_eq_finsum`
-expresses this degree as `Σ_x [κ(x) : k] · ℓ(𝒪_{X,x} ⧸ I_x)`, summing over `X` with zero
-contribution outside `D`.
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_eq_finsum)}`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_eq_finsum`
+expresses this degree as $`\Sigma_x [\kappa(x) : k] \cdot \mathcal{l}(\mathcal{O}_{X,x} / I_x)`,
+summing over $`X` with zero contribution outside $`D`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*: Proposition II.6.18 (`𝒪_X(-D)` is the ideal sheaf of
-  `D`), Lemma III.2.10 and Theorem III.3.5 (the cohomology of `𝒪_D`), and the proof of
-  Theorem IV.1.3 (Riemann–Roch), where degrees are computed from the same kind of exact
-  sequence.
+* R. Hartshorne, _Algebraic Geometry_: Proposition II.6.18 ($`\mathcal{O}_X(-D)` is the ideal sheaf
+  of $`D`), Lemma III.2.10 and Theorem III.3.5 (the cohomology of $`\mathcal{O}_D`), and the proof
+  of Theorem IV.1.3 (Riemann–Roch), where degrees are computed from the same kind of exact sequence.
 * [The Stacks Project, Section 33.44](https://stacks.math.columbia.edu/tag/0AYQ): degrees on
   proper curves, and the change of Euler characteristic under twisting by an effective Cartier
   divisor.
@@ -91,10 +98,11 @@ section FiniteCohomology
 variable [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 0)]
   [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 1)]
 
-/-- **The degree of `𝒪_X(-D)`.** On a scheme over a field `k` with finite-dimensional
-`H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)`, the ideal sheaf `𝒪_X(-D)` of an effective Cartier divisor `D`
-finite over `k` has Euler-characteristic degree `-dim_k Γ(D, 𝒪_D)`, the negative of the rank of
-`D ⟶ Spec k`. -/
+/-- *The degree of $`\mathcal{O}_X(-D)`.* On a scheme over a field {lean}`k` with finite-dimensional
+$`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)`, the ideal sheaf $`\mathcal{O}_X(-D)` of an
+effective Cartier divisor $`D` finite over {lean}`k` has Euler-characteristic degree
+$`-\dim_k \Gamma(D, \mathcal{O}_D)`, the negative of the rank of
+$`D \longrightarrow \operatorname{Spec} k`. -/
 theorem IsEffectiveCartier.eulerDegree_toInvertibleSheaf (hI : I.IsEffectiveCartier)
     (s : Spec (.of k)) :
     hI.toInvertibleSheaf.eulerDegree k = -((I.subschemeι ≫ X ↘ Spec (.of k)).finrank s : ℤ) := by
@@ -102,10 +110,12 @@ theorem IsEffectiveCartier.eulerDegree_toInvertibleSheaf (hI : I.IsEffectiveCart
     eulerCharBelow_sheaf k I s]
   ring
 
-/-- **Twisting by `𝒪_X(-D)` lowers the degree by `deg D`.** On a scheme over a field `k` with
-finite-dimensional `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)`, let `D` be an effective Cartier divisor finite
-over `k` and `L` a line bundle with finite-dimensional `H⁰(X, L)` and `H¹(X, L)`. Then
-`deg (L ⊗ 𝒪_X(-D)) = deg L + deg 𝒪_X(-D)`. No integrality or regularity of `X` is needed. -/
+/-- *Twisting by $`\mathcal{O}_X(-D)` lowers the degree by $`\deg D`.* On a scheme over a field
+{lean}`k` with finite-dimensional $`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)`, let $`D` be
+an effective Cartier divisor finite over {lean}`k` and {lean}`L` a line bundle with
+finite-dimensional $`H^0(X, L)` and $`H^1(X, L)`. Then
+$`\deg (L \otimes \mathcal{O}_X(-D)) = \deg L + \deg \mathcal{O}_X(-D)`. No integrality or
+regularity of {lean}`X` is needed. -/
 theorem IsEffectiveCartier.eulerDegree_mk_mul_mk_toInvertibleSheaf (hI : I.IsEffectiveCartier)
     (L : InvertibleSheaf X) [FiniteDimensional k (Cohomology L.obj 0)]
     [FiniteDimensional k (Cohomology L.obj 1)] :
@@ -127,11 +137,12 @@ theorem IsEffectiveCartier.eulerDegree_mk_mul_mk_toInvertibleSheaf (hI : I.IsEff
     IsEffectiveCartier.toInvertibleSheaf_obj, h]
   ring
 
-/-- **Twisting by `𝒪_X(D)` raises the degree by `deg D`.** On a scheme over a field `k` with
-finite-dimensional `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)`, let `D` be an effective Cartier divisor finite
-over `k` and `L` a line bundle with finite-dimensional `H⁰(X, L)` and `H¹(X, L)`. Then
-`deg (L ⊗ 𝒪_X(D)) = deg L - deg 𝒪_X(-D)`, the class of `𝒪_X(D)` being the inverse of that of
-`𝒪_X(-D)`. -/
+/-- *Twisting by $`\mathcal{O}_X(D)` raises the degree by $`\deg D`.* On a scheme over a field
+{lean}`k` with finite-dimensional $`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)`, let $`D` be
+an effective Cartier divisor finite over {lean}`k` and {lean}`L` a line bundle with
+finite-dimensional $`H^0(X, L)` and $`H^1(X, L)`. Then
+$`\deg (L \otimes \mathcal{O}_X(D)) = \deg L - \deg \mathcal{O}_X(-D)`, the class of
+$`\mathcal{O}_X(D)` being the inverse of that of $`\mathcal{O}_X(-D)`. -/
 theorem IsEffectiveCartier.eulerDegree_mk_mul_inv_mk_toInvertibleSheaf
     (hI : I.IsEffectiveCartier) (L : InvertibleSheaf X) [FiniteDimensional k (Cohomology L.obj 0)]
     [FiniteDimensional k (Cohomology L.obj 1)] :
@@ -160,10 +171,11 @@ theorem IsEffectiveCartier.eulerDegree_mk_mul_inv_mk_toInvertibleSheaf
   rw [hML, LineBundleClass.eulerDegree_mk] at h
   rw [← hM, LineBundleClass.eulerDegree_mk, h, add_sub_cancel_right]
 
-/-- **The degree of `𝒪_X(D)`.** On a scheme over a field `k` with finite-dimensional
-`H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)`, as for a proper curve, the line bundle `𝒪_X(D)` of an
-effective Cartier divisor `D` finite over `k` has Euler-characteristic degree `dim_k Γ(D, 𝒪_D)`,
-the rank of the finite morphism `D ⟶ Spec k`. No integrality or regularity of `X` is needed. -/
+/-- *The degree of $`\mathcal{O}_X(D)`.* On a scheme over a field {lean}`k` with finite-dimensional
+$`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)`, as for a proper curve, the line bundle
+$`\mathcal{O}_X(D)` of an effective Cartier divisor $`D` finite over {lean}`k` has
+Euler-characteristic degree $`\dim_k \Gamma(D, \mathcal{O}_D)`, the rank of the finite morphism
+$`D \longrightarrow \operatorname{Spec} k`. No integrality or regularity of {lean}`X` is needed. -/
 theorem IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf (hI : I.IsEffectiveCartier)
     (s : Spec (.of k)) :
     LineBundleClass.eulerDegree k (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹ =
@@ -173,9 +185,9 @@ theorem IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf (hI : I.IsEffect
     hI.eulerDegree_toInvertibleSheaf k I s, zero_sub, neg_neg] at h
   exact h
 
-/-- The Euler-characteristic degree of `𝒪_X(D)` for an effective Cartier divisor finite over
-`k` is the sum over `X` of the local quotient lengths weighted by residue degrees. Only points
-of `D` contribute; finite-dimensional `H⁰` and `H¹` of `𝒪_X` suffice. -/
+/-- The Euler-characteristic degree of $`\mathcal{O}_X(D)` for an effective Cartier divisor finite
+over {lean}`k` is the sum over {lean}`X` of the local quotient lengths weighted by residue degrees.
+Only points of $`D` contribute; finite-dimensional $`H^0` and $`H^1` of $`\mathcal{O}_X` suffice. -/
 theorem IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_eq_finsum
     (hI : I.IsEffectiveCartier) :
     LineBundleClass.eulerDegree k (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹ = ∑ᶠ x : X,
@@ -196,17 +208,19 @@ variable [IsIso (I.subschemeι ≫ X ↘ Spec (.of k))]
   [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 0)]
   [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 1)]
 
-/-- **The degree of `𝒪_X(-P)` for a rational point.** On a scheme over a field `k` with
-finite-dimensional `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)`, if the effective Cartier divisor `D` maps
-isomorphically to `Spec k`, as a `k`-rational point does, then `𝒪_X(-D)` has degree `-1`. -/
+/-- *The degree of $`\mathcal{O}_X(-P)` for a rational point.* On a scheme over a field {lean}`k`
+with finite-dimensional $`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)`, if the effective
+Cartier divisor $`D` maps isomorphically to $`\operatorname{Spec} k`, as a {lean}`k`-rational point
+does, then $`\mathcal{O}_X(-D)` has degree $`-1`. -/
 theorem IsEffectiveCartier.eulerDegree_toInvertibleSheaf_eq_neg_one_of_isIso
     (hI : I.IsEffectiveCartier) : hI.toInvertibleSheaf.eulerDegree k = -1 := by
   rw [hI.eulerDegree_toInvertibleSheaf k I default, Scheme.Hom.finrank_eq_one_of_isIso,
     Pi.one_apply, Nat.cast_one]
 
-/-- **The degree of `𝒪_X(P)` for a rational point.** On a scheme over a field `k` with
-finite-dimensional `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)`, if the effective Cartier divisor `D` maps
-isomorphically to `Spec k`, as a `k`-rational point does, then `𝒪_X(D)` has degree `1`. -/
+/-- *The degree of $`\mathcal{O}_X(P)` for a rational point.* On a scheme over a field {lean}`k`
+with finite-dimensional $`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)`, if the effective
+Cartier divisor $`D` maps isomorphically to $`\operatorname{Spec} k`, as a {lean}`k`-rational point
+does, then $`\mathcal{O}_X(D)` has degree $`1`. -/
 theorem IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_eq_one_of_isIso
     (hI : I.IsEffectiveCartier) :
     LineBundleClass.eulerDegree k (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹ = 1 := by
@@ -220,11 +234,12 @@ section Smooth
 variable [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
   [ConnectedSpace X]
 
-/-- **The degree of `𝒪_X(D)` on a smooth curve.** On a connected smooth proper curve over a
-field `k`, the line bundle `𝒪_X(D)` of an effective Cartier divisor `D` has Euler-characteristic
-degree `dim_k Γ(D, 𝒪_D)`, the rank of the finite morphism `D ⟶ Spec k`. The geometric
-hypotheses supply integrality, discrete valuation rings in codimension one and the finiteness of
-`H¹(X, 𝒪_X)`; no rational point or perfect-field assumption is needed. -/
+/-- *The degree of $`\mathcal{O}_X(D)` on a smooth curve.* On a connected smooth proper curve over a
+field {lean}`k`, the line bundle $`\mathcal{O}_X(D)` of an effective Cartier divisor $`D` has
+Euler-characteristic degree $`\dim_k \Gamma(D, \mathcal{O}_D)`, the rank of the finite morphism
+$`D \longrightarrow \operatorname{Spec} k`. The geometric hypotheses supply integrality, discrete
+valuation rings in codimension one and the finiteness of $`H^1(X, \mathcal{O}_X)`; no rational point
+or perfect-field assumption is needed. -/
 theorem IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_of_smooth
     (hI : I.IsEffectiveCartier) (s : Spec (.of k)) :
     LineBundleClass.eulerDegree k (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹ =

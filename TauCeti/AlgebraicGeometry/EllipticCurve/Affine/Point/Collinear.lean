@@ -7,31 +7,36 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.AddPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Three points on a line
 
-Let `W` be a Weierstrass curve over a field `F`. Three nonsingular affine points `P₁`, `P₂`, `P₃`
-of `W` add to zero exactly when they are the three intersections, counted with multiplicity, of a
-non-vertical line `y = ℓ x + ν` with `W`. That is, the points lie on the line, and substituting the
-line into the Weierstrass polynomial gives `W(X, ℓ X + ν) = -(X - x₁) (X - x₂) (X - x₃)`
-(`WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero_iff`). This is the
-chord-and-tangent description of the group law, stated for Mathlib's group of points, whose
-addition is defined by explicit formulas instead. The multiplicity condition is what distinguishes
-a tangent line: when two of the points coincide, the line must be tangent to `W` there.
+Let $`W` be a Weierstrass curve over a field $`F`. Three nonsingular affine points $`P_1`, $`P_2`,
+$`P_3` of $`W` add to zero exactly when they are the three intersections, counted with multiplicity,
+of a non-vertical line $`y = \mathcal{l} x + \nu` with $`W`. That is, the points lie on the line,
+and substituting the line into the Weierstrass polynomial gives
+$`W(X, \mathcal{l} X + \nu) = -(X - x_1) (X - x_2) (X - x_3)`
+({forward}`WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero_iff`). This is the
+chord-and-tangent description of the group law, stated for Mathlib's group of points, whose addition
+is defined by explicit formulas instead. The multiplicity condition is what distinguishes a tangent
+line: when two of the points coincide, the line must be tangent to $`W` there.
 
-The multiplicity condition is automatic when the three `x`-coordinates are pairwise distinct; that
-case is `WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero`, proved directly in
-`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line`.
+The multiplicity condition is automatic when the three $`x`-coordinates are pairwise distinct; that
+case is
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line")}`WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero`,
+proved directly in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero_iff`: three affine points add to
-  zero exactly when they are the intersections of a non-vertical line with `W`.
+* {forward}`WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero_iff`: three affine points
+  add to zero exactly when they are the intersections of a non-vertical line with $`W`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.2.
 -/
 
 public section
@@ -46,10 +51,10 @@ namespace Point
 
 variable [DecidableEq F]
 
-/-- **Three points add to zero exactly when they are the intersections of a line with the curve.**
-Three nonsingular affine points `(xᵢ, yᵢ)` of `W` add to zero if and only if they lie on a line
-`y = ℓ x + ν` that meets `W` exactly in them, counted with multiplicity:
-`W(X, ℓ X + ν) = -(X - x₁) (X - x₂) (X - x₃)`. -/
+/-- *Three points add to zero exactly when they are the intersections of a line with the curve.*
+Three nonsingular affine points $`(x_i, y_i)` of {lean}`W` add to zero if and only if they lie on a
+line $`y = \mathcal{l} x + \nu` that meets {lean}`W` exactly in them, counted with multiplicity:
+$`W(X, \mathcal{l} X + \nu) = -(X - x_1) (X - x_2) (X - x_3)`. -/
 theorem some_add_some_add_some_eq_zero_iff (h₁ : W.Nonsingular x₁ y₁) (h₂ : W.Nonsingular x₂ y₂)
     (h₃ : W.Nonsingular x₃ y₃) :
     some _ _ h₁ + some _ _ h₂ + some _ _ h₃ = 0 ↔ ∃ ℓ ν : F,

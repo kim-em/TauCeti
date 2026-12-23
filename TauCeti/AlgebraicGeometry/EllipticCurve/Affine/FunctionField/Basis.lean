@@ -10,16 +10,18 @@ public import Mathlib.RingTheory.Localization.Module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Finrank
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic
 
+set_option doc.verso true
+
 /-!
 # The basis of a Weierstrass function field over its rational parameter
 
-The coordinate-ring basis `{1, y}` remains a basis of the function field over any fraction field
-of the polynomial ring in `x`. Thus every function has a unique expression `a(x) + b(x)y`. The
+The coordinate-ring basis $`\{1, y\}` remains a basis of the function field over any fraction field
+of the polynomial ring in $`x`. Thus every function has a unique expression $`a(x) + b(x)y`. The
 explicit basis is useful when transporting functions along a change of coefficients.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.
 -/
 
 public section
@@ -32,7 +34,7 @@ variable {R : Type*} [CommRing R] [IsDomain R] (W : WeierstrassCurve.Affine R)
 variable (L : Type*) [Field L] [Algebra R[X] L] [IsFractionRing R[X] L]
   [Algebra L W.FunctionField] [IsScalarTower R[X] L W.FunctionField]
 
-/-- The basis `{1, y}` of the function field over a fraction field of `R[X]`. -/
+/-- The basis $`\{1, y\}` of the function field over a fraction field of $`R[X]`. -/
 noncomputable def basis : Module.Basis (Fin 2) L W.FunctionField := by
   let f := (IsScalarTower.toAlgHom R[X] W.CoordinateRing W.FunctionField).toLinearMap
   have hli := (CoordinateRing.basis W).linearIndependent.map' f

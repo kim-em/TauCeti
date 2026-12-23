@@ -8,60 +8,71 @@ module
 public import Mathlib.FieldTheory.RatFunc.Degree
 public import Mathlib.RingTheory.Localization.NormTrace
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of a function on a Weierstrass curve
 
-The function field `F(W)` of an affine Weierstrass curve is a quadratic extension of the rational
-function field `F(x)` — that is `WeierstrassCurve.Affine.finrank_functionField` — so every
-function has an algebra norm `N : F(W) → F(x)`. Mathlib's `Algebra.norm` supplies it, over
-`RatFunc F` itself once `RatFunc.liftAlgebra` is in scope. This file computes the degree of that
-norm of a function regular away from infinity: it is the degree of the polynomial norm. The
-coordinate values that follow from it — `ord_∞ x = -2`, `ord_∞ y = -3` — are proved where the
-valuation lives, in `FunctionField/InfinityPlace/Basic.lean`.
+The function field $`F(W)` of an affine Weierstrass curve is a quadratic extension of the rational
+function field $`F(x)` — that is {name}`WeierstrassCurve.Affine.finrank_functionField` — so every
+function has an algebra norm $`N : F(W) \to F(x)`. Mathlib's {name}`Algebra.norm` supplies it, over
+{forward_lean}`RatFunc F` itself once {name}`RatFunc.liftAlgebra` is in scope. This file computes
+the degree of that norm of a function regular away from infinity: it is the degree of the polynomial
+norm. The
+coordinate values that follow from it — $`\operatorname{ord}_{\infty} x = -2`,
+$`\operatorname{ord}_{\infty} y = -3` — are proved where the valuation lives, in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.Basic`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.intDegree_norm_of_mul_eq`: the degree of the norm of `u / d` is the
-  degree of the polynomial norm of `u`, less twice that of `d`. Stated for an arbitrary numerator in
-  the coordinate ring, so it needs no hypothesis on the basis coefficients.
-* `WeierstrassCurve.Affine.intDegree_norm_algebraMap_coordinateRing`: over `RatFunc F`, the
-  `intDegree` of the norm of a function regular away from infinity is the degree of its polynomial
-  norm.
+* {forward}`WeierstrassCurve.Affine.intDegree_norm_of_mul_eq`: the degree of the norm of $`u / d` is
+  the degree of the polynomial norm of $`u`, less twice that of $`d`. Stated for an arbitrary
+  numerator in the coordinate ring, so it needs no hypothesis on the basis coefficients.
+* {forward}`WeierstrassCurve.Affine.intDegree_norm_algebraMap_coordinateRing`: over
+  {forward_lean}`RatFunc F`, the {name (full := RatFunc.intDegree)}`intDegree` of the norm of a
+  function regular away from infinity is the degree of its polynomial norm.
 
-No new norm is defined, and no lemma restates a generic one: `Algebra.norm` is the norm,
-multiplicativity and vanishing exactly at `0` are `map_mul` and `Algebra.norm_eq_zero_iff`, and
-the value of the norm on the base ring and on the coordinate ring is `Algebra.norm_algebraMap`
-and `Algebra.norm_localization`, applied where they are needed rather than re-exported. What is
-new is the transport of that degree to the function field, where `RatFunc.intDegree` lives.
+No new norm is defined, and no lemma restates a generic one: {name}`Algebra.norm` is the norm,
+multiplicativity and vanishing exactly at $`0` are {name}`map_mul` and
+{name}`Algebra.norm_eq_zero_iff`, and the value of the norm on the base ring and on the coordinate
+ring is {name}`Algebra.norm_algebraMap` and {name}`Algebra.norm_localization`, applied where they
+are needed rather than re-exported. What is new is the transport of that degree to the function
+field, where {name}`RatFunc.intDegree` lives.
 
-Only the last result forces `RatFunc`: the degree theory of rational functions, `RatFunc.intDegree`
-and with it Mathlib's place at infinity `RatFunc.inftyValuation`, is stated for no other fraction
-field of `F[X]`.
+Only the last result forces {name}`RatFunc`: the degree theory of rational functions,
+{name}`RatFunc.intDegree` and with it Mathlib's place at infinity {name}`RatFunc.inftyValuation`, is
+stated for no other fraction field of $`F[X]`.
 
-`RatFunc.liftAlgebra` is a *scoped* instance in Mathlib, because it would create a diamond when the
-extension is `RatFunc F` itself; files consuming these results open the `RatFunc` scope as this one
-does. The repository's own `algebraFractionRingFunctionField` is the same construction for
-`FractionRing F[X]`, exported there because that diamond cannot arise for a quadratic extension.
+{name}`RatFunc.liftAlgebra` is a _scoped_ instance in Mathlib, because it would create a diamond
+when the extension is {forward_lean}`RatFunc F` itself; files consuming these results open the
+{name}`RatFunc` scope as this one does. The repository's own
+{name (full := WeierstrassCurve.Affine.algebraFractionRingFunctionField)}`algebraFractionRingFunctionField`
+is the same construction for {forward_lean}`FractionRing F[X]`, exported there because that diamond
+cannot arise for a quadratic extension.
 
-The place at infinity of the curve, where `x` and `y` have their poles, with
-`ord_∞ x = -2` and `ord_∞ y = -3`, is this norm followed by Mathlib's place at infinity of `F(x)`:
-`ord_∞ f = -deg N(f)`. This file supplies the general degree transport that `ord_∞` is computed
+The place at infinity of the curve, where $`x` and $`y` have their poles, with
+$`\operatorname{ord}_{\infty} x = -2` and $`\operatorname{ord}_{\infty} y = -3`, is this norm
+followed by Mathlib's place at infinity of $`F(x)`: $`\operatorname{ord}_{\infty} f = -\deg N(f)`.
+This file supplies the general degree transport that $`\operatorname{ord}_{\infty}` is computed
 from; the valuation itself and the two coordinate values are proved in
-`FunctionField/InfinityPlace/Basic.lean`. No order at infinity is defined or claimed here.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.Basic`.
+No order at infinity is defined or claimed here.
 
 ## Provenance
 
-The route is that of the AINTLIB `HasseWeil` project (`github.com/CBirkbeck/AINTLIB`, Apache-2.0,
-`dev/hasse-weil` at `a582951fe96b`), `HasseWeil/Curves/Infinity.lean`, declarations `normAsRatFunc`
-and `normAsRatFunc_mul`, together with `Curves/NormValuation.lean`.
+The route is that of the AINTLIB HasseWeil project ([github.com/CBirkbeck/AINTLIB][AINTLIB],
+Apache-2.0, branch dev/hasse-weil at commit a582951fe96b), file HasseWeil/Curves/Infinity.lean,
+declarations normAsRatFunc and normAsRatFunc\_mul, together with file Curves/NormValuation.lean.
 
-Changes from the source. There the norm is a definition of its own — `normAsRatFunc`, built from
-that development's `fieldNorm` over a `SmoothPlaneCurve` structure wrapping
-`WeierstrassCurve.Affine`, with multiplicativity and vanishing proved by hand. Here there is no new
-definition and no wrapper: the norm is Mathlib's over `RatFunc F`, so those three lemmas are
-Mathlib's, and the coordinate-ring computation is `Algebra.norm_localization` rather than a hand
-proof.
+Changes from the source. There the norm is a definition of its own — normAsRatFunc, built from that
+development's fieldNorm over a SmoothPlaneCurve structure wrapping {name}`WeierstrassCurve.Affine`,
+with multiplicativity and vanishing proved by hand. Here there is no new definition and no wrapper:
+the norm is Mathlib's over {forward_lean}`RatFunc F`, so those three lemmas are Mathlib's, and the
+coordinate-ring computation is {name}`Algebra.norm_localization` rather than a hand proof.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
 -/
 
 public section
@@ -76,9 +87,10 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] (W : _root_.WeierstrassCurve.Affine F)
 
-/-- **The degree of the norm of a function regular away from infinity**, as a rational function, is
+/-- *The degree of the norm of a function regular away from infinity*, as a rational function, is
 the degree of its polynomial norm. This is what the order at infinity is computed from, and it is
-where `RatFunc F` is forced: `intDegree` is stated for no other fraction field of `F[X]`. -/
+where {lean}`RatFunc F` is forced: {name (full := RatFunc.intDegree)}`intDegree` is stated for no
+other fraction field of $`F[X]`. -/
 @[simp]
 theorem intDegree_norm_algebraMap_coordinateRing (u : W.CoordinateRing) :
     (Algebra.norm (RatFunc F) (algebraMap W.CoordinateRing W.FunctionField u)).intDegree =
@@ -92,8 +104,8 @@ private theorem norm_algebraMap_polynomial' (d : F[X]) :
   rw [IsScalarTower.algebraMap_apply F[X] (RatFunc F) W.FunctionField, Algebra.norm_algebraMap,
     finrank_functionField W (RatFunc F)]
 
-/-- **The degree of the norm of `u / d`**: the polynomial norm's degree, less twice that of the
-denominator. Stated for an arbitrary numerator `u` in the coordinate ring, so it carries no
+/-- *The degree of the norm of $`u / d`*: the polynomial norm's degree, less twice that of the
+denominator. Stated for an arbitrary numerator {lean}`u` in the coordinate ring, so it carries no
 hypothesis on the basis coefficients — they may vanish. -/
 theorem intDegree_norm_of_mul_eq {f : W.FunctionField} (hf : f ≠ 0) {u : W.CoordinateRing}
     {d : F[X]} (hd : d ≠ 0)

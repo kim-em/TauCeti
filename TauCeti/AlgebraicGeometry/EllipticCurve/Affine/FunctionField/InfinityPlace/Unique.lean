@@ -17,93 +17,105 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.ValuationIntegrality
 import Mathlib.NumberTheory.RatFunc.Ostrowski
 import TauCeti.RingTheory.Valuation.IsTrivialOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The place at infinity is the only place of `F(W)` where `x` has a pole
+# The place at infinity is the only place of $`F(W)` where $`x` has a pole
 
-`FunctionField/InfinityPlace/Basic.lean` builds the valuation `W.infinityPlace` of the function
-field of an affine Weierstrass curve and computes `v_∞ x = exp 2`, so `x` has a pole there. This
-file proves the converse, and with it the uniqueness of that place: **a valuation of `F(W)` which
-is trivial on `F` and gives `x` a value greater than `1` is equivalent to `W.infinityPlace`.**
-Equivalence of valuations is the right conclusion — the hypothesis does not see the value group,
-and a valuation is only ever determined up to equivalence by its valuation ring.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.Basic` builds
+the valuation $`v_{\infty}` of the function field of an affine Weierstrass curve and computes
+$`v_{\infty} x = \exp 2`, so $`x` has a pole there. This file proves the converse, and with it the
+uniqueness of that place: *a valuation of $`F(W)` which is trivial on $`F` and gives $`x` a value
+greater than $`1` is equivalent to {name}`WeierstrassCurve.Affine.infinityPlace` of $`W`.*
+Equivalence of valuations is the right conclusion — the hypothesis does not see the value group, and
+a valuation is only ever determined up to equivalence by its valuation ring.
 
 The route has three steps, and none of them needs a Riemann–Roch theorem or a normalisation.
 
-* **On the rational functions the values are forced.** Restricting `v` along
-  `F(x) → F(W)` gives a valuation of `F(x)`, trivial on `F`, with `v x > 1`; Mathlib's Ostrowski
-  file evaluates such a valuation outright, `v A = (v x) ^ A.intDegree`
-  (`RatFunc.valuation_eq_valuation_X_zpow_intDegree_of_one_lt_valuation_X`). So the pole order of a
-  rational function is its degree, for `v` and for `v_∞` alike.
-* **The Weierstrass equation fixes `v y`.** Reading `y (y + a₁x + a₃) = x³ + a₂x² + a₄x + a₆`
-  through `v`, the cubic on the right has value `(v x) ^ 3` by the previous step, while the left
-  factor `y + a₁x + a₃` has value `max (v y) (v x)`; a value of `y` at most `v x` would make the
-  left-hand side at most `(v x) ^ 2`. Hence `v x < v y` and `(v y) ^ 2 = (v x) ^ 3`. This is the
-  familiar `ord_∞ x = -2`, `ord_∞ y = -3` — but as a *consequence* of `v x > 1`, over any value
-  group, so it is available before the place is known.
-* **Every function is `A + B y` and the two terms never cancel.** `F(W)` is spanned by `1` and `y`
-  over `F(x)`, so a function is `A + B y` with `A, B` rational. Squaring, the two values are
-  `(v x) ^ (2 · deg A)` and `(v x) ^ (2 · deg B + 3)`, whose exponents differ in parity, so they
-  are never equal and the valuation of the sum is the larger of the two. Hence
-  `v (A + B y) ≤ 1` holds exactly when `deg A ≤ 0` and `2 · deg B + 3 ≤ 0` — a condition on two
-  integers with no mention of `v`. Two valuations satisfying the hypothesis therefore have the
-  same integers, so they are equivalent.
+* *On the rational functions the values are forced.* Restricting $`v` along $`F(x) \to F(W)` gives a
+  valuation of $`F(x)`, trivial on $`F`, with $`v(x) > 1`; Mathlib's Ostrowski file evaluates such a
+  valuation outright, $`v(A) = v(x)^{\operatorname{intDegree}(A)}`
+  ({name}`RatFunc.valuation_eq_valuation_X_zpow_intDegree_of_one_lt_valuation_X`). So the pole order
+  of a rational function is its degree, for $`v` and for $`v_{\infty}` alike.
+* *The Weierstrass equation fixes $`v(y)`.* Reading
+  $`y (y + a_1x + a_3) = x^3 + a_2x^2 + a_4x + a_6` through $`v`, the cubic on the right has value
+  $`(v x)^3` by the previous step, while the left factor $`y + a_1x + a_3` has value
+  $`\max(v(y), v(x))`; a value of $`y` at most $`v(x)` would make the left-hand side at most
+  $`(v x)^2`. Hence $`v(x) < v(y)` and $`(v y)^2 = (v x)^3`. This is the familiar
+  $`\operatorname{ord}_{\infty} x = -2`, $`\operatorname{ord}_{\infty} y = -3` — but as a
+  _consequence_ of $`v(x) > 1`, over any value group, so it is available before the place is known.
+* *Every function is $`A + B y` and the two terms never cancel.* $`F(W)` is spanned by $`1` and $`y`
+  over $`F(x)`, so a function is $`A + B y` with $`A, B` rational. Squaring, the two values are
+  $`(v x)^{2 \cdot \deg A}` and $`(v x)^{2 \cdot \deg B + 3}`, whose exponents differ in parity, so
+  they are never equal and the valuation of the sum is the larger of the two. Hence
+  $`v(A + B y) \le 1` holds exactly when $`\deg A \le 0` and $`2 \cdot \deg B + 3 \le 0` — a
+  condition on two integers with no mention of $`v`. Two valuations satisfying the hypothesis
+  therefore have the same integers, so they are equivalent.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.isEquiv_infinityPlace_of_one_lt`: **the uniqueness theorem** — a
-  valuation of `F(W)` trivial on `F` at which `x` has a pole is equivalent to `W.infinityPlace`.
-* `WeierstrassCurve.Affine.val_algebraMap_eq_zpow_intDegree` and
-  `WeierstrassCurve.Affine.val_algebraMap_eq_pow_natDegree`: the value of a rational function, and
-  of a polynomial, in `x`, as a power of `v x`; `val_algebraMap_le_pow` is the bound that also
-  covers the zero polynomial.
-* `WeierstrassCurve.Affine.val_X_lt_val_mk_Y` and `WeierstrassCurve.Affine.val_mk_Y_sq`:
-  `v x < v y` and
-  `(v y) ^ 2 = (v x) ^ 3` — the pole orders `2` and `3`, for any such `v`.
-* `WeierstrassCurve.Affine.val_add_mul_mk_Y`: the value of `A + B y` is the larger of the values
-  of `A` and of `B y`; the two never cancel.
-* `WeierstrassCurve.Affine.val_add_mul_mk_Y_le_one_iff`: the criterion the theorem is proved by,
-  worth stating because it computes the valuation ring of every such `v` in closed form.
-* `WeierstrassCurve.Affine.exists_ratFunc_add_mul_mk_Y`: every function is `A + B y` with `A` and
-  `B` rational — the spanning half of the quadratic extension, in the form these arguments use.
-* `WeierstrassCurve.Affine.mk_Y_mul_add_eq`: the Weierstrass equation, read in the function field.
-* `WeierstrassCurve.Affine.one_lt_infinityPlace_X`: `1 < v_∞ x`, the instance of the hypothesis
-  that `W.infinityPlace` itself satisfies.
+* {forward}`WeierstrassCurve.Affine.isEquiv_infinityPlace_of_one_lt`: *the uniqueness theorem* — a
+  valuation of $`F(W)` trivial on $`F` at which $`x` has a pole is equivalent to
+  {name}`WeierstrassCurve.Affine.infinityPlace` of $`W`.
+* {forward}`WeierstrassCurve.Affine.val_algebraMap_eq_zpow_intDegree` and
+  {forward}`WeierstrassCurve.Affine.val_algebraMap_eq_pow_natDegree`: the value of a rational
+  function, and of a polynomial, in $`x`, as a power of $`v(x)`;
+  {forward (full := WeierstrassCurve.Affine.val_algebraMap_le_pow)}`val_algebraMap_le_pow` is the
+  bound that also covers the zero polynomial.
+* {forward}`WeierstrassCurve.Affine.val_X_lt_val_mk_Y` and
+  {forward}`WeierstrassCurve.Affine.val_mk_Y_sq`: $`v(x) < v(y)` and $`(v y)^2 = (v x)^3` — the pole
+  orders $`2` and $`3`, for any such $`v`.
+* {forward}`WeierstrassCurve.Affine.val_add_mul_mk_Y`: the value of $`A + B y` is the larger of the
+  values of $`A` and of $`B y`; the two never cancel.
+* {forward}`WeierstrassCurve.Affine.val_add_mul_mk_Y_le_one_iff`: the criterion the theorem is
+  proved by, worth stating because it computes the valuation ring of every such $`v` in closed form.
+* {forward}`WeierstrassCurve.Affine.exists_ratFunc_add_mul_mk_Y`: every function is $`A + B y` with
+  $`A` and $`B` rational — the spanning half of the quadratic extension, in the form these arguments
+  use.
+* {forward}`WeierstrassCurve.Affine.mk_Y_mul_add_eq`: the Weierstrass equation, read in the function
+  field.
+* {forward}`WeierstrassCurve.Affine.one_lt_infinityPlace_X`: $`1 < v_{\infty} x`, the instance of
+  the hypothesis that {name}`WeierstrassCurve.Affine.infinityPlace` of $`W` itself satisfies.
 
-The hypotheses are exactly `v.IsTrivialOn F` and `1 < v x`: no ellipticity, no nonsingularity, no
-perfect or algebraically closed base field, and no Dedekind hypothesis on the coordinate ring. The
-Weierstrass equation is the only geometry used, and it holds for singular cubics too.
+The hypotheses are exactly $`v` trivial on $`F` and $`1 < v(x)`: no ellipticity, no nonsingularity,
+no perfect or algebraically closed base field, and no Dedekind hypothesis on the coordinate ring.
+The Weierstrass equation is the only geometry used, and it holds for singular cubics too.
 
 ## What is deliberately not here
 
-**The affine-place classification.** The complementary case `v x ≤ 1` requires the coordinate
-ring, whereas this file uses only the Weierstrass equation. The downstream file
-`Affine/FunctionField/PointPlace.lean` proves that case with the generic affine-model place API,
-packages the infinity valuation as `TauCeti.Place.infinity`, and combines both cases into the
-point--place dictionary.
+*The affine-place classification.* The complementary case $`v x \le 1` requires the coordinate ring,
+whereas this file uses only the Weierstrass equation. The downstream file
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace` proves
+that case with the generic affine-model place API, packages the infinity valuation as
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace")}`TauCeti.Place.infinity`,
+and combines both cases into the point--place dictionary.
 
-**No divisor group.** The downstream point--place file supplies a unified normalized place type
+*No divisor group.* The downstream point--place file supplies a unified normalized place type
 and its degree. Building divisors as finite formal sums of all such places remains separate work.
 
-Among the places of `W.FunctionField` over `K`, `W.infinityPlace` is the one beyond the affine
-ones; this is the statement that pins it down, and it is what turns a valuation produced by some
-construction — the restriction of `v_∞` along an isogeny, in `Isogeny/InfinityPlace/Basic.lean` —
-into *the* place at infinity. That step is what relates an unpointed induced-place map for finite
-function-field embeddings to `MapsInfinity`: an embedding `λ` maps infinity exactly when
-`λ_*(O₂) = O₃`.
+Among the places of $`F(W)` over $`K`, {name}`WeierstrassCurve.Affine.infinityPlace` of $`W` is the
+one beyond the affine ones; this is the statement that pins it down, and it is what turns a
+valuation produced by some construction — the restriction of $`v_{\infty}` along an isogeny, in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic` — into _the_
+place at infinity. That step is what relates an unpointed induced-place map for finite
+function-field embeddings to
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic")}`TauCeti.CoordinatePullback.MapsInfinity`:
+an embedding $`\lambda` maps infinity exactly when $`\lambda_*(O_2) = O_3`.
 
 ## Provenance
 
 Not a port, and no code from an external formalisation is copied or adapted here. The one
 substantial input is Mathlib's
-`RatFunc.valuation_eq_valuation_X_zpow_intDegree_of_one_lt_valuation_X` (María Inés de
-Frutos-Fernández, Xavier Généreux, from the Ostrowski file for `K(X)`), which does
+{name}`RatFunc.valuation_eq_valuation_X_zpow_intDegree_of_one_lt_valuation_X` (María Inés de
+Frutos-Fernández, Xavier Généreux, from the Ostrowski file for $`K(X)`), which does
 the rational-function half; the rest is the Weierstrass equation and the quadratic extension.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, I.1–I.2.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, I.1–I.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.
 -/
 
 public section
@@ -117,7 +129,7 @@ namespace WeierstrassCurve.Affine
 variable {F : Type*} [Field F] {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
   {W : WeierstrassCurve.Affine F} (v : Valuation W.FunctionField Γ)
 
-/-- The restriction of `v` to the rational function field values `X` at `v x`. -/
+/-- The restriction of {lean}`v` to the rational function field values {name}`X` at $`v(x)`. -/
 private theorem comap_ratFuncX :
     (v.comap (algebraMap (RatFunc F) W.FunctionField)) RatFunc.X
       = v (algebraMap F[X] W.FunctionField Polynomial.X) := by
@@ -139,8 +151,9 @@ variable (hx : 1 < v (algebraMap F[X] W.FunctionField Polynomial.X))
 
 include hx
 
-/-- **A rational function in `x` is valued at its degree**: `v A = (v x) ^ deg A`. This is
-Mathlib's evaluation of a valuation of `F(x)` with `v X > 1`, restricted along `F(x) → F(W)`. -/
+/-- *A rational function in $`x` is valued at its degree*: $`v(A) = v(x)^{\deg A}`. This is
+Mathlib's evaluation of a valuation of $`F(x)` with $`v(X) > 1`, restricted along $`F(x) \to F(W)`.
+-/
 theorem val_algebraMap_eq_zpow_intDegree {A : RatFunc F} (hA : A ≠ 0) :
     v (algebraMap (RatFunc F) W.FunctionField A)
       = v (algebraMap F[X] W.FunctionField Polynomial.X) ^ A.intDegree := by
@@ -148,7 +161,7 @@ theorem val_algebraMap_eq_zpow_intDegree {A : RatFunc F} (hA : A ≠ 0) :
     (v := v.comap (algebraMap (RatFunc F) W.FunctionField)) (by rw [comap_ratFuncX]; exact hx) hA
   rwa [Valuation.comap_apply, comap_ratFuncX] at h
 
-/-- **A polynomial in `x` is valued at its degree**: `v p = (v x) ^ natDegree p`. -/
+/-- *A polynomial in $`x` is valued at its degree*: $`v(p) = v(x)^{\operatorname{natDegree}(p)}`. -/
 theorem val_algebraMap_eq_pow_natDegree {p : F[X]} (hp : p ≠ 0) :
     v (algebraMap F[X] W.FunctionField p)
       = v (algebraMap F[X] W.FunctionField Polynomial.X) ^ p.natDegree := by
@@ -159,8 +172,8 @@ theorem val_algebraMap_eq_pow_natDegree {p : F[X]} (hp : p ≠ 0) :
     RatFunc.intDegree_polynomial, zpow_natCast] at this
   exact this
 
-/-- The degree bound form, which also covers `p = 0`: a polynomial of degree at most `n` in `x`
-has value at most `(v x) ^ n`. -/
+/-- The degree bound form, which also covers $`p = 0`: a polynomial of degree at most {lean}`n` in
+$`x` has value at most $`(v x)^n`. -/
 theorem val_algebraMap_le_pow {p : F[X]} {n : ℕ} (hp : p.natDegree ≤ n) :
     v (algebraMap F[X] W.FunctionField p)
       ≤ v (algebraMap F[X] W.FunctionField Polynomial.X) ^ n := by
@@ -175,10 +188,10 @@ section Relation
 
 variable (W)
 
-/-- **The Weierstrass equation, in the function field**:
-`y * (y + (a₁X + a₃)) = X³ + a₂X² + a₄X + a₆`. Grouping the two left-hand terms as a product is
-what makes the valuation of the left-hand side a product of two values, which is how the pole
-orders of `x` and `y` are compared below. -/
+/-- *The Weierstrass equation, in the function field*:
+$`y \cdot (y + (a_1X + a_3)) = X^3 + a_2X^2 + a_4X + a_6`. Grouping the two left-hand terms as a
+product is what makes the valuation of the left-hand side a product of two values, which is how the
+pole orders of $`x` and $`y` are compared below. -/
 theorem mk_Y_mul_add_eq :
     algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y) *
         (algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y)
@@ -202,9 +215,9 @@ section Decompose
 
 variable (W)
 
-/-- **Every function is `A + B y` with `A` and `B` rational functions of `x`.** Clearing a
-polynomial denominator reduces to the coordinate ring, where Mathlib's basis `{1, Y}` supplies the
-decomposition. -/
+/-- *Every function is $`A + B y` with $`A` and $`B` rational functions of $`x`.* Clearing a
+polynomial denominator reduces to the coordinate ring, where Mathlib's basis $`\{1, Y\}` supplies
+the decomposition. -/
 theorem exists_ratFunc_add_mul_mk_Y (z : W.FunctionField) :
     ∃ A B : RatFunc F, algebraMap (RatFunc F) W.FunctionField A
       + algebraMap (RatFunc F) W.FunctionField B *
@@ -237,7 +250,7 @@ variable [v.IsTrivialOn F]
 
 include hx
 
-/-- **`y` has a higher pole than `x`.** -/
+/-- *$`y` has a higher pole than $`x`.* -/
 theorem val_X_lt_val_mk_Y :
     v (algebraMap F[X] W.FunctionField Polynomial.X)
       < v (algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y)) := by
@@ -245,8 +258,8 @@ theorem val_X_lt_val_mk_Y :
     (equation_genericX_genericY W) (by rwa [genericX_eq_algebraMap])
   rwa [genericX_eq_algebraMap, genericY_def] at h
 
-/-- **The pole orders of `x` and `y` are in the ratio `2 : 3`**: `(v y) ^ 2 = (v x) ^ 3`. Once
-`v x < v y` is known, the second factor of the Weierstrass equation has value `v y`. -/
+/-- *The pole orders of $`x` and $`y` are in the ratio $`2 : 3`*: $`(v y)^2 = (v x)^3`. Once
+$`v(x) < v(y)` is known, the second factor of the Weierstrass equation has value $`v(y)`. -/
 theorem val_mk_Y_sq :
     v (algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y)) ^ 2
       = v (algebraMap F[X] W.FunctionField Polynomial.X) ^ 3 := by
@@ -255,11 +268,11 @@ theorem val_mk_Y_sq :
   rwa [genericX_eq_algebraMap, genericY_def] at h
 
 omit [v.IsTrivialOn F] in
-/-- `v x` is a unit of the value group, being larger than `1`. -/
+/-- $`v(x)` is a unit of the value group, being larger than $`1`. -/
 private theorem ne_zero_val_X : v (algebraMap F[X] W.FunctionField Polynomial.X) ≠ 0 :=
   (zero_lt_one.trans hx).ne'
 
-/-- The square of the value of `B y` is `(v x) ^ (2 deg B + 3)`: an odd power, where the square of
+/-- The square of the value of $`B y` is $`(v x)^{2 \deg B + 3}`: an odd power, where the square of
 the value of a rational function is an even one. -/
 private theorem val_mul_mk_Y_sq {B : RatFunc F} (hB : B ≠ 0) :
     v (algebraMap (RatFunc F) W.FunctionField B *
@@ -273,22 +286,22 @@ private theorem val_mul_mk_Y_sq {B : RatFunc F} (hB : B ≠ 0) :
   push_cast
   ring
 
-/-- `B y` lies in the valuation ring exactly when `2 deg B + 3 ≤ 0`. -/
+/-- $`B y` lies in the valuation ring exactly when $`2 \deg B + 3 \le 0`. -/
 private theorem val_mul_mk_Y_le_one_iff {B : RatFunc F} (hB : B ≠ 0) :
     v (algebraMap (RatFunc F) W.FunctionField B *
         algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y)) ≤ 1
       ↔ 2 * B.intDegree + 3 ≤ 0 := by
   rw [← sq_le_one_iff₀ zero_le, val_mul_mk_Y_sq v hx hB, zpow_le_one_iff_right₀ hx]
 
-/-- A rational function of `x` lies in the valuation ring exactly when its degree is at most
-`0`. -/
+/-- A rational function of $`x` lies in the valuation ring exactly when its degree is at most
+$`0`. -/
 private theorem val_algebraMap_le_one_iff {A : RatFunc F} (hA : A ≠ 0) :
     v (algebraMap (RatFunc F) W.FunctionField A) ≤ 1 ↔ A.intDegree ≤ 0 := by
   rw [val_algebraMap_eq_zpow_intDegree v hx hA, zpow_le_one_iff_right₀ hx]
 
-/-- **The two summands of `A + B y` never cancel**: the value of `A + B y` is the larger of the
-values of `A` and of `B y`. When both are nonzero the two values differ: their squares are powers
-of `v x` with exponents `2 deg A` and `2 deg B + 3`, of opposite parities. -/
+/-- *The two summands of $`A + B y` never cancel*: the value of $`A + B y` is the larger of the
+values of {lean}`A` and of $`B y`. When both are nonzero the two values differ: their squares are
+powers of $`v(x)` with exponents $`2 \deg A` and $`2 \deg B + 3`, of opposite parities. -/
 theorem val_add_mul_mk_Y (A B : RatFunc F) :
     v (algebraMap (RatFunc F) W.FunctionField A
         + algebraMap (RatFunc F) W.FunctionField B *
@@ -312,10 +325,10 @@ theorem val_add_mul_mk_Y (A B : RatFunc F) :
   have := zpow_right_injective₀ (zero_lt_one.trans hx) hx.ne' hsq
   omega
 
-/-- **The valuation ring of `v`, in closed form**: `A + B y` lies in it exactly when
-`deg A ≤ 0` and `2 deg B + 3 ≤ 0`. The two summands never have the same value — after squaring,
-their exponents have opposite parities — so the valuation of the sum is the larger of the two, and
-the resulting condition mentions `v` nowhere. -/
+/-- *The valuation ring of {lean}`v`, in closed form*: $`A + B y` lies in it exactly when
+$`\deg A \le 0` and $`2 \deg B + 3 \le 0`. The two summands never have the same value — after
+squaring, their exponents have opposite parities — so the valuation of the sum is the larger of the
+two, and the resulting condition mentions {lean}`v` nowhere. -/
 theorem val_add_mul_mk_Y_le_one_iff (A B : RatFunc F) :
     v (algebraMap (RatFunc F) W.FunctionField A
         + algebraMap (RatFunc F) W.FunctionField B *
@@ -336,8 +349,9 @@ section Main
 
 variable (W)
 
-/-- **`x` has a pole at the place at infinity**: `1 < v_∞ x`, since `v_∞ x = exp 2`. This is the
-instance of the uniqueness theorem's hypothesis satisfied by `W.infinityPlace` itself. -/
+/-- *$`x` has a pole at the place at infinity*: $`1 < v_{\infty} x`, since $`v_{\infty} x = \exp 2`.
+This is the instance of the uniqueness theorem's hypothesis satisfied by {lean}`W.infinityPlace`
+itself. -/
 theorem one_lt_infinityPlace_X :
     1 < infinityPlace W (algebraMap F[X] W.FunctionField Polynomial.X) := by
   rw [IsScalarTower.algebraMap_apply F[X] W.CoordinateRing W.FunctionField, infinityPlace.X,
@@ -346,10 +360,10 @@ theorem one_lt_infinityPlace_X :
 
 variable {W}
 
-/-- **The place at infinity is the only place of `F(W)` at which `x` has a pole**: a valuation of
-the function field which is trivial on the base field and satisfies `1 < v x` is equivalent to
-`W.infinityPlace`. Both valuations satisfy `val_add_mul_mk_Y_le_one_iff`, whose right-hand side is
-a condition on two integers, so their valuation rings agree. -/
+/-- *The place at infinity is the only place of $`F(W)` at which $`x` has a pole*: a valuation of
+the function field which is trivial on the base field and satisfies $`1 < v(x)` is equivalent to
+{lean}`W.infinityPlace`. Both valuations satisfy {name}`val_add_mul_mk_Y_le_one_iff`, whose
+right-hand side is a condition on two integers, so their valuation rings agree. -/
 theorem isEquiv_infinityPlace_of_one_lt [v.IsTrivialOn F]
     (hx : 1 < v (algebraMap F[X] W.FunctionField Polynomial.X)) :
     v.IsEquiv (infinityPlace W) := by

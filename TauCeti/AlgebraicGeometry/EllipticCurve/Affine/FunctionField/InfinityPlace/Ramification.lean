@@ -8,22 +8,26 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The place at infinity of `F(W)` over `F(x)`
+# The place at infinity of $`F(W)` over $`F(x)`
 
-For a Weierstrass curve `W` over a field `F`, the place at infinity of the function field `F(W)`
-lies over the place at infinity of the rational function field `F(x)`, with ramification index
-`2`: the order at infinity of a rational function of `x` is twice its order at infinity in
-`F(x)`. It is the only place of `F(W)` over that place.
+For a Weierstrass curve $`W` over a field $`F`, the place at infinity of the function field $`F(W)`
+lies over the place at infinity of the rational function field $`F(x)`, with ramification index
+$`2`: the order at infinity of a rational function of $`x` is twice its order at infinity in
+$`F(x)`. It is the only place of $`F(W)` over that place.
 
 ## Main results
 
-* `TauCeti.Place.ord_infinity_algebraMap`: the order at infinity of a rational function of `x` is
-  twice its order at `∞`.
-* `TauCeti.Place.restrict_infinity`: the place at infinity of `F(W)` restricts to `∞` on `F(x)`.
-* `TauCeti.Place.ramificationIdx_infinity`: its ramification index over `F(x)` is `2`.
-* `TauCeti.Place.restrict_eq_infty_iff`: it is the only place of `F(W)` over `∞`.
+* {forward}`TauCeti.Place.ord_infinity_algebraMap`: the order at infinity of a rational function of
+  $`x` is twice its order at $`\infty`.
+* {forward}`TauCeti.Place.restrict_infinity`: the place at infinity of $`F(W)` restricts to
+  $`\infty` on $`F(x)`.
+* {forward}`TauCeti.Place.ramificationIdx_infinity`: its ramification index over $`F(x)` is $`2`.
+* {forward}`TauCeti.Place.restrict_eq_infty_iff`: it is the only place of $`F(W)` over $`\infty`.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace TauCeti.Place
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
-/-- **The order at infinity of a rational function of `x`** is twice its order at the place at
-infinity of `F(x)`. -/
+/-- *The order at infinity of a rational function of $`x`* is twice its order at the place at
+infinity of $`F(x)`. -/
 @[simp]
 theorem ord_infinity_algebraMap (r : RatFunc F) :
     (infinity W).ord (algebraMap (RatFunc F) W.FunctionField r) = 2 * (infty F).ord r := by
@@ -47,22 +51,22 @@ theorem ord_infinity_algebraMap (r : RatFunc F) :
       WithZero.log_exp]
     ring
 
-/-- **The place at infinity of `F(W)` lies over the place at infinity of `F(x)`.** -/
+/-- *The place at infinity of $`F(W)` lies over the place at infinity of $`F(x)`.* -/
 @[simp]
 theorem restrict_infinity : (infinity W).restrict F (RatFunc F) = infty F :=
   (restrict_eq_iff_exists_ord_eq (P' := infinity W) (P := infty F) F (RatFunc F)).mpr
     ⟨2, two_pos, fun r ↦ by rw [ord_infinity_algebraMap]; norm_num⟩
 
-/-- **The place at infinity of `F(W)` has ramification index `2` over `F(x)`.** -/
+/-- *The place at infinity of $`F(W)` has ramification index $`2` over $`F(x)`.* -/
 @[simp]
 theorem ramificationIdx_infinity : ramificationIdx (RatFunc F) (infinity W) = 2 :=
   ramificationIdx_eq_of_forall_ord_eq F (RatFunc F) (infinity W) fun r ↦ by
     rw [restrict_infinity, ord_infinity_algebraMap]
     norm_num
 
-/-- **The place at infinity is the only place of `F(W)` over the place at infinity of `F(x)`**:
-every other place is regular on the coordinate ring, so `x` is regular there,
-while `x` has a pole at `∞`. -/
+/-- *The place at infinity is the only place of $`F(W)` over the place at infinity of $`F(x)`*:
+every other place is regular on the coordinate ring, so $`x` is regular there,
+while $`x` has a pole at $`\infty`. -/
 @[simp]
 theorem restrict_eq_infty_iff (Q : Place F W.FunctionField) :
     Q.restrict F (RatFunc F) = infty F ↔ Q = infinity W := by

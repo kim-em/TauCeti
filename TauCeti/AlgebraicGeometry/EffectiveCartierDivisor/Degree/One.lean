@@ -7,47 +7,52 @@ module
 
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Finite
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative effective Cartier divisors of degree one are sections
 
-Let `f : X ⟶ S` be locally of finite presentation with fibres of dimension at most one, and let
-`D` be a relative effective Cartier divisor on `X` over `S` which is proper over `S`. Then `D` is
-finite locally free over `S`, and it maps isomorphically to `S` exactly when its degree, the rank
-of `D ⟶ S`, is `1` at every point of `S`. When `f` is moreover separated, `D` is then the divisor
-`[s]` of a unique section `s` of `f`, the section
-`AlgebraicGeometry.Scheme.IdealSheafData.sectionOfIsIso` cut out by `D`. Conversely, the divisor
-of a section of a separated `f` has degree one.
+Let $`f : X \longrightarrow S` be locally of finite presentation with fibres of dimension at most
+one, and let $`D` be a relative effective Cartier divisor on $`X` over $`S` which is proper over
+$`S`. Then $`D` is finite locally free over $`S`, and it maps isomorphically to $`S` exactly when
+its degree, the rank of $`D \longrightarrow S`, is $`1` at every point of $`S`. When $`f` is
+moreover separated, $`D` is then the divisor $`[s]` of a unique section $`s` of $`f`, the section
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.sectionOfIsIso` cut out by $`D`. Conversely, the
+divisor of a section of a separated $`f` has degree one.
 
-Applied to the base changes `X_T = T ×_S X ⟶ T` of a proper `f`, this shows that a relative
-effective Cartier divisor on `X_T` over `T` has degree one exactly when it is the graph `Γₓ` of a
-`T`-point `x` of `X` over `S`, and `x` is then unique
-(`TauCeti.AlgebraicGeometry.exists_ker_graphSection_eq_iff_finrank_eq_one`).
-When `f` is smooth of relative dimension one, every graph is a relative effective Cartier divisor,
-and this is the statement that the graph divisor `TauCeti.AlgebraicGeometry.graphDivisor` is
-injective, by `TauCeti.AlgebraicGeometry.graphDivisor_app_injective`, with image the divisors of
-degree one. Since `graphDivisor` is a natural transformation, the correspondence between points
-and divisors of degree one commutes with arbitrary base change `T' ⟶ T`.
+Applied to the base changes $`X_T = T \times_S X \longrightarrow T` of a proper $`f`, this shows
+that a relative effective Cartier divisor on $`X_T` over $`T` has degree one exactly when it is the
+graph $`\Gamma_x` of a $`T`-point $`x` of $`X` over $`S`, and $`x` is then unique
+({forward}`TauCeti.AlgebraicGeometry.exists_ker_graphSection_eq_iff_finrank_eq_one`). When $`f` is
+smooth of relative dimension one, every graph is a relative effective Cartier divisor, and this is
+the statement that the graph divisor {name}`TauCeti.AlgebraicGeometry.graphDivisor` is injective, by
+{name}`TauCeti.AlgebraicGeometry.graphDivisor_app_injective`, with image the divisors of degree one.
+Since {forward_lean (ns := TauCeti.AlgebraicGeometry)}`graphDivisor` is a natural transformation,
+the correspondence between points and divisors of degree one commutes with arbitrary base change
+$`T' \longrightarrow T`.
 
 ## Main results
 
-In the namespace `AlgebraicGeometry.Scheme.IdealSheafData`:
+In the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData`:
 
-* `IsRelativeEffectiveCartier.isIso_subschemeι_comp_iff_finrank_eq_one`: a proper relative
-  effective Cartier divisor on a relative curve maps isomorphically to the base exactly when it
-  has degree one;
-* `IsRelativeEffectiveCartier.exists_comp_eq_id_and_ker_eq_iff_finrank_eq_one`: it is the
-  divisor of a section exactly when it has degree one.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.isIso_subschemeι_comp_iff_finrank_eq_one)}`IsRelativeEffectiveCartier.isIso_subschemeι_comp_iff_finrank_eq_one`:
+  a proper relative effective Cartier divisor on a relative curve maps isomorphically to the base
+  exactly when it has degree one;
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.exists_comp_eq_id_and_ker_eq_iff_finrank_eq_one)}`IsRelativeEffectiveCartier.exists_comp_eq_id_and_ker_eq_iff_finrank_eq_one`:
+  it is the divisor of a section exactly when it has degree one.
 
-In the namespace `TauCeti.AlgebraicGeometry`:
+In the namespace TauCeti.AlgebraicGeometry:
 
-* `exists_ker_graphSection_eq_iff_finrank_eq_one`: a relative effective Cartier divisor on `X_T`
-  over `T` is the graph of a `T`-point of `X` over `S` exactly when it has degree one.
+* {forward (full := TauCeti.AlgebraicGeometry.exists_ker_graphSection_eq_iff_finrank_eq_one)}`exists_ker_graphSection_eq_iff_finrank_eq_one`:
+  a relative effective Cartier divisor on $`X_T` over $`T` is the graph of a $`T`-point of $`X` over
+  $`S` exactly when it has degree one.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.2.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.2.
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.3.
 -/
 
@@ -61,10 +66,11 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X S : Scheme.{u}} {I : X.IdealSheafData} {f : X ⟶ S}
 
-/-- **A relative effective Cartier divisor maps isomorphically to the base exactly when it has
-degree one.** If `f : X ⟶ S` is locally of finite presentation with fibres of dimension at most
-one, then the closed subscheme of a relative effective Cartier divisor on `X` over `S` which is
-proper over `S` maps isomorphically to `S` if and only if its rank is `1` at every point of `S`. -/
+/-- *A relative effective Cartier divisor maps isomorphically to the base exactly when it has degree
+one.* If $`f : X \longrightarrow S` is locally of finite presentation with fibres of dimension at
+most one, then the closed subscheme of a relative effective Cartier divisor on {lean}`X` over
+{lean}`S` which is proper over {lean}`S` maps isomorphically to {lean}`S` if and only if its rank is
+$`1` at every point of {lean}`S`. -/
 theorem IsRelativeEffectiveCartier.isIso_subschemeι_comp_iff_finrank_eq_one
     [LocallyOfFinitePresentation f]
     [TauCeti.AlgebraicGeometry.RelativeDimensionLE 1 f] [IsProper (I.subschemeι ≫ f)]
@@ -77,12 +83,13 @@ theorem IsRelativeEffectiveCartier.isIso_subschemeι_comp_iff_finrank_eq_one
     hI.isEffectiveCartier (f := f)
   exact Scheme.Hom.isIso_iff_finrank_eq _
 
-/-- **Relative effective Cartier divisors of degree one are sections.** If `f : X ⟶ S` is
-separated and locally of finite presentation with fibres of dimension at most one, then a relative
-effective Cartier divisor on `X` over `S` which is proper over `S` is the divisor of a section of
-`f` if and only if it has degree one, that is, rank `1` over every point of `S`. The section is
-then unique (`AlgebraicGeometry.Scheme.Hom.ker_eq_ker_iff_of_comp_eq_id`); it is
-`AlgebraicGeometry.Scheme.IdealSheafData.sectionOfIsIso`. -/
+/-- *Relative effective Cartier divisors of degree one are sections.* If $`f : X \longrightarrow S`
+is separated and locally of finite presentation with fibres of dimension at most one, then a
+relative effective Cartier divisor on {lean}`X` over {lean}`S` which is proper over {lean}`S` is the
+divisor of a section of {lean}`f` if and only if it has degree one, that is, rank $`1` over every
+point of {lean}`S`. The section is then unique
+({name}`AlgebraicGeometry.Scheme.Hom.ker_eq_ker_iff_of_comp_eq_id`); it is
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.sectionOfIsIso`. -/
 theorem IsRelativeEffectiveCartier.exists_comp_eq_id_and_ker_eq_iff_finrank_eq_one
     [IsSeparated f] [LocallyOfFinitePresentation f]
     [TauCeti.AlgebraicGeometry.RelativeDimensionLE 1 f] [IsProper (I.subschemeι ≫ f)]
@@ -99,11 +106,11 @@ open _root_.AlgebraicGeometry
 variable {S X : Scheme.{u}} {f : X ⟶ S} [IsProper f] [LocallyOfFinitePresentation f]
   [RelativeDimensionLE 1 f]
 
-/-- **The graphs of points are the divisors of degree one.** Let `f : X ⟶ S` be proper and
-locally of finite presentation with fibres of dimension at most one. For a scheme `T` over `S`, a
-relative effective Cartier divisor `D` on `X_T = T ×_S X` over `T` is the graph `Γₓ` of a
-`T`-point `x` of `X` over `S` if and only if `D` has degree one over `T`. The point `x` is then
-unique, by `ker_graphSection_inj`. -/
+/-- *The graphs of points are the divisors of degree one.* Let $`f : X \longrightarrow S` be proper
+and locally of finite presentation with fibres of dimension at most one. For a scheme {lean}`T` over
+{lean}`S`, a relative effective Cartier divisor {lean}`D` on $`X_T = T \times_S X` over {lean}`T` is
+the graph $`\Gamma_x` of a {lean}`T`-point $`x` of {lean}`X` over {lean}`S` if and only if {lean}`D`
+has degree one over {lean}`T`. The point $`x` is then unique, by {name}`ker_graphSection_inj`. -/
 theorem exists_ker_graphSection_eq_iff_finrank_eq_one {T : Over S}
     {D : (pullback T.hom f).IdealSheafData}
     (hD : D.IsRelativeEffectiveCartier (pullback.fst T.hom f)) :

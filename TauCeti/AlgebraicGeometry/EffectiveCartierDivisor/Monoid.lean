@@ -9,16 +9,18 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Functor.Basic
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Sum
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 
+set_option doc.verso true
+
 /-!
 # Addition of relative effective Cartier divisors in families
 
-Relative effective Cartier divisors on each base change `X_T` form a commutative monoid:
-the empty divisor is the identity, and addition multiplies ideal sheaves. Pullback along
-`T' ⟶ T` preserves this operation, including when the base change is not flat. This is the
-monoid structure used by the Abel map and by the degree components of the divisor functor.
+Relative effective Cartier divisors on each base change $`X_T` form a commutative monoid: the empty
+divisor is the identity, and addition multiplies ideal sheaves. Pullback along
+$`T' \longrightarrow T` preserves this operation, including when the base change is not flat. This
+is the monoid structure used by the Abel map and by the degree components of the divisor functor.
 
 The construction follows the description of addition of effective Cartier divisors in the
-Stacks Project, *Divisors*, Section "Effective Cartier divisors".
+Stacks Project, _Divisors_, Section "Effective Cartier divisors".
 -/
 
 public section

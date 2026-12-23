@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The curve `y² = x³ - x`
+# The curve $`y^2 = x^3 - x`
 
-The Weierstrass curve `y² = x³ - x` has discriminant `64`, so it is an elliptic curve over every
+The Weierstrass curve $`y^2 = x^3 - x` has discriminant $`64`, so it is an elliptic curve over every
 field of characteristic other than two. Its points of order dividing two are the point at infinity
-`O` and the three points `T₀ = (0, 0)`, `T₁ = (1, 0)` and `T₋₁ = (-1, 0)` on the line `y = 0`, all
-rational over the base field.
+$`O` and the three points $`T_0 = (0, 0)`, $`T_1 = (1, 0)` and $`T_{-1} = (-1, 0)` on the line
+$`y = 0`, all rational over the base field.
 
 ## Main definitions
 
-* `TauCeti.CurveX3SubX.curve`: the Weierstrass curve `y² = x³ - x`.
-* `TauCeti.CurveX3SubX.pointZero`, `TauCeti.CurveX3SubX.pointOne`,
-  `TauCeti.CurveX3SubX.pointNegOne`: its affine points of order two.
+* {forward}`TauCeti.CurveX3SubX.curve`: the Weierstrass curve $`y^2 = x^3 - x`.
+* {forward}`TauCeti.CurveX3SubX.pointZero`, {forward}`TauCeti.CurveX3SubX.pointOne`,
+  {forward}`TauCeti.CurveX3SubX.pointNegOne`: its affine points of order two.
 
 ## Main results
 
-* `TauCeti.CurveX3SubX.curve_a₁` and its siblings: the coefficients of `y² = x³ - x`.
-* `TauCeti.CurveX3SubX.Δ_curve`: the discriminant of `y² = x³ - x` is `64`.
-* `TauCeti.CurveX3SubX.map_curve`: `y² = x³ - x` is preserved by every ring homomorphism.
-* `TauCeti.CurveX3SubX.pointZero_ne_pointOne` and its siblings: `O`, `T₀`, `T₁` and `T₋₁` are
-  pairwise distinct.
-* `TauCeti.CurveX3SubX.neg_eq_self_iff`: the points of order dividing two are `O`, `T₀`, `T₁`
-  and `T₋₁`.
-* `TauCeti.CurveX3SubX.addOrderOf_pointZero`: `T₀` has order two, in every characteristic.
-* `TauCeti.CurveX3SubX.addOrderOf_eq_two_iff`: the points of order two are `T₀`, `T₁` and `T₋₁`.
+* {forward}`TauCeti.CurveX3SubX.curve_a₁` and its siblings: the coefficients of $`y^2 = x^3 - x`.
+* {forward}`TauCeti.CurveX3SubX.Δ_curve`: the discriminant of $`y^2 = x^3 - x` is $`64`.
+* {forward}`TauCeti.CurveX3SubX.map_curve`: $`y^2 = x^3 - x` is preserved by every ring
+  homomorphism.
+* {forward}`TauCeti.CurveX3SubX.pointZero_ne_pointOne` and its siblings: $`O`, $`T_0`, $`T_1` and
+  $`T_{-1}` are pairwise distinct.
+* {forward}`TauCeti.CurveX3SubX.neg_eq_self_iff`: the points of order dividing two are $`O`, $`T_0`,
+  $`T_1` and $`T_{-1}`.
+* {forward}`TauCeti.CurveX3SubX.addOrderOf_pointZero`: $`T_0` has order two, in every
+  characteristic.
+* {forward}`TauCeti.CurveX3SubX.addOrderOf_eq_two_iff`: the points of order two are $`T_0`, $`T_1`
+  and $`T_{-1}`.
 -/
 
 public section
@@ -40,53 +46,54 @@ open WeierstrassCurve
 
 namespace TauCeti.CurveX3SubX
 
-/-- The Weierstrass curve `y² = x³ - x`. -/
+/-- The Weierstrass curve $`y^2 = x^3 - x`. -/
 def curve (R : Type*) [CommRing R] : WeierstrassCurve R := ⟨0, 0, 0, -1, 0⟩
 
 section Coefficients
 
 variable (R : Type*) [CommRing R]
 
-/-- The coefficient `a₁` of `y² = x³ - x` is `0`. -/
+/-- The coefficient {name}`a₁` of $`y^2 = x^3 - x` is $`0`. -/
 @[simp]
 theorem curve_a₁ : (curve R).a₁ = 0 :=
   (rfl)
 
-/-- The coefficient `a₂` of `y² = x³ - x` is `0`. -/
+/-- The coefficient {name}`a₂` of $`y^2 = x^3 - x` is $`0`. -/
 @[simp]
 theorem curve_a₂ : (curve R).a₂ = 0 :=
   (rfl)
 
-/-- The coefficient `a₃` of `y² = x³ - x` is `0`. -/
+/-- The coefficient {name}`a₃` of $`y^2 = x^3 - x` is $`0`. -/
 @[simp]
 theorem curve_a₃ : (curve R).a₃ = 0 :=
   (rfl)
 
-/-- The coefficient `a₄` of `y² = x³ - x` is `-1`. -/
+/-- The coefficient {name}`a₄` of $`y^2 = x^3 - x` is $`-1`. -/
 @[simp]
 theorem curve_a₄ : (curve R).a₄ = -1 :=
   (rfl)
 
-/-- The coefficient `a₆` of `y² = x³ - x` is `0`. -/
+/-- The coefficient {name}`a₆` of $`y^2 = x^3 - x` is $`0`. -/
 @[simp]
 theorem curve_a₆ : (curve R).a₆ = 0 :=
   (rfl)
 
 end Coefficients
 
-/-- The discriminant of `y² = x³ - x` is `64`. -/
+/-- The discriminant of $`y^2 = x^3 - x` is $`64`. -/
 @[simp]
 theorem Δ_curve (R : Type*) [CommRing R] : (curve R).Δ = 64 := by
   simp only [Δ, b₂, b₄, b₆, b₈, curve_a₁, curve_a₂, curve_a₃, curve_a₄, curve_a₆]
   ring
 
-/-- `y² = x³ - x` is defined over `ℤ`, so it is preserved by every ring homomorphism. -/
+/-- $`y^2 = x^3 - x` is defined over $`\mathbb{Z}`, so it is preserved by every ring homomorphism.
+-/
 @[simp]
 theorem map_curve {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
     (curve R).map f = curve S := by
   ext <;> simp
 
-/-- The affine points of `y² = x³ - x` are the solutions of `y² = x³ - x`. -/
+/-- The affine points of $`y^2 = x^3 - x` are the solutions of $`y^2 = x^3 - x`. -/
 @[simp]
 theorem equation_iff {R : Type*} [CommRing R] (x y : R) :
     (curve R).toAffine.Equation x y ↔ y ^ 2 = x ^ 3 - x := by
@@ -96,64 +103,64 @@ theorem equation_iff {R : Type*} [CommRing R] (x y : R) :
 
 variable (K : Type*) [Field K]
 
-/-- Away from characteristic two, `y² = x³ - x` is an elliptic curve: its discriminant
-`64 = 2⁶` is a unit. -/
+/-- Away from characteristic two, $`y^2 = x^3 - x` is an elliptic curve: its discriminant
+$`64 = 2^6` is a unit. -/
 instance [NeZero (2 : K)] : (curve K).IsElliptic := by
   rw [isElliptic_iff, Δ_curve]
   convert (Ne.isUnit (NeZero.ne (2 : K))).pow 6 using 1
   norm_num
 
-/-- The point `T₀ = (0, 0)` of `y² = x³ - x`. It is a nonsingular point in every characteristic,
-including two. -/
+/-- The point $`T_0 = (0, 0)` of $`y^2 = x^3 - x`. It is a nonsingular point in every
+characteristic, including two. -/
 def pointZero : (curve K).toAffine.Point :=
   .some 0 0 (Affine.nonsingular_zero.mpr ⟨curve_a₆ K, .inr (by simp)⟩)
 
 variable {K} in
-/-- `T₀` is not the point at infinity. -/
+/-- $`T_0` is not the point at infinity. -/
 @[simp]
 theorem pointZero_ne_zero : pointZero K ≠ 0 :=
   Affine.Point.some_ne_zero _
 
 variable [NeZero (2 : K)]
 
-/-- The point `T₁ = (1, 0)` of `y² = x³ - x`. -/
+/-- The point $`T_1 = (1, 0)` of $`y^2 = x^3 - x`. -/
 def pointOne : (curve K).toAffine.Point :=
   .mk ((equation_iff 1 0).mpr (by ring))
 
-/-- The point `T₋₁ = (-1, 0)` of `y² = x³ - x`. -/
+/-- The point $`T_{-1} = (-1, 0)` of $`y^2 = x^3 - x`. -/
 def pointNegOne : (curve K).toAffine.Point :=
   .mk ((equation_iff (-1) 0).mpr (by ring))
 
 variable {K}
 
-/-- `T₁` is not the point at infinity. -/
+/-- $`T_1` is not the point at infinity. -/
 @[simp]
 theorem pointOne_ne_zero : pointOne K ≠ 0 :=
   Affine.Point.some_ne_zero _
 
-/-- `T₋₁` is not the point at infinity. -/
+/-- $`T_{-1}` is not the point at infinity. -/
 @[simp]
 theorem pointNegOne_ne_zero : pointNegOne K ≠ 0 :=
   Affine.Point.some_ne_zero _
 
-/-- `T₀ ≠ T₁`. -/
+/-- $`T_0 \ne T_1`. -/
 @[simp]
 theorem pointZero_ne_pointOne : pointZero K ≠ pointOne K := by
   simp [pointZero, pointOne, Affine.Point.mk]
 
-/-- `T₀ ≠ T₋₁`. -/
+/-- $`T_0 \ne T_{-1}`. -/
 @[simp]
 theorem pointZero_ne_pointNegOne : pointZero K ≠ pointNegOne K := by
   simp [pointZero, pointNegOne, Affine.Point.mk]
 
-/-- `T₁ ≠ T₋₁`, since `1 ≠ -1` away from characteristic two. -/
+/-- $`T_1 \ne T_{-1}`, since $`1 \ne -1` away from characteristic two. -/
 @[simp]
 theorem pointOne_ne_pointNegOne : pointOne K ≠ pointNegOne K := by
   have h1 : (1 : K) ≠ -1 := fun h ↦ NeZero.ne (2 : K) (by linear_combination h)
   simp [pointOne, pointNegOne, Affine.Point.mk, h1]
 
-/-- **The points of order dividing two on `y² = x³ - x`** are the point at infinity and the three
-points `(0, 0)`, `(1, 0)` and `(-1, 0)` on the line `y = 0`. -/
+/-- *The points of order dividing two on $`y^2 = x^3 - x`* are the point at infinity and the three
+points $`(0, 0)`, $`(1, 0)` and $`(-1, 0)` on the line $`y = 0`. -/
 @[simp]
 theorem neg_eq_self_iff (T : (curve K).toAffine.Point) :
     -T = T ↔ T = 0 ∨ T = pointZero K ∨ T = pointOne K ∨ T = pointNegOne K := by
@@ -183,15 +190,15 @@ section Order
 variable [DecidableEq K]
 
 omit [NeZero (2 : K)] in
-/-- `T₀ = (0, 0)` has order two in every characteristic: the tangent line at `T₀` is vertical,
-so `T₀ = -T₀`. -/
+/-- $`T_0 = (0, 0)` has order two in every characteristic: the tangent line at $`T_0` is vertical,
+so $`T_0 = -T_0`. -/
 @[simp]
 theorem addOrderOf_pointZero : addOrderOf (pointZero K) = 2 :=
   addOrderOf_eq_prime (by
     rw [two_nsmul, pointZero]
     exact Affine.Point.add_self_of_Y_eq (by simp [Affine.negY])) pointZero_ne_zero
 
-/-- **The points of order two on `y² = x³ - x`** are `(0, 0)`, `(1, 0)` and `(-1, 0)`. -/
+/-- *The points of order two on $`y^2 = x^3 - x`* are $`(0, 0)`, $`(1, 0)` and $`(-1, 0)`. -/
 theorem addOrderOf_eq_two_iff (T : (curve K).toAffine.Point) :
     addOrderOf T = 2 ↔ T = pointZero K ∨ T = pointOne K ∨ T = pointNegOne K := by
   rw [addOrderOf_eq_prime_iff, two_nsmul, ← neg_eq_iff_add_eq_zero, neg_eq_self_iff]

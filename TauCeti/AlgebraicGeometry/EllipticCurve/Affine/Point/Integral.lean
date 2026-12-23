@@ -8,45 +8,53 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
 import Mathlib.Data.Int.Interval
 import TauCeti.Algebra.Order.Ring.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral points of an integral Weierstrass equation
 
-An integral point is an affine rational point whose two coordinates come from `ℤ`. The equation
-is kept over `ℤ`, so negation preserves integral points even when the model is not short. A finite
-search over a box of integer coordinates gives a certificate for every point in that box. No
-finiteness assertion is made for the set of all integral points.
+An integral point is an affine rational point whose two coordinates come from $`\mathbb{Z}`. The
+equation is kept over $`\mathbb{Z}`, so negation preserves integral points even when the model is
+not short. A finite search over a box of integer coordinates gives a certificate for every point in
+that box. No finiteness assertion is made for the set of all integral points.
 
 The same coordinate property is also defined on its own, as
-`WeierstrassCurve.Affine.Point.HasIntegralCoordinates`: a point of an arbitrary
-`WeierstrassCurve ℚ` has integral coordinates when it is affine and both of its coordinates are
-integers. On an integral model this agrees with membership in `integralPoints`
-(`hasIntegralCoordinates_iff_mem_integralPoints`). It is the predicate the two counterexamples
-below are stated for, since `integralPoints` is only defined on models integral over `ℤ`: the
-first model is not integral over `ℤ`, and the second's source curve `C • W` is not either.
+{forward}`WeierstrassCurve.Affine.Point.HasIntegralCoordinates`: a point of an arbitrary
+{lean}`WeierstrassCurve ℚ` has integral coordinates when it is affine and both of its coordinates
+are integers. On an integral model this agrees with membership in
+{forward (full := WeierstrassCurve.integralPoints)}`integralPoints`
+({forward (full := WeierstrassCurve.hasIntegralCoordinates_iff_mem_integralPoints)}`hasIntegralCoordinates_iff_mem_integralPoints`).
+It is the predicate the two counterexamples below are stated for, since
+{forward (full := WeierstrassCurve.integralPoints)}`integralPoints` is only defined on models
+integral over $`\mathbb{Z}`: the first model is not integral over $`\mathbb{Z}`, and the second's
+source curve $`C \cdot W` is not either.
 
 The set depends on the integral equation, rather than only on its rational isomorphism class. A
-change of variables `C` over `ℤ`, so with `u = ±1` and `r, s, t ∈ ℤ`, identifies the rational points
-of `C • W` and of `W` by `(x, y) ↦ (u²x + r, u³y + u²sx + t)`
-(`WeierstrassCurve.pointEquivVariableChange` with `L = ℚ`), and this identification restricts to a
-bijection between their integral points
-(`WeierstrassCurve.bijOn_pointEquivVariableChange_integralPoints`).
-The restriction to changes of variables over `ℤ` matters: the scaling `(x, y) ↦ (u²x, u³y)` with
-`|u| > 1` identifies the rational points too, but not the integral ones, since a point `(X, Y)` of
-`W` corresponds to `(X / u², Y / u³)`.
+change of variables $`C` over $`\mathbb{Z}`, so with $`u = \pm1` and $`r, s, t \in \mathbb{Z}`,
+identifies the rational points of $`C \cdot W` and of $`W` by
+$`(x, y) \mapsto (u^2x + r, u^3y + u^2sx + t)` ({name}`WeierstrassCurve.pointEquivVariableChange`
+with $`L = \mathbb{Q}`), and this identification restricts to a bijection between their integral
+points ({forward}`WeierstrassCurve.bijOn_pointEquivVariableChange_integralPoints`). The restriction
+to changes of variables over $`\mathbb{Z}` matters: the scaling $`(x, y) \mapsto (u^2x, u^3y)` with
+$`|u| > 1` identifies the rational points too, but not the integral ones, since a point $`(X, Y)` of
+$`W` corresponds to $`(X / u^2, Y / u^3)`.
 
-Both restrictions are load-bearing. On `y² + ½y = x³` the point `(0, 0)` has integral coordinates
-while its negative `(0, -½)` does not (`exists_not_hasIntegralCoordinates_neg`), so stability under
-negation is not guaranteed on an arbitrary rational model. On `y² = x³ + 3` the change of variables
-`(x, y) ↦ (4x, 8y)`, that is `u = 2` with `r = s = t = 0`, sends the point `(1/4, 1/4)` of the
-transformed curve `C • W : y² = x³ + 3/64` to the integral point `(1, 2)`. The identification is a
-bijection on rational points, so `(1/4, 1/4)` is the only preimage of `(1, 2)`, and it is not
-integral; hence the change of variables does not map the integral points of `C • W` onto those of
-`W` (`exists_not_surjOn_equivVariableChange_hasIntegralCoordinates`).
+Both restrictions are load-bearing. On $`y^2 + \frac{1}{2}y = x^3` the point $`(0, 0)` has integral
+coordinates while its negative $`(0, -\frac{1}{2})` does not
+({forward (full := TauCeti.exists_not_hasIntegralCoordinates_neg)}`exists_not_hasIntegralCoordinates_neg`),
+so stability under negation is not guaranteed on an arbitrary rational model. On $`y^2 = x^3 + 3`
+the change of variables $`(x, y) \mapsto (4x, 8y)`, that is $`u = 2` with $`r = s = t = 0`, sends
+the point $`(1/4, 1/4)` of the transformed curve $`C \cdot W : y^2 = x^3 + 3/64` to the integral
+point $`(1, 2)`. The identification is a bijection on rational points, so $`(1/4, 1/4)` is the only
+preimage of $`(1, 2)`, and it is not integral; hence the change of variables does not map the
+integral points of $`C \cdot W` onto those of $`W`
+({forward (full := TauCeti.exists_not_surjOn_equivVariableChange_hasIntegralCoordinates)}`exists_not_surjOn_equivVariableChange_hasIntegralCoordinates`).
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1 and III.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1 and III.2.
 -/
 
 public section
@@ -60,10 +68,10 @@ private theorem integral_toAffine_baseChange :
     (W.baseChange ℚ).toAffine = W.toAffine.map (Int.castRingHom ℚ) := by
   rfl
 
-/-- The rational base change satisfies the Weierstrass equation at integer-cast coordinates
-exactly when the integral model does. Not to be confused with
-`WeierstrassCurve.Affine.equation_baseChange_iff`, which expands the coefficients of a base
-change. -/
+/-- The rational base change satisfies the Weierstrass equation at integer-cast coordinates exactly
+when the integral model does. Not to be confused with
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange")}`WeierstrassCurve.Affine.equation_baseChange_iff`,
+which expands the coefficients of a base change. -/
 theorem equation_baseChange_iff_intCast {x y : ℤ} :
     (W.baseChange ℚ).toAffine.Equation (x : ℚ) (y : ℚ) ↔ W.toAffine.Equation x y := by
   rw [W.integral_toAffine_baseChange]
@@ -114,7 +122,7 @@ theorem pointOfIntegralSolution_mem (x y : ℤ) (h : W.toAffine.Equation x y) :
     W.pointOfIntegralSolution x y h ∈ W.integralPoints :=
   ⟨x, y, h, rfl⟩
 
-/-- The point at infinity, denoted by `0`, is not an affine integral point. -/
+/-- The point at infinity, denoted by $`0`, is not an affine integral point. -/
 @[simp]
 theorem zero_not_mem_integralPoints :
     (0 : (W.baseChange ℚ).toAffine.Point) ∉ W.integralPoints := by
@@ -122,7 +130,7 @@ theorem zero_not_mem_integralPoints :
   simp [pointOfIntegralSolution, Affine.Point.mk] at heq
 
 /-- Integral points are stable under the group inverse because
-`-(x,y) = (x,-y-a₁x-a₃)` has integral coordinates. -/
+$`-(x,y) = (x,-y-a_1x-a_3)` has integral coordinates. -/
 theorem neg_mem_integralPoints {P : (W.baseChange ℚ).toAffine.Point}
     (hP : P ∈ W.integralPoints) : -P ∈ W.integralPoints := by
   obtain ⟨x, y, h, rfl⟩ := hP
@@ -149,13 +157,20 @@ theorem neg_mem_integralPoints_iff {P : (W.baseChange ℚ).toAffine.Point} :
 
 end
 
-/-- A bound for the `yCoord` of an integral point with a fixed `xCoord`. -/
+/-- A bound for the
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic")}`WeierstrassCurve.Affine.Point.yCoord`
+of an integral point with a fixed
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic")}`WeierstrassCurve.Affine.Point.xCoord`.
+-/
 def integralYCoordBound (x : ℤ) : ℕ :=
   (|W.a₁ * x + W.a₃| +
     |x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆| + 1).toNat
 
-/-- The quadratic Weierstrass equation bounds the absolute `yCoord` by its linear and constant
-coefficients. This makes a search bounded only in `xCoord` finite. -/
+/-- The quadratic Weierstrass equation bounds the absolute
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic")}`WeierstrassCurve.Affine.Point.yCoord`
+by its linear and constant coefficients. This makes a search bounded only in
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic")}`WeierstrassCurve.Affine.Point.xCoord`
+finite. -/
 theorem abs_yCoord_le_integralYCoordBound {x y : ℤ}
     (h : W.toAffine.Equation x y) : |y| ≤ W.integralYCoordBound x := by
   let b : ℤ := W.a₁ * x + W.a₃
@@ -171,7 +186,7 @@ theorem abs_yCoord_le_integralYCoordBound {x y : ℤ}
   gcongr
   exact max_le_add_of_nonneg (abs_nonneg b) (abs_nonneg c)
 
-/-- Integer coordinate pairs with `|x| ≤ B` that solve the Weierstrass equation. This is a
+/-- Integer coordinate pairs with $`|x| \le B` that solve the Weierstrass equation. This is a
 computable finite search: the ordinate bound makes each inner interval finite. -/
 def boundedIntegralSolutions (B : ℕ) : Finset (ℤ × ℤ) :=
   ((Finset.Icc (-(B : ℤ)) B).biUnion fun x =>
@@ -201,7 +216,7 @@ theorem mem_boundedIntegralSolutions_iff (B : ℕ) (p : ℤ × ℤ) :
 
 variable [(W.baseChange ℚ).IsElliptic]
 
-/-- The finite set of rational integral points with `|x| ≤ B`, obtained by evaluating the
+/-- The finite set of rational integral points with $`|x| \le B`, obtained by evaluating the
 bounded integer-coordinate search. -/
 def boundedIntegralPoints (B : ℕ) : Finset (W.baseChange ℚ).toAffine.Point :=
   (W.boundedIntegralSolutions B).attach.image fun p =>
@@ -233,7 +248,7 @@ theorem boundedIntegralPoints_subset_integralPoints (B : ℕ) :
   exact ⟨x, y, h, hEq⟩
 
 /-- The bounded searches exhaust the integral points. A claimed complete list below an abscissa
-bound can therefore be checked by comparing it with `boundedIntegralPoints`. -/
+bound can therefore be checked by comparing it with {name}`boundedIntegralPoints`. -/
 theorem mem_integralPoints_iff_exists_mem_boundedIntegralPoints
     (P : (W.baseChange ℚ).toAffine.Point) :
     P ∈ W.integralPoints ↔ ∃ B : ℕ, P ∈ W.boundedIntegralPoints B := by
@@ -244,14 +259,15 @@ theorem mem_integralPoints_iff_exists_mem_boundedIntegralPoints
   · rintro ⟨B, hB⟩
     exact W.boundedIntegralPoints_subset_integralPoints B hB
 
-/-! ### Changes of variables over `ℤ` -/
+/-! ### Changes of variables over $`\mathbb{Z}` -/
 
 section VariableChange
 
 variable (C : VariableChange ℤ)
 
-/-- The identification `pointEquivVariableChange` sends the rational point of an integral solution
-`(x, y)` of `C • W` to that of the integral solution `(u²x + r, u³y + u²sx + t)` of `W`. -/
+/-- The identification {name}`pointEquivVariableChange` sends the rational point of an integral
+solution $`(x, y)` of $`C \cdot W` to that of the integral solution $`(u^2x + r, u^3y + u^2sx + t)`
+of {lean}`W`. -/
 @[simp]
 theorem pointEquivVariableChange_pointOfIntegralSolution (x y : ℤ)
     (h : (C • W).toAffine.Equation x y) :
@@ -262,8 +278,9 @@ theorem pointEquivVariableChange_pointOfIntegralSolution (x y : ℤ)
   simp only [pointOfIntegralSolution, Affine.Point.mk, pointEquivVariableChange_some]
   congr 1 <;> simp [VariableChange.baseChange]
 
-/-- The inverse of `pointEquivVariableChange` sends the rational point of an integral solution
-`(x, y)` of `W` to that of the integral solution of `C • W` given by the coordinates of `C⁻¹`. -/
+/-- The inverse of {name}`pointEquivVariableChange` sends the rational point of an integral solution
+$`(x, y)` of {lean}`W` to that of the integral solution of $`C \cdot W` given by the coordinates of
+$`C^{-1}`. -/
 @[simp]
 theorem pointEquivVariableChange_symm_pointOfIntegralSolution (x y : ℤ)
     (h : W.toAffine.Equation x y) :
@@ -275,9 +292,9 @@ theorem pointEquivVariableChange_symm_pointOfIntegralSolution (x y : ℤ)
   simp only [pointOfIntegralSolution, Affine.Point.mk, pointEquivVariableChange_symm_some]
   congr 1 <;> simp [VariableChange.baseChange, ← VariableChange.map_inv]
 
-/-- **A change of variables over `ℤ` preserves and reflects integrality**: a rational point of
-`C • W` is integral exactly when its image under `pointEquivVariableChange` is an integral point
-of `W`. -/
+/-- *A change of variables over $`\mathbb{Z}` preserves and reflects integrality*: a rational point
+of $`C \cdot W` is integral exactly when its image under {name}`pointEquivVariableChange` is an
+integral point of {lean}`W`. -/
 @[simp]
 theorem pointEquivVariableChange_mem_integralPoints_iff
     (P : ((C • W).baseChange ℚ).toAffine.Point) :
@@ -291,9 +308,9 @@ theorem pointEquivVariableChange_mem_integralPoints_iff
     rw [pointEquivVariableChange_pointOfIntegralSolution]
     exact pointOfIntegralSolution_mem _ _ _ _
 
-/-- **A change of variables over `ℤ` is a bijection on integral points**: the identification
-`pointEquivVariableChange` of the rational points of `C • W` and of `W` maps the integral points
-of `C • W` bijectively onto those of `W`. -/
+/-- *A change of variables over $`\mathbb{Z}` is a bijection on integral points*: the identification
+{name}`pointEquivVariableChange` of the rational points of $`C \cdot W` and of {lean}`W` maps the
+integral points of $`C \cdot W` bijectively onto those of {lean}`W`. -/
 theorem bijOn_pointEquivVariableChange_integralPoints :
     Set.BijOn (W.pointEquivVariableChange ℚ C) (C • W).integralPoints W.integralPoints :=
   (W.pointEquivVariableChange ℚ C).toEquiv.bijOn
@@ -305,10 +322,11 @@ end WeierstrassCurve
 
 namespace WeierstrassCurve.Affine
 
-/-- A point of a Weierstrass curve over `ℚ` **has integral coordinates** when it is affine and
-both of its coordinates are integers. The equation is not required to be integral: this is the
+/-- A point of a Weierstrass curve over $`\mathbb{Q}` *has integral coordinates* when it is affine
+and both of its coordinates are integers. The equation is not required to be integral: this is the
 notion that stays meaningful on a rational model, where it need not be stable under negation
-(`exists_not_hasIntegralCoordinates_neg`). -/
+({forward (full := TauCeti.exists_not_hasIntegralCoordinates_neg)}`exists_not_hasIntegralCoordinates_neg`).
+-/
 def Point.HasIntegralCoordinates {W : WeierstrassCurve ℚ} (P : W.toAffine.Point) : Prop :=
   ∃ (x y : ℤ) (h : W.toAffine.Nonsingular (x : ℚ) (y : ℚ)), P = .some (x : ℚ) (y : ℚ) h
 
@@ -316,9 +334,9 @@ namespace Point
 
 variable {W : WeierstrassCurve ℚ}
 
-/-- An affine point over `ℚ` has integral coordinates exactly when it is the point with
-integer-cast coordinates. This is the general form of `hasIntegralCoordinates_some`, and the form
-to use when building or destructuring such a point. -/
+/-- An affine point over $`\mathbb{Q}` has integral coordinates exactly when it is the point with
+integer-cast coordinates. This is the general form of {forward}`hasIntegralCoordinates_some`, and
+the form to use when building or destructuring such a point. -/
 theorem hasIntegralCoordinates_iff (P : W.toAffine.Point) :
     P.HasIntegralCoordinates ↔
       ∃ (x y : ℤ) (h : W.toAffine.Nonsingular (x : ℚ) (y : ℚ)),
@@ -351,7 +369,8 @@ namespace WeierstrassCurve
 
 variable (W : WeierstrassCurve ℤ) [(W.baseChange ℚ).IsElliptic]
 
-/-- On an integral model the coordinate predicate is exactly membership in `integralPoints`. -/
+/-- On an integral model the coordinate predicate is exactly membership in {name}`integralPoints`.
+-/
 @[simp]
 theorem hasIntegralCoordinates_iff_mem_integralPoints
     (P : (W.baseChange ℚ).toAffine.Point) :
@@ -370,7 +389,9 @@ theorem hasIntegralCoordinates_iff_mem_integralPoints
     exact ⟨rfl, rfl⟩
 
 /-- An affine point of an integral model is an integral point exactly when both its coordinates are
-integer casts, the same normal form as `hasIntegralCoordinates_some`. -/
+integer casts, the same normal form as
+{name (full := WeierstrassCurve.Affine.Point.hasIntegralCoordinates_some)}`hasIntegralCoordinates_some`.
+-/
 @[simp]
 theorem some_mem_integralPoints_iff {x y : ℚ}
     (h : (W.baseChange ℚ).toAffine.Nonsingular x y) :
@@ -384,29 +405,29 @@ namespace TauCeti
 
 /-! ### An integral equation is needed for negation stability -/
 
-/-- The curve `y² + ½y = x³` over `ℚ`. Its coefficient `a₃ = ½` is not an integer, and that
-is what breaks stability of integral coordinates under negation. -/
+/-- The curve $`y^2 + \frac{1}{2}y = x^3` over $`\mathbb{Q}`. Its coefficient $`a_3 = \frac{1}{2}`
+is not an integer, and that is what breaks stability of integral coordinates under negation. -/
 private def halfYCurve : WeierstrassCurve ℚ := ⟨0, 0, 1 / 2, 0, 0⟩
 
-/-- The point `(0, 0)` of `y² + ½y = x³` is nonsingular: the partial derivative in `y` is
-`2y + ½`, which is `½` there. -/
+/-- The point $`(0, 0)` of $`y^2 + \frac{1}{2}y = x^3` is nonsingular: the partial derivative in
+$`y` is $`2y + \frac{1}{2}`, which is $`\frac{1}{2}` there. -/
 private theorem halfYCurve_nonsingular_zero : halfYCurve.toAffine.Nonsingular 0 0 := by
   rw [WeierstrassCurve.Affine.nonsingular_zero]
   norm_num [halfYCurve]
 
-/-- The point `(0, 0)` of `y² + ½y = x³`. -/
+/-- The point $`(0, 0)` of $`y^2 + \frac{1}{2}y = x^3`. -/
 private def halfYCurvePointZero : halfYCurve.toAffine.Point :=
   .some 0 0 halfYCurve_nonsingular_zero
 
-/-- The point `(0, 0)` has integral coordinates. -/
+/-- The point $`(0, 0)` has integral coordinates. -/
 private theorem hasIntegralCoordinates_halfYCurvePointZero :
     halfYCurvePointZero.HasIntegralCoordinates := by
   rw [halfYCurvePointZero]
   exact (WeierstrassCurve.Affine.Point.hasIntegralCoordinates_some _).mpr
     ⟨0, 0, by norm_num, by norm_num⟩
 
-/-- **The negative of `(0, 0)` on `y² + ½y = x³` is `(0, -½)`**: negation is
-`-(x, y) = (x, -y - a₁x - a₃)`, and here `a₁ = 0` and `a₃ = ½`. -/
+/-- *The negative of $`(0, 0)` on $`y^2 + \frac{1}{2}y = x^3` is $`(0, -\frac{1}{2})`*: negation is
+$`-(x, y) = (x, -y - a_1x - a_3)`, and here $`a_1 = 0` and $`a_3 = \frac{1}{2}`. -/
 private theorem neg_halfYCurvePointZero :
     ∃ h : halfYCurve.toAffine.Nonsingular 0 (-(1 / 2)),
       -halfYCurvePointZero = .some 0 (-(1 / 2)) h := by
@@ -418,8 +439,8 @@ private theorem neg_halfYCurvePointZero :
     WeierstrassCurve.Affine.Point.some.injEq]
   exact ⟨rfl, hneg⟩
 
-/-- **On `y² + ½y = x³` the negative of the integral point `(0, 0)` is not integral**: its
-ordinate is `-½`. -/
+/-- *On $`y^2 + \frac{1}{2}y = x^3` the negative of the integral point $`(0, 0)` is not integral*:
+its ordinate is $`-\frac{1}{2}`. -/
 private theorem not_hasIntegralCoordinates_neg_halfYCurvePointZero :
     ¬ (-halfYCurvePointZero).HasIntegralCoordinates := by
   obtain ⟨_, hneg⟩ := neg_halfYCurvePointZero
@@ -432,39 +453,42 @@ private theorem not_hasIntegralCoordinates_neg_halfYCurvePointZero :
     exact_mod_cast h
   omega
 
-/-- **Stability under negation fails on a general rational model**: there is a Weierstrass curve
-over `ℚ` with a point whose two coordinates are integers and whose negative does not have integral
-coordinates. On an equation over `ℤ` this cannot happen (`neg_mem_integralPoints`). -/
+/-- *Stability under negation fails on a general rational model*: there is a Weierstrass curve over
+$`\mathbb{Q}` with a point whose two coordinates are integers and whose negative does not have
+integral coordinates. On an equation over $`\mathbb{Z}` this cannot happen
+({name (full := WeierstrassCurve.neg_mem_integralPoints)}`neg_mem_integralPoints`). -/
 theorem exists_not_hasIntegralCoordinates_neg :
     ∃ (W : WeierstrassCurve ℚ) (P : W.toAffine.Point),
       P.HasIntegralCoordinates ∧ ¬ (-P).HasIntegralCoordinates :=
   ⟨halfYCurve, halfYCurvePointZero, hasIntegralCoordinates_halfYCurvePointZero,
     not_hasIntegralCoordinates_neg_halfYCurvePointZero⟩
 
-/-! ### A change of variables with `u = 2` is not onto integral points -/
+/-! ### A change of variables with $`u = 2` is not onto integral points -/
 
-/-- The curve `y² = x³ + 3` over `ℚ`. -/
+/-- The curve $`y^2 = x^3 + 3` over $`\mathbb{Q}`. -/
 private def curveAddThree : WeierstrassCurve ℚ := ⟨0, 0, 0, 0, 3⟩
 
-/-- The point `(1, 2)` of `y² = x³ + 3` is nonsingular. -/
+/-- The point $`(1, 2)` of $`y^2 = x^3 + 3` is nonsingular. -/
 private theorem curveAddThree_nonsingular : curveAddThree.toAffine.Nonsingular 1 2 := by
   rw [WeierstrassCurve.Affine.nonsingular_iff', WeierstrassCurve.Affine.equation_iff]
   refine ⟨?_, Or.inr ?_⟩
   · norm_num [curveAddThree]
   · norm_num [curveAddThree]
 
-/-- The change of variables with `u = 2` and `r = s = t = 0`, which acts on a point of `C • W` as
-`(x, y) ↦ (4x, 8y)`. -/
+/-- The change of variables with $`u = 2` and $`r = s = t = 0`, which acts on a point of
+$`C \cdot W` as $`(x, y) \mapsto (4x, 8y)`. -/
 private def twoChange : WeierstrassCurve.VariableChange ℚ := ⟨Units.mk0 2 (by norm_num), 0, 0, 0⟩
 
-/-- **A change of variables with `u = 2` is not onto integral points.** The hypothesis `u = ±1`
-cannot be dropped: over `ℚ` the change with `u = 2` and `r = s = t = 0` is integral apart from the
-unit, and it identifies the rational points of `C • W` with those of `W`, but it does not map the
-integral points of `C • W` onto those of `W`. On `y² = x³ + 3` the integral point `(1, 2)` is the
-image of `(1/4, 1/4)` of `C • W : y² = x³ + 3/64`, whose coordinates are not integers, and by
-bijectivity on rational points that is its only preimage. Over `ℤ` the unit group is `{±1}`, and
-there the identification is a bijection on integral points
-(`bijOn_pointEquivVariableChange_integralPoints`). -/
+/-- *A change of variables with $`u = 2` is not onto integral points.* The hypothesis $`u = \pm1`
+cannot be dropped: over $`\mathbb{Q}` the change with $`u = 2` and $`r = s = t = 0` is integral
+apart from the unit, and it identifies the rational points of $`C \cdot W` with those of $`W`, but
+it does not map the integral points of $`C \cdot W` onto those of $`W`. On $`y^2 = x^3 + 3` the
+integral point $`(1, 2)` is the image of $`(1/4, 1/4)` of $`C \cdot W : y^2 = x^3 + 3/64`, whose
+coordinates are not integers, and by bijectivity on rational points that is its only preimage. Over
+$`\mathbb{Z}` the unit group is $`\{\pm 1\}`, and there the identification is a bijection on
+integral points
+({name (full := WeierstrassCurve.bijOn_pointEquivVariableChange_integralPoints)}`bijOn_pointEquivVariableChange_integralPoints`).
+-/
 theorem exists_not_surjOn_equivVariableChange_hasIntegralCoordinates :
     ∃ (W : WeierstrassCurve ℚ) (C : WeierstrassCurve.VariableChange ℚ) (P : W.toAffine.Point),
       (C.u : ℚ) = 2 ∧ C.r = 0 ∧ C.s = 0 ∧ C.t = 0 ∧ P.HasIntegralCoordinates ∧

@@ -14,36 +14,47 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRingMap
 public import Mathlib.RingTheory.RingHom.Flat
 -- Proof-only: the basis of a scalar extension `S ⊗_R M` induced by a basis of `M`.
 import Mathlib.RingTheory.TensorProduct.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of an affine Weierstrass coordinate ring
 
-For a homomorphism `f : R →+* S`, the coordinate ring of `W.map f` is the scalar extension of
-the coordinate ring of `W` along the coefficientwise map `Polynomial.map f : R[X] → S[X]`.  More
-precisely, `CoordinateRing.map` induces an `S[X]`-linear isomorphism
-`S[X] ⊗[R[X]] W.CoordinateRing ≃ₗ[S[X]] (W.map f).CoordinateRing` sending `p ⊗ₜ z` to
-`p • CoordinateRing.map W f z`.
+For a homomorphism $`f` of rings from $`R` to $`S`, the coordinate ring of $`W` mapped along $`f` is
+the scalar extension of the coordinate ring of $`W` along the coefficientwise map
+{name}`Polynomial.map` $`f : R[X] \to S[X]`. More precisely,
+{name (full := WeierstrassCurve.Affine.CoordinateRing.map)}`CoordinateRing.map` induces an
+$`S[X]`-linear isomorphism
+$`S[X] \otimes_{R[X]} R[W] \simeq_{S[X]} S[\operatorname{map}(W, f)]`
+sending $`p \otimes z` to $`p \cdot \operatorname{map}(W, f, z)`.
 
-Over the base ring itself the same holds: `CoordinateRing.map` sends the monomial basis
-`{xⁱ, xⁱy}` of `R[W]` over `R` to that of `S[W.map f]` over `S`. This identifies `S[W.map f]` with
-`S ⊗_R R[W]`, so when `f` is flat, `R`-linearly independent elements of `R[W]` stay `S`-linearly
-independent in `S[W.map f]`. For a homomorphism of fields `f : F →+* K`, this linear disjointness
-of `F[W]` and `K` is the input to the comparison of the function fields of `W` and `W.map f`, and
-through it of the degrees of isogenies under base change.
+Over the base ring itself the same holds:
+{name (full := WeierstrassCurve.Affine.CoordinateRing.map)}`CoordinateRing.map` sends the monomial
+basis $`\{x^i, x^i y\}` of $`R[W]` over $`R` to that of $`S[\operatorname{map}(W, f)]` over $`S`.
+This identifies $`S[\operatorname{map}(W, f)]` with $`S \otimes_R R[W]`, so when $`f` is flat,
+$`R`-linearly independent elements of $`R[W]` stay $`S`-linearly independent in
+$`S[\operatorname{map}(W, f)]`. For a homomorphism of fields $`f` from $`F` to $`K`, this linear
+disjointness of $`F[W]` and $`K` is the input to the comparison of the function fields of $`W` and
+{name}`WeierstrassCurve.map` of $`W` along $`f`, and through it of the degrees of isogenies under
+base change.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.CoordinateRing.mapLinear`: `CoordinateRing.map`, viewed as a linear map
-  over the coefficientwise map `R[X] → S[X]`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.mapLinear`:
+  {name (full := WeierstrassCurve.Affine.CoordinateRing.map)}`CoordinateRing.map`, viewed as a
+  linear map over the coefficientwise map $`R[X] \to S[X]`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.CoordinateRing.isBaseChange_mapLinear`: the target coordinate ring is
-  the module base change of the source coordinate ring.
-* `WeierstrassCurve.Affine.CoordinateRing.map_basisMonomials`: `CoordinateRing.map` sends the
-  monomial basis to the monomial basis.
-* `WeierstrassCurve.Affine.CoordinateRing.linearIndependent_map`: for flat `f`, `R`-linearly
-  independent elements of `R[W]` stay `S`-linearly independent in `S[W.map f]`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.isBaseChange_mapLinear`: the target coordinate
+  ring is the module base change of the source coordinate ring.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.map_basisMonomials`:
+  {name (full := WeierstrassCurve.Affine.CoordinateRing.map)}`CoordinateRing.map` sends the monomial
+  basis to the monomial basis.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.linearIndependent_map`: for flat $`f`,
+  $`R`-linearly independent elements of $`R[W]` stay $`S`-linearly independent in
+  $`S[\operatorname{map}(W, f)]`.
 
 -/
 
@@ -60,8 +71,8 @@ open _root_.WeierstrassCurve.Affine.CoordinateRing
 variable {R S : Type*} [CommRing R] [CommRing S]
 variable (W : _root_.WeierstrassCurve.Affine R) (f : R →+* S)
 
-/-- `CoordinateRing.map`, as a linear map over the coefficientwise homomorphism
-`R[X] → S[X]`. -/
+/-- {name}`CoordinateRing.map`, as a linear map over the coefficientwise homomorphism
+$`R[X] \to S[X]`. -/
 noncomputable def _root_.WeierstrassCurve.Affine.CoordinateRing.mapLinear :
     let _ : Module R[X] (W.map f).CoordinateRing :=
       Module.compHom (W.map f).CoordinateRing (Polynomial.mapRingHom f)
@@ -87,8 +98,8 @@ private theorem mapScalarTower :
   algebraize [Polynomial.mapRingHom f]
   exact IsScalarTower.of_compHom R[X] S[X] (W.map f).CoordinateRing
 
-/-- The coordinate ring of `W.map f` is the module base change of the coordinate ring of `W`
-along the coefficientwise map `R[X] → S[X]`. -/
+/-- The coordinate ring of {lean}`W.map f` is the module base change of the coordinate ring of
+{lean}`W` along the coefficientwise map $`R[X] \to S[X]`. -/
 theorem _root_.WeierstrassCurve.Affine.CoordinateRing.isBaseChange_mapLinear :
     @IsBaseChange R[X] W.CoordinateRing (W.map f).CoordinateRing S[X]
       inferInstance inferInstance inferInstance inferInstance
@@ -126,17 +137,17 @@ theorem _root_.WeierstrassCurve.Affine.CoordinateRing.isBaseChange_mapLinear :
       (TensorProduct.isBaseChange R[X] W.CoordinateRing S[X]) i, hb]
   fin_cases i <;> simp [basis_one, map_mk, -AdjoinRoot.mk_X]
 
-/-- **`CoordinateRing.map` sends the monomial `xⁱyʲ` of `R[W]` to the monomial `xⁱyʲ` of
-`S[W.map f]`**: it sends the monomial basis to the monomial basis. -/
+/-- *{name}`CoordinateRing.map` sends the monomial $`x^iy^j` of $`R[W]` to the monomial $`x^iy^j` of
+$`S[\operatorname{map}(W, f)]`*: it sends the monomial basis to the monomial basis. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.CoordinateRing.map_basisMonomials (i : ℕ × Fin 2) :
     map W f (CoordinateRing.basisMonomials W i) = CoordinateRing.basisMonomials (W.map f) i := by
   obtain ⟨i, j⟩ := i
   simp [map_of_X, map_root]
 
-/-- **`R[W]` and `S` are linearly disjoint over `R` in `S[W.map f]`**: for a flat `f : R →+* S`,
-`CoordinateRing.map` sends `R`-linearly independent elements of `R[W]` to `S`-linearly independent
-elements of `S[W.map f]`. -/
+/-- *$`R[W]` and {lean}`S` are linearly disjoint over {lean}`R` in $`S[\operatorname{map}(W, f)]`*:
+for a flat {lean}`f : R →+* S`, {name}`CoordinateRing.map` sends {lean}`R`-linearly independent
+elements of $`R[W]` to {lean}`S`-linearly independent elements of $`S[\operatorname{map}(W, f)]`. -/
 theorem _root_.WeierstrassCurve.Affine.CoordinateRing.linearIndependent_map {ι : Type*}
     (hf : f.Flat) {v : ι → W.CoordinateRing} (hv : LinearIndependent R v) :
     LinearIndependent S (map W f ∘ v) := by

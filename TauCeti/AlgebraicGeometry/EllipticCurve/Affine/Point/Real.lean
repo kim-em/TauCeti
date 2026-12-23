@@ -20,51 +20,61 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Discriminant
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
 -- Proof-only: the derivative of a cubic with three roots at one of them.
 import TauCeti.Algebra.Polynomial.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real points of a Weierstrass curve
 
-Over `ℝ`, completing the square writes the Weierstrass equation as
-`(2y + a₁x + a₃)² = Ψ₂Sq(x)`, where `Ψ₂Sq(x) = 4x³ + b₂x² + 2b₄x + b₆` is Mathlib's
-`WeierstrassCurve.Ψ₂Sq`. So the curve has a real point with abscissa `x` exactly when
-`Ψ₂Sq(x) ≥ 0`. The two points `(x, y)` and `-(x, y)` over such an `x` coincide exactly when
-`Ψ₂Sq(x) = 0`, that is, at the points of order two. These are the facts that let the real period
-integral `∫_{Ψ₂Sq(x) > 0} dx / √Ψ₂Sq(x)` be read as an integral over the real points that are not
-`2`-torsion.
+Over $`\mathbb{R}`, completing the square writes the Weierstrass equation as
+$`(2y + a_1 x + a_3)^2 = \Psi_2\mathrm{Sq}(x)`, where
+$`\Psi_2\mathrm{Sq}(x) = 4x^3 + b_2 x^2 + 2b_4 x + b_6` is Mathlib's {name}`WeierstrassCurve.Ψ₂Sq`.
+So the curve has a real point with abscissa $`x` exactly when $`\Psi_2\mathrm{Sq}(x) \ge 0`. The two
+points $`(x, y)` and $`-(x, y)` over such an $`x` coincide exactly when $`\Psi_2\mathrm{Sq}(x) = 0`,
+that is, at the points of order two. These are the facts that let the real period integral
+$`\int_{\Psi_2\mathrm{Sq}(x) > 0} dx / \sqrt{\Psi_2\mathrm{Sq}(x)}` be read as an integral over the
+real points that are not $`2`-torsion.
 
-The shape of the real locus is read off the real roots of the cubic `Ψ₂Sq`, whose leading
-coefficient is `4`. It has a largest real root `e`, beyond which it is positive, and the
-abscissas of the real points are bounded below. On an elliptic curve the roots are simple. So
-either `Ψ₂Sq < 0` below `e`, and every real point other than `O` has abscissa at least `e`, or
-`Ψ₂Sq` has three real roots `e₁ < e₂ < e`, and the abscissas of the real points fill
-`[e₁, e₂] ∪ [e, ∞)`.
+The shape of the real locus is read off the real roots of the cubic {name}`WeierstrassCurve.Ψ₂Sq`,
+whose leading coefficient is $`4`. It has a largest real root $`e`, beyond which it is positive, and
+the abscissas of the real points are bounded below. On an elliptic curve the roots are simple. So
+either $`\Psi_2\mathrm{Sq} < 0` below $`e`, and every real point other than $`O` has abscissa at
+least $`e`, or {name}`WeierstrassCurve.Ψ₂Sq` has three real roots $`e_1 < e_2 < e`, and the
+abscissas of the real points fill $`[e_1, e_2] \cup [e, \infty)`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.exists_equation_iff_nonneg_eval_Ψ₂Sq`: there is a real point with
-  abscissa `x` exactly when `Ψ₂Sq(x) ≥ 0`; `exists_nonsingular_of_nonneg_eval_Ψ₂Sq` is the
-  same for a nonsingular point on an elliptic curve.
-* `WeierstrassCurve.Affine.tendsto_eval_Ψ₂Sq_atTop` and `tendsto_eval_Ψ₂Sq_atBot`: `Ψ₂Sq` tends to
-  `±∞` at `±∞`.
-* `WeierstrassCurve.Affine.bddBelow_setOf_nonneg_eval_Ψ₂Sq`: the abscissas of the real points are
-  bounded below.
-* `WeierstrassCurve.Affine.exists_isRoot_Ψ₂Sq_and_forall_lt_pos_eval`: `Ψ₂Sq` has a real root `e`
-  beyond which it is positive.
-* `WeierstrassCurve.Affine.eq_of_isRoot_Ψ₂Sq_of_forall_lt_pos`: that root is unique.
-* `WeierstrassCurve.Affine.exists_Ψ₂Sq_eq_prod_three_roots`: on an elliptic curve with a real point
-  of abscissa below that root `e`, `Ψ₂Sq = 4 (X - e₁)(X - e₂)(X - e)` with `e₁ < e₂ < e`.
-* `WeierstrassCurve.Affine.one_real_root_or_three_real_roots`: on an elliptic curve, either
-  `Ψ₂Sq = 4 (X - e) ((X - a)² + b²)` with `b ≠ 0`, or `Ψ₂Sq = 4 (X - e₁)(X - e₂)(X - e)` with
-  `e₁ < e₂ < e`.
-* `WeierstrassCurve.pos_eval_Ψ₂Sq_iff_of_eq_prod_three_roots`: with three real roots
-  `e₁ < e₂ < e₃`, `Ψ₂Sq` is positive exactly on `(e₁, e₂) ∪ (e₃, ∞)`.
-* `WeierstrassCurve.Affine.Point.neg_ne_self_iff_ne_zero_and_pos_eval_Ψ₂Sq`: a point is not
-  `2`-torsion exactly when it is affine and `Ψ₂Sq` is positive at its abscissa, over any ordered
-  field; `Point.neg_some_ne_some_iff_pos_eval_Ψ₂Sq` is the affine case.
+* {forward}`WeierstrassCurve.Affine.exists_equation_iff_nonneg_eval_Ψ₂Sq`: there is a real point
+  with abscissa $`x` exactly when $`\Psi_2\mathrm{Sq}(x) \ge 0`;
+  {forward (full := WeierstrassCurve.Affine.exists_nonsingular_of_nonneg_eval_Ψ₂Sq)}`exists_nonsingular_of_nonneg_eval_Ψ₂Sq`
+  is the same for a nonsingular point on an elliptic curve.
+* {forward}`WeierstrassCurve.Affine.tendsto_eval_Ψ₂Sq_atTop` and
+  {forward (full := WeierstrassCurve.Affine.tendsto_eval_Ψ₂Sq_atBot)}`tendsto_eval_Ψ₂Sq_atBot`:
+  {name}`WeierstrassCurve.Ψ₂Sq` tends to $`\pm\infty` at $`\pm\infty`.
+* {forward}`WeierstrassCurve.Affine.bddBelow_setOf_nonneg_eval_Ψ₂Sq`: the abscissas of the real
+  points are bounded below.
+* {forward}`WeierstrassCurve.Affine.exists_isRoot_Ψ₂Sq_and_forall_lt_pos_eval`:
+  {name}`WeierstrassCurve.Ψ₂Sq` has a real root $`e` beyond which it is positive.
+* {forward}`WeierstrassCurve.Affine.eq_of_isRoot_Ψ₂Sq_of_forall_lt_pos`: that root is unique.
+* {forward}`WeierstrassCurve.Affine.exists_Ψ₂Sq_eq_prod_three_roots`: on an elliptic curve with a
+  real point of abscissa below that root $`e`, $`\Psi_2\mathrm{Sq} = 4 (X - e_1)(X - e_2)(X - e)`
+  with $`e_1 < e_2 < e`.
+* {forward}`WeierstrassCurve.Affine.one_real_root_or_three_real_roots`: on an elliptic curve, either
+  $`\Psi_2\mathrm{Sq} = 4 (X - e) ((X - a)^2 + b^2)` with $`b \ne 0`, or
+  $`\Psi_2\mathrm{Sq} = 4 (X - e_1)(X - e_2)(X - e)` with $`e_1 < e_2 < e`.
+* {forward}`WeierstrassCurve.pos_eval_Ψ₂Sq_iff_of_eq_prod_three_roots`: with three real roots
+  $`e_1 < e_2 < e_3`, {name}`WeierstrassCurve.Ψ₂Sq` is positive exactly on
+  $`(e_1, e_2) \cup (e_3, \infty)`.
+* {forward}`WeierstrassCurve.Affine.Point.neg_ne_self_iff_ne_zero_and_pos_eval_Ψ₂Sq`: a point is not
+  $`2`-torsion exactly when it is affine and {name}`WeierstrassCurve.Ψ₂Sq` is positive at its
+  abscissa, over any ordered field;
+  {forward (full := WeierstrassCurve.Affine.Point.neg_some_ne_some_iff_pos_eval_Ψ₂Sq)}`Point.neg_some_ne_some_iff_pos_eval_Ψ₂Sq`
+  is the affine case.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1.
 -/
 
 public section
@@ -75,8 +85,9 @@ namespace WeierstrassCurve.Affine
 
 variable {W : WeierstrassCurve.Affine ℝ}
 
-/-- **A real Weierstrass curve has a point with abscissa `x` exactly when `Ψ₂Sq(x) ≥ 0`.** One
-such point has `2y + a₁x + a₃ = √Ψ₂Sq(x)`. -/
+/-- *A real Weierstrass curve has a point with abscissa {lean}`x` exactly when
+$`\Psi_2\mathrm{Sq}(x) \ge 0`.* One such point has
+$`2y + a_1 x + a_3 = \sqrt{\Psi_2\mathrm{Sq}(x)}`. -/
 theorem exists_equation_iff_nonneg_eval_Ψ₂Sq {x : ℝ} :
     (∃ y, W.Equation x y) ↔ 0 ≤ W.Ψ₂Sq.eval x := by
   refine ⟨fun ⟨y, h⟩ ↦ W.evalEval_ψ₂_sq h ▸ sq_nonneg _, fun hx ↦
@@ -85,14 +96,17 @@ theorem exists_equation_iff_nonneg_eval_Ψ₂Sq {x : ℝ} :
   convert Real.sq_sqrt hx using 2
   ring
 
-/-- Over each `x` with `Ψ₂Sq(x) ≥ 0`, an elliptic curve over `ℝ` has a real point. -/
+/-- Over each {lean}`x` with $`\Psi_2\mathrm{Sq}(x) \ge 0`, an elliptic curve over $`\mathbb{R}` has
+a real point.
+-/
 theorem exists_nonsingular_of_nonneg_eval_Ψ₂Sq [W.IsElliptic] {x : ℝ}
     (hx : 0 ≤ W.Ψ₂Sq.eval x) : ∃ y, W.Nonsingular x y :=
   (exists_equation_iff_nonneg_eval_Ψ₂Sq.mpr hx).imp fun _ ↦ equation_iff_nonsingular.mp
 
-/-- **A point is not `2`-torsion exactly when it is affine and `Ψ₂Sq` is positive at its
-abscissa**, over an ordered field such as `ℝ`. At an affine point `(x, y)`,
-`Ψ₂Sq(x) = (2y + a₁x + a₃)²`, which vanishes exactly at the points of order two. -/
+/-- *A point is not $`2`-torsion exactly when it is affine and {name}`Ψ₂Sq` is positive at its
+abscissa*, over an ordered field such as $`\mathbb{R}`. At an affine point $`(x, y)`,
+$`\Psi_2\mathrm{Sq}(x) = (2y + a_1 x + a_3)^2`, which vanishes exactly at the points of order two.
+-/
 theorem Point.neg_ne_self_iff_ne_zero_and_pos_eval_Ψ₂Sq {F : Type*} [Field F] [LinearOrder F]
     [IsStrictOrderedRing F] {W : WeierstrassCurve.Affine F} {P : W.Point} :
     -P ≠ P ↔ P ≠ 0 ∧ 0 < W.Ψ₂Sq.eval P.xCoord := by
@@ -103,17 +117,18 @@ theorem Point.neg_ne_self_iff_ne_zero_and_pos_eval_Ψ₂Sq {F : Type*} [Field F]
     ← W.evalEval_ψ₂_sq h.1, WeierstrassCurve.ψ₂, sq_pos_iff]
   exact ⟨fun h0 ↦ ⟨Point.some_ne_zero h, h0⟩, And.right⟩
 
-/-- An affine point `(x, y)` is not `2`-torsion exactly when `Ψ₂Sq(x) > 0`, over an ordered field
-such as `ℝ`. -/
+/-- An affine point $`(x, y)` is not $`2`-torsion exactly when $`\Psi_2\mathrm{Sq}(x) > 0`, over an
+ordered field such as $`\mathbb{R}`. -/
 theorem Point.neg_some_ne_some_iff_pos_eval_Ψ₂Sq {F : Type*} [Field F] [LinearOrder F]
     [IsStrictOrderedRing F] {W : WeierstrassCurve.Affine F} {x y : F} (h : W.Nonsingular x y) :
     -Point.some x y h ≠ .some x y h ↔ 0 < W.Ψ₂Sq.eval x := by
   rw [Point.neg_ne_self_iff_ne_zero_and_pos_eval_Ψ₂Sq, Point.xCoord_some]
   exact and_iff_right (Point.some_ne_zero h)
 
-/-! ### The real roots of `Ψ₂Sq` -/
+/-! ### The real roots of {name}`Ψ₂Sq` -/
 
-/-- `Ψ₂Sq(x) → ∞` as `x → ∞`: it is a cubic with leading coefficient `4`. -/
+/-- $`\Psi_2\mathrm{Sq}(x) \to \infty` as $`x \to \infty`: it is a cubic with leading coefficient
+$`4`. -/
 theorem tendsto_eval_Ψ₂Sq_atTop :
     Filter.Tendsto (fun x ↦ W.Ψ₂Sq.eval x) Filter.atTop Filter.atTop := by
   have h4 : (4 : ℝ) ≠ 0 := by norm_num
@@ -122,7 +137,8 @@ theorem tendsto_eval_Ψ₂Sq_atTop :
     W.natDegree_Ψ₂Sq h4]
   norm_num
 
-/-- `Ψ₂Sq(x) → -∞` as `x → -∞`: it is a cubic with leading coefficient `4`. -/
+/-- $`\Psi_2\mathrm{Sq}(x) \to -\infty` as $`x \to -\infty`: it is a cubic with leading coefficient
+$`4`. -/
 theorem tendsto_eval_Ψ₂Sq_atBot :
     Filter.Tendsto (fun x ↦ W.Ψ₂Sq.eval x) Filter.atBot Filter.atBot := by
   have h4 : (4 : ℝ) ≠ 0 := by norm_num
@@ -138,7 +154,7 @@ theorem tendsto_eval_Ψ₂Sq_atBot :
     (by rw [hlc]; norm_num)
   simpa [Function.comp_def] using this.comp Filter.tendsto_neg_atBot_atTop
 
-/-- **The abscissas of the real points are bounded below**: `Ψ₂Sq` is a cubic with positive
+/-- *The abscissas of the real points are bounded below*: {name}`Ψ₂Sq` is a cubic with positive
 leading coefficient, so it is negative far to the left. -/
 theorem bddBelow_setOf_nonneg_eval_Ψ₂Sq : BddBelow {x | 0 ≤ W.Ψ₂Sq.eval x} := by
   obtain ⟨m, hm⟩ :=
@@ -146,8 +162,8 @@ theorem bddBelow_setOf_nonneg_eval_Ψ₂Sq : BddBelow {x | 0 ≤ W.Ψ₂Sq.eval 
   exact ⟨m, fun x hx ↦ le_of_not_gt fun h ↦ (hm x h.le).not_ge hx⟩
 
 variable (W) in
-/-- **`Ψ₂Sq` has a real root beyond which it is positive**: its largest real root. It exists since
-`Ψ₂Sq` is a cubic with positive leading coefficient. -/
+/-- *{name}`Ψ₂Sq` has a real root beyond which it is positive*: its largest real root. It exists
+since {name}`Ψ₂Sq` is a cubic with positive leading coefficient. -/
 theorem exists_isRoot_Ψ₂Sq_and_forall_lt_pos_eval :
     ∃ e, W.Ψ₂Sq.IsRoot e ∧ ∀ ⦃x⦄, e < x → 0 < W.Ψ₂Sq.eval x := by
   -- `e` is the largest `x` with `Ψ₂Sq(x) ≤ 0`
@@ -166,17 +182,19 @@ theorem exists_isRoot_Ψ₂Sq_and_forall_lt_pos_eval :
     (nhdsWithin_le_nhds (s := Set.Ioi (sSup S))))
     (eventually_nhdsWithin_of_forall fun x hx ↦ (hpos (Set.mem_Ioi.mp hx)).le)
 
-/-- **The root of `Ψ₂Sq` beyond which it is positive is unique**: it is the largest real root of
-`Ψ₂Sq`. -/
+/-- *The root of {name}`Ψ₂Sq` beyond which it is positive is unique*: it is the largest real root of
+{name}`Ψ₂Sq`. -/
 theorem eq_of_isRoot_Ψ₂Sq_of_forall_lt_pos {e e' : ℝ} (he : W.Ψ₂Sq.IsRoot e)
     (hpos : ∀ ⦃x⦄, e < x → 0 < W.Ψ₂Sq.eval x) (he' : W.Ψ₂Sq.IsRoot e')
     (hpos' : ∀ ⦃x⦄, e' < x → 0 < W.Ψ₂Sq.eval x) : e = e' :=
   le_antisymm (le_of_not_gt fun h ↦ (hpos' h).ne' he.eq_zero)
     (le_of_not_gt fun h ↦ (hpos h).ne' he'.eq_zero)
 
-/-- **Three real roots.** Let `e` be a root of `Ψ₂Sq` beyond which it is positive, on an elliptic
-curve over `ℝ`. If `Ψ₂Sq(x₀) ≥ 0` for some `x₀ < e`, that is, if some real point has abscissa below
-`e`, then `Ψ₂Sq = 4 (X - e₁)(X - e₂)(X - e)` with `e₁ < e₂ < e`. -/
+/-- *Three real roots.* Let {lean}`e` be a root of {name}`Ψ₂Sq` beyond which it is positive, on an
+elliptic curve over $`\mathbb{R}`. If $`\Psi_2\mathrm{Sq}(x_0) \ge 0` for some $`x_0 < e`, that is,
+if some real point has abscissa below {lean}`e`, then
+$`\Psi_2\mathrm{Sq} = 4 (X - e_1)(X - e_2)(X - e)` with $`e_1 < e_2 < e`.
+-/
 theorem exists_Ψ₂Sq_eq_prod_three_roots [W.IsElliptic] {e : ℝ} (he : W.Ψ₂Sq.IsRoot e)
     (hpos : ∀ ⦃x⦄, e < x → 0 < W.Ψ₂Sq.eval x) {x₀ : ℝ} (hx₀ : x₀ < e)
     (h₀ : 0 ≤ W.Ψ₂Sq.eval x₀) :
@@ -220,9 +238,10 @@ theorem exists_Ψ₂Sq_eq_prod_three_roots [W.IsElliptic] {e : ℝ} (he : W.Ψ�
   nlinarith [mul_pos (mul_pos (by linarith : (0 : ℝ) < (e + e₂) / 2 - e₁)
     (by linarith : (0 : ℝ) < e₂ - (e + e₂) / 2)) (by linarith : (0 : ℝ) < (e + e₂) / 2 - e)]
 
-/-- **One real root or three real roots.** On an elliptic curve over `ℝ`, let `e` be a root of
-`Ψ₂Sq` beyond which it is positive. Then either `Ψ₂Sq = 4 (X - e) ((X - a)² + b²)` with `b ≠ 0`, or
-`Ψ₂Sq = 4 (X - e₁)(X - e₂)(X - e)` with `e₁ < e₂ < e`. -/
+/-- *One real root or three real roots.* On an elliptic curve over $`\mathbb{R}`, let {lean}`e` be a
+root of {name}`Ψ₂Sq` beyond which it is positive. Then either
+$`\Psi_2\mathrm{Sq} = 4 (X - e) ((X - a)^2 + b^2)` with $`b \ne 0`, or
+$`\Psi_2\mathrm{Sq} = 4 (X - e_1)(X - e_2)(X - e)` with $`e_1 < e_2 < e`. -/
 theorem one_real_root_or_three_real_roots [W.IsElliptic] {e : ℝ} (he : W.Ψ₂Sq.IsRoot e)
     (hpos : ∀ ⦃x⦄, e < x → 0 < W.Ψ₂Sq.eval x) :
     (∃ a b : ℝ, b ≠ 0 ∧ ∀ x, W.Ψ₂Sq.eval x = 4 * (x - e) * ((x - a) ^ 2 + b ^ 2)) ∨
@@ -258,8 +277,9 @@ open Set
 
 variable (W : WeierstrassCurve ℝ)
 
-/-- **Where `Ψ₂Sq` is positive, with three real roots**: if `Ψ₂Sq = 4 (X - e₁)(X - e₂)(X - e₃)`
-with `e₁ < e₂ < e₃`, then `Ψ₂Sq(x) > 0` exactly on `(e₁, e₂) ∪ (e₃, ∞)`. -/
+/-- *Where {name}`Ψ₂Sq` is positive, with three real roots*: if
+$`\Psi_2\mathrm{Sq} = 4 (X - e_1)(X - e_2)(X - e_3)` with $`e_1 < e_2 < e_3`, then
+$`\Psi_2\mathrm{Sq}(x) > 0` exactly on $`(e_1, e_2) \cup (e_3, \infty)`. -/
 theorem pos_eval_Ψ₂Sq_iff_of_eq_prod_three_roots {e₁ e₂ e₃ : ℝ} (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (h : W.Ψ₂Sq = C 4 * (X - C e₁) * (X - C e₂) * (X - C e₃)) (x : ℝ) :
     0 < W.Ψ₂Sq.eval x ↔ x ∈ Ioo e₁ e₂ ∪ Ioi e₃ := by

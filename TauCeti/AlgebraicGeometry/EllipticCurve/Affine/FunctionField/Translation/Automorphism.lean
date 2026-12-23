@@ -10,58 +10,68 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Trans
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.GenericPoint
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphism group of the function field of an elliptic curve
 
-Let `W` be an elliptic curve over a field `F`, with function field `F(W)`. Two kinds of
-`F`-automorphisms of `F(W)` are already at hand: the pullbacks `τ_P^*` of the translations by the
-points of `W` (`WeierstrassCurve.Affine.translationHom`, a faithful action of the point group), and
-the automorphisms of the curve fixing the point at infinity, which are the changes of variables
-`C = (u, r, s, t)` with `C • W = W` (the finite group `W.autGroup`), acting on functions by the
-substitution `x ↦ u²x + r`, `y ↦ u³y + u²sx + t`. This file proves that together they are all of
-`Aut(F(W) / F)`, as a semidirect product: the translations form a normal subgroup `T`, the
-automorphisms of the curve are the stabilizer of the place at infinity and a complement to `T`, so
+Let $`W` be an elliptic curve over a field $`F`, with function field $`F(W)`. Two kinds of
+$`F`-automorphisms of $`F(W)` are already at hand: the pullbacks $`\tau_P^*` of the translations by
+the points of $`W` ({name}`WeierstrassCurve.Affine.translationHom`, a faithful action of the point
+group), and the automorphisms of the curve fixing the point at infinity, which are the changes of
+variables $`C = (u, r, s, t)` with $`C \cdot W = W` (the finite group
+{name}`WeierstrassCurve.autGroup` of $`W`), acting on functions by the substitution
+$`x \mapsto u^2x + r`, $`y \mapsto u^3y + u^2sx + t`. This file proves that together they are all of
+$`\operatorname{Aut}(F(W) / F)`, as a semidirect product: the translations form a normal subgroup
+$`T`, the automorphisms of the curve are the stabilizer of the place at infinity and a complement to
+$`T`, so
 
-`Aut(F(W) / F) ⧸ T ≃* Aut(E, O)`,
+$`\operatorname{Aut}(F(W) / F) / T \simeq_{*} \operatorname{Aut}(E, O)`,
 
-a finite group. Since the point group is the degree-zero divisor class group of `F(W)`
-(`WeierstrassCurve.Affine.pointEquivDegreeZeroDivisorClass`), the translations are a copy of
-`Cl⁰(F(W))` of finite index in the automorphism group.
+a finite group. Since the point group is the degree-zero divisor class group of $`F(W)`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Divisor.Class")}`WeierstrassCurve.Affine.pointEquivDegreeZeroDivisorClass`),
+the translations are a copy of $`\operatorname{Cl}^0(F(W))` of finite index in the automorphism
+group.
 
 The proof has three steps.
-* An automorphism fixing the place at infinity restricts to a coordinate pullback that maps
-  infinity to infinity (`TauCeti.CoordinatePullback.mapsInfinity_iff_isEquiv_comap_infinityPlace`),
-  hence to an isogeny of degree one from `W` to itself, which is a change of variables
-  (`TauCeti.Isogeny.exists_variableChangeIsogeny_eq_of_degree_eq_one`).
+* An automorphism fixing the place at infinity restricts to a coordinate pullback that maps infinity
+  to infinity ({name}`TauCeti.CoordinatePullback.mapsInfinity_iff_isEquiv_comap_infinityPlace`),
+  hence to an isogeny of degree one from $`W` to itself, which is a change of variables
+  ({name}`TauCeti.Isogeny.exists_variableChangeIsogeny_eq_of_degree_eq_one`).
 * An arbitrary automorphism moves the place at infinity to a degree-one place, the place of a point
-  `R`, and the translation by `-R` moves it back; a translation fixing the place at infinity is
+  $`R`, and the translation by $`-R` moves it back; a translation fixing the place at infinity is
   the identity. So the two subgroups are complementary.
-* A change of variables carries translations to translations, `τ_P^* ∘ ψ = ψ ∘ τ_{P'}^*`
-  (`WeierstrassCurve.Affine.exists_translation_comp_fieldPullback_variableChangeIsogeny`). With
-  commutativity of the translations this gives normality.
+* A change of variables carries translations to translations,
+  $`\tau_P^* \circ \psi = \psi \circ \tau_{P'}^*`
+  ({name}`WeierstrassCurve.Affine.exists_translation_comp_fieldPullback_variableChangeIsogeny`).
+  With commutativity of the translations this gives normality.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.autGroupToAlgEquiv`: the action of `W.autGroup` on `F(W)`.
-* `WeierstrassCurve.Affine.quotientRangeTranslationHomMulEquiv`: `Aut(F(W) / F) ⧸ T ≃* Aut(E, O)`.
+* {forward}`WeierstrassCurve.Affine.autGroupToAlgEquiv`: the action of $`\operatorname{Aut}(W)` on
+  $`F(W)`.
+* {forward}`WeierstrassCurve.Affine.quotientRangeTranslationHomMulEquiv`:
+  $`\operatorname{Aut}(F(W) / F) / T \simeq_{*} \operatorname{Aut}(E, O)`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.stabilizer_infinity_eq_range_autGroupToAlgEquiv`: the automorphisms
-  fixing the place at infinity are the changes of variables fixing `W`.
-* `WeierstrassCurve.Affine.isComplement'_stabilizer_infinity_range_translationHom`: every
+* {forward}`WeierstrassCurve.Affine.stabilizer_infinity_eq_range_autGroupToAlgEquiv`: the
+  automorphisms fixing the place at infinity are the changes of variables fixing $`W`.
+* {forward}`WeierstrassCurve.Affine.isComplement'_stabilizer_infinity_range_translationHom`: every
   automorphism is uniquely a change of variables followed by a translation.
-* `WeierstrassCurve.Affine.normal_range_translationHom`: the translations form a normal subgroup.
-* `WeierstrassCurve.Affine.index_range_translationHom` and
-  `WeierstrassCurve.Affine.finiteIndex_range_translationHom`: its index is `#Aut(E, O)`, which is
-  finite.
+* {forward}`WeierstrassCurve.Affine.normal_range_translationHom`: the translations form a normal
+  subgroup.
+* {forward}`WeierstrassCurve.Affine.index_range_translationHom` and
+  {forward}`WeierstrassCurve.Affine.finiteIndex_range_translationHom`: its index is
+  $`\#\operatorname{Aut}(E, O)`, which is finite.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Exercise 6.14.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.3 and III.10.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.3 and III.10.
 -/
 
 public section
@@ -78,16 +88,17 @@ open MulAction
 
 variable (W : Affine F)
 
-/-- The pullback of a change of variables fixing `W` is an automorphism of the function field:
+/-- The pullback of a change of variables fixing {lean}`W` is an automorphism of the function field:
 the isogeny has degree one. -/
 private theorem bijective_fieldPullback_variableChangeIsogeny {C : VariableChange F}
     (h : C • W = W) : Function.Bijective (variableChangeIsogeny C h).fieldPullback :=
   ⟨RingHom.injective _, (degree_eq_one_iff _).1 (degree_variableChangeIsogeny _ _)⟩
 
-/-- **The automorphisms of the curve act on the function field.** A change of variables
-`C = (u, r, s, t)` fixing `W` is an automorphism of the curve fixing the point at infinity; it acts
-on the function field by substitution, sending a function `f(x, y)` to
-`f(u²x + r, u³y + u²sx + t)`. This is the function-field pullback of the isogeny of `C⁻¹`. -/
+/-- *The automorphisms of the curve act on the function field.* A change of variables
+$`C = (u, r, s, t)` fixing {lean}`W` is an automorphism of the curve fixing the point at infinity;
+it acts on the function field by substitution, sending a function $`f(x, y)` to
+$`f(u^2x + r, u^3y + u^2sx + t)`. This is the function-field pullback of the isogeny of $`C^{-1}`.
+-/
 noncomputable def autGroupToAlgEquiv : W.autGroup →* (W.FunctionField ≃ₐ[F] W.FunctionField) where
   toFun C := AlgEquiv.ofBijective
     (variableChangeIsogeny (C⁻¹ : W.autGroup).val (mem_stabilizer_iff.mp
@@ -100,16 +111,16 @@ noncomputable def autGroupToAlgEquiv : W.autGroup →* (W.FunctionField ≃ₐ[F
       variableChangeIsogeny_comp]
     simp only [mul_inv_rev, Subgroup.coe_mul]
 
-/-- The automorphism of a change of variables `C` fixing `W` is the function-field pullback of the
-isogeny of `C⁻¹`. -/
+/-- The automorphism of a change of variables {lean}`C` fixing {lean}`W` is the function-field
+pullback of the isogeny of $`C^{-1}`. -/
 theorem autGroupToAlgEquiv_apply (C : W.autGroup) (z : W.FunctionField) :
     autGroupToAlgEquiv W C z =
       (variableChangeIsogeny (C⁻¹ : W.autGroup).val
         (mem_stabilizer_iff.mp (C⁻¹).property)).fieldPullback z :=
   (rfl)
 
-/-- **A change of variables substitutes into `x`**: the automorphism of `C = (u, r, s, t)` sends
-the coordinate function `x` to `u²x + r`. -/
+/-- *A change of variables substitutes into $`x`*: the automorphism of $`C = (u, r, s, t)` sends
+the coordinate function $`x` to $`u^2x + r`. -/
 @[simp]
 theorem autGroupToAlgEquiv_apply_genericX (C : W.autGroup) :
     autGroupToAlgEquiv W C (genericX W) =
@@ -118,8 +129,8 @@ theorem autGroupToAlgEquiv_apply_genericX (C : W.autGroup) :
   simp [autGroupToAlgEquiv_apply, genericX_def, CoordinateRing.mk, AdjoinRoot.mk_C,
     ← IsScalarTower.algebraMap_apply]
 
-/-- **A change of variables substitutes into `y`**: the automorphism of `C = (u, r, s, t)` sends
-the coordinate function `y` to `u³y + u²sx + t`. -/
+/-- *A change of variables substitutes into $`y`*: the automorphism of $`C = (u, r, s, t)` sends
+the coordinate function $`y` to $`u^3y + u^2sx + t`. -/
 @[simp]
 theorem autGroupToAlgEquiv_apply_genericY (C : W.autGroup) :
     autGroupToAlgEquiv W C (genericY W) =
@@ -129,7 +140,7 @@ theorem autGroupToAlgEquiv_apply_genericY (C : W.autGroup) :
   simp [autGroupToAlgEquiv_apply, genericX_def, genericY_def, CoordinateRing.mk,
     AdjoinRoot.mk_C, AdjoinRoot.mk_X, ← IsScalarTower.algebraMap_apply]
 
-/-- **Distinct changes of variables give distinct automorphisms of the function field.** -/
+/-- *Distinct changes of variables give distinct automorphisms of the function field.* -/
 theorem autGroupToAlgEquiv_injective : Function.Injective (autGroupToAlgEquiv W) := fun C D h ↦ by
   have hφ : variableChangeIsogeny (C⁻¹ : W.autGroup).val (mem_stabilizer_iff.mp (C⁻¹).property) =
       variableChangeIsogeny (D⁻¹ : W.autGroup).val (mem_stabilizer_iff.mp (D⁻¹).property) :=
@@ -138,8 +149,9 @@ theorem autGroupToAlgEquiv_injective : Function.Injective (autGroupToAlgEquiv W)
         ← autGroupToAlgEquiv_apply, h]
   exact inv_injective (Subtype.ext ((variableChangeIsogeny_inj _ _ _ _).mp hφ))
 
-/-- The place at infinity is fixed by `σ⁻¹` exactly when its valuation, restricted along `σ`, is
-equivalent to itself: the place-level and the valuation-level forms of `σ(O) = O`. -/
+/-- The place at infinity is fixed by $`\sigma^{-1}` exactly when its valuation, restricted along
+{lean}`σ`, is equivalent to itself: the place-level and the valuation-level forms of
+$`\sigma(O) = O`. -/
 private theorem inv_smul_infinity_eq_iff (σ : W.FunctionField ≃ₐ[F] W.FunctionField) :
     σ⁻¹ • Place.infinity W = Place.infinity W ↔
       (W.infinityPlace.comap (σ : W.FunctionField →ₐ[F] W.FunctionField).toRingHom).IsEquiv
@@ -155,10 +167,10 @@ private theorem inv_smul_infinity_eq_iff (σ : W.FunctionField ≃ₐ[F] W.Funct
 
 variable [W.IsElliptic]
 
-/-- **The automorphisms of the function field fixing the place at infinity are the automorphisms
-of the elliptic curve**: the stabilizer of the place at infinity is the image of
-`autGroupToAlgEquiv`. An automorphism fixing infinity restricts to a degree-one isogeny of `W` to
-itself, which is a change of variables. -/
+/-- *The automorphisms of the function field fixing the place at infinity are the automorphisms of
+the elliptic curve*: the stabilizer of the place at infinity is the image of
+{name}`autGroupToAlgEquiv`. An automorphism fixing infinity restricts to a degree-one isogeny of
+{lean}`W` to itself, which is a change of variables. -/
 theorem stabilizer_infinity_eq_range_autGroupToAlgEquiv :
     stabilizer (W.FunctionField ≃ₐ[F] W.FunctionField) (Place.infinity W) =
       (autGroupToAlgEquiv W).range := by
@@ -181,7 +193,7 @@ theorem stabilizer_infinity_eq_range_autGroupToAlgEquiv :
 
 variable [DecidableEq F]
 
-/-- **The translation by `P` carries the place at infinity to the place of `-P`.** -/
+/-- *The translation by {lean}`P` carries the place at infinity to the place of $`-P`.* -/
 @[simp]
 theorem translation_smul_infinity (P : W.Point) :
     translation W (Point.equivBaseChangeSelf W P) • Place.infinity W =
@@ -214,7 +226,7 @@ private theorem exists_mem_stabilizer_mul_translation_eq
   refine ⟨σ * (translation W (Point.equivBaseChangeSelf W R))⁻¹, ?_, R, inv_mul_cancel_right _ _⟩
   rw [mem_stabilizer_iff, mul_smul, hτ, smul_inv_smul]
 
-/-- **The automorphisms of the elliptic curve and the translations are complementary** in the
+/-- *The automorphisms of the elliptic curve and the translations are complementary* in the
 automorphism group of the function field: every automorphism is uniquely an automorphism fixing
 the place at infinity followed by a translation. -/
 theorem isComplement'_stabilizer_infinity_range_translationHom :
@@ -234,18 +246,19 @@ theorem isComplement'_stabilizer_infinity_range_translationHom :
     exact Set.mem_mul.mpr
       ⟨a, ha, _, ⟨Multiplicative.ofAdd (Point.equivBaseChangeSelf W P), by simp⟩, h⟩
 
-/-- **The translations have index `#Aut(E, O)`** in the automorphism group of the function field. -/
+/-- *The translations have index $`\#\operatorname{Aut}(E, O)`* in the automorphism group of the
+function field. -/
 theorem index_range_translationHom : (translationHom W).range.index = Nat.card W.autGroup := by
   rw [(isComplement'_stabilizer_infinity_range_translationHom W).index_eq_card,
     stabilizer_infinity_eq_range_autGroupToAlgEquiv]
   exact (Nat.card_congr (MonoidHom.ofInjective (autGroupToAlgEquiv_injective W)).toEquiv).symm
 
-/-- **The translations have finite index** in the automorphism group of the function field, the
+/-- *The translations have finite index* in the automorphism group of the function field, the
 automorphism group of an elliptic curve being finite. -/
 instance finiteIndex_range_translationHom : (translationHom W).range.FiniteIndex :=
   ⟨by rw [index_range_translationHom]; exact Nat.card_pos.ne'⟩
 
-/-- **An automorphism of the elliptic curve conjugates a translation to a translation.** -/
+/-- *An automorphism of the elliptic curve conjugates a translation to a translation.* -/
 theorem exists_autGroupToAlgEquiv_mul_translation_mul_inv_eq (C : W.autGroup)
     (P : (W⁄F).toAffine.Point) : ∃ P' : (W⁄F).toAffine.Point,
       autGroupToAlgEquiv W C * translation W P * (autGroupToAlgEquiv W C)⁻¹ = translation W P' := by
@@ -261,7 +274,7 @@ theorem exists_autGroupToAlgEquiv_mul_translation_mul_inv_eq (C : W.autGroup)
     AlgEquiv.ext fun z ↦ by simpa [hinv] using AlgHom.congr_fun hP' z
   exact ⟨P', by rw [mul_assoc, hcomm, mul_inv_cancel_left]⟩
 
-/-- **The translations form a normal subgroup** of the automorphism group of the function field. -/
+/-- *The translations form a normal subgroup* of the automorphism group of the function field. -/
 instance normal_range_translationHom : (translationHom W).range.Normal where
   conj_mem n hn σ := by
     obtain ⟨a, ha, P, rfl⟩ := exists_mem_stabilizer_mul_translation_eq W σ
@@ -284,18 +297,18 @@ instance normal_range_translationHom : (translationHom W).range.Normal where
           group
       _ = _ := by rw [hτ]
 
-/-- **The automorphism group of the function field modulo the translations is the automorphism
-group of the elliptic curve**: `Aut(F(W) / F) ⧸ T ≃* Aut(E, O)`, a finite group. Each class
-contains exactly one automorphism fixing the place at infinity, and that automorphism is a change of
-variables. -/
+/-- *The automorphism group of the function field modulo the translations is the automorphism group
+of the elliptic curve*: $`\operatorname{Aut}(F(W) / F) / T \simeq_{*} \operatorname{Aut}(E, O)`, a
+finite group. Each class contains exactly one automorphism fixing the place at infinity, and that
+automorphism is a change of variables. -/
 noncomputable def quotientRangeTranslationHomMulEquiv :
     (W.FunctionField ≃ₐ[F] W.FunctionField) ⧸ (translationHom W).range ≃* W.autGroup :=
   (isComplement'_stabilizer_infinity_range_translationHom W).QuotientMulEquiv.trans
     ((MulEquiv.subgroupCongr (stabilizer_infinity_eq_range_autGroupToAlgEquiv W)).trans
       (MonoidHom.ofInjective (autGroupToAlgEquiv_injective W)).symm)
 
-/-- The inverse of `quotientRangeTranslationHomMulEquiv` sends a change of variables to the class
-of its automorphism of the function field. -/
+/-- The inverse of {name}`quotientRangeTranslationHomMulEquiv` sends a change of variables to the
+class of its automorphism of the function field. -/
 @[simp]
 theorem quotientRangeTranslationHomMulEquiv_symm_apply (C : W.autGroup) :
     (quotientRangeTranslationHomMulEquiv W).symm C = (autGroupToAlgEquiv W C : _ ⧸ _) := by
@@ -311,7 +324,7 @@ theorem quotientRangeTranslationHomMulEquiv_symm_apply (C : W.autGroup) :
   exact (Subgroup.isComplement_subgroup_right_iff_bijective.mp h).1
     (h.quotientGroupMk_leftQuotientEquiv _).symm
 
-/-- `quotientRangeTranslationHomMulEquiv` sends the class of the automorphism of a change of
+/-- {name}`quotientRangeTranslationHomMulEquiv` sends the class of the automorphism of a change of
 variables back to the change of variables. -/
 @[simp]
 theorem quotientRangeTranslationHomMulEquiv_mk (C : W.autGroup) :

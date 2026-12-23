@@ -14,29 +14,33 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Finrank
 import TauCeti.RingTheory.Valuation.Polynomial.Basic
 -- Proof-only: `Valuation.Integers.isIntegral_iff_v_le_one`, the integrality criterion.
 import Mathlib.RingTheory.Valuation.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations of a Weierstrass function field that are integral on the coordinate ring
 
-For a valuation of `F(W)` trivial on `F`, having no pole at the coordinate `x` forces the valuation
-to be at most `1` on the whole coordinate ring: `W.CoordinateRing` is integral over `F[x]`, and a
-valuation is at most `1` exactly on what is integral over its integers. This bounds those elements;
-it does not compute their values.
+For a valuation of $`F(W)` trivial on $`F`, having no pole at the coordinate $`x` forces the
+valuation to be at most $`1` on the whole coordinate ring:
+{name}`WeierstrassCurve.Affine.CoordinateRing` of $`W` is integral over $`F[x]`, and a valuation is
+at most $`1` exactly on what is integral over its integers. This bounds those elements; it does not
+compute their values.
 
 This is the affine-chart half of the classification of such valuations. The other half is
-`WeierstrassCurve.Affine.isEquiv_infinityPlace_of_one_lt`, which settles the case `1 < v x`: there
-the valuation is the place at infinity. Neither half needs any `Place` packaging — no
-normalization, no surjectivity, no Dedekind hypothesis and no ellipticity — which is why they are
-stated for a bare valuation.
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.Unique")}`WeierstrassCurve.Affine.isEquiv_infinityPlace_of_one_lt`,
+which settles the case $`1 < v(x)`: there the valuation is the place at infinity. Neither half needs
+any place packaging — no normalization, no surjectivity, no Dedekind hypothesis and no ellipticity —
+which is why they are stated for a bare valuation.
 
 ## Main results
 
-* `Valuation.algebraMap_coordinateRing_le_one`: a valuation trivial on `F` with `v x ≤ 1` is at
-  most `1` on the whole coordinate ring.
+* {forward}`Valuation.algebraMap_coordinateRing_le_one`: a valuation trivial on $`F` with
+  $`v x \le 1` is at most $`1` on the whole coordinate ring.
 
 ## References
 
-* [H. Stichtenoth, *Algebraic Function Fields and Codes*][stichtenoth2009], I.1.
+* {cite "stichtenoth2009"}[H. Stichtenoth, _Algebraic Function Fields and Codes_], I.1.
 -/
 
 public section
@@ -48,9 +52,9 @@ namespace Valuation
 variable {F : Type*} [Field F] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
   {W : WeierstrassCurve.Affine F} (v : Valuation W.FunctionField Γ₀) [v.IsTrivialOn F]
 
-/-- **A valuation of the function field with no pole at `x` is integral on the coordinate ring.**
-For `v` trivial on `F` with `v x ≤ 1`, every element of `W.CoordinateRing` has value at most `1`
-in `F(W)`. -/
+/-- *A valuation of the function field with no pole at $`x` is integral on the coordinate ring.* For
+{lean}`v` trivial on {lean}`F` with $`v x \le 1`, every element of {lean}`W.CoordinateRing` has
+value at most $`1` in $`F(W)`. -/
 theorem algebraMap_coordinateRing_le_one
     (hx : v (algebraMap F[X] W.FunctionField Polynomial.X) ≤ 1) (r : W.CoordinateRing) :
     v (algebraMap W.CoordinateRing W.FunctionField r) ≤ 1 := by

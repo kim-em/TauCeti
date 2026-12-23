@@ -8,11 +8,13 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.Unique
 
+set_option doc.verso true
+
 /-!
 # The place at infinity under change of the coefficient field
 
 The place at infinity of a base-changed Weierstrass curve restricts to the original place at
-infinity. The restriction is trivial on the original constants and the generic `x`-coordinate
+infinity. The restriction is trivial on the original constants and the generic $`x`-coordinate
 still has a pole, so uniqueness of the infinity place identifies it. The conclusion identifies
 their valuation rings, which is the place-level notion of equality.
 
@@ -21,7 +23,7 @@ homomorphism of fields, including a coefficient automorphism.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.
 -/
 
 public section
@@ -32,8 +34,8 @@ namespace WeierstrassCurve.Affine
 
 variable {F K : Type*} [Field F] [Field K]
 
-/-- The place at infinity after changing coefficients restricts to the original place at
-infinity: the generic `x`-coordinate retains its pole and the restriction is trivial on `F`. -/
+/-- The place at infinity after changing coefficients restricts to the original place at infinity:
+the generic $`x`-coordinate retains its pole and the restriction is trivial on {lean}`F`. -/
 theorem isEquiv_comap_infinityPlace_map (W : Affine F) (f : F →+* K) :
     ((infinityPlace (W.map f)).comap (FunctionField.map W f)).IsEquiv
       (infinityPlace W) := by

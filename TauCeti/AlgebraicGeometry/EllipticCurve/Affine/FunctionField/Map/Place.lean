@@ -20,49 +20,52 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 -- Proof-only: equivalent surjective valuations are equal.
 import TauCeti.RingTheory.Valuation.Surjective
 
+set_option doc.verso true
+
 /-!
 # Places of points under change of the coefficient field
 
-Let `W` be an elliptic curve over a field `F` and `f : F →+* K` a homomorphism of fields. A point
-`P` of `W` is carried to the point `f P` of `W.map f`, and the function field `F(W)` embeds into
-`K(W.map f)` (`WeierstrassCurve.Affine.FunctionField.map`). This file compares the places of the
-two function fields at the points.
+Let $`W` be an elliptic curve over a field $`F` and $`f : F \to K` a homomorphism of fields. A
+point $`P` of $`W` is carried to the point $`f(P)` of $`W.\operatorname{map} f`, and the function
+field $`F(W)` embeds into $`K(W.\operatorname{map} f)`
+({name}`WeierstrassCurve.Affine.FunctionField.map`). This file compares the places of the two
+function fields at the points.
 
-The place of `f P` restricts to the place of `P`, with ramification index one: the order at `f P`
-of the image of a function is its order at `P`. At an affine point `P = (x₀, y₀)` the restriction
-is centred at the ideal `(x - x₀, y - y₀)`, which identifies it with the place of `P` up to
-equivalence. The ramification index is read off from a uniformizer at `f P` that is defined over
-`F`: one of `x - f x₀` and `y - f y₀` has order one, since they generate the ideal of `f P`. At the
-point at infinity the function `x / y` has order one on both sides.
+The place of $`f(P)` restricts to the place of $`P`, with ramification index one: the order at
+$`f(P)` of the image of a function is its order at $`P`. At an affine point $`P = (x_0, y_0)` the
+restriction is centred at the ideal $`(x - x_0, y - y_0)`, which identifies it with the place of
+$`P` up to equivalence. The ramification index is read off from a uniformizer at $`f(P)` that is
+defined over $`F`: one of $`x - f(x_0)` and $`y - f(y_0)` has order one, since they generate the
+ideal of $`f(P)`. At the point at infinity the function $`x / y` has order one on both sides.
 
-Conversely, a place of `K(W.map f)` whose restriction to `F(W)` is equivalent to the place of `P`
-is the place of `f P`, and a place at which some function of `F(W)` has a zero or a pole restricts
-to a place of `F(W)`. So the divisor of a function whose zeros and poles lie at rational points is
-carried to the corresponding divisor over `K`:
+Conversely, a place of $`K(W.\operatorname{map} f)` whose restriction to $`F(W)` is equivalent to
+the place of $`P` is the place of $`f(P)`, and a place at which some function of $`F(W)` has a zero
+or a pole restricts to a place of $`F(W)`. So the divisor of a function whose zeros and poles lie at
+rational points is carried to the corresponding divisor over $`K`:
 
-    div (f^* g) = ∑ D(P) (f P)   when   div g = ∑ D(P) (P).
+$$`\operatorname{div}(f^* g) = \sum D(P)\,(f(P)) \quad\text{when}\quad \operatorname{div} g = \sum D(P)\,(P).`
 
-No hypothesis on the extension `K / F` is needed: it may be transcendental or inseparable.
+No hypothesis on the extension $`K / F` is needed: it may be transcendental or inseparable.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.FunctionField.comap_valuation_infinity_map`: the place at infinity
-  restricts to the place at infinity.
-* `WeierstrassCurve.Affine.FunctionField.comap_valuation_pointEquivDegreeOnePlace_map`: the place
-  of `f P` restricts to the place of `P`.
-* `WeierstrassCurve.Affine.FunctionField.ord_pointEquivDegreeOnePlace_map`: the order at `f P` of
-  the image of a function is its order at `P`.
-* `WeierstrassCurve.Affine.FunctionField.exists_isEquiv_comap_valuation_map`: a place at which
-  the image of a function has a zero or a pole restricts to a place of `F(W)`.
-* `WeierstrassCurve.Affine.FunctionField.eq_pointEquivDegreeOnePlace_mapAlong_of_isEquiv`: a
-  place restricting to the place of `P` is the place of `f P`.
-* `WeierstrassCurve.Affine.FunctionField.principal_map_eq_pushforward`: a principal divisor
-  supported on rational points is carried to the corresponding divisor over `K`.
+* {forward}`WeierstrassCurve.Affine.FunctionField.comap_valuation_infinity_map`: the place at
+  infinity restricts to the place at infinity.
+* {forward}`WeierstrassCurve.Affine.FunctionField.comap_valuation_pointEquivDegreeOnePlace_map`:
+  the place of $`f(P)` restricts to the place of $`P`.
+* {forward}`WeierstrassCurve.Affine.FunctionField.ord_pointEquivDegreeOnePlace_map`: the order at
+  $`f(P)` of the image of a function is its order at $`P`.
+* {forward}`WeierstrassCurve.Affine.FunctionField.exists_isEquiv_comap_valuation_map`: a place at
+  which the image of a function has a zero or a pole restricts to a place of $`F(W)`.
+* {forward}`WeierstrassCurve.Affine.FunctionField.eq_pointEquivDegreeOnePlace_mapAlong_of_isEquiv`:
+  a place restricting to the place of $`P` is the place of $`f(P)`.
+* {forward}`WeierstrassCurve.Affine.FunctionField.principal_map_eq_pushforward`: a principal
+  divisor supported on rational points is carried to the corresponding divisor over $`K`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.1–II.3.
-* [H. Stichtenoth, *Algebraic Function Fields and Codes*][stichtenoth2009], III.1, III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.1–II.3.
+* {cite "stichtenoth2009"}[H. Stichtenoth, _Algebraic Function Fields and Codes_], III.1, III.6.
 -/
 
 public section
@@ -74,15 +77,16 @@ namespace WeierstrassCurve.Affine.FunctionField
 
 variable {F K : Type*} [Field F] [Field K] (W : WeierstrassCurve.Affine F) (f : F →+* K)
 
-/-- **The restriction of a place of `K(W.map f)` to `F(W)` is trivial on `F`**, since `f` carries
-the constants of `F(W)` to constants of `K(W.map f)`. -/
+/-- *The restriction of a place of $`K(W.\operatorname{map} f)` to $`F(W)` is trivial on
+{lean}`F`*, since {lean}`f` carries the constants of $`F(W)` to constants of
+$`K(W.\operatorname{map} f)`. -/
 theorem isTrivialOn_comap_valuation_map (w : Place K (W.map f).FunctionField) :
     (w.valuation.comap (map W f)).IsTrivialOn F where
   eq_one a ha := by
     rw [Valuation.comap_apply, map_algebraMap]
     exact Valuation.IsTrivialOn.eq_one (f a) ((map_ne_zero f).mpr ha)
 
-/-- **The place at infinity of `W.map f` restricts to the place at infinity of `W`.** -/
+/-- *The place at infinity of {lean}`W.map f` restricts to the place at infinity of {lean}`W`.* -/
 -- The two are equivalent, and `x / y` has order one at both.
 theorem comap_valuation_infinity_map :
     (Place.infinity (W.map f)).valuation.comap (map W f) = (Place.infinity W).valuation := by
@@ -99,7 +103,7 @@ theorem comap_valuation_infinity_map :
 
 variable [W.IsElliptic]
 
-/-- **The place of `f P` restricts to the place of `P`**, at an affine point `P`. -/
+/-- *The place of $`f(P)` restricts to the place of $`P`*, at an affine point $`P`. -/
 -- The restriction is equivalent to the place of `P`; it is normalized because one of `x - f x₀`
 -- and `y - f y₀`, both images of functions on `W`, is a uniformizer at `f P`.
 private theorem comap_valuation_ofPrime_pointPlace_map {x y : F} (h : W.Nonsingular x y) :
@@ -120,8 +124,8 @@ private theorem comap_valuation_ofPrime_pointPlace_map {x y : F} (h : W.Nonsingu
     (isEquiv_comap_pointPlace_map W f h.left)
   rw [Valuation.comap_apply, map_algebraMap_coordinateRing, Place.valuation_ofPrime_algebraMap, hr1]
 
-/-- **The place of `f P` restricts to the place of `P`**: for every function `z` on `W`, the value
-of `f^* z` at `f P` is the value of `z` at `P`. -/
+/-- *The place of $`f(P)` restricts to the place of {lean}`P`*: for every function $`z` on
+{lean}`W`, the value of $`f^* z` at $`f(P)` is the value of $`z` at {lean}`P`. -/
 theorem comap_valuation_pointEquivDegreeOnePlace_map (P : W.Point) :
     (pointEquivDegreeOnePlace (W.map f) (P.mapAlong f f.injective)).val.valuation.comap (map W f) =
       (pointEquivDegreeOnePlace W P).val.valuation := by
@@ -132,8 +136,8 @@ theorem comap_valuation_pointEquivDegreeOnePlace_map (P : W.Point) :
   · rw [Point.mapAlong_some, coe_pointEquivDegreeOnePlace_some, coe_pointEquivDegreeOnePlace_some]
     exact comap_valuation_ofPrime_pointPlace_map W f h
 
-/-- **The order at `f P` of `f^* z` is the order at `P` of `z`**: changing the coefficient field
-does not ramify the places of points. -/
+/-- *The order at $`f(P)` of $`f^* z` is the order at {lean}`P` of {lean}`z`*: changing the
+coefficient field does not ramify the places of points. -/
 @[simp]
 theorem ord_pointEquivDegreeOnePlace_map (P : W.Point) (z : W.FunctionField) :
     (pointEquivDegreeOnePlace (W.map f) (P.mapAlong f f.injective)).val.ord (map W f z) =
@@ -141,9 +145,9 @@ theorem ord_pointEquivDegreeOnePlace_map (P : W.Point) (z : W.FunctionField) :
   rw [Place.ord_def, Place.ord_def, ← comap_valuation_pointEquivDegreeOnePlace_map W f P,
     Valuation.comap_apply]
 
-/-- **A place at which the image of a function has a zero or a pole restricts to a place**: if
-`f^* z` is not a unit at the place `w` of `K(W.map f)` for some `z ≠ 0`, then the restriction of
-`w` to `F(W)` is equivalent to a place of `F(W)`. -/
+/-- *A place at which the image of a function has a zero or a pole restricts to a place*: if
+$`f^* z` is not a unit at the place {lean}`w` of $`K(W.\operatorname{map} f)` for some
+$`z \ne 0`, then the restriction of {lean}`w` to $`F(W)` is equivalent to a place of $`F(W)`. -/
 theorem exists_isEquiv_comap_valuation_map (w : Place K (W.map f).FunctionField)
     {z : W.FunctionField} (hz : z ≠ 0) (hwz : w.valuation (map W f z) ≠ 1) :
     ∃ P : Place F W.FunctionField, (w.valuation.comap (map W f)).IsEquiv P.valuation := by
@@ -160,9 +164,9 @@ theorem exists_isEquiv_comap_valuation_map (w : Place K (W.map f).FunctionField)
       (Valuation.algebraMap_coordinateRing_le_one u (not_lt.mp hx))
     exact ⟨Place.ofPrime F W.FunctionField Q, by rw [Place.valuation_ofPrime]; exact hQu.symm⟩
 
-/-- **A place restricting to the place of `P` is the place of `f P`**: if the restriction of a
-place `w` of `K(W.map f)` to `F(W)` is equivalent to the place of a point `P` of `W`, then `w` is
-the place of `f P`. -/
+/-- *A place restricting to the place of {lean}`P` is the place of $`f(P)`*: if the restriction of a
+place {lean}`w` of $`K(W.\operatorname{map} f)` to $`F(W)` is equivalent to the place of a point
+{lean}`P` of {lean}`W`, then {lean}`w` is the place of $`f(P)`. -/
 theorem eq_pointEquivDegreeOnePlace_mapAlong_of_isEquiv (w : Place K (W.map f).FunctionField)
     (P : W.Point)
     (h : (w.valuation.comap (map W f)).IsEquiv (pointEquivDegreeOnePlace W P).val.valuation) :
@@ -192,9 +196,9 @@ theorem eq_pointEquivDegreeOnePlace_mapAlong_of_isEquiv (w : Place K (W.map f).F
       ((Place.valuation_ofPrime_algebraMap_lt_one_iff _ _ _).mp hX)
       ((Place.valuation_ofPrime_algebraMap_lt_one_iff _ _ _).mp hY)]
 
-/-- **The divisor of a function supported on rational points, after changing the coefficient
-field.** If the divisor of `g` is `∑ D(P) (P)` for a divisor `D` on the points of `W`, then the
-divisor of `f^* g` is `∑ D(P) (f P)`. -/
+/-- *The divisor of a function supported on rational points, after changing the coefficient field.*
+If the divisor of {lean}`g` is $`\sum D(P)\,(P)` for a divisor {lean}`D` on the points of {lean}`W`,
+then the divisor of $`f^* g` is $`\sum D(P)\,(f(P))`. -/
 theorem principal_map_eq_pushforward {g : W.FunctionFieldˣ} {D : WeilDivisor W.Point}
     (hg : Divisor.principal W.isFunctionField g =
       WeilDivisor.pushforward (fun P ↦ (pointEquivDegreeOnePlace W P).val) D) :

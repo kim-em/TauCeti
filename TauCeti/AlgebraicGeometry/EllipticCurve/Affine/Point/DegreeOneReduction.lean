@@ -12,63 +12,75 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Chord
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.ValuationIntegrality
 -- Proof-only: `λ² + a₁λ - c` has a pole exactly where `λ` does.
 import TauCeti.RingTheory.Valuation.Root.Monic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of points at a place of degree one
 
-Let `W` be an elliptic curve over `F`, let `K` be a field extension of `F` and let `w` be a place
-of `K / F`. The points of `W` over `K` with a pole of `x` at `w`, together with the point at
-infinity, form the subgroup `polePoints W w` (`Affine/Point/PolePoints.lean`), the kernel of
-reduction at `w`. This file identifies that kernel in coordinates, and uses it to build the
-reduction map when `w` has degree one.
+Let $`W` be an elliptic curve over $`F`, let $`K` be a field extension of $`F` and let $`w` be a
+place of $`K / F`. The points of $`W` over $`K` with a pole of $`x` at $`w`, together with the point
+at infinity, form the subgroup $`\operatorname{polePoints}(W, w)`
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.PolePoints`), the kernel of reduction
+at $`w`. This file identifies that kernel in coordinates, and uses it to build the reduction map
+when $`w` has degree one.
 
-The coordinate criterion is `some_sub_baseChange_mem_polePoints_iff`: for an affine point
-`A = (x₁, y₁)` of `W` over `K` and an affine point `(a, b)` of `W` over `F`, the difference
-`A - (a, b)` lies in the kernel of reduction exactly when `x₁ ≡ a` and `y₁ ≡ b` modulo `w`. The
-subtraction is computed by the chord through `A` and `-(a, b)`, whose `x`-coordinate is
-`λ² + a₁λ - a₂ - x₁ - a`; this has a pole exactly when the slope `λ` does, and the chord identity
-`(y₁ - b') (y₁ + b' + a₁ x₁ + a₃) = (x₁ - a) M` (`Affine/Formula/Chord.lean`), with `b'` the
-`y`-coordinate of `-(a, b)` and `M` integral, shows that `λ` has a pole exactly when `A` is
-congruent to `(a, b)`.
+The coordinate criterion is
+{forward (full := WeierstrassCurve.Affine.some_sub_baseChange_mem_polePoints_iff)}`some_sub_baseChange_mem_polePoints_iff`:
+for an affine point $`A = (x_1, y_1)` of $`W` over $`K` and an affine point $`(a, b)` of $`W` over
+$`F`, the difference $`A - (a, b)` lies in the kernel of reduction exactly when $`x_1 \equiv a` and
+$`y_1 \equiv b` modulo $`w`. The subtraction is computed by the chord through $`A` and $`-(a, b)`,
+whose $`x`-coordinate is $`\lambda^2 + a_1 \lambda - a_2 - x_1 - a`; this has a pole exactly when
+the slope $`\lambda` does, and the chord identity
+$`(y_1 - b') (y_1 + b' + a_1 x_1 + a_3) = (x_1 - a) M`
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Chord`), with $`b'` the
+$`y`-coordinate of $`-(a, b)` and $`M` integral, shows that $`\lambda` has a pole exactly when $`A`
+is congruent to $`(a, b)`.
 
-The residues `(a, b)` of the coordinates of an integral point of `W` over `K` satisfy the equation
-of `W`, the defect of that equation at `(a, b)` being a constant congruent to `0`
-(`nonsingular_of_valuation_sub_lt_one`). When `w` has degree one its residue field is `F`, so
-every integral point of `W` over `K` is congruent to a point of `W` over `F`
-(`exists_sub_mem_polePoints`). That point is unique, since a nonzero constant affine point has
-no pole (`eq_of_sub_mem_polePoints`, in `Affine/Point/PolePoints.lean`). So every point `A` has
-a unique reduction `Q ∈ W(F)` with `A - Q ∈ polePoints W w`, and `A ↦ Q` is additive because
-`polePoints W w` is a subgroup.
+The residues $`(a, b)` of the coordinates of an integral point of $`W` over $`K` satisfy the
+equation of $`W`, the defect of that equation at $`(a, b)` being a constant congruent to $`0`
+({forward (full := WeierstrassCurve.Affine.nonsingular_of_valuation_sub_lt_one)}`nonsingular_of_valuation_sub_lt_one`).
+When $`w` has degree one its residue field is $`F`, so every integral point of $`W` over $`K` is
+congruent to a point of $`W` over $`F`
+({forward (full := WeierstrassCurve.Affine.exists_sub_mem_polePoints)}`exists_sub_mem_polePoints`).
+That point is unique, since a nonzero constant affine point has no pole
+({name (full := WeierstrassCurve.Affine.eq_of_sub_mem_polePoints)}`eq_of_sub_mem_polePoints`, in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.PolePoints`). So every point $`A` has
+a unique reduction $`Q \in W(F)` with $`A - Q \in \operatorname{polePoints}(W, w)`, and
+$`A \mapsto Q` is additive because $`\operatorname{polePoints}(W, w)` is a subgroup.
 
-This is the reduction map `W(K) → W(F)` of Silverman VII.2.1, at a place whose residue field is
-the base field. `WeierstrassCurve.Affine.Point.reduction` (`Affine/Point/Reduction.lean`) reduces
-modulo an arbitrary valuation into the projective plane over the residue field; at a place of
-degree one it sends `A` to the projective class of the reduction here, read through
-`TauCeti.Place.residueFieldEquivOfDegreeEqOne`.
+This is the reduction map $`W(K) \to W(F)` of Silverman VII.2.1, at a place whose residue field is
+the base field.
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction")}`WeierstrassCurve.Affine.Point.reduction`
+({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction`) reduces modulo
+an arbitrary valuation into the projective plane over the residue field; at a place of degree one it
+sends $`A` to the projective class of the reduction here, read through
+{name}`TauCeti.Place.residueFieldEquivOfDegreeEqOne`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.reductionOfDegreeEqOne`: the reduction `W(K) →+ W(F)` at a place of
-  degree one.
+* {forward}`WeierstrassCurve.Affine.reductionOfDegreeEqOne`: the reduction homomorphism of additive
+  groups from $`W(K)` to $`W(F)` at a place of degree one.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.nonsingular_of_valuation_sub_lt_one`: the residues of the coordinates
-  of a point of `W` over `K` form a point of `W` over `F`.
-* `WeierstrassCurve.Affine.some_sub_baseChange_mem_polePoints_iff`: `A - (a, b)` lies in the
-  kernel of reduction exactly when both coordinates of `A` are congruent to those of `(a, b)`.
-* `WeierstrassCurve.Affine.exists_sub_mem_polePoints`: at a place of degree one, every point of
-  `W` over `K` is congruent to a point of `W` over `F`.
-* `WeierstrassCurve.Affine.reductionOfDegreeEqOne_eq_iff`: the reduction of `A` is the unique
-  point `Q` of `W` over `F` with `A - Q` in the kernel of reduction.
-* `WeierstrassCurve.Affine.reductionOfDegreeEqOne_some`: an integral affine point reduces to the
-  residues of its coordinates.
-* `WeierstrassCurve.Affine.ker_reductionOfDegreeEqOne`: the kernel of the reduction map is
-  `polePoints W w`.
+* {forward}`WeierstrassCurve.Affine.nonsingular_of_valuation_sub_lt_one`: the residues of the
+  coordinates of a point of $`W` over $`K` form a point of $`W` over $`F`.
+* {forward}`WeierstrassCurve.Affine.some_sub_baseChange_mem_polePoints_iff`: $`A - (a, b)` lies in
+  the kernel of reduction exactly when both coordinates of $`A` are congruent to those of $`(a, b)`.
+* {forward}`WeierstrassCurve.Affine.exists_sub_mem_polePoints`: at a place of degree one, every
+  point of $`W` over $`K` is congruent to a point of $`W` over $`F`.
+* {forward}`WeierstrassCurve.Affine.reductionOfDegreeEqOne_eq_iff`: the reduction of $`A` is the
+  unique point $`Q` of $`W` over $`F` with $`A - Q` in the kernel of reduction.
+* {forward}`WeierstrassCurve.Affine.reductionOfDegreeEqOne_some`: an integral affine point reduces
+  to the residues of its coordinates.
+* {forward}`WeierstrassCurve.Affine.ker_reductionOfDegreeEqOne`: the kernel of the reduction map is
+  $`\operatorname{polePoints}(W, w)`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.2.1, VII.2.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.2.1, VII.2.2.
 -/
 
 public section
@@ -231,10 +243,11 @@ private theorem one_lt_valuation_slope_iff {x₁ y₁ : K} (h₁ : (W⁄K).toAff
   rw [map_div₀, hnum, lt_div_iff₀ ((w.valuation.pos_iff).mpr (sub_ne_zero.mpr hx)), one_mul]
   exact hxlt
 
-/-- **The residues of the coordinates of a point of `W` over `K` form a point of `W` over `F`.**
-If `(x, y)` lies on `W` over `K` and `x ≡ a`, `y ≡ b` modulo `w` for constants `a, b : F`, then
-`(a, b)` is a nonsingular point of `W`: the defect of the equation of `W` at `(a, b)` is a
-constant congruent to `0`, hence `0`. -/
+/-- *The residues of the coordinates of a point of {lean}`W` over {lean}`K` form a point of
+{lean}`W` over {lean}`F`.* If $`(x, y)` lies on {lean}`W` over {lean}`K` and $`x \equiv a`,
+$`y \equiv b` modulo {lean}`w` for constants $`a, b : F`, then $`(a, b)` is a nonsingular point of
+{lean}`W`: the defect of the equation of {lean}`W` at $`(a, b)` is a constant congruent to $`0`,
+hence $`0`. -/
 theorem nonsingular_of_valuation_sub_lt_one [W.IsElliptic] {x y : K}
     (h : (W⁄K).toAffine.Equation x y) {a b : F} (ha : w.valuation (x - algebraMap F K a) < 1)
     (hb : w.valuation (y - algebraMap F K b) < 1) : W.Nonsingular a b := by
@@ -346,10 +359,11 @@ private theorem some_sub_algebraMap_mem_polePoints_iff {x₁ y₁ : K}
 
 variable [DecidableEq F]
 
-/-- **A point minus a point of `W` over `F` lies in the kernel of reduction exactly when it reduces
-to that point.** For a place `w` of `K / F`, an affine point `(x₁, y₁)` of `W` over `K` and an
-affine point `(a, b)` of `W` over `F`, the difference `(x₁, y₁) - (a, b)` is the point at infinity
-or has `x`-coordinate with a pole at `w` exactly when `x₁ ≡ a` and `y₁ ≡ b` modulo `w`. -/
+/-- *A point minus a point of {lean}`W` over {lean}`F` lies in the kernel of reduction exactly when
+it reduces to that point.* For a place {lean}`w` of $`K / F`, an affine point $`(x_1, y_1)` of
+{lean}`W` over {lean}`K` and an affine point $`(a, b)` of {lean}`W` over {lean}`F`, the difference
+$`(x_1, y_1) - (a, b)` is the point at infinity or has $`x`-coordinate with a pole at {lean}`w`
+exactly when $`x_1 \equiv a` and $`y_1 \equiv b` modulo {lean}`w`. -/
 -- not `@[simp]`: `mem_polePoints_iff` is, and it unfolds the membership on the left-hand side
 -- first, so this lemma would never fire and `simpNF` rejects it. Apply it, or `rw` with it.
 theorem some_sub_baseChange_mem_polePoints_iff {x₁ y₁ : K}
@@ -360,9 +374,9 @@ theorem some_sub_baseChange_mem_polePoints_iff {x₁ y₁ : K}
   simp only [Algebra.ofId_apply]
   exact some_sub_algebraMap_mem_polePoints_iff W w h₁ _
 
-/-- **Every point reduces to a point of `W` over `F` at a place of degree one.** For a place `w` of
-`K / F` with residue field `F`, every point of `W` over `K` differs from a point of `W` over `F` by
-an element of the kernel of reduction. -/
+/-- *Every point reduces to a point of {lean}`W` over {lean}`F` at a place of degree one.* For a
+place {lean}`w` of $`K / F` with residue field {lean}`F`, every point of {lean}`W` over {lean}`K`
+differs from a point of {lean}`W` over {lean}`F` by an element of the kernel of reduction. -/
 theorem exists_sub_mem_polePoints (hw : w.degree = 1) (A : (W⁄K).toAffine.Point) :
     ∃ Q : (W⁄F).toAffine.Point, A - Point.baseChange (W' := W) F K Q ∈ polePoints W w := by
   rcases A with _ | ⟨x, y, h⟩
@@ -385,9 +399,9 @@ theorem exists_sub_mem_polePoints (hw : w.degree = 1) (A : (W⁄K).toAffine.Poin
 
 variable {w} (hw : w.degree = 1)
 
-/-- **The reduction of points at a place of degree one**: each point of `W` over `K` goes to the
-unique point of `W` over `F` it is congruent to modulo the kernel of reduction. It is additive
-because that kernel is a subgroup. -/
+/-- *The reduction of points at a place of degree one*: each point of {lean}`W` over {lean}`K` goes
+to the unique point of {lean}`W` over {lean}`F` it is congruent to modulo the kernel of reduction.
+It is additive because that kernel is a subgroup. -/
 noncomputable def reductionOfDegreeEqOne : (W⁄K).toAffine.Point →+ (W⁄F).toAffine.Point where
   toFun A := (exists_sub_mem_polePoints W w hw A).choose
   map_zero' := eq_of_sub_mem_polePoints W w (exists_sub_mem_polePoints W w hw 0).choose_spec
@@ -405,15 +419,15 @@ theorem sub_reductionOfDegreeEqOne_mem_polePoints (A : (W⁄K).toAffine.Point) :
     A - Point.baseChange (W' := W) F K (reductionOfDegreeEqOne W hw A) ∈ polePoints W w :=
   (exists_sub_mem_polePoints W w hw A).choose_spec
 
-/-- **The reduction of `A` is the unique point `Q` of `W` over `F` with `A - Q` in the kernel of
-reduction.** -/
+/-- *The reduction of {lean}`A` is the unique point {lean}`Q` of {lean}`W` over {lean}`F` with
+$`A - Q` in the kernel of reduction.* -/
 theorem reductionOfDegreeEqOne_eq_iff {A : (W⁄K).toAffine.Point} {Q : (W⁄F).toAffine.Point} :
     reductionOfDegreeEqOne W hw A = Q ↔ A - Point.baseChange (W' := W) F K Q ∈ polePoints W w :=
   ⟨fun h ↦ h ▸ sub_reductionOfDegreeEqOne_mem_polePoints W hw A,
     eq_of_sub_mem_polePoints W w (sub_reductionOfDegreeEqOne_mem_polePoints W hw A)⟩
 
-/-- **An integral affine point reduces to the residues of its coordinates**: if `x ≡ a` and
-`y ≡ b` modulo `w`, then `(x, y)` reduces to `(a, b)`. -/
+/-- *An integral affine point reduces to the residues of its coordinates*: if $`x \equiv a` and
+$`y \equiv b` modulo {lean}`w`, then $`(x, y)` reduces to $`(a, b)`. -/
 theorem reductionOfDegreeEqOne_some {x y : K} (h : (W⁄K).toAffine.Nonsingular x y) {a b : F}
     (ha : w.valuation (x - algebraMap F K a) < 1) (hb : w.valuation (y - algebraMap F K b) < 1) :
     reductionOfDegreeEqOne W hw (.some x y h) = .some a b
@@ -422,14 +436,14 @@ theorem reductionOfDegreeEqOne_some {x y : K} (h : (W⁄K).toAffine.Nonsingular 
   (reductionOfDegreeEqOne_eq_iff W hw).mpr
     ((some_sub_baseChange_mem_polePoints_iff W w h _).mpr ⟨ha, hb⟩)
 
-/-- **Reduction fixes the points of `W` over `F`.** -/
+/-- *Reduction fixes the points of {lean}`W` over {lean}`F`.* -/
 @[simp]
 theorem reductionOfDegreeEqOne_baseChange (Q : (W⁄F).toAffine.Point) :
     reductionOfDegreeEqOne W hw (Point.baseChange (W' := W) F K Q) = Q := by
   rw [reductionOfDegreeEqOne_eq_iff, sub_self]
   exact zero_mem _
 
-/-- **The kernel of the reduction map is the kernel of reduction** `polePoints W w`. -/
+/-- *The kernel of the reduction map is the kernel of reduction* {lean}`polePoints W w`. -/
 @[simp]
 theorem ker_reductionOfDegreeEqOne : (reductionOfDegreeEqOne W hw).ker = polePoints W w := by
   ext A

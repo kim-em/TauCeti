@@ -7,51 +7,66 @@ module
 
 public import Mathlib.RingTheory.Derivation.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.TwoTorsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations and the addition law on a Weierstrass curve
 
-Let `W` be a Weierstrass curve over `R`, let `K` be an `R`-algebra and let `D : Derivation R K M` be
-a derivation on `K` over `R`. Writing `W_X` and `W_Y` for the partial derivatives `polynomialX` and
-`polynomialY` of the Weierstrass polynomial, this file records how `D` interacts with the points of
-`W⁄K` and with the formulae of the addition law.
+Let $`W` be a Weierstrass curve over $`R`, let $`K` be an $`R`-algebra and let $`D`, a
+{name}`Derivation` from $`K` to $`M` over $`R`, be a derivation on $`K` over $`R`. Writing $`W_X`
+and $`W_Y` for the partial derivatives {name}`WeierstrassCurve.Affine.polynomialX` and
+{name}`WeierstrassCurve.Affine.polynomialY` of the Weierstrass polynomial, this file records how
+$`D` interacts with the points of $`W/K` and with the formulae of the addition law.
 
 ## Main statements
 
-* `Equation.evalEval_polynomialX_smul_add_evalEval_polynomialY_smul_eq_zero` (in the namespace
-  `WeierstrassCurve.Affine`): at a point `(x, y)` of `W⁄K`, `W_X(x, y) • D x + W_Y(x, y) • D y = 0`,
-  the differential of the Weierstrass equation, over any commutative ring `K`.
-* `WeierstrassCurve.Affine.derivation_evalEval_polynomialX`,
-  `WeierstrassCurve.Affine.derivation_evalEval_polynomialY` and
-  `WeierstrassCurve.Affine.derivation_addX`: the chain rule for `W_X`, `W_Y` and `addX`.
-* `WeierstrassCurve.Affine.Equation.derivation_Y_eq_smul_derivation_X`: over a field, at a point
-  where `W_Y` does not vanish, `D y = (-W_X(x, y) / W_Y(x, y)) • D x`.
-* `WeierstrassCurve.Affine.derivation_slope_of_X_ne` and
-  `WeierstrassCurve.Affine.derivation_slope_self`: the chain rule for the chord and the
+* {forward (full := WeierstrassCurve.Affine.Equation.evalEval_polynomialX_smul_add_evalEval_polynomialY_smul_eq_zero)}`Equation.evalEval_polynomialX_smul_add_evalEval_polynomialY_smul_eq_zero`
+  (in the namespace {name}`WeierstrassCurve.Affine`): at a point $`(x, y)` of $`W/K`,
+  $`W_X(x, y) \cdot D x + W_Y(x, y) \cdot D y = 0`, the differential of the Weierstrass equation,
+  over any commutative ring $`K`.
+* {forward}`WeierstrassCurve.Affine.derivation_evalEval_polynomialX`,
+  {forward}`WeierstrassCurve.Affine.derivation_evalEval_polynomialY` and
+  {forward}`WeierstrassCurve.Affine.derivation_addX`: the chain rule for $`W_X`, $`W_Y` and
+  {name (full := WeierstrassCurve.Affine.addX)}`addX`.
+* {forward}`WeierstrassCurve.Affine.Equation.derivation_Y_eq_smul_derivation_X`: over a field, at a
+  point where $`W_Y` does not vanish, $`D y = (-W_X(x, y) / W_Y(x, y)) \cdot D x`.
+* {forward}`WeierstrassCurve.Affine.derivation_slope_of_X_ne` and
+  {forward}`WeierstrassCurve.Affine.derivation_slope_self`: the chain rule for the chord and the
   tangent slope.
-* `WeierstrassCurve.Affine.derivation_addX_slope_of_right_constant`: when the second point has
-  constant coordinates for the derivation, translation preserves `dx / W_Y` without requiring
-  `W_Y` to be nonzero at that constant point or the `x`-coordinates of the two points to differ.
-* `WeierstrassCurve.Affine.derivation_addX_slope`: if `(x₃, y₃)` is the sum of two points
-  `(x₁, y₁)` and `(x₂, y₂)` of `W⁄K` at which `W_Y` does not vanish (when `x₁ ≠ x₂`), then
-  `D x₃ = W_Y(x₃, y₃) • (W_Y(x₁, y₁)⁻¹ • D x₁ + W_Y(x₂, y₂)⁻¹ • D x₂)`; when `W_Y(x₃, y₃)` is
-  nonzero as well, `WeierstrassCurve.Affine.inv_smul_derivation_addX_slope` divides by it:
-  `W_Y(x₃, y₃)⁻¹ • D x₃ = W_Y(x₁, y₁)⁻¹ • D x₁ + W_Y(x₂, y₂)⁻¹ • D x₂`.
+* {forward}`WeierstrassCurve.Affine.derivation_addX_slope_of_right_constant`: when the second point
+  has constant coordinates for the derivation, translation preserves $`dx / W_Y` without requiring
+  $`W_Y` to be nonzero at that constant point or the $`x`-coordinates of the two points to differ.
+* {forward}`WeierstrassCurve.Affine.derivation_addX_slope`: if $`(x_3, y_3)` is the sum of two
+  points $`(x_1, y_1)` and $`(x_2, y_2)` of $`W/K` at which $`W_Y` does not vanish (when
+  $`x_1 \ne x_2`), then
+  $`D x_3 = W_Y(x_3, y_3) \cdot (W_Y(x_1, y_1)^{-1} \cdot D x_1 + W_Y(x_2, y_2)^{-1} \cdot D x_2)`;
+  when $`W_Y(x_3, y_3)` is nonzero as well,
+  {forward}`WeierstrassCurve.Affine.inv_smul_derivation_addX_slope` divides by it:
+  $`W_Y(x_3, y_3)^{-1} \cdot D x_3 = W_Y(x_1, y_1)^{-1} \cdot D x_1 + W_Y(x_2, y_2)^{-1} \cdot D x_2`.
 
-The last two identities are the additivity of the differential `dx / W_Y`, with and without the
-denominator at the sum cleared. On an elliptic curve `dx / W_Y` is the invariant differential, and
+The last two identities are the additivity of the differential $`dx / W_Y`, with and without the
+denominator at the sum cleared. On an elliptic curve $`dx / W_Y` is the invariant differential, and
 the identity is the computation behind the additivity of its pullback along a sum of morphisms
-(Silverman, *The Arithmetic of Elliptic Curves*, III.5.2); the version for two points of `W⁄K` and
-their sum is in `Affine/Point/Derivation.lean`. Everything is stated for an arbitrary derivation,
-so that it applies to the Kähler differentials of a function field without any further hypothesis.
+(Silverman, _The Arithmetic of Elliptic Curves_, III.5.2); the version for two points of $`W/K` and
+their sum is in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation`.
+Everything is stated for an arbitrary derivation, so that it applies to the Kähler differentials of
+a function field without any further hypothesis.
 
 ## Provenance
 
-The identity for two points with distinct `x`-coordinates generalises the computation
-`kaehlerD_addPullback_x_eq_one_add_smul_omega` of `HasseWeil/RouteBGeneral.lean` in
-[AINTLIB](https://github.com/CBirkbeck/AINTLIB) (commit `513e83879e2f8cbc626eb9e04d660e92be16ccba`,
-Apache 2.0), where the first point is the generic point of the curve and the second its image under
-an endomorphism, from the Kähler differential to an arbitrary derivation.
+The identity for two points with distinct $`x`-coordinates generalises the computation
+[kaehlerD\_addPullback\_x\_eq\_one\_add\_smul\_omega][RouteBGeneral-334] of
+[HasseWeil/RouteBGeneral.lean][RouteBGeneral] in
+[AINTLIB](https://github.com/CBirkbeck/AINTLIB) (commit
+[513e83879e2f8cbc626eb9e04d660e92be16ccba][AINTLIB-513e838], Apache 2.0), where the first point is
+the generic point of the curve and the second its image under an endomorphism, from the Kähler
+differential to an arbitrary derivation.
+
+[RouteBGeneral]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/RouteBGeneral.lean
+[RouteBGeneral-334]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/RouteBGeneral.lean#L334
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
 -/
 
 public section
@@ -63,8 +78,8 @@ namespace WeierstrassCurve.Affine
 /-! ### The coefficient identities
 
 The coefficient identities are between elements of the base field: they are the coefficients of
-`D x₁` and `D x₂` in the derivation of the sum's `x`-coordinate, computed by the chain rule from
-the addition formulae, compared with the coefficients in `derivation_addX_slope`. -/
+$`D x_1` and $`D x_2` in the derivation of the sum's $`x`-coordinate, computed by the chain rule
+from the addition formulae, compared with the coefficients in {forward}`derivation_addX_slope`. -/
 
 section coefficients
 
@@ -130,8 +145,9 @@ section CommRing
 variable {R K M : Type*} [CommRing R] [CommRing K] [Algebra R K] [AddCommGroup M] [Module R M]
   [Module K M] {W : WeierstrassCurve R} (D : Derivation R K M)
 
-/-- **The differential of the Weierstrass equation.** At a point `(x, y)` of `W⁄K`, every
-derivation `D` on `K` over `R` satisfies `W_X(x, y) • D x + W_Y(x, y) • D y = 0`. -/
+/-- *The differential of the Weierstrass equation.* At a point $`(x, y)` of {lean}`W⁄K`, every
+derivation {lean}`D` on {lean}`K` over {lean}`R` satisfies
+$`W_X(x, y) \cdot D x + W_Y(x, y) \cdot D y = 0`. -/
 theorem Equation.evalEval_polynomialX_smul_add_evalEval_polynomialY_smul_eq_zero {x y : K}
     (h : (W⁄K).toAffine.Equation x y) :
     (W⁄K).toAffine.polynomialX.evalEval x y • D x +
@@ -143,7 +159,7 @@ theorem Equation.evalEval_polynomialX_smul_add_evalEval_polynomialY_smul_eq_zero
     add_zero] at h0 ⊢
   linear_combination (norm := module) h0
 
-/-- **The chain rule for `W_X`**: `D (W_X(x, y)) = a₁ • D y - (6x + 2a₂) • D x`. -/
+/-- *The chain rule for $`W_X`*: $`D (W_X(x, y)) = a_1 \cdot D y - (6x + 2a_2) \cdot D x`. -/
 @[simp]
 theorem derivation_evalEval_polynomialX (x y : K) :
     D ((W⁄K).toAffine.polynomialX.evalEval x y) =
@@ -154,7 +170,7 @@ theorem derivation_evalEval_polynomialX (x y : K) :
     map_add, Derivation.leibniz, Derivation.map_algebraMap, h2, h3, smul_zero, add_zero]
   module
 
-/-- **The chain rule for `W_Y`**: `D (W_Y(x, y)) = 2 • D y + a₁ • D x`. -/
+/-- *The chain rule for $`W_Y`*: $`D (W_Y(x, y)) = 2 \cdot D y + a_1 \cdot D x`. -/
 @[simp]
 theorem derivation_evalEval_polynomialY (x y : K) :
     D ((W⁄K).toAffine.polynomialY.evalEval x y) = 2 • D y + (W⁄K).toAffine.a₁ • D x := by
@@ -164,7 +180,9 @@ theorem derivation_evalEval_polynomialY (x y : K) :
   module
 
 variable (W) in
-/-- **The chain rule for `addX`**: `D (addX x₁ x₂ ℓ) = (2ℓ + a₁) • D ℓ - D x₁ - D x₂`. -/
+/-- *The chain rule for {name}`addX`*:
+$`D(\operatorname{addX}(x_1, x_2, \mathcal{l})) = (2\mathcal{l} + a_1) \cdot D(\mathcal{l}) - D(x_1) - D(x_2)`.
+-/
 theorem derivation_addX (x₁ x₂ ℓ : K) :
     D ((W⁄K).toAffine.addX x₁ x₂ ℓ) = (2 * ℓ + (W⁄K).toAffine.a₁) • D ℓ - D x₁ - D x₂ := by
   simp only [addX, WeierstrassCurve.baseChange, map_a₁, map_a₂, sq, map_sub, map_add,
@@ -178,8 +196,9 @@ section Field
 variable {R K M : Type*} [CommRing R] [Field K] [Algebra R K] [AddCommGroup M] [Module R M]
   [Module K M] {W : WeierstrassCurve R} (D : Derivation R K M)
 
-/-- **The derivation of the `y`-coordinate is determined by that of the `x`-coordinate**: at a
-point of `W⁄K` where `W_Y` does not vanish, `D y = (-W_X(x, y) / W_Y(x, y)) • D x`. -/
+/-- *The derivation of the {lean}`y`-coordinate is determined by that of the {lean}`x`-coordinate*:
+at a point of {lean}`W⁄K` where $`W_Y` does not vanish, $`D y = (-W_X(x, y) / W_Y(x, y)) \cdot D x`.
+-/
 theorem Equation.derivation_Y_eq_smul_derivation_X {x y : K} (h : (W⁄K).toAffine.Equation x y)
     (hu : (W⁄K).toAffine.polynomialY.evalEval x y ≠ 0) :
     D y = (-(W⁄K).toAffine.polynomialX.evalEval x y / (W⁄K).toAffine.polynomialY.evalEval x y) •
@@ -191,14 +210,15 @@ theorem Equation.derivation_Y_eq_smul_derivation_X {x y : K} (h : (W⁄K).toAffi
   rw [neg_div, neg_smul, div_eq_inv_mul, mul_smul, ← smul_neg, ← e, smul_smul, inv_mul_cancel₀ hu,
     one_smul]
 
-/-- **The chain rule for the chord slope**: for `x₁ ≠ x₂`,
-`D ℓ = (x₁ - x₂)⁻² • ((x₁ - x₂) • (D y₁ - D y₂) - (y₁ - y₂) • (D x₁ - D x₂))`. -/
+/-- *The chain rule for the chord slope*: for $`x_1 \ne x_2`,
+$`D \mathcal{l} = (x_1 - x_2)^{-2} \cdot ((x_1 - x_2) \cdot (D y_1 - D y_2) - (y_1 - y_2) \cdot (D x_1 - D x_2))`.
+-/
 theorem derivation_slope_of_X_ne [DecidableEq K] {x₁ x₂ y₁ y₂ : K} (hx : x₁ ≠ x₂) :
     D ((W⁄K).toAffine.slope x₁ x₂ y₁ y₂) =
       (x₁ - x₂)⁻¹ ^ 2 • ((x₁ - x₂) • (D y₁ - D y₂) - (y₁ - y₂) • (D x₁ - D x₂)) := by
   rw [slope_of_X_ne hx, D.leibniz_div, map_sub, map_sub]
 
-/-- **The chain rule for the tangent slope** `-W_X / W_Y`. At a point which is its own negative
+/-- *The chain rule for the tangent slope* $`-W_X / W_Y`. At a point which is its own negative
 both sides vanish. -/
 theorem derivation_slope_self [DecidableEq K] (x y : K) :
     D ((W⁄K).toAffine.slope x x y y) =
@@ -245,12 +265,12 @@ private theorem derivation_addX_slope_of_Y_ne [DecidableEq K] {x y : K}
     evalEval_polynomialY ((W⁄K).toAffine.addX _ _ _)]
   linear_combination (norm := module) c • D x
 
-/-- **The derivation of the `x`-coordinate of a sum of points.** Let `(x₁, y₁)` and `(x₂, y₂)` be
-points of `W⁄K` whose sum `(x₃, y₃)` is affine, at both of which `W_Y = 2Y + a₁X + a₃` does not
-vanish when `x₁ ≠ x₂` (in the tangent case `x₁ = x₂` it cannot vanish). Then every derivation `D`
-on `K` over `R` satisfies
-`D x₃ = W_Y(x₃, y₃) • (W_Y(x₁, y₁)⁻¹ • D x₁ + W_Y(x₂, y₂)⁻¹ • D x₂)`, the additivity of the
-differential `dx / W_Y` with the denominator at the sum cleared. -/
+/-- *The derivation of the $`x`-coordinate of a sum of points.* Let $`(x_1, y_1)` and $`(x_2, y_2)`
+be points of {lean}`W⁄K` whose sum $`(x_3, y_3)` is affine, at both of which
+$`W_Y = 2Y + a_1X + a_3` does not vanish when $`x_1 \ne x_2` (in the tangent case $`x_1 = x_2` it
+cannot vanish). Then every derivation {lean}`D` on {lean}`K` over {lean}`R` satisfies
+$`D x_3 = W_Y(x_3, y_3) \cdot (W_Y(x_1, y_1)^{-1} \cdot D x_1 + W_Y(x_2, y_2)^{-1} \cdot D x_2)`,
+the additivity of the differential $`dx / W_Y` with the denominator at the sum cleared. -/
 theorem derivation_addX_slope [DecidableEq K] {x₁ x₂ y₁ y₂ : K} (h₁ : (W⁄K).toAffine.Equation x₁ y₁)
     (h₂ : (W⁄K).toAffine.Equation x₂ y₂) (hxy : ¬(x₁ = x₂ ∧ y₁ = (W⁄K).toAffine.negY x₂ y₂))
     (hu₁ : x₁ ≠ x₂ → (W⁄K).toAffine.polynomialY.evalEval x₁ y₁ ≠ 0)
@@ -266,10 +286,10 @@ theorem derivation_addX_slope [DecidableEq K] {x₁ x₂ y₁ y₂ : K} (h₁ : 
     exact derivation_addX_slope_of_Y_ne D h₁ fun hy ↦ hxy ⟨rfl, hy⟩
   · exact derivation_addX_slope_of_X_ne D h₁ h₂ hx (hu₁ hx) (hu₂ hx)
 
-/-- **Translating by a constant point preserves `dx / W_Y`.** If the second point has constant
-coordinates for `D`, the differential of the sum's `x`-coordinate depends only on the first
-point. No nonvanishing hypothesis on `W_Y` at the constant point is needed, and when the two
-points have the same `x`-coordinate both sides vanish. -/
+/-- *Translating by a constant point preserves $`dx / W_Y`.* If the second point has constant
+coordinates for {lean}`D`, the differential of the sum's $`x`-coordinate depends only on the first
+point. No nonvanishing hypothesis on $`W_Y` at the constant point is needed, and when the two
+points have the same $`x`-coordinate both sides vanish. -/
 theorem derivation_addX_slope_of_right_constant [DecidableEq K] {x₁ x₂ y₁ y₂ : K}
     (h₁ : (W⁄K).toAffine.Equation x₁ y₁) (h₂ : (W⁄K).toAffine.Equation x₂ y₂)
     (hu₁ : x₁ ≠ x₂ → (W⁄K).toAffine.polynomialY.evalEval x₁ y₁ ≠ 0)
@@ -289,9 +309,10 @@ theorem derivation_addX_slope_of_right_constant [DecidableEq K] {x₁ x₂ y₁ 
     h₁.derivation_Y_eq_smul_derivation_X D (hu₁ hx), hx₂, hy₂, slope_of_X_ne hx]
   linear_combination (norm := module) c₁ • D x₁
 
-/-- **The differential `dx / W_Y` is additive**: under the hypotheses of `derivation_addX_slope`,
-if `W_Y` does not vanish at the sum either, then
-`W_Y(x₃, y₃)⁻¹ • D x₃ = W_Y(x₁, y₁)⁻¹ • D x₁ + W_Y(x₂, y₂)⁻¹ • D x₂`. -/
+/-- *The differential $`dx / W_Y` is additive*: under the hypotheses of
+{name}`derivation_addX_slope`, if $`W_Y` does not vanish at the sum either, then
+$`W_Y(x_3, y_3)^{-1} \cdot D x_3 = W_Y(x_1, y_1)^{-1} \cdot D x_1 + W_Y(x_2, y_2)^{-1} \cdot D x_2`.
+-/
 theorem inv_smul_derivation_addX_slope [DecidableEq K] {x₁ x₂ y₁ y₂ : K}
     (h₁ : (W⁄K).toAffine.Equation x₁ y₁) (h₂ : (W⁄K).toAffine.Equation x₂ y₂)
     (hxy : ¬(x₁ = x₂ ∧ y₁ = (W⁄K).toAffine.negY x₂ y₂))

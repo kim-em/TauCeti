@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible
 public import TauCeti.AlgebraicGeometry.LineBundle.Germ
 public import TauCeti.AlgebraicGeometry.Modules.Stalk
 
+set_option doc.verso true
+
 /-!
 # Rational sections with prescribed poles
 
 An isomorphism from an effective Cartier ideal to a line bundle produces a rational section
-of that bundle. The section is the image of the section `1` on the complement of the divisor.
+of that bundle. The section is the image of the section $`1` on the complement of the divisor.
 A regular function clears its poles precisely where the function belongs to the ideal. On an
-affine open with equation `a`, multiplying the rational section by `a` gives a frame of the
+affine open with equation $`a`, multiplying the rational section by $`a` gives a frame of the
 bundle, so the divisor of the rational section is the negative of the effective Cartier divisor,
 with its multiplicities.
 
-The construction follows the Cartier-denominator description of top forms in
-[QPainleve, Modules/Differentials/Divisor.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Modules/Differentials/Divisor.lean)
+The construction follows the Cartier-denominator description of top forms in [QPainleve,
+Modules/Differentials/Divisor.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Modules/Differentials/Divisor.lean)
 (Apache-2.0), applied here to an arbitrary invertible sheaf.
 -/
 
@@ -38,15 +40,15 @@ variable {X : Scheme.{u}} [IsIntegral X] {I : X.IdealSheafData} {L : X.Modules}
 
 namespace IsEffectiveCartier
 
-/-- The rational section of `L` given by the image of `1` away from the support of the
-effective Cartier ideal `I`, under a specified isomorphism `I ≅ L`. -/
+/-- The rational section of {lean}`L` given by the image of $`1` away from the support of the
+effective Cartier ideal {lean}`I`, under a specified isomorphism $`I \cong L`. -/
 def rationalSection (hI : I.IsEffectiveCartier) (e : I.sheaf ≅ L) :
     L.presheaf.stalk (genericPoint X) :=
   L.presheaf.germ I.support.compl (genericPoint X) hI.genericPoint_notMem_support
     (e.hom.app I.support.compl
       (I.sectionMk 1 ((I.one_mem_sections_iff_le_support_compl _).2 le_rfl)))
 
-/-- The germ of an ideal section, viewed in `L`, is its image as a rational function times
+/-- The germ of an ideal section, viewed in {lean}`L`, is its image as a rational function times
 the rational section. -/
 @[simp]
 theorem germ_hom_eq_smul_rationalSection (hI : I.IsEffectiveCartier) (e : I.sheaf ≅ L)
@@ -78,10 +80,10 @@ theorem germ_hom_eq_smul_rationalSection (hI : I.IsEffectiveCartier) (e : I.shea
   congr 1
   exact X.presheaf.germ_res_apply i (genericPoint X) hx _
 
-/-- On any open containing the generic point where `1` belongs to `I` (equivalently, any
-nonempty open disjoint from the support of `I`), the germ of `e (sectionMk 1)` is the rational
-section. In particular, on `I.support.compl` this is the defining equation of
-`rationalSection`. -/
+/-- On any open containing the generic point where $`1` belongs to {lean}`I` (equivalently, any
+nonempty open disjoint from the support of {lean}`I`), the germ of $`e(\operatorname{sectionMk}(1))`
+is the rational section. In particular, on {lean}`I.support.compl` this is the defining equation of
+{name}`rationalSection`. -/
 @[simp]
 theorem germ_hom_app_sectionMk_one (hI : I.IsEffectiveCartier) (e : I.sheaf ≅ L)
     (U : X.Opens) (hx : genericPoint X ∈ U) (h1 : (1 : Γ(X, U)) ∈ I.sections U) :
@@ -141,10 +143,10 @@ theorem rationalSection_mem_range_germ_iff
     hI.mem_sections_iff_exists_germ_eq_smul_rationalSection e]
   simp only [map_one, one_smul, Set.mem_range]
 
-/-- On a nonempty open where a nonzero regular function `a` belongs to the Cartier ideal,
-the rational section is the germ of `e (sectionMk a)` divided by `a`. On an affine open where
-`a` generates `I`, `e (sectionMk a)` is a frame of `L`
-(`Scheme.IdealSheafData.bijective_smul_hom_app_sectionMk`). -/
+/-- On a nonempty open where a nonzero regular function {lean}`a` belongs to the Cartier ideal, the
+rational section is the germ of $`e(\operatorname{sectionMk}(a))` divided by {lean}`a`. On an affine
+open where {lean}`a` generates {lean}`I`, $`e(\operatorname{sectionMk}(a))` is a frame of {lean}`L`
+({name}`Scheme.IdealSheafData.bijective_smul_hom_app_sectionMk`). -/
 theorem rationalSection_eq_inv_smul_germ_sectionMk
     (hI : I.IsEffectiveCartier) (e : I.sheaf ≅ L) (U : X.Opens) [Nonempty U]
     {a : Γ(X, U)} (ha : a ≠ 0) (haI : a ∈ I.sections U) :

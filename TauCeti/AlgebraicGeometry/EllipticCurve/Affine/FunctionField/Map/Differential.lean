@@ -7,34 +7,38 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.InvariantDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kähler differentials of a Weierstrass function field under base change
 
-For a field homomorphism `f : F →+* K`, the embedding `FunctionField.map W f : F(W) → K(W.map f)`
-and `f` form a commuting square, so Mathlib's functorial map on Kähler differentials gives a
-semilinear map
+For a field homomorphism $`f` from $`F` to $`K`, the embedding
+{name (full := WeierstrassCurve.Affine.FunctionField.map)}`FunctionField.map`
+$`W\,f : F(W) \to K(W.\operatorname{map} f)` and $`f` form a commuting square, so Mathlib's
+functorial map on Kähler differentials gives a semilinear map
 
-```text
+```
   Ω[F(W)/F] ──▸ Ω[K(W.map f)/K].
 ```
 
-It sends the invariant differential of `W` to that of `W.map f`. Since the invariant differential
-is a basis, this map reflects zero.
+It sends the invariant differential of $`W` to that of $`W.\operatorname{map} f`. Since the
+invariant differential is a basis, this map reflects zero.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.FunctionField.mapDifferential`: the semilinear map on differentials
-  induced by base change of a Weierstrass function field.
+* {forward}`WeierstrassCurve.Affine.FunctionField.mapDifferential`: the semilinear map on
+  differentials induced by base change of a Weierstrass function field.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.FunctionField.mapDifferential_D`: it sends `d z` to `d` of the image
-  of `z`.
-* `WeierstrassCurve.Affine.FunctionField.mapDifferential_invariantDifferential`: base change carries
-  the invariant differential to the invariant differential.
-* `WeierstrassCurve.Affine.FunctionField.mapDifferential_eq_zero_iff`: for an elliptic curve,
-  base change of differentials reflects zero.
+* {forward}`WeierstrassCurve.Affine.FunctionField.mapDifferential_D`: it sends $`dz` to $`d` of the
+  image of $`z`.
+* {forward}`WeierstrassCurve.Affine.FunctionField.mapDifferential_invariantDifferential`: base
+  change carries the invariant differential to the invariant differential.
+* {forward}`WeierstrassCurve.Affine.FunctionField.mapDifferential_eq_zero_iff`: for an elliptic
+  curve, base change of differentials reflects zero.
 
 No material is copied from an external formalisation.
 -/
@@ -45,9 +49,9 @@ namespace WeierstrassCurve.Affine.FunctionField
 
 variable {F K : Type*} [Field F] [Field K]
 
-/-- **The map on Kähler differentials induced by field base change.** For `f : F →+* K`, this is
-the semilinear map `Ω[F(W)/F] → Ω[K(W.map f)/K]` induced by the commuting square formed by `f`
-and `FunctionField.map W f`. -/
+/-- *The map on Kähler differentials induced by field base change.* For {lean}`f : F →+* K`, this is
+the semilinear map $`\Omega[F(W)/F] \to \Omega[K(W_f)/K]`, where $`W_f` is the base change of $`W`
+along $`f` induced by the commuting square formed by {lean}`f` and {lean}`FunctionField.map W f`. -/
 noncomputable def mapDifferential (W : WeierstrassCurve.Affine F) (f : F →+* K) :
     KaehlerDifferential F W.FunctionField →ₛₗ[FunctionField.map W f]
       KaehlerDifferential K (W.map f).FunctionField := by
@@ -74,7 +78,7 @@ noncomputable def mapDifferential (W : WeierstrassCurve.Affine F) (f : F →+* K
         rw [LinearMap.map_smul, ← IsScalarTower.algebraMap_smul (W.map f).FunctionField c,
           RingHom.algebraMap_toAlgebra] }
 
-/-- Base change of differentials sends `d z` to the differential of the image of `z`. -/
+/-- Base change of differentials sends $`dz` to the differential of the image of {lean}`z`. -/
 @[simp]
 theorem mapDifferential_D (W : WeierstrassCurve.Affine F) (f : F →+* K)
     (z : W.FunctionField) :
@@ -82,7 +86,7 @@ theorem mapDifferential_D (W : WeierstrassCurve.Affine F) (f : F →+* K)
       KaehlerDifferential.D K (W.map f).FunctionField (FunctionField.map W f z) := by
   simp [mapDifferential, KaehlerDifferential.map_D, RingHom.algebraMap_toAlgebra]
 
-/-- Base change carries the denominator `2y + a₁x + a₃` of the invariant differential to the
+/-- Base change carries the denominator $`2y + a_1x + a_3` of the invariant differential to the
 corresponding denominator on the base-changed curve. -/
 @[simp]
 theorem map_invariantDifferentialDenom (W : WeierstrassCurve.Affine F) (f : F →+* K) :
@@ -90,7 +94,7 @@ theorem map_invariantDifferentialDenom (W : WeierstrassCurve.Affine F) (f : F �
       invariantDifferentialDenom (W.map f) := by
   simp [invariantDifferentialDenom_def, map_ofNat]
 
-/-- **Base change carries the invariant differential to the invariant differential.** -/
+/-- *Base change carries the invariant differential to the invariant differential.* -/
 @[simp]
 theorem mapDifferential_invariantDifferential (W : WeierstrassCurve.Affine F) (f : F →+* K) :
     mapDifferential W f (invariantDifferential W) =
@@ -99,9 +103,9 @@ theorem mapDifferential_invariantDifferential (W : WeierstrassCurve.Affine F) (f
   rw [(mapDifferential W f).map_smulₛₗ, mapDifferential_D]
   simp
 
-/-- **Base change of differentials reflects zero for an elliptic function field.** The invariant
-differential is a basis on both curves, and the coefficient embedding `FunctionField.map W f` is
-injective. -/
+/-- *Base change of differentials reflects zero for an elliptic function field.* The invariant
+differential is a basis on both curves, and the coefficient embedding {lean}`FunctionField.map W f`
+is injective. -/
 theorem mapDifferential_eq_zero_iff (W : WeierstrassCurve.Affine F) [W.IsElliptic]
     (f : F →+* K) (η : KaehlerDifferential F W.FunctionField) :
     mapDifferential W f η = 0 ↔ η = 0 := by

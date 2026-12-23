@@ -6,38 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions on the affine curve with a pole of order at most three
 
-Let `W` be a Weierstrass curve over a field `F`, with coordinate ring `R[W]` and coordinate
-functions `x` and `y`. Every element of `R[W]` is `p(x) + q(x) y` for polynomials `p` and `q`, and
-at the place at infinity the two summands have pole orders `2 deg p` and `2 deg q + 3`, of
-different parities. So the pole orders of the elements of `R[W]` are `0, 2, 3, 4, …`, and the
+Let $`W` be a Weierstrass curve over a field $`F`, with coordinate ring $`R[W]` and coordinate
+functions $`x` and $`y`. Every element of $`R[W]` is $`p(x) + q(x) y` for polynomials $`p` and $`q`,
+and at the place at infinity the two summands have pole orders $`2 \deg p` and $`2 \deg q + 3`, of
+different parities. So the pole orders of the elements of $`R[W]` are $`0, 2, 3, 4, \ldots`, and the
 elements of small pole order are explicit:
 
 * an element with a pole at infinity has a pole of order at least two;
-* an element with a pole of order less than three is `αx + β`;
-* an element with a pole of order at most three is `γy + αx + β`.
+* an element with a pole of order less than three is $`\alpha x + \beta`;
+* an element with a pole of order at most three is $`\gamma y + \alpha x + \beta`.
 
-These are the computations `L(2O) = ⟨1, x⟩` and `L(3O) = ⟨1, x, y⟩` behind the proof that an
-isomorphism of elliptic curves fixing the point at infinity is a change of variables. They are
-stated for any valuation `v` of the function field that is trivial on `F` and gives `x` a pole,
-so that they apply to a valuation transported along a map of function fields before that map is
-known to identify the places at infinity. For the place at infinity itself and an elliptic curve,
-the spaces `L(n · O)` are computed in full in `Affine/FunctionField/Genus.lean`.
+These are the computations $`L(2O) = \langle1, x\rangle` and $`L(3O) = \langle1, x, y\rangle` behind
+the proof that an isomorphism of elliptic curves fixing the point at infinity is a change of
+variables. They are stated for any valuation $`v` of the function field that is trivial on $`F` and
+gives $`x` a pole, so that they apply to a valuation transported along a map of function fields
+before that map is known to identify the places at infinity. For the place at infinity itself and an
+elliptic curve, the spaces $`L(n \cdot O)` are computed in full in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Genus`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.val_mk_Y_lt_val_X_sq`: `v y < (v x) ^ 2`.
-* `WeierstrassCurve.Affine.val_X_le_of_one_lt`: `1 < v z` implies `v x ≤ v z`.
-* `WeierstrassCurve.Affine.exists_eq_of_val_lt_val_mk_Y`: `v z < v y` implies `z = αx + β`.
-* `WeierstrassCurve.Affine.exists_eq_of_val_le_val_mk_Y`: `v z ≤ v y` implies
-  `z = γy + αx + β`.
+* {forward}`WeierstrassCurve.Affine.val_mk_Y_lt_val_X_sq`: $`v y < (v x)^2`.
+* {forward}`WeierstrassCurve.Affine.val_X_le_of_one_lt`: $`1 < v z` implies $`v x \le v z`.
+* {forward}`WeierstrassCurve.Affine.exists_eq_of_val_lt_val_mk_Y`: $`v z < v y` implies
+  $`z = \alpha x + \beta`.
+* {forward}`WeierstrassCurve.Affine.exists_eq_of_val_le_val_mk_Y`: $`v z \le v y` implies
+  $`z = \gamma y + \alpha x + \beta`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], the proof of III.3.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], the proof of III.3.1.
 -/
 
 public section
@@ -50,7 +55,7 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] {W : WeierstrassCurve.Affine F}
 
-/-- A polynomial of degree at most one in `x` is `αx + β` in the coordinate ring. -/
+/-- A polynomial of degree at most one in $`x` is $`\alpha x + \beta` in the coordinate ring. -/
 private theorem smul_one_eq_of_natDegree_le_one {p : F[X]} (hp : p.natDegree ≤ 1) :
     p • (1 : W.CoordinateRing) = algebraMap F W.CoordinateRing (p.coeff 1) *
       AdjoinRoot.of W.polynomial Polynomial.X + algebraMap F W.CoordinateRing (p.coeff 0) := by
@@ -64,8 +69,9 @@ variable {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
 
 include hx
 
-/-- The value of `p(x) + q(x) y`, for polynomials `p` and `q`: the larger of `(v x) ^ deg p` and
-`(v x) ^ deg q · v y`, a summand being dropped when its polynomial vanishes. -/
+/-- The value of $`p(x) + q(x) y`, for polynomials {lean}`p` and {lean}`q`: the larger of
+$`(v x)^{\deg p}` and $`(v x)^{\deg q} \cdot v y`, a summand being dropped when its polynomial
+vanishes. -/
 private theorem val_smul_one_add_smul_mk_Y (p q : F[X]) :
     v (algebraMap W.CoordinateRing W.FunctionField (p • 1 + q • CoordinateRing.mk W Y)) =
       max (v (algebraMap F[X] W.FunctionField p))
@@ -77,8 +83,8 @@ private theorem val_smul_one_add_smul_mk_Y (p q : F[X]) :
     ← IsScalarTower.algebraMap_apply F[X] W.CoordinateRing W.FunctionField,
     ← IsScalarTower.algebraMap_apply F[X] W.CoordinateRing W.FunctionField]
 
-/-- **`y` has a pole of order less than twice that of `x`**: `v y < (v x) ^ 2`, since
-`(v y) ^ 2 = (v x) ^ 3`. -/
+/-- *$`y` has a pole of order less than twice that of $`x`*: $`v y < (v x)^2`, since
+$`(v y)^2 = (v x)^3`. -/
 theorem val_mk_Y_lt_val_X_sq :
     v (algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y))
       < v (algebraMap F[X] W.FunctionField Polynomial.X) ^ 2 := by
@@ -86,14 +92,14 @@ theorem val_mk_Y_lt_val_X_sq :
   rw [val_mk_Y_sq v hx, ← pow_mul]
   exact pow_lt_pow_right₀ hx (by norm_num)
 
-/-- A nonzero polynomial in `x` whose value is less than `(v x) ^ 2` has degree at most one. -/
+/-- A nonzero polynomial in $`x` whose value is less than $`(v x)^2` has degree at most one. -/
 private theorem natDegree_le_one_of_val_lt {p : F[X]} (hp : p ≠ 0)
     (h : v (algebraMap F[X] W.FunctionField p)
       < v (algebraMap F[X] W.FunctionField Polynomial.X) ^ 2) : p.natDegree ≤ 1 := by
   rw [val_algebraMap_eq_pow_natDegree v hx hp, pow_lt_pow_iff_right₀ hx] at h
   omega
 
-/-- The value of `q y`, for a nonzero polynomial `q`, is at least that of `y`. -/
+/-- The value of $`q y`, for a nonzero polynomial {lean}`q`, is at least that of $`y`. -/
 private theorem val_mk_Y_le_mul {q : F[X]} (hq : q ≠ 0) :
     v (algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y))
       ≤ v (algebraMap F[X] W.FunctionField q) *
@@ -101,8 +107,8 @@ private theorem val_mk_Y_le_mul {q : F[X]} (hq : q ≠ 0) :
   rw [val_algebraMap_eq_pow_natDegree v hx hq]
   exact le_mul_of_one_le_left zero_le (one_le_pow₀ hx.le)
 
-/-- **No function on the affine curve has a pole of order one at infinity**: if `z` has a pole,
-its pole is at least that of `x`. -/
+/-- *No function on the affine curve has a pole of order one at infinity*: if {lean}`z` has a pole,
+its pole is at least that of $`x`. -/
 theorem val_X_le_of_one_lt {z : W.CoordinateRing}
     (hz : 1 < v (algebraMap W.CoordinateRing W.FunctionField z)) :
     v (algebraMap F[X] W.FunctionField Polynomial.X)
@@ -119,8 +125,8 @@ theorem val_X_le_of_one_lt {z : W.CoordinateRing}
     exact hz.false
   · exact (val_X_lt_val_mk_Y v hx).le.trans ((val_mk_Y_le_mul v hx hq).trans (le_max_right _ _))
 
-/-- **A function on the affine curve with a pole of order less than three is `αx + β`**: if
-`v z < v y`, then `z = αx + β` for constants `α` and `β`. -/
+/-- *A function on the affine curve with a pole of order less than three is $`\alpha x + \beta`*: if
+$`v z < v y`, then $`z = \alpha x + \beta` for constants $`\alpha` and $`\beta`. -/
 theorem exists_eq_of_val_lt_val_mk_Y {z : W.CoordinateRing}
     (hz : v (algebraMap W.CoordinateRing W.FunctionField z)
       < v (algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y))) :
@@ -139,8 +145,9 @@ theorem exists_eq_of_val_lt_val_mk_Y {z : W.CoordinateRing}
     (((le_max_left _ _).trans_lt hz).trans (val_mk_Y_lt_val_X_sq v hx))
   exact ⟨_, _, smul_one_eq_of_natDegree_le_one hp'⟩
 
-/-- **A function on the affine curve with a pole of order at most three is `γy + αx + β`**: if
-`v z ≤ v y`, then `z = γy + αx + β` for constants `α`, `β` and `γ`. -/
+/-- *A function on the affine curve with a pole of order at most three is
+$`\gamma y + \alpha x + \beta`*: if $`v z \le v y`, then $`z = \gamma y + \alpha x + \beta` for
+constants $`\alpha`, $`\beta` and $`\gamma`. -/
 theorem exists_eq_of_val_le_val_mk_Y {z : W.CoordinateRing}
     (hz : v (algebraMap W.CoordinateRing W.FunctionField z)
       ≤ v (algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y))) :

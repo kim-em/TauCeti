@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Degree
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Dimension
 import TauCeti.AlgebraicGeometry.IdealSheaf.Rank
 
+set_option doc.verso true
+
 /-!
 # Relative degree of effective Cartier divisors on curves
 

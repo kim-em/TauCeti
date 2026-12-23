@@ -11,45 +11,50 @@ public import TauCeti.FieldTheory.FunctionField.Elliptic.Basic
 import Mathlib.RingTheory.Polynomial.DegreeLT
 -- Proof-only: `algebraMap_smul_eq_mul`, moving `F[X]`-scalars into the function field.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The function field of an elliptic curve has genus one
 
-Let `W` be an elliptic Weierstrass curve over a field `F`, with coordinate functions `x` and `y`
-and place at infinity `O`.  This file computes the Riemann–Roch spaces `L(n · O)` by hand and
-reads off the two invariants of `F(W) / F` that the general theory of function fields needs:
+Let $`W` be an elliptic Weierstrass curve over a field $`F`, with coordinate functions $`x` and $`y`
+and place at infinity $`O`.  This file computes the Riemann–Roch spaces $`L(n \cdot O)` by hand and
+reads off the two invariants of $`F(W) / F` that the general theory of function fields needs:
 
-* `F` is the **exact field of constants** of `F(W)`;
-* `F(W)` has **genus one**, and is therefore an elliptic function field in the sense of
-  `TauCeti.IsEllipticFunctionField`, the place at infinity being rational.
+* $`F` is the *exact field of constants* of $`F(W)`;
+* $`F(W)` has *genus one*, and is therefore an elliptic function field in the sense of
+  {name}`TauCeti.IsEllipticFunctionField`, the place at infinity being rational.
 
-The computation is the classical one.  A function with no pole away from `O` is regular at every
+The computation is the classical one.  A function with no pole away from $`O` is regular at every
 height-one prime of the coordinate ring, which is a Dedekind domain, so it lies in the coordinate
-ring and is `p + q y` for polynomials `p` and `q`.  At infinity the two summands have pole orders
-`2 deg p` and `2 deg q + 3`; these have different parities, so they never cancel, and
+ring and is $`p + q y` for polynomials $`p` and $`q`.  At infinity the two summands have pole orders
+$`2 \deg p` and $`2 \deg q + 3`; these have different parities, so they never cancel, and
 
-`p + q y ∈ L(n · O)` exactly when `2 deg p ≤ n` and `2 deg q + 3 ≤ n`.
+$`p + q y \in L(n \cdot O)` exactly when $`2 \deg p \le n` and $`2 \deg q + 3 \le n`.
 
-Counting the monomials `xⁱ` and `xʲ y` allowed by these bounds gives `ℓ(n · O) = n` for `n ≥ 1`
-and `ℓ(0) = 1`.  The second value says the constants are exact; the first, compared with Riemann's
-theorem in large degree, says the genus is one.  No Riemann–Roch theorem, differential or
-ramification computation is used.
+Counting the monomials $`x^i` and $`x^j y` allowed by these bounds gives
+$`\mathcal{l}(n \cdot O) = n` for $`n \ge 1` and $`\mathcal{l}(0) = 1`. The second value says the
+constants are exact; the first, compared with Riemann's theorem in large degree, says the genus is
+one. No Riemann–Roch theorem, differential or ramification computation is used.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.mem_riemannRochSpace_natCast_zsmul_ofPoint_infinity_iff`: the
-  functions in `L(n · O)` are the `p + q y` with `2 deg p ≤ n` and `2 deg q + 3 ≤ n`.
-* `WeierstrassCurve.Affine.dim_natCast_zsmul_ofPoint_infinity`: `ℓ(n · O) = n` for `n ≥ 1`.
-* `WeierstrassCurve.Affine.isIntegrallyClosedIn_functionField`: `F` is the exact field of
-  constants of `F(W)`.
-* `WeierstrassCurve.Affine.genus_functionField`: **`F(W)` has genus one.**
-* `WeierstrassCurve.Affine.isEllipticFunctionField`: `F(W) / F` is an elliptic function field.
+* {forward}`WeierstrassCurve.Affine.mem_riemannRochSpace_natCast_zsmul_ofPoint_infinity_iff`: the
+  functions in $`L(n \cdot O)` are the $`p + q y` with $`2 \deg p \le n` and $`2 \deg q + 3 \le n`.
+* {forward}`WeierstrassCurve.Affine.dim_natCast_zsmul_ofPoint_infinity`:
+  $`\mathcal{l}(n \cdot O) = n` for $`n \ge 1`.
+* {forward}`WeierstrassCurve.Affine.isIntegrallyClosedIn_functionField`: $`F` is the exact field of
+  constants of $`F(W)`.
+* {forward}`WeierstrassCurve.Affine.genus_functionField`: *$`F(W)` has genus one.*
+* {forward}`WeierstrassCurve.Affine.isEllipticFunctionField`: $`F(W) / F` is an elliptic function
+  field.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 1.4.15, Theorem 1.4.17 and Proposition 6.1.3.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Section III.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Section III.3.
 -/
 
 public section
@@ -67,7 +72,8 @@ variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 section PoleOrder
 
 open scoped Classical in
-/-- The value at infinity of `q y` for a nonzero polynomial `q`: a pole of order `2 deg q + 3`. -/
+/-- The value at infinity of $`q y` for a nonzero polynomial {lean}`q`: a pole of order
+$`2 \deg q + 3`. -/
 private theorem infinityPlace_algebraMap_mul_mk_Y {q : F[X]} (hq : q ≠ 0) :
     W.infinityPlace (algebraMap F[X] W.FunctionField q *
         algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y)) =
@@ -75,9 +81,9 @@ private theorem infinityPlace_algebraMap_mul_mk_Y {q : F[X]} (hq : q ≠ 0) :
   rw [map_mul, infinityPlace_algebraMap_polynomial W hq, infinityPlace.mk_Y, ← WithZero.exp_add]
 
 open scoped Classical in
-/-- **The pole order at infinity of `p + q y`**: it is at most `n` exactly when `2 deg p ≤ n`
-and `2 deg q + 3 ≤ n`.  The two summands have pole orders of different parities, so the value of
-the sum is the larger of the two values. -/
+/-- *The pole order at infinity of $`p + q y`*: it is at most {lean}`n` exactly when
+$`2 \deg p \le n` and $`2 \deg q + 3 \le n`. The two summands have pole orders of different
+parities, so the value of the sum is the larger of the two values. -/
 private theorem infinityPlace_add_mul_mk_Y_le_exp_iff (p q : F[X]) (n : ℕ) :
     W.infinityPlace (algebraMap F[X] W.FunctionField p + algebraMap F[X] W.FunctionField q *
         algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y)) ≤
@@ -104,10 +110,10 @@ private theorem infinityPlace_add_mul_mk_Y_le_exp_iff (p q : F[X]) (n : ℕ) :
 
 end PoleOrder
 
-/-! ### The monomials `xⁱ` and `xʲ y` -/
+/-! ### The monomials $`x^i` and $`x^j y` -/
 
-/-- The `F`-linear map `(p, q) ↦ p + q y` on pairs of polynomials of degree less than `a` and
-less than `b`. -/
+/-- The {lean}`F`-linear map $`(p, q) \mapsto p + q y` on pairs of polynomials of degree less than
+{lean}`a` and less than {lean}`b`. -/
 private noncomputable def addMulMkY (a b : ℕ) :
     degreeLT F a × degreeLT F b →ₗ[F] W.FunctionField :=
   (((Algebra.linearMap F[X] W.FunctionField).restrictScalars F).comp
@@ -122,14 +128,15 @@ private theorem addMulMkY_apply (a b : ℕ) (pq : degreeLT F a × degreeLT F b) 
         algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y) :=
   (rfl)
 
-/-- The image of `p • 1 + q • Y` in the function field is `p + q y`. -/
+/-- The image of $`p \cdot 1 + q \cdot Y` in the function field is $`p + q y`. -/
 private theorem algebraMap_smul_one_add_smul_mk_Y (p q : F[X]) :
     algebraMap W.CoordinateRing W.FunctionField (p • 1 + q • CoordinateRing.mk W Y) =
       algebraMap F[X] W.FunctionField p + algebraMap F[X] W.FunctionField q *
         algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y) := by
   rw [map_add, algebraMap_smul_eq_mul, algebraMap_smul_eq_mul, map_one, mul_one]
 
-/-- `p + q y = 0` forces `p = q = 0`: `{1, y}` is a basis of the coordinate ring over `F[X]`. -/
+/-- $`p + q y = 0` forces $`p = q = 0`: $`\{1, y\}` is a basis of the coordinate ring over $`F[X]`.
+-/
 private theorem addMulMkY_injective (a b : ℕ) : Function.Injective (addMulMkY W a b) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   rintro ⟨⟨p, hp⟩, ⟨q, hq⟩⟩ h
@@ -138,16 +145,17 @@ private theorem addMulMkY_injective (a b : ℕ) : Function.Injective (addMulMkY 
     ((map_eq_zero_iff _ (IsFractionRing.injective W.CoordinateRing W.FunctionField)).mp h)
   rfl
 
-/-! ### The Riemann–Roch spaces `L(n · O)` -/
+/-! ### The Riemann–Roch spaces $`L(n \cdot O)` -/
 
 section RiemannRochSpace
 
 variable [W.IsElliptic]
 
-/-- **The Riemann–Roch spaces at infinity of an elliptic curve**: for `n : ℕ`, a function lies
-in `L(n · O)` exactly when it is `p + q y` for polynomials `p` and `q` with `2 deg p ≤ n` and
-`2 deg q + 3 ≤ n` (the latter read as vacuous when `q = 0`).  So `L(n · O)` is spanned by the
-monomials `xⁱ` with `2i ≤ n` and `xʲ y` with `2j + 3 ≤ n`. -/
+/-- *The Riemann–Roch spaces at infinity of an elliptic curve*: for $`n : \mathbb{N}`, a function
+lies in $`L(n \cdot O)` exactly when it is $`p + q y` for polynomials $`p` and $`q` with
+$`2 \deg p \le n` and $`2 \deg q + 3 \le n` (the latter read as vacuous when $`q = 0`). So
+$`L(n \cdot O)` is spanned by the monomials $`x^i` with $`2i \le n` and $`x^j y` with
+$`2j + 3 \le n`. -/
 theorem mem_riemannRochSpace_natCast_zsmul_ofPoint_infinity_iff {n : ℕ} {f : W.FunctionField} :
     f ∈ riemannRochSpace ((n : ℤ) • WeilDivisor.ofPoint (Place.infinity W)) ↔
       ∃ p q : F[X], 2 * p.natDegree ≤ n ∧ (q = 0 ∨ 2 * q.natDegree + 3 ≤ n) ∧
@@ -181,8 +189,8 @@ theorem mem_riemannRochSpace_natCast_zsmul_ofPoint_infinity_iff {n : ℕ} {f : W
         ← algebraMap_smul_one_add_smul_mk_Y]
       exact Place.algebraMap_mem_integers_ofPrime F W.FunctionField 𝔭 _
 
-/-- `L(n · O)` is the image of the pairs `(p, q)` with `deg p < n / 2 + 1` and
-`deg q < (n - 1) / 2`. -/
+/-- $`L(n \cdot O)` is the image of the pairs $`(p, q)` with $`\deg p < n / 2 + 1` and
+$`\deg q < (n - 1) / 2`. -/
 private theorem riemannRochSpace_eq_range_addMulMkY (n : ℕ) :
     riemannRochSpace ((n : ℤ) • WeilDivisor.ofPoint (Place.infinity W)) =
       LinearMap.range (addMulMkY W (n / 2 + 1) ((n - 1) / 2)) := by
@@ -204,34 +212,34 @@ private theorem riemannRochSpace_eq_range_addMulMkY (n : ℕ) :
     · simp
     · omega
 
-/-- **`ℓ(n · O)` counted by monomials**: `n / 2 + 1` powers `xⁱ` and `(n - 1) / 2` products
-`xʲ y`.  This is `n` for `n ≥ 1` and `1` for `n = 0`. -/
+/-- *$`\mathcal{l}(n \cdot O)` counted by monomials*: $`n / 2 + 1` powers $`x^i` and $`(n - 1) / 2`
+products $`x^j y`. This is {lean}`n` for $`n \ge 1` and $`1` for $`n = 0`. -/
 private theorem dim_natCast_zsmul_ofPoint_infinity_eq_add (n : ℕ) :
     Divisor.dim ((n : ℤ) • WeilDivisor.ofPoint (Place.infinity W)) = n / 2 + 1 + (n - 1) / 2 := by
   rw [Divisor.dim_def, riemannRochSpace_eq_range_addMulMkY,
     LinearMap.finrank_range_of_inj (addMulMkY_injective W _ _),
     Module.finrank_eq_card_basis (degreeLT.basisProd F _ _), Fintype.card_fin]
 
-/-- **The Riemann–Roch spaces at infinity of an elliptic curve have dimension `n`**:
-`ℓ(n · O) = n` for `n ≥ 1`.  This is the genus-one ladder
-`TauCeti.Divisor.dim_natCast_zsmul_ofPoint_of_genus_eq_one` at the rational place `O` of `F(W)`,
-but it does not depend on the genus: it is the input from which `genus_functionField` computes
-the genus. -/
+/-- *The Riemann–Roch spaces at infinity of an elliptic curve have dimension {lean}`n`*:
+$`\mathcal{l}(n \cdot O) = n` for $`n \ge 1`. This is the genus-one ladder
+{name}`TauCeti.Divisor.dim_natCast_zsmul_ofPoint_of_genus_eq_one` at the rational place $`O` of
+$`F(W)`, but it does not depend on the genus: it is the input from which
+{forward}`genus_functionField` computes the genus. -/
 theorem dim_natCast_zsmul_ofPoint_infinity {n : ℕ} (hn : 1 ≤ n) :
     Divisor.dim ((n : ℤ) • WeilDivisor.ofPoint (Place.infinity W)) = n := by
   rw [dim_natCast_zsmul_ofPoint_infinity_eq_add]
   omega
 
-/-- **`F` is the exact field of constants of the function field of an elliptic curve**: the
-functions without poles form the one-dimensional space `L(0)`, which is the field of constants. -/
+/-- *{lean}`F` is the exact field of constants of the function field of an elliptic curve*: the
+functions without poles form the one-dimensional space $`L(0)`, which is the field of constants. -/
 theorem isIntegrallyClosedIn_functionField : IsIntegrallyClosedIn F W.FunctionField := by
   rw [isIntegrallyClosedIn_iff_finrank_algebraicClosure_eq_one,
     ← Divisor.dim_zero W.isFunctionField]
   simpa using dim_natCast_zsmul_ofPoint_infinity_eq_add W 0
 
-/-- **The function field of an elliptic curve has genus one.**  Riemann's theorem gives
-`ℓ(D) = deg D + 1 - g` for every divisor of large degree, and at `D = n · O` the left side is `n`
-while `deg D = n`, the place at infinity being rational. -/
+/-- *The function field of an elliptic curve has genus one.* Riemann's theorem gives
+$`\mathcal{l}(D) = \deg D + 1 - g` for every divisor of large degree, and at $`D = n \cdot O` the
+left side is $`n` while $`\deg D = n`, the place at infinity being rational. -/
 @[simp]
 theorem genus_functionField : genus F W.FunctionField = 1 := by
   obtain ⟨c, hc⟩ := exists_forall_dim_eq_degree_add_one_sub_genus W.isFunctionField
@@ -242,7 +250,7 @@ theorem genus_functionField : genus F W.FunctionField = 1 := by
     Divisor.degree_ofPoint, Place.degree_infinity] at h
   omega
 
-/-- **The function field of an elliptic curve is an elliptic function field**: it has genus one,
+/-- *The function field of an elliptic curve is an elliptic function field*: it has genus one,
 and the place at infinity is a divisor of degree one. -/
 theorem isEllipticFunctionField : IsEllipticFunctionField F W.FunctionField :=
   (isEllipticFunctionField_iff_genus_eq_one_and_exists_place_degree_eq_one W.isFunctionField

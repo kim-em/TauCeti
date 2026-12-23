@@ -9,39 +9,45 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Limit
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.XRatFunc
 import Mathlib.Algebra.Polynomial.Homogenize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical height along an isogeny
 
-For a morphism `f : W₁ → W₂` of elliptic curves over a field with a theory of heights, the
+For a morphism $`f : W_1 \to W_2` of elliptic curves over a field with a theory of heights, the
 canonical height scales by the degree:
 
-  `canonicalHeight (f P) = deg f · canonicalHeight P`.
+  $`\operatorname{canonicalHeight}(f(P)) = \deg f \cdot \operatorname{canonicalHeight}(P)`.
 
-The proof has two halves. First, a nonzero `f` is an isogeny `φ`, which acts on the `x`-line
-through the rational function `φ.xRatFunc` of degree `deg f`
-(`TauCeti.Isogeny.degree_eq_max_natDegree_xRatFunc`), so homogenising its numerator and
-denominator in degree `deg f` gives a pair of binary forms computing `x(f P)` from `x(P)`.
+The proof has two halves. First, a nonzero $`f` is an isogeny $`\varphi`, which acts on the
+$`x`-line through its rational function
+{name (full := TauCeti.Isogeny.xRatFunc)}`Isogeny.xRatFunc` of degree $`\deg f`
+({name}`TauCeti.Isogeny.degree_eq_max_natDegree_xRatFunc`), so homogenising its numerator and
+denominator in degree $`\deg f` gives a pair of binary forms computing $`x(f(P))` from $`x(P)`.
 Mathlib's upper bound for heights of values of homogeneous polynomial maps then gives
-`h(f P) ≤ deg f · h(P) + C`, and averaging along multiples gives
-`canonicalHeight (f P) ≤ deg f · canonicalHeight P`. Second, the same inequality for the dual
-`f̂`, whose composite with `f` is multiplication by `deg f`, gives
-`(deg f)² canonicalHeight P = canonicalHeight (f̂ (f P)) ≤ deg f · canonicalHeight (f P)`, the
-reverse inequality.
+$`h(f P) \le \deg f \cdot h(P) + C`, and averaging along multiples gives
+$`\operatorname{canonicalHeight}(f(P)) \le \deg f \cdot \operatorname{canonicalHeight}(P)`. Second,
+the same inequality for the dual $`\hat{f}`, whose composite with $`f` is multiplication by
+$`\deg f`, gives
+$`(\deg f)^2 \operatorname{canonicalHeight}(P) = \operatorname{canonicalHeight}(\hat{f}(f(P))) \le \deg f \cdot \operatorname{canonicalHeight}(f(P))`,
+the reverse inequality.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.exists_naiveHeight_pointMap_le`: `h(f P) ≤ deg f · h(P) + C`.
-* `TauCeti.Isogeny.Hom.canonicalHeight_pointMap`:
-  `canonicalHeight (f P) = deg f · canonicalHeight P`.
-* `TauCeti.Isogeny.Hom.neronTatePairing_pointMap`: polarising, `⟨f P, f Q⟩ = deg f · ⟨P, Q⟩` for
-  the Néron–Tate pairing.
+* {forward}`TauCeti.Isogeny.Hom.exists_naiveHeight_pointMap_le`:
+  $`h(f P) \le \deg f \cdot h(P) + C`.
+* {forward}`TauCeti.Isogeny.Hom.canonicalHeight_pointMap`:
+  $`\operatorname{canonicalHeight}(f(P)) = \deg f \cdot \operatorname{canonicalHeight}(P)`.
+* {forward}`TauCeti.Isogeny.Hom.neronTatePairing_pointMap`: polarising,
+  $`\langle f P, f Q\rangle = \deg f \cdot \langle P, Q\rangle` for the Néron–Tate pairing.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.5.6 (heights along a
-  morphism of projective spaces, whose upper bound is Mathlib's `Height.logHeight_eval_le'`) and
-  VIII.9 (the canonical height).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.5.6 (heights along
+  a morphism of projective spaces, whose upper bound is Mathlib's {name}`Height.logHeight_eval_le'`)
+  and VIII.9 (the canonical height).
 -/
 
 public section
@@ -53,8 +59,8 @@ namespace TauCeti.Isogeny.Hom
 variable {F : Type*} [Field F] [AdmissibleAbsValues F] [DecidableEq F]
   {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **The naïve height grows at most by the degree** along a morphism `f`:
-`h(f P) ≤ deg f · h(P) + C` for a constant `C` depending only on `f`. -/
+/-- *The naïve height grows at most by the degree* along a morphism {lean}`f`:
+$`h(f P) \le \deg f \cdot h(P) + C` for a constant {name}`C` depending only on {lean}`f`. -/
 theorem exists_naiveHeight_pointMap_le (f : Hom W₁ W₂) :
     ∃ C, ∀ P : W₁.Point, (f.pointMap P).naiveHeight ≤ f.degree * P.naiveHeight + C := by
   rcases eq_zero_or_exists_ofIsogeny f with rfl | ⟨φ, rfl⟩
@@ -94,9 +100,9 @@ theorem exists_naiveHeight_pointMap_le (f : Hom W₁ W₂) :
     Point.naiveHeight_eq_logHeight, Point.xRep_some]
   linarith [le_max_left C 0]
 
-/-- **The canonical height grows at most by the degree**:
-`canonicalHeight (f P) ≤ deg f · canonicalHeight P`, the naïve bound divided by `n²` along the
-multiples `n • P`. -/
+/-- *The canonical height grows at most by the degree*:
+$`\operatorname{canonicalHeight}(f(P)) \le \deg f \cdot \operatorname{canonicalHeight}(P)`, the
+naïve bound divided by $`n^2` along the multiples $`n \cdot P`. -/
 private theorem canonicalHeight_pointMap_le (f : Hom W₁ W₂) (P : W₁.Point) :
     (f.pointMap P).canonicalHeight ≤ f.degree * P.canonicalHeight := by
   obtain ⟨C, hC⟩ := f.exists_naiveHeight_pointMap_le
@@ -109,9 +115,9 @@ private theorem canonicalHeight_pointMap_le (f : Hom W₁ W₂) (P : W₁.Point)
   rw [← pointMap_nsmul, mul_div_assoc', ← add_div]
   exact div_le_div_of_nonneg_right (hC (n • P)) (sq_nonneg _)
 
-/-- **The canonical height scales by the degree along a morphism**:
-`canonicalHeight (f P) = deg f · canonicalHeight P`. This includes the zero morphism, which has
-degree `0` and sends every point to `O`. -/
+/-- *The canonical height scales by the degree along a morphism*:
+$`\operatorname{canonicalHeight}(f(P)) = \deg f \cdot \operatorname{canonicalHeight}(P)`. This
+includes the zero morphism, which has degree $`0` and sends every point to $`O`. -/
 @[simp]
 theorem canonicalHeight_pointMap (f : Hom W₁ W₂) (P : W₁.Point) :
     (f.pointMap P).canonicalHeight = f.degree * P.canonicalHeight := by
@@ -126,8 +132,9 @@ theorem canonicalHeight_pointMap (f : Hom W₁ W₂) (P : W₁.Point) :
   refine le_antisymm h₁ (le_of_mul_le_mul_left ?_ hd')
   linarith
 
-/-- **The Néron–Tate pairing scales by the degree along a morphism**:
-`⟨f P, f Q⟩ = deg f · ⟨P, Q⟩`, the polarisation of `canonicalHeight_pointMap`. -/
+/-- *The Néron–Tate pairing scales by the degree along a morphism*:
+$`\langle f P, f Q\rangle = \deg f \cdot \langle P, Q\rangle`, the polarisation of
+{name}`canonicalHeight_pointMap`. -/
 @[simp]
 theorem neronTatePairing_pointMap (f : Hom W₁ W₂) (P Q : W₁.Point) :
     neronTatePairing W₂ (f.pointMap P) (f.pointMap Q) = f.degree * neronTatePairing W₁ P Q := by

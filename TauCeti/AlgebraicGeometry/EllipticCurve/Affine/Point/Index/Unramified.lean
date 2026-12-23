@@ -11,32 +11,36 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Unramified
 import TauCeti.Algebra.Group.Coprime
 -- Proof-only: `𝒪[L]` is Henselian.
 import TauCeti.NumberTheory.LocalField.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The index of `E₀` over an unramified extension
+# The index of $`E_0` over an unramified extension
 
-Let `L/K` be an unramified extension of nonarchimedean local fields, and let `W` be an elliptic
-curve over `K` given by a minimal equation. The valuation of the minimal discriminant bounds the
-index of the subgroup `E₀` of points with nonsingular reduction: it is `v(Δ_min)` at split
-multiplicative reduction and at most `4` otherwise (Kodaira, Néron;
-`WeierstrassCurve.Affine.index_nonsingularReduction_le_four`). Since the base change of `W` to `L`
-stays minimal with the same `v(Δ_min)`
-(`WeierstrassCurve.localMinimalDiscriminantValuation_baseChange_of_isUnramified`), this gives a
-bound on `[E(L) : E₀(L)]` that is independent of the unramified extension `L`, so torsion of
-`E(L)` of prime order beyond that bound has nonsingular reduction, whatever the degree of `L`.
+Let $`L/K` be an unramified extension of nonarchimedean local fields, and let $`W` be an elliptic
+curve over $`K` given by a minimal equation. The valuation of the minimal discriminant bounds the
+index of the subgroup $`E_0` of points with nonsingular reduction: it is $`v(\Delta_{\min})` at
+split multiplicative reduction and at most $`4` otherwise (Kodaira, Néron;
+{name}`WeierstrassCurve.Affine.index_nonsingularReduction_le_four`). Since the base change of $`W`
+to $`L` stays minimal with the same $`v(\Delta_{\min})`
+({name}`WeierstrassCurve.localMinimalDiscriminantValuation_baseChange_of_isUnramified`), this gives
+a bound on $`[E(L) : E_0(L)]` that is independent of the unramified extension $`L`, so torsion of
+$`E(L)` of prime order beyond that bound has nonsingular reduction, whatever the degree of $`L`.
 Over unramified extensions of growing degree this is what puts prescribed torsion points into
-`E₀(L)`.
+$`E_0(L)`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.index_nonsingularReduction_baseChange_le_of_isUnramified`: the index
-  `[E(L) : E₀(L)]` is at most `max 4 v(Δ_min)`, with `v(Δ_min)` computed over `K`.
-* `WeierstrassCurve.Affine.Point.mem_nonsingularReduction_baseChange_of_isUnramified`: points of
-  `W(L)` of prime order `ℓ > max 4 v(Δ_min)` have nonsingular reduction.
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_baseChange_le_of_isUnramified`: the
+  index $`[E(L) : E_0(L)]` is at most $`\max(4, v(\Delta_{\min}))`, with $`v(\Delta_{\min})`
+  computed over $`K`.
+* {forward}`WeierstrassCurve.Affine.Point.mem_nonsingularReduction_baseChange_of_isUnramified`:
+  points of $`W(L)` of prime order $`\ell > \max(4, v(\Delta_{\min}))` have nonsingular reduction.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.5.4 and VII.6.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.5.4 and VII.6.1.
 -/
 
 public section
@@ -50,7 +54,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [IsUnramified K L]
   (W : WeierstrassCurve K) [W.IsElliptic] [IsMinimal 𝒪[K] W]
 
-/-- Over an unramified extension, `E₀(L)` has positive index at most `max 4 v(Δ_min)`. -/
+/-- Over an unramified extension, $`E_0(L)` has positive index at most $`\max(4, v(\Delta_{\min}))`.
+-/
 private theorem index_nonsingularReduction_baseChange_pos_and_le [DecidableEq L] :
     0 < ((W⁄L).toAffine.nonsingularReduction (valuation L)).index ∧
       ((W⁄L).toAffine.nonsingularReduction (valuation L)).index ≤
@@ -72,22 +77,23 @@ private theorem index_nonsingularReduction_baseChange_pos_and_le [DecidableEq L]
   · exact (Affine.index_nonsingularReduction_le_four (valuation L) (W⁄L) h).trans
       (le_max_left _ _)
 
-/-- **The index of `E₀` is bounded uniformly over unramified extensions** (Kodaira, Néron;
-Silverman AEC VII.6.1). Let `W` be an elliptic curve over `K` given by a minimal equation, and let
-`L/K` be unramified. Then the subgroup `E₀(L)` of points of `W(L)` with nonsingular reduction has
-index at most `max 4 v(Δ_min)`, where `v(Δ_min)` is the valuation of the minimal discriminant of
-`W` over `K`: the index is `v(Δ_min)` where the reduction over `L` is split multiplicative and at
-most `4` otherwise. -/
+/-- *The index of $`E_0` is bounded uniformly over unramified extensions* (Kodaira, Néron; Silverman
+AEC VII.6.1). Let {lean}`W` be an elliptic curve over {lean}`K` given by a minimal equation, and let
+$`L/K` be unramified. Then the subgroup $`E_0(L)` of points of $`W(L)` with nonsingular reduction
+has index at most $`\max(4, v(\Delta_{\min}))`, where $`v(\Delta_{\min})` is the valuation of the
+minimal discriminant of {lean}`W` over {lean}`K`: the index is $`v(\Delta_{\min})` where the
+reduction over {lean}`L` is split multiplicative and at most $`4` otherwise. -/
 theorem Affine.index_nonsingularReduction_baseChange_le_of_isUnramified [DecidableEq L] :
     ((W⁄L).toAffine.nonsingularReduction (valuation L)).index ≤
       max 4 (W.localMinimalDiscriminantValuation 𝒪[K]) :=
   (index_nonsingularReduction_baseChange_pos_and_le W).2
 
-/-- **Torsion of large prime order has nonsingular reduction over unramified extensions.** Let `W`
-be an elliptic curve over `K` given by a minimal equation, let `L/K` be unramified, and let `ℓ` be
-a prime larger than `4` and than the valuation of the minimal discriminant of `W` over `K`. Then
-every point of `W(L)` killed by `ℓ` lies in the subgroup `E₀(L)` of points with nonsingular
-reduction, since `ℓ` is prime to the index of `E₀(L)`. -/
+/-- *Torsion of large prime order has nonsingular reduction over unramified extensions.* Let
+{lean}`W` be an elliptic curve over {lean}`K` given by a minimal equation, let $`L/K` be unramified,
+and let {lean}`ℓ` be a prime larger than $`4` and than the valuation of the minimal discriminant of
+{lean}`W` over {lean}`K`. Then every point of $`W(L)` killed by {lean}`ℓ` lies in the subgroup
+$`E_0(L)` of points with nonsingular reduction, since {lean}`ℓ` is prime to the index of $`E_0(L)`.
+-/
 theorem Affine.Point.mem_nonsingularReduction_baseChange_of_isUnramified [DecidableEq L] {ℓ : ℕ}
     (hℓ : ℓ.Prime) (hlt : max 4 (W.localMinimalDiscriminantValuation 𝒪[K]) < ℓ)
     {P : (W⁄L).toAffine.Point} (hP : ℓ • P = 0) :

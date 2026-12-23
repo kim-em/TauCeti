@@ -13,13 +13,15 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Flat
 import TauCeti.AlgebraicGeometry.Curves.Cohomology.Disconnected.Basic
 import TauCeti.AlgebraicGeometry.IdealSheaf.Image.Pullback
 
+set_option doc.verso true
+
 /-!
 # Fixed-degree divisors from fibrewise injective functionals
 
 On a smooth proper family of curves, a functional on a line bundle which is injective on every
 residue-field fibre cuts out a finite flat relative effective Cartier divisor. Its rank at a point
-is the negative of the degree of that line bundle on the fibre. Consequently, a fibrewise
-injective functional whose source has constant degree `-d` supplies an element of `Divᵈ`.
+is the negative of the degree of that line bundle on the fibre. Consequently, a fibrewise injective
+functional whose source has constant degree $`-d` supplies an element of $`\operatorname{Div}^d`.
 The fibres may be disconnected or empty.
 
 The construction uses the actual image ideal of the functional. The native divisor functor's
@@ -27,8 +29,8 @@ base-change map therefore gives the image ideal of the pulled-back functional.
 
 ## References
 
-* The Stacks Project, *Divisors*, Sections 31.14 and 31.18.
-* The Stacks Project, *Picard Schemes of Curves*, Section 44.3.
+* The Stacks Project, _Divisors_, Sections 31.14 and 31.18.
+* The Stacks Project, _Picard Schemes of Curves_, Section 44.3.
 -/
 
 public section
@@ -114,7 +116,7 @@ variable (d : ℕ)
           ((Limits.pullback.fst T.unop.hom f).fiberι t)).obj L) = -(d : ℤ))
 
 /-- On the base change of a smooth proper family of relative dimension one, a fibrewise injective
-line-bundle functional of source fibre degree `-d` cuts out a degree-`d` relative effective
+line-bundle functional of source fibre degree $`-d` cuts out a degree-{lean}`d` relative effective
 Cartier divisor. -/
 def relativeEffectiveCartierDegreeOfFunctional :
     (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.obj T := by
@@ -137,7 +139,7 @@ lemma relativeEffectiveCartierDegreeOfFunctional_val :
       φ.imageIdealSheaf := by
   simp [relativeEffectiveCartierDegreeOfFunctional]
 
-/-- Two functionals cut out the same relative divisor of degree `d` exactly when their source
+/-- Two functionals cut out the same relative divisor of degree {lean}`d` exactly when their source
 line bundles are isomorphic by an isomorphism commuting with the functionals. -/
 theorem relativeEffectiveCartierDegreeOfFunctional_eq_iff
     {L' : InvertibleSheaf (Limits.pullback T.unop.hom f)}

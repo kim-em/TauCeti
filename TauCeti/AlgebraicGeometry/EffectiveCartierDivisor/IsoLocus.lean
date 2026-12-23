@@ -8,31 +8,39 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective Cartier divisors over the iso locus of a morphism
 
-Let `f : X ⟶ Y` be a morphism of schemes and `I` an ideal sheaf on `Y` whose support lies in the
-iso locus `f.isoLocus`, the open of `Y` over which `f` is an isomorphism. Being an effective
-Cartier divisor is local, and near the support `f` is an isomorphism, while away from the support
-both `I` and its inverse image `I.comap f` are the unit ideal. Hence `I` is an effective Cartier
-divisor exactly when `I.comap f` is one. No flatness of `f` is needed, in contrast with the
-general pullback `Scheme.IdealSheafData.IsEffectiveCartier.comap`.
+Let $`f : X \longrightarrow Y` be a morphism of schemes and $`I` an ideal sheaf on $`Y` whose
+support lies in the iso locus {name}`AlgebraicGeometry.Scheme.Hom.isoLocus` of $`f`, the open of
+$`Y` over which $`f` is an isomorphism. Being an effective Cartier divisor is local, and near the
+support $`f` is an isomorphism, while away from the support both $`I` and its inverse image
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.comap` of $`I` along $`f` are the unit ideal. Hence
+$`I` is an effective Cartier divisor exactly when
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.comap` of $`I` along $`f` is one. No flatness of $`f`
+is needed, in contrast with the general pullback
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.comap)}`Scheme.IdealSheafData.IsEffectiveCartier.comap`.
 
 This applies to a divisor disjoint from the centre of a proper birational morphism, such as a
 curve on a surface away from the curves a contraction collapses.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_iff_of_support_subset_isoLocus`:
-  `I.comap f` is effective Cartier exactly when `I` is, if `f` is an isomorphism over the support
-  of `I`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_iff_of_support_subset_isoLocus`:
+  {name}`AlgebraicGeometry.Scheme.IdealSheafData.comap` of $`I` along $`f` is effective Cartier
+  exactly when $`I` is, if $`f` is an isomorphism over the support of $`I`.
 
 ## References
 
-* Adapted from `QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/Pullback.lean` of
+* Adapted from [QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/Pullback.lean][Pullback] of
   [QPainleve](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/Pullback.lean)
   (Apache-2.0).
+
+[Pullback]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/Pullback.lean
 -/
 
 public section
@@ -43,8 +51,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
-/-- If `f` is an isomorphism over the support of an ideal sheaf `I`, then `I.comap f` is an
-effective Cartier divisor exactly when `I` is. -/
+/-- If {lean}`f` is an isomorphism over the support of an ideal sheaf {lean}`I`, then
+{lean}`I.comap f` is an effective Cartier divisor exactly when {lean}`I` is. -/
 theorem isEffectiveCartier_comap_iff_of_support_subset_isoLocus {X Y : Scheme.{u}}
     {I : Y.IdealSheafData} (f : X ⟶ Y) (h : (I.support : Set Y) ⊆ f.isoLocus) :
     (I.comap f).IsEffectiveCartier ↔ I.IsEffectiveCartier := by

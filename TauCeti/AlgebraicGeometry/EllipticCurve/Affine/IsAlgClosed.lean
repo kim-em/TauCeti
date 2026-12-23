@@ -11,42 +11,59 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.Adjoin.Field
 -- Proof-only: the canonical integrality lemma for the `y`-coordinate.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Integrality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Every `x`-coordinate of a Weierstrass curve over an algebraically closed field is attained
+# Every $`x`-coordinate of a Weierstrass curve over an algebraically closed field is attained
 
-Fixing `x = a` in the Weierstrass equation leaves a monic quadratic in `y`, so over an
-algebraically closed field it has a root and `a` is the `x`-coordinate of a solution. The statement
-is about `Affine.Equation` alone: no nonsingularity, no ellipticity, and no division polynomial is
-involved, which is why it lives here rather than with any consumer.
+Fixing $`x = a` in the Weierstrass equation leaves a monic quadratic in $`y`, so over an
+algebraically closed field it has a root and $`a` is the $`x`-coordinate of a solution. The
+statement is about {name (full := WeierstrassCurve.Affine.Equation)}`Affine.Equation` alone: no
+nonsingularity, no ellipticity, and no division polynomial is involved, which is why it lives here
+rather than with any consumer.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.exists_point_on_curve`: over an algebraically closed field
-  every element is the `x`-coordinate of a solution of `W.Equation`.
-* `WeierstrassCurve.mem_range_y_of_equation_of_mem_range_x`: over an algebraically closed field, a
-  solution of `W.Equation` whose `x`-coordinate lies in the image of `F` has its `y`-coordinate
-  there too.
+* {forward}`WeierstrassCurve.Affine.exists_point_on_curve`: over an algebraically closed field
+  every element is the $`x`-coordinate of a solution of
+  {name (full := WeierstrassCurve.Affine.Equation)}`Affine.Equation`.
+* {forward}`WeierstrassCurve.mem_range_y_of_equation_of_mem_range_x`: over an algebraically closed
+  field, a solution of {name (full := WeierstrassCurve.Affine.Equation)}`Affine.Equation` whose
+  $`x`-coordinate lies in the image of $`F` has its $`y`-coordinate there too.
 
 Stated for an arbitrary affine Weierstrass curve over an algebraically closed field. It yields a
-solution of the *equation*, not an element of `W.Point`; a caller wanting a point pairs it with
-`equation_iff_nonsingular_of_Δ_ne_zero` or `equation_iff_nonsingular`, which is what makes the
-hypothesis-free form the useful one.
+solution of the _equation_, not an element of
+{name (scope := "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point")}`WeierstrassCurve.Affine.Point`;
+a caller wanting a point pairs it with
+{name (full := WeierstrassCurve.Affine.equation_iff_nonsingular_of_Δ_ne_zero)}`equation_iff_nonsingular_of_Δ_ne_zero`
+or {name (full := WeierstrassCurve.Affine.equation_iff_nonsingular)}`equation_iff_nonsingular`,
+which is what makes the hypothesis-free form the useful one.
 
-The consumer is `DivisionPolynomial/Coprimality.lean`, whose proof of `isCoprime_Φ_ΨSq` passes to
-the algebraic closure and needs a common root of `Φₙ` and `ΨSqₙ` to be the `x`-coordinate of an
-actual point. Nothing here mentions a division polynomial.
+The consumer is
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality`, whose
+proof of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality")}`WeierstrassCurve.isCoprime_Φ_ΨSq`
+passes to the algebraic closure and needs a common root of $`\Phi_n` and $`\Psi\mathrm{Sq}_n` to be
+the $`x`-coordinate of an actual point. Nothing here mentions a division polynomial.
 
 ## Provenance
 
-Ported, with the author's proof, from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), the
-HasseWeil project at `dev/hasse-weil @ 513e83879e2f`. Source file
-`projects/HasseWeil/HasseWeil/Auxiliary/DivisionPolynomial.lean`, section `Coprimality`,
-declaration `exists_point_on_curve`, whose header credits David Kurniadi Angdinata and Junyan Xu.
-Upstream it sits beside its coprimality consumer and is stated for a global
-`WeierstrassCurve`; here it is separated out and stated for the affine model, which is the level
-its content lives at. The degree of the quadratic is `Polynomial.degree_quadratic` here in place of
-the source's explicit `natDegree` bound.
+Ported, with the author's proof, from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0),
+the HasseWeil project at [dev/hasse-weil @ 513e83879e2f][AINTLIB-513e838]. Source file
+[projects/HasseWeil/HasseWeil/Auxiliary/DivisionPolynomial.lean][DivisionPolynomial], section
+Coprimality, declaration
+{forward (full := WeierstrassCurve.Affine.exists_point_on_curve)}`exists_point_on_curve`, whose
+header credits David Kurniadi Angdinata and Junyan Xu. Upstream it sits beside its coprimality
+consumer and is stated for a global {name}`WeierstrassCurve`; here it is separated out and stated
+for the affine model, which is the level its content lives at. The degree of the quadratic is
+{name}`Polynomial.degree_quadratic` here in place of the source's explicit
+{name}`Polynomial.natDegree` bound.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
+[DivisionPolynomial]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/Auxiliary/DivisionPolynomial.lean
 -/
 
 public section
@@ -59,8 +76,8 @@ namespace Affine
 
 variable {F : Type*} [Field F] [IsAlgClosed F] (W : Affine F)
 
-/-- **Over an algebraically closed field every `x`-coordinate is realised by a point.** Solving the
-Weierstrass equation for `y` at a fixed `x` is finding a root of a quadratic, which an
+/-- *Over an algebraically closed field every $`x`-coordinate is realised by a point.* Solving the
+Weierstrass equation for $`y` at a fixed $`x` is finding a root of a quadratic, which an
 algebraically closed field always has. -/
 theorem exists_point_on_curve (a : F) : ∃ b : F, W.Equation a b := by
   obtain ⟨b, hb⟩ := IsAlgClosed.exists_root
@@ -72,8 +89,8 @@ theorem exists_point_on_curve (a : F) : ∃ b : F, W.Equation a b := by
 
 end Affine
 
-/-- **The `y`-coordinate of a point with rational `x` is rational** when the base field is
-algebraically closed: integrality then puts it in the image of `F`. -/
+/-- *The {lean}`y`-coordinate of a point with rational {lean}`x` is rational* when the base field is
+algebraically closed: integrality then puts it in the image of {lean}`F`. -/
 theorem mem_range_y_of_equation_of_mem_range_x {F : Type*} [Field F] [IsAlgClosed F]
     (W : WeierstrassCurve F) {Ω : Type*} [Field Ω] [Algebra F Ω] {x y : Ω}
     (heq : (W.baseChange Ω).toAffine.Equation x y) {x₀ : F} (hx : algebraMap F Ω x₀ = x) :

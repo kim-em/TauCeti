@@ -16,67 +16,75 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.SingularReduction
 import TauCeti.GroupTheory.Index.Two
 -- Proof-only: membership in the principal maximal ideal.
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points with singular reduction at a nonsplit node of even order
 
-Let `v` be a valuation on a field `F`, with valuation ring `O`, maximal ideal `𝔪` and residue field
-`k`, and let `W` be an elliptic curve over `F` with an integral model `W_O` over `O` whose reduction
-is a node at the origin with no rational tangent direction: `a₃, a₄, a₆ ∈ 𝔪` and the tangent
-quadratic `T² + a₁ T − a₂` has no root in `k`. The points with nonsingular reduction form the
-subgroup `E₀(F)` of `W(F)` (`WeierstrassCurve.Affine.nonsingularReduction`), whose index divides
-`2` (`WeierstrassCurve.Affine.index_nonsingularReduction_dvd_two_of_tangentQuadratic_no_roots`).
+Let $`v` be a valuation on a field $`F`, with valuation ring $`O`, maximal ideal $`\mathfrak{m}` and
+residue field $`k`, and let $`W` be an elliptic curve over $`F` with an integral model $`W_O` over
+$`O` whose reduction is a node at the origin with no rational tangent direction:
+$`a_3, a_4, a_6 \in \mathfrak{m}` and the tangent quadratic $`T^2 + a_1 T - a_2` has no root in
+$`k`. The points with nonsingular reduction form the subgroup $`E_0(F)` of $`W(F)`
+({name}`WeierstrassCurve.Affine.nonsingularReduction`), whose index divides $`2`
+({name}`WeierstrassCurve.Affine.index_nonsingularReduction_dvd_two_of_tangentQuadratic_no_roots`).
 For a discrete valuation, on a minimal equation, this is nonsplit multiplicative reduction of type
-`Iₙ` with `n = ord(Δ)`, and Tate's algorithm reports the local index `c_v = gcd(2, n)`
-(Silverman, *Advanced Topics*, IV.9, Table 4.1). When `n` is odd every point has nonsingular
-reduction (`WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_not_splits`). This file proves
-the even case: when `Δ` is a unit times a square, `O` is Henselian and `k` is finite, some point
-has singular reduction, so `[E(F) : E₀(F)] = 2`.
+$`I_n` with $`n = \operatorname{ord}(\Delta)`, and Tate's algorithm reports the local index
+$`c_v = \gcd(2, n)` (Silverman, _Advanced Topics_, IV.9, Table 4.1). When $`n` is odd every point
+has nonsingular reduction
+({name}`WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_not_splits`). This file proves the
+even case: when $`\Delta` is a unit times a square, $`O` is Henselian and $`k` is finite, some point
+has singular reduction, so $`[E(F) : E_0(F)] = 2`.
 
-The equation-level construction in `Affine/Henselian.lean` proceeds in three steps over `O`
-(`WeierstrassCurve.exists_equation_mem_maximalIdeal_of_tangentQuadratic_no_roots`).
+The equation-level construction in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Henselian` proceeds in three steps over $`O`
+({name}`WeierstrassCurve.exists_equation_mem_maximalIdeal_of_tangentQuadratic_no_roots`).
 
-* **Centring.** The singular point of the reduction lifts to a critical point `(r, t) ∈ 𝔪²` of the
-  Weierstrass polynomial, and translating it to the origin makes `a₃ = a₄ = 0`
-  (`WeierstrassCurve.exists_translate_a₃_eq_zero_and_a₄_eq_zero`). On the centred equation
-  `y² + a₁ x y = x³ + a₂ x² + a₆` one has `Δ = −a₆ (b₂³ + 432 a₆)`, so `a₆` and `Δ` differ by a
-  unit.
-* **The residue conic.** Write `Δ` as a unit times `z²`, so that `a₆ = z² A` with `A` a unit.
-  Along `(x, y) = (z X, z Y)` the centred equation divided by `z²` is
-  `Y² + a₁ X Y − a₂ X² − z X³ = A`, whose reduction is the conic `Y² + a₁ X Y − a₂ X² = A`. Its
-  quadratic part is the norm form of the quadratic extension `k[T]/(T² − a₁ T − a₂)` of `k`, and
-  over a finite field the norm is surjective (`FiniteField.norm_surjective`), so the conic has a
-  point.
-* **Lifting.** The residue conic is smooth, since the discriminant `b₂` of its quadratic part is a
+* *Centring.* The singular point of the reduction lifts to a critical point
+  $`(r, t) \in \mathfrak{m}^2` of the Weierstrass polynomial, and translating it to the origin makes
+  $`a_3 = a_4 = 0` ({name}`WeierstrassCurve.exists_translate_a₃_eq_zero_and_a₄_eq_zero`). On the
+  centred equation $`y^2 + a_1 x y = x^3 + a_2 x^2 + a_6` one has
+  $`\Delta = -a_6 (b_2^3 + 432 a_6)`, so $`a_6` and $`\Delta` differ by a unit.
+* *The residue conic.* Write $`\Delta` as a unit times $`z^2`, so that $`a_6 = z^2 A` with $`A` a
+  unit. Along $`(x, y) = (z X, z Y)` the centred equation divided by $`z^2` is
+  $`Y^2 + a_1 X Y - a_2 X^2 - z X^3 = A`, whose reduction is the conic
+  $`Y^2 + a_1 X Y - a_2 X^2 = A`. Its quadratic part is the norm form of the quadratic extension
+  $`k[T]/(T^2 - a_1 T - a_2)` of $`k`, and over a finite field the norm is surjective
+  ({name (scope := "Mathlib.FieldTheory.Finite.GaloisField")}`FiniteField.norm_surjective`), so the
+  conic has a point.
+* *Lifting.* The residue conic is smooth, since the discriminant $`b_2` of its quadratic part is a
   unit, so one of the partial derivatives is a unit at the point, and Hensel's lemma in that
-  variable lifts it to a solution `(X, Y)` over `O`. The solution `(z X, z Y)` of the centred
-  equation has both coordinates in `𝔪`, and so does the corresponding point of `W`, which therefore
-  has singular reduction.
+  variable lifts it to a solution $`(X, Y)` over $`O`. The solution $`(z X, z Y)` of the centred
+  equation has both coordinates in $`\mathfrak{m}`, and so does the corresponding point of $`W`,
+  which therefore has singular reduction.
 
-The finiteness of `k` is used only to find a point on the residue conic, which over a general
+The finiteness of $`k` is used only to find a point on the residue conic, which over a general
 residue field need not exist.
 
 ## Main results
 
-* `WeierstrassCurve.exists_equation_mem_maximalIdeal_of_tangentQuadratic_no_roots`: over a
-  Henselian local ring with finite residue field, an equation whose reduction is a nonsplit node
-  at the origin, with `Δ` a unit times a square, has a solution in `𝔪 × 𝔪`. This is a converse of
-  `WeierstrassCurve.exists_associated_sq_Δ_of_isSingular`.
-* `WeierstrassCurve.Affine.exists_notMem_nonsingularReduction_of_tangentQuadratic_no_roots`: at a
-  nonsplit node with `Δ` a unit times a square, over a Henselian valuation ring with finite residue
-  field, some point has singular reduction.
-* `WeierstrassCurve.Affine.index_nonsingularReduction_eq_two_of_tangentQuadratic_no_roots`: in the
-  same situation, `[E(F) : E₀(F)] = 2`.
-* `Affine.index_nonsingularReduction_eq_two_of_isTateTerminal_I_of_tangentQuadratic_no_roots`:
-  when Tate's algorithm stops with the symbol `I₂ₘ` and the tangent quadratic has no root, that
-  is at nonsplit multiplicative reduction of even type, `[E(F) : E₀(F)] = 2`.
+* {name}`WeierstrassCurve.exists_equation_mem_maximalIdeal_of_tangentQuadratic_no_roots`: over a
+  Henselian local ring with finite residue field, an equation whose reduction is a nonsplit node at
+  the origin, with $`\Delta` a unit times a square, has a solution in
+  $`\mathfrak{m} \times \mathfrak{m}`. This is a converse of
+  {name}`WeierstrassCurve.exists_associated_sq_Δ_of_isSingular`.
+* {forward}`WeierstrassCurve.Affine.exists_notMem_nonsingularReduction_of_tangentQuadratic_no_roots`:
+  at a nonsplit node with $`\Delta` a unit times a square, over a Henselian valuation ring with
+  finite residue field, some point has singular reduction.
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_two_of_tangentQuadratic_no_roots`:
+  in the same situation, $`[E(F) : E_0(F)] = 2`.
+* {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_eq_two_of_isTateTerminal_I_of_tangentQuadratic_no_roots)}`Affine.index_nonsingularReduction_eq_two_of_isTateTerminal_I_of_tangentQuadratic_no_roots`:
+  when Tate's algorithm stops with the symbol $`I_{2m}` and the tangent quadratic has no root, that
+  is at nonsplit multiplicative reduction of even type, $`[E(F) : E_0(F)] = 2`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.6.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -92,11 +100,12 @@ namespace Affine
 variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation F Γ₀)
   {W : Affine F} [IsIntegral v.valuationSubring W] [DecidableEq F]
 
-/-- **At a nonsplit node with `Δ` a unit times a square, some point has singular reduction**, when
-the valuation ring is Henselian, for instance complete, and its residue field is finite. Here the
-reduction of the integral model is singular at the origin, `a₃, a₄, a₆ ∈ 𝔪`, and its tangent
-quadratic `T² + a₁ T − a₂` has no root in the residue field. For a discrete valuation, on a minimal
-equation, this is nonsplit multiplicative reduction of type `Iₙ` with `n` even. -/
+/-- *At a nonsplit node with {name}`Δ` a unit times a square, some point has singular reduction*,
+when the valuation ring is Henselian, for instance complete, and its residue field is finite. Here
+the reduction of the integral model is singular at the origin, $`a_3, a_4, a_6 \in \mathfrak{m}`,
+and its tangent quadratic $`T^2 + a_1 T - a_2` has no root in the residue field. For a discrete
+valuation, on a minimal equation, this is nonsplit multiplicative reduction of type $`I_n` with $`n`
+even. -/
 theorem exists_notMem_nonsingularReduction_of_tangentQuadratic_no_roots
     [HenselianLocalRing v.valuationSubring] [Finite (ResidueField v.valuationSubring)]
     [W.IsElliptic]
@@ -116,12 +125,12 @@ theorem exists_notMem_nonsingularReduction_of_tangentQuadratic_no_roots
     ⟨(Valuation.mem_maximalIdeal_iff (v := v)).1 hx,
       (Valuation.mem_maximalIdeal_iff (v := v)).1 hy⟩⟩
 
-/-- **At a nonsplit node with `Δ` a unit times a square, `[E(F) : E₀(F)] = 2`**, when the valuation
-ring is Henselian, for instance complete, and its residue field is finite. Here the reduction of
-the integral model is singular at the origin, `a₃, a₄, a₆ ∈ 𝔪`, and its tangent quadratic
-`T² + a₁ T − a₂` has no root in the residue field. For a discrete valuation, on a minimal equation,
-this is nonsplit multiplicative reduction of type `Iₙ` with `n` even, where Tate's algorithm reports
-the local index `2`. -/
+/-- *At a nonsplit node with {name}`Δ` a unit times a square, $`[E(F) : E_0(F)] = 2`*, when the
+valuation ring is Henselian, for instance complete, and its residue field is finite. Here the
+reduction of the integral model is singular at the origin, $`a_3, a_4, a_6 \in \mathfrak{m}`, and
+its tangent quadratic $`T^2 + a_1 T - a_2` has no root in the residue field. For a discrete
+valuation, on a minimal equation, this is nonsplit multiplicative reduction of type $`I_n` with $`n`
+even, where Tate's algorithm reports the local index $`2`. -/
 theorem index_nonsingularReduction_eq_two_of_tangentQuadratic_no_roots
     [HenselianLocalRing v.valuationSubring] [Finite (ResidueField v.valuationSubring)]
     [W.IsElliptic]
@@ -138,12 +147,13 @@ theorem index_nonsingularReduction_eq_two_of_tangentQuadratic_no_roots
   exact AddSubgroup.index_eq_two_of_add_mem
     (fun _ _ ↦ add_mem_nonsingularReduction_of_tangentQuadratic_no_roots v h₃ h₄ h₆ hroot) hP
 
-/-- **At nonsplit multiplicative reduction of even type `I₂ₘ`, `[E(F) : E₀(F)] = 2`**, when the
+/-- *At nonsplit multiplicative reduction of even type $`I_{2m}`, $`[E(F) : E_0(F)] = 2`*, when the
 valuation ring is Henselian, for instance complete, and its residue field is finite. This is the
-local index `c_v = 2` that Tate's algorithm reports there. Here `ϖ` generates the maximal ideal of
-the valuation ring, Tate's algorithm, run on the integral model with uniformiser `ϖ`, stops with
-the symbol `I₂ₘ` (`ϖ ∣ a₃`, `ϖ ∣ a₄`, `ϖ ∣ a₆`, `ϖ ∤ b₂` and `ϖ²ᵐ ∥ Δ`), and the tangent quadratic
-`T² + a₁ T − a₂` has no root in the residue field. -/
+local index $`c_v = 2` that Tate's algorithm reports there. Here {lean}`ϖ` generates the maximal
+ideal of the valuation ring, Tate's algorithm, run on the integral model with uniformiser {lean}`ϖ`,
+stops with the symbol $`I_{2m}` ($`\varpi \mid a_3`, $`\varpi \mid a_4`, $`\varpi \mid a_6`,
+$`\varpi \nmid b_2` and $`\varpi^{2m} \parallel \Delta`), and the tangent quadratic
+$`T^2 + a_1 T - a_2` has no root in the residue field. -/
 theorem index_nonsingularReduction_eq_two_of_isTateTerminal_I_of_tangentQuadratic_no_roots
     [HenselianLocalRing v.valuationSubring] [Finite (ResidueField v.valuationSubring)]
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {m : ℕ}

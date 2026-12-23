@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Functor.Diagonal
 
+set_option doc.verso true
+
 /-!
 # Closed diagonals of relative divisor functors
 
@@ -72,7 +74,7 @@ theorem isSeparated_of_representableBy_relativeEffectiveCartierSubfunctor {H : O
   isSeparated_of_representableBy_of_relative_diag
     (relative_isClosedImmersion_diag_relativeEffectiveCartierSubfunctor f) e
 
-/-- The diagonal of the degree-`d` relative effective Cartier divisor functor of a proper
+/-- The diagonal of the degree-{lean}`d` relative effective Cartier divisor functor of a proper
 relative curve locally of finite presentation is representable by closed immersions. -/
 theorem relative_isClosedImmersion_diag_relativeEffectiveCartierDegreeSubfunctor (d : ℕ) :
     MorphismProperty.relative yoneda
@@ -84,7 +86,7 @@ theorem relative_isClosedImmersion_diag_relativeEffectiveCartierDegreeSubfunctor
       rw [relativeEffectiveCartierDegreeIdealInclusion_app]
       exact IsFiniteLocallyFreeFamily.of_mem_relativeEffectiveCartierSubfunctor f D.val.property)
 
-/-- A supplied scheme representing degree-`d` relative effective Cartier divisors on a proper
+/-- A supplied scheme representing degree-{lean}`d` relative effective Cartier divisors on a proper
 relative curve locally of finite presentation is separated over the base. -/
 theorem isSeparated_of_representableBy_relativeEffectiveCartierDegreeSubfunctor (d : ℕ)
     {H : Over S} (e : (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.RepresentableBy H) :

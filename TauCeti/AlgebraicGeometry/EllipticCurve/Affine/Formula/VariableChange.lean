@@ -6,57 +6,95 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.TwoTorsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine group-law formulae under a change of variables
 
-An admissible change of variables `C : VariableChange R` carries a point `(x, y)` of `C • W` to
-the point `(u²x + r, u³y + u²sx + t)` of `W`. This file records what that substitution does to
-each formula Mathlib's `Affine/Formula.lean` defines — `negY`, `addX`, `negAddY`, `addY` and
-`slope` — to the two partial derivatives `polynomialX` and `polynomialY`, and to the two
-predicates `Equation` and `Nonsingular` that cut the curve out.
+An admissible change of variables {name}`WeierstrassCurve.VariableChange` $`C` over $`R` carries a
+point $`(x, y)` of $`C \cdot W` to the point $`(u^2x + r, u^3y + u^2sx + t)` of $`W`. This file
+records what that substitution does to each formula Mathlib's
+{module}`Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula` defines —
+{name (full := WeierstrassCurve.Affine.negY)}`negY`,
+{name (full := WeierstrassCurve.Affine.addX)}`addX`,
+{name (full := WeierstrassCurve.Affine.negAddY)}`negAddY`,
+{name (full := WeierstrassCurve.Affine.addY)}`addY` and
+{name (full := WeierstrassCurve.Affine.slope)}`slope` — to the two partial derivatives
+{name (full := WeierstrassCurve.Affine.polynomialX)}`polynomialX` and
+{name (full := WeierstrassCurve.Affine.polynomialY)}`polynomialY`, and to the two predicates
+{name (full := WeierstrassCurve.Affine.Equation)}`Equation` and
+{name (full := WeierstrassCurve.Affine.Nonsingular)}`Nonsingular` that cut the curve out.
 
 ## Main statements
 
-* `WeierstrassCurve.Affine.variableChange_negY`, `_addX`, `_negAddY`, `_addY`: each formula
-  transforms by an explicit power of `u`, together with the shear and translation the change of
+* {forward}`WeierstrassCurve.Affine.variableChange_negY`,
+  {forward (full := WeierstrassCurve.Affine.variableChange_addX)}`variableChange_addX`,
+  {forward (full := WeierstrassCurve.Affine.variableChange_negAddY)}`variableChange_negAddY` and
+  {forward (full := WeierstrassCurve.Affine.variableChange_addY)}`variableChange_addY`: each formula
+  transforms by an explicit power of $`u`, together with the shear and translation the change of
   variables applies to the coordinate concerned.
-* `WeierstrassCurve.Affine.variableChange_evalEval_polynomialX`, `_polynomialY`: the two partial
-  derivatives transform by the matrix `![![u⁴, -su³], ![0, u³]]` — the `Y`-partial simply scales
-  by `u³`, while the `X`-partial scales by `u⁴` and is sheared by an `s`-multiple of the
-  `Y`-partial. Invertibility of that matrix is what `variableChange_nonsingular` runs on.
-* `WeierstrassCurve.Affine.variableChange_equation`, `_nonsingular`: `(x, y)` lies on `C • W`,
-  respectively is a smooth point of it, exactly when its image lies on `W`. Both are `@[simp]`.
-  These are what make the change of variables carry points to points.
-* `WeierstrassCurve.Affine.baseChange_variableChange_equation`: the criterion of
-  `variableChange_equation` for a pair `(x, y)` of elements of an `R`-algebra. It is `@[simp]`.
-* `WeierstrassCurve.Affine.variableChange_slope`: the slope of the chord or tangent scales by `u`
-  and translates by `s`.
-* `WeierstrassCurve.variableChange_translate_a₃`, `variableChange_translate_a₄` and
-  `variableChange_translate_a₆`: the coefficients of the model translated to a point `(x, y)`,
-  namely, up to sign, the values there of the two partial derivatives and of the Weierstrass
-  polynomial.
+* {forward}`WeierstrassCurve.Affine.variableChange_evalEval_polynomialX` and
+  {forward (full := WeierstrassCurve.Affine.variableChange_evalEval_polynomialY)}`variableChange_evalEval_polynomialY`:
+  the two
+  partial derivatives transform by the matrix
+  $`\begin{pmatrix} u^4 & -su^3 \\ 0 & u^3 \end{pmatrix}` — the $`Y`-partial simply scales by
+  $`u^3`, while the $`X`-partial scales by $`u^4` and is sheared by an $`s`-multiple of the
+  $`Y`-partial. Invertibility of that matrix is what
+  {forward (full := WeierstrassCurve.Affine.variableChange_nonsingular)}`variableChange_nonsingular`
+  runs on.
+* {forward}`WeierstrassCurve.Affine.variableChange_equation` and
+  {forward (full := WeierstrassCurve.Affine.variableChange_nonsingular)}`variableChange_nonsingular`:
+  $`(x, y)` lies on
+  $`C \cdot W`, respectively is a smooth point of it, exactly when its image lies on $`W`. Both are
+  {attr}`@[simp]`. These are what make the change of variables carry points to points.
+* {forward}`WeierstrassCurve.Affine.baseChange_variableChange_equation`: the criterion of
+  {forward (full := WeierstrassCurve.Affine.variableChange_equation)}`variableChange_equation` for a
+  pair $`(x, y)` of elements of an $`R`-algebra. It is {attr}`@[simp]`.
+* {forward}`WeierstrassCurve.Affine.variableChange_slope`: the slope of the chord or tangent scales
+  by $`u` and translates by $`s`.
+* {forward}`WeierstrassCurve.variableChange_translate_a₃`,
+  {forward (full := WeierstrassCurve.variableChange_translate_a₄)}`variableChange_translate_a₄` and
+  {forward (full := WeierstrassCurve.variableChange_translate_a₆)}`variableChange_translate_a₆`: the
+  coefficients of the model translated to a point $`(x, y)`, namely, up to sign, the values there of
+  the two partial derivatives and of the Weierstrass polynomial.
 
 ## Implementation notes
 
 The file is in two halves, split exactly where division starts. Everything except the slope is a
-polynomial identity in the coefficients and the unit `u`, so it is stated over a commutative ring;
-`variableChange_slope` is a quotient and needs a field.
+polynomial identity in the coefficients and the unit $`u`, so it is stated over a commutative ring;
+{forward (full := WeierstrassCurve.Affine.variableChange_slope)}`variableChange_slope` is a quotient
+and needs a field.
 
-Mathlib writes the coefficients of `C • W` with powers of `u⁻¹`. The five private
-`u_pow_mul_variableChange_aᵢ` lemmas clear those denominators once, as `uⁱ * (C • W).aᵢ = …`, and
-every identity in the first half is then a `linear_combination` of them which treats `(C • W).aᵢ`
-as an atom and mentions no inverse at all. Multiplying an inverse away where it appears is what
-needs a field; multiplying by `u` to cancel it does not.
+Mathlib writes the coefficients of $`C \cdot W` with powers of $`u^{-1}`. The five private lemmas
+{forward (full := WeierstrassCurve.Affine.u_mul_variableChange_a₁)}`u_mul_variableChange_a₁`,
+{forward (full := WeierstrassCurve.Affine.u_pow_mul_variableChange_a₂)}`u_pow_mul_variableChange_a₂`,
+{forward (full := WeierstrassCurve.Affine.u_pow_mul_variableChange_a₃)}`u_pow_mul_variableChange_a₃`,
+{forward (full := WeierstrassCurve.Affine.u_pow_mul_variableChange_a₄)}`u_pow_mul_variableChange_a₄`
+and
+{forward (full := WeierstrassCurve.Affine.u_pow_mul_variableChange_a₆)}`u_pow_mul_variableChange_a₆`
+clear those denominators once, as
+$`u^i \cdot a_i(C \cdot W) = \ldots`, and every identity in the first half is then a
+{tactic}`linear_combination` of them which treats $`a_i(C \cdot W)` as an atom and mentions no
+inverse at all. Multiplying an inverse away where it appears is what needs a field; multiplying by
+$`u` to cancel it does not.
 
 The point-group isomorphism these identities are for is
-`WeierstrassCurve.Affine.Point.equivVariableChange`, in `Affine/Point/VariableChange.lean`. The
-split between the two files follows Mathlib's own: the formulae live in `Affine/Formula.lean` and
-the point type in `Affine/Point.lean`, and nothing here mentions `Point`.
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange")}`WeierstrassCurve.Affine.Point.equivVariableChange`,
+in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange`. The split
+between the two files follows Mathlib's own: the formulae live in
+{module}`Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula` and the point type in
+{module -checked}`Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point`, and nothing here mentions
+{name (scope := "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point")}`WeierstrassCurve.Affine.Point`.
 
-Adapted from the FLT project (`ImperialCollegeLondon/FLT`,
-`FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean` at commit `bc2fe8ff7396`, FLT PR
-#1088, Apache 2.0). That file's own header reads `Authors: Michael Stoll, Claude`. Following this
+Adapted from the FLT project
+([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT),
+[FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean](https://github.com/ImperialCollegeLondon/FLT/blob/bc2fe8ff7396/FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean)
+at commit
+[bc2fe8ff7396](https://github.com/ImperialCollegeLondon/FLT/commit/bc2fe8ff7396469a16c2a6d51d6117f5825d93a0),
+FLT PR #1088, Apache 2.0). That file's own header lists its authors as Michael Stoll and Claude.
+Following this
 repository's convention for adapted material, the upstream authorship is credited here rather than
 in the copyright header. FLT states these identities over a field, as part of the file that builds
 the point map; stating the polynomial ones over a commutative ring, and separating them from the
@@ -73,8 +111,8 @@ variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) (C : VariableChange R
 
 /-! ### The polynomial identities
 
-Throughout, the change of variables carries a point `(x, y)` of `C • W` to the point
-`(u²x + r, u³y + u²sx + t)` of `W`. -/
+Throughout, the change of variables carries a point $`(x, y)` of $`C \cdot W` to the point
+$`(u^2x + r, u^3y + u^2sx + t)` of $`W`. -/
 
 -- Mathlib's `variableChange_aᵢ` state the coefficients of `C • W` with a factor of `u⁻¹ ^ i`.
 -- These five clear that factor, and are the only place `u⁻¹` is mentioned in this half of the
@@ -102,8 +140,8 @@ private lemma u_pow_mul_variableChange_a₆ :
       - C.t * W.a₃ - C.t ^ 2 - C.r * C.t * W.a₁ := by
   simp only [variableChange_a₆, ← Units.val_pow_eq_pow_val, inv_pow, Units.mul_inv_cancel_left]
 
-/-- **`negY` under the change of variables.** The negation of the `y`-coordinate scales by `u³`
-and picks up the same shear and translation the change of variables applies to `y`. -/
+/-- *{name}`negY` under the change of variables.* The negation of the {lean}`y`-coordinate scales by
+$`u^3` and picks up the same shear and translation the change of variables applies to {lean}`y`. -/
 lemma variableChange_negY (x y : R) :
     W.toAffine.negY ((C.u : R) ^ 2 * x + C.r)
         ((C.u : R) ^ 3 * y + (C.u : R) ^ 2 * C.s * x + C.t)
@@ -112,8 +150,8 @@ lemma variableChange_negY (x y : R) :
   linear_combination (C.u : R) ^ 2 * x * u_mul_variableChange_a₁ W C
     + u_pow_mul_variableChange_a₃ W C
 
-/-- **`addX` under the change of variables.** The `x`-coordinate of a sum scales by `u²` and
-translates by `r`, the same law the change of variables applies to any `x`. -/
+/-- *{name}`addX` under the change of variables.* The $`x`-coordinate of a sum scales by $`u^2` and
+translates by $`r`, the same law the change of variables applies to any $`x`. -/
 lemma variableChange_addX (x₁ x₂ ℓ : R) :
     W.toAffine.addX ((C.u : R) ^ 2 * x₁ + C.r) ((C.u : R) ^ 2 * x₂ + C.r) ((C.u : R) * ℓ + C.s)
       = (C.u : R) ^ 2 * (C • W).toAffine.addX x₁ x₂ ℓ + C.r := by
@@ -121,8 +159,8 @@ lemma variableChange_addX (x₁ x₂ ℓ : R) :
   linear_combination (-(C.u : R) * ℓ) * u_mul_variableChange_a₁ W C
     + u_pow_mul_variableChange_a₂ W C
 
-/-- **`negAddY` under the change of variables**, scaling by `u³` with the shear and translation
-of the `y`-coordinate. -/
+/-- *{name}`negAddY` under the change of variables*, scaling by $`u^3` with the shear and
+translation of the $`y`-coordinate. -/
 lemma variableChange_negAddY (x₁ x₂ y₁ ℓ : R) :
     W.toAffine.negAddY ((C.u : R) ^ 2 * x₁ + C.r) ((C.u : R) ^ 2 * x₂ + C.r)
         ((C.u : R) ^ 3 * y₁ + (C.u : R) ^ 2 * C.s * x₁ + C.t) ((C.u : R) * ℓ + C.s)
@@ -131,8 +169,8 @@ lemma variableChange_negAddY (x₁ x₂ y₁ ℓ : R) :
   simp only [negAddY, variableChange_addX]
   ring
 
-/-- **`addY` under the change of variables**, scaling by `u³` with the shear and translation of
-the `y`-coordinate, plus the shear applied to `addX`. -/
+/-- *{name}`addY` under the change of variables*, scaling by $`u^3` with the shear and translation
+of the $`y`-coordinate, plus the shear applied to {name}`addX`. -/
 lemma variableChange_addY (x₁ x₂ y₁ ℓ : R) :
     W.toAffine.addY ((C.u : R) ^ 2 * x₁ + C.r) ((C.u : R) ^ 2 * x₂ + C.r)
         ((C.u : R) ^ 3 * y₁ + (C.u : R) ^ 2 * C.s * x₁ + C.t) ((C.u : R) * ℓ + C.s)
@@ -140,8 +178,9 @@ lemma variableChange_addY (x₁ x₂ y₁ ℓ : R) :
         + (C.u : R) ^ 2 * C.s * (C • W).toAffine.addX x₁ x₂ ℓ + C.t := by
   simp only [addY, variableChange_negAddY, variableChange_addX, variableChange_negY]
 
-/-- A point `(x, y)` lies on `C • W` if and only if `(u²x + r, u³y + u²sx + t)` lies on `W`: the
-change of variables scales the Weierstrass polynomial by `u⁶`, and `u` is a unit. -/
+/-- A point $`(x, y)` lies on $`C \cdot W` if and only if $`(u^2x + r, u^3y + u^2sx + t)` lies on
+{lean}`W`: the change of variables scales the Weierstrass polynomial by $`u^6`, and $`u` is a unit.
+-/
 @[simp] lemma variableChange_equation (x y : R) :
     W.toAffine.Equation ((C.u : R) ^ 2 * x + C.r)
         ((C.u : R) ^ 3 * y + (C.u : R) ^ 2 * C.s * x + C.t)
@@ -153,9 +192,10 @@ change of variables scales the Weierstrass polynomial by `u⁶`, and `u` is a un
     - (C.u : R) ^ 3 * y * u_pow_mul_variableChange_a₃ W C
     + (C.u : R) ^ 2 * x * u_pow_mul_variableChange_a₄ W C + u_pow_mul_variableChange_a₆ W C
 
-/-- A pair `(x, y)` of elements of an `R`-algebra `A` satisfies the Weierstrass equation of the
-base change of `C • W` to `A` if and only if `(u²x + r, u³y + u²sx + t)` satisfies that of the
-base change of `W`, where `u`, `r`, `s` and `t` are mapped to `A`. -/
+/-- A pair $`(x, y)` of elements of an {lean}`R`-algebra {lean}`A` satisfies the Weierstrass
+equation of the base change of $`C \cdot W` to {lean}`A` if and only if
+$`(u^2x + r, u^3y + u^2sx + t)` satisfies that of the base change of {lean}`W`, where $`u`, $`r`,
+$`s` and $`t` are mapped to {lean}`A`. -/
 @[simp] lemma baseChange_variableChange_equation {A : Type*} [CommRing A] [Algebra R A] (x y : A) :
     (W.baseChange A).toAffine.Equation (algebraMap R A C.u ^ 2 * x + algebraMap R A C.r)
         (algebraMap R A C.u ^ 3 * y + algebraMap R A C.u ^ 2 * algebraMap R A C.s * x
@@ -168,10 +208,10 @@ base change of `W`, where `u`, `r`, `s` and `t` are mapped to `A`. -/
   simp only [VariableChange.map_u, Units.coe_map, MonoidHom.coe_ofClass, VariableChange.map_r,
     VariableChange.map_s, VariableChange.map_t]
 
-/-- **`polynomialY` under the change of variables**, scaling by `u³`. The `Y`-partial derivative
-of the Weierstrass polynomial, evaluated at the image point, is `u³` times the corresponding
-derivative of `C • W` evaluated at the source point. This is the second row `(0, u³)` of the
-matrix in `variableChange_nonsingular` below. -/
+/-- *{name}`polynomialY` under the change of variables*, scaling by $`u^3`. The $`Y`-partial
+derivative of the Weierstrass polynomial, evaluated at the image point, is $`u^3` times the
+corresponding derivative of $`C \cdot W` evaluated at the source point. This is the second row
+$`(0, u^3)` of the matrix in {forward}`variableChange_nonsingular` below. -/
 lemma variableChange_evalEval_polynomialY (x y : R) :
     W.toAffine.polynomialY.evalEval ((C.u : R) ^ 2 * x + C.r)
         ((C.u : R) ^ 3 * y + (C.u : R) ^ 2 * C.s * x + C.t)
@@ -180,11 +220,11 @@ lemma variableChange_evalEval_polynomialY (x y : R) :
   linear_combination (-(C.u : R) ^ 2 * x) * u_mul_variableChange_a₁ W C
     - u_pow_mul_variableChange_a₃ W C
 
-/-- **`polynomialX` under the change of variables**, scaling by `u⁴` and picking up a shear. The
-`X`-partial derivative, evaluated at the image point, is `u⁴` times the corresponding derivative
-of `C • W` at the source point, *minus* `s` times the `u³`-scaled `Y`-partial there. That extra
-shear term is the one asymmetry between the two derivative laws, and it makes this the first row
-`(u⁴, -su³)` of the matrix in `variableChange_nonsingular` below. -/
+/-- *{name}`polynomialX` under the change of variables*, scaling by $`u^4` and picking up a shear.
+The $`X`-partial derivative, evaluated at the image point, is $`u^4` times the corresponding
+derivative of $`C \cdot W` at the source point, _minus_ $`s` times the $`u^3`-scaled $`Y`-partial
+there. That extra shear term is the one asymmetry between the two derivative laws, and it makes this
+the first row $`(u^4, -su^3)` of the matrix in {forward}`variableChange_nonsingular` below. -/
 lemma variableChange_evalEval_polynomialX (x y : R) :
     W.toAffine.polynomialX.evalEval ((C.u : R) ^ 2 * x + C.r)
         ((C.u : R) ^ 3 * y + (C.u : R) ^ 2 * C.s * x + C.t)
@@ -195,14 +235,16 @@ lemma variableChange_evalEval_polynomialX (x y : R) :
     + (2 * (C.u : R) ^ 2 * x) * u_pow_mul_variableChange_a₂ W C
     + C.s * u_pow_mul_variableChange_a₃ W C + u_pow_mul_variableChange_a₄ W C
 
-/-- **Nonsingularity transfers across the change of variables.** The two partial derivatives
-transform by the matrix `![![u⁴, -su³], ![0, u³]]` — the two lemmas just above — which is
-invertible because `u` is, so `W_X ≠ 0 ∨ W_Y ≠ 0` holds at the image exactly when it holds at the
-source.
+/-- *Nonsingularity transfers across the change of variables.* The two partial derivatives transform
+by the matrix $`\begin{pmatrix} u^4 & -su^3 \\ 0 & u^3 \end{pmatrix}` — the two lemmas just above —
+which is invertible because $`u` is, so $`W_X \ne 0 \lor W_Y \ne 0` holds at the image exactly when
+it holds at the source.
 
-This is what lets the point map of `Affine/Point/VariableChange.lean` avoid `[W.IsElliptic]`:
-`equation_iff_nonsingular` would supply nonsingularity from the equation, but only for an elliptic
-curve, whereas carrying a point to a point needs no such hypothesis. -/
+This is what lets the point map of
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange` avoid
+{lean}`[W.IsElliptic]`: {name}`equation_iff_nonsingular` would supply nonsingularity from the
+equation, but only for an elliptic curve, whereas carrying a point to a point needs no such
+hypothesis. -/
 @[simp] lemma variableChange_nonsingular (x y : R) :
     W.toAffine.Nonsingular ((C.u : R) ^ 2 * x + C.r)
         ((C.u : R) ^ 3 * y + (C.u : R) ^ 2 * C.s * x + C.t)
@@ -224,9 +266,9 @@ variable {F : Type*} [Field F] (W : WeierstrassCurve F) (C : VariableChange F)
 The slope of the chord or tangent is a quotient, so this is the first statement that needs to
 divide, and the only one here that asks for a field. -/
 
-/-- **The tangent case of `variableChange_slope`**: at a single point that is not its own
-negation, the tangent slope scales by `u` and translates by `s`. The curve equations are not
-needed — they are what `variableChange_slope` uses to reach this case. -/
+/-- *The tangent case of {forward}`variableChange_slope`*: at a single point that is not its own
+negation, the tangent slope scales by $`u` and translates by $`s`. The curve equations are not
+needed — they are what {forward}`variableChange_slope` uses to reach this case. -/
 private lemma variableChange_slope_of_Y_ne [DecidableEq F] {x y : F}
     (hy : y ≠ (C • W).toAffine.negY x y) :
     W.toAffine.slope ((C.u : F) ^ 2 * x + C.r) ((C.u : F) ^ 2 * x + C.r)
@@ -245,8 +287,8 @@ private lemma variableChange_slope_of_Y_ne [DecidableEq F] {x y : F}
     variableChange_evalEval_polynomialX, variableChange_evalEval_polynomialY]
   field
 
-/-- **The chord case of `variableChange_slope`**: through two points with distinct
-`x`-coordinates, which stay distinct after the change of variables because `u` is a unit. The
+/-- *The chord case of {forward}`variableChange_slope`*: through two points with distinct
+$`x`-coordinates, which stay distinct after the change of variables because $`u` is a unit. The
 curve equations are not needed here either. -/
 private lemma variableChange_slope_of_X_ne [DecidableEq F] {x₁ x₂ y₁ y₂ : F} (hx : x₁ ≠ x₂) :
     W.toAffine.slope ((C.u : F) ^ 2 * x₁ + C.r) ((C.u : F) ^ 2 * x₂ + C.r)
@@ -261,10 +303,11 @@ private lemma variableChange_slope_of_X_ne [DecidableEq F] {x₁ x₂ y₁ y₂ 
   have h2 := sub_ne_zero.mpr hx
   field
 
-/-- **The slope under the change of variables**, scaling by `u` and translating by `s` — the law
-the change of variables applies to a slope, as `y` scales by `u³` and `x` by `u²`. Stated for two
-points of `C • W` on the curve, excluding the degenerate case `x₁ = x₂ ∧ y₁ = negY x₂ y₂` —
-where the two points are inverse to one another and the chord through them is vertical. -/
+/-- *The slope under the change of variables*, scaling by $`u` and translating by $`s` — the law the
+change of variables applies to a slope, as $`y` scales by $`u^3` and $`x` by $`u^2`. Stated for two
+points of $`C \cdot W` on the curve, excluding the degenerate case
+$`x_1 = x_2 \land y_1 = \operatorname{negY}(x_2, y_2)` — where the two points are inverse to one
+another and the chord through them is vertical. -/
 lemma variableChange_slope [DecidableEq F] {x₁ x₂ y₁ y₂ : F}
     (h₁ : (C • W).toAffine.Equation x₁ y₁) (h₂ : (C • W).toAffine.Equation x₂ y₂)
     (hxy : ¬(x₁ = x₂ ∧ y₁ = (C • W).toAffine.negY x₂ y₂)) :
@@ -284,9 +327,9 @@ end WeierstrassCurve.Affine
 
 /-! ### Translating a point to the origin
 
-The translation `x ↦ x + x₀`, `y ↦ y + y₀` carries a solution `(x₀, y₀)` to the origin. The
-translated model's `a₃`, `a₄` and `a₆` are, up to sign, the values at `(x₀, y₀)` of the two partial
-derivatives and of the Weierstrass polynomial. -/
+The translation $`x \mapsto x + x_0`, $`y \mapsto y + y_0` carries a solution $`(x_0, y_0)` to the
+origin. The translated model's $`a_3`, $`a_4` and $`a_6` are, up to sign, the values at
+$`(x_0, y_0)` of the two partial derivatives and of the Weierstrass polynomial. -/
 
 namespace WeierstrassCurve
 
@@ -296,15 +339,15 @@ section Translate
 
 variable (W : WeierstrassCurve R) (x y : R)
 
-/-- **`a₃` of the model translated to `(x, y)`** is the value there of the `Y`-partial derivative
-of the Weierstrass polynomial. -/
+/-- *{name}`a₃` of the model translated to $`(x, y)`* is the value there of the $`Y`-partial
+derivative of the Weierstrass polynomial. -/
 theorem variableChange_translate_a₃ :
     (VariableChange.mk 1 x 0 y • W).a₃ = W.toAffine.polynomialY.evalEval x y := by
   simp only [variableChange_a₃, inv_one, Units.val_one, one_pow, one_mul,
     Affine.evalEval_polynomialY]
   ring
 
-/-- **`a₄` of the model translated to `(x, y)`** is minus the value there of the `X`-partial
+/-- *{name}`a₄` of the model translated to $`(x, y)`* is minus the value there of the $`X`-partial
 derivative of the Weierstrass polynomial. -/
 theorem variableChange_translate_a₄ :
     (VariableChange.mk 1 x 0 y • W).a₄ = -W.toAffine.polynomialX.evalEval x y := by
@@ -312,8 +355,8 @@ theorem variableChange_translate_a₄ :
     Affine.evalEval_polynomialX]
   ring
 
-/-- **`a₆` of the model translated to `(x, y)`** is minus the value there of the Weierstrass
-polynomial, so it vanishes exactly when `(x, y)` satisfies the Weierstrass equation. -/
+/-- *{name}`a₆` of the model translated to $`(x, y)`* is minus the value there of the Weierstrass
+polynomial, so it vanishes exactly when $`(x, y)` satisfies the Weierstrass equation. -/
 theorem variableChange_translate_a₆ :
     (VariableChange.mk 1 x 0 y • W).a₆ = -W.toAffine.polynomial.evalEval x y := by
   simp only [variableChange_a₆, inv_one, Units.val_one, one_pow, one_mul,

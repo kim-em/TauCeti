@@ -9,49 +9,60 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.VariableChange
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isomorphism of point groups induced by a change of variables
 
-An admissible change of variables `C : VariableChange R` over a commutative ring induces a
-bijection `(C • W).toAffine.Point ≃ W.toAffine.Point` of nonsingular points, sending
-`(x, y)` to `(u²x + r, u³y + u²sx + t)` and fixing the point at infinity, with inverse
-induced by `C⁻¹`. Over a field it is a group isomorphism. No ellipticity hypothesis is needed,
+An admissible change of variables $`C` (a {name}`WeierstrassCurve.VariableChange`) over a
+commutative ring $`R` induces a bijection (an {name}`Equiv`) from the nonsingular points
+({name}`WeierstrassCurve.Affine.Point`) of $`C \cdot W` to those of $`W`, sending
+$`(x, y)` to $`(u^2x + r, u^3y + u^2sx + t)` and fixing the point at infinity, with inverse
+induced by $`C^{-1}`. Over a field it is a group isomorphism. No ellipticity hypothesis is needed,
 so this applies to the nonsingular points of singular Weierstrass curves as well.
 
 ## Main definitions and results
 
-* `WeierstrassCurve.Affine.Point.equivVariableChange`: the bijection of nonsingular points, over
-  a commutative ring.
-* `WeierstrassCurve.Affine.Point.equivVariableChange_some` and
-  `WeierstrassCurve.Affine.Point.equivVariableChange_symm_some`: the forward and inverse
-  coordinate formulas; `WeierstrassCurve.Affine.Point.equivVariableChange_zero` and
-  `WeierstrassCurve.Affine.Point.equivVariableChange_symm_zero`: both fix the point at
-  infinity. All four are tagged `@[simp]`.
-* `WeierstrassCurve.Affine.Point.equivVariableChange_one` and
-  `WeierstrassCurve.Affine.Point.equivVariableChange_mul`: the bijections are compatible with the
-  group structure of changes of variables, up to transport of points along `1 • W = W` and
-  `(C * C') • W = C • C' • W`.
-* `WeierstrassCurve.Affine.Point.addEquivVariableChange`: the group isomorphism over a field
-  with decidable equality, whose underlying functions are given by
-  `WeierstrassCurve.Affine.Point.coe_addEquivVariableChange` and
-  `WeierstrassCurve.Affine.Point.coe_addEquivVariableChange_symm`.
-* `WeierstrassCurve.pointEquivVariableChange`: for `W` and `C` over a commutative ring `R` and a
-  field `L` over `R`, the group isomorphism between the points over `L` of `C • W` and of `W`, that
-  is `((C • W).baseChange L).toAffine.Point ≃+ (W.baseChange L).toAffine.Point`, with its coordinate
-  lemmas `pointEquivVariableChange_some` and `pointEquivVariableChange_symm_some`.
-* `WeierstrassCurve.map_pointEquivVariableChange` and
-  `WeierstrassCurve.map_pointEquivVariableChange_symm`: this group isomorphism is natural in `L`,
-  commuting with `WeierstrassCurve.Affine.Point.map` along `R`-algebra homomorphisms.
+* {forward}`WeierstrassCurve.Affine.Point.equivVariableChange`: the bijection of nonsingular points,
+  over a commutative ring.
+* {forward}`WeierstrassCurve.Affine.Point.equivVariableChange_some` and
+  {forward}`WeierstrassCurve.Affine.Point.equivVariableChange_symm_some`: the forward and inverse
+  coordinate formulas; {forward}`WeierstrassCurve.Affine.Point.equivVariableChange_zero` and
+  {forward}`WeierstrassCurve.Affine.Point.equivVariableChange_symm_zero`: both fix the point at
+  infinity. All four are tagged {attr}`@[simp]`.
+* {forward}`WeierstrassCurve.Affine.Point.equivVariableChange_one` and
+  {forward}`WeierstrassCurve.Affine.Point.equivVariableChange_mul`: the bijections are compatible
+  with the group structure of changes of variables, up to transport of points along $`1 \cdot W = W`
+  and $`(C \cdot C') \cdot W = C \cdot C' \cdot W`.
+* {forward}`WeierstrassCurve.Affine.Point.addEquivVariableChange`: the group isomorphism over a
+  field with decidable equality, whose underlying functions are given by
+  {forward}`WeierstrassCurve.Affine.Point.coe_addEquivVariableChange` and
+  {forward}`WeierstrassCurve.Affine.Point.coe_addEquivVariableChange_symm`.
+* {forward}`WeierstrassCurve.pointEquivVariableChange`: for $`W` and $`C` over a commutative ring
+  $`R` and a field $`L` over $`R`, the group isomorphism between the points over $`L` of
+  $`C \cdot W` and of $`W`, that is an additive equivalence from the
+  {name}`WeierstrassCurve.Affine.Point`s of the {name}`WeierstrassCurve.baseChange` of $`C \cdot W`
+  to $`L` (via {name}`WeierstrassCurve.toAffine`) to those of the base change of $`W` to $`L`, with
+  its coordinate lemmas
+  {forward (full := WeierstrassCurve.pointEquivVariableChange_some)}`pointEquivVariableChange_some`
+  and
+  {forward (full := WeierstrassCurve.pointEquivVariableChange_symm_some)}`pointEquivVariableChange_symm_some`.
+* {forward}`WeierstrassCurve.map_pointEquivVariableChange` and
+  {forward}`WeierstrassCurve.map_pointEquivVariableChange_symm`: this group isomorphism is natural
+  in $`L`, commuting with {name}`WeierstrassCurve.Affine.Point.map` along $`R`-algebra
+  homomorphisms.
 
 These maps identify the point groups of different Weierstrass models and, in particular, a
 quadratic twist with its original curve over a splitting field.
 
 ## References
 
-Adapted from the FLT project (`ImperialCollegeLondon/FLT`,
-`FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean` at commit `bc2fe8ff7396`,
-FLT PR #1088, Apache 2.0), by Michael Stoll and Claude.
+Adapted from the FLT project
+([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT),
+[FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean](https://github.com/ImperialCollegeLondon/FLT/blob/bc2fe8ff7396/FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.lean)
+at commit [bc2fe8ff7396](https://github.com/ImperialCollegeLondon/FLT/tree/bc2fe8ff7396), FLT PR #1088, Apache 2.0), by Michael Stoll and Claude.
 -/
 
 public section
@@ -62,9 +73,11 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) (C : VariableChange R)
 
-/-- The image of a pair of points under the change of variables satisfies the `y₁ = -y₂`
-degeneracy condition (`negY`) only if the original pair does. This is the case split of the
-addition formula, transported; it is what lets `add_some` be applied on both sides at once. -/
+/-- The image of a pair of points under the change of variables satisfies the $`y_1 = -y_2`
+degeneracy condition ({name}`negY`) only if the original pair does. This is the case split of the
+addition formula, transported; it is what lets
+{name (full := WeierstrassCurve.Affine.Point.add_some)}`add_some` be applied on both sides at once.
+-/
 private lemma variableChange_negY_ne {x₁ x₂ y₁ y₂ : R}
     (hxy : ¬(x₁ = x₂ ∧ y₁ = (C • W).toAffine.negY x₂ y₂)) :
     ¬((C.u : R) ^ 2 * x₁ + C.r = (C.u : R) ^ 2 * x₂ + C.r ∧
@@ -78,8 +91,8 @@ private lemma variableChange_negY_ne {x₁ x₂ y₁ y₂ : R}
 
 namespace Point
 
-/-- The underlying map `(C • W).Point → W.Point` of the change of variables, sending `0` to `0` and
-`(x, y)` to `(u²x + r, u³y + u²sx + t)`. -/
+/-- The underlying map {lean}`(C • W).toAffine.Point → W.toAffine.Point` of the change of variables,
+sending $`0` to $`0` and $`(x, y)` to $`(u^2x + r, u^3y + u^2sx + t)`. -/
 private def mapVariableChangeFun : (C • W).toAffine.Point → W.toAffine.Point
   | .zero => .zero
   | .some x y h => .some ((C.u : R) ^ 2 * x + C.r)
@@ -106,7 +119,8 @@ private lemma mapVariableChangeFun_injective :
     exact ⟨hx,
       (C.u.isUnit.pow 3).mul_left_cancel (by linear_combination hY - (C.u : R) ^ 2 * C.s * hx)⟩
 
-/-- The inverse map `W.Point → (C • W).Point`, induced by `C⁻¹` via `C⁻¹ • (C • W) = W`. -/
+/-- The inverse map {lean}`W.toAffine.Point → (C • W).toAffine.Point`, induced by $`C^{-1}` via
+$`C^{-1} \cdot (C \cdot W) = W`. -/
 private def mapVariableChangeInvFun (P : W.toAffine.Point) : (C • W).toAffine.Point :=
   mapVariableChangeFun (C • W) C⁻¹
     (Equiv.cast (congrArg (fun V : WeierstrassCurve R ↦ V.toAffine.Point)
@@ -134,8 +148,9 @@ private lemma mapVariableChangeFun_mapVariableChangeInvFun (P : W.toAffine.Point
       by linear_combination ((a ^ 2 + a + 1) * (y - C.s * x + C.r * C.s - C.t)
         + (a + 1) * (C.s * x - C.s * C.r)) * hu⟩
 
-/-- The bijection `(C • W).Point ≃ W.Point` of nonsingular points induced by the admissible
-change of variables `(x, y) ↦ (u²x + r, u³y + u²sx + t)`, with inverse coming from `C⁻¹`. -/
+/-- The bijection {lean}`(C • W).toAffine.Point ≃ W.toAffine.Point` of nonsingular points induced by
+the admissible change of variables $`(x, y) \mapsto (u^2x + r, u^3y + u^2sx + t)`, with inverse
+coming from $`C^{-1}`. -/
 def equivVariableChange : (C • W).toAffine.Point ≃ W.toAffine.Point where
   toFun := mapVariableChangeFun W C
   invFun := mapVariableChangeInvFun W C
@@ -171,7 +186,7 @@ private lemma equivVariableChange_symm_apply (P : W.toAffine.Point) :
   rw [equivVariableChange_symm_apply, mapVariableChangeInvFun_some]
 
 /-- The change-of-variables bijection of the identity change of variables is the transport of
-points along `1 • W = W`. -/
+points along $`1 \cdot W = W`. -/
 theorem equivVariableChange_one (P : ((1 : VariableChange R) • W).toAffine.Point) :
     equivVariableChange W 1 P =
       cast (congrArg (fun V : WeierstrassCurve R ↦ V.toAffine.Point) (one_smul _ W)) P := by
@@ -180,8 +195,9 @@ theorem equivVariableChange_one (P : ((1 : VariableChange R) • W).toAffine.Poi
   · rw [cast_some (one_smul _ W)]
     simp [VariableChange.one_def]
 
-/-- The change-of-variables bijections compose: the bijection of `C * C'` is that of `C`
-followed by that of `C'`, after transporting points along `(C * C') • W = C • C' • W`. -/
+/-- The change-of-variables bijections compose: the bijection of $`C \cdot C'` is that of {lean}`C`
+followed by that of {lean}`C'`, after transporting points along
+$`(C \cdot C') \cdot W = C \cdot C' \cdot W`. -/
 theorem equivVariableChange_mul (C' : VariableChange R)
     (P : ((C * C') • W).toAffine.Point) :
     equivVariableChange W (C * C') P = equivVariableChange W C'
@@ -203,8 +219,8 @@ namespace Point
 variable {F : Type*} [Field F] [DecidableEq F]
   (W : WeierstrassCurve F) (C : VariableChange F)
 
-/-- The group isomorphism `(C • W).Point ≃+ W.Point` induced by the admissible change of
-variables; its underlying bijection is `equivVariableChange`. -/
+/-- The group isomorphism {lean}`(C • W).toAffine.Point ≃+ W.toAffine.Point` induced by the
+admissible change of variables; its underlying bijection is {name}`equivVariableChange`. -/
 def addEquivVariableChange : (C • W).toAffine.Point ≃+ W.toAffine.Point where
   __ := equivVariableChange W C
   map_add' := by
@@ -225,14 +241,14 @@ private lemma addEquivVariableChange_apply (P : (C • W).toAffine.Point) :
 private lemma addEquivVariableChange_symm_apply (P : W.toAffine.Point) :
     (addEquivVariableChange W C).symm P = (equivVariableChange W C).symm P := rfl
 
-/-- The group isomorphism `addEquivVariableChange` has underlying function
-`equivVariableChange`. -/
+/-- The group isomorphism {name}`addEquivVariableChange` has underlying function
+{name}`equivVariableChange`. -/
 @[simp] lemma coe_addEquivVariableChange :
     ⇑(addEquivVariableChange W C) = equivVariableChange W C :=
   funext (addEquivVariableChange_apply W C)
 
-/-- The inverse of the group isomorphism `addEquivVariableChange` has underlying function the
-inverse of `equivVariableChange`. -/
+/-- The inverse of the group isomorphism {name}`addEquivVariableChange` has underlying function the
+inverse of {name}`equivVariableChange`. -/
 @[simp] lemma coe_addEquivVariableChange_symm :
     ⇑(addEquivVariableChange W C).symm = (equivVariableChange W C).symm :=
   funext (addEquivVariableChange_symm_apply W C)
@@ -250,18 +266,19 @@ section BaseChange
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) (L : Type*) [Field L] [DecidableEq L]
   [Algebra R L] (C : VariableChange R)
 
-/-- **The points over `L` of `C • W` and of `W` are identified by a change of variables `C` over
-`R`**: the group isomorphism `(x, y) ↦ (u²x + r, u³y + u²sx + t)` between the points of their base
-changes to a field `L`. It is `WeierstrassCurve.Affine.Point.addEquivVariableChange` for the base
-change of `C` to `L`, read on the base change of `C • W`. -/
+/-- *The points over {lean}`L` of $`C \cdot W` and of {lean}`W` are identified by a change of
+variables {lean}`C` over {lean}`R`*: the group isomorphism
+$`(x, y) \mapsto (u^2x + r, u^3y + u^2sx + t)` between the points of their base changes to a field
+{lean}`L`. It is {name}`WeierstrassCurve.Affine.Point.addEquivVariableChange` for the base change of
+{lean}`C` to {lean}`L`, read on the base change of $`C \cdot W`. -/
 def pointEquivVariableChange :
     ((C • W).baseChange L).toAffine.Point ≃+ (W.baseChange L).toAffine.Point :=
   (AddEquiv.cast (M := fun V : WeierstrassCurve L ↦ V.toAffine.Point)
     (baseChange_smul_baseChange L C W).symm).trans
     (Affine.Point.addEquivVariableChange (W.baseChange L) (C.baseChange L))
 
-/-- What the identification `pointEquivVariableChange` does to a point given by coordinates: it is
-the change of variables `C`, base changed to `L`. -/
+/-- What the identification {name}`pointEquivVariableChange` does to a point given by coordinates:
+it is the change of variables {lean}`C`, base changed to {lean}`L`. -/
 @[simp]
 theorem pointEquivVariableChange_some {x y : L}
     (h : ((C • W).baseChange L).toAffine.Nonsingular x y) :
@@ -276,8 +293,8 @@ theorem pointEquivVariableChange_some {x y : L}
     Affine.Point.coe_addEquivVariableChange,
     Affine.Point.equivVariableChange_some]
 
-/-- What the inverse of the identification `pointEquivVariableChange` does to a point given by
-coordinates: it is the change of variables `C⁻¹`, base changed to `L`. -/
+/-- What the inverse of the identification {name}`pointEquivVariableChange` does to a point given by
+coordinates: it is the change of variables $`C^{-1}`, base changed to {lean}`L`. -/
 @[simp]
 theorem pointEquivVariableChange_symm_some {x y : L}
     (h : (W.baseChange L).toAffine.Nonsingular x y) :
@@ -294,9 +311,9 @@ theorem pointEquivVariableChange_symm_some {x y : L}
     Affine.Point.equivVariableChange_symm_some, AddEquiv.symm_apply_eq, AddEquiv.cast_apply,
     Affine.Point.cast_some (baseChange_smul_baseChange L C W).symm]
 
-/-- **The identification `pointEquivVariableChange` is natural in the field of coordinates**: it
-commutes with moving points along an `R`-algebra homomorphism `f : K → L`, since the change of
-variables has its coefficients in `R`. -/
+/-- *The identification {name}`pointEquivVariableChange` is natural in the field of coordinates*: it
+commutes with moving points along an {lean}`R`-algebra homomorphism $`f : K \to L`, since the change
+of variables has its coefficients in {lean}`R`. -/
 @[simp]
 theorem map_pointEquivVariableChange {K : Type*} [Field K] [DecidableEq K] [Algebra R K]
     (f : K →ₐ[R] L) (P : ((C • W).baseChange K).toAffine.Point) :
@@ -306,8 +323,8 @@ theorem map_pointEquivVariableChange {K : Type*} [Field K] [DecidableEq K] [Alge
   · simp only [← Affine.Point.zero_def, map_zero]
   · simp [Affine.Point.map_some, VariableChange.baseChange]
 
-/-- The inverse of `pointEquivVariableChange` commutes with moving points along an `R`-algebra
-homomorphism of the fields of coordinates. -/
+/-- The inverse of {name}`pointEquivVariableChange` commutes with moving points along an
+{lean}`R`-algebra homomorphism of the fields of coordinates. -/
 @[simp]
 theorem map_pointEquivVariableChange_symm {K : Type*} [Field K] [DecidableEq K] [Algebra R K]
     (f : K →ₐ[R] L) (P : (W.baseChange K).toAffine.Point) :

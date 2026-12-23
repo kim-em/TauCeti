@@ -13,71 +13,87 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Gener
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.ScalarExtension
 -- Proof-only: clearing the denominators of finitely many fractions.
 import Mathlib.RingTheory.Localization.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The function field along a homomorphism of the base field
 
-Mathlib carries a Weierstrass curve along a ring homomorphism `f : R →+* S` (`WeierstrassCurve.map`)
-and carries its coordinate ring along with it (`CoordinateRing.map`, injective when `f` is). This
-file carries the *function* field: for `f : F →+* K` a homomorphism of fields, `F(W)` embeds into
-`K(W.map f)`.
+Mathlib carries a Weierstrass curve along a ring homomorphism $`f` from $`R` to $`S`
+({name}`WeierstrassCurve.map`) and carries its coordinate ring along with it
+({name (full := WeierstrassCurve.Affine.CoordinateRing.map)}`CoordinateRing.map`, injective when
+$`f` is). This file carries the _function_ field: for $`f : F \to K` a homomorphism of fields,
+$`F(W)` embeds into $`K(\operatorname{map}(W, f))`.
 
-There is nothing to choose. `F(W)` is the fraction field of the domain `F[W]`, and `F[W]` lands
-in the field `K(W.map f)` injectively, so the embedding is the unique extension of that
-composite across fractions — `IsFractionRing.lift`. What the file records is how the embedding
-meets everything else: the two coordinates, the scalars, and composition of base maps.
+There is nothing to choose. $`F(W)` is the fraction field of the domain $`F[W]`, and $`F[W]` lands
+in the field $`K(\operatorname{map}(W, f))` injectively, so the embedding is the unique extension of
+that composite across fractions — {name}`IsFractionRing.lift`. What the file records is how the
+embedding meets everything else: the two coordinates, the scalars, and composition of base maps.
 
-The scalar compatibility `map_algebraMap` is the load-bearing one. Read as an equality of ring
-homomorphisms out of `F` it says the square
+The scalar compatibility
+{forward (full := WeierstrassCurve.Affine.FunctionField.map_algebraMap)}`map_algebraMap` is the
+load-bearing one. Read as an equality of ring homomorphisms out of $`F` it says the square
 
-```text
+```
     F  ──────────────▸  K
     │                   │
     ▾                   ▾
   F(W)  ────────────▸  K(W.map f)
 ```
 
-commutes, and `map_map_algebraMap` is that square applied to the coefficients of a second curve:
-a curve `W₂` over `F` base-changed to `F(W₁)` and then carried along the embedding is the same
-curve as `W₂.map f` base-changed to `K(W₁.map f)`. That equality is what lets a point of `W₂`
-over `F(W₁)` — equivalently, by the universal property in `Isogeny/Basic.lean`, a coordinate
-pullback — be pushed to a point of `W₂.map f` over `K(W₁.map f)`.
+commutes, and
+{forward (full := WeierstrassCurve.Affine.FunctionField.map_map_algebraMap)}`map_map_algebraMap` is
+that square applied to the coefficients of a second curve: a curve $`W_2` over $`F` base-changed to
+$`F(W_1)` and then carried along the embedding is the same curve as $`\operatorname{map}(W_2, f)`
+base-changed to $`K(\operatorname{map}(W_1, f))`. That equality is what lets a point of $`W_2` over
+$`F(W_1)` — equivalently, by the universal property in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic`, a coordinate pullback — be
+pushed to a point of $`\operatorname{map}(W_2, f)` over $`K(\operatorname{map}(W_1, f))`.
 
-The homomorphism of base fields is an arbitrary `f : F →+* K`, not an `algebraMap`. Base change
-along a field extension is the case `f = algebraMap F K`, while an automorphism `f = σ` gives the
-semilinear transport of `F(W)` to the function field of the conjugate curve `W.map σ`. The latter
-is the raw material for a Galois action but is not itself one: the target is `K(W.map σ)`, not
-`K(W)`, so an action would additionally need the identification `W.map σ = W` for a curve defined
-over the fixed field together with its coherence laws, and none of that is built into the
-statements here. A single map covers both readings, and neither is built in.
+The homomorphism of base fields is an arbitrary ring homomorphism $`f` from $`F` to $`K`, not an
+{name}`algebraMap`. Base change along a field extension is the case
+$`f = \operatorname{algebraMap}(F, K)`, while an automorphism $`f = \sigma` gives the semilinear
+transport of $`F(W)` to the function field of the conjugate curve $`\operatorname{map}(W, \sigma)`.
+The latter is the raw material for a Galois action but is not itself one: the target is
+$`K(\operatorname{map}(W, \sigma))`, not $`K(W)`, so an action would additionally need the
+identification $`\operatorname{map}(W, \sigma) = W` for a curve defined over the fixed field
+together with its coherence laws, and none of that is built into the statements here. A single map
+covers both readings, and neither is built in.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.FunctionField.map`: the embedding `F(W) → K(W.map f)`.
+* {forward}`WeierstrassCurve.Affine.FunctionField.map`: the embedding
+  $`F(W) \to K(\operatorname{map}(W, f))`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.FunctionField.map_algebraMap_coordinateRing`: it restricts to
-  `CoordinateRing.map` on the coordinate ring, which is what pins it down.
-* `WeierstrassCurve.Affine.FunctionField.map_algebraMap` and
-  `WeierstrassCurve.Affine.FunctionField.map_comp_algebraMap`: it is compatible with the scalars,
-  in element and in composed form.
-* `WeierstrassCurve.Affine.FunctionField.map_genericX` and
-  `WeierstrassCurve.Affine.FunctionField.map_genericY`: it sends the generic point of `W` to the
-  generic point of `W.map f`; `WeierstrassCurve.Affine.FunctionField.map_algebraMap_X` is the
-  first coordinate read through the polynomial variable.
-* `WeierstrassCurve.Affine.FunctionField.map_id`,
-  `WeierstrassCurve.Affine.FunctionField.map_map`, and its homomorphism-level companion
-  `map_comp_map`: functoriality in `f`.
-* `WeierstrassCurve.Affine.FunctionField.map_map_algebraMap`: the commuting square above, at the
-  level of a second curve base-changed to the function field.
-* `WeierstrassCurve.Affine.FunctionField.linearIndependent_map`: `F(W)` and `K` are linearly
-  disjoint over `F` inside `K(W.map f)`, that is, `F`-linearly independent functions stay
-  `K`-linearly independent. This is what makes base change preserve degrees of isogenies.
+* {forward}`WeierstrassCurve.Affine.FunctionField.map_algebraMap_coordinateRing`: it restricts to
+  {name (full := WeierstrassCurve.Affine.CoordinateRing.map)}`CoordinateRing.map` on the coordinate
+  ring, which is what pins it down.
+* {forward}`WeierstrassCurve.Affine.FunctionField.map_algebraMap` and
+  {forward}`WeierstrassCurve.Affine.FunctionField.map_comp_algebraMap`: it is compatible with the
+  scalars, in element and in composed form.
+* {forward}`WeierstrassCurve.Affine.FunctionField.map_genericX` and
+  {forward}`WeierstrassCurve.Affine.FunctionField.map_genericY`: it sends the generic point of $`W`
+  to the generic point of $`\operatorname{map}(W, f)`;
+  {forward}`WeierstrassCurve.Affine.FunctionField.map_algebraMap_X` is the first coordinate read
+  through the polynomial variable.
+* {forward}`WeierstrassCurve.Affine.FunctionField.map_id`,
+  {forward}`WeierstrassCurve.Affine.FunctionField.map_map`, and its homomorphism-level companion
+  {forward (full := WeierstrassCurve.Affine.FunctionField.map_comp_map)}`map_comp_map`:
+  functoriality in $`f`.
+* {forward}`WeierstrassCurve.Affine.FunctionField.map_map_algebraMap`: the commuting square above,
+  at the level of a second curve base-changed to the function field.
+* {forward}`WeierstrassCurve.Affine.FunctionField.linearIndependent_map`: $`F(W)` and $`K` are
+  linearly disjoint over $`F` inside $`K(\operatorname{map}(W, f))`, that is, $`F`-linearly
+  independent functions stay $`K`-linearly independent. This is what makes base change preserve
+  degrees of isogenies.
 
 This is the function-field part of base change for Weierstrass curves, alongside their equations,
-coordinate rings, points and isogenies; the isogeny part is `Isogeny/BaseChange/Basic.lean`, the
-main consumer of everything here.
+coordinate rings, points and isogenies; the isogeny part is
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic`, the main
+consumer of everything here.
 -/
 
 public section
@@ -95,21 +111,21 @@ namespace FunctionField
 
 variable (W : WeierstrassCurve.Affine F) (f : F →+* K)
 
-/-- The coordinate ring of `W` sits inside the function field of `W.map f`, injectively: the
-composite of Mathlib's `CoordinateRing.map` with the embedding of a domain in its fraction field.
-This is the map `FunctionField.map` extends. -/
+/-- The coordinate ring of {lean}`W` sits inside the function field of {lean}`W.map f`, injectively:
+the composite of Mathlib's {name}`CoordinateRing.map` with the embedding of a domain in its fraction
+field. This is the map {forward}`FunctionField.map` extends. -/
 private theorem algebraMap_comp_map_injective : Function.Injective
     ((algebraMap (W.map f).CoordinateRing (W.map f).FunctionField).comp
       (CoordinateRing.map W f)) :=
   (FaithfulSMul.algebraMap_injective _ _).comp (CoordinateRing.map_injective f.injective)
 
-/-- **The function field carried along a homomorphism of the base field.** `F(W)` is the fraction
-field of `F[W]`, which lands injectively in the field `K(W.map f)`, so there is exactly one
-extension of that map across fractions. -/
+/-- *The function field carried along a homomorphism of the base field.* $`F(W)` is the fraction
+field of $`F[W]`, which lands injectively in the field $`K(\operatorname{map}(W, f))`, so there is
+exactly one extension of that map across fractions. -/
 noncomputable def map : W.FunctionField →+* (W.map f).FunctionField :=
   IsFractionRing.lift (algebraMap_comp_map_injective W f)
 
-/-- **`FunctionField.map` restricts to `CoordinateRing.map`**, which is the property that
+/-- *{name}`FunctionField.map` restricts to {name}`CoordinateRing.map`*, which is the property that
 determines it. -/
 @[simp]
 theorem map_algebraMap_coordinateRing (z : W.CoordinateRing) :
@@ -117,8 +133,8 @@ theorem map_algebraMap_coordinateRing (z : W.CoordinateRing) :
       algebraMap (W.map f).CoordinateRing (W.map f).FunctionField (CoordinateRing.map W f z) :=
   IsFractionRing.lift_algebraMap (algebraMap_comp_map_injective W f) z
 
-/-- **`FunctionField.map` is compatible with the scalars**: a constant of `F` goes to the
-corresponding constant of `K`. -/
+/-- *{name}`FunctionField.map` is compatible with the scalars*: a constant of {lean}`F` goes to the
+corresponding constant of {lean}`K`. -/
 @[simp]
 theorem map_algebraMap (a : F) :
     map W f (algebraMap F W.FunctionField a) =
@@ -127,26 +143,26 @@ theorem map_algebraMap (a : F) :
     map_algebraMap_coordinateRing, CoordinateRing.map_algebraMap,
     ← IsScalarTower.algebraMap_apply]
 
-/-- **`FunctionField.map` is compatible with the scalars**, in composed form: the square with
-`f` along the top and the two constant embeddings down the sides commutes. -/
+/-- *{name}`FunctionField.map` is compatible with the scalars*, in composed form: the square with
+{lean}`f` along the top and the two constant embeddings down the sides commutes. -/
 theorem map_comp_algebraMap :
     (map W f).comp (algebraMap F W.FunctionField) =
       (algebraMap K (W.map f).FunctionField).comp f :=
   RingHom.ext <| map_algebraMap W f
 
-/-- `FunctionField.map` sends the generic `x`-coordinate to the generic `x`-coordinate. -/
+/-- {name}`FunctionField.map` sends the generic $`x`-coordinate to the generic $`x`-coordinate. -/
 @[simp]
 theorem map_genericX : map W f W.genericX = (W.map f).genericX := by
   rw [genericX_def, genericX_def, map_algebraMap_coordinateRing]
   exact congr_arg _ (CoordinateRing.map_of_X W f)
 
-/-- `FunctionField.map` sends the generic `y`-coordinate to the generic `y`-coordinate. -/
+/-- {name}`FunctionField.map` sends the generic $`y`-coordinate to the generic $`y`-coordinate. -/
 @[simp]
 theorem map_genericY : map W f W.genericY = (W.map f).genericY := by
   rw [genericY_def, genericY_def, map_algebraMap_coordinateRing]
   exact congr_arg _ (CoordinateRing.map_root W f)
 
-/-- `FunctionField.map` sends `x`, as the image of the polynomial variable, to `x`. -/
+/-- {name}`FunctionField.map` sends $`x`, as the image of the polynomial variable, to $`x`. -/
 @[simp]
 theorem map_algebraMap_X :
     map W f (algebraMap F[X] W.FunctionField X) = algebraMap K[X] (W.map f).FunctionField X := by
@@ -174,15 +190,16 @@ theorem map_algebraMap_ratFunc (z : RatFunc F) :
     rw [RatFunc.coe_mapRingHom_eq_coe_map, RatFunc.map_apply_div]
     simp only [map_div₀, ← IsScalarTower.algebraMap_apply, hpoly, Polynomial.coe_mapRingHom]
 
-/-- **`FunctionField.map` along the identity is the identity.** -/
+/-- *{name}`FunctionField.map` along the identity is the identity.* -/
 @[simp]
 theorem map_id : map W (RingHom.id F) = RingHom.id W.FunctionField :=
   IsFractionRing.ringHom_ext (A := W.CoordinateRing) fun z ↦ by
     rw [map_algebraMap_coordinateRing, CoordinateRing.map_id]
     rfl
 
-/-- **`FunctionField.map` is functorial.** As for `CoordinateRing.map_comp_map`, the curve equality
-`(W.map f).map g = W.map (g.comp f)` holds definitionally, so no transport appears. -/
+/-- *{name}`FunctionField.map` is functorial.* As for {name}`CoordinateRing.map_comp_map`, the curve
+equality {lean}`(W.map f).map g = W.map (g.comp f)` holds definitionally, so no transport appears.
+-/
 theorem map_comp_map (g : K →+* L) :
     (map (W.map f) g).comp (map W f) = map W (g.comp f) :=
   IsFractionRing.ringHom_ext (A := W.CoordinateRing) fun z ↦ by
@@ -190,14 +207,15 @@ theorem map_comp_map (g : K →+* L) :
     rw [← RingHom.comp_apply (CoordinateRing.map (W.map f) g), CoordinateRing.map_comp_map]
     exact (map_algebraMap_coordinateRing W (g.comp f) z).symm
 
-/-- **Pointwise functoriality of `FunctionField.map`.** -/
+/-- *Pointwise functoriality of {name}`FunctionField.map`.* -/
 @[simp]
 theorem map_map (g : K →+* L) (z : W.FunctionField) :
     map (W.map f) g (map W f z) = map W (g.comp f) z :=
   RingHom.congr_fun (map_comp_map W f g) z
 
-/-- **`F(W)` and `K` are linearly disjoint over `F` in `K(W.map f)`**: `FunctionField.map` sends
-`F`-linearly independent functions to `K`-linearly independent functions. -/
+/-- *$`F(W)` and {lean}`K` are linearly disjoint over {lean}`F` in $`K(\operatorname{map}(W, f))`*:
+{name}`FunctionField.map` sends {lean}`F`-linearly independent functions to {lean}`K`-linearly
+independent functions. -/
 theorem linearIndependent_map {ι : Type*} {v : ι → W.FunctionField}
     (hv : LinearIndependent F v) : LinearIndependent K (map W f ∘ v) := by
   -- Clearing denominators reduces this to the coordinate ring, where it is
@@ -240,12 +258,13 @@ theorem linearIndependent_map {ι : Type*} {v : ι → W.FunctionField}
 
 variable (W₂ : WeierstrassCurve.Affine F)
 
-/-- **The commuting square, carried on the coefficients of a second curve.** A curve `W₂` over `F`
-base-changed to the function field of `W`, then carried along `FunctionField.map W f`, is
-`W₂.map f` base-changed to the function field of `W.map f`.
+/-- *The commuting square, carried on the coefficients of a second curve.* A curve {lean}`W₂` over
+{lean}`F` base-changed to the function field of {lean}`W`, then carried along
+{lean}`FunctionField.map W f`, is {lean}`W₂.map f` base-changed to the function field of
+{lean}`W.map f`.
 
-This is what makes a point of `W₂` over `F(W)` — equivalently a coordinate pullback — push
-forward along `f`. -/
+This is what makes a point of {lean}`W₂` over $`F(W)` — equivalently a coordinate pullback — push
+forward along {lean}`f`. -/
 theorem map_map_algebraMap :
     (W₂.map (algebraMap F W.FunctionField)).map (map W f) =
       (W₂.map f).map (algebraMap K (W.map f).FunctionField) :=
@@ -256,8 +275,8 @@ end FunctionField
 end WeierstrassCurve.Affine
 
 open scoped WeierstrassCurve in
-/-- Map the function field of a base-changed curve along an algebra homomorphism of the
-coefficient fields. The target curve is identified by `WeierstrassCurve.Affine.map_baseChange`. -/
+/-- Map the function field of a base-changed curve along an algebra homomorphism of the coefficient
+fields. The target curve is identified by {name}`WeierstrassCurve.Affine.map_baseChange`. -/
 noncomputable def WeierstrassCurve.functionFieldMapBaseChange {k K L : Type*}
     [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
     (W : WeierstrassCurve k) (f : K →ₐ[k] L) :
@@ -269,7 +288,8 @@ noncomputable def WeierstrassCurve.functionFieldMapBaseChange {k K L : Type*}
 
 open scoped WeierstrassCurve in
 /-- The map along a coefficient algebra homomorphism acts on constants and the two generic
-coordinates and rational functions by the corresponding rules for `Affine.FunctionField.map`. -/
+coordinates and rational functions by the corresponding rules for
+{name (full := WeierstrassCurve.Affine.FunctionField.map)}`Affine.FunctionField.map`. -/
 private theorem WeierstrassCurve.functionFieldMapBaseChange_spec {k K L : Type*}
     [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
     (W : WeierstrassCurve k) (f : K →ₐ[k] L) (V : WeierstrassCurve.Affine L)
@@ -302,7 +322,7 @@ theorem WeierstrassCurve.functionFieldMapBaseChange_algebraMap {k K L : Type*}
 
 open scoped WeierstrassCurve in
 /-- The function-field map along a coefficient algebra homomorphism preserves the generic
-`x`-coordinate. -/
+$`x`-coordinate. -/
 @[simp]
 theorem WeierstrassCurve.functionFieldMapBaseChange_genericX {k K L : Type*}
     [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
@@ -312,7 +332,7 @@ theorem WeierstrassCurve.functionFieldMapBaseChange_genericX {k K L : Type*}
 
 open scoped WeierstrassCurve in
 /-- The function-field map along a coefficient algebra homomorphism preserves the generic
-`y`-coordinate. -/
+$`y`-coordinate. -/
 @[simp]
 theorem WeierstrassCurve.functionFieldMapBaseChange_genericY {k K L : Type*}
     [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]

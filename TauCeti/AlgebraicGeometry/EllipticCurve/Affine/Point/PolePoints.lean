@@ -10,47 +10,56 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Range
 import TauCeti.FieldTheory.FunctionField.AffineModel.Place
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points with a pole at a place form a subgroup
 
-Let `W` be an elliptic curve over `F`, let `K` be a field extension of `F` and let `P` be a place
-of `K / F`. A point of `W` over `K` either has both coordinates in the valuation ring of `P` or has
-a pole of `x` there (`Affine/ValuationIntegrality.lean`). This file shows that the points with a
-pole, together with the point at infinity, form a subgroup of `W(K)`. These are the `K`-points
-lying in the kernel `E₁(K_P)` of reduction at `P` on the completion `K_P` (Silverman VII.2.2); no
-reduction map is constructed here, the subgroup being cut out by the valuation of the
-`x`-coordinate alone (at a place of degree one, `Affine/Point/DegreeOneReduction.lean` builds one
-from it).
+Let $`W` be an elliptic curve over $`F`, let $`K` be a field extension of $`F` and let $`P` be a
+place of $`K / F`. A point of $`W` over $`K` either has both coordinates in the valuation ring of
+$`P` or has a pole of $`x` there
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.ValuationIntegrality`). This file shows
+that the points with a pole, together with the point at infinity, form a subgroup of $`W(K)`. These
+are the $`K`-points lying in the kernel $`E_1(K_P)` of reduction at $`P` on the completion $`K_P`
+(Silverman VII.2.2); no reduction map is constructed here, the subgroup being cut out by the
+valuation of the $`x`-coordinate alone (at a place of degree one,
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.DegreeOneReduction` builds
+one from it).
 
 The group law on the points of an affine Weierstrass curve depends definitionally on the chosen
-`DecidableEq K`, so that instance is a parameter of every declaration here rather than being fixed
-classically: the statements apply to the point operations of whatever instance is in context, in
-particular to the function field of a curve with its own.
+{forward_lean}`DecidableEq K`, so that instance is a parameter of every declaration here rather than
+being fixed classically: the statements apply to the point operations of whatever instance is in
+context, in particular to the function field of a curve with its own.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.polePoints`: the subgroup of `W(K)` of points whose `x`-coordinate has
-  a pole at `P`, together with the point at infinity.
+* {forward}`WeierstrassCurve.Affine.polePoints`: the subgroup of $`W(K)` of points whose
+  $`x`-coordinate has a pole at $`P`, together with the point at infinity.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.one_lt_valuation_xCoord_add`: a pole of `x` at `P` is preserved by
-  addition of points, as long as the sum is not the point at infinity.
-* `WeierstrassCurve.Affine.mem_polePoints_iff`: membership in `polePoints`.
-* `WeierstrassCurve.Affine.baseChange_mem_polePoints_iff`: a point of `W` over `F` lies in
-  `polePoints` only if it is the point at infinity, so a point of `W` over `K` is congruent to at
-  most one point of `W` over `F` modulo `polePoints` (`eq_of_sub_mem_polePoints`).
+* {forward}`WeierstrassCurve.Affine.one_lt_valuation_xCoord_add`: a pole of $`x` at $`P` is
+  preserved by addition of points, as long as the sum is not the point at infinity.
+* {forward}`WeierstrassCurve.Affine.mem_polePoints_iff`: membership in
+  {forward (full := WeierstrassCurve.Affine.polePoints)}`polePoints`.
+* {forward}`WeierstrassCurve.Affine.baseChange_mem_polePoints_iff`: a point of $`W` over $`F` lies
+  in {forward (full := WeierstrassCurve.Affine.polePoints)}`polePoints` only if it is the point at
+  infinity, so a point of $`W` over $`K` is congruent to at most one point of $`W` over $`F` modulo
+  {forward (full := WeierstrassCurve.Affine.polePoints)}`polePoints`
+  ({forward (full := WeierstrassCurve.Affine.eq_of_sub_mem_polePoints)}`eq_of_sub_mem_polePoints`).
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.2.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.2.2.
 
 ## Provenance
 
-Built on `WeierstrassCurve.range_formalPointHomAdicCompletion` (`FormalGroup/Point/Range.lean`,
-adapted there from Michael Stoll's `EllipticCurves` development) and `TauCeti.Place.center`
-(`FieldTheory/FunctionField/AffineModel/Place.lean`).
+Built on {name}`WeierstrassCurve.range_formalPointHomAdicCompletion`
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Range`, adapted there from
+Michael Stoll's EllipticCurves development) and {name}`TauCeti.Place.center`
+({module}`TauCeti.FieldTheory.FunctionField.AffineModel.Place`).
 -/
 
 public section
@@ -62,9 +71,9 @@ namespace WeierstrassCurve.Affine
 variable {F K : Type*} [Field F] [Field K] [Algebra F K] [DecidableEq K]
 variable (W : WeierstrassCurve.Affine F) [W.IsElliptic]
 
-/-- **A pole of `x` at a place is preserved by addition of points.** If the `x`-coordinates of two
-points of `W` over `K` both have a pole at the place `P`, and the points do not cancel, then the
-`x`-coordinate of their sum has a pole at `P` too. -/
+/-- *A pole of $`x` at a place is preserved by addition of points.* If the $`x`-coordinates of two
+points of {lean}`W` over {lean}`K` both have a pole at the place {lean}`P`, and the points do not
+cancel, then the $`x`-coordinate of their sum has a pole at {lean}`P` too. -/
 theorem one_lt_valuation_xCoord_add (P : TauCeti.Place F K) {Q₁ Q₂ : (W⁄K).toAffine.Point}
     (h₁ : 1 < P.valuation Q₁.xCoord) (h₂ : 1 < P.valuation Q₂.xCoord) (h : Q₁ + Q₂ ≠ 0) :
     1 < P.valuation (Q₁ + Q₂).xCoord := by
@@ -112,8 +121,9 @@ theorem one_lt_valuation_xCoord_add (P : TauCeti.Place F K) {Q₁ Q₂ : (W⁄K)
     (by rw [← map_add]; exact fun h0 ↦ h ((Point.map_injective ι) (h0.trans (map_zero _).symm)))
   rwa [← map_add, hx] at this
 
-/-- **The points with a pole at `P`**, together with the point at infinity, as a subgroup of
-`W(K)`: the `K`-points lying in the kernel `E₁(K_P)` of reduction at `P` on the completion. -/
+/-- *The points with a pole at {lean}`P`*, together with the point at infinity, as a subgroup of
+$`W(K)`: the {lean}`K`-points lying in the kernel $`E_1(K_P)` of reduction at {lean}`P` on the
+completion. -/
 def polePoints (P : TauCeti.Place F K) : AddSubgroup (W⁄K).toAffine.Point where
   carrier := {Q | Q = 0 ∨ 1 < P.valuation Q.xCoord}
   zero_mem' := Or.inl rfl
@@ -130,8 +140,8 @@ def polePoints (P : TauCeti.Place F K) : AddSubgroup (W⁄K).toAffine.Point wher
     · exact Or.inl neg_zero
     · exact Or.inr (by rwa [Point.xCoord_neg])
 
-/-- A point lies in `polePoints` when it is the point at infinity or its `x`-coordinate has a pole
-at `P`. -/
+/-- A point lies in {name}`polePoints` when it is the point at infinity or its $`x`-coordinate has a
+pole at {lean}`P`. -/
 @[simp]
 theorem mem_polePoints_iff (P : TauCeti.Place F K) (Q : (W⁄K).toAffine.Point) :
     Q ∈ polePoints W P ↔ Q = 0 ∨ 1 < P.valuation Q.xCoord :=
@@ -141,8 +151,8 @@ section Constant
 
 variable [DecidableEq F]
 
-/-- **A point of `W` over `F` lies in the kernel of reduction only if it is the point at
-infinity**: the `x`-coordinate of a constant point has no pole. -/
+/-- *A point of {lean}`W` over {lean}`F` lies in the kernel of reduction only if it is the point at
+infinity*: the $`x`-coordinate of a constant point has no pole. -/
 -- not `@[simp]`: `mem_polePoints_iff` is, and it unfolds the membership on the left-hand side
 -- first, so this lemma would never fire and `simpNF` rejects it. Apply it, or `rw` with it.
 theorem baseChange_mem_polePoints_iff (P : TauCeti.Place F K) (Q : (W⁄F).toAffine.Point) :
@@ -152,7 +162,8 @@ theorem baseChange_mem_polePoints_iff (P : TauCeti.Place F K) (Q : (W⁄F).toAff
   rw [Point.xCoord_map, Algebra.ofId_apply] at h
   exact absurd h (not_lt.mpr (Valuation.IsTrivialOn.valuation_algebraMap_le_one _ _))
 
-/-- **A point is congruent to at most one point of `W` over `F`** modulo the kernel of reduction. -/
+/-- *A point is congruent to at most one point of {lean}`W` over {lean}`F`* modulo the kernel of
+reduction. -/
 theorem eq_of_sub_mem_polePoints (P : TauCeti.Place F K) {A : (W⁄K).toAffine.Point}
     {Q Q' : (W⁄F).toAffine.Point} (hQ : A - Point.baseChange (W' := W) F K Q ∈ polePoints W P)
     (hQ' : A - Point.baseChange (W' := W) F K Q' ∈ polePoints W P) : Q = Q' := by

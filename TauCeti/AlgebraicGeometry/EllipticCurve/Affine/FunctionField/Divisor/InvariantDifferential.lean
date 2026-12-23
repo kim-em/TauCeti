@@ -12,42 +12,45 @@ public import TauCeti.FieldTheory.FunctionField.Differential.Comparison
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GeneratedByY
 -- Proof-only: the bound of the different exponent by the derivative of an equation.
 import TauCeti.FieldTheory.FunctionField.Different.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor of the invariant differential
 
-Let `W` be an elliptic Weierstrass curve over a field `F`, with function field `F(W)` and
-coordinate functions `x` and `y`. Its invariant differential `ω = dx / (2y + a₁x + a₃)` lives in
-the Kähler differentials `Ω[F(W)/F]`, and the Kähler–Weil comparison determined by the separating
-element `x` carries it to a nonzero Weil differential of `F(W) / F`. This file proves that this
-Weil differential has **divisor zero**: `ω` is regular and nonvanishing at every place of `F(W)`
-(Silverman, Proposition III.1.5).
+Let $`W` be an elliptic Weierstrass curve over a field $`F`, with function field $`F(W)` and
+coordinate functions $`x` and $`y`. Its invariant differential $`\omega = dx / (2y + a_1x + a_3)`
+lives in the Kähler differentials $`\Omega[F(W)/F]`, and the Kähler–Weil comparison determined by
+the separating element $`x` carries it to a nonzero Weil differential of $`F(W) / F`. This file
+proves that this Weil differential has *divisor zero*: $`\omega` is regular and nonvanishing at
+every place of $`F(W)` (Silverman, Proposition III.1.5).
 
-The divisor of `dx` is `-2 (x)_∞ + Diff(F(W) / F(x))`, so
+The divisor of $`dx` is $`-2 (x)_\infty + \operatorname{Diff}(F(W) / F(x))`, so
 
-`(ω) = -div (2y + a₁x + a₃) - 2 (x)_∞ + Diff(F(W) / F(x))`.
+$`(\omega) = -\operatorname{div}(2y + a_1x + a_3) - 2 (x)_\infty + \operatorname{Diff}(F(W) / F(x))`.
 
-No different exponent has to be computed exactly. At a place `P` where `x` is regular, `y` is a
-root of `Y² + (a₁x + a₃) Y - (x³ + a₂x² + a₄x + a₆)`, a monic equation over the valuation ring
-below `P` whose derivative at `y` is `2y + a₁x + a₃`; at a pole of `x`, the function `y / x²` is a
-root of the monic equation obtained by dividing by `x⁴`, whose coefficients are polynomials in
-`1 / x`, and whose derivative at `y / x²` is `(2y + a₁x + a₃) / x²`. Bounding the different
-exponent by the order of these derivatives shows that every coefficient of `(ω)` is at most zero.
-Since `(ω)` has degree `2g - 2 = 0`, it is zero.
+No different exponent has to be computed exactly. At a place $`P` where $`x` is regular, $`y` is a
+root of $`Y^2 + (a_1x + a_3) Y - (x^3 + a_2x^2 + a_4x + a_6)`, a monic equation over the valuation
+ring below $`P` whose derivative at $`y` is $`2y + a_1x + a_3`; at a pole of $`x`, the function
+$`y / x^2` is a root of the monic equation obtained by dividing by $`x^4`, whose coefficients are
+polynomials in $`1 / x`, and whose derivative at $`y / x^2` is $`(2y + a_1x + a_3) / x^2`. Bounding
+the different exponent by the order of these derivatives shows that every coefficient of $`(\omega)`
+is at most zero. Since $`(\omega)` has degree $`2g - 2 = 0`, it is zero.
 
 ## Main results
 
-All in the namespace `WeierstrassCurve.Affine`:
+All in the namespace {name}`WeierstrassCurve.Affine`:
 
-* `kaehlerDifferentialEquivWeilDifferentialOfSeparating_invariantDifferential`: the Kähler–Weil
-  comparison sends `ω` to `(2y + a₁x + a₃)⁻¹ · dx`.
-* `weilDifferentialDivisor_invariantDifferential`: **the invariant differential has divisor
-  zero.**
+* {forward (full := WeierstrassCurve.Affine.kaehlerDifferentialEquivWeilDifferentialOfSeparating_invariantDifferential)}`kaehlerDifferentialEquivWeilDifferentialOfSeparating_invariantDifferential`:
+  the Kähler–Weil comparison sends $`\omega` to $`(2y + a_1x + a_3)^{-1} \cdot dx`.
+* {forward (full := WeierstrassCurve.Affine.weilDifferentialDivisor_invariantDifferential)}`weilDifferentialDivisor_invariantDifferential`:
+  *the invariant differential has divisor zero.*
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Proposition III.1.5.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Proposition III.1.5.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.5.10 and Remark 4.3.7.
 -/
 
@@ -65,7 +68,7 @@ variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
 section Local
 
-/-- The rational function field acts on `F(W)` through `x`, compatibly with `F[X]`. -/
+/-- The rational function field acts on $`F(W)` through $`x`, compatibly with $`F[X]`. -/
 private theorem isScalarTower_polynomial_ratFunc :
     letI := ratFuncAlgebraOfTranscendental (transcendental_genericX W)
     IsScalarTower F[X] (RatFunc F) W.FunctionField := by
@@ -75,7 +78,7 @@ private theorem isScalarTower_polynomial_ratFunc :
     algebraMap_eq_aeval_genericX]
   simp
 
-/-- The Weierstrass equation at the generic point, written out in `F(W)`. -/
+/-- The Weierstrass equation at the generic point, written out in $`F(W)`. -/
 private theorem genericY_sq_add_eq :
     genericY W ^ 2 + algebraMap F W.FunctionField W.a₁ * genericX W * genericY W +
         algebraMap F W.FunctionField W.a₃ * genericY W =
@@ -86,8 +89,9 @@ private theorem genericY_sq_add_eq :
 
 variable [W.IsElliptic]
 
-/-- **The local bound where `x` is regular**: if `ord_P x ≥ 0`, the different exponent is at
-most `ord_P (2y + a₁x + a₃)`, by the Weierstrass equation for `y` itself. -/
+/-- *The local bound where $`x` is regular*: if $`\operatorname{ord}_P x \ge 0`, the different
+exponent is at most $`\operatorname{ord}_P (2y + a_1x + a_3)`, by the Weierstrass equation for $`y`
+itself. -/
 private theorem differentExponent_le_of_ord_nonneg (P : Place F W.FunctionField)
     (hxP : 0 ≤ P.ord (genericX W)) :
     letI := ratFuncAlgebraOfTranscendental (transcendental_genericX W)
@@ -136,9 +140,9 @@ private theorem differentExponent_le_of_ord_nonneg (P : Place F W.FunctionField)
   rw [hu] at h
   omega
 
-/-- **The local bound at a pole of `x`**: if `ord_P x < 0`, the different exponent is at most
-`ord_P (2y + a₁x + a₃) + 2 (-ord_P x)`, by the equation for `y / x²` with coefficients in
-`F[1 / x]`. -/
+/-- *The local bound at a pole of $`x`*: if $`\operatorname{ord}_P x < 0`, the different exponent is
+at most $`\operatorname{ord}_P (2y + a_1x + a_3) + 2 (-\operatorname{ord}_P x)`, by the equation for
+$`y / x^2` with coefficients in $`F[1 / x]`. -/
 private theorem differentExponent_le_of_ord_neg (P : Place F W.FunctionField)
     (hxP : P.ord (genericX W) < 0) :
     letI := ratFuncAlgebraOfTranscendental (transcendental_genericX W)
@@ -199,8 +203,9 @@ private theorem differentExponent_le_of_ord_neg (P : Place F W.FunctionField)
   push_cast at h
   omega
 
-/-- **The local bound behind `(ω) = 0`**: at every place `P` of `F(W)`, the different exponent of
-`F(W) / F(x)` is at most `ord_P (2y + a₁x + a₃) + 2 max(-ord_P x, 0)`. -/
+/-- *The local bound behind $`(\omega) = 0`*: at every place {lean}`P` of $`F(W)`, the different
+exponent of $`F(W) / F(x)` is at most
+$`\operatorname{ord}_P (2y + a_1x + a_3) + 2 \max(-\operatorname{ord}_P x, 0)`. -/
 private theorem differentExponent_le (P : Place F W.FunctionField) :
     letI := ratFuncAlgebraOfTranscendental (transcendental_genericX W)
     letI := isScalarTower_ratFuncAlgebraOfTranscendental (transcendental_genericX W)
@@ -220,8 +225,9 @@ section Divisor
 
 variable [W.IsElliptic]
 
-/-- **The invariant differential as a Weil differential**: the Kähler–Weil comparison determined
-by the separating element `x` sends `ω = dx / (2y + a₁x + a₃)` to `(2y + a₁x + a₃)⁻¹ · dx`. -/
+/-- *The invariant differential as a Weil differential*: the Kähler–Weil comparison determined by
+the separating element $`x` sends $`\omega = dx / (2y + a_1x + a_3)` to
+$`(2y + a_1x + a_3)^{-1} \cdot dx`. -/
 theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_invariantDifferential :
     letI := weilDifferentialSpaceModule W.isFunctionField
     kaehlerDifferentialEquivWeilDifferentialOfSeparating W.isFunctionField
@@ -244,9 +250,10 @@ theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_invariantDifferenti
   rw [ne_eq, ZeroMemClass.coe_eq_zero, LinearEquiv.map_eq_zero_iff]
   exact invariantDifferential_ne_zero W
 
-/-- **The invariant differential has divisor zero** (Silverman, Proposition III.1.5): under the
-Kähler–Weil comparison determined by `x`, the invariant differential `ω = dx / (2y + a₁x + a₃)`
-of an elliptic curve is a Weil differential of `F(W) / F` with neither zeros nor poles. -/
+/-- *The invariant differential has divisor zero* (Silverman, Proposition III.1.5): under the
+Kähler–Weil comparison determined by $`x`, the invariant differential
+$`\omega = dx / (2y + a_1x + a_3)` of an elliptic curve is a Weil differential of $`F(W) / F` with
+neither zeros nor poles. -/
 @[simp]
 theorem weilDifferentialDivisor_invariantDifferential :
     letI := weilDifferentialSpaceModule W.isFunctionField

@@ -10,16 +10,21 @@ public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 
 -- Proof-only: membership in the ideal of a point, as a span of two polynomials.
 import Mathlib.RingTheory.Polynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals of points of a Weierstrass curve
 
-For a point `(x, y)` on an affine Weierstrass curve `W` over a field, Mathlib's
-`CoordinateRing.XYIdeal W x (C y)` is the ideal `⟨X - x, Y - y⟩` of the coordinate ring, and
-`CoordinateRing.quotientXYIdealEquiv` identifies the quotient by it with the base field. This file
-records the consequences: that ideal is maximal, it is nonzero, and it determines the coordinates
-it was built from. Conversely, every ideal whose quotient has rank one over the base field is the
-ideal of a point.
+For a point $`(x, y)` on an affine Weierstrass curve $`W` over a field, Mathlib's
+{name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal)}`CoordinateRing.XYIdeal`, applied as
+$`\operatorname{XYIdeal}(W, x, C(y))`, is the ideal $`\langle X - x, Y - y\rangle` of the
+coordinate ring, and
+{name (full := WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv)}`CoordinateRing.quotientXYIdealEquiv`
+identifies the quotient by it with the base field. This file records the consequences: that ideal is
+maximal, it is nonzero, and it determines the coordinates it was built from. Conversely, every ideal
+whose quotient has rank one over the base field is the ideal of a point.
 
 Evaluation kernels identify point ideals over any commutative base ring, and equality of point
 ideals determines their coordinates over any such ring. Maximality and the classification by
@@ -27,71 +32,98 @@ residue degree below require a field.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.CoordinateRing.XYIdeal_ne_bot`: `XYIdeal W x y` is nonzero, over
-  any nontrivial commutative base.
-* `WeierstrassCurve.Affine.CoordinateRing.mk_mem_XYIdeal_iff`: a class lies in `XYIdeal W x y`
-  exactly when its representative vanishes at `(x, y.eval x)`, over any commutative base ring.
-* `WeierstrassCurve.Affine.CoordinateRing.mk_mem_XYIdeal_iff_of_ne_top`: over a field,
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.XYIdeal_ne_bot`:
+  $`\operatorname{XYIdeal}(W, x, y)` is nonzero, over any nontrivial commutative base.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.mk_mem_XYIdeal_iff`: a class lies in
+  $`\operatorname{XYIdeal}(W, x, y)` exactly when its representative vanishes at
+  $`(x, \operatorname{eval}(x, y))`, over any commutative base ring.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.mk_mem_XYIdeal_iff_of_ne_top`: over a field,
   properness of the ideal suffices for the same membership test.
-* `WeierstrassCurve.Affine.CoordinateRing.XYIdeal_isMaximal`: `XYIdeal W x y` is maximal
-  for any `y : F[X]` solving the Weierstrass equation at `x`, matching the generality of
-  `XYIdeal` and `quotientXYIdealEquiv` themselves.
-* `WeierstrassCurve.Affine.CoordinateRing.XYIdeal_isMaximal_of_equation`: the point case,
-  `XYIdeal W x (C y)` for `(x, y)` on `W`.
-* `WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq_iff_of_ne_top`: two such ideals are
-  equal exactly when `x₁ = x₂` and the two `Y`-polynomials agree at the point,
-  `y₁.eval x₁ = y₂.eval x₂`, as soon as the first is proper.
-* `WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq_iff`: equality of polynomial point ideals
-  determines `x` and `y.eval x`, over any commutative base ring, given the first curve equation.
-* `WeierstrassCurve.Affine.CoordinateRing.finrank_quotient_eq_one_iff`: an ideal has a
-  rank-one quotient exactly when it is `XYIdeal W x (C y)` for a solution `(x, y)` of the
-  Weierstrass equation.
-* `WeierstrassCurve.Affine.CoordinateRing.ker_evalAlgHom_eq_XYIdeal`: the kernel of evaluation
-  at a point is the ideal of that point.
-* `WeierstrassCurve.Affine.CoordinateRing.mem_XYIdeal_iff_evalAlgHom_eq_zero`: its elementwise
-  form, a function lying in the ideal exactly when it vanishes at the point.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.XYIdeal_isMaximal`:
+  $`\operatorname{XYIdeal}(W, x, y)` is maximal for any $`y : F[X]` solving the Weierstrass equation
+  at $`x`, matching the generality of
+  {name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal)}`XYIdeal` and
+  {name (full := WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv)}`quotientXYIdealEquiv`
+  themselves.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.XYIdeal_isMaximal_of_equation`: the point case,
+  $`\operatorname{XYIdeal}(W, x, C(y))` for $`(x, y)` on $`W`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq_iff_of_ne_top`: two such ideals are
+  equal exactly when $`x_1 = x_2` and the two $`Y`-polynomials agree at the point,
+  $`\operatorname{eval}(x_1, y_1) = \operatorname{eval}(x_2, y_2)`, as soon as the first is proper.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq_iff`: equality of polynomial point
+  ideals determines $`x` and $`\operatorname{eval}(x, y)`, over any commutative base ring, given the
+  first curve equation.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.finrank_quotient_eq_one_iff`: an ideal has a
+  rank-one quotient exactly when it is $`\operatorname{XYIdeal}(W, x, C(y))` for a solution
+  $`(x, y)` of the Weierstrass equation.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.ker_evalAlgHom_eq_XYIdeal`: the kernel of
+  evaluation at a point is the ideal of that point.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.mem_XYIdeal_iff_evalAlgHom_eq_zero`: its
+  elementwise form, a function lying in the ideal exactly when it vanishes at the point.
 
-Mathlib has the quotient isomorphism but records nothing about the ideal itself; the many `XYIdeal`
-lemmas it does state (`XYIdeal_eq₁`, `XYIdeal_eq₂`, `XYIdeal_mul_XYIdeal`, `XYIdeal_neg_mul`) are
-all about products and rewriting, not about the ideal's place in the spectrum. It does record that
-the two generators are nonzero (`XClass_ne_zero`, `YClass_ne_zero`), which is what `XYIdeal_ne_bot`
-rests on.
+Mathlib has the quotient isomorphism but records nothing about the ideal itself; the many
+{name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal)}`XYIdeal` lemmas it does state
+({name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq₁)}`XYIdeal_eq₁`,
+{name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq₂)}`XYIdeal_eq₂`,
+{name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal)}`XYIdeal_mul_XYIdeal`,
+{name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal_neg_mul)}`XYIdeal_neg_mul`) are all
+about products and rewriting, not about the ideal's place in the spectrum. It does record that the
+two generators are nonzero
+({name (full := WeierstrassCurve.Affine.CoordinateRing.XClass_ne_zero)}`XClass_ne_zero`,
+{name (full := WeierstrassCurve.Affine.CoordinateRing.YClass_ne_zero)}`YClass_ne_zero`), which is
+what {forward (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal_ne_bot)}`XYIdeal_ne_bot` rests
+on.
 
 Only the curve equation is needed, not nonsingularity: the quotient is the base field either way.
 
-Evaluation at a point of the curve is an `F`-algebra map out of the coordinate ring whose kernel
+Evaluation at a point of the curve is an $`F`-algebra map out of the coordinate ring whose kernel
 is that point's ideal, so a function lies in the ideal exactly when it vanishes at the point. The
 membership test detects that vanishing and nothing finer — the order of vanishing is a fact about
 the valuation, not about the ideal — and it is what identifies the residue-degree-one ideals with
 points below.
 
-For an elliptic curve over a field, the affine places are the maximal ideals of its coordinate
-ring. Maximality of `XYIdeal` sends a point to a place, `XYIdeal_eq_iff` says that map is
-injective, and `finrank_quotient_eq_one_iff` classifies the ideals with residue degree one.
+For an elliptic curve over a field, the affine places are the maximal ideals of its coordinate ring.
+Maximality of {name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal)}`XYIdeal` sends a point
+to a place,
+{forward (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq_iff)}`XYIdeal_eq_iff` says that
+map is injective, and
+{forward (full := WeierstrassCurve.Affine.CoordinateRing.finrank_quotient_eq_one_iff)}`finrank_quotient_eq_one_iff`
+classifies the ideals with residue degree one.
 
 ## Provenance
 
-Ported from the AINTLIB `HasseWeil` project (`github.com/CBirkbeck/AINTLIB`, Apache-2.0,
-`dev/hasse-weil @ 513e83879e2f`), `HasseWeil/Curves/Basic.lean`, declaration
-`maximalIdealAt_isMaximal`. The two `XYIdeal_eq_iff` lemmas are not in the source.
+Ported from the AINTLIB HasseWeil project ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0,
+[dev/hasse-weil @ 513e83879e2f][AINTLIB-513e838]), [HasseWeil/Curves/Basic.lean][Basic], declaration
+stating that maximalIdealAt is maximal. The two
+{forward (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq_iff)}`XYIdeal_eq_iff` lemmas are
+not in the source.
 
-Changes from the source. There the ideal is reached through a `SmoothPlaneCurve` structure wrapping
-`WeierstrassCurve.Affine` and a `SmoothPoint` structure bundling the coordinates with their
+Changes from the source. There the ideal is reached through a SmoothPlaneCurve structure wrapping
+{name}`WeierstrassCurve.Affine` and a SmoothPoint structure bundling the coordinates with their
 nonsingularity proof; the surrounding wrappers are not ported, and the statement is made directly
-about Mathlib's `XYIdeal`. The hypothesis is correspondingly weakened from nonsingularity to the
-curve equation, which is all the quotient isomorphism consumes.
+about Mathlib's {name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal)}`XYIdeal`. The
+hypothesis is correspondingly weakened from nonsingularity to the curve equation, which is all the
+quotient isomorphism consumes.
 
 The classification has a counterpart in the same project, in
-`projects/HasseWeil/HasseWeil/Foundation/Curves/Valuation/NormValuation.lean` at
-`github.com/CBirkbeck/AINTLIB @ 1c1c74664e40` (Apache-2.0 per that file's header;
-Authors: Chris Birkbeck): `exists_coordinates_of_isMaximal_of_surjective`,
-`equation_of_coordinates_of_field` and `exists_smoothPoint_of_isMaximal_of_surjective`, packaged
-in `Valuation/SmoothPointPrime.lean` as `smoothPointEquivHeightOneSpectrum`. That statement is
-about a *maximal* ideal of the coordinate ring of a `SmoothPlaneCurve`, hypothesises surjectivity
-of `algebraMap F (F[C] ⧸ M)`, and assumes ellipticity throughout. The classification below is
-written directly against Mathlib's `XYIdeal`: its hypothesis is the residue degree and it uses no
-ellipticity or Dedekind assumption.
+[projects/HasseWeil/HasseWeil/Foundation/Curves/Valuation/NormValuation.lean][NormValuation] at
+[github.com/CBirkbeck/AINTLIB @ 1c1c74664e40][AINTLIB-1c1c746] (Apache-2.0 per that file's header;
+Authors: Chris Birkbeck): the source's lemma producing coordinates for a maximal ideal with
+surjective structure map, the source's lemma that such coordinates satisfy the curve equation over a
+field and the source's lemma producing a smooth point from such a maximal ideal, packaged in
+[Valuation/SmoothPointPrime.lean][SmoothPointPrime] as an equivalence between smooth points and the
+height-one spectrum. That statement is about a _maximal_ ideal of the coordinate ring of a
+SmoothPlaneCurve, hypothesises surjectivity of the algebra map $`F \to F[C] / M`, and assumes
+ellipticity throughout. The classification below is written directly against Mathlib's
+{name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal)}`XYIdeal`: its hypothesis is the
+residue degree and it uses no ellipticity or Dedekind assumption.
 
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
+[Basic]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/Curves/Basic.lean
+[NormValuation]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/HasseWeil/HasseWeil/Foundation/Curves/Valuation/NormValuation.lean
+[AINTLIB-1c1c746]: https://github.com/CBirkbeck/AINTLIB/tree/1c1c74664e40071c2c2165bc55ca2616a67ccd6b
+[SmoothPointPrime]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/HasseWeil/HasseWeil/Foundation/Curves/Valuation/SmoothPointPrime.lean
 -/
 
 public section
@@ -107,7 +139,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {W : _root_.WeierstrassCurve.Affine R}
 
-/-- **The ideal `⟨X - x, Y - y(X)⟩` of the coordinate ring is nonzero** over a nontrivial base. -/
+/-- *The ideal $`\langle X - x, Y - y(X)\rangle` of the coordinate ring is nonzero* over a
+nontrivial base. -/
 @[simp]
 lemma XYIdeal_ne_bot [Nontrivial R]
     (x : R) (y : R[X]) : CoordinateRing.XYIdeal W x y ≠ ⊥ := fun hbot => by
@@ -116,8 +149,8 @@ lemma XYIdeal_ne_bot [Nontrivial R]
   rw [hbot, Ideal.mem_bot] at hmem
   exact CoordinateRing.XClass_ne_zero x hmem
 
-/-- **A class lies in the ideal of a point exactly when its representative vanishes there.**
-The polynomial generator `Y - y(X)` evaluates at `x` to the coordinate `y.eval x`. -/
+/-- *A class lies in the ideal of a point exactly when its representative vanishes there.*
+The polynomial generator $`Y - y(X)` evaluates at {lean}`x` to the coordinate {lean}`y.eval x`. -/
 @[simp]
 theorem mk_mem_XYIdeal_iff
     {x : R} {y : R[X]} (h : (W.polynomial.eval y).eval x = 0) (p : R[X][Y]) :
@@ -135,9 +168,9 @@ section EvalKernel
 
 variable {R : Type*} [CommRing R] {W : _root_.WeierstrassCurve.Affine R} {x : R}
 
-/-- **The kernel of evaluation at a point is the ideal of that point.** The evaluation map
-`W.CoordinateRing →ₐ[R] R` at a solution `(x, y)` of the Weierstrass equation has kernel
-`⟨X - x, Y - y⟩`. -/
+/-- *The kernel of evaluation at a point is the ideal of that point.* The evaluation map
+{lean}`W.CoordinateRing →ₐ[R] R` at a solution $`(x, y)` of the Weierstrass equation has kernel
+$`\langle X - x, Y - y\rangle`. -/
 @[simp]
 theorem ker_evalAlgHom_eq_XYIdeal {y : R}
     (h : (W⁄R).toAffine.Equation x y) :
@@ -151,11 +184,11 @@ theorem ker_evalAlgHom_eq_XYIdeal {y : R}
     CoordinateRing.mk_mem_XYIdeal_iff h']
   simp only [Algebra.algebraMap_self, Polynomial.mapRingHom_id, Polynomial.map_id]
 
-/-- **A function lies in the ideal of a point exactly when it vanishes there**, the elementwise
-form of `ker_evalAlgHom_eq_XYIdeal`.
+/-- *A function lies in the ideal of a point exactly when it vanishes there*, the elementwise
+form of {name}`ker_evalAlgHom_eq_XYIdeal`.
 
-Not `@[simp]`: `AlgHom.toRingHom_eq_coe` rewrites the left-hand side of the kernel equality this
-rests on, and `simpNF` rejects the pair. -/
+Not {attr}`@[simp]`: {name}`AlgHom.toRingHom_eq_coe` rewrites the left-hand side of the kernel
+equality this rests on, and {name (full := Batteries.Linter.simpNF)}`simpNF` rejects the pair. -/
 theorem mem_XYIdeal_iff_evalAlgHom_eq_zero {y : R}
     (h : (W⁄R).toAffine.Equation x y) {f : W.CoordinateRing} :
     f ∈ CoordinateRing.XYIdeal W x (C y) ↔ CoordinateRing.evalAlgHom h f = 0 := by
@@ -163,8 +196,8 @@ theorem mem_XYIdeal_iff_evalAlgHom_eq_zero {y : R}
 
 end EvalKernel
 
-/-- **The ideal of a point determines its coordinates** over any commutative base ring.
-For polynomial generators, the second coordinate is `y.eval x`; the first pair must satisfy the
+/-- *The ideal of a point determines its coordinates* over any commutative base ring. For polynomial
+generators, the second coordinate is $`\operatorname{eval}(x, y)`; the first pair must satisfy the
 curve equation. -/
 @[simp]
 theorem XYIdeal_eq_iff
@@ -195,24 +228,24 @@ end CommRing
 
 variable {F : Type*} [Field F] {W : _root_.WeierstrassCurve.Affine F} {x : F}
 
-/-- **The ideal `⟨X - x, Y - y(X)⟩` of the coordinate ring is maximal** whenever `y` is a
-polynomial solving the Weierstrass equation at `x`. Equivalently, the quotient by it is the base
-field. -/
+/-- *The ideal $`\langle X - x, Y - y(X)\rangle` of the coordinate ring is maximal* whenever
+{lean}`y` is a polynomial solving the Weierstrass equation at {lean}`x`. Equivalently, the quotient
+by it is the base field. -/
 theorem XYIdeal_isMaximal
     {y : F[X]} (h : (W.polynomial.eval y).eval x = 0) :
     (CoordinateRing.XYIdeal W x y).IsMaximal :=
   Ideal.Quotient.maximal_of_isField _
     ((CoordinateRing.quotientXYIdealEquiv h).toRingEquiv.isField (Field.toIsField F))
 
-/-- **The ideal of a point of a Weierstrass curve is maximal**, the constant-polynomial case of
-`XYIdeal_isMaximal`. -/
+/-- *The ideal of a point of a Weierstrass curve is maximal*, the constant-polynomial case of
+{name}`XYIdeal_isMaximal`. -/
 theorem XYIdeal_isMaximal_of_equation
     {y : F} (h : W.Equation x y) :
     (CoordinateRing.XYIdeal W x (C y)).IsMaximal :=
   WeierstrassCurve.Affine.CoordinateRing.XYIdeal_isMaximal h
 
-/-- **A class lies in a proper polynomial point ideal exactly when its representative vanishes
-there.** Over a field, properness already forces the coordinates to satisfy the curve equation. -/
+/-- *A class lies in a proper polynomial point ideal exactly when its representative vanishes
+there.* Over a field, properness already forces the coordinates to satisfy the curve equation. -/
 @[simp]
 theorem mk_mem_XYIdeal_iff_of_ne_top
     {y : F[X]} (hI : CoordinateRing.XYIdeal W x y ≠ ⊤) (p : F[X][Y]) :
@@ -228,10 +261,11 @@ theorem mk_mem_XYIdeal_iff_of_ne_top
   rw [← hmap, ← Ideal.mem_comap, hcomap]
   exact mem_span_C_X_sub_C_X_sub_C_iff_eval_eval_eq_zero
 
-/-- **Two such ideals are equal exactly when their data agree at the point**, given only that the
-first is proper: the `X`-coordinates must coincide, and the two `Y`-polynomials must take the same
-value there. Stated for polynomial `y`, matching `XYIdeal` and `XYIdeal_isMaximal`; no curve
-equation is needed. Use `XYIdeal_eq_iff` when the curve equation is available instead. -/
+/-- *Two such ideals are equal exactly when their data agree at the point*, given only that the
+first is proper: the {name}`X`-coordinates must coincide, and the two $`Y`-polynomials must take the
+same value there. Stated for polynomial $`y`, matching {name}`XYIdeal` and
+{name}`XYIdeal_isMaximal`; no curve equation is needed. Use {name}`XYIdeal_eq_iff` when the curve
+equation is available instead. -/
 theorem XYIdeal_eq_iff_of_ne_top
     {x₁ x₂ : F} {y₁ y₂ : F[X]}
     (hI : CoordinateRing.XYIdeal W x₁ y₁ ≠ ⊤) :
@@ -242,9 +276,10 @@ theorem XYIdeal_eq_iff_of_ne_top
     rw [AdjoinRoot.mk_self]
     exact Ideal.zero_mem _)
 
-/-- **The ideals of residue degree one are exactly the ideals of points.** An ideal `I` has a
-rank-one quotient over `F` if and only if it is `XYIdeal W x (C y)` for some solution `(x, y)` of
-the Weierstrass equation. No ellipticity or Dedekind hypothesis is involved. -/
+/-- *The ideals of residue degree one are exactly the ideals of points.* An ideal {lean}`I` has a
+rank-one quotient over {lean}`F` if and only if it is $`\operatorname{XYIdeal}(W, x, C(y))` for some
+solution $`(x, y)` of the Weierstrass equation. No ellipticity or Dedekind hypothesis is involved.
+-/
 theorem finrank_quotient_eq_one_iff
     {I : Ideal W.CoordinateRing} :
     Module.finrank F (W.CoordinateRing ⧸ I) = 1 ↔

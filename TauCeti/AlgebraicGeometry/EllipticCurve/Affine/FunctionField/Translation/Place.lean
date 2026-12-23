@@ -7,28 +7,33 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Reduction
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations move the places of points
 
-Let `W` be an elliptic curve over a field `F`. The automorphism group of `F(W)` over `F` acts on
-the places of `F(W)` (`TauCeti.Place.instMulActionAlgEquiv`), and the translation `τ_P^*` is such
-an automorphism. It moves the place of a point `Q` to the place of `Q - P`: the function
-`τ_P^* f` takes at `Q` the value `f` takes at `Q + P`, and the place `σ • v` is the one at which
-`σ f` behaves as `f` does at `v`. Through the equivariance of principal divisors
-(`TauCeti.Divisor.principal_smul`) this computes the divisor of a translated function from the
-divisor of the function, which is what the divisor calculus of the Weil pairing needs.
+Let $`W` be an elliptic curve over a field $`F`. The automorphism group of $`F(W)` over $`F` acts on
+the places of $`F(W)` ({name}`TauCeti.Place.instMulActionAlgEquiv`), and the translation $`\tau_P^*`
+is such an automorphism. It moves the place of a point $`Q` to the place of $`Q - P`: the function
+$`\tau_P^* f` takes at $`Q` the value $`f` takes at $`Q + P`, and the place $`\sigma \cdot v` is the
+one at which $`\sigma f` behaves as $`f` does at $`v`. Through the equivariance of principal
+divisors
+({name (scope := "TauCeti.FieldTheory.FunctionField.Divisor.Automorphism")}`TauCeti.Divisor.principal_smul`)
+this computes the divisor of a translated function from the divisor of the function, which is what
+the divisor calculus of the Weil pairing needs.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.translation_smul_pointEquivDegreeOnePlace`: `τ_P^*` carries the
-  place of `Q` to the place of `Q - P`.
-* `WeierstrassCurve.Affine.Point.infinityPlace_translation`: the valuation of a translated function
-  at infinity is its original valuation at the translating point.
+* {forward}`WeierstrassCurve.Affine.translation_smul_pointEquivDegreeOnePlace`: $`\tau_P^*` carries
+  the place of $`Q` to the place of $`Q - P`.
+* {forward}`WeierstrassCurve.Affine.Point.infinityPlace_translation`: the valuation of a translated
+  function at infinity is its original valuation at the translating point.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.3, III.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.3, III.8.
 -/
 
 public section
@@ -39,8 +44,8 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] [DecidableEq F] (W : Affine F) [W.IsElliptic]
 
-/-- **The translation by `P` carries the place of `Q` to the place of `Q - P`**: `τ_P^* f` has
-at `Q` the behaviour of `f` at `Q + P`. -/
+/-- *The translation by {lean}`P` carries the place of {lean}`Q` to the place of $`Q - P`*:
+$`\tau_P^* f` has at {lean}`Q` the behaviour of $`f` at $`Q + P`. -/
 @[simp]
 theorem translation_smul_pointEquivDegreeOnePlace (P Q : W.Point) :
     translation W (Point.equivBaseChangeSelf W P) • (pointEquivDegreeOnePlace W Q).val =

@@ -15,57 +15,64 @@ import TauCeti.GroupTheory.Index.NSmul
 import TauCeti.Algebra.Group.Equiv.Pow
 -- Proof-only: the `n`-primary component is finite over a uniquely `n`-divisible subgroup.
 import TauCeti.GroupTheory.Index.PrimaryComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The index of `n E(F_u)`
+# The index of $`n E(F_u)`
 
-Let `A` be a Dedekind domain with fraction field `F`, let `u` be a height-one prime of `A` with
-finite residue field, and let `E` be an elliptic curve over the completion `F_u`, with ring of
-integers `O_u`. For an integer `n` nonzero in `A`, the index of `n E(F_u)` is
+Let $`A` be a Dedekind domain with fraction field $`F`, let $`u` be a height-one prime of $`A` with
+finite residue field, and let $`E` be an elliptic curve over the completion $`F_u`, with ring of
+integers $`O_u`. For an integer $`n` nonzero in $`A`, the index of $`n E(F_u)` is
 
-`#(E(F_u) ⧸ n E(F_u)) = #E(F_u)[n] · #(O_u ⧸ n O_u)`.
+$`\#(E(F_u) / n E(F_u)) = \#E(F_u)[n] \cdot \#(O_u / n O_u)`.
 
-The last factor is `1` when `n` is prime to `u`, so there the cokernel and the kernel of
-multiplication by `n` have the same order; at a place above `n` it is the inverse of the
-normalised absolute value of `n`; compare Silverman AEC VII.6.3, by which `E(F_u)` has a subgroup
-of finite index isomorphic to `O_u` when `F_u` is a `p`-adic field.
+The last factor is $`1` when $`n` is prime to $`u`, so there the cokernel and the kernel of
+multiplication by $`n` have the same order; at a place above $`n` it is the inverse of the
+normalised absolute value of $`n`; compare Silverman AEC VII.6.3, by which $`E(F_u)` has a subgroup
+of finite index isomorphic to $`O_u` when $`F_u` is a $`p`-adic field.
 
-Through the Kummer map `E(F_u) ⧸ n E(F_u) ↪ H¹(F_u, E[n])` (`WeierstrassCurve.kummerClassMap`)
-the left side is the order of the local condition at `u` of the `n`-Selmer group. An isogeny
-`φ : E → E'` has the local factor `#(E'(F_u) ⧸ φ E(F_u)) / #E(F_u)[φ]`, and the product of these
-factors over all places enters Cassels' proof that the Birch–Swinnerton-Dyer quotient is an
-isogeny invariant. For `φ = [n]` the formula above says that this factor is `#(O_u ⧸ n O_u)`; in
-particular it is `1` at every place not above `n`.
+Through the Kummer map $`E(F_u) / n E(F_u) \hookrightarrow H^1(F_u, E[n])`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Descent")}`WeierstrassCurve.kummerClassMap`)
+the left side is the order of the local condition at $`u` of the $`n`-Selmer group. An isogeny
+$`\varphi : E \to E'` has the local factor $`\#(E'(F_u) / \varphi E(F_u)) / \#E(F_u)[\varphi]`, and
+the product of these factors over all places enters Cassels' proof that the Birch–Swinnerton-Dyer
+quotient is an isogeny invariant. For $`\varphi = [n]` the formula above says that this factor is
+$`\#(O_u / n O_u)`; in particular it is $`1` at every place not above $`n`.
 
-The proof compares `E(F_u)` with a level of the formal group of a minimal equation. The kernel of
-reduction `E₁(F_u)` has finite index: the index of the subgroup `E₀(F_u)` of points with
+The proof compares $`E(F_u)` with a level of the formal group of a minimal equation. The kernel of
+reduction $`E_1(F_u)` has finite index: the index of the subgroup $`E_0(F_u)` of points with
 nonsingular reduction is finite by Tate's algorithm
-(`WeierstrassCurve.Affine.finiteIndex_nonsingularReduction`), and `E₀(F_u) ⧸ E₁(F_u)` embeds in
-the nonsingular points of the reduced curve over the finite residue field. `E₁(F_u)` is the
-formal group `Ê(𝔪_u)`, and if `n O_u = 𝔪_u ^ e`, multiplication by `n` carries the level
-`Ê(𝔪_u ^ (e + 1))`, of finite index, injectively onto `Ê(𝔪_u ^ (2 e + 1))`
-(`WeierstrassCurve.FormalGroupPoint.map_nsmul_filtration`), which has index `#(O_u ⧸ 𝔪_u) ^ e`
-in it. Passing to a finite-index subgroup does not change the ratio of the index of `n G` to
-`#G[n]` (`AddSubgroup.index_range_nsmul_add_card_ker`).
+({name}`WeierstrassCurve.Affine.finiteIndex_nonsingularReduction`), and $`E_0(F_u) / E_1(F_u)`
+embeds in the nonsingular points of the reduced curve over the finite residue field. $`E_1(F_u)` is
+the formal group $`\hat{E}(\mathfrak{m}_u)`, and if $`n O_u = \mathfrak{m}_u^e`, multiplication by
+$`n` carries the level $`\hat{E}(\mathfrak{m}_u^{e + 1})`, of finite index, injectively onto
+$`\hat{E}(\mathfrak{m}_u^{2 e + 1})`
+({name}`WeierstrassCurve.FormalGroupPoint.map_nsmul_filtration`), which has index
+$`\#(O_u / \mathfrak{m}_u)^e` in it. Passing to a finite-index subgroup does not change the ratio of
+the index of $`n G` to $`\#G[n]` ({name}`AddSubgroup.index_range_nsmul_add_card_ker`).
 
-When `n` is prime to `u`, the level is `E₁(F_u)` itself, on which multiplication by `n` is then
-bijective. For every `n` nonzero in `A`, the points of `E(F_u)` killed by a power of `n` form a
+When $`n` is prime to $`u`, the level is $`E_1(F_u)` itself, on which multiplication by $`n` is then
+bijective. For every $`n` nonzero in $`A`, the points of $`E(F_u)` killed by a power of $`n` form a
 finite group, since they meet the level trivially.
 
 ## Main results
 
-* `WeierstrassCurve.exists_finiteIndex_injective_nsmul`: `E(F_u)` has a subgroup `U` of finite
-  index without `n`-torsion, with `[U : n U] = #(O_u ⧸ n O_u)`.
-* `WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul`: the index of `n E(F_u)` is
-  `#E(F_u)[n] · #(O_u ⧸ n O_u)`.
-* `WeierstrassCurve.exists_finiteIndex_bijective_nsmul`: `E(F_u)` has a subgroup of finite index
-  on which multiplication by `n` is bijective, for `n` prime to `u`.
-* `WeierstrassCurve.finiteIndex_range_nsmul`: `n E(F_u)` has finite index.
-* `WeierstrassCurve.finite_primaryComponent`: the `n`-primary component of `E(F_u)` is finite.
+* {forward}`WeierstrassCurve.exists_finiteIndex_injective_nsmul`: $`E(F_u)` has a subgroup $`U` of
+  finite index without $`n`-torsion, with $`[U : n U] = \#(O_u / n O_u)`.
+* {forward}`WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul`: the index of $`n E(F_u)`
+  is $`\#E(F_u)[n] \cdot \#(O_u / n O_u)`.
+* {forward}`WeierstrassCurve.exists_finiteIndex_bijective_nsmul`: $`E(F_u)` has a subgroup of finite
+  index on which multiplication by $`n` is bijective, for $`n` prime to $`u`.
+* {forward}`WeierstrassCurve.finiteIndex_range_nsmul`: $`n E(F_u)` has finite index.
+* {forward}`WeierstrassCurve.finite_primaryComponent`: the $`n`-primary component of $`E(F_u)` is
+  finite.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.6, VII.2, VII.6 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.6, VII.2, VII.6 and
+  X.4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
 -/
@@ -87,9 +94,9 @@ section DividingN
 local notation "m_u" => maximalIdeal O_u
 
 open scoped Classical in
-/-- On a minimal integral model `C`, the image of `Ê(𝔪_u ^ (e + 1))` in `E₁(F_u)`, where
-`(n) = 𝔪_u ^ e`, has finite index, has no nonzero `n`-torsion, and contains `n` times itself with
-index `#(O_u ⧸ n O_u)`. -/
+/-- On a minimal integral model {lean}`C`, the image of $`\hat{E}(\mathfrak{m}_u^{e + 1})` in
+$`E_1(F_u)`, where $`(n) = \mathfrak{m}_u^e`, has finite index, has no nonzero {lean}`n`-torsion,
+and contains {lean}`n` times itself with index $`\#(O_u / n O_u)`. -/
 private theorem exists_finiteIndex_injective_nsmul_of_isMinimal
     {n e : ℕ} (C : WeierstrassCurve O_u) [(C.baseChange F_u).IsElliptic]
     [IsMinimal O_u (C.baseChange F_u)]
@@ -107,9 +114,9 @@ end DividingN
 variable (W : WeierstrassCurve (u.adicCompletion F)) [W.IsElliptic]
   [DecidableEq (u.adicCompletion F)] {n : ℕ}
 
-/-- **`E(F_u)` has a subgroup `U` of finite index without `n`-torsion, with
-`[U : n U] = #(O_u ⧸ n O_u)`**, for every `n` nonzero in `A`: the image of a deep enough level of
-the formal group of a minimal model, transported to `E(F_u)`. -/
+/-- *$`E(F_u)` has a subgroup $`U` of finite index without {lean}`n`-torsion, with
+$`[U : n U] = \#(O_u / n O_u)`*, for every {lean}`n` nonzero in {lean}`A`: the image of a deep
+enough level of the formal group of a minimal model, transported to $`E(F_u)`. -/
 theorem exists_finiteIndex_injective_nsmul (hn : (n : A) ≠ 0) :
     ∃ U : AddSubgroup W.toAffine.Point, U.FiniteIndex ∧ Function.Injective (fun P : U ↦ n • P) ∧
       (nsmulAddMonoidHom (α := U) n).range.index = Nat.card (O_u ⧸ Ideal.span {(n : O_u)}) := by
@@ -137,13 +144,13 @@ theorem exists_finiteIndex_injective_nsmul (hn : (n : A) ≠ 0) :
   · exact (φ.injective_nsmul_iff n).mp hinj
   · rw [← AddEquiv.index_range_nsmulAddMonoidHom φ, hidx]
 
-/-- **The local Kummer index**: for an elliptic curve over the completion at a height-one prime
-`u` with finite residue field, and an integer `n` nonzero in `A`,
+/-- *The local Kummer index*: for an elliptic curve over the completion at a height-one prime
+{lean}`u` with finite residue field, and an integer {lean}`n` nonzero in {lean}`A`,
 
-`#(E(F_u) ⧸ n E(F_u)) = #E(F_u)[n] · #(O_u ⧸ n O_u)`.
+$`\#(E(F_u) / n E(F_u)) = \#E(F_u)[n] \cdot \#(O_u / n O_u)`.
 
-At a place prime to `n` the last factor is `1`; at a place above `n` it is the inverse of the
-normalised absolute value of `n`. -/
+At a place prime to {lean}`n` the last factor is $`1`; at a place above {lean}`n` it is the inverse
+of the normalised absolute value of {lean}`n`. -/
 theorem index_range_nsmul_eq_natCard_torsionBy_mul (hn : (n : A) ≠ 0) :
     (nsmulAddMonoidHom (α := W.toAffine.Point) n).range.index =
       Nat.card (Submodule.torsionBy ℤ W.toAffine.Point n) *
@@ -156,7 +163,8 @@ theorem index_range_nsmul_eq_natCard_torsionBy_mul (hn : (n : A) ≠ 0) :
   rw [hkerU, AddSubgroup.card_bot, mul_one, hidx] at h
   rw [h, TauCeti.natCard_ker_nsmulAddMonoidHom_eq_natCard_torsionBy]
 
-/-- **`E(F_u)` has a uniquely `n`-divisible subgroup of finite index** for `n` prime to `u`. -/
+/-- *$`E(F_u)` has a uniquely {lean}`n`-divisible subgroup of finite index* for {lean}`n` prime to
+{lean}`u`. -/
 theorem exists_finiteIndex_bijective_nsmul (hn : (n : A) ∉ u.asIdeal) :
     ∃ U : AddSubgroup W.toAffine.Point, U.FiniteIndex ∧ Function.Bijective (fun P : U ↦ n • P) := by
   obtain ⟨U, hU, hinj, hidx⟩ :=
@@ -166,9 +174,10 @@ theorem exists_finiteIndex_bijective_nsmul (hn : (n : A) ∉ u.asIdeal) :
     AddMonoidHom.range_eq_top] at hidx
   exact ⟨U, hU, hinj, hidx⟩
 
-/-- **`n E(F_u)` has finite index in `E(F_u)`** for an elliptic curve over the completion at a
-height-one prime `u` with finite residue field, and an integer `n` nonzero in `A`: it contains
-`n U` for the subgroup `U` of `WeierstrassCurve.exists_finiteIndex_injective_nsmul`. -/
+/-- *$`n E(F_u)` has finite index in $`E(F_u)`* for an elliptic curve over the completion at a
+height-one prime {lean}`u` with finite residue field, and an integer {lean}`n` nonzero in {lean}`A`:
+it contains $`n U` for the subgroup $`U` of
+{name}`WeierstrassCurve.exists_finiteIndex_injective_nsmul`. -/
 theorem finiteIndex_range_nsmul (hn : (n : A) ≠ 0) :
     (nsmulAddMonoidHom (α := W.toAffine.Point) n).range.FiniteIndex := by
   obtain ⟨U, hU, -, hidx⟩ := W.exists_finiteIndex_injective_nsmul u hn
@@ -187,9 +196,10 @@ theorem finiteIndex_range_nsmul (hn : (n : A) ≠ 0) :
   rintro _ ⟨_, ⟨Q, rfl⟩, rfl⟩
   exact ⟨Q, (AddSubgroup.coe_nsmul _ _ _).symm⟩
 
-/-- **The `n`-primary component of `E(F_u)` is finite** for `n` nonzero in `A`: the points killed
-by a power of `n` meet the subgroup of `WeierstrassCurve.exists_finiteIndex_injective_nsmul`, which
-has finite index and no nonzero `n`-torsion, trivially. -/
+/-- *The {lean}`n`-primary component of $`E(F_u)` is finite* for {lean}`n` nonzero in {lean}`A`: the
+points killed by a power of {lean}`n` meet the subgroup of
+{name}`WeierstrassCurve.exists_finiteIndex_injective_nsmul`, which has finite index and no nonzero
+{lean}`n`-torsion, trivially. -/
 theorem finite_primaryComponent (hn : (n : A) ≠ 0) :
     Finite (AddCommGroup.primaryComponent W.toAffine.Point n) := by
   obtain ⟨U, _, hinj, -⟩ := W.exists_finiteIndex_injective_nsmul u hn

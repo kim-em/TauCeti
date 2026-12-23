@@ -8,55 +8,70 @@ module
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 import Mathlib.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of an elliptic curve
 
-Let `E` be an elliptic curve over a field `K`. Over a field, isomorphisms of Weierstrass curves
-are exactly the admissible changes of variables `WeierstrassCurve.VariableChange K`, acting via
-`•`; the automorphisms of `E` are therefore the `C : VariableChange K` with `C • E = E`. This file
-proves the classical fact (Silverman, *The Arithmetic of Elliptic Curves*, III.10) that if
-`j(E) ∉ {0, 1728}` then the only automorphisms of `E` are `±1`, uniformly in the characteristic,
-and that in general the automorphism group is finite, over any integral domain.
+Let $`E` be an elliptic curve over a field $`K`. Over a field, isomorphisms of Weierstrass curves
+are exactly the admissible changes of variables {name}`WeierstrassCurve.VariableChange` over $`K`,
+acting via $`\cdot`; the automorphisms of $`E` are therefore the $`C` in
+{name (full := WeierstrassCurve.VariableChange)}`VariableChange` $`K` with $`C \cdot E = E`. This
+file proves the classical fact (Silverman, _The Arithmetic of Elliptic Curves_, III.10) that if
+$`j(E) \notin \{0, 1728\}` then the only automorphisms of $`E` are $`\pm1`, uniformly in the
+characteristic, and that in general the automorphism group is finite, over any integral domain.
 
 ## Main definitions and statements
 
-* `WeierstrassCurve.eq_one_or_eq_negVariableChange_of_smul_eq`: if `j(E) ∉ {0, 1728}` then any
-  `C : VariableChange K` with `C • E = E` equals `1` or `negVariableChange E`.
-* `WeierstrassCurve.eq_one_or_eq_negVariableChange_map`: the same dichotomy for the image of `E`
-  under any injective ring map, with the `j`-hypotheses still read on `E` itself.
-* `WeierstrassCurve.autGroup E`: the automorphism group of `E`, as the stabiliser of `E` under
-  the action of `VariableChange K`. It is an `abbrev`, so Mathlib's `MulAction.stabilizer` API
-  applies to it unchanged.
-* `WeierstrassCurve.autGroupMulEquiv`: for `j(E) ∉ {0, 1728}`, the isomorphism
-  `autGroup E ≃* Multiplicative (ZMod 2)`, obtained from Mathlib's `zmodMulEquivOfGenerator`
-  with `negVariableChange E` as the generator.
-* `WeierstrassCurve.finite_autGroup`: the automorphism group of an elliptic curve over an integral
-  domain is finite, in every characteristic.
+* {forward}`WeierstrassCurve.eq_one_or_eq_negVariableChange_of_smul_eq`: if
+  $`j(E) \notin \{0, 1728\}` then any $`C` in
+  {name (full := WeierstrassCurve.VariableChange)}`VariableChange` $`K` with $`C \cdot E = E` equals
+  $`1` or $`\operatorname{negVariableChange}(E)`.
+* {forward}`WeierstrassCurve.eq_one_or_eq_negVariableChange_map`: the same dichotomy for the image
+  of $`E` under any injective ring map, with the $`j`-hypotheses still read on $`E` itself.
+* {forward}`WeierstrassCurve.autGroup` $`E`: the automorphism group of $`E`, as the stabiliser of
+  $`E` under the action of {name (full := WeierstrassCurve.VariableChange)}`VariableChange` $`K`. It
+  is an {kw}`abbrev`, so Mathlib's {name}`MulAction.stabilizer` API applies to it unchanged.
+* {forward}`WeierstrassCurve.autGroupMulEquiv`: for $`j(E) \notin \{0, 1728\}`, the isomorphism
+  $`\operatorname{autGroup}(E) \simeq_{*} \operatorname{Multiplicative}(\operatorname{ZMod}(2))`,
+  obtained from Mathlib's {name}`zmodMulEquivOfGenerator` with
+  $`\operatorname{negVariableChange}(E)` as the generator.
+* {forward}`WeierstrassCurve.finite_autGroup`: the automorphism group of an elliptic curve over an
+  integral domain is finite, in every characteristic.
 
 ## Implementation notes
 
-The proof is broken into pieces. `j ∉ {0, 1728}` is equivalent to `c₄ ≠ 0` and `c₆ ≠ 0`
-(`j_eq_zero_iff` and `j_eq_1728_iff`). From the transformation laws of `c₄` and `c₆`
-one gets `u² = 1` (`u_eq_one_or_eq_neg_one`), which reduces everything to the case `u = 1`. There
-`r = 0` follows from the transformation laws of `b₄`, `b₆`, `b₈` (`r_eq_zero_of_u_eq_one`), and
-then `s`, `t` are read off from those of `a₁`, `a₂`, `a₃`, `a₄`
-(`eq_one_or_eq_negVariableChange_of_u_eq_one`, where the `negVariableChange` value can occur only
-in characteristic `2`).
+The proof is broken into pieces. $`j \notin \{0, 1728\}` is equivalent to $`c_4 \ne 0` and
+$`c_6 \ne 0` ({name (full := WeierstrassCurve.j_eq_zero_iff)}`j_eq_zero_iff` and
+{name (full := WeierstrassCurve.j_eq_1728_iff)}`j_eq_1728_iff`). From the transformation laws of
+$`c_4` and $`c_6` one gets $`u^2 = 1` ({forward}`WeierstrassCurve.u_eq_one_or_eq_neg_one`), which
+reduces everything to the case $`u = 1`. There $`r = 0` follows from the transformation laws of
+$`b_4`, $`b_6`, $`b_8` ({forward}`WeierstrassCurve.r_eq_zero_of_u_eq_one`), and then $`s`, $`t` are
+read off from those of $`a_1`, $`a_2`, $`a_3`, $`a_4`
+({forward}`WeierstrassCurve.eq_one_or_eq_negVariableChange_of_u_eq_one`, where the
+{name (full := WeierstrassCurve.negVariableChange)}`negVariableChange` value can occur only in
+characteristic $`2`).
 
-Finiteness in general does not classify the automorphisms. The discriminant forces `u¹² = 1`. The
-transformation laws of `b₈` and `b₆` are a quartic and a cubic equation for `r`, with leading
-coefficients `3` and `4`, which do not both vanish; those of `a₂` and `a₆` are monic quadratic
-equations for `s` and `t`. So each coordinate of `C` ranges over a finite set.
+Finiteness in general does not classify the automorphisms. The discriminant forces $`u^{12} = 1`.
+The transformation laws of $`b_8` and $`b_6` are a quartic and a cubic equation for $`r`, with
+leading coefficients $`3` and $`4`, which do not both vanish; those of $`a_2` and $`a_6` are monic
+quadratic equations for $`s` and $`t`. So each coordinate of $`C` ranges over a finite set.
 
-The classification of twists quantifies over this group: for `j ∉ {0, 1728}` the pointed twists
-of `E` are exactly the quadratic twists because this group is `{±1}`.
+The classification of twists quantifies over this group: for $`j \notin \{0, 1728\}` the pointed
+twists of $`E` are exactly the quadratic twists because this group is $`\{\pm 1\}`.
 
-The `j ∉ {0, 1728}` classification is adapted from the FLT project (`ImperialCollegeLondon/FLT`,
-`FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Aut.lean` at commit `bc2fe8ff7396`,
-FLT PR #1088, Apache 2.0). That file's own header reads `Authors: Michael Stoll, Claude`, and it
-has not been touched in FLT since `bc2fe8ff7396`, so that commit and the later commit
-`d18b563029f3` (a Mathlib bump) agree on it verbatim. Following this repository's
+The $`j \notin \{0, 1728\}` classification is adapted from the FLT project
+([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT),
+[FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Aut.lean](https://github.com/ImperialCollegeLondon/FLT/blob/bc2fe8ff7396/FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Aut.lean)
+at commit [bc2fe8ff7396](https://github.com/ImperialCollegeLondon/FLT/commit/bc2fe8ff7396), FLT PR
+#1088, Apache 2.0). That file's own header credits Michael Stoll and Claude as authors, and it has
+not been touched in FLT since
+[bc2fe8ff7396](https://github.com/ImperialCollegeLondon/FLT/commit/bc2fe8ff7396), so that commit and
+the later commit
+[d18b563029f3](https://github.com/ImperialCollegeLondon/FLT/commit/d18b563029f3) (a Mathlib bump)
+agree on it verbatim. Following this repository's
 convention for adapted material, the upstream authorship is credited here rather than in the
 copyright header.
 -/
@@ -69,13 +84,14 @@ section Field
 
 variable {K : Type*} [Field K] (E : WeierstrassCurve K)
 
-/-! ### `Aut(E) = {±1}` for `j ∉ {0, 1728}`
+/-! ### $`\operatorname{Aut}(E) = \{\pm 1\}` for $`j \notin \{0, 1728\}`
 
-Throughout, `C • E = E` is an automorphism of `E`; the nonvanishing of `c₄` and `c₆` encodes
-`j ∉ {0, 1728}`. -/
+Throughout, $`C \cdot E = E` is an automorphism of $`E`; the nonvanishing of {name}`c₄` and
+{name}`c₆` encodes $`j \notin \{0, 1728\}`. -/
 
-/-- An automorphism `C` of `E` with `C.u = 1` has no `x`-translation: `C.r = 0`. This follows
-from the transformation laws of `b₄`, `b₆`, `b₈` together with `c₆ ≠ 0`. -/
+/-- An automorphism {lean}`C` of {lean}`E` with {lean}`C.u = 1` has no $`x`-translation:
+{lean}`C.r = 0`. This follows from the transformation laws of {name}`b₄`, {name}`b₆`, {name}`b₈`
+together with $`c_6 \ne 0`. -/
 private lemma r_eq_zero_of_u_eq_one (hc6 : E.c₆ ≠ 0) {C : VariableChange K} (hu : C.u = 1)
     (hCE : C • E = E) : C.r = 0 := by
   rw [c₆] at hc6
@@ -86,10 +102,10 @@ private lemma r_eq_zero_of_u_eq_one (hc6 : E.c₆ ≠ 0) {C : VariableChange K} 
     variableChange_b₆, variableChange_b₈] at eb4 eb6 eb8
   grobner
 
-/-- An automorphism `C` of `E` with `C.u = 1` is either the identity or `negVariableChange E`.
-After `r_eq_zero_of_u_eq_one`, the `a₁` and `a₃` laws give `2s = 2t = 0`; in characteristic `≠ 2`
-this forces `s = t = 0`, and in characteristic `2` the `a₂`, `a₄` laws pin `(s, t)` down to either
-`(0, 0)` or `(-a₁, -a₃)`. -/
+/-- An automorphism {lean}`C` of {lean}`E` with {lean}`C.u = 1` is either the identity or
+{lean}`negVariableChange E`. After {name}`r_eq_zero_of_u_eq_one`, the {name}`a₁` and {name}`a₃` laws
+give $`2s = 2t = 0`; in characteristic $`\ne 2` this forces $`s = t = 0`, and in characteristic $`2`
+the {name}`a₂`, {name}`a₄` laws pin $`(s, t)` down to either $`(0, 0)` or $`(-a_1, -a_3)`. -/
 private lemma eq_one_or_eq_negVariableChange_of_u_eq_one (hc4 : E.c₄ ≠ 0) (hc6 : E.c₆ ≠ 0)
     {C : VariableChange K} (hu : C.u = 1) (hCE : C • E = E) :
     C = 1 ∨ C = E.negVariableChange := by
@@ -116,8 +132,8 @@ private lemma eq_one_or_eq_negVariableChange_of_u_eq_one (hc4 : E.c₄ ≠ 0) (h
     have ht : C.t = 0 := by grobner
     exact .inl (VariableChange.ext hu hr hs ht)
 
-/-- The `u`-coefficient of an automorphism `C` of `E` (with `c₄, c₆ ≠ 0`) satisfies `u² = 1`:
-the `c₄` and `c₆` laws give `u⁴ = u⁶ = 1`. -/
+/-- The $`u`-coefficient of an automorphism {lean}`C` of {lean}`E` (with $`c_4, c_6 \ne 0`)
+satisfies $`u^2 = 1`: the {name}`c₄` and {name}`c₆` laws give $`u^4 = u^6 = 1`. -/
 private lemma u_eq_one_or_eq_neg_one (hc4 : E.c₄ ≠ 0) (hc6 : E.c₆ ≠ 0) {C : VariableChange K}
     (hCE : C • E = E) : C.u = 1 ∨ C.u = -1 := by
   have hu4 : (C.u : K) ^ 4 = 1 := by
@@ -129,9 +145,10 @@ private lemma u_eq_one_or_eq_neg_one (hc4 : E.c₄ ≠ 0) (hc6 : E.c₆ ≠ 0) {
   have hu2 : (C.u : K) * (C.u : K) = 1 := by linear_combination hu6 - (C.u : K) ^ 2 * hu4
   exact (mul_self_eq_one_iff.mp hu2).imp Units.val_eq_one.mp Units.val_eq_neg_one.mp
 
-/-- If `c₄ ≠ 0` and `c₆ ≠ 0` then the only admissible changes of variables fixing `E` are `1` and
-`negVariableChange E`. This is the form of `Aut(E) = {±1}` phrased via `c₄, c₆` (equivalent to
-`j ∉ {0, 1728}` for an elliptic curve, see `eq_one_or_eq_negVariableChange_of_smul_eq`). -/
+/-- If $`c_4 \ne 0` and $`c_6 \ne 0` then the only admissible changes of variables fixing {lean}`E`
+are $`1` and {lean}`negVariableChange E`. This is the form of $`\operatorname{Aut}(E) = \{\pm 1\}`
+phrased via $`c_4, c_6` (equivalent to $`j \notin \{0, 1728\}` for an elliptic curve, see
+{forward}`eq_one_or_eq_negVariableChange_of_smul_eq`). -/
 private theorem eq_one_or_eq_negVariableChange_of_c₄_ne_zero_of_c₆_ne_zero_of_smul_eq_field
     (hc4 : E.c₄ ≠ 0) (hc6 : E.c₆ ≠ 0) {C : VariableChange K} (hC : C • E = E) :
     C = 1 ∨ C = E.negVariableChange := by
@@ -154,15 +171,15 @@ section Domain
 
 variable {A : Type*} [CommRing A] [IsDomain A] (E : WeierstrassCurve A)
 
-/-- If `c₄ ≠ 0` and `c₆ ≠ 0` then the only admissible changes of variables fixing `E` are `1`
-and `negVariableChange E`.
+/-- If $`c_4 \ne 0` and $`c_6 \ne 0` then the only admissible changes of variables fixing {lean}`E`
+are $`1` and {lean}`negVariableChange E`.
 
 The classification is a statement about an integral domain, not a field: the argument is
-cancellation and zero-product reasoning throughout. It is obtained here from the field case by
-base change to the fraction field, where every hypothesis and conclusion transfers along the
-injection — `c₄`, `c₆` by `map_c₄`/`map_c₆`, the fixing equation by
-`VariableChange.map_variableChange`, and the conclusion back down by
-`VariableChange.map_injective`. -/
+cancellation and zero-product reasoning throughout. It is obtained here from the field case by base
+change to the fraction field, where every hypothesis and conclusion transfers along the injection —
+{name}`c₄`, {name}`c₆` by {name}`map_c₄`/{name}`map_c₆`, the fixing equation by
+{name (scope := "Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange")}`WeierstrassCurve.VariableChange.map_variableChange`,
+and the conclusion back down by {name}`VariableChange.map_injective`. -/
 theorem eq_one_or_eq_negVariableChange_of_c₄_ne_zero_of_c₆_ne_zero_of_smul_eq
     (hc4 : E.c₄ ≠ 0) (hc6 : E.c₆ ≠ 0) {C : VariableChange A} (hC : C • E = E) :
     C = 1 ∨ C = E.negVariableChange := by
@@ -180,8 +197,8 @@ theorem eq_one_or_eq_negVariableChange_of_c₄_ne_zero_of_c₆_ne_zero_of_smul_e
   · refine .inr (VariableChange.map_injective hinj ?_)
     rwa [negVariableChange_map] at h
 
-/-- If `j(E) ∉ {0, 1728}` then the only admissible changes of variables fixing `E` are `1` and
-`negVariableChange E`; that is, `Aut(E) = {±1}`. -/
+/-- If $`j(E) \notin \{0, 1728\}` then the only admissible changes of variables fixing {lean}`E` are
+$`1` and {lean}`negVariableChange E`; that is, $`\operatorname{Aut}(E) = \{\pm 1\}`. -/
 theorem eq_one_or_eq_negVariableChange_of_smul_eq [E.IsElliptic] (hj₀ : E.j ≠ 0)
     (hj₁₇₂₈ : E.j ≠ 1728) {C : VariableChange A} (hC : C • E = E) :
     C = 1 ∨ C = E.negVariableChange :=
@@ -190,11 +207,12 @@ theorem eq_one_or_eq_negVariableChange_of_smul_eq [E.IsElliptic] (hj₀ : E.j �
 
 omit [IsDomain A] in
 variable {B : Type*} [CommRing B] [IsDomain B] in
-/-- **`Aut(E.map f) = {±1}` when `j(E) ∉ {0, 1728}`**: the dichotomy survives any injective change
-of base ring. The hypotheses stay on `E` over the source ring, since `j` of the image is the image
-of `j` (`map_j`), so an injective `f` carries both away from `0` and from `1728`. Only the target
-has to be a domain; the source needs no more than a commutative ring. Applies to a base change
-through `E.baseChange B = E.map (algebraMap A B)`. -/
+/-- *$`\operatorname{Aut}` of {lean}`E.map f` is $`\{\pm 1\}` when $`j(E) \notin \{0, 1728\}`*: the
+dichotomy survives any injective change of base ring. The hypotheses stay on {lean}`E` over the
+source ring, since {name}`j` of the image is the image of {name}`j` ({name}`map_j`), so an injective
+{lean}`f` carries both away from $`0` and from $`1728`. Only the target has to be a domain; the
+source needs no more than a commutative ring. Applies to a base change through
+{lean}`∀ [Algebra A B], E.baseChange B = E.map (algebraMap A B)`. -/
 theorem eq_one_or_eq_negVariableChange_map [E.IsElliptic] {f : A →+* B}
     (hf : Function.Injective f) (hj₀ : E.j ≠ 0) (hj₁₇₂₈ : E.j ≠ 1728)
     {D : VariableChange B} (hD : D • E.map f = E.map f) :
@@ -211,11 +229,12 @@ section AutGroup
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 
 open MulAction in
-/-- The automorphism group of a Weierstrass curve `W`: the admissible changes of variables
-fixing `W`, i.e. the stabiliser of `W` under the action of `VariableChange R`. This is an
-`abbrev` rather than a `def` so that Mathlib's `MulAction.stabilizer` API applies to it
-unchanged — in particular the `simp` lemma `MulAction.mem_stabilizer_iff`, which is the
-membership normal form `C ∈ W.autGroup ↔ C • W = W`. -/
+/-- The automorphism group of a Weierstrass curve {lean}`W`: the admissible changes of variables
+fixing {lean}`W`, i.e. the stabiliser of {lean}`W` under the action of {lean}`VariableChange R`.
+This is an {kw}`abbrev` rather than a {lit}`def` so that Mathlib's {name}`MulAction.stabilizer` API
+applies to it unchanged — in particular the {tactic}`simp` lemma
+{name}`MulAction.mem_stabilizer_iff`, which is the membership normal form
+{lean}`∀ C : VariableChange R, C ∈ W.autGroup ↔ C • W = W`. -/
 abbrev autGroup : Subgroup (VariableChange R) := stabilizer (VariableChange R) W
 
 end AutGroup
@@ -223,10 +242,10 @@ end AutGroup
 /-! ### Finiteness of the automorphism group -/
 
 open Polynomial in
-/-- The values of `r` in a change of variables fixing a curve with invariants `b₂`, `b₄`, `b₆`,
-`b₈` lie in a finite set: they solve both the `b₈`-equation, a quartic with leading coefficient
-`3`, and the `b₆`-equation, a cubic with leading coefficient `4`, and `3` and `4` cannot both
-vanish. -/
+/-- The values of $`r` in a change of variables fixing a curve with invariants {name}`b₂`,
+{name}`b₄`, {name}`b₆`, {name}`b₈` lie in a finite set: they solve both the {name}`b₈`-equation, a
+quartic with leading coefficient $`3`, and the {name}`b₆`-equation, a cubic with leading coefficient
+$`4`, and $`3` and $`4` cannot both vanish. -/
 private theorem finite_setOf_r (b₂ b₄ b₆ c d : A) :
     {r : A | 3 * r ^ 4 + b₂ * r ^ 3 + 3 * b₄ * r ^ 2 + 3 * b₆ * r + c = 0 ∧
       4 * r ^ 3 + b₂ * r ^ 2 + 2 * b₄ * r + d = 0}.Finite := by
@@ -242,7 +261,7 @@ private theorem finite_setOf_r (b₂ b₄ b₆ c d : A) :
         congrArg (fun p : A[X] ↦ p.coeff 4) h)
     exact (finite_setOfPred_isRoot hp).subset fun r hr ↦ by simpa using hr.1
 
-/-- **The automorphism group of an elliptic curve is finite**, over any integral domain and in
+/-- *The automorphism group of an elliptic curve is finite*, over any integral domain and in
 every characteristic. -/
 instance finite_autGroup [E.IsElliptic] : Finite E.autGroup := by
   set V : Set A := {v | v ^ 12 = 1}
@@ -296,12 +315,13 @@ instance finite_autGroup [E.IsElliptic] : Finite E.autGroup := by
   exact ⟨hv, hr, Set.mem_biUnion hv (Set.mem_biUnion hr hs),
     Set.mem_biUnion hv (Set.mem_biUnion hr ht)⟩
 
-/-- **`Aut(E) ≅ ℤ/2` for `j(E) ∉ {0, 1728}`.** The automorphism group of `E` is `{±1}`, so it is
-isomorphic to `Multiplicative (ZMod 2)`: it has exactly two elements — `1` and
-`negVariableChange E` (`eq_one_or_eq_negVariableChange_of_smul_eq`), distinct by
-`negVariableChange_ne_one`. The isomorphism sends `negVariableChange E` to
-`Multiplicative.ofAdd 1` (`autGroupMulEquiv_apply_negVariableChange`), its inverse sending
-`Multiplicative.ofAdd 1` back (`autGroupMulEquiv_symm_apply_ofAdd_one`). -/
+/-- *$`\operatorname{Aut}(E) \cong \mathbb{Z}/2` for $`j(E) \notin \{0, 1728\}`.* The automorphism
+group of {lean}`E` is $`\{\pm 1\}`, so it is isomorphic to {lean}`Multiplicative (ZMod 2)`: it has
+exactly two elements — $`1` and {lean}`negVariableChange E`
+({name}`eq_one_or_eq_negVariableChange_of_smul_eq`), distinct by {name}`negVariableChange_ne_one`.
+The isomorphism sends {lean}`negVariableChange E` to {lean}`Multiplicative.ofAdd 1`
+({forward}`autGroupMulEquiv_apply_negVariableChange`), its inverse sending
+{lean}`Multiplicative.ofAdd 1` back ({forward}`autGroupMulEquiv_symm_apply_ofAdd_one`). -/
 noncomputable def autGroupMulEquiv [E.IsElliptic] (hj₀ : E.j ≠ 0) (hj₁₇₂₈ : E.j ≠ 1728) :
     E.autGroup ≃* Multiplicative (ZMod 2) :=
   let g : E.autGroup := ⟨E.negVariableChange, E.negVariableChange_smul_self⟩
@@ -313,14 +333,14 @@ noncomputable def autGroupMulEquiv [E.IsElliptic] (hj₀ : E.j ≠ 0) (hj₁₇�
 
 variable [E.IsElliptic] (hj₀ : E.j ≠ 0) (hj₁₇₂₈ : E.j ≠ 1728)
 
-/-- The inverse of `autGroupMulEquiv` sends `Multiplicative.ofAdd 1` to the negation
-automorphism: it is `zmodMulEquivOfGenerator` for that generator. -/
+/-- The inverse of {name}`autGroupMulEquiv` sends {lean}`Multiplicative.ofAdd 1` to the negation
+automorphism: it is {name}`zmodMulEquivOfGenerator` for that generator. -/
 @[simp] lemma autGroupMulEquiv_symm_apply_ofAdd_one :
     (E.autGroupMulEquiv hj₀ hj₁₇₂₈).symm (Multiplicative.ofAdd 1)
       = ⟨E.negVariableChange, E.negVariableChange_smul_self⟩ := by
   simp only [autGroupMulEquiv, MulEquiv.symm_symm, zmodMulEquivOfGenerator_apply_ofAdd_one]
 
-/-- `autGroupMulEquiv` sends the negation automorphism to `Multiplicative.ofAdd 1`. -/
+/-- {name}`autGroupMulEquiv` sends the negation automorphism to {lean}`Multiplicative.ofAdd 1`. -/
 @[simp] lemma autGroupMulEquiv_apply_negVariableChange :
     E.autGroupMulEquiv hj₀ hj₁₇₂₈ ⟨E.negVariableChange, E.negVariableChange_smul_self⟩
       = Multiplicative.ofAdd 1 := by

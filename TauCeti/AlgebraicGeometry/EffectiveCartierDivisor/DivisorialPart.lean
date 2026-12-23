@@ -15,65 +15,71 @@ import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Principal
 import TauCeti.RingTheory.DiscreteValuationRing.Length
 import TauCeti.RingTheory.Length
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisorial part of an ideal sheaf on a locally factorial scheme
 
-Let `X` be a Noetherian integral scheme whose local rings are unique factorization domains, for
-instance a regular one, and let `I` be a nonzero ideal sheaf, the ideal of a closed subscheme
-`Z ≠ X`. At each codimension-one point `η` the local ring `𝒪_{X,η}` is a discrete valuation ring,
-so `I_η` is the power of its maximal ideal whose exponent `n_η` is the length of `𝒪_{X,η} ⧸ I_η`.
-The *divisorial part* of `I` is the effective Cartier divisor
-`D = ∏_η 𝒪_X(-closure {η}) ^ n_η = Σ_η n_η · closure {η}`
-(`AlgebraicGeometry.Scheme.IdealSheafData.divisorialPart`), a finite product since `n_η = 0`
-outside the finitely many codimension-one points of `Z`.
+Let $`X` be a Noetherian integral scheme whose local rings are unique factorization domains, for
+instance a regular one, and let $`I` be a nonzero ideal sheaf, the ideal of a closed subscheme
+$`Z \ne X`. At each codimension-one point $`\eta` the local ring $`\mathcal{O}_{X,\eta}` is a
+discrete valuation ring, so $`I_{\eta}` is the power of its maximal ideal whose exponent $`n_{\eta}`
+is the length of $`\mathcal{O}_{X,\eta} / I_{\eta}`. The _divisorial part_ of $`I` is the effective
+Cartier divisor
+$`D = \prod_{\eta} \mathcal{O}_X(-\operatorname{closure}\{\eta\})^{n_{\eta}} = \sum_{\eta} n_{\eta} \cdot \operatorname{closure}\{\eta\}`
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.divisorialPart`), a finite product since
+$`n_{\eta} = 0` outside the finitely many codimension-one points of $`Z`.
 
-Then `D` is the largest effective Cartier divisor contained in `Z`: `I ≤ D`, and `D ≤ E` for every
-effective Cartier ideal `E ≥ I`. The residual ideal `J = I : D` satisfies `I = D · J`, and `J`
-agrees with the unit ideal at every point of codimension at most one. So the closed subscheme
-`V(J)` has codimension at least two; on a scheme of dimension at most two it consists of closed
-points.
+Then $`D` is the largest effective Cartier divisor contained in $`Z`: $`I \le D`, and $`D \le E` for
+every effective Cartier ideal $`E \ge I`. The residual ideal $`J = I : D` satisfies
+$`I = D \cdot J`, and $`J` agrees with the unit ideal at every point of codimension at most one. So
+the closed subscheme $`V(J)` has codimension at least two; on a scheme of dimension at most two it
+consists of closed points.
 
-This is the first step of embedded resolution of curves on a regular surface (Stacks, Lemma
-54.15.5, tag 0BIB): `I_Z = I_D · I_{Z'}` with `D` an effective Cartier divisor and `Z'` supported
-at closed points, so that blowing up closed points to make `I_{Z'}` invertible makes the inverse
-image of `Z` an effective Cartier divisor.
+This is the first step of embedded resolution of curves on a regular surface (Stacks, Lemma 54.15.5,
+tag 0BIB): $`I_Z = I_D \cdot I_{Z'}` with $`D` an effective Cartier divisor and $`Z'` supported at
+closed points, so that blowing up closed points to make $`I_{Z'}` invertible makes the inverse image
+of $`Z` an effective Cartier divisor.
 
-The proof is local. In the factorial local ring `𝒪_{X,x}` a nonzero germ `b` generates the product
-of the primes of the codimension-one generizations `η` of `x`, raised to the orders of `b`
-(`AlgebraicGeometry.Scheme.IdealSheafData.span_singleton_eq_prod_stalkIdeal_vanishingIdeal`).
-Comparing these orders with the exponents `n_η` gives both inclusions.
+The proof is local. In the factorial local ring $`\mathcal{O}_{X,x}` a nonzero germ $`b` generates
+the product of the primes of the codimension-one generizations $`\eta` of $`x`, raised to the orders
+of $`b`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.span_singleton_eq_prod_stalkIdeal_vanishingIdeal`).
+Comparing these orders with the exponents $`n_{\eta}` gives both inclusions.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.divisorialPart`: the divisorial part of an ideal sheaf.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.divisorialPart`: the divisorial part of an ideal
+  sheaf.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.finite_setOf_codimensionOnePoint_mem_support`: a
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.finite_setOf_codimensionOnePoint_mem_support`: a
   nonzero ideal sheaf vanishes at only finitely many codimension-one points;
-* `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_divisorialPart`: the divisorial part
-  is an effective Cartier divisor;
-* `AlgebraicGeometry.Scheme.IdealSheafData.le_divisorialPart`: it contains the ideal;
-* `AlgebraicGeometry.Scheme.IdealSheafData.divisorialPart_le_iff`: an effective Cartier ideal
-  contains the divisorial part of a nonzero ideal exactly when it contains that ideal;
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.divisorialPart_eq`: an effective
-  Cartier divisor is its own divisorial part;
-* `AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_divisorialPart_of_coheight_eq_one`: at a
-  codimension-one point its stalk is that of the ideal;
-* `AlgebraicGeometry.Scheme.IdealSheafData.two_le_coheight_of_mem_support_colon_divisorialPart`:
-  the residual ideal `I : D` is cosupported in codimension at least two;
-* `AlgebraicGeometry.Scheme.IdealSheafData.isClosed_singleton_of_mem_support_colon_divisorialPart`:
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_divisorialPart`: the
+  divisorial part is an effective Cartier divisor;
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.le_divisorialPart`: it contains the ideal;
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.divisorialPart_le_iff`: an effective Cartier
+  ideal contains the divisorial part of a nonzero ideal exactly when it contains that ideal;
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.divisorialPart_eq`: an
+  effective Cartier divisor is its own divisorial part;
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_divisorialPart_of_coheight_eq_one`:
+  at a codimension-one point its stalk is that of the ideal;
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.two_le_coheight_of_mem_support_colon_divisorialPart`:
+  the residual ideal $`I : D` is cosupported in codimension at least two;
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isClosed_singleton_of_mem_support_colon_divisorialPart`:
   on a scheme of dimension at most two it is cosupported at closed points;
-* `AlgebraicGeometry.Scheme.IdealSheafData.exists_isEffectiveCartier_mul_eq`: the resulting
-  factorization `I = D · J`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_isEffectiveCartier_mul_eq`: the resulting
+  factorization $`I = D \cdot J`.
 
 ## References
 
 * The Stacks Project, Lemma 31.16.8 (tag 0AGB): a closed subscheme of a regular scheme contains
   an effective Cartier divisor built from its codimension-one components, isomorphic to it away
   from codimension two.
-* The Stacks Project, Lemma 54.15.5 (tag 0BIB): the decomposition `I_Z = I_D · I_{Z'}` on a
+* The Stacks Project, Lemma 54.15.5 (tag 0BIB): the decomposition $`I_Z = I_D \cdot I_{Z'}` on a
   regular surface.
 -/
 
@@ -90,13 +96,13 @@ open TauCeti.AlgebraicGeometry.EffectiveCartierDivisor
 
 variable {X : Scheme.{u}}
 
-/-- The **divisorial part** of an ideal sheaf `I` is the product over codimension-one points `η`
-of the ideals of the prime divisors `closure {η}`, with exponents
-`(Module.length (X.presheaf.stalk η) (X.presheaf.stalk η ⧸ I.stalkIdeal η)).toNat`.
-For `I = ⊥` these lengths are infinite, so the exponents are zero and `divisorialPart ⊥ = ⊤`.
-For a nonzero ideal sheaf on a Noetherian integral scheme with factorial local rings it is the
-largest effective Cartier divisor contained in the closed subscheme of `I`
-(`le_divisorialPart`, `divisorialPart_le_iff`). -/
+/-- The *divisorial part* of an ideal sheaf {lean}`I` is the product over codimension-one points
+$`\eta` of the ideals of the prime divisors $`\operatorname{closure}\{\eta\}`, with exponents
+{lean}`fun η : X => (Module.length (X.presheaf.stalk η) (X.presheaf.stalk η ⧸ I.stalkIdeal η)).toNat`.
+For $`I = \bot` these lengths are infinite, so the exponents are zero and
+{lean}`divisorialPart ⊥ = ⊤`. For a nonzero ideal sheaf on a Noetherian integral scheme with
+factorial local rings it is the largest effective Cartier divisor contained in the closed subscheme
+of {lean}`I` ({forward}`le_divisorialPart`, {forward}`divisorialPart_le_iff`). -/
 noncomputable def divisorialPart (I : X.IdealSheafData) : X.IdealSheafData :=
   idealSheafOfMultiplicities fun η : CodimensionOnePoint X ↦
     (Module.length (X.presheaf.stalk η) (X.presheaf.stalk η ⧸ I.stalkIdeal η)).toNat
@@ -120,7 +126,7 @@ theorem divisorialPart_top : (⊤ : X.IdealSheafData).divisorialPart = ⊤ := by
   simp [Module.length_eq_zero]
 
 /-- The divisorial part is the finite product of its factors over any finite set of
-codimension-one points containing those in the support of `I`. -/
+codimension-one points containing those in the support of {lean}`I`. -/
 theorem divisorialPart_eq_prod (I : X.IdealSheafData) {s : Finset (CodimensionOnePoint X)}
     (hs : ∀ η : CodimensionOnePoint X, (η : X) ∈ I.support → η ∈ s) :
     I.divisorialPart = ∏ η ∈ s, vanishingIdeal ⟨closure {(η : X)}, isClosed_closure⟩ ^
@@ -131,8 +137,8 @@ theorem divisorialPart_eq_prod (I : X.IdealSheafData) {s : Finset (CodimensionOn
   rw [Function.mem_support, I.stalkIdeal_eq_top_of_notMem_support hηI] at hη
   simp [Module.length_eq_zero] at hη
 
-/-- In the local ring `𝒪_{X,x}`, products of powers of the stalks of prime divisors grow as the
-exponents at the generizations of `x` shrink. -/
+/-- In the local ring $`\mathcal{O}_{X,x}`, products of powers of the stalks of prime divisors grow
+as the exponents at the generizations of {lean}`x` shrink. -/
 private lemma prod_stalkIdeal_pow_le {x : X} (s : Finset (CodimensionOnePoint X))
     {m m' : CodimensionOnePoint X → ℕ} (h : ∀ η ∈ s, (η : X) ⤳ x → m' η ≤ m η) :
     ∏ η ∈ s, (vanishingIdeal ⟨closure {(η : X)}, isClosed_closure⟩).stalkIdeal x ^ m η ≤
@@ -143,7 +149,7 @@ private lemma prod_stalkIdeal_pow_le {x : X} (s : Finset (CodimensionOnePoint X)
   · rw [stalkIdeal_vanishingIdeal_closure_singleton_of_not_specializes hηx, Ideal.top_pow,
       Ideal.top_pow]
 
-/-- **The divisorial part is an effective Cartier divisor**, a product of prime divisors, on a
+/-- *The divisorial part is an effective Cartier divisor*, a product of prime divisors, on a
 locally Noetherian scheme with factorial local rings. -/
 theorem isEffectiveCartier_divisorialPart [IsLocallyNoetherian X]
     [∀ x : X, IsDomain (X.presheaf.stalk x)]
@@ -167,7 +173,7 @@ theorem finite_setOf_codimensionOnePoint_mem_support {I : X.IdealSheafData} (hI 
   have : Nonempty I.support.compl := ⟨⟨genericPoint X, hgen⟩⟩
   exact (CodimensionOnePoint.finite_setOfPred_notMem I.support.compl).subset fun η hη h ↦ h hη
 
-/-- **At a codimension-one point, the divisorial part has the same stalk as the ideal.** -/
+/-- *At a codimension-one point, the divisorial part has the same stalk as the ideal.* -/
 @[simp]
 theorem stalkIdeal_divisorialPart_of_coheight_eq_one [IsNormalScheme X]
     {I : X.IdealSheafData} (hI : I ≠ ⊥) {x : X} (hx : coheight x = 1) :
@@ -231,7 +237,7 @@ private lemma exists_finset_stalkIdeal_divisorialPart_and_span {I : X.IdealSheaf
     stalkIdeal_prod]
   simp only [stalkIdeal_pow]
 
-/-- **The divisorial part contains the ideal.** -/
+/-- *The divisorial part contains the ideal.* -/
 theorem le_divisorialPart (I : X.IdealSheafData) : I ≤ I.divisorialPart := by
   classical
   rcases eq_or_ne I ⊥ with rfl | hI
@@ -257,7 +263,7 @@ theorem le_divisorialPart (I : X.IdealSheafData) : I ≤ I.divisorialPart := by
       (h0.trans (map_zero _).symm))
   exact Ideal.toNat_length_quotient_le_of_le hne hle
 
-/-- **The divisorial part is the largest effective Cartier divisor contained in the subscheme.**
+/-- *The divisorial part is the largest effective Cartier divisor contained in the subscheme.*
 An effective Cartier ideal containing a nonzero ideal sheaf contains its divisorial part. -/
 theorem divisorialPart_le {I E : X.IdealSheafData} (hI : I ≠ ⊥) (hE : E.IsEffectiveCartier)
     (hIE : I ≤ E) : I.divisorialPart ≤ E := by
@@ -293,9 +299,9 @@ theorem IsEffectiveCartier.divisorialPart_eq {I : X.IdealSheafData} (hI : I.IsEf
   have hI0 : I ≠ ⊥ := mt stalkIdeal_eq_bot_iff.mpr (hI.stalkIdeal_ne_bot (genericPoint X))
   exact le_antisymm (divisorialPart_le hI0 hI le_rfl) I.le_divisorialPart
 
-/-- **The residual ideal is cosupported in codimension at least two.** The ideal `I : D` of a
-nonzero ideal sheaf `I` by its divisorial part `D` is the unit ideal at every point of codimension
-at most one. -/
+/-- *The residual ideal is cosupported in codimension at least two.* The ideal $`I : D` of a nonzero
+ideal sheaf {lean}`I` by its divisorial part $`D` is the unit ideal at every point of codimension at
+most one. -/
 theorem two_le_coheight_of_mem_support_colon_divisorialPart {I : X.IdealSheafData} (hI : I ≠ ⊥)
     {x : X} (hx : x ∈ (I.colon I.divisorialPart).support) : 2 ≤ coheight x := by
   rw [mem_support_iff_stalkIdeal_ne_top] at hx
@@ -323,7 +329,7 @@ theorem two_le_coheight_of_mem_support_colon_divisorialPart {I : X.IdealSheafDat
   have hj1 : j = 1 := mul_left_cancel₀ hd.isLeftRegular.ne_zero (by simpa using hdj)
   exact hj1.symm ▸ isUnit_one
 
-/-- On a scheme of dimension at most two, the residual ideal `I : D` of a nonzero ideal sheaf by
+/-- On a scheme of dimension at most two, the residual ideal $`I : D` of a nonzero ideal sheaf by
 its divisorial part is cosupported at closed points: a point of codimension two has no proper
 specialization. -/
 theorem isClosed_singleton_of_mem_support_colon_divisorialPart {I : X.IdealSheafData}
@@ -332,7 +338,7 @@ theorem isClosed_singleton_of_mem_support_colon_divisorialPart {I : X.IdealSheaf
   TauCeti.isClosed_singleton_of_forall_coheight_le_of_coheight_eq (n := 2) hX
     (le_antisymm (hX x) (two_le_coheight_of_mem_support_colon_divisorialPart hI hx))
 
-/-- **Decomposition of an ideal sheaf on a locally factorial scheme.** On a Noetherian integral
+/-- *Decomposition of an ideal sheaf on a locally factorial scheme.* On a Noetherian integral
 scheme with factorial local rings, a nonzero ideal sheaf is the product of an effective Cartier
 divisor and an ideal sheaf cosupported in codimension at least two. -/
 theorem exists_isEffectiveCartier_mul_eq {I : X.IdealSheafData} (hI : I ≠ ⊥) :

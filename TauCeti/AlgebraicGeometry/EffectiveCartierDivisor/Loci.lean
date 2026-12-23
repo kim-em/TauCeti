@@ -9,11 +9,13 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Functor.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.FunctorToTypes
 public import Mathlib.CategoryTheory.Subfunctor.Equalizer
 
+set_option doc.verso true
+
 /-!
 # Equality locus of relative effective Cartier divisors
 
-For each test scheme over `S`, pairs of relative effective Cartier divisors on the base change of
-`X` form a functor. Equality of the two divisors defines a subfunctor, constructed as the
+For each test scheme over $`S`, pairs of relative effective Cartier divisors on the base change of
+$`X` form a functor. Equality of the two divisors defines a subfunctor, constructed as the
 equalizer of the projection maps using Mathlib's general equalizer construction for subfunctors.
 This is the moduli-level equality locus whose representability and scheme structure can be
 studied when the divisor functor is represented. The incidence locus is a separate construction.

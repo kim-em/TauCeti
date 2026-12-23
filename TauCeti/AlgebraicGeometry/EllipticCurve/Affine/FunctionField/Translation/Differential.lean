@@ -9,25 +9,30 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Trans
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.InvariantDifferential
 public import TauCeti.RingTheory.Kaehler.MapSemilinear
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation invariance of the elliptic differential
 
-For an elliptic Weierstrass curve `W` over any field `F`, the function-field pullback of every
-translation fixes the invariant differential `ω = dx / (2y + a₁x + a₃)`. The map on differentials
-is the canonical `KaehlerDifferential.mapSemilinear` along the translation automorphism.
+For an elliptic Weierstrass curve $`W` over any field $`F`, the function-field pullback of every
+translation fixes the invariant differential $`\omega = dx / (2y + a_1x + a_3)`. The map on
+differentials is the canonical {name}`KaehlerDifferential.mapSemilinear` along the translation
+automorphism.
 
-The statement includes translations by points of order two, where `2y + a₁x + a₃` can vanish at
+The statement includes translations by points of order two, where $`2y + a_1x + a_3` can vanish at
 the translating point: its coordinates have zero differential, so no division by that value is
 needed. The computation is valid in every characteristic.
 
 ## Main result
 
-* `WeierstrassCurve.Affine.mapSemilinear_translation_invariantDifferential`: `τ_P^*ω = ω`.
+* {forward}`WeierstrassCurve.Affine.mapSemilinear_translation_invariantDifferential`:
+  $`\tau_P^*\omega = \omega`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.5.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.5.1.
 -/
 
 public section
@@ -55,7 +60,7 @@ private theorem D_translation_genericX_some {x y : F} (h : (W⁄F).toAffine.Nons
   nth_rw 1 [baseChange_polynomialY W (translation W (.some x y h)).toAlgHom]
   exact Polynomial.map_mapRingHom_evalEval (translation W (.some x y h)).toAlgHom.toRingHom _ _ _
 
-/-- **Every translation fixes the invariant differential** `ω = dx / (2y + a₁x + a₃)`
+/-- *Every translation fixes the invariant differential* $`\omega = dx / (2y + a_1x + a_3)`
 (Silverman III.5.1). This holds over any field, including for translating points of order two. -/
 -- Simplify before the semilinear map's scalar homomorphism normalizes from the algebra-map
 -- projection to the ring-map projection of the translation equivalence.

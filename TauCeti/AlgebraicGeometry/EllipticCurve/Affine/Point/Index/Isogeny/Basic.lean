@@ -21,94 +21,100 @@ import TauCeti.GroupTheory.Index.Map
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.LeadingTerm
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
 import TauCeti.Algebra.Order.GroupWithZero.WithZeroInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local cokernel of an isogeny at a finite place
 
-Let `A` be a Dedekind domain with fraction field `F`, let `u` be a height-one prime of `A` with
-finite residue field, and let `f : E₁ → E₂` be a morphism of elliptic curves over the completion
-`F_u` whose degree `n` is nonzero in `A`, with `O_u` the ring of integers of `F_u`. The local
-factor of `f` in Cassels' proof that the Birch–Swinnerton-Dyer quotient is an isogeny invariant is
-the ratio
+Let $`A` be a Dedekind domain with fraction field $`F`, let $`u` be a height-one prime of $`A` with
+finite residue field, and let $`f : E_1 \to E_2` be a morphism of elliptic curves over the
+completion $`F_u` whose degree $`n` is nonzero in $`A`, with $`O_u` the ring of integers of $`F_u`.
+The local factor of $`f` in Cassels' proof that the Birch–Swinnerton-Dyer quotient is an isogeny
+invariant is the ratio
 
-`z(f) = #(E₂(F_u) ⧸ f E₁(F_u)) / #E₁(F_u)[f]`.
+$`z(f) = \#(E_2(F_u) / f E_1(F_u)) / \#E_1(F_u)[f]`.
 
 This file shows that it is defined, and that its product with the local factor of the dual
-isogeny `f̂` is the inverse of the normalised absolute value of `n` at `u`:
+isogeny $`\hat{f}` is the inverse of the normalised absolute value of $`n` at $`u`:
 
-`#(E₂(F_u) ⧸ f E₁(F_u)) · #(E₁(F_u) ⧸ f̂ E₂(F_u)) = #E₁(F_u)[f] · #E₂(F_u)[f̂] · #(O_u ⧸ n O_u)`.
+$`\#(E_2(F_u) / f E_1(F_u)) \cdot \#(E_1(F_u) / \hat{f} E_2(F_u)) = \#E_1(F_u)[f] \cdot \#E_2(F_u)[\hat{f}] \cdot \#(O_u / n O_u)`.
 
-This holds also at the places dividing `n`. Since `f̂ ∘ f` is multiplication by `n`, the ratios
-satisfy `z(f̂) · z(f) = z([n])`
-(`TauCeti.Isogeny.Hom.index_range_nsmul_mul_card_ker_mul_card_ker_dual`), and
-`z([n]) = #(O_u ⧸ n O_u)` (`WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul`). At a
-place prime to `n` the last factor is `1`, so there the local factors of `f` and `f̂` are inverse.
-Finiteness of the cokernel comes from the same composite: the image of `f` contains
-`n E₂(F_u)`, which has finite index.
+This holds also at the places dividing $`n`. Since $`\hat{f} \circ f` is multiplication by $`n`, the
+ratios satisfy $`z(\hat{f}) \cdot z(f) = z([n])`
+({name}`TauCeti.Isogeny.Hom.index_range_nsmul_mul_card_ker_mul_card_ker_dual`), and
+$`z([n]) = \#(O_u / n O_u)` ({name}`WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul`).
+At a place prime to $`n` the last factor is $`1`, so there the local factors of $`f` and $`\hat{f}`
+are inverse. Finiteness of the cokernel comes from the same composite: the image of $`f` contains
+$`n E_2(F_u)`, which has finite index.
 
-At a place prime to `n`, the ratio itself is carried by finite torsion. Write `E(F_u)[n^∞]` for
-the `n`-primary component of `E(F_u)`, the points killed by a power of `n`, which is finite. Then
+At a place prime to $`n`, the ratio itself is carried by finite torsion. Write $`E(F_u)[n^{\infty}]`
+for the $`n`-primary component of $`E(F_u)`, the points killed by a power of $`n`, which is finite.
+Then
 
-`z(f) = #E₂(F_u)[n^∞] / #E₁(F_u)[n^∞]`.
+$`z(f) = \#E_2(F_u)[n^{\infty}] / \#E_1(F_u)[n^{\infty}]`.
 
-Indeed `E₂(F_u)` has a subgroup of finite index on which `n` is bijective (the kernel of reduction
-of a minimal model), so every point of `E₂(F_u)` is divisible by `n`, hence lies in the image of
-`f`, up to an element of `E₂(F_u)[n^∞]`; and the inverse image of `E₂(F_u)[n^∞]` under `f` is
-`E₁(F_u)[n^∞]`, since `f̂ ∘ f = [n]`.
+Indeed $`E_2(F_u)` has a subgroup of finite index on which $`n` is bijective (the kernel of
+reduction of a minimal model), so every point of $`E_2(F_u)` is divisible by $`n`, hence lies in the
+image of $`f`, up to an element of $`E_2(F_u)[n^{\infty}]`; and the inverse image of
+$`E_2(F_u)[n^{\infty}]` under $`f` is $`E_1(F_u)[n^{\infty}]`, since $`\hat{f} \circ f = [n]`.
 
-At a place of good reduction prime to `n`, the ratio is `1`. Reduction identifies `E(F_u)[n^∞]`
-with the `n`-primary component of the reduced curve over the residue field `k`, and isogenous
-curves with good reduction have reductions with the same number of points over `k`, because their
-Frobenius traces agree. Finite groups of the same order have `n`-primary components of the same
-order, so `#(E₂(F_u) ⧸ f E₁(F_u)) = #E₁(F_u)[f]`.
+At a place of good reduction prime to $`n`, the ratio is $`1`. Reduction identifies
+$`E(F_u)[n^{\infty}]` with the $`n`-primary component of the reduced curve over the residue field
+$`k`, and isogenous curves with good reduction have reductions with the same number of points over
+$`k`, because their Frobenius traces agree. Finite groups of the same order have $`n`-primary
+components of the same order, so $`\#(E_2(F_u) / f E_1(F_u)) = \#E_1(F_u)[f]`.
 
-At every finite place, including those dividing `n`, the ratio can be computed on the deep
-levels of the formal groups. Let `E₁` and `E₂` be given by integral equations over `O_u`, write
-`E_k(F_u)` for the image of the level `Ê(𝔪_u ^ k)` of the formal group, and let `φ` be an isogeny
-with `φ^*ω₂ = c ω₁`, over `F_u` with `2 ≠ 0`. Then for all large `k`, with `j = k + ord(c)`,
+At every finite place, including those dividing $`n`, the ratio can be computed on the deep levels
+of the formal groups. Let $`E_1` and $`E_2` be given by integral equations over $`O_u`, write
+$`E_k(F_u)` for the image of the level $`\hat{E}(\mathfrak{m}_u^k)` of the formal group, and let
+$`\varphi` be an isogeny with $`\varphi^*\omega_2 = c\,\omega_1`, over $`F_u` with $`2 \ne 0`. Then
+for all large $`k`, with $`j = k + \operatorname{ord}(c)`,
 
-`φ(E₁,k(F_u)) = E₂,j(F_u)`, `φ` is injective on `E₁,k(F_u)`, and
-`[E₂(F_u) : φ E₁(F_u)] · [E₁(F_u) : E₁,k(F_u)] = [E₂(F_u) : E₂,j(F_u)] · #E₁(F_u)[φ]`.
+$`\varphi(E_1,k(F_u)) = E_2,j(F_u)`, $`\varphi` is injective on $`E_1,k(F_u)`, and
+$`[E_2(F_u) : \varphi E_1(F_u)] \cdot [E_1(F_u) : E_{1,k}(F_u)] = [E_2(F_u) : E_{2,j}(F_u)] \cdot \#E_1(F_u)[\varphi]`.
 
-Near the point at infinity `φ` divides the valuation of `x` by `v c ^ 2`
-(`TauCeti.Isogeny.exists_valuation_xCoord_pointMap_mul_sq`), and a level is cut out by the
-valuation of `x` (`WeierstrassCurve.mem_formalPointFiltration_iff_valuation_xCoord`), so
-`φ(E₁,k) ⊆ E₂,j`; the dual, whose constant `c'` satisfies `c c' = n`, carries `E₂,j` back into
-`E₁,(k+e) = n E₁,k`, where `n O_u = 𝔪_u ^ e`, and the deep levels have no `n`-torsion. When the
-level indices are finite, this splits the local factor into the differential constant,
-through `[E₂,k : E₂,j] = |c|_u⁻¹` when `c` is
-integral, and the indices `[E(F_u) : E_k(F_u)]` of the levels, which involve the nonsingular
-reduction and the Tamagawa number (Silverman VII.6).
+Near the point at infinity $`\varphi` divides the valuation of $`x` by $`v c^2`
+({name}`TauCeti.Isogeny.exists_valuation_xCoord_pointMap_mul_sq`), and a level is cut out by the
+valuation of $`x` ({name}`WeierstrassCurve.mem_formalPointFiltration_iff_valuation_xCoord`), so
+$`\varphi(E_1,k) \subseteq E_2,j`; the dual, whose constant $`c'` satisfies $`c c' = n`, carries
+$`E_2,j` back into $`E_1,(k+e) = n E_1,k`, where $`n O_u = \mathfrak{m}_u^e`, and the deep levels
+have no $`n`-torsion. When the level indices are finite, this splits the local factor into the
+differential constant, through $`[E_{2,k} : E_{2,j}] = |c|_u^{-1}` when $`c` is integral, and the
+indices $`[E(F_u) : E_k(F_u)]` of the levels, which involve the nonsingular reduction and the
+Tamagawa number (Silverman VII.6).
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.finiteIndex_range_pointMapHom_of_degree_ne_zero`: the image of
-  `E₁(F_u)` has finite index in `E₂(F_u)`.
-* `TauCeti.Isogeny.Hom.index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul`: the
-  local cokernel/kernel ratios of `f` and of `f̂` multiply to `#(O_u ⧸ n O_u)`.
-* `TauCeti.Isogeny.Hom.index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual`: at a place
-  prime to `n`, they are inverse.
-* `TauCeti.Isogeny.Hom.index_range_mul_card_primaryComponent_of_degree_notMem` and
-  `TauCeti.Isogeny.Hom.index_range_div_card_ker_of_degree_notMem`: the local cokernel/kernel ratio
-  of `f` is the ratio of the orders of the `deg f`-primary components.
-* `TauCeti.Isogeny.Hom.index_range_div_card_ker_eq_reduction`: at good reduction prime to `n`,
-  compute this ratio using only the primary components of the finite reduced point groups.
-* `TauCeti.Isogeny.Hom.index_range_eq_card_ker_of_isElliptic`: at good reduction prime to `n`, the
-  ratio is `1`.
-* `TauCeti.Isogeny.eventually_map_pointMapHom_formalPointFiltration_eq`: `φ(E₁,k) = E₂,j` for
-  all large `k`.
-* `TauCeti.Isogeny.eventually_formalPointFiltration_inf_ker_pointMapHom_eq_bot`: `φ` is injective on
-  `E₁,k` for all large `k`.
-* `TauCeti.Isogeny.eventually_index_range_pointMapHom_mul_index_formalPointFiltration`: the
+* {forward}`TauCeti.Isogeny.Hom.finiteIndex_range_pointMapHom_of_degree_ne_zero`: the image of
+  $`E_1(F_u)` has finite index in $`E_2(F_u)`.
+* {forward}`TauCeti.Isogeny.Hom.index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul`:
+  the local cokernel/kernel ratios of $`f` and of $`\hat{f}` multiply to $`\#(O_u / n O_u)`.
+* {forward}`TauCeti.Isogeny.Hom.index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual`: at
+  a place prime to $`n`, they are inverse.
+* {forward}`TauCeti.Isogeny.Hom.index_range_mul_card_primaryComponent_of_degree_notMem` and
+  {forward}`TauCeti.Isogeny.Hom.index_range_div_card_ker_of_degree_notMem`: the local
+  cokernel/kernel ratio of $`f` is the ratio of the orders of the $`\deg f`-primary components.
+* {forward}`TauCeti.Isogeny.Hom.index_range_div_card_ker_eq_reduction`: at good reduction prime to
+  $`n`, compute this ratio using only the primary components of the finite reduced point groups.
+* {forward}`TauCeti.Isogeny.Hom.index_range_eq_card_ker_of_isElliptic`: at good reduction prime to
+  $`n`, the ratio is $`1`.
+* {forward}`TauCeti.Isogeny.eventually_map_pointMapHom_formalPointFiltration_eq`:
+  $`\varphi(E_1,k) = E_2,j` for all large $`k`.
+* {forward}`TauCeti.Isogeny.eventually_formalPointFiltration_inf_ker_pointMapHom_eq_bot`: $`\varphi`
+  is injective on $`E_1,k` for all large $`k`.
+* {forward}`TauCeti.Isogeny.eventually_index_range_pointMapHom_mul_index_formalPointFiltration`: the
   cross-multiplied index identity displayed above; when the level indices are finite, the local
-  cokernel/kernel ratio of `φ` is `[E₂ : E₂,j] / [E₁ : E₁,k]`.
+  cokernel/kernel ratio of $`\varphi` is $`[E_2 : E_2,j] / [E_1 : E_1,k]`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6, IV.4, VII.6 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6, IV.4, VII.6 and
+  X.4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
-* E. F. Schaefer, *Class groups and Selmer groups*, J. Number Theory 56 (1996), 79–114,
+* E. F. Schaefer, _Class groups and Selmer groups_, J. Number Theory 56 (1996), 79–114,
   Lemma 3.8.
 -/
 
@@ -124,9 +130,9 @@ variable {A : Type*} [CommRing A] [IsDedekindDomain A]
   {W₁ W₂ : WeierstrassCurve (u.adicCompletion F)} [W₁.IsElliptic] [W₂.IsElliptic]
   {f : Hom W₁.toAffine W₂.toAffine}
 
-/-- **The local cokernel of a morphism is finite** at a place where its degree is nonzero in `A`:
-the image of `E₁(F_u)` has finite index in `E₂(F_u)`, since it contains `deg f · E₂(F_u)`. The
-place may divide the degree. -/
+/-- *The local cokernel of a morphism is finite* at a place where its degree is nonzero in
+{lean}`A`: the image of $`E_1(F_u)` has finite index in $`E_2(F_u)`, since it contains
+$`\deg f \cdot E_2(F_u)`. The place may divide the degree. -/
 theorem finiteIndex_range_pointMapHom_of_degree_ne_zero (hf : (f.degree : A) ≠ 0) :
     f.pointMapHom.range.FiniteIndex := by
   have := WeierstrassCurve.finiteIndex_range_nsmul u W₂ hf
@@ -134,13 +140,13 @@ theorem finiteIndex_range_pointMapHom_of_degree_ne_zero (hf : (f.degree : A) ≠
   rintro P ⟨Q, rfl⟩
   exact ⟨f.dual.pointMap Q, by simp [pointMap_dual_pointMap]⟩
 
-/-- **The local cokernel/kernel ratios of a morphism and of its dual multiply to
-`#(O_u ⧸ deg f · O_u)`** at a place where `n = deg f` is nonzero in `A`:
+/-- *The local cokernel/kernel ratios of a morphism and of its dual multiply to
+$`\#(O_u / \deg f \cdot O_u)`* at a place where $`n = \deg f` is nonzero in {lean}`A`:
 
-`#(E₂(F_u) ⧸ f E₁(F_u)) · #(E₁(F_u) ⧸ f̂ E₂(F_u)) = #E₁(F_u)[f] · #E₂(F_u)[f̂] · #(O_u ⧸ n O_u)`,
+$`\#(E_2(F_u) / f E_1(F_u)) \cdot \#(E_1(F_u) / \hat{f} E_2(F_u)) = \#E_1(F_u)[f] \cdot \#E_2(F_u)[\hat{f}] \cdot \#(O_u / n O_u)`,
 
 all five orders being finite. The last factor is the inverse of the normalised absolute value of
-`n` at `u`; it is `1` exactly when `u` is prime to `n`. -/
+$`n` at {lean}`u`; it is $`1` exactly when {lean}`u` is prime to $`n`. -/
 theorem index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul
     (hf : (f.degree : A) ≠ 0) :
     f.pointMapHom.range.index * f.dual.pointMapHom.range.index =
@@ -157,10 +163,10 @@ theorem index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul
   refine Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hT) ?_
   linear_combination h.symm
 
-/-- **The local cokernel/kernel ratios of a morphism and of its dual are inverse** at a place
-prime to the degree:
-`#(E₂(F_u) ⧸ f E₁(F_u)) · #(E₁(F_u) ⧸ f̂ E₂(F_u)) = #E₁(F_u)[f] · #E₂(F_u)[f̂]`, all four orders
-being finite. -/
+/-- *The local cokernel/kernel ratios of a morphism and of its dual are inverse* at a place prime to
+the degree:
+$`\#(E_2(F_u) / f E_1(F_u)) \cdot \#(E_1(F_u) / \hat{f} E_2(F_u)) = \#E_1(F_u)[f] \cdot \#E_2(F_u)[\hat{f}]`,
+all four orders being finite. -/
 theorem index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual
     (hf : (f.degree : A) ∉ u.asIdeal) :
     f.pointMapHom.range.index * f.dual.pointMapHom.range.index =
@@ -170,13 +176,13 @@ theorem index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual
     ← map_natCast (algebraMap A (u.adicCompletionIntegers F)),
     u.natCard_quotient_span_algebraMap_adicCompletionIntegers hf, mul_one]
 
-/-- **The local cokernel of a morphism of degree prime to `u`, through `deg f`-primary torsion**:
-with `n = deg f`,
+/-- *The local cokernel of a morphism of degree prime to {lean}`u`, through $`\deg f`-primary
+torsion*: with $`n = \deg f`,
 
-`#(E₂(F_u) ⧸ f E₁(F_u)) · #E₁(F_u)[n^∞] = #E₂(F_u)[n^∞] · #E₁(F_u)[f]`,
+$`\#(E_2(F_u) / f E_1(F_u)) \cdot \#E_1(F_u)[n^{\infty}] = \#E_2(F_u)[n^{\infty}] \cdot \#E_1(F_u)[f]`,
 
-where `E(F_u)[n^∞]` is the `n`-primary component, the finite group of points killed by a power of
-`n`. -/
+where $`E(F_u)[n^{\infty}]` is the $`n`-primary component, the finite group of points killed by a
+power of $`n`. -/
 theorem index_range_mul_card_primaryComponent_of_degree_notMem
     (hf : (f.degree : A) ∉ u.asIdeal) :
     f.pointMapHom.range.index *
@@ -187,11 +193,12 @@ theorem index_range_mul_card_primaryComponent_of_degree_notMem
   exact f.pointMapHom.index_range_mul_card_primaryComponent f.dual.pointMapHom
     (fun P ↦ by simp [dual_pointMap_pointMap]) (fun Q ↦ by simp [pointMap_dual_pointMap]) U hbij.2
 
-/-- **The local cokernel/kernel ratio of a morphism of degree prime to `u`**: with `n = deg f`,
+/-- *The local cokernel/kernel ratio of a morphism of degree prime to {lean}`u`*: with
+$`n = \deg f`,
 
-`#(E₂(F_u) ⧸ f E₁(F_u)) / #E₁(F_u)[f] = #E₂(F_u)[n^∞] / #E₁(F_u)[n^∞]`,
+$`\#(E_2(F_u) / f E_1(F_u)) / \#E_1(F_u)[f] = \#E_2(F_u)[n^{\infty}] / \#E_1(F_u)[n^{\infty}]`,
 
-the ratio of the orders of the `n`-primary components, all four orders being finite. -/
+the ratio of the orders of the $`n`-primary components, all four orders being finite. -/
 theorem index_range_div_card_ker_of_degree_notMem (hf : (f.degree : A) ∉ u.asIdeal) :
     (f.pointMapHom.range.index : ℚ) / Nat.card f.pointMapHom.ker =
       Nat.card (AddCommGroup.primaryComponent W₂.toAffine.Point f.degree) /
@@ -233,9 +240,9 @@ theorem index_range_div_card_ker_eq_reduction [DecidableEq (ResidueField R_u)]
     Nat.card_congr (C₁.primaryReductionAddEquiv hf).toEquiv,
     Nat.card_congr (C₂.primaryReductionAddEquiv hf).toEquiv]
 
-/-- **The local cokernel/kernel ratio of a morphism is `1` at good reduction** away from its
-degree: if `E₁` and `E₂` have good reduction at `u`, given by elliptic equations over `O_u`, and
-`deg f` is prime to `u`, then `#(E₂(F_u) ⧸ f E₁(F_u)) = #E₁(F_u)[f]`. -/
+/-- *The local cokernel/kernel ratio of a morphism is $`1` at good reduction* away from its degree:
+if $`E_1` and $`E_2` have good reduction at {lean}`u`, given by elliptic equations over $`O_u`, and
+$`\deg f` is prime to {lean}`u`, then $`\#(E_2(F_u) / f E_1(F_u)) = \#E_1(F_u)[f]`. -/
 theorem index_range_eq_card_ker_of_isElliptic
     (f : Hom (C₁.baseChange (u.adicCompletion F)).toAffine
       (C₂.baseChange (u.adicCompletion F)).toAffine)
@@ -283,9 +290,11 @@ variable {C₁ C₂ : WeierstrassCurve (u.adicCompletionIntegers F)}
     (C₂.baseChange (u.adicCompletion F)).toAffine}
 
 open scoped Classical in
-/-- **An isogeny carries a deep level into a level**, read off from the `x`-coordinate: if `φ`
-multiplies the valuation of `x` by `v c ^ (-2)` on the points with `R < v x`, then it carries
-`E_k(F_u)` into `E_j(F_u)` for `v c · exp j = exp k`, as soon as `R < exp k ^ 2`. -/
+/-- *An isogeny carries a deep level into a level*, read off from the {lean}`x`-coordinate: if
+{lean}`φ` multiplies the valuation of {lean}`x` by $`v c^{-2}` on the points with $`R < v(x)`, then
+it carries $`E_k(F_u)` into $`E_j(F_u)` for $`v c \cdot \exp j = \exp k`, as soon as
+$`R < \exp k^2`.
+-/
 private theorem map_pointMapHom_formalPointFiltration_le {c : F_u} (hc0 : c ≠ 0) {R : ℤᵐ⁰}
     (hR : ∀ (x y : F_u) (h : (C₁.baseChange F_u).toAffine.Nonsingular x y), R < Valued.v x →
       (Hom.ofIsogeny φ).pointMap (.some x y h) ≠ 0 ∧
@@ -317,8 +326,8 @@ private theorem map_pointMapHom_formalPointFiltration_le {c : F_u} (hc0 : c ≠ 
 
 variable (φ) in
 open scoped Classical in
-/-- **An isogeny is injective on the deep levels**: for all large `k` the kernel of `φ` meets
-`E_k(F_u)` trivially, as the kernel is finite. -/
+/-- *An isogeny is injective on the deep levels*: for all large $`k` the kernel of {lean}`φ` meets
+$`E_k(F_u)` trivially, as the kernel is finite. -/
 theorem eventually_formalPointFiltration_inf_ker_pointMapHom_eq_bot :
     ∀ᶠ k : ℕ in atTop,
       C₁.formalPointFiltration u k ⊓
@@ -327,12 +336,13 @@ theorem eventually_formalPointFiltration_inf_ker_pointMapHom_eq_bot :
   C₁.eventually_formalPointFiltration_inf_eq_bot u _
 
 open scoped Classical in
-/-- **An isogeny maps the deep levels onto levels**: let `φ` pull the invariant differential back
-as `φ^*ω₂ = c ω₁`, with `2 ≠ 0` in `F_u` and `deg φ` nonzero in `A`. Then for all large `k`,
+/-- *An isogeny maps the deep levels onto levels*: let {lean}`φ` pull the invariant differential
+back as $`\varphi^*\omega_2 = c\,\omega_1`, with $`2 \ne 0` in $`F_u` and $`\deg \varphi` nonzero in
+{lean}`A`. Then for all large $`k`,
 
-`φ(E_k(F_u)) = E_j(F_u)`, where `v c · exp j = exp k`,
+$`\varphi(E_k(F_u)) = E_j(F_u)`, where $`v c \cdot \exp j = \exp k`,
 
-that is, `j = k + ord(c)`. -/
+that is, $`j = k + \operatorname{ord}(c)`. -/
 theorem eventually_map_pointMapHom_formalPointFiltration_eq {c : F_u}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential _) =
       c • Affine.invariantDifferential _)
@@ -382,19 +392,19 @@ theorem eventually_map_pointMapHom_formalPointFiltration_eq {c : F_u}
   omega
 
 open scoped Classical in
-/-- **The local cokernel/kernel ratio of an isogeny on deep levels**: let `φ` pull the invariant
-differential back as `φ^*ω₂ = c ω₁`, with `2 ≠ 0` in `F_u` and `deg φ` nonzero in `A`. Then for
-all large `k`,
+/-- *The local cokernel/kernel ratio of an isogeny on deep levels*: let {lean}`φ` pull the invariant
+differential back as $`\varphi^*\omega_2 = c\,\omega_1`, with $`2 \ne 0` in $`F_u` and
+$`\deg \varphi` nonzero in {lean}`A`. Then for all large $`k`,
 
-`[E₂(F_u) : φ E₁(F_u)] · [E₁(F_u) : E_k(F_u)] = [E₂(F_u) : E_j(F_u)] · #E₁(F_u)[φ]`,
+$`[E_2(F_u) : \varphi E_1(F_u)] \cdot [E_1(F_u) : E_k(F_u)] = [E_2(F_u) : E_j(F_u)] \cdot \#E_1(F_u)[\varphi]`,
 
-where `v c · exp j = exp k`, that is `j = k + ord(c)`. This cross-multiplied identity holds
-without finiteness assumptions: indices are read as `0` when infinite. When the level indices
-are finite, it gives the local factor
-`[E₂(F_u) : φ E₁(F_u)] / #E₁(F_u)[φ] = [E₂(F_u) : E_j(F_u)] / [E₁(F_u) : E_k(F_u)]`,
-including at a place dividing `deg φ`.
-For minimal models every formal level has finite index when the residue field is finite
-(`WeierstrassCurve.finiteIndex_formalPointFiltration`). -/
+where $`v c \cdot \exp j = \exp k`, that is $`j = k + \operatorname{ord}(c)`. This cross-multiplied
+identity holds without finiteness assumptions: indices are read as $`0` when infinite. When the
+level indices are finite, it gives the local factor
+$`[E_2(F_u) : \varphi E_1(F_u)] / \#E_1(F_u)[\varphi] = [E_2(F_u) : E_j(F_u)] / [E_1(F_u) : E_k(F_u)]`,
+including at a place dividing $`\deg \varphi`. For minimal models every formal level has finite
+index when the residue field is finite ({name}`WeierstrassCurve.finiteIndex_formalPointFiltration`).
+-/
 theorem eventually_index_range_pointMapHom_mul_index_formalPointFiltration {c : F_u}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential _) =
       c • Affine.invariantDifferential _)

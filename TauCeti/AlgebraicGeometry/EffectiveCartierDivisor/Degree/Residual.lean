@@ -8,11 +8,13 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Sum
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative.Subtraction
 
+set_option doc.verso true
+
 /-!
 # Residual divisors of fixed degree
 
-If a relative effective Cartier divisor of degree `e` is contained in one of degree `d + e`,
-its residual divisor has degree `d`. The residual is the unique divisor whose sum with the
+If a relative effective Cartier divisor of degree $`e` is contained in one of degree $`d + e`,
+its residual divisor has degree $`d`. The residual is the unique divisor whose sum with the
 contained divisor is the original divisor. Its ideal is the colon ideal, and the construction
 commutes with arbitrary base change.
 
@@ -30,8 +32,9 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X S : Scheme.{u}} {D E : X.IdealSheafData} {f : X ⟶ S}
 
-/-- For a finite flat closed subscheme `D` and a contained relative effective Cartier divisor
-`E`, the ranks of the residual and of `E` add to the rank of `D`. The ideal `D` may be arbitrary. -/
+/-- For a finite flat closed subscheme {lean}`D` and a contained relative effective Cartier divisor
+{lean}`E`, the ranks of the residual and of {lean}`E` add to the rank of {lean}`D`. The ideal
+{lean}`D` may be arbitrary. -/
 theorem IsRelativeEffectiveCartier.finrank_colon_add_finrank
     (hE : E.IsRelativeEffectiveCartier f) (hle : D ≤ E)
     [Flat (D.subschemeι ≫ f)] [IsFinite (D.subschemeι ≫ f)] :
@@ -57,7 +60,8 @@ open _root_.AlgebraicGeometry
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [RelativeDimensionLE 1 f]
 
-/-- On a proper relative curve, subtracting degrees `d + e` and `e` gives degree `d`. -/
+/-- On a proper relative curve, subtracting degrees $`d + e` and {lean}`e` gives degree {lean}`d`.
+-/
 theorem residual_mem_relativeEffectiveCartierDegreeSubfunctor_obj {d e : ℕ}
     {T : (Over S)ᵒᵖ} {D E : (relativeEffectiveCartierSubfunctor f).toFunctor.obj T}
     (hD : D ∈ (relativeEffectiveCartierDegreeSubfunctor f (d + e)).obj T)
@@ -75,7 +79,8 @@ theorem residual_mem_relativeEffectiveCartierDegreeSubfunctor_obj {d e : ℕ}
   rw [Pi.add_apply, congrFun hD t, congrFun hE t] at hr
   exact Nat.add_right_cancel hr
 
-/-- Subtract a contained divisor of degree `e` from one of degree `d + e` on a test scheme. -/
+/-- Subtract a contained divisor of degree {lean}`e` from one of degree $`d + e` on a test scheme.
+-/
 noncomputable def relativeEffectiveCartierDegreeResidual {d e : ℕ} {T : (Over S)ᵒᵖ}
     (D : (relativeEffectiveCartierDegreeSubfunctor f (d + e)).toFunctor.obj T)
     (E : (relativeEffectiveCartierDegreeSubfunctor f e).toFunctor.obj T)
@@ -102,7 +107,8 @@ theorem relativeEffectiveCartierDegreeResidual_mul {d e : ℕ} {T : (Over S)ᵒ�
     (relativeEffectiveCartierDegreeResidual f D E hle).val * E.val = D.val :=
   relativeEffectiveCartierResidual_mul f D.val E.val hle
 
-/-- A degree-`d` divisor is the residual precisely when its sum with `E` is `D`. -/
+/-- A degree-{lean}`d` divisor is the residual precisely when its sum with {lean}`E` is {lean}`D`.
+-/
 theorem relativeEffectiveCartierDegreeResidual_eq_iff {d e : ℕ} {T : (Over S)ᵒᵖ}
     (D : (relativeEffectiveCartierDegreeSubfunctor f (d + e)).toFunctor.obj T)
     (E : (relativeEffectiveCartierDegreeSubfunctor f e).toFunctor.obj T)
@@ -127,7 +133,8 @@ theorem relativeEffectiveCartierDegreeResidual_mul_right {d e : ℕ} {T : (Over 
         (by rw [relativeEffectiveCartier_val_mul]; exact fun _ ↦ Ideal.mul_le_right) = C :=
   (relativeEffectiveCartierDegreeResidual_eq_iff f _ E C _).mpr rfl
 
-/-- An incidence pair of degrees `d + e` and `e` has a unique residual divisor of degree `d`. -/
+/-- An incidence pair of degrees $`d + e` and {lean}`e` has a unique residual divisor of degree
+{lean}`d`. -/
 theorem existsUnique_relativeEffectiveCartierDegreeResidual {d e : ℕ} {T : (Over S)ᵒᵖ}
     (D : (relativeEffectiveCartierDegreeSubfunctor f (d + e)).toFunctor.obj T)
     (E : (relativeEffectiveCartierDegreeSubfunctor f e).toFunctor.obj T)

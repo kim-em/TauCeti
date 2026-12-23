@@ -9,68 +9,83 @@ import Mathlib.FieldTheory.AlgebraicClosure
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval
 import TauCeti.AlgebraicGeometry.EllipticCurve.Integrality
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The translation action of the point group on the function field
 
-For a point `P` of an elliptic curve `W` over a field `F`, the translation `τ_P : Q ↦ Q + P` is an
-automorphism of the curve — of the curve, not of the elliptic curve: it does not fix the point at
-infinity unless `P = O`, so it is not an isogeny. What it does induce is an `F`-algebra
-automorphism `τ_P^*` of the function field `F(W)`, and `P ↦ τ_P^*` is a faithful action of the
-point group on `F(W)`. This file constructs that action.
+For a point $`P` of an elliptic curve $`W` over a field $`F`, the translation
+$`\tau_P : Q \mapsto Q + P` is an automorphism of the curve — of the curve, not of the elliptic
+curve: it does not fix the point at infinity unless $`P = O`, so it is not an isogeny. What it does
+induce is an $`F`-algebra automorphism $`\tau_P^*` of the function field $`F(W)`, and
+$`P \mapsto \tau_P^*` is a faithful action of the point group on $`F(W)`. This file constructs that
+action.
 
-The construction runs through the generic point `g` of
-`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/GenericPoint/Basic.lean`.
-Translating a function by `P` is evaluating it at `g + P`, so the pullback of `τ_P` on the affine
-coordinate ring is `CoordinateRing.evalAlgHom` at the coordinates of the translate `g + P_{F(W)}`,
-and the composition law is the associativity of the point group: applying `τ_Q^*` to a coordinate
-of `g + P` moves the generic point to `g + Q`, hence the pair to `g + P + Q`.
+The construction runs through the generic point $`g` of
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic`.
+Translating a function by $`P` is evaluating it at $`g + P`, so the pullback of $`\tau_P` on the
+affine coordinate ring is
+{name (full := WeierstrassCurve.Affine.CoordinateRing.evalAlgHom)}`CoordinateRing.evalAlgHom` at the
+coordinates of the translate $`g + P_{F(W)}`, and the composition law is the associativity of the
+point group: applying $`\tau_Q^*` to a coordinate of $`g + P` moves the generic point to $`g + Q`,
+hence the pair to $`g + P + Q`.
 
 Two facts make the construction go through, and both come down to the transcendence of the
-coordinate function `x`. First, `g + P` is never the point at infinity, since otherwise `g` would
-be a constant point. Second, its `x`-coordinate is again transcendental: were it algebraic, the
-Weierstrass equation — monic of degree `2` in `y` — would make its `y`-coordinate algebraic too, so
-`g + P` would be a point over the relative algebraic closure of `F` in `F(W)`, and subtracting the
-constant point `P` would put `g` there as well. Transcendence is what makes the evaluation map
-injective (`CoordinateRing.algHom_injective`) and so extendable to the fraction field.
+coordinate function $`x`. First, $`g + P` is never the point at infinity, since otherwise $`g` would
+be a constant point. Second, its $`x`-coordinate is again transcendental: were it algebraic, the
+Weierstrass equation — monic of degree $`2` in $`y` — would make its $`y`-coordinate algebraic too,
+so $`g + P` would be a point over the relative algebraic closure of $`F` in $`F(W)`, and subtracting
+the constant point $`P` would put $`g` there as well. Transcendence is what makes the evaluation map
+injective
+({name (full := WeierstrassCurve.Affine.CoordinateRing.algHom_injective)}`CoordinateRing.algHom_injective`)
+and so extendable to the fraction field.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.translatedGenericPoint`: the translate `g + P` of the generic point.
-* `WeierstrassCurve.Affine.translation`: the automorphism `τ_P^*` of the function field.
-* `WeierstrassCurve.Affine.translationHom`: the action, as a monoid homomorphism out of
-  `Multiplicative (W⁄F).Point`.
+* {forward}`WeierstrassCurve.Affine.translatedGenericPoint`: the translate $`g + P` of the generic
+  point.
+* {forward}`WeierstrassCurve.Affine.translation`: the automorphism $`\tau_P^*` of the function
+  field.
+* {forward}`WeierstrassCurve.Affine.translationHom`: the action, as a monoid homomorphism out of
+  {name}`Multiplicative` of the points
+  {name (full := WeierstrassCurve.Affine.Point)}`Affine.Point` of $`W/F`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.translation_zero`, `WeierstrassCurve.Affine.translation_add` and
-  `WeierstrassCurve.Affine.translation_neg`: the action laws, `τ_O^* = 1`,
-  `τ_{P + Q}^* = τ_P^* ≫ τ_Q^*` and `τ_{-P}^* = (τ_P^*)⁻¹`.
-* `WeierstrassCurve.Affine.translation_eq_one_iff` and
-  `WeierstrassCurve.Affine.translation_injective` and
-  `WeierstrassCurve.Affine.translationHom_injective`: the action is faithful.
-* `WeierstrassCurve.Affine.translation_apply_genericX_some` and
-  `WeierstrassCurve.Affine.translation_apply_genericY_some`: for an affine `P` the two
+* {forward}`WeierstrassCurve.Affine.translation_zero`,
+  {forward}`WeierstrassCurve.Affine.translation_add` and
+  {forward}`WeierstrassCurve.Affine.translation_neg`: the action laws, $`\tau_O^* = 1`,
+  $`\tau_{P + Q}^* = \tau_P^* \gg \tau_Q^*` and $`\tau_{-P}^* = (\tau_P^*)^{-1}`.
+* {forward}`WeierstrassCurve.Affine.translation_eq_one_iff` and
+  {forward}`WeierstrassCurve.Affine.translation_injective` and
+  {forward}`WeierstrassCurve.Affine.translationHom_injective`: the action is faithful.
+* {forward}`WeierstrassCurve.Affine.translation_apply_genericX_some` and
+  {forward}`WeierstrassCurve.Affine.translation_apply_genericY_some`: for an affine $`P` the two
   coordinate functions are moved by the Weierstrass addition formulas, which is what identifies
-  this automorphism with the pullback of `τ_P`.
+  this automorphism with the pullback of $`\tau_P`.
 
-`[DecidableEq F]` is Mathlib's hypothesis for the group law on `Affine.Point`, and it is inherited
-here; the function field gets its own instance from it, so the points of `W⁄F(W)` are available
-with no further assumption.
+{forward_lean}`[DecidableEq F]` is Mathlib's hypothesis for the group law on
+{name (full := WeierstrassCurve.Affine.Point)}`Affine.Point`, and it is inherited here; the function
+field gets its own instance from it, so the points of $`W/F(W)` are available with no further
+assumption.
 
-These pullbacks feed the dual isogeny, where for a separable isogeny `φ` the extension
-`Kˢᵉᵖ(W₁)/φ^*Kˢᵉᵖ(W₂)` is Galois with group `ker φ(Kˢᵉᵖ)` acting by translations, and the
-place-free fibre count of an isogeny, where translation moves the kernel fibre onto one.
+These pullbacks feed the dual isogeny, where for a separable isogeny $`\varphi` the extension
+$`K^{\mathrm{sep}}(W_1)/\varphi^*K^{\mathrm{sep}}(W_2)` is Galois with group
+$`\ker \varphi(K^{\mathrm{sep}})` acting by translations, and the place-free fibre count of an
+isogeny, where translation moves the kernel fibre onto one.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2, III.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2, III.4.
 
 ## Provenance
 
-Not a port: none of the external sources this library draws on builds the translation action.
-The pullback is manufactured from Mathlib's `Affine.Point` group law rather than from the addition
-formulas directly, so the composition law is the associativity Mathlib already proved.
+Not a port: none of the external sources this library draws on builds the translation action. The
+pullback is manufactured from Mathlib's {name (full := WeierstrassCurve.Affine.Point)}`Affine.Point`
+group law rather than from the addition formulas directly, so the composition law is the
+associativity Mathlib already proved.
 -/
 
 public section
@@ -84,12 +99,12 @@ namespace WeierstrassCurve.Affine
 variable {F : Type*} [Field F] [DecidableEq F] (W : _root_.WeierstrassCurve.Affine F)
   [W.IsElliptic]
 
-/-- The translate of the generic point of `W` by a point `P`. -/
+/-- The translate of the generic point of {lean}`W` by a point {lean}`P`. -/
 noncomputable def translatedGenericPoint (P : (W⁄F).toAffine.Point) :
     (W⁄W.FunctionField).toAffine.Point :=
   genericPoint W + Point.baseChange (W' := W) F W.FunctionField P
 
-/-- The translated generic point is the generic point plus the base change of `P`. -/
+/-- The translated generic point is the generic point plus the base change of {lean}`P`. -/
 theorem translatedGenericPoint_def (P : (W⁄F).toAffine.Point) :
     translatedGenericPoint W P =
       genericPoint W + Point.baseChange (W' := W) F W.FunctionField P := (rfl)
@@ -98,7 +113,7 @@ theorem translatedGenericPoint_def (P : (W⁄F).toAffine.Point) :
 theorem translatedGenericPoint_zero : translatedGenericPoint W 0 = genericPoint W := by
   rw [translatedGenericPoint_def, map_zero, add_zero]
 
-/-- **A translate of the generic point is never the point at infinity**: the coordinate `x` is
+/-- *A translate of the generic point is never the point at infinity*: the coordinate $`x` is
 transcendental, so the generic point is not the negative of a constant point. -/
 theorem translatedGenericPoint_ne_zero (P : (W⁄F).toAffine.Point) :
     translatedGenericPoint W P ≠ 0 := by
@@ -110,11 +125,11 @@ theorem translatedGenericPoint_ne_zero (P : (W⁄F).toAffine.Point) :
     rw [← xCoord_genericPoint, hneg, Point.xCoord_neg, Point.xCoord_map, Algebra.ofId_apply]
   exact transcendental_genericX W (hx ▸ isAlgebraic_algebraMap _)
 
-/-- **The `x`-coordinate of a translate of the generic point is transcendental.** Were it
-algebraic, so would be the `y`-coordinate — the Weierstrass equation is monic of degree `2` in
-`y` — so the translate would come from the relative algebraic closure of `F` in the function
-field; subtracting the constant point `P` would put the generic point there too, making the
-coordinate function `x` algebraic. -/
+/-- *The $`x`-coordinate of a translate of the generic point is transcendental.* Were it
+algebraic, so would be the $`y`-coordinate — the Weierstrass equation is monic of degree $`2` in
+$`y` — so the translate would come from the relative algebraic closure of {lean}`F` in the function
+field; subtracting the constant point {lean}`P` would put the generic point there too, making the
+coordinate function $`x` algebraic. -/
 private theorem transcendental_xCoord_translatedGenericPoint (P : (W⁄F).toAffine.Point) :
     Transcendental F (Point.xCoord (translatedGenericPoint W P)) := by
   set 𝔽 := algebraicClosure F W.FunctionField
@@ -147,7 +162,7 @@ private theorem transcendental_xCoord_translatedGenericPoint (P : (W⁄F).toAffi
     exact (Algebra.IsIntegral.isIntegral (R := F) _).map 𝔽.val
   exact transcendental_genericX W this.isAlgebraic
 
-/-- The pullback of the translation by `P` on the affine coordinate ring: evaluation at the
+/-- The pullback of the translation by {lean}`P` on the affine coordinate ring: evaluation at the
 translate of the generic point. -/
 private noncomputable def translationAlgHom (P : (W⁄F).toAffine.Point) :
     W.CoordinateRing →ₐ[F] W.FunctionField :=
@@ -169,7 +184,7 @@ private theorem translationAlgHom_injective (P : (W⁄F).toAffine.Point) :
     rw [translationAlgHom_mk_C_X]
     exact transcendental_xCoord_translatedGenericPoint W P
 
-/-- The pullback of the translation by `P` on the function field. -/
+/-- The pullback of the translation by {lean}`P` on the function field. -/
 private noncomputable def translationAux (P : (W⁄F).toAffine.Point) :
     W.FunctionField →ₐ[F] W.FunctionField :=
   IsFractionRing.liftAlgHom (translationAlgHom_injective W P)
@@ -187,7 +202,7 @@ private theorem translationAux_genericY (P : (W⁄F).toAffine.Point) :
     translationAux W P (genericY W) = Point.yCoord (translatedGenericPoint W P) := by
   rw [genericY_def, translationAux_algebraMap, translationAlgHom_mk_Y]
 
-/-- **The translation pullback moves the generic point to its translate.** -/
+/-- *The translation pullback moves the generic point to its translate.* -/
 private theorem map_genericPoint (P : (W⁄F).toAffine.Point) :
     Point.map (translationAux W P) (genericPoint W) = translatedGenericPoint W P := by
   apply Point.eq_of_coords
@@ -199,8 +214,8 @@ private theorem map_genericPoint (P : (W⁄F).toAffine.Point) :
   · rw [Point.yCoord_map, yCoord_genericPoint]
     exact translationAux_genericY W P
 
-/-- **The translation pullback by `Q` carries the translate by `P` to the translate by `P + Q`.**
-This is the group law of the points, transported to the function field. -/
+/-- *The translation pullback by {lean}`Q` carries the translate by {lean}`P` to the translate by
+$`P + Q`.* This is the group law of the points, transported to the function field. -/
 private theorem map_translatedGenericPointAux (P Q : (W⁄F).toAffine.Point) :
     Point.map (translationAux W Q) (translatedGenericPoint W P) =
       translatedGenericPoint W (P + Q) := by
@@ -212,7 +227,7 @@ private theorem map_translatedGenericPointAux (P Q : (W⁄F).toAffine.Point) :
     translatedGenericPoint_def, translatedGenericPoint_def, map_add, add_right_comm]
   exact add_assoc _ _ _
 
-/-- **Composition of translation pullbacks**, on the coordinate ring. -/
+/-- *Composition of translation pullbacks*, on the coordinate ring. -/
 private theorem comp_translationAlgHom (P Q : (W⁄F).toAffine.Point) :
     (translationAux W Q).comp (translationAlgHom W P) = translationAlgHom W (P + Q) := by
   refine CoordinateRing.algHom_ext ?_ ?_
@@ -223,7 +238,7 @@ private theorem comp_translationAlgHom (P Q : (W⁄F).toAffine.Point) :
       translationAlgHom_mk_Y,
       ← Point.yCoord_map (W := W) (translationAux W Q), map_translatedGenericPointAux]
 
-/-- **Composition of translation pullbacks**, on the function field. -/
+/-- *Composition of translation pullbacks*, on the function field. -/
 private theorem comp_translationAux (P Q : (W⁄F).toAffine.Point) :
     (translationAux W Q).comp (translationAux W P) = translationAux W (P + Q) := by
   apply IsLocalization.algHom_ext (nonZeroDivisors W.CoordinateRing)
@@ -264,16 +279,16 @@ private theorem translationAux_zero : translationAux W 0 = AlgHom.id F W.Functio
     rw [translationAux_algebraMap, translationAlgHom_zero, IsScalarTower.toAlgHom_apply]
   simpa using h
 
-/-- **The translation of the function field by a point `P`.** It is the pullback of the
-translation `τ_P : Q ↦ Q + P` of the curve: on the affine coordinate ring it is evaluation at the
-translate of the generic point by `P`, and its inverse is the translation by `-P`. -/
+/-- *The translation of the function field by a point {lean}`P`.* It is the pullback of the
+translation $`\tau_P : Q \mapsto Q + P` of the curve: on the affine coordinate ring it is evaluation
+at the translate of the generic point by {lean}`P`, and its inverse is the translation by $`-P`. -/
 noncomputable def translation (P : (W⁄F).toAffine.Point) :
     W.FunctionField ≃ₐ[F] W.FunctionField :=
   AlgEquiv.ofAlgHom (translationAux W P) (translationAux W (-P))
     (by rw [comp_translationAux, neg_add_cancel, translationAux_zero])
     (by rw [comp_translationAux, add_neg_cancel, translationAux_zero])
 
-/-- **Translation of a regular function is evaluation at the translated generic point.** -/
+/-- *Translation of a regular function is evaluation at the translated generic point.* -/
 @[simp]
 theorem translation_apply_mk (P : (W⁄F).toAffine.Point) (p : F[X][Y]) :
     translation W P
@@ -283,30 +298,30 @@ theorem translation_apply_mk (P : (W⁄F).toAffine.Point) (p : F[X][Y]) :
         (Point.yCoord (translatedGenericPoint W P)) :=
   (translationAux_algebraMap W P _).trans (CoordinateRing.evalAlgHom_mk _ p)
 
-/-- **Translation carries the generic point to the translated generic point.** -/
+/-- *Translation carries the generic point to the translated generic point.* -/
 theorem map_translation_genericPoint (P : (W⁄F).toAffine.Point) :
     Point.map (translation W P).toAlgHom (genericPoint W) = translatedGenericPoint W P :=
   map_genericPoint W P
 
-/-- **Translation by `Q` carries the translate by `P` to the translate by `P + Q`.** -/
+/-- *Translation by {lean}`Q` carries the translate by {lean}`P` to the translate by $`P + Q`.* -/
 theorem map_translation_translatedGenericPoint (P Q : (W⁄F).toAffine.Point) :
     Point.map (translation W Q).toAlgHom (translatedGenericPoint W P) =
       translatedGenericPoint W (P + Q) :=
   map_translatedGenericPointAux W P Q
 
-/-- **The translation by the point at infinity is the identity.** -/
+/-- *The translation by the point at infinity is the identity.* -/
 @[simp]
 theorem translation_zero : translation W 0 = 1 :=
   AlgEquiv.ext fun z ↦ AlgHom.congr_fun (translationAux_zero W) z
 
-/-- **The composition law of the translations.** Translating by `P` and then by `Q` is
-translating by `P + Q`; on function fields the pullbacks compose in that same order, the point
+/-- *The composition law of the translations.* Translating by {lean}`P` and then by {lean}`Q` is
+translating by $`P + Q`; on function fields the pullbacks compose in that same order, the point
 group being commutative. -/
 theorem translation_add (P Q : (W⁄F).toAffine.Point) :
     translation W (P + Q) = (translation W P).trans (translation W Q) :=
   AlgEquiv.ext fun z ↦ (AlgHom.congr_fun (comp_translationAux W P Q) z).symm
 
-/-- **The translation action of the point group on the function field.** -/
+/-- *The translation action of the point group on the function field.* -/
 noncomputable def translationHom :
     Multiplicative (W⁄F).toAffine.Point →* (W.FunctionField ≃ₐ[F] W.FunctionField) where
   toFun P := translation W (Multiplicative.toAdd P)
@@ -320,27 +335,27 @@ noncomputable def translationHom :
 theorem translationHom_apply (P : Multiplicative (W⁄F).toAffine.Point) :
     translationHom W P = translation W (Multiplicative.toAdd P) := (rfl)
 
-/-- **The translation by `-P` is the inverse of the translation by `P`.** -/
+/-- *The translation by $`-P` is the inverse of the translation by {lean}`P`.* -/
 @[simp]
 theorem translation_neg (P : (W⁄F).toAffine.Point) :
     translation W (-P) = (translation W P)⁻¹ :=
   map_inv (translationHom W) (Multiplicative.ofAdd P)
 
-/-- **The translation moves the coordinate `x` to the `x`-coordinate of the translate of the
-generic point**: this is what makes `translation` the pullback of `τ_P`. -/
+/-- *The translation moves the coordinate $`x` to the $`x`-coordinate of the translate of the
+generic point*: this is what makes {name}`translation` the pullback of $`\tau_P`. -/
 @[simp]
 theorem translation_apply_genericX (P : (W⁄F).toAffine.Point) :
     translation W P (genericX W) = Point.xCoord (translatedGenericPoint W P) :=
   translationAux_genericX W P
 
-/-- **The translation moves the coordinate `y` to the `y`-coordinate of the translate of the
-generic point.** -/
+/-- *The translation moves the coordinate $`y` to the $`y`-coordinate of the translate of the
+generic point.* -/
 @[simp]
 theorem translation_apply_genericY (P : (W⁄F).toAffine.Point) :
     translation W P (genericY W) = Point.yCoord (translatedGenericPoint W P) :=
   translationAux_genericY W P
 
-/-- **The translation action is faithful**: only the point at infinity acts trivially. Both
+/-- *The translation action is faithful*: only the point at infinity acts trivially. Both
 coordinates of the translate of the generic point being unmoved makes the translate the generic
 point itself. -/
 @[simp]
@@ -357,14 +372,15 @@ theorem translation_eq_one_iff {P : (W⁄F).toAffine.Point} : translation W P = 
   exact Point.map_injective (W' := W) _
     (hpt.trans (map_zero (Point.baseChange (W' := W) F W.FunctionField)).symm)
 
-/-- **Distinct points induce distinct translations of the function field**: the action of the
-point group is faithful, `translation W P = translation W Q` forcing `P = Q`. -/
+/-- *Distinct points induce distinct translations of the function field*: the action of the point
+group is faithful, $`\operatorname{translation}(W, P) = \operatorname{translation}(W, Q)` forcing
+$`P = Q`. -/
 theorem translation_injective : Function.Injective (translation W) := fun P Q h ↦ by
   have hPQ : translation W (P - Q) = 1 := by
     rw [sub_eq_add_neg, translation_add, h, ← translation_add, add_neg_cancel, translation_zero]
   rwa [translation_eq_one_iff, sub_eq_zero] at hPQ
 
-/-- **The translation action homomorphism is injective**: the packaged action is faithful. -/
+/-- *The translation action homomorphism is injective*: the packaged action is faithful. -/
 theorem translationHom_injective : Function.Injective (translationHom W) := fun P Q h ↦ by
   apply Multiplicative.toAdd.injective
   apply translation_injective W
@@ -372,15 +388,15 @@ theorem translationHom_injective : Function.Injective (translationHom W) := fun 
 
 omit [DecidableEq F] [W.IsElliptic] in
 /-- The generic point and a base-changed affine point are never in the degenerate case of the
-addition formulas: their `x`-coordinates already differ. -/
+addition formulas: their $`x`-coordinates already differ. -/
 private theorem not_genericX_eq_and_genericY_eq_negY (x₁ y₁ : F) :
     ¬(genericX W = algebraMap F W.FunctionField x₁ ∧
       genericY W = (W⁄W.FunctionField).toAffine.negY (algebraMap F W.FunctionField x₁)
         (algebraMap F W.FunctionField y₁)) := fun hc ↦ genericX_ne_algebraMap W x₁ hc.1
 
-/-- **The translation of the coordinate `x` by an affine point**, read off the addition
+/-- *The translation of the coordinate $`x` by an affine point*, read off the addition
 formulas: the generic point and a constant point are never in the degenerate case, the coordinate
-`x` taking no constant value. -/
+$`x` taking no constant value. -/
 theorem translation_apply_genericX_some {x₁ y₁ : F}
     (h : (W⁄F).toAffine.Nonsingular x₁ y₁) :
     translation W (.some x₁ y₁ h) (genericX W) =
@@ -392,7 +408,7 @@ theorem translation_apply_genericX_some {x₁ y₁ : F}
   rw [_root_.WeierstrassCurve.Affine.Point.add_some
     (not_genericX_eq_and_genericY_eq_negY W x₁ y₁), Point.xCoord_some]
 
-/-- **The translation of the coordinate `y` by an affine point**, read off the addition
+/-- *The translation of the coordinate $`y` by an affine point*, read off the addition
 formulas. -/
 theorem translation_apply_genericY_some {x₁ y₁ : F}
     (h : (W⁄F).toAffine.Nonsingular x₁ y₁) :

@@ -11,53 +11,59 @@ public import TauCeti.FieldTheory.FunctionField.AffineModel.Prime
 -- Proof-only: `Valuation.algebraMap_coordinateRing_le_one`, the integrality of the coordinate ring
 -- at a valuation with no pole at `x`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.CoordinateRingIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points as degree-one places of an elliptic function field
 
-For an elliptic Weierstrass curve `W` over a field `F`, this file completes the point--place
-dictionary.  It first packages the already constructed valuation at infinity as a normalized
-`TauCeti.Place F W.FunctionField`.  A place at which `x` has no pole contains the whole coordinate
-ring: the coordinate ring is integral over `F[X]`, while valuation rings are integrally closed.
-The general affine-model correspondence therefore identifies it with the place of a unique
-height-one prime.  If `x` does have a pole, uniqueness of the elliptic valuation at infinity
-identifies the place with the one at infinity.
+For an elliptic Weierstrass curve $`W` over a field $`F`, this file completes the point--place
+dictionary. It first packages the already constructed valuation at infinity as a normalized
+{lean}`fun (F : Type) [Field F] (W : WeierstrassCurve.Affine F) => TauCeti.Place F W.FunctionField`.
+A place at which $`x` has no pole contains the whole coordinate ring: the coordinate ring is
+integral over $`F[X]`, while valuation rings are integrally closed. The general affine-model
+correspondence therefore identifies it with the place of a unique height-one prime. If $`x` does
+have a pole, uniqueness of the elliptic valuation at infinity identifies the place with the one at
+infinity.
 
 The place at infinity has degree one.  Together with the existing equivalence between equation
 solutions and degree-one primes of the coordinate ring, the preceding dichotomy gives the desired
 equivalence
 
-```
-W.Point ≃ {P : TauCeti.Place F W.FunctionField // P.degree = 1}.
+```leanTerm
+fun {F : Type} [Field F] (W : WeierstrassCurve.Affine F) [W.IsElliptic] =>
+  W.Point ≃ {P : TauCeti.Place F W.FunctionField // P.degree = 1}
 ```
 
-The point at infinity is sent to the place at infinity, and an affine point `(x, y)` is sent to
-the normalized adic place of the maximal ideal `(X - x, Y - y)`.
+The point at infinity is sent to the place at infinity, and an affine point $`(x, y)` is sent to
+the normalized adic place of the maximal ideal $`(X - x, Y - y)`.
 
 ## Main definitions
 
-* `TauCeti.Place.infinity`: the normalized place at infinity of an affine Weierstrass curve.
-* `WeierstrassCurve.Affine.pointEquivDegreeOnePlace`: the point--place dictionary.
+* {forward}`TauCeti.Place.infinity`: the normalized place at infinity of an affine Weierstrass
+  curve.
+* {forward}`WeierstrassCurve.Affine.pointEquivDegreeOnePlace`: the point--place dictionary.
 
 ## Main results
 
-* `TauCeti.Place.exists_eq_ofPrime_iff_valuation_X_le_one`: a place is on the affine chart
-  exactly when `x` has no pole there.
-* `TauCeti.Place.eq_infinity_or_existsUnique_eq_ofPrime`: every place is either the place at
-  infinity or the place of a unique height-one prime of the coordinate ring.
-* `TauCeti.Place.valuation_algebraMap_le_one_of_ne_infinity`: the coordinate ring is regular at
-  every place other than the place at infinity, for an arbitrary Weierstrass curve.
-* `TauCeti.Place.exists_one_lt_valuation_algebraMap_iff_eq_infinity`: a place is infinite on the
-  coordinate ring exactly when it is the place at infinity.
-* `WeierstrassCurve.Affine.setOf_exists_notMem_integers_eq_singleton_infinity`: the same fact as an
-  equality of sets.
-* `TauCeti.Place.degree_infinity`: the place at infinity has degree one.
+* {forward}`TauCeti.Place.exists_eq_ofPrime_iff_valuation_X_le_one`: a place is on the affine chart
+  exactly when $`x` has no pole there.
+* {forward}`TauCeti.Place.eq_infinity_or_existsUnique_eq_ofPrime`: every place is either the place
+  at infinity or the place of a unique height-one prime of the coordinate ring.
+* {forward}`TauCeti.Place.valuation_algebraMap_le_one_of_ne_infinity`: the coordinate ring is
+  regular at every place other than the place at infinity, for an arbitrary Weierstrass curve.
+* {forward}`TauCeti.Place.exists_one_lt_valuation_algebraMap_iff_eq_infinity`: a place is infinite
+  on the coordinate ring exactly when it is the place at infinity.
+* {forward}`WeierstrassCurve.Affine.setOf_exists_notMem_integers_eq_singleton_infinity`: the same
+  fact as an equality of sets.
+* {forward}`TauCeti.Place.degree_infinity`: the place at infinity has degree one.
 
 ## Provenance
 
 Not ported.  The proof composes Tau Ceti's generic normalized-place and affine-model APIs with the
 existing elliptic infinity valuation and affine point--prime dictionary.  Mathlib supplies the
-coordinate ring, its finite `F[X]`-module structure, and the valuation machinery, but contains no
+coordinate ring, its finite $`F[X]`-module structure, and the valuation machinery, but contains no
 point--place equivalence for Weierstrass function fields.
 -/
 
@@ -73,7 +79,7 @@ namespace Place
 variable {F : Type*} [Field F]
 variable (W : _root_.WeierstrassCurve.Affine F)
 
-/-- The normalized place induced by `W.infinityPlace`, with value group `ℤᵐ⁰`. -/
+/-- The normalized place induced by {lean}`W.infinityPlace`, with value group $`\mathbb{Z}^{m0}`. -/
 noncomputable def infinity : Place F W.FunctionField where
   valuation := W.infinityPlace
   valuation_surjective := by
@@ -94,11 +100,13 @@ noncomputable def infinity : Place F W.FunctionField where
 theorem valuation_infinity : (infinity W).valuation = W.infinityPlace := by
   rw [infinity]
 
-/-- Subtracting a suitable constant takes a rational function of non-positive `intDegree` to one
-of strictly negative `intDegree` — or to `0`, whose `intDegree` is `0` rather than `-∞`, which is
-why the conclusion is a disjunction. Equivalently, the residue of `A` at the infinite place of
-`F(X)` is a constant: it is the Euclidean quotient of `A.num` by the monic `A.denom`, and what is
-left over is the Euclidean remainder. -/
+/-- Subtracting a suitable constant takes a rational function of non-positive
+{name (full := RatFunc.intDegree)}`intDegree` to one of strictly negative
+{name (full := RatFunc.intDegree)}`intDegree` — or to $`0`, whose
+{name (full := RatFunc.intDegree)}`intDegree` is $`0` rather than $`-\infty`, which is why the
+conclusion is a disjunction. Equivalently, the residue of {lean}`A` at the infinite place of $`F(X)`
+is a constant: it is the Euclidean quotient of {lean}`A.num` by the monic {lean}`A.denom`, and what
+is left over is the Euclidean remainder. -/
 private theorem exists_sub_C_eq_zero_or_intDegree_neg (A : RatFunc F)
     (hA : A.intDegree ≤ 0) :
     ∃ c : F, A - RatFunc.C c = 0 ∨ (A - RatFunc.C c).intDegree < 0 := by
@@ -137,7 +145,7 @@ private theorem exists_sub_C_eq_zero_or_intDegree_neg (A : RatFunc F)
 
 variable {W}
 
-/-- A normalized place of `F(W) / F` lies on the affine chart exactly when `x` has no pole at
+/-- A normalized place of $`F(W) / F` lies on the affine chart exactly when $`x` has no pole at
 that place. -/
 theorem exists_eq_ofPrime_iff_valuation_X_le_one [IsDedekindDomain W.CoordinateRing]
     (P : Place F W.FunctionField) :
@@ -166,16 +174,16 @@ theorem eq_infinity_or_existsUnique_eq_ofPrime [IsDedekindDomain W.CoordinateRin
     refine ⟨𝔭, h𝔭, fun 𝔮 h𝔮 ↦ ?_⟩
     exact ofPrime_injective F W.FunctionField (h𝔮.trans h𝔭.symm)
 
-/-- **A function of the coordinate ring is regular at every place other than the place at
-infinity**: `x` has a pole only at infinity, and the coordinate ring is integral over the
-polynomials in `x`. No hypothesis on `W` is needed. -/
+/-- *A function of the coordinate ring is regular at every place other than the place at
+infinity*: $`x` has a pole only at infinity, and the coordinate ring is integral over the
+polynomials in $`x`. No hypothesis on {lean}`W` is needed. -/
 theorem valuation_algebraMap_le_one_of_ne_infinity {Q : Place F W.FunctionField}
     (hQ : Q ≠ infinity W) (r : W.CoordinateRing) :
     Q.valuation (algebraMap W.CoordinateRing W.FunctionField r) ≤ 1 :=
   Q.valuation.algebraMap_coordinateRing_le_one (le_of_not_gt fun hx ↦
     hQ (Q.eq_of_isEquiv (W.isEquiv_infinityPlace_of_one_lt (v := Q.valuation) hx))) r
 
-/-- **A place is infinite on the coordinate ring exactly when it is the place at infinity.** -/
+/-- *A place is infinite on the coordinate ring exactly when it is the place at infinity.* -/
 -- Forwards, a place that is not the place at infinity is regular on the whole coordinate ring
 -- (`valuation_algebraMap_le_one_of_ne_infinity`); backwards, `x` has a pole at infinity.
 -- Stated as `1 < Q.valuation …` rather than `… ∉ Q.integers`: `Place.mem_integers_iff` and
@@ -257,8 +265,9 @@ theorem infinity_ne_ofPrime [IsDedekindDomain W.CoordinateRing]
   rw [valuation_infinity, valuation_ofPrime] at hvaluation
   exact WeierstrassCurve.Affine.infinityPlace_ne_heightOneSpectrum_valuation W 𝔭 hvaluation
 
-/-- **The place at infinity is not equivalent to the place of any prime of the affine chart**: the
-valuation form of `infinity_ne_ofPrime`, a place being determined by the class of its valuation. -/
+/-- *The place at infinity is not equivalent to the place of any prime of the affine chart*: the
+valuation form of {name}`infinity_ne_ofPrime`, a place being determined by the class of its
+valuation. -/
 theorem not_isEquiv_infinityPlace_valuation [IsDedekindDomain W.CoordinateRing]
     (𝔭 : HeightOneSpectrum W.CoordinateRing) :
     ¬ W.infinityPlace.IsEquiv (𝔭.valuation W.FunctionField) := fun hE ↦
@@ -329,9 +338,9 @@ open TauCeti WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] (W : _root_.WeierstrassCurve.Affine F) [W.IsElliptic]
 
-/-- **The point--place dictionary for an elliptic curve**: rational points correspond to the
+/-- *The point--place dictionary for an elliptic curve*: rational points correspond to the
 degree-one normalized places of the function field.  The point at infinity goes to
-`Place.infinity W`, while `(x, y)` goes to the adic place of `(X - x, Y - y)`. -/
+{lean}`Place.infinity W`, while $`(x, y)` goes to the adic place of $`(X - x, Y - y)`. -/
 noncomputable def pointEquivDegreeOnePlace :
     W.Point ≃ { P : Place F W.FunctionField // P.degree = 1 } :=
   W.pointEquiv.trans <|
@@ -344,7 +353,7 @@ theorem coe_pointEquivDegreeOnePlace_zero :
     (pointEquivDegreeOnePlace W .zero).val = Place.infinity W := by
   exact Place.coe_degreeOneAffineOrInfinityEquiv_none W
 
-/-- The point--place dictionary sends `(x, y)` to the normalized place of its maximal ideal. -/
+/-- The point--place dictionary sends $`(x, y)` to the normalized place of its maximal ideal. -/
 @[simp]
 theorem coe_pointEquivDegreeOnePlace_mk {x y : F} (h : W.Equation x y) :
     (pointEquivDegreeOnePlace W (.mk h)).val =
@@ -353,7 +362,7 @@ theorem coe_pointEquivDegreeOnePlace_mk {x y : F} (h : W.Equation x y) :
   exact Place.coe_degreeOneAffineOrInfinityEquiv_some W
     (CoordinateRing.equationEquivDegreeOnePlace W ⟨(x, y), h⟩)
 
-/-- The point--place dictionary sends a nonsingular point `(x, y)` to the normalized place of its
+/-- The point--place dictionary sends a nonsingular point $`(x, y)` to the normalized place of its
 maximal ideal. -/
 @[simp]
 theorem coe_pointEquivDegreeOnePlace_some {x y : F} (h : W.Nonsingular x y) :
@@ -390,8 +399,9 @@ open TauCeti
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
-/-- **The place at infinity is the only place infinite on the coordinate ring**, as an equality of
-sets, the shape `Divisor.degreeZeroClassGroupEquiv`
+/-- *The place at infinity is the only place infinite on the coordinate ring*, as an equality of
+sets, the shape
+{name (scope := "TauCeti.FieldTheory.FunctionField.Divisor.AffineModel")}`TauCeti.Divisor.degreeZeroClassGroupEquiv`
 consumes. -/
 theorem setOf_exists_notMem_integers_eq_singleton_infinity :
     {Q : Place F W.FunctionField | ∃ r : W.CoordinateRing,

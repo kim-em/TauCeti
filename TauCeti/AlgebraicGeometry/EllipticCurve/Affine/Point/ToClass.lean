@@ -18,54 +18,68 @@ import Mathlib.LinearAlgebra.FreeModule.Norm
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Ideal.Cotangent
 import Mathlib.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Surjectivity of `Point.toClass`
+# Surjectivity of {name (full := WeierstrassCurve.Affine.Point.toClass)}`Point.toClass`
 
-Mathlib builds `WeierstrassCurve.Affine.Point.toClass : W.Point →+ Additive (ClassGroup
-W.CoordinateRing)` and proves it **injective**, realising the points of an affine Weierstrass
-curve as a subgroup of the affine ideal class group. It does not prove surjectivity; this file
-proves it by an explicit genus-one Riemann--Roch argument in the affine
-coordinate ring.
+Mathlib builds {name}`WeierstrassCurve.Affine.Point.toClass`, an additive homomorphism from
+{name}`WeierstrassCurve.Affine.Point` of $`W` to {name}`Additive` of {name}`ClassGroup` of
+{name}`WeierstrassCurve.Affine.CoordinateRing` of $`W`, and proves it *injective*, realising the
+points of an affine Weierstrass curve as a subgroup of the affine ideal class group. It does not
+prove surjectivity; this file proves it by an explicit genus-one Riemann--Roch argument in the
+affine coordinate ring.
 
 It first records what surjectivity amounts to: every ideal class is trivial or the class of an
-`XYIdeal'` at a nonsingular affine point. It then proves that statement.
+{name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal')}`XYIdeal'` at a nonsingular affine
+point. It then proves that statement.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.Point.toClass_surjective_iff`: `toClass` is surjective exactly when
-  every element of `ClassGroup W.CoordinateRing` is trivial or the class of `XYIdeal' h` for a
+* {forward}`WeierstrassCurve.Affine.Point.toClass_surjective_iff`:
+  {name (full := WeierstrassCurve.Affine.Point.toClass)}`toClass` is surjective exactly when every
+  element of the {name}`ClassGroup` of the
+  {name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing` of $`W` is trivial or the
+  class of {name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal')}`XYIdeal'` $`h` for a
   nonsingular affine point.
-* `WeierstrassCurve.Affine.Point.toClass_surjective`: `toClass` is surjective.
-* `WeierstrassCurve.Affine.Point.toClassEquiv`: the resulting additive equivalence between the
-  point group and the ideal class group.
-* `WeierstrassCurve.Affine.Point.toClass_some_eq_ofMul_mk0`: the class of an affine point is the
-  class of its integral ideal `⟨X - x, Y - y⟩`.
+* {forward}`WeierstrassCurve.Affine.Point.toClass_surjective`:
+  {name (full := WeierstrassCurve.Affine.Point.toClass)}`toClass` is surjective.
+* {forward}`WeierstrassCurve.Affine.Point.toClassEquiv`: the resulting additive equivalence between
+  the point group and the ideal class group.
+* {forward}`WeierstrassCurve.Affine.Point.toClass_some_eq_ofMul_mk0`: the class of an affine point
+  is the class of its integral ideal $`\langle X - x, Y - y\rangle`.
 
 This holds for an arbitrary affine Weierstrass curve over a field, without assuming
 ellipticity. For an elliptic curve, the identification of the affine ideal class group with
 degree-zero divisor classes gives the familiar statement that every such class is represented
-by `(P) - (O)` for a rational point `P`.
+by $`(P) - (O)` for a rational point $`P`.
 
 ## Provenance
 
-Ported from the AINTLIB `HasseWeil` project (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at the
-revision `dev/hasse-weil @ 513e83879e2f`, file
-`HasseWeil/Pic0/ToClassSurjective.lean` (by Chris Birkbeck). The source states the equivalence
-through a named `ClassRepresentableByPoints` predicate, with the two directions as
-`toClass_surjective_of_classRepresentableByPoints` and
-`classRepresentableByPoints_of_toClass_surjective`; here they are one `iff` with the disjunction
-spelled out, so no name is carried over.
+Ported from the AINTLIB HasseWeil project ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at
+the revision [dev/hasse-weil @ 513e83879e2f][AINTLIB-513e838], file
+[HasseWeil/Pic0/ToClassSurjective.lean][ToClassSurjective] (by Chris Birkbeck). The source states
+the equivalence through a named ClassRepresentableByPoints predicate, with the two directions as
+toClass_surjective_of_classRepresentableByPoints and
+classRepresentableByPoints_of_toClass_surjective; here they are one biconditional with the
+disjunction spelled out, so no name is carried over.
 
 The proof ports the source's concrete Riemann--Roch argument while reusing Tau Ceti's existing
-`CoordinateRing.finrank_quotient_eq_one_iff` in place of the source's duplicate codimension-one
-classification.
+{name (full := WeierstrassCurve.Affine.CoordinateRing.finrank_quotient_eq_one_iff)}`CoordinateRing.finrank_quotient_eq_one_iff`
+in place of the source's duplicate codimension-one classification.
 
 The mathematical argument is the affine ideal-class construction of Silverman,
-*The Arithmetic of Elliptic Curves*, III.3.4--5.
+_The Arithmetic of Elliptic Curves_, III.3.4--5.
 
-`Point.toClass_surjective` and `toClassEquiv` also occur in D. Angdinata's coordinate-ring
-development. The proof here follows the AINTLIB construction above.
+{forward (full := WeierstrassCurve.Affine.Point.toClass_surjective)}`Point.toClass_surjective` and
+{forward (full := WeierstrassCurve.Affine.Point.toClassEquiv)}`toClassEquiv` also occur in D.
+Angdinata's coordinate-ring development. The proof here follows the AINTLIB construction above.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
+[ToClassSurjective]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/Pic0/ToClassSurjective.lean
 -/
 
 public section
@@ -92,9 +106,10 @@ private theorem finiteDimensional_quotient_of_ne_bot
     (Ideal.quotientEquivDirectSum F (CoordinateRing.basis W) hI).symm
 
 
-/-- **A point derivation descends to the coordinate ring.** An `F`-linear `d` on `F[X][Y]`
-killing `W.polynomial`, and obeying the Leibniz rule at `(x, y)` so that it kills the whole
-ideal `⟨W.polynomial⟩`, factors through the quotient defining `W.CoordinateRing`. -/
+/-- *A point derivation descends to the coordinate ring.* An {lean}`F`-linear {lean}`d` on
+$`F[X][Y]` killing {lean}`W.polynomial`, and obeying the Leibniz rule at $`(x, y)` so that it kills
+the whole ideal {lean}`(Ideal.span {W.polynomial} : Ideal F[X][Y])`, factors through the quotient
+defining {lean}`W.CoordinateRing`. -/
 private noncomputable def coordinateRingDerivation {x y : F}
     (heval : W.polynomial.evalEval x y = 0) (d : F[X][Y] →ₗ[F] F)
     (hmul : ∀ p q : F[X][Y], d (p * q) = p.evalEval x y * d q + q.evalEval x y * d p)
@@ -108,7 +123,7 @@ private noncomputable def coordinateRingDerivation {x y : F}
     (Submodule.Quotient.restrictScalarsEquiv F
       (Ideal.span {W.polynomial} : Ideal F[X][Y])).symm.toLinearMap
 
-/-- The descended map is computed by `d` on any polynomial representative. -/
+/-- The descended map is computed by {lean}`d` on any polynomial representative. -/
 @[simp] private theorem coordinateRingDerivation_mk {x y : F}
     (heval : W.polynomial.evalEval x y = 0) (d : F[X][Y] →ₗ[F] F)
     (hmul : ∀ p q : F[X][Y], d (p * q) = p.evalEval x y * d q + q.evalEval x y * d p)
@@ -118,8 +133,8 @@ private noncomputable def coordinateRingDerivation {x y : F}
   -- on representatives, so both layers of the descent compute on `p` by `Submodule.liftQ_apply`.
   (rfl)
 
-/-- **A point derivation kills products drawn from the point ideal**, because evaluation at
-`(x, y)` kills the point ideal itself. -/
+/-- *A point derivation kills products drawn from the point ideal*, because evaluation at
+$`(x, y)` kills the point ideal itself. -/
 private theorem coordinateRingDerivation_mul_mem_eq_zero {x y : F}
     (heval : W.polynomial.evalEval x y = 0) (d : F[X][Y] →ₗ[F] F)
     (hmul : ∀ p q : F[X][Y], d (p * q) = p.evalEval x y * d q + q.evalEval x y * d p)
@@ -135,7 +150,7 @@ private theorem coordinateRingDerivation_mul_mem_eq_zero {x y : F}
   rw [← hp, ← hq, ← map_mul, coordinateRingDerivation_mk, hmul, hpa, hqb,
     zero_mul, zero_mul, add_zero]
 
-/-- **A point derivation induces a functional on the cotangent space of the point ideal.** -/
+/-- *A point derivation induces a functional on the cotangent space of the point ideal.* -/
 private noncomputable def cotangentFunctional {x y : F}
     (heval : W.polynomial.evalEval x y = 0) (d : F[X][Y] →ₗ[F] F)
     (hmul : ∀ p q : F[X][Y], d (p * q) = p.evalEval x y * d q + q.evalEval x y * d p)
@@ -146,7 +161,7 @@ private noncomputable def cotangentFunctional {x y : F}
       ((CoordinateRing.XYIdeal W x (C y)).subtype.restrictScalars F))
     (coordinateRingDerivation_mul_mem_eq_zero heval d hmul hd)
 
-/-- The induced functional is computed by `d` on any polynomial representative. -/
+/-- The induced functional is computed by {lean}`d` on any polynomial representative. -/
 private theorem cotangentFunctional_toCotangent {x y : F}
     (heval : W.polynomial.evalEval x y = 0) (d : F[X][Y] →ₗ[F] F)
     (hmul : ∀ p q : F[X][Y], d (p * q) = p.evalEval x y * d q + q.evalEval x y * d p)
@@ -157,8 +172,8 @@ private theorem cotangentFunctional_toCotangent {x y : F}
   (Ideal.Cotangent.lift_toCotangent _ _ _).trans
     (coordinateRingDerivation_mk heval d hmul hd p)
 
-/-- **The cotangent space of an invertible point ideal is a line.** Base changing the invertible
-ideal `I` to the residue field `R / I ≃ F` makes `I / I²` free of rank one. -/
+/-- *The cotangent space of an invertible point ideal is a line.* Base changing the invertible
+ideal $`I` to the residue field $`R / I \simeq F` makes $`I / I^2` free of rank one. -/
 private noncomputable def cotangentXYIdealEquiv {x y : F} (heq : W.Equation x y)
     (hunit : IsUnit (CoordinateRing.XYIdeal W x (C y) :
       FractionalIdeal W.CoordinateRing⁰ W.FunctionField)) :
@@ -176,9 +191,9 @@ private noncomputable def cotangentXYIdealEquiv {x y : F} (heq : W.Equation x y)
       e).restrictScalars F).trans
     (CoordinateRing.quotientXYIdealEquiv heq).toLinearEquiv
 
-/-- **At a singular solution the cotangent space of the point ideal is at least a plane.** The two
-coordinate derivations at `(x, y)` descend to it, and are dual to its two generators `X - x` and
-`Y - y`, so together they map it onto `F × F`. -/
+/-- *At a singular solution the cotangent space of the point ideal is at least a plane.* The two
+coordinate derivations at $`(x, y)` descend to it, and are dual to its two generators $`X - x` and
+$`Y - y`, so together they map it onto $`F \times F`. -/
 private theorem exists_surjective_cotangentProd_of_singular {x y : F}
     (heval : W.polynomial.evalEval x y = 0)
     (hsX : W.polynomialX.evalEval x y = 0) (hsY : W.polynomialY.evalEval x y = 0) :
@@ -255,7 +270,7 @@ private theorem nonsingular_of_isUnit_XYIdeal {x y : F} (heq : W.Equation x y)
   rw [hprod, hfin] at hle
   omega
 
-/-- The bounded-degree basis combinations `(p, q) ↦ p + qY` used in the explicit genus-one
+/-- The bounded-degree basis combinations $`(p, q) \mapsto p + qY` used in the explicit genus-one
 Riemann--Roch dimension count. -/
 private noncomputable def basisCombMap (W : WeierstrassCurve.Affine F) (a b : ℕ) :
     (Polynomial.degreeLT F a × Polynomial.degreeLT F b) →ₗ[F] W.CoordinateRing :=
@@ -478,7 +493,7 @@ theorem toClass_surjective_iff :
       -- step is the type synonym and nothing else.
       rfl
 
-/-- **The point-to-class map is surjective.** Equivalently, every ideal
+/-- *The point-to-class map is surjective.* Equivalently, every ideal
 class of its affine coordinate ring is represented by a rational point. -/
 theorem toClass_surjective : Function.Surjective (toClass (W := W)) := by
   rw [toClass_surjective_iff]
@@ -496,12 +511,12 @@ theorem toClass_surjective : Function.Surjective (toClass (W := W)) := by
       mk_eq_mk_XYIdeal'_of_finrank_quotient_eq_one J hJunit hone
     exact ⟨x, y, hns, hclass.symm.trans hpoint⟩
 
-/-- **The points are their affine ideal class group.** -/
+/-- *The points are their affine ideal class group.* -/
 noncomputable def toClassEquiv :
     W.Point ≃+ Additive (ClassGroup W.CoordinateRing) :=
   AddEquiv.ofBijective toClass ⟨toClass_injective, toClass_surjective⟩
 
-/-- The point-to-class equivalence has underlying map `Point.toClass`. -/
+/-- The point-to-class equivalence has underlying map {name}`Point.toClass`. -/
 @[simp]
 theorem toClassEquiv_apply (P : W.Point) : toClassEquiv P = toClass P :=
   by
@@ -510,10 +525,11 @@ theorem toClassEquiv_apply (P : W.Point) : toClassEquiv P = toClass P :=
 
 /-! ## The class of an affine point as an integral ideal -/
 
-/-- **The class of an affine point is the class of its integral ideal** `⟨X - x, Y - y⟩`, when the
-coordinate ring is a Dedekind domain. Mathlib's `toClass_some` states it through the invertible
-fractional ideal `XYIdeal'`; this is the form in which class-group maps defined on integral ideals,
-such as a relative norm, are evaluated. -/
+/-- *The class of an affine point is the class of its integral ideal*
+$`\langle X - x, Y - y\rangle`, when the coordinate ring is a Dedekind domain. Mathlib's
+{name}`toClass_some` states it through the invertible fractional ideal
+{name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal')}`XYIdeal'`; this is the form in
+which class-group maps defined on integral ideals, such as a relative norm, are evaluated. -/
 theorem toClass_some_eq_ofMul_mk0 [IsDedekindDomain W.CoordinateRing] {x y : F}
     (h : W.Nonsingular x y) :
     toClass (some x y h) = Additive.ofMul (ClassGroup.mk0

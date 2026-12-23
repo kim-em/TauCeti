@@ -14,20 +14,23 @@ import TauCeti.RingTheory.LaurentSeries.Basic
 import TauCeti.RingTheory.Valuation.IsTrivialOn
 import TauCeti.RingTheory.Valuation.Discrete.Order
 import TauCeti.RingTheory.Valuation.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansions of Weierstrass rational functions
 
-The coordinate-ring expansion at infinity extends to the function field. Its parameter
-`z = -x/y` expands to `X`, and its valuation equals the place at infinity.
-Consequently a rational function is regular at infinity exactly when its expansion is a
-power series, and the expansion commutes with base change of the coefficient field
-(`WeierstrassCurve.functionFieldLaurentExpansion_map`). This lets local expansions of morphisms be
-constructed from their actual function-field pullbacks.
+The coordinate-ring expansion at infinity extends to the function field. Its parameter $`z = -x/y`
+expands to $`X`, and its valuation equals the place at infinity. Consequently a rational function is
+regular at infinity exactly when its expansion is a power series, and the expansion commutes with
+base change of the coefficient field
+({forward}`WeierstrassCurve.functionFieldLaurentExpansion_map`). This lets local expansions of
+morphisms be constructed from their actual function-field pullbacks.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, IV.1.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, IV.1.
 -/
 
 public section
@@ -39,7 +42,7 @@ namespace WeierstrassCurve
 
 variable {K : Type*} [Field K] (W : WeierstrassCurve K)
 
-/-- The Laurent expansion at infinity of a rational function, in the parameter `z = -x/y`. -/
+/-- The Laurent expansion at infinity of a rational function, in the parameter $`z = -x/y`. -/
 noncomputable def functionFieldLaurentExpansion : W.toAffine.FunctionField →ₐ[K] K⸨X⸩ :=
   IsFractionRing.liftAlgHom W.laurentExpansion_injective
 
@@ -50,7 +53,7 @@ theorem functionFieldLaurentExpansion_algebraMap (f : W.toAffine.CoordinateRing)
       W.laurentExpansion f :=
   IsFractionRing.lift_algebraMap W.laurentExpansion_injective _
 
-/-- The Laurent expansion of the generic abscissa is `z⁻² u(z)⁻¹`. -/
+/-- The Laurent expansion of the generic abscissa is $`z^{-2} u(z)^{-1}`. -/
 @[simp]
 theorem functionFieldLaurentExpansion_genericX :
     W.functionFieldLaurentExpansion W.toAffine.genericX =
@@ -59,7 +62,7 @@ theorem functionFieldLaurentExpansion_genericX :
     functionFieldLaurentExpansion_algebraMap]
   exact W.laurentExpansion_of_X
 
-/-- The Laurent expansion of the generic ordinate is `-z⁻³ u(z)⁻¹`. -/
+/-- The Laurent expansion of the generic ordinate is $`-z^{-3} u(z)^{-1}`. -/
 @[simp]
 theorem functionFieldLaurentExpansion_genericY :
     W.functionFieldLaurentExpansion W.toAffine.genericY =
@@ -72,7 +75,7 @@ private theorem functionFieldLaurentExpansion_genericY_ne_zero :
   (map_ne_zero_iff W.functionFieldLaurentExpansion
     W.functionFieldLaurentExpansion.injective).mpr W.toAffine.genericY_ne_zero
 
-/-- The function `-1/y` expands to the formal power series `w(z)`. -/
+/-- The function $`-1/y` expands to the formal power series $`w(z)`. -/
 @[simp]
 theorem functionFieldLaurentExpansion_neg_inv_genericY :
     W.functionFieldLaurentExpansion (-W.toAffine.genericY⁻¹) = (formalW W : K⸨X⸩) := by
@@ -82,7 +85,7 @@ theorem functionFieldLaurentExpansion_neg_inv_genericY :
   rw [Affine.genericY_def, AdjoinRoot.mk_X, functionFieldLaurentExpansion_algebraMap,
     laurentExpansion_root_mul_formalW]
 
-/-- The local parameter `-x/y` expands to the power-series variable. -/
+/-- The local parameter $`-x/y` expands to the power-series variable. -/
 -- Rewrite the parameter before simplification distributes the algebra map over division.
 @[simp↓]
 theorem functionFieldLaurentExpansion_neg_genericX_div_genericY :
@@ -98,7 +101,8 @@ theorem functionFieldLaurentExpansion_neg_genericX_div_genericY :
   rw [map_div₀, map_neg, hx, neg_neg, mul_div_cancel_right₀ _ hy]
 
 -- Not `@[simp]`: `W.functionFieldLaurentExpansion_genericY` gives the unit-part expansion.
-/-- The Laurent expansion of `genericY` in terms of `formalW`: `y = -1 / w(z)`. -/
+/-- The Laurent expansion of {name (full := WeierstrassCurve.Affine.genericY)}`genericY` in terms of
+{name}`formalW`: $`y = -1 / w(z)`. -/
 theorem functionFieldLaurentExpansion_genericY_eq_div_formalW :
     W.functionFieldLaurentExpansion W.toAffine.genericY = -1 / (formalW W : K⸨X⸩) := by
   have h := W.functionFieldLaurentExpansion_neg_inv_genericY
@@ -107,7 +111,8 @@ theorem functionFieldLaurentExpansion_genericY_eq_div_formalW :
   field_simp [W.functionFieldLaurentExpansion_genericY_ne_zero]
 
 -- Not `@[simp]`: `W.functionFieldLaurentExpansion_genericX` gives the unit-part expansion.
-/-- The Laurent expansion of `genericX` in terms of `formalW`: `x = z / w(z)`. -/
+/-- The Laurent expansion of {name (full := WeierstrassCurve.Affine.genericX)}`genericX` in terms of
+{name}`formalW`: $`x = z / w(z)`. -/
 theorem functionFieldLaurentExpansion_genericX_eq_div_formalW :
     W.functionFieldLaurentExpansion W.toAffine.genericX =
       ((PowerSeries.X : K⟦X⟧) : K⸨X⸩) / (formalW W : K⸨X⸩) := by
@@ -118,7 +123,7 @@ theorem functionFieldLaurentExpansion_genericX_eq_div_formalW :
   rw [← h]
   field_simp
 
-/-- Laurent expansion at infinity commutes with base change along a field homomorphism `σ`. -/
+/-- Laurent expansion at infinity commutes with base change along a field homomorphism {lean}`σ`. -/
 theorem functionFieldLaurentExpansion_map {L : Type*} [Field L] (σ : K →+* L)
     (f : W.toAffine.FunctionField) :
     (W.map σ).functionFieldLaurentExpansion (Affine.FunctionField.map W.toAffine σ f) =
@@ -162,7 +167,7 @@ theorem functionFieldLaurentExpansion_map {L : Type*} [Field L] (σ : K →+* L)
     hX hY
   exact RingHom.congr_fun hAB f
 
-/-- Laurent expansion in `z = -x/y` preserves the normalized valuation at infinity. -/
+/-- Laurent expansion in $`z = -x/y` preserves the normalized valuation at infinity. -/
 @[simp]
 theorem valuation_functionFieldLaurentExpansion (f : W.toAffine.FunctionField) :
     Valued.v (W.functionFieldLaurentExpansion f) = W.toAffine.infinityPlace f := by

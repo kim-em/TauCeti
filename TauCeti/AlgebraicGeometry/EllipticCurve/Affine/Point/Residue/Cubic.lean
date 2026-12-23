@@ -16,70 +16,76 @@ import TauCeti.Algebra.CubicDiscriminant
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
 -- Proof-only: a multiple of `ϖ` in the valuation ring has value less than `1`.
 import TauCeti.RingTheory.Valuation.PrincipalMaximalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points with singular reduction at the reduction symbol `I₀*`
+# Points with singular reduction at the reduction symbol $`I_0^*`
 
-Let `v` be a valuation on a field `F`, with valuation ring `O`, maximal ideal `𝔪 = (ϖ)` and residue
-field `k`, and let `W` be a Weierstrass curve over `F` with an integral model `W_O` over `O`. The
-points with nonsingular reduction form the subgroup `E₀(F)` of `W(F)`
-(`WeierstrassCurve.Affine.nonsingularReduction`). When `F` is complete for a discrete valuation with
-perfect residue field and the equation is minimal, the index `[E(F) : E₀(F)]` is the local index
-`c_v` that Tate's algorithm computes (Silverman, *Advanced Topics*, IV.9, Table 4.1). This file
-computes it at the reduction symbol `I₀*`, where Tate's algorithm reports
-`c_v = 1 + #{roots of the residue cubic in k}`.
+Let $`v` be a valuation on a field $`F`, with valuation ring $`O`, maximal ideal
+$`\mathfrak{m} = (\varpi)` and residue field $`k`, and let $`W` be a Weierstrass curve over $`F`
+with an integral model $`W_O` over $`O`. The points with nonsingular reduction form the subgroup
+$`E_0(F)` of $`W(F)` ({name}`WeierstrassCurve.Affine.nonsingularReduction`). When $`F` is complete
+for a discrete valuation with perfect residue field and the equation is minimal, the index
+$`[E(F) : E_0(F)]` is the local index $`c_v` that Tate's algorithm computes (Silverman, _Advanced
+Topics_, IV.9, Table 4.1). This file computes it at the reduction symbol $`I_0^*`, where Tate's
+algorithm reports $`c_v = 1 + \#\{\text{roots of the residue cubic in } k\}`.
 
-At `I₀*` the integral model is in the normal form `ϖ ∣ a₁`, `a₂ = ϖ A₂`, `ϖ² ∣ a₃`, `a₄ = ϖ² A₄`,
-`a₆ = ϖ³ A₆`, and the **residue cubic** `T³ + A₂ T² + A₄ T + A₆` has nonzero discriminant over `k`
-(`WeierstrassCurve.IsTateTerminal`). A point with singular reduction is an affine point `(x, y)`
-with `x, y ∈ 𝔪` (`WeierstrassCurve.Affine.some_notMem_nonsingularReduction_iff`). Comparing powers
-of `ϖ` in the Weierstrass equation shows `x = ϖ X` and `y = ϖ² Y` with `X, Y ∈ O`, and the residue
-of `X` is a root of the residue cubic.
+At $`I_0^*` the integral model is in the normal form $`\varpi \mid a_1`, $`a_2 = \varpi A_2`,
+$`\varpi^2 \mid a_3`, $`a_4 = \varpi^2 A_4`, $`a_6 = \varpi^3 A_6`, and the *residue cubic*
+$`T^3 + A_2 T^2 + A_4 T + A_6` has nonzero discriminant over $`k`
+({name}`WeierstrassCurve.IsTateTerminal`). A point with singular reduction is an affine point
+$`(x, y)` with $`x, y \in \mathfrak{m}`
+({name}`WeierstrassCurve.Affine.some_notMem_nonsingularReduction_iff`). Comparing powers of
+$`\varpi` in the Weierstrass equation shows $`x = \varpi X` and $`y = \varpi^2 Y` with
+$`X, Y \in O`, and the residue of $`X` is a root of the residue cubic.
 
-Two points `P = (ϖ X₁, y₁)` and `Q = (ϖ X₂, y₂)` with singular reduction are then congruent modulo
-`E₀(F)` up to sign exactly when `X₁` and `X₂` have the same residue: `P + Q ∈ E₀(F)` if and only if
-`X₁ ≡ X₂` (`WeierstrassCurve.Affine.add_mem_nonsingularReduction_iff_of_isTateTerminal_IStar_zero`).
-If the residues differ, the line through `P` and `Q` has slope
-`ℓ = (y₁ − y₂) / (x₁ − x₂) ∈ ϖ O`, since `v(x₁ − x₂) = v(ϖ)` and `ϖ² ∣ y₁ − y₂`, so the third
-intersection point and with it `P + Q` has coordinates in `𝔪`. If the residues agree and
-`P + Q = -(ϖ X₃, y₃)` has singular reduction as well, then `ℓ ∈ 𝔪`, and dividing the
-factorisation
+Two points $`P = (\varpi X_1, y_1)` and $`Q = (\varpi X_2, y_2)` with singular reduction are then
+congruent modulo $`E_0(F)` up to sign exactly when $`X_1` and $`X_2` have the same residue:
+$`P + Q \in E_0(F)` if and only if $`X_1 \equiv X_2`
+({forward}`WeierstrassCurve.Affine.add_mem_nonsingularReduction_iff_of_isTateTerminal_IStar_zero`).
+If the residues differ, the line through $`P` and $`Q` has slope
+$`\mathcal{l} = (y_1 - y_2) / (x_1 - x_2) \in \varpi O`, since $`v(x_1 - x_2) = v(\varpi)` and
+$`\varpi^2 \mid y_1 - y_2`, so the third intersection point and with it $`P + Q` has coordinates in
+$`\mathfrak{m}`. If the residues agree and $`P + Q = -(\varpi X_3, y_3)` has singular reduction as
+well, then $`\mathcal{l} \in \mathfrak{m}`, and dividing the factorisation
 
-`x³ + a₂ x² + a₄ x + a₆ − (ℓ (x − x₁) + y₁)² − (a₁ x + a₃) (ℓ (x − x₁) + y₁)
-  = (x − x₁) (x − x₂) (x − x₃)`
+$`x^3 + a_2 x^2 + a_4 x + a_6 - (\ell (x - x_1) + y_1)^2 - (a_1 x + a_3) (\ell (x - x_1) + y_1) = (x - x_1) (x - x_2) (x - x_3)`
 
-of the Weierstrass cubic along the line by `ϖ³` at `x = ϖ T` shows that the residue cubic is
-`(T − X₁) (T − X₂) (T − X₃)` modulo `ϖ`. A repeated root would make its discriminant vanish, which
-the stopping test for `I₀*` excludes.
+of the Weierstrass cubic along the line by $`\varpi^3` at $`x = \varpi T` shows that the residue
+cubic is $`(T - X_1) (T - X_2) (T - X_3)` modulo $`\varpi`. A repeated root would make its
+discriminant vanish, which the stopping test for $`I_0^*` excludes.
 
-So the cosets of `E₀(F)` other than `E₀(F)` itself correspond to the roots of the residue cubic in
-`k` that some point with singular reduction reduces to. Over a Henselian valuation ring every root
-`t` occurs: it lifts to a root `X` of `T³ + A₂ T² + A₄ T + A₆` in `O`, since the roots of the
-residue cubic are simple, and `(ϖ X, 0)` is a point of `W` with singular reduction. Hence
-`[E(F) : E₀(F)] = 1 + #{roots of the residue cubic in k}`, which is `1`, `2` or `4`.
+So the cosets of $`E_0(F)` other than $`E_0(F)` itself correspond to the roots of the residue cubic
+in $`k` that some point with singular reduction reduces to. Over a Henselian valuation ring every
+root $`t` occurs: it lifts to a root $`X` of $`T^3 + A_2 T^2 + A_4 T + A_6` in $`O`, since the roots
+of the residue cubic are simple, and $`(\varpi X, 0)` is a point of $`W` with singular reduction.
+Hence $`[E(F) : E_0(F)] = 1 + \#\{\text{roots of the residue cubic in } k\}`, which is $`1`, $`2` or
+$`4`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.exists_xCoord_eq_of_isTateTerminal_IStar_zero`:
-  a point with singular reduction has `x = ϖ X`, with the residue of `X` a root of the residue
-  cubic.
-* `WeierstrassCurve.Affine.exists_yCoord_eq_of_isTateTerminal_IStar_zero`:
-  a point with singular reduction has `y = ϖ² Y`.
-* `WeierstrassCurve.Affine.add_mem_nonsingularReduction_iff_of_isTateTerminal_IStar_zero`: for two
-  points `(ϖ X₁, y₁)` and `(ϖ X₂, y₂)` with singular reduction, the sum has nonsingular reduction
-  exactly when `X₁` and `X₂` have the same residue.
-* `WeierstrassCurve.Affine.exists_notMem_nonsingularReduction_of_isTateTerminal_IStar_zero`: over a
-  Henselian valuation ring, every root of the residue cubic is the residue of `x / ϖ` for some point
-  with singular reduction.
-* `WeierstrassCurve.Affine.index_nonsingularReduction_eq_of_isTateTerminal_IStar_zero`: over a
-  Henselian valuation ring, `[E(F) : E₀(F)] = 1 + #{roots of the residue cubic in k}`.
+* {forward}`WeierstrassCurve.Affine.exists_xCoord_eq_of_isTateTerminal_IStar_zero`: a point with
+  singular reduction has $`x = \varpi X`, with the residue of $`X` a root of the residue cubic.
+* {forward}`WeierstrassCurve.Affine.exists_yCoord_eq_of_isTateTerminal_IStar_zero`:
+  a point with singular reduction has $`y = \varpi^2 Y`.
+* {forward}`WeierstrassCurve.Affine.add_mem_nonsingularReduction_iff_of_isTateTerminal_IStar_zero`:
+  for two points $`(\varpi X_1, y_1)` and $`(\varpi X_2, y_2)` with singular reduction, the sum has
+  nonsingular reduction exactly when $`X_1` and $`X_2` have the same residue.
+* {forward}`WeierstrassCurve.Affine.exists_notMem_nonsingularReduction_of_isTateTerminal_IStar_zero`:
+  over a Henselian valuation ring, every root of the residue cubic is the residue of $`x / \varpi`
+  for some point with singular reduction.
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_of_isTateTerminal_IStar_zero`:
+  over a Henselian valuation ring,
+  $`[E(F) : E_0(F)] = 1 + \#\{\text{roots of the residue cubic in } k\}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.6.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -95,9 +101,10 @@ variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀] (v :
   {W : Affine F} [IsIntegral v.valuationSubring W] [DecidableEq F]
 
 omit [DecidableEq F] in
-/-- The consequences of the stopping test for `I₀*` used below, given `a₂ = ϖ A₂`, `a₄ = ϖ² A₄` and
-`a₆ = ϖ³ A₆`: `ϖ` is prime, `ϖ ∣ a₁`, `ϖ² ∣ a₃`, and `ϖ` does not divide the discriminant of the
-residue cubic `T³ + A₂ T² + A₄ T + A₆`. -/
+/-- The consequences of the stopping test for $`I_0^*` used below, given $`a_2 = \varpi A_2`,
+$`a_4 = \varpi^2 A_4` and $`a_6 = \varpi^3 A_6`: {lean}`ϖ` is prime, $`\varpi \mid a_1`,
+$`\varpi^2 \mid a_3`, and {lean}`ϖ` does not divide the discriminant of the residue cubic
+$`T^3 + A_2 T^2 + A_4 T + A_6`. -/
 private theorem prime_and_dvd_and_not_dvd_discr_of_isTateTerminal_IStar_zero
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar 0))
@@ -122,8 +129,8 @@ private theorem prime_and_dvd_and_not_dvd_discr_of_isTateTerminal_IStar_zero
   exact mul_dvd_mul_left _ hd
 
 omit [DecidableEq F] in
-/-- At `I₀*`, the coefficients `a₃`, `a₄` and `a₆` of the integral model lie in the maximal ideal,
-as `some_notMem_nonsingularReduction_iff` requires. -/
+/-- At $`I_0^*`, the coefficients {name}`a₃`, {name}`a₄` and {name}`a₆` of the integral model lie in
+the maximal ideal, as {name}`some_notMem_nonsingularReduction_iff` requires. -/
 private theorem mem_maximalIdeal_of_isTateTerminal_IStar_zero {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar 0)) :
@@ -135,8 +142,8 @@ private theorem mem_maximalIdeal_of_isTateTerminal_IStar_zero {ϖ : v.valuationS
     (mem_maximalIdeal_iff_dvd hϖ).2 ((dvd_pow_self ϖ two_ne_zero).trans h₄),
     (mem_maximalIdeal_iff_dvd hϖ).2 ((dvd_pow_self ϖ three_ne_zero).trans h₆)⟩
 
-/-- A point with singular reduction at `I₀*`, with `x = ϖ X`, has `y = ϖ² Y`, and `X` is a root of
-the residue cubic modulo `ϖ`. -/
+/-- A point with singular reduction at $`I_0^*`, with $`x = \varpi X`, has $`y = \varpi^2 Y`, and
+{name}`X` is a root of the residue cubic modulo {lean}`ϖ`. -/
 private theorem exists_yCoord_eq_and_dvd_cubic {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar 0))
@@ -157,10 +164,11 @@ private theorem exists_yCoord_eq_and_dvd_cubic {ϖ : v.valuationSubring}
     h₁ h₂ h₃ h₄ h₆ ((equation_integralModel_iff v).2 hxy.left)
   exact ⟨Y, Point.yCoord_some hxy, hX⟩
 
-/-- **At `I₀*`, a point with singular reduction has `x = ϖ X`, with the residue of `X` a root of the
-residue cubic.** Here `ϖ` generates the maximal ideal of the valuation ring, Tate's algorithm stops
-at `I₀*` on the integral model, and `a₂ = ϖ A₂`, `a₄ = ϖ² A₄`, `a₆ = ϖ³ A₆`, so that the residue
-cubic is `T³ + A₂ T² + A₄ T + A₆` over the residue field. -/
+/-- *At $`I_0^*`, a point with singular reduction has $`x = \varpi X`, with the residue of {name}`X`
+a root of the residue cubic.* Here {lean}`ϖ` generates the maximal ideal of the valuation ring,
+Tate's algorithm stops at $`I_0^*` on the integral model, and $`a_2 = \varpi A_2`,
+$`a_4 = \varpi^2 A_4`, $`a_6 = \varpi^3 A_6`, so that the residue cubic is
+$`T^3 + A_2 T^2 + A_4 T + A_6` over the residue field. -/
 theorem exists_xCoord_eq_of_isTateTerminal_IStar_zero
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar 0))
@@ -178,8 +186,9 @@ theorem exists_xCoord_eq_of_isTateTerminal_IStar_zero
   refine ⟨X, Point.xCoord_some hxy, ?_⟩
   simpa using (residue_eq_zero_iff _).2 ((mem_maximalIdeal_iff_dvd hϖ).2 hc)
 
-/-- **At `I₀*`, a point with singular reduction has `y = ϖ² Y`.** Here `ϖ` generates the maximal
-ideal of the valuation ring and Tate's algorithm stops at `I₀*` on the integral model. -/
+/-- *At $`I_0^*`, a point with singular reduction has $`y = \varpi^2 Y`.* Here {lean}`ϖ` generates
+the maximal ideal of the valuation ring and Tate's algorithm stops at $`I_0^*` on the integral
+model. -/
 theorem exists_yCoord_eq_of_isTateTerminal_IStar_zero
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar 0)) {P : W.Point}
@@ -192,10 +201,12 @@ theorem exists_yCoord_eq_of_isTateTerminal_IStar_zero
 
 /-! ### Sums of points with singular reduction -/
 
-/-- **At `I₀*`, three collinear points with singular reduction reduce to the three roots of the
-residue cubic.** If `P = (ϖ X₁, y₁)`, `Q = (ϖ X₂, y₂)` and `P + Q = -(ϖ X₃, y₃)` all have singular
-reduction, then `T³ + A₂ T² + A₄ T + A₆ ≡ (T − X₁) (T − X₂) (T − X₃)` modulo `ϖ`: this is the
-factorisation of the Weierstrass cubic along the line through `P` and `Q`, divided by `ϖ³`. -/
+/-- *At $`I_0^*`, three collinear points with singular reduction reduce to the three roots of the
+residue cubic.* If $`P = (\varpi X_1, y_1)`, $`Q = (\varpi X_2, y_2)` and
+$`P + Q = -(\varpi X_3, y_3)` all have singular reduction, then
+$`T^3 + A_2 T^2 + A_4 T + A_6 \equiv (T - X_1) (T - X_2) (T - X_3)` modulo {lean}`ϖ`: this is the
+factorisation of the Weierstrass cubic along the line through {lean}`P` and {lean}`Q`, divided by
+$`\varpi^3`. -/
 private theorem exists_dvd_of_add_notMem_nonsingularReduction {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar 0))
@@ -245,10 +256,10 @@ private theorem exists_dvd_of_add_notMem_nonsingularReduction {ϖ : v.valuationS
   · apply mul_left_cancel₀ (pow_ne_zero 3 hp.ne_zero)
     linear_combination -hE + ϖ ^ 2 * X₁ ^ 2 * hb - ϖ * X₁ * hc
 
-/-- **At `I₀*`, two points with singular reduction whose `x / ϖ` have different residues add up
-to a point with singular reduction.** The line through `P = (ϖ X₁, ϖ² Y₁)` and
-`Q = (ϖ X₂, ϖ² Y₂)` has slope `ϖ (Y₁ − Y₂) / (X₁ − X₂)` with `X₁ − X₂` a unit, so the coordinates
-of `P + Q` lie in `𝔪`. -/
+/-- *At $`I_0^*`, two points with singular reduction whose $`x / \varpi` have different residues add
+up to a point with singular reduction.* The line through $`P = (\varpi X_1, \varpi^2 Y_1)` and
+$`Q = (\varpi X_2, \varpi^2 Y_2)` has slope $`\varpi (Y_1 - Y_2) / (X_1 - X_2)` with $`X_1 - X_2` a
+unit, so the coordinates of $`P + Q` lie in $`\mathfrak{m}`. -/
 private theorem add_notMem_nonsingularReduction_of_not_dvd_sub {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar 0))
@@ -312,14 +323,15 @@ private theorem add_notMem_nonsingularReduction_of_not_dvd_sub {ϖ : v.valuation
     push_cast
     ring
 
-/-- **At `I₀*`, two points with singular reduction add up to a point with nonsingular reduction
-exactly when their values of `x / ϖ` have the same residue.** Here `P = (ϖ X₁, y₁)` and
-`Q = (ϖ X₂, y₂)` have singular reduction, `ϖ` generates the maximal ideal of the valuation ring,
-and Tate's algorithm stops at `I₀*` on the integral model. Since `-Q = (ϖ X₂, -y₂ - a₁ x₂ - a₃)`,
-this assigns to each coset of `E₀(F)` other than `E₀(F)` itself a root of the residue cubic
-(`exists_xCoord_eq_of_isTateTerminal_IStar_zero`), distinct cosets getting distinct roots. That
-every root arises needs the Henselian hypothesis of
-`exists_notMem_nonsingularReduction_of_isTateTerminal_IStar_zero`. -/
+/-- *At $`I_0^*`, two points with singular reduction add up to a point with nonsingular reduction
+exactly when their values of $`x / \varpi` have the same residue.* Here $`P = (\varpi X_1, y_1)` and
+$`Q = (\varpi X_2, y_2)` have singular reduction, {lean}`ϖ` generates the maximal ideal of the
+valuation ring, and Tate's algorithm stops at $`I_0^*` on the integral model. Since
+$`-Q = (\varpi X_2, -y_2 - a_1 x_2 - a_3)`, this assigns to each coset of $`E_0(F)` other than
+$`E_0(F)` itself a root of the residue cubic
+({name}`exists_xCoord_eq_of_isTateTerminal_IStar_zero`), distinct cosets getting distinct roots.
+That every root arises needs the Henselian hypothesis of
+{forward}`exists_notMem_nonsingularReduction_of_isTateTerminal_IStar_zero`. -/
 theorem add_mem_nonsingularReduction_iff_of_isTateTerminal_IStar_zero {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar 0)) {P Q : W.Point}
@@ -344,12 +356,13 @@ theorem add_mem_nonsingularReduction_iff_of_isTateTerminal_IStar_zero {ϖ : v.va
 
 /-! ### Over a Henselian valuation ring -/
 
-/-- **At `I₀*` over a Henselian valuation ring, every root of the residue cubic comes from a point
-with singular reduction.** Here `ϖ` generates the maximal ideal of the valuation ring, Tate's
-algorithm stops at `I₀*` on the integral model, and `a₂ = ϖ A₂`, `a₄ = ϖ² A₄`, `a₆ = ϖ³ A₆`. A root
-`t` of the residue cubic `T³ + A₂ T² + A₄ T + A₆` is simple, since the cubic has nonzero
-discriminant, so it lifts to a root `X` of `T³ + A₂ T² + A₄ T + A₆` in the valuation ring, and
-`(ϖ X, 0)` is a point of `W` with singular reduction. -/
+/-- *At $`I_0^*` over a Henselian valuation ring, every root of the residue cubic comes from a point
+with singular reduction.* Here {lean}`ϖ` generates the maximal ideal of the valuation ring, Tate's
+algorithm stops at $`I_0^*` on the integral model, and $`a_2 = \varpi A_2`, $`a_4 = \varpi^2 A_4`,
+$`a_6 = \varpi^3 A_6`. A root {lean}`t` of the residue cubic $`T^3 + A_2 T^2 + A_4 T + A_6` is
+simple, since the cubic has nonzero discriminant, so it lifts to a root {name}`X` of
+$`T^3 + A_2 T^2 + A_4 T + A_6` in the valuation ring, and $`(\varpi X, 0)` is a point of {lean}`W`
+with singular reduction. -/
 theorem exists_notMem_nonsingularReduction_of_isTateTerminal_IStar_zero
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
@@ -401,13 +414,14 @@ theorem exists_notMem_nonsingularReduction_of_isTateTerminal_IStar_zero
       v.map_lt_one_of_maximalIdeal_eq_span_of_dvd hϖ (dvd_zero ϖ)⟩, X,
     Point.xCoord_some hF, by rwa [← sub_eq_zero, ← map_sub, residue_eq_zero_iff]⟩
 
-/-- **At `I₀*` over a Henselian valuation ring, `[E(F) : E₀(F)]` is one more than the number of
-roots of the residue cubic.** Here `ϖ` generates the maximal ideal of the valuation ring, Tate's
-algorithm stops at `I₀*` on the integral model, and `a₂ = ϖ A₂`, `a₄ = ϖ² A₄`, `a₆ = ϖ³ A₆`, so
-that the residue cubic is `T³ + A₂ T² + A₄ T + A₆` over the residue field. Since the residue cubic
-has nonzero discriminant, the index is `1`, `2` or `4`. When `F` is complete for a discrete
-valuation with perfect residue field and the equation is minimal, this is the local index `c_v` that
-Tate's algorithm reports at `I₀*`. -/
+/-- *At $`I_0^*` over a Henselian valuation ring, $`[E(F) : E_0(F)]` is one more than the number of
+roots of the residue cubic.* Here {lean}`ϖ` generates the maximal ideal of the valuation ring,
+Tate's algorithm stops at $`I_0^*` on the integral model, and $`a_2 = \varpi A_2`,
+$`a_4 = \varpi^2 A_4`, $`a_6 = \varpi^3 A_6`, so that the residue cubic is
+$`T^3 + A_2 T^2 + A_4 T + A_6` over the residue field. Since the residue cubic has nonzero
+discriminant, the index is $`1`, $`2` or $`4`. When {lean}`F` is complete for a discrete valuation
+with perfect residue field and the equation is minimal, this is the local index $`c_v` that Tate's
+algorithm reports at $`I_0^*`. -/
 theorem index_nonsingularReduction_eq_of_isTateTerminal_IStar_zero
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})

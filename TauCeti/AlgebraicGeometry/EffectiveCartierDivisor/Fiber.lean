@@ -18,113 +18,131 @@ import TauCeti.RingTheory.Flat.PrincipalQuotient
 import TauCeti.RingTheory.Flat.Fiber.FinitePresentation
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.Localization.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre criterion for relative effective Cartier divisors
 
-Let `f : X ⟶ S` be flat with `X` locally noetherian, and let `I` be an ideal sheaf on `X` whose
-closed subscheme `D` is flat over `S`. This file proves that `D` is a relative effective Cartier
-divisor as soon as each of its fibres `D_s ⊆ X_s = X ×_S Spec κ(s)` over the residue fields of
-`S` is an effective Cartier divisor
-(`isEffectiveCartier_of_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian`). With the
-converse `Scheme.IdealSheafData.IsRelativeEffectiveCartier.isEffectiveCartier_comap_of_field`,
+Let $`f : X \longrightarrow S` be flat with $`X` locally noetherian, and let $`I` be an ideal sheaf
+on $`X` whose closed subscheme $`D` is flat over $`S`. This file proves that $`D` is a relative
+effective Cartier divisor as soon as each of its fibres
+$`D_s \subseteq X_s = X \times_S \operatorname{Spec} \kappa(s)` over the residue fields of $`S` is
+an effective Cartier divisor
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_of_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian)}`isEffectiveCartier_of_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian`).
+With the converse
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.isEffectiveCartier_comap_of_field)}`Scheme.IdealSheafData.IsRelativeEffectiveCartier.isEffectiveCartier_comap_of_field`,
 this characterizes relative effective Cartier divisors by their residue-field fibres
-(`isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian`).
-The base `S` need not be noetherian; when it is locally noetherian and `f` is locally of finite
-type, `X` is locally noetherian by Mathlib's `LocallyOfFiniteType.isLocallyNoetherian`. The
-criterion reduces the effective Cartier condition for a family over a general base to the same
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian)}`isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian`).
+The base $`S` need not be noetherian; when it is locally noetherian and $`f` is locally of finite
+type, $`X` is locally noetherian by Mathlib's
+{name (full := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian)}`LocallyOfFiniteType.isLocallyNoetherian`.
+The criterion reduces the effective Cartier condition for a family over a general base to the same
 condition for schemes over fields.
 
-The fibre over any field-valued point `Spec K ⟶ S` is the base change of the fibre over the
-residue field `κ(s)` of its image along the flat surjective morphism `Spec K ⟶ Spec κ(s)`. So the
-fibre over `κ(s)` is effective Cartier exactly when the fibre over `K` is
-(`Scheme.IdealSheafData.IsEffectiveCartier.comap_fst_of_comap_fiberι`, and
-`Scheme.IdealSheafData.IsEffectiveCartier.comap_fiberι_of_comap_fst` when the fibre over `κ(s)`
-is locally noetherian, by descent along flat surjective morphisms). The fibres over residue fields
-of a locally noetherian `X` are locally noetherian
-(`AlgebraicGeometry.Scheme.Hom.isLocallyNoetherian_fiber`), so relative effective Cartier
+The fibre over any field-valued point $`\operatorname{Spec} K \longrightarrow S` is the base change
+of the fibre over the residue field $`\kappa(s)` of its image along the flat surjective morphism
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} \kappa(s)`. So the fibre over
+$`\kappa(s)` is effective Cartier exactly when the fibre over $`K` is
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.comap_fst_of_comap_fiberι)}`Scheme.IdealSheafData.IsEffectiveCartier.comap_fst_of_comap_fiberι`,
+and
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.comap_fiberι_of_comap_fst)}`Scheme.IdealSheafData.IsEffectiveCartier.comap_fiberι_of_comap_fst`
+when the fibre over $`\kappa(s)` is locally noetherian, by descent along flat surjective morphisms).
+The fibres over residue fields of a locally noetherian $`X` are locally noetherian
+({name}`AlgebraicGeometry.Scheme.Hom.isLocallyNoetherian_fiber`), so relative effective Cartier
 divisors are also characterized by their geometric fibres over algebraically closed fields.
 
-The proof of the residue-field criterion works at a point `x` of `X` over `s`. For affine opens
-`U ∋ x` and `W ∋ s` with `f(U) ⊆ W`, write `A = Γ(S, W)`, `B = Γ(X, U)`, `p` and `q` for the
-primes of `s` and `x`, and `J = I(U)`. The scheme `Spec (κ(p) ⊗[A] B)` is an open subscheme of the
-fibre over `Spec κ(p) ⟶ S`, so the ideal `J` generates in `(κ(p) ⊗[A] B)_Q`, for the prime `Q`
-over `q`, an ideal generated by a nonzerodivisor. By the local criterion
-`Module.Flat.exists_isSMulRegular_and_map_eq_span_singleton_iff_fiber` the same holds for `J B_q`,
-that is, in the stalk `𝒪_{X,x}`, and on a locally noetherian scheme this makes `I` an effective
-Cartier divisor near `x`
-(`Scheme.IdealSheafData.exists_eq_span_singleton_of_map_germ_eq_span_singleton`).
+The proof of the residue-field criterion works at a point $`x` of $`X` over $`s`. For affine opens
+$`U \ni x` and $`W \ni s` with $`f(U) \subseteq W`, write $`A = \Gamma(S, W)`, $`B = \Gamma(X, U)`,
+$`p` and $`q` for the primes of $`s` and $`x`, and $`J = I(U)`. The scheme
+$`\operatorname{Spec} (\kappa(p) \otimes_{A} B)` is an open subscheme of the fibre over
+$`\operatorname{Spec} \kappa(p) \longrightarrow S`, so the ideal $`J` generates in
+$`(\kappa(p) \otimes_{A} B)_Q`, for the prime $`Q` over $`q`, an ideal generated by a
+nonzerodivisor. By the local criterion
+{name}`Module.Flat.exists_isSMulRegular_and_map_eq_span_singleton_iff_fiber` the same holds for
+$`J B_q`, that is, in the stalk $`\mathcal{O}_{X,x}`, and on a locally noetherian scheme this makes
+$`I` an effective Cartier divisor near $`x`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.exists_eq_span_singleton_of_map_germ_eq_span_singleton)}`Scheme.IdealSheafData.exists_eq_span_singleton_of_map_germ_eq_span_singleton`).
 
-The criterion is pointwise: `I` is generated by a nonzerodivisor near a point `x` as soon as the
-fibre of `I` over `f x` is an effective Cartier divisor
-(`Scheme.IdealSheafData.exists_eq_span_singleton_of_isEffectiveCartier_comap_fiberι`). This gives
-the criterion for families over an arbitrary base `T` that are base changes `X ×_S T` of a flat
-family `X ⟶ S` with `X` locally noetherian, which is the form used after spreading out a family of
-finite presentation to a noetherian base: the pullback of `I` is a relative effective Cartier
-divisor over `T` exactly when its fibres over the points of `T` are effective Cartier divisors
-(`isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fiberι`,
-and its geometric-point form). Neither `T` nor `X ×_S T` need be locally noetherian. The fibre of
-the base change over `t` is the base change of the fibre of `I` over `g t` along the field
-extension `κ(g t) → κ(t)` (`Scheme.IdealSheafData.isEffectiveCartier_comap_fst_comp_iff`), so it
-is effective Cartier exactly when that fibre is; the noetherian criterion then makes `I` an
-effective Cartier divisor near the image in `X` of each point of `X ×_S T`, and relative effective
-Cartier divisors are stable under base change.
+The criterion is pointwise: $`I` is generated by a nonzerodivisor near a point $`x` as soon as the
+fibre of $`I` over $`f(x)` is an effective Cartier divisor
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.exists_eq_span_singleton_of_isEffectiveCartier_comap_fiberι)}`Scheme.IdealSheafData.exists_eq_span_singleton_of_isEffectiveCartier_comap_fiberι`).
+This gives the criterion for families over an arbitrary base $`T` that are base changes
+$`X \times_S T` of a flat family $`X \longrightarrow S` with $`X` locally noetherian, which is the
+form used after spreading out a family of finite presentation to a noetherian base: the pullback of
+$`I` is a relative effective Cartier divisor over $`T` exactly when its fibres over the points of
+$`T` are effective Cartier divisors
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fiberι)}`isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fiberι`,
+and its geometric-point form). Neither $`T` nor $`X \times_S T` need be locally noetherian. The
+fibre of the base change over $`t` is the base change of the fibre of $`I` over $`g(t)` along the
+field extension $`\kappa(g t) \to \kappa(t)`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_fst_comp_iff)}`Scheme.IdealSheafData.isEffectiveCartier_comap_fst_comp_iff`),
+so it is effective Cartier exactly when that fibre is; the noetherian criterion then makes $`I` an
+effective Cartier divisor near the image in $`X` of each point of $`X \times_S T`, and relative
+effective Cartier divisors are stable under base change.
 
-Over an arbitrary base, suppose `f : X ⟶ S` is flat and locally of finite presentation,
-the closed immersion `I.subschemeι` is locally of finite presentation, and the composite
-`I.subschemeι ≫ f` is flat. Then `I` is a relative effective Cartier divisor exactly when its
-fibres over the residue fields (or over the geometric points) of `S` are effective Cartier divisors
-(`isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι`). Here neither
-`S` nor `X` need be locally noetherian. Near a point `x` over `s`, a generator `t ∈ I(U)` of the
-fibre of `I` at `x` generates `I` on a basic open neighbourhood of `x`, by Nakayama's lemma and
-finite presentation (`Module.Flat.exists_mem_and_map_eq_span_singleton_of_fiber`). The fibres of
-`I` over all points of `S` make `t` a nonzerodivisor on each fibre ring of that neighbourhood, and
-for a flat finitely presented algebra this makes `t` a nonzerodivisor
-(`Module.Flat.isSMulRegular_of_forall_isSMulRegular_fiber`, proved through a noetherian model).
+Over an arbitrary base, suppose $`f : X \longrightarrow S` is flat and locally of finite
+presentation, the closed immersion {name}`AlgebraicGeometry.Scheme.IdealSheafData.subschemeι` of
+$`I` is locally of finite presentation, and the composite
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.subschemeι` of $`I` followed by $`f` is flat. Then
+$`I` is a relative effective Cartier divisor exactly when its fibres over the residue fields (or
+over the geometric points) of $`S` are effective Cartier divisors
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι)}`isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι`).
+Here neither $`S` nor $`X` need be locally noetherian. Near a point $`x` over $`s`, a generator
+$`t \in I(U)` of the fibre of $`I` at $`x` generates $`I` on a basic open neighbourhood of $`x`, by
+Nakayama's lemma and finite presentation
+({name}`Module.Flat.exists_mem_and_map_eq_span_singleton_of_fiber`). The fibres of $`I` over all
+points of $`S` make $`t` a nonzerodivisor on each fibre ring of that neighbourhood, and for a flat
+finitely presented algebra this makes $`t` a nonzerodivisor
+({name}`Module.Flat.isSMulRegular_of_forall_isSMulRegular_fiber`, proved through a noetherian
+model).
 
-If `I` is already locally principal, the ambient flatness and finite presentation suffice:
-effective Cartier fibres make the local equations regular and their quotients flat. Thus `I`
+If $`I` is already locally principal, the ambient flatness and finite presentation suffice:
+effective Cartier fibres make the local equations regular and their quotients flat. Thus $`I`
 is a relative effective Cartier divisor without a separate flatness assumption on its closed
 subscheme.
 
 ## Main results
 
-* `isRelativeEffectiveCartier_of_locallyPrincipal_of_forall_isEffectiveCartier_comap_fiberι`:
-  a locally principal ideal on a flat finitely presented family is relatively effective Cartier
-  when all its residue-field fibres are effective Cartier.
-* `Scheme.IdealSheafData.exists_eq_span_singleton_of_isEffectiveCartier_comap_fiberι`: the
-  pointwise criterion, giving a nonzerodivisor equation near every point over which the fibre is
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_of_locallyPrincipal_of_forall_isEffectiveCartier_comap_fiberι)}`isRelativeEffectiveCartier_of_locallyPrincipal_of_forall_isEffectiveCartier_comap_fiberι`:
+  a locally principal ideal on a flat finitely presented family is relatively effective Cartier when
+  all its residue-field fibres are effective Cartier.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.exists_eq_span_singleton_of_isEffectiveCartier_comap_fiberι)}`Scheme.IdealSheafData.exists_eq_span_singleton_of_isEffectiveCartier_comap_fiberι`:
+  the pointwise criterion, giving a nonzerodivisor equation near every point over which the fibre is
   an effective Cartier divisor.
-* `isEffectiveCartier_of_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian`:
-  an ideal sheaf
-  whose closed subscheme is flat over the base, and whose residue-field fibres are effective
-  Cartier divisors, is an effective Cartier divisor.
-* `isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian`:
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_of_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian)}`isEffectiveCartier_of_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian`:
+  an ideal sheaf whose closed subscheme is flat over the base, and whose residue-field fibres are
+  effective Cartier divisors, is an effective Cartier divisor.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian)}`isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian`:
   the fibre criterion for relative effective Cartier divisors over residue fields.
 * The geometric fibre criterion characterizes relative effective Cartier divisors by
   their pullbacks to algebraically closed field-valued points.
-* `Scheme.IdealSheafData.isRelativeEffectiveCartier_comap_fst_of_isEffectiveCartier_comap_fiberι`:
-  the base change to `X ×_S T` of a divisor on a locally noetherian family `X ⟶ S` is a relative
-  effective Cartier divisor as soon as its fibres over the image of `T` are effective Cartier.
-* `isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fiberι`
-  and `isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fst_of_isAlgClosed`:
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_comap_fst_of_isEffectiveCartier_comap_fiberι)}`Scheme.IdealSheafData.isRelativeEffectiveCartier_comap_fst_of_isEffectiveCartier_comap_fiberι`:
+  the base change to $`X \times_S T` of a divisor on a locally noetherian family
+  $`X \longrightarrow S` is a relative effective Cartier divisor as soon as its fibres over the
+  image of $`T` are effective Cartier.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fiberι)}`isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fiberι`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fst_of_isAlgClosed)}`isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fst_of_isAlgClosed`:
   the fibre criterion over residue fields and over geometric points for such base changes.
-* `isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι` and
-  `isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fst_of_isAlgClosed`:
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι)}`isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fst_of_isAlgClosed)}`isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fst_of_isAlgClosed`:
   the fibre criterion over residue fields and over geometric points for a flat finitely presented
-  family
-  over an arbitrary base.
-* `Scheme.IdealSheafData.IsEffectiveCartier.comap_fst_of_comap_fiberι`: effective Cartier
-  residue-field fibres give effective Cartier fibres over every field-valued point.
-* `Scheme.IdealSheafData.IsEffectiveCartier.comap_fiberι_of_comap_fst`: conversely, an effective
-  Cartier fibre over a field-valued point gives an effective Cartier fibre over the residue field
-  of its image, when the latter fibre is locally noetherian.
+  family over an arbitrary base.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.comap_fst_of_comap_fiberι)}`Scheme.IdealSheafData.IsEffectiveCartier.comap_fst_of_comap_fiberι`:
+  effective Cartier residue-field fibres give effective Cartier fibres over every field-valued
+  point.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.comap_fiberι_of_comap_fst)}`Scheme.IdealSheafData.IsEffectiveCartier.comap_fiberι_of_comap_fst`:
+  conversely, an effective Cartier fibre over a field-valued point gives an effective Cartier fibre
+  over the residue field of its image, when the latter fibre is locally noetherian.
 
 ## References
 
-* The Stacks Project, *Divisors*, Section *Relative effective Cartier divisors*: the fibrewise
+* The Stacks Project, _Divisors_, Section _Relative effective Cartier divisors_: the fibrewise
   criterion for a closed subscheme flat over the base to be a relative effective Cartier divisor.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.2.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.2.
 -/
 
 public section
@@ -137,9 +155,10 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {S T X : Scheme.{u}}
 
-/-- **Fibres over fields.** If the fibre of an ideal sheaf `I` on `X` over the residue field of
-the image of the closed point of `Spec K` is an effective Cartier divisor, then so is the fibre of
-`I` over the field-valued point `g : Spec K ⟶ S`. -/
+/-- *Fibres over fields.* If the fibre of an ideal sheaf {lean}`I` on {lean}`X` over the residue
+field of the image of the closed point of $`\operatorname{Spec} K` is an effective Cartier divisor,
+then so is the fibre of {lean}`I` over the field-valued point
+$`g : \operatorname{Spec} K \longrightarrow S`. -/
 theorem IsEffectiveCartier.comap_fst_of_comap_fiberι {I : X.IdealSheafData} {f : X ⟶ S}
     {K : Type u} [Field K] (g : Spec (.of K) ⟶ S)
     (h : (I.comap (f.fiberι (g (IsLocalRing.closedPoint K)))).IsEffectiveCartier) :
@@ -151,10 +170,10 @@ theorem IsEffectiveCartier.comap_fst_of_comap_fiberι {I : X.IdealSheafData} {f 
   -- with projections `f.fiberι s` and `f.fiberToSpecResidueField s`.
   exact h.comap (pullback.fst (f.fiberToSpecResidueField _) _)
 
-/-- **Descent from fibres over fields.** If the fibre of an ideal sheaf `I` on `X` over the
-field-valued point `g : Spec K ⟶ S` is an effective Cartier divisor, then so is its fibre over the
-residue field of the image `s` of `g`, provided the fibre of `X` over `κ(s)` is locally
-noetherian. -/
+/-- *Descent from fibres over fields.* If the fibre of an ideal sheaf {lean}`I` on {lean}`X` over
+the field-valued point $`g : \operatorname{Spec} K \longrightarrow S` is an effective Cartier
+divisor, then so is its fibre over the residue field of the image $`s` of {lean}`g`, provided the
+fibre of {lean}`X` over $`\kappa(s)` is locally noetherian. -/
 theorem IsEffectiveCartier.comap_fiberι_of_comap_fst {I : X.IdealSheafData} {f : X ⟶ S}
     {K : Type u} [Field K] (g : Spec (.of K) ⟶ S)
     [IsLocallyNoetherian (f.fiber (g (IsLocalRing.closedPoint K)))]
@@ -177,11 +196,13 @@ private theorem IsEffectiveCartier.comap_fiberι_of_comap_fst_of_eq {I : X.Ideal
   exact h.comap_fiberι_of_comap_fst g
 
 open Algebra.TensorProduct in
-/-- Let `U ⊆ X` and `W ⊆ S` be affine opens with `f(U) ⊆ W`, so that `B = Γ(X, U)` is an algebra
-over `A = Γ(S, W)`, and let `P` be a prime of `A`. If the fibre of `I` over the field-valued point
-`Spec κ(P) ⟶ Spec A ⟶ S` is an effective Cartier divisor, then on the chart
-`Spec (κ(P) ⊗[A] B)` of that fibre the ideal `I(U)` generates, in the local ring at every prime
-`Q`, a principal ideal with a nonzerodivisor generator. -/
+/-- Let $`U \subseteq X` and $`W \subseteq S` be affine opens with $`f(U) \subseteq W`, so that
+$`B = \Gamma(X, U)` is an algebra over $`A = \Gamma(S, W)`, and let {lean}`P` be a prime of $`A`. If
+the fibre of {lean}`I` over the field-valued point
+$`\operatorname{Spec} \kappa(P) \longrightarrow \operatorname{Spec} A \longrightarrow S` is an
+effective Cartier divisor, then on the chart $`\operatorname{Spec} (\kappa(P) \otimes_{A} B)` of
+that fibre the ideal $`I(U)` generates, in the local ring at every prime {lean}`Q`, a principal
+ideal with a nonzerodivisor generator. -/
 private theorem IsEffectiveCartier.exists_map_fiber_eq_span_singleton {I : X.IdealSheafData}
     {f : X ⟶ S} {W : S.Opens} (hW : IsAffineOpen W) (U : X.affineOpens) (hUW : U.val ≤ f ⁻¹ᵁ W)
     [Algebra Γ(S, W) Γ(X, U)] (hφ : f.appLE W U hUW = CommRingCat.ofHom (algebraMap _ _))
@@ -210,10 +231,11 @@ private theorem IsEffectiveCartier.exists_map_fiber_eq_span_singleton {I : X.Ide
   exact hI.exists_map_algebraMap_eq_span_singleton Q
 
 open Algebra.TensorProduct in
-/-- **The pointwise fibre criterion.** Let `f : X ⟶ S` be flat with `X` locally noetherian, and
-let `I` be an ideal sheaf on `X` whose closed subscheme is flat over `S`. If the fibre of `I` over
-the residue field of `f x` is an effective Cartier divisor, then `I` is generated by a
-nonzerodivisor on an affine open neighbourhood of `x`. -/
+/-- *The pointwise fibre criterion.* Let $`f : X \longrightarrow S` be flat with {lean}`X` locally
+noetherian, and let {lean}`I` be an ideal sheaf on {lean}`X` whose closed subscheme is flat over
+{lean}`S`. If the fibre of {lean}`I` over the residue field of {lean}`f x` is an effective Cartier
+divisor, then {lean}`I` is generated by a nonzerodivisor on an affine open neighbourhood of
+{lean}`x`. -/
 theorem exists_eq_span_singleton_of_isEffectiveCartier_comap_fiberι [IsLocallyNoetherian X]
     {I : X.IdealSheafData} {f : X ⟶ S} [Flat f] [Flat (I.subschemeι ≫ f)] {x : X}
     (h : (I.comap (f.fiberι (f x))).IsEffectiveCartier) :
@@ -265,10 +287,10 @@ theorem exists_eq_span_singleton_of_isEffectiveCartier_comap_fiberι [IsLocallyN
     X.exists_map_germ_eq_span_singleton_of_localizationAtPrime ⟨U, hU⟩ hxU _ hQ hb hIb
   exact exists_eq_span_singleton_of_map_germ_eq_span_singleton ⟨U, hU⟩ hxU ha hIa
 
-/-- **The fibre criterion for effective Cartier divisors.** Let `f : X ⟶ S` be flat with `X`
-locally noetherian, and let `I` be an ideal sheaf on `X` whose closed subscheme is flat over `S`.
-If the fibre of `I` over the residue field of every point of `S` is an effective Cartier divisor,
-then `I` is an effective Cartier divisor. -/
+/-- *The fibre criterion for effective Cartier divisors.* Let $`f : X \longrightarrow S` be flat
+with {lean}`X` locally noetherian, and let {lean}`I` be an ideal sheaf on {lean}`X` whose closed
+subscheme is flat over {lean}`S`. If the fibre of {lean}`I` over the residue field of every point of
+{lean}`S` is an effective Cartier divisor, then {lean}`I` is an effective Cartier divisor. -/
 theorem isEffectiveCartier_of_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian
     [IsLocallyNoetherian X]
     {I : X.IdealSheafData} {f : X ⟶ S} [Flat f] [Flat (I.subschemeι ≫ f)]
@@ -276,10 +298,11 @@ theorem isEffectiveCartier_of_isEffectiveCartier_comap_fiberι_of_isLocallyNoeth
   (isEffectiveCartier_iff I).mpr fun x ↦
     exists_eq_span_singleton_of_isEffectiveCartier_comap_fiberι (h (f x))
 
-/-- **The fibre criterion for relative effective Cartier divisors over residue fields.** Let
-`f : X ⟶ S` be flat with `X` locally noetherian, and let `I` be an ideal sheaf on `X` whose closed
-subscheme is flat over `S`. Then `I` is a relative effective Cartier divisor if and only if its
-fibre over the residue field of every point of `S` is an effective Cartier divisor. -/
+/-- *The fibre criterion for relative effective Cartier divisors over residue fields.* Let
+$`f : X \longrightarrow S` be flat with {lean}`X` locally noetherian, and let {lean}`I` be an ideal
+sheaf on {lean}`X` whose closed subscheme is flat over {lean}`S`. Then {lean}`I` is a relative
+effective Cartier divisor if and only if its fibre over the residue field of every point of
+{lean}`S` is an effective Cartier divisor. -/
 theorem isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian
     [IsLocallyNoetherian X] {I : X.IdealSheafData} {f : X ⟶ S} [Flat f]
     [Flat (I.subschemeι ≫ f)] :
@@ -289,11 +312,12 @@ theorem isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι_o
       ⟨isEffectiveCartier_of_isEffectiveCartier_comap_fiberι_of_isLocallyNoetherian h,
         inferInstance⟩⟩
 
-/-- **The fibre criterion for relative effective Cartier divisors over geometric points.** Let
-`f : X ⟶ S` be flat with `X` locally noetherian, and let `I` be an ideal sheaf on `X` whose closed
-subscheme is flat over `S`. Then `I` is a relative effective Cartier divisor if and only if its
-fibre over every geometric point `Spec K ⟶ S`, with `K` algebraically closed, is an effective
-Cartier divisor. -/
+/-- *The fibre criterion for relative effective Cartier divisors over geometric points.* Let
+$`f : X \longrightarrow S` be flat with {lean}`X` locally noetherian, and let {lean}`I` be an ideal
+sheaf on {lean}`X` whose closed subscheme is flat over {lean}`S`. Then {lean}`I` is a relative
+effective Cartier divisor if and only if its fibre over every geometric point
+$`\operatorname{Spec} K \longrightarrow S`, with $`K` algebraically closed, is an effective Cartier
+divisor. -/
 theorem
 isRelativeEffectiveCartier_iff_isEffectiveCartier_comap_fst_of_isAlgClosed_of_isLocallyNoetherian
     [IsLocallyNoetherian X] {I : X.IdealSheafData} {f : X ⟶ S} [Flat f]
@@ -308,12 +332,13 @@ isRelativeEffectiveCartier_iff_isEffectiveCartier_comap_fst_of_isAlgClosed_of_is
   exact IsEffectiveCartier.comap_fiberι_of_comap_fst_of_eq
     (S.fromSpecAlgebraicClosure_apply s _) (h _ _)
 
-/-- **The fibre criterion after base change from a noetherian family.** Let `f : X ⟶ S` be flat
-with `X` locally noetherian, let `I` be an ideal sheaf on `X` whose closed subscheme is flat over
-`S`, and let `g : T ⟶ S` be any morphism. If the fibre of `I` over the residue field of `g t` is
-an effective Cartier divisor for every point `t` of `T`, then the pullback of `I` to `X ×_S T` is
-a relative effective Cartier divisor over `T`. Neither `T` nor `X ×_S T` need be locally
-noetherian, and nothing is assumed about the fibres of `I` over points outside the image of `g`.
+/-- *The fibre criterion after base change from a noetherian family.* Let $`f : X \longrightarrow S`
+be flat with {lean}`X` locally noetherian, let {lean}`I` be an ideal sheaf on {lean}`X` whose closed
+subscheme is flat over {lean}`S`, and let $`g : T \longrightarrow S` be any morphism. If the fibre
+of {lean}`I` over the residue field of $`g(t)` is an effective Cartier divisor for every point $`t`
+of {lean}`T`, then the pullback of {lean}`I` to $`X \times_S T` is a relative effective Cartier
+divisor over {lean}`T`. Neither {lean}`T` nor $`X \times_S T` need be locally noetherian, and
+nothing is assumed about the fibres of {lean}`I` over points outside the image of {lean}`g`.
 -/
 theorem isRelativeEffectiveCartier_comap_fst_of_isEffectiveCartier_comap_fiberι
     [IsLocallyNoetherian X] {I : X.IdealSheafData} {f : X ⟶ S} [Flat f]
@@ -345,11 +370,13 @@ theorem isRelativeEffectiveCartier_comap_fst_of_isEffectiveCartier_comap_fiberι
     rw [← comap_comp, hφ, comap_comp]
     exact (hU.comap g).isEffectiveCartier
 
-/-- **The fibre criterion over geometric points after base change from a noetherian family.** Let
-`f : X ⟶ S` be flat with `X` locally noetherian, let `I` be an ideal sheaf on `X` whose closed
-subscheme is flat over `S`, and let `g : T ⟶ S` be any morphism. Then the pullback of `I` to
-`X ×_S T` is a relative effective Cartier divisor over `T` if and only if its fibre over every
-geometric point `Spec K ⟶ T`, with `K` algebraically closed, is an effective Cartier divisor. -/
+/-- *The fibre criterion over geometric points after base change from a noetherian family.* Let
+$`f : X \longrightarrow S` be flat with {lean}`X` locally noetherian, let {lean}`I` be an ideal
+sheaf on {lean}`X` whose closed subscheme is flat over {lean}`S`, and let $`g : T \longrightarrow S`
+be any morphism. Then the pullback of {lean}`I` to $`X \times_S T` is a relative effective Cartier
+divisor over {lean}`T` if and only if its fibre over every geometric point
+$`\operatorname{Spec} K \longrightarrow T`, with $`K` algebraically closed, is an effective Cartier
+divisor. -/
 theorem isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fst_of_isAlgClosed
     [IsLocallyNoetherian X] {I : X.IdealSheafData} {f : X ⟶ S} [Flat f]
     [Flat (I.subschemeι ≫ f)] (g : T ⟶ S) :
@@ -366,11 +393,12 @@ theorem isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap
   exact IsEffectiveCartier.comap_fiberι_of_comap_fst_of_eq ht
     ((isEffectiveCartier_comap_fst_comp_iff g _).mpr (H _ _))
 
-/-- **The fibre criterion over residue fields after base change from a noetherian family.** Let
-`f : X ⟶ S` be flat with `X` locally noetherian, let `I` be an ideal sheaf on `X` whose closed
-subscheme is flat over `S`, and let `g : T ⟶ S` be any morphism. Then the pullback of `I` to
-`X ×_S T` is a relative effective Cartier divisor over `T` if and only if its fibre over the
-residue field of every point of `T` is an effective Cartier divisor. -/
+/-- *The fibre criterion over residue fields after base change from a noetherian family.* Let
+$`f : X \longrightarrow S` be flat with {lean}`X` locally noetherian, let {lean}`I` be an ideal
+sheaf on {lean}`X` whose closed subscheme is flat over {lean}`S`, and let $`g : T \longrightarrow S`
+be any morphism. Then the pullback of {lean}`I` to $`X \times_S T` is a relative effective Cartier
+divisor over {lean}`T` if and only if its fibre over the residue field of every point of {lean}`T`
+is an effective Cartier divisor. -/
 theorem isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap_fiberι
     [IsLocallyNoetherian X] {I : X.IdealSheafData} {f : X ⟶ S} [Flat f]
     [Flat (I.subschemeι ≫ f)] (g : T ⟶ S) :
@@ -384,11 +412,12 @@ theorem isRelativeEffectiveCartier_comap_fst_iff_forall_isEffectiveCartier_comap
 /-! ### Flat, locally finitely presented families over an arbitrary base -/
 
 open Algebra.TensorProduct in
-/-- **Local generators from a fibre.** Let `f : X ⟶ S`, let `U ⊆ X` and `W ⊆ S` be affine opens
-with `f(U) ⊆ W`, and let `I` be an ideal sheaf on `X` whose closed subscheme is flat over `S`
-and with `I(U)` finitely generated. If the fibre of `I` over the residue field of `f x` is an
-effective Cartier divisor for a point `x ∈ U`, then `I` is generated by one element on a basic
-open neighbourhood of `x` in `U`. No noetherian hypothesis is needed. -/
+/-- *Local generators from a fibre.* Let $`f : X \longrightarrow S`, let $`U \subseteq X` and
+$`W \subseteq S` be affine opens with $`f(U) \subseteq W`, and let {lean}`I` be an ideal sheaf on
+{lean}`X` whose closed subscheme is flat over {lean}`S` and with $`I(U)` finitely generated. If the
+fibre of {lean}`I` over the residue field of {lean}`f x` is an effective Cartier divisor for a point
+$`x \in U`, then {lean}`I` is generated by one element on a basic open neighbourhood of {lean}`x` in
+{lean}`U`. No noetherian hypothesis is needed. -/
 private theorem exists_mem_basicOpen_and_ideal_eq_span_singleton {I : X.IdealSheafData}
     {f : X ⟶ S} [Flat (I.subschemeι ≫ f)] {W : S.Opens} (hW : IsAffineOpen W) (U : X.affineOpens)
     (hUW : U.val ≤ f ⁻¹ᵁ W) (hJ : (I.ideal U).FG) {x : X} (hxU : x ∈ U.val)
@@ -439,10 +468,12 @@ private theorem exists_mem_basicOpen_and_ideal_eq_span_singleton {I : X.IdealShe
     exact Ideal.map_algebraMap_away_eq_span_singleton htI hrI
 
 open Algebra.TensorProduct in
-/-- Let `U ⊆ X` and `W ⊆ S` be affine opens with `f(U) ⊆ W`, so that `B = Γ(X, U)` is an algebra
-over `A = Γ(S, W)`, and let `P` be a prime of `A`. If `I(U)` is generated by `a` and the fibre of
-`I` over the field-valued point `Spec κ(P) ⟶ Spec A ⟶ S` is an effective Cartier divisor, then
-`1 ⊗ a` is a nonzerodivisor on the fibre ring `κ(P) ⊗[A] B`. -/
+/-- Let $`U \subseteq X` and $`W \subseteq S` be affine opens with $`f(U) \subseteq W`, so that
+$`B = \Gamma(X, U)` is an algebra over $`A = \Gamma(S, W)`, and let {lean}`P` be a prime of $`A`. If
+$`I(U)` is generated by {lean}`a` and the fibre of {lean}`I` over the field-valued point
+$`\operatorname{Spec} \kappa(P) \longrightarrow \operatorname{Spec} A \longrightarrow S` is an
+effective Cartier divisor, then $`1 \otimes a` is a nonzerodivisor on the fibre ring
+$`\kappa(P) \otimes_{A} B`. -/
 private theorem IsEffectiveCartier.isSMulRegular_fiber_of_ideal_eq_span_singleton
     {I : X.IdealSheafData} {f : X ⟶ S} {W : S.Opens} (hW : IsAffineOpen W) (U : X.affineOpens)
     (hUW : U.val ≤ f ⁻¹ᵁ W) [Algebra Γ(S, W) Γ(X, U)]
@@ -481,12 +512,12 @@ private theorem regular_fibers_on_flat_chart {I : X.IdealSheafData}
   exact IsEffectiveCartier.isSMulRegular_fiber_of_ideal_eq_span_singleton hW U hUW rfl P
     (IsEffectiveCartier.comap_fst_of_comap_fiberι _ (hfib _)) hIa
 
-/-- **The fibre criterion for effective Cartier divisors on a flat finitely presented
-family.** Let `f : X ⟶ S` be flat and locally of finite presentation. Let `I` be an ideal sheaf
-on `X` such that the closed immersion `I.subschemeι` is locally of finite presentation and
-`I.subschemeι ≫ f` is flat. If the fibre of `I` over the residue field of every point of `S`
-is an effective Cartier divisor, then `I` is an effective Cartier divisor. Neither `S` nor `X`
-need be locally noetherian. -/
+/-- *The fibre criterion for effective Cartier divisors on a flat finitely presented family.* Let
+$`f : X \longrightarrow S` be flat and locally of finite presentation. Let {lean}`I` be an ideal
+sheaf on {lean}`X` such that the closed immersion {lean}`I.subschemeι` is locally of finite
+presentation and {lean}`I.subschemeι ≫ f` is flat. If the fibre of {lean}`I` over the residue field
+of every point of {lean}`S` is an effective Cartier divisor, then {lean}`I` is an effective Cartier
+divisor. Neither {lean}`S` nor {lean}`X` need be locally noetherian. -/
 theorem isEffectiveCartier_of_isEffectiveCartier_comap_fiberι {I : X.IdealSheafData}
     {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
     [Flat (I.subschemeι ≫ f)] [LocallyOfFinitePresentation I.subschemeι]
@@ -513,13 +544,13 @@ theorem isEffectiveCartier_of_isEffectiveCartier_comap_fiberι {I : X.IdealSheaf
   let : Algebra.FinitePresentation Γ(S, W) Γ(X, (X.affineBasicOpen r).val) := hfp
   exact Module.Flat.isSMulRegular_of_forall_isSMulRegular_fiber hregular
 
-/-- **The fibre criterion for relative effective Cartier divisors on a flat finitely presented
-family.** Let `f : X ⟶ S` be flat and locally of finite presentation. Let `I` be an ideal sheaf
-on `X` such that the closed immersion `I.subschemeι` is locally of finite presentation and
-`I.subschemeι ≫ f` is flat. Then `I` is a relative effective Cartier divisor if and
-only if its fibre over the residue field of every point of `S` is an effective Cartier divisor.
-This is the form of the criterion over an arbitrary base: neither `S` nor `X` need be locally
-noetherian. -/
+/-- *The fibre criterion for relative effective Cartier divisors on a flat finitely presented
+family.* Let $`f : X \longrightarrow S` be flat and locally of finite presentation. Let {lean}`I` be
+an ideal sheaf on {lean}`X` such that the closed immersion {lean}`I.subschemeι` is locally of finite
+presentation and {lean}`I.subschemeι ≫ f` is flat. Then {lean}`I` is a relative effective Cartier
+divisor if and only if its fibre over the residue field of every point of {lean}`S` is an effective
+Cartier divisor. This is the form of the criterion over an arbitrary base: neither {lean}`S` nor
+{lean}`X` need be locally noetherian. -/
 theorem isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι
     {I : X.IdealSheafData} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
     [Flat (I.subschemeι ≫ f)]
@@ -529,11 +560,12 @@ theorem isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fiberι
     (isRelativeEffectiveCartier_iff I f).mpr
       ⟨isEffectiveCartier_of_isEffectiveCartier_comap_fiberι h, inferInstance⟩⟩
 
-/-- **The fibre criterion over geometric points for a flat finitely presented family.** Let
-`f : X ⟶ S` be flat and locally of finite presentation. Let `I` be an ideal sheaf on `X` such that
-the closed immersion `I.subschemeι` is locally of finite presentation and `I.subschemeι ≫ f` is
-flat. Then `I` is a relative effective Cartier divisor if and only if its fibre over
-every geometric point `Spec K ⟶ S`, with `K` algebraically closed, is an effective Cartier
+/-- *The fibre criterion over geometric points for a flat finitely presented family.* Let
+$`f : X \longrightarrow S` be flat and locally of finite presentation. Let {lean}`I` be an ideal
+sheaf on {lean}`X` such that the closed immersion {lean}`I.subschemeι` is locally of finite
+presentation and {lean}`I.subschemeι ≫ f` is flat. Then {lean}`I` is a relative effective Cartier
+divisor if and only if its fibre over every geometric point
+$`\operatorname{Spec} K \longrightarrow S`, with $`K` algebraically closed, is an effective Cartier
 divisor. -/
 theorem isRelativeEffectiveCartier_iff_forall_isEffectiveCartier_comap_fst_of_isAlgClosed
     {I : X.IdealSheafData} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]

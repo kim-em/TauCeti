@@ -7,25 +7,29 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Three points on a line
 
-Mathlib defines the sum of two affine points `P₁ = (x₁, y₁)` and `P₂ = (x₂, y₂)` of a Weierstrass
-curve `W` through the third intersection of `W` with the line through `P₁` and `P₂`, computed
-from the slope of that line. This file records the converse reading of that construction: if three
-affine points with pairwise distinct `X`-coordinates lie on a common line `Y = μ X + ν`, then they
-sum to zero. Substituting the line into the Weierstrass equation gives a cubic in `X` whose roots
-are `x₁`, `x₂` and the `X`-coordinate of `-(P₁ + P₂)`
-(`WeierstrassCurve.Affine.addPolynomial_slope`), and `x₃` is a root distinct from `x₁` and `x₂`.
+Mathlib defines the sum of two affine points $`P_1 = (x_1, y_1)` and $`P_2 = (x_2, y_2)` of a
+Weierstrass curve $`W` through the third intersection of $`W` with the line through $`P_1` and
+$`P_2`, computed from the slope of that line. This file records the converse reading of that
+construction: if three affine points with pairwise distinct $`X`-coordinates lie on a common line
+$`Y = \mu X + \nu`, then they sum to zero. Substituting the line into the Weierstrass equation gives
+a cubic in $`X` whose roots are $`x_1`, $`x_2` and the $`X`-coordinate of $`-(P_1 + P_2)`
+({name}`WeierstrassCurve.Affine.addPolynomial_slope`), and $`x_3` is a root distinct from $`x_1` and
+$`x_2`.
 
 This is the form in which the group law is recognised for a curve parametrised by other means,
 such as the Tate curve, where collinearity of three parametrised points is known directly.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero`: three affine points with
-  pairwise distinct `X`-coordinates on a line `Y = μ X + ν` sum to zero.
+* {forward}`WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero`: three affine points with
+  pairwise distinct $`X`-coordinates on a line $`Y = \mu X + \nu` sum to zero.
 -/
 
 public section
@@ -36,8 +40,9 @@ open Polynomial
 
 variable {F : Type*} [Field F] [DecidableEq F] {W : WeierstrassCurve.Affine F}
 
-/-- **Three points on a line sum to zero.** If three affine points of a Weierstrass curve with
-pairwise distinct `X`-coordinates lie on a common line `Y = μ X + ν`, their sum is zero. -/
+/-- *Three points on a line sum to zero.* If three affine points of a Weierstrass curve with
+pairwise distinct {name}`X`-coordinates lie on a common line $`Y = \mu X + \nu`, their sum is zero.
+-/
 theorem some_add_some_add_some_eq_zero {x₁ x₂ x₃ y₁ y₂ y₃ μ ν : F} (h₁ : W.Nonsingular x₁ y₁)
     (h₂ : W.Nonsingular x₂ y₂) (h₃ : W.Nonsingular x₃ y₃) (hx₁₂ : x₁ ≠ x₂) (hx₁₃ : x₁ ≠ x₃)
     (hx₂₃ : x₂ ≠ x₃) (hy₁ : y₁ = μ * x₁ + ν) (hy₂ : y₂ = μ * x₂ + ν) (hy₃ : y₃ = μ * x₃ + ν) :

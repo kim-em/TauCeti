@@ -7,14 +7,16 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
 
+set_option doc.verso true
+
 /-!
 # Primary torsion and the local isogeny ratio at good reduction
 
 At good reduction over a completed discretely valued field, reduction identifies the entire
-`n`-primary component with that of the reduced curve whenever `n` is prime to the residue
-characteristic. Here `n` need not be prime: the primary component consists of all points killed
-by some power of `n`. Unlike the full torsion subgroup, it contains no residue-characteristic
-torsion. The identification uses unique lifting of torsion of order dividing `n^k` for every `k`.
+$`n`-primary component with that of the reduced curve whenever $`n` is prime to the residue
+characteristic. Here $`n` need not be prime: the primary component consists of all points killed
+by some power of $`n`. Unlike the full torsion subgroup, it contains no residue-characteristic
+torsion. The identification uses unique lifting of torsion of order dividing $`n^k` for every $`k`.
 
 This identifies the finite torsion groups that compute local kernel/cokernel ratios of
 isogenies away from their degree with residue-field data. It does not require a bound on
@@ -22,7 +24,7 @@ the exponent of the primary component or finiteness of the residue field.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, VII.3.1 and X.4.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, VII.3.1 and X.4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
 -/
@@ -58,8 +60,8 @@ local instance : ((C.baseChange F_u).integralModel O_u).IsElliptic := by
 local instance : (integralModel R_u (C.baseChange F_u).toAffine).IsElliptic :=
   inferInstanceAs (((C.baseChange F_u).integralModel O_u).IsElliptic)
 
-/-- Reduction identifies the `n`-primary components at good reduction when `n` is prime
-to the residue characteristic. Neither primality of `n` nor finiteness of the residue field
+/-- Reduction identifies the {lean}`n`-primary components at good reduction when {lean}`n` is prime
+to the residue characteristic. Neither primality of {lean}`n` nor finiteness of the residue field
 is required. The target is the integral model used by the reduction homomorphism. -/
 noncomputable def primaryReductionAddEquiv {n : ℕ} (hn : (n : A) ∉ u.asIdeal) :
     AddCommGroup.primaryComponent (C.baseChange F_u).toAffine.Point n ≃+

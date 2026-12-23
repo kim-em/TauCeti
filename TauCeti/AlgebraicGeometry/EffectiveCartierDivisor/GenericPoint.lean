@@ -12,22 +12,25 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Dimension
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Stalk
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 
+set_option doc.verso true
+
 /-!
 # Generic points of irreducible effective Cartier divisors
 
-Let `D` be an effective Cartier divisor on a locally Noetherian scheme `X` whose subscheme is
-irreducible. Since the generic point `η` of `D` has no proper generization in `D`, its image in `X`
-is a point of codimension one of `X` (`IsEffectiveCartier.coheight_subschemeι_of_isMax`), and it
-is the only point of codimension one of `X` that lies on `D`.
+Let $`D` be an effective Cartier divisor on a locally Noetherian scheme $`X` whose subscheme is
+irreducible. Since the generic point $`\eta` of $`D` has no proper generization in $`D`, its image
+in $`X` is a point of codimension one of $`X`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.coheight_subschemeι_of_isMax)}`IsEffectiveCartier.coheight_subschemeι_of_isMax`),
+and it is the only point of codimension one of $`X` that lies on $`D`.
 
-This is how an irreducible effective Cartier divisor determines a prime divisor of `X`.
+This is how an irreducible effective Cartier divisor determines a prime divisor of $`X`.
 An integral effective Cartier divisor has stalk order one at this point, without any
 Noetherian hypothesis.
 
 ## References
 
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/Integral.lean`.
+  [QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/Integral.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/Integral.lean).
 -/
 
 public section
@@ -38,15 +41,15 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme} [IsLocallyNoetherian X] {I : X.IdealSheafData} [IrreducibleSpace I.subscheme]
 
-/-- **An irreducible effective Cartier divisor has codimension one.** The image of the generic
+/-- *An irreducible effective Cartier divisor has codimension one.* The image of the generic
 point of an irreducible effective Cartier divisor is a point of codimension one of the ambient
 locally Noetherian scheme. -/
 theorem IsEffectiveCartier.coheight_subschemeι_genericPoint (hI : I.IsEffectiveCartier) :
     coheight (I.subschemeι (genericPoint I.subscheme)) = 1 :=
   hI.coheight_subschemeι_of_isMax TauCeti.AlgebraicGeometry.Scheme.isMax_genericPoint
 
-/-- The image of the generic point is the only point of codimension one of `X` on an irreducible
-effective Cartier divisor. -/
+/-- The image of the generic point is the only point of codimension one of {lean}`X` on an
+irreducible effective Cartier divisor. -/
 theorem IsEffectiveCartier.mem_support_iff_eq_subschemeι_genericPoint
     (hI : I.IsEffectiveCartier) {x : X} (hx : coheight x = 1) :
     x ∈ I.support ↔ x = I.subschemeι (genericPoint I.subscheme) := by

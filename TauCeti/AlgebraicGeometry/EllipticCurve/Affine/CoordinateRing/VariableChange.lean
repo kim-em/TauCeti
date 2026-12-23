@@ -15,84 +15,110 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.VariableChange
 -- Proof-only: `VariableChange.toMatrix_injective`, a change of variables is determined by its
 -- matrix.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.VariableChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of variables and the coordinate functions of a Weierstrass curve
 
-Let `W` be a Weierstrass curve over a commutative ring `R`, and let `x` and `y` be the coordinate
-functions of its affine coordinate ring `R[W] = R[X, Y] ⧸ (W(X, Y))`. The pair `(x, y)` satisfies
-the Weierstrass equation of `W`, and of no other Weierstrass curve over `R`. This file is about
-the pairs of the shape `(αx + β, γy + δx + ε)`, with coefficients in `R`, that satisfy the
-Weierstrass equation of a second curve `W'` over `R`. For a change of variables `C = (u, r, s, t)`
-the pair `(u²x + r, u³y + u²sx + t)` does so exactly when `C • W' = W`, by the transformation law
-`WeierstrassCurve.Affine.baseChange_variableChange_equation`. Conversely, if
-`(αx + β, γy + δx + ε)` satisfies the equation of `W'` then `γ² = α³`, and if moreover `α` is a
-unit then the pair is `(u²x + r, u³y + u²sx + t)` for a change of variables `C` with `C • W' = W`.
-No hypothesis on `W`, on `W'` or on `R` is needed.
+Let $`W` be a Weierstrass curve over a commutative ring $`R`, and let $`x` and $`y` be the
+coordinate functions of its affine coordinate ring $`R[W] = R[X, Y] / (W(X, Y))`. The pair $`(x, y)`
+satisfies the Weierstrass equation of $`W`, and of no other Weierstrass curve over $`R`. This file
+is about the pairs of the shape $`(\alpha x + \beta, \gamma y + \delta x + \varepsilon)`, with
+coefficients in $`R`, that satisfy the Weierstrass equation of a second curve $`W'` over $`R`. For a
+change of variables $`C = (u, r, s, t)` the pair $`(u^2x + r, u^3y + u^2sx + t)` does so exactly
+when $`C \cdot W' = W`, by the transformation law
+{name}`WeierstrassCurve.Affine.baseChange_variableChange_equation`. Conversely, if
+$`(\alpha x + \beta, \gamma y + \delta x + \varepsilon)` satisfies the equation of $`W'` then
+$`\gamma^2 = \alpha^3`, and if moreover $`\alpha` is a unit then the pair is
+$`(u^2x + r, u^3y + u^2sx + t)` for a change of variables $`C` with $`C \cdot W' = W`. No hypothesis
+on $`W`, on $`W'` or on $`R` is needed.
 
-The coordinate ring is free over `R` on the monomials `xⁱ` and `xⁱy`
-(`WeierstrassCurve.Affine.CoordinateRing.basisMonomials`). Once `y²` is eliminated by the equation
-of `W`, the equation of `W'` at such a pair is an `R`-linear relation among the six monomials `1`,
-`x`, `x²`, `x³`, `y` and `xy`, so its six coefficients vanish. For the pair `(x, y)` the coefficient
-of `x³` is zero and the other five are, up to sign, the differences of the coefficients of the two
-curves. For the pair `(αx + β, γy + δx + ε)` the coefficient of `x³` is `γ² - α³`. When `α` is a
-unit, `u = γ / α` is then a unit with `u² = α` and `u³ = γ`, which puts the pair in the shape
-`(u²x + r, u³y + u²sx + t)`, and that case is reduced to the pair `(x, y)` by the transformation
-law `WeierstrassCurve.Affine.baseChange_variableChange_equation`.
+The coordinate ring is free over $`R` on the monomials $`x^i` and $`x^iy`
+({name}`WeierstrassCurve.Affine.CoordinateRing.basisMonomials`). Once $`y^2` is eliminated by the
+equation of $`W`, the equation of $`W'` at such a pair is an $`R`-linear relation among the six
+monomials $`1`, $`x`, $`x^2`, $`x^3`, $`y` and $`xy`, so its six coefficients vanish. For the pair
+$`(x, y)` the coefficient of $`x^3` is zero and the other five are, up to sign, the differences of
+the coefficients of the two curves. For the pair
+$`(\alpha x + \beta, \gamma y + \delta x + \varepsilon)` the coefficient of $`x^3` is
+$`\gamma^2 - \alpha^3`. When $`\alpha` is a unit, $`u = \gamma / \alpha` is then a unit with
+$`u^2 = \alpha` and $`u^3 = \gamma`, which puts the pair in the shape
+$`(u^2x + r, u^3y + u^2sx + t)`, and that case is reduced to the pair $`(x, y)` by the
+transformation law {name}`WeierstrassCurve.Affine.baseChange_variableChange_equation`.
 
-The first statement makes the substitution `(x', y') ↦ (u²x + r, u³y + u²sx + t)` a homomorphism
-`R[W'] → R[W]` whenever `C • W' = W`, and the substitution of `C⁻¹` inverts it: a change of
-variables identifies the coordinate rings, and changes of variables compose as these isomorphisms
-do. The second statement is the converse: a homomorphism `R[W'] → R[W]` of this shape, with `α` a
-unit, comes from a change of variables.
+The first statement makes the substitution $`(x', y') \mapsto (u^2x + r, u^3y + u^2sx + t)` a
+homomorphism $`R[W'] \to R[W]` whenever $`C \cdot W' = W`, and the substitution of $`C^{-1}` inverts
+it: a change of variables identifies the coordinate rings, and changes of variables compose as these
+isomorphisms do. The second statement is the converse: a homomorphism $`R[W'] \to R[W]` of this
+shape, with $`\alpha` a unit, comes from a change of variables.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv`: the isomorphism
-  `R[W'] ≃ₐ[R] R[W]` of a change of variables `C` with `C • W' = W`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv`: the isomorphism
+  $`R[W'] \simeq_{R\text{-alg}} R[W]` of a change of variables $`C` with $`C \cdot W' = W`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.CoordinateRing.equation_X_root_iff`: the pair `(x, y)` satisfies
-  the equation of `V` over `R[W]` exactly when `V = W`.
-* `WeierstrassCurve.Affine.CoordinateRing.sq_eq_pow_three_of_equation`: if the pair
-  `(αx + β, γy + δx + ε)` satisfies the equation of `W'` over `R[W]`, then `γ² = α³`.
-* `WeierstrassCurve.Affine.CoordinateRing.exists_variableChange_of_equation`: if moreover `α` is
-  a unit, there is a change of variables `C` with `C • W' = W`, `u² = α`, `u³ = γ`, `r = β`,
-  `u²s = δ` and `t = ε`.
-* `WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv_trans` and
-  `WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv_one`: the isomorphisms compose
-  as the changes of variables multiply.
-* `WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv_inj`: a change of variables is
-  determined by its isomorphism of coordinate rings.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.equation_X_root_iff`: the pair $`(x, y)`
+  satisfies the equation of $`V` over $`R[W]` exactly when $`V = W`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.sq_eq_pow_three_of_equation`: if the pair
+  $`(\alpha x + \beta, \gamma y + \delta x + \varepsilon)` satisfies the equation of $`W'` over
+  $`R[W]`, then $`\gamma^2 = \alpha^3`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.exists_variableChange_of_equation`: if moreover
+  $`\alpha` is a unit, there is a change of variables $`C` with $`C \cdot W' = W`, $`u^2 = \alpha`,
+  $`u^3 = \gamma`, $`r = \beta`, $`u^2s = \delta` and $`t = \varepsilon`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv_trans` and
+  {forward}`WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv_one`: the isomorphisms
+  compose as the changes of variables multiply.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv_inj`: a change of variables
+  is determined by its isomorphism of coordinate rings.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1 (the change of
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.1 (the change of
   variables) and the proof of III.3.1(b).
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2.
 
 ## Provenance
 
-Adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, directory
-`projects/ModularCurves/ModularCurves/EllipticCurve`. The results come from
-`exists_variableChange_of_filtration` in `ComparisonCoefficients.lean` and its private helpers
-`six_ext` and `exists_unit_sq_cube`. That theorem takes an isomorphism `R[W'] ≃ₐ[R] R[W]` preserving
-a filtration of the coordinate rings by spans of monomials, extracts `α`, `β`, `γ`, `δ`, `ε` from it
-with `α` and `γ` units, and treats the zero ring separately. Here no isomorphism and no filtration
-appear: the hypothesis is the equation satisfied by the pair `(αx + β, γy + δx + ε)`, only `α` is
-assumed to be a unit, and there is no case distinction on `R`. What is kept is the comparison of the
-coefficients of `1`, `x`, `x²`, `x³`, `y` and `xy` after eliminating `y²` (the source's `six_ext`,
-which is proved there for a nontrivial ring from Mathlib's basis `{1, y}` over `R[X]` and is deduced
-here from the monomial basis), and the unit `u = γ / α` (`exists_unit_sq_cube`). The source then
-solves the five other coefficient equations for the coefficients of `C • W'`; here only the
-coefficient of `x³` of that relation is used, and `C • W' = W` follows from the transformation law
-`WeierstrassCurve.Affine.baseChange_variableChange_equation` and from `equation_X_root_iff`, in
-which the other five coefficients are compared for the pair `(x, y)` only. The equation satisfied
-by the pair `(x, y)`, `equation_X_root`, is used in the source as `coordY_mul_coordY`
-(`PoleFiltration.lean`), a formula for `y²`. `equation_X_root_iff` is not in the source, and
-neither is `variableChangeEquiv` with its lemmas.
+Adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], directory
+[projects/ModularCurves/ModularCurves/EllipticCurve](https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve).
+The results come from [exists\_variableChange\_of\_filtration][ComparisonCoefficients-259] in
+[ComparisonCoefficients.lean][ComparisonCoefficients] and its private helpers six-coefficient
+comparison lemma and [exists\_unit\_sq\_cube][ComparisonCoefficients-246]. That theorem takes
+an isomorphism $`R[W'] \simeq_{R\text{-alg}} R[W]` preserving a filtration of the coordinate
+rings by spans of monomials, extracts $`\alpha`, $`\beta`, $`\gamma`, $`\delta`, $`\varepsilon`
+from it with $`\alpha` and $`\gamma` units, and treats the zero ring
+separately. Here no isomorphism and no filtration appear: the hypothesis is the equation satisfied
+by the pair
+$`(\alpha x + \beta, \gamma y + \delta x + \varepsilon)`, only $`\alpha` is assumed to be a unit,
+and there is no case distinction on $`R`. What is kept is the comparison of the coefficients of
+$`1`, $`x`, $`x^2`, $`x^3`, $`y` and $`xy` after eliminating $`y^2` (the source's six-coefficient
+comparison lemma, which is proved there for a nontrivial ring from Mathlib's basis $`\{1, y\}` over
+$`R[X]` and is deduced here from the monomial basis), and the unit $`u = \gamma / \alpha`
+([exists\_unit\_sq\_cube][ComparisonCoefficients-246]). The source then solves the five other
+coefficient equations for the coefficients of $`C \cdot W'`; here only the coefficient of $`x^3`
+of that relation is used, and $`C \cdot W' = W` follows from the transformation law
+{name}`WeierstrassCurve.Affine.baseChange_variableChange_equation` and from
+{forward (full := WeierstrassCurve.Affine.CoordinateRing.equation_X_root_iff)}`equation_X_root_iff`,
+in which the other five coefficients are compared for the pair $`(x, y)` only. The equation
+satisfied by the pair $`(x, y)`,
+{name (full := WeierstrassCurve.Affine.CoordinateRing.equation_X_root)}`equation_X_root`, is used in
+the source as a lemma on the product of the coordinate $`y` with itself
+([PoleFiltration.lean][PoleFiltration]), a formula for $`y^2`.
+{forward (full := WeierstrassCurve.Affine.CoordinateRing.equation_X_root_iff)}`equation_X_root_iff`
+is not in the source, and neither is
+{forward (full := WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv)}`variableChangeEquiv`
+with its lemmas.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[ComparisonCoefficients]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonCoefficients.lean
+[PoleFiltration]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean
+[ComparisonCoefficients-246]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonCoefficients.lean#L246
+[ComparisonCoefficients-259]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonCoefficients.lean#L259
 -/
 
 public section
@@ -122,9 +148,10 @@ private theorem coeff_eq_zero_of_relation (W : Affine R) {c₀ c₁ c₂ c₃ d�
 
 variable {W W' V : WeierstrassCurve R}
 
-/-- **A Weierstrass curve is determined by the coordinate functions of its coordinate ring.** For
-Weierstrass curves `W` and `V` over `R`, the pair `(x, y)` of coordinate functions of `R[W]`
-satisfies the Weierstrass equation of the base change of `V` to `R[W]` if and only if `V = W`. -/
+/-- *A Weierstrass curve is determined by the coordinate functions of its coordinate ring.* For
+Weierstrass curves {lean}`W` and {lean}`V` over {lean}`R`, the pair $`(x, y)` of coordinate
+functions of $`R[W]` satisfies the Weierstrass equation of the base change of {lean}`V` to $`R[W]`
+if and only if $`V = W`. -/
 @[simp]
 theorem equation_X_root_iff :
     (V⁄W.toAffine.CoordinateRing).toAffine.Equation (AdjoinRoot.of W.toAffine.polynomial X)
@@ -141,9 +168,10 @@ theorem equation_X_root_iff :
   exact WeierstrassCurve.ext (sub_eq_zero.mp h₁) (sub_eq_zero.mp h₂).symm (sub_eq_zero.mp h₃)
     (sub_eq_zero.mp h₄).symm (sub_eq_zero.mp h₆).symm
 
-/-- If a pair `(αx + β, γy + δx + ε)` of elements of the coordinate ring `R[W]`, with `α`, `β`,
-`γ`, `δ` and `ε` in `R`, satisfies the Weierstrass equation of the base change of `W'` to `R[W]`,
-then `γ² = α³`. -/
+/-- If a pair $`(\alpha x + \beta, \gamma y + \delta x + \varepsilon)` of elements of the coordinate
+ring $`R[W]`, with {lean}`α`, {lean}`β`, {lean}`γ`, {lean}`δ` and {lean}`ε` in {lean}`R`, satisfies
+the Weierstrass equation of the base change of {lean}`W'` to $`R[W]`, then $`\gamma^2 = \alpha^3`.
+-/
 theorem sq_eq_pow_three_of_equation {α β γ δ ε : R}
     (h : (W'⁄W.toAffine.CoordinateRing).toAffine.Equation
       (algebraMap R W.toAffine.CoordinateRing α * AdjoinRoot.of W.toAffine.polynomial X
@@ -167,12 +195,13 @@ theorem sq_eq_pow_three_of_equation {α β γ δ ε : R}
     (by linear_combination (norm := algebra) h - algebraMap R _ γ ^ 2 * hW)
   exact sub_eq_zero.mp h₃
 
-/-- **A solution of Weierstrass shape over the coordinate ring comes from a change of variables.**
-If a pair `(αx + β, γy + δx + ε)` of elements of the coordinate ring `R[W]`, with `α`, `β`, `γ`,
-`δ` and `ε` in `R` and `α` a unit, satisfies the Weierstrass equation of the base change of `W'`
-to `R[W]`, then there is a change of variables `C = (u, r, s, t)` over `R` with `C • W' = W`,
-`u² = α`, `u³ = γ`, `r = β`, `u²s = δ` and `t = ε`; that is, the pair is
-`(u²x + r, u³y + u²sx + t)`. -/
+/-- *A solution of Weierstrass shape over the coordinate ring comes from a change of variables.* If
+a pair $`(\alpha x + \beta, \gamma y + \delta x + \varepsilon)` of elements of the coordinate ring
+$`R[W]`, with {lean}`α`, {lean}`β`, {lean}`γ`, {lean}`δ` and {lean}`ε` in {lean}`R` and {lean}`α` a
+unit, satisfies the Weierstrass equation of the base change of {lean}`W'` to $`R[W]`, then there is
+a change of variables $`C = (u, r, s, t)` over {lean}`R` with $`C \cdot W' = W`, $`u^2 = \alpha`,
+$`u^3 = \gamma`, $`r = \beta`, $`u^2s = \delta` and $`t = \varepsilon`; that is, the pair is
+$`(u^2x + r, u^3y + u^2sx + t)`. -/
 theorem exists_variableChange_of_equation {α β γ δ ε : R} (hα : IsUnit α)
     (h : (W'⁄W.toAffine.CoordinateRing).toAffine.Equation
       (algebraMap R W.toAffine.CoordinateRing α * AdjoinRoot.of W.toAffine.polynomial X
@@ -205,8 +234,9 @@ section VariableChangeEquiv
 
 variable {W'' : WeierstrassCurve R} (C C' : VariableChange R)
 
-/-- The pair `(u²x + r, u³y + u²sx + t)` of `R[W]` satisfies the Weierstrass equation of `W'` when
-`C • W' = W`: this is the transformation law, read at the coordinate functions of `W`. -/
+/-- The pair $`(u^2x + r, u^3y + u^2sx + t)` of $`R[W]` satisfies the Weierstrass equation of
+{lean}`W'` when $`C \cdot W' = W`: this is the transformation law, read at the coordinate functions
+of {lean}`W`. -/
 private theorem equation_variableChange (h : C • W' = W) :
     (W'⁄W.toAffine.CoordinateRing).toAffine.Equation
       (algebraMap R W.toAffine.CoordinateRing C.u ^ 2 * AdjoinRoot.of W.toAffine.polynomial X
@@ -216,8 +246,8 @@ private theorem equation_variableChange (h : C • W' = W) :
         + algebraMap R _ C.t) :=
   (baseChange_variableChange_equation W' C _ _).mpr (by rw [h]; exact equation_X_root W)
 
-/-- The homomorphism `R[W'] → R[W]` substituting `(u²x + r, u³y + u²sx + t)` for the coordinate
-functions of `W'`, for `C • W' = W`. -/
+/-- The homomorphism $`R[W'] \to R[W]` substituting $`(u^2x + r, u^3y + u^2sx + t)` for the
+coordinate functions of {lean}`W'`, for $`C \cdot W' = W`. -/
 private noncomputable def variableChangeAlgHom (h : C • W' = W) :
     W'.toAffine.CoordinateRing →ₐ[R] W.toAffine.CoordinateRing :=
   evalAlgHom (equation_variableChange C h)
@@ -237,11 +267,11 @@ private theorem variableChangeAlgHom_eq_id (h : C • W = W) (hC : C = 1) :
   refine algHom_ext ?_ ?_ <;>
   · simp [variableChangeAlgHom, VariableChange.one_def]
 
-/-- **The isomorphism of coordinate rings induced by a change of variables.** If `C • W' = W`,
-the coordinate functions `x'` and `y'` of `W'` are sent to `u²x + r` and `u³y + u²sx + t`, where
-`x` and `y` are those of `W`; on points, this is the substitution
-`(x, y) ↦ (u²x + r, u³y + u²sx + t)` carrying the points of `W` to those of `W'`. The inverse is
-the isomorphism of `C⁻¹`. -/
+/-- *The isomorphism of coordinate rings induced by a change of variables.* If $`C \cdot W' = W`,
+the coordinate functions $`x'` and $`y'` of {lean}`W'` are sent to $`u^2x + r` and
+$`u^3y + u^2sx + t`, where $`x` and $`y` are those of {lean}`W`; on points, this is the substitution
+$`(x, y) \mapsto (u^2x + r, u^3y + u^2sx + t)` carrying the points of {lean}`W` to those of
+{lean}`W'`. The inverse is the isomorphism of $`C^{-1}`. -/
 noncomputable def variableChangeEquiv (h : C • W' = W) :
     W'.toAffine.CoordinateRing ≃ₐ[R] W.toAffine.CoordinateRing :=
   AlgEquiv.ofAlgHom (variableChangeAlgHom C h)
@@ -249,7 +279,7 @@ noncomputable def variableChangeEquiv (h : C • W' = W) :
     (by rw [variableChangeAlgHom_comp]; exact variableChangeAlgHom_eq_id _ _ (mul_inv_cancel C))
     (by rw [variableChangeAlgHom_comp]; exact variableChangeAlgHom_eq_id _ _ (inv_mul_cancel C))
 
-/-- The isomorphism of a change of variables sends `x'` to `u²x + r`. -/
+/-- The isomorphism of a change of variables sends $`x'` to $`u^2x + r`. -/
 @[simp]
 theorem variableChangeEquiv_of_X (h : C • W' = W) :
     variableChangeEquiv C h (AdjoinRoot.of W'.toAffine.polynomial X) =
@@ -257,7 +287,7 @@ theorem variableChangeEquiv_of_X (h : C • W' = W) :
         + algebraMap R _ C.r :=
   evalAlgHom_of_X _
 
-/-- The isomorphism of a change of variables sends `y'` to `u³y + u²sx + t`. -/
+/-- The isomorphism of a change of variables sends $`y'` to $`u^3y + u^2sx + t`. -/
 @[simp]
 theorem variableChangeEquiv_root (h : C • W' = W) :
     variableChangeEquiv C h (AdjoinRoot.root W'.toAffine.polynomial) =
@@ -266,15 +296,15 @@ theorem variableChangeEquiv_root (h : C • W' = W) :
         + algebraMap R _ C.t :=
   evalAlgHom_root _
 
-/-- The inverse of the isomorphism of `C` is the isomorphism of `C⁻¹`. -/
+/-- The inverse of the isomorphism of {name}`C` is the isomorphism of $`C^{-1}`. -/
 theorem variableChangeEquiv_symm (h : C • W' = W) (h' : C⁻¹ • W = W') :
     (variableChangeEquiv C h).symm = variableChangeEquiv C⁻¹ h' := by
   -- both inverses are, by construction, the substitution `variableChangeAlgHom C⁻¹`
   ext
   rfl
 
-/-- The inverse of the isomorphism of a change of variables sends `x` to `u⁻²(x' - r)`, written
-through the components of `C⁻¹`. -/
+/-- The inverse of the isomorphism of a change of variables sends $`x` to $`u^{-2}(x' - r)`, written
+through the components of $`C^{-1}`. -/
 @[simp]
 theorem variableChangeEquiv_symm_of_X (h : C • W' = W) :
     (variableChangeEquiv C h).symm (AdjoinRoot.of W.toAffine.polynomial X) =
@@ -282,8 +312,8 @@ theorem variableChangeEquiv_symm_of_X (h : C • W' = W) :
         + algebraMap R _ C⁻¹.r := by
   rw [variableChangeEquiv_symm C h (by rw [← h, inv_smul_smul]), variableChangeEquiv_of_X]
 
-/-- The inverse of the isomorphism of a change of variables sends `y` to
-`u⁻³(y' - s(x' - r) - t)`, written through the components of `C⁻¹`. -/
+/-- The inverse of the isomorphism of a change of variables sends $`y` to
+$`u^{-3}(y' - s(x' - r) - t)`, written through the components of $`C^{-1}`. -/
 @[simp]
 theorem variableChangeEquiv_symm_root (h : C • W' = W) :
     (variableChangeEquiv C h).symm (AdjoinRoot.root W.toAffine.polynomial) =
@@ -305,9 +335,9 @@ theorem variableChangeEquiv_one (h : (1 : VariableChange R) • W = W) :
     variableChangeEquiv 1 h = AlgEquiv.refl :=
   AlgEquiv.coe_toAlgHom_injective (variableChangeAlgHom_eq_id 1 h rfl)
 
-/-- **A change of variables is determined by its isomorphism of coordinate rings**: the images of
-`x'` and `y'` determine `u²`, `u³`, `r`, `u²s` and `t`, because `x`, `y` and `1` are linearly
-independent over `R` in `R[W]`. -/
+/-- *A change of variables is determined by its isomorphism of coordinate rings*: the images of
+$`x'` and $`y'` determine $`u^2`, $`u^3`, $`r`, $`u^2s` and $`t`, because $`x`, $`y` and $`1` are
+linearly independent over {lean}`R` in $`R[W]`. -/
 theorem variableChangeEquiv_inj (h : C • W' = W) (h' : C' • W' = W) :
     variableChangeEquiv C h = variableChangeEquiv C' h' ↔ C = C' := by
   refine ⟨fun he ↦ ?_, fun hC ↦ by subst hC; rfl⟩

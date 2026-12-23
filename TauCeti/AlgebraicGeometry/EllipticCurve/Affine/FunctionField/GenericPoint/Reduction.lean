@@ -15,49 +15,63 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GeneratedByY
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 -- Proof-only: intermediate field where two field homomorphisms agree modulo a valuation.
 import TauCeti.RingTheory.Valuation.EqMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduction of the generic point
 
-Let `W` be an elliptic curve over a field `F`. The generic point `(genericX, genericY)` is a
-point of `W` over its own function field `F(W)`, and every point `P` of `W` has a place of
-`F(W)`, of degree one (`WeierstrassCurve.Affine.pointEquivDegreeOnePlace`). At that place the
-generic point **reduces to `P`**.
+Let $`W` be an elliptic curve over a field $`F`. The generic point
+({name (full := WeierstrassCurve.Affine.genericX)}`genericX`,
+{name (full := WeierstrassCurve.Affine.genericY)}`genericY`) is a point of $`W` over its own
+function field $`F(W)`, and every point $`P` of $`W` has a place of $`F(W)`, of degree one
+({name}`WeierstrassCurve.Affine.pointEquivDegreeOnePlace`). At that place the generic point *reduces
+to $`P`*.
 
-In the language of `Affine/Point/DegreeOneReduction.lean`, this is the statement that
-`reductionOfDegreeEqOne` of the generic point at the place of `P` is `P`
-(`WeierstrassCurve.Affine.reductionOfDegreeEqOne_genericPoint`). Any `F`-algebra map `τ` out of
-`F(W)` carries the generic point to the tautological point of `τ`, and this identity is what the
-reduction of such points is computed from: an isogeny's action on points in particular.
+In the language of
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.DegreeOneReduction`, this is the
+statement that
+{name (full := WeierstrassCurve.Affine.reductionOfDegreeEqOne)}`reductionOfDegreeEqOne` of the
+generic point at the place of $`P` is $`P`
+({forward}`WeierstrassCurve.Affine.reductionOfDegreeEqOne_genericPoint`). Any $`F`-algebra map
+$`\tau` out of $`F(W)` carries the generic point to the tautological point of $`\tau`, and this
+identity is what the reduction of such points is computed from: an isogeny's action on points in
+particular.
 
-Transporting a point along a homomorphism of fields `f : F →+* K` is compatible with places: the
-place of the transported point restricts along `FunctionField.map W f` to the place of the point
-(`WeierstrassCurve.Affine.isEquiv_comap_pointPlace_map`), so reduction at the two places can be
-compared. Along `ι : F → F(W)`, the function-field embedding `FunctionField.map W ι` and the scalar
-embedding `algebraMap F(W) (F(W))(W)` agree to first order at the place of `W.genericPoint`
-(`WeierstrassCurve.Affine.valuation_pointPlace_genericX_genericY_map_sub_algebraMap_lt_one`).
+Transporting a point along a homomorphism of fields $`f` from $`F` to $`K` is compatible with
+places: the place of the transported point restricts along
+{name}`WeierstrassCurve.Affine.FunctionField.map` of $`W` and $`f` to the place of the point
+({forward}`WeierstrassCurve.Affine.isEquiv_comap_pointPlace_map`), so reduction at the two places
+can be compared. Along $`\iota : F \to F(W)`, the function-field embedding
+{name}`WeierstrassCurve.Affine.FunctionField.map` of $`W` and $`\iota` and the scalar embedding
+{name}`algebraMap` from $`F(W)` to $`(F(W))(W)` agree to first order at the place of the generic
+point {name}`WeierstrassCurve.Affine.genericPoint` of $`W`
+({forward}`WeierstrassCurve.Affine.valuation_pointPlace_genericX_genericY_map_sub_algebraMap_lt_one`).
 
 ## Main results
 
-* `WeierstrassCurve.Affine.valuation_pointPlace_genericX_sub_lt_one` and
-  `WeierstrassCurve.Affine.valuation_pointPlace_genericY_sub_lt_one`: `x - a` and `y - b` vanish
-  at the place of `(a, b)`.
-* `WeierstrassCurve.Affine.reductionOfDegreeEqOne_genericPoint`: the generic point reduces to `P`
-  at the place of `P`.
-* `WeierstrassCurve.Affine.isEquiv_comap_pointPlace_map`: the place of a point transported along
-  a field homomorphism `f` restricts along `FunctionField.map W f` to the place of the point.
-* `WeierstrassCurve.Affine.valuation_pointPlace_genericX_genericY_map_sub_algebraMap_lt_one`:
-  `FunctionField.map W ι` and `algebraMap F(W) (F(W))(W)` agree modulo the place of
-  `W.genericPoint`.
-* `WeierstrassCurve.Affine.map_mem_polePoints_smul_iff` and
-  `WeierstrassCurve.Affine.reductionOfDegreeEqOne_smul_map`: reduction commutes with field
+* {forward}`WeierstrassCurve.Affine.valuation_pointPlace_genericX_sub_lt_one` and
+  {forward}`WeierstrassCurve.Affine.valuation_pointPlace_genericY_sub_lt_one`: $`x - a` and $`y - b`
+  vanish at the place of $`(a, b)`.
+* {forward}`WeierstrassCurve.Affine.reductionOfDegreeEqOne_genericPoint`: the generic point reduces
+  to $`P` at the place of $`P`.
+* {forward}`WeierstrassCurve.Affine.isEquiv_comap_pointPlace_map`: the place of a point transported
+  along a field homomorphism $`f` restricts along {name}`WeierstrassCurve.Affine.FunctionField.map`
+  of $`W` and $`f` to the place of the point.
+* {forward}`WeierstrassCurve.Affine.valuation_pointPlace_genericX_genericY_map_sub_algebraMap_lt_one`:
+  {name}`WeierstrassCurve.Affine.FunctionField.map` of $`W` and $`\iota` and {name}`algebraMap` from
+  $`F(W)` to $`(F(W))(W)` agree modulo the place of the generic point
+  {name}`WeierstrassCurve.Affine.genericPoint` of $`W`.
+* {forward}`WeierstrassCurve.Affine.map_mem_polePoints_smul_iff` and
+  {forward}`WeierstrassCurve.Affine.reductionOfDegreeEqOne_smul_map`: reduction commutes with field
   automorphisms and their action on places.
-* `WeierstrassCurve.Affine.smul_pointEquivDegreeOnePlace_eq_of_reduction`: the image of a
+* {forward}`WeierstrassCurve.Affine.smul_pointEquivDegreeOnePlace_eq_of_reduction`: the image of a
   rational point's place is determined by reducing the inverse image of the generic point.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.1, VII.2.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.1, VII.2.1.
 -/
 
 public section
@@ -68,7 +82,7 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] (W : Affine F) [W.IsElliptic]
 
-/-- **`x - a` vanishes at the place of `(a, b)`**: the class of `X - a` lies in the point ideal. -/
+/-- *$`x - a` vanishes at the place of $`(a, b)`*: the class of $`X - a` lies in the point ideal. -/
 theorem valuation_pointPlace_genericX_sub_lt_one {x y : F} (h : W.Equation x y) :
     (Place.ofPrime F W.FunctionField (CoordinateRing.pointPlace h)).valuation
       (genericX W - algebraMap F W.FunctionField x) < 1 := by
@@ -76,7 +90,7 @@ theorem valuation_pointPlace_genericX_sub_lt_one {x y : F} (h : W.Equation x y) 
     CoordinateRing.pointPlace_asIdeal]
   exact Ideal.subset_span (Set.mem_insert _ _)
 
-/-- **`y - b` vanishes at the place of `(a, b)`**: the class of `Y - b` lies in the point ideal. -/
+/-- *$`y - b` vanishes at the place of $`(a, b)`*: the class of $`Y - b` lies in the point ideal. -/
 theorem valuation_pointPlace_genericY_sub_lt_one {x y : F} (h : W.Equation x y) :
     (Place.ofPrime F W.FunctionField (CoordinateRing.pointPlace h)).valuation
       (genericY W - algebraMap F W.FunctionField y) < 1 := by
@@ -89,11 +103,11 @@ section BaseChange
 variable {K : Type*} [Field K] (f : F →+* K)
 
 open IsDedekindDomain in
-/-- **The place of a transported point restricts to the place of the point**: along the embedding
-`FunctionField.map W f : F(W) → K(W)`, the valuation of the place of `(f a, f b)` restricts to one
-equivalent to the valuation of the place of `(a, b)`. The restriction is bounded by `1` on the
-coordinate ring of `W` and vanishes on `x - a` and `y - b`, so its centre is the ideal of
-`(a, b)`. -/
+/-- *The place of a transported point restricts to the place of the point*: along the embedding
+{lean}`FunctionField.map W f`, a map $`F(W) \to K(W)`, the valuation of the place of $`(f(a), f(b))`
+restricts to one equivalent to the valuation of the place of $`(a, b)`. The restriction is bounded
+by $`1` on the coordinate ring of {lean}`W` and vanishes on $`x - a` and $`y - b`, so its centre is
+the ideal of $`(a, b)`. -/
 theorem isEquiv_comap_pointPlace_map {x y : F} (h : W.Equation x y) :
     (((Place.ofPrime K (W.map f).FunctionField (CoordinateRing.pointPlace
       ((W.map_equation f.injective x y).mpr h))).valuation).comap
@@ -129,8 +143,10 @@ theorem isEquiv_comap_pointPlace_map {x y : F} (h : W.Equation x y) :
   rw [Place.valuation_ofPrime, ← h𝔭]
   exact he.symm
 
-/-- **Along `ι : F → F(W)`, the function-field embedding `FunctionField.map W ι` and the scalar
-embedding `algebraMap F(W) (F(W))(W)` agree to first order at the place of `W.genericPoint`.** -/
+/-- *Along $`\iota : F \to F(W)`, the function-field embedding
+{lean}`FunctionField.map W (algebraMap F W.FunctionField)` and the scalar embedding
+{name}`algebraMap` from $`F(W)` to $`(F(W))(W)` agree to first order at the place of
+{lean}`W.genericPoint`.* -/
 theorem valuation_pointPlace_genericX_genericY_map_sub_algebraMap_lt_one
     (z : W.FunctionField) :
     (Place.ofPrime W.FunctionField (W.map (algebraMap F W.FunctionField)).FunctionField
@@ -164,8 +180,9 @@ section Automorphism
 
 variable {K : Type*} [Field K] [Algebra F K] [DecidableEq K]
 
-/-- **An automorphism carries the kernel of reduction at `w` onto that at `σ • w`**: the
-`x`-coordinate of `σ A` has a pole at `σ • w` exactly when that of `A` has one at `w`. -/
+/-- *An automorphism carries the kernel of reduction at {lean}`w` onto that at $`\sigma \cdot w`*:
+the $`x`-coordinate of $`\sigma A` has a pole at $`\sigma \cdot w` exactly when that of {lean}`A`
+has one at {lean}`w`. -/
 -- not `@[simp]`: `mem_polePoints_iff` is, and it unfolds the membership on the left-hand side
 -- first, so this lemma would never fire. Apply it, or `rw` with it.
 theorem map_mem_polePoints_smul_iff (σ : K ≃ₐ[F] K) (w : Place F K)
@@ -176,8 +193,9 @@ theorem map_mem_polePoints_smul_iff (σ : K ≃ₐ[F] K) (w : Place F K)
 
 variable [DecidableEq F]
 
-/-- **Reduction commutes with automorphisms**: reducing `σ A` at `σ • w` is reducing `A` at `w`,
-for a place `w` of degree one and an automorphism `σ` of `K / F`. -/
+/-- *Reduction commutes with automorphisms*: reducing $`\sigma A` at $`\sigma \cdot w` is reducing
+{lean}`A` at {lean}`w`, for a place {lean}`w` of degree one and an automorphism {lean}`σ` of
+$`K / F`. -/
 @[simp]
 theorem reductionOfDegreeEqOne_smul_map (σ : K ≃ₐ[F] K) {w : Place F K} (hw : w.degree = 1)
     (A : (W⁄K).toAffine.Point) :
@@ -191,7 +209,7 @@ end Automorphism
 
 variable [DecidableEq F]
 
-/-- **The generic point reduces to `P` at the place of `P`.** -/
+/-- *The generic point reduces to {lean}`P` at the place of {lean}`P`.* -/
 @[simp]
 theorem reductionOfDegreeEqOne_genericPoint (P : W.Point) :
     reductionOfDegreeEqOne W (W.pointEquivDegreeOnePlace P).property (genericPoint W) =
@@ -206,8 +224,8 @@ theorem reductionOfDegreeEqOne_genericPoint (P : W.Point) :
     exact ⟨valuation_pointPlace_genericX_sub_lt_one W h.1,
       valuation_pointPlace_genericY_sub_lt_one W h.1⟩
 
-/-- If the inverse image of the generic point under `σ` reduces to `Q` at the place of `P`,
-then `σ` sends the place of `P` to the place of `Q`. -/
+/-- If the inverse image of the generic point under {lean}`σ` reduces to {lean}`Q` at the place of
+{lean}`P`, then {lean}`σ` sends the place of {lean}`P` to the place of {lean}`Q`. -/
 theorem smul_pointEquivDegreeOnePlace_eq_of_reduction
     (σ : W.FunctionField ≃ₐ[F] W.FunctionField) (P Q : W.Point)
     {A : (W⁄W.FunctionField).toAffine.Point}

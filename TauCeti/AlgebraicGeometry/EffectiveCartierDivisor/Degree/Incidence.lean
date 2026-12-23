@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Rank
 
+set_option doc.verso true
+
 /-!
 # Incidence of relative effective Cartier divisors of equal degree
 
@@ -32,10 +34,10 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X S : Scheme.{u}} {I J : X.IdealSheafData} {f : X ⟶ S}
 
-/-- If `I` is a proper relative effective Cartier divisor on a relative curve and `J` is a
-relative effective Cartier divisor with the same rank function, containment of their ideal
-sheaves is equivalent to equality. No properness assumption on `J` is needed: the containment
-puts its closed subscheme inside that of `I`. -/
+/-- If {lean}`I` is a proper relative effective Cartier divisor on a relative curve and {lean}`J` is
+a relative effective Cartier divisor with the same rank function, containment of their ideal sheaves
+is equivalent to equality. No properness assumption on {lean}`J` is needed: the containment puts its
+closed subscheme inside that of {lean}`I`. -/
 theorem IsRelativeEffectiveCartier.le_iff_eq_of_finrank_eq
     [LocallyOfFiniteType f] [TauCeti.AlgebraicGeometry.RelativeDimensionLE 1 f]
     [IsProper (I.subschemeι ≫ f)]

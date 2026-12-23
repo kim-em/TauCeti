@@ -8,56 +8,73 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 public import Mathlib.RingTheory.Localization.NumDen
 import Mathlib.RingTheory.Localization.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denominators of points on a Weierstrass curve over a unique factorization domain
 
-Let `R` be a unique factorization domain with fraction field `K` and let `W : WeierstrassCurve R`
-have coefficients in `R`. Writing a `K`-point of `W` as a pair of reduced fractions
-`x = num x / den x` and `y = num y / den y` (Mathlib's `IsFractionRing.num` and
-`IsFractionRing.den`), the Weierstrass equation forces the denominator of the `x`-coordinate to
-be **powerful**: a prime dividing it divides it at least twice. In particular `den x` is never a
-prime element, and a squarefree bound on `den x` — the kind the rational root theorem supplies in
-the Nagell–Lutz integrality argument — forces it to be a unit.
+Let $`R` be a unique factorization domain with fraction field $`K` and let $`W` (a
+{name}`WeierstrassCurve` over $`R`) have coefficients in $`R`. Writing a $`K`-point of $`W` as a
+pair of reduced fractions $`x = \operatorname{num}(x) / \operatorname{den}(x)` and
+$`y = \operatorname{num}(y) / \operatorname{den}(y)` (Mathlib's {name}`IsFractionRing.num` and
+{name}`IsFractionRing.den`), the Weierstrass equation forces the denominator of the $`x`-coordinate
+to be *powerful*: a prime dividing it divides it at least twice. In particular
+$`\operatorname{den}(x)` is never a prime element, and a squarefree bound on
+$`\operatorname{den}(x)` — the kind the rational root theorem supplies in the Nagell–Lutz
+integrality argument — forces it to be a unit.
 
-This is weaker than the classical statement for a short model `y² = x³ + Ax + B` over `ℤ`, that
-`den x = d²` and `den y = d³` for some `d`: that needs each `q`-adic valuation of `den x` to be
-*even*, not merely at least `2`. For a short model that parity follows from comparing valuations
-across `y² = x³ + Ax + B`; no such argument is carried out here, and the statement below is the
-weaker one the Nagell–Lutz route consumes.
+This is weaker than the classical statement for a short model $`y^2 = x^3 + Ax + B` over
+$`\mathbb{Z}`, that $`\operatorname{den}(x) = d^2` and $`\operatorname{den}(y) = d^3` for some $`d`:
+that needs each $`q`-adic valuation of $`\operatorname{den}(x)` to be _even_, not merely at least
+$`2`. For a short model that parity follows from comparing valuations across $`y^2 = x^3 + Ax + B`;
+no such argument is carried out here, and the statement below is the weaker one the Nagell–Lutz
+route consumes.
 
 The proof is a descent in three steps. Clearing denominators in the Weierstrass equation gives an
-identity in `R`; if a prime `q` divides `den x` exactly once, then dividing that identity by
-successive powers of `q` forces `q ^ 2 ∣ den y` and then `q ∣ num y` — contradicting the reducedness
-of `y`.
+identity in $`R`; if a prime $`q` divides $`\operatorname{den}(x)` exactly once, then dividing that
+identity by successive powers of $`q` forces $`q^2 \mid \operatorname{den}(y)` and then
+$`q \mid \operatorname{num}(y)` — contradicting the reducedness of $`y`.
 
 ## Main results
 
-* `WeierstrassCurve.sq_dvd_den_of_prime_of_dvd`: a prime dividing the denominator of the
-  `x`-coordinate of a point divides it at least twice.
-* `WeierstrassCurve.not_prime_den`: the denominator of the `x`-coordinate of a point is
+* {forward}`WeierstrassCurve.sq_dvd_den_of_prime_of_dvd`: a prime dividing the denominator of the
+  $`x`-coordinate of a point divides it at least twice.
+* {forward}`WeierstrassCurve.not_prime_den`: the denominator of the $`x`-coordinate of a point is
   not a prime element.
-* `WeierstrassCurve.isUnit_den_of_dvd_squarefree`: a squarefree bound on that denominator
+* {forward}`WeierstrassCurve.isUnit_den_of_dvd_squarefree`: a squarefree bound on that denominator
   forces it to be a unit.
-* `WeierstrassCurve.den_eq_one_of_dvd_squarefree`: the same over `ℤ`, where it says the
-  rational `x`-coordinate is an integer — the conclusion the rational root theorem feeds into.
+* {forward}`WeierstrassCurve.den_eq_one_of_dvd_squarefree`: the same over $`\mathbb{Z}`, where it
+  says the rational $`x`-coordinate is an integer — the conclusion the rational root theorem feeds
+  into.
 
 This is the denominator input to the Nagell–Lutz integrality theorem. No torsion hypothesis is
 needed here: the statements hold for every point.
 
 ## Provenance
 
-Ported from the AINTLIB `NagellLutz` project (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), at
-`dev/modular-curves @ 9fec8eba7652`: the descent follows
-`LutzNagell/LutzNagellTheorem/PIDDenominators.lean`
-(`den_no_simple_prime_factor_of_on_curve`, `den_not_prime_of_on_curve`) and its positive restatement
-`den_powerful_of_on_curve` in `LutzNagell/LutzNagellTheorem/PIDMain.lean`.
+Ported from the AINTLIB NagellLutz project ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), at
+[dev/modular-curves @ 9fec8eba7652][AINTLIB-9fec8eb]: the descent follows
+[LutzNagell/LutzNagellTheorem/PIDDenominators.lean][PIDDenominators] (the source's lemma that the
+denominator of a point on the curve has no simple prime factor, the source's lemma that the
+denominator of a point on the curve is not prime) and its positive restatement the source's lemma
+that the denominator of a point on the curve is powerful in
+[LutzNagell/LutzNagellTheorem/PIDMain.lean][PIDMain].
 
-The `ℚ`/`ℤ` conclusion follows `LutzNagell/LutzNagellTheorem/GeneralDenominators.lean`,
-declaration `den_ne_prime_of_on_general_curve`. That source states the prime-denominator
-exclusion — extra hypothesis `x.den = p` for a prime `p`, conclusion `False` — and names the
-divisibility consequence in its docstring without stating it; `den_eq_one_of_dvd_squarefree` is
-that consequence, with a squarefree bound in place of a prime one.
+The $`\mathbb{Q}`/$`\mathbb{Z}` conclusion follows
+[LutzNagell/LutzNagellTheorem/GeneralDenominators.lean][GeneralDenominators], declaration the
+source's lemma excluding a prime denominator for a point on a general curve. That source states the
+prime-denominator exclusion — extra hypothesis $`\operatorname{den}(x) = p` for a prime $`p`,
+conclusion {name}`False` — and names the divisibility consequence in its docstring without stating
+it; {forward (full := WeierstrassCurve.den_eq_one_of_dvd_squarefree)}`den_eq_one_of_dvd_squarefree`
+is that consequence, with a squarefree bound in place of a prime one.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-9fec8eb]: https://github.com/CBirkbeck/AINTLIB/tree/9fec8eba76523ac2fdd532b11bb34eec367a43e1
+[PIDDenominators]: https://github.com/CBirkbeck/AINTLIB/blob/9fec8eba76523ac2fdd532b11bb34eec367a43e1/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDDenominators.lean
+[PIDMain]: https://github.com/CBirkbeck/AINTLIB/blob/9fec8eba76523ac2fdd532b11bb34eec367a43e1/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean
+[GeneralDenominators]: https://github.com/CBirkbeck/AINTLIB/blob/9fec8eba76523ac2fdd532b11bb34eec367a43e1/projects/NagellLutz/LutzNagell/LutzNagellTheorem/GeneralDenominators.lean
 -/
 
 public section
@@ -73,10 +90,10 @@ variable {R : Type*} [CommRing R] [NoZeroDivisors R]
 /-- The descent behind the powerful-denominator theorem, over a commutative ring without zero
 divisors — no fraction field, no curve.
 
-The hypothesis is the Weierstrass equation of the point `(α / (q * u), γ / e)` with denominators
-cleared, the cubic in the numerator of the `x`-coordinate split as `α ^ 3 + q * c`. Dividing by
-`q ^ 2` and then by `q` in turn shows `q ^ 2 ∣ e` and then `q ∣ γ`, so `γ / e` is not in lowest
-terms. -/
+The hypothesis is the Weierstrass equation of the point $`(\alpha / (q \cdot u), \gamma / e)` with
+denominators cleared, the cubic in the numerator of the $`x`-coordinate split as
+$`\alpha^3 + q \cdot c`. Dividing by $`q^2` and then by {lean}`q` in turn shows $`q^2 \mid e` and
+then $`q \mid \gamma`, so $`\gamma / e` is not in lowest terms. -/
 private lemma not_isRelPrime_of_cleared_equation
     {q u γ e α c A B : R} (hq : Prime q)
     (hu : ¬q ∣ u) (hα : ¬q ∣ α) (h : γ ^ 2 * (q * u) ^ 3 + A * (q * u) ^ 2 * e
@@ -113,7 +130,7 @@ variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 variable (W : WeierstrassCurve R) {x y : K} {q : R}
 
 /-- The Weierstrass equation with the denominators of the two coordinates cleared: an identity
-in `R` between the numerators and denominators of a `K`-point. -/
+in {lean}`R` between the numerators and denominators of a {lean}`K`-point. -/
 private lemma num_den_equation
     (h : (W.baseChange K).toAffine.Equation x y) :
     num R y ^ 2 * (den R x : R) ^ 3 + W.a₁ * num R x * num R y * (den R x : R) ^ 2 * (den R y : R)
@@ -129,10 +146,11 @@ private lemma num_den_equation
   field_simp at h ⊢
   linear_combination h
 
-/-- **The denominator of the `x`-coordinate of a point is powerful.**
+/-- *The denominator of the {lean}`x`-coordinate of a point is powerful.*
 
-If `(x, y)` is a point of `W` over the fraction field `K` of a unique factorization domain `R`,
-then a prime of `R` dividing the denominator of `x` divides it at least twice. -/
+If $`(x, y)` is a point of {lean}`W` over the fraction field {lean}`K` of a unique factorization
+domain {lean}`R`, then a prime of {lean}`R` dividing the denominator of {lean}`x` divides it at
+least twice. -/
 theorem sq_dvd_den_of_prime_of_dvd
     (h : (W.baseChange K).toAffine.Equation x y) (hq : Prime q)
     (hqd : q ∣ (den R x : R)) : q ^ 2 ∣ (den R x : R) := by
@@ -151,9 +169,9 @@ theorem sq_dvd_den_of_prime_of_dvd
     linear_combination key
   exact not_isRelPrime_of_cleared_equation hq hu' hα hcl (num_den_reduced R y)
 
-/-- **A squarefree bound on the denominator forces it to be a unit.**
+/-- *A squarefree bound on the denominator forces it to be a unit.*
 
-A prime dividing the denominator divides it twice (`sq_dvd_den_of_prime_of_dvd`), so it would
+A prime dividing the denominator divides it twice ({name}`sq_dvd_den_of_prime_of_dvd`), so it would
 divide any bound twice as well; a squarefree bound admits no such prime, leaving the denominator
 without prime factors. -/
 theorem isUnit_den_of_dvd_squarefree
@@ -163,10 +181,10 @@ theorem isUnit_den_of_dvd_squarefree
   obtain ⟨q, hq, hqd⟩ := WfDvdMonoid.exists_irreducible_factor hnu (nonZeroDivisors.coe_ne_zero _)
   exact hq.not_isUnit <| hsf q <| (sq q ▸ W.sq_dvd_den_of_prime_of_dvd h hq.prime hqd).trans hdvd
 
-/-- **The denominator of the `x`-coordinate of a point is not prime.**
+/-- *The denominator of the {lean}`x`-coordinate of a point is not prime.*
 
-The Nagell–Lutz form of `WeierstrassCurve.sq_dvd_den_of_prime_of_dvd`: a prime element is
-not divisible by its own square, so it cannot be the denominator of the `x`-coordinate of a
+The Nagell–Lutz form of {name}`WeierstrassCurve.sq_dvd_den_of_prime_of_dvd`: a prime element is
+not divisible by its own square, so it cannot be the denominator of the {lean}`x`-coordinate of a
 point. -/
 theorem not_prime_den (h : (W.baseChange K).toAffine.Equation x y) :
     ¬Prime (den R x : R) := fun hp ↦
@@ -175,13 +193,13 @@ theorem not_prime_den (h : (W.baseChange K).toAffine.Equation x y) :
 
 end
 
-/-- **A rational point whose `x`-denominator divides a squarefree number has an integral
-`x`-coordinate.**
+/-- *A rational point whose {lean}`x`-denominator divides a squarefree number has an integral
+{lean}`x`-coordinate.*
 
-The `ℚ`/`ℤ` form of `isUnit_den_of_dvd_squarefree`, the shape the Nagell–Lutz integrality
-argument takes over `ℚ`: the rational root theorem bounds `x.den`, and a squarefree bound leaves the
-denominator a unit, hence `1`. Over `ℤ` the ring-theoretic denominator and the numeral agree up
-to sign (`Rat.isFractionRingDen`). -/
+The $`\mathbb{Q}`/$`\mathbb{Z}` form of {name}`isUnit_den_of_dvd_squarefree`, the shape the
+Nagell–Lutz integrality argument takes over $`\mathbb{Q}`: the rational root theorem bounds
+{lean}`x.den`, and a squarefree bound leaves the denominator a unit, hence $`1`. Over $`\mathbb{Z}`
+the ring-theoretic denominator and the numeral agree up to sign ({name}`Rat.isFractionRingDen`). -/
 theorem den_eq_one_of_dvd_squarefree
     {W : WeierstrassCurve ℤ} {x y : ℚ}
     (h : (W.baseChange ℚ).toAffine.Equation x y) {m : ℕ} (hsf : Squarefree m)

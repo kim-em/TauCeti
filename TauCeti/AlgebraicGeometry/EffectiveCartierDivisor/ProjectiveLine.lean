@@ -9,16 +9,18 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.AffineLine
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.OpenChart
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Points
 
+set_option doc.verso true
+
 /-!
 # Coefficient charts for divisors on the projective line
 
-Over an affine base, a degree-`n` relative effective Cartier divisor supported in a
+Over an affine base, a degree-$`n` relative effective Cartier divisor supported in a
 standard affine chart of the projective line is given by a unique monic equation in
 that chart.
 
 ## References
 
-* The Stacks Project, *Hilbert scheme of points*, Tag 0B9A.
+* The Stacks Project, _Hilbert scheme of points_, Tag 0B9A.
 -/
 
 public section
@@ -31,8 +33,8 @@ namespace TauCeti.AlgebraicGeometry.projectiveLine
 
 variable (R : Type u) [CommRing R]
 
-/-- The lower coefficients of a monic polynomial of degree `n` parameterize the finite relative
-effective Cartier divisors of rank `n` supported in the indicated standard chart. -/
+/-- The lower coefficients of a monic polynomial of degree {lean}`n` parameterize the finite
+relative effective Cartier divisors of rank {lean}`n` supported in the indicated standard chart. -/
 noncomputable def coeffEquivDivisorInChart (i : Fin 2) (n : ℕ) :
     (Fin n → R) ≃ {D : (projectiveLine R).IdealSheafData //
       D.IsRelativeEffectiveCartier (projectiveLine R ↘ Spec (.of R)) ∧

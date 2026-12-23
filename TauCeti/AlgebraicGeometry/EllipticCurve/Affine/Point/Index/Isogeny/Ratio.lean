@@ -16,18 +16,21 @@ import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 import Mathlib.Algebra.BigOperators.Finprod
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product of local Kummer ratios
 
-For an isogeny `φ : E₁ → E₂` over a fraction field `K`, its finite local Kummer ratio at `v` is
-`[E₂(K_v) : φ E₁(K_v)] / #E₁(K_v)[φ]`. It is positive when the residue field is finite and the
-degree is nonzero in the base Dedekind domain. With finite residue fields and degree nonzero
-in `K`, the factors are one almost everywhere.
+For an isogeny $`\varphi : E_1 \to E_2` over a fraction field $`K`, its finite local Kummer ratio at
+$`v` is $`[E_2(K_v) : \varphi E_1(K_v)] / \#E_1(K_v)[\varphi]`. It is positive when the residue
+field is finite and the degree is nonzero in the base Dedekind domain. With finite residue fields
+and degree nonzero in $`K`, the factors are one almost everywhere.
 
-Over `ℚ`, the product including the real factor is a positive rational number,
-`TauCeti.Isogeny.kummerRatioProduct`. This is the local product that enters the global Selmer
-ratio formula, not the Kummer ratio on global rational points. No equality with orders of
+Over $`\mathbb{Q}`, the product including the real factor is a positive rational number,
+{forward}`TauCeti.Isogeny.kummerRatioProduct`. This is the local product that enters the global
+Selmer ratio formula, not the Kummer ratio on global rational points. No equality with orders of
 global Selmer groups is asserted here.
 
 The product is multiplicative under composition. This follows from the kernel–cokernel
@@ -36,15 +39,16 @@ differentials, or embeddings of separable closures. A finite set containing the 
 factors computes the product exactly.
 
 The local ratios only depend on the completions up to isomorphism. So the product is also the
-finitary product, over all places `v` of `ℚ`, of the Kummer ratios over Mathlib's completions
-`ℚ_v` (`TauCeti.Isogeny.kummerRatioProduct_eq_finprod_place`). Families of local conditions over
-all places, such as those of the Selmer groups of `φ`, are indexed in that way.
+finitary product, over all places $`v` of $`\mathbb{Q}`, of the Kummer ratios over Mathlib's
+completions $`\mathbb{Q}_v` ({forward}`TauCeti.Isogeny.kummerRatioProduct_eq_finprod_place`).
+Families of local conditions over all places, such as those of the Selmer groups of $`\varphi`, are
+indexed in that way.
 
 ## References
 
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
-* E. F. Schaefer, *Class groups and Selmer groups*, J. Number Theory 56 (1996), §3.
+* E. F. Schaefer, _Class groups and Selmer groups_, J. Number Theory 56 (1996), §3.
 -/
 
 public noncomputable section
@@ -92,10 +96,10 @@ theorem finiteKummerRatio_pos (φ : Isogeny W₁.toAffine W₂.toAffine)
   rw [finiteKummerRatio_def]
   exact kummerRatio_pos _
 
-/-- The finite local factor is one when the residue field `R ⧸ v.asIdeal` is finite,
-`W₁` and `W₂` themselves have elliptic integral models over `𝒪[v.adicCompletion K]`, and
-`v` does not divide the degree. The integral-model hypotheses concern the given equations,
-not equations obtained by a change of variables. -/
+/-- The finite local factor is one when the residue field {lean}`R ⧸ v.asIdeal` is finite,
+{lean}`W₁` and {lean}`W₂` themselves have elliptic integral models over
+{lean}`𝒪[v.adicCompletion K]`, and {lean}`v` does not divide the degree. The integral-model
+hypotheses concern the given equations, not equations obtained by a change of variables. -/
 theorem finiteKummerRatio_eq_one_of_isElliptic_integralModel
     (φ : Isogeny W₁.toAffine W₂.toAffine) (v : HeightOneSpectrum R)
     [Finite (R ⧸ v.asIdeal)] [Algebra K (v.adicCompletion K)]
@@ -119,7 +123,7 @@ theorem finiteKummerRatio_eq_one_of_isElliptic_integralModel
   rw [finiteKummerRatio_def, kummerRatio_def, heq,
     div_self (Nat.cast_ne_zero.mpr Nat.card_pos.ne')]
 
-/-- With finite residue fields and degree nonzero in `K`, only finitely many finite primes
+/-- With finite residue fields and degree nonzero in {lean}`K`, only finitely many finite primes
 have nontrivial local Kummer factor. -/
 theorem hasFiniteMulSupport_finiteKummerRatio [Ring.HasFiniteQuotients R]
     (φ : Isogeny W₁.toAffine W₂.toAffine) (hφ : (φ.degree : K) ≠ 0) :
@@ -159,9 +163,10 @@ theorem finiteKummerRatio_variableChangeIsogeny (C : VariableChange K)
     (variableChangeIsogeny C h).finiteKummerRatio v = 1 :=
   finiteKummerRatio_eq_one_of_degree_eq_one _ v (degree_variableChangeIsogeny C h)
 
-/-- **The finite local Kummer ratio depends only on the place of `K`**: if `e : R ≃+* R'` is an
-isomorphism of Dedekind domains with fraction field `K`, compatible with the maps to `K`, then
-the local ratio at a height one prime `v` of `R` equals the one at its image in `R'`. -/
+/-- *The finite local Kummer ratio depends only on the place of {lean}`K`*: if {lean}`e : R ≃+* R'`
+is an isomorphism of Dedekind domains with fraction field {lean}`K`, compatible with the maps to
+{lean}`K`, then the local ratio at a height one prime {lean}`v` of {lean}`R` equals the one at its
+image in {lean}`R'`. -/
 theorem finiteKummerRatio_equivOfRingEquiv {R' : Type*} [CommRing R'] [IsDedekindDomain R']
     [Algebra R' K] [IsFractionRing R' K] (e : R ≃+* R')
     (he : ∀ r, algebraMap R' K (e r) = algebraMap R K r)
@@ -187,13 +192,13 @@ section Rational
 
 variable {W₁ W₂ W₃ : WeierstrassCurve ℚ} [W₁.IsElliptic] [W₂.IsElliptic] [W₃.IsElliptic]
 
-/-- Finite local Kummer ratios over `ℚ` are positive at every finite prime. -/
+/-- Finite local Kummer ratios over $`\mathbb{Q}` are positive at every finite prime. -/
 theorem finiteKummerRatio_pos_rat (φ : Isogeny W₁.toAffine W₂.toAffine)
     (v : HeightOneSpectrum ℤ) : 0 < φ.finiteKummerRatio v := by
   have : Finite (ℤ ⧸ v.asIdeal) := Ring.HasFiniteQuotients.finiteQuotient v.ne_bot
   exact φ.finiteKummerRatio_pos v (Nat.cast_ne_zero.mpr φ.degree_pos.ne')
 
-/-- Only finitely many finite primes have nontrivial local Kummer factor over `ℚ`. -/
+/-- Only finitely many finite primes have nontrivial local Kummer factor over $`\mathbb{Q}`. -/
 theorem hasFiniteMulSupport_finiteKummerRatio_rat (φ : Isogeny W₁.toAffine W₂.toAffine) :
     (φ.finiteKummerRatio (R := ℤ)).HasFiniteMulSupport :=
   φ.hasFiniteMulSupport_finiteKummerRatio (Nat.cast_ne_zero.mpr φ.degree_pos.ne')
@@ -202,7 +207,7 @@ theorem hasFiniteMulSupport_finiteKummerRatio_rat (φ : Isogeny W₁.toAffine W�
 def realKummerRatio (φ : Isogeny W₁.toAffine W₂.toAffine) : ℚ :=
   (φ.map (algebraMap ℚ ℝ)).kummerRatio
 
-/-- The real local ratio is the Kummer ratio after base change to `ℝ`. -/
+/-- The real local ratio is the Kummer ratio after base change to $`\mathbb{R}`. -/
 theorem realKummerRatio_def (φ : Isogeny W₁.toAffine W₂.toAffine) :
     φ.realKummerRatio = (φ.map (algebraMap ℚ ℝ)).kummerRatio :=
   (rfl)
@@ -242,9 +247,9 @@ theorem realKummerRatio_variableChangeIsogeny (C : VariableChange ℚ)
     (variableChangeIsogeny C h).realKummerRatio = 1 :=
   realKummerRatio_eq_one_of_degree_eq_one _ (degree_variableChangeIsogeny C h)
 
-/-- **The real local Kummer ratio is the Kummer ratio at the infinite place of `ℚ`**: it may be
-computed over Mathlib's completion `w.Completion` of `ℚ` at its infinite place `w` instead of
-over `ℝ`. -/
+/-- *The real local Kummer ratio is the Kummer ratio at the infinite place of $`\mathbb{Q}`*: it may
+be computed over Mathlib's completion {lean}`w.Completion` of $`\mathbb{Q}` at its infinite place
+{lean}`w` instead of over $`\mathbb{R}`. -/
 theorem realKummerRatio_eq_kummerRatio_baseChange_completion
     (φ : Isogeny W₁.toAffine W₂.toAffine) (w : InfinitePlace ℚ) :
     φ.realKummerRatio = (φ.baseChange w.Completion).kummerRatio := by
@@ -272,10 +277,11 @@ theorem kummerRatioProduct_eq_mul_prod (φ : Isogeny W₁.toAffine W₂.toAffine
   rw [kummerRatioProduct_def, finprod_eq_prod_of_mulSupport_subset]
   exact fun v hv => by_contra fun h => hv (hS v h)
 
-/-- **The product of local Kummer ratios over all places of `ℚ`**: `φ.kummerRatioProduct` is the
-finitary product, over the finite and infinite places `v` of `ℚ`, of the Kummer ratios
-`[E₂(ℚ_v) : φ E₁(ℚ_v)] / #E₁(ℚ_v)[φ]` over the completions `ℚ_v` of
-`TauCeti.GlobalNumberFields.Place.Completion`. -/
+/-- *The product of local Kummer ratios over all places of $`\mathbb{Q}`*:
+{lean}`φ.kummerRatioProduct` is the finitary product, over the finite and infinite places $`v` of
+$`\mathbb{Q}`, of the Kummer ratios
+$`[E_2(\mathbb{Q}_v) : \varphi E_1(\mathbb{Q}_v)] / \#E_1(\mathbb{Q}_v)[\varphi]` over the
+completions $`\mathbb{Q}_v` of {name}`TauCeti.GlobalNumberFields.Place.Completion`. -/
 theorem kummerRatioProduct_eq_finprod_place (φ : Isogeny W₁.toAffine W₂.toAffine) :
     φ.kummerRatioProduct =
       ∏ᶠ v : GlobalNumberFields.Place ℚ, (φ.baseChange v.Completion).kummerRatio := by
@@ -302,7 +308,7 @@ theorem kummerRatioProduct_eq_finprod_place (φ : Isogeny W₁.toAffine W₂.toA
   exact congrArg (· * _) (finprod_congr fun v ↦
     (φ.finiteKummerRatio_equivOfRingEquiv _ (fun r ↦ by simp) v).symm)
 
-/-- The product of local Kummer ratios over `ℚ` is positive. -/
+/-- The product of local Kummer ratios over $`\mathbb{Q}` is positive. -/
 theorem kummerRatioProduct_pos (φ : Isogeny W₁.toAffine W₂.toAffine) :
     0 < φ.kummerRatioProduct := by
   classical

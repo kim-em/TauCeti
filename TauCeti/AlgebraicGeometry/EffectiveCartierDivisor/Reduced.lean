@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.Scheme.Stalk.Specializes
 import TauCeti.RingTheory.DiscreteValuationRing.IntegrallyClosed
 import TauCeti.RingTheory.DiscreteValuationRing.Length
 
+set_option doc.verso true
+
 /-!
 # Reduced principal divisors on locally factorial schemes
 
@@ -22,8 +24,8 @@ turns multiplicity-one components of a special fibre into a reduced scheme-theor
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 6.11, locally factorial schemes.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1, multiplicities of fibres.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 6.11, locally factorial schemes.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1, multiplicities of fibres.
 -/
 
 public section

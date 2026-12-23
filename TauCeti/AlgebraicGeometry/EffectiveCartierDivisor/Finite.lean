@@ -16,61 +16,65 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Dimension
 import TauCeti.AlgebraicGeometry.IdealSheaf.Over
 import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 import TauCeti.Topology.NoetherianSpace.ClosedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of relative effective Cartier divisors on relative curves
 
-Let `f : X ⟶ S` be locally of finite type with fibres of dimension at most one, for instance a
-smooth relative curve, and let `D` be a relative effective Cartier divisor on `X` over `S`. Then
-`D ⟶ S` is locally quasi-finite. By Zariski's main theorem, `D` is therefore finite over `S`
-exactly when it is proper over `S`; in particular every relative effective Cartier divisor on a
-proper relative curve is finite over the base. Finiteness is thus a consequence of properness and
-not part of the definition of a relative effective Cartier divisor.
+Let $`f : X \longrightarrow S` be locally of finite type with fibres of dimension at most one, for
+instance a smooth relative curve, and let $`D` be a relative effective Cartier divisor on $`X` over
+$`S`. Then $`D \longrightarrow S` is locally quasi-finite. By Zariski's main theorem, $`D` is
+therefore finite over $`S` exactly when it is proper over $`S`; in particular every relative
+effective Cartier divisor on a proper relative curve is finite over the base. Finiteness is thus a
+consequence of properness and not part of the definition of a relative effective Cartier divisor.
 
-A finite relative effective Cartier divisor is flat over `S` by definition, and locally of finite
-presentation over `S` when `X` is, so it is finite locally free over `S`. Its degree is the locally
-constant rank `Scheme.Hom.finrank` of `D ⟶ S`.
+A finite relative effective Cartier divisor is flat over $`S` by definition, and locally of finite
+presentation over $`S` when $`X` is, so it is finite locally free over $`S`. Its degree is the
+locally constant rank {name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank` of
+$`D \longrightarrow S`.
 
 The fibrewise input is absolute: on a locally Noetherian scheme of dimension at most one, an
-effective Cartier divisor is locally Artinian. Locally its ring is `R ⧸ (a)` for a Noetherian ring
-`R` of dimension at most one and a nonzerodivisor `a`, and `dim R ⧸ (a) + 1 ≤ dim R`. The fibre
-of `D` over a point `s` of `S` is the divisor on the fibre `X_s` obtained by base change, which is
-again effective Cartier because `D` is flat over `S`, so it is discrete and `D ⟶ S` has discrete
-fibres.
+effective Cartier divisor is locally Artinian. Locally its ring is $`R / (a)` for a Noetherian ring
+$`R` of dimension at most one and a nonzerodivisor $`a`, and $`\dim R / (a) + 1 \le \dim R`. The
+fibre of $`D` over a point $`s` of $`S` is the divisor on the fibre $`X_s` obtained by base change,
+which is again effective Cartier because $`D` is flat over $`S`, so it is discrete and
+$`D \longrightarrow S` has discrete fibres.
 
 Conversely, Krull's principal ideal theorem bounds the dimension of the ambient local rings along a
-locally Artinian divisor, such as one finite over a field: at a point of `D`, the local ring
-`𝒪_{X,x}` modulo the local equation of `D` is the Artinian ring `𝒪_{D,x}`, so `dim 𝒪_{X,x} ≤ 1`
-when `𝒪_{X,x}` is Noetherian.
+locally Artinian divisor, such as one finite over a field: at a point of $`D`, the local ring
+$`\mathcal{O}_{X,x}` modulo the local equation of $`D` is the Artinian ring $`\mathcal{O}_{D,x}`, so
+$`\dim \mathcal{O}_{X,x} \le 1` when $`\mathcal{O}_{X,x}` is Noetherian.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.isLocallyArtinian_subscheme`: an
-  effective Cartier divisor on a locally Noetherian scheme of dimension at most one is locally
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.isLocallyArtinian_subscheme`:
+  an effective Cartier divisor on a locally Noetherian scheme of dimension at most one is locally
   Artinian.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.krullDimLE_one_stalk`: conversely,
-  along a locally Artinian effective Cartier divisor the Noetherian local rings have dimension at
-  most one.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.locallyQuasiFinite`: a
-  relative effective Cartier divisor on a morphism locally of finite type of relative dimension at
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.krullDimLE_one_stalk`:
+  conversely, along a locally Artinian effective Cartier divisor the Noetherian local rings have
+  dimension at most one.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.locallyQuasiFinite`:
+  a relative effective Cartier divisor on a morphism locally of finite type of relative dimension at
   most one is locally quasi-finite over the base.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.isFinite_iff_isProper`: such
-  a divisor is finite over the base if and only if it is proper over the base.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.isFinite`: on a proper
-  morphism of relative dimension at most one, every relative effective Cartier divisor is finite
-  over the base.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.isFinite_subschemeι_comp`: on a
-  proper curve over a field, every effective Cartier divisor is finite over the field.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.isLocallyConstant_finrank`:
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.isFinite_iff_isProper`:
+  such a divisor is finite over the base if and only if it is proper over the base.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.isFinite`: on a
+  proper morphism of relative dimension at most one, every relative effective Cartier divisor is
+  finite over the base.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.isFinite_subschemeι_comp`: on
+  a proper curve over a field, every effective Cartier divisor is finite over the field.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.isLocallyConstant_finrank`:
   the degree of a proper relative effective Cartier divisor on a morphism locally of finite
   presentation of relative dimension at most one is locally constant on the base.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.2.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.2.
 * [Stacks Project, Tag 02LS](https://stacks.math.columbia.edu/tag/02LS): a morphism is finite if
   and only if it is proper and locally quasi-finite, Mathlib's
-  `AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite`.
+  {name}`AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite`.
 -/
 
 public section
@@ -83,7 +87,7 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X S : Scheme.{u}} {I : X.IdealSheafData}
 
-/-- **An effective Cartier divisor on a curve is zero-dimensional.** On a locally Noetherian
+/-- *An effective Cartier divisor on a curve is zero-dimensional.* On a locally Noetherian
 scheme of dimension at most one, the closed subscheme of an effective Cartier divisor is locally
 Artinian, so in particular it is a discrete topological space. -/
 theorem IsEffectiveCartier.isLocallyArtinian_subscheme [IsLocallyNoetherian X]
@@ -115,11 +119,11 @@ theorem IsEffectiveCartier.isLocallyArtinian_subscheme [IsLocallyNoetherian X]
     exact ENat.WithBot.add_le_add_natCast_right_iff (c := 1).mp (mod_cast hquot.trans hdim)
   exact (I.subschemeObjIso U).commRingCatIsoToRingEquiv.symm.surjective.isArtinianRing
 
-/-- **Local rings along a zero-dimensional divisor have dimension at most one.** Let `D = V(I)` be
-an effective Cartier divisor on `X` whose closed subscheme is locally Artinian, for instance
-because it is finite over a field. At a point `x` of `D` where `𝒪_{X,x}` is Noetherian, Krull's
-principal ideal theorem gives `dim 𝒪_{X,x} ≤ 1`: modulo the local equation of `D` it is the Artinian
-local ring `𝒪_{D,x}`. -/
+/-- *Local rings along a zero-dimensional divisor have dimension at most one.* Let $`D = V(I)` be an
+effective Cartier divisor on {lean}`X` whose closed subscheme is locally Artinian, for instance
+because it is finite over a field. At a point {lean}`x` of $`D` where $`\mathcal{O}_{X,x}` is
+Noetherian, Krull's principal ideal theorem gives $`\dim \mathcal{O}_{X,x} \le 1`: modulo the local
+equation of $`D` it is the Artinian local ring $`\mathcal{O}_{D,x}`. -/
 theorem IsEffectiveCartier.krullDimLE_one_stalk (hI : I.IsEffectiveCartier)
     [IsLocallyArtinian I.subscheme] {x : X} [IsNoetherianRing (X.presheaf.stalk x)]
     (hx : x ∈ I.support) : Ring.KrullDimLE 1 (X.presheaf.stalk x) := by
@@ -148,10 +152,10 @@ theorem IsEffectiveCartier.krullDimLE_one_stalk (hI : I.IsEffectiveCartier)
   have h0 : ringKrullDim (I.subscheme.presheaf.stalk z) ≤ 0 := Ring.krullDimLE_iff.mp inferInstance
   exact Ring.krullDimLE_iff.mpr (h.trans (by simpa using add_le_add_left h0 1))
 
-/-- **Relative effective Cartier divisors on relative curves are locally quasi-finite.** If
-`f : X ⟶ S` is locally of finite type with fibres of dimension at most one, then the closed
-subscheme of a relative effective Cartier divisor on `X` over `S` is locally quasi-finite over
-`S`. -/
+/-- *Relative effective Cartier divisors on relative curves are locally quasi-finite.* If
+$`f : X \longrightarrow S` is locally of finite type with fibres of dimension at most one, then the
+closed subscheme of a relative effective Cartier divisor on {lean}`X` over {lean}`S` is locally
+quasi-finite over {lean}`S`. -/
 theorem IsRelativeEffectiveCartier.locallyQuasiFinite {f : X ⟶ S} [LocallyOfFiniteType f]
     [TauCeti.AlgebraicGeometry.RelativeDimensionLE 1 f] (hI : I.IsRelativeEffectiveCartier f) :
     LocallyQuasiFinite (I.subschemeι ≫ f) := by
@@ -176,28 +180,29 @@ theorem IsRelativeEffectiveCartier.locallyQuasiFinite {f : X ⟶ S} [LocallyOfFi
   exact locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mpr fun _ ↦
     IsDiscrete.univ.mono (Set.subset_univ _)
 
-/-- **A relative effective Cartier divisor on a relative curve is finite exactly when it is
-proper.** If `f : X ⟶ S` is locally of finite type with fibres of dimension at most one, then the
-closed subscheme of a relative effective Cartier divisor on `X` over `S` is finite over `S` if and
-only if it is proper over `S`. -/
+/-- *A relative effective Cartier divisor on a relative curve is finite exactly when it is proper.*
+If $`f : X \longrightarrow S` is locally of finite type with fibres of dimension at most one, then
+the closed subscheme of a relative effective Cartier divisor on {lean}`X` over {lean}`S` is finite
+over {lean}`S` if and only if it is proper over {lean}`S`. -/
 theorem IsRelativeEffectiveCartier.isFinite_iff_isProper {f : X ⟶ S} [LocallyOfFiniteType f]
     [TauCeti.AlgebraicGeometry.RelativeDimensionLE 1 f] (hI : I.IsRelativeEffectiveCartier f) :
     IsFinite (I.subschemeι ≫ f) ↔ IsProper (I.subschemeι ≫ f) := by
   have := hI.locallyQuasiFinite
   rw [IsFinite.iff_isProper_and_locallyQuasiFinite, and_iff_left this]
 
-/-- **Relative effective Cartier divisors on proper relative curves are finite.** If `f : X ⟶ S`
-is proper with fibres of dimension at most one, then the closed subscheme of every relative
-effective Cartier divisor on `X` over `S` is finite over `S`. -/
+/-- *Relative effective Cartier divisors on proper relative curves are finite.* If
+$`f : X \longrightarrow S` is proper with fibres of dimension at most one, then the closed subscheme
+of every relative effective Cartier divisor on {lean}`X` over {lean}`S` is finite over {lean}`S`. -/
 theorem IsRelativeEffectiveCartier.isFinite {f : X ⟶ S} [IsProper f]
     [TauCeti.AlgebraicGeometry.RelativeDimensionLE 1 f] (hI : I.IsRelativeEffectiveCartier f) :
     IsFinite (I.subschemeι ≫ f) :=
   hI.isFinite_iff_isProper.mpr inferInstance
 
-/-- **Effective Cartier divisors on proper curves over a field are finite.** If `S` is an integral
-scheme with a single point, for instance the spectrum of a field, and `f : X ⟶ S` is proper with
-fibres of dimension at most one, then the closed subscheme of every effective Cartier divisor on
-`X` is finite over `S`: over such a base every effective Cartier divisor is relative. -/
+/-- *Effective Cartier divisors on proper curves over a field are finite.* If {lean}`S` is an
+integral scheme with a single point, for instance the spectrum of a field, and
+$`f : X \longrightarrow S` is proper with fibres of dimension at most one, then the closed subscheme
+of every effective Cartier divisor on {lean}`X` is finite over {lean}`S`: over such a base every
+effective Cartier divisor is relative. -/
 theorem IsEffectiveCartier.isFinite_subschemeι_comp [Subsingleton S] [IsIntegral S] {f : X ⟶ S}
     [IsProper f] [TauCeti.AlgebraicGeometry.RelativeDimensionLE 1 f] (hI : I.IsEffectiveCartier) :
     IsFinite (I.subschemeι ≫ f) :=
@@ -233,11 +238,12 @@ theorem IsEffectiveCartier.isFinite_subschemeι_comp_of_relativeDimensionLE_one
 
 end Field
 
-/-- **The degree of a relative effective Cartier divisor is locally constant.** If
-`f : X ⟶ S` is locally of finite presentation with fibres of dimension at most one, and the closed
-subscheme of a relative effective Cartier divisor on `X` over `S` is proper over `S`, then that
-subscheme is finite locally free over `S`, and its rank `Scheme.Hom.finrank`, the degree of the
-divisor, is a locally constant function on `S`. -/
+/-- *The degree of a relative effective Cartier divisor is locally constant.* If
+$`f : X \longrightarrow S` is locally of finite presentation with fibres of dimension at most one,
+and the closed subscheme of a relative effective Cartier divisor on {lean}`X` over {lean}`S` is
+proper over {lean}`S`, then that subscheme is finite locally free over {lean}`S`, and its rank
+{name}`Scheme.Hom.finrank`, the degree of the divisor, is a locally constant function on {lean}`S`.
+-/
 theorem IsRelativeEffectiveCartier.isLocallyConstant_finrank {f : X ⟶ S}
     [LocallyOfFinitePresentation f] [TauCeti.AlgebraicGeometry.RelativeDimensionLE 1 f]
     [IsProper (I.subschemeι ≫ f)] (hI : I.IsRelativeEffectiveCartier f) :

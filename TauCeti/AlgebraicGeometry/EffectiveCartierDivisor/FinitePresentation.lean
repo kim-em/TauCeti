@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.FinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Finite presentation of effective Cartier divisors
 
@@ -22,7 +24,7 @@ locally free structure morphism.
 
 ## References
 
-* Stacks Project, *Divisors*, Effective Cartier divisors, Tag 01WQ.
+* Stacks Project, _Divisors_, Effective Cartier divisors, Tag 01WQ.
 -/
 
 public section
@@ -44,8 +46,8 @@ theorem locallyOfFinitePresentation_subschemeι_of_isEffectiveCartier (hI : I.Is
   obtain ⟨U, hx, a, -, hUa⟩ := (Scheme.IdealSheafData.isEffectiveCartier_iff I).mp hI x
   exact ⟨U, hx, a, hUa⟩
 
-/-- An effective Cartier divisor on a scheme locally of finite presentation over `S` is
-locally of finite presentation over `S`. -/
+/-- An effective Cartier divisor on a scheme locally of finite presentation over {lean}`S` is
+locally of finite presentation over {lean}`S`. -/
 theorem locallyOfFinitePresentation_subschemeι_comp_of_isEffectiveCartier
     (hI : I.IsEffectiveCartier) {f : X ⟶ S} [LocallyOfFinitePresentation f] :
     LocallyOfFinitePresentation (I.subschemeι ≫ f) := by

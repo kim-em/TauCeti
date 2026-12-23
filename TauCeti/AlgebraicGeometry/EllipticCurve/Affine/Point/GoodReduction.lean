@@ -10,45 +10,49 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.NonsingularRe
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Nonsingular
 -- Proof-only: over a local ring, a unimodular vector has a unit coordinate.
 import TauCeti.LinearAlgebra.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of points at good reduction
 
-Let `v` be a valuation on a field `F`, with valuation ring `O` and residue field `k`, and let `W` be
-a Weierstrass curve over `F` with an integral model `W_O` over `O` whose discriminant is a unit of
-`O`, so that `W` has good reduction and the reduced curve `W_k = W_O ⊗ k` is an elliptic curve. This
-file shows that reduction of points (`WeierstrassCurve.Affine.Point.reduction`) is then a group
-homomorphism `W(F) →+ W_k(k)`: Silverman VII.2.1 in the case of good reduction, where the subgroup
-`E₀(F)` of points with nonsingular reduction (`WeierstrassCurve.Affine.nonsingularReduction`) is all
-of `W(F)`. Its kernel is the kernel of reduction `E₁(F)`, the points whose `x`-coordinate has a
-pole, and it is surjective when `O` is Henselian.
+Let $`v` be a valuation on a field $`F`, with valuation ring $`O` and residue field $`k`, and let
+$`W` be a Weierstrass curve over $`F` with an integral model $`W_O` over $`O` whose discriminant is
+a unit of $`O`, so that $`W` has good reduction and the reduced curve $`W_k = W_O \otimes k` is an
+elliptic curve. This file shows that reduction of points
+({name}`WeierstrassCurve.Affine.Point.reduction`) is then a group homomorphism $`W(F) \to W_k(k)`:
+Silverman VII.2.1 in the case of good reduction, where the subgroup $`E_0(F)` of points with
+nonsingular reduction ({name}`WeierstrassCurve.Affine.nonsingularReduction`) is all of $`W(F)`. Its
+kernel is the kernel of reduction $`E_1(F)`, the points whose $`x`-coordinate has a pole, and it is
+surjective when $`O` is Henselian.
 
-Since the reduced curve is elliptic, every point of it is nonsingular, so every point of `W(F)` has
+Since the reduced curve is elliptic, every point of it is nonsingular, so every point of $`W(F)` has
 nonsingular reduction. The reduction homomorphism is then the homomorphism
-`WeierstrassCurve.Affine.nonsingularReductionHom` on `E₀(F) = W(F)`.
+{name}`WeierstrassCurve.Affine.nonsingularReductionHom` on $`E_0(F) = W(F)`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.Point.reductionHom`: at good reduction, the reduction homomorphism
-  `W(F) →+ W_k(k)`.
+* {forward}`WeierstrassCurve.Affine.Point.reductionHom`: at good reduction, the reduction
+  homomorphism $`W(F) \to W_k(k)`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.Point.nonsingularLift_reduction`: at good reduction, every point reduces
-  to a nonsingular point of the reduced curve.
-* `WeierstrassCurve.Affine.nonsingularReduction_eq_top`: at good reduction, every point has
+* {forward}`WeierstrassCurve.Affine.Point.nonsingularLift_reduction`: at good reduction, every point
+  reduces to a nonsingular point of the reduced curve.
+* {forward}`WeierstrassCurve.Affine.nonsingularReduction_eq_top`: at good reduction, every point has
   nonsingular reduction.
-* `WeierstrassCurve.Affine.Point.reduction_add`: at good reduction, reduction commutes with
+* {forward}`WeierstrassCurve.Affine.Point.reduction_add`: at good reduction, reduction commutes with
   addition.
-* `WeierstrassCurve.Affine.Point.reductionHom_eq_zero_iff`: the kernel of the reduction
-  homomorphism consists of the point at infinity and the points whose `x`-coordinate has a pole.
-* `WeierstrassCurve.Affine.Point.reductionHom_surjective`: if the valuation ring is Henselian, the
-  reduction homomorphism is surjective.
+* {forward}`WeierstrassCurve.Affine.Point.reductionHom_eq_zero_iff`: the kernel of the reduction
+  homomorphism consists of the point at infinity and the points whose $`x`-coordinate has a pole.
+* {forward}`WeierstrassCurve.Affine.Point.reductionHom_surjective`: if the valuation ring is
+  Henselian, the reduction homomorphism is surjective.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.2.1.
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.2.1.
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
 -/
 
@@ -62,8 +66,8 @@ variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀] (v :
   {W : Affine F} [IsIntegral v.valuationSubring W]
   [(integralModel v.valuationSubring W).IsElliptic]
 
-/-- **At good reduction, points reduce to nonsingular points.** If the integral model of `W` has
-unit discriminant, the reduction of every point of `W(F)` is a nonsingular point of the reduced
+/-- *At good reduction, points reduce to nonsingular points.* If the integral model of {lean}`W` has
+unit discriminant, the reduction of every point of $`W(F)` is a nonsingular point of the reduced
 curve. -/
 theorem nonsingularLift_reduction (P : W.Point) :
     ((integralModel v.valuationSubring W).map
@@ -76,15 +80,15 @@ theorem nonsingularLift_reduction (P : W.Point) :
 
 variable [DecidableEq F]
 
-/-- **At good reduction, every point has nonsingular reduction**: `E₀(F) = W(F)`. -/
+/-- *At good reduction, every point has nonsingular reduction*: $`E_0(F) = W(F)`. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.nonsingularReduction_eq_top :
     W.nonsingularReduction v = ⊤ :=
   eq_top_iff.mpr fun P _ ↦ (mem_nonsingularReduction_iff v).mpr (nonsingularLift_reduction v P)
 
-/-- **At good reduction, reduction commutes with addition.** If the integral model of `W` has unit
-discriminant, the reduction of `P + Q` is the sum of the reductions of `P` and `Q` on the reduced
-curve. -/
+/-- *At good reduction, reduction commutes with addition.* If the integral model of {lean}`W` has
+unit discriminant, the reduction of $`P + Q` is the sum of the reductions of {lean}`P` and {lean}`Q`
+on the reduced curve. -/
 @[simp]
 theorem reduction_add (P Q : W.Point) :
     reduction v (P + Q) =
@@ -94,11 +98,12 @@ theorem reduction_add (P Q : W.Point) :
 
 variable [DecidableEq (ResidueField v.valuationSubring)]
 
-/-- **The reduction homomorphism** at good reduction. If the integral model of `W` has unit
-discriminant, reduction of points is a group homomorphism `W(F) →+ W_k(k)` to the points of the
-reduced curve: a point with integral `x`-coordinate goes to the residues of its coordinates
-(`reductionHom_some_of_valuation_le_one`), and the other points go to the point at infinity. It is
-the reduction homomorphism `WeierstrassCurve.Affine.nonsingularReductionHom` on `E₀(F) = W(F)`. -/
+/-- *The reduction homomorphism* at good reduction. If the integral model of {lean}`W` has unit
+discriminant, reduction of points is a group homomorphism $`W(F) \to W_k(k)` to the points of the
+reduced curve: a point with integral $`x`-coordinate goes to the residues of its coordinates
+({forward}`reductionHom_some_of_valuation_le_one`), and the other points go to the point at
+infinity. It is the reduction homomorphism {name}`WeierstrassCurve.Affine.nonsingularReductionHom`
+on $`E_0(F) = W(F)`. -/
 noncomputable def reductionHom :
     W.Point →+
       ((integralModel v.valuationSubring W).map (residue v.valuationSubring)).toAffine.Point :=
@@ -117,7 +122,7 @@ theorem reductionHom_toProjective_point (P : W.Point) :
     (reductionHom v P).toProjective.point = reduction v P := by
   rw [reductionHom_apply v P (by simp), nonsingularReductionHom_toProjective_point]
 
-/-- At good reduction, a point with integral `x`-coordinate reduces to the residues of its
+/-- At good reduction, a point with integral {lean}`x`-coordinate reduces to the residues of its
 coordinates. -/
 theorem reductionHom_some_of_valuation_le_one {x y : F} (h : W.Nonsingular x y) (hx : v x ≤ 1)
     (h' : ((integralModel v.valuationSubring W).map
@@ -129,20 +134,21 @@ theorem reductionHom_some_of_valuation_le_one {x y : F} (h : W.Nonsingular x y) 
   rw [reductionHom_apply v _ ((some_mem_nonsingularReduction_iff v h hx).mpr h')]
   exact nonsingularReductionHom_some_of_valuation_le_one v h hx h'
 
-/-- **The kernel of reduction** at good reduction: a point reduces to the point at infinity exactly
-when it is the point at infinity or its `x`-coordinate has a pole. -/
+/-- *The kernel of reduction* at good reduction: a point reduces to the point at infinity exactly
+when it is the point at infinity or its $`x`-coordinate has a pole. -/
 theorem reductionHom_eq_zero_iff (P : W.Point) :
     reductionHom v P = 0 ↔ P = 0 ∨ 1 < v P.xCoord := by
   rw [reductionHom_apply v P (by simp), nonsingularReductionHom_eq_zero_iff]
 
-/-- At good reduction, a point whose `x`-coordinate has a pole reduces to the point at infinity. -/
+/-- At good reduction, a point whose {lean}`x`-coordinate has a pole reduces to the point at
+infinity. -/
 @[simp]
 theorem reductionHom_some_of_one_lt {x y : F} (h : W.Nonsingular x y) (hx : 1 < v x) :
     reductionHom v (some x y h) = 0 :=
   (reductionHom_eq_zero_iff v _).mpr (.inr (by rwa [xCoord_some]))
 
-/-- **Reduction is onto at good reduction** when the valuation ring is Henselian, for instance
-complete: every point of the reduced elliptic curve is the reduction of a point of `W(F)`. -/
+/-- *Reduction is onto at good reduction* when the valuation ring is Henselian, for instance
+complete: every point of the reduced elliptic curve is the reduction of a point of $`W(F)`. -/
 theorem reductionHom_surjective [HenselianLocalRing v.valuationSubring] :
     Function.Surjective (reductionHom v (W := W)) := fun Q ↦ by
   obtain ⟨P, rfl⟩ := W.nonsingularReductionHom_surjective v Q

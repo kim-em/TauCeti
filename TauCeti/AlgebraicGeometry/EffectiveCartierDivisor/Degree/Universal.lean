@@ -9,12 +9,14 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Functor.UniversalFamily
 public import TauCeti.CategoryTheory.Subfunctor.Representable
 
+set_option doc.verso true
+
 /-!
 # The universal divisor of a represented divisor functor
 
-A representation of the degree-`d` relative effective Cartier divisor functor determines an
-actual effective Cartier divisor on `H ×_S X`: the divisor corresponding to `𝟙 H`. Every family
-is its pullback, and its projection to `H` is finite flat of constant degree `d`.
+A representation of the degree-$`d` relative effective Cartier divisor functor determines an actual
+effective Cartier divisor on $`H \times_S X`: the divisor corresponding to $`\mathbb{1}_H`. Every
+family is its pullback, and its projection to $`H` is finite flat of constant degree $`d`.
 
 ## References
 
@@ -80,7 +82,7 @@ theorem finrank_universalIdeal_subschemeι_comp_fst (h : H.left) :
   exact congrFun ((mem_relativeEffectiveCartierDegreeSubfunctor_obj_iff f).mp
     (e.homEquiv (𝟙 H)).property) h
 
-/-- The total space of the universal divisor, regarded as a scheme over `S`. -/
+/-- The total space of the universal divisor, regarded as a scheme over {lean}`S`. -/
 abbrev effectiveCartierUniversalDivisor : Over S :=
   Over.mk ((e.universalIdeal ιCartier).subschemeι ≫ pullback.fst H.hom f ≫ H.hom)
 

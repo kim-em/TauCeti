@@ -9,41 +9,45 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRingMap
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois actions on function fields of Weierstrass curves
 
-Let `W` be a Weierstrass curve over a field `F`, and let `K/F` be a field extension. Every
-`F`-automorphism of `K` acts semilinearly on the function field of `W_K`: it applies the
-automorphism to coefficients and fixes the coordinate functions `x` and `y`. This file extends the
-coordinate-ring action `WeierstrassCurve.coordinateRingGaloisAction` to the function field and
+Let $`W` be a Weierstrass curve over a field $`F`, and let $`K/F` be a field extension. Every
+$`F`-automorphism of $`K` acts semilinearly on the function field of $`W_K`: it applies the
+automorphism to coefficients and fixes the coordinate functions $`x` and $`y`. This file extends the
+coordinate-ring action {name}`WeierstrassCurve.coordinateRingGaloisAction` to the function field and
 proves its identity and composition laws.
 
 The action on functions, together with the action on points, enters the proof of Galois
 equivariance of the Weil pairing; the compatibility with translation proved here, conjugating
-translation by `P` to translation by the conjugate point, is the function-side half of that
+translation by $`P` to translation by the conjugate point, is the function-side half of that
 argument.
 
 ## Main definitions
 
-* `WeierstrassCurve.functionFieldGaloisAction`: the action on the function field.
+* {forward}`WeierstrassCurve.functionFieldGaloisAction`: the action on the function field.
 
 ## Main results
 
-* `WeierstrassCurve.functionFieldGaloisAction_algebraMap`: the action is semilinear on
+* {forward}`WeierstrassCurve.functionFieldGaloisAction_algebraMap`: the action is semilinear on
   constants.
-* `WeierstrassCurve.functionFieldGaloisAction_genericX` and
-  `WeierstrassCurve.functionFieldGaloisAction_genericY`: the two coordinate functions are fixed.
-* `WeierstrassCurve.functionFieldGaloisAction_map_algebraMap`: every function defined over the
-  ground field is fixed.
-* `WeierstrassCurve.exists_finset_functionFieldGaloisAction_eq_self`: every function is fixed by
-  the automorphisms fixing finitely many elements of `K`.
-* `WeierstrassCurve.functionFieldGaloisAction_translation`: on an elliptic curve, the action
-  intertwines translation by a point with translation by its Galois conjugate.
+* {forward}`WeierstrassCurve.functionFieldGaloisAction_genericX` and
+  {forward}`WeierstrassCurve.functionFieldGaloisAction_genericY`: the two coordinate functions are
+  fixed.
+* {forward}`WeierstrassCurve.functionFieldGaloisAction_map_algebraMap`: every function defined over
+  the ground field is fixed.
+* {forward}`WeierstrassCurve.exists_finset_functionFieldGaloisAction_eq_self`: every function is
+  fixed by the automorphisms fixing finitely many elements of $`K`.
+* {forward}`WeierstrassCurve.functionFieldGaloisAction_translation`: on an elliptic curve, the
+  action intertwines translation by a point with translation by its Galois conjugate.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.
 -/
 
 public section
@@ -56,8 +60,8 @@ namespace WeierstrassCurve
 
 variable {F K : Type*} [Field F] [Field K] [Algebra F K] (W : WeierstrassCurve F)
 
-/-- **The Galois action on the function field of a base-changed Weierstrass curve.** It is the
-unique extension of `coordinateRingGaloisAction` to the fraction field. -/
+/-- *The Galois action on the function field of a base-changed Weierstrass curve.* It is the
+unique extension of {name}`coordinateRingGaloisAction` to the fraction field. -/
 noncomputable def functionFieldGaloisAction :
     (K ≃ₐ[F] K) →* ((W⁄K).toAffine.FunctionField ≃+* (W⁄K).toAffine.FunctionField) :=
   (IsFractionRing.ringEquivOfRingEquivHom (W⁄K).toAffine.CoordinateRing
@@ -99,14 +103,14 @@ theorem functionFieldGaloisAction_algebraMap (σ : K ≃ₐ[F] K) (a : K) :
     (W⁄K).toAffine.FunctionField, functionFieldGaloisAction_algebraMap_coordinateRing,
     coordinateRingGaloisAction_algebraMap, ← IsScalarTower.algebraMap_apply]
 
-/-- The function-field action fixes the generic `x`-coordinate. -/
+/-- The function-field action fixes the generic $`x`-coordinate. -/
 @[simp]
 theorem functionFieldGaloisAction_genericX (σ : K ≃ₐ[F] K) :
     functionFieldGaloisAction W σ (W⁄K).toAffine.genericX = (W⁄K).toAffine.genericX := by
   rw [Affine.genericX_def, functionFieldGaloisAction_algebraMap_mk, Polynomial.map_C,
     coe_mapRingHom, Polynomial.map_X]
 
-/-- The function-field action fixes the generic `y`-coordinate. -/
+/-- The function-field action fixes the generic $`y`-coordinate. -/
 @[simp]
 theorem functionFieldGaloisAction_genericY (σ : K ≃ₐ[F] K) :
     functionFieldGaloisAction W σ (W⁄K).toAffine.genericY = (W⁄K).toAffine.genericY := by
@@ -123,7 +127,7 @@ theorem functionFieldMapBaseChange_eq_galoisAction (σ : K ≃ₐ[F] K) :
       functionFieldGaloisAction_genericY]
   exact fun _ ↦ trivial
 
-/-- **The Galois action fixes the function field defined over the ground field.** -/
+/-- *The Galois action fixes the function field defined over the ground field.* -/
 @[simp]
 theorem functionFieldGaloisAction_map_algebraMap (σ : K ≃ₐ[F] K)
     (z : W.toAffine.FunctionField) :
@@ -170,7 +174,7 @@ theorem functionFieldGaloisAction_map_algebraMap (σ : K ≃ₐ[F] K)
       rw [hmap_y, functionFieldGaloisAction_genericY]
   exact RingHom.congr_fun h z
 
-/-- **A function is fixed by every automorphism fixing finitely many elements of `K`**: it is a
+/-- *A function is fixed by every automorphism fixing finitely many elements of {lean}`K`*: it is a
 quotient of the classes of two polynomials, and an automorphism fixing their coefficients fixes
 it. -/
 theorem exists_finset_functionFieldGaloisAction_eq_self (z : (W⁄K).toAffine.FunctionField) :
@@ -230,8 +234,8 @@ private theorem functionFieldGaloisAction_translation_genericY (σ : K ≃ₐ[F]
     Affine.slope_of_X_ne (Affine.genericX_ne_algebraMap _ _)]
   simp [Affine.addY, Affine.negY, Affine.negAddY, Affine.addX]
 
-/-- **Galois conjugation intertwines translation by `P` with translation by the conjugate
-point.** Equivalently, the pullback squares formed by the two translations and the Galois action
+/-- *Galois conjugation intertwines translation by {lean}`P` with translation by the conjugate
+point.* Equivalently, the pullback squares formed by the two translations and the Galois action
 commute. -/
 @[simp]
 theorem functionFieldGaloisAction_translation (σ : K ≃ₐ[F] K)

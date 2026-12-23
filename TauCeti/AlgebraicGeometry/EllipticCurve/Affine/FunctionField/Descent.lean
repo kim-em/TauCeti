@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of Weierstrass function-field maps
 
-`WeierstrassCurve.existsUnique_functionFieldMap_of_mem_range` descends a map between base-changed
-function fields uniquely when it preserves ground-field functions. It uses Mathlib's
-`AlgEquiv.ofInjective` to identify the ground-field functions with the range.
+{forward}`WeierstrassCurve.existsUnique_functionFieldMap_of_mem_range` descends a map between
+base-changed function fields uniquely when it preserves ground-field functions. It uses Mathlib's
+{name}`AlgEquiv.ofInjective` to identify the ground-field functions with the range.
 -/
 
 public section

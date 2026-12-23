@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Divisor.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The function with divisor `n(T) - n(O)` at an `n`-torsion point
+# The function with divisor $`n(T) - n(O)` at an $`n`-torsion point
 
-The sum of `(T) - (O)` is `T`, so the sum of `n(T) - n(O)` is `n • T`, and a degree-zero divisor is
-principal exactly when its sum is `O`. At an `n`-torsion point, therefore, `n(T) - n(O)` is
-principal.
+The sum of $`(T) - (O)` is $`T`, so the sum of $`n(T) - n(O)` is $`n \cdot T`, and a degree-zero
+divisor is principal exactly when its sum is $`O`. At an $`n`-torsion point, therefore,
+$`n(T) - n(O)` is principal.
 
 This is the first input to the divisor construction of the Weil pairing (Silverman III.8): the
-pairing is built from such a function together with a second one whose `n`-th power is its
-pullback along `[n]`.
+pairing is built from such a function together with a second one whose $`n`-th power is its
+pullback along $`[n]`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.exists_principal_eq_zsmul_ofPoint_sub_infinity`: at an `n`-torsion
-  point `T`, the divisor `n(T) - n(O)` is the divisor of a function.
+* {forward}`WeierstrassCurve.Affine.exists_principal_eq_zsmul_ofPoint_sub_infinity`: at an
+  $`n`-torsion point $`T`, the divisor $`n(T) - n(O)` is the divisor of a function.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1.
-* [H. Stichtenoth, *Algebraic Function Fields and Codes*][stichtenoth2009], I.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1.
+* {cite "stichtenoth2009"}[H. Stichtenoth, _Algebraic Function Fields and Codes_], I.4.
 -/
 
 public section
@@ -38,7 +41,8 @@ open TauCeti AlgebraicGeometry IsDedekindDomain
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
   [DecidableEq F] [W.IsElliptic]
 
-/-- **At an `n`-torsion point, `n(T) - n(O)` is the divisor of a function** (Silverman III.8.1). -/
+/-- *At an {lean}`n`-torsion point, $`n(T) - n(O)` is the divisor of a function* (Silverman
+III.8.1). -/
 theorem exists_principal_eq_zsmul_ofPoint_sub_infinity {n : ℤ} {T : W.Point} (hT : n • T = 0) :
     ∃ z : W.FunctionFieldˣ, Divisor.principal W.isFunctionField z =
       n • (WeilDivisor.ofPoint (W.pointEquivDegreeOnePlace T).val -

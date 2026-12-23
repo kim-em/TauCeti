@@ -19,50 +19,56 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
 import TauCeti.RingTheory.LocalRing.QuadraticDoubleRoot
 -- Proof-only: Hensel's lemma for a polynomial that is not monic.
 import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hensel's lemma for Weierstrass equations
 
-Let `R` be a Henselian local ring with residue field `k`, and let `W` be a Weierstrass curve over
-`R`. Every nonsingular point of the reduced curve `W_k = W ⊗ k` is the residue of a nonsingular
-point of `W`. This is Hensel's lemma applied to the Weierstrass equation in whichever variable has
-a nonvanishing partial derivative at the point of `W_k`.
+Let $`R` be a Henselian local ring with residue field $`k`, and let $`W` be a Weierstrass curve over
+$`R`. Every nonsingular point of the reduced curve $`W_k = W \otimes k` is the residue of a
+nonsingular point of $`W`. This is Hensel's lemma applied to the Weierstrass equation in whichever
+variable has a nonvanishing partial derivative at the point of $`W_k`.
 
-The singular point of `W_k` lifts too, when it is a node at the origin: if `a₃, a₄ ∈ 𝔪` and `b₂` is
-a unit, then the two partial derivatives of the Weierstrass polynomial vanish at some `(r, t) ∈ 𝔪²`,
-and the translation `x ↦ x + r`, `y ↦ y + t` makes `a₃ = a₄ = 0`. The two conditions combine to
-`6 r² + b₂ r + b₄ = 0`, a quadratic with unit linear coefficient `b₂`, which Hensel's lemma solves;
-then `t` is read off from either condition, as `2` or `a₁` is a unit. When `b₂` is a unit, a root
-modulo `𝔪` of the tangent quadratic `T² + a₁ T − a₂`, whose discriminant is `b₂`, is simple, so it
-lifts to a root in `R`: the tangent directions of a split node lift with it.
+The singular point of $`W_k` lifts too, when it is a node at the origin: if
+$`a_3, a_4 \in \mathfrak{m}` and $`b_2` is a unit, then the two partial derivatives of the
+Weierstrass polynomial vanish at some $`(r, t) \in \mathfrak{m}^2`, and the translation
+$`x \mapsto x + r`, $`y \mapsto y + t` makes $`a_3 = a_4 = 0`. The two conditions combine to
+$`6 r^2 + b_2 r + b_4 = 0`, a quadratic with unit linear coefficient $`b_2`, which Hensel's lemma
+solves; then $`t` is read off from either condition, as $`2` or $`a_1` is a unit. When $`b_2` is a
+unit, a root modulo $`\mathfrak{m}` of the tangent quadratic $`T^2 + a_1 T - a_2`, whose
+discriminant is $`b_2`, is simple, so it lifts to a root in $`R`: the tangent directions of a split
+node lift with it.
 
-For a finite residue field and a nonsplit tangent quadratic, a discriminant that is a unit times
-a square gives a solution with both coordinates in the maximal ideal. The centred case reduces
-to a residue conic, whose points are obtained from surjectivity of the finite-field norm. In the
-general case, when `a₃` or `a₄` is a unit the reduction is nonsingular at the origin, so Hensel's
-lemma (`WeierstrassCurve.Affine.exists_nonsingular_residue_eq` at `(0, 0)`) lifts it to a solution
-in `𝔪`; otherwise the general case follows by the translation above.
+For a finite residue field and a nonsplit tangent quadratic, a discriminant that is a unit times a
+square gives a solution with both coordinates in the maximal ideal. The centred case reduces to a
+residue conic, whose points are obtained from surjectivity of the finite-field norm. In the general
+case, when $`a_3` or $`a_4` is a unit the reduction is nonsingular at the origin, so Hensel's lemma
+({forward}`WeierstrassCurve.Affine.exists_nonsingular_residue_eq` at $`(0, 0)`) lifts it to a
+solution in $`\mathfrak{m}`; otherwise the general case follows by the translation above.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.exists_nonsingular_residue_eq`: over a Henselian local ring, every
-  nonsingular point of the reduced curve is the residue of a nonsingular point.
-* `WeierstrassCurve.exists_translate_a₃_eq_zero_and_a₄_eq_zero`: over a Henselian local ring, if
-  `a₃, a₄ ∈ 𝔪` and `b₂` is a unit, a translation by an element of `𝔪²` makes `a₃ = a₄ = 0`.
-* `WeierstrassCurve.exists_tangentQuadratic_eq_zero`: over a Henselian local ring, if `b₂` is a
-  unit, a root modulo `𝔪` of the tangent quadratic lifts to a root.
-* `WeierstrassCurve.associated_a₆_Δ_of_a₃_eq_zero_of_a₄_eq_zero`: over a local ring, on a centred
-  node with `b₂` a unit, `a₆` and `Δ` are associated.
+* {forward}`WeierstrassCurve.Affine.exists_nonsingular_residue_eq`: over a Henselian local ring,
+  every nonsingular point of the reduced curve is the residue of a nonsingular point.
+* {forward}`WeierstrassCurve.exists_translate_a₃_eq_zero_and_a₄_eq_zero`: over a Henselian local
+  ring, if $`a_3, a_4 \in \mathfrak{m}` and $`b_2` is a unit, a translation by an element of
+  $`\mathfrak{m}^2` makes $`a_3 = a_4 = 0`.
+* {forward}`WeierstrassCurve.exists_tangentQuadratic_eq_zero`: over a Henselian local ring, if
+  $`b_2` is a unit, a root modulo $`\mathfrak{m}` of the tangent quadratic lifts to a root.
+* {forward}`WeierstrassCurve.associated_a₆_Δ_of_a₃_eq_zero_of_a₄_eq_zero`: over a local ring, on a
+  centred node with $`b_2` a unit, $`a_6` and $`\Delta` are associated.
 
-* `WeierstrassCurve.exists_equation_mem_maximalIdeal_of_a₃_eq_zero_of_a₄_eq_zero`: the centred
-  nonsplit equation with even discriminant order has a solution in the maximal ideal.
-* `WeierstrassCurve.exists_equation_mem_maximalIdeal_of_tangentQuadratic_no_roots`: the same
-  lifting result for the uncentred equation.
+* {forward}`WeierstrassCurve.exists_equation_mem_maximalIdeal_of_a₃_eq_zero_of_a₄_eq_zero`: the
+  centred nonsplit equation with even discriminant order has a solution in the maximal ideal.
+* {forward}`WeierstrassCurve.exists_equation_mem_maximalIdeal_of_tangentQuadratic_no_roots`: the
+  same lifting result for the uncentred equation.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.2.1.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.2.1.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
 -/
 
 public section
@@ -73,9 +79,9 @@ namespace WeierstrassCurve.Affine
 
 variable {R : Type*} [CommRing R] [HenselianLocalRing R] {W : Affine R}
 
-/-- **Nonsingular points lift along a Henselian local ring.** Over a Henselian local ring `R`, every
-nonsingular point of the reduction of a Weierstrass curve `W` to the residue field is the residue
-of a nonsingular point of `W`. -/
+/-- *Nonsingular points lift along a Henselian local ring.* Over a Henselian local ring {lean}`R`,
+every nonsingular point of the reduction of a Weierstrass curve {lean}`W` to the residue field is
+the residue of a nonsingular point of {lean}`W`. -/
 theorem exists_nonsingular_residue_eq {x₀ y₀ : R}
     (h : (W.map (residue R)).Nonsingular (residue R x₀) (residue R y₀)) :
     ∃ x y : R, W.Nonsingular x y ∧ residue R x = residue R x₀ ∧ residue R y = residue R y₀ := by
@@ -136,10 +142,10 @@ end WeierstrassCurve.Affine
 
 namespace WeierstrassCurve
 
-/-- **Centring at a singular point of the reduction.** Over a Henselian local ring, if `a₃` and
-`a₄` lie in the maximal ideal and `b₂` is a unit, then for some `r, t ∈ 𝔪` the translation
-`x ↦ x + r`, `y ↦ y + t` makes `a₃ = a₄ = 0`: `(r, t)` is a critical point of the Weierstrass
-polynomial. -/
+/-- *Centring at a singular point of the reduction.* Over a Henselian local ring, if {name}`a₃` and
+{name}`a₄` lie in the maximal ideal and {name}`b₂` is a unit, then for some $`r, t \in \mathfrak{m}`
+the translation $`x \mapsto x + r`, $`y \mapsto y + t` makes $`a_3 = a_4 = 0`: $`(r, t)` is a
+critical point of the Weierstrass polynomial. -/
 theorem exists_translate_a₃_eq_zero_and_a₄_eq_zero {R : Type*} [CommRing R]
     [HenselianLocalRing R] (W : WeierstrassCurve R) (h₃ : W.a₃ ∈ maximalIdeal R)
     (h₄ : W.a₄ ∈ maximalIdeal R) (hb₂ : IsUnit W.b₂) :
@@ -182,10 +188,10 @@ theorem exists_translate_a₃_eq_zero_and_a₄_eq_zero {R : Type*} [CommRing R]
     refine ha₁.mul_right_eq_zero.1 ?_
     linear_combination hr' - 2 * e₄
 
-/-- **The tangent directions of a node lift.** Over a Henselian local ring, if `b₂` is a unit, a
-root `t₀` modulo the maximal ideal of the tangent quadratic `T² + a₁ T − a₂` lifts to a root `α`
-with `α ≡ t₀`. The root is simple: the derivative `2 t₀ + a₁` squares to `b₂` modulo the maximal
-ideal. -/
+/-- *The tangent directions of a node lift.* Over a Henselian local ring, if {name}`b₂` is a unit, a
+root {lean}`t₀` modulo the maximal ideal of the tangent quadratic $`T^2 + a_1 T - a_2` lifts to a
+root $`\alpha` with $`\alpha \equiv t_0`. The root is simple: the derivative $`2 t_0 + a_1` squares
+to {name}`b₂` modulo the maximal ideal. -/
 theorem exists_tangentQuadratic_eq_zero {R : Type*} [CommRing R] [HenselianLocalRing R]
     (W : WeierstrassCurve R) (hb₂ : IsUnit W.b₂) {t₀ : R}
     (ht₀ : t₀ ^ 2 + W.a₁ * t₀ - W.a₂ ∈ maximalIdeal R) :
@@ -210,8 +216,9 @@ theorem exists_tangentQuadratic_eq_zero {R : Type*} [CommRing R] [HenselianLocal
       linear_combination (2 * residue R t₀ + residue R W.a₁) * h1 - 4 * h0)
   exact ⟨α, by simpa using hα.eq_zero, hαt⟩
 
-/-- **On a centred node, `a₆` and `Δ` are associated.** Over a local ring, if `a₃ = a₄ = 0`,
-`a₆ ∈ 𝔪` and `b₂` is a unit, then `Δ = -a₆ (b₂³ + 432 a₆)` with the second factor a unit. -/
+/-- *On a centred node, {name}`a₆` and {name}`Δ` are associated.* Over a local ring, if
+$`a_3 = a_4 = 0`, $`a_6 \in \mathfrak{m}` and {name}`b₂` is a unit, then
+$`\Delta = -a_6 (b_2^3 + 432 a_6)` with the second factor a unit. -/
 theorem associated_a₆_Δ_of_a₃_eq_zero_of_a₄_eq_zero {R : Type*} [CommRing R] [IsLocalRing R]
     {W : WeierstrassCurve R} (h₃ : W.a₃ = 0) (h₄ : W.a₄ = 0) (h₆ : W.a₆ ∈ maximalIdeal R)
     (hb₂ : IsUnit W.b₂) : Associated W.a₆ W.Δ := by
@@ -222,9 +229,9 @@ theorem associated_a₆_Δ_of_a₃_eq_zero_of_a₄_eq_zero {R : Type*} [CommRing
   rw [Δ_eq_of_a₃_eq_zero_of_a₄_eq_zero h₃ h₄, Units.val_neg, IsUnit.unit_spec]
   ring
 
-/-- Over a local ring with a perfect residue field, if the tangent quadratic `T² + a₁ T − a₂` has
-no root in the residue field, then `b₂` is a unit: otherwise the tangent quadratic has a double
-root in the perfect residue field. -/
+/-- Over a local ring with a perfect residue field, if the tangent quadratic $`T^2 + a_1 T - a_2`
+has no root in the residue field, then {name}`b₂` is a unit: otherwise the tangent quadratic has a
+double root in the perfect residue field. -/
 theorem isUnit_b₂_of_tangentQuadratic_no_roots {R : Type*} [CommRing R] [IsLocalRing R]
     [PerfectField (ResidueField R)] (W : WeierstrassCurve R)
     (hroot : ∀ t : ResidueField R, t ^ 2 + residue R W.a₁ * t - residue R W.a₂ ≠ 0) :
@@ -238,9 +245,10 @@ theorem isUnit_b₂_of_tangentQuadratic_no_roots {R : Type*} [CommRing R] [IsLoc
   simp only [map_sub, map_mul, map_pow] at hs0
   linear_combination -hs0
 
-/-- Over a Henselian local ring with finite residue field, suppose `a₃ = a₄ = 0`, `a₆ ∈ 𝔪`,
-and the tangent quadratic has no residue-field root. If the discriminant is
-associated to a square, the Weierstrass equation has a solution with both coordinates in `𝔪`. -/
+/-- Over a Henselian local ring with finite residue field, suppose $`a_3 = a_4 = 0`,
+$`a_6 \in \mathfrak{m}`, and the tangent quadratic has no residue-field root. If the discriminant is
+associated to a square, the Weierstrass equation has a solution with both coordinates in
+$`\mathfrak{m}`. -/
 theorem exists_equation_mem_maximalIdeal_of_a₃_eq_zero_of_a₄_eq_zero {R : Type*}
     [CommRing R] [HenselianLocalRing R] [Finite (ResidueField R)] (W : WeierstrassCurve R)
     (h₃ : W.a₃ = 0) (h₄ : W.a₄ = 0) (h₆ : W.a₆ ∈ maximalIdeal R)
@@ -280,12 +288,14 @@ theorem exists_equation_mem_maximalIdeal_of_a₃_eq_zero_of_a₄_eq_zero {R : Ty
   rw [Affine.equation_iff]
   linear_combination z ^ 2 * hXY + z * Y * h₃ - z * X * h₄ - hA
 
-/-- **A solution in the maximal ideal under a nonsplit tangent quadratic.** Over a Henselian local
-ring with finite residue field, let `a₆ ∈ 𝔪` and let the tangent quadratic `T² + a₁ T − a₂` have no
-root in the residue field. When `a₃, a₄ ∈ 𝔪` the reduction of `W` is singular at the origin, a node
-without rational tangent directions. If `Δ` is a unit times a square, then some solution `(x, y)`
-of `W` has `x, y ∈ 𝔪`. This is a converse, for the normal form at the origin, of
-`WeierstrassCurve.exists_associated_sq_Δ_of_isSingular`. -/
+/-- *A solution in the maximal ideal under a nonsplit tangent quadratic.* Over a Henselian local
+ring with finite residue field, let $`a_6 \in \mathfrak{m}` and let the tangent quadratic
+$`T^2 + a_1 T - a_2` have no root in the residue field. When $`a_3, a_4 \in \mathfrak{m}` the
+reduction of {lean}`W` is singular at the origin, a node without rational tangent directions. If
+{name}`Δ` is a unit times a square, then some solution $`(x, y)` of {lean}`W` has
+$`x, y \in \mathfrak{m}`. This is a converse, for the normal form at the origin, of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.SingularReduction")}`WeierstrassCurve.exists_associated_sq_Δ_of_isSingular`.
+-/
 theorem exists_equation_mem_maximalIdeal_of_tangentQuadratic_no_roots {R : Type*} [CommRing R]
     [HenselianLocalRing R] [Finite (ResidueField R)] (W : WeierstrassCurve R)
     (h₆ : W.a₆ ∈ maximalIdeal R)

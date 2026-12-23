@@ -12,34 +12,38 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Singular
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular points obstruct formal smoothness
 
-If a Weierstrass model `W` over a commutative ring `R` has a singular point with coordinates in
-some nontrivial `R`-algebra `B`, then its affine coordinate ring `R[W]` is not formally smooth
-over `R`.
+If a Weierstrass model $`W` over a commutative ring $`R` has a singular point with coordinates in
+some nontrivial $`R`-algebra $`B`, then its affine coordinate ring $`R[W]` is not formally smooth
+over $`R`.
 
-The obstruction is a tangent vector that does not lift. At a singular point `(x, y)` the equation
+The obstruction is a tangent vector that does not lift. At a singular point $`(x, y)` the equation
 has no constant or linear terms: it reads
-`(Y - y)² + a₁ (X - x) (Y - y) = (X - x)³ + (3 x + a₂) (X - x)²`. Over `C = B[t] ⧸ (t³)` the point
-`(x, y + t)` is therefore a solution modulo the square-zero ideal `(t²)`, but every lift
-`(x + c t², y + t + d t²)` to `C` would force `t² = 0`.
+$`(Y - y)^2 + a_1 (X - x) (Y - y) = (X - x)^3 + (3 x + a_2) (X - x)^2`. Over $`C = B[t] / (t^3)` the
+point $`(x, y + t)` is therefore a solution modulo the square-zero ideal $`(t^2)`, but every lift
+$`(x + c t^2, y + t + d t^2)` to $`C` would force $`t^2 = 0`.
 
-This is the algebraic input to the converse of `WeierstrassCurve.smooth_projModelOver`: a
-Weierstrass model whose projective model is smooth over the base has unit discriminant.
+This is the algebraic input to the converse of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Smooth")}`WeierstrassCurve.smooth_projModelOver`:
+a Weierstrass model whose projective model is smooth over the base has unit discriminant.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.not_formallySmooth_coordinateRing_of_isSingular`: a singular point over
-  a nontrivial algebra rules out formal smoothness of the coordinate ring.
-* `WeierstrassCurve.Affine.isElliptic_of_formallySmooth_coordinateRing`: formal smoothness of the
-  affine coordinate ring implies that the discriminant is a unit.
+* {forward}`WeierstrassCurve.Affine.not_formallySmooth_coordinateRing_of_isSingular`: a singular
+  point over a nontrivial algebra rules out formal smoothness of the coordinate ring.
+* {forward}`WeierstrassCurve.Affine.isElliptic_of_formallySmooth_coordinateRing`: formal smoothness
+  of the affine coordinate ring implies that the discriminant is a unit.
 
 ## References
 
 * Stacks Project, Tag 00TI (formal smoothness by infinitesimal lifting).
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1.
 -/
 
 public section
@@ -50,9 +54,9 @@ open Polynomial
 
 variable {R : Type*} [CommRing R] {W : WeierstrassCurve.Affine R}
 
-/-- At a singular point over an `R`-algebra containing `t` with `t³ = 0` and `t² ≠ 0`,
-no point of the form `(x + c t², y + t + d t²)` satisfies the equation. This is the obstruction
-used below to rule out formal smoothness of the coordinate ring. -/
+/-- At a singular point over an {lean}`R`-algebra containing {lean}`t` with $`t^3 = 0` and
+$`t^2 \ne 0`, no point of the form $`(x + c t^2, y + t + d t^2)` satisfies the equation. This is the
+obstruction used below to rule out formal smoothness of the coordinate ring. -/
 private theorem not_equation_of_isSingular_of_pow_three_eq_zero
     {C : Type*} [CommRing C] [Algebra R C] {x y t : C} (h : (W⁄C).toAffine.IsSingular x y)
     (ht : t ^ 3 = 0) (ht' : t ^ 2 ≠ 0) (c d : C) :
@@ -72,9 +76,9 @@ private theorem not_equation_of_isSingular_of_pow_three_eq_zero
     rw [mul_assoc, hxy, mul_zero]
   simpa only [hy, hmixed, hx2, hx3, mul_zero, add_zero, zero_add] using ht'
 
-/-- **A singular point obstructs formal smoothness.** If the base change of `W` to a nontrivial
-`R`-algebra `B` has a singular point, then the coordinate ring `R[W]` is not formally smooth
-over `R`. -/
+/-- *A singular point obstructs formal smoothness.* If the base change of {lean}`W` to a nontrivial
+{lean}`R`-algebra {lean}`B` has a singular point, then the coordinate ring $`R[W]` is not formally
+smooth over {lean}`R`. -/
 theorem not_formallySmooth_coordinateRing_of_isSingular {B : Type*} [CommRing B] [Nontrivial B]
     [Algebra R B] {x y : B} (h : (W⁄B).toAffine.IsSingular x y) :
     ¬ Algebra.FormallySmooth R W.CoordinateRing := by

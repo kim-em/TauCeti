@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Module
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 public import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 
+set_option doc.verso true
+
 /-!
 # Local equations from sections of invertible ideals
 

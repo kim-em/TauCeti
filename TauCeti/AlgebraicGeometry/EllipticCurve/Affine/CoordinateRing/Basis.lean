@@ -8,33 +8,43 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 -- Body-only: the monomial basis of the polynomial ring, used to define `basisMonomials`.
 import Mathlib.Algebra.Polynomial.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monomial basis of the coordinate ring of a Weierstrass curve
 
-Let `W` be a Weierstrass curve over a commutative ring `R`, and let `x` and `y` be the coordinate
-functions of its affine coordinate ring `R[W] = R[X, Y] ⧸ (W(X, Y))`. Mathlib provides the basis
-`{1, y}` of `R[W]` over `R[X]`, `WeierstrassCurve.Affine.CoordinateRing.basis`. Together with the
-monomial basis of `R[X]` over `R` it gives a basis of `R[W]` over `R` itself: the monomials `xⁱ`
-and `xⁱy`.
+Let $`W` be a Weierstrass curve over a commutative ring $`R`, and let $`x` and $`y` be the
+coordinate functions of its affine coordinate ring $`R[W] = R[X, Y] / (W(X, Y))`. Mathlib provides
+the basis $`\{1, y\}` of $`R[W]` over $`R[X]`, {name}`WeierstrassCurve.Affine.CoordinateRing.basis`.
+Together with the monomial basis of $`R[X]` over $`R` it gives a basis of $`R[W]` over $`R` itself:
+the monomials $`x^i` and $`x^iy`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.CoordinateRing.basisMonomials`: the basis of `R[W]` over `R` formed by
-  the monomials `xⁱ` and `xⁱy`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.basisMonomials`: the basis of $`R[W]` over $`R`
+  formed by the monomials $`x^i` and $`x^iy`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.CoordinateRing.basisMonomials_apply`: the basis vector at `(i, j)` is
-  the monomial `xⁱyʲ`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.basisMonomials_apply`: the basis vector at
+  $`(i, j)` is the monomial $`x^iy^j`.
 
 ## Provenance
 
-Adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean`. `basisMonomials` is the
-definition of the private `coordinateRingMonomialBasis` of that file; the source has no lemma for
+Adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean][PoleFiltration].
+{forward (full := WeierstrassCurve.Affine.CoordinateRing.basisMonomials)}`basisMonomials` is the
+definition of the private
+[coordinateRingMonomialBasis][PoleFiltration-238] of that file; the source has no lemma for
 its general value.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[PoleFiltration]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean
+[PoleFiltration-238]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean#L238
 -/
 
 public section
@@ -45,16 +55,17 @@ namespace WeierstrassCurve.Affine.CoordinateRing
 
 variable {R : Type*} [CommRing R] (W : Affine R)
 
-/-- The monomials `xⁱ` and `xⁱy` in the coordinate functions `x` and `y` form a basis of the
-coordinate ring `R[W]` over the base ring `R`: the basis vector at `(i, j) : ℕ × Fin 2` is `xⁱyʲ`.
-See `WeierstrassCurve.Affine.CoordinateRing.basis` for the basis `{1, y}` of `R[W]` over `R[X]`. -/
+/-- The monomials $`x^i` and $`x^iy` in the coordinate functions $`x` and $`y` form a basis of the
+coordinate ring $`R[W]` over the base ring {lean}`R`: the basis vector at $`(i, j)` of type
+{lean}`ℕ × Fin 2` is $`x^iy^j`. See {name}`WeierstrassCurve.Affine.CoordinateRing.basis` for the
+basis $`\{1, y\}` of $`R[W]` over $`R[X]`. -/
 protected noncomputable def basisMonomials : Module.Basis (ℕ × Fin 2) R W.CoordinateRing :=
   (Polynomial.basisMonomials R).smulTower (CoordinateRing.basis W)
 
-/-- The basis vector of `CoordinateRing.basisMonomials` at `(i, j)` is the monomial `xⁱyʲ`. The
-coordinate functions `x` and `y` are written `AdjoinRoot.of W.polynomial X` and
-`AdjoinRoot.root W.polynomial`, the `simp` normal forms of `CoordinateRing.mk W (C X)` and
-`CoordinateRing.mk W Y`. -/
+/-- The basis vector of {name}`CoordinateRing.basisMonomials` at $`(i, j)` is the monomial
+$`x^iy^j`. The coordinate functions $`x` and $`y` are written {lean}`AdjoinRoot.of W.polynomial X`
+and {lean}`AdjoinRoot.root W.polynomial`, the {tactic}`simp` normal forms of
+{lean}`CoordinateRing.mk W (C X)` and {lean}`CoordinateRing.mk W (X : R[X][X])` (that is, $`Y`). -/
 @[simp]
 theorem basisMonomials_apply (i : ℕ) (j : Fin 2) :
     CoordinateRing.basisMonomials W (i, j) =

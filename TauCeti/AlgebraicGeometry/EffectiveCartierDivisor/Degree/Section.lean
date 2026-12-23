@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Curves.Cohomology.Disconnected.Basic
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 import TauCeti.AlgebraicGeometry.Fibers.Composition
 
+set_option doc.verso true
+
 /-!
 # Fixed-degree divisors from fibrewise nonzero sections
 

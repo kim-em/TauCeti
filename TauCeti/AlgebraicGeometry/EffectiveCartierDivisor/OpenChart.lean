@@ -7,22 +7,26 @@ module
 
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open charts of relative effective Cartier divisors
 
-In a separated scheme over a base, extension by `map` and restriction by `comap`
-give inverse operations between finite relative effective Cartier divisors on an open
-chart and those supported in it. They preserve the rank of the divisor over the base.
+In a separated scheme over a base, extension by {attr}`map` and restriction by
+{forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier)}`comap` give
+inverse operations between finite relative effective Cartier divisors on an open chart and those
+supported in it. They preserve the rank of the divisor over the base.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.finiteRelativeEffectiveCartierOpenChartEquiv`
+* {forward}`TauCeti.AlgebraicGeometry.finiteRelativeEffectiveCartierOpenChartEquiv`
   gives the chart equivalence for divisors with a prescribed rank function.
 
 ## References
 
-* The Stacks Project, *Hilbert scheme of points*, Tag 0B9A.
+* The Stacks Project, _Hilbert scheme of points_, Tag 0B9A.
 -/
 
 public section
@@ -78,8 +82,9 @@ open _root_.AlgebraicGeometry
 
 variable {S X : Scheme.{u}}
 
-/-- If `Y` is separated over `S`, finite relative effective Cartier divisors of rank function
-`r` on an open chart correspond to those on `Y` whose support lies in the chart. -/
+/-- If {lean}`Y` is separated over {lean}`S`, finite relative effective Cartier divisors of rank
+function {lean}`r` on an open chart correspond to those on {lean}`Y` whose support lies in the
+chart. -/
 noncomputable def finiteRelativeEffectiveCartierOpenChartEquiv
     {Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j] (g : Y ⟶ S) [IsSeparated g] (r : S → ℕ) :
     {I : X.IdealSheafData // I.IsRelativeEffectiveCartier (j ≫ g) ∧

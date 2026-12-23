@@ -15,83 +15,97 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
 -- orbit, and the finite-place product formula for normalized absolute values.
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Reduced
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global product formula for local Kummer ratios
 
-Let `φ : E₁ → E₂` be an isogeny of elliptic curves over `ℚ`. At each place of `ℚ`, the local Kummer
-ratio `[E₂(ℚ_v) : φ E₁(ℚ_v)] / #E₁(ℚ_v)[φ]` compares the local invariant of `E₂` with that of `E₁`
-up to the pullback scalar of the invariant differential:
+Let $`\varphi : E_1 \to E_2` be an isogeny of elliptic curves over $`\mathbb{Q}`. At each place of
+$`\mathbb{Q}`, the local Kummer ratio
+$`[E_2(\mathbb{Q}_v) : \varphi E_1(\mathbb{Q}_v)] / \#E_1(\mathbb{Q}_v)[\varphi]` compares the local
+invariant of $`E_2` with that of $`E_1` up to the pullback scalar of the invariant differential:
 
-* At the archimedean place (`TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_realKummerRatio`), if
-  `φ^*ω₂ = c ω₁` and changes of variables `C₁`, `C₂` with scaling factors `u₁`, `u₂` carry `E₁`,
-  `E₂` to globally minimal equations over `ℤ`, then
-  `|c u₂ / u₁| · Ω(E₁) · φ.realKummerRatio = Ω(E₂)`, where `Ω(E)` is
-  `WeierstrassCurve.minimalRealPeriod`.
-* At each finite prime `v` (`TauCeti.Isogeny.finiteKummerRatio_eq_of_isGlobalMinimal_smul`),
-  `|c u₂ / u₁|_v · c_v(E₁) · φ.finiteKummerRatio v = c_v(E₂)`, including at `v = (2)` and at
-  primes dividing `deg φ`.
+* At the archimedean place
+  ({forward}`TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_realKummerRatio`), if
+  $`\varphi^*\omega_2 = c\,\omega_1` and changes of variables $`C_1`, $`C_2` with scaling factors
+  $`u_1`, $`u_2` carry $`E_1`, $`E_2` to globally minimal equations over $`\mathbb{Z}`, then
+  $`|c u_2 / u_1| \cdot \Omega(E_1) \cdot \operatorname{realKummerRatio}(\varphi) = \Omega(E_2)`,
+  where $`\Omega(E)` is {name}`WeierstrassCurve.minimalRealPeriod`.
+* At each finite prime $`v` ({name}`TauCeti.Isogeny.finiteKummerRatio_eq_of_isGlobalMinimal_smul`),
+  $`|c u_2 / u_1|_v \cdot c_v(E_1) \cdot \operatorname{finiteKummerRatio}(\varphi, v) = c_v(E_2)`,
+  including at $`v = (2)` and at primes dividing $`\deg \varphi`.
 
-Taking the product over all finite primes of a Dedekind domain `R` with finite quotients and
-characteristic-zero fraction field `K` yields a general finite-place relation between
-`WeierstrassCurve.tamagawaProduct` and `∏ᶠ v, φ.finiteKummerRatio v`. Without assuming global
-minimal equations, and with only `2 ≠ 0` in `K` and `deg φ ≠ 0` in `R`, the choice-free local
-formula `TauCeti.Isogeny.finiteKummerRatio_eq_zpow_obstructionExponentAt_mul_tamagawaNumberAt_div`
-gives the same relation with the valuation factor `∏ᶠ v, (#(R ⧸ v)) ^ (ord_v c + f_v(E₂) - f_v(E₁))`
-in terms of the local obstruction exponents. When `R` is finite and free over `ℤ` and `K` is finite
-over `ℚ`, this factor is evaluated through `FractionalIdeal.absNorm`: for integral models
-`C₁ • E₁` and `C₂ • E₂` over `R` it is `|Norm_{K/ℚ}(c u₂ / u₁)| · Norm(𝔍₂) / Norm(𝔍₁)`, where `𝔍ᵢ`
-is the Weierstrass defect ideal of `Cᵢ • Eᵢ`, and this simplifies to `|Norm_{K/ℚ}(c u₂ / u₁)|` on
-globally minimal equations. Over `ℚ` (`R = ℤ`), the
-product formula `∏ᶠ v, |d|_v = |d|⁻¹` (`TauCeti.finprod_normalizedAbsoluteValue_rat`) cancels the
-real factor `|c u₂ / u₁|` against the finite product of `|c u₂ / u₁|_v`, and
-`WeierstrassCurve.exists_smul_eq_reducedMinimalModel` supplies global minimal equations for
-arbitrary elliptic curves over `ℚ`. Consequently, for **every** pair of elliptic curves `E₁`, `E₂`
-over `ℚ` and **every** isogeny `φ : E₁ → E₂`,
+Taking the product over all finite primes of a Dedekind domain $`R` with finite quotients and
+characteristic-zero fraction field $`K` yields a general finite-place relation between
+{name}`WeierstrassCurve.tamagawaProduct` and
+$`\prod_v \operatorname{finiteKummerRatio}(\varphi, v)`. Without assuming global minimal equations,
+and with only $`2 \ne 0` in $`K` and $`\deg \varphi \ne 0` in $`R`, the choice-free local formula
+{name}`TauCeti.Isogeny.finiteKummerRatio_eq_zpow_obstructionExponentAt_mul_tamagawaNumberAt_div`
+gives the same relation with the valuation factor
+$`\prod_v \#(R / v)^{\operatorname{ord}_v(c) + f_v(E_2) - f_v(E_1)}` in terms of the local
+obstruction exponents. When $`R` is finite and free over $`\mathbb{Z}` and $`K` is finite over
+$`\mathbb{Q}`, this factor is evaluated through {name}`FractionalIdeal.absNorm`: for integral models
+$`C_1 \cdot E_1` and $`C_2 \cdot E_2` over $`R` it is
+$`|\operatorname{Norm}_{K/\mathbb{Q}}(c u_2 / u_1)| \cdot \operatorname{Norm}(\mathfrak{J}_2) / \operatorname{Norm}(\mathfrak{J}_1)`,
+where $`\mathfrak{J}_i` is the Weierstrass defect ideal of $`C_i \cdot E_i`, and this simplifies to
+$`|\operatorname{Norm}_{K/\mathbb{Q}}(c u_2 / u_1)|` on globally minimal equations. Over
+$`\mathbb{Q}` ($`R = \mathbb{Z}`), the product formula $`\prod_v |d|_v = |d|^{-1}`
+({name}`TauCeti.finprod_normalizedAbsoluteValue_rat`) cancels the real factor $`|c u_2 / u_1|`
+against the finite product of $`|c u_2 / u_1|_v`, and
+{name}`WeierstrassCurve.exists_smul_eq_reducedMinimalModel` supplies global minimal equations for
+arbitrary elliptic curves over $`\mathbb{Q}`. Consequently, for *every* pair of elliptic curves
+$`E_1`, $`E_2` over $`\mathbb{Q}` and *every* isogeny $`\varphi : E_1 \to E_2`,
 
-`Ω(E₁) · ∏_v c_v(E₁) · φ.kummerRatioProduct = Ω(E₂) · ∏_v c_v(E₂)`,
+$`\Omega(E_1) \cdot \prod_v c_v(E_1) \cdot \operatorname{kummerRatioProduct}(\varphi) = \Omega(E_2) \cdot \prod_v c_v(E_2)`,
 
 independently of any choice of Weierstrass equations or differentials. In particular, every
-endomorphism isogeny `φ : E → E` over `ℚ` satisfies `φ.kummerRatioProduct = 1`, and isogenies in
-opposite directions have inverse Kummer-ratio products.
+endomorphism isogeny $`\varphi : E \to E` over $`\mathbb{Q}` satisfies
+$`\operatorname{kummerRatioProduct}(\varphi) = 1`, and isogenies in opposite directions have inverse
+Kummer-ratio products.
 
-No equality between `φ.kummerRatioProduct` and ratios of global Selmer or Shafarevich–Tate groups is
-asserted in this file; this file establishes the local-product side of Cassels' isogeny-invariance
-calculation.
+No equality between {name}`TauCeti.Isogeny.kummerRatioProduct` of φ and ratios of global Selmer or
+Shafarevich–Tate groups is asserted in this file; this file establishes the local-product side of
+Cassels' isogeny-invariance calculation.
 
 ## Main results
 
-* `TauCeti.Isogeny.abs_mul_realPeriod_mul_kummerRatio` and `TauCeti.Isogeny.kummerRatio_real_eq`:
-  over `ℝ`, `|c| · Ω(W₁) · φ.kummerRatio = Ω(W₂)`.
-* `TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_realKummerRatio` and
-  `TauCeti.Isogeny.realKummerRatio_eq_of_isGlobalMinimal_smul`: over `ℚ`, the archimedean Kummer
-  ratio in terms of `minimalRealPeriod`.
-* `TauCeti.Isogeny.finprod_normalizedAbsoluteValue_mul_tamagawaProduct_mul_finprod`: over a
+* {forward}`TauCeti.Isogeny.abs_mul_realPeriod_mul_kummerRatio` and
+  {forward}`TauCeti.Isogeny.kummerRatio_real_eq`: over $`\mathbb{R}`,
+  $`|c| \cdot \Omega(W_1) \cdot \operatorname{kummerRatio}(\varphi) = \Omega(W_2)`.
+* {forward}`TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_realKummerRatio` and
+  {forward}`TauCeti.Isogeny.realKummerRatio_eq_of_isGlobalMinimal_smul`: over $`\mathbb{Q}`, the
+  archimedean Kummer ratio in terms of {name}`WeierstrassCurve.minimalRealPeriod`.
+* {forward}`TauCeti.Isogeny.finprod_normalizedAbsoluteValue_mul_tamagawaProduct_mul_finprod`: over a
   Dedekind domain with finite quotients and characteristic-zero fraction field, the product of
-  finite local Kummer ratios against `tamagawaProduct`.
-* `finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_obstructionExponentAt_mul` (in
-  namespace `TauCeti.Isogeny`): the choice-free finite-place product over a Dedekind domain with
-  finite quotients, assuming only `2 ≠ 0` in `K` and `deg φ ≠ 0` in `R`; on globally minimal
-  equations it is `finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_mul`.
-* `finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul_absNorm_div_mul_of_isIntegral_smul`
-  and `TauCeti.Isogeny.finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul`: over a
-  number field, the valuation factor via norms and Weierstrass defect ideals of integral models.
-* `TauCeti.Isogeny.finprod_finiteKummerRatio_eq_of_isGlobalMinimal_smul` and
-  `TauCeti.Isogeny.finprod_finiteKummerRatio_eq_of_isGlobalMinimal`: over `ℚ`,
-  `∏ᶠ v, φ.finiteKummerRatio v = |c u₂ / u₁| · c(E₂) / c(E₁)`.
-* `TauCeti.Isogeny.minimalRealPeriod_mul_tamagawaProduct_mul_kummerRatioProduct` and
-  `TauCeti.Isogeny.kummerRatioProduct_eq_div`: **the global product formula for local Kummer ratios
-  over `ℚ`**, `Ω(E₁) · c(E₁) · φ.kummerRatioProduct = Ω(E₂) · c(E₂)`.
-* `TauCeti.Isogeny.kummerRatioProduct_self` and
-  `TauCeti.Isogeny.kummerRatioProduct_mul_kummerRatioProduct`: every self-isogeny over `ℚ` has
-  `kummerRatioProduct = 1`, and opposite isogenies have inverse `kummerRatioProduct`.
+  finite local Kummer ratios against {name}`WeierstrassCurve.tamagawaProduct`.
+* {forward (full := TauCeti.Isogeny.finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_obstructionExponentAt_mul)}`finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_obstructionExponentAt_mul`
+  (in namespace {name}`TauCeti.Isogeny`): the choice-free finite-place product over a Dedekind
+  domain with finite quotients, assuming only $`2 \ne 0` in $`K` and $`\deg \varphi \ne 0` in $`R`;
+  on globally minimal equations it is
+  {forward (full := TauCeti.Isogeny.finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_mul)}`finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_mul`.
+* {forward (full := TauCeti.Isogeny.finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul_absNorm_div_mul_of_isIntegral_smul)}`finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul_absNorm_div_mul_of_isIntegral_smul`
+  and {forward}`TauCeti.Isogeny.finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul`: over
+  a number field, the valuation factor via norms and Weierstrass defect ideals of integral models.
+* {forward}`TauCeti.Isogeny.finprod_finiteKummerRatio_eq_of_isGlobalMinimal_smul` and
+  {forward}`TauCeti.Isogeny.finprod_finiteKummerRatio_eq_of_isGlobalMinimal`: over $`\mathbb{Q}`,
+  $`\prod_v \operatorname{finiteKummerRatio}(\varphi, v) = |c u_2 / u_1| \cdot c(E_2) / c(E_1)`.
+* {forward}`TauCeti.Isogeny.minimalRealPeriod_mul_tamagawaProduct_mul_kummerRatioProduct` and
+  {forward}`TauCeti.Isogeny.kummerRatioProduct_eq_div`: *the global product formula for local Kummer
+  ratios over $`\mathbb{Q}`*,
+  $`\Omega(E_1) \cdot c(E_1) \cdot \operatorname{kummerRatioProduct}(\varphi) = \Omega(E_2) \cdot c(E_2)`.
+* {forward}`TauCeti.Isogeny.kummerRatioProduct_self` and
+  {forward}`TauCeti.Isogeny.kummerRatioProduct_mul_kummerRatioProduct`: every self-isogeny over
+  $`\mathbb{Q}` has {name}`TauCeti.Isogeny.kummerRatioProduct` equal to $`1`, and opposite isogenies
+  have inverse {name}`TauCeti.Isogeny.kummerRatioProduct`.
 
 ## References
 
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199, §4, equation (4.2).
-* E. F. Schaefer, *Class groups and Selmer groups*, J. Number Theory 56 (1996), 79–114, §3.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.5, VIII.8 and X.4.
+* E. F. Schaefer, _Class groups and Selmer groups_, J. Number Theory 56 (1996), 79–114, §3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.5, VIII.8 and X.4.
 -/
 
 public section
@@ -111,8 +125,9 @@ section Real
 
 variable {W₁ W₂ : WeierstrassCurve.Affine ℝ} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **The real Kummer ratio and the real period**: if `φ : W₁ → W₂` is an isogeny over `ℝ` with
-`φ^*ω₂ = c ω₁`, then `|c| · Ω(W₁) · φ.kummerRatio = Ω(W₂)`. -/
+/-- *The real Kummer ratio and the real period*: if $`\varphi : W_1 \to W_2` is an isogeny over
+$`\mathbb{R}` with $`\varphi^*\omega_2 = c\,\omega_1`, then
+$`|c| \cdot \Omega(W_1) \cdot \operatorname{kummerRatio}(\varphi) = \Omega(W_2)`. -/
 theorem abs_mul_realPeriod_mul_kummerRatio (φ : Isogeny W₁ W₂) {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
     |c| * W₁.realPeriod * (φ.kummerRatio : ℝ) = W₂.realPeriod := by
@@ -123,8 +138,10 @@ theorem abs_mul_realPeriod_mul_kummerRatio (φ : Isogeny W₁ W₂) {c : ℝ}
   rw [kummerRatio_def, Rat.cast_div, Rat.cast_natCast, Rat.cast_natCast, ← mul_div_assoc,
     div_eq_iff hker, h, mul_comm]
 
-/-- **Explicit formula for the real Kummer ratio**: for `φ : W₁ → W₂` over `ℝ` with
-`φ^*ω₂ = c ω₁`, `(φ.kummerRatio : ℝ) = |c|⁻¹ * Ω(W₂) / Ω(W₁)`. -/
+/-- *Explicit formula for the real Kummer ratio*: for $`\varphi : W_1 \to W_2` over $`\mathbb{R}`
+with $`\varphi^*\omega_2 = c\,\omega_1`,
+$`\operatorname{kummerRatio}(\varphi) = |c|^{-1} \cdot \Omega(W_2) / \Omega(W_1)` (as real numbers).
+-/
 theorem kummerRatio_real_eq (φ : Isogeny W₁ W₂) {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
     (φ.kummerRatio : ℝ) = |c|⁻¹ * W₂.realPeriod / W₁.realPeriod := by
@@ -139,9 +156,10 @@ section RationalReal
 
 variable {E₁ E₂ : WeierstrassCurve ℚ} [E₁.IsElliptic] [E₂.IsElliptic]
 
-/-- **The real Kummer ratio of an isogeny over `ℚ` via global minimal equations**: if `φ^*ω₂ = c ω₁`
-and `C₁`, `C₂` carry `E₁`, `E₂` to globally minimal equations over `ℤ`, then
-`|c u₂ / u₁| · Ω(E₁) · φ.realKummerRatio = Ω(E₂)`. -/
+/-- *The real Kummer ratio of an isogeny over $`\mathbb{Q}` via global minimal equations*: if
+$`\varphi^*\omega_2 = c\,\omega_1` and {lean}`C₁`, {lean}`C₂` carry {lean}`E₁`, {lean}`E₂` to
+globally minimal equations over $`\mathbb{Z}`, then
+$`|c u_2 / u_1| \cdot \Omega(E_1) \cdot \operatorname{realKummerRatio}(\varphi) = \Omega(E_2)`. -/
 theorem abs_mul_minimalRealPeriod_mul_realKummerRatio (φ : Isogeny E₁.toAffine E₂.toAffine) {c : ℚ}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
       c • invariantDifferential E₁.toAffine)
@@ -157,8 +175,9 @@ theorem abs_mul_minimalRealPeriod_mul_realKummerRatio (φ : Isogeny E₁.toAffin
   push_cast at h ⊢
   rw [← mul_div_assoc, div_eq_iff hker, h, mul_comm]
 
-/-- **Explicit formula for `realKummerRatio` via global minimal equations**:
-`(φ.realKummerRatio : ℝ) = |c u₂ / u₁|⁻¹ * Ω(E₂) / Ω(E₁)`. -/
+/-- *Explicit formula for {name}`realKummerRatio` via global minimal equations*:
+$`\operatorname{realKummerRatio}(\varphi) = |c u_2 / u_1|^{-1} \cdot \Omega(E_2) / \Omega(E_1)` (as
+real numbers). -/
 theorem realKummerRatio_eq_of_isGlobalMinimal_smul (φ : Isogeny E₁.toAffine E₂.toAffine) {c : ℚ}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
       c • invariantDifferential E₁.toAffine)
@@ -174,8 +193,8 @@ theorem realKummerRatio_eq_of_isGlobalMinimal_smul (φ : Isogeny E₁.toAffine E
   rw [← abs_mul_minimalRealPeriod_mul_realKummerRatio φ hc hC₁ hC₂]
   field_simp
 
-/-- **The real Kummer ratio between globally minimal equations over `ℤ`**:
-`|c| · Ω(E₁) · φ.realKummerRatio = Ω(E₂)`. -/
+/-- *The real Kummer ratio between globally minimal equations over $`\mathbb{Z}`*:
+$`|c| \cdot \Omega(E_1) \cdot \operatorname{realKummerRatio}(\varphi) = \Omega(E_2)`. -/
 theorem abs_mul_minimalRealPeriod_mul_realKummerRatio_of_isGlobalMinimal
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : ℚ}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -186,8 +205,10 @@ theorem abs_mul_minimalRealPeriod_mul_realKummerRatio_of_isGlobalMinimal
     (isGlobalMinimal_of_eq (one_smul (VariableChange ℚ) E₁) h₁)
     (isGlobalMinimal_of_eq (one_smul (VariableChange ℚ) E₂) h₂)
 
-/-- **Explicit formula for `realKummerRatio` between globally minimal equations over `ℤ`**:
-`(φ.realKummerRatio : ℝ) = |c|⁻¹ * Ω(E₂) / Ω(E₁)`. -/
+/-- *Explicit formula for {name}`realKummerRatio` between globally minimal equations over
+$`\mathbb{Z}`*:
+$`\operatorname{realKummerRatio}(\varphi) = |c|^{-1} \cdot \Omega(E_2) / \Omega(E_1)` (as real
+numbers). -/
 theorem realKummerRatio_eq_of_isGlobalMinimal (φ : Isogeny E₁.toAffine E₂.toAffine) {c : ℚ}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
       c • invariantDifferential E₁.toAffine)
@@ -212,9 +233,11 @@ private theorem finprod_cast_tamagawaNumberAt (E : WeierstrassCurve K) [E.IsElli
   exact ((Nat.castRingHom ℚ).toMonoidHom.map_finprod_of_preimage_one
     (fun _ h ↦ Nat.cast_eq_one.mp h) _).symm
 
-/-- **Product of finite local Kummer ratios over a Dedekind domain**: if `C₁ • E₁` and `C₂ • E₂`
-are globally minimal over `R` and `φ^*ω₂ = c ω₁`, then multiplying `∏ᶠ v, φ.finiteKummerRatio v` by
-`E₁.tamagawaProduct` and `∏ᶠ v, |c u₂ / u₁|_v` gives `E₂.tamagawaProduct`. -/
+/-- *Product of finite local Kummer ratios over a Dedekind domain*: if $`C_1 \cdot E_1` and
+$`C_2 \cdot E_2` are globally minimal over {lean}`R` and $`\varphi^*\omega_2 = c\,\omega_1`, then
+multiplying $`\prod_v \operatorname{finiteKummerRatio}(\varphi, v)` by
+{lean}`E₁.tamagawaProduct (R := R)` and $`\prod_v |c u_2 / u_1|_v` gives
+{lean}`E₂.tamagawaProduct (R := R)`. -/
 theorem finprod_normalizedAbsoluteValue_mul_tamagawaProduct_mul_finprod
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -250,7 +273,7 @@ theorem finprod_normalizedAbsoluteValue_mul_tamagawaProduct_mul_finprod
   have ht₁ : (E₁.tamagawaNumberAt v : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (E₁.tamagawaNumberAt_pos v).ne'
   field_simp
 
-/-- **Product of finite local Kummer ratios on globally minimal equations over `R`.** -/
+/-- *Product of finite local Kummer ratios on globally minimal equations over {lean}`R`.* -/
 theorem finprod_normalizedAbsoluteValue_mul_tamagawaProduct_mul_finprod_of_isGlobalMinimal
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -275,9 +298,11 @@ open scoped nonZeroDivisors
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- For nonzero `c : K` and integral models `D₁ • E₁` and `D₂ • E₂` over `R`, the invertible
-fractional ideal `(c · D₂.u / D₁.u) · 𝔍_{D₂ • E₂} · 𝔍_{D₁ • E₁}⁻¹`, whose multiplicity at every
-height-one prime `v` is `(v.valuation K).ord c + f_v(E₂) - f_v(E₁)`. -/
+/-- For nonzero $`c : K` and integral models $`D_1 \cdot E_1` and $`D_2 \cdot E_2` over {lean}`R`,
+the invertible fractional ideal
+$`(c \cdot u_2 / u_1) \cdot \mathfrak{J}_{D_2 \cdot E_2} \cdot \mathfrak{J}_{D_1 \cdot E_1}^{-1}`
+(where $`u_1` is {lean}`D₁.u` and $`u_2` is {lean}`D₂.u`), whose multiplicity at every height-one
+prime $`v` is $`\operatorname{ord}_v(c) + f_v(E_2) - f_v(E_1)`. -/
 private noncomputable def obstructionScalingUnit (R : Type*) [CommRing R] [IsDedekindDomain R]
     [Algebra R K] [IsFractionRing R K]
     (E₁ E₂ : WeierstrassCurve K) [E₁.IsElliptic] [E₂.IsElliptic]
@@ -316,8 +341,10 @@ section HasFiniteQuotients
 variable [Ring.HasFiniteQuotients R]
   {E₁ E₂ : WeierstrassCurve K} [E₁.IsElliptic] [E₂.IsElliptic]
 
-/-- If every finite local Kummer ratio is `f v · c_v(E₂) / c_v(E₁)` for a finitely supported `f`,
-then `(∏ᶠ v, φ.finiteKummerRatio v) · c(E₁) = (∏ᶠ v, f v) · c(E₂)`. -/
+/-- If every finite local Kummer ratio is $`f v \cdot c_v(E_2) / c_v(E_1)` for a finitely supported
+{lean}`f`, then
+$`\left(\prod_v \operatorname{finiteKummerRatio}(\varphi, v)\right) \cdot c(E_1) = \left(\prod_v f(v)\right) \cdot c(E_2)`.
+-/
 private theorem finprod_finiteKummerRatio_mul_tamagawaProduct_of_forall_eq
     (φ : Isogeny E₁.toAffine E₂.toAffine) (hφK : (φ.degree : K) ≠ 0)
     (f : HeightOneSpectrum R → ℚ) (hf : Function.HasFiniteMulSupport f)
@@ -331,11 +358,13 @@ private theorem finprod_finiteKummerRatio_mul_tamagawaProduct_of_forall_eq
   refine finprod_congr fun v ↦ ?_
   rw [h v, div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr (E₁.tamagawaNumberAt_pos v).ne')]
 
-/-- **Choice-free global finite-place product of Kummer ratios and Tamagawa numbers.** Assume
-`Ring.HasFiniteQuotients R`. For any elliptic curves `E₁` and `E₂` over `K` and any isogeny
-`φ : E₁ → E₂` with `φ^*ω₂ = c ω₁`, `2 ≠ 0` in `K`, and `deg φ ≠ 0` in `R`, multiplying all finite
-local Kummer ratios by `E₁.tamagawaProduct` yields `E₂.tamagawaProduct` times the product over `v`
-of `(#(R ⧸ v)) ^ (ord_v c + f_v(E₂) - f_v(E₁))`. No global minimal equation is assumed. -/
+/-- *Choice-free global finite-place product of Kummer ratios and Tamagawa numbers.* Assume
+{lean}`Ring.HasFiniteQuotients R`. For any elliptic curves {lean}`E₁` and {lean}`E₂` over {lean}`K`
+and any isogeny $`\varphi : E_1 \to E_2` with $`\varphi^*\omega_2 = c\,\omega_1`, $`2 \ne 0` in
+{lean}`K`, and $`\deg \varphi \ne 0` in {lean}`R`, multiplying all finite local Kummer ratios by
+{lean}`E₁.tamagawaProduct (R := R)` yields {lean}`E₂.tamagawaProduct (R := R)` times the product
+over $`v` of $`\#(R / v)^{\operatorname{ord}_v(c) + f_v(E_2) - f_v(E_1)}`. No global minimal
+equation is assumed. -/
 theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_obstructionExponentAt_mul
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -355,11 +384,13 @@ theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_obstructio
   simp_rw [← count_obstructionScalingUnit E₁ E₂ hc0 D₁ D₂]
   exact FractionalIdeal.hasFiniteMulSupport_zpow_count _ _
 
-/-- **Global finite-place product of Kummer ratios and Tamagawa numbers via global minimal
-equations.** Assume `Ring.HasFiniteQuotients R`, `2 ≠ 0` in `K`, and `deg φ ≠ 0` in `R` (so `K` may
-have positive characteristic). When `φ^*ω₂ = c ω₁` and `C₁ • E₁` and `C₂ • E₂` are globally minimal
-over `R`, multiplying all finite local Kummer ratios by the Tamagawa product of `E₁` yields the
-Tamagawa product of `E₂` times the product of the prime-norm powers of `c · C₂.u / C₁.u`. -/
+/-- *Global finite-place product of Kummer ratios and Tamagawa numbers via global minimal
+equations.* Assume {lean}`Ring.HasFiniteQuotients R`, $`2 \ne 0` in {lean}`K`, and
+$`\deg \varphi \ne 0` in {lean}`R` (so {lean}`K` may have positive characteristic). When
+$`\varphi^*\omega_2 = c\,\omega_1` and $`C_1 \cdot E_1` and $`C_2 \cdot E_2` are globally minimal
+over {lean}`R`, multiplying all finite local Kummer ratios by the Tamagawa product of {lean}`E₁`
+yields the Tamagawa product of {lean}`E₂` times the product of the prime-norm powers of
+{lean}`c * C₂.u / C₁.u`. -/
 theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_mul
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -378,9 +409,10 @@ theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_mul
   have _ := hC₂.isMinimal v
   exact finiteKummerRatio_eq_zpow_mul_tamagawaNumberAt_div φ v hc C₁ C₂ h2 hφ
 
-/-- **Global finite-place product of Kummer ratios and Tamagawa numbers between global minimal
-equations.** Assume `Ring.HasFiniteQuotients R`, `2 ≠ 0` in `K`, and `deg φ ≠ 0` in `R`, with
-`φ^*ω₂ = c ω₁` and `E₁`, `E₂` globally minimal over `R`. -/
+/-- *Global finite-place product of Kummer ratios and Tamagawa numbers between global minimal
+equations.* Assume {lean}`Ring.HasFiniteQuotients R`, $`2 \ne 0` in {lean}`K`, and
+$`\deg \varphi \ne 0` in {lean}`R`, with $`\varphi^*\omega_2 = c\,\omega_1` and {lean}`E₁`,
+{lean}`E₂` globally minimal over {lean}`R`. -/
 theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_finprod_zpow_mul_of_isGlobalMinimal
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -405,11 +437,13 @@ variable [Module.Free ℤ R] [Module.Finite ℤ R] [Algebra ℚ K] [Module.Finit
 
 local instance : Ring.HasFiniteQuotients R := .of_module_finite ℤ R
 
-/-- **The finite-place Kummer/Tamagawa identity on integral models over a number field.** Let `R` be
-a Dedekind domain finite and free over `ℤ` with fraction field `K` finite over `ℚ`. If `C₁ • E₁` and
-`C₂ • E₂` are integral over `R` and `φ^*ω₂ = c ω₁`, then
-`(∏_v φ.finiteKummerRatio v) · E₁.tamagawaProduct =
-  (|Norm_{K/ℚ}(c · C₂.u / C₁.u)| · Norm(𝔍_{C₂ • E₂}) / Norm(𝔍_{C₁ • E₁})) · E₂.tamagawaProduct`. -/
+/-- *The finite-place Kummer/Tamagawa identity on integral models over a number field.* Let
+{lean}`R` be a Dedekind domain finite and free over $`\mathbb{Z}` with fraction field {lean}`K`
+finite over $`\mathbb{Q}`. If $`C_1 \cdot E_1` and $`C_2 \cdot E_2` are integral over {lean}`R` and
+$`\varphi^*\omega_2 = c\,\omega_1`, then
+$`\left(\prod_v \operatorname{finiteKummerRatio}(\varphi, v)\right) \cdot \operatorname{tamagawaProduct}(E_1) = \left(|\operatorname{Norm}_{K/\mathbb{Q}}(c \cdot u_2 / u_1)| \cdot \operatorname{Norm}(\mathfrak{J}_{C_2 \cdot E_2}) / \operatorname{Norm}(\mathfrak{J}_{C_1 \cdot E_1})\right) \cdot \operatorname{tamagawaProduct}(E_2)`,
+where $`u_i` is the scaling factor of $`C_i`.
+-/
 theorem
     finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul_absNorm_div_mul_of_isIntegral_smul
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
@@ -436,9 +470,10 @@ theorem
     (obstructionScalingUnit R E₁ E₂ hc0 C₁ C₂)]
   simp [obstructionScalingUnit, FractionalIdeal.coeIdeal_absNorm, div_eq_mul_inv, Algebra.norm_inv]
 
-/-- **The finite-place Kummer/Tamagawa identity between equations integral over `R`.** Here `R` is a
-Dedekind domain finite and free over `ℤ`, `K` is finite over `ℚ`, `E₁` and `E₂` are integral over
-`R`, and `φ^*ω₂ = c ω₁`. -/
+/-- *The finite-place Kummer/Tamagawa identity between equations integral over {lean}`R`.* Here
+{lean}`R` is a Dedekind domain finite and free over $`\mathbb{Z}`, {lean}`K` is finite over
+$`\mathbb{Q}`, {lean}`E₁` and {lean}`E₂` are integral over {lean}`R`, and
+$`\varphi^*\omega_2 = c\,\omega_1`. -/
 theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul_absNorm_div_mul_of_isIntegral
     (φ : Isogeny E₁.toAffine E₂.toAffine) [IsIntegral R E₁] [IsIntegral R E₂] {c : K}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -461,11 +496,13 @@ theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul_absNorm_di
   rw [h₁, h₂] at h
   simpa [VariableChange.one_def] using h
 
-/-- **The finite-place Kummer/Tamagawa identity evaluated via the norm to `ℚ`.** Let `R` be a
-Dedekind domain finite and free over `ℤ` with fraction field `K` finite over `ℚ`. If `C₁ • E₁` and
-`C₂ • E₂` are globally minimal over `R` and `φ^*ω₂ = c ω₁`, then
-`(∏_v φ.finiteKummerRatio v) · E₁.tamagawaProduct = |Norm_{K/ℚ}(c · C₂.u / C₁.u)| ·
-  E₂.tamagawaProduct`. -/
+/-- *The finite-place Kummer/Tamagawa identity evaluated via the norm to $`\mathbb{Q}`.* Let
+{lean}`R` be a Dedekind domain finite and free over $`\mathbb{Z}` with fraction field {lean}`K`
+finite over $`\mathbb{Q}`. If $`C_1 \cdot E_1` and $`C_2 \cdot E_2` are globally minimal over
+{lean}`R` and $`\varphi^*\omega_2 = c\,\omega_1`, then
+$`\left(\prod_v \operatorname{finiteKummerRatio}(\varphi, v)\right) \cdot \operatorname{tamagawaProduct}(E_1) = |\operatorname{Norm}_{K/\mathbb{Q}}(c \cdot u_2 / u_1)| \cdot \operatorname{tamagawaProduct}(E_2)`,
+where $`u_i` is the scaling factor of $`C_i`.
+-/
 theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -484,10 +521,12 @@ theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul
     Ideal.absNorm_top]
   simp
 
-/-- **The finite-place Kummer/Tamagawa identity between global minimal equations.** Let `R` be a
-Dedekind domain finite and free over `ℤ` with fraction field `K` finite over `ℚ`. If `E₁` and `E₂`
-are globally minimal over `R` and `φ^*ω₂ = c ω₁`, then
-`(∏_v φ.finiteKummerRatio v) · E₁.tamagawaProduct = |Norm_{K/ℚ}(c)| · E₂.tamagawaProduct`. -/
+/-- *The finite-place Kummer/Tamagawa identity between global minimal equations.* Let {lean}`R` be a
+Dedekind domain finite and free over $`\mathbb{Z}` with fraction field {lean}`K` finite over
+$`\mathbb{Q}`. If {lean}`E₁` and {lean}`E₂` are globally minimal over {lean}`R` and
+$`\varphi^*\omega_2 = c\,\omega_1`, then
+$`\left(\prod_v \operatorname{finiteKummerRatio}(\varphi, v)\right) \cdot \operatorname{tamagawaProduct}(E_1) = |\operatorname{Norm}_{K/\mathbb{Q}}(c)| \cdot \operatorname{tamagawaProduct}(E_2)`.
+-/
 theorem finprod_finiteKummerRatio_mul_tamagawaProduct_eq_abs_norm_mul_of_isGlobalMinimal
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -508,9 +547,10 @@ section GlobalProduct
 
 variable {E₁ E₂ : WeierstrassCurve ℚ} [E₁.IsElliptic] [E₂.IsElliptic]
 
-/-- **Product of finite local Kummer ratios over `ℚ` via global minimal equations**: if
-`φ^*ω₂ = c ω₁` and `C₁ • E₁`, `C₂ • E₂` are globally minimal over `ℤ`, then
-`∏ᶠ v, φ.finiteKummerRatio v = |c u₂ / u₁| · c(E₂) / c(E₁)`. -/
+/-- *Product of finite local Kummer ratios over $`\mathbb{Q}` via global minimal equations*: if
+$`\varphi^*\omega_2 = c\,\omega_1` and $`C_1 \cdot E_1`, $`C_2 \cdot E_2` are globally minimal over
+$`\mathbb{Z}`, then
+$`\prod_v \operatorname{finiteKummerRatio}(\varphi, v) = |c u_2 / u_1| \cdot c(E_2) / c(E_1)`. -/
 theorem finprod_finiteKummerRatio_eq_of_isGlobalMinimal_smul
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : ℚ}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -532,8 +572,8 @@ theorem finprod_finiteKummerRatio_eq_of_isGlobalMinimal_smul
   rw [← hprod]
   field_simp
 
-/-- **Product of finite local Kummer ratios over `ℚ` between globally minimal equations**:
-`∏ᶠ v, φ.finiteKummerRatio v = |c| · c(E₂) / c(E₁)`. -/
+/-- *Product of finite local Kummer ratios over $`\mathbb{Q}` between globally minimal equations*:
+$`\prod_v \operatorname{finiteKummerRatio}(\varphi, v) = |c| \cdot c(E_2) / c(E_1)`. -/
 theorem finprod_finiteKummerRatio_eq_of_isGlobalMinimal
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : ℚ}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
@@ -545,10 +585,12 @@ theorem finprod_finiteKummerRatio_eq_of_isGlobalMinimal
     (isGlobalMinimal_of_eq (one_smul (VariableChange ℚ) E₁) h₁)
     (isGlobalMinimal_of_eq (one_smul (VariableChange ℚ) E₂) h₂)
 
-/-- **The global product formula for local Kummer ratios over `ℚ`** (Cassels, 1965): for arbitrary
-elliptic curves `E₁`, `E₂` over `ℚ` and every isogeny `φ : E₁ → E₂`,
-`Ω(E₁) · c(E₁) · φ.kummerRatioProduct = Ω(E₂) · c(E₂)`, where `Ω(E)` is the minimal real period and
-`c(E) = ∏_v c_v(E)` is the global Tamagawa product. -/
+/-- *The global product formula for local Kummer ratios over $`\mathbb{Q}`* (Cassels, 1965): for
+arbitrary elliptic curves {lean}`E₁`, {lean}`E₂` over $`\mathbb{Q}` and every isogeny
+$`\varphi : E_1 \to E_2`,
+$`\Omega(E_1) \cdot c(E_1) \cdot \operatorname{kummerRatioProduct}(\varphi) = \Omega(E_2) \cdot c(E_2)`,
+where $`\Omega(E)` is the minimal real period and $`c(E) = \prod_v c_v(E)` is the global Tamagawa
+product. -/
 theorem minimalRealPeriod_mul_tamagawaProduct_mul_kummerRatioProduct
     (φ : Isogeny E₁.toAffine E₂.toAffine) :
     E₁.minimalRealPeriod * E₁.tamagawaProduct (R := ℤ) * φ.kummerRatioProduct =
@@ -571,8 +613,9 @@ theorem minimalRealPeriod_mul_tamagawaProduct_mul_kummerRatioProduct
   push_cast at habs ⊢
   field_simp
 
-/-- **Explicit ratio form of the global product formula for local Kummer ratios over `ℚ`**:
-`(φ.kummerRatioProduct : ℝ) = (Ω(E₂) · c(E₂)) / (Ω(E₁) · c(E₁))`. -/
+/-- *Explicit ratio form of the global product formula for local Kummer ratios over $`\mathbb{Q}`*:
+$`\operatorname{kummerRatioProduct}(\varphi) = (\Omega(E_2) \cdot c(E_2)) / (\Omega(E_1) \cdot c(E_1))`
+(as real numbers). -/
 theorem kummerRatioProduct_eq_div (φ : Isogeny E₁.toAffine E₂.toAffine) :
     (φ.kummerRatioProduct : ℝ) =
       E₂.minimalRealPeriod * E₂.tamagawaProduct (R := ℤ) /
@@ -583,8 +626,9 @@ theorem kummerRatioProduct_eq_div (φ : Isogeny E₁.toAffine E₂.toAffine) :
   rw [← minimalRealPeriod_mul_tamagawaProduct_mul_kummerRatioProduct φ]
   field_simp
 
-/-- **Every endomorphism isogeny of an elliptic curve over `ℚ` has Kummer-ratio product equal to
-one**: in particular, multiplication-by-`n` satisfies `([n]).kummerRatioProduct = 1`. -/
+/-- *Every endomorphism isogeny of an elliptic curve over $`\mathbb{Q}` has Kummer-ratio product
+equal to one*: in particular, multiplication-by-$`n` satisfies
+$`\operatorname{kummerRatioProduct}([n]) = 1`. -/
 theorem kummerRatioProduct_self {E : WeierstrassCurve ℚ} [E.IsElliptic]
     (φ : Isogeny E.toAffine E.toAffine) :
     φ.kummerRatioProduct = 1 := by
@@ -596,8 +640,9 @@ theorem kummerRatioProduct_self {E : WeierstrassCurve ℚ} [E.IsElliptic]
       ((minimalRealPeriod_mul_tamagawaProduct_mul_kummerRatioProduct φ).trans (mul_one _).symm)
   exact_mod_cast h
 
-/-- **Opposite isogenies over `ℚ` have inverse Kummer-ratio products**: for any `φ : E₁ → E₂` and
-`ψ : E₂ → E₁` (for instance, `ψ = φ.dual`), `ψ.kummerRatioProduct * φ.kummerRatioProduct = 1`. -/
+/-- *Opposite isogenies over $`\mathbb{Q}` have inverse Kummer-ratio products*: for any
+$`\varphi : E_1 \to E_2` and $`\psi : E_2 \to E_1` (for instance, {lean}`ψ = φ.dual`),
+{lean}`ψ.kummerRatioProduct * φ.kummerRatioProduct = 1`. -/
 theorem kummerRatioProduct_mul_kummerRatioProduct (ψ : Isogeny E₂.toAffine E₁.toAffine)
     (φ : Isogeny E₁.toAffine E₂.toAffine) :
     ψ.kummerRatioProduct * φ.kummerRatioProduct = 1 := by

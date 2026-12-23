@@ -18,74 +18,85 @@ import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
 -- Proof-only: a root of a quadratic with unit discriminant is simple.
 -- Proof-only: simplicity of a residue root from the quadratic discriminant.
 import TauCeti.Algebra.QuadraticDiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points with singular reduction: the index four case `Iₙ*`
+# Points with singular reduction: the index four case $`I_n^*`
 
-Let `v` be a valuation on a field `F`, with valuation ring `O`, maximal ideal `𝔪 = (ϖ)` and
-residue field `κ`, and let `W` be a Weierstrass curve over `F` with an integral model `W_O` over
-`O`. The points with nonsingular reduction form the subgroup `E₀(F)` of `W(F)`
-(`WeierstrassCurve.Affine.nonsingularReduction`). When `F` is complete for a discrete valuation
-with perfect residue field and the equation is minimal, the index `[E(F) : E₀(F)]` is the local
-index `c_v` that Tate's algorithm computes (Silverman, *Advanced Topics*, IV.9, Table 4.1). This
-file computes the index at the reduction symbols `Iₙ*` with `n ≥ 1`, which Tate's algorithm reaches
-through the subprocedure of its Step 7 (`WeierstrassCurve.IsTateOddStage`,
-`WeierstrassCurve.IsTateEvenStage`). The subprocedure stops at stage `n` when a quadratic over
-`κ` has distinct roots:
+Let $`v` be a valuation on a field $`F`, with valuation ring $`O`, maximal ideal
+$`\mathfrak{m} = (\varpi)` and residue field $`\kappa`, and let $`W` be a Weierstrass curve over
+$`F` with an integral model $`W_O` over $`O`. The points with nonsingular reduction form the
+subgroup $`E_0(F)` of $`W(F)` ({name}`WeierstrassCurve.Affine.nonsingularReduction`). When $`F` is
+complete for a discrete valuation with perfect residue field and the equation is minimal, the index
+$`[E(F) : E_0(F)]` is the local index $`c_v` that Tate's algorithm computes (Silverman, _Advanced
+Topics_, IV.9, Table 4.1). This file computes the index at the reduction symbols $`I_n^*` with
+$`n \ge 1`, which Tate's algorithm reaches through the subprocedure of its Step 7
+({name}`WeierstrassCurve.IsTateOddStage`, {name}`WeierstrassCurve.IsTateEvenStage`). The
+subprocedure stops at stage $`n` when a quadratic over $`\kappa` has distinct roots:
 
-* at `n = 2k + 1`, with `a₃ = ϖ^(k+2) A₃` and `a₆ = ϖ^(2k+4) A₆`, the quadratic `T² + A₃ T − A₆`;
-* at `n = 2k + 2`, with `a₂ = ϖ A₂`, `a₄ = ϖ^(k+3) A₄` and `a₆ = ϖ^(2k+5) A₆`, the quadratic
-  `A₂ T² + A₄ T + A₆`.
+* at $`n = 2k + 1`, with $`a_3 = \varpi^{k+2} A_3` and $`a_6 = \varpi^{2k+4} A_6`, the quadratic
+  $`T^2 + A_3 T - A_6`;
+* at $`n = 2k + 2`, with $`a_2 = \varpi A_2`, $`a_4 = \varpi^{k+3} A_4` and
+  $`a_6 = \varpi^{2k+5} A_6`, the quadratic $`A_2 T^2 + A_4 T + A_6`.
 
-Table 4.1 reports `c_v = 4` when this quadratic has a root in `κ`, and `c_v = 2` otherwise. This
-file proves that over a Henselian valuation ring, and that the index divides `4` in general.
+Table 4.1 reports $`c_v = 4` when this quadratic has a root in $`\kappa`, and $`c_v = 2` otherwise.
+This file proves that over a Henselian valuation ring, and that the index divides $`4` in general.
 
-Every stage of the subprocedure satisfies the normal form `ϖ ∣ a₁`, `ϖ ∥ a₂`, `ϖ² ∣ a₃`,
-`ϖ³ ∣ a₄`, `ϖ⁴ ∣ a₆` of stage `1`, where the residue cubic is `T² (T + A₂)` with `A₂ = a₂ / ϖ` a
-unit. A point with singular reduction is `(x, y)` with `x, y ∈ 𝔪`. If `ϖ² ∤ x`, the Weierstrass
-equation divided by `ϖ²` and `ϖ³` shows that `ϖ² ∣ y` and `x = ϖ X` with `X ≡ −A₂`: the point
-reduces to the simple root of the residue cubic. If `ϖ² ∣ x`, then `ϖ² ∣ y` as well. Let `S` be the
-set of points `(ϖ² X, ϖ² Y)` with `X` and `Y` integral. Along the chord through two points the
-Weierstrass cubic factors as `−(X − x₁)(X − x₂)(X − x₃)`, so that `x₁ + x₂ + x₃ = ℓ² + a₁ ℓ − a₂`
-and `x₁ x₂ x₃ = ν² + a₃ ν − a₆` for the line `y = ℓ x + ν`. Comparing powers of `ϖ` in these two
-identities shows:
+Every stage of the subprocedure satisfies the normal form $`\varpi \mid a_1`,
+$`\varpi \parallel a_2`, $`\varpi^2 \mid a_3`, $`\varpi^3 \mid a_4`, $`\varpi^4 \mid a_6` of stage
+$`1`, where the residue cubic is $`T^2 (T + A_2)` with $`A_2 = a_2 / \varpi` a unit. A point with
+singular reduction is $`(x, y)` with $`x, y \in \mathfrak{m}`. If $`\varpi^2 \nmid x`, the
+Weierstrass equation divided by $`\varpi^2` and $`\varpi^3` shows that $`\varpi^2 \mid y` and
+$`x = \varpi X` with $`X \equiv -A_2`: the point reduces to the simple root of the residue cubic. If
+$`\varpi^2 \mid x`, then $`\varpi^2 \mid y` as well. Let $`S` be the set of points
+$`(\varpi^2 X, \varpi^2 Y)` with $`X` and $`Y` integral. Along the chord through two points the
+Weierstrass cubic factors as $`-(X - x_1)(X - x_2)(X - x_3)`, so that
+$`x_1 + x_2 + x_3 = \mathcal{l}^2 + a_1 \mathcal{l} - a_2` and
+$`x_1 x_2 x_3 = \nu^2 + a_3 \nu - a_6` for the line $`y = \mathcal{l} x + \nu`. Comparing powers of
+$`\varpi` in these two identities shows:
 
-* two points with singular reduction outside `S` add to a point with nonsingular reduction;
-* a point with singular reduction outside `S` plus a point of `S` has singular reduction;
-* two points of `S` do not add to a point of `S`.
+* two points with singular reduction outside $`S` add to a point with nonsingular reduction;
+* a point with singular reduction outside $`S` plus a point of $`S` has singular reduction;
+* two points of $`S` do not add to a point of $`S`.
 
-Hence the points outside `S` form a subgroup `H` of `W(F)` containing `E₀(F)`, and both
-`[H : E₀(F)]` and `[W(F) : H]` divide `2`. Over a Henselian valuation ring the simple root of the
-residue cubic lifts to a point of `H` outside `E₀(F)`, so `[H : E₀(F)] = 2`. Following the
-subprocedure on the coordinates of a point of `S` shows that it is `(ϖ^(k+2) X, ϖ^(k+2) Y)` with
-`Y` (at `n = 2k + 1`) or `X` (at `n = 2k + 2`) a root of the quadratic above modulo `ϖ`. So `S` is
-empty when the quadratic has no root in `κ`. Conversely, over a Henselian valuation ring a root,
-which is simple, lifts to a point of `S`, and then `[W(F) : H] = 2`.
+Hence the points outside $`S` form a subgroup $`H` of $`W(F)` containing $`E_0(F)`, and both
+$`[H : E_0(F)]` and $`[W(F) : H]` divide $`2`. Over a Henselian valuation ring the simple root of
+the residue cubic lifts to a point of $`H` outside $`E_0(F)`, so $`[H : E_0(F)] = 2`. Following the
+subprocedure on the coordinates of a point of $`S` shows that it is
+$`(\varpi^{k+2} X, \varpi^{k+2} Y)` with $`Y` (at $`n = 2k + 1`) or $`X` (at $`n = 2k + 2`) a root
+of the quadratic above modulo $`\varpi`. So $`S` is empty when the quadratic has no root in
+$`\kappa`. Conversely, over a Henselian valuation ring a root, which is simple, lifts to a point of
+$`S`, and then $`[W(F) : H] = 2`.
 
 No discreteness, completeness, minimality or perfectness is assumed. Only the existence of points
 with singular reduction uses the Henselian hypothesis.
 
 ## Main results
 
-All in the namespace `WeierstrassCurve.Affine`:
+All in the namespace {name}`WeierstrassCurve.Affine`:
 
-* `index_nonsingularReduction_dvd_four_of_isTateTerminal_IStar`: at `Iₙ*` with `n ≥ 1`, the index
-  `[E(F) : E₀(F)]` divides `4`.
-* `index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_one` and
-  `index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_two`: if the quadratic
-  of the last stage has no root in `κ`, the index divides `2`.
-* `index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_one` and
-  `index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_two`: over a Henselian
-  valuation ring, if the quadratic has no root in `κ`, the index is `2`.
-* `index_nonsingularReduction_eq_four_of_isTateTerminal_IStar_two_mul_add_one` and
-  `index_nonsingularReduction_eq_four_of_isTateTerminal_IStar_two_mul_add_two`: over a Henselian
-  valuation ring, if the quadratic has a root in `κ`, the index is `4`.
+* {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_dvd_four_of_isTateTerminal_IStar)}`index_nonsingularReduction_dvd_four_of_isTateTerminal_IStar`:
+  at $`I_n^*` with $`n \ge 1`, the index $`[E(F) : E_0(F)]` divides $`4`.
+* {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_one)}`index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_one`
+  and
+  {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_two)}`index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_two`:
+  if the quadratic of the last stage has no root in $`\kappa`, the index divides $`2`.
+* {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_one)}`index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_one`
+  and
+  {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_two)}`index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_two`:
+  over a Henselian valuation ring, if the quadratic has no root in $`\kappa`, the index is $`2`.
+* {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_eq_four_of_isTateTerminal_IStar_two_mul_add_one)}`index_nonsingularReduction_eq_four_of_isTateTerminal_IStar_two_mul_add_one`
+  and
+  {forward (full := WeierstrassCurve.Affine.index_nonsingularReduction_eq_four_of_isTateTerminal_IStar_two_mul_add_two)}`index_nonsingularReduction_eq_four_of_isTateTerminal_IStar_two_mul_add_two`:
+  over a Henselian valuation ring, if the quadratic has a root in $`\kappa`, the index is $`4`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -107,8 +118,8 @@ local notation "𝒪" => v.valuationSubring
 
 /-! ### The normal form of the stopping test -/
 
-/-- The data of the normal form of stage `1`: `ϖ` is prime, the reduction is singular at the
-origin, and `a₂ = ϖ A₂` with `A₂` a unit. -/
+/-- The data of the normal form of stage $`1`: {lean}`ϖ` is prime, the reduction is singular at the
+origin, and $`a_2 = \varpi A_2` with $`A_2` a unit. -/
 private theorem stage_data {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) :
@@ -128,16 +139,18 @@ private theorem stage_data {ϖ : v.valuationSubring}
   rw [hA₂, pow_two]
   exact mul_dvd_mul_left ϖ hd
 
-/-! ### The points with both coordinates divisible by `ϖ²` -/
+/-! ### The points with both coordinates divisible by $`\varpi^2` -/
 
-/-- The affine points `(x, y)` of `W(F)` with `x` and `y` integral and divisible by `ϖ²`. In the
-`Iₙ*` branch of Tate's algorithm these are the points with singular reduction whose `x`-coordinate
-does not reduce, after division by `ϖ`, to the simple root of the residue cubic. -/
+/-- The affine points $`(x, y)` of $`W(F)` with $`x` and $`y` integral and divisible by $`\varpi^2`.
+In the $`I_n^*` branch of Tate's algorithm these are the points with singular reduction whose
+$`x`-coordinate does not reduce, after division by {lean}`ϖ`, to the simple root of the residue
+cubic. -/
 private def farPoints (ϖ : v.valuationSubring) : Set W.Point :=
   {P | ∃ (x y : v.valuationSubring) (h : W.Nonsingular (x : F) (y : F)), P = .some _ _ h ∧
     ϖ ^ 2 ∣ x ∧ ϖ ^ 2 ∣ y}
 
-/-- The negative of a point `(ϖ² X, ϖ² Y)` is again of this form, when `ϖ² ∣ a₃`. -/
+/-- The negative of a point $`(\varpi^2 X, \varpi^2 Y)` is again of this form, when
+$`\varpi^2 \mid a_3`. -/
 private theorem neg_mem_farPoints {ϖ : v.valuationSubring}
     (h₃ : ϖ ^ 2 ∣ (integralModel v.valuationSubring W).a₃) {P : W.Point}
     (hP : P ∈ farPoints v ϖ) : -P ∈ farPoints v ϖ := by
@@ -153,9 +166,9 @@ private theorem neg_mem_farPoints {ϖ : v.valuationSubring}
   rw [Point.neg_some, Point.some.injEq]
   exact ⟨rfl, hnegY⟩
 
-/-- **A point with singular reduction not of the form `(ϖ² X, ϖ² Y)` reduces to the simple root.**
-On the normal form of stage `1`, it is `(ϖ X, ϖ² Y)` with `X ≡ −A₂` modulo `ϖ`, where
-`a₂ = ϖ A₂`; in particular `X` is a unit. -/
+/-- *A point with singular reduction not of the form $`(\varpi^2 X, \varpi^2 Y)` reduces to the
+simple root.* On the normal form of stage $`1`, it is $`(\varpi X, \varpi^2 Y)` with
+$`X \equiv -A_2` modulo {lean}`ϖ`, where $`a_2 = \varpi A_2`; in particular {name}`X` is a unit. -/
 private theorem exists_eq_of_notMem_farPoints {ϖ : v.valuationSubring}
     (hp : Prime ϖ) (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W))
     {A₂ : v.valuationSubring} (hA₂ : (integralModel v.valuationSubring W).a₂ = ϖ * A₂)
@@ -175,8 +188,9 @@ private theorem exists_eq_of_notMem_farPoints {ϖ : v.valuationSubring}
   obtain ⟨⟨Y, rfl⟩, hXA⟩ := (integralModel _ W).dvd_and_dvd_add_of_equation hp h₁ hA₂ h₃ h₄ h₆ hX hE
   exact ⟨X, Y, rfl, by ring, hX, hXA⟩
 
-/-- At `I*_{2k+1}`, with `a₃ = ϖ^(k+2) A₃` and `a₆ = ϖ^(2k+4) A₆`, a point `(ϖ² X, ϖ² Y)` is
-`(ϖ^(k+2) X', ϖ^(k+2) Y')` with `Y'` a root of `T² + A₃ T − A₆` modulo `ϖ`. -/
+/-- At $`I^*_{2k+1}`, with $`a_3 = \varpi^{k+2} A_3` and $`a_6 = \varpi^{2k+4} A_6`, a point
+$`(\varpi^2 X, \varpi^2 Y)` is $`(\varpi^{k+2} X', \varpi^{k+2} Y')` with $`Y'` a root of
+$`T^2 + A_3 T - A_6` modulo {lean}`ϖ`. -/
 private theorem exists_root_of_mem_farPoints_odd {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar (2 * k + 1)))
@@ -196,10 +210,11 @@ private theorem exists_root_of_mem_farPoints_odd {ϖ : v.valuationSubring}
   exact ⟨residue _ Y,
     by simpa using (residue_eq_zero_iff _).2 ((mem_maximalIdeal_iff_dvd hϖ).2 hq)⟩
 
-/-- At `I*_{2k+1}`, with `a₃ = ϖ^(k+2) A₃` and `a₆ = ϖ^(2k+4) A₆`, a root `t` of the residue
-quadratic `T² + A₃ T − A₆` gives a point `(0, ϖ^(k+2) Y)`, when the valuation ring is Henselian:
-the root is simple, since the discriminant `A₃² + 4 A₆` is `b₆ / ϖ^(2k+4)`, a unit by the stopping
-test, so it lifts to a root `Y` of `T² + A₃ T − A₆`. -/
+/-- At $`I^*_{2k+1}`, with $`a_3 = \varpi^{k+2} A_3` and $`a_6 = \varpi^{2k+4} A_6`, a root
+{lean}`t` of the residue quadratic $`T^2 + A_3 T - A_6` gives a point $`(0, \varpi^{k+2} Y)`, when
+the valuation ring is Henselian: the root is simple, since the discriminant $`A_3^2 + 4 A_6` is
+$`b_6 / \varpi^{2k+4}`, a unit by the stopping test, so it lifts to a root $`Y` of
+$`T^2 + A_3 T - A_6`. -/
 private theorem exists_mem_farPoints_odd [HenselianLocalRing v.valuationSubring]
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar (2 * k + 1)))
@@ -233,9 +248,10 @@ private theorem exists_mem_farPoints_odd [HenselianLocalRing v.valuationSubring]
   exact ⟨Point.some _ _ hF, _, _, hF, rfl, dvd_zero _,
     ((pow_dvd_pow ϖ (by omega)).mul_right Y)⟩
 
-/-- At `I*_{2k+2}`, with `a₂ = ϖ A₂`, `a₄ = ϖ^(k+3) A₄` and `a₆ = ϖ^(2k+5) A₆`, a point
-`(ϖ² X, ϖ² Y)` is `(ϖ^(k+2) X', ϖ^(k+2) Y')` with `X'` a root of `A₂ T² + A₄ T + A₆` modulo
-`ϖ`. -/
+/-- At $`I^*_{2k+2}`, with $`a_2 = \varpi A_2`, $`a_4 = \varpi^{k+3} A_4` and
+$`a_6 = \varpi^{2k+5} A_6`, a point $`(\varpi^2 X, \varpi^2 Y)` is
+$`(\varpi^{k+2} X', \varpi^{k+2} Y')` with $`X'` a root of $`A_2 T^2 + A_4 T + A_6` modulo
+{lean}`ϖ`. -/
 private theorem exists_root_of_mem_farPoints_even {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar (2 * k + 2)))
@@ -256,10 +272,12 @@ private theorem exists_root_of_mem_farPoints_even {ϖ : v.valuationSubring}
   exact ⟨residue _ X,
     by simpa using (residue_eq_zero_iff _).2 ((mem_maximalIdeal_iff_dvd hϖ).2 hq)⟩
 
-/-- At `I*_{2k+2}`, with `a₂ = ϖ A₂`, `a₄ = ϖ^(k+3) A₄` and `a₆ = ϖ^(2k+5) A₆`, a root `t` of the
-residue quadratic `A₂ T² + A₄ T + A₆` gives a point `(ϖ^(k+2) X, 0)`, when the valuation ring is
-Henselian: the discriminant `A₄² − 4 A₂ A₆` is `(a₄² − 4 a₂ a₆) / ϖ^(2k+6)`, a unit by the stopping
-test, so `t` is a simple root and lifts to a root `X` of `ϖ^(k+1) T³ + A₂ T² + A₄ T + A₆`. -/
+/-- At $`I^*_{2k+2}`, with $`a_2 = \varpi A_2`, $`a_4 = \varpi^{k+3} A_4` and
+$`a_6 = \varpi^{2k+5} A_6`, a root {lean}`t` of the residue quadratic $`A_2 T^2 + A_4 T + A_6` gives
+a point $`(\varpi^{k+2} X, 0)`, when the valuation ring is Henselian: the discriminant
+$`A_4^2 - 4 A_2 A_6` is $`(a_4^2 - 4 a_2 a_6) / \varpi^{2k+6}`, a unit by the stopping test, so
+{lean}`t` is a simple root and lifts to a root {name}`X` of
+$`\varpi^{k+1} T^3 + A_2 T^2 + A_4 T + A_6`. -/
 private theorem exists_mem_farPoints_even [HenselianLocalRing v.valuationSubring]
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar (2 * k + 2)))
@@ -325,7 +343,7 @@ private theorem exists_mem_farPoints_even [HenselianLocalRing v.valuationSubring
 
 variable [DecidableEq F]
 
-/-- A point `(ϖ² X, ϖ² Y)` has singular reduction. -/
+/-- A point $`(\varpi^2 X, \varpi^2 Y)` has singular reduction. -/
 private theorem notMem_of_mem_farPoints {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hm₃ : (integralModel v.valuationSubring W).a₃ ∈ maximalIdeal v.valuationSubring)
@@ -337,11 +355,12 @@ private theorem notMem_of_mem_farPoints {ϖ : v.valuationSubring}
     ⟨(mem_maximalIdeal_iff_dvd hϖ).2 ((dvd_pow_self ϖ two_ne_zero).trans hx),
       (mem_maximalIdeal_iff_dvd hϖ).2 ((dvd_pow_self ϖ two_ne_zero).trans hy)⟩
 
-/-- **Two points with singular reduction, neither of the form `(ϖ² X, ϖ² Y)`, add to a point
-with nonsingular reduction.** Both are `(ϖ Xᵢ, ϖ² Yᵢ)` with `Xᵢ ≡ −A₂`. If their sum `(x₃, y₃)` had
-singular reduction, the chord slope `ℓ` would be divisible by `ϖ`, so `x₁ x₂ x₃ = ν² + a₃ ν − a₆`
-would force `ϖ² ∣ x₃`, and then `x₁ + x₂ + x₃ = ℓ² + a₁ ℓ − a₂` would read `−2 A₂ ≡ −A₂` modulo
-`ϖ`. -/
+/-- *Two points with singular reduction, neither of the form $`(\varpi^2 X, \varpi^2 Y)`, add to a
+point with nonsingular reduction.* Both are $`(\varpi X_i, \varpi^2 Y_i)` with $`X_i \equiv -A_2`.
+If their sum $`(x_3, y_3)` had singular reduction, the chord slope $`\mathcal{l}` would be divisible
+by {lean}`ϖ`, so $`x_1 x_2 x_3 = \nu^2 + a_3 \nu - a_6` would force $`\varpi^2 \mid x_3`, and then
+$`x_1 + x_2 + x_3 = \mathcal{l}^2 + a_1 \mathcal{l} - a_2` would read $`-2 A_2 \equiv -A_2` modulo
+{lean}`ϖ`. -/
 private theorem add_mem_of_notMem_farPoints {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) {P Q : W.Point}
@@ -377,10 +396,11 @@ private theorem add_mem_of_notMem_farPoints {ϖ : v.valuationSubring}
   refine hA₂' ⟨c₁ + c₂ - L ^ 2 - α₁ * L + X₃, mul_left_cancel₀ hp.ne_zero ?_⟩
   linear_combination he₁ + ϖ * hc₁ + ϖ * hc₂
 
-/-- **A point with singular reduction not of the form `(ϖ² X, ϖ² Y)`, plus a point of that form,
-has singular reduction.** The first is `(ϖ X₁, ϖ² Y₁)` with `X₁` a unit and the second is
-`(ϖ² X₂, ϖ² Y₂)`, so the chord has slope `ϖ (Y₁ − Y₂) / (X₁ − ϖ X₂)`, divisible by `ϖ`, and the
-sum has both coordinates in the maximal ideal. -/
+/-- *A point with singular reduction not of the form $`(\varpi^2 X, \varpi^2 Y)`, plus a point of
+that form, has singular reduction.* The first is $`(\varpi X_1, \varpi^2 Y_1)` with $`X_1` a unit
+and the second is $`(\varpi^2 X_2, \varpi^2 Y_2)`, so the chord has slope
+$`\varpi (Y_1 - Y_2) / (X_1 - \varpi X_2)`, divisible by {lean}`ϖ`, and the sum has both coordinates
+in the maximal ideal. -/
 private theorem add_notMem_of_mem_farPoints {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) {P Q : W.Point}
@@ -420,9 +440,10 @@ private theorem add_notMem_of_mem_farPoints {ϖ : v.valuationSubring}
   · exact hLd.mul_right _
   · exact (dvd_pow_self ϖ two_ne_zero).mul_right _
 
-/-- **Two points of the form `(ϖ² X, ϖ² Y)` do not add to a point of that form.** If they did,
-all three would have singular reduction, and `x₁ + x₂ + x₃ = ℓ² + a₁ ℓ − a₂` would force first
-`ϖ ∣ ℓ` and then `ϖ² ∣ a₂`. -/
+/-- *Two points of the form $`(\varpi^2 X, \varpi^2 Y)` do not add to a point of that form.* If they
+did, all three would have singular reduction, and
+$`x_1 + x_2 + x_3 = \mathcal{l}^2 + a_1 \mathcal{l} - a_2` would force first
+$`\varpi \mid \mathcal{l}` and then $`\varpi^2 \mid a_2`. -/
 private theorem add_notMem_farPoints {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) {P Q : W.Point}
@@ -444,10 +465,11 @@ private theorem add_notMem_farPoints {ϖ : v.valuationSubring}
   exact hA₂' ⟨L ^ 2 + α₁ * L - X₁ - X₂ - X₃,
     mul_left_cancel₀ hp.ne_zero (by linear_combination -he₁)⟩
 
-/-! ### The subgroup of points not of the form `(ϖ² X, ϖ² Y)` -/
+/-! ### The subgroup of points not of the form $`(\varpi^2 X, \varpi^2 Y)` -/
 
-/-- On the normal form of stage `1`, the points not of the form `(ϖ² X, ϖ² Y)`, namely `E₀(F)` and
-the points reducing to the simple root of the residue cubic, form a subgroup of `W(F)`. -/
+/-- On the normal form of stage $`1`, the points not of the form $`(\varpi^2 X, \varpi^2 Y)`, namely
+$`E_0(F)` and the points reducing to the simple root of the residue cubic, form a subgroup of
+$`W(F)`. -/
 private def nearSubgroup {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) : AddSubgroup W.Point where
@@ -475,7 +497,7 @@ private theorem mem_nearSubgroup {ϖ : v.valuationSubring}
     P ∈ nearSubgroup v hϖ hst ↔ P ∉ farPoints v ϖ :=
   Iff.rfl
 
-/-- Two points of the form `(ϖ² X, ϖ² Y)` add to a point not of that form. -/
+/-- Two points of the form $`(\varpi^2 X, \varpi^2 Y)` add to a point not of that form. -/
 private theorem add_mem_nearSubgroup {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) {P Q : W.Point}
@@ -485,7 +507,7 @@ private theorem add_mem_nearSubgroup {ϖ : v.valuationSubring}
     (not_not.1 ((mem_nearSubgroup v hϖ hst).not.1 hP))
     (not_not.1 ((mem_nearSubgroup v hϖ hst).not.1 hQ))
 
-/-- `E₀(F)` lies in the subgroup of points not of the form `(ϖ² X, ϖ² Y)`. -/
+/-- $`E_0(F)` lies in the subgroup of points not of the form $`(\varpi^2 X, \varpi^2 Y)`. -/
 private theorem le_nearSubgroup {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) :
@@ -493,7 +515,8 @@ private theorem le_nearSubgroup {ϖ : v.valuationSubring}
   obtain ⟨-, hm₃, hm₄, hm₆, -⟩ := stage_data v hϖ hst
   exact (mem_nearSubgroup v hϖ hst).2 fun hF ↦ notMem_of_mem_farPoints v hϖ hm₃ hm₄ hm₆ hF hP
 
-/-- Two points not of the form `(ϖ² X, ϖ² Y)` and outside `E₀(F)` add into `E₀(F)`. -/
+/-- Two points not of the form $`(\varpi^2 X, \varpi^2 Y)` and outside $`E_0(F)` add into $`E_0(F)`.
+-/
 private theorem add_mem_addSubgroupOf_nearSubgroup {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) {P Q : nearSubgroup v hϖ hst}
@@ -504,21 +527,23 @@ private theorem add_mem_addSubgroupOf_nearSubgroup {ϖ : v.valuationSubring}
   exact add_mem_of_notMem_farPoints v hϖ hst hP hQ ((mem_nearSubgroup v hϖ hst).1 P.property)
     ((mem_nearSubgroup v hϖ hst).1 Q.property)
 
-/-- `E₀(F)` has index dividing `2` in the subgroup of points not of the form `(ϖ² X, ϖ² Y)`. -/
+/-- $`E_0(F)` has index dividing $`2` in the subgroup of points not of the form
+$`(\varpi^2 X, \varpi^2 Y)`. -/
 private theorem relIndex_nearSubgroup_dvd_two {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) :
     (W.nonsingularReduction v).relIndex (nearSubgroup v hϖ hst) ∣ 2 :=
   AddSubgroup.index_dvd_two_of_add_mem fun _ _ ↦ add_mem_addSubgroupOf_nearSubgroup v hϖ hst
 
-/-- The subgroup of points not of the form `(ϖ² X, ϖ² Y)` has index dividing `2`. -/
+/-- The subgroup of points not of the form $`(\varpi^2 X, \varpi^2 Y)` has index dividing $`2`. -/
 private theorem index_nearSubgroup_dvd_two {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) :
     (nearSubgroup v hϖ hst).index ∣ 2 :=
   AddSubgroup.index_dvd_two_of_add_mem fun _ _ ↦ add_mem_nearSubgroup v hϖ hst
 
-/-- If some point has the form `(ϖ² X, ϖ² Y)`, the subgroup of the other points has index `2`. -/
+/-- If some point has the form $`(\varpi^2 X, \varpi^2 Y)`, the subgroup of the other points has
+index $`2`. -/
 private theorem index_nearSubgroup_eq_two {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) {P : W.Point}
@@ -526,7 +551,8 @@ private theorem index_nearSubgroup_eq_two {ϖ : v.valuationSubring}
   AddSubgroup.index_eq_two_of_add_mem (fun _ _ ↦ add_mem_nearSubgroup v hϖ hst) (a := P)
     fun hK ↦ (mem_nearSubgroup v hϖ hst).1 hK hP
 
-/-- If no point has the form `(ϖ² X, ϖ² Y)`, the subgroup of the other points is everything. -/
+/-- If no point has the form $`(\varpi^2 X, \varpi^2 Y)`, the subgroup of the other points is
+everything. -/
 private theorem index_nearSubgroup_eq_one {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W))
@@ -534,10 +560,12 @@ private theorem index_nearSubgroup_eq_one {ϖ : v.valuationSubring}
   AddSubgroup.index_eq_one.2 ((AddSubgroup.eq_top_iff' _).2 fun P ↦
     (mem_nearSubgroup v hϖ hst).2 (hF P))
 
-/-- **On the normal form of stage `1`, some point reduces to the simple root of the residue cubic**,
-when the valuation ring is Henselian. With `a₂ = ϖ A₂`, `a₄ = ϖ³ α₄` and `a₆ = ϖ⁴ α₆`, the simple
-root `−A₂` of the reduction of `T³ + A₂ T² + ϖ α₄ T + ϖ α₆` lifts to a root `X`, and `(ϖ X, 0)` is a
-point with singular reduction that is not of the form `(ϖ² X, ϖ² Y)`. -/
+/-- *On the normal form of stage $`1`, some point reduces to the simple root of the residue cubic*,
+when the valuation ring is Henselian. With $`a_2 = \varpi A_2`, $`a_4 = \varpi^3 \alpha_4` and
+$`a_6 = \varpi^4 \alpha_6`, the simple root $`-A_2` of the reduction of
+$`T^3 + A_2 T^2 + \varpi \alpha_4 T + \varpi \alpha_6` lifts to a root {name}`X`, and
+$`(\varpi X, 0)` is a point with singular reduction that is not of the form
+$`(\varpi^2 X, \varpi^2 Y)`. -/
 private theorem exists_notMem_notMem_farPoints [HenselianLocalRing v.valuationSubring]
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) :
@@ -590,8 +618,8 @@ private theorem exists_notMem_notMem_farPoints [HenselianLocalRing v.valuationSu
   have hX₀ : ϖ ∣ X₀ := ⟨X, mul_left_cancel₀ hp.ne_zero (by rw [hx]; ring)⟩
   exact hA₂' (by simpa using dvd_sub hX₀A hX₀)
 
-/-- `E₀(F)` has index `2` in the subgroup of points not of the form `(ϖ² X, ϖ² Y)`, when the
-valuation ring is Henselian. -/
+/-- $`E_0(F)` has index $`2` in the subgroup of points not of the form $`(\varpi^2 X, \varpi^2 Y)`,
+when the valuation ring is Henselian. -/
 private theorem relIndex_nearSubgroup_eq_two [HenselianLocalRing v.valuationSubring]
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) :
@@ -601,10 +629,10 @@ private theorem relIndex_nearSubgroup_eq_two [HenselianLocalRing v.valuationSubr
     (fun _ _ ↦ add_mem_addSubgroupOf_nearSubgroup v hϖ hst)
     (a := ⟨P, (mem_nearSubgroup v hϖ hst).2 hPF⟩) (by rwa [AddSubgroup.mem_addSubgroupOf])
 
-/-! ### The index at the symbol `Iₙ*` -/
+/-! ### The index at the symbol $`I_n^*` -/
 
-/-- The stage-one normal form of the `Iₙ*` subprocedure already forces
-`[E(F) : E₀(F)]` to divide `4`, without a terminal stopping condition. -/
+/-- The stage-one normal form of the $`I_n^*` subprocedure already forces
+$`[E(F) : E_0(F)]` to divide $`4`, without a terminal stopping condition. -/
 theorem index_nonsingularReduction_dvd_four_of_isTateOddStage_zero {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (hst : IsTateOddStage ϖ 0 (integralModel v.valuationSubring W)) :
@@ -612,18 +640,18 @@ theorem index_nonsingularReduction_dvd_four_of_isTateOddStage_zero {ϖ : v.valua
   rw [← AddSubgroup.relIndex_mul_index (le_nearSubgroup v hϖ hst)]
   exact mul_dvd_mul (relIndex_nearSubgroup_dvd_two v hϖ hst) (index_nearSubgroup_dvd_two v hϖ hst)
 
-/-- **At the symbol `Iₙ*`, `[E(F) : E₀(F)]` divides `4`.** Here `ϖ` generates the maximal ideal and
-Tate's algorithm stops at `Iₙ*` with `n ≥ 1` on the integral model. -/
+/-- *At the symbol $`I_n^*`, $`[E(F) : E_0(F)]` divides $`4`.* Here {lean}`ϖ` generates the maximal
+ideal and Tate's algorithm stops at $`I_n^*` with $`n \ge 1` on the integral model. -/
 theorem index_nonsingularReduction_dvd_four_of_isTateTerminal_IStar {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {n : ℕ}
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar (n + 1))) :
     (W.nonsingularReduction v).index ∣ 4 :=
   index_nonsingularReduction_dvd_four_of_isTateOddStage_zero v hϖ h.isTateOddStage_zero_of_IStar
 
-/-- **At the symbol `I*_{2k+1}` with no rational root of the residue quadratic,
-`[E(F) : E₀(F)]` divides `2`.** Here `ϖ` generates the maximal ideal, Tate's algorithm stops at
-`I*_{2k+1}` on the integral model, and with `a₃ = ϖ^(k+2) A₃` and `a₆ = ϖ^(2k+4) A₆` the
-quadratic `T² + A₃ T − A₆` of the last stage of the subprocedure has no root in the residue
+/-- *At the symbol $`I^*_{2k+1}` with no rational root of the residue quadratic, $`[E(F) : E_0(F)]`
+divides $`2`.* Here {lean}`ϖ` generates the maximal ideal, Tate's algorithm stops at $`I^*_{2k+1}`
+on the integral model, and with $`a_3 = \varpi^{k+2} A_3` and $`a_6 = \varpi^{2k+4} A_6` the
+quadratic $`T^2 + A_3 T - A_6` of the last stage of the subprocedure has no root in the residue
 field. -/
 theorem index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_one
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}
@@ -639,12 +667,12 @@ theorem index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_o
       (exists_root_of_mem_farPoints_odd v hϖ h h₃ h₆ hP).elim hroot, mul_one]
   exact relIndex_nearSubgroup_dvd_two v hϖ hst
 
-/-- **At the symbol `I*_{2k+1}` with no rational root of the residue quadratic,
-`[E(F) : E₀(F)] = 2`**, when the valuation ring is Henselian, for instance complete. This is the
-local index `c_v = 2` that Tate's algorithm reports at `I*_{2k+1}` in that case. Here `ϖ`
-generates the maximal ideal, Tate's algorithm stops at `I*_{2k+1}` on the integral model, and with
-`a₃ = ϖ^(k+2) A₃` and `a₆ = ϖ^(2k+4) A₆` the quadratic `T² + A₃ T − A₆` has no root in the residue
-field. -/
+/-- *At the symbol $`I^*_{2k+1}` with no rational root of the residue quadratic,
+$`[E(F) : E_0(F)] = 2`*, when the valuation ring is Henselian, for instance complete. This is the
+local index $`c_v = 2` that Tate's algorithm reports at $`I^*_{2k+1}` in that case. Here {lean}`ϖ`
+generates the maximal ideal, Tate's algorithm stops at $`I^*_{2k+1}` on the integral model, and with
+$`a_3 = \varpi^{k+2} A_3` and $`a_6 = \varpi^{2k+4} A_6` the quadratic $`T^2 + A_3 T - A_6` has no
+root in the residue field. -/
 theorem index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_one
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}
@@ -660,12 +688,12 @@ theorem index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_on
       (exists_root_of_mem_farPoints_odd v hϖ h h₃ h₆ hP).elim hroot, mul_one]
   exact relIndex_nearSubgroup_eq_two v hϖ hst
 
-/-- **At the symbol `I*_{2k+1}` with a rational root of the residue quadratic,
-`[E(F) : E₀(F)] = 4`**, when the valuation ring is Henselian, for instance complete. This is the
-local index `c_v = 4` that Tate's algorithm reports at `I*_{2k+1}` in that case. Here `ϖ`
-generates the maximal ideal, Tate's algorithm stops at `I*_{2k+1}` on the integral model, and with
-`a₃ = ϖ^(k+2) A₃` and `a₆ = ϖ^(2k+4) A₆` the quadratic `T² + A₃ T − A₆` has a root `t` in the
-residue field. -/
+/-- *At the symbol $`I^*_{2k+1}` with a rational root of the residue quadratic,
+$`[E(F) : E_0(F)] = 4`*, when the valuation ring is Henselian, for instance complete. This is the
+local index $`c_v = 4` that Tate's algorithm reports at $`I^*_{2k+1}` in that case. Here {lean}`ϖ`
+generates the maximal ideal, Tate's algorithm stops at $`I^*_{2k+1}` on the integral model, and with
+$`a_3 = \varpi^{k+2} A_3` and $`a_6 = \varpi^{2k+4} A_6` the quadratic $`T^2 + A_3 T - A_6` has a
+root {lean}`t` in the residue field. -/
 theorem index_nonsingularReduction_eq_four_of_isTateTerminal_IStar_two_mul_add_one
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}
@@ -679,11 +707,11 @@ theorem index_nonsingularReduction_eq_four_of_isTateTerminal_IStar_two_mul_add_o
   rw [← AddSubgroup.relIndex_mul_index (le_nearSubgroup v hϖ hst),
     relIndex_nearSubgroup_eq_two v hϖ hst, index_nearSubgroup_eq_two v hϖ hst hP]
 
-/-- **At the symbol `I*_{2k+2}` with no rational root of the residue quadratic,
-`[E(F) : E₀(F)]` divides `2`.** Here `ϖ` generates the maximal ideal, Tate's algorithm stops at
-`I*_{2k+2}` on the integral model, and with `a₂ = ϖ A₂`, `a₄ = ϖ^(k+3) A₄` and
-`a₆ = ϖ^(2k+5) A₆` the quadratic `A₂ T² + A₄ T + A₆` of the last stage of the subprocedure has no
-root in the residue field. -/
+/-- *At the symbol $`I^*_{2k+2}` with no rational root of the residue quadratic, $`[E(F) : E_0(F)]`
+divides $`2`.* Here {lean}`ϖ` generates the maximal ideal, Tate's algorithm stops at $`I^*_{2k+2}`
+on the integral model, and with $`a_2 = \varpi A_2`, $`a_4 = \varpi^{k+3} A_4` and
+$`a_6 = \varpi^{2k+5} A_6` the quadratic $`A_2 T^2 + A_4 T + A_6` of the last stage of the
+subprocedure has no root in the residue field. -/
 theorem index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_two
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ (.IStar (2 * k + 2)))
@@ -699,12 +727,12 @@ theorem index_nonsingularReduction_dvd_two_of_isTateTerminal_IStar_two_mul_add_t
       (exists_root_of_mem_farPoints_even v hϖ h h₂ h₄ h₆ hP).elim hroot, mul_one]
   exact relIndex_nearSubgroup_dvd_two v hϖ hst
 
-/-- **At the symbol `I*_{2k+2}` with no rational root of the residue quadratic,
-`[E(F) : E₀(F)] = 2`**, when the valuation ring is Henselian, for instance complete. This is the
-local index `c_v = 2` that Tate's algorithm reports at `I*_{2k+2}` in that case. Here `ϖ`
-generates the maximal ideal, Tate's algorithm stops at `I*_{2k+2}` on the integral model, and with
-`a₂ = ϖ A₂`, `a₄ = ϖ^(k+3) A₄` and `a₆ = ϖ^(2k+5) A₆` the quadratic `A₂ T² + A₄ T + A₆` has no
-root in the residue field. -/
+/-- *At the symbol $`I^*_{2k+2}` with no rational root of the residue quadratic,
+$`[E(F) : E_0(F)] = 2`*, when the valuation ring is Henselian, for instance complete. This is the
+local index $`c_v = 2` that Tate's algorithm reports at $`I^*_{2k+2}` in that case. Here {lean}`ϖ`
+generates the maximal ideal, Tate's algorithm stops at $`I^*_{2k+2}` on the integral model, and with
+$`a_2 = \varpi A_2`, $`a_4 = \varpi^{k+3} A_4` and $`a_6 = \varpi^{2k+5} A_6` the quadratic
+$`A_2 T^2 + A_4 T + A_6` has no root in the residue field. -/
 theorem index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_two
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}
@@ -721,12 +749,12 @@ theorem index_nonsingularReduction_eq_two_of_isTateTerminal_IStar_two_mul_add_tw
       (exists_root_of_mem_farPoints_even v hϖ h h₂ h₄ h₆ hP).elim hroot, mul_one]
   exact relIndex_nearSubgroup_eq_two v hϖ hst
 
-/-- **At the symbol `I*_{2k+2}` with a rational root of the residue quadratic,
-`[E(F) : E₀(F)] = 4`**, when the valuation ring is Henselian, for instance complete. This is the
-local index `c_v = 4` that Tate's algorithm reports at `I*_{2k+2}` in that case. Here `ϖ`
-generates the maximal ideal, Tate's algorithm stops at `I*_{2k+2}` on the integral model, and with
-`a₂ = ϖ A₂`, `a₄ = ϖ^(k+3) A₄` and `a₆ = ϖ^(2k+5) A₆` the quadratic `A₂ T² + A₄ T + A₆` has a root
-`t` in the residue field. -/
+/-- *At the symbol $`I^*_{2k+2}` with a rational root of the residue quadratic,
+$`[E(F) : E_0(F)] = 4`*, when the valuation ring is Henselian, for instance complete. This is the
+local index $`c_v = 4` that Tate's algorithm reports at $`I^*_{2k+2}` in that case. Here {lean}`ϖ`
+generates the maximal ideal, Tate's algorithm stops at $`I^*_{2k+2}` on the integral model, and with
+$`a_2 = \varpi A_2`, $`a_4 = \varpi^{k+3} A_4` and $`a_6 = \varpi^{2k+5} A_6` the quadratic
+$`A_2 T^2 + A_4 T + A_6` has a root {lean}`t` in the residue field. -/
 theorem index_nonsingularReduction_eq_four_of_isTateTerminal_IStar_two_mul_add_two
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) {k : ℕ}

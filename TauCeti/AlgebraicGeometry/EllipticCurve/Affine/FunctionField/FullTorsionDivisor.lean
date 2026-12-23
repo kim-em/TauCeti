@@ -9,49 +9,55 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Divis
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Place
 -- Proof-only: `F` is the exact constant field of `F(W)`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Genus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bloch's function with divisor `(C² - 1)(O) - ∑_{0 ≠ a ∈ E[C]} (a)`
+# Bloch's function with divisor $`(C^2 - 1)(O) - \sum_{0 \ne a \in E[C]} (a)`
 
-Let `E` be an elliptic curve over a field `F` whose `C`-torsion `E[C]` is rational and isomorphic
-to `(ℤ/C)²`. Then the divisor
+Let $`E` be an elliptic curve over a field $`F` whose $`C`-torsion $`E[C]` is rational and
+isomorphic to $`(\mathbb{Z}/C)^2`. Then the divisor
 
-`∑_{a ∈ E[C]} ((O) - (a)) = (C² - 1)(O) - ∑_{0 ≠ a ∈ E[C]} (a)`
+$`\sum_{a \in E[C]} ((O) - (a)) = (C^2 - 1)(O) - \sum_{0 \ne a \in E[C]} (a)`
 
-is principal: it has degree zero, and its sum in the group law is `-∑_{a ∈ E[C]} a = 0`, because
-the elements of `(ℤ/C)²` sum to zero. A function `ρ` with this divisor, together with the
-functions `f_a` with divisor `C(a) - C(O)`
-(`WeierstrassCurve.Affine.exists_principal_eq_zsmul_ofPoint_sub_infinity`), is the input of
-Bloch's construction of elements of `K₂` of the function field from torsion points: the symbol
-`{ρ, f_a}` has nontrivial tame symbols only at the points of `E[C]`, and adding symbols
-`{f_P, c_P}` with constants `c_P` to `C{ρ, f_a}` puts it in the kernel of the tame symbol.
+is principal: it has degree zero, and its sum in the group law is $`-\sum_{a \in E[C]} a = 0`,
+because the elements of $`(\mathbb{Z}/C)^2` sum to zero. A function $`\rho` with this divisor,
+together with the functions $`f_a` with divisor $`C(a) - C(O)`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.TorsionDivisor")}`WeierstrassCurve.Affine.exists_principal_eq_zsmul_ofPoint_sub_infinity`),
+is the input of Bloch's construction of elements of $`K_2` of the function field from torsion
+points: the symbol $`\{\rho, f_a\}` has nontrivial tame symbols only at the points of $`E[C]`, and
+adding symbols $`\{f_P, c_P\}` with constants $`c_P` to $`C\{\rho, f_a\}` puts it in the kernel of
+the tame symbol.
 
-The function `ρ` is determined only up to a nonzero constant of `F`, `F` being the exact constant
-field of `F(E)`. Its divisor is supported on rational points, so after a change of coefficient
-field `f : F →+* K` the image of `ρ` has the transported divisor, and agrees with the function
-chosen over `K` up to a nonzero constant of `K`.
+The function $`\rho` is determined only up to a nonzero constant of $`F`, $`F` being the exact
+constant field of $`F(E)`. Its divisor is supported on rational points, so after a change of
+coefficient field a ring homomorphism $`f` from $`F` to $`K` the image of $`\rho` has the
+transported divisor, and agrees with the function chosen over $`K` up to a nonzero constant of $`K`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.blochRho`: a choice of function with divisor
-  `∑_{a ∈ E[C]} ((O) - (a))`.
+* {forward}`WeierstrassCurve.Affine.blochRho`: a choice of function with divisor
+  $`\sum_{a \in E[C]} ((O) - (a))`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.principal_blochRho`: when `E[C] ≅ (ℤ/C)²`, the divisor of `ρ` is
-  `∑_{a ∈ E[C]} ((O) - (a))`, and `principal_blochRho_eq_sub` restates it as
-  `(C² - 1)(O) - ∑_{0 ≠ a ∈ E[C]} (a)`.
-* `WeierstrassCurve.Affine.principal_eq_sum_iff_exists_eq_algebraMap_mul_blochRho`: the functions
-  with this divisor are exactly the nonzero constant multiples of `ρ`.
-* `WeierstrassCurve.Affine.principal_map_blochRho` and
-  `WeierstrassCurve.Affine.exists_map_blochRho_eq_algebraMap_mul`: after a change of coefficient
-  field, `ρ` has the transported divisor and is a constant multiple of the new choice.
+* {forward}`WeierstrassCurve.Affine.principal_blochRho`: when $`E[C] \cong (\mathbb{Z}/C)^2`, the
+  divisor of $`\rho` is $`\sum_{a \in E[C]} ((O) - (a))`, and
+  {forward (full := WeierstrassCurve.Affine.principal_blochRho_eq_sub)}`principal_blochRho_eq_sub`
+  restates it as $`(C^2 - 1)(O) - \sum_{0 \ne a \in E[C]} (a)`.
+* {forward}`WeierstrassCurve.Affine.principal_eq_sum_iff_exists_eq_algebraMap_mul_blochRho`: the
+  functions with this divisor are exactly the nonzero constant multiples of $`\rho`.
+* {forward}`WeierstrassCurve.Affine.principal_map_blochRho` and
+  {forward}`WeierstrassCurve.Affine.exists_map_blochRho_eq_algebraMap_mul`: after a change of
+  coefficient field, $`\rho` has the transported divisor and is a constant multiple of the new
+  choice.
 
 ## References
 
-* S. Bloch, *Algebraic K-theory and zeta functions of elliptic curves*, Proceedings of the
+* S. Bloch, _Algebraic K-theory and zeta functions of elliptic curves_, Proceedings of the
   International Congress of Mathematicians (Helsinki, 1978), vol. 2, 1980, p. 514.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.3.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.3.5.
 -/
 
 public section
@@ -67,11 +73,12 @@ section Torsion
 variable (C : ℕ) [Fintype (AddSubgroup.torsionBy W.Point (C : ℤ))]
 
 open scoped Classical in
-/-- **Bloch's function `ρ` for the `C`-torsion**: a function with divisor
-`∑_{a ∈ E[C]} ((O) - (a))`, which is `(C² - 1)(O) - ∑_{0 ≠ a ∈ E[C]} (a)` when `E[C] ≅ (ℤ/C)²`
-(`principal_blochRho`, `principal_blochRho_eq_sub`). It is chosen, and is determined up to a nonzero
-constant (`principal_eq_sum_iff_exists_eq_algebraMap_mul_blochRho`). When no function has this
-divisor it is `1`. -/
+/-- *Bloch's function $`\rho` for the {lean}`C`-torsion*: a function with divisor
+$`\sum_{a \in E[C]} ((O) - (a))`, which is $`(C^2 - 1)(O) - \sum_{0 \ne a \in E[C]} (a)` when
+$`E[C] \cong (\mathbb{Z}/C)^2` ({forward}`principal_blochRho`,
+{forward}`principal_blochRho_eq_sub`). It is chosen, and is determined up to a nonzero constant
+({forward}`principal_eq_sum_iff_exists_eq_algebraMap_mul_blochRho`). When no function has this
+divisor it is $`1`. -/
 noncomputable def blochRho : W.FunctionFieldˣ :=
   if h : ∃ z : W.FunctionFieldˣ, Divisor.principal W.isFunctionField z =
       ∑ a : AddSubgroup.torsionBy W.Point (C : ℤ),
@@ -80,8 +87,8 @@ noncomputable def blochRho : W.FunctionFieldˣ :=
 
 variable {W C}
 
-/-- **The divisor of Bloch's function**: when `E[C] ≅ (ℤ/C)²`, the divisor of `ρ` is
-`∑_{a ∈ E[C]} ((O) - (a))`. -/
+/-- *The divisor of Bloch's function*: when $`E[C] \cong (\mathbb{Z}/C)^2`, the divisor of $`\rho`
+is $`\sum_{a \in E[C]} ((O) - (a))`. -/
 theorem principal_blochRho
     (h : Nonempty (AddSubgroup.torsionBy W.Point (C : ℤ) ≃+ ZMod C × ZMod C)) :
     Divisor.principal W.isFunctionField (W.blochRho C) =
@@ -107,8 +114,8 @@ theorem principal_blochRho
   rw [blochRho, dite_eq_left hex]
   exact hex.choose_spec
 
-/-- **The divisor of Bloch's function, in Bloch's form**: when `E[C] ≅ (ℤ/C)²`, the divisor of `ρ`
-is `(C² - 1)(O) - ∑_{0 ≠ a ∈ E[C]} (a)`. -/
+/-- *The divisor of Bloch's function, in Bloch's form*: when $`E[C] \cong (\mathbb{Z}/C)^2`, the
+divisor of $`\rho` is $`(C^2 - 1)(O) - \sum_{0 \ne a \in E[C]} (a)`. -/
 theorem principal_blochRho_eq_sub
     (h : Nonempty (AddSubgroup.torsionBy W.Point (C : ℤ) ≃+ ZMod C × ZMod C)) :
     Divisor.principal W.isFunctionField (W.blochRho C) =
@@ -128,9 +135,9 @@ theorem principal_blochRho_eq_sub
   simp [hcard, sub_smul, ← natCast_zsmul]
   abel
 
-/-- **Bloch's function is determined up to a constant**: when `E[C] ≅ (ℤ/C)²`, the functions with
-divisor `∑_{a ∈ E[C]} ((O) - (a))` are exactly the nonzero constant multiples of `ρ`, since `F` is
-the exact constant field of `F(E)`. -/
+/-- *Bloch's function is determined up to a constant*: when $`E[C] \cong (\mathbb{Z}/C)^2`, the
+functions with divisor $`\sum_{a \in E[C]} ((O) - (a))` are exactly the nonzero constant multiples
+of $`\rho`, since {lean}`F` is the exact constant field of $`F(E)`. -/
 theorem principal_eq_sum_iff_exists_eq_algebraMap_mul_blochRho
     (h : Nonempty (AddSubgroup.torsionBy W.Point (C : ℤ) ≃+ ZMod C × ZMod C))
     (z : W.FunctionFieldˣ) :
@@ -151,8 +158,9 @@ section Map
 
 variable {K : Type*} [Field K] (f : F →+* K)
 
-/-- **The divisor of Bloch's function after a change of coefficient field**: when
-`E[C] ≅ (ℤ/C)²` over `F`, the image of `ρ` in `K(E)` has divisor `∑_{a ∈ E[C]} ((O) - (f a))`. -/
+/-- *The divisor of Bloch's function after a change of coefficient field*: when
+$`E[C] \cong (\mathbb{Z}/C)^2` over {lean}`F`, the image of $`\rho` in $`K(E)` has divisor
+$`\sum_{a \in E[C]} ((O) - (f a))`. -/
 theorem principal_map_blochRho
     (h : Nonempty (AddSubgroup.torsionBy W.Point (C : ℤ) ≃+ ZMod C × ZMod C)) :
     Divisor.principal (W.map f).isFunctionField
@@ -170,9 +178,9 @@ theorem principal_map_blochRho
   simp only [map_sum, map_sub, WeilDivisor.pushforward_ofPoint] at hρ'
   rwa [Point.mapAlong_zero, Point.zero_def, coe_pointEquivDegreeOnePlace_zero] at hρ'
 
-/-- **Bloch's function is compatible with a change of coefficient field**: when the `C`-torsion is
-`(ℤ/C)²` both over `F` and over `K`, the image of `ρ` in `K(E)` is a nonzero constant multiple of
-the function `ρ` chosen over `K`. -/
+/-- *Bloch's function is compatible with a change of coefficient field*: when the {lean}`C`-torsion
+is $`(\mathbb{Z}/C)^2` both over {lean}`F` and over {lean}`K`, the image of $`\rho` in $`K(E)` is a
+nonzero constant multiple of the function $`\rho` chosen over {lean}`K`. -/
 theorem exists_map_blochRho_eq_algebraMap_mul [DecidableEq K]
     [Fintype (AddSubgroup.torsionBy (W.map f).Point (C : ℤ))]
     (h : Nonempty (AddSubgroup.torsionBy W.Point (C : ℤ) ≃+ ZMod C × ZMod C))

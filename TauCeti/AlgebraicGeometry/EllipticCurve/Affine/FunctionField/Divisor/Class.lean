@@ -8,31 +8,34 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.ToClass
 public import TauCeti.FieldTheory.FunctionField.Divisor.AffineModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points of a Weierstrass curve are the degree-zero divisor classes of its function field
 
 The coordinate ring of an affine Weierstrass curve is an affine model of its function field whose
-only place at infinity is `TauCeti.Place.infinity`, and that place is rational. The general
+only place at infinity is {name}`TauCeti.Place.infinity`, and that place is rational. The general
 affine-model bridge therefore identifies the ideal class group of the coordinate ring with the
 degree-zero divisor class group of the function field. Composing with the identification of the
 points with that ideal class group gives the points as degree-zero divisor classes.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.pointEquivDegreeZeroDivisorClass`: **the points of `W` are the
-  degree-zero divisor classes of `F(W)`.**
-* `WeierstrassCurve.Affine.val_pointEquivDegreeZeroDivisorClass_some`: that equivalence sends an
-  affine point `P` to the class of `(P) - (O)`, and
-  `WeierstrassCurve.Affine.val_pointEquivDegreeZeroDivisorClass` reads every point, the point at
-  infinity included, through its place.
-* `WeierstrassCurve.Affine.val_pointEquivDegreeZeroDivisorClass_sub`: the difference `R - S` of
-  two points goes to the class of `(R) - (S)`.
+* {forward}`WeierstrassCurve.Affine.pointEquivDegreeZeroDivisorClass`: *the points of $`W` are the
+  degree-zero divisor classes of $`F(W)`.*
+* {forward}`WeierstrassCurve.Affine.val_pointEquivDegreeZeroDivisorClass_some`: that equivalence
+  sends an affine point $`P` to the class of $`(P) - (O)`, and
+  {forward}`WeierstrassCurve.Affine.val_pointEquivDegreeZeroDivisorClass` reads every point, the
+  point at infinity included, through its place.
+* {forward}`WeierstrassCurve.Affine.val_pointEquivDegreeZeroDivisorClass_sub`: the difference
+  $`R - S` of two points goes to the class of $`(R) - (S)`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.3.4.
-* [H. Stichtenoth, *Algebraic Function Fields and Codes*][stichtenoth2009], I.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.3.4.
+* {cite "stichtenoth2009"}[H. Stichtenoth, _Algebraic Function Fields and Codes_], I.4.
 -/
 
 public section
@@ -44,8 +47,10 @@ open TauCeti AlgebraicGeometry IsDedekindDomain Polynomial
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
   [IsDedekindDomain W.CoordinateRing]
 
-/-- **The ideal class of a point's place is the class Mathlib's `toClass` takes.** The place of a
-point has the point's ideal `⟨X - x, Y - y⟩` underneath it, and `XYIdeal'` is that ideal as an
+/-- *The ideal class of a point's place is the class Mathlib's
+{name (full := WeierstrassCurve.Affine.Point.toClass)}`toClass` takes.* The place of a point has the
+point's ideal $`\langle X - x, Y - y\rangle` underneath it, and
+{name (full := WeierstrassCurve.Affine.CoordinateRing.XYIdeal')}`XYIdeal'` is that ideal as an
 invertible fractional ideal. -/
 @[simp]
 theorem classGroupMk_pointPlace {x y : F} (h : W.Nonsingular x y) :
@@ -56,7 +61,7 @@ theorem classGroupMk_pointPlace {x y : F} (h : W.Nonsingular x y) :
   exact Units.ext (by rw [Units.val_mk0, CoordinateRing.XYIdeal'_eq,
     CoordinateRing.pointPlace_asIdeal])
 
-/-- The class of `(P) - (O)` has degree zero: both places are rational. -/
+/-- The class of $`(P) - (O)` has degree zero: both places are rational. -/
 -- Not `@[simp]`, unlike `classGroupMk_pointPlace` above: `Divisor.degreeClass_divisorClass` and
 -- `Divisor.degree_ofPoint` are themselves `@[simp]` and rewrite this left-hand side to a
 -- difference of place degrees, so the rule would not be in simp normal form.
@@ -69,16 +74,16 @@ theorem degreeClass_divisorClass_pointPlace_sub_infinity {x y : F} (h : W.Equati
 
 variable [DecidableEq F]
 
-/-- **The points of `W` are the degree-zero divisor classes of `F(W)`.** The point at infinity is
-the trivial class and an affine point `P` is the class of `(P) - (O)`. -/
+/-- *The points of {lean}`W` are the degree-zero divisor classes of $`F(W)`.* The point at infinity
+is the trivial class and an affine point $`P` is the class of $`(P) - (O)`. -/
 noncomputable def pointEquivDegreeZeroDivisorClass :
     W.Point ≃+ (Divisor.degreeClass W.isFunctionField).ker :=
   (Point.toClassEquiv (W := W)).trans
     (Divisor.degreeZeroClassGroupEquiv W.CoordinateRing W.isFunctionField
       W.setOf_exists_notMem_integers_eq_singleton_infinity (Place.degree_infinity (W := W))).symm
 
-/-- **An affine point goes to the class of `(P) - (O)`.** This is the computation rule for
-`pointEquivDegreeZeroDivisorClass`, whose value is otherwise opaque. -/
+/-- *An affine point goes to the class of $`(P) - (O)`.* This is the computation rule for
+{name}`pointEquivDegreeZeroDivisorClass`, whose value is otherwise opaque. -/
 @[simp]
 theorem val_pointEquivDegreeZeroDivisorClass_some {x y : F} (h : W.Nonsingular x y) :
     (W.pointEquivDegreeZeroDivisorClass (Point.some x y h) :
@@ -110,7 +115,7 @@ open TauCeti AlgebraicGeometry
 
 variable {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve.Affine F) [W.IsElliptic]
 
-/-- **Every point goes to the class of `(P) - (O)`**, the point at infinity included: the class
+/-- *Every point goes to the class of $`(P) - (O)`*, the point at infinity included: the class
 of a point is the class of its place minus the place at infinity. -/
 theorem val_pointEquivDegreeZeroDivisorClass (R : W.Point) :
     (W.pointEquivDegreeZeroDivisorClass R : (Place.orderSystem W.isFunctionField).ClassGroup) =
@@ -124,8 +129,8 @@ theorem val_pointEquivDegreeZeroDivisorClass (R : W.Point) :
     rw [coe_pointEquivDegreeOnePlace_some, val_pointEquivDegreeZeroDivisorClass_some,
       WeilDivisor.pointDifference]
 
-/-- **A difference of points goes to the class of `(R) - (S)`**: the class of `R - S` is the
-class of the place of `R` minus the place of `S`. -/
+/-- *A difference of points goes to the class of $`(R) - (S)`*: the class of $`R - S` is the
+class of the place of {lean}`R` minus the place of {lean}`S`. -/
 theorem val_pointEquivDegreeZeroDivisorClass_sub (R S : W.Point) :
     (W.pointEquivDegreeZeroDivisorClass (R - S) :
         (Place.orderSystem W.isFunctionField).ClassGroup) =

@@ -11,42 +11,46 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
 import TauCeti.AlgebraicGeometry.EllipticCurve.NormalForms
 import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Short
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass curves that descend to a subfield
 
-Let `F → K` be an algebra. A Weierstrass curve `W` over `K` *descends to* `F`
-(`WeierstrassCurve.DescendsTo F W`) when some elliptic curve `E` over `F` and some change of
-variables `C` over `K` satisfy `C • E_K = W`, where `E_K` is the base change of `E`. Since a
-change of variables fixes the point at infinity, this is descent of the pointed elliptic curve:
-it asks that `W` be isomorphic over `K` to the base change of a curve over `F`, not that the
-displayed coefficients of `W` lie in `F`.
+Let $`F \to K` be an algebra. A Weierstrass curve $`W` over $`K` _descends to_ $`F`
+({forward}`WeierstrassCurve.DescendsTo` $`F` $`W`) when some elliptic curve $`E` over $`F` and some
+change of variables $`C` over $`K` satisfy $`C \cdot E_K = W`, where $`E_K` is the base change of
+$`E`. Since a change of variables fixes the point at infinity, this is descent of the pointed
+elliptic curve: it asks that $`W` be isomorphic over $`K` to the base change of a curve over $`F`,
+not that the displayed coefficients of $`W` lie in $`F`.
 
-For `F = ℚ` and `K` an imaginary quadratic field this is the descent condition on quadratic twists
-in the work of Burungale and Tian on twists with nonvanishing central `L`-value: the twists of a
-fixed curve over `K` that descend to `ℚ` are sparse in the height ordering. The coset bound on
-such twists is in `TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Descent.Basic`.
+For $`F = \mathbb{Q}` and $`K` an imaginary quadratic field this is the descent condition on
+quadratic twists in the work of Burungale and Tian on twists with nonvanishing central $`L`-value:
+the twists of a fixed curve over $`K` that descend to $`\mathbb{Q}` are sparse in the height
+ordering. The coset bound on such twists is in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Descent.Basic`.
 
 ## Main definitions
 
-* `WeierstrassCurve.DescendsTo F W`: `W` is a change of variables of the base change of an
-  elliptic curve over `F`.
+* {forward}`WeierstrassCurve.DescendsTo` $`F` $`W`: $`W` is a change of variables of the base change
+  of an elliptic curve over $`F`.
 
 ## Main results
 
-* `WeierstrassCurve.descendsTo_baseChange`: the base change of an elliptic curve over `F`
-  descends to `F`.
-* `WeierstrassCurve.descendsTo_smul_iff`: descent is invariant under changes of variables over
-  `K`, so it depends only on the isomorphism class of `W`.
-* `WeierstrassCurve.DescendsTo.isElliptic`: a curve that descends is elliptic.
-* `WeierstrassCurve.DescendsTo.j_mem_range`: the `j`-invariant of a curve that descends to `F`
-  lies in the image of `F`.
-* `WeierstrassCurve.DescendsTo.exists_smul_baseChange_shortCurve_eq`: over fields in which `2`
-  and `3` are nonzero, a curve that descends is a change of variables of the base change of an
-  elliptic short curve `y² = x³ + αx + β` with `α, β ∈ F`.
-* `WeierstrassCurve.descendsTo_shortCurve_iff`: over such fields, `y² = x³ + ax + b` descends
-  exactly when it is elliptic and a scaling `(a, b) ↦ (w⁴a, w⁶b)` carries its coefficients
-  into `F`.
+* {forward}`WeierstrassCurve.descendsTo_baseChange`: the base change of an elliptic curve over $`F`
+  descends to $`F`.
+* {forward}`WeierstrassCurve.descendsTo_smul_iff`: descent is invariant under changes of variables
+  over $`K`, so it depends only on the isomorphism class of $`W`.
+* {forward}`WeierstrassCurve.DescendsTo.isElliptic`: a curve that descends is elliptic.
+* {forward}`WeierstrassCurve.DescendsTo.j_mem_range`: the $`j`-invariant of a curve that descends to
+  $`F` lies in the image of $`F`.
+* {forward}`WeierstrassCurve.DescendsTo.exists_smul_baseChange_shortCurve_eq`: over fields in which
+  $`2` and $`3` are nonzero, a curve that descends is a change of variables of the base change of an
+  elliptic short curve $`y^2 = x^3 + \alpha x + \beta` with $`\alpha, \beta \in F`.
+* {forward}`WeierstrassCurve.descendsTo_shortCurve_iff`: over such fields, $`y^2 = x^3 + ax + b`
+  descends exactly when it is elliptic and a scaling $`(a, b) \mapsto (w^4a, w^6b)` carries its
+  coefficients into $`F`.
 
 ## References
 
@@ -62,23 +66,25 @@ section CommRing
 
 variable (F : Type*) {K : Type*} [CommRing F] [CommRing K] [Algebra F K]
 
-/-- A Weierstrass curve `W` over `K` **descends to** `F` when it is a change of variables over
-`K` of the base change of an elliptic curve over `F`: `C • E_K = W`. This is descent of the
-pointed curve up to isomorphism over `K`; the coefficients of `W` itself need not lie in `F`. -/
+/-- A Weierstrass curve {lean}`W` over {lean}`K` *descends to* {lean}`F` when it is a change of
+variables over {lean}`K` of the base change of an elliptic curve over {lean}`F`: $`C \cdot E_K = W`.
+This is descent of the pointed curve up to isomorphism over {lean}`K`; the coefficients of {lean}`W`
+itself need not lie in {lean}`F`. -/
 def DescendsTo (W : WeierstrassCurve K) : Prop :=
   ∃ E : WeierstrassCurve F, E.IsElliptic ∧ ∃ C : VariableChange K, C • E.baseChange K = W
 
 variable {F} {W : WeierstrassCurve K}
 
-/-- Unfolding `WeierstrassCurve.DescendsTo`: `W` descends to `F` exactly when `C • E_K = W` for
-an elliptic curve `E` over `F` and a change of variables `C` over `K`. -/
+/-- Unfolding {name}`WeierstrassCurve.DescendsTo`: {lean}`W` descends to {lean}`F` exactly when
+$`C \cdot E_K = W` for an elliptic curve $`E` over {lean}`F` and a change of variables $`C` over
+{lean}`K`. -/
 theorem descendsTo_iff :
     W.DescendsTo F ↔
       ∃ E : WeierstrassCurve F, E.IsElliptic ∧ ∃ C : VariableChange K, C • E.baseChange K = W :=
   Iff.rfl
 
-/-- The base change of an elliptic curve over `F` descends to `F`, with the identity change of
-variables. -/
+/-- The base change of an elliptic curve over {lean}`F` descends to {lean}`F`, with the identity
+change of variables. -/
 @[simp]
 theorem descendsTo_baseChange (E : WeierstrassCurve F) [E.IsElliptic] :
     (E.baseChange K).DescendsTo F :=
@@ -89,21 +95,21 @@ theorem DescendsTo.smul (h : W.DescendsTo F) (C : VariableChange K) : (C • W).
   obtain ⟨E, hE, C', rfl⟩ := h
   exact ⟨E, hE, C * C', mul_smul _ _ _⟩
 
-/-- **Descent depends only on the isomorphism class.** A change of variables of `W` descends to
-`F` exactly when `W` does. -/
+/-- *Descent depends only on the isomorphism class.* A change of variables of {lean}`W` descends to
+{lean}`F` exactly when {lean}`W` does. -/
 @[simp]
 theorem descendsTo_smul_iff (C : VariableChange K) : (C • W).DescendsTo F ↔ W.DescendsTo F :=
   ⟨fun h ↦ by simpa using h.smul C⁻¹, fun h ↦ h.smul C⟩
 
-/-- A curve that descends to `F` is elliptic: it is isomorphic to the base change of an elliptic
-curve. -/
+/-- A curve that descends to {lean}`F` is elliptic: it is isomorphic to the base change of an
+elliptic curve. -/
 theorem DescendsTo.isElliptic (h : W.DescendsTo F) : W.IsElliptic := by
   obtain ⟨E, hE, C, rfl⟩ := h
   infer_instance
 
-/-- **The `j`-invariant of a curve that descends lies in the base.** If `C • E_K = W`, then
-`j(W) = j(E_K)` is the image of `j(E)`. Over `ℚ` this is the necessary condition `j ∈ ℚ`; it is
-not sufficient to pick out which twist of `W` descends. -/
+/-- *The {name}`j`-invariant of a curve that descends lies in the base.* If $`C \cdot E_K = W`, then
+$`j(W) = j(E_K)` is the image of $`j(E)`. Over $`\mathbb{Q}` this is the necessary condition
+$`j \in \mathbb{Q}`; it is not sufficient to pick out which twist of {lean}`W` descends. -/
 theorem DescendsTo.j_mem_range (h : W.DescendsTo F) [W.IsElliptic] :
     W.j ∈ Set.range (algebraMap F K) := by
   obtain ⟨E, hE, C, rfl⟩ := h
@@ -115,9 +121,10 @@ section Field
 
 variable {F K : Type*} [Field F] [Field K] [Algebra F K] {W : WeierstrassCurve K}
 
-/-- **A curve that descends has a short model over the base.** If `2` and `3` are nonzero in `K`,
-a curve over `K` that descends to `F` is a change of variables of the base change of an elliptic
-short curve `y² = x³ + αx + β` with `α, β ∈ F`: put the curve over `F` in short normal form. -/
+/-- *A curve that descends has a short model over the base.* If $`2` and $`3` are nonzero in
+{lean}`K`, a curve over {lean}`K` that descends to {lean}`F` is a change of variables of the base
+change of an elliptic short curve $`y^2 = x^3 + \alpha x + \beta` with $`\alpha, \beta \in F`: put
+the curve over {lean}`F` in short normal form. -/
 theorem DescendsTo.exists_smul_baseChange_shortCurve_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     (h : W.DescendsTo F) :
     ∃ α β : F, (shortCurve α β).IsElliptic ∧
@@ -133,11 +140,11 @@ theorem DescendsTo.exists_smul_baseChange_shortCurve_eq (h2 : (2 : K) ≠ 0) (h3
   rw [shortCurve_a₄_a₆, mul_smul, VariableChange.baseChange, baseChange, baseChange,
     map_variableChange, inv_smul_smul]
 
-/-- **When a short curve descends.** If `2` and `3` are nonzero in `K`, the curve
-`y² = x³ + ax + b` over `K` descends to `F` exactly when it is elliptic and some scaling
-`(a, b) ↦ (w⁴a, w⁶b)` with `w ≠ 0` carries its coefficients into `F`. The scalings are the only
-changes of variables between short curves, and a curve over `F` whose base change is elliptic is
-elliptic. -/
+/-- *When a short curve descends.* If $`2` and $`3` are nonzero in {lean}`K`, the curve
+$`y^2 = x^3 + ax + b` over {lean}`K` descends to {lean}`F` exactly when it is elliptic and some
+scaling $`(a, b) \mapsto (w^4a, w^6b)` with $`w \ne 0` carries its coefficients into {lean}`F`. The
+scalings are the only changes of variables between short curves, and a curve over {lean}`F` whose
+base change is elliptic is elliptic. -/
 theorem descendsTo_shortCurve_iff (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) {a b : K} :
     (shortCurve a b).DescendsTo F ↔ (shortCurve a b).IsElliptic ∧
       ∃ α β : F, ∃ w : K, w ≠ 0 ∧

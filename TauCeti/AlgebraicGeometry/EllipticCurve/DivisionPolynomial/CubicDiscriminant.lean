@@ -7,62 +7,76 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 public import TauCeti.Algebra.CubicDiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sharp discriminant divisibility for a model with `a₁ = a₃ = 0`
+# The sharp discriminant divisibility for a model with $`a_1 = a_3 = 0`
 
-For a Weierstrass model with `a₁ = a₃ = 0` — so the equation is the cubic
-`y² = x³ + a₂x² + a₄x + a₆` — a point whose `y²` divides `Ψ₃(x)` has `y²` dividing the
-**discriminant of that cubic**, Mathlib's `Cubic.discr ⟨1, a₂, a₄, a₆⟩`.
+For a Weierstrass model with $`a_1 = a_3 = 0` — so the equation is the cubic
+$`y^2 = x^3 + a_2x^2 + a_4x + a_6` — a point whose $`y^2` divides $`\Psi_3(x)` has $`y^2` dividing
+the *discriminant of that cubic*, Mathlib's `Cubic.discr ⟨1, a₂, a₄, a₆⟩`.
 
-This is sharper than dividing `Δ`. Mathlib's `twoTorsionPolynomial_discr` records
+This is sharper than dividing $`\Delta`. Mathlib's
+{name (full := WeierstrassCurve.twoTorsionPolynomial_discr)}`twoTorsionPolynomial_discr` records
 `Cubic.discr ⟨4, b₂, 2b₄, b₆⟩ = 16Δ`, and for these models `Δ = 16 · Cubic.discr ⟨1, a₂, a₄, a₆⟩`,
-so the cubic discriminant is the invariant with the factors of `16` divided out. It is the `Δ` of
-the classical statement of Nagell–Lutz for a short model, where `a₂ = 0` too and the conclusion
-reads `y² ∣ 4a₄³ + 27a₆²` up to sign.
+so the cubic discriminant is the invariant with the factors of $`16` divided out. It is the
+$`\Delta` of the classical statement of Nagell–Lutz for a short model, where $`a_2 = 0` too and the
+conclusion reads $`y^2 \mid 4a_4^3 + 27a_6^2` up to sign.
 
 The proof is two ring identities, and neither mentions a curve. Writing
-`f(x) = x³ + a₂x² + a₄x + a₆`, the first is
+$`f(x) = x^3 + a_2x^2 + a_4x + a_6`, the first is
 
-`f'(x)² + Q(x) = (12x + 4a₂) · f(x)`,   `Q(x) = 3x⁴ + 4a₂x³ + 6a₄x² + 12a₆x + (4a₂a₆ − a₄²)`,
+$`f'(x)^2 + Q(x) = (12x + 4a_2) \cdot f(x)`,
+$`Q(x) = 3x^4 + 4a_2x^3 + 6a_4x^2 + 12a_6x + (4a_2a_6 - a_4^2)`,
 
-so anything dividing `f(x)` and `Q(x)` divides `f'(x)²`; the second expresses
-`Cubic.discr ⟨1, a₂, a₄, a₆⟩` as a combination of `f(x)` and `f'(x)²`. Both are stated for an
-arbitrary divisor `d`. Both are pure cubic algebra and live in `TauCeti.Algebra.CubicDiscriminant`
-(`TauCeti.Cubic.dvd_derivative_sq_iff` and `TauCeti.Cubic.dvd_discr`), which this file imports. `Ψ₃`
-enters only here: for `a₁ = a₃ = 0` it evaluates to exactly that `Q(x)`, and the curve equation
-makes `y²` a divisor of `f(x)`.
+so anything dividing $`f(x)` and $`Q(x)` divides $`f'(x)^2`; the second expresses
+`Cubic.discr ⟨1, a₂, a₄, a₆⟩` as a combination of $`f(x)` and $`f'(x)^2`. Both are stated for an
+arbitrary divisor $`d`. Both are pure cubic algebra and live in
+{module}`TauCeti.Algebra.CubicDiscriminant` ({name}`TauCeti.Cubic.dvd_derivative_sq_iff` and
+{name}`TauCeti.Cubic.dvd_discr`), which this file imports. $`\Psi_3` enters only here: for
+$`a_1 = a_3 = 0` it evaluates to exactly that $`Q(x)`, and the curve equation makes $`y^2` a divisor
+of $`f(x)`.
 
 ## Main results
 
-* `WeierstrassCurve.eval_Ψ₃_of_a₁_eq_zero_of_a₃_eq_zero`: for `a₁ = a₃ = 0`, `Ψ₃` is `Q`.
-* `WeierstrassCurve.sq_dvd_cubic_discr`: `y² ∣ Cubic.discr ⟨1, a₂, a₄, a₆⟩`, the three
+* {forward}`WeierstrassCurve.eval_Ψ₃_of_a₁_eq_zero_of_a₃_eq_zero`: for $`a_1 = a_3 = 0`, $`\Psi_3`
+  is $`Q`.
+* {forward}`WeierstrassCurve.sq_dvd_cubic_discr`: `y² ∣ Cubic.discr ⟨1, a₂, a₄, a₆⟩`, the three
   composed.
 
 Both are over an arbitrary commutative ring, for an arbitrary point of the curve — no domain,
 torsion, integrality or ellipticity hypothesis.
 
-⚠ The input `y² ∣ Ψ₃(x)` is a hypothesis, and it is **not** something torsion alone provides. Over
-an arbitrary commutative ring finite order says nothing about divisibility; the divisibility is
-extracted in the integral Nagell–Lutz setting, from the coordinate formula for `2 • P` together
+⚠ The input $`y^2 \mid \Psi_3(x)` is a hypothesis, and it is *not* something torsion alone provides.
+Over an arbitrary commutative ring finite order says nothing about divisibility; the divisibility is
+extracted in the integral Nagell–Lutz setting, from the coordinate formula for $`2 \cdot P` together
 with the integrality of the coordinates. Both of those are point-level results that this file does
 not contain. Read the hypothesis as the shape a torsion argument supplies, not as a consequence of
 torsion.
 
 This is the algebraic step of the discriminant half of the Nagell–Lutz theorem,
-`y_eq_zero_or_sq_dvd_cubic_discr_of_torsion`, which supplies `y² ∣ Ψ₃(x)` for a torsion point with
-integral coordinates through `sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃_rat`. On the short model it
-gives the classical `y² ∣ 4A³ + 27B²` of `lutz_nagell_sharp`.
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz")}`WeierstrassCurve.y_eq_zero_or_sq_dvd_cubic_discr_of_torsion`,
+which supplies $`y^2 \mid \Psi_3(x)` for a torsion point with integral coordinates through
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Discriminant")}`WeierstrassCurve.sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃_rat`.
+On the short model it gives the classical $`y^2 \mid 4A^3 + 27B^2` of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz")}`WeierstrassCurve.lutz_nagell_sharp`.
 
 ## Provenance
 
-Ported from the AINTLIB `NagellLutz` project (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), at
-`dev/modular-curves @ 9fec8eba7652`:
-`LutzNagell/LutzNagellTheorem/PIDMain.lean`, the algebraic core of
+Ported from the AINTLIB NagellLutz project ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0),
+at [dev/modular-curves @ 9fec8eba7652][AINTLIB-9fec8eb]:
+[LutzNagell/LutzNagellTheorem/PIDMain.lean][PIDMain], the algebraic core of
 `lutz_nagell_cubicDisc_discriminant` (:438). The source states the conclusion as the raw polynomial
-`4a₄³ + 27a₆² + 4a₂³a₆ − a₂²a₄² − 18a₂a₄a₆` and reaches it inside a torsion argument; here it is
-the negative of Mathlib's `Cubic.discr`, and the torsion-dependent part — which needs the
-point-level `[n]`-multiplication material — is left out, with `y² ∣ Ψ₃(x)` as a hypothesis instead.
+$`4a_4^3 + 27a_6^2 + 4a_2^3a_6 - a_2^2a_4^2 - 18a_2a_4a_6` and reaches it inside a torsion argument;
+here it is the negative of Mathlib's {name}`Cubic.discr`, and the torsion-dependent part — which
+needs the point-level $`[n]`-multiplication material — is left out, with $`y^2 \mid \Psi_3(x)` as a
+hypothesis instead.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-9fec8eb]: https://github.com/CBirkbeck/AINTLIB/tree/9fec8eba76523ac2fdd532b11bb34eec367a43e1
+[PIDMain]: https://github.com/CBirkbeck/AINTLIB/blob/9fec8eba76523ac2fdd532b11bb34eec367a43e1/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean
 -/
 
 public section
@@ -77,8 +91,8 @@ open TauCeti
 
 variable {R : Type*} [CommRing R] (W : _root_.WeierstrassCurve R) {x y : R}
 
-/-- For a model with `a₁ = a₃ = 0`, the univariate `Ψ₃` is the quartic
-`3x⁴ + 4a₂x³ + 6a₄x² + 12a₆x + (4a₂a₆ − a₄²)`. -/
+/-- For a model with $`a_1 = a_3 = 0`, the univariate {name}`Ψ₃` is the quartic
+$`3x^4 + 4a_2x^3 + 6a_4x^2 + 12a_6x + (4a_2a_6 - a_4^2)`. -/
 @[simp]
 theorem eval_Ψ₃_of_a₁_eq_zero_of_a₃_eq_zero
     (ha₁ : W.a₁ = 0) (ha₃ : W.a₃ = 0) :
@@ -89,11 +103,11 @@ theorem eval_Ψ₃_of_a₁_eq_zero_of_a₃_eq_zero
     eval_pow, eval_C, eval_X, eval_ofNat]
   ring
 
-/-- **The sharp discriminant divisibility.**
+/-- *The sharp discriminant divisibility.*
 
-For a model with `a₁ = a₃ = 0`, a point whose `y²` divides `Ψ₃(x)` has `y²` dividing the
-discriminant of the defining cubic `x³ + a₂x² + a₄x + a₆`. For a short model (`a₂ = 0` as well)
-this is the classical `y² ∣ 4a₄³ + 27a₆²` up to sign. -/
+For a model with $`a_1 = a_3 = 0`, a point whose $`y^2` divides $`\Psi_3(x)` has $`y^2` dividing the
+discriminant of the defining cubic $`x^3 + a_2x^2 + a_4x + a_6`. For a short model ($`a_2 = 0` as
+well) this is the classical $`y^2 \mid 4a_4^3 + 27a_6^2` up to sign. -/
 theorem sq_dvd_cubic_discr (ha₁ : W.a₁ = 0) (ha₃ : W.a₃ = 0)
     (hcurve : y ^ 2 = x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆)
     (hΨ₃ : y ^ 2 ∣ (W.Ψ₃).eval x) :

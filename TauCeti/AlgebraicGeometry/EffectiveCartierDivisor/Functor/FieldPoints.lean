@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Curve
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Functor.Basic
 
+set_option doc.verso true
+
 /-!
 # Field-valued effective Cartier divisors on smooth curves
 

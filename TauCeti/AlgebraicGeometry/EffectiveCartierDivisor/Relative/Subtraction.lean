@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Subtraction
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Flat
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Monoid
 
+set_option doc.verso true
+
 /-!
 # Residual relative effective Cartier divisors
 
@@ -17,12 +19,12 @@ A relative effective Cartier divisor contained in another can be subtracted over
 The residual divisor is cut out by the colon ideal, is flat over the base, and commutes with
 arbitrary base change. These properties supply residual families in fixed-degree divisor
 functors. The flatness criterion applies more generally to a locally principal denominator
-and flat closed subschemes cut out by `D` and `D ⊔ E`.
+and flat closed subschemes cut out by $`D` and $`D \sqcup E`.
 
 ## References
 
-The local flatness argument adapts `TauCeti.isRelativeEffectiveCartier_mul` in
-`TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Sum`.
+The local flatness argument adapts {name}`TauCeti.isRelativeEffectiveCartier_mul` in
+{module}`TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Sum`.
 -/
 
 public section
@@ -93,7 +95,7 @@ theorem relativeEffectiveCartierResidual_mul {T : (Over S)ᵒᵖ}
     ((mem_relativeEffectiveCartierSubfunctor_obj_iff f).mp
       E.property).isEffectiveCartier.locallyPrincipal hle).symm
 
-/-- A relative divisor is the residual precisely when adding the denominator recovers `D`. -/
+/-- A relative divisor is the residual precisely when adding the denominator recovers {lean}`D`. -/
 theorem relativeEffectiveCartierResidual_eq_iff {T : (Over S)ᵒᵖ}
     (D E C : (relativeEffectiveCartierSubfunctor f).toFunctor.obj T) (hle : D.val ≤ E.val) :
     relativeEffectiveCartierResidual f D E hle = C ↔ C * E = D := by

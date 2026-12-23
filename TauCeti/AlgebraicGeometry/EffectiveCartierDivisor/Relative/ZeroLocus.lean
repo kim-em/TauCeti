@@ -11,6 +11,9 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Hom.Fiber
 public import TauCeti.AlgebraicGeometry.LineBundle.Image
 import TauCeti.AlgebraicGeometry.IdealSheaf.Image.Pullback
 import TauCeti.AlgebraicGeometry.LineBundle.Epimorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative zero divisors of line-bundle functionals
@@ -23,14 +26,15 @@ The flatness of the zero subscheme over the base follows from the fibrewise regu
 
 ## Main results
 
-* `InvertibleSheaf.isRelativeEffectiveCartier_imageIdealSheaf_of_fiber_mono`: the image ideal
-  of a fibrewise injective line-bundle functional gives a relative effective Cartier divisor.
-* `InvertibleSheaf.mono_of_fiber_mono`: injectivity on every residue-field fibre implies
-  injectivity of the functional on the total space.
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.isRelativeEffectiveCartier_imageIdealSheaf_of_fiber_mono)}`InvertibleSheaf.isRelativeEffectiveCartier_imageIdealSheaf_of_fiber_mono`:
+  the image ideal of a fibrewise injective line-bundle functional gives a relative effective Cartier
+  divisor.
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.mono_of_fiber_mono)}`InvertibleSheaf.mono_of_fiber_mono`:
+  injectivity on every residue-field fibre implies injectivity of the functional on the total space.
 
 ## References
 
-* The Stacks Project, *Divisors*, Sections 31.14 and 31.18.
+* The Stacks Project, _Divisors_, Sections 31.14 and 31.18.
 -/
 
 public section

@@ -9,10 +9,12 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Galoi
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Reduction
 public import TauCeti.FieldTheory.FunctionField.Place.Equiv
 
+set_option doc.verso true
+
 /-!
 # Galois actions on the places of a Weierstrass function field
 
-For a curve defined over `F`, coefficient automorphisms of `K/F` permute the places of `K(W)/K`.
+For a curve defined over $`F`, coefficient automorphisms of $`K/F` permute the places of $`K(W)/K`.
 The action transports valuations along the semilinear function-field action and preserves residue
 degrees. On an elliptic curve, the point–place dictionary intertwines this action with the
 coefficientwise action on points. These compatibilities let Galois conjugation transport the
@@ -20,7 +22,7 @@ zeros and poles used in the divisor construction of the Weil pairing.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.3 and III.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.3 and III.8.
 -/
 
 public section
@@ -32,8 +34,8 @@ namespace WeierstrassCurve
 
 variable {F K : Type*} [Field F] [Field K] [Algebra F K] (W : WeierstrassCurve F)
 
-/-- **The Galois action on places of a base-changed curve.** A coefficient automorphism carries
-`v` to `v ∘ σ⁻¹`, where `σ` acts semilinearly on the function field. -/
+/-- *The Galois action on places of a base-changed curve.* A coefficient automorphism carries
+$`v` to $`v \circ \sigma^{-1}`, where $`\sigma` acts semilinearly on the function field. -/
 noncomputable def placeGaloisAction :
     (K ≃ₐ[F] K) →* Equiv.Perm (Place K (W⁄K).toAffine.FunctionField) where
   toFun σ := Place.equivOfRingEquiv σ.toRingEquiv (W.functionFieldGaloisAction σ)
@@ -70,7 +72,7 @@ theorem placeGaloisAction_ord (σ : K ≃ₐ[F] K)
     (W.placeGaloisAction σ v).ord z = v.ord ((W.functionFieldGaloisAction σ).symm z) :=
   Place.ord_equivOfRingEquiv ..
 
-/-- Galois conjugation preserves the residue degree over `K`. -/
+/-- Galois conjugation preserves the residue degree over {lean}`K`. -/
 @[simp]
 theorem placeGaloisAction_degree (σ : K ≃ₐ[F] K)
     (v : Place K (W⁄K).toAffine.FunctionField) :
@@ -92,7 +94,7 @@ theorem placeGaloisAction_infinity (σ : K ≃ₐ[F] K) :
 
 variable [DecidableEq K] [W.IsElliptic]
 
-/-- **The point–place dictionary is Galois-equivariant.** Conjugating a point conjugates its
+/-- *The point–place dictionary is Galois-equivariant.* Conjugating a point conjugates its
 place by the semilinear function-field action. -/
 @[simp]
 theorem placeGaloisAction_pointEquivDegreeOnePlace (σ : K ≃ₐ[F] K)

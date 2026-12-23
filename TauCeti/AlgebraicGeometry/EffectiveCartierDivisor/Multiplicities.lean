@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 public import TauCeti.AlgebraicGeometry.Scheme.CodimensionOnePoint
 
+set_option doc.verso true
+
 /-!
 # Ideal sheaves from point multiplicities
 

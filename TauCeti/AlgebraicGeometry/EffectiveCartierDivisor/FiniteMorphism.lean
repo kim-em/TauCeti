@@ -14,6 +14,8 @@ import TauCeti.RingTheory.Localization.Ideal
 import TauCeti.RingTheory.QuasiFinite.Basic
 import Mathlib.RingTheory.Localization.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Local equations of effective Cartier ideals over finite morphisms
 

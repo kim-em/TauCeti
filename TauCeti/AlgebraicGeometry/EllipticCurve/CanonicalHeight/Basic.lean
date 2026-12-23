@@ -10,98 +10,110 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import TauCeti.LinearAlgebra.End.InvertibleTwo
 import TauCeti.LinearAlgebra.QuadraticForm.OfParallelogram
 import TauCeti.Order.Northcott.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical (Néron–Tate) height
 
-The naïve height `h` is quadratic only up to a bounded error: `approx_parallelogram_law` gives a
-constant `C` with `|h(P + Q) + h(P - Q) - 2(h P + h Q)| ≤ C`. Tate's observation is that averaging
-that error away along the doubling map removes it. This file carries
-out that construction and records the facts that pin the definition down: the limit exists, it
-stays within a bounded distance of `h`, and it takes the expected values at `0` and under
-negation, and it is *honestly* quadratic — it satisfies the parallelogram law exactly, which is
-what the whole averaging was for.
+The naïve height $`h` is quadratic only up to a bounded error:
+{name (full := WeierstrassCurve.Affine.approx_parallelogram_law)}`approx_parallelogram_law` gives a
+constant $`C` with $`|h(P + Q) + h(P - Q) - 2(h P + h Q)| \le C`. Tate's observation is that
+averaging that error away along the doubling map removes it. This file carries out that construction
+and records the facts that pin the definition down: the limit exists, it stays within a bounded
+distance of $`h`, and it takes the expected values at $`0` and under negation, and it is _honestly_
+quadratic — it satisfies the parallelogram law exactly, which is what the whole averaging was for.
 
-`canonicalHeight P = lim_{n → ∞} h(2ⁿ P) / 4ⁿ`
+$`\operatorname{canonicalHeight}(P) = \lim_{n \to \infty} h(2^n P) / 4^n`
 
-The naïve height here is the height of the `x`-coordinate. We use the normalisation obtained by
+The naïve height here is the height of the $`x`-coordinate. We use the normalisation obtained by
 averaging this height itself; the associated pairing and regulator use the same normalisation.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.Point.canonicalHeight`: the limit above.
-* `WeierstrassCurve.Affine.canonicalHeightQuadratic`: the canonical height as a `ℤ`-quadratic map
-  with real values, which is the form Mathlib's polarisation API consumes.
-* `WeierstrassCurve.Affine.neronTatePairing`: the **Néron–Tate pairing**, the bilinear form
+* {forward}`WeierstrassCurve.Affine.Point.canonicalHeight`: the limit above.
+* {forward}`WeierstrassCurve.Affine.canonicalHeightQuadratic`: the canonical height as a
+  $`\mathbb{Z}`-quadratic map with real values, which is the form Mathlib's polarisation API
+  consumes.
+* {forward}`WeierstrassCurve.Affine.neronTatePairing`: the *Néron–Tate pairing*, the bilinear form
   associated with that quadratic map.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.Point.tendsto_naiveHeight_two_pow_nsmul_div_four_pow`: the defining
-  limit is attained, so `canonicalHeight` is the limit and not the junk value `limUnder`
-  returns when a sequence does not converge. Properties that genuinely need passage to the limit
-  are proved by transporting a property of `h` along this; the values at `0` and under negation
-  do not, and are proved termwise instead.
-* `WeierstrassCurve.Affine.Point.canonicalHeight_zero` and
-  `WeierstrassCurve.Affine.Point.canonicalHeight_neg`: its values at the two points every consumer
-  meets first, as `@[simp]` normal forms.
-* `WeierstrassCurve.Affine.Point.canonicalHeight_parallelogram_law`: the canonical height
-  satisfies the parallelogram law **exactly**, where the naïve height satisfies it only up to a
+* {forward}`WeierstrassCurve.Affine.Point.tendsto_naiveHeight_two_pow_nsmul_div_four_pow`: the
+  defining limit is attained, so
+  {forward (full := WeierstrassCurve.Affine.Point.canonicalHeight)}`canonicalHeight` is the limit
+  and not the junk value {name (full := Filter.limUnder)}`limUnder` returns when a sequence does not
+  converge. Properties that genuinely need passage to the limit are proved by transporting a
+  property of $`h` along this; the values at $`0` and under negation do not, and are proved termwise
+  instead.
+* {forward}`WeierstrassCurve.Affine.Point.canonicalHeight_zero` and
+  {forward}`WeierstrassCurve.Affine.Point.canonicalHeight_neg`: its values at the two points every
+  consumer meets first, as {attr}`@[simp]` normal forms.
+* {forward}`WeierstrassCurve.Affine.Point.canonicalHeight_parallelogram_law`: the canonical height
+  satisfies the parallelogram law *exactly*, where the naïve height satisfies it only up to a
   bounded error. This is the point of the construction: it is the quadratic function the naïve
   height was approximating.
-* `WeierstrassCurve.Affine.Point.canonicalHeight_two_nsmul`: the doubling normal form
-  `canonicalHeight (2 • P) = 4 * canonicalHeight P`, the parallelogram law at `Q = P`.
-* `WeierstrassCurve.Affine.Point.canonicalHeight_zsmul` and
-  `WeierstrassCurve.Affine.Point.canonicalHeight_nsmul`: the value at `n • P` is `n ^ 2` times the
-  value at `P`. This exhibits the canonical height as a quadratic form on `W.Point`; the general
-  statement it specialises lives in `TauCeti/LinearAlgebra/QuadraticForm/OfParallelogram.lean`.
-* `WeierstrassCurve.Affine.Point.canonicalHeight_nonneg`: it is non-negative, read off the
+* {forward}`WeierstrassCurve.Affine.Point.canonicalHeight_two_nsmul`: the doubling normal form
+  $`\operatorname{canonicalHeight}(2 \cdot P) = 4 \cdot \operatorname{canonicalHeight}(P)`, the
+  parallelogram law at $`Q = P`.
+* {forward}`WeierstrassCurve.Affine.Point.canonicalHeight_zsmul` and
+  {forward}`WeierstrassCurve.Affine.Point.canonicalHeight_nsmul`: the value at $`n \cdot P` is
+  $`n^2` times the value at $`P`. This exhibits the canonical height as a quadratic form on
+  {name}`WeierstrassCurve.Affine.Point` of $`W`; the general statement it specialises lives in
+  {module}`TauCeti.LinearAlgebra.QuadraticForm.OfParallelogram`.
+* {forward}`WeierstrassCurve.Affine.Point.canonicalHeight_nonneg`: it is non-negative, read off the
   defining sequence termwise.
-* `WeierstrassCurve.Affine.Point.canonicalHeight_eq_zero_iff_isOfFinAddOrder`: it vanishes exactly
-  on the torsion points. The two directions are also available separately, because they need
-  different hypotheses: `canonicalHeight_eq_zero_of_isOfFinAddOrder` holds because the
-  multiples `2 ^ n • P` of a torsion point have bounded height, and needs neither ellipticity nor
-  Northcott finiteness, while `isOfFinAddOrder_of_canonicalHeight_eq_zero`
+* {forward}`WeierstrassCurve.Affine.Point.canonicalHeight_eq_zero_iff_isOfFinAddOrder`: it vanishes
+  exactly on the torsion points. The two directions are also available separately, because they need
+  different hypotheses:
+  {forward (full := WeierstrassCurve.Affine.Point.canonicalHeight_eq_zero_of_isOfFinAddOrder)}`canonicalHeight_eq_zero_of_isOfFinAddOrder`
+  holds because the multiples $`2^n \cdot P` of a torsion point have bounded height, and needs
+  neither ellipticity nor Northcott finiteness, while
+  {forward (full := WeierstrassCurve.Affine.Point.isOfFinAddOrder_of_canonicalHeight_eq_zero)}`isOfFinAddOrder_of_canonicalHeight_eq_zero`
   assumes Northcott finiteness for the canonical height itself.
-* `WeierstrassCurve.Affine.Point.abs_canonicalHeight_sub_naiveHeight_le`: the canonical height stays
-  within a bounded distance of the naïve one, by a
-  constant depending only on the curve. This is what makes the two interchangeable in
-  finiteness arguments — in particular Northcott finiteness transfers to it, which the `Northcott`
-  instance below makes formal.
-* `WeierstrassCurve.Affine.neronTatePairing_apply`: the pairing is the polarisation — its value
-  at `P, Q` is half of `canonicalHeight (P + Q) - canonicalHeight P - canonicalHeight Q`.
-* `WeierstrassCurve.Affine.neronTatePairing_self`: it recovers the canonical height on the
+* {forward}`WeierstrassCurve.Affine.Point.abs_canonicalHeight_sub_naiveHeight_le`: the canonical
+  height stays within a bounded distance of the naïve one, by a constant depending only on the
+  curve. This is what makes the two interchangeable in finiteness arguments — in particular
+  Northcott finiteness transfers to it, which the {name}`Northcott` instance below makes formal.
+* {forward}`WeierstrassCurve.Affine.neronTatePairing_apply`: the pairing is the polarisation — its
+  value at $`P, Q` is half of
+  $`\operatorname{canonicalHeight}(P + Q) - \operatorname{canonicalHeight}(P) - \operatorname{canonicalHeight}(Q)`.
+* {forward}`WeierstrassCurve.Affine.neronTatePairing_self`: it recovers the canonical height on the
   diagonal, so the pairing and the height determine each other.
-* `WeierstrassCurve.Affine.neronTatePairing_eq_zero_of_isOfFinAddOrder_left` and
-  `WeierstrassCurve.Affine.neronTatePairing_eq_zero_of_isOfFinAddOrder_right`: it vanishes as soon
-  as either argument is torsion, which is what lets it descend to the free quotient
-  `W.Point ⧸ torsion` where the regulator is defined.
-* `WeierstrassCurve.Affine.neronTatePairing_comm` and
-  `WeierstrassCurve.Affine.neronTatePairing_flip`: it is symmetric, pointwise and as an equality
-  of bilinear maps.
+* {forward}`WeierstrassCurve.Affine.neronTatePairing_eq_zero_of_isOfFinAddOrder_left` and
+  {forward}`WeierstrassCurve.Affine.neronTatePairing_eq_zero_of_isOfFinAddOrder_right`: it vanishes
+  as soon as either argument is torsion, which is what lets it descend to the free quotient
+  {name}`WeierstrassCurve.Affine.Point` of $`W` modulo torsion where the regulator is defined.
+* {forward}`WeierstrassCurve.Affine.neronTatePairing_comm` and
+  {forward}`WeierstrassCurve.Affine.neronTatePairing_flip`: it is symmetric, pointwise and as an
+  equality of bilinear maps.
 
 ## Implementation notes
 
-The doubling bound `|h(2P) - 4 h(P)| ≤ C` is the approximate parallelogram law at `Q = P`, where
-`P - Q = 0` and `h(0) = 0`. **Convergence** needs only that specialisation, which is why it is
-private; `canonicalHeight_parallelogram_law` needs the full two-point law, and takes it directly
-from `approx_parallelogram_law`.
+The doubling bound $`|h(2P) - 4 h(P)| \le C` is the approximate parallelogram law at $`Q = P`, where
+$`P - Q = 0` and $`h(0) = 0`. *Convergence* needs only that specialisation, which is why it is
+private;
+{forward (full := WeierstrassCurve.Affine.Point.canonicalHeight_parallelogram_law)}`canonicalHeight_parallelogram_law`
+needs the full two-point law, and takes it directly from
+{name (full := WeierstrassCurve.Affine.approx_parallelogram_law)}`approx_parallelogram_law`.
 
-Convergence is `cauchySeq_of_le_geometric` at ratio `1/4`: consecutive terms of
-`h(2ⁿ P) / 4ⁿ` differ by
-`|h(2 · 2ⁿ P) - 4 h(2ⁿ P)| / 4ⁿ⁺¹ ≤ C / 4ⁿ⁺¹ = (C/4) · (1/4)ⁿ`. The same estimate
-feeds Mathlib's
-`dist_le_of_le_geometric_of_tendsto₀`, which bounds the distance from the *zeroth* term — and the
-zeroth term is `h(P)` — giving `|canonicalHeight P - h(P)| ≤ (C / 4) / (1 - 1/4) = C / 3`
-with no further work.
+Convergence is {name}`cauchySeq_of_le_geometric` at ratio $`1/4`: consecutive terms of
+$`h(2^n P) / 4^n` differ by
+$`|h(2 \cdot 2^n P) - 4 h(2^n P)| / 4^{n+1} \le C / 4^{n+1} = (C/4) \cdot (1/4)^n`. The same
+estimate feeds Mathlib's {name}`dist_le_of_le_geometric_of_tendsto₀`, which bounds the distance from
+the _zeroth_ term — and the zeroth term is $`h(P)` — giving
+$`|\operatorname{canonicalHeight}(P) - h(P)| \le (C / 4) / (1 - 1/4) = C / 3` with no further work.
 
-The `[DecidableEq F]` hypothesis is not incidental: `W.Point`'s `AddCommGroup` instance needs it,
-since the addition formula case-splits on whether the two points share an `x`-coordinate. Without
-it `2 ^ n • P` does not elaborate.
+The {forward_lean}`[DecidableEq F]` hypothesis is not incidental:
+{name}`WeierstrassCurve.Affine.Point` of $`W`'s {name}`AddCommGroup` instance needs it, since the
+addition formula case-splits on whether the two points share an $`x`-coordinate. Without it
+$`2^n \cdot P` does not elaborate.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.9.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.9.
 -/
 
 public section
@@ -112,17 +124,17 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] {W : Affine F} [AdmissibleAbsValues F] [DecidableEq F]
 
-/-- **The canonical (Néron–Tate) height** `canonicalHeight P = lim h(2ⁿ P) / 4ⁿ`,
-normalised against the naïve height of the `x`-coordinate.
+/-- *The canonical (Néron–Tate) height* $`\operatorname{canonicalHeight}(P) = \lim h(2^n P) / 4^n`,
+normalised against the naïve height of the $`x`-coordinate.
 
 The limit exists whenever the curve is elliptic
-(`Point.tendsto_naiveHeight_two_pow_nsmul_div_four_pow`); the definition itself needs no hypothesis
-beyond those making `2 ^ n • P` meaningful, so it is stated without one. -/
+({forward}`Point.tendsto_naiveHeight_two_pow_nsmul_div_four_pow`); the definition itself needs no
+hypothesis beyond those making $`2^n \cdot P` meaningful, so it is stated without one. -/
 noncomputable def Point.canonicalHeight (P : W.Point) : ℝ :=
   limUnder atTop fun n : ℕ ↦ ((2 ^ n) • P).naiveHeight / 4 ^ n
 
 variable (W) in
-/-- The parallelogram law at `Q = P`: doubling multiplies the naïve height by `4` up to a bounded
+/-- The parallelogram law at $`Q = P`: doubling multiplies the naïve height by $`4` up to a bounded
 error. The constant is nonnegative, which the geometric estimate below needs. -/
 private theorem exists_abs_naiveHeight_two_nsmul_sub [W.toAffine.IsElliptic] :
     ∃ C, 0 ≤ C ∧ ∀ P : W.Point, |(2 • P).naiveHeight - 4 * P.naiveHeight| ≤ C := by
@@ -135,8 +147,8 @@ private theorem exists_abs_naiveHeight_two_nsmul_sub [W.toAffine.IsElliptic] :
   convert h using 2
   ring
 
-/-- Consecutive terms of `h(2ⁿ P) / 4ⁿ` differ geometrically at ratio `1/4`, by
-`(C/4) · (1/4)ⁿ`. This is the single estimate both results below run on. -/
+/-- Consecutive terms of $`h(2^n P) / 4^n` differ geometrically at ratio $`1/4`, by
+$`(C/4) \cdot (1/4)^n`. This is the single estimate both results below run on. -/
 private theorem dist_naiveHeight_div_succ_le {C : ℝ}
     (hC : ∀ P : W.Point, |(2 • P).naiveHeight - 4 * P.naiveHeight| ≤ C) (P : W.Point) (n : ℕ) :
     dist (((2 ^ n) • P).naiveHeight / 4 ^ n)
@@ -158,8 +170,10 @@ private theorem dist_naiveHeight_div_succ_le {C : ℝ}
         have h1 : ((1 : ℝ) / 4) ^ n * 4 ^ n = 1 := by rw [← mul_pow]; norm_num
         linear_combination (-C) * h1
 
-/-- **The defining limit is attained.** `canonicalHeight` is `limUnder`, which returns a junk value
-on a divergent sequence; this says the sequence converges, so the definition means what it says. -/
+/-- *The defining limit is attained.*
+{name (full := WeierstrassCurve.Affine.Point.canonicalHeight)}`canonicalHeight` is {name}`limUnder`,
+which returns a junk value on a divergent sequence; this says the sequence converges, so the
+definition means what it says. -/
 theorem Point.tendsto_naiveHeight_two_pow_nsmul_div_four_pow [W.toAffine.IsElliptic] (P : W.Point) :
     Tendsto (fun n : ℕ ↦ ((2 ^ n) • P).naiveHeight / 4 ^ n) atTop
       (𝓝 P.canonicalHeight) := by
@@ -168,7 +182,7 @@ theorem Point.tendsto_naiveHeight_two_pow_nsmul_div_four_pow [W.toAffine.IsEllip
     (dist_naiveHeight_div_succ_le hC P)).tendsto_limUnder
 
 /-- The point at infinity has canonical height zero: every term of the defining sequence is
-`h 0 / 4 ^ n = 0`. This is termwise, so it needs no convergence and no ellipticity. -/
+$`h 0 / 4^n = 0`. This is termwise, so it needs no convergence and no ellipticity. -/
 @[simp]
 theorem Point.canonicalHeight_zero : (0 : W.Point).canonicalHeight = 0 := by
   have h : (fun n : ℕ ↦ ((2 ^ n) • (0 : W.Point)).naiveHeight / 4 ^ n) = fun _ ↦ 0 := by
@@ -187,9 +201,9 @@ theorem Point.canonicalHeight_neg (P : W.Point) :
     funext n; rw [smul_neg, Point.naiveHeight_neg]
   rw [Point.canonicalHeight, Point.canonicalHeight, h]
 
-/-- **The canonical height differs from the naïve height by a bounded amount**, the bound
+/-- *The canonical height differs from the naïve height by a bounded amount*, the bound
 depending only on the curve. This is the normalisation described in the module docstring;
-Northcott finiteness for `h` transfers to the canonical height through this. -/
+Northcott finiteness for $`h` transfers to the canonical height through this. -/
 theorem Point.abs_canonicalHeight_sub_naiveHeight_le [W.toAffine.IsElliptic] :
     ∃ D, ∀ P : W.Point, |P.canonicalHeight - P.naiveHeight| ≤ D := by
   obtain ⟨C, _, hC⟩ := exists_abs_naiveHeight_two_nsmul_sub W
@@ -199,11 +213,11 @@ theorem Point.abs_canonicalHeight_sub_naiveHeight_le [W.toAffine.IsElliptic] :
   -- the zeroth term of the sequence is `h P`
   simpa [Real.dist_eq, abs_sub_comm] using hd
 
-/-- **The canonical height satisfies the parallelogram law exactly.**
+/-- *The canonical height satisfies the parallelogram law exactly.*
 
-The naïve height satisfies it only up to a bounded error (`approx_parallelogram_law`); dividing
-that error by `4ⁿ` and letting `n → ∞` removes it. This is what the construction is for: the
-canonical height is the quadratic function that `h` was approximating. -/
+The naïve height satisfies it only up to a bounded error ({name}`approx_parallelogram_law`);
+dividing that error by $`4^n` and letting $`n \to \infty` removes it. This is what the construction
+is for: the canonical height is the quadratic function that $`h` was approximating. -/
 theorem Point.canonicalHeight_parallelogram_law [W.toAffine.IsElliptic] (P Q : W.Point) :
     (P + Q).canonicalHeight + (P - Q).canonicalHeight
       = 2 * (P.canonicalHeight + Q.canonicalHeight) := by
@@ -245,8 +259,8 @@ theorem Point.canonicalHeight_parallelogram_law [W.toAffine.IsElliptic] (P Q : W
 -- this lemma's left-hand side out of simp-normal form — the environment linter reports exactly
 -- that. Kept as a named lemma because `4 * canonicalHeight P` is the sharper right-hand side and
 -- is what a `rw` wants.
-/-- **Doubling scales the canonical height by four.** The parallelogram law at `Q = P`, where
-`P - Q = 0` contributes nothing. -/
+/-- *Doubling scales the canonical height by four.* The parallelogram law at $`Q = P`, where
+$`P - Q = 0` contributes nothing. -/
 theorem Point.canonicalHeight_two_nsmul [W.toAffine.IsElliptic] (P : W.Point) :
     (2 • P).canonicalHeight = 4 * P.canonicalHeight := by
   have h := canonicalHeight_parallelogram_law P P
@@ -255,10 +269,10 @@ theorem Point.canonicalHeight_two_nsmul [W.toAffine.IsElliptic] (P : W.Point) :
   linarith
 -- Read off the defining sequence termwise: each term is a quotient of non-negative quantities.
 -- The bounded difference from `h` gives no direct nonnegativity bound, so it is not used.
-/-- **The canonical height is non-negative.** This is what makes it a candidate for the
+/-- *The canonical height is non-negative.* This is what makes it a candidate for the
 positive-definite form behind the Néron–Tate pairing and the regulator, and what lets
-`canonicalHeight P = 0` be a meaningful characterisation of torsion rather than one inequality
-among two. -/
+{lean}`Point.canonicalHeight P = 0` be a meaningful characterisation of torsion rather than one
+inequality among two. -/
 theorem Point.canonicalHeight_nonneg [W.toAffine.IsElliptic] (P : W.Point) :
     0 ≤ P.canonicalHeight :=
   ge_of_tendsto' P.tendsto_naiveHeight_two_pow_nsmul_div_four_pow fun n ↦
@@ -273,8 +287,8 @@ private theorem canonicalHeight_parallelogram_nsmul [W.toAffine.IsElliptic] (P Q
   rw [two_smul, two_smul]
   linarith [Point.canonicalHeight_parallelogram_law P Q]
 
-/-- **The canonical height is quadratic in the point**: it takes `n • P` to `n ^ 2` times its
-value at `P`, for an integer `n`. -/
+/-- *The canonical height is quadratic in the point*: it takes $`n \cdot P` to $`n^2` times its
+value at {lean}`P`, for an integer {lean}`n`. -/
 @[simp]
 theorem Point.canonicalHeight_zsmul [W.toAffine.IsElliptic] (n : ℤ) (P : W.Point) :
     (n • P).canonicalHeight = (n : ℝ) ^ 2 * P.canonicalHeight := by
@@ -282,7 +296,7 @@ theorem Point.canonicalHeight_zsmul [W.toAffine.IsElliptic] (n : ℤ) (P : W.Poi
     canonicalHeight_parallelogram_nsmul n P]
   ring
 
-/-- **The canonical height is quadratic in the point**, for a natural multiple. -/
+/-- *The canonical height is quadratic in the point*, for a natural multiple. -/
 @[simp]
 theorem Point.canonicalHeight_nsmul [W.toAffine.IsElliptic] (n : ℕ) (P : W.Point) :
     (n • P).canonicalHeight = (n : ℝ) ^ 2 * P.canonicalHeight := by
@@ -290,7 +304,7 @@ theorem Point.canonicalHeight_nsmul [W.toAffine.IsElliptic] (n : ℕ) (P : W.Poi
   push_cast
   ring
 
-/-- **A torsion point has canonical height zero.** Unlike the converse this needs no Northcott
+/-- *A torsion point has canonical height zero.* Unlike the converse this needs no Northcott
 hypothesis, and unlike the quadraticity of the height no ellipticity, so it holds over every field
 carrying admissible absolute values. -/
 theorem Point.canonicalHeight_eq_zero_of_isOfFinAddOrder {P : W.Point}
@@ -309,19 +323,19 @@ theorem Point.canonicalHeight_eq_zero_of_isOfFinAddOrder {P : W.Point}
       fun n ↦ by gcongr; exact hM ⟨n, rfl⟩
   exact hlim.limUnder_eq
 
-/-- **Northcott finiteness transfers from the naïve height to the canonical one.** This is what
-lets the results below assume Northcott for the canonical height itself while callers supply only
-the naïve height — or, through Mathlib's `Northcott` instance for `Point.naiveHeight`, only the
-field height. -/
+/-- *Northcott finiteness transfers from the naïve height to the canonical one.* This is what lets
+the results below assume Northcott for the canonical height itself while callers supply only the
+naïve height — or, through Mathlib's {name}`Northcott` instance for {name}`Point.naiveHeight`, only
+the field height. -/
 instance [W.toAffine.IsElliptic] [Northcott (Point.naiveHeight (W := W))] :
     Northcott (Point.canonicalHeight (W := W)) := by
   -- The two heights differ by a bounded amount, so they are Northcott together.
   obtain ⟨D, hD⟩ := Point.abs_canonicalHeight_sub_naiveHeight_le (W := W)
   exact (TauCeti.northcott_iff_of_abs_sub_le D hD).2 inferInstance
 
-/-- **A point of canonical height zero is torsion.** The hypothesis is `Northcott` for the
-canonical height, the class this API takes finiteness from; the instance above supplies it from
-the naïve height and Mathlib's instance for `Point.naiveHeight` from the field height, so a caller
+/-- *A point of canonical height zero is torsion.* The hypothesis is {name}`Northcott` for the
+canonical height, the class this API takes finiteness from; the instance above supplies it from the
+naïve height and Mathlib's instance for {name}`Point.naiveHeight` from the field height, so a caller
 carrying either of those needs nothing extra. -/
 theorem Point.isOfFinAddOrder_of_canonicalHeight_eq_zero [W.toAffine.IsElliptic]
     [Northcott (Point.canonicalHeight (W := W))] {P : W.Point} (h : P.canonicalHeight = 0) :
@@ -333,9 +347,9 @@ theorem Point.isOfFinAddOrder_of_canonicalHeight_eq_zero [W.toAffine.IsElliptic]
   rintro Q ⟨n, rfl⟩
   simp [h]
 
-/-- **The canonical height vanishes exactly on the torsion points**, identifying the kernel of
-the canonical height with the torsion subgroup. This is one input to positive definiteness on the
-free part, and so to the regulator; the others — polarising it, and finite generation of `W.Point`
+/-- *The canonical height vanishes exactly on the torsion points*, identifying the kernel of the
+canonical height with the torsion subgroup. This is one input to positive definiteness on the free
+part, and so to the regulator; the others — polarising it, and finite generation of {lean}`W.Point`
 — are elsewhere, and neither is supplied here. -/
 @[simp]
 theorem Point.canonicalHeight_eq_zero_iff_isOfFinAddOrder [W.toAffine.IsElliptic]
@@ -345,8 +359,8 @@ theorem Point.canonicalHeight_eq_zero_iff_isOfFinAddOrder [W.toAffine.IsElliptic
     Point.canonicalHeight_eq_zero_of_isOfFinAddOrder⟩
 
 variable (W) in
-/-- **The canonical height as a `ℤ`-quadratic map** with values in `ℝ`, which is what makes
-Mathlib's polarisation API available to it. -/
+/-- *The canonical height as a $`\mathbb{Z}`-quadratic map* with values in $`\mathbb{R}`, which is
+what makes Mathlib's polarisation API available to it. -/
 noncomputable def canonicalHeightQuadratic [W.toAffine.IsElliptic] : QuadraticMap ℤ W.Point ℝ :=
   TauCeti.QuadraticMap.ofParallelogram (smul_right_injective ℝ two_ne_zero)
     canonicalHeight_parallelogram_nsmul
@@ -372,8 +386,8 @@ theorem coe_canonicalHeightQuadratic [W.toAffine.IsElliptic] :
 variable (W) in
 -- `QuadraticMap.associated'` is available here because `TauCeti.instInvertibleTwoModuleEndInt`
 -- supplies the `Invertible (2 : Module.End ℤ ℝ)` that the halving needs.
-/-- **The Néron–Tate pairing** `⟨P, Q⟩`, the bilinear form associated with the canonical height.
-It is Mathlib's `QuadraticMap.associated'`, the halved polar form. -/
+/-- *The Néron–Tate pairing* $`\langle P, Q\rangle`, the bilinear form associated with the canonical
+height. It is Mathlib's {name}`QuadraticMap.associated'`, the halved polar form. -/
 noncomputable def neronTatePairing [W.toAffine.IsElliptic] : LinearMap.BilinMap ℤ W.Point ℝ :=
   QuadraticMap.associated' (canonicalHeightQuadratic W)
 
@@ -382,27 +396,31 @@ noncomputable def neronTatePairing [W.toAffine.IsElliptic] : LinearMap.BilinMap 
 -- sight, which puts the sharper `neronTatePairing_self` out of simp-normal form. With `@[simp]`
 -- here the `simpNF` linter fails on `neronTatePairing_self`, reporting that its left-hand side
 -- simplifies to `((P + P).canonicalHeight - P.canonicalHeight - P.canonicalHeight) / 2`.
-/-- **The Néron–Tate pairing is the polarisation of the canonical height**: its value at `P, Q`
-is half of `canonicalHeight (P + Q) - canonicalHeight P - canonicalHeight Q`. -/
+/-- *The Néron–Tate pairing is the polarisation of the canonical height*: its value at $`P, Q` is
+half of
+$`\operatorname{canonicalHeight}(P + Q) - \operatorname{canonicalHeight}(P) - \operatorname{canonicalHeight}(Q)`.
+-/
 theorem neronTatePairing_apply [W.toAffine.IsElliptic] (P Q : W.Point) : neronTatePairing W P Q =
     ((P + Q).canonicalHeight - P.canonicalHeight - Q.canonicalHeight) / 2 := by
   simp [neronTatePairing, QuadraticMap.associated_apply, inv_mul_eq_div]
 
-/-- The Néron–Tate pairing is `QuadraticMap.associated` of the canonical height: over `ℤ`, Mathlib's
-`QuadraticMap.associated'` and `QuadraticMap.associated` agree. -/
+/-- The Néron–Tate pairing is {name}`QuadraticMap.associated` of the canonical height: over
+$`\mathbb{Z}`, Mathlib's {name}`QuadraticMap.associated'` and {name}`QuadraticMap.associated` agree.
+-/
 theorem neronTatePairing_eq_associated [W.toAffine.IsElliptic] :
     neronTatePairing W = QuadraticMap.associated (canonicalHeightQuadratic W) := by
   rw [neronTatePairing, QuadraticMap.coe_associatedHom]
 
-/-- **The pairing recovers the canonical height on the diagonal.** -/
+/-- *The pairing recovers the canonical height on the diagonal.* -/
 @[simp]
 theorem neronTatePairing_self [W.toAffine.IsElliptic] (P : W.Point) :
     neronTatePairing W P P = P.canonicalHeight :=
   (QuadraticMap.associated_eq_self_apply ℤ (canonicalHeightQuadratic W) P).trans
     (canonicalHeightQuadratic_apply P)
 
-/-- **The pairing kills torsion in its first argument.** Together with symmetry this is what lets
-the pairing descend to the free quotient `W.Point ⧸ torsion`, where the regulator lives. -/
+/-- *The pairing kills torsion in its first argument.* Together with symmetry this is what lets the
+pairing descend to the free quotient {name}`WeierstrassCurve.Affine.Point` of $`W` modulo torsion,
+where the regulator lives. -/
 @[simp]
 theorem neronTatePairing_eq_zero_of_isOfFinAddOrder_left [W.toAffine.IsElliptic] {P : W.Point}
     (h : IsOfFinAddOrder P) (Q : W.Point) : neronTatePairing W P Q = 0 := by
@@ -411,18 +429,18 @@ theorem neronTatePairing_eq_zero_of_isOfFinAddOrder_left [W.toAffine.IsElliptic]
   -- linear maps carries no `IsAddTorsionFree` instance.)
   simpa using ((((neronTatePairing W).flip Q).toAddMonoidHom.isOfFinAddOrder h).eq_zero')
 
-/-- **The pairing is symmetric**: `⟨P, Q⟩ = ⟨Q, P⟩`. -/
+/-- *The pairing is symmetric*: $`\langle P, Q\rangle = \langle Q, P\rangle`. -/
 theorem neronTatePairing_comm [W.toAffine.IsElliptic] (P Q : W.Point) :
     neronTatePairing W P Q = neronTatePairing W Q P :=
   QuadraticMap.associated_isSymm ℤ (canonicalHeightQuadratic W) P Q
 
-/-- **The pairing kills torsion in its second argument.** -/
+/-- *The pairing kills torsion in its second argument.* -/
 @[simp]
 theorem neronTatePairing_eq_zero_of_isOfFinAddOrder_right [W.toAffine.IsElliptic] (P : W.Point)
     {Q : W.Point} (h : IsOfFinAddOrder Q) : neronTatePairing W P Q = 0 := by
   rw [neronTatePairing_comm, neronTatePairing_eq_zero_of_isOfFinAddOrder_left h]
 
-/-- **The pairing is reflexive**, being symmetric. Reflexivity is what permits a symmetric
+/-- *The pairing is reflexive*, being symmetric. Reflexivity is what permits a symmetric
 bilinear descent to a quotient. -/
 theorem isRefl_neronTatePairing [W.toAffine.IsElliptic] : (neronTatePairing W).IsRefl :=
   fun P Q h ↦ by rwa [neronTatePairing_comm]
@@ -430,7 +448,7 @@ theorem isRefl_neronTatePairing [W.toAffine.IsElliptic] : (neronTatePairing W).I
 -- `LinearMap.IsSymm` does not apply to a bilinear map whose target is not the scalar ring, which
 -- is why symmetry is stated pointwise above and as `flip` here; Mathlib documents
 -- `QuadraticMap.associated_flip` as the general-target version for exactly this reason.
-/-- **The pairing is symmetric**, as an equality of bilinear maps. -/
+/-- *The pairing is symmetric*, as an equality of bilinear maps. -/
 @[simp]
 theorem neronTatePairing_flip [W.toAffine.IsElliptic] :
     (neronTatePairing W).flip = neronTatePairing W :=

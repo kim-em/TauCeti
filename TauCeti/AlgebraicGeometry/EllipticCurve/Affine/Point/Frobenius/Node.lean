@@ -11,40 +11,49 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.SingularPointCount
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Fixed
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `q`-power map on the nonsingular points of a nodal cubic
+# The $`q`-power map on the nonsingular points of a nodal cubic
 
-Let `W` be a Weierstrass model over a finite field `F` with `q` elements which is singular with a
-node, that is `Δ = 0` and `c₄ ≠ 0`. Its Frobenius trace `a_q = q + 1 - #W(F)` is `1` when the
-node is split and `-1` when it is not (`WeierstrassCurve.frobeniusTrace_eq_one_of_splits`,
-`WeierstrassCurve.frobeniusTrace_eq_neg_one_of_not_splits`). This file shows that over every
-extension `K` of `F` the `q`-power map `Fr` on the coordinates of the nonsingular points is
-multiplication by `a_q q`:
+Let $`W` be a Weierstrass model over a finite field $`F` with $`q` elements which is singular with a
+node, that is $`\Delta = 0` and $`c_4 \ne 0`. Its Frobenius trace $`a_q = q + 1 - \#W(F)` is $`1`
+when the node is split and $`-1` when it is not
+({name}`WeierstrassCurve.frobeniusTrace_eq_one_of_splits`,
+{name}`WeierstrassCurve.frobeniusTrace_eq_neg_one_of_not_splits`). This file shows that over every
+extension $`K` of $`F` the $`q`-power map $`\operatorname{Fr}` on the coordinates of the nonsingular
+points is multiplication by $`a_q q`:
 
-`Fr P = (a_q q) • P`.
+$`\operatorname{Fr}(P) = (a_q q) \cdot P`.
 
-This is the singular counterpart of the relation `Fr (Fr P) = a_q • Fr P - q • P` satisfied on an
-elliptic curve (`TauCeti.Isogeny.map_frobeniusAlgHom_map_frobeniusAlgHom`). At multiplicative
-reduction it computes the action of a Frobenius element on the points with nonsingular reduction,
-and through it the sign `a_q` that distinguishes split from nonsplit multiplicative reduction.
+This is the singular counterpart of the relation
+$`\operatorname{Fr}(\operatorname{Fr}(P)) = a_q \cdot \operatorname{Fr}(P) - q \cdot P` satisfied on
+an elliptic curve
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Charpoly")}`TauCeti.Isogeny.map_frobeniusAlgHom_map_frobeniusAlgHom`).
+At multiplicative reduction it computes the action of a Frobenius element on the points with
+nonsingular reduction, and through it the sign $`a_q` that distinguishes split from nonsplit
+multiplicative reduction.
 
-The node lies at a point `(x₀, y₀)` of `F²`, and its tangent slopes are the roots `α`,
-`-a₁ - α` of `T² + a₁ T - (3 x₀ + a₂)`, whose product with `c₄` is the node polynomial
-(`WeierstrassCurve.nodePolynomial_eq_of_isSingular`). Over a field containing `α`, the parameter
-`s = (y - y₀ - α (x - x₀)) / (y - y₀ + (a₁ + α) (x - x₀))` identifies the nonsingular points
-with the multiplicative group (`WeierstrassCurve.Affine.Point.nodeAddEquiv`). At a split node
-`α` lies in `F`, so `Fr` fixes it and raises `s` to the `q`-th power. At a nonsplit node `α` does
-not lie in `F`, so `Fr` exchanges the two slopes, and it sends `s` to `s ^ (-q)`.
+The node lies at a point $`(x_0, y_0)` of $`F^2`, and its tangent slopes are the roots $`\alpha`,
+$`-a_1 - \alpha` of $`T^2 + a_1 T - (3 x_0 + a_2)`, whose product with $`c_4` is the node polynomial
+({name}`WeierstrassCurve.nodePolynomial_eq_of_isSingular`). Over a field containing $`\alpha`, the
+parameter $`s = (y - y_0 - \alpha (x - x_0)) / (y - y_0 + (a_1 + \alpha) (x - x_0))` identifies the
+nonsingular points with the multiplicative group
+({name}`WeierstrassCurve.Affine.Point.nodeAddEquiv`). At a split node $`\alpha` lies in $`F`, so
+$`\operatorname{Fr}` fixes it and raises $`s` to the $`q`-th power. At a nonsplit node $`\alpha`
+does not lie in $`F`, so $`\operatorname{Fr}` exchanges the two slopes, and it sends $`s` to
+$`s^{-q}`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.Point.map_frobeniusAlgHom_eq_zsmul`: the `q`-power map on the points of
-  a nodal cubic over an extension of `F` is multiplication by `a_q q`.
+* {forward}`WeierstrassCurve.Affine.Point.map_frobeniusAlgHom_eq_zsmul`: the $`q`-power map on the
+  points of a nodal cubic over an extension of $`F` is multiplication by $`a_q q`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.2.5, V.2 and VII.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.2.5, V.2 and VII.5.
 -/
 
 public section
@@ -57,9 +66,9 @@ universe u
 
 variable {F : Type*} [Field F] [Fintype F] {W : WeierstrassCurve F}
 
-/-- The `q`-power map at a node with tangent slope `α`, read on the parameter of
-`WeierstrassCurve.Affine.Point.nodeAddEquiv`: if `Fr` fixes the node and the slope, it acts as
-`q`, and if it fixes the node and exchanges the two slopes, it acts as `-q`. -/
+/-- The $`q`-power map at a node with tangent slope {lean}`α`, read on the parameter of
+{name}`WeierstrassCurve.Affine.Point.nodeAddEquiv`: if $`\operatorname{Fr}` fixes the node and the
+slope, it acts as $`q`, and if it fixes the node and exchanges the two slopes, it acts as $`-q`. -/
 private theorem map_frobeniusAlgHom_eq_zsmul_of_isSingular {K : Type*} [Field K] [Algebra F K]
     [DecidableEq K] {x₀ y₀ α : K} (h : (W⁄K).toAffine.IsSingular x₀ y₀)
     (hα : α ^ 2 + (W⁄K).a₁ * α - (3 * x₀ + (W⁄K).a₂) = 0) (hn : 2 * α + (W⁄K).a₁ ≠ 0)
@@ -95,11 +104,12 @@ private theorem map_frobeniusAlgHom_eq_zsmul_of_isSingular {K : Type*} [Field K]
   · rw [zpow_neg_one, inv_pow, hq, hαq, inv_div]
     congr 1 <;> ring
 
-/-- **The `q`-power map on the points of a nodal cubic is multiplication by `a_q q`.** Let `W` be
-a Weierstrass model over a finite field `F` with `q` elements which has a node, that is `Δ = 0`
-and `c₄ ≠ 0`, and let `a_q = q + 1 - #W(F)` be its Frobenius trace, `1` at a split node and `-1`
-at a nonsplit node. Over every extension `K` of `F`, the map `Fr` raising the coordinates of the
-nonsingular points to the `q`-th power satisfies `Fr P = (a_q q) • P`. -/
+/-- *The $`q`-power map on the points of a nodal cubic is multiplication by $`a_q q`.* Let {lean}`W`
+be a Weierstrass model over a finite field {lean}`F` with $`q` elements which has a node, that is
+$`\Delta = 0` and $`c_4 \ne 0`, and let $`a_q = q + 1 - \#W(F)` be its Frobenius trace, $`1` at a
+split node and $`-1` at a nonsplit node. Over every extension {lean}`K` of {lean}`F`, the map
+$`\operatorname{Fr}` raising the coordinates of the nonsingular points to the $`q`-th power
+satisfies $`\operatorname{Fr}(P) = (a_q q) \cdot P`. -/
 theorem map_frobeniusAlgHom_eq_zsmul (hΔ : W.Δ = 0) (hc₄ : W.c₄ ≠ 0) {K : Type u} [Field K]
     [Algebra F K] [DecidableEq K] (P : (W⁄K).toAffine.Point) :
     map (FiniteField.frobeniusAlgHom F K) P = (W.frobeniusTrace * Nat.card F) • P := by

@@ -14,6 +14,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.RingTheory.RegularLocalRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Quasi-finite subschemes of smooth relative curves
 

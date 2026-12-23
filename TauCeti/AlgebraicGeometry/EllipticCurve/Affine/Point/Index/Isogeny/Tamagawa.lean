@@ -18,64 +18,72 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Separability
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Isogeny
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Kummer ratio at a finite place, through Tamagawa numbers
 
-Let `A` be a Dedekind domain with fraction field `F`, let `u` be a height-one prime of `A` with
-finite residue field, and let `φ : W₁ → W₂` be an isogeny of elliptic curves over the completion
-`F_u` with `2 ≠ 0` in `F_u` and `deg φ ≠ 0` in `A`, pulling the invariant differential back as
-`φ^*ω₂ = c ω₁`.
+Let $`A` be a Dedekind domain with fraction field $`F`, let $`u` be a height-one prime of $`A` with
+finite residue field, and let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over the
+completion $`F_u` with $`2 \ne 0` in $`F_u` and $`\deg \varphi \ne 0` in $`A`, pulling the invariant
+differential back as $`\varphi^*\omega_2 = c\,\omega_1`.
 
-On minimal equations over `𝒪[F_u]`, the deep formal-group identity
-`TauCeti.Isogeny.eventually_index_range_pointMapHom_mul_index_formalPointFiltration` equates the
-local Kummer ratio `z(φ) = [W₂(F_u) : φ W₁(F_u)] / #W₁(F_u)[φ]` with the ratio
-`[W₂(F_u) : W₂,(j+1)(F_u)] / [W₁(F_u) : W₁,(k+1)(F_u)]` for `j - k = -log(v c) = ord_u(c)`. By
-`WeierstrassCurve.index_formalPointFiltration_eq_mul_tamagawaNumber`, each formal-filtration index
-splits into a power of `#𝓀[F_u]`, the count of nonsingular points on the reduction, and the local
-Tamagawa number. By `TauCeti.Isogeny.natCard_point_reduction_eq`, isogenous minimal equations have
-equally many nonsingular reduced points at every reduction type (good, split or nonsplit
-multiplicative, and additive). Cancelling that common factor yields
+On minimal equations over $`\mathcal{O}[F_u]`, the deep formal-group identity
+{name}`TauCeti.Isogeny.eventually_index_range_pointMapHom_mul_index_formalPointFiltration` equates
+the local Kummer ratio $`z(\varphi) = [W_2(F_u) : \varphi W_1(F_u)] / \#W_1(F_u)[\varphi]` with the
+ratio $`[W_2(F_u) : W_2,(j+1)(F_u)] / [W_1(F_u) : W_1,(k+1)(F_u)]` for
+$`j - k = -\log(v c) = \operatorname{ord}_u(c)`. By
+{name}`WeierstrassCurve.index_formalPointFiltration_eq_mul_tamagawaNumber`, each formal-filtration
+index splits into a power of $`\#\mathcal{k}[F_u]`, the count of nonsingular points on the
+reduction, and the local Tamagawa number. By {name}`TauCeti.Isogeny.natCard_point_reduction_eq`,
+isogenous minimal equations have equally many nonsingular reduced points at every reduction type
+(good, split or nonsplit multiplicative, and additive). Cancelling that common factor yields
 
-`|c|_u · c_u(W₁) · z(φ) = c_u(W₂)`,
+$`|c|_u \cdot c_u(W_1) \cdot z(\varphi) = c_u(W_2)`,
 
-including at primes dividing `deg φ`.
+including at primes dividing $`\deg \varphi`.
 
-For arbitrary equations `W₁`, `W₂` carried to minimal equations by changes of variables `C₁`, `C₂`
-with scaling factors `u₁`, `u₂`, conjugating `φ` replaces `c` by `c u₂ / u₁` while leaving both
-`z(φ)` and the Tamagawa numbers unchanged. Over a global fraction field `K` of a Dedekind domain
-`R` with finite quotients, minimal equations over `Localization.AtPrime v.asIdeal` remain minimal
-over `𝒪[K_v]` (`WeierstrassCurve.isMinimal_adicCompletion_baseChange`), giving the corresponding
-formulas for `TauCeti.Isogeny.finiteKummerRatio` in terms of `WeierstrassCurve.tamagawaNumberAt`.
+For arbitrary equations $`W_1`, $`W_2` carried to minimal equations by changes of variables $`C_1`,
+$`C_2` with scaling factors $`u_1`, $`u_2`, conjugating $`\varphi` replaces $`c` by $`c u_2 / u_1`
+while leaving both $`z(\varphi)` and the Tamagawa numbers unchanged. Over a global fraction field
+$`K` of a Dedekind domain $`R` with finite quotients, minimal equations over
+{name}`Localization.AtPrime` at {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v` remain
+minimal over $`\mathcal{O}[K_v]` ({name}`WeierstrassCurve.isMinimal_adicCompletion_baseChange`),
+giving the corresponding formulas for {name}`TauCeti.Isogeny.finiteKummerRatio` in terms of
+{name}`WeierstrassCurve.tamagawaNumberAt`.
 
 ## Main results
 
-* `TauCeti.Isogeny.normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio_of_isMinimal` and
-  `TauCeti.Isogeny.kummerRatio_eq_of_isMinimal`: on minimal equations over `𝒪[F_u]`,
-  `|c|_u · c_u(W₁) · φ.kummerRatio = c_u(W₂)`.
-* `TauCeti.Isogeny.normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio` and
-  `TauCeti.Isogeny.kummerRatio_eq_of_isMinimal_smul`: for arbitrary equations with `C₁ • W₁` and
-  `C₂ • W₂` minimal over `𝒪[F_u]`, `|c u₂ / u₁|_u · c_u(W₁) · φ.kummerRatio = c_u(W₂)`.
-* `TauCeti.Isogeny.finiteKummerRatio_eq_of_isMinimal` and
-  `TauCeti.Isogeny.finiteKummerRatio_eq_of_isMinimal_smul`: the global counterparts for
-  `φ.finiteKummerRatio v` and `E.tamagawaNumberAt v`.
-* `TauCeti.Isogeny.finiteKummerRatio_eq_of_isGlobalMinimal` and
-  `TauCeti.Isogeny.finiteKummerRatio_eq_of_isGlobalMinimal_smul`: in characteristic zero, the
-  characteristic and degree hypotheses hold automatically at every finite place, including at `2`
-  and at primes dividing `deg φ`.
-* `TauCeti.Isogeny.finiteKummerRatio_eq_zpow_mul_tamagawaNumberAt_div` and
-  `TauCeti.Isogeny.finiteKummerRatio_eq_zpow_obstructionExponentAt_mul_tamagawaNumberAt_div`: the
-  finite-place formula as a power of `#(R ⧸ v)`, either through changes of variables to `v`-minimal
-  equations or, choice-free, through the local obstruction exponents `f_v(Eᵢ)`:
-  `φ.finiteKummerRatio v = (#(R ⧸ v)) ^ (ord_v c + f_v(E₂) - f_v(E₁)) · c_v(E₂) / c_v(E₁)`.
+* {forward}`TauCeti.Isogeny.normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio_of_isMinimal`
+  and {forward}`TauCeti.Isogeny.kummerRatio_eq_of_isMinimal`: on minimal equations over
+  $`\mathcal{O}[F_u]`, $`|c|_u \cdot c_u(W_1) \cdot \operatorname{kummerRatio}(\varphi) = c_u(W_2)`.
+* {forward}`TauCeti.Isogeny.normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio` and
+  {forward}`TauCeti.Isogeny.kummerRatio_eq_of_isMinimal_smul`: for arbitrary equations with
+  $`C_1 \cdot W_1` and $`C_2 \cdot W_2` minimal over $`\mathcal{O}[F_u]`,
+  $`|c u_2 / u_1|_u \cdot c_u(W_1) \cdot \operatorname{kummerRatio}(\varphi) = c_u(W_2)`.
+* {forward}`TauCeti.Isogeny.finiteKummerRatio_eq_of_isMinimal` and
+  {forward}`TauCeti.Isogeny.finiteKummerRatio_eq_of_isMinimal_smul`: the global counterparts for
+  $`\operatorname{finiteKummerRatio}(\varphi, v)` and {name}`WeierstrassCurve.tamagawaNumberAt` of
+  $`E` at $`v`.
+* {forward}`TauCeti.Isogeny.finiteKummerRatio_eq_of_isGlobalMinimal` and
+  {forward}`TauCeti.Isogeny.finiteKummerRatio_eq_of_isGlobalMinimal_smul`: in characteristic zero,
+  the characteristic and degree hypotheses hold automatically at every finite place, including at
+  $`2` and at primes dividing $`\deg \varphi`.
+* {forward}`TauCeti.Isogeny.finiteKummerRatio_eq_zpow_mul_tamagawaNumberAt_div` and
+  {forward}`TauCeti.Isogeny.finiteKummerRatio_eq_zpow_obstructionExponentAt_mul_tamagawaNumberAt_div`:
+  the finite-place formula as a power of $`\#(R / v)`, either through changes of variables to
+  $`v`-minimal equations or, choice-free, through the local obstruction exponents $`f_v(E_i)`:
+  $`\operatorname{finiteKummerRatio}(\varphi, v) = \#(R/v)^{\operatorname{ord}_v(c) + f_v(E_2) - f_v(E_1)} \cdot c_v(E_2) / c_v(E_1)`.
 
 ## References
 
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199, Lemma 3.3 and §4.
-* E. F. Schaefer, *Class groups and Selmer groups*, J. Number Theory 56 (1996), 79–114,
+* E. F. Schaefer, _Class groups and Selmer groups_, J. Number Theory 56 (1996), 79–114,
   Lemma 3.8.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.6 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.6 and X.4.
 -/
 
 public section
@@ -95,7 +103,9 @@ variable {A : Type*} [CommRing A] [IsDedekindDomain A]
 local notation "O_u" => u.adicCompletionIntegers F
 local notation "F_u" => u.adicCompletion F
 
-/-- The normalized absolute value on `F_u` expressed via `Valued.v` and `#ResidueField O_u`. -/
+/-- The normalized absolute value on $`F_u` expressed via {name}`Valued.v` and
+$`\#\operatorname{ResidueField}(O_u)`.
+-/
 private theorem normalizedAbsoluteValue_adicCompletion_eq_zpow_log {c : F_u} (hc0 : c ≠ 0) :
     TauCeti.normalizedAbsoluteValue F_u c =
       (Nat.card (ResidueField O_u) : ℚ≥0) ^ WithZero.log (Valued.v c) := by
@@ -114,7 +124,8 @@ private theorem normalizedAbsoluteValue_adicCompletion_eq_zpow_log {c : F_u} (hc
     toAdd_ofAdd, neg_neg, hcard]
 
 omit [Finite (A ⧸ u.asIdeal)] in
-/-- The pullback constant `c` of `φ^*ω₂ = c ω₁` is nonzero whenever `deg φ ≠ 0` in `A`. -/
+/-- The pullback constant {lean}`c` of $`\varphi^*\omega_2 = c\,\omega_1` is nonzero whenever
+$`\deg \varphi \ne 0` in {lean}`A`. -/
 private theorem ne_zero_of_pullbackDifferential_of_degree_ne_zero
     {W₁ W₂ : WeierstrassCurve F_u} [W₁.IsElliptic] [W₂.IsElliptic]
     {φ : Isogeny W₁.toAffine W₂.toAffine} {c : F_u}
@@ -126,7 +137,7 @@ private theorem ne_zero_of_pullbackDifferential_of_degree_ne_zero
   exact (map_ne_zero_iff _ (algebraMap F F_u).injective).mpr
     ((FaithfulSMul.algebraMap_eq_zero_iff A F).not.mpr hn)
 
-/-- Core formal-filtration calculation on minimal models over `O_u`. -/
+/-- Core formal-filtration calculation on minimal models over $`O_u`. -/
 private theorem normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio_baseChange
     {C₁ C₂ : WeierstrassCurve O_u}
     [(C₁.baseChange F_u).IsElliptic] [(C₂.baseChange F_u).IsElliptic]
@@ -180,9 +191,11 @@ private theorem normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio_baseC
       Nat.card (Hom.ofIsogeny φ).pointMapHom.ker *
       Nat.card ((C₂.baseChange F_u).reduction 𝒪[F_u]).toAffine.Point * hpow
 
-/-- **The local Kummer ratio on minimal equations over `𝒪[F_u]`, multiplicative form**: if
-`W₁` and `W₂` are minimal over `𝒪[F_u]` and `φ^*ω₂ = c ω₁`, with `2 ≠ 0` in `F_u` and `deg φ ≠ 0`
-in `A`, then `|c|_u · c_u(W₁) · φ.kummerRatio = c_u(W₂)`, including at places dividing `deg φ`. -/
+/-- *The local Kummer ratio on minimal equations over $`\mathcal{O}[F_u]`, multiplicative form*: if
+{lean}`W₁` and {lean}`W₂` are minimal over $`\mathcal{O}[F_u]` and
+$`\varphi^*\omega_2 = c\,\omega_1`, with $`2 \ne 0` in $`F_u` and $`\deg \varphi \ne 0` in
+{lean}`A`, then $`|c|_u \cdot c_u(W_1) \cdot \operatorname{kummerRatio}(\varphi) = c_u(W_2)`,
+including at places dividing $`\deg \varphi`. -/
 theorem normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio_of_isMinimal
     {W₁ W₂ : WeierstrassCurve F_u} [W₁.IsElliptic] [W₂.IsElliptic]
     [W₁.IsMinimal 𝒪[F_u]] [W₂.IsMinimal 𝒪[F_u]]
@@ -206,8 +219,9 @@ theorem normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio_of_isMinimal
     (C₂.baseChange F_u).tamagawaNumber_congr _ hequiv]
   exact normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio_baseChange u φ hc h2 hn
 
-/-- **The local Kummer ratio on minimal equations over `𝒪[F_u]`, solved for `φ.kummerRatio`**:
-`φ.kummerRatio = |c|_u⁻¹ · c_u(W₂) / c_u(W₁)`. -/
+/-- *The local Kummer ratio on minimal equations over $`\mathcal{O}[F_u]`, solved for
+{lean}`φ.kummerRatio`*:
+$`\operatorname{kummerRatio}(\varphi) = |c|_u^{-1} \cdot c_u(W_2) / c_u(W_1)`. -/
 theorem kummerRatio_eq_of_isMinimal
     {W₁ W₂ : WeierstrassCurve F_u} [W₁.IsElliptic] [W₂.IsElliptic]
     [W₁.IsMinimal 𝒪[F_u]] [W₂.IsMinimal 𝒪[F_u]]
@@ -232,9 +246,10 @@ theorem kummerRatio_eq_of_isMinimal
   linear_combination (TauCeti.normalizedAbsoluteValue F_u c : ℚ)⁻¹ * h -
     φ.kummerRatio * W₁.tamagawaNumber (valuation F_u) * (inv_mul_cancel₀ habs)
 
-/-- **The local Kummer ratio on arbitrary equations over `F_u`**: if `C₁` and `C₂` carry `W₁` and
-`W₂` to minimal equations over `𝒪[F_u]`, with scaling factors `u₁` and `u₂`, and `φ^*ω₂ = c ω₁`,
-then `|c u₂ / u₁|_u · c_u(W₁) · φ.kummerRatio = c_u(W₂)`. -/
+/-- *The local Kummer ratio on arbitrary equations over $`F_u`*: if {lean}`C₁` and {lean}`C₂` carry
+{lean}`W₁` and {lean}`W₂` to minimal equations over $`\mathcal{O}[F_u]`, with scaling factors $`u_1`
+and $`u_2`, and $`\varphi^*\omega_2 = c\,\omega_1`, then
+$`|c u_2 / u_1|_u \cdot c_u(W_1) \cdot \operatorname{kummerRatio}(\varphi) = c_u(W_2)`. -/
 theorem normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio
     {W₁ W₂ : WeierstrassCurve F_u} [W₁.IsElliptic] [W₂.IsElliptic]
     (φ : Isogeny W₁.toAffine W₂.toAffine) {c : F_u}
@@ -258,7 +273,8 @@ theorem normalizedAbsoluteValue_mul_tamagawaNumber_mul_kummerRatio
       (inv_smul_smul C₁ W₁.toAffine) rfl) h2 (hdeg ▸ hn)
   rwa [hkr, tamagawaNumber_smul, tamagawaNumber_smul] at h
 
-/-- **The local Kummer ratio on arbitrary equations over `F_u`, solved for `φ.kummerRatio`**. -/
+/-- *The local Kummer ratio on arbitrary equations over $`F_u`, solved for {lean}`φ.kummerRatio`*.
+-/
 theorem kummerRatio_eq_of_isMinimal_smul
     {W₁ W₂ : WeierstrassCurve F_u} [W₁.IsElliptic] [W₂.IsElliptic]
     (φ : Isogeny W₁.toAffine W₂.toAffine) {c : F_u}
@@ -286,10 +302,12 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Ring.HasFiniteQuotients 
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
   {E₁ E₂ : WeierstrassCurve K} [E₁.IsElliptic] [E₂.IsElliptic]
 
-/-- **The finite local Kummer ratio at `v` on locally minimal equations**: if `E₁` and `E₂` are
-minimal at `v` (`Localization.AtPrime v.asIdeal`) and `φ^*ω₂ = c ω₁`, with `2 ≠ 0` in `K_v` and
-`deg φ ≠ 0` in `R`, then
-`φ.finiteKummerRatio v = |c|_v⁻¹ · E₂.tamagawaNumberAt v / E₁.tamagawaNumberAt v`. -/
+/-- *The finite local Kummer ratio at {lean}`v` on locally minimal equations*: if {lean}`E₁` and
+{lean}`E₂` are minimal at {lean}`v` ({lean}`Localization.AtPrime v.asIdeal`) and
+$`\varphi^*\omega_2 = c\,\omega_1`, with $`2 \ne 0` in $`K_v` and $`\deg \varphi \ne 0` in
+{lean}`R`, then
+$`\operatorname{finiteKummerRatio}(\varphi, v) = |c|_v^{-1} \cdot \operatorname{tamagawaNumberAt}(E_2, v) / \operatorname{tamagawaNumberAt}(E_1, v)`.
+-/
 theorem finiteKummerRatio_eq_of_isMinimal (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential E₂.toAffine) =
       c • Affine.invariantDifferential E₁.toAffine)
@@ -310,7 +328,8 @@ theorem finiteKummerRatio_eq_of_isMinimal (φ : Isogeny E₁.toAffine E₂.toAff
       hc)
     h2 (hdeg ▸ hn)
 
-/-- **The finite local Kummer ratio at `v`, multiplicative form on locally minimal equations.** -/
+/-- *The finite local Kummer ratio at {lean}`v`, multiplicative form on locally minimal equations.*
+-/
 theorem normalizedAbsoluteValue_mul_tamagawaNumberAt_mul_finiteKummerRatio_of_isMinimal
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential E₂.toAffine) =
@@ -332,9 +351,11 @@ theorem normalizedAbsoluteValue_mul_tamagawaNumberAt_mul_finiteKummerRatio_of_is
       hc)
     h2 (hdeg ▸ hn)
 
-/-- **The finite local Kummer ratio at `v` on arbitrary equations**: if `C₁` and `C₂` carry `E₁`
-and `E₂` to equations minimal over `Localization.AtPrime v.asIdeal`, then
-`φ.finiteKummerRatio v = |c u₂ / u₁|_v⁻¹ · E₂.tamagawaNumberAt v / E₁.tamagawaNumberAt v`. -/
+/-- *The finite local Kummer ratio at {lean}`v` on arbitrary equations*: if {lean}`C₁` and
+{lean}`C₂` carry {lean}`E₁` and {lean}`E₂` to equations minimal over
+{lean}`Localization.AtPrime v.asIdeal`, then
+$`\operatorname{finiteKummerRatio}(\varphi, v) = |c u_2 / u_1|_v^{-1} \cdot \operatorname{tamagawaNumberAt}(E_2, v) / \operatorname{tamagawaNumberAt}(E_1, v)`.
+-/
 theorem finiteKummerRatio_eq_of_isMinimal_smul (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential E₂.toAffine) =
       c • Affine.invariantDifferential E₁.toAffine)
@@ -389,9 +410,11 @@ private theorem degree_ne_zero_ring (φ : Isogeny E₁.toAffine E₂.toAffine) :
   exact (Nat.cast_ne_zero (R := K)).mpr φ.degree_ne_zero
     (by simpa only [map_natCast, map_zero] using congrArg (algebraMap R K) h)
 
-/-- **In characteristic zero, the finite local Kummer ratio on globally minimal equations**: for
-every height-one prime `v` of `R` (including those above `2` and those dividing `deg φ`),
-`φ.finiteKummerRatio v = |c|_v⁻¹ · E₂.tamagawaNumberAt v / E₁.tamagawaNumberAt v`. -/
+/-- *In characteristic zero, the finite local Kummer ratio on globally minimal equations*: for every
+height-one prime {lean}`v` of {lean}`R` (including those above $`2` and those dividing
+$`\deg \varphi`),
+$`\operatorname{finiteKummerRatio}(\varphi, v) = |c|_v^{-1} \cdot \operatorname{tamagawaNumberAt}(E_2, v) / \operatorname{tamagawaNumberAt}(E_1, v)`.
+-/
 theorem finiteKummerRatio_eq_of_isGlobalMinimal (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential E₂.toAffine) =
       c • Affine.invariantDifferential E₁.toAffine)
@@ -405,8 +428,8 @@ theorem finiteKummerRatio_eq_of_isGlobalMinimal (φ : Isogeny E₁.toAffine E₂
   exact finiteKummerRatio_eq_of_isMinimal φ hc v
     (two_ne_zero_adicCompletion (K := K) v) (degree_ne_zero_ring (K := K) φ)
 
-/-- **In characteristic zero, the finite local Kummer ratio on globally minimal equations,
-multiplicative form.** -/
+/-- *In characteristic zero, the finite local Kummer ratio on globally minimal equations,
+multiplicative form.* -/
 theorem normalizedAbsoluteValue_mul_tamagawaNumberAt_mul_finiteKummerRatio_of_isGlobalMinimal
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential E₂.toAffine) =
@@ -420,8 +443,10 @@ theorem normalizedAbsoluteValue_mul_tamagawaNumberAt_mul_finiteKummerRatio_of_is
   exact normalizedAbsoluteValue_mul_tamagawaNumberAt_mul_finiteKummerRatio_of_isMinimal φ hc v
     (two_ne_zero_adicCompletion (K := K) v) (degree_ne_zero_ring (K := K) φ)
 
-/-- **In characteristic zero, the finite local Kummer ratio via changes to globally minimal
-equations**: parallel to `TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_index_eq_card_ker_mul`. -/
+/-- *In characteristic zero, the finite local Kummer ratio via changes to globally minimal
+equations*: parallel to
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MinimalRealPeriod")}`TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_index_eq_card_ker_mul`.
+-/
 theorem finiteKummerRatio_eq_of_isGlobalMinimal_smul (φ : Isogeny E₁.toAffine E₂.toAffine) {c : K}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential E₂.toAffine) =
       c • Affine.invariantDifferential E₁.toAffine)
@@ -444,7 +469,7 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Ring.HasFiniteQuotients 
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
   {E₁ E₂ : WeierstrassCurve K} [E₁.IsElliptic] [E₂.IsElliptic]
 
-/-- The normalized absolute value at `v` of a nonzero `c : K` is `(#(R ⧸ v)) ^ log (v c)`. -/
+/-- The normalized absolute value at {lean}`v` of a nonzero $`c : K` is $`\#(R/v)^{\log(v(c))}`. -/
 private theorem normalizedAbsoluteValue_algebraMap_eq_zpow (v : HeightOneSpectrum R) {c : K}
     (hc0 : c ≠ 0) :
     (TauCeti.normalizedAbsoluteValue (v.adicCompletion K)
@@ -461,9 +486,12 @@ private theorem normalizedAbsoluteValue_algebraMap_eq_zpow (v : HeightOneSpectru
   push_cast
   rfl
 
-/-- **The finite local Kummer ratio as a power of `#(R ⧸ v)`.** If `φ^*ω₂ = c ω₁`, with `2 ≠ 0` in
-`K` and `deg φ ≠ 0` in `R`, and `C₁` and `C₂` carry `E₁` and `E₂` to equations minimal at `v`, then
-`φ.finiteKummerRatio v = (#(R ⧸ v)) ^ (-log (v (c · C₂.u / C₁.u))) · c_v(E₂) / c_v(E₁)`. -/
+/-- *The finite local Kummer ratio as a power of $`\#(R / v)`.* If
+$`\varphi^*\omega_2 = c\,\omega_1`, with $`2 \ne 0` in {lean}`K` and $`\deg \varphi \ne 0` in
+{lean}`R`, and {lean}`C₁` and {lean}`C₂` carry {lean}`E₁` and {lean}`E₂` to equations minimal at
+{lean}`v`, then
+$`\operatorname{finiteKummerRatio}(\varphi, v) = \#(R/v)^{-\log(v(c \cdot u(C_2) / u(C_1)))} \cdot c_v(E_2) / c_v(E_1)`.
+-/
 theorem finiteKummerRatio_eq_zpow_mul_tamagawaNumberAt_div
     (φ : Isogeny E₁.toAffine E₂.toAffine) (v : HeightOneSpectrum R) {c : K}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential E₂.toAffine) =
@@ -502,10 +530,11 @@ private theorem neg_log_valuation_mul_div_eq_ord_add_obstructionExponentAt
       ((v.valuation K).ne_zero_iff.mpr C₂.u.ne_zero)]
   omega
 
-/-- **Choice-free local Kummer/Tamagawa formula at a finite place.** If `φ^*ω₂ = c ω₁`, with
-`2 ≠ 0` in `K` and `deg φ ≠ 0` in `R`, then
-`φ.finiteKummerRatio v = (#(R ⧸ v)) ^ (ord_v c + f_v(E₂) - f_v(E₁)) · c_v(E₂) / c_v(E₁)`,
-where `f_v(Eᵢ) = obstructionExponentAt R v Eᵢ`. -/
+/-- *Choice-free local Kummer/Tamagawa formula at a finite place.* If
+$`\varphi^*\omega_2 = c\,\omega_1`, with $`2 \ne 0` in {lean}`K` and $`\deg \varphi \ne 0` in
+{lean}`R`, then
+$`\operatorname{finiteKummerRatio}(\varphi, v) = \#(R/v)^{\operatorname{ord}_v(c) + f_v(E_2) - f_v(E_1)} \cdot c_v(E_2) / c_v(E_1)`,
+where $`f_v(E_i) = \operatorname{obstructionExponentAt}(R, v, E_i)`. -/
 theorem finiteKummerRatio_eq_zpow_obstructionExponentAt_mul_tamagawaNumberAt_div
     (φ : Isogeny E₁.toAffine E₂.toAffine) (v : HeightOneSpectrum R) {c : K}
     (hc : φ.pullbackDifferential (Affine.invariantDifferential E₂.toAffine) =

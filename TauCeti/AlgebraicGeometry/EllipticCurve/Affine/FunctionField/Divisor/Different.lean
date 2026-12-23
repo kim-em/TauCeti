@@ -12,72 +12,89 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Point
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
 import TauCeti.FieldTheory.FunctionField.Different.Tame
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The different of the function field of an elliptic curve over `F(x)`
+# The different of the function field of an elliptic curve over $`F(x)`
 
-Let `W` be an elliptic Weierstrass curve over a field `F`, with function field `F(W)`, coordinate
-functions `x` and `y`, and place at infinity `O`. The function field is a separable quadratic
-extension of the rational function field `F(x)`, and this file computes its different exactly:
+Let $`W` be an elliptic Weierstrass curve over a field $`F`, with function field $`F(W)`, coordinate
+functions $`x` and $`y`, and place at infinity $`O`. The function field is a separable quadratic
+extension of the rational function field $`F(x)`, and this file computes its different exactly:
 
-`Diff(F(W) / F(x)) = div (2y + a₁x + a₃) + 4 O`,
+$`\operatorname{Diff}(F(W) / F(x)) = \operatorname{div}(2y + a_1x + a_3) + 4 O`,
 
-in every characteristic. At a place `P ≠ O` the different exponent is therefore the order of
-vanishing of `2y + a₁x + a₃`, the partial derivative of the Weierstrass equation in `y`, and at
-`O` it is `4 + ord_O (2y + a₁x + a₃)`.
+in every characteristic. At a place $`P \ne O` the different exponent is therefore the order of
+vanishing of $`2y + a_1x + a_3`, the partial derivative of the Weierstrass equation in $`y`, and at
+$`O` it is $`4 + \operatorname{ord}_O (2y + a_1x + a_3)`.
 
 The formula is the divisor identity behind the invariant differential. The divisor of the Weil
-differential `dx` is `-2 (x)_∞ + Diff(F(W) / F(x))`, the pole divisor of `x` is `2 O`, and the
-invariant differential `dx / (2y + a₁x + a₃)` has divisor zero, so `(dx) = div (2y + a₁x + a₃)`.
+differential $`dx` is $`-2 (x)_\infty + \operatorname{Diff}(F(W) / F(x))`, the pole divisor of $`x`
+is $`2 O`, and the invariant differential $`dx / (2y + a_1x + a_3)` has divisor zero, so
+$`(dx) = \operatorname{div}(2y + a_1x + a_3)`.
 
-Away from characteristic two, `2y + a₁x + a₃` has a pole of order three at `O` and no other pole,
-so `d_O = 1` and `Diff(F(W) / F(x))` is the divisor of zeros of `2y + a₁x + a₃` plus `O`. Since
-`-(x, y) = (x, -y - a₁x - a₃)`, the function `2y + a₁x + a₃` vanishes at the place of every
-rational point of order two. Its zeros have degree `3`, so when all four points of order dividing
-two are rational, as for `y² = x³ - x` over `ℚ`, the different is the sum of their four places:
+Away from characteristic two, $`2y + a_1x + a_3` has a pole of order three at $`O` and no other
+pole, so $`d_O = 1` and $`\operatorname{Diff}(F(W) / F(x))` is the divisor of zeros of
+$`2y + a_1x + a_3` plus $`O`. Since $`-(x, y) = (x, -y - a_1x - a_3)`, the function
+$`2y + a_1x + a_3` vanishes at the place of every rational point of order two. Its zeros have degree
+$`3`, so when all four points of order dividing two are rational, as for $`y^2 = x^3 - x` over
+$`\mathbb{Q}`, the different is the sum of their four places:
 
-`Diff(F(W) / F(x)) = O + T₁ + T₂ + T₃`.
+$`\operatorname{Diff}(F(W) / F(x)) = O + T_1 + T_2 + T_3`.
 
-These four places are then exactly the places ramified over `F(x)`: each has ramification index
-`2`, while every other place has different exponent `0` and is unramified. The ramification index
-comes from Dedekind's different theorem `e = d + 1`, which applies because each of these places is
-rational and `2` is invertible in `F`.
+These four places are then exactly the places ramified over $`F(x)`: each has ramification index
+$`2`, while every other place has different exponent $`0` and is unramified. The ramification index
+comes from Dedekind's different theorem $`e = d + 1`, which applies because each of these places is
+rational and $`2` is invertible in $`F`.
 
-In every characteristic the different has degree `4`, as the Hurwitz genus formula
-`2 · 1 - 2 = 2 · (0 - 2) + deg Diff` requires.
+In every characteristic the different has degree $`4`, as the Hurwitz genus formula
+$`2 \cdot 1 - 2 = 2 \cdot (0 - 2) + \deg \operatorname{Diff}` requires.
 
 ## Main results
 
-All in the namespace `WeierstrassCurve.Affine`:
+All in the namespace {name}`WeierstrassCurve.Affine`:
 
-* `poles_genericX`: the pole divisor of `x` is `2 O`.
-* `weilDifferentialDivisor_weilDifferentialOfSeparating_genericX`: the Weil differential `dx` has
-  divisor `div (2y + a₁x + a₃)`.
-* `different_eq_principal_invariantDifferentialDenom_add`: **the different of `F(W) / F(x)` is
-  `div (2y + a₁x + a₃) + 4 O`.**
-* `differentExponent_eq_ord_invariantDifferentialDenom` and
-  `differentExponent_infinity_eq_four_add_ord`: the different exponents, place by place.
-* `degree_different`: the different has degree `4`.
-* `ord_infinity_invariantDifferentialDenom`, `poles_invariantDifferentialDenom` and
-  `degree_zeros_invariantDifferentialDenom`: away from characteristic two, `2y + a₁x + a₃` has a
-  triple pole at `O`, no other pole, and zeros of degree `3`.
-* `differentExponent_infinity_of_two_ne_zero` and `different_eq_zeros_add_of_two_ne_zero`: away
-  from characteristic two, `d_O = 1` and the different is the divisor of zeros of
-  `2y + a₁x + a₃` plus `O`.
-* `different_eq_sum_of_card_eq_four`: if four rational points of `W` have order dividing two,
-  which forces characteristic other than two, the different is the sum of their places.
-* `differentExponent_pointEquivDegreeOnePlace_of_card_eq_four`,
-  `differentExponent_eq_zero_of_card_eq_four`,
-  `ramificationIdx_pointEquivDegreeOnePlace_of_card_eq_four`,
-  `ramificationIdx_eq_one_of_card_eq_four` and `one_lt_ramificationIdx_iff_of_card_eq_four`: in
-  that case the places of those four points are exactly the ramified places, each with
-  ramification index `2` and different exponent `1`.
+* {forward (full := WeierstrassCurve.Affine.poles_genericX)}`poles_genericX`: the pole divisor of
+  $`x` is $`2 O`.
+* {forward (full := WeierstrassCurve.Affine.weilDifferentialDivisor_weilDifferentialOfSeparating_genericX)}`weilDifferentialDivisor_weilDifferentialOfSeparating_genericX`:
+  the Weil differential $`dx` has divisor $`\operatorname{div}(2y + a_1x + a_3)`.
+* {forward (full := WeierstrassCurve.Affine.different_eq_principal_invariantDifferentialDenom_add)}`different_eq_principal_invariantDifferentialDenom_add`:
+  *the different of $`F(W) / F(x)` is $`\operatorname{div}(2y + a_1x + a_3) + 4 O`.*
+* {forward (full := WeierstrassCurve.Affine.differentExponent_eq_ord_invariantDifferentialDenom)}`differentExponent_eq_ord_invariantDifferentialDenom`
+  and
+  {forward (full := WeierstrassCurve.Affine.differentExponent_infinity_eq_four_add_ord)}`differentExponent_infinity_eq_four_add_ord`:
+  the different exponents, place by place.
+* {forward (full := WeierstrassCurve.Affine.degree_different)}`degree_different`: the different has
+  degree $`4`.
+* {forward (full := WeierstrassCurve.Affine.ord_infinity_invariantDifferentialDenom)}`ord_infinity_invariantDifferentialDenom`,
+  {forward (full := WeierstrassCurve.Affine.poles_invariantDifferentialDenom)}`poles_invariantDifferentialDenom`
+  and
+  {forward (full := WeierstrassCurve.Affine.degree_zeros_invariantDifferentialDenom)}`degree_zeros_invariantDifferentialDenom`:
+  away from characteristic two, $`2y + a_1x + a_3` has a triple pole at $`O`, no other pole, and
+  zeros of degree $`3`.
+* {forward (full := WeierstrassCurve.Affine.differentExponent_infinity_of_two_ne_zero)}`differentExponent_infinity_of_two_ne_zero`
+  and
+  {forward (full := WeierstrassCurve.Affine.different_eq_zeros_add_of_two_ne_zero)}`different_eq_zeros_add_of_two_ne_zero`:
+  away from characteristic two, $`d_O = 1` and the different is the divisor of zeros of
+  $`2y + a_1x + a_3` plus $`O`.
+* {forward (full := WeierstrassCurve.Affine.different_eq_sum_of_card_eq_four)}`different_eq_sum_of_card_eq_four`:
+  if four rational points of $`W` have order dividing two, which forces characteristic other than
+  two, the different is the sum of their places.
+* {forward (full := WeierstrassCurve.Affine.differentExponent_pointEquivDegreeOnePlace_of_card_eq_four)}`differentExponent_pointEquivDegreeOnePlace_of_card_eq_four`,
+  {forward (full := WeierstrassCurve.Affine.differentExponent_eq_zero_of_card_eq_four)}`differentExponent_eq_zero_of_card_eq_four`,
+  {forward (full := WeierstrassCurve.Affine.ramificationIdx_pointEquivDegreeOnePlace_of_card_eq_four)}`ramificationIdx_pointEquivDegreeOnePlace_of_card_eq_four`,
+  {forward (full := WeierstrassCurve.Affine.ramificationIdx_eq_one_of_card_eq_four)}`ramificationIdx_eq_one_of_card_eq_four`
+  and
+  {forward (full := WeierstrassCurve.Affine.one_lt_ramificationIdx_iff_of_card_eq_four)}`one_lt_ramificationIdx_iff_of_card_eq_four`:
+  in that case the places of those four points are exactly the ramified places, each with
+  ramification index $`2` and different exponent $`1`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Remark 4.3.7 and Proposition 6.1.3.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Proposition III.1.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Proposition III.1.5.
 -/
 
 public section
@@ -90,12 +107,12 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
-/-- The coordinate `x` is the image of the rational function `X`. -/
+/-- The coordinate $`x` is the image of the rational function {name}`X`. -/
 private theorem genericX_eq_algebraMap_ratFunc_X :
     genericX W = algebraMap (RatFunc F) W.FunctionField RatFunc.X := by
   rw [genericX_eq_algebraMap, ← toAlgHom_ratFuncX, IsScalarTower.toAlgHom_apply]
 
-/-- **The pole divisor of `x` is `2 O`**: the coordinate `x` is regular at every affine place and
+/-- *The pole divisor of $`x` is $`2 O`*: the coordinate $`x` is regular at every affine place and
 has a double pole at the place at infinity. -/
 @[simp]
 theorem poles_genericX :
@@ -113,7 +130,7 @@ theorem poles_genericX :
     omega
 
 variable {W} in
-/-- `2y + a₁x + a₃` is regular at every affine place. -/
+/-- $`2y + a_1x + a_3` is regular at every affine place. -/
 private theorem ord_invariantDifferentialDenom_nonneg {P : Place F W.FunctionField}
     (hP : P ≠ Place.infinity W) : 0 ≤ P.ord (invariantDifferentialDenom W) := by
   have hx := Place.valuation_algebraMap_le_one_of_ne_infinity hP (CoordinateRing.mk W (C X))
@@ -127,9 +144,9 @@ private theorem ord_invariantDifferentialDenom_nonneg {P : Place F W.FunctionFie
 
 variable [W.IsElliptic]
 
-/-- **The divisor of `dx` is `div (2y + a₁x + a₃)`**: the Weil differential `dx` attached to the
-separating element `x` is `2y + a₁x + a₃` times the invariant differential, which has divisor
-zero. -/
+/-- *The divisor of $`dx` is $`\operatorname{div}(2y + a_1x + a_3)`*: the Weil differential $`dx`
+attached to the separating element $`x` is $`2y + a_1x + a_3` times the invariant differential,
+which has divisor zero. -/
 theorem weilDifferentialDivisor_weilDifferentialOfSeparating_genericX :
     weilDifferentialDivisor W.isFunctionField (isIntegrallyClosedIn_functionField W)
         (weilDifferentialOfSeparating W.isFunctionField (transcendental_genericX W)).property
@@ -157,8 +174,8 @@ theorem weilDifferentialDivisor_weilDifferentialOfSeparating_genericX :
   rw [(weilDifferentialDivisor_congr hF hex hω _ _ _ _).trans hD, Divisor.principal_inv] at h0
   exact (neg_add_eq_zero.mp h0).symm
 
-/-- **The different of the function field of an elliptic curve over `F(x)`**: in every
-characteristic, `Diff(F(W) / F(x)) = div (2y + a₁x + a₃) + 4 O`. -/
+/-- *The different of the function field of an elliptic curve over $`F(x)`*: in every
+characteristic, $`\operatorname{Diff}(F(W) / F(x)) = \operatorname{div}(2y + a_1x + a_3) + 4 O`. -/
 theorem different_eq_principal_invariantDifferentialDenom_add :
     Divisor.different F W.FunctionField (IsFunctionField.ratFunc F) =
       Divisor.principal W.isFunctionField
@@ -177,8 +194,8 @@ theorem different_eq_principal_invariantDifferentialDenom_add :
   · rw [← neg_smul, add_comm]
     norm_num
 
-/-- **The different exponents away from infinity**: at a place `P ≠ O`, the different exponent
-of `F(W) / F(x)` is the order of `2y + a₁x + a₃` at `P`. -/
+/-- *The different exponents away from infinity*: at a place $`P \ne O`, the different exponent
+of $`F(W) / F(x)` is the order of $`2y + a_1x + a_3` at {lean}`P`. -/
 theorem differentExponent_eq_ord_invariantDifferentialDenom {P : Place F W.FunctionField}
     (hP : P ≠ Place.infinity W) :
     (Place.differentExponent F (RatFunc F) P : ℤ) = P.ord (invariantDifferentialDenom W) := by
@@ -188,7 +205,7 @@ theorem differentExponent_eq_ord_invariantDifferentialDenom {P : Place F W.Funct
     Divisor.coeff_principal, Units.val_mk0, WeilDivisor.coeff_ofPoint_of_ne hP] at h
   omega
 
-/-- **The different exponent at infinity** is `4 + ord_O (2y + a₁x + a₃)`. -/
+/-- *The different exponent at infinity* is $`4 + \operatorname{ord}_O (2y + a_1x + a_3)`. -/
 theorem differentExponent_infinity_eq_four_add_ord :
     (Place.differentExponent F (RatFunc F) (Place.infinity W) : ℤ) =
       4 + (Place.infinity W).ord (invariantDifferentialDenom W) := by
@@ -198,7 +215,7 @@ theorem differentExponent_infinity_eq_four_add_ord :
     Divisor.coeff_principal, Units.val_mk0, WeilDivisor.coeff_ofPoint_self] at h
   omega
 
-/-- **The different of `F(W) / F(x)` has degree `4`**, in every characteristic: principal
+/-- *The different of $`F(W) / F(x)` has degree $`4`*, in every characteristic: principal
 divisors have degree zero and the place at infinity is rational. -/
 @[simp]
 theorem degree_different :
@@ -214,8 +231,8 @@ section TwoNeZero
 variable {W}
 
 omit [W.IsElliptic] in
-/-- **`2y + a₁x + a₃` has a triple pole at infinity** away from characteristic two: `2y` has a
-pole of order three there and `a₁x + a₃` one of order at most two. -/
+/-- *$`2y + a_1x + a_3` has a triple pole at infinity* away from characteristic two: $`2y` has a
+pole of order three there and $`a_1x + a_3` one of order at most two. -/
 @[simp]
 theorem ord_infinity_invariantDifferentialDenom (h2 : (2 : F) ≠ 0) :
     (Place.infinity W).ord (invariantDifferentialDenom W) = -3 := by
@@ -245,7 +262,7 @@ theorem ord_infinity_invariantDifferentialDenom (h2 : (2 : F) ≠ 0) :
   rw [Place.ord_eq_iff_valuation_eq_exp_neg _ hne, neg_neg, Place.valuation_infinity]
   exact hD
 
-/-- **The pole divisor of `2y + a₁x + a₃` is `3 O`** away from characteristic two. -/
+/-- *The pole divisor of $`2y + a_1x + a_3` is $`3 O`* away from characteristic two. -/
 @[simp]
 theorem poles_invariantDifferentialDenom (h2 : (2 : F) ≠ 0) :
     Divisor.poles W.isFunctionField
@@ -260,8 +277,8 @@ theorem poles_invariantDifferentialDenom (h2 : (2 : F) ≠ 0) :
     rw [WeilDivisor.coeff_ofPoint_of_ne hP]
     omega
 
-/-- **The place at infinity is tamely ramified** away from characteristic two: its different
-exponent over `F(x)` is `1 = e - 1`. -/
+/-- *The place at infinity is tamely ramified* away from characteristic two: its different
+exponent over $`F(x)` is $`1 = e - 1`. -/
 @[simp]
 theorem differentExponent_infinity_of_two_ne_zero (h2 : (2 : F) ≠ 0) :
     Place.differentExponent F (RatFunc F) (Place.infinity W) = 1 := by
@@ -269,8 +286,8 @@ theorem differentExponent_infinity_of_two_ne_zero (h2 : (2 : F) ≠ 0) :
   rw [ord_infinity_invariantDifferentialDenom h2] at h
   omega
 
-/-- **The different away from characteristic two**: `Diff(F(W) / F(x))` is the divisor of zeros
-of `2y + a₁x + a₃` plus the place at infinity. -/
+/-- *The different away from characteristic two*: $`\operatorname{Diff}(F(W) / F(x))` is the divisor
+of zeros of $`2y + a_1x + a_3` plus the place at infinity. -/
 theorem different_eq_zeros_add_of_two_ne_zero (h2 : (2 : F) ≠ 0) :
     Divisor.different F W.FunctionField (IsFunctionField.ratFunc F) =
       Divisor.zeros W.isFunctionField
@@ -280,7 +297,7 @@ theorem different_eq_zeros_add_of_two_ne_zero (h2 : (2 : F) ≠ 0) :
     poles_invariantDifferentialDenom h2]
   abel
 
-/-- `2y + a₁x + a₃` vanishes at the place of an affine point of order two. -/
+/-- $`2y + a_1x + a_3` vanishes at the place of an affine point of order two. -/
 private theorem ord_invariantDifferentialDenom_pos {x y : F} (h : W.Nonsingular x y)
     (hT : -Point.some x y h = Point.some x y h) :
     0 < (pointEquivDegreeOnePlace W (.some x y h)).val.ord (invariantDifferentialDenom W) := by
@@ -298,8 +315,8 @@ private theorem ord_invariantDifferentialDenom_pos {x y : F} (h : W.Nonsingular 
   rw [coe_pointEquivDegreeOnePlace_some]
   exact (Place.valuation_lt_one_iff_ord_pos _ (invariantDifferentialDenom_ne_zero W)).mp hv
 
-/-- **The zeros of `2y + a₁x + a₃` have degree `3`** away from characteristic two: by the product
-formula they have the degree of its pole divisor `3 O`. -/
+/-- *The zeros of $`2y + a_1x + a_3` have degree $`3`* away from characteristic two: by the product
+formula they have the degree of its pole divisor $`3 O`. -/
 @[simp]
 theorem degree_zeros_invariantDifferentialDenom (h2 : (2 : F) ≠ 0) :
     Divisor.degree (Divisor.zeros W.isFunctionField
@@ -310,7 +327,7 @@ theorem degree_zeros_invariantDifferentialDenom (h2 : (2 : F) ≠ 0) :
     Divisor.degree_zsmul, Divisor.degree_ofPoint, Place.degree_infinity] at h
   omega
 
-/-- The places of a finite set of affine points of order two are zeros of `2y + a₁x + a₃`. -/
+/-- The places of a finite set of affine points of order two are zeros of $`2y + a_1x + a_3`. -/
 private theorem sum_ofPoint_le_zeros {A : Finset W.Point} (hA0 : (0 : W.Point) ∉ A)
     (hA : ∀ T ∈ A, -T = T) :
     ∑ T ∈ A, WeilDivisor.ofPoint (pointEquivDegreeOnePlace W T).val ≤
@@ -329,10 +346,10 @@ private theorem sum_ofPoint_le_zeros {A : Finset W.Point} (hA0 : (0 : W.Point) �
     | some x y h => exact (ord_invariantDifferentialDenom_pos h (hA _ hT)).trans_le le_sup_left
   · exact le_sup_right
 
-/-- **The different when the points of order two are rational**: if `S` is a set of four
+/-- *The different when the points of order two are rational*: if {lean}`S` is a set of four
 rational points of order dividing two, which forces characteristic other than two, then
-`Diff(F(W) / F(x))` is the sum of their places. This applies when `W` has full rational
-`2`-torsion, as `y² = x³ - x` does. -/
+$`\operatorname{Diff}(F(W) / F(x))` is the sum of their places. This applies when {lean}`W` has full
+rational $`2`-torsion, as $`y^2 = x^3 - x` does. -/
 theorem different_eq_sum_of_card_eq_four {S : Finset W.Point}
     (hS : ∀ T ∈ S, -T = T) (hcard : S.card = 4) :
     Divisor.different F W.FunctionField (IsFunctionField.ratFunc F) =
@@ -358,8 +375,8 @@ theorem different_eq_sum_of_card_eq_four {S : Finset W.Point}
   rw [← Finset.add_sum_erase S _ h0, heq, different_eq_zeros_add_of_two_ne_zero h2, add_comm,
     Point.zero_def, coe_pointEquivDegreeOnePlace_zero]
 
-/-- The coefficient of `Diff(F(W) / F(x))` at a place, when the points of order dividing two are
-rational: `1` at the places of the points of `S` and `0` elsewhere. -/
+/-- The coefficient of $`\operatorname{Diff}(F(W) / F(x))` at a place, when the points of order
+dividing two are rational: $`1` at the places of the points of {lean}`S` and $`0` elsewhere. -/
 private theorem differentExponent_eq_ite_of_card_eq_four [DecidableEq (Place F W.FunctionField)]
     {S : Finset W.Point} (hS : ∀ T ∈ S, -T = T) (hcard : S.card = 4)
     (P : Place F W.FunctionField) :
@@ -371,9 +388,9 @@ private theorem differentExponent_eq_ite_of_card_eq_four [DecidableEq (Place F W
   simp only [Divisor.coeff_different] at h
   rwa [← Finset.sum_image fun _ _ _ _ h ↦ hpl h, WeilDivisor.coeff_sum_ofPoint] at h
 
-/-- **The different exponent at a point of order dividing two**: if `S` is a set of
-four rational points of order dividing two, the place of each point of `S` has different exponent
-`1` over `F(x)`. -/
+/-- *The different exponent at a point of order dividing two*: if {lean}`S` is a set of four
+rational points of order dividing two, the place of each point of {lean}`S` has different exponent
+$`1` over $`F(x)`. -/
 theorem differentExponent_pointEquivDegreeOnePlace_of_card_eq_four
     {S : Finset W.Point} (hS : ∀ T ∈ S, -T = T) (hcard : S.card = 4) {T : W.Point}
     (hT : T ∈ S) :
@@ -384,9 +401,9 @@ theorem differentExponent_pointEquivDegreeOnePlace_of_card_eq_four
     ↓reduceIte] at h
   exact_mod_cast h
 
-/-- **The different exponent away from the points of order dividing two**: if `S` is a set of four
-rational points of order dividing two, every place other than the places of the points of `S` has
-different exponent `0` over `F(x)`. -/
+/-- *The different exponent away from the points of order dividing two*: if {lean}`S` is a set of
+four rational points of order dividing two, every place other than the places of the points of
+{lean}`S` has different exponent $`0` over $`F(x)`. -/
 theorem differentExponent_eq_zero_of_card_eq_four {S : Finset W.Point}
     (hS : ∀ T ∈ S, -T = T) (hcard : S.card = 4) {P : Place F W.FunctionField}
     (hP : ∀ T ∈ S, (pointEquivDegreeOnePlace W T).val ≠ P) :
@@ -398,9 +415,9 @@ theorem differentExponent_eq_zero_of_card_eq_four {S : Finset W.Point}
   simp only [hmem, ↓reduceIte] at h
   exact_mod_cast h
 
-/-- **The ramification index at a point of order dividing two**: if `S` is a set of
-four rational points of order dividing two, the place of each point of `S` has ramification index
-`2` over `F(x)`. -/
+/-- *The ramification index at a point of order dividing two*: if {lean}`S` is a set of four
+rational points of order dividing two, the place of each point of {lean}`S` has ramification index
+$`2` over $`F(x)`. -/
 theorem ramificationIdx_pointEquivDegreeOnePlace_of_card_eq_four
     {S : Finset W.Point} (hS : ∀ T ∈ S, -T = T) (hcard : S.card = 4) {T : W.Point}
     (hT : T ∈ S) :
@@ -420,9 +437,9 @@ theorem ramificationIdx_pointEquivDegreeOnePlace_of_card_eq_four
   rw [(Place.ramificationIdx_eq_differentExponent_add_one_iff _ _ _).mpr htame,
     differentExponent_pointEquivDegreeOnePlace_of_card_eq_four hS hcard hT]
 
-/-- **The unramified places when the points of order dividing two are rational**: if `S` is a set of
-four rational points of order dividing two, every place of `F(W)` other than the places of the
-points of `S` is unramified over `F(x)`. -/
+/-- *The unramified places when the points of order dividing two are rational*: if {lean}`S` is a
+set of four rational points of order dividing two, every place of $`F(W)` other than the places of
+the points of {lean}`S` is unramified over $`F(x)`. -/
 theorem ramificationIdx_eq_one_of_card_eq_four {S : Finset W.Point}
     (hS : ∀ T ∈ S, -T = T) (hcard : S.card = 4) {P : Place F W.FunctionField}
     (hP : ∀ T ∈ S, (pointEquivDegreeOnePlace W T).val ≠ P) :
@@ -432,9 +449,9 @@ theorem ramificationIdx_eq_one_of_card_eq_four {S : Finset W.Point}
   have hpos := Place.ramificationIdx_pos (RatFunc F) P
   omega
 
-/-- **The ramified places when the points of order dividing two are rational**: if `S` is a set of
-four rational points of order dividing two, a place of `F(W)` is ramified over `F(x)` exactly when
-it is the place of a point of `S`. -/
+/-- *The ramified places when the points of order dividing two are rational*: if {lean}`S` is a set
+of four rational points of order dividing two, a place of $`F(W)` is ramified over $`F(x)` exactly
+when it is the place of a point of {lean}`S`. -/
 theorem one_lt_ramificationIdx_iff_of_card_eq_four {S : Finset W.Point}
     (hS : ∀ T ∈ S, -T = T) (hcard : S.card = 4) (P : Place F W.FunctionField) :
     1 < Place.ramificationIdx (RatFunc F) P ↔ ∃ T ∈ S, (pointEquivDegreeOnePlace W T).val = P := by

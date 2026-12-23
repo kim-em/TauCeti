@@ -15,86 +15,100 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.Produc
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Cokernel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Isogeny
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Birch–Swinnerton-Dyer quotient along an isogeny
 
-Let `K` be a field with a theory of heights, and `E₁`, `E₂` elliptic curves over `K` whose
-groups of rational points are finitely generated modulo torsion. Let `ψ : E₁ → E₂` be a separable
-isogeny with separable dual `ψ̂`, and fix a family of field extensions of `K` along which
-Shafarevich–Tate groups and Selmer groups are cut out. The descent sequences of `ψ` and `ψ̂` read
+Let $`K` be a field with a theory of heights, and $`E_1`, $`E_2` elliptic curves over $`K` whose
+groups of rational points are finitely generated modulo torsion. Let $`\psi : E_1 \to E_2` be a
+separable isogeny with separable dual $`\hat{\psi}`, and fix a family of field extensions of $`K`
+along which Shafarevich–Tate groups and Selmer groups are cut out. The descent sequences of $`\psi`
+and $`\hat{\psi}` read
 
-  `#Sel_ψ = [E₂(K) : ψ E₁(K)] · #Sha(E₁)[ψ]`,   `#Sel_ψ̂ = [E₁(K) : ψ̂ E₂(K)] · #Sha(E₂)[ψ̂]`,
+  $`\#\operatorname{Sel}_\psi = [E_2(K) : \psi E_1(K)] \cdot \#\operatorname{Sha}(E_1)[\psi]`,
+  $`\#\operatorname{Sel}_{\hat{\psi}} = [E_1(K) : \hat{\psi} E_2(K)] \cdot \#\operatorname{Sha}(E_2)[\hat{\psi}]`,
 
-and combined with the transformation of `Reg / #tors²` under `ψ`
-(`TauCeti.Isogeny.Hom.regulator_div_card_torsion_sq_mul_index_dual_div_card_ker_eq`) they give
+and combined with the transformation of $`\operatorname{Reg} / \#\operatorname{tors}^2` under
+$`\psi` ({name}`TauCeti.Isogeny.Hom.regulator_div_card_torsion_sq_mul_index_dual_div_card_ker_eq`)
+they give
 
-  `Reg(E₁) · #Sha(E₁)[ψ] / #E₁(K)_tors² · (#Sel_ψ̂ / #E₂(K)[ψ̂]) =
-    (#Sel_ψ / #E₁(K)[ψ]) · Reg(E₂) · #Sha(E₂)[ψ̂] / #E₂(K)_tors²`.
+  $`\operatorname{Reg}(E_1) \cdot \#\operatorname{Sha}(E_1)[\psi] / \#E_1(K)_{\mathrm{tors}}^2 \cdot (\#\operatorname{Sel}_{\hat{\psi}} / \#E_2(K)[\hat{\psi}]) = (\#\operatorname{Sel}_\psi / \#E_1(K)[\psi]) \cdot \operatorname{Reg}(E_2) \cdot \#\operatorname{Sha}(E_2)[\hat{\psi}] / \#E_2(K)_{\mathrm{tors}}^2`.
 
-If moreover `ψ` and `ψ̂` induce the zero map on Shafarevich–Tate groups, then `Sha(E₁)[ψ]` and
-`Sha(E₂)[ψ̂]` are the whole groups `Sha(E₁)` and `Sha(E₂)`. When `Sha(E₂)` is finite, every
-nonzero morphism `f : E₁ → E₂` has a multiple that is an isogeny killing Sha in both directions,
-namely `ψ = #Sha(E₂) • f` (`TauCeti.Isogeny.Hom.exists_isogeny_shafarevichTateMap_eq_zero`); over a
-number field (and in particular over `ℚ`), `TauCeti.Isogeny.Hom.exists_isogeny_shaMap_eq_zero`
-states this in terms of `TauCeti.Isogeny.Hom.shaMap`, which does not depend on `τ`. Accordingly,
-`TauCeti.Isogeny.bsdQuotient_div_bsdQuotient` takes its vanishing hypotheses on `shaMap`, while
-`TauCeti.Isogeny.Hom.exists_isogeny_bsdQuotient_div_bsdQuotient` obtains both vanishing conditions
-internally from `exists_isogeny_shaMap_eq_zero`.
+If moreover $`\psi` and $`\hat{\psi}` induce the zero map on Shafarevich–Tate groups, then
+$`\operatorname{Sha}(E_1)[\psi]` and $`\operatorname{Sha}(E_2)[\hat{\psi}]` are the whole groups
+$`\operatorname{Sha}(E_1)` and $`\operatorname{Sha}(E_2)`. When $`\operatorname{Sha}(E_2)` is
+finite, every nonzero morphism $`f : E_1 \to E_2` has a multiple that is an isogeny killing Sha in
+both directions, namely $`\psi = \#\operatorname{Sha}(E_2) \bullet f`
+({name}`TauCeti.Isogeny.Hom.exists_isogeny_shafarevichTateMap_eq_zero`); over a number field (and in
+particular over $`\mathbb{Q}`), {name}`TauCeti.Isogeny.Hom.exists_isogeny_shaMap_eq_zero` states
+this in terms of {name}`TauCeti.Isogeny.Hom.shaMap`, which does not depend on $`\tau`. Accordingly,
+{forward}`TauCeti.Isogeny.bsdQuotient_div_bsdQuotient` takes its vanishing hypotheses on
+{name}`TauCeti.Isogeny.Hom.shaMap`, while
+{forward}`TauCeti.Isogeny.Hom.exists_isogeny_bsdQuotient_div_bsdQuotient` obtains both vanishing
+conditions internally from
+{name (full := TauCeti.Isogeny.Hom.exists_isogeny_shaMap_eq_zero)}`exists_isogeny_shaMap_eq_zero`.
 
-Over `ℚ`, for an arbitrary isogeny `φ : E₁ → E₂` with `Sha` finite, combining Cassels' global
-period–Tamagawa–Kummer product formula
-(`TauCeti.Isogeny.minimalRealPeriod_mul_tamagawaProduct_mul_kummerRatioProduct`),
+Over $`\mathbb{Q}`, for an arbitrary isogeny $`\varphi : E_1 \to E_2` with $`\operatorname{Sha}`
+finite, combining Cassels' global period–Tamagawa–Kummer product formula
+({name}`TauCeti.Isogeny.minimalRealPeriod_mul_tamagawaProduct_mul_kummerRatioProduct`),
 
-  `Ω(E₁) · (∏_p c_p(E₁)) · φ.kummerRatioProduct = Ω(E₂) · (∏_p c_p(E₂))`,
+  $`\Omega(E_1) \cdot \left(\prod_p c_p(E_1)\right) \cdot \operatorname{kummerRatioProduct}(\varphi) = \Omega(E_2) \cdot \left(\prod_p c_p(E_2)\right)`,
 
 with the regulator transformation gives the master algebraic identity
 
-  `E₁.bsdQuotient · #Sha(E₂) · φ.kummerRatioProduct · φ.dual.kummerRatio =`
-  `  E₂.bsdQuotient · #Sha(E₁) · φ.kummerRatio`,
+  $`\operatorname{bsdQuotient}(E_1) \cdot \#\operatorname{Sha}(E_2) \cdot \operatorname{kummerRatioProduct}(\varphi) \cdot \operatorname{kummerRatio}(\hat{\varphi}) =`
+  $`\operatorname{bsdQuotient}(E_2) \cdot \#\operatorname{Sha}(E_1) \cdot \operatorname{kummerRatio}(\varphi)`,
 
-and its Selmer-and-`Sha`-image form, reducing the isogeny invariance of
-`WeierstrassCurve.bsdQuotient` and `WeierstrassCurve.BirchSwinnertonDyer` to the global Selmer
-ratio formula and `#φ(Sha(E₁)) = #φ̂(Sha(E₂))`. For degree-one isogenies, and in particular changes
-of Weierstrass variables, `WeierstrassCurve.bsdQuotient` is preserved whenever `Sha` is finite,
-while the full Birch–Swinnerton-Dyer conjecture is unconditionally preserved.
+and its Selmer-and-$`\operatorname{Sha}`-image form, reducing the isogeny invariance of
+{name}`WeierstrassCurve.bsdQuotient` and {name}`WeierstrassCurve.BirchSwinnertonDyer` to the global
+Selmer ratio formula and
+$`\#\varphi(\operatorname{Sha}(E_1)) = \#\hat{\varphi}(\operatorname{Sha}(E_2))`. For degree-one
+isogenies, and in particular changes of Weierstrass variables, {name}`WeierstrassCurve.bsdQuotient`
+is preserved whenever $`\operatorname{Sha}` is finite, while the full Birch–Swinnerton-Dyer
+conjecture is unconditionally preserved.
 
 ## Main results
 
-* `regulator_mul_card_shafarevichTateGroupKer_div_card_torsion_sq_mul_card_selmerGroup_dual_eq`:
+* {forward (full := TauCeti.Isogeny.regulator_mul_card_shafarevichTateGroupKer_div_card_torsion_sq_mul_card_selmerGroup_dual_eq)}`regulator_mul_card_shafarevichTateGroupKer_div_card_torsion_sq_mul_card_selmerGroup_dual_eq`:
   the regulator, Sha-kernel and torsion factors along a separable isogeny.
-* `regulator_mul_card_shafarevichTateGroup_div_card_torsion_sq_mul_card_selmerGroup_dual_eq`:
+* {forward (full := TauCeti.Isogeny.regulator_mul_card_shafarevichTateGroup_div_card_torsion_sq_mul_card_selmerGroup_dual_eq)}`regulator_mul_card_shafarevichTateGroup_div_card_torsion_sq_mul_card_selmerGroup_dual_eq`:
   the regulator, Sha and torsion factors along an isogeny that kills Sha in both directions.
-* `TauCeti.Isogeny.bsdQuotient_div_bsdQuotient`: the ratio of Birch–Swinnerton-Dyer quotients over
-  `ℚ` along such an isogeny.
-* `TauCeti.Isogeny.Hom.exists_isogeny_bsdQuotient_div_bsdQuotient`: for every nonzero morphism
-  over `ℚ`, the same ratio along the isogeny `#Sha(E₂) • f`.
-* `TauCeti.Isogeny.bsdQuotient_mul_card_sha_mul_kummerRatioProduct_mul_kummerRatio_dual`: the
-  master algebraic relation between `E₁.bsdQuotient` and `E₂.bsdQuotient` via `Sha` and the
-  Kummer ratios.
-* `TauCeti.Isogeny.bsdQuotient_mul_card_selmerGroup_dual`: the Selmer-and-`Sha`-image form of the
-  relation for any family `τ` of embeddings of separable closures over the places of `ℚ`.
-* `TauCeti.Isogeny.bsdQuotient_eq_of_card_selmerGroup_and_card_range_shaMap`:
-  reduction of `E₁.bsdQuotient = E₂.bsdQuotient` to the global Selmer ratio and equality of image
-  orders on `Sha`.
-* `TauCeti.Isogeny.weakBirchSwinnertonDyer_iff`: the weak Birch–Swinnerton-Dyer conjecture is an
-  isogeny invariant.
-* `TauCeti.Isogeny.birchSwinnertonDyer_iff_of_bsdQuotient_eq`: reduction of
-  `E₁.BirchSwinnertonDyer ↔ E₂.BirchSwinnertonDyer` along an isogeny to equality of BSD quotients.
-* `TauCeti.Isogeny.bsdQuotient_eq_of_degree_eq_one`: invariance of the BSD quotient under
-  degree-one isogenies when `Sha` is finite.
-* `TauCeti.Isogeny.birchSwinnertonDyer_iff_of_degree_eq_one`: unconditional invariance of the BSD
-  conjecture under degree-one isogenies.
-* `WeierstrassCurve.VariableChange.bsdQuotient_smul`: invariance of the BSD quotient under a
-  change of Weierstrass variables when `Sha` is finite.
-* `WeierstrassCurve.VariableChange.birchSwinnertonDyer_smul_iff`: unconditional invariance of the
-  BSD conjecture under a change of Weierstrass variables.
+* {forward}`TauCeti.Isogeny.bsdQuotient_div_bsdQuotient`: the ratio of Birch–Swinnerton-Dyer
+  quotients over $`\mathbb{Q}` along such an isogeny.
+* {forward}`TauCeti.Isogeny.Hom.exists_isogeny_bsdQuotient_div_bsdQuotient`: for every nonzero
+  morphism over $`\mathbb{Q}`, the same ratio along the isogeny
+  $`\#\operatorname{Sha}(E_2) \bullet f`.
+* {forward}`TauCeti.Isogeny.bsdQuotient_mul_card_sha_mul_kummerRatioProduct_mul_kummerRatio_dual`:
+  the master algebraic relation between $`\operatorname{bsdQuotient}(E_1)` and
+  $`\operatorname{bsdQuotient}(E_2)` via $`\operatorname{Sha}` and the Kummer ratios.
+* {forward}`TauCeti.Isogeny.bsdQuotient_mul_card_selmerGroup_dual`: the
+  Selmer-and-$`\operatorname{Sha}`-image form of the relation for any family $`\tau` of embeddings
+  of separable closures over the places of $`\mathbb{Q}`.
+* {forward}`TauCeti.Isogeny.bsdQuotient_eq_of_card_selmerGroup_and_card_range_shaMap`: reduction of
+  $`\operatorname{bsdQuotient}(E_1) = \operatorname{bsdQuotient}(E_2)` to the global Selmer ratio
+  and equality of image orders on $`\operatorname{Sha}`.
+* {forward}`TauCeti.Isogeny.weakBirchSwinnertonDyer_iff`: the weak Birch–Swinnerton-Dyer conjecture
+  is an isogeny invariant.
+* {forward}`TauCeti.Isogeny.birchSwinnertonDyer_iff_of_bsdQuotient_eq`: reduction of
+  $`\operatorname{BirchSwinnertonDyer}(E_1) \iff \operatorname{BirchSwinnertonDyer}(E_2)` along an
+  isogeny to equality of BSD quotients.
+* {forward}`TauCeti.Isogeny.bsdQuotient_eq_of_degree_eq_one`: invariance of the BSD quotient under
+  degree-one isogenies when $`\operatorname{Sha}` is finite.
+* {forward}`TauCeti.Isogeny.birchSwinnertonDyer_iff_of_degree_eq_one`: unconditional invariance of
+  the BSD conjecture under degree-one isogenies.
+* {forward}`WeierstrassCurve.VariableChange.bsdQuotient_smul`: invariance of the BSD quotient under
+  a change of Weierstrass variables when $`\operatorname{Sha}` is finite.
+* {forward}`WeierstrassCurve.VariableChange.birchSwinnertonDyer_smul_iff`: unconditional invariance
+  of the BSD conjecture under a change of Weierstrass variables.
 
 ## References
 
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.4.
 -/
 
 public section
@@ -116,12 +130,12 @@ private theorem kummerRatio_mul_card_ker_real {A B : WeierstrassCurve ℚ}
 
 variable {E₁ E₂ : WeierstrassCurve ℚ} [E₁.IsElliptic] [E₂.IsElliptic]
 
-/-- **Master algebraic relation for the Birch–Swinnerton-Dyer quotient under an isogeny**:
-`E₁.bsdQuotient · #Sha(E₂) · φ.kummerRatioProduct · φ.dual.kummerRatio =`
-`  E₂.bsdQuotient · #Sha(E₁) · φ.kummerRatio`.
+/-- *Master algebraic relation for the Birch–Swinnerton-Dyer quotient under an isogeny*:
+$`\operatorname{bsdQuotient}(E_1) \cdot \#\operatorname{Sha}(E_2) \cdot \operatorname{kummerRatioProduct}(\varphi) \cdot \operatorname{kummerRatio}(\hat{\varphi}) =`
+$`\operatorname{bsdQuotient}(E_2) \cdot \#\operatorname{Sha}(E_1) \cdot \operatorname{kummerRatio}(\varphi)`.
 
 This combines Cassels' global period–Tamagawa–Kummer product formula with the transformation of
-the regulator and squared torsion order along `φ`. -/
+the regulator and squared torsion order along {lean}`φ`. -/
 theorem bsdQuotient_mul_card_sha_mul_kummerRatioProduct_mul_kummerRatio_dual
     [Finite E₁.sha] [Finite E₂.sha] (φ : Isogeny E₁.toAffine E₂.toAffine) :
     E₁.bsdQuotient * Nat.card E₂.sha * φ.kummerRatioProduct * φ.dual.kummerRatio =
@@ -153,11 +167,13 @@ theorem bsdQuotient_mul_card_sha_mul_kummerRatioProduct_mul_kummerRatio_dual
           Nat.card (AddCommGroup.torsion E₂.toAffine.Point) ^ 2 *
         Nat.card E₁.sha * φ.kummerRatio := by ring
 
-/-- **Selmer-and-`Sha`-image identity for the Birch–Swinnerton-Dyer quotient under an isogeny**:
-for any family `τ` of embeddings of separable closures over the places of `ℚ`,
+/-- *Selmer-and-$`\operatorname{Sha}`-image identity for the Birch–Swinnerton-Dyer quotient under an
+isogeny*: for any family {lean}`τ` of embeddings of separable closures over the places of
+$`\mathbb{Q}`,
 
-  `E₁.bsdQuotient · (#Sel_φ̂ · #E₁(ℚ)[φ] · φ.kummerRatioProduct) · #φ̂(Sha(E₂)) =`
-  `  E₂.bsdQuotient · (#Sel_φ · #E₂(ℚ)[φ̂]) · #φ(Sha(E₁))`. -/
+  $`\operatorname{bsdQuotient}(E_1) \cdot (\#\operatorname{Sel}_{\hat{\varphi}} \cdot \#E_1(\mathbb{Q})[\varphi] \cdot \operatorname{kummerRatioProduct}(\varphi)) \cdot \#\hat{\varphi}(\operatorname{Sha}(E_2)) =`
+  $`\operatorname{bsdQuotient}(E_2) \cdot (\#\operatorname{Sel}_\varphi \cdot \#E_2(\mathbb{Q})[\hat{\varphi}]) \cdot \#\varphi(\operatorname{Sha}(E_1))`.
+-/
 theorem bsdQuotient_mul_card_selmerGroup_dual [Finite E₁.sha] [Finite E₂.sha]
     (φ : Isogeny E₁.toAffine E₂.toAffine)
     (τ : ∀ v : GlobalNumberFields.Place ℚ,
@@ -190,10 +206,11 @@ theorem bsdQuotient_mul_card_selmerGroup_dual [Finite E₁.sha] [Finite E₂.sha
     (Nat.card (Hom.ofIsogeny φ).pointMapHom.ker *
       Nat.card (Hom.ofIsogeny φ.dual).pointMapHom.ker : ℝ) * hbase
 
-/-- **Cassels' reduction of isogeny invariance of the BSD quotient**:
-`E₁.bsdQuotient = E₂.bsdQuotient` follows from the global Selmer ratio formula and the equality of
-image orders `#φ(Sha(E₁)) = #φ̂(Sha(E₂))` for any family `τ` of embeddings of separable closures
-over the places of `ℚ`. -/
+/-- *Cassels' reduction of isogeny invariance of the BSD quotient*:
+{lean}`E₁.bsdQuotient = E₂.bsdQuotient` follows from the global Selmer ratio formula and the
+equality of image orders
+$`\#\varphi(\operatorname{Sha}(E_1)) = \#\hat{\varphi}(\operatorname{Sha}(E_2))` for any family
+{lean}`τ` of embeddings of separable closures over the places of $`\mathbb{Q}`. -/
 theorem bsdQuotient_eq_of_card_selmerGroup_and_card_range_shaMap
     [Finite E₁.sha] [Finite E₂.sha] (φ : Isogeny E₁.toAffine E₂.toAffine)
     (τ : ∀ v : GlobalNumberFields.Place ℚ,
@@ -221,8 +238,8 @@ theorem bsdQuotient_eq_of_card_selmerGroup_and_card_range_shaMap
   rw [← hselR, ← hsha] at h
   exact mul_right_cancel₀ hpos₁.ne' (mul_right_cancel₀ hpos₂.ne' h)
 
-/-- **The weak Birch–Swinnerton-Dyer conjecture is an isogeny invariant**: isogenous elliptic
-curves over `ℚ` share their `L`-function and their Mordell–Weil rank. -/
+/-- *The weak Birch–Swinnerton-Dyer conjecture is an isogeny invariant*: isogenous elliptic
+curves over $`\mathbb{Q}` share their $`L`-function and their Mordell–Weil rank. -/
 theorem weakBirchSwinnertonDyer_iff (φ : Isogeny E₁.toAffine E₂.toAffine) :
     E₁.WeakBirchSwinnertonDyer ↔ E₂.WeakBirchSwinnertonDyer := by
   have hL : E₁.LFunction = E₂.LFunction := φ.LFunction_eq
@@ -241,9 +258,9 @@ theorem weakBirchSwinnertonDyer_iff (φ : Isogeny E₁.toAffine E₂.toAffine) :
       exact hA.analyticOrderAt_eq_finrank (by rwa [hL']) hU
   exact ⟨imp hL hrank, imp hL.symm hrank.symm⟩
 
-/-- **Isogeny invariance of the full Birch–Swinnerton-Dyer conjecture reduces to equality of the
-BSD quotients**: isogenous elliptic curves over `ℚ` already share their `L`-function, Mordell–Weil
-rank, and finiteness of `Sha`. -/
+/-- *Isogeny invariance of the full Birch–Swinnerton-Dyer conjecture reduces to equality of the BSD
+quotients*: isogenous elliptic curves over $`\mathbb{Q}` already share their $`L`-function,
+Mordell–Weil rank, and finiteness of $`\operatorname{Sha}`. -/
 theorem birchSwinnertonDyer_iff_of_bsdQuotient_eq (φ : Isogeny E₁.toAffine E₂.toAffine)
     (h : ∀ [Finite E₁.sha] [Finite E₂.sha], E₁.bsdQuotient = E₂.bsdQuotient) :
     E₁.BirchSwinnertonDyer ↔ E₂.BirchSwinnertonDyer := by
@@ -265,7 +282,7 @@ theorem birchSwinnertonDyer_iff_of_bsdQuotient_eq (φ : Isogeny E₁.toAffine E�
   exact ⟨imp hL φ.weakBirchSwinnertonDyer_iff.1 hsha.1 h,
     imp hL.symm φ.weakBirchSwinnertonDyer_iff.2 hsha.2 fun {_ _} ↦ h.symm⟩
 
-/-- **Degree-one isogenies preserve the Birch–Swinnerton-Dyer quotient** when the Shafarevich–Tate
+/-- *Degree-one isogenies preserve the Birch–Swinnerton-Dyer quotient* when the Shafarevich–Tate
 groups are finite. -/
 theorem bsdQuotient_eq_of_degree_eq_one [Finite E₁.sha] [Finite E₂.sha]
     (φ : Isogeny E₁.toAffine E₂.toAffine) (hφ : φ.degree = 1) :
@@ -282,7 +299,7 @@ theorem bsdQuotient_eq_of_degree_eq_one [Finite E₁.sha] [Finite E₂.sha]
   have hpos : (Nat.card E₂.sha : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
   exact mul_right_cancel₀ hpos h
 
-/-- **Degree-one isogenies unconditionally preserve the Birch–Swinnerton-Dyer conjecture.** -/
+/-- *Degree-one isogenies unconditionally preserve the Birch–Swinnerton-Dyer conjecture.* -/
 theorem birchSwinnertonDyer_iff_of_degree_eq_one (φ : Isogeny E₁.toAffine E₂.toAffine)
     (hφ : φ.degree = 1) : E₁.BirchSwinnertonDyer ↔ E₂.BirchSwinnertonDyer :=
   birchSwinnertonDyer_iff_of_bsdQuotient_eq φ fun {_ _} ↦ φ.bsdQuotient_eq_of_degree_eq_one hφ
@@ -300,14 +317,14 @@ variable {F : Type*} [Field F] [DecidableEq F] [AdmissibleAbsValues F]
   [Algebra.IsSeparable ψ.fieldPullback.fieldRange W₁.toAffine.FunctionField]
   [Algebra.IsSeparable ψ.dual.fieldPullback.fieldRange W₂.toAffine.FunctionField]
 
-/-- **The regulator, Sha-kernel and torsion factors along an isogeny**: for a separable isogeny
-`ψ : W₁ → W₂` with separable dual `ψ̂`,
+/-- *The regulator, Sha-kernel and torsion factors along an isogeny*: for a separable isogeny
+$`\psi : W_1 \to W_2` with separable dual $`\hat{\psi}`,
 
-  `Reg(W₁) · #Sha(W₁)[ψ] / #W₁(F)_tors² · (#Sel_ψ̂ / #W₂(F)[ψ̂]) =
-    (#Sel_ψ / #W₁(F)[ψ]) · Reg(W₂) · #Sha(W₂)[ψ̂] / #W₂(F)_tors²`,
+  $`\operatorname{Reg}(W_1) \cdot \#\operatorname{Sha}(W_1)[\psi] / \#W_1(F)_{\mathrm{tors}}^2 \cdot (\#\operatorname{Sel}_{\hat{\psi}} / \#W_2(F)[\hat{\psi}]) = (\#\operatorname{Sel}_\psi / \#W_1(F)[\psi]) \cdot \operatorname{Reg}(W_2) \cdot \#\operatorname{Sha}(W_2)[\hat{\psi}] / \#W_2(F)_{\mathrm{tors}}^2`,
 
-where `W₁(F)[ψ]` is the kernel of `ψ` on rational points and `Sha(W₁)[ψ]` its kernel on
-Shafarevich–Tate groups. Orders are read as `0` when infinite. -/
+where $`W_1(F)[\psi]` is the kernel of {lean}`ψ` on rational points and
+$`\operatorname{Sha}(W_1)[\psi]` its kernel on Shafarevich–Tate groups. Orders are read as $`0` when
+infinite. -/
 theorem regulator_mul_card_shafarevichTateGroupKer_div_card_torsion_sq_mul_card_selmerGroup_dual_eq
     : regulator W₁.toAffine * Nat.card (ψ.shafarevichTateGroupKer τ) /
           Nat.card (AddCommGroup.torsion W₁.toAffine.Point) ^ 2 *
@@ -323,14 +340,14 @@ theorem regulator_mul_card_shafarevichTateGroupKer_div_card_torsion_sq_mul_card_
   linear_combination (Nat.card (ψ.shafarevichTateGroupKer τ) : ℝ) *
     Nat.card (ψ.dual.shafarevichTateGroupKer τ) * h
 
-/-- **The regulator, Sha and torsion factors along an isogeny killing Sha**: if a separable
-isogeny `ψ : W₁ → W₂` with separable dual `ψ̂` induces the zero map on Shafarevich–Tate groups, as
-does `ψ̂`, then
+/-- *The regulator, Sha and torsion factors along an isogeny killing Sha*: if a separable isogeny
+$`\psi : W_1 \to W_2` with separable dual $`\hat{\psi}` induces the zero map on Shafarevich–Tate
+groups, as does $`\hat{\psi}`, then
 
-  `Reg(W₁) · #Sha(W₁) / #W₁(F)_tors² · (#Sel_ψ̂ / #W₂(F)[ψ̂]) =
-    (#Sel_ψ / #W₁(F)[ψ]) · Reg(W₂) · #Sha(W₂) / #W₂(F)_tors²`,
+  $`\operatorname{Reg}(W_1) \cdot \#\operatorname{Sha}(W_1) / \#W_1(F)_{\mathrm{tors}}^2 \cdot (\#\operatorname{Sel}_{\hat{\psi}} / \#W_2(F)[\hat{\psi}]) = (\#\operatorname{Sel}_\psi / \#W_1(F)[\psi]) \cdot \operatorname{Reg}(W_2) \cdot \#\operatorname{Sha}(W_2) / \#W_2(F)_{\mathrm{tors}}^2`,
 
-where `W₁(F)[ψ]` is the kernel of `ψ` on rational points. Orders are read as `0` when infinite. -/
+where $`W_1(F)[\psi]` is the kernel of {lean}`ψ` on rational points. Orders are read as $`0` when
+infinite. -/
 theorem regulator_mul_card_shafarevichTateGroup_div_card_torsion_sq_mul_card_selmerGroup_dual_eq
     (h₁ : (ofIsogeny ψ).shafarevichTateMap τ = 0)
     (h₂ : (ofIsogeny ψ.dual).shafarevichTateMap τ = 0) :
@@ -354,15 +371,15 @@ variable {E₁ E₂ : WeierstrassCurve ℚ} [E₁.IsElliptic] [E₂.IsElliptic] 
   [Finite E₂.sha]
   (τ : ∀ v : GlobalNumberFields.Place ℚ, SeparableClosure ℚ →ₐ[ℚ] SeparableClosure v.Completion)
 
-/-- **The ratio of Birch–Swinnerton-Dyer quotients along an isogeny killing Sha**: let `E₁` and
-`E₂` be elliptic curves over `ℚ` with finite Shafarevich–Tate groups. If an isogeny
-`ψ : E₁ → E₂` and its dual `ψ̂` induce the zero map on Shafarevich–Tate groups, then
+/-- *The ratio of Birch–Swinnerton-Dyer quotients along an isogeny killing Sha*: let {lean}`E₁` and
+{lean}`E₂` be elliptic curves over $`\mathbb{Q}` with finite Shafarevich–Tate groups. If an isogeny
+$`\psi : E_1 \to E_2` and its dual $`\hat{\psi}` induce the zero map on Shafarevich–Tate groups,
+then
 
-  `BSD(E₁) / BSD(E₂) = (#Sel_ψ / #Sel_ψ̂) / (#E₁(ℚ)[ψ] / #E₂(ℚ)[ψ̂]) ·
-    (Ω(E₁) · ∏_p c_p(E₁)) / (Ω(E₂) · ∏_p c_p(E₂))`,
+  $`\operatorname{BSD}(E_1) / \operatorname{BSD}(E_2) = (\#\operatorname{Sel}_\psi / \#\operatorname{Sel}_{\hat{\psi}}) / (\#E_1(\mathbb{Q})[\psi] / \#E_2(\mathbb{Q})[\hat{\psi}]) \cdot (\Omega(E_1) \cdot \prod_p c_p(E_1)) / (\Omega(E_2) \cdot \prod_p c_p(E_2))`,
 
-with `Ω` the real period of a global minimal equation and `c_p` the local Tamagawa numbers. The
-Selmer groups are cut out at every place of `ℚ`. -/
+with $`\Omega` the real period of a global minimal equation and $`c_p` the local Tamagawa numbers.
+The Selmer groups are cut out at every place of $`\mathbb{Q}`. -/
 theorem bsdQuotient_div_bsdQuotient (ψ : Isogeny E₁.toAffine E₂.toAffine)
     (h₁ : (ofIsogeny ψ).shaMap = 0)
     (h₂ : (ofIsogeny ψ.dual).shaMap = 0) :
@@ -391,16 +408,17 @@ theorem bsdQuotient_div_bsdQuotient (ψ : Isogeny E₁.toAffine E₂.toAffine)
   field_simp at h ⊢
   linear_combination h
 
-/-- **The ratio of Birch–Swinnerton-Dyer quotients along an isogeny**: let `E₁` and `E₂` be
-elliptic curves over `ℚ` with finite Shafarevich–Tate groups. For every nonzero morphism
-`f : E₁ → E₂`, the multiple `ψ = #Sha(E₂) • f` is an isogeny along which
+/-- *The ratio of Birch–Swinnerton-Dyer quotients along an isogeny*: let {lean}`E₁` and {lean}`E₂`
+be elliptic curves over $`\mathbb{Q}` with finite Shafarevich–Tate groups. For every nonzero
+morphism $`f : E_1 \to E_2`, the multiple $`\psi = \#\operatorname{Sha}(E_2) \bullet f` is an
+isogeny along which
 
-  `BSD(E₁) / BSD(E₂) = (#Sel_ψ / #Sel_ψ̂) / (#E₁(ℚ)[ψ] / #E₂(ℚ)[ψ̂]) ·
-    (Ω(E₁) · ∏_p c_p(E₁)) / (Ω(E₂) · ∏_p c_p(E₂))`.
+  $`\operatorname{BSD}(E_1) / \operatorname{BSD}(E_2) = (\#\operatorname{Sel}_\psi / \#\operatorname{Sel}_{\hat{\psi}}) / (\#E_1(\mathbb{Q})[\psi] / \#E_2(\mathbb{Q})[\hat{\psi}]) \cdot (\Omega(E_1) \cdot \prod_p c_p(E_1)) / (\Omega(E_2) \cdot \prod_p c_p(E_2))`.
 
-So `BSD(E₁) = BSD(E₂)` holds exactly when
+So $`\operatorname{BSD}(E_1) = \operatorname{BSD}(E_2)` holds exactly when
 
-  `#Sel_ψ / #Sel_ψ̂ = (#E₁(ℚ)[ψ] / #E₂(ℚ)[ψ̂]) · (Ω(E₂) · ∏_p c_p(E₂)) / (Ω(E₁) · ∏_p c_p(E₁))`. -/
+  $`\#\operatorname{Sel}_\psi / \#\operatorname{Sel}_{\hat{\psi}} = (\#E_1(\mathbb{Q})[\psi] / \#E_2(\mathbb{Q})[\hat{\psi}]) \cdot (\Omega(E_2) \cdot \prod_p c_p(E_2)) / (\Omega(E_1) \cdot \prod_p c_p(E_1))`.
+-/
 theorem Hom.exists_isogeny_bsdQuotient_div_bsdQuotient {f : Hom E₁.toAffine E₂.toAffine}
     (hf : f ≠ 0) :
     ∃ ψ : Isogeny E₁.toAffine E₂.toAffine, ofIsogeny ψ = Nat.card E₂.sha • f ∧
@@ -419,8 +437,8 @@ end TauCeti.Isogeny
 
 namespace WeierstrassCurve.VariableChange
 
-/-- **The Birch–Swinnerton-Dyer quotient is invariant under a change of Weierstrass variables**
-when `Sha(E)` is finite. -/
+/-- *The Birch–Swinnerton-Dyer quotient is invariant under a change of Weierstrass variables*
+when $`\operatorname{Sha}(E)` is finite. -/
 @[simp]
 theorem bsdQuotient_smul (C : VariableChange ℚ) (E : WeierstrassCurve ℚ) [E.IsElliptic]
     [Finite E.sha] :
@@ -429,8 +447,8 @@ theorem bsdQuotient_smul (C : VariableChange ℚ) (E : WeierstrassCurve ℚ) [E.
     (TauCeti.Isogeny.variableChangeIsogeny C rfl)
     (TauCeti.Isogeny.degree_variableChangeIsogeny C rfl)).symm
 
-/-- **The Birch–Swinnerton-Dyer conjecture is invariant under a change of Weierstrass
-variables.** -/
+/-- *The Birch–Swinnerton-Dyer conjecture is invariant under a change of Weierstrass
+variables.* -/
 @[simp]
 theorem birchSwinnertonDyer_smul_iff (C : VariableChange ℚ) (E : WeierstrassCurve ℚ)
     [E.IsElliptic] :

@@ -13,60 +13,67 @@ import Mathlib.FieldTheory.SplittingField.Construction
 import TauCeti.Algebra.Polynomial.QuadraticDiscriminant
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.DivisionPolynomialSeparable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Deuring normal form of an elliptic curve
 
-For `a : R`, the Weierstrass curve in **Deuring normal form** is
+For $`a : R`, the Weierstrass curve in *Deuring normal form* is
 
-`Y² + aXY + Y = X³`,
+$`Y^2 + aXY + Y = X^3`,
 
-that is, `a₁ = a`, `a₃ = 1` and `a₂ = a₄ = a₆ = 0` (`WeierstrassCurve.deuringNormalForm`). Its
-invariants are
+that is, $`a_1 = a`, $`a_3 = 1` and $`a_2 = a_4 = a_6 = 0`
+({forward}`WeierstrassCurve.deuringNormalForm`). Its invariants are
 
-  `c₄ = a (a³ - 24)`, `c₆ = -a⁶ + 36a³ - 216`, `Δ = a³ - 27`, `j = a³ (a³ - 24)³ / (a³ - 27)`,
+  $`c_4 = a (a^3 - 24)`, $`c_6 = -a^6 + 36a^3 - 216`, $`\Delta = a^3 - 27`,
+  $`j = a^3 (a^3 - 24)^3 / (a^3 - 27)`,
 
-so it is elliptic exactly when `a³ - 27` is a unit. The point `(0, 0)` lies on it, with horizontal
-tangent `Y = 0` meeting the curve there to order three: `(0, 0)` is a flex, a point of order `3`,
-and the `3`-division polynomial `Ψ₃` vanishes at `0`.
+so it is elliptic exactly when $`a^3 - 27` is a unit. The point $`(0, 0)` lies on it, with
+horizontal tangent $`Y = 0` meeting the curve there to order three: $`(0, 0)` is a flex, a point of
+order $`3`, and the $`3`-division polynomial $`\Psi_3` vanishes at $`0`.
 
-Conversely, a point at which `Ψ₃` vanishes can be moved to the origin in this shape (Silverman,
-*AEC*, Appendix A, Proposition 1.3). Let `(x, y)` be a point of `W` with `Ψ₃(x) = 0`, and suppose
-that `ψ₂(x, y) = 2y + a₁x + a₃` is a cube `u³` of a unit. The translation `(r, t) = (x, y)` moves
-the point to the origin (`a₆ = 0`), the shear `s` with `s ψ₂(x, y) = a₄ + 2a₂x - a₁y + 3x²` makes
-the tangent line there horizontal (`a₄ = 0`), and the scaling by `u` makes `a₃ = 1`. The coefficient
-`a₂` then vanishes because `a₂ ψ₂(x, y)² = Ψ₃(x)` after the translation and shear
-(`WeierstrassCurve.a₂_mul_ψ₂_sq_eq_eval_Ψ₃`).
+Conversely, a point at which $`\Psi_3` vanishes can be moved to the origin in this shape (Silverman,
+_AEC_, Appendix A, Proposition 1.3). Let $`(x, y)` be a point of $`W` with $`\Psi_3(x) = 0`, and
+suppose that $`\psi_2(x, y) = 2y + a_1x + a_3` is a cube $`u^3` of a unit. The translation
+$`(r, t) = (x, y)` moves the point to the origin ($`a_6 = 0`), the shear $`s` with
+$`s \psi_2(x, y) = a_4 + 2a_2x - a_1y + 3x^2` makes the tangent line there horizontal ($`a_4 = 0`),
+and the scaling by $`u` makes $`a_3 = 1`. The coefficient $`a_2` then vanishes because
+$`a_2 \psi_2(x, y)^2 = \Psi_3(x)` after the translation and shear
+({name}`WeierstrassCurve.a₂_mul_ψ₂_sq_eq_eval_Ψ₃`).
 
-Away from characteristic `3` every elliptic curve takes this form after a finite separable
-extension of the base field: adjoin a root `x` of the separable polynomial `Ψ₃`, a matching `y`,
-and a cube root of `ψ₂(x, y)`, which is nonzero because `Ψ₃` and `Ψ₂Sq` have no common root. This
-holds in characteristic `2` too, where the Legendre form `y² = x (x - 1) (x - λ)` of
-`TauCeti/AlgebraicGeometry/EllipticCurve/Legendre.lean` is not available. Since `j` is an explicit
-rational function of `a`, the Deuring form ties the reduction of an elliptic curve to its
-`j`-invariant in residue characteristic `2`, as the Legendre form does away from it: this is how
-the criterion `WeierstrassCurve.hasPotentialGoodReduction_of_isInteger_j` for potential good
-reduction is proved in residue characteristic `2`.
+Away from characteristic $`3` every elliptic curve takes this form after a finite separable
+extension of the base field: adjoin a root $`x` of the separable polynomial $`\Psi_3`, a matching
+$`y`, and a cube root of $`\psi_2(x, y)`, which is nonzero because $`\Psi_3` and
+{name}`WeierstrassCurve.Ψ₂Sq` have no common root. This holds in characteristic $`2` too, where the
+Legendre form $`y^2 = x(x - 1)(x - \lambda)` of
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Legendre` is not available. Since $`j` is
+an explicit rational function of $`a`, the Deuring form ties the reduction of an elliptic curve to
+its $`j`-invariant in residue characteristic $`2`, as the Legendre form does away from it: this is
+how the criterion
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.PotentialGoodReduction")}`WeierstrassCurve.hasPotentialGoodReduction_of_isInteger_j`
+for potential good reduction is proved in residue characteristic $`2`.
 
 ## Main definitions
 
-* `WeierstrassCurve.deuringNormalForm a`: the curve `Y² + aXY + Y = X³`.
+* {forward}`WeierstrassCurve.deuringNormalForm` $`a`: the curve $`Y^2 + aXY + Y = X^3`.
 
 ## Main results
 
-* `WeierstrassCurve.deuringNormalForm_Δ` and `WeierstrassCurve.deuringNormalForm_j`: its
-  discriminant and `j`-invariant.
-* `WeierstrassCurve.exists_variableChange_smul_eq_deuringNormalForm`: a curve with a point at
-  which `Ψ₃` vanishes and `ψ₂` is a cube of a unit is a change of variables away from Deuring
-  normal form.
-* `WeierstrassCurve.exists_variableChange_smul_baseChange_eq_deuringNormalForm`: away from
-  characteristic `3`, an elliptic curve takes Deuring normal form over a finite separable
+* {forward}`WeierstrassCurve.deuringNormalForm_Δ` and
+  {forward}`WeierstrassCurve.deuringNormalForm_j`: its discriminant and $`j`-invariant.
+* {forward}`WeierstrassCurve.exists_variableChange_smul_eq_deuringNormalForm`: a curve with a point
+  at which $`\Psi_3` vanishes and $`\psi_2` is a cube of a unit is a change of variables away from
+  Deuring normal form.
+* {forward}`WeierstrassCurve.exists_variableChange_smul_baseChange_eq_deuringNormalForm`: away from
+  characteristic $`3`, an elliptic curve takes Deuring normal form over a finite separable
   extension.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Appendix A, Proposition 1.3,
-  and VII.5.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Appendix A, Proposition
+  1.3, and VII.5.5.
 -/
 
 public section
@@ -81,14 +88,16 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The Deuring normal form -/
 
-/-- The Weierstrass curve `Y² + aXY + Y = X³` in **Deuring normal form**: `a₁ = a`, `a₃ = 1` and
-`a₂ = a₄ = a₆ = 0`. It is the case `a₃ = 1` of `WeierstrassCurve.gammaOneThreeForm`. -/
+/-- The Weierstrass curve $`Y^2 + aXY + Y = X^3` in *Deuring normal form*: $`a_1 = a`, $`a_3 = 1`
+and $`a_2 = a_4 = a_6 = 0`. It is the case $`a_3 = 1` of {name}`WeierstrassCurve.gammaOneThreeForm`.
+-/
 def deuringNormalForm (a : R) : WeierstrassCurve R :=
   gammaOneThreeForm a 1
 
 variable (a : R)
 
-/-- The Deuring normal form is the curve `Y² + a₁XY + a₃Y = X³` with `a₁ = a` and `a₃ = 1`. -/
+/-- The Deuring normal form is the curve $`Y^2 + a_1XY + a_3Y = X^3` with $`a_1 = a` and $`a_3 = 1`.
+-/
 theorem deuringNormalForm_eq_gammaOneThreeForm : deuringNormalForm a = gammaOneThreeForm a 1 :=
   (rfl)
 
@@ -119,36 +128,37 @@ theorem deuringNormalForm_c₄ : (deuringNormalForm a).c₄ = a * (a ^ 3 - 24) :
   rw [deuringNormalForm_eq_gammaOneThreeForm, gammaOneThreeForm_c₄]
   ring
 
-/-- The `c₆` of the Deuring normal form `Y² + aXY + Y = X³` is `-a⁶ + 36a³ - 216`. -/
+/-- The {name}`c₆` of the Deuring normal form $`Y^2 + aXY + Y = X^3` is $`-a^6 + 36a^3 - 216`. -/
 @[simp]
 theorem deuringNormalForm_c₆ : (deuringNormalForm a).c₆ = -a ^ 6 + 36 * a ^ 3 - 216 := by
   rw [deuringNormalForm_eq_gammaOneThreeForm, gammaOneThreeForm_c₆]
   ring
 
-/-- The discriminant of the Deuring normal form `Y² + aXY + Y = X³` is `a³ - 27`. -/
+/-- The discriminant of the Deuring normal form $`Y^2 + aXY + Y = X^3` is $`a^3 - 27`. -/
 @[simp]
 theorem deuringNormalForm_Δ : (deuringNormalForm a).Δ = a ^ 3 - 27 := by
   rw [deuringNormalForm_eq_gammaOneThreeForm, gammaOneThreeForm_Δ]
   ring
 
-/-- The Deuring normal form `Y² + aXY + Y = X³` is elliptic exactly when `a³ - 27` is a unit. -/
+/-- The Deuring normal form $`Y^2 + aXY + Y = X^3` is elliptic exactly when $`a^3 - 27` is a unit.
+-/
 theorem isElliptic_deuringNormalForm_iff :
     (deuringNormalForm a).IsElliptic ↔ IsUnit (a ^ 3 - 27) := by
   rw [isElliptic_iff, deuringNormalForm_Δ]
 
-/-- The `j`-invariant of the Deuring normal form `Y² + aXY + Y = X³` is
-`a³ (a³ - 24)³ / (a³ - 27)`. -/
+/-- The {name}`j`-invariant of the Deuring normal form $`Y^2 + aXY + Y = X^3` is
+$`a^3 (a^3 - 24)^3 / (a^3 - 27)`. -/
 @[simp]
 theorem deuringNormalForm_j {F : Type*} [Field F] (a : F) [(deuringNormalForm a).IsElliptic] :
     (deuringNormalForm a).j = a ^ 3 * (a ^ 3 - 24) ^ 3 / (a ^ 3 - 27) := by
   rw [j_eq, deuringNormalForm_c₄, deuringNormalForm_Δ, div_eq_inv_mul, mul_pow]
 
-/-- The point `(0, 0)` lies on the Deuring normal form. -/
+/-- The point $`(0, 0)` lies on the Deuring normal form. -/
 theorem equation_deuringNormalForm_zero : (deuringNormalForm a).toAffine.Equation 0 0 :=
   Affine.equation_zero.mpr (deuringNormalForm_a₆ a)
 
-/-- On the Deuring normal form, the `3`-division polynomial `Ψ₃` vanishes at `0`: the origin is a
-point of order `3`. -/
+/-- On the Deuring normal form, the $`3`-division polynomial {name}`Ψ₃` vanishes at $`0`: the origin
+is a point of order $`3`. -/
 @[simp]
 theorem eval_Ψ₃_deuringNormalForm_zero : (deuringNormalForm a).Ψ₃.eval 0 = 0 := by
   simp [eval_Ψ₃]
@@ -163,9 +173,10 @@ theorem map_deuringNormalForm {A : Type*} [CommRing A] (φ : R →+* A) :
 
 variable {W : WeierstrassCurve R}
 
-/-- **Deuring normal form at a point of order `3`.** Let `(x, y)` be a point of `W` at which the
-`3`-division polynomial `Ψ₃` vanishes, and `u` a unit with `u³ = ψ₂(x, y) = 2y + a₁x + a₃`. Then a
-change of variables carries `W` to a curve `Y² + aXY + Y = X³` in Deuring normal form. -/
+/-- *Deuring normal form at a point of order $`3`.* Let $`(x, y)` be a point of {lean}`W` at which
+the $`3`-division polynomial {name}`Ψ₃` vanishes, and {lean}`u` a unit with
+$`u^3 = \psi_2(x, y) = 2y + a_1x + a_3`. Then a change of variables carries {lean}`W` to a curve
+$`Y^2 + aXY + Y = X^3` in Deuring normal form. -/
 theorem exists_variableChange_smul_eq_deuringNormalForm {x y : R} (h : W.toAffine.Equation x y)
     (hΨ₃ : W.Ψ₃.eval x = 0) (u : Rˣ) (hu : (u : R) ^ 3 = 2 * y + W.a₁ * x + W.a₃) :
     ∃ (C : VariableChange R) (a : R), C • W = deuringNormalForm a := by
@@ -194,10 +205,11 @@ theorem exists_variableChange_smul_eq_deuringNormalForm {x y : R} (h : W.toAffin
   · rw [variableChange_a₆, deuringNormalForm_a₆]
     linear_combination (-v ^ 6) * h
 
-/-- Away from characteristic `3`, an elliptic curve over `K` has a point `(x, y)` with `Ψ₃(x) = 0`
-and `ψ₂(x, y) = 2y + a₁x + a₃ ≠ 0` over a finite separable extension `L` of `K`: adjoin a root `x`
-of the separable polynomial `Ψ₃`, then a root `y` of the quadratic in `Y` cutting out the points
-above `x`, whose discriminant `Ψ₂Sq(x)` is nonzero because `Ψ₃` and `Ψ₂Sq` have no common root. -/
+/-- Away from characteristic $`3`, an elliptic curve over {lean}`K` has a point $`(x, y)` with
+$`\Psi_3(x) = 0` and $`\psi_2(x, y) = 2y + a_1x + a_3 \ne 0` over a finite separable extension $`L`
+of {lean}`K`: adjoin a root $`x` of the separable polynomial {name}`Ψ₃`, then a root $`y` of the
+quadratic in $`Y` cutting out the points above $`x`, whose discriminant {name}`Ψ₂Sq` evaluated at
+$`x` is nonzero because {name}`Ψ₃` and {name}`Ψ₂Sq` have no common root. -/
 private theorem exists_equation_eval_Ψ₃_eq_zero_baseChange {K : Type u} [Field K]
     (W : WeierstrassCurve K) [W.IsElliptic] (h3 : (3 : K) ≠ 0) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L)
@@ -259,10 +271,11 @@ private theorem exists_equation_eval_Ψ₃_eq_zero_baseChange {K : Type u} [Fiel
   · rw [map_Ψ₃, eval_map, eval₂_at_apply, hΨ₁, map_zero]
   · rwa [map_a₁, map_a₃, add_assoc, ← map_mul, ← map_add, ← hb]
 
-/-- **Deuring normal form over a finite separable extension.** Away from characteristic `3`, an
-elliptic curve over `K` becomes isomorphic to a curve `Y² + aXY + Y = X³` over a finite separable
-extension `L` of `K`: one obtained by adjoining a root `x` of the `3`-division polynomial `Ψ₃`, a
-point `(x, y)` of the curve above it, and a cube root of `2y + a₁x + a₃`. -/
+/-- *Deuring normal form over a finite separable extension.* Away from characteristic $`3`, an
+elliptic curve over {lean}`K` becomes isomorphic to a curve $`Y^2 + aXY + Y = X^3` over a finite
+separable extension $`L` of {lean}`K`: one obtained by adjoining a root $`x` of the $`3`-division
+polynomial {name}`Ψ₃`, a point $`(x, y)` of the curve above it, and a cube root of
+$`2y + a_1x + a_3`. -/
 theorem exists_variableChange_smul_baseChange_eq_deuringNormalForm {K : Type u} [Field K]
     (W : WeierstrassCurve K) [W.IsElliptic] (h3 : (3 : K) ≠ 0) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L)

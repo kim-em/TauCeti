@@ -18,38 +18,47 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Stalk
 import TauCeti.AlgebraicGeometry.IdealSheaf.Image.Pullback
 import TauCeti.AlgebraicGeometry.LineBundle.Epimorphism
 import TauCeti.AlgebraicGeometry.LineBundle.Pullback.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective Cartier divisors from nonzero sections
 
-A nonzero functional on a line bundle on an integral scheme identifies that line bundle
-with an effective Cartier ideal. Applying this to evaluation at a nonzero section `s` of `L`
-shows that the zero ideal sheaf of `s` is effective Cartier
-(`InvertibleSheaf.isEffectiveCartier_zeroIdealSheaf`): its zero divisor `D` has `𝒪_X(-D)` of
-class `L⁻¹` (`InvertibleSheaf.mk_toInvertibleSheaf_zeroIdealSheaf`). This construction also
-works on singular integral schemes; it does not require a Weil divisor theory or regular
-local rings. It supplies effective divisors for the degree and positivity theory of curves.
+A nonzero functional on a line bundle on an integral scheme identifies that line bundle with an
+effective Cartier ideal. Applying this to evaluation at a nonzero section $`s` of $`L` shows that
+the zero ideal sheaf of $`s` is effective Cartier
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.isEffectiveCartier_zeroIdealSheaf)}`InvertibleSheaf.isEffectiveCartier_zeroIdealSheaf`):
+its zero divisor $`D` has $`\mathcal{O}_X(-D)` of class $`L^{-1}`
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.mk_toInvertibleSheaf_zeroIdealSheaf)}`InvertibleSheaf.mk_toInvertibleSheaf_zeroIdealSheaf`).
+This construction also works on singular integral schemes; it does not require a Weil divisor theory
+or regular local rings. It supplies effective divisors for the degree and positivity theory of
+curves.
 
-Conversely, every effective Cartier divisor `D` with `𝒪_X(-D)` of class `L⁻¹` is the zero scheme
-of a section of `L` (`InvertibleSheaf.exists_zeroIdealSheaf_eq`, on any scheme), and two sections
-of `L` on an integral scheme have the same zero scheme exactly when they differ by a global unit
-(`InvertibleSheaf.zeroIdealSheaf_eq_zeroIdealSheaf_iff`). Together with
-`InvertibleSheaf.exists_ne_zero_zeroIdealSheaf_eq_iff`, this identifies the effective Cartier
-divisors in the class of `L` with the nonzero sections of `L` up to global units: the complete
-linear system of `L`, as in Hartshorne, Proposition II.7.7.
+Conversely, every effective Cartier divisor $`D` with $`\mathcal{O}_X(-D)` of class $`L^{-1}` is the
+zero scheme of a section of $`L`
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_zeroIdealSheaf_eq)}`InvertibleSheaf.exists_zeroIdealSheaf_eq`,
+on any scheme), and two sections of $`L` on an integral scheme have the same zero scheme exactly
+when they differ by a global unit
+({name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.zeroIdealSheaf_eq_zeroIdealSheaf_iff)}`InvertibleSheaf.zeroIdealSheaf_eq_zeroIdealSheaf_iff`).
+Together with
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_ne_zero_zeroIdealSheaf_eq_iff)}`InvertibleSheaf.exists_ne_zero_zeroIdealSheaf_eq_iff`,
+this identifies the effective Cartier divisors in the class of $`L` with the nonzero sections of
+$`L` up to global units: the complete linear system of $`L`, as in Hartshorne, Proposition II.7.7.
 
-More generally, if a map `φ : L₁ ⟶ L₂` of line bundles, twisted by the dual of `L₂` into the
-structure sheaf, has an effective Cartier image ideal `I`, then `L₁ ⊗ L₂^∨ ≅ I` and
-`L₂ ≅ L₁ ⊗ I^∨`. Conversely, an isomorphism `L₁ ⊗ L₂^∨ ≅ I` produces a map with
-twisted image ideal `I` (`InvertibleSheaf.exists_imageIdealSheaf_twistedToUnit_eq_of_iso`).
+More generally, if a map $`\varphi : L_1 \longrightarrow L_2` of line bundles, twisted by the dual
+of $`L_2` into the structure sheaf, has an effective Cartier image ideal $`I`, then
+$`L_1 \otimes L_2^\vee \cong I` and $`L_2 \cong L_1 \otimes I^\vee`. Conversely, an isomorphism
+$`L_1 \otimes L_2^\vee \cong I` produces a map with twisted image ideal $`I`
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_imageIdealSheaf_twistedToUnit_eq_of_iso)}`InvertibleSheaf.exists_imageIdealSheaf_twistedToUnit_eq_of_iso`).
 
 ## References
 
-* The Stacks Project, Section 31.14, *Effective Cartier divisors and invertible sheaves*,
+* The Stacks Project, Section 31.14, _Effective Cartier divisors and invertible sheaves_,
   especially Lemma 31.14.10 (Tag 01X0).
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.7.7.
-* The construction of a section cutting out a given divisor follows `exists_zeroDivisor_eq` in
-  [QPainleve (Apache-2.0)][QPainleveZero].
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.7.7.
+* The construction of a section cutting out a given divisor follows the source's lemma on zero
+  divisors in [QPainleve (Apache-2.0)][QPainleveZero].
 * The isomorphisms for a twisted line-bundle map are adapted from
   [QPainleve (Apache-2.0)][QPainleve].
 
@@ -90,8 +99,9 @@ section TwistedToUnit
 
 variable {L₁ L₂ : InvertibleSheaf X} (ψ : L₁.obj ⟶ L₂.obj) {I : X.IdealSheafData}
 
-/-- If the twist of a line-bundle map `ψ : L₁ ⟶ L₂` into the structure sheaf has the effective
-Cartier image ideal `I`, its factorization through the image identifies `L₁ ⊗ L₂^∨` with `I`. -/
+/-- If the twist of a line-bundle map $`\psi : L_1 \longrightarrow L_2` into the structure sheaf has
+the effective Cartier image ideal {lean}`I`, its factorization through the image identifies
+$`L_1 \otimes L_2^\vee` with {lean}`I`. -/
 def tensorProductDualIsoOfImageIdealSheaf (hI : I.IsEffectiveCartier)
     (h : (twistedToUnit L₁ L₂ ψ).imageIdealSheaf = I) :
     (tensorProduct L₁ (dual L₂)).obj ≅ hI.toInvertibleSheaf.obj :=
@@ -102,8 +112,8 @@ def tensorProductDualIsoOfImageIdealSheaf (hI : I.IsEffectiveCartier)
   asIso (twistedToUnit L₁ L₂ ψ).toImageIdealSheaf ≪≫
     eqToIso ((congrArg Scheme.IdealSheafData.sheaf h).trans hI.toInvertibleSheaf_obj.symm)
 
-/-- The isomorphism `tensorProductDualIsoOfImageIdealSheaf` followed by the inclusion of the
-ideal into the structure sheaf is the twist of `ψ`. -/
+/-- The isomorphism {name}`tensorProductDualIsoOfImageIdealSheaf` followed by the inclusion of the
+ideal into the structure sheaf is the twist of {lean}`ψ`. -/
 @[simp]
 lemma tensorProductDualIsoOfImageIdealSheaf_hom_sheafιUnit (hI : I.IsEffectiveCartier)
     (h : (twistedToUnit L₁ L₂ ψ).imageIdealSheaf = I) :
@@ -115,8 +125,9 @@ lemma tensorProductDualIsoOfImageIdealSheaf_hom_sheafιUnit (hI : I.IsEffectiveC
     Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
     Scheme.IdealSheafData.sheafιUnit_def, Scheme.Modules.Hom.toImageIdealSheaf_ι]
 
-/-- If the twist of a line-bundle map `ψ : L₁ ⟶ L₂` into the structure sheaf has the effective
-Cartier image ideal `I`, then `L₂` is `L₁` tensored with the dual of `I`. -/
+/-- If the twist of a line-bundle map $`\psi : L_1 \longrightarrow L_2` into the structure sheaf has
+the effective Cartier image ideal {lean}`I`, then {lean}`L₂` is {lean}`L₁` tensored with the dual of
+{lean}`I`. -/
 def isoTensorProductDualOfImageIdealSheaf (hI : I.IsEffectiveCartier)
     (h : (twistedToUnit L₁ L₂ ψ).imageIdealSheaf = I) :
     L₂.obj ≅ (tensorProduct L₁ (dual hI.toInvertibleSheaf)).obj := by
@@ -138,8 +149,8 @@ def isoTensorProductDualOfImageIdealSheaf (hI : I.IsEffectiveCartier)
 
 end TwistedToUnit
 
-/-- If the tensor product of `A` and the dual of `B` is isomorphic to the ideal sheaf of `I`,
-some map from `A` to `B` has twisted image ideal `I`. -/
+/-- If the tensor product of {lean}`A` and the dual of {lean}`B` is isomorphic to the ideal sheaf of
+{lean}`I`, some map from {lean}`A` to {lean}`B` has twisted image ideal {lean}`I`. -/
 theorem exists_imageIdealSheaf_twistedToUnit_eq_of_iso (A B : InvertibleSheaf X)
     {I : X.IdealSheafData} (e : (A.tensorProduct B.dual).obj ≅ I.sheaf) :
     ∃ ψ : A.obj ⟶ B.obj, (A.twistedToUnit B ψ).imageIdealSheaf = I := by
@@ -157,9 +168,9 @@ theorem exists_imageIdealSheaf_twistedToUnit_eq_of_iso (A B : InvertibleSheaf X)
   exact ⟨ψ, by rw [heq, Scheme.Modules.Hom.imageIdealSheaf_comp_iso _ e,
     Scheme.IdealSheafData.sheafιUnit_def, Scheme.IdealSheafData.imageIdealSheaf_sheafι]⟩
 
-/-- Every effective Cartier ideal `I` whose ideal sheaf, the line bundle `𝒪_X(-D)` of the divisor
-`D` it cuts out, has class `L⁻¹` is the zero ideal sheaf of a section of `L`. No integrality is
-needed. -/
+/-- Every effective Cartier ideal {lean}`I` whose ideal sheaf, the line bundle $`\mathcal{O}_X(-D)`
+of the divisor $`D` it cuts out, has class $`L^{-1}` is the zero ideal sheaf of a section of
+{lean}`L`. No integrality is needed. -/
 theorem exists_zeroIdealSheaf_eq {I : X.IdealSheafData} (hI : I.IsEffectiveCartier)
     (h : LineBundleClass.mk hI.toInvertibleSheaf = (LineBundleClass.mk L)⁻¹) :
     ∃ s : Γ(L.obj, ⊤), L.zeroIdealSheaf s = I := by
@@ -184,8 +195,8 @@ theorem isEffectiveCartier_zeroIdealSheaf {s : Γ(L.obj, ⊤)} (hs : s ≠ 0) :
   simpa only [L.imageIdealSheaf_sectionFunctional] using
     L.dual.isEffectiveCartier_imageIdealSheaf (L.sectionFunctional s)
 
-/-- On an integral scheme, the ideal sheaf of the zero divisor `Z(s)` of a nonzero section `s` of
-`L` has the class of `L⁻¹`: that is, `𝒪_X(Z(s)) ≅ L`. -/
+/-- On an integral scheme, the ideal sheaf of the zero divisor $`Z(s)` of a nonzero section
+{lean}`s` of {lean}`L` has the class of $`L^{-1}`: that is, $`\mathcal{O}_X(Z(s)) \cong L`. -/
 theorem mk_toInvertibleSheaf_zeroIdealSheaf {s : Γ(L.obj, ⊤)} (hs : s ≠ 0) :
     LineBundleClass.mk (L.isEffectiveCartier_zeroIdealSheaf hs).toInvertibleSheaf =
       (LineBundleClass.mk L)⁻¹ := by
@@ -205,8 +216,8 @@ theorem exists_isEffectiveCartier_of_ne_zero (s : Γ(L.obj, ⊤)) (hs : s ≠ 0)
       LineBundleClass.mk hI.toInvertibleSheaf = (LineBundleClass.mk L)⁻¹ :=
   ⟨_, L.isEffectiveCartier_zeroIdealSheaf hs, L.mk_toInvertibleSheaf_zeroIdealSheaf hs⟩
 
-/-- On an integral scheme, the zero schemes of nonzero sections of `L` are exactly the effective
-Cartier divisors `D` with `𝒪_X(-D)` of class `L⁻¹`. -/
+/-- On an integral scheme, the zero schemes of nonzero sections of {lean}`L` are exactly the
+effective Cartier divisors $`D` with $`\mathcal{O}_X(-D)` of class $`L^{-1}`. -/
 theorem exists_ne_zero_zeroIdealSheaf_eq_iff (I : X.IdealSheafData) :
     (∃ s ≠ 0, L.zeroIdealSheaf s = I) ↔ ∃ hI : I.IsEffectiveCartier,
       LineBundleClass.mk hI.toInvertibleSheaf = (LineBundleClass.mk L)⁻¹ := by

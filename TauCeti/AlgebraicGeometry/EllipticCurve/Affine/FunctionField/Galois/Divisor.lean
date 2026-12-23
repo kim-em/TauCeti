@@ -8,19 +8,23 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Galois.Place
 public import TauCeti.FieldTheory.FunctionField.Divisor.Principal
 
+set_option doc.verso true
+
 /-!
 # Galois actions on divisors of Weierstrass curves
 
 Coefficient automorphisms act on divisors by transporting their places and retaining their integer
-coefficients. This action preserves degree and takes `div f` to `div (σ f)`, so it preserves
-linear equivalence. Together with the equivariance of the point–place dictionary, this transports
-the divisors and rational functions entering the Weil pairing.
+coefficients. This action preserves degree and takes $`\operatorname{div}(f)` to
+$`\operatorname{div}(\sigma(f))`, so it preserves linear equivalence. Together with the equivariance
+of the point–place dictionary, this transports the divisors and rational functions entering the Weil
+pairing.
 
-The action reuses Mathlib's `Finsupp.domCongr` on the existing `TauCeti.Divisor` carrier.
+The action reuses Mathlib's {name}`Finsupp.domCongr` on the existing {name}`TauCeti.Divisor`
+carrier.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.3 and III.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.3 and III.8.
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace WeierstrassCurve
 
 variable {F K : Type*} [Field F] [Field K] [Algebra F K] (W : WeierstrassCurve F)
 
-/-- **The Galois action on divisors of a base-changed curve.** It pushes forward each place by
-`placeGaloisAction` and leaves its integer coefficient unchanged. -/
+/-- *The Galois action on divisors of a base-changed curve.* It pushes forward each place by
+{name}`placeGaloisAction` and leaves its integer coefficient unchanged. -/
 noncomputable def divisorGaloisAction :
     (K ≃ₐ[F] K) →* Multiplicative (AddAut (Divisor K (W⁄K).toAffine.FunctionField)) where
   toFun σ := Multiplicative.ofAdd (Finsupp.domCongr (W.placeGaloisAction σ))
@@ -52,7 +56,7 @@ theorem divisorGaloisAction_apply (σ : K ≃ₐ[F] K)
       WeilDivisor.pushforward (W.placeGaloisAction σ) D := by
   simp [divisorGaloisAction, Finsupp.equivMapDomain_eq_mapDomain, WeilDivisor.pushforward_apply]
 
-/-- The coefficient at `v` after conjugation is the old coefficient at `σ⁻¹ v`. -/
+/-- The coefficient at {lean}`v` after conjugation is the old coefficient at $`\sigma^{-1} v`. -/
 @[simp]
 theorem divisorGaloisAction_coeff (σ : K ≃ₐ[F] K)
     (D : Divisor K (W⁄K).toAffine.FunctionField)
@@ -78,8 +82,8 @@ theorem divisorGaloisAction_degree (σ : K ≃ₐ[F] K)
     WeilDivisor.weightedDegree_pushforward, Divisor.degree_eq_weightedDegree]
   simp only [Function.comp_def, placeGaloisAction_degree]
 
-/-- **Principal divisors are Galois-equivariant.** The zeros and poles of `σ f` are the
-conjugates of those of `f`, with the same multiplicities. -/
+/-- *Principal divisors are Galois-equivariant.* The zeros and poles of $`\sigma f` are the
+conjugates of those of {lean}`f`, with the same multiplicities. -/
 @[simp]
 theorem divisorGaloisAction_principal (σ : K ≃ₐ[F] K) (f : (W⁄K).toAffine.FunctionFieldˣ) :
     Divisor.principal (W⁄K).toAffine.isFunctionField

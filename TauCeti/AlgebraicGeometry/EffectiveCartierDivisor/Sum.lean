@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of relative effective Cartier divisors
 
-The sum of effective Cartier divisors is represented by the product of their ideal sheaves.
-Over any base, sums of relative effective Cartier divisors are again relative effective Cartier.
-In particular, the multiples of a section divisor on a smooth relative curve
-remain relative effective Cartier, even when the sections coincide or the base is nonreduced.
-The absolute closure results `TauCeti.isEffectiveCartier_mul`, `TauCeti.isEffectiveCartier_pow`,
-and `TauCeti.isEffectiveCartier_prod` are provided by
-`TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic`. This module proves their relative
-counterparts: `TauCeti.isRelativeEffectiveCartier_mul` gives binary sums,
-`TauCeti.isRelativeEffectiveCartier_pow` gives multiples, and
-`TauCeti.isRelativeEffectiveCartier_prod` gives finite sums.
+The sum of effective Cartier divisors is represented by the product of their ideal sheaves. Over any
+base, sums of relative effective Cartier divisors are again relative effective Cartier. In
+particular, the multiples of a section divisor on a smooth relative curve remain relative effective
+Cartier, even when the sections coincide or the base is nonreduced. The absolute closure results
+{name}`TauCeti.isEffectiveCartier_mul`, {name}`TauCeti.isEffectiveCartier_pow`, and
+{name}`TauCeti.isEffectiveCartier_prod` are provided by
+{module}`TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic`. This module proves their relative
+counterparts: {forward}`TauCeti.isRelativeEffectiveCartier_mul` gives binary sums,
+{forward}`TauCeti.isRelativeEffectiveCartier_pow` gives multiples, and
+{forward}`TauCeti.isRelativeEffectiveCartier_prod` gives finite sums.
 
 ## References
 
-* Stacks Project, *Divisors*, Effective Cartier divisors and Relative effective Cartier divisors.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.1.
+* Stacks Project, _Divisors_, Effective Cartier divisors and Relative effective Cartier divisors.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.1.
 -/
 
 public section

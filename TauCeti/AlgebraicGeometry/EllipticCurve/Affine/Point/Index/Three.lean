@@ -19,61 +19,68 @@ import TauCeti.Algebra.QuadraticDiscriminant
 -- Proof-only: index three from a covering by three cosets.
 import TauCeti.GroupTheory.Index.Three
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points with singular reduction: the index three case `IV*`
+# Points with singular reduction: the index three case $`\mathrm{IV}^*`
 
-Let `v` be a valuation on a field `F` whose valuation ring `O` has maximal ideal `𝔪 = (ϖ)`, and
-let `W` be a Weierstrass curve over `F` with an integral model `W_O` over `O`. The points with
-nonsingular reduction form the subgroup `E₀(F)` of `W(F)`
-(`WeierstrassCurve.Affine.nonsingularReduction`). When `F` is complete for a discrete valuation
-with perfect residue field and the equation is minimal, the index `[E(F) : E₀(F)]` is the local
-index `c_v` that Tate's algorithm computes (Silverman, *Advanced Topics*, IV.9, Table 4.1). This
-file computes the index at the reduction symbol `IV*`, where `c_v` is `3` or `1` according to
-whether the residue quadratic `T² + (a₃ / ϖ²) T − a₆ / ϖ⁴` has a root in the residue field.
+Let $`v` be a valuation on a field $`F` whose valuation ring $`O` has maximal ideal
+$`\mathfrak{m} = (\varpi)`, and let $`W` be a Weierstrass curve over $`F` with an integral model
+$`W_O` over $`O`. The points with nonsingular reduction form the subgroup $`E_0(F)` of $`W(F)`
+({name}`WeierstrassCurve.Affine.nonsingularReduction`). When $`F` is complete for a discrete
+valuation with perfect residue field and the equation is minimal, the index $`[E(F) : E_0(F)]` is
+the local index $`c_v` that Tate's algorithm computes (Silverman, _Advanced Topics_, IV.9, Table
+4.1). This file computes the index at the reduction symbol $`\mathrm{IV}^*`, where $`c_v` is $`3` or
+$`1` according to whether the residue quadratic $`T^2 + (a_3 / \varpi^2) T - a_6 / \varpi^4` has a
+root in the residue field.
 
-Tate's algorithm stops at `IV*` on an equation with `ϖ ∣ a₁`, `ϖ² ∣ a₂`, `a₃ = ϖ² A₃`,
-`ϖ³ ∣ a₄`, `a₆ = ϖ⁴ A₆` and `ϖ⁵ ∤ b₆ = ϖ⁴ (A₃² + 4 A₆)`, so that the residue quadratic
-`T² + A₃ T − A₆` has distinct roots. A point `(x, y)` with singular reduction has `x, y ∈ 𝔪`;
-comparing powers of `ϖ` in the Weierstrass equation gives `x = ϖ² X` and `y = ϖ² Y`, where the
-residue of `Y` is a root of the residue quadratic. The two roots sort the points with singular
-reduction into two classes, exchanged by negation, since `-(x, y) = (x, -y - a₁ x - a₃)` and the
-two roots add up to `-A₃`.
+Tate's algorithm stops at $`\mathrm{IV}^*` on an equation with $`\varpi \mid a_1`,
+$`\varpi^2 \mid a_2`, $`a_3 = \varpi^2 A_3`, $`\varpi^3 \mid a_4`, $`a_6 = \varpi^4 A_6` and
+$`\varpi^5 \nmid b_6 = \varpi^4 (A_3^2 + 4 A_6)`, so that the residue quadratic $`T^2 + A_3 T - A_6`
+has distinct roots. A point $`(x, y)` with singular reduction has $`x, y \in \mathfrak{m}`;
+comparing powers of $`\varpi` in the Weierstrass equation gives $`x = \varpi^2 X` and
+$`y = \varpi^2 Y`, where the residue of $`Y` is a root of the residue quadratic. The two roots sort
+the points with singular reduction into two classes, exchanged by negation, since
+$`-(x, y) = (x, -y - a_1 x - a_3)` and the two roots add up to $`-A_3`.
 
-* If `P` and `Q` have singular reduction in different classes, then `P + Q` has nonsingular
-  reduction. Indeed, if `P`, `Q` and `P + Q` all have singular reduction, then the slope `ℓ` of the
-  chord through `P` and `Q` lies in `𝔪` because `ℓ² + a₁ ℓ − a₂ = x₁ + x₂ + x₃`, so
-  `y₁ − y₂ = ℓ (x₁ − x₂)` is divisible by `ϖ³`, and `P` and `Q` are in the same class.
-* If `P` has singular reduction, so does `2 P`: the tangent at `P` has slope
-  `(3 x² + 2 a₂ x + a₄ − a₁ y) / (2 y + a₁ x + a₃)`, whose numerator is divisible by `ϖ³` and whose
-  denominator is `ϖ²` times a unit, as the derivative `2 Y + A₃` of the residue quadratic at the
-  simple root `Y` is a unit.
+* If $`P` and $`Q` have singular reduction in different classes, then $`P + Q` has nonsingular
+  reduction. Indeed, if $`P`, $`Q` and $`P + Q` all have singular reduction, then the slope
+  $`\mathcal{l}` of the chord through $`P` and $`Q` lies in $`\mathfrak{m}` because
+  $`\mathcal{l}^2 + a_1 \mathcal{l} - a_2 = x_1 + x_2 + x_3`, so
+  $`y_1 - y_2 = \mathcal{l} (x_1 - x_2)` is divisible by $`\varpi^3`, and $`P` and $`Q` are in the
+  same class.
+* If $`P` has singular reduction, so does $`2 P`: the tangent at $`P` has slope
+  $`(3 x^2 + 2 a_2 x + a_4 - a_1 y) / (2 y + a_1 x + a_3)`, whose numerator is divisible by
+  $`\varpi^3` and whose denominator is $`\varpi^2` times a unit, as the derivative $`2 Y + A_3` of
+  the residue quadratic at the simple root $`Y` is a unit.
 
-So if `P` has singular reduction, every point lies in `E₀(F)`, in `P + E₀(F)` or in
-`-P + E₀(F)`, and these cosets are distinct since `2 P ∉ E₀(F)`: the index is `3`. Otherwise the
-index is `1`. Over a Henselian valuation ring, a root of the residue quadratic lifts to a root `Y`
-of `T² + A₃ T − A₆`, and `(0, ϖ² Y)` is a point with singular reduction.
+So if $`P` has singular reduction, every point lies in $`E_0(F)`, in $`P + E_0(F)` or in
+$`-P + E_0(F)`, and these cosets are distinct since $`2 P \notin E_0(F)`: the index is $`3`.
+Otherwise the index is $`1`. Over a Henselian valuation ring, a root of the residue quadratic lifts
+to a root $`Y` of $`T^2 + A_3 T - A_6`, and $`(0, \varpi^2 Y)` is a point with singular reduction.
 
-In particular `[E(F) : E₀(F)]` divides `3` with no further hypothesis. No completeness,
+In particular $`[E(F) : E_0(F)]` divides $`3` with no further hypothesis. No completeness,
 discreteness, minimality or hypothesis on the residue field is needed except where stated.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.index_nonsingularReduction_eq_three_of_isTateTerminal_IVStar_of_notMem`:
-  at the symbol `IV*`, if some point has singular reduction, then `[E(F) : E₀(F)] = 3`.
-* `WeierstrassCurve.Affine.index_nonsingularReduction_dvd_three_of_isTateTerminal_IVStar`: at the
-  symbol `IV*`, `[E(F) : E₀(F)]` divides `3`.
-* `WeierstrassCurve.Affine.exists_notMem_nonsingularReduction_of_isTateTerminal_IVStar` and
-  `WeierstrassCurve.Affine.index_nonsingularReduction_eq_three_of_isTateTerminal_IVStar`: at the
-  symbol `IV*` over a Henselian valuation ring, if the residue quadratic has a root, some point has
-  singular reduction, and `[E(F) : E₀(F)] = 3`.
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_three_of_isTateTerminal_IVStar_of_notMem`:
+  at the symbol $`\mathrm{IV}^*`, if some point has singular reduction, then $`[E(F) : E_0(F)] = 3`.
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_dvd_three_of_isTateTerminal_IVStar`:
+  at the symbol $`\mathrm{IV}^*`, $`[E(F) : E_0(F)]` divides $`3`.
+* {forward}`WeierstrassCurve.Affine.exists_notMem_nonsingularReduction_of_isTateTerminal_IVStar` and
+  {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_three_of_isTateTerminal_IVStar`:
+  at the symbol $`\mathrm{IV}^*` over a Henselian valuation ring, if the residue quadratic has a
+  root, some point has singular reduction, and $`[E(F) : E_0(F)] = 3`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.6.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -88,8 +95,8 @@ namespace Affine
 variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation F Γ₀)
   {W : Affine F} [IsIntegral v.valuationSubring W]
 
-/-- At the symbol `IV*`, the uniformiser is prime and the reduction is singular at the origin:
-`a₃`, `a₄` and `a₆` lie in the maximal ideal. -/
+/-- At the symbol $`\mathrm{IV}^*`, the uniformiser is prime and the reduction is singular at the
+origin: {name}`a₃`, {name}`a₄` and {name}`a₆` lie in the maximal ideal. -/
 private theorem prime_and_mem_maximalIdeal_of_isTateTerminal_IVStar {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ .IVStar) :
@@ -103,9 +110,9 @@ private theorem prime_and_mem_maximalIdeal_of_isTateTerminal_IVStar {ϖ : v.valu
   simp only [hϖ, Ideal.mem_span_singleton]
   exact ⟨d₃, d₄, d₆⟩
 
-/-- **At the symbol `IV*`, negation exchanges the two classes.** The negative of a point
-`(ϖ² X, ϖ² Y)` is `(ϖ² X, ϖ² Y')` with `ϖ ∣ Y' + Y + A₃`, where `a₃ = ϖ² A₃`, since
-`-(x, y) = (x, -y - a₁ x - a₃)` and `ϖ ∣ a₁`. -/
+/-- *At the symbol $`\mathrm{IV}^*`, negation exchanges the two classes.* The negative of a point
+$`(\varpi^2 X, \varpi^2 Y)` is $`(\varpi^2 X, \varpi^2 Y')` with $`\varpi \mid Y' + Y + A_3`, where
+$`a_3 = \varpi^2 A_3`, since $`-(x, y) = (x, -y - a_1 x - a_3)` and $`\varpi \mid a_1`. -/
 private theorem exists_neg_eq_of_isTateTerminal_IVStar {ϖ : v.valuationSubring}
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ .IVStar) {A₃ : v.valuationSubring}
     (h₃ : (integralModel v.valuationSubring W).a₃ = ϖ ^ 2 * A₃) {x y X Y : v.valuationSubring}
@@ -123,8 +130,9 @@ private theorem exists_neg_eq_of_isTateTerminal_IVStar {ϖ : v.valuationSubring}
 
 variable [DecidableEq F]
 
-/-- At the symbol `IV*`, a point with singular reduction is `(ϖ² X, ϖ² Y)` with `X` and `Y`
-integral and the residue of `Y` a root of the residue quadratic `T² + A₃ T − A₆`. -/
+/-- At the symbol $`\mathrm{IV}^*`, a point with singular reduction is $`(\varpi^2 X, \varpi^2 Y)`
+with {name}`X` and $`Y` integral and the residue of $`Y` a root of the residue quadratic
+$`T^2 + A_3 T - A_6`. -/
 private theorem exists_eq_sq_mul_of_notMem_of_isTateTerminal_IVStar {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ .IVStar) {A₃ A₆ : v.valuationSubring}
@@ -140,9 +148,10 @@ private theorem exists_eq_sq_mul_of_notMem_of_isTateTerminal_IVStar {ϖ : v.valu
     ((mem_maximalIdeal_iff_dvd hϖ).1 ((Valuation.mem_maximalIdeal_iff (v := v)).2 hx))
     ((mem_maximalIdeal_iff_dvd hϖ).1 ((Valuation.mem_maximalIdeal_iff (v := v)).2 hy))
 
-/-- **At the symbol `IV*`, two points whose sum has singular reduction lie in the same class.** If
-`(x₁, y₁)`, `(x₂, y₂)` and their sum all have singular reduction, then `ϖ³ ∣ y₁ − y₂`: the slope
-`ℓ` of the chord lies in `𝔪` and `y₁ − y₂ = ℓ (x₁ − x₂)` with `ϖ² ∣ x₁, x₂`. -/
+/-- *At the symbol $`\mathrm{IV}^*`, two points whose sum has singular reduction lie in the same
+class.* If $`(x_1, y_1)`, $`(x_2, y_2)` and their sum all have singular reduction, then
+$`\varpi^3 \mid y_1 - y_2`: the slope $`\mathcal{l}` of the chord lies in $`\mathfrak{m}` and
+$`y_1 - y_2 = \mathcal{l} (x_1 - x_2)` with $`\varpi^2 \mid x_1, x_2`. -/
 private theorem pow_three_dvd_sub_of_isTateTerminal_IVStar {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ .IVStar)
@@ -168,10 +177,11 @@ private theorem pow_three_dvd_sub_of_isTateTerminal_IVStar {ϖ : v.valuationSubr
   rw [hL, show ϖ ^ 2 * X₁ - ϖ ^ 2 * X₂ = ϖ ^ 2 * (X₁ - X₂) by ring, pow_succ']
   exact mul_dvd_mul hℓ (dvd_mul_right _ _)
 
-/-- **At the symbol `IV*`, twice a point with singular reduction has singular reduction.** At
-`(ϖ² X, ϖ² Y)` the tangent has slope `(3 x² + 2 a₂ x + a₄ − a₁ y) / (2 y + a₁ x + a₃)`, whose
-numerator is `ϖ³` times an integer and whose denominator is `ϖ²` times a unit, since the derivative
-`2 Y + A₃` of the residue quadratic at its simple root `Y` is a unit. So the slope lies in `𝔪`. -/
+/-- *At the symbol $`\mathrm{IV}^*`, twice a point with singular reduction has singular reduction.*
+At $`(\varpi^2 X, \varpi^2 Y)` the tangent has slope
+$`(3 x^2 + 2 a_2 x + a_4 - a_1 y) / (2 y + a_1 x + a_3)`, whose numerator is $`\varpi^3` times an
+integer and whose denominator is $`\varpi^2` times a unit, since the derivative $`2 Y + A_3` of the
+residue quadratic at its simple root $`Y` is a unit. So the slope lies in $`\mathfrak{m}`. -/
 private theorem two_nsmul_notMem_of_isTateTerminal_IVStar {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ .IVStar) {x y : v.valuationSubring}
@@ -206,13 +216,14 @@ private theorem two_nsmul_notMem_of_isTateTerminal_IVStar {ϖ : v.valuationSubri
     linear_combination (ϖ ^ 3 * (3 * ϖ * X ^ 2 + 2 * ϖ * A₂ * X + A₄ - A₁ * Y)) *
       hDu.val_inv_mul
 
-/-! ### The index at `IV*` -/
+/-! ### The index at $`\mathrm{IV}^*` -/
 
-/-- **At the reduction symbol `IV*`, if some point has singular reduction, then
-`[E(F) : E₀(F)] = 3`.** Here `ϖ` generates the maximal ideal of the valuation ring, and Tate's
-algorithm, run on the integral model with uniformiser `ϖ`, stops with the symbol `IV*`:
-`ϖ ∣ a₁`, `ϖ² ∣ a₂`, `ϖ² ∣ a₃`, `ϖ³ ∣ a₄`, `ϖ⁴ ∣ a₆` and `ϖ⁵ ∤ b₆`. If `P` has singular reduction,
-then `E₀(F)`, `P + E₀(F)` and `-P + E₀(F)` are the three cosets. -/
+/-- *At the reduction symbol $`\mathrm{IV}^*`, if some point has singular reduction, then
+$`[E(F) : E_0(F)] = 3`.* Here {lean}`ϖ` generates the maximal ideal of the valuation ring, and
+Tate's algorithm, run on the integral model with uniformiser {lean}`ϖ`, stops with the symbol
+$`\mathrm{IV}^*`: $`\varpi \mid a_1`, $`\varpi^2 \mid a_2`, $`\varpi^2 \mid a_3`,
+$`\varpi^3 \mid a_4`, $`\varpi^4 \mid a_6` and $`\varpi^5 \nmid b_6`. If {lean}`P` has singular
+reduction, then $`E_0(F)`, $`P + E_0(F)` and $`-P + E_0(F)` are the three cosets. -/
 theorem index_nonsingularReduction_eq_three_of_isTateTerminal_IVStar_of_notMem
     {ϖ : v.valuationSubring} (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ .IVStar) {P : W.Point}
@@ -257,10 +268,10 @@ theorem index_nonsingularReduction_eq_three_of_isTateTerminal_IVStar_of_notMem
     rw [show 2 * Y₀ + A₃ = (Y + Y₀ + A₃) + (Y₀ - Y) by ring]
     exact dvd_add hd hd'
 
-/-- **At the reduction symbol `IV*`, `[E(F) : E₀(F)]` divides `3`.** It is `3` when some point has
-singular reduction, and `1` otherwise. Here `ϖ` generates the maximal ideal of the valuation ring,
-and Tate's algorithm, run on the integral model with uniformiser `ϖ`, stops with the symbol
-`IV*`. -/
+/-- *At the reduction symbol $`\mathrm{IV}^*`, $`[E(F) : E_0(F)]` divides $`3`.* It is $`3` when
+some point has singular reduction, and $`1` otherwise. Here {lean}`ϖ` generates the maximal ideal of
+the valuation ring, and Tate's algorithm, run on the integral model with uniformiser {lean}`ϖ`,
+stops with the symbol $`\mathrm{IV}^*`. -/
 theorem index_nonsingularReduction_dvd_three_of_isTateTerminal_IVStar {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
     (h : (integralModel v.valuationSubring W).IsTateTerminal ϖ .IVStar) :
@@ -272,12 +283,12 @@ theorem index_nonsingularReduction_dvd_three_of_isTateTerminal_IVStar {ϖ : v.va
     rw [AddSubgroup.index_eq_one.2 (eq_top_iff.2 fun P _ ↦ hP P)]
     exact one_dvd 3
 
-/-- **At the reduction symbol `IV*`, some point has singular reduction** when the valuation ring
-is Henselian, for instance complete, and the residue quadratic `T² + A₃ T − A₆` has a root in the
-residue field, where `a₃ = ϖ² A₃` and `a₆ = ϖ⁴ A₆`. Here `ϖ` generates the maximal ideal of the
-valuation ring, and Tate's algorithm, run on the integral model with uniformiser `ϖ`, stops with
-the symbol `IV*`. The root is simple, so it lifts to a root `Y` of `T² + A₃ T − A₆`, and the point
-is `(0, ϖ² Y)`. -/
+/-- *At the reduction symbol $`\mathrm{IV}^*`, some point has singular reduction* when the valuation
+ring is Henselian, for instance complete, and the residue quadratic $`T^2 + A_3 T - A_6` has a root
+in the residue field, where $`a_3 = \varpi^2 A_3` and $`a_6 = \varpi^4 A_6`. Here {lean}`ϖ`
+generates the maximal ideal of the valuation ring, and Tate's algorithm, run on the integral model
+with uniformiser {lean}`ϖ`, stops with the symbol $`\mathrm{IV}^*`. The root is simple, so it lifts
+to a root $`Y` of $`T^2 + A_3 T - A_6`, and the point is $`(0, \varpi^2 Y)`. -/
 theorem exists_notMem_nonsingularReduction_of_isTateTerminal_IVStar
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})
@@ -311,11 +322,12 @@ theorem exists_notMem_nonsingularReduction_of_isTateTerminal_IVStar
       ((mem_maximalIdeal_iff_dvd hϖ).2 (Dvd.intro (ϖ * Y) (by ring)))
   exact ⟨Point.some _ _ hF, (some_notMem_nonsingularReduction_iff v m₃ m₄ m₆ hF).2 ⟨by simp, hy⟩⟩
 
-/-- **At the reduction symbol `IV*`, `[E(F) : E₀(F)] = 3`** when the valuation ring is Henselian,
-for instance complete, and the residue quadratic `T² + A₃ T − A₆` has a root in the residue field,
-where `a₃ = ϖ² A₃` and `a₆ = ϖ⁴ A₆`. This is the local index `c_v = 3` that Tate's algorithm
-reports at `IV*` in that case. Here `ϖ` generates the maximal ideal of the valuation ring, and
-Tate's algorithm, run on the integral model with uniformiser `ϖ`, stops with the symbol `IV*`. -/
+/-- *At the reduction symbol $`\mathrm{IV}^*`, $`[E(F) : E_0(F)] = 3`* when the valuation ring is
+Henselian, for instance complete, and the residue quadratic $`T^2 + A_3 T - A_6` has a root in the
+residue field, where $`a_3 = \varpi^2 A_3` and $`a_6 = \varpi^4 A_6`. This is the local index
+$`c_v = 3` that Tate's algorithm reports at $`\mathrm{IV}^*` in that case. Here {lean}`ϖ` generates
+the maximal ideal of the valuation ring, and Tate's algorithm, run on the integral model with
+uniformiser {lean}`ϖ`, stops with the symbol $`\mathrm{IV}^*`. -/
 theorem index_nonsingularReduction_eq_three_of_isTateTerminal_IVStar
     [HenselianLocalRing v.valuationSubring] {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ})

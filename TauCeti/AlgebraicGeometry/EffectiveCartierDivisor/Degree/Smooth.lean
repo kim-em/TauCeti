@@ -9,17 +9,19 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Addition
 import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.FiniteFlatDescent
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.SourceDescent
 
+set_option doc.verso true
+
 /-!
 # Smoothness of schemes of effective divisors
 
-For a proper smooth relative curve, a chosen degree-`d`
-representative is smooth of relative dimension `d` provided that the divisor functors in
-degrees below `d` are representable.
+For a proper smooth relative curve, a chosen degree-$`d`
+representative is smooth of relative dimension $`d` provided that the divisor functors in
+degrees below $`d` are representable.
 
-The successor step uses `CategoryTheory.Functor.RepresentableBy.effectiveCartierAddition`.
+The successor step uses {name}`CategoryTheory.Functor.RepresentableBy.effectiveCartierAddition`.
 Local finite presentation descends through this finite flat cover.
-`SmoothOfRelativeDimension.of_comp_locallyQuasiFinite_flat_surjective` then gives smoothness
-of the prescribed relative dimension.
+{name (full := AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_locallyQuasiFinite_flat_surjective)}`SmoothOfRelativeDimension.of_comp_locallyQuasiFinite_flat_surjective`
+then gives smoothness of the prescribed relative dimension.
 
 ## References
 
@@ -38,8 +40,8 @@ variable {X S : Scheme.{u}} {f : X ⟶ S}
   [IsProper f] [SmoothOfRelativeDimension 1 f]
 
 /-- If the divisor functors of a proper smooth relative curve are represented in degrees below
-`d`, then any representative of its degree-`d` functor is
-smooth of relative dimension `d`. -/
+{lean}`d`, then any representative of its degree-{lean}`d` functor is
+smooth of relative dimension {lean}`d`. -/
 theorem smoothOfRelativeDimension_of_representableBy_relativeEffectiveCartierDegreeSubfunctor
     (d : ℕ) {H : Over S}
     (h : ∀ n < d, (relativeEffectiveCartierDegreeSubfunctor f n).toFunctor.IsRepresentable)

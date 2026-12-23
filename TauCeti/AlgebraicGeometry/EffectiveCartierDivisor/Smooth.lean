@@ -22,33 +22,41 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 import TauCeti.RingTheory.Flat.LocalCriterion
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness along an effective Cartier divisor
 
-A smooth effective Cartier divisor of relative dimension `n` and a smooth complement of relative
-dimension `n + 1` give a smooth ambient scheme of relative dimension `n + 1`, first over a field
+A smooth effective Cartier divisor of relative dimension $`n` and a smooth complement of relative
+dimension $`n + 1` give a smooth ambient scheme of relative dimension $`n + 1`, first over a field
 and more generally over a locally Noetherian base for a relative effective Cartier divisor. Over an
 algebraically closed field, regularity lifts from the divisor and the dimension increases by one at
 each closed point of the divisor; faithfully flat descent then gives the general field case. Over a
 locally Noetherian base, the local criterion for flatness along the divisor combined with smooth
-fibres yields smoothness of relative dimension `n + 1`.
+fibres yields smoothness of relative dimension $`n + 1`.
 
 ## Main results
 
-Inside `AlgebraicGeometry.Scheme.IdealSheafData`:
-* `IsEffectiveCartier.smoothOfRelativeDimension_succ` (field case) and
-  `IsRelativeEffectiveCartier.smoothOfRelativeDimension_succ` (locally Noetherian base):
-  smoothness from a smooth divisor and smooth complement.
+Inside {name}`AlgebraicGeometry.Scheme.IdealSheafData`:
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.smoothOfRelativeDimension_succ)}`IsEffectiveCartier.smoothOfRelativeDimension_succ`
+  (field case) and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.smoothOfRelativeDimension_succ)}`IsRelativeEffectiveCartier.smoothOfRelativeDimension_succ`
+  (locally Noetherian base): smoothness from a smooth divisor and smooth complement.
 
-Inside `TauCeti.AlgebraicGeometry.EffectiveCartierDivisor`:
-* `isEffectiveCartier_idealSheafOfMultiplicities_of_smooth`: prescribed codimension-one
-  multiplicities on a smooth scheme over a field give an effective Cartier divisor.
+Inside the namespace TauCeti.AlgebraicGeometry.EffectiveCartierDivisor:
+* {forward (full := TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.isEffectiveCartier_idealSheafOfMultiplicities_of_smooth)}`isEffectiveCartier_idealSheafOfMultiplicities_of_smooth`:
+  prescribed codimension-one multiplicities on a smooth scheme over a field give an effective
+  Cartier divisor.
 
 The argument extends the regularity and dimension calculation in
 [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/Blowup/Smooth.lean` at commit
-`fbf24d0498f093cb364f38006b99a5182db89c71`.
+[QPainleve/AlgebraicGeometry/Blowup/Smooth.lean][Smooth] at commit
+[fbf24d0498f093cb364f38006b99a5182db89c71][QPainleve-fbf24d0].
+
+[Smooth]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Smooth.lean
+[QPainleve-fbf24d0]: https://github.com/q-painleve-lean/QPainleve/tree/fbf24d0498f093cb364f38006b99a5182db89c71
 -/
 
 public section
@@ -122,9 +130,9 @@ private theorem smoothOfRelativeDimension_cartier_baseChange {X S T : Scheme.{u}
       (inferInstanceAs (SmoothOfRelativeDimension (n + 1) (Scheme.Opens.ι I.support.compl ≫ f)))
   exact ⟨hD, hU⟩
 
-/-- If an effective Cartier divisor is smooth of relative dimension `n` over a field and
-its complement is smooth of relative dimension `n + 1`, then the ambient scheme is smooth
-of relative dimension `n + 1`. -/
+/-- If an effective Cartier divisor is smooth of relative dimension {lean}`n` over a field and
+its complement is smooth of relative dimension $`n + 1`, then the ambient scheme is smooth
+of relative dimension $`n + 1`. -/
 theorem IsEffectiveCartier.smoothOfRelativeDimension_succ
     (hI : I.IsEffectiveCartier) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] {n : ℕ}
     [SmoothOfRelativeDimension n (I.subschemeι ≫ f)]
@@ -193,8 +201,8 @@ private theorem smoothOfRelativeDimension_cartier_fiber {X S : Scheme.{u}}
   exact hJ.smoothOfRelativeDimension_succ (k := S.residueField s) (n := n) q
 
 /-- Over a locally Noetherian base, a relative effective Cartier divisor smooth of relative
-dimension `n` and a complement smooth of relative dimension `n + 1` give an ambient scheme
-smooth of relative dimension `n + 1`. -/
+dimension {lean}`n` and a complement smooth of relative dimension $`n + 1` give an ambient scheme
+smooth of relative dimension $`n + 1`. -/
 theorem IsRelativeEffectiveCartier.smoothOfRelativeDimension_succ
     {X S : Scheme.{u}} [IsLocallyNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f]
     {I : X.IdealSheafData} (hI : I.IsRelativeEffectiveCartier f) {n : ℕ}

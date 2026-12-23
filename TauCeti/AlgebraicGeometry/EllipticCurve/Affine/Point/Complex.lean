@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
 public import Mathlib.LinearAlgebra.Complex.Module
 
+set_option doc.verso true
+
 /-!
 # Real points inside complex points
 

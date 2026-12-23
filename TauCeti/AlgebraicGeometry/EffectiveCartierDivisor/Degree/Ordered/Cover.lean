@@ -15,12 +15,14 @@ import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 import TauCeti.CategoryTheory.EffectiveEpi.Over
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Ordered covers of relative effective Cartier divisors
 
 For a family of representing schemes for finite degree divisors of a proper smooth
 relative curve, the successive addition maps give a finite flat cover from each
-ordered power. The cover of degree `d` has rank `d!`. It descends universal
+ordered power. The cover of degree $`d` has rank $`d!`. It descends universal
 closedness from the ordered power to the representing scheme, and surjectivity when the curve
 is surjective over the base.
 The cover is invariant under coordinate permutations, whose graphs give sections of a
@@ -176,7 +178,7 @@ instance (n : ℕ) : Flat (orderedDivisorCover f e n).left :=
 instance (n : ℕ) : LocallyOfFinitePresentation (orderedDivisorCover f e n).left :=
   (orderedDivisorCover_properties f e n).2.2.1
 
-/-- The ordered cover has rank `n!` at every point of the degree-`n` representative. -/
+/-- The ordered cover has rank $`n!` at every point of the degree-{lean}`n` representative. -/
 theorem finrank_orderedDivisorCover_left (n : ℕ) (t : (H n).left) :
     (orderedDivisorCover f e n).left.finrank t = n.factorial :=
   (orderedDivisorCover_properties f e n).2.2.2 t

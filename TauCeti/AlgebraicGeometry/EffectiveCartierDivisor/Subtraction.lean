@@ -10,11 +10,13 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Colon
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.FinitePresentation
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 
+set_option doc.verso true
+
 /-!
 # Subtraction of effective Cartier divisors
 
-If `D ≤ E`, `D` is effective Cartier and `E` is locally principal, their colon is effective
-Cartier and `D = (D : E) * E`. This subtracts the divisor of `E` from the divisor of `D`.
+If $`D \le E`, $`D` is effective Cartier and $`E` is locally principal, their colon is effective
+Cartier and $`D = (D : E) \cdot E`. This subtracts the divisor of $`E` from the divisor of $`D`.
 No reducedness or Noetherian assumption is required.
 
 This is the local-equation step in subtracting contained finite flat divisors on a relative
@@ -35,7 +37,8 @@ universe u
 
 variable {X : Scheme.{u}} {D E : X.IdealSheafData}
 
-/-- A Cartier subideal of a locally principal ideal admits regular equations `(v * g)` and `(v)`. -/
+/-- A Cartier subideal of a locally principal ideal admits regular equations $`(v \cdot g)` and
+$`(v)`. -/
 theorem IsEffectiveCartier.exists_eq_span_mul_le (hD : D.IsEffectiveCartier)
     (hE : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧
       ∃ a : Γ(X, U), E.ideal U = Ideal.span {a})
@@ -97,7 +100,7 @@ theorem IsEffectiveCartier.le_iff_exists_eq_mul (hD : D.IsEffectiveCartier)
   · rintro ⟨C, -, rfl⟩ U
     exact Ideal.mul_le_right
 
-/-- For a subideal `D ≤ E` of a locally principal ideal, colon subtraction commutes with
+/-- For a subideal $`D \le E` of a locally principal ideal, colon subtraction commutes with
 pullback whenever the denominator pulls back to an effective Cartier ideal. -/
 theorem comap_colon (D E : X.IdealSheafData)
     (hE : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧

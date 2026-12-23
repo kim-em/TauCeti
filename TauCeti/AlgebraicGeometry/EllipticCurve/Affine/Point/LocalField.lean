@@ -12,6 +12,8 @@ import TauCeti.NumberTheory.LocalField.AdicCompletion
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
 import TauCeti.RingTheory.Valuation.ValuativeRel.Basic
 
+set_option doc.verso true
+
 /-!
 # Torsion lifting over a local field
 
@@ -25,7 +27,7 @@ an arbitrary nonsingular lift by a point in that kernel produces its unique tors
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, VII.2.1 and VII.3.1.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, VII.2.1 and VII.3.1.
 -/
 
 public section

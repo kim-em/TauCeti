@@ -10,64 +10,69 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRing.Basi
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.WExpansion
 -- Body-only: evaluation of the coordinate ring at a solution of the Weierstrass equation.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laurent expansion of the coordinate ring at the point at infinity
 
-Let `W` be a Weierstrass curve over a commutative ring `R`, with affine coordinate ring
-`R[W] = R[X, Y] ⧸ (W(X, Y))` and coordinate functions `x` and `y`. Near the point at infinity
-`[0 : 1 : 0]`, the parameter is `z = -x / y`, and `w = -1 / y` is the power series
-`w(z) = z³ u(z)` of `WeierstrassCurve.formalW`, with `u(0) = 1`. Inverting these relations gives
-the Laurent series
+Let $`W` be a Weierstrass curve over a commutative ring $`R`, with affine coordinate ring
+$`R[W] = R[X, Y] / (W(X, Y))` and coordinate functions $`x` and $`y`. Near the point at infinity
+$`[0 : 1 : 0]`, the parameter is $`z = -x / y`, and $`w = -1 / y` is the power series
+$`w(z) = z^3 u(z)` of {name}`WeierstrassCurve.formalW`, with $`u(0) = 1`. Inverting these relations
+gives the Laurent series
 
-`x = z / w(z) = z⁻² u(z)⁻¹` and `y = -1 / w(z) = -z⁻³ u(z)⁻¹`
+$`x = z / w(z) = z^{-2} u(z)^{-1}` and $`y = -1 / w(z) = -z^{-3} u(z)^{-1}`
 
-in `R⸨X⸩`, the variable of the Laurent series ring standing for `z`. They satisfy the Weierstrass
-equation of `W`, so they define an `R`-algebra homomorphism `R[W] →ₐ[R] R⸨X⸩`, the Laurent
-expansion of a function on the affine curve at the point at infinity.
+in $`R(\!(X)\!)`, the variable of the Laurent series ring standing for $`z`. They satisfy the
+Weierstrass equation of $`W`, so they define an $`R`-algebra homomorphism from $`R[W]` to
+$`R(\!(X)\!)`, the Laurent expansion of a function on the affine curve at the point at infinity.
 
-The order of the Laurent expansion is the order of the pole at infinity. The coordinate ring is
-free over `R` on the monomials `xⁱyʲ` with `j ≤ 1`
-(`WeierstrassCurve.Affine.CoordinateRing.basisMonomials`), and the expansion of `xⁱyʲ` is
-`(-1)ʲ z^(-(2i + 3j))` times a power series with constant coefficient `1`. The weights `2i + 3j`
-of distinct monomials are distinct, so the expansion of an element vanishes below `z^(-n)` exactly
-when the element is an `R`-linear combination of the monomials of weight at most `n`. For
-`n = 0, 2, 3, 4, 5, 6` these are the bases `1`; `1, x`; `1, x, y`; `1, x, y, x²`;
-`1, x, y, x², xy`; `1, x, y, x², xy, x³` of the functions with a pole of order at most `n` at
-infinity. No hypothesis on `W` or on `R` is needed: the leading coefficients are `±1`, so the
-argument does not use that `R` is reduced. Over a field, the bounds for `n = 2, 3` are also proved
+The order of the Laurent expansion is the order of the pole at infinity. The coordinate ring is free
+over $`R` on the monomials $`x^iy^j` with $`j \le 1`
+({name}`WeierstrassCurve.Affine.CoordinateRing.basisMonomials`), and the expansion of $`x^iy^j` is
+$`(-1)^j z^{-(2i + 3j)}` times a power series with constant coefficient $`1`. The weights $`2i + 3j`
+of distinct monomials are distinct, so the expansion of an element vanishes below $`z^{-n}` exactly
+when the element is an $`R`-linear combination of the monomials of weight at most $`n`. For
+$`n = 0, 2, 3, 4, 5, 6` these are the bases $`1`; $`1, x`; $`1, x, y`; $`1, x, y, x^2`;
+$`1, x, y, x^2, xy`; $`1, x, y, x^2, xy, x^3` of the functions with a pole of order at most $`n` at
+infinity. No hypothesis on $`W` or on $`R` is needed: the leading coefficients are $`\pm1`, so the
+argument does not use that $`R` is reduced. Over a field, the bounds for $`n = 2, 3` are also proved
 with the valuation at the place at infinity, in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/InfinityPlace/PoleOrder.lean`; over a
-general ring there is no such valuation, and the Laurent expansion takes its place.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.PoleOrder`;
+over a general ring there is no such valuation, and the Laurent expansion takes its place.
 
 ## Main definitions
 
-* `WeierstrassCurve.laurentExpansion`: the Laurent expansion `R[W] →ₐ[R] R⸨X⸩` at the point at
-  infinity.
+* {forward}`WeierstrassCurve.laurentExpansion`: the Laurent expansion from $`R[W]` to $`R(\!(X)\!)`
+  at the point at infinity.
 
 ## Main results
 
-* `WeierstrassCurve.laurentExpansion_of_X` and `WeierstrassCurve.laurentExpansion_root`: the
-  expansions of `x` and `y` are `z⁻² u(z)⁻¹` and `-z⁻³ u(z)⁻¹`.
-* `WeierstrassCurve.laurentExpansion_root_mul_formalW` and
-  `WeierstrassCurve.laurentExpansion_of_X_eq_neg_X_mul_laurentExpansion_root`: the expansion of
-  `y` is `-1 / w(z)`, and that of `x` is `-z` times that of `y`.
-* `WeierstrassCurve.mem_span_basisMonomials_iff_forall_coeff_laurentExpansion_eq_zero`: the
-  expansion of `g` vanishes below `z^(-n)` exactly when `g` is a linear combination of the
-  monomials `xⁱyʲ` with `2i + 3j ≤ n`.
-* `WeierstrassCurve.laurentExpansion_injective`: the Laurent expansion is injective.
-* `WeierstrassCurve.exists_eq_algebraMap_of_coeff_laurentExpansion_eq_zero_of_neg`: a function
-  without a pole at infinity is a constant.
-* `WeierstrassCurve.exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_two` and
-  `WeierstrassCurve.exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_three`: a function with
-  a pole of order at most `2` (resp. `3`) at infinity is `αx + β` (resp. `γy + δx + β`), where
-  `α` (resp. `-γ`) is the coefficient of `z⁻²` (resp. `z⁻³`) of its expansion.
+* {forward}`WeierstrassCurve.laurentExpansion_of_X` and
+  {forward}`WeierstrassCurve.laurentExpansion_root`: the expansions of $`x` and $`y` are
+  $`z^{-2} u(z)^{-1}` and $`-z^{-3} u(z)^{-1}`.
+* {forward}`WeierstrassCurve.laurentExpansion_root_mul_formalW` and
+  {forward}`WeierstrassCurve.laurentExpansion_of_X_eq_neg_X_mul_laurentExpansion_root`: the
+  expansion of $`y` is $`-1 / w(z)`, and that of $`x` is $`-z` times that of $`y`.
+* {forward}`WeierstrassCurve.mem_span_basisMonomials_iff_forall_coeff_laurentExpansion_eq_zero`: the
+  expansion of $`g` vanishes below $`z^{-n}` exactly when $`g` is a linear combination of the
+  monomials $`x^iy^j` with $`2i + 3j \le n`.
+* {forward}`WeierstrassCurve.laurentExpansion_injective`: the Laurent expansion is injective.
+* {forward}`WeierstrassCurve.exists_eq_algebraMap_of_coeff_laurentExpansion_eq_zero_of_neg`: a
+  function without a pole at infinity is a constant.
+* {forward}`WeierstrassCurve.exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_two` and
+  {forward}`WeierstrassCurve.exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_three`: a
+  function with a pole of order at most $`2` (resp. $`3`) at infinity is $`\alpha x + \beta` (resp.
+  $`\gamma y + \delta x + \beta`), where $`\alpha` (resp. $`-\gamma`) is the coefficient of
+  $`z^{-2}` (resp. $`z^{-3}`) of its expansion.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1 (the expansions of
-  `x` and `y` in the parameter `z`) and II.5.8 (the bases of the spaces `L(n(O))`).
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.1–2.2.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], IV.1 (the expansions
+  of $`x` and $`y` in the parameter $`z`) and II.5.8 (the bases of the spaces $`L(n(O))`).
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.1–2.2.
 -/
 
 public section
@@ -125,37 +130,38 @@ private theorem equation_laurent :
     algebraMap R R⸨X⸩ W.a₄ * T * ι * (1 + ω * ι) -
     algebraMap R R⸨X⸩ W.a₆ * (1 + ω * ι + (ω * ι) ^ 2)) * hι
 
-/-- The **Laurent expansion at the point at infinity** of a function on the affine Weierstrass
-curve: the `R`-algebra homomorphism `R[W] →ₐ[R] R⸨X⸩` sending `x` to `z⁻² u(z)⁻¹ = z / w(z)` and
-`y` to `-z⁻³ u(z)⁻¹ = -1 / w(z)`, where `z` is the variable of the Laurent series ring and
-`w(z) = z³ u(z)` is the `w`-expansion `WeierstrassCurve.formalW` of `W`. -/
+/-- The *Laurent expansion at the point at infinity* of a function on the affine Weierstrass curve:
+the {lean}`R`-algebra homomorphism from $`R[W]` to $`R(\!(X)\!)` sending $`x` to
+$`z^{-2} u(z)^{-1} = z / w(z)` and $`y` to $`-z^{-3} u(z)^{-1} = -1 / w(z)`, where $`z` is the
+variable of the Laurent series ring and $`w(z) = z^3 u(z)` is the $`w`-expansion
+{name}`WeierstrassCurve.formalW` of {lean}`W`. -/
 noncomputable def laurentExpansion : W.toAffine.CoordinateRing →ₐ[R] R⸨X⸩ :=
   Affine.CoordinateRing.evalAlgHom W.equation_laurent
 
-/-- The Laurent expansion of the coordinate function `x` is `z⁻² u(z)⁻¹`. -/
+/-- The Laurent expansion of the coordinate function $`x` is $`z^{-2} u(z)^{-1}`. -/
 @[simp]
 theorem laurentExpansion_of_X :
     W.laurentExpansion (AdjoinRoot.of W.toAffine.polynomial X) =
       single (-2) 1 * ofPowerSeries ℤ R ((formalU W).invOfUnit 1) :=
   Affine.CoordinateRing.evalAlgHom_of_X _
 
-/-- The Laurent expansion of the coordinate function `y` is `-z⁻³ u(z)⁻¹`. -/
+/-- The Laurent expansion of the coordinate function $`y` is $`-z^{-3} u(z)^{-1}`. -/
 @[simp]
 theorem laurentExpansion_root :
     W.laurentExpansion (AdjoinRoot.root W.toAffine.polynomial) =
       single (-3) (-1) * ofPowerSeries ℤ R ((formalU W).invOfUnit 1) :=
   Affine.CoordinateRing.evalAlgHom_root _
 
-/-- The Laurent expansion of the coordinate function `y` is `-1 / w(z)`: its product with the
-`w`-expansion is `-1`. -/
+/-- The Laurent expansion of the coordinate function $`y` is $`-1 / w(z)`: its product with the
+$`w`-expansion is $`-1`. -/
 theorem laurentExpansion_root_mul_formalW :
     W.laurentExpansion (AdjoinRoot.root W.toAffine.polynomial) *
       ofPowerSeries ℤ R (formalW W) = -1 := by
   rw [laurentExpansion_root, single_neg, neg_mul, neg_mul, mul_comm,
     formalW_mul_single_mul_invOfUnit_formalU]
 
-/-- The Laurent expansion of the coordinate function `x` is `-z` times that of `y`, that is,
-`x = -z y`. -/
+/-- The Laurent expansion of the coordinate function $`x` is $`-z` times that of $`y`, that is,
+$`x = -z y`. -/
 theorem laurentExpansion_of_X_eq_neg_X_mul_laurentExpansion_root :
     W.laurentExpansion (AdjoinRoot.of W.toAffine.polynomial X) =
       -(ofPowerSeries ℤ R PowerSeries.X *
@@ -168,7 +174,7 @@ theorem laurentExpansion_of_X_eq_neg_X_mul_laurentExpansion_root :
 
 open Affine.CoordinateRing
 
-/-- The weight `2i + 3j` of the monomial `xⁱyʲ`, the order of its pole at infinity. -/
+/-- The weight $`2i + 3j` of the monomial $`x^iy^j`, the order of its pole at infinity. -/
 private abbrev weight (p : ℕ × Fin 2) : ℕ := 2 * p.1 + 3 * (p.2 : ℕ)
 
 -- Distinct monomials `xⁱyʲ` with `j ≤ 1` have distinct weights.
@@ -249,9 +255,9 @@ private theorem weight_le_of_coeff_laurentExpansion_eq_zero {g : W.toAffine.Coor
       (hqmax p' hp').lt_of_ne fun heq ↦ hne (weight_injective heq)
     rw [coeff_laurentExpansion_basisMonomials_of_lt W p' (by omega), mul_zero]
 
-/-- **The pole order at infinity.** The Laurent expansion of a function `g` on the affine
-Weierstrass curve vanishes below `z^(-n)` exactly when `g` is an `R`-linear combination of the
-monomials `xⁱyʲ`, `j ≤ 1`, of weight `2i + 3j ≤ n`. -/
+/-- *The pole order at infinity.* The Laurent expansion of a function {lean}`g` on the affine
+Weierstrass curve vanishes below $`z^{-n}` exactly when {lean}`g` is an {lean}`R`-linear combination
+of the monomials $`x^iy^j`, $`j \le 1`, of weight $`2i + 3j \le n`. -/
 theorem mem_span_basisMonomials_iff_forall_coeff_laurentExpansion_eq_zero
     {g : W.toAffine.CoordinateRing} {n : ℕ} :
     g ∈ Submodule.span R (Affine.CoordinateRing.basisMonomials W.toAffine ''
@@ -299,9 +305,9 @@ private theorem eq_sum_basisMonomials {g : W.toAffine.CoordinateRing} {s : Finse
   conv_lhs => rw [← (Affine.CoordinateRing.basisMonomials W.toAffine).linearCombination_repr g]
   exact Finsupp.sum_of_support_subset _ hs (fun p a ↦ a • _) fun _ _ ↦ zero_smul ..
 
-/-- **A function with a pole of order at most `2` at infinity is `αx + β`.** If the Laurent
-expansion of `g` vanishes below `z⁻²`, then `g = αx + β` for some `β`, where `α` is the
-coefficient of `z⁻²` of the expansion. -/
+/-- *A function with a pole of order at most $`2` at infinity is $`\alpha x + \beta`.* If the
+Laurent expansion of {lean}`g` vanishes below $`z^{-2}`, then $`g = \alpha x + \beta` for some
+$`\beta`, where $`\alpha` is the coefficient of $`z^{-2}` of the expansion. -/
 theorem exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_two
     {g : W.toAffine.CoordinateRing} (h : ∀ m : ℤ, m < -2 → (W.laurentExpansion g).coeff m = 0) :
     ∃ β : R, g = algebraMap R _ ((W.laurentExpansion g).coeff (-2)) *
@@ -325,9 +331,10 @@ theorem exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_two
   rw [hc, Finset.sum_pair (by decide)]
   simp [Algebra.smul_def, add_comm]
 
-/-- **A function with a pole of order at most `3` at infinity is `γy + δx + β`.** If the Laurent
-expansion of `g` vanishes below `z⁻³`, then `g = γy + δx + β` for some `δ` and `β`, where `-γ` is
-the coefficient of `z⁻³` of the expansion. -/
+/-- *A function with a pole of order at most $`3` at infinity is $`\gamma y + \delta x + \beta`.* If
+the Laurent expansion of {lean}`g` vanishes below $`z^{-3}`, then $`g = \gamma y + \delta x + \beta`
+for some $`\delta` and $`\beta`, where $`-\gamma` is the coefficient of $`z^{-3}` of the expansion.
+-/
 theorem exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_three
     {g : W.toAffine.CoordinateRing} (h : ∀ m : ℤ, m < -3 → (W.laurentExpansion g).coeff m = 0) :
     ∃ δ β : R, g = algebraMap R _ (-(W.laurentExpansion g).coeff (-3)) *
@@ -353,8 +360,8 @@ theorem exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_three
   simp [Algebra.smul_def]
   ring
 
-/-- **A function with no pole at infinity is constant.** If the Laurent expansion of `g` has no
-negative powers of `z`, then `g` is a constant `β`. -/
+/-- *A function with no pole at infinity is constant.* If the Laurent expansion of {lean}`g` has no
+negative powers of $`z`, then {lean}`g` is a constant $`\beta`. -/
 theorem exists_eq_algebraMap_of_coeff_laurentExpansion_eq_zero_of_neg
     {g : W.toAffine.CoordinateRing} (h : ∀ m : ℤ, m < 0 → (W.laurentExpansion g).coeff m = 0) :
     ∃ β : R, g = algebraMap R _ β := by

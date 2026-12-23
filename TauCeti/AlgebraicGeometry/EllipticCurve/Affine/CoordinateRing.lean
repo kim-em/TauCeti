@@ -10,72 +10,87 @@ public import Mathlib.RingTheory.Trace.Defs
 import Mathlib.RingTheory.Polynomial.IsIntegral
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Finrank
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate ring of an elliptic curve is a Dedekind domain
 
-For a Weierstrass curve `W` over a field `F` the coordinate ring `F[W] = F[X, Y]/(W(X, Y))` is a
-free `F[X]`-module of rank two, so it is noetherian of dimension at most one for free. The content
-of this file is the remaining, and only nontrivial, Dedekind axiom: `F[W]` is **integrally closed**
-whenever `W` is elliptic.
+For a Weierstrass curve $`W` over a field $`F` the coordinate ring $`F[W] = F[X, Y]/(W(X, Y))` is a
+free $`F[X]`-module of rank two, so it is noetherian of dimension at most one for free. The content
+of this file is the remaining, and only nontrivial, Dedekind axiom: $`F[W]` is *integrally closed*
+whenever $`W` is elliptic.
 
 The proof is the quadratic-extension calculation, run at one prime at a time. Writing
-`s = a₁X + a₃` and `c = X³ + a₂X² + a₄X + a₆`, the coordinate ring carries the conjugation
-`y ↦ -y - s` — the coordinate-ring form of Mathlib's `WeierstrassCurve.Affine.negY` — and an
-element `z` of the function field integral over `F[X]` may be written `(p + qy)/d`. Its trace
-`(2p - qs)/d` and its norm `(p² - pqs - q²c)/d²` again lie in `F(X)` and are again integral, so
-`F[X]` being integrally closed forces `d ∣ 2p - qs` and `d² ∣ p² - pqs - q²c`. That divisibility
-input alone forces `d ∣ p` and `d ∣ q`, which says exactly `z ∈ F[W]`.
+$`s = a_1X + a_3` and $`c = X^3 + a_2X^2 + a_4X + a_6`, the coordinate ring carries the conjugation
+$`y \mapsto -y - s` — the coordinate-ring form of Mathlib's {name}`WeierstrassCurve.Affine.negY` —
+and an element $`z` of the function field integral over $`F[X]` may be written $`(p + qy)/d`. Its
+trace $`(2p - qs)/d` and its norm $`(p^2 - pqs - q^2c)/d^2` again lie in $`F(X)` and are again
+integral, so $`F[X]` being integrally closed forces $`d \mid 2p - qs` and
+$`d^2 \mid p^2 - pqs - q^2c`. That divisibility input alone forces $`d \mid p` and $`d \mid q`,
+which says exactly $`z \in F[W]`.
 
 The last step is where the curve enters, and it is a genuine use of nonsingularity rather than a
-discriminant computation, so no characteristic is special. Suppose a prime `π` divides `d` but not
-`q`, and let `k = F[X]/(π)`. Choosing `g` with `p ≡ gq` modulo `π`, the two divisibilities say that
-`π²` divides `H = g² - gs - c` and that `π` divides `2g - s`. Then `π ∣ H` and `π ∣ H'`, and
-reading `H' = g'(2g - s) - a₁g - c'` modulo `π` turns those into
+discriminant computation, so no characteristic is special. Suppose a prime $`\pi` divides $`d` but
+not $`q`, and let $`k = F[X]/(\pi)`. Choosing $`g` with $`p \equiv gq` modulo $`\pi`, the two
+divisibilities say that $`\pi^2` divides $`H = g^2 - gs - c` and that $`\pi` divides $`2g - s`. Then
+$`\pi \mid H` and $`\pi \mid H'`, and reading $`H' = g'(2g - s) - a_1g - c'` modulo $`\pi` turns
+those into
 
-* `(x₀, β)` lies on `W` over `k`, where `x₀` is the image of `X` and `β` the image of `-g`;
-* `W_Y(x₀, β) = 2β + a₁x₀ + a₃ = 0`, which is `π ∣ 2g - s`;
-* `W_X(x₀, β) = a₁β - (3x₀² + 2a₂x₀ + a₄) = 0`, which is `π ∣ a₁g + c'`.
+* $`(x_0, \beta)` lies on $`W` over $`k`, where $`x_0` is the image of $`X` and $`\beta` the image
+  of $`-g`;
+* $`W_Y(x_0, \beta) = 2\beta + a_1x_0 + a_3 = 0`, which is $`\pi \mid 2g - s`;
+* $`W_X(x_0, \beta) = a_1\beta - (3x_0^2 + 2a_2x_0 + a_4) = 0`, which is $`\pi \mid a_1g + c'`.
 
 That is a singular point of an elliptic curve, which is absurd. The argument is uniform in the
-characteristic, unlike the familiar route through `Squarefree (4X³ + b₂X² + 2b₄X + b₆)`: in
-characteristic two that polynomial is the square `(a₁X + a₃)²`.
+characteristic, unlike the familiar route through
+$`\operatorname{Squarefree}(4X^3 + b_2X^2 + 2b_4X + b_6)`: in characteristic two that polynomial is
+the square $`(a_1X + a_3)^2`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.CoordinateRing.conj`: the conjugation involution of `R[W]` over
-  `R[X]`, sending `y` to `-y - (a₁X + a₃)`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.conj`: the conjugation involution of $`R[W]` over
+  $`R[X]`, sending $`y` to $`-y - (a_1X + a_3)`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.CoordinateRing.mul_conj`: `x * conj x` is the norm of `x`.
-* `WeierstrassCurve.Affine.CoordinateRing.add_conj`: `x + conj x` is the trace of `x`.
-* `WeierstrassCurve.Affine.CoordinateRing.trace_smul_basis`: the trace on the basis `{1, Y}`.
-* `WeierstrassCurve.Affine.isIntegralClosure_coordinateRing`: the coordinate ring of an elliptic
-  curve over a field is the integral closure of `F[X]` in the function field.
-* `WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`: the coordinate ring of an
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.mul_conj`: $`x \cdot \operatorname{conj}(x)` is
+  the norm of $`x`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.add_conj`: $`x + \operatorname{conj}(x)` is the
+  trace of $`x`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.trace_smul_basis`: the trace on the basis
+  $`\{1, Y\}`.
+* {forward}`WeierstrassCurve.Affine.isIntegralClosure_coordinateRing`: the coordinate ring of an
+  elliptic curve over a field is the integral closure of $`F[X]` in the function field.
+* {forward}`WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`: the coordinate ring of an
   elliptic curve over a field is integrally closed.
-* `WeierstrassCurve.Affine.isDedekindDomain_coordinateRing_of_isIntegrallyClosed`: an integrally
-  closed coordinate ring is a Dedekind domain.
-* `WeierstrassCurve.Affine.isDedekindDomain_coordinateRing`: the coordinate ring of an elliptic
-  curve over a field is a Dedekind domain.
+* {forward}`WeierstrassCurve.Affine.isDedekindDomain_coordinateRing_of_isIntegrallyClosed`: an
+  integrally closed coordinate ring is a Dedekind domain.
+* {forward}`WeierstrassCurve.Affine.isDedekindDomain_coordinateRing`: the coordinate ring of an
+  elliptic curve over a field is a Dedekind domain.
 
-The three statements about an elliptic curve are instances, so `[W.IsElliptic]` alone supplies
-them. Integral closedness is the normality input to the induced map on points
-`Isogeny.toPointHom`, and the Dedekind property is what identifies the affine places of the
-function field with the maximal ideals of the coordinate ring.
+The three statements about an elliptic curve are instances, so an instance of
+{name}`WeierstrassCurve.IsElliptic` for $`W` alone supplies them. Integral closedness is the
+normality input to the induced map on points
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Basic")}`WeierstrassCurve.Isogeny.toPointHom`,
+and the Dedekind property is what identifies the affine places of the function field with the
+maximal ideals of the coordinate ring.
 
 ## Provenance
 
-Not ported; these are direct proofs. Mathlib knows the coordinate ring, its `R[X]`-basis `{1, Y}`
-and the norm of `p • 1 + q • Y` (`WeierstrassCurve.Affine.CoordinateRing.norm_smul_basis`), all of
-which are used here, but has no normality or Dedekind statement about it. The trace calculation
-follows the basis computation in `CoordinateRing.norm_smul_basis`.
+Not ported; these are direct proofs. Mathlib knows the coordinate ring, its $`R[X]`-basis
+$`\{1, Y\}` and the norm of $`p \cdot 1 + q \cdot Y`
+({name}`WeierstrassCurve.Affine.CoordinateRing.norm_smul_basis`), all of which are used here, but
+has no normality or Dedekind statement about it. The trace calculation follows the basis computation
+in
+{name (full := WeierstrassCurve.Affine.CoordinateRing.norm_smul_basis)}`CoordinateRing.norm_smul_basis`.
 
-`isDedekindDomain_coordinateRing_of_isIntegrallyClosed` asks normality and nothing else because
-the coordinate ring is module-finite over `F[X]`, which carries Noetherianity and dimension at
-most one across; for an elliptic curve `isIntegrallyClosed_coordinateRing` then supplies the
-normality.
+{forward (full := WeierstrassCurve.Affine.isDedekindDomain_coordinateRing_of_isIntegrallyClosed)}`isDedekindDomain_coordinateRing_of_isIntegrallyClosed`
+asks normality and nothing else because the coordinate ring is module-finite over $`F[X]`, which
+carries Noetherianity and dimension at most one across; for an elliptic curve
+{forward (full := WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing)}`isIntegrallyClosed_coordinateRing`
+then supplies the normality.
 -/
 
 public section
@@ -92,20 +107,20 @@ namespace CoordinateRing
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve.Affine R)
 
-/-- Substituting `-Y - (a₁X + a₃)` for `Y` leaves the Weierstrass polynomial unchanged: the two
-roots of `W(X, ·)` are `y` and its conjugate `-y - (a₁X + a₃)`. -/
+/-- Substituting $`-Y - (a_1X + a_3)` for $`Y` leaves the Weierstrass polynomial unchanged: the two
+roots of $`W(X, \cdot)` are $`y` and its conjugate $`-y - (a_1X + a_3)`. -/
 lemma eval₂_negPolynomial_polynomial :
     W.polynomial.eval₂ (C : R[X] →+* R[X][Y]) W.negPolynomial = W.polynomial := by
   rw [polynomial, negPolynomial]
   simp only [eval₂_add, eval₂_sub, eval₂_mul, eval₂_pow, eval₂_C, eval₂_X]
   ring1
 
-/-- **The class of a constant polynomial is its image under `algebraMap`.** `AdjoinRoot.mk_C` in
-the `algebraMap` spelling that rewriting wants.
+/-- *The class of a constant polynomial is its image under {name}`algebraMap`.*
+{name}`AdjoinRoot.mk_C` in the {name}`algebraMap` spelling that rewriting wants.
 
 Public because it is the canonical form of an identity that consumers otherwise re-prove: it is
-the coordinate-ring half of every `mk W (C p)` computation, and composing it with
-`IsScalarTower.algebraMap_apply` carries the class all the way into the function field. -/
+the coordinate-ring half of every $`\operatorname{mk}(W, C(p))` computation, and composing it with
+{name}`IsScalarTower.algebraMap_apply` carries the class all the way into the function field. -/
 lemma mk_C_eq_algebraMap (r : R[X]) :
     mk W (C r) = algebraMap R[X] W.CoordinateRing r := by
   simp [AdjoinRoot.algebraMap_eq]
@@ -140,9 +155,9 @@ private lemma conjHom_conjHom (x : W.CoordinateRing) : conjHom W (conjHom W x) =
     ring
   exact DFunLike.congr_fun h x
 
-/-- The conjugation involution of the coordinate ring `R[W]` over `R[X]`, sending `y` to
-`-y - (a₁X + a₃)`. It is the coordinate-ring form of `WeierstrassCurve.Affine.negY`: the pullback
-of the involution `(x, y) ↦ (x, -y - a₁x - a₃)` of the curve. -/
+/-- The conjugation involution of the coordinate ring $`R[W]` over $`R[X]`, sending $`y` to
+$`-y - (a_1X + a_3)`. It is the coordinate-ring form of {name}`WeierstrassCurve.Affine.negY`: the
+pullback of the involution $`(x, y) \mapsto (x, -y - a_1x - a_3)` of the curve. -/
 noncomputable def conj : W.CoordinateRing ≃ₐ[R[X]] W.CoordinateRing :=
   AlgEquiv.ofAlgHom (conjHom W) (conjHom W)
     (AlgHom.ext fun x => conjHom_conjHom W x) (AlgHom.ext fun x => conjHom_conjHom W x)
@@ -150,12 +165,12 @@ noncomputable def conj : W.CoordinateRing ≃ₐ[R[X]] W.CoordinateRing :=
 private lemma conj_apply (x : W.CoordinateRing) : conj W x = conjHom W x := by
   simp only [conj, AlgEquiv.ofAlgHom_apply]
 
-/-- Conjugation sends the coordinate `y` to `-y - (a₁X + a₃)`. -/
+/-- Conjugation sends the coordinate $`y` to $`-y - (a_1X + a_3)`. -/
 @[simp]
 lemma conj_mk_Y : conj W (AdjoinRoot.root W.polynomial) = mk W W.negPolynomial := by
   rw [conj_apply, conjHom_mk_Y]
 
-/-- Conjugation fixes the coefficient ring `R[X]`. -/
+/-- Conjugation fixes the coefficient ring $`R[X]`. -/
 @[simp]
 lemma conj_mk_C (r : R[X]) : conj W (AdjoinRoot.of W.polynomial r) = mk W (C r) := by
   rw [conj_apply, conjHom_mk_C]
@@ -165,15 +180,15 @@ lemma conj_mk_C (r : R[X]) : conj W (AdjoinRoot.of W.polynomial r) = mk W (C r) 
 lemma conj_conj (x : W.CoordinateRing) : conj W (conj W x) = x := by
   simpa only [conj_apply] using conjHom_conjHom W x
 
-/-- In the basis `{1, Y}`, conjugation sends the element with coordinates `(p, q)` to the
-polynomial representative `p + q * W.negPolynomial`. -/
+/-- In the basis $`\{1, Y\}`, conjugation sends the element with coordinates $`(p, q)` to the
+polynomial representative {lean}`C p + C q * W.negPolynomial`. -/
 lemma conj_smul_basis (p q : R[X]) :
     conj W (p • (1 : W.CoordinateRing) + q • mk W Y) =
       mk W (C p + C q * W.negPolynomial) := by
   rw [smul_mk_eq_mk]
   simp only [map_add, map_mul, AdjoinRoot.mk_C, AdjoinRoot.mk_X, conj_mk_C, conj_mk_Y]
 
-/-- The trace of an element with coordinates `(p, q)` in the basis `{1, Y}`. -/
+/-- The trace of an element with coordinates $`(p, q)` in the basis $`\{1, Y\}`. -/
 lemma trace_smul_basis (p q : R[X]) :
     Algebra.trace R[X] W.CoordinateRing (p • (1 : W.CoordinateRing) + q • mk W Y) =
       2 * p - q * (C W.a₁ * X + C W.a₃) := by
@@ -209,13 +224,13 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve.Affine R)
 
-/-- **The `X`-derivative vanishes as well.** Write `H = g² - gs - c` for the Weierstrass polynomial
-read at `Y = -g`. A square divisor of `H` divides its derivative, and that derivative splits as
-`H' = g'(2g - s) - (a₁g + c')`, so a divisor of `2g - s` is left dividing `a₁g + c'`. Modulo `π`
-this says `W_X` vanishes at the point once `W_Y` does.
+/-- *The {name}`X`-derivative vanishes as well.* Write $`H = g^2 - gs - c` for the Weierstrass
+polynomial read at $`Y = -g`. A square divisor of $`H` divides its derivative, and that derivative
+splits as $`H' = g'(2g - s) - (a_1g + c')`, so a divisor of $`2g - s` is left dividing $`a_1g + c'`.
+Modulo {lean}`π` this says $`W_X` vanishes at the point once $`W_Y` does.
 
-Neither primality of `π` nor any field structure is used: this is the chain rule and
-`Polynomial.pow_sub_one_dvd_derivative_of_pow_dvd`. -/
+Neither primality of {lean}`π` nor any field structure is used: this is the chain rule and
+{name}`Polynomial.pow_sub_one_dvd_derivative_of_pow_dvd`. -/
 private theorem dvd_a₁_mul_add_of_dvd_two_mul_sub_of_sq_dvd
     {π g : R[X]}
     (hs : π ∣ 2 * g - (C W.a₁ * X + C W.a₃))
@@ -235,20 +250,22 @@ private theorem dvd_a₁_mul_add_of_dvd_two_mul_sub_of_sq_dvd
     simpa using Polynomial.pow_sub_one_dvd_derivative_of_pow_dvd hsq
   simpa using dvd_sub (hs.mul_left (derivative g)) hd'
 
-/-- **No non-unit square divides `H = g² - gs - c` once the non-unit divides `2g - s`.** This is
+/-- *No non-unit square divides $`H = g^2 - gs - c` once the non-unit divides $`2g - s`.* This is
 where the curve enters, and it is the one step that uses ellipticity. In the nonzero quotient ring
-`k = R[X]/(π)` the three divisibilities say that `(x₀, β)` lies on `W` over `k`, with `x₀` the
-image of `X` and `β` that of `-g`, and that both partial derivatives vanish there:
+$`k = R[X]/(\pi)` the three divisibilities say that $`(x_0, \beta)` lies on {lean}`W` over $`k`,
+with $`x_0` the image of {name}`X` and $`\beta` that of $`-g`, and that both partial derivatives
+vanish there:
 
-* `π ∣ H` gives the equation of `W`;
-* `π ∣ 2g - s` gives `W_Y(x₀, β) = 2β + a₁x₀ + a₃ = 0`;
-* `π ∣ a₁g + c'` gives `W_X(x₀, β) = a₁β - (3x₀² + 2a₂x₀ + a₄) = 0`; this is the third divisibility
-  and it comes from the other two, by `dvd_a₁_mul_add_of_dvd_two_mul_sub_of_sq_dvd`.
+* $`\pi \mid H` gives the equation of {lean}`W`;
+* $`\pi \mid 2g - s` gives $`W_Y(x_0, \beta) = 2\beta + a_1x_0 + a_3 = 0`;
+* $`\pi \mid a_1g + c'` gives $`W_X(x_0, \beta) = a_1\beta - (3x_0^2 + 2a_2x_0 + a_4) = 0`; this is
+  the third divisibility and it comes from the other two, by
+  {name}`dvd_a₁_mul_add_of_dvd_two_mul_sub_of_sq_dvd`.
 
-That is a singular point of an elliptic curve. The argument is uniform in the characteristic,
-unlike the route through `Squarefree (4X³ + b₂X² + 2b₄X + b₆)`, and needs no primality of `π` and
-no field structure on `k`: nonsingularity of every point of an elliptic curve holds over any
-nonzero commutative ring. -/
+That is a singular point of an elliptic curve. The argument is uniform in the characteristic, unlike
+the route through $`\operatorname{Squarefree}(4X^3 + b_2X^2 + 2b_4X + b_6)`, and needs no primality
+of {lean}`π` and no field structure on $`k`: nonsingularity of every point of an elliptic curve
+holds over any nonzero commutative ring. -/
 private theorem not_sq_dvd_of_dvd_two_mul_sub
     [W.IsElliptic] {π g : R[X]} (hπ : ¬IsUnit π)
     (hs : π ∣ 2 * g - (C W.a₁ * X + C W.a₃)) :
@@ -284,12 +301,13 @@ section Field
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
-/-- **Away from `q`, the pair `(p, q)` collapses to a single `g`.** A prime not dividing `q` is
-invertible in the residue field, so `p ≡ gq` modulo `π` for some `g`; substituting that into the
-trace and norm divisibilities and cancelling the factors of `q` — legitimate since `π` is prime
-and misses `q` — leaves the same two divisibilities for the pair `(g, 1)`.
+/-- *Away from {lean}`q`, the pair $`(p, q)` collapses to a single $`g`.* A prime not dividing
+{lean}`q` is invertible in the residue field, so $`p \equiv gq` modulo {lean}`π` for some $`g`;
+substituting that into the trace and norm divisibilities and cancelling the factors of {lean}`q` —
+legitimate since {lean}`π` is prime and misses {lean}`q` — leaves the same two divisibilities for
+the pair $`(g, 1)`.
 
-This step is pure divisibility bookkeeping: the curve is not used, and `W` need not be
+This step is pure divisibility bookkeeping: the curve is not used, and {lean}`W` need not be
 elliptic. -/
 private theorem exists_dvd_two_mul_sub_and_sq_dvd_of_not_dvd
     {π p q : F[X]} (hπ : Prime π)
@@ -318,9 +336,9 @@ private theorem exists_dvd_two_mul_sub_and_sq_dvd_of_not_dvd
     linear_combination hn₁ -
       (p + g * q + π * p₁ - q * (C W.a₁ * X + C W.a₃)) * hp₁ - π * p₁ * q * hf⟩
 
-/-- Over a field, a prime dividing the trace `2p - qs` and whose square divides the norm
-`p² - pqs - q²c` divides both `p` and `q`. This is where the curve enters: the alternative is a
-singular point of `W` over the residue field of the prime. -/
+/-- Over a field, a prime dividing the trace $`2p - qs` and whose square divides the norm
+$`p^2 - pqs - q^2c` divides both {lean}`p` and {lean}`q`. This is where the curve enters: the
+alternative is a singular point of {lean}`W` over the residue field of the prime. -/
 private theorem dvd_and_dvd_of_prime
     [W.IsElliptic] {π p q : F[X]} (hπ : Prime π)
     (ht : π ∣ 2 * p - q * (C W.a₁ * X + C W.a₃))
@@ -382,14 +400,14 @@ open TauCeti (dvd_of_isIntegral_div)
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve.Affine R)
 
-/-- The conjugation involution of the total fraction ring of `R[W]` over `R[X]`. -/
+/-- The conjugation involution of the total fraction ring of $`R[W]` over $`R[X]`. -/
 private noncomputable def conjFunctionField :
     W.FunctionField ≃ₐ[R[X]] W.FunctionField :=
   IsFractionRing.algEquivOfAlgEquiv (CoordinateRing.conj W)
 
 variable [IsDomain R]
 
-/-- Conjugation moves only the numerator of `b / d`, because it fixes `R[X]`. -/
+/-- Conjugation moves only the numerator of $`b / d`, because it fixes $`R[X]`. -/
 private theorem conjFunctionField_apply_div
     (b : W.CoordinateRing) (d : R[X]) :
     conjFunctionField W (algebraMap W.CoordinateRing W.FunctionField b /
@@ -402,12 +420,13 @@ private theorem conjFunctionField_apply_div
 
 variable [IsIntegrallyClosed R]
 
-/-- **The trace of an integral quotient is divisible by the denominator.** For `w = b / d` with `b`
-in the coordinate ring and `d` in `R[X]`, writing `b = p + q Y` in the basis, the trace of `w` is
-`w + σw = (2p - q(a₁X + a₃)) / d`, whose numerator is the trace of `b`. Both summands are integral
-over `R[X]`, hence so is the quotient, and that forces `d ∣ 2p - q(a₁X + a₃)`.
+/-- *The trace of an integral quotient is divisible by the denominator.* For $`w = b / d` with
+{lean}`b` in the coordinate ring and {lean}`d` in $`R[X]`, writing $`b = p + qY` in the basis, the
+trace of $`w` is $`w + \sigma w = (2p - q(a_1X + a_3)) / d`, whose numerator is the trace of
+{lean}`b`. Both summands are integral over $`R[X]`, hence so is the quotient, and that forces
+$`d \mid 2p - q(a_1X + a_3)`.
 
-Ellipticity of `W` is not needed here, and is not assumed. -/
+Ellipticity of {lean}`W` is not needed here, and is not assumed. -/
 private theorem dvd_trace_of_isIntegral_div
     {b : W.CoordinateRing} {d p q : R[X]}
     (hd0 : d ≠ 0) (hpq : p • (1 : W.CoordinateRing) + q • CoordinateRing.mk W Y = b)
@@ -427,12 +446,13 @@ private theorem dvd_trace_of_isIntegral_div
   exact hz.add (hz.map (conjFunctionField W : W.FunctionField →ₐ[R[X]]
       W.FunctionField))
 
-/-- **The norm of an integral quotient is divisible by the square of the denominator.** The
-companion of `dvd_trace_of_isIntegral_div`: the norm of `w = b / d` is
-`w · σw = Norm(b) / d²`, and `Norm(b)` is `p² - pq(a₁X + a₃) - q²(X³ + a₂X² + a₄X + a₆)` in the
-basis. Integrality of that product forces `d² ∣ Norm(b)`.
+/-- *The norm of an integral quotient is divisible by the square of the denominator.* The companion
+of {name}`dvd_trace_of_isIntegral_div`: the norm of $`w = b / d` is
+$`w \cdot \sigma w = \operatorname{Norm}(b) / d^2`, and $`\operatorname{Norm}(b)` is
+$`p^2 - pq(a_1X + a_3) - q^2(X^3 + a_2X^2 + a_4X + a_6)` in the basis. Integrality of that product
+forces $`d^2 \mid \operatorname{Norm}(b)`.
 
-Ellipticity of `W` is not needed here either. -/
+Ellipticity of {lean}`W` is not needed here either. -/
 private theorem sq_dvd_norm_of_isIntegral_div
     {b : W.CoordinateRing} {d p q : R[X]}
     (hd0 : d ≠ 0) (hpq : p • (1 : W.CoordinateRing) + q • CoordinateRing.mk W Y = b)
@@ -465,7 +485,7 @@ section IntegrallyClosed
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
-/-- Every element of the function field of an elliptic curve that is integral over `F[X]` already
+/-- Every element of the function field of an elliptic curve that is integral over $`F[X]` already
 lies in the coordinate ring. -/
 private theorem exists_algebraMap_eq
     [W.IsElliptic] {z : W.FunctionField}
@@ -499,9 +519,9 @@ private theorem exists_algebraMap_eq
   ring1
 
 variable {W} in
-/-- **The coordinate ring of an elliptic curve is the integral closure of `F[X]` in its function
-field.** An element of `F(W)` integral over `F[X]` lies in `F[W]`, and conversely every element of
-`F[W]` is integral over `F[X]`, since `F[W]` is a finite `F[X]`-module. -/
+/-- *The coordinate ring of an elliptic curve is the integral closure of $`F[X]` in its function
+field.* An element of $`F(W)` integral over $`F[X]` lies in $`F[W]`, and conversely every element of
+$`F[W]` is integral over $`F[X]`, since $`F[W]` is a finite $`F[X]`-module. -/
 instance isIntegralClosure_coordinateRing [W.IsElliptic] :
     IsIntegralClosure W.CoordinateRing F[X] W.FunctionField where
   algebraMap_injective := FaithfulSMul.algebraMap_injective _ _
@@ -511,7 +531,7 @@ instance isIntegralClosure_coordinateRing [W.IsElliptic] :
       exact (Algebra.IsIntegral.isIntegral b).algebraMap⟩
 
 variable {W} in
-/-- **The coordinate ring of an elliptic curve is integrally closed.** This is the normality half
+/-- *The coordinate ring of an elliptic curve is integrally closed.* This is the normality half
 of the statement that it is a Dedekind domain, and the input that the induced map on points of an
 isogeny consumes. -/
 instance isIntegrallyClosed_coordinateRing [W.IsElliptic] : IsIntegrallyClosed W.CoordinateRing :=
@@ -519,7 +539,7 @@ instance isIntegrallyClosed_coordinateRing [W.IsElliptic] : IsIntegrallyClosed W
     (B := W.FunctionField)
   IsIntegrallyClosed.of_isIntegrallyClosedIn W.CoordinateRing W.FunctionField
 
-/-- **An integrally closed coordinate ring is a Dedekind domain.** -/
+/-- *An integrally closed coordinate ring is a Dedekind domain.* -/
 theorem isDedekindDomain_coordinateRing_of_isIntegrallyClosed
     [IsIntegrallyClosed W.CoordinateRing] : IsDedekindDomain W.CoordinateRing := by
   -- Noetherianity and dimension at most one are inherited from `F[X]`, over which the coordinate
@@ -528,7 +548,7 @@ theorem isDedekindDomain_coordinateRing_of_isIntegrallyClosed
   exact { __ := Ring.DimensionLEOne.of_isIntegral F[X] W.CoordinateRing }
 
 variable {W} in
-/-- **The coordinate ring of an elliptic curve is a Dedekind domain.** -/
+/-- *The coordinate ring of an elliptic curve is a Dedekind domain.* -/
 instance isDedekindDomain_coordinateRing [W.IsElliptic] : IsDedekindDomain W.CoordinateRing :=
   isDedekindDomain_coordinateRing_of_isIntegrallyClosed W
 

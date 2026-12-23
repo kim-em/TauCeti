@@ -24,55 +24,61 @@ import TauCeti.GroupTheory.Index.NSmul
 import TauCeti.Algebra.Group.Subgroup.Ker
 -- Proof-only: `#(𝒪[ℚ_p] ⧸ n 𝒪[ℚ_p]) = p ^ v_p(n)`.
 import TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The index of `n E(K)` over a nonarchimedean local field
+# The index of $`n E(K)` over a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field with valuation ring `𝒪[K]`, and let `E` be an elliptic
-curve over `K`. For a natural number `n` nonzero in `K`,
+Let $`K` be a nonarchimedean local field with valuation ring $`\mathcal{O}[K]`, and let $`E` be an
+elliptic curve over $`K`. For a natural number $`n` nonzero in $`K`,
 
-`#(E(K) ⧸ n E(K)) = #E(K)[n] · #(𝒪[K] ⧸ n 𝒪[K])`,
+$`\#(E(K) / n E(K)) = \#E(K)[n] \cdot \#(\mathcal{O}[K] / n \mathcal{O}[K])`,
 
-and for a morphism `f : E₁ → E₂` over `K` whose degree `n` is nonzero in `K`, the local
-cokernel/kernel ratios of `f` and of its dual `f̂` multiply to the same factor:
+and for a morphism $`f : E_1 \to E_2` over $`K` whose degree $`n` is nonzero in $`K`, the local
+cokernel/kernel ratios of $`f` and of its dual $`\hat{f}` multiply to the same factor:
 
-`#(E₂(K) ⧸ f E₁(K)) · #(E₁(K) ⧸ f̂ E₂(K)) = #E₁(K)[f] · #E₂(K)[f̂] · #(𝒪[K] ⧸ n 𝒪[K])`.
+$`\#(E_2(K) / f E_1(K)) \cdot \#(E_1(K) / \hat{f} E_2(K)) = \#E_1(K)[f] \cdot \#E_2(K)[\hat{f}] \cdot \#(\mathcal{O}[K] / n \mathcal{O}[K])`.
 
-The last factor is the inverse of the normalized absolute value of `n`
-(`TauCeti.natCard_quotient_span_natCast`). Both identities are already known over the completion
-`F_u` of the fraction field of a Dedekind domain at a height-one prime with finite residue field
-(`WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul`). A nonarchimedean local field is
-such a completion of itself, at the maximal ideal of `𝒪[K]`
-(`TauCeti.bijective_algebraMap_adicCompletion_maximalPrime`), and the points of `E` move along
-that identification (`WeierstrassCurve.Affine.Point.mapAlongAddEquiv`). This puts the local
-factors of Cassels' comparison of the Selmer groups of an isogeny and of its dual in the setting of
-local Tate duality, which is stated over nonarchimedean local fields.
+The last factor is the inverse of the normalized absolute value of $`n`
+({name}`TauCeti.natCard_quotient_span_natCast`). Both identities are already known over the
+completion $`F_u` of the fraction field of a Dedekind domain at a height-one prime with finite
+residue field ({name}`WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul`). A
+nonarchimedean local field is such a completion of itself, at the maximal ideal of $`\mathcal{O}[K]`
+({name}`TauCeti.bijective_algebraMap_adicCompletion_maximalPrime`), and the points of $`E` move
+along that identification ({name}`WeierstrassCurve.Affine.Point.mapAlongAddEquiv`). This puts the
+local factors of Cassels' comparison of the Selmer groups of an isogeny and of its dual in the
+setting of local Tate duality, which is stated over nonarchimedean local fields.
 
-Over `ℚ_p` the last factor is `p ^ v_p(n)`, so the ratio `#(E(ℚ_p) ⧸ 2 E(ℚ_p)) / #E(ℚ_p)[2]` is
-`1` for odd `p` and `2` for `p = 2`. These are the local factors at the finite places in the
-computation of the average size of the `2`-Selmer group of elliptic curves over `ℚ`.
+Over $`\mathbb{Q}_p` the last factor is $`p^v_p(n)`, so the ratio
+$`\#(E(\mathbb{Q}_p) \mathbin{/} 2 E(\mathbb{Q}_p)) \,/\, \#E(\mathbb{Q}_p)[2]` is $`1` for odd $`p`
+and $`2` for $`p = 2`. These are the local factors at the finite places in the computation of the
+average size of the $`2`-Selmer group of elliptic curves over $`\mathbb{Q}`.
 
 ## Main results
 
-* `WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul_of_localField`: the index of
-  `n E(K)` is `#E(K)[n] · #(𝒪[K] ⧸ n 𝒪[K])`.
-* `WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_of_localField`: when `(n : 𝓀[K]) ≠ 0`,
-  the index of `n E(K)` is `#E(K)[n]`.
-* `WeierstrassCurve.finiteIndex_range_nsmul_of_localField`: `n E(K)` has finite index.
-* `WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul_pow_multiplicity`: over `ℚ_p`, the
-  index of `n E(ℚ_p)` is `#E(ℚ_p)[n] · p ^ v_p(n)`.
-* `WeierstrassCurve.index_range_nsmul_two_eq_natCard_torsionBy_mul_two`: the local two-descent
-  index at `2`, `#(E(ℚ_2) ⧸ 2 E(ℚ_2)) = #E(ℚ_2)[2] · 2`.
-* `index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul_of_localField`, in the
-  namespace `TauCeti.Isogeny.Hom`: the cokernel/kernel ratios of `f` and `f̂` multiply to
-  `#(𝒪[K] ⧸ deg f · 𝒪[K])`.
-* `index_range_eq_card_ker_of_isElliptic_integralModel_of_localField`, in the namespace
-  `TauCeti.Isogeny.Hom`: when the displayed equations `W₁` and `W₂` are integral over `𝒪[K]`
-  with unit discriminant and `(f.degree : 𝓀[K]) ≠ 0`, `#(E₂(K) ⧸ f E₁(K)) = #E₁(K)[f]`.
+* {forward}`WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul_of_localField`: the index of
+  $`n E(K)` is $`\#E(K)[n] \cdot \#(\mathcal{O}[K] / n \mathcal{O}[K])`.
+* {forward}`WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_of_localField`: when
+  $`(n : \mathcal{k}[K]) \ne 0`, the index of $`n E(K)` is $`\#E(K)[n]`.
+* {forward}`WeierstrassCurve.finiteIndex_range_nsmul_of_localField`: $`n E(K)` has finite index.
+* {forward}`WeierstrassCurve.index_range_nsmul_eq_natCard_torsionBy_mul_pow_multiplicity`: over
+  $`\mathbb{Q}_p`, the index of $`n E(\mathbb{Q}_p)` is $`\#E(\mathbb{Q}_p)[n] \cdot p^{v_p(n)}`.
+* {forward}`WeierstrassCurve.index_range_nsmul_two_eq_natCard_torsionBy_mul_two`: the local
+  two-descent index at $`2`,
+  $`\#(E(\mathbb{Q}_2) / 2 E(\mathbb{Q}_2)) = \#E(\mathbb{Q}_2)[2] \cdot 2`.
+* {forward (full := TauCeti.Isogeny.Hom.index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul_of_localField)}`index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul_of_localField`,
+  in the namespace {name}`TauCeti.Isogeny.Hom`: the cokernel/kernel ratios of $`f` and $`\hat{f}`
+  multiply to $`\#(\mathcal{O}[K] / \deg f \cdot \mathcal{O}[K])`.
+* {forward (full := TauCeti.Isogeny.Hom.index_range_eq_card_ker_of_isElliptic_integralModel_of_localField)}`index_range_eq_card_ker_of_isElliptic_integralModel_of_localField`,
+  in the namespace {name}`TauCeti.Isogeny.Hom`: when the displayed equations $`W_1` and $`W_2` are
+  integral over $`\mathcal{O}[K]` with unit discriminant and $`(\deg f : \mathcal{k}[K]) \ne 0`,
+  $`\#(E_2(K) / f E_1(K)) = \#E_1(K)[f]`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.6 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.6 and X.4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
 * M. Bhargava and A. Shankar, *Binary quartic forms having bounded invariants, and the
@@ -88,12 +94,12 @@ namespace WeierstrassCurve
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [DecidableEq K] (W : WeierstrassCurve K) [W.IsElliptic] {n : ℕ}
 
-/-- **The local Kummer index over a nonarchimedean local field**: for an elliptic curve `E` over
-`K` and a natural number `n` nonzero in `K`,
+/-- *The local Kummer index over a nonarchimedean local field*: for an elliptic curve $`E` over
+{lean}`K` and a natural number {lean}`n` nonzero in {lean}`K`,
 
-`#(E(K) ⧸ n E(K)) = #E(K)[n] · #(𝒪[K] ⧸ n 𝒪[K])`.
+$`\#(E(K) / n E(K)) = \#E(K)[n] \cdot \#(\mathcal{O}[K] / n \mathcal{O}[K])`.
 
-The residue characteristic may divide `n`; when it does not, the last factor is `1`. -/
+The residue characteristic may divide {lean}`n`; when it does not, the last factor is $`1`. -/
 theorem index_range_nsmul_eq_natCard_torsionBy_mul_of_localField (hn : (n : K) ≠ 0) :
     (nsmulAddMonoidHom (α := W.toAffine.Point) n).range.index =
       Nat.card (Submodule.torsionBy ℤ W.toAffine.Point n) *
@@ -117,8 +123,9 @@ theorem index_range_nsmul_eq_natCard_torsionBy_mul_of_localField (hn : (n : K) �
   refine congrArg _ (Nat.card_congr (Ideal.quotientEquiv _ _ e ?_).toEquiv).symm
   rw [Ideal.map_span, Set.image_singleton, map_natCast]
 
-/-- **The prime-to-residue-characteristic local Kummer index over a nonarchimedean local field**:
-when `(n : 𝓀[K]) ≠ 0`, the residue-ring factor is `1`, so `#(E(K) ⧸ n E(K)) = #E(K)[n]`. -/
+/-- *The prime-to-residue-characteristic local Kummer index over a nonarchimedean local field*: when
+$`(n : \mathcal{k}[K]) \ne 0`, the residue-ring factor is $`1`, so $`\#(E(K) / n E(K)) = \#E(K)[n]`.
+-/
 theorem index_range_nsmul_eq_natCard_torsionBy_of_localField (hnres : (n : 𝓀[K]) ≠ 0) :
     (nsmulAddMonoidHom (α := W.toAffine.Point) n).range.index =
       Nat.card (Submodule.torsionBy ℤ W.toAffine.Point n) := by
@@ -131,8 +138,8 @@ theorem index_range_nsmul_eq_natCard_torsionBy_of_localField (hnres : (n : 𝓀[
     Nat.card_unique
   rw [W.index_range_nsmul_eq_natCard_torsionBy_mul_of_localField hnK, hcard, mul_one]
 
-/-- **`n E(K)` has finite index in `E(K)`** for an elliptic curve `E` over a nonarchimedean local
-field `K` and a natural number `n` nonzero in `K`. -/
+/-- *$`n E(K)` has finite index in $`E(K)`* for an elliptic curve $`E` over a nonarchimedean local
+field {lean}`K` and a natural number {lean}`n` nonzero in {lean}`K`. -/
 theorem finiteIndex_range_nsmul_of_localField (hn : (n : K) ≠ 0) :
     (nsmulAddMonoidHom (α := W.toAffine.Point) n).range.FiniteIndex := by
   have : Finite (AddSubgroup.torsionBy W.toAffine.Point (n : ℤ)) :=
@@ -147,12 +154,13 @@ section Padic
 variable {p : ℕ} [Fact p.Prime] [DecidableEq ℚ_[p]] (W : WeierstrassCurve ℚ_[p]) [W.IsElliptic]
   {n : ℕ}
 
-/-- **The local Kummer index over `ℚ_p`**: for an elliptic curve `E` over `ℚ_p` and a natural
-number `n ≠ 0`,
+/-- *The local Kummer index over $`\mathbb{Q}_p`*: for an elliptic curve $`E` over $`\mathbb{Q}_p`
+and a natural number $`n \ne 0`,
 
-`#(E(ℚ_p) ⧸ n E(ℚ_p)) = #E(ℚ_p)[n] · p ^ v_p(n)`, with `v_p(n) = multiplicity p n`,
+$`\#(E(\mathbb{Q}_p) / n E(\mathbb{Q}_p)) = \#E(\mathbb{Q}_p)[n] \cdot p^{v_p(n)}`, with
+$`v_p(n) = \operatorname{multiplicity}(p, n)`,
 
-the last factor being the inverse of the `p`-adic absolute value of `n`. -/
+the last factor being the inverse of the {lean}`p`-adic absolute value of {lean}`n`. -/
 theorem index_range_nsmul_eq_natCard_torsionBy_mul_pow_multiplicity (hn : n ≠ 0) :
     (nsmulAddMonoidHom (α := W.toAffine.Point) n).range.index =
       Nat.card (Submodule.torsionBy ℤ W.toAffine.Point n) * p ^ multiplicity p n := by
@@ -162,8 +170,8 @@ theorem index_range_nsmul_eq_natCard_torsionBy_mul_pow_multiplicity (hn : n ≠ 
 
 end Padic
 
-/-- **The local two-descent index at `2`**: for an elliptic curve `E` over `ℚ_2`,
-`#(E(ℚ_2) ⧸ 2 E(ℚ_2)) = #E(ℚ_2)[2] · 2`. -/
+/-- *The local two-descent index at $`2`*: for an elliptic curve $`E` over $`\mathbb{Q}_2`,
+$`\#(E(\mathbb{Q}_2) / 2 E(\mathbb{Q}_2)) = \#E(\mathbb{Q}_2)[2] \cdot 2`. -/
 theorem index_range_nsmul_two_eq_natCard_torsionBy_mul_two [DecidableEq ℚ_[2]]
     (W : WeierstrassCurve ℚ_[2]) [W.IsElliptic] :
     (nsmulAddMonoidHom (α := W.toAffine.Point) 2).range.index =
@@ -179,12 +187,12 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [DecidableEq K]
   {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic] (f : Hom W₁.toAffine W₂.toAffine)
 
-/-- **The local cokernel/kernel ratios of a morphism and of its dual over a nonarchimedean local
-field**: if the degree `n` of `f` is nonzero in `K`, then
+/-- *The local cokernel/kernel ratios of a morphism and of its dual over a nonarchimedean local
+field*: if the degree $`n` of {lean}`f` is nonzero in {lean}`K`, then
 
-`#(E₂(K) ⧸ f E₁(K)) · #(E₁(K) ⧸ f̂ E₂(K)) = #E₁(K)[f] · #E₂(K)[f̂] · #(𝒪[K] ⧸ n 𝒪[K])`,
+$`\#(E_2(K) / f E_1(K)) \cdot \#(E_1(K) / \hat{f} E_2(K)) = \#E_1(K)[f] \cdot \#E_2(K)[\hat{f}] \cdot \#(\mathcal{O}[K] / n \mathcal{O}[K])`,
 
-all orders being finite. The residue characteristic may divide `n`. -/
+all orders being finite. The residue characteristic may divide $`n`. -/
 theorem index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul_of_localField
     (hf : (f.degree : K) ≠ 0) :
     f.pointMapHom.range.index * f.dual.pointMapHom.range.index =
@@ -201,10 +209,10 @@ theorem index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul_of_lo
   linear_combination h.symm
 
 open WeierstrassCurve in
-/-- **The local cokernel/kernel ratio of a morphism is `1` when both displayed equations are
-integral with unit discriminant over a nonarchimedean local field**: if the displayed equations
-`W₁` and `W₂` are integral over `𝒪[K]` with unit discriminant and `(f.degree : 𝓀[K]) ≠ 0`, then
-`#(E₂(K) ⧸ f E₁(K)) = #E₁(K)[f]`. -/
+/-- *The local cokernel/kernel ratio of a morphism is $`1` when both displayed equations are
+integral with unit discriminant over a nonarchimedean local field*: if the displayed equations
+{lean}`W₁` and {lean}`W₂` are integral over $`\mathcal{O}[K]` with unit discriminant and
+{lean}`(f.degree : 𝓀[K]) ≠ 0`, then $`\#(E_2(K) / f E_1(K)) = \#E_1(K)[f]`. -/
 theorem index_range_eq_card_ker_of_isElliptic_integralModel_of_localField
     [IsIntegral 𝒪[K] W₁] [(integralModel 𝒪[K] W₁).IsElliptic]
     [IsIntegral 𝒪[K] W₂] [(integralModel 𝒪[K] W₂).IsElliptic]

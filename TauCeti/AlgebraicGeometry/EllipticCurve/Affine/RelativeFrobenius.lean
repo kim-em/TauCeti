@@ -8,31 +8,39 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRingMap
 public import Mathlib.Algebra.CharP.Algebra
 public import Mathlib.Algebra.Polynomial.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Frobenius on affine coordinate rings
 
-For a Weierstrass curve `W` over a commutative ring of exponential characteristic `p`, this file
+For a Weierstrass curve $`W` over a commutative ring of exponential characteristic $`p`, this file
 constructs the relative Frobenius map from the coordinate ring of the Frobenius twist
-`W.map (frobenius R p)` to `W.CoordinateRing`. It sends the two coordinates to their `p`-th
-powers and factors the absolute Frobenius through Mathlib's base-change map.
+{name}`WeierstrassCurve.map` of $`W` along $`\operatorname{frobenius}(R, p)` to
+{name}`WeierstrassCurve.Affine.CoordinateRing` of $`W`. It sends the two coordinates to their
+$`p`-th powers and factors the absolute Frobenius through Mathlib's base-change map.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.CoordinateRing.relativeFrobenius`: the relative Frobenius on coordinate
-  rings.
-* `WeierstrassCurve.Affine.CoordinateRing.iterateRelativeFrobenius`: its `n`-fold iterate, from
-  the coordinate ring of `W.map (iterateFrobenius R p n)` to that of `W`.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.relativeFrobenius`: the relative Frobenius on
+  coordinate rings.
+* {forward}`WeierstrassCurve.Affine.CoordinateRing.iterateRelativeFrobenius`: its $`n`-fold iterate,
+  from the coordinate ring of $`\operatorname{map}(W, \operatorname{iterateFrobenius}(R, p, n))` to
+  that of $`W`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.expChar_coordinateRing`: a coordinate ring has the same exponential
-  characteristic as its base ring, so the absolute Frobenius of the coordinate ring is available.
-* `relativeFrobenius_comp_map`: composing relative Frobenius with the base-change map recovers
-  absolute Frobenius.
-* `relativeFrobenius_map`: the pointwise form of that identity.
-* `iterateRelativeFrobenius_comp_map`: the iterated coefficient Frobenius followed by the
-  iterated relative Frobenius is the `p ^ n`-power map.
+* {forward}`WeierstrassCurve.Affine.expChar_coordinateRing`: a coordinate ring has the same
+  exponential characteristic as its base ring, so the absolute Frobenius of the coordinate ring is
+  available.
+* {forward (full := WeierstrassCurve.Affine.CoordinateRing.relativeFrobenius_comp_map)}`relativeFrobenius_comp_map`:
+  composing relative Frobenius with the base-change map recovers absolute Frobenius.
+* {forward (full := WeierstrassCurve.Affine.CoordinateRing.relativeFrobenius_map)}`relativeFrobenius_map`:
+  the pointwise form of that identity.
+* {forward (full := WeierstrassCurve.Affine.CoordinateRing.iterateRelativeFrobenius_comp_map)}`iterateRelativeFrobenius_comp_map`:
+  the iterated coefficient Frobenius followed by the iterated relative Frobenius is the $`p^n`-power
+  map.
 
 This is the coordinate-ring construction underlying the relative Frobenius function-field pullback
 and isogeny.
@@ -60,13 +68,13 @@ instance expChar_coordinateRing : ExpChar W.CoordinateRing p :=
 
 namespace CoordinateRing
 
-/-- Substituting `X ^ p` into the coefficientwise `p`-th power of a polynomial is its `p`-th
-power: the freshman's dream, in the form `Polynomial.expand` consumes. -/
+/-- Substituting $`X^p` into the coefficientwise {lean}`p`-th power of a polynomial is its
+{lean}`p`-th power: the freshman's dream, in the form {name}`Polynomial.expand` consumes. -/
 private theorem expand_map_frobenius (g : R[X]) : expand R p (g.map (frobenius R p)) = g ^ p := by
   rw [← Polynomial.map_expand, Polynomial.map_frobenius_expand]
 
-/-- Substituting `(xᵖ, yᵖ)` into the Weierstrass polynomial of the twist gives zero: it is the
-`p`-th power of the Weierstrass polynomial of `W`, evaluated at `(x, y)`. -/
+/-- Substituting $`(x^p, y^p)` into the Weierstrass polynomial of the twist gives zero: it is the
+{lean}`p`-th power of the Weierstrass polynomial of {lean}`W`, evaluated at $`(x, y)`. -/
 private theorem eval₂_relativeFrobenius_eq_zero :
     Polynomial.eval₂ ((AdjoinRoot.of W.polynomial).comp (expand R p).toRingHom)
       (AdjoinRoot.root W.polynomial ^ p) (W.map (frobenius R p)).polynomial = 0 := by
@@ -80,9 +88,9 @@ private theorem eval₂_relativeFrobenius_eq_zero :
   rw [_root_.WeierstrassCurve.Affine.map_polynomial, Polynomial.eval₂_map, hcomp,
     ← frobenius_def, ← Polynomial.hom_eval₂, AdjoinRoot.eval₂_root, map_zero]
 
-/-- **The relative Frobenius on coordinate rings**: the `R`-algebra map out of the coordinate ring
-of the Frobenius twist `W⁽ᵖ⁾` that sends its two coordinates to the `p`-th powers of the
-coordinates of `W`. -/
+/-- *The relative Frobenius on coordinate rings*: the {lean}`R`-algebra map out of the coordinate
+ring of the Frobenius twist $`W^{(p)}` that sends its two coordinates to the {lean}`p`-th powers of
+the coordinates of {lean}`W`. -/
 noncomputable def relativeFrobenius :
     (W.map (frobenius R p)).CoordinateRing →ₐ[R] W.CoordinateRing :=
   { AdjoinRoot.lift ((AdjoinRoot.of W.polynomial).comp (expand R p).toRingHom)
@@ -92,24 +100,24 @@ noncomputable def relativeFrobenius :
         IsScalarTower.algebraMap_apply R R[X] W.CoordinateRing]
       simp [AdjoinRoot.algebraMap_eq] }
 
-/-- The relative Frobenius substitutes `X ^ p` into a polynomial in the affine coordinate. -/
+/-- The relative Frobenius substitutes $`X^p` into a polynomial in the affine coordinate. -/
 @[simp]
 theorem relativeFrobenius_of (g : R[X]) :
     relativeFrobenius p W (AdjoinRoot.of (W.map (frobenius R p)).polynomial g) =
       AdjoinRoot.of W.polynomial (expand R p g) :=
   AdjoinRoot.lift_of (eval₂_relativeFrobenius_eq_zero p W)
 
-/-- The relative Frobenius sends the second coordinate of the twist to `y ^ p`. -/
+/-- The relative Frobenius sends the second coordinate of the twist to $`y^p`. -/
 @[simp]
 theorem relativeFrobenius_root :
     relativeFrobenius p W (AdjoinRoot.root (W.map (frobenius R p)).polynomial) =
       AdjoinRoot.root W.polynomial ^ p :=
   AdjoinRoot.lift_root (eval₂_relativeFrobenius_eq_zero p W)
 
-/-- **The absolute Frobenius factors through the twist.** Mathlib's base-change map
-`W.CoordinateRing →+* (W.map (frobenius R p)).CoordinateRing` is semilinear over the coefficient
-Frobenius; composing the relative Frobenius with it recovers the `p`-power map of
-`W.CoordinateRing`. -/
+/-- *The absolute Frobenius factors through the twist.* Mathlib's base-change map
+{lean}`W.CoordinateRing →+* (W.map (frobenius R p)).CoordinateRing` is semilinear over the
+coefficient Frobenius; composing the relative Frobenius with it recovers the {lean}`p`-power map of
+{lean}`W.CoordinateRing`. -/
 theorem relativeFrobenius_comp_map :
     (relativeFrobenius p W).toRingHom.comp
         (_root_.WeierstrassCurve.Affine.CoordinateRing.map W (frobenius R p)) =
@@ -126,7 +134,7 @@ theorem relativeFrobenius_comp_map :
     · simp [frobenius_def]
   · simp [frobenius_def]
 
-/-- The pointwise form of `relativeFrobenius_comp_map`. -/
+/-- The pointwise form of {name}`relativeFrobenius_comp_map`. -/
 @[simp]
 theorem relativeFrobenius_map (z : W.CoordinateRing) :
     relativeFrobenius p W
@@ -137,13 +145,13 @@ theorem relativeFrobenius_map (z : W.CoordinateRing) :
 
 /-! ### Iterated relative Frobenius -/
 
-/-- Substituting `X ^ (p ^ n)` into the coefficientwise iterated Frobenius of a polynomial is
-its `p ^ n`-th power. -/
+/-- Substituting $`X^{p^n}` into the coefficientwise iterated Frobenius of a polynomial is
+its $`p^n`-th power. -/
 private theorem expand_map_iterateFrobenius (n : ℕ) (g : R[X]) :
     expand R (p ^ n) (g.map (iterateFrobenius R p n)) = g ^ p ^ n := by
   rw [← Polynomial.map_expand, Polynomial.map_iterateFrobenius_expand]
 
-/-- Substituting `(x ^ (p ^ n), y ^ (p ^ n))` into the equation of the `n`-th Frobenius twist
+/-- Substituting $`(x^{p^n}, y^{p^n})` into the equation of the {lean}`n`-th Frobenius twist
 gives zero. -/
 private theorem eval₂_iterateRelativeFrobenius_eq_zero (n : ℕ) :
     Polynomial.eval₂
@@ -161,9 +169,9 @@ private theorem eval₂_iterateRelativeFrobenius_eq_zero (n : ℕ) :
   rw [_root_.WeierstrassCurve.Affine.map_polynomial, Polynomial.eval₂_map, hcomp,
     ← iterateFrobenius_def, ← Polynomial.hom_eval₂, AdjoinRoot.eval₂_root, map_zero]
 
-/-- **The iterated relative Frobenius on coordinate rings.** It maps the coordinate ring of the
-`n`-th Frobenius twist `W.map (iterateFrobenius R p n)` to `W.CoordinateRing`, sending the two
-coordinates to their `p ^ n`-th powers. -/
+/-- *The iterated relative Frobenius on coordinate rings.* It maps the coordinate ring of the
+{lean}`n`-th Frobenius twist {lean}`W.map (iterateFrobenius R p n)` to {lean}`W.CoordinateRing`,
+sending the two coordinates to their $`p^n`-th powers. -/
 noncomputable def iterateRelativeFrobenius (n : ℕ) :
     (W.map (iterateFrobenius R p n)).CoordinateRing →ₐ[R] W.CoordinateRing :=
   { AdjoinRoot.lift
@@ -176,7 +184,7 @@ noncomputable def iterateRelativeFrobenius (n : ℕ) :
         IsScalarTower.algebraMap_apply R R[X] W.CoordinateRing]
       simp [AdjoinRoot.algebraMap_eq] }
 
-/-- The iterated relative Frobenius substitutes `X ^ (p ^ n)` into a polynomial in the affine
+/-- The iterated relative Frobenius substitutes $`X^{p^n}` into a polynomial in the affine
 coordinate. -/
 @[simp]
 theorem iterateRelativeFrobenius_of (n : ℕ) (g : R[X]) :
@@ -186,7 +194,7 @@ theorem iterateRelativeFrobenius_of (n : ℕ) (g : R[X]) :
   AdjoinRoot.lift_of (eval₂_iterateRelativeFrobenius_eq_zero p W n)
 
 /-- The iterated relative Frobenius sends the second coordinate of the twist to its
-`p ^ n`-th power. -/
+$`p^n`-th power. -/
 @[simp]
 theorem iterateRelativeFrobenius_root (n : ℕ) :
     iterateRelativeFrobenius p W n
@@ -194,9 +202,9 @@ theorem iterateRelativeFrobenius_root (n : ℕ) :
       AdjoinRoot.root W.polynomial ^ p ^ n :=
   AdjoinRoot.lift_root (eval₂_iterateRelativeFrobenius_eq_zero p W n)
 
-/-- **The iterated absolute Frobenius factors through the `n`-th twist.** Composing the
-coefficient map with the iterated relative Frobenius is the `p ^ n`-power map on
-`W.CoordinateRing`. -/
+/-- *The iterated absolute Frobenius factors through the {lean}`n`-th twist.* Composing the
+coefficient map with the iterated relative Frobenius is the $`p^n`-power map on
+{lean}`W.CoordinateRing`. -/
 theorem iterateRelativeFrobenius_comp_map (n : ℕ) :
     (iterateRelativeFrobenius p W n).toRingHom.comp
         (_root_.WeierstrassCurve.Affine.CoordinateRing.map W
@@ -214,7 +222,7 @@ theorem iterateRelativeFrobenius_comp_map (n : ℕ) :
     · simp [iterateFrobenius_def]
   · simp [iterateFrobenius_def]
 
-/-- Pointwise form of `iterateRelativeFrobenius_comp_map`. -/
+/-- Pointwise form of {name}`iterateRelativeFrobenius_comp_map`. -/
 @[simp]
 theorem iterateRelativeFrobenius_map (n : ℕ) (z : W.CoordinateRing) :
     iterateRelativeFrobenius p W n

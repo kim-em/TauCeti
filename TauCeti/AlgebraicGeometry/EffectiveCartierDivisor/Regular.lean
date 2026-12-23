@@ -15,6 +15,8 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Stalk
 import TauCeti.AlgebraicGeometry.IdealSheaf.Noetherian
 import TauCeti.RingTheory.RegularLocalRing.OfQuotient
 
+set_option doc.verso true
+
 /-!
 # Regular immersions and ambient regularity for effective Cartier divisors
 
@@ -25,9 +27,9 @@ away from the divisor. A regular effective Cartier divisor has stalk order one e
 on its support. This supplies the local regularity condition needed to extend covers
 across a regular divisor.
 
-On an affine chart with equation `a`, the divisor has coordinate ring `A/(a)`. Regularity of
-the divisor makes this quotient regular, and regularity lifts at primes containing `a`
-because `a` is a nonzerodivisor.
+On an affine chart with equation $`a`, the divisor has coordinate ring $`A/(a)`. Regularity of
+the divisor makes this quotient regular, and regularity lifts at primes containing $`a`
+because $`a` is a nonzerodivisor.
 
 ## References
 

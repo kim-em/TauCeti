@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Norm.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
 import TauCeti.Algebra.Regular.SMul
 
+set_option doc.verso true
+
 /-!
 # The norm of an effective Cartier divisor
 

@@ -7,34 +7,40 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic
 public import TauCeti.NumberTheory.Height.TateLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical height as a limit along all multiples
 
-The canonical height is constructed by averaging the naïve `x`-height along powers of two.
+The canonical height is constructed by averaging the naïve $`x`-height along powers of two.
 Here we prove the classical formula
 
-`canonicalHeight P = lim_{n → ∞} naiveHeight (n • P) / n²`.
+$`\operatorname{canonicalHeight}(P) = \lim_{n \to \infty} \frac{\operatorname{naiveHeight}(n \cdot P)}{n^2}`.
 
-Convergence is uniform in the point: the error is bounded by `C / n²`, with `C` depending
+Convergence is uniform in the point: the error is bounded by $`C / n^2`, with $`C` depending
 only on the curve. No Northcott or number-field assumption is needed. We also characterize
 the canonical height as the unique quadratic map at bounded distance from the naïve height.
 This fixes its normalization without referring to the doubling sequence used to construct it.
-Finally, the canonical height is Tate's limit `TauCeti.tateLimit` of the naïve height along
-multiplication by any `m ≥ 2`, with scaling factor `m ^ 2`.
+Finally, the canonical height is Tate's limit {name}`TauCeti.tateLimit` of the naïve height along
+multiplication by any $`m \ge 2`, with scaling factor $`m^2`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.Point.exists_abs_naiveHeight_nsmul_div_sq_sub_le`: a uniform error bound.
-* `WeierstrassCurve.Affine.tendstoUniformly_naiveHeight_nsmul_div_sq`: uniform convergence.
-* `WeierstrassCurve.Affine.Point.tendsto_naiveHeight_nsmul_div_sq`: the classical pointwise limit.
-* `WeierstrassCurve.Affine.canonicalHeightQuadratic_eq_iff`: the bounded-distance characterization.
-* `WeierstrassCurve.Affine.Point.canonicalHeight_eq_tateLimit`: the canonical height is Tate's
-  limit of the naïve height along `P ↦ m • P`.
+* {forward}`WeierstrassCurve.Affine.Point.exists_abs_naiveHeight_nsmul_div_sq_sub_le`: a uniform
+  error bound.
+* {forward}`WeierstrassCurve.Affine.tendstoUniformly_naiveHeight_nsmul_div_sq`: uniform convergence.
+* {forward}`WeierstrassCurve.Affine.Point.tendsto_naiveHeight_nsmul_div_sq`: the classical pointwise
+  limit.
+* {forward}`WeierstrassCurve.Affine.canonicalHeightQuadratic_eq_iff`: the bounded-distance
+  characterization.
+* {forward}`WeierstrassCurve.Affine.Point.canonicalHeight_eq_tateLimit`: the canonical height is
+  Tate's limit of the naïve height along $`P \mapsto m \cdot P`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.9.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.9.
 -/
 
 public section
@@ -47,7 +53,7 @@ variable {F : Type*} [Field F] [AdmissibleAbsValues F] [DecidableEq F]
   {W : Affine F} [W.toAffine.IsElliptic]
 
 /-- The normalized naïve heights approximate the canonical height with an error bounded
-uniformly in the point by `C / n²`, for every nonzero natural number `n`. -/
+uniformly in the point by $`C / n^2`, for every nonzero natural number $`n`. -/
 theorem Point.exists_abs_naiveHeight_nsmul_div_sq_sub_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ), n ≠ 0 → ∀ P : W.Point,
       |(n • P).naiveHeight / (n : ℝ) ^ 2 - P.canonicalHeight| ≤ C / (n : ℝ) ^ 2 := by
@@ -112,10 +118,10 @@ theorem canonicalHeightQuadratic_eq_iff (W : Affine F) [W.toAffine.IsElliptic]
   rw [canonicalHeightQuadratic_apply]
   exact (sub_eq_zero.mp hvalue).symm
 
-/-- **The canonical height is Tate's limit of the naïve height** along multiplication by any
-`m ≥ 2`, with scaling factor `m ^ 2`. For `m = 2` this is the doubling construction defining
-`canonicalHeight`; for general `m` it says that the construction does not depend on the
-multiplication map used. -/
+/-- *The canonical height is Tate's limit of the naïve height* along multiplication by any
+$`m \ge 2`, with scaling factor $`m^2`. For $`m = 2` this is the doubling construction defining
+{name (full := WeierstrassCurve.Affine.Point.canonicalHeight)}`canonicalHeight`; for general
+{lean}`m` it says that the construction does not depend on the multiplication map used. -/
 theorem Point.canonicalHeight_eq_tateLimit {m : ℕ} (hm : 1 < m) (P : W.Point) :
     P.canonicalHeight =
       TauCeti.tateLimit (fun Q : W.Point ↦ m • Q) ((m : ℝ) ^ 2) Point.naiveHeight P := by

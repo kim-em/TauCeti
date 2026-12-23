@@ -8,20 +8,24 @@ module
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.Data.ZMod.ValMinAbs
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units acting on marked elliptic curves
 
-Units modulo `N` act on elliptic curves with a marked point of exact order `N` by multiplying
+Units modulo $`N` act on elliptic curves with a marked point of exact order $`N` by multiplying
 that point through any integer representative. This action commutes with changes of variables
 and with level lowering after reducing the unit to the lower level. At positive levels over ℂ,
-a choice of primitive `N`-th root identifies this with the diamond action on μ-markings.
+a choice of primitive $`N`-th root identifies this with the diamond action on μ-markings.
 
 ## Main results
 
-* `TauCeti.PointedWeierstrassCurve.val_units_smul_of_intCast_eq`: computation through any integer
-  representative of a unit.
-* `TauCeti.PointedWeierstrassCurve.nsmulExactOrder_units_smul`: compatibility with level lowering.
+* {forward}`TauCeti.PointedWeierstrassCurve.val_units_smul_of_intCast_eq`: computation through any
+  integer representative of a unit.
+* {forward}`TauCeti.PointedWeierstrassCurve.nsmulExactOrder_units_smul`: compatibility with level
+  lowering.
 -/
 
 public section
@@ -32,8 +36,8 @@ open WeierstrassCurve
 
 variable {F : Type*} [Field F] [DecidableEq F] (X : PointedWeierstrassCurve F) {N : ℕ}
 
-/-- Multiplying a marked point of exact order `N` by an integer `n` that is a unit modulo `N`
-gives a point of exact order `N`. -/
+/-- Multiplying a marked point of exact order {lean}`N` by an integer {lean}`n` that is a unit
+modulo {lean}`N` gives a point of exact order {lean}`N`. -/
 theorem mk_zsmul_point_mem_exactOrder (hX : X ∈ exactOrder F N) {n : ℤ}
     (hn : IsUnit (n : ZMod N)) :
     (⟨X.curve, n • X.point⟩ : PointedWeierstrassCurve F) ∈ exactOrder F N := by
@@ -45,32 +49,34 @@ theorem mk_zsmul_point_mem_exactOrder (hX : X ∈ exactOrder F N) {n : ℤ}
 
 section Units
 
-/-- **Multiplying the marked point by a unit modulo `N`**: `d ∈ (ℤ/Nℤ)ˣ` sends an elliptic
-curve `E` with a point `P` of exact order `N` to `(E, d • P)`, where `d` acts on `P` through any
-integer representative (`TauCeti.PointedWeierstrassCurve.val_units_smul_of_intCast_eq`).
-At positive level this acts on constant cyclic markings. Over ℂ, after choosing a primitive
-`N`-th root `ζ_N`, the embedding `α : μ_N ↪ E[N]` with `α(ζ_N) = P` transforms as
-`α ↦ α ∘ [d]`, the diamond operator `⟨d⟩`. -/
+/-- *Multiplying the marked point by a unit modulo {lean}`N`*:
+$`d \in (\mathbb{Z}/N\mathbb{Z})^\times` sends an elliptic curve $`E` with a point $`P` of exact
+order {lean}`N` to $`(E, d \cdot P)`, where $`d` acts on $`P` through any integer representative
+({forward}`TauCeti.PointedWeierstrassCurve.val_units_smul_of_intCast_eq`). At positive level this
+acts on constant cyclic markings. Over ℂ, after choosing a primitive {lean}`N`-th root $`\zeta_N`,
+the embedding $`\alpha : \mu_N \hookrightarrow E[N]` with $`\alpha(\zeta_N) = P` transforms as
+$`\alpha \mapsto \alpha \circ [d]`, the diamond operator $`\langle d\rangle`. -/
 instance instSMulUnitsZModExactOrder : SMul (ZMod N)ˣ (exactOrder F N) where
   smul d X := ⟨⟨X.val.curve, (d : ZMod N).valMinAbs • X.val.point⟩,
     mk_zsmul_point_mem_exactOrder X.val X.property (by rw [ZMod.coe_valMinAbs]; exact d.isUnit)⟩
 
 variable (d : (ZMod N)ˣ) (Y : exactOrder F N)
 
-/-- The unit `d` multiplies the marked point by the representative `(d : ZMod N).valMinAbs`. -/
+/-- The unit {lean}`d` multiplies the marked point by the representative
+{lean}`(d : ZMod N).valMinAbs`. -/
 @[simp]
 theorem val_units_smul :
     ((d • Y : exactOrder F N) : PointedWeierstrassCurve F) =
       ⟨Y.val.curve, (d : ZMod N).valMinAbs • Y.val.point⟩ :=
   (rfl)
 
-/-- The unit `d` multiplies the marked point by any integer representative of `d`. -/
+/-- The unit {lean}`d` multiplies the marked point by any integer representative of {lean}`d`. -/
 theorem val_units_smul_of_intCast_eq {n : ℤ} (hn : (n : ZMod N) = d) :
     ((d • Y : exactOrder F N) : PointedWeierstrassCurve F) = ⟨Y.val.curve, n • Y.val.point⟩ := by
   rw [val_units_smul, mk_inj, zsmul_eq_zsmul_iff_modEq, ((mem_exactOrder_iff _).mp Y.property).2,
     ← ZMod.intCast_eq_intCast_iff, ZMod.coe_valMinAbs, hn]
 
-/-- The units modulo `N` act on the elliptic curves with a point of exact order `N` by
+/-- The units modulo {lean}`N` act on the elliptic curves with a point of exact order {lean}`N` by
 multiplying the marked point. -/
 instance instMulActionUnitsZModExactOrder : MulAction (ZMod N)ˣ (exactOrder F N) where
   one_smul X := Subtype.ext <| by
@@ -80,16 +86,17 @@ instance instMulActionUnitsZModExactOrder : MulAction (ZMod N)ˣ (exactOrder F N
       rw [Int.cast_mul, ZMod.coe_valMinAbs, ZMod.coe_valMinAbs, Units.val_mul]
     rw [val_units_smul_of_intCast_eq (d * e) X h, val_units_smul d, val_units_smul e, mul_zsmul]
 
-/-- Changes of variables commute with multiplying the marked point by a unit modulo `N`, so the
-units act on the isomorphism classes of elliptic curves with a point of exact order `N`. -/
+/-- Changes of variables commute with multiplying the marked point by a unit modulo {lean}`N`, so
+the units act on the isomorphism classes of elliptic curves with a point of exact order {lean}`N`.
+-/
 instance instSMulCommClassVariableChangeUnitsZModExactOrder :
     SMulCommClass (VariableChange F) (ZMod N)ˣ (exactOrder F N) where
   smul_comm C d X := Subtype.ext <| by
     rw [SubMulAction.val_smul, val_units_smul, val_units_smul, SubMulAction.val_smul]
     exact smul_mk_zsmul_point C X.val _
 
-/-- Multiplication of the marked point by `M` commutes with diamonds after reducing
-units from modulus `N * M` to modulus `N`. -/
+/-- Multiplication of the marked point by {lean}`M` commutes with diamonds after reducing
+units from modulus $`N \cdot M` to modulus {lean}`N`. -/
 @[simp]
 theorem nsmulExactOrder_units_smul (M : ℕ) [NeZero M] (d : (ZMod (N * M))ˣ)
     (X : exactOrder F (N * M)) :

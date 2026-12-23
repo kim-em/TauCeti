@@ -15,21 +15,25 @@ import Mathlib.RingTheory.KrullDimension.Regular
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Stalk
 import TauCeti.Topology.KrullDimension.Basic
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of an effective Cartier divisor
 
-On any scheme, the closed subscheme `D = V(I)` of an effective Cartier divisor has dimension at
-least one less than the ambient scheme: if `dim X ≤ d + 1` then `dim D ≤ d`. At a point of `D`,
-the local ring of `D` is the quotient of the ambient local ring by a nonzerodivisor, which lowers
-the Krull dimension by at least one (Mathlib's `ringKrullDim_quotient_succ_le_of_nonZeroDivisor`,
-which needs no Noetherian hypothesis), and the dimension of a scheme is the supremum of the
-dimensions of its local rings. On a locally Noetherian scheme the drop in local dimension
-is exactly one. For instance, an effective Cartier divisor
-on a surface is a curve or empty, and one on a curve is zero-dimensional. The generic points of
-the irreducible components of an effective Cartier divisor on a locally Noetherian scheme are points
-of codimension one, so every point of the divisor specializes from a codimension-one point lying on
-it (`IsEffectiveCartier.mem_support_iff_exists_codimensionOnePoint`).
+On any scheme, the closed subscheme $`D = V(I)` of an effective Cartier divisor has dimension at
+least one less than the ambient scheme: if $`\dim X \le d + 1` then $`\dim D \le d`. At a point of
+$`D`, the local ring of $`D` is the quotient of the ambient local ring by a nonzerodivisor, which
+lowers the Krull dimension by at least one (Mathlib's
+{name}`ringKrullDim_quotient_succ_le_of_nonZeroDivisor`, which needs no Noetherian hypothesis), and
+the dimension of a scheme is the supremum of the dimensions of its local rings. On a locally
+Noetherian scheme the drop in local dimension is exactly one. For instance, an effective Cartier
+divisor on a surface is a curve or empty, and one on a curve is zero-dimensional. The generic points
+of the irreducible components of an effective Cartier divisor on a locally Noetherian scheme are
+points of codimension one, so every point of the divisor specializes from a codimension-one point
+lying on it
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.mem_support_iff_exists_codimensionOnePoint)}`IsEffectiveCartier.mem_support_iff_exists_codimensionOnePoint`).
 
 ## References
 
@@ -39,7 +43,7 @@ it (`IsEffectiveCartier.mem_support_iff_exists_codimensionOnePoint`).
 * [The Stacks Project, Tag 02IZ](https://stacks.math.columbia.edu/tag/02IZ):
   the dimension of a local ring of a scheme is the codimension of its point.
 * Adapted from QPainleve (Apache-2.0),
-  [`EffectiveCartierDivisor/Dimension.lean`](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/Dimension.lean),
+  [EffectiveCartierDivisor/Dimension.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/Dimension.lean),
   the dimension comparison for effective Cartier divisors and its codimension-one points.
 -/
 
@@ -51,7 +55,7 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme} {I : X.IdealSheafData}
 
-/-- At each point of an effective Cartier divisor `V(I)`, the local ring of the divisor has
+/-- At each point of an effective Cartier divisor $`V(I)`, the local ring of the divisor has
 dimension at least one less than the ambient local ring. -/
 theorem IsEffectiveCartier.ringKrullDim_stalk_subscheme_add_one_le (hI : I.IsEffectiveCartier)
     (z : I.subscheme) :
@@ -78,8 +82,8 @@ theorem IsEffectiveCartier.ringKrullDim_stalk_subscheme_add_one [IsLocallyNoethe
     (isLeftRegular_iff_isRegular.mp ha.isLeftRegular).mem_nonZeroDivisors
     (hmax (hIa ▸ Ideal.mem_span_singleton_self a))
 
-/-- **An effective Cartier divisor has smaller dimension.** On a scheme of dimension at most
-`d + 1`, the closed subscheme of an effective Cartier divisor has dimension at most `d`. This
+/-- *An effective Cartier divisor has smaller dimension.* On a scheme of dimension at most
+$`d + 1`, the closed subscheme of an effective Cartier divisor has dimension at most {lean}`d`. This
 includes the empty divisor. -/
 theorem IsEffectiveCartier.topologicalKrullDim_subscheme_le (hI : I.IsEffectiveCartier) {d : ℕ}
     (hX : topologicalKrullDim X ≤ (d + 1 : ℕ)) : topologicalKrullDim I.subscheme ≤ d := by
@@ -119,7 +123,7 @@ theorem IsEffectiveCartier.isClosed_singleton_of_mem_support
     (fun y ↦ by exact_mod_cast (TauCeti.coheight_le_topologicalKrullDim y).trans hdim)
     (hI.coheight_eq_one_of_mem_support hdim hx)
 
-/-- **The components of an effective Cartier divisor have codimension one.** On a locally
+/-- *The components of an effective Cartier divisor have codimension one.* On a locally
 Noetherian scheme, a point of an effective Cartier divisor with no proper generization in the
 divisor, that is the generic point of one of its irreducible components, is a point of
 codimension one of the ambient scheme. -/
@@ -131,7 +135,7 @@ theorem IsEffectiveCartier.coheight_subschemeι_of_isMax [IsLocallyNoetherian X]
     coheight_eq_zero.mpr hz, WithBot.coe_zero, zero_add, ← WithBot.coe_one, WithBot.coe_inj] at h
   exact h.symm
 
-/-- **Points of an effective Cartier divisor lie on its prime components.** On a locally
+/-- *Points of an effective Cartier divisor lie on its prime components.* On a locally
 Noetherian scheme, a point lies on an effective Cartier divisor exactly when it is a
 specialization of a codimension-one point lying on the divisor. -/
 theorem IsEffectiveCartier.mem_support_iff_exists_codimensionOnePoint [IsLocallyNoetherian X]

@@ -11,13 +11,15 @@ import TauCeti.AlgebraicGeometry.Morphisms.Finite.SurjectiveDescent
 import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.FiniteFlatDescent
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 
+set_option doc.verso true
+
 /-!
 # Addition of relative effective Cartier divisors
 
 The product of the ideal sheaves defines addition on the representing schemes of
 fixed-degree relative effective Cartier divisors. For a smooth proper relative curve this
-addition is finite locally free of rank `(m + n).choose m`. The product of the two ordered
-covers factors the ordered cover of degree `m + n` through addition.
+addition is finite locally free of rank $`\binom{m + n}{m}`. The product of the two ordered
+covers factors the ordered cover of degree $`m + n` through addition.
 
 ## References
 

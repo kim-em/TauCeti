@@ -8,15 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Basic
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Curve
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Functor.FieldPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Field-valued points of the relative effective Cartier divisor functor
 
-At a field-valued point of the base, relative effective Cartier divisors are absolute
-effective Cartier divisors on the fibre. On a quasi-compact smooth relative curve they
-correspond to closed point multiplicities. For a proper smooth relative curve,
-`relativeEffectiveCartierDegreeFieldEquiv` identifies the degree-`d` subfunctor with
-multiplicities on the base-changed curve whose residue-degree-weighted sum is `d`.
+At a field-valued point of the base, relative effective Cartier divisors are absolute effective
+Cartier divisors on the fibre. On a quasi-compact smooth relative curve they correspond to closed
+point multiplicities. For a proper smooth relative curve,
+{forward (full := TauCeti.AlgebraicGeometry.relativeEffectiveCartierDegreeFieldEquiv)}`relativeEffectiveCartierDegreeFieldEquiv`
+identifies the degree-$`d` subfunctor with multiplicities on the base-changed curve whose
+residue-degree-weighted sum is $`d`.
 
 ## References
 
@@ -40,8 +44,8 @@ variable {S X : Scheme.{u}} (f : X ⟶ S)
 
 variable [IsProper f] [SmoothOfRelativeDimension 1 f]
 
-/-- A field-valued effective Cartier divisor has degree `d` exactly when its multiplicities
-weighted by the residue degrees sum to `d`. -/
+/-- A field-valued effective Cartier divisor has degree {lean}`d` exactly when its multiplicities
+weighted by the residue degrees sum to {lean}`d`. -/
 theorem mem_relativeEffectiveCartierDegreeSubfunctor_obj_field_iff {d : ℕ}
     (I : (relativeEffectiveCartierSubfunctor f).toFunctor.obj (Opposite.op (Over.mk g))) :
     I ∈ (relativeEffectiveCartierDegreeSubfunctor f d).obj (Opposite.op (Over.mk g)) ↔
@@ -60,8 +64,9 @@ theorem mem_relativeEffectiveCartierDegreeSubfunctor_obj_field_iff {d : ℕ}
   exact ⟨fun hd ↦ (h s).symm.trans (congrFun hd s),
     fun hd ↦ funext fun s ↦ (h s).trans hd⟩
 
-/-- At a field-valued point of the base, degree-`d` relative effective Cartier divisors
-correspond to closed point multiplicities on the base-changed curve whose weighted sum is `d`. -/
+/-- At a field-valued point of the base, degree-{lean}`d` relative effective Cartier divisors
+correspond to closed point multiplicities on the base-changed curve whose weighted sum is {lean}`d`.
+-/
 def relativeEffectiveCartierDegreeFieldEquiv (d : ℕ) :
     (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.obj (Opposite.op (Over.mk g)) ≃
       {D : CodimensionOnePoint (pullback g f) →₀ ℕ //

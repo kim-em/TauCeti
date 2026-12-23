@@ -14,6 +14,8 @@ import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FinitePoint
 
+set_option doc.verso true
+
 /-!
 # Unramified torsion at multiplicative reduction
 
@@ -24,7 +26,7 @@ whether multiplicative reduction is split.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.2.5 and VII.2–3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.2.5 and VII.2–3.
 -/
 
 public section

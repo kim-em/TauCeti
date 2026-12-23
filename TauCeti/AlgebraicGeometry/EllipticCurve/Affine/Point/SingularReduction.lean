@@ -13,82 +13,91 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.AddPolynomial
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points reducing to the singular point
 
-Let `v` be a valuation on a field `F`, with valuation ring `O`, maximal ideal `𝔪` and residue
-field `k`, and let `W` be a Weierstrass curve over `F` with an integral model `W_O` over `O`. When
-the reduced curve `W_k` is singular, the points of `W(F)` with nonsingular reduction form the
-subgroup `E₀(F)` (`WeierstrassCurve.Affine.nonsingularReduction`). When `F` is complete for a
-discrete valuation with perfect residue field and the equation is minimal, the index
-`[E(F) : E₀(F)]` is the local index `c_v` that Tate's algorithm computes. This file gives
-conditions on the equation under which no point of `W(F)` reduces to the singular point, so that
-`E₀(F) = W(F)` and the index is one.
+Let $`v` be a valuation on a field $`F`, with valuation ring $`O`, maximal ideal $`\mathfrak{m}` and
+residue field $`k`, and let $`W` be a Weierstrass curve over $`F` with an integral model $`W_O` over
+$`O`. When the reduced curve $`W_k` is singular, the points of $`W(F)` with nonsingular reduction
+form the subgroup $`E_0(F)` ({name}`WeierstrassCurve.Affine.nonsingularReduction`). When $`F` is
+complete for a discrete valuation with perfect residue field and the equation is minimal, the index
+$`[E(F) : E_0(F)]` is the local index $`c_v` that Tate's algorithm computes. This file gives
+conditions on the equation under which no point of $`W(F)` reduces to the singular point, so that
+$`E_0(F) = W(F)` and the index is one.
 
-The input is a computation at an integral solution `(x₀, y₀)` of `W_O`. Translating it to the
-origin by `x ↦ x + x₀`, `y ↦ y + y₀` gives an equation with `a₆ = 0`, whose `a₃` and `-a₄` are
-the values at `(x₀, y₀)` of the two partial derivatives of the Weierstrass polynomial, and whose
-discriminant is that of `W`. For such an equation
+The input is a computation at an integral solution $`(x_0, y_0)` of $`W_O`. Translating it to the
+origin by $`x \mapsto x + x_0`, $`y \mapsto y + y_0` gives an equation with $`a_6 = 0`, whose $`a_3`
+and $`-a_4` are the values at $`(x_0, y_0)` of the two partial derivatives of the Weierstrass
+polynomial, and whose discriminant is that of $`W`. For such an equation
 
-`Δ = b₂² (a₄² + a₁ a₃ a₄ − a₂ a₃²) − 8 (2 a₄ + a₁ a₃)³ − 27 a₃⁴ + 9 b₂ (2 a₄ + a₁ a₃) a₃²`,
+$`\Delta = b_2^2 (a_4^2 + a_1 a_3 a_4 - a_2 a_3^2) - 8 (2 a_4 + a_1 a_3)^3 - 27 a_3^4 + 9 b_2 (2 a_4 + a_1 a_3) a_3^2`,
 
-so `Δ` lies in the square of any ideal containing both partial values
-(`WeierstrassCurve.Affine.Δ_mem_sq_of_equation`). If `(x₀, y₀)` reduces to
-the singular point of `W_k`, both partial values lie in `𝔪`, hence `Δ ∈ 𝔪²`. If moreover the
-singular point is a nonsplit node, the tangent form `a₄² + a₁ a₃ a₄ − a₂ a₃²` is anisotropic
-modulo `𝔪`, so its value is a unit times the square of `a₃` or of `a₄`; the remaining terms are of
-higher order, so `Δ` is a unit times a square. This gives three criteria for `E₀(F) = W(F)`:
+so $`\Delta` lies in the square of any ideal containing both partial values
+({name}`WeierstrassCurve.Affine.Δ_mem_sq_of_equation`). If $`(x_0, y_0)` reduces to the singular
+point of $`W_k`, both partial values lie in $`\mathfrak{m}`, hence $`\Delta \in \mathfrak{m}^2`. If
+moreover the singular point is a nonsplit node, the tangent form $`a_4^2 + a_1 a_3 a_4 - a_2 a_3^2`
+is anisotropic modulo $`\mathfrak{m}`, so its value is a unit times the square of $`a_3` or of
+$`a_4`; the remaining terms are of higher order, so $`\Delta` is a unit times a square. This gives
+three criteria for $`E_0(F) = W(F)`:
 
-* `Δ ∉ 𝔪²`; for a discrete valuation with normalized additive valuation `ord` this is
-  `ord(Δ) ≤ 1`, the reduction symbols `I₀` and `I₁`;
-* the reduction is a nonsplit node and `Δ` is not a unit times a square; for a discrete
-  valuation this is nonsplit multiplicative reduction of type `Iₙ` with `n = ord(Δ)` odd;
-* the reduction is singular at the origin and `a₆ ∉ 𝔪²`; on such an equation with `b₂ ∈ 𝔪` this
-  is Tate's test for the reduction symbol `II`.
+* $`\Delta \notin \mathfrak{m}^2`; for a discrete valuation with normalized additive valuation
+  $`\operatorname{ord}` this is $`\operatorname{ord}(\Delta) \le 1`, the reduction symbols $`I_0`
+  and $`I_1`;
+* the reduction is a nonsplit node and $`\Delta` is not a unit times a square; for a discrete
+  valuation this is nonsplit multiplicative reduction of type $`I_n` with
+  $`n = \operatorname{ord}(\Delta)` odd;
+* the reduction is singular at the origin and $`a_6 \notin \mathfrak{m}^2`; on such an equation with
+  $`b_2 \in \mathfrak{m}` this is Tate's test for the reduction symbol $`\mathrm{II}`.
 
-In each case Tate's algorithm reports the local index `1` (Silverman, *Advanced Topics*, IV.9,
-Table 4.1), and the theorems here show that `E₀(F) = W(F)` there, for an arbitrary valuation and
+In each case Tate's algorithm reports the local index $`1` (Silverman, _Advanced Topics_, IV.9,
+Table 4.1), and the theorems here show that $`E_0(F) = W(F)` there, for an arbitrary valuation and
 without completeness.
 
-When the reduction is singular at the origin, that is `a₃, a₄, a₆ ∈ 𝔪`, the points outside `E₀(F)`
-are the affine points `(x, y)` with `x, y ∈ 𝔪`, since the singular point of `W_k` is unique.
+When the reduction is singular at the origin, that is $`a_3, a_4, a_6 \in \mathfrak{m}`, the points
+outside $`E_0(F)` are the affine points $`(x, y)` with $`x, y \in \mathfrak{m}`, since the singular
+point of $`W_k` is unique.
 
 ## Main results
 
-* `WeierstrassCurve.Δ_mem_maximalIdeal_sq_of_isSingular`: over a local ring, a solution
-  reducing to a singular point forces `Δ ∈ 𝔪²`.
-* `WeierstrassCurve.exists_associated_sq_Δ_of_isSingular`: over a valuation ring, a solution
-  reducing to a nonsplit node forces `Δ` to be a unit times a square.
-* `WeierstrassCurve.mem_maximalIdeal_of_isSingular`: over a local ring, if the reduction is
-  singular at the origin, a point reducing to a singular point has coordinates in `𝔪`.
-* `WeierstrassCurve.a₆_mem_maximalIdeal_sq_of_isSingular`: over a local ring, if the
-  reduction is singular at the origin, a solution reducing to it forces `a₆ ∈ 𝔪²`.
-* `WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_forall_not_isSingular`: if no integral
-  solution reduces to a singular point, then `E₀(F) = W(F)`.
-* `WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_forall_mem_maximalIdeal_not_equation`:
+* {forward}`WeierstrassCurve.Δ_mem_maximalIdeal_sq_of_isSingular`: over a local ring, a solution
+  reducing to a singular point forces $`\Delta \in \mathfrak{m}^2`.
+* {forward}`WeierstrassCurve.exists_associated_sq_Δ_of_isSingular`: over a valuation ring, a
+  solution reducing to a nonsplit node forces $`\Delta` to be a unit times a square.
+* {forward}`WeierstrassCurve.mem_maximalIdeal_of_isSingular`: over a local ring, if the reduction is
+  singular at the origin, a point reducing to a singular point has coordinates in $`\mathfrak{m}`.
+* {forward}`WeierstrassCurve.a₆_mem_maximalIdeal_sq_of_isSingular`: over a local ring, if the
+  reduction is singular at the origin, a solution reducing to it forces $`a_6 \in \mathfrak{m}^2`.
+* {forward}`WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_forall_not_isSingular`: if no
+  integral solution reduces to a singular point, then $`E_0(F) = W(F)`.
+* {forward}`WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_forall_mem_maximalIdeal_not_equation`:
   if the reduction is singular at the origin and no integral solution has both coordinates in
-  `𝔪`, then `E₀(F) = W(F)`.
-* `WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_Δ_notMem`,
-  `WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_not_splits` and
-  `WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_a₆_notMem`: the three criteria above.
-* `WeierstrassCurve.Affine.some_notMem_nonsingularReduction_iff`: when the reduction is singular
-  at the origin, an affine point has singular reduction exactly when both of its coordinates lie in
-  the maximal ideal, and `WeierstrassCurve.Affine.exists_eq_some_of_notMem_nonsingularReduction`
-  writes such a point with integral coordinates.
-* `WeierstrassCurve.Affine.some_coe_notMem_nonsingularReduction_iff`: the same criterion for
-  points with coordinates in the valuation ring.
-* `WeierstrassCurve.Affine.exists_chord_of_add_notMem_nonsingularReduction`: the identities
+  $`\mathfrak{m}`, then $`E_0(F) = W(F)`.
+* {forward}`WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_Δ_notMem`,
+  {forward}`WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_not_splits` and
+  {forward}`WeierstrassCurve.Affine.nonsingularReduction_eq_top_of_a₆_notMem`: the three criteria
+  above.
+* {forward}`WeierstrassCurve.Affine.some_notMem_nonsingularReduction_iff`: when the reduction is
+  singular at the origin, an affine point has singular reduction exactly when both of its
+  coordinates lie in the maximal ideal, and
+  {forward}`WeierstrassCurve.Affine.exists_eq_some_of_notMem_nonsingularReduction` writes such a
+  point with integral coordinates.
+* {forward}`WeierstrassCurve.Affine.some_coe_notMem_nonsingularReduction_iff`: the same criterion
+  for points with coordinates in the valuation ring.
+* {forward}`WeierstrassCurve.Affine.exists_chord_of_add_notMem_nonsingularReduction`: the identities
   satisfied by the chord through two points whose sum has singular reduction.
-* `WeierstrassCurve.Affine.two_nsmul_notMem_of_slope_mem`: twice a point with singular reduction
-  whose tangent slope lies in the maximal ideal has singular reduction.
+* {forward}`WeierstrassCurve.Affine.two_nsmul_notMem_of_slope_mem`: twice a point with singular
+  reduction whose tangent slope lies in the maximal ideal has singular reduction.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.2 and VII.6.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.2 and VII.6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -100,9 +109,9 @@ namespace WeierstrassCurve
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
-/-- **A solution reducing to a singular point forces `Δ ∈ 𝔪²`.** Over a local ring, if an integral
-solution `(x, y)` of the Weierstrass equation reduces to a singular point of the reduced curve,
-then the discriminant lies in the square of the maximal ideal. -/
+/-- *A solution reducing to a singular point forces $`\Delta \in \mathfrak{m}^2`.* Over a local
+ring, if an integral solution $`(x, y)` of the Weierstrass equation reduces to a singular point of
+the reduced curve, then the discriminant lies in the square of the maximal ideal. -/
 theorem Δ_mem_maximalIdeal_sq_of_isSingular (W : WeierstrassCurve R) {x y : R}
     (h : W.toAffine.Equation x y)
     (hs : (W.map (residue R)).toAffine.IsSingular (residue R x) (residue R y)) :
@@ -110,11 +119,11 @@ theorem Δ_mem_maximalIdeal_sq_of_isSingular (W : WeierstrassCurve R) {x y : R}
   W.toAffine.Δ_mem_sq_of_equation h hs.evalEval_polynomialX_mem_maximalIdeal
     hs.evalEval_polynomialY_mem_maximalIdeal
 
-/-- **A point reducing to the singular point at the origin has coordinates in the maximal
-ideal.** Over a local ring, suppose that `a₃`, `a₄` and `a₆` lie in the maximal ideal, so that the
-reduced curve is singular at the origin. If `(x, y)` reduces to a singular point of the reduced
-curve, that point is the origin, since the reduced curve has only one singular point, so `x` and `y`
-lie in the maximal ideal. -/
+/-- *A point reducing to the singular point at the origin has coordinates in the maximal ideal.*
+Over a local ring, suppose that {name}`a₃`, {name}`a₄` and {name}`a₆` lie in the maximal ideal, so
+that the reduced curve is singular at the origin. If $`(x, y)` reduces to a singular point of the
+reduced curve, that point is the origin, since the reduced curve has only one singular point, so
+{lean}`x` and {lean}`y` lie in the maximal ideal. -/
 theorem mem_maximalIdeal_of_isSingular (W : WeierstrassCurve R)
     (h₃ : W.a₃ ∈ maximalIdeal R) (h₄ : W.a₄ ∈ maximalIdeal R) (h₆ : W.a₆ ∈ maximalIdeal R)
     {x y : R} (hs : (W.map (residue R)).toAffine.IsSingular (residue R x) (residue R y)) :
@@ -125,10 +134,11 @@ theorem mem_maximalIdeal_of_isSingular (W : WeierstrassCurve R)
   obtain ⟨hx, hy⟩ := Affine.eq_of_isSingular_of_isSingular hs h0
   exact ⟨(residue_eq_zero_iff x).mp hx, (residue_eq_zero_iff y).mp hy⟩
 
-/-- **A solution reducing to the singular point at the origin forces `a₆ ∈ 𝔪²`.** Over a local
-ring, suppose that `a₃`, `a₄` and `a₆` lie in the maximal ideal, so that the reduced curve is
-singular at the origin. If an integral solution `(x, y)` reduces to a singular point, that point is
-the origin, so `x` and `y` lie in the maximal ideal, and then `a₆` lies in its square. -/
+/-- *A solution reducing to the singular point at the origin forces $`a_6 \in \mathfrak{m}^2`.* Over
+a local ring, suppose that {name}`a₃`, {name}`a₄` and {name}`a₆` lie in the maximal ideal, so that
+the reduced curve is singular at the origin. If an integral solution $`(x, y)` reduces to a singular
+point, that point is the origin, so {lean}`x` and {lean}`y` lie in the maximal ideal, and then
+{name}`a₆` lies in its square. -/
 theorem a₆_mem_maximalIdeal_sq_of_isSingular (W : WeierstrassCurve R)
     (h₃ : W.a₃ ∈ maximalIdeal R) (h₄ : W.a₄ ∈ maximalIdeal R) (h₆ : W.a₆ ∈ maximalIdeal R)
     {x y : R} (h : W.toAffine.Equation x y)
@@ -155,7 +165,7 @@ section ValuationRing
 variable {R : Type*} [CommRing R] [IsDomain R] [ValuationRing R]
 
 /-- On an equation through the origin whose reduction is a node at the origin with no rational
-tangent direction, the discriminant is a unit times the square of `a₃` or of `a₄`. -/
+tangent direction, the discriminant is a unit times the square of {name}`a₃` or of {name}`a₄`. -/
 private theorem exists_associated_sq_Δ_of_a₆_eq_zero (W : WeierstrassCurve R) (h₆ : W.a₆ = 0)
     (h₃ : W.a₃ ∈ maximalIdeal R) (h₄ : W.a₄ ∈ maximalIdeal R) (hb₂ : IsUnit W.b₂)
     (hroot : ∀ t : ResidueField R, t ^ 2 + residue R W.a₁ * t - residue R W.a₂ ≠ 0) :
@@ -194,12 +204,13 @@ private theorem exists_associated_sq_Δ_of_a₆_eq_zero (W : WeierstrassCurve R)
         mul_ne_zero (pow_ne_zero 2 hb) (hroot (residue R c))
     exact ⟨hu.unit, by rw [IsUnit.unit_spec, hΔ]⟩
 
-/-- **A solution reducing to a nonsplit node forces `Δ` to be a unit times a square.** Over a
-valuation ring, suppose that `c₄` is a unit and that the node polynomial
-(`WeierstrassCurve.nodePolynomial`) does not split over the residue field, so that a singular point
-of the reduced curve is a node whose tangent directions are not rational. If an integral solution
-`(x, y)` reduces to a singular point, then `Δ` is associated to the square of an element; for a
-discrete valuation with normalized additive valuation `ord`, `ord(Δ)` is even. -/
+/-- *A solution reducing to a nonsplit node forces {name}`Δ` to be a unit times a square.* Over a
+valuation ring, suppose that {name}`c₄` is a unit and that the node polynomial
+({name}`WeierstrassCurve.nodePolynomial`) does not split over the residue field, so that a singular
+point of the reduced curve is a node whose tangent directions are not rational. If an integral
+solution $`(x, y)` reduces to a singular point, then {name}`Δ` is associated to the square of an
+element; for a discrete valuation with normalized additive valuation $`\operatorname{ord}`,
+$`\operatorname{ord}(\Delta)` is even. -/
 theorem exists_associated_sq_Δ_of_isSingular (W : WeierstrassCurve R) {x y : R}
     (h : W.toAffine.Equation x y)
     (hs : (W.map (residue R)).toAffine.IsSingular (residue R x) (residue R y))
@@ -246,8 +257,8 @@ namespace Affine
 variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation F Γ₀)
   {W : Affine F} [IsIntegral v.valuationSubring W] [DecidableEq F]
 
-/-- **If no integral solution reduces to a singular point, every point has nonsingular
-reduction**: `E₀(F) = W(F)`. Points whose `x`-coordinate has a pole reduce to the point at
+/-- *If no integral solution reduces to a singular point, every point has nonsingular
+reduction*: $`E_0(F) = W(F)`. Points whose $`x`-coordinate has a pole reduce to the point at
 infinity, and every other affine point is an integral solution of the integral model. -/
 theorem nonsingularReduction_eq_top_of_forall_not_isSingular
     (h : ∀ x y : v.valuationSubring, (integralModel v.valuationSubring W).toAffine.Equation x y →
@@ -268,19 +279,21 @@ theorem nonsingularReduction_eq_top_of_forall_not_isSingular
     exact h x₀ y₀ hE (isSingular_iff_equation_and_not_nonsingular.mpr ⟨hE.map _, hn⟩)
   · exact mem_nonsingularReduction_of_one_lt v (by rwa [Point.xCoord_some])
 
-/-- **If `Δ ∉ 𝔪²`, every point has nonsingular reduction**: `E₀(F) = W(F)`. For a discrete
-valuation with normalized additive valuation `ord` the hypothesis is `ord(Δ) ≤ 1`, which on a
-minimal equation is the reduction symbol `I₀` or `I₁`. -/
+/-- *If $`\Delta \notin \mathfrak{m}^2`, every point has nonsingular reduction*: $`E_0(F) = W(F)`.
+For a discrete valuation with normalized additive valuation $`\operatorname{ord}` the hypothesis is
+$`\operatorname{ord}(\Delta) \le 1`, which on a minimal equation is the reduction symbol $`I_0` or
+$`I_1`. -/
 theorem nonsingularReduction_eq_top_of_Δ_notMem
     (h : (integralModel v.valuationSubring W).Δ ∉ maximalIdeal v.valuationSubring ^ 2) :
     W.nonsingularReduction v = ⊤ :=
   nonsingularReduction_eq_top_of_forall_not_isSingular v fun _ _ hE hs ↦
     h (Δ_mem_maximalIdeal_sq_of_isSingular _ hE hs)
 
-/-- **If the reduction is singular at the origin and no integral solution lies in `𝔪 × 𝔪`, every
-point has nonsingular reduction**: `E₀(F) = W(F)`. Here `a₃`, `a₄` and `a₆` of the integral model
-lie in the maximal ideal, so that the singular point of the reduced curve is the origin, and the
-points reducing to it are the integral solutions with both coordinates in the maximal ideal. -/
+/-- *If the reduction is singular at the origin and no integral solution lies in
+$`\mathfrak{m} \times \mathfrak{m}`, every point has nonsingular reduction*: $`E_0(F) = W(F)`. Here
+{name}`a₃`, {name}`a₄` and {name}`a₆` of the integral model lie in the maximal ideal, so that the
+singular point of the reduced curve is the origin, and the points reducing to it are the integral
+solutions with both coordinates in the maximal ideal. -/
 theorem nonsingularReduction_eq_top_of_forall_mem_maximalIdeal_not_equation
     (h₃ : (integralModel v.valuationSubring W).a₃ ∈ maximalIdeal v.valuationSubring)
     (h₄ : (integralModel v.valuationSubring W).a₄ ∈ maximalIdeal v.valuationSubring)
@@ -293,13 +306,13 @@ theorem nonsingularReduction_eq_top_of_forall_mem_maximalIdeal_not_equation
     have hxy := mem_maximalIdeal_of_isSingular _ h₃ h₄ h₆ hs
     h x y hxy.1 hxy.2 hE
 
-/-- **At a nonsplit node with `Δ` not a unit times a square, every point has nonsingular
-reduction**: `E₀(F) = W(F)`. Here the node polynomial (`WeierstrassCurve.nodePolynomial`) of the
-integral model does not split over the residue field (so `c₄` is a unit, since the node polynomial
-is constant otherwise), so the singular point of the reduced curve, if any, is a node without
-rational tangent directions, and the discriminant of the integral model is not associated to a
-square. For a discrete valuation, on a minimal
-equation, this is nonsplit multiplicative reduction of type `Iₙ` with `n` odd. -/
+/-- *At a nonsplit node with {name}`Δ` not a unit times a square, every point has nonsingular
+reduction*: $`E_0(F) = W(F)`. Here the node polynomial ({name}`WeierstrassCurve.nodePolynomial`) of
+the integral model does not split over the residue field (so {name}`c₄` is a unit, since the node
+polynomial is constant otherwise), so the singular point of the reduced curve, if any, is a node
+without rational tangent directions, and the discriminant of the integral model is not associated to
+a square. For a discrete valuation, on a minimal equation, this is nonsplit multiplicative reduction
+of type $`I_n` with $`n` odd. -/
 theorem nonsingularReduction_eq_top_of_not_splits
     (hn : ¬ ((integralModel v.valuationSubring W).nodePolynomial.map (residue _)).Splits)
     (hΔ : ∀ m : v.valuationSubring, ¬ Associated (m ^ 2) (integralModel v.valuationSubring W).Δ) :
@@ -312,11 +325,11 @@ theorem nonsingularReduction_eq_top_of_not_splits
     have ⟨m, hm⟩ := exists_associated_sq_Δ_of_isSingular _ hE hs hc₄ hn
     hΔ m hm
 
-/-- **If the reduction is singular at the origin and `a₆ ∉ 𝔪²`, every point has nonsingular
-reduction**: `E₀(F) = W(F)`. Here `a₃`, `a₄` and `a₆` of the integral model lie in the maximal
-ideal, so that the reduced curve is singular at the origin. For a discrete valuation, on an
-equation with `b₂ ∈ 𝔪` as well, these are the conditions at which Tate's algorithm stops with
-the symbol `II`. -/
+/-- *If the reduction is singular at the origin and $`a_6 \notin \mathfrak{m}^2`, every point has
+nonsingular reduction*: $`E_0(F) = W(F)`. Here {name}`a₃`, {name}`a₄` and {name}`a₆` of the integral
+model lie in the maximal ideal, so that the reduced curve is singular at the origin. For a discrete
+valuation, on an equation with $`b_2 \in \mathfrak{m}` as well, these are the conditions at which
+Tate's algorithm stops with the symbol $`\mathrm{II}`. -/
 theorem nonsingularReduction_eq_top_of_a₆_notMem
     (h₃ : (integralModel v.valuationSubring W).a₃ ∈ maximalIdeal v.valuationSubring)
     (h₄ : (integralModel v.valuationSubring W).a₄ ∈ maximalIdeal v.valuationSubring)
@@ -330,10 +343,10 @@ theorem nonsingularReduction_eq_top_of_a₆_notMem
 
 -- `↓`: tried before `simp` rewrites the membership inside `∉` with
 -- `mem_nonsingularReduction_iff`, after which this left-hand side no longer matches.
-/-- **When the reduction is singular at the origin, the points with singular reduction are the
-affine points with both coordinates in the maximal ideal.** Here `a₃`, `a₄` and `a₆` of the
-integral model lie in the maximal ideal, and `(x, y)` lies outside `E₀(F)` exactly when `v x < 1`
-and `v y < 1`. -/
+/-- *When the reduction is singular at the origin, the points with singular reduction are the affine
+points with both coordinates in the maximal ideal.* Here {name}`a₃`, {name}`a₄` and {name}`a₆` of
+the integral model lie in the maximal ideal, and $`(x, y)` lies outside $`E_0(F)` exactly when
+{lean}`v x < 1` and {lean}`v y < 1`. -/
 @[simp↓]
 theorem some_notMem_nonsingularReduction_iff
     (h₃ : (integralModel v.valuationSubring W).a₃ ∈ maximalIdeal v.valuationSubring)
@@ -361,10 +374,10 @@ theorem some_notMem_nonsingularReduction_iff
       (residue_eq_zero_iff _).2 ((Valuation.mem_maximalIdeal_iff (v := v)).2 hy)] at hm
     exact (isSingular_iff_equation_and_not_nonsingular.1 h0).2 hm
 
-/-- **When the reduction is singular at the origin, a point with integral coordinates has singular
-reduction exactly when both coordinates lie in the maximal ideal.** This is
-`WeierstrassCurve.Affine.some_notMem_nonsingularReduction_iff` for coordinates in the valuation
-ring. -/
+/-- *When the reduction is singular at the origin, a point with integral coordinates has singular
+reduction exactly when both coordinates lie in the maximal ideal.* This is
+{name}`WeierstrassCurve.Affine.some_notMem_nonsingularReduction_iff` for coordinates in the
+valuation ring. -/
 theorem some_coe_notMem_nonsingularReduction_iff
     (h₃ : (integralModel v.valuationSubring W).a₃ ∈ maximalIdeal v.valuationSubring)
     (h₄ : (integralModel v.valuationSubring W).a₄ ∈ maximalIdeal v.valuationSubring)
@@ -375,9 +388,9 @@ theorem some_coe_notMem_nonsingularReduction_iff
   rw [some_notMem_nonsingularReduction_iff v h₃ h₄ h₆, Valuation.mem_maximalIdeal_iff,
     Valuation.mem_maximalIdeal_iff]
 
-/-- **When the reduction is singular at the origin, a point with singular reduction is an affine
-point whose coordinates lie in the maximal ideal of the valuation ring.** Here `a₃`, `a₄` and `a₆`
-of the integral model lie in the maximal ideal. -/
+/-- *When the reduction is singular at the origin, a point with singular reduction is an affine
+point whose coordinates lie in the maximal ideal of the valuation ring.* Here {name}`a₃`, {name}`a₄`
+and {name}`a₆` of the integral model lie in the maximal ideal. -/
 theorem exists_eq_some_of_notMem_nonsingularReduction
     (h₃ : (integralModel v.valuationSubring W).a₃ ∈ maximalIdeal v.valuationSubring)
     (h₄ : (integralModel v.valuationSubring W).a₄ ∈ maximalIdeal v.valuationSubring)
@@ -392,20 +405,22 @@ theorem exists_eq_some_of_notMem_nonsingularReduction
     h, rfl, (Valuation.mem_maximalIdeal_iff (v := v)).2 hx,
     (Valuation.mem_maximalIdeal_iff (v := v)).2 hy⟩
 
-/-- **The chord through two points whose sum has singular reduction.** Let `(x₁, y₁)` and
-`(x₂, y₂)` be points of `W(F)` with integral coordinates, at a reduction singular at the origin, and
-suppose that their sum has singular reduction. Then the sum is an affine point `(x₃, y₃)` with
-`x₃, y₃ ∈ 𝔪`, and the slope `ℓ = W.slope x₁ x₂ y₁ y₂` of the line through the two points is
-integral, with
+/-- *The chord through two points whose sum has singular reduction.* Let $`(x_1, y_1)` and
+$`(x_2, y_2)` be points of $`W(F)` with integral coordinates, at a reduction singular at the origin,
+and suppose that their sum has singular reduction. Then the sum is an affine point $`(x_3, y_3)`
+with $`x_3, y_3 \in \mathfrak{m}`, and the slope $`\ell =`
+{lean}`W.slope (x₁ : F) (x₂ : F) (y₁ : F) (y₂ : F)` of the line through the two points is integral,
+with
 
-* `ℓ² + a₁ ℓ − a₂ = x₁ + x₂ + x₃`,
-* `y₁ − y₂ = ℓ (x₁ − x₂)`,
-* `a₄ − a₃ ℓ − (2 ℓ + a₁) (y₁ − ℓ x₁) = x₁ x₂ + x₁ x₃ + x₂ x₃`, and
-* `x₁ x₂ x₃ = (y₁ − ℓ x₁)² + a₃ (y₁ − ℓ x₁) − a₆`.
+* $`\mathcal{l}^2 + a_1 \mathcal{l} - a_2 = x_1 + x_2 + x_3`,
+* $`y_1 - y_2 = \mathcal{l} (x_1 - x_2)`,
+* $`a_4 - a_3 \mathcal{l} - (2 \mathcal{l} + a_1) (y_1 - \mathcal{l} x_1) = x_1 x_2 + x_1 x_3 + x_2 x_3`,
+  and
+* $`x_1 x_2 x_3 = (y_1 - \mathcal{l} x_1)^2 + a_3 (y_1 - \mathcal{l} x_1) - a_6`.
 
 All but the second identity compare coefficients in the Weierstrass cubic restricted to the line
-`y = ℓ (x − x₁) + y₁`, whose roots are `x₁`, `x₂` and `x₃`. The coefficients are those of the
-integral model. -/
+$`y = \mathcal{l} (x - x_1) + y_1`, whose roots are {lean}`x₁`, {lean}`x₂` and $`x_3`. The
+coefficients are those of the integral model. -/
 theorem exists_chord_of_add_notMem_nonsingularReduction
     (h₃ : (integralModel v.valuationSubring W).a₃ ∈ maximalIdeal v.valuationSubring)
     (h₄ : (integralModel v.valuationSubring W).a₄ ∈ maximalIdeal v.valuationSubring)
@@ -458,11 +473,12 @@ theorem exists_chord_of_add_notMem_nonsingularReduction
       ← integralModel_a₆_eq v.valuationSubring W, ValuationSubring.algebraMap_apply] at hd
     linear_combination -hd
 
-/-- **Twice a point whose tangent slope lies in `𝔪` has singular reduction.** Here the reduction is
-singular at the origin, with `a₃ ∈ 𝔪` and `a₂ ∈ 𝔪` (`a₄` and `a₆` then lie in `𝔪` too, by the
-slope and curve equations). If `(x, y)` has integral coordinates in `𝔪` and the
-tangent there has slope `ℓ ∈ 𝔪`, that is `ℓ (2 y + a₁ x + a₃) = 3 x² + 2 a₂ x + a₄ − a₁ y` with
-`2 y + a₁ x + a₃ ≠ 0`, then both coordinates of twice the point lie in `𝔪`. -/
+/-- *Twice a point whose tangent slope lies in $`\mathfrak{m}` has singular reduction.* Here the
+reduction is singular at the origin, with $`a_3 \in \mathfrak{m}` and $`a_2 \in \mathfrak{m}`
+({name}`a₄` and {name}`a₆` then lie in $`\mathfrak{m}` too, by the slope and curve equations). If
+$`(x, y)` has integral coordinates in $`\mathfrak{m}` and the tangent there has slope
+$`\mathcal{l} \in \mathfrak{m}`, that is $`\ell (2 y + a_1 x + a_3) = 3 x^2 + 2 a_2 x + a_4 - a_1 y`
+with $`2 y + a_1 x + a_3 \ne 0`, then both coordinates of twice the point lie in $`\mathfrak{m}`. -/
 theorem two_nsmul_notMem_of_slope_mem
     (h₂ : (integralModel v.valuationSubring W).a₂ ∈ maximalIdeal v.valuationSubring)
     (h₃ : (integralModel v.valuationSubring W).a₃ ∈ maximalIdeal v.valuationSubring)
@@ -524,9 +540,10 @@ theorem two_nsmul_notMem_of_slope_mem
     (Valuation.mem_maximalIdeal_iff (v := v)).1 hy₃⟩
 
 omit [IsIntegral v.valuationSubring W] in
-/-- The chord from `(ϖ X₁, ϖ² Y₁)`, with `X₁` a non-multiple of `ϖ`, to `(ϖ² X₂, ϖ² Y₂)` is not
-vertical and its slope is a multiple of `ϖ` in the valuation ring: it is
-`ϖ (Y₁ − Y₂) / (X₁ − ϖ X₂)`, and `X₁ − ϖ X₂` is a unit. -/
+/-- The chord from $`(\varpi X_1, \varpi^2 Y_1)`, with {lean}`X₁` a non-multiple of {lean}`ϖ`, to
+$`(\varpi^2 X_2, \varpi^2 Y_2)` is not vertical and its slope is a multiple of {lean}`ϖ` in the
+valuation ring: it is $`\varpi (Y_1 - Y_2) / (X_1 - \varpi X_2)`, and $`X_1 - \varpi X_2` is a unit.
+-/
 theorem exists_slope_eq_dvd_of_not_dvd {ϖ : v.valuationSubring}
     (hϖ : maximalIdeal v.valuationSubring = Ideal.span {ϖ}) (hϖ₀ : ϖ ≠ 0)
     {X₁ Y₁ X₂ Y₂ : v.valuationSubring} (hX₁ : ¬ ϖ ∣ X₁) :

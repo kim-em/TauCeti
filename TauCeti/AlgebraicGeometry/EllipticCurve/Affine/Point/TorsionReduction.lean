@@ -18,101 +18,114 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
 -- Proof-only: integers outside `u` are nonzero in the residue field.
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion and reduction
 
-Let `A` be a Dedekind domain with fraction field `F`, let `u` be a height-one prime of `A`, and let
-`W` be an elliptic curve over `F` with an integral model at `u`. A point of `W(F)` whose order
-`n` lies outside `u` has integral coordinates at `u`: carried to the completion `F_u`, it is a
-point of order prime to the residue characteristic, and those avoid the kernel of reduction
-`E₁(F_u)` (`WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero`).
+Let $`A` be a Dedekind domain with fraction field $`F`, let $`u` be a height-one prime of $`A`, and
+let $`W` be an elliptic curve over $`F` with an integral model at $`u`. A point of $`W(F)` whose
+order $`n` lies outside $`u` has integral coordinates at $`u`: carried to the completion $`F_u`, it
+is a point of order prime to the residue characteristic, and those avoid the kernel of reduction
+$`E_1(F_u)` ({name}`WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero`).
 
-When the integral model has unit discriminant, so that `W` has good reduction at `u`, reduction of
-points is a homomorphism `W(F) →+ W_k(k)` to the points of the reduced curve
-(`WeierstrassCurve.Affine.Point.reductionHom`), whose kernel is the point at infinity together with
-the points whose `x`-coordinate has a pole. Integrality of prime-to-`u` torsion therefore says that
-this homomorphism is injective on the `n`-torsion `W(F)[n]` for every `n ∉ u`: Silverman AEC
-VII.3.1(b), read over the global field. When the residue field is finite this bounds the
-prime-to-`u` torsion: `#W(F)[n]` divides `#W_k(k)`.
+When the integral model has unit discriminant, so that $`W` has good reduction at $`u`, reduction of
+points is a homomorphism $`W(F) \to_{+} W_k(k)` to the points of the reduced curve
+({name}`WeierstrassCurve.Affine.Point.reductionHom`), whose kernel is the point at infinity together
+with the points whose $`x`-coordinate has a pole. Integrality of prime-to-$`u` torsion therefore
+says that this homomorphism is injective on the $`n`-torsion $`W(F)[n]` for every $`n \notin u`:
+Silverman AEC VII.3.1(b), read over the global field. When the residue field is finite this bounds
+the prime-to-$`u` torsion: $`\#W(F)[n]` divides $`\#W_k(k)`.
 
-Over the completed field `F_u`, every nonsingular point of the reduced curve is the reduction of a
-point of `E₀(F_u)`, and multiplication by `n ∉ u` is bijective on the formal kernel. Correcting an
-arbitrary lift by a point of that kernel therefore gives a unique `n`-torsion lift in `E₀(F_u)`,
-whether the reduction is good or bad. Thus reduction is an additive equivalence from the `n`-torsion
-of `E₀(F_u)` onto the `n`-torsion of the nonsingular points of the reduced curve, rather than only
-an injection as over a global field. At good reduction `E₀(F_u)` is all of `W(F_u)`. At bad
-reduction this is how points of `E₀(F_u)` of a given order prime to `u` are produced, from points
-of that order on the nonsingular locus of a singular cubic over the residue field.
+Over the completed field $`F_u`, every nonsingular point of the reduced curve is the reduction of a
+point of $`E_0(F_u)`, and multiplication by $`n \notin u` is bijective on the formal kernel.
+Correcting an arbitrary lift by a point of that kernel therefore gives a unique $`n`-torsion lift in
+$`E_0(F_u)`, whether the reduction is good or bad. Thus reduction is an additive equivalence from
+the $`n`-torsion of $`E_0(F_u)` onto the $`n`-torsion of the nonsingular points of the reduced
+curve, rather than only an injection as over a global field. At good reduction $`E_0(F_u)` is all of
+$`W(F_u)`. At bad reduction this is how points of $`E_0(F_u)` of a given order prime to $`u` are
+produced, from points of that order on the nonsingular locus of a singular cubic over the residue
+field.
 
-Torsion of order divisible by the residue characteristic `p` is caught as well when the
-ramification at `u` is small relative to `p`: if `p ∉ u ^ (p - 1)`, the kernel of reduction has no
-`p`-torsion either (Silverman AEC IV.6.1;
-`WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero_of_forall_prime_dvd`). When every
-prime `p` satisfies `p ∉ u ^ (p - 1)`, as at every odd prime of `ℤ`, reduction is therefore
-injective on the whole torsion subgroup of `W(F)`, and its order divides `#W_k(k)`.
+Torsion of order divisible by the residue characteristic $`p` is caught as well when the
+ramification at $`u` is small relative to $`p`: if $`p \notin u^{p - 1}`, the kernel of reduction
+has no $`p`-torsion either (Silverman AEC IV.6.1;
+{name}`WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero_of_forall_prime_dvd`). When
+every prime $`p` satisfies $`p \notin u^{p - 1}`, as at every odd prime of $`\mathbb{Z}`, reduction
+is therefore injective on the whole torsion subgroup of $`W(F)`, and its order divides $`\#W_k(k)`.
 
 At bad reduction, when the integral model has singular reduction, the same integrality makes
-reduction injective on the points of `W(F)[n]` with nonsingular reduction, for `n ∉ u`. Those land
-in the `n`-torsion of the nonsingular points of a singular cubic over the residue field, whose
-order divides `n`. So the subgroup `E₀(F)` of points with nonsingular reduction meets `W(F)[n]` in
-at most `n` points, and the rest of `W(F)[n]` is seen by the index `[E(F) : E₀(F)]`:
-`#W(F)[n]` divides `n · [E(F) : E₀(F)]`. In particular, if `W(F)[n]` is all of the `n²` torsion
-points, `n` divides that index. This is the step of the criterion of Néron, Ogg and Shafarevich
-(Silverman AEC VII.7.1) that turns unramified torsion of unbounded order into good reduction, the
-index being bounded independently of `n` over unramified extensions.
+reduction injective on the points of $`W(F)[n]` with nonsingular reduction, for $`n \notin u`. Those
+land in the $`n`-torsion of the nonsingular points of a singular cubic over the residue field, whose
+order divides $`n`. So the subgroup $`E_0(F)` of points with nonsingular reduction meets $`W(F)[n]`
+in at most $`n` points, and the rest of $`W(F)[n]` is seen by the index $`[E(F) : E_0(F)]`:
+$`\#W(F)[n]` divides $`n \cdot [E(F) : E_0(F)]`. In particular, if $`W(F)[n]` is all of the $`n^2`
+torsion points, $`n` divides that index. This is the step of the criterion of Néron, Ogg and
+Shafarevich (Silverman AEC VII.7.1) that turns unramified torsion of unbounded order into good
+reduction, the index being bounded independently of $`n` over unramified extensions.
 
 At additive reduction the singular point of the reduced cubic is a cusp, whose nonsingular points
-have no torsion prime to the residue characteristic. Then `E₀(F)` meets `W(F)[n]` only in the point
-at infinity, for every `n ∉ u`.
+have no torsion prime to the residue characteristic. Then $`E_0(F)` meets $`W(F)[n]` only in the
+point at infinity, for every $`n \notin u`.
 
 ## Main results
 
-Unless indicated otherwise, the results are in `WeierstrassCurve.Affine.Point`.
+Unless indicated otherwise, the results are in {name}`WeierstrassCurve.Affine.Point`.
 
-* `valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero`: a nonzero point of
-  `W(F)` killed by an integer `n ∉ u` has coordinates integral at `u`.
-* `eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero`: at good reduction, a point of order prime to
-  `u` that reduces to the point at infinity is zero.
-* `injOn_reductionHom_torsionBy`: at good reduction, reduction is injective on `W(F)[n]` for
-  `n ∉ u`.
-* `card_torsionBy_dvd_card_reduction`: at good reduction, `#W(F)[n]` divides the number of points
-  of the reduced curve for `n ∉ u`.
-* `WeierstrassCurve.nsmul_ker_nonsingularReductionHom_bijective`: multiplication by `n ∉ u` is
-  bijective on the kernel of nonsingular reduction over the completed field.
-* `existsUnique_nonsingularReduction_torsion_lift`: over the completed field, with good or bad
-  reduction, every nonsingular reduced `n`-torsion point has a unique `n`-torsion lift with
-  nonsingular reduction, for `n ∉ u`.
-* `WeierstrassCurve.torsionNonsingularReductionAddEquiv`: reduction identifies the `n`-torsion of
-  `E₀(F_u)` with the `n`-torsion of the nonsingular points of the reduced curve, for `n ∉ u`.
-* `existsUnique_torsion_lift`: over the completed field with good reduction, every reduced
-  `n`-torsion point has a unique `n`-torsion lift, for `n ∉ u`.
-* `WeierstrassCurve.torsionReductionAddEquiv`: reduction identifies the `n`-torsion over the
-  completed field with the `n`-torsion of its reduction, for `n ∉ u`.
-* `valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero_of_forall_prime_dvd`: a
-  nonzero point of `W(F)` killed by an integer `n ≠ 0` whose prime factors `p` satisfy
-  `p ∉ u ^ (p - 1)` has coordinates integral at `u`.
-* `eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero_of_forall_prime_dvd`: at good reduction, such
-  a point that reduces to the point at infinity is zero.
-* `injOn_reductionHom_torsion`: at good reduction, if every prime `p` satisfies
-  `p ∉ u ^ (p - 1)`, reduction is injective on the torsion subgroup of `W(F)`.
-* `card_torsion_dvd_card_reduction`: under the same hypotheses, the order of the torsion subgroup
-  of `W(F)` divides the number of points of the reduced curve.
-* `eq_zero_of_nonsingularReductionHom_eq_zero_of_nsmul_eq_zero`: at bad reduction, a point of
-  `E₀(F)` killed by an integer prime to `u` cannot lie in the kernel of reduction.
-* `natCard_nonsingularReduction_inf_torsionBy_dvd`: at bad reduction, the number of points of
-  `W(F)[n]` with nonsingular reduction divides `n`, for `n ∉ u`.
-* `nonsingularReduction_inf_torsionBy_eq_bot`: at additive reduction, no nonzero point of
-  `W(F)[n]` has nonsingular reduction, for `n ∉ u`.
-* `natCard_torsionBy_dvd_mul_index_nonsingularReduction`: at bad reduction, `#W(F)[n]` divides
-  `n · [E(F) : E₀(F)]` for `n ∉ u`.
-* `dvd_index_nonsingularReduction`: at bad reduction, if `W(F)[n]` has `n²` points for some
-  `n ∉ u`, then `n` divides `[E(F) : E₀(F)]`.
+* {forward (full := WeierstrassCurve.Affine.Point.valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero)}`valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero`:
+  a nonzero point of $`W(F)` killed by an integer $`n \notin u` has coordinates integral at $`u`.
+* {forward (full := WeierstrassCurve.Affine.Point.eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero)}`eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero`:
+  at good reduction, a point of order prime to $`u` that reduces to the point at infinity is zero.
+* {forward (full := WeierstrassCurve.Affine.Point.injOn_reductionHom_torsionBy)}`injOn_reductionHom_torsionBy`:
+  at good reduction, reduction is injective on $`W(F)[n]` for $`n \notin u`.
+* {forward (full := WeierstrassCurve.Affine.Point.card_torsionBy_dvd_card_reduction)}`card_torsionBy_dvd_card_reduction`:
+  at good reduction, $`\#W(F)[n]` divides the number of points of the reduced curve for
+  $`n \notin u`.
+* {forward}`WeierstrassCurve.nsmul_ker_nonsingularReductionHom_bijective`: multiplication by
+  $`n \notin u` is bijective on the kernel of nonsingular reduction over the completed field.
+* {forward (full := WeierstrassCurve.Affine.Point.existsUnique_nonsingularReduction_torsion_lift)}`existsUnique_nonsingularReduction_torsion_lift`:
+  over the completed field, with good or bad reduction, every nonsingular reduced $`n`-torsion point
+  has a unique $`n`-torsion lift with nonsingular reduction, for $`n \notin u`.
+* {forward}`WeierstrassCurve.torsionNonsingularReductionAddEquiv`: reduction identifies the
+  $`n`-torsion of $`E_0(F_u)` with the $`n`-torsion of the nonsingular points of the reduced curve,
+  for $`n \notin u`.
+* {forward (full := WeierstrassCurve.Affine.Point.existsUnique_torsion_lift)}`existsUnique_torsion_lift`:
+  over the completed field with good reduction, every reduced $`n`-torsion point has a unique
+  $`n`-torsion lift, for $`n \notin u`.
+* {forward}`WeierstrassCurve.torsionReductionAddEquiv`: reduction identifies the $`n`-torsion over
+  the completed field with the $`n`-torsion of its reduction, for $`n \notin u`.
+* {forward (full := WeierstrassCurve.Affine.Point.valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero_of_forall_prime_dvd)}`valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero_of_forall_prime_dvd`:
+  a nonzero point of $`W(F)` killed by an integer $`n \ne 0` whose prime factors $`p` satisfy
+  $`p \notin u^{p - 1}` has coordinates integral at $`u`.
+* {forward (full := WeierstrassCurve.Affine.Point.eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero_of_forall_prime_dvd)}`eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero_of_forall_prime_dvd`:
+  at good reduction, such a point that reduces to the point at infinity is zero.
+* {forward (full := WeierstrassCurve.Affine.Point.injOn_reductionHom_torsion)}`injOn_reductionHom_torsion`:
+  at good reduction, if every prime $`p` satisfies $`p \notin u^{p - 1}`, reduction is injective on
+  the torsion subgroup of $`W(F)`.
+* {forward (full := WeierstrassCurve.Affine.Point.card_torsion_dvd_card_reduction)}`card_torsion_dvd_card_reduction`:
+  under the same hypotheses, the order of the torsion subgroup of $`W(F)` divides the number of
+  points of the reduced curve.
+* {forward (full := WeierstrassCurve.Affine.Point.eq_zero_of_nonsingularReductionHom_eq_zero_of_nsmul_eq_zero)}`eq_zero_of_nonsingularReductionHom_eq_zero_of_nsmul_eq_zero`:
+  at bad reduction, a point of $`E_0(F)` killed by an integer prime to $`u` cannot lie in the kernel
+  of reduction.
+* {forward (full := WeierstrassCurve.Affine.Point.natCard_nonsingularReduction_inf_torsionBy_dvd)}`natCard_nonsingularReduction_inf_torsionBy_dvd`:
+  at bad reduction, the number of points of $`W(F)[n]` with nonsingular reduction divides $`n`, for
+  $`n \notin u`.
+* {forward (full := WeierstrassCurve.Affine.Point.nonsingularReduction_inf_torsionBy_eq_bot)}`nonsingularReduction_inf_torsionBy_eq_bot`:
+  at additive reduction, no nonzero point of $`W(F)[n]` has nonsingular reduction, for
+  $`n \notin u`.
+* {forward (full := WeierstrassCurve.Affine.Point.natCard_torsionBy_dvd_mul_index_nonsingularReduction)}`natCard_torsionBy_dvd_mul_index_nonsingularReduction`:
+  at bad reduction, $`\#W(F)[n]` divides $`n \cdot [E(F) : E_0(F)]` for $`n \notin u`.
+* {forward (full := WeierstrassCurve.Affine.Point.dvd_index_nonsingularReduction)}`dvd_index_nonsingularReduction`:
+  at bad reduction, if $`W(F)[n]` has $`n^2` points for some $`n \notin u`, then $`n` divides
+  $`[E(F) : E_0(F)]`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.6.1, VII.2.1, VII.3.1 and
-  VII.7.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.6.1, VII.2.1,
+  VII.3.1 and VII.7.1.
 -/
 
 public section
@@ -129,9 +142,9 @@ local notation "O_u" => u.adicCompletionIntegers F
 local notation "F_u" => u.adicCompletion F
 
 open scoped Classical in
-/-- A nonzero point of `W(F)` killed by `n` has both coordinates integral at `u`, for any integral
-model of `W` at `u`, as soon as the kernel of reduction of every integral model over the completion
-has no nonzero `n`-torsion. -/
+/-- A nonzero point of $`W(F)` killed by {lean}`n` has both coordinates integral at {lean}`u`, for
+any integral model of {lean}`W` at {lean}`u`, as soon as the kernel of reduction of every integral
+model over the completion has no nonzero {lean}`n`-torsion. -/
 private theorem valuation_le_one_of_forall_kerReduction
     [IsIntegral (u.valuation F).valuationSubring W] [W.IsElliptic] [DecidableEq F] {n : ℕ}
     (hker : ∀ (C : WeierstrassCurve O_u) [(C.baseChange F_u).IsElliptic]
@@ -167,8 +180,9 @@ private theorem valuation_le_one_of_forall_kerReduction
   rw [mapAlong_some, xCoord_some, yCoord_some, hval, hval] at hv
   rwa [xCoord_some, yCoord_some]
 
-/-- **Torsion of order prime to `u` is integral at `u`**: a nonzero point of `W(F)` killed by an
-integer `n ∉ u` has both coordinates integral at `u`, for any integral model of `W` at `u`. -/
+/-- *Torsion of order prime to {lean}`u` is integral at {lean}`u`*: a nonzero point of $`W(F)`
+killed by an integer $`n \notin u` has both coordinates integral at {lean}`u`, for any integral
+model of {lean}`W` at {lean}`u`. -/
 theorem valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero
     [IsIntegral (u.valuation F).valuationSubring W] [W.IsElliptic] [DecidableEq F] {n : ℕ}
     (hn : (n : A) ∉ u.asIdeal) {P : W.Point} (hP : P ≠ 0) (h : n • P = 0) :
@@ -176,9 +190,10 @@ theorem valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero
   valuation_le_one_of_forall_kerReduction u
     (fun C _ _ hQ hnQ ↦ C.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero u hn hQ hnQ) hP h
 
-/-- **Torsion is integral at `u` when ramification is small relative to the prime factors of its
-order**: a nonzero point of `W(F)` killed by an integer `n ≠ 0` whose prime factors `p` all satisfy
-`p ∉ u ^ (p - 1)` has both coordinates integral at `u`, for any integral model of `W` at `u`. -/
+/-- *Torsion is integral at {lean}`u` when ramification is small relative to the prime factors of
+its order*: a nonzero point of $`W(F)` killed by an integer $`n \ne 0` whose prime factors $`p` all
+satisfy $`p \notin u^{p - 1}` has both coordinates integral at {lean}`u`, for any integral model of
+{lean}`W` at {lean}`u`. -/
 theorem valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero_of_forall_prime_dvd
     [IsIntegral (u.valuation F).valuationSubring W] [W.IsElliptic] [DecidableEq F] {n : ℕ}
     (hn : n ≠ 0)
@@ -194,8 +209,8 @@ variable [IsIntegral (u.valuation F).valuationSubring W]
   [(integralModel (u.valuation F).valuationSubring W).IsElliptic] [DecidableEq F]
   [DecidableEq (ResidueField (u.valuation F).valuationSubring)]
 
-/-- **At good reduction, reduction has no torsion prime to `u` in its kernel** (Silverman AEC
-VII.3.1(b)): a point killed by an integer `n ∉ u` that reduces to the point at infinity is the
+/-- *At good reduction, reduction has no torsion prime to {lean}`u` in its kernel* (Silverman AEC
+VII.3.1(b)): a point killed by an integer $`n \notin u` that reduces to the point at infinity is the
 point at infinity. -/
 theorem eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero {n : ℕ} (hn : (n : A) ∉ u.asIdeal)
     {P : W.Point} (hP : reductionHom (u.valuation F) P = 0) (h : n • P = 0) : P = 0 := by
@@ -209,8 +224,9 @@ theorem eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero {n : ℕ} (hn : (n : A)
   · exact hx.not_ge
       (valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero u hn hP0 h).1
 
-/-- **At good reduction, reduction is injective on torsion prime to `u`** (Silverman AEC
-VII.3.1(b)): for `n ∉ u`, reduction of points is injective on the `n`-torsion `W(F)[n]`. -/
+/-- *At good reduction, reduction is injective on torsion prime to {lean}`u`* (Silverman AEC
+VII.3.1(b)): for $`n \notin u`, reduction of points is injective on the {lean}`n`-torsion
+$`W(F)[n]`. -/
 theorem injOn_reductionHom_torsionBy {n : ℕ} (hn : (n : A) ∉ u.asIdeal) :
     Set.InjOn (reductionHom (u.valuation F) (W := W)) (AddSubgroup.torsionBy W.Point n) := by
   intro P hP Q hQ hPQ
@@ -220,9 +236,10 @@ theorem injOn_reductionHom_torsionBy {n : ℕ} (hn : (n : A) ∉ u.asIdeal) :
     (by rw [map_sub, hPQ, sub_self]) (by rw [nsmul_sub, hP, hQ, sub_self])
 
 omit [DecidableEq (ResidueField (u.valuation F).valuationSubring)] in
-/-- **At good reduction, the torsion prime to `u` divides the reduced point count**: for `n ∉ u`,
-the order of `W(F)[n]` divides the number of points of the reduced curve. When the reduced curve
-has infinitely many points, `Nat.card` reads `0` there and the statement is vacuous. -/
+/-- *At good reduction, the torsion prime to {lean}`u` divides the reduced point count*: for
+$`n \notin u`, the order of $`W(F)[n]` divides the number of points of the reduced curve. When the
+reduced curve has infinitely many points, {name}`Nat.card` reads $`0` there and the statement is
+vacuous. -/
 theorem card_torsionBy_dvd_card_reduction {n : ℕ} (hn : (n : A) ∉ u.asIdeal) :
     Nat.card (AddSubgroup.torsionBy W.Point n) ∣
       Nat.card ((integralModel (u.valuation F).valuationSubring W).map
@@ -232,10 +249,10 @@ theorem card_torsionBy_dvd_card_reduction {n : ℕ} (hn : (n : A) ∉ u.asIdeal)
     ((reductionHom (u.valuation F)).comp (AddSubgroup.torsionBy W.Point n).subtype)
     fun P Q hPQ ↦ Subtype.ext (injOn_reductionHom_torsionBy u hn P.property Q.property hPQ)
 
-/-- **At good reduction, the kernel of reduction has no `n`-torsion when ramification is small
-relative to the prime factors of `n`** (Silverman AEC VII.3.1 and IV.6.1): a point killed by an
-integer `n ≠ 0` whose prime factors `p` all satisfy `p ∉ u ^ (p - 1)` and that reduces to the point
-at infinity is the point at infinity. -/
+/-- *At good reduction, the kernel of reduction has no {lean}`n`-torsion when ramification is small
+relative to the prime factors of {lean}`n`* (Silverman AEC VII.3.1 and IV.6.1): a point killed by an
+integer $`n \ne 0` whose prime factors $`p` all satisfy $`p \notin u^{p - 1}` and that reduces to
+the point at infinity is the point at infinity. -/
 theorem eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero_of_forall_prime_dvd {n : ℕ} (hn : n ≠ 0)
     (hnu : ∀ p : ℕ, p.Prime → p ∣ n → (p : A) ∉ u.asIdeal ^ (p - 1)) {P : W.Point}
     (hP : reductionHom (u.valuation F) P = 0) (h : n • P = 0) : P = 0 := by
@@ -250,11 +267,11 @@ theorem eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero_of_forall_prime_dvd {n 
       (valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero_of_forall_prime_dvd u
         hn hnu hP0 h).1
 
-/-- **At good reduction, reduction is injective on the torsion when ramification is small relative
-to `p`** (Silverman AEC VII.3.1 and IV.6.1): if every prime `p` satisfies `p ∉ u ^ (p - 1)`,
-that is, if the residue characteristic `p` of `u` has ramification index less than `p - 1` at `u`,
-then reduction of points is injective on the whole torsion subgroup of `W(F)`. Over `ℚ` this holds
-at every odd prime. -/
+/-- *At good reduction, reduction is injective on the torsion when ramification is small relative to
+$`p`* (Silverman AEC VII.3.1 and IV.6.1): if every prime $`p` satisfies $`p \notin u^{p - 1}`, that
+is, if the residue characteristic $`p` of {lean}`u` has ramification index less than $`p - 1` at
+{lean}`u`, then reduction of points is injective on the whole torsion subgroup of $`W(F)`. Over
+$`\mathbb{Q}` this holds at every odd prime. -/
 theorem injOn_reductionHom_torsion
     (hu : ∀ p : ℕ, p.Prime → (p : A) ∉ u.asIdeal ^ (p - 1)) :
     Set.InjOn (reductionHom (u.valuation F) (W := W)) (AddCommGroup.torsion W.Point) := by
@@ -267,10 +284,10 @@ theorem injOn_reductionHom_torsion
   rw [nsmul_sub, mul_nsmul, hmP, nsmul_zero, mul_comm m k, mul_nsmul, hkQ, nsmul_zero, sub_zero]
 
 omit [DecidableEq (ResidueField (u.valuation F).valuationSubring)] in
-/-- **At good reduction, the torsion divides the reduced point count when ramification is small
-relative to `p`**: if every prime `p` satisfies `p ∉ u ^ (p - 1)`, the order of the torsion
-subgroup of `W(F)` divides the number of points of the reduced curve. When the reduced curve has
-infinitely many points, `Nat.card` reads `0` there and the statement is vacuous. -/
+/-- *At good reduction, the torsion divides the reduced point count when ramification is small
+relative to $`p`*: if every prime $`p` satisfies $`p \notin u^{p - 1}`, the order of the torsion
+subgroup of $`W(F)` divides the number of points of the reduced curve. When the reduced curve has
+infinitely many points, {name}`Nat.card` reads $`0` there and the statement is vacuous. -/
 theorem card_torsion_dvd_card_reduction
     (hu : ∀ p : ℕ, p.Prime → (p : A) ∉ u.asIdeal ^ (p - 1)) :
     Nat.card (AddCommGroup.torsion W.Point) ∣
@@ -310,7 +327,7 @@ section NonsingularReduction
 variable [(C.baseChange (u.adicCompletion F)).IsElliptic]
 
 /-- Over the completion, a point with nonsingular reduction lies in the formal kernel of reduction
-`E₁` exactly when it reduces to the point at infinity. -/
+$`E_1` exactly when it reduces to the point at infinity. -/
 theorem mem_kerReduction_iff_nonsingularReductionHom_eq_zero
     (P : (C.baseChange F_u).toAffine.nonsingularReduction Valued.v) :
     (P : (C.baseChange F_u).toAffine.Point) ∈ C.kerReduction u ↔
@@ -352,10 +369,10 @@ theorem _root_.WeierstrassCurve.nsmul_ker_nonsingularReductionHom_bijective {n :
     obtain ⟨Q, hQ⟩ := hd.2 (e P)
     exact ⟨e.symm Q, e.injective (by simpa only [map_nsmul, e.apply_symm_apply] using hQ)⟩
 
-/-- **Prime-to-residue-characteristic torsion with nonsingular reduction lifts uniquely.** Over a
+/-- *Prime-to-residue-characteristic torsion with nonsingular reduction lifts uniquely.* Over a
 completed discretely valued field, with good or bad reduction, every nonsingular point of the
-reduced curve killed by an integer `n` prime to the residue characteristic is the reduction of
-exactly one point with nonsingular reduction killed by `n` (Silverman VII.2.1 and VII.3.1). -/
+reduced curve killed by an integer {lean}`n` prime to the residue characteristic is the reduction of
+exactly one point with nonsingular reduction killed by {lean}`n` (Silverman VII.2.1 and VII.3.1). -/
 theorem existsUnique_nonsingularReduction_torsion_lift {n : ℕ} (hn : (n : A) ∉ u.asIdeal)
     (Q : ((integralModel R_u (C.baseChange F_u)).map (residue R_u)).toAffine.Point)
     (hQ : n • Q = 0) :
@@ -370,10 +387,10 @@ theorem existsUnique_nonsingularReduction_torsion_lift {n : ℕ} (hn : (n : A) �
       (nonsingularReductionHom_surjective Valued.v) hker
       Q (by simpa only [natCast_zsmul] using hQ)
 
-/-- **Specialization identifies the prime-to-residue-characteristic torsion with nonsingular
-reduction.** Over the completed field, with good or bad reduction, reduction is an isomorphism from
-the `n`-torsion of `E₀(F_u)` onto the `n`-torsion of the nonsingular points of the reduced curve,
-for `n` prime to the residue characteristic. -/
+/-- *Specialization identifies the prime-to-residue-characteristic torsion with nonsingular
+reduction.* Over the completed field, with good or bad reduction, reduction is an isomorphism from
+the {lean}`n`-torsion of $`E_0(F_u)` onto the {lean}`n`-torsion of the nonsingular points of the
+reduced curve, for {lean}`n` prime to the residue characteristic. -/
 noncomputable def _root_.WeierstrassCurve.torsionNonsingularReductionAddEquiv
     {n : ℕ} (hn : (n : A) ∉ u.asIdeal) :
     Submodule.torsionBy ℤ ((C.baseChange F_u).toAffine.nonsingularReduction Valued.v) (n : ℤ) ≃+
@@ -428,12 +445,12 @@ local instance : (integralModel R_u (C.baseChange F_u).toAffine).IsElliptic :=
   inferInstanceAs (((C.baseChange F_u).integralModel O_u).IsElliptic)
 
 /-- Over the completion, the kernel of the good-reduction homomorphism is the formal kernel
-of reduction `E₁`. -/
+of reduction $`E_1`. -/
 theorem mem_kerReduction_iff_reductionHom_eq_zero {P : (C.baseChange F_u).toAffine.Point} :
     P ∈ C.kerReduction u ↔ reductionHom Valued.v P = 0 := by
   rw [mem_kerReduction_iff, reductionHom_eq_zero_iff, reduction_eq_zero_iff]
 
-/-- **Prime-to-residue-characteristic torsion lifts uniquely under good reduction.** Over a
+/-- *Prime-to-residue-characteristic torsion lifts uniquely under good reduction.* Over a
 completed discretely valued field, every reduced point killed by an integer prime to the
 residue characteristic has a unique lift killed by that integer (Silverman VII.3.1). -/
 theorem existsUnique_torsion_lift {n : ℕ} (hn : (n : A) ∉ u.asIdeal)
@@ -449,8 +466,8 @@ theorem existsUnique_torsion_lift {n : ℕ} (hn : (n : A) ∉ u.asIdeal)
   exact congrArg Subtype.val (huniq ⟨S, hS₀⟩ ⟨Subtype.ext hS.1,
     (reductionHom_apply _ _ hS₀).symm.trans hS.2⟩)
 
-/-- **Specialization identifies the prime-to-residue-characteristic torsion at good
-reduction.** The reduced curve is the actual integral model selected by `reductionHom`.
+/-- *Specialization identifies the prime-to-residue-characteristic torsion at good
+reduction.* The reduced curve is the actual integral model selected by {name}`reductionHom`.
 The source is over the completed field; the analogous assertion over a global field need not
 hold. -/
 noncomputable def _root_.WeierstrassCurve.torsionReductionAddEquiv
@@ -502,9 +519,9 @@ section BadReduction
 
 variable [IsIntegral (u.valuation F).valuationSubring W] [W.IsElliptic] [DecidableEq F]
 
-/-- **At bad reduction, nonsingular reduction has no torsion prime to `u` in its kernel**
-(Silverman AEC VII.3.1(b)): a point in `E₀(F)` killed by an integer `n ∉ u` that reduces to the
-point at infinity is the point at infinity. -/
+/-- *At bad reduction, nonsingular reduction has no torsion prime to {lean}`u` in its kernel*
+(Silverman AEC VII.3.1(b)): a point in $`E_0(F)` killed by an integer $`n \notin u` that reduces to
+the point at infinity is the point at infinity. -/
 theorem eq_zero_of_nonsingularReductionHom_eq_zero_of_nsmul_eq_zero {n : ℕ}
     [DecidableEq (ResidueField (u.valuation F).valuationSubring)]
     (hn : (n : A) ∉ u.asIdeal) {P : W.nonsingularReduction (u.valuation F)}
@@ -519,10 +536,10 @@ theorem eq_zero_of_nonsingularReductionHom_eq_zero_of_nsmul_eq_zero {n : ℕ}
       (valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero u hn hP0 h).1
 
 omit [W.IsElliptic] in
-/-- **At bad reduction, the `n`-torsion with nonsingular reduction is small** (Silverman AEC
-VII.7.1): if the integral model of `W` at `u` has singular reduction, then for `n ∉ u` the number of
-points of `W(F)[n]` with nonsingular reduction divides `n`. In particular `E₀(F) ∩ W(F)[n]` is
-never all of `(ℤ / n)²` for `n > 1`. -/
+/-- *At bad reduction, the {lean}`n`-torsion with nonsingular reduction is small* (Silverman AEC
+VII.7.1): if the integral model of {lean}`W` at {lean}`u` has singular reduction, then for
+$`n \notin u` the number of points of $`W(F)[n]` with nonsingular reduction divides {lean}`n`. In
+particular $`E_0(F) \cap W(F)[n]` is never all of $`(\mathbb{Z} / n)^2` for $`n > 1`. -/
 theorem natCard_nonsingularReduction_inf_torsionBy_dvd (hΔ : u.valuation F W.Δ < 1) {n : ℕ}
     (hn : (n : A) ∉ u.asIdeal) :
     Nat.card ↥(W.nonsingularReduction (u.valuation F) ⊓ AddSubgroup.torsionBy W.Point n) ∣ n := by
@@ -560,10 +577,10 @@ theorem natCard_nonsingularReduction_inf_torsionBy_dvd (hΔ : u.valuation F W.Δ
   exact (AddSubgroup.card_dvd_of_injective (ρ.codRestrict _ hρn)
     fun P Q h ↦ hρ (congrArg Subtype.val h)).trans (natCard_torsionBy_dvd_of_Δ_eq_zero hΔk hnk)
 
-/-- **At additive reduction, `E₀` has no torsion prime to `u`** (Silverman AEC III.2.5 and
-VII.3.1): if the reduction of the integral model of `W` at `u` is a cuspidal cubic, with `Δ = 0` and
-`c₄ = 0`, then for `n ∉ u` the only point of `W(F)[n]` with nonsingular reduction is the point at
-infinity. -/
+/-- *At additive reduction, $`E_0` has no torsion prime to {lean}`u`* (Silverman AEC III.2.5 and
+VII.3.1): if the reduction of the integral model of {lean}`W` at {lean}`u` is a cuspidal cubic, with
+$`\Delta = 0` and $`c_4 = 0`, then for $`n \notin u` the only point of $`W(F)[n]` with nonsingular
+reduction is the point at infinity. -/
 theorem nonsingularReduction_inf_torsionBy_eq_bot
     (hΔ : ((integralModel (u.valuation F).valuationSubring W).map
       (residue (u.valuation F).valuationSubring)).Δ = 0)
@@ -585,10 +602,10 @@ theorem nonsingularReduction_inf_torsionBy_eq_bot
     (congrArg Subtype.val (eq_zero_of_nonsingularReductionHom_eq_zero_of_nsmul_eq_zero u hn hρ hnP))
 
 omit [W.IsElliptic] in
-/-- **At bad reduction, torsion forces a large index of `E₀`** (Silverman AEC VII.7.1): if the
-integral model of `W` at `u` has singular reduction, then for `n ∉ u` the number of points of
-`W(F)[n]` divides `n · [E(F) : E₀(F)]`, where `E₀(F)` is the subgroup of points with nonsingular
-reduction. -/
+/-- *At bad reduction, torsion forces a large index of $`E_0`* (Silverman AEC VII.7.1): if the
+integral model of {lean}`W` at {lean}`u` has singular reduction, then for $`n \notin u` the number
+of points of $`W(F)[n]` divides $`n \cdot [E(F) : E_0(F)]`, where $`E_0(F)` is the subgroup of
+points with nonsingular reduction. -/
 theorem natCard_torsionBy_dvd_mul_index_nonsingularReduction (hΔ : u.valuation F W.Δ < 1) {n : ℕ}
     (hn : (n : A) ∉ u.asIdeal) :
     Nat.card (AddSubgroup.torsionBy W.Point n) ∣
@@ -599,11 +616,11 @@ theorem natCard_torsionBy_dvd_mul_index_nonsingularReduction (hΔ : u.valuation 
     (natCard_nonsingularReduction_inf_torsionBy_dvd u hΔ hn)
 
 omit [W.IsElliptic] in
-/-- **At bad reduction, full `n`-torsion forces `n` to divide the index of `E₀`** (Silverman AEC
-VII.7.1): if the integral model of `W` at `u` has singular reduction and `W(F)[n]` has `n²` points
-for some `n ∉ u`, then `n` divides `[E(F) : E₀(F)]`. In particular, when that index is finite,
-`n` is at most the index: full torsion of order prime to `u` beyond the index excludes bad
-reduction. -/
+/-- *At bad reduction, full {lean}`n`-torsion forces {lean}`n` to divide the index of $`E_0`*
+(Silverman AEC VII.7.1): if the integral model of {lean}`W` at {lean}`u` has singular reduction and
+$`W(F)[n]` has $`n^2` points for some $`n \notin u`, then {lean}`n` divides $`[E(F) : E_0(F)]`. In
+particular, when that index is finite, {lean}`n` is at most the index: full torsion of order prime
+to {lean}`u` beyond the index excludes bad reduction. -/
 theorem dvd_index_nonsingularReduction (hΔ : u.valuation F W.Δ < 1) {n : ℕ}
     (hn : (n : A) ∉ u.asIdeal) (h : Nat.card (AddSubgroup.torsionBy W.Point n) = n ^ 2) :
     n ∣ (W.nonsingularReduction (u.valuation F)).index := by

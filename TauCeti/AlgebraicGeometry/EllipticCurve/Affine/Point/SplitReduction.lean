@@ -18,57 +18,67 @@ import TauCeti.RingTheory.Henselian.Basic
 import TauCeti.RingTheory.Valuation.PrincipalMaximalIdeal
 -- Proof-only: a root of a monic quadratic with integral coefficients is integral.
 import TauCeti.RingTheory.Valuation.Root.Monic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points with singular reduction at a split node
 
-Let `v` be a valuation on a field `F`, with valuation ring `O` and maximal ideal `𝔪`, and let `W` be
-an elliptic curve over `F` with an integral model whose reduction is a split node at the origin.
-Centred at the node, as a translation over a Henselian `O` always allows, the model has
-`a₃ = a₄ = 0`, `a₆ ∈ 𝔪`, `b₂` a unit, and tangent quadratic `T² + a₁ T - a₂ = (T - α) (T - β)`
-with `α, β ∈ O` and `β - α` a unit. In the branch coordinates `u = y - α x` and `w = y - β x` the
-equation reads `u w = x³ + a₆`, and the points with singular reduction are the affine points with
-`u, w ∈ 𝔪`. This file computes the index of the subgroup `E₀(F)` of points with nonsingular
-reduction (`WeierstrassCurve.Affine.nonsingularReduction`) when `O` is Henselian:
+Let $`v` be a valuation on a field $`F`, with valuation ring $`O` and maximal ideal $`\mathfrak{m}`,
+and let $`W` be an elliptic curve over $`F` with an integral model whose reduction is a split node
+at the origin. Centred at the node, as a translation over a Henselian $`O` always allows, the model
+has $`a_3 = a_4 = 0`, $`a_6 \in \mathfrak{m}`, $`b_2` a unit, and tangent quadratic
+$`T^2 + a_1 T - a_2 = (T - \alpha) (T - \beta)` with $`\alpha, \beta \in O` and $`\beta - \alpha` a
+unit. In the branch coordinates $`u = y - \alpha x` and $`w = y - \beta x` the equation reads
+$`u w = x^3 + a_6`, and the points with singular reduction are the affine points with
+$`u, w \in \mathfrak{m}`. This file computes the index of the subgroup $`E_0(F)` of points with
+nonsingular reduction ({name}`WeierstrassCurve.Affine.nonsingularReduction`) when $`O` is Henselian:
 
-`[E(F) : E₀(F)] = #{γ ∈ v(F) | v a₆ < γ ≤ 1}`.
+$`[E(F) : E_0(F)] = \#\{\gamma \in v(F) \mid v a_6 < \gamma \le 1\}`.
 
-When `𝔪 = (ϖ)` and `v a₆ = v ϖ ^ n`, which is `v Δ = v ϖ ^ n`, the index is `n`: this is the local
-index `c_v = n` that Tate's algorithm reports at split multiplicative reduction of type `Iₙ`
-(Silverman, *Advanced Topics*, IV.9, Table 4.1), and the order `v Δ` of `E(K) / E₀(K)` in
-Silverman VII.6.1, which also shows that this group is cyclic; only its order is computed here.
-Neither completeness nor discreteness of `v` is needed for the first formula.
+When $`\mathfrak{m} = (\varpi)` and $`v a_6 = v \varpi^n`, which is $`v \Delta = v \varpi^n`, the
+index is $`n`: this is the local index $`c_v = n` that Tate's algorithm reports at split
+multiplicative reduction of type $`I_n` (Silverman, _Advanced Topics_, IV.9, Table 4.1), and the
+order $`v \Delta` of $`E(K) / E_0(K)` in Silverman VII.6.1, which also shows that this group is
+cyclic; only its order is computed here. Neither completeness nor discreteness of $`v` is needed for
+the first formula.
 
-The cosets of `E₀(F)` are read off a single value of `v` attached to each point `P = (x, y)` outside
-`E₀(F)`: `v u` when `v w ≤ v u`, and `v a₆ / v w` when `v u < v w`. Both lie in `(v a₆, 1)`. Three
-facts make this value a bijection from the nontrivial cosets onto the values of `v` in that
-interval.
-Each is a valuation estimate along the line `y = ℓ x + ν` through two points, which meets the curve
-again at the third point of the chord, with `A = ℓ - α` and `B = ℓ - β`: the branch coordinates of
-the three points are `uᵢ = A xᵢ + ν` and `wᵢ = B xᵢ + ν`, and `x₁ + x₂ + x₃ = A B`,
-`x₁ x₂ + x₁ x₃ + x₂ x₃ = -(A + B) ν`.
+The cosets of $`E_0(F)` are read off a single value of $`v` attached to each point $`P = (x, y)`
+outside $`E_0(F)`: $`v u` when $`v w \le v u`, and $`v a_6 / v w` when $`v u < v w`. Both lie in
+$`(v a_6, 1)`. Three facts make this value a bijection from the nontrivial cosets onto the values of
+$`v` in that interval. Each is a valuation estimate along the line $`y = \mathcal{l} x + \nu`
+through two points, which meets the curve again at the third point of the chord, with
+$`A = \mathcal{l} - \alpha` and $`B = \mathcal{l} - \beta`: the branch coordinates of the three
+points are $`u_i = A x_i + \nu` and $`w_i = B x_i + \nu`, and $`x_1 + x_2 + x_3 = A B`,
+$`x_1 x_2 + x_1 x_3 + x_2 x_3 = -(A + B) \nu`.
 
-* The value is constant on cosets: if `P` has `v w₁ ≤ v u₁` and `Q` has nonsingular reduction, then
-  `A` and `B` share a valuation `σ ≥ 1` with `v u₂ = v w₂ = σ³`, and in
-  `w₂ w₃ = w₁² - 3 B x₁ w₁ + 3 B² x₁² - B³ u₁` the last term dominates, so `v w₃ = v u₁`.
-* The value separates cosets: if `v w₁ ≤ v u₁ = v w₂` and `v u₂ ≤ v w₂`, then in
-  `u₃ = A² B + 3 ν - u₁ - u₂` the first term dominates and `u₃ ∉ 𝔪`, so `P + Q ∈ E₀(F)`.
-* Every value occurs: for `v a₆ ≤ (v z)² < 1` the equation `u w = x³ + a₆` with `u = z` and
-  `w = z t` becomes `t = z (1 - t)³ / (β - α)³ + a₆ / z²`, which Hensel's lemma solves.
+* The value is constant on cosets: if $`P` has $`v w_1 \le v u_1` and $`Q` has nonsingular
+  reduction, then $`A` and $`B` share a valuation $`\sigma \ge 1` with $`v u_2 = v w_2 = \sigma^3`,
+  and in $`w_2 w_3 = w_1^2 - 3 B x_1 w_1 + 3 B^2 x_1^2 - B^3 u_1` the last term dominates, so
+  $`v w_3 = v u_1`.
+* The value separates cosets: if $`v w_1 \le v u_1 = v w_2` and $`v u_2 \le v w_2`, then in
+  $`u_3 = A^2 B + 3 \nu - u_1 - u_2` the first term dominates and $`u_3 \notin \mathfrak{m}`, so
+  $`P + Q \in E_0(F)`.
+* Every value occurs: for $`v a_6 \le (v z)^2 < 1` the equation $`u w = x^3 + a_6` with $`u = z` and
+  $`w = z t` becomes $`t = z (1 - t)^3 / (\beta - \alpha)^3 + a_6 / z^2`, which Hensel's lemma
+  solves.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.index_nonsingularReduction_eq_natCard_of_tangentQuadratic_root`: over a
-  Henselian valuation ring, `[E(F) : E₀(F)]` is the number of values of `v` in `(v a₆, 1]`.
-* `WeierstrassCurve.Affine.index_nonsingularReduction_eq_of_tangentQuadratic_root`: if moreover the
-  maximal ideal is generated by `ϖ` and `v a₆ = v ϖ ^ n` with `n > 0`, then `[E(F) : E₀(F)] = n`.
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_natCard_of_tangentQuadratic_root`:
+  over a Henselian valuation ring, $`[E(F) : E_0(F)]` is the number of values of $`v` in
+  $`(v a_6, 1]`.
+* {forward}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_of_tangentQuadratic_root`: if
+  moreover the maximal ideal is generated by $`\varpi` and $`v a_6 = v \varpi^n` with $`n > 0`, then
+  $`[E(F) : E_0(F)] = n`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.2 and VII.6.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.2 and VII.6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -77,21 +87,21 @@ open IsLocalRing Polynomial
 
 namespace WeierstrassCurve.Affine
 
-/-! ### Lines meeting the cubic `(y - α x) (y - β x) = x³ + a₆` -/
+/-! ### Lines meeting the cubic $`(y - \alpha x) (y - \beta x) = x^3 + a_6` -/
 
 section Line
 
 variable {R : Type*} [CommRing R] {A B ν x₁ x₂ x₃ : R}
 
-/-- On a line `y = ℓ x + ν` meeting the cubic in `x₁`, `x₂`, `x₃`, with `A = ℓ - α` and
-`B = ℓ - β`, the branch coordinates `u = A x + ν` and `w = B x + ν` satisfy
-`A w₁ + B u₂ = x₁² + x₁ x₂ + x₂²`. -/
+/-- On a line $`y = \mathcal{l} x + \nu` meeting the cubic in {lean}`x₁`, {lean}`x₂`, {lean}`x₃`,
+with $`A = \mathcal{l} - \alpha` and $`B = \mathcal{l} - \beta`, the branch coordinates
+$`u = A x + \nu` and $`w = B x + \nu` satisfy $`A w_1 + B u_2 = x_1^2 + x_1 x_2 + x_2^2`. -/
 private theorem line_mul_add_mul (he₁ : x₁ + x₂ + x₃ = A * B)
     (he₂ : x₁ * x₂ + x₁ * x₃ + x₂ * x₃ = -(A + B) * ν) :
     A * (B * x₁ + ν) + B * (A * x₂ + ν) = x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 := by
   linear_combination -(x₁ + x₂) * he₁ + he₂
 
-/-- The product of the `w`-coordinates of the second and third points of the line. -/
+/-- The product of the $`w`-coordinates of the second and third points of the line. -/
 private theorem line_mul_mul (he₁ : x₁ + x₂ + x₃ = A * B)
     (he₂ : x₁ * x₂ + x₁ * x₃ + x₂ * x₃ = -(A + B) * ν) :
     (B * x₂ + ν) * (B * x₃ + ν) = (B * x₁ + ν) ^ 2 - 3 * B * x₁ * (B * x₁ + ν) +
@@ -106,7 +116,7 @@ section Valuation
 
 variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation F Γ₀)
 
-/-- `x` is a unit multiple of `u - w`, so it is no larger than the larger of the two. -/
+/-- {lean}`x` is a unit multiple of $`u - w`, so it is no larger than the larger of the two. -/
 private theorem valuation_le_of_mul_eq {A B x u w : F} (hAB : v (A - B) = 1)
     (h : (A - B) * x = u - w) {g : Γ₀} (hu : v u ≤ g) (hw : v w ≤ g) : v x ≤ g := by
   have := congrArg v h
@@ -114,10 +124,11 @@ private theorem valuation_le_of_mul_eq {A B x u w : F} (hAB : v (A - B) = 1)
   rw [this]
   exact v.map_sub_le hu hw
 
-/-- **The sum of two points on opposite branches with matching valuations has nonsingular
-reduction.** Let a line `y = ℓ x + ν` meet the cubic in `x₁`, `x₂`, `x₃`, put `A = ℓ - α`,
-`B = ℓ - β` with `A - B` a unit, and write `uᵢ = A xᵢ + ν`, `wᵢ = B xᵢ + ν`. If `0 < v u₁ < 1`,
-`v w₁ ≤ v u₁ = v w₂` and `v u₂ ≤ v w₂`, then `u₃` is not in the maximal ideal. -/
+/-- *The sum of two points on opposite branches with matching valuations has nonsingular reduction.*
+Let a line $`y = \mathcal{l} x + \nu` meet the cubic in {lean}`x₁`, {lean}`x₂`, {lean}`x₃`, put
+$`A = \mathcal{l} - \alpha`, $`B = \mathcal{l} - \beta` with $`A - B` a unit, and write
+$`u_i = A x_i + \nu`, $`w_i = B x_i + \nu`. If $`0 < v u_1 < 1`, $`v w_1 \le v u_1 = v w_2` and
+$`v u_2 \le v w_2`, then $`u_3` is not in the maximal ideal. -/
 private theorem one_le_valuation_of_valuation_eq {A B ν x₁ x₂ x₃ : F} (hAB : v (A - B) = 1)
     (he₁ : x₁ + x₂ + x₃ = A * B) (he₂ : x₁ * x₂ + x₁ * x₃ + x₂ * x₃ = -(A + B) * ν)
     (hu₁ : v (A * x₁ + ν) < 1) (hu₁0 : A * x₁ + ν ≠ 0)
@@ -177,7 +188,8 @@ private theorem one_le_valuation_of_valuation_eq {A B ν x₁ x₂ x₃ : F} (hA
   rw [hu₃, v.map_add_eq_of_lt_left (by rwa [hσ3]), hσ3]
   exact one_le_pow₀ hσ1
 
-/-- The products `A (w₁ + u₂)` and `B (w₁ + u₂)`, from `A w₁ + B u₂ = x₁² + x₁ x₂ + x₂²`. -/
+/-- The products $`A (w_1 + u_2)` and $`B (w_1 + u_2)`, from
+$`A w_1 + B u_2 = x_1^2 + x_1 x_2 + x_2^2`. -/
 private theorem mul_add_eq {A B ν x₁ x₂ x₃ : F} (he₁ : x₁ + x₂ + x₃ = A * B)
     (he₂ : x₁ * x₂ + x₁ * x₃ + x₂ * x₃ = -(A + B) * ν) :
     A * (B * x₁ + ν + (A * x₂ + ν)) = x₂ ^ 2 + (x₁ ^ 2 + x₁ * x₂ + (A - B) * (A * x₂ + ν)) ∧
@@ -185,9 +197,9 @@ private theorem mul_add_eq {A B ν x₁ x₂ x₃ : F} (he₁ : x₁ + x₂ + x�
   have hV := line_mul_add_mul (A := A) (B := B) (ν := ν) he₁ he₂
   exact ⟨by linear_combination hV, by linear_combination hV⟩
 
-/-- **The slope at an integral point with nonsingular reduction.** In the setting of
-`one_le_valuation_of_valuation_eq`, if `v w₁ ≤ v u₁ < 1` and the second point is integral with
-`u₂` a unit, then `A` and `B` are units. -/
+/-- *The slope at an integral point with nonsingular reduction.* In the setting of
+{name}`one_le_valuation_of_valuation_eq`, if $`v w_1 \le v u_1 < 1` and the second point is integral
+with $`u_2` a unit, then {lean}`A` and {lean}`B` are units. -/
 private theorem valuation_eq_one_of_le_one {a₆ A B ν x₁ x₂ x₃ : F}
     (hAB : v (A - B) = 1) (ha₆ : v a₆ < 1)
     (he₁ : x₁ + x₂ + x₃ = A * B) (he₂ : x₁ * x₂ + x₁ * x₃ + x₂ * x₃ = -(A + B) * ν)
@@ -230,9 +242,10 @@ private theorem valuation_eq_one_of_le_one {a₆ A B ν x₁ x₂ x₃ : F}
     have := congrArg v h
     rwa [map_mul, hD, mul_one, v.map_add_eq_of_lt_left hlt, map_pow, hx₂1, one_pow] at this
 
-/-- **The slope at a point of the kernel of reduction.** In the setting of
-`one_le_valuation_of_valuation_eq`, if `v w₁ ≤ v u₁ < 1` and the second point has `1 < v x₂` and
-`(v u₂)² = (v x₂)³`, then `A` and `B` have a common valuation `σ > 1` with `σ³ = v u₂`. -/
+/-- *The slope at a point of the kernel of reduction.* In the setting of
+{name}`one_le_valuation_of_valuation_eq`, if $`v w_1 \le v u_1 < 1` and the second point has
+{lean}`1 < v x₂` and $`(v u_2)^2 = (v x_2)^3`, then {lean}`A` and {lean}`B` have a common valuation
+$`\sigma > 1` with $`\sigma^3 = v u_2`. -/
 private theorem valuation_eq_of_one_lt {A B ν x₁ x₂ x₃ : F} (hAB : v (A - B) = 1)
     (he₁ : x₁ + x₂ + x₃ = A * B) (he₂ : x₁ * x₂ + x₁ * x₃ + x₂ * x₃ = -(A + B) * ν)
     (hu₁ : v (A * x₁ + ν) < 1) (hw₁ : v (B * x₁ + ν) ≤ v (A * x₁ + ν))
@@ -283,10 +296,10 @@ private theorem valuation_eq_of_one_lt {A B ν x₁ x₂ x₃ : F} (hAB : v (A -
         _ = s * s ^ 3 := by rw [← hs, ← pow_mul, ← pow_succ']
     exact (mul_left_inj' (pow_ne_zero 3 hs0)).1 h
 
-/-- **The slope at a point with nonsingular reduction.** In the setting of
-`one_le_valuation_of_valuation_eq`, if `v w₁ ≤ v u₁ < 1` and the second point has nonsingular
-reduction, then `A` and `B` have a common valuation `σ ≥ 1`, and `u₂`, `w₂` both have valuation
-`σ³`. -/
+/-- *The slope at a point with nonsingular reduction.* In the setting of
+{name}`one_le_valuation_of_valuation_eq`, if $`v w_1 \le v u_1 < 1` and the second point has
+nonsingular reduction, then {lean}`A` and {lean}`B` have a common valuation $`\sigma \ge 1`, and
+$`u_2`, $`w_2` both have valuation $`\sigma^3`. -/
 private theorem exists_valuation_eq_of_nonsingular {a₆ A B ν x₁ x₂ x₃ : F}
     (hAB : v (A - B) = 1) (ha₆ : v a₆ < 1)
     (he₁ : x₁ + x₂ + x₃ = A * B) (he₂ : x₁ * x₂ + x₁ * x₃ + x₂ * x₃ = -(A + B) * ν)
@@ -301,9 +314,10 @@ private theorem exists_valuation_eq_of_nonsingular {a₆ A B ν x₁ x₂ x₃ :
   · obtain ⟨hBA, hσ1, hσ3⟩ := valuation_eq_of_one_lt v hAB he₁ he₂ hu₁ hw₁ hx₂ hs
     exact ⟨v A, hσ1, rfl, hBA, hσ3.symm, by rw [← hu₂, hσ3]⟩
 
-/-- **Adding a point with nonsingular reduction keeps the branch valuation.** In the setting of
-`one_le_valuation_of_valuation_eq`, if `0 < v u₁ < 1`, `v w₁ ≤ v u₁`, and the second point has
-nonsingular reduction, then the third point has `v w₃ = v u₁` and `v u₃ ≤ v u₁`. -/
+/-- *Adding a point with nonsingular reduction keeps the branch valuation.* In the setting of
+{name}`one_le_valuation_of_valuation_eq`, if $`0 < v u_1 < 1`, $`v w_1 \le v u_1`, and the second
+point has nonsingular reduction, then the third point has $`v w_3 = v u_1` and $`v u_3 \le v u_1`.
+-/
 private theorem valuation_eq_and_le_of_nonsingular {a₆ A B ν x₁ x₂ x₃ : F}
     (hAB : v (A - B) = 1) (ha₆ : v a₆ < 1)
     (he₁ : x₁ + x₂ + x₃ = A * B) (he₂ : x₁ * x₂ + x₁ * x₃ + x₂ * x₃ = -(A + B) * ν)
@@ -362,8 +376,8 @@ private theorem valuation_eq_and_le_of_nonsingular {a₆ A B ν x₁ x₂ x₃ :
     rw [← hU, map_mul, hu₂] at hle
     exact le_of_mul_le_mul_left hle hσ0.pos
 
-/-- **A branch strictly smaller than the other one.** On `u w = x³ + a₆` with `δ x = u - w`, `δ` a
-unit, if `v w < v u < 1` then `v a₆ < (v u)²`. -/
+/-- *A branch strictly smaller than the other one.* On $`u w = x^3 + a_6` with $`\delta x = u - w`,
+{lean}`δ` a unit, if $`v w < v u < 1` then $`v a_6 < (v u)^2`. -/
 private theorem valuation_lt_sq_of_lt {δ a₆ x u w : F} (hδ : v δ = 1) (hx : δ * x = u - w)
     (hc : u * w = x ^ 3 + a₆) (hu : v u < 1) (hwu : v w < v u) : v a₆ < v u ^ 2 := by
   have hu0 : v u ≠ 0 := (zero_le.trans_lt hwu).ne'
@@ -381,8 +395,8 @@ private theorem valuation_lt_sq_of_lt {δ a₆ x u w : F} (hδ : v δ = 1) (hx :
   have : v u * v u ≤ v u * v w := by rw [h', ← sq]; exact not_lt.1 h
   exact not_lt.2 (le_of_mul_le_mul_left this (pos_iff_ne_zero.2 hu0)) hwu
 
-/-- **Branches of equal size.** On `u w = x³ + a₆` with `δ x = u - w`, `δ` a unit and `a₆ ≠ 0`, if
-`v u = v w < 1` then `(v u)² = v a₆`. -/
+/-- *Branches of equal size.* On $`u w = x^3 + a_6` with $`\delta x = u - w`, {lean}`δ` a unit and
+$`a_6 \ne 0`, if $`v u = v w < 1` then $`(v u)^2 = v a_6`. -/
 private theorem valuation_sq_eq_of_eq {δ a₆ x u w : F} (hδ : v δ = 1) (hx : δ * x = u - w)
     (hc : u * w = x ^ 3 + a₆) (ha₆ : a₆ ≠ 0) (hu : v u < 1) (hwu : v w = v u) :
     v u ^ 2 = v a₆ := by
@@ -418,11 +432,12 @@ variable {F : Type*} [Field F] {W : Affine F} {α β : F}
 
 variable [DecidableEq F]
 
-/-- **The line through two points.** For two points of `(y - α x) (y - β x) = x³ + a₆` that are not
-negatives of each other, the line `y = ℓ x + ν` through them (the tangent line if they coincide)
-meets the curve again at the third point `(x₃, y₃)` with `P + Q = -(x₃, y₃)`. With `A = ℓ - α` and
-`B = ℓ - β`, the branch coordinates of the three points are `A xᵢ + ν` and `B xᵢ + ν`, and
-`x₁ + x₂ + x₃ = A B`, `x₁ x₂ + x₁ x₃ + x₂ x₃ = -(A + B) ν`. -/
+/-- *The line through two points.* For two points of $`(y - \alpha x) (y - \beta x) = x^3 + a_6`
+that are not negatives of each other, the line $`y = \mathcal{l} x + \nu` through them (the tangent
+line if they coincide) meets the curve again at the third point $`(x_3, y_3)` with
+$`P + Q = -(x_3, y_3)`. With $`A = \mathcal{l} - \alpha` and $`B = \mathcal{l} - \beta`, the branch
+coordinates of the three points are $`A x_i + \nu` and $`B x_i + \nu`, and $`x_1 + x_2 + x_3 = A B`,
+$`x_1 x_2 + x_1 x_3 + x_2 x_3 = -(A + B) \nu`. -/
 private theorem exists_line (h₁ : W.a₁ = -(α + β)) (h₂ : W.a₂ = -(α * β)) (h₃ : W.a₃ = 0)
     (h₄ : W.a₄ = 0) {x₁ x₂ y₁ y₂ : F} (hP : W.Equation x₁ y₁) (hQ : W.Equation x₂ y₂)
     (hxy : ¬(x₁ = x₂ ∧ y₁ = W.negY x₂ y₂)) :
@@ -456,9 +471,10 @@ section Component
 variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀]
   {v : Valuation F Γ₀} {W : Affine F} {α β : F}
 
-/-- The hypotheses of this file: `W` has `a₃ = a₄ = 0`, nonzero discriminant, `a₆` in the maximal
-ideal, and tangent quadratic `T² + a₁ T - a₂ = (T - α) (T - β)` with `α`, `β` integral and `β - α`
-a unit. Its reduction is then a split node at the origin. -/
+/-- The hypotheses of this file: {lean}`W` has $`a_3 = a_4 = 0`, nonzero discriminant, {name}`a₆` in
+the maximal ideal, and tangent quadratic $`T^2 + a_1 T - a_2 = (T - \alpha) (T - \beta)` with
+{lean}`α`, {lean}`β` integral and $`\beta - \alpha` a unit. Its reduction is then a split node at
+the origin. -/
 private structure SplitNodal (v : Valuation F Γ₀) (W : Affine F) (α β : F) : Prop where
   a₁ : W.a₁ = -(α + β)
   a₂ : W.a₂ = -(α * β)
@@ -498,7 +514,8 @@ private theorem SplitNodal.negY_sub (hW : SplitNodal v W α β) (x y : F) :
     W.negY x y - α * x = -(y - β * x) := by
   rw [negY, hW.a₁, hW.a₃]; ring
 
-/-- On a branch at least as large as the other one, `v a₆ < v u ≤ 1` and `v a₆ ≤ (v u)²`. -/
+/-- On a branch at least as large as the other one, $`v a_6 < v u \le 1` and $`v a_6 \le (v u)^2`.
+-/
 private theorem SplitNodal.valuation_lt_of_le (hW : SplitNodal v W α β) {x y : F}
     (h : W.Equation x y) (hu : v (y - α * x) < 1) (hwu : v (y - β * x) ≤ v (y - α * x)) :
     v W.a₆ < v (y - α * x) ∧ v W.a₆ ≤ v (y - α * x) ^ 2 := by
@@ -512,14 +529,16 @@ private theorem SplitNodal.valuation_lt_of_le (hW : SplitNodal v W α β) {x y :
     (by simpa [h0] using hsq) zero_le)
   exact pow_lt_self_of_lt_one₀ (pos_iff_ne_zero.2 h0) hu one_lt_two
 
-/-- On a branch at least as large as the other one, `v (y - α x) < 1` forces `y - α x ≠ 0`. -/
+/-- On a branch at least as large as the other one, {lean}`v (y - α * x) < 1` forces
+$`y - \alpha x \ne 0`.
+-/
 private theorem SplitNodal.sub_ne_zero_of_le (hW : SplitNodal v W α β) {x y : F}
     (h : W.Equation x y) (hu : v (y - α * x) < 1) (hwu : v (y - β * x) ≤ v (y - α * x)) :
     y - α * x ≠ 0 :=
   (map_ne_zero v).1 (zero_le.trans_lt (hW.valuation_lt_of_le h hu hwu).1).ne'
 
 /-- On an integral point, if the second branch coordinate is a unit then so is the first: otherwise
-`x` would be a unit, and so would `x³ + a₆ = u w`. -/
+{lean}`x` would be a unit, and so would $`x^3 + a_6 = u w`. -/
 private theorem SplitNodal.valuation_eq_one_of_eq_one (hW : SplitNodal v W α β) {x y : F}
     (h : W.Equation x y) (hu : v (y - α * x) ≤ 1) (hw : v (y - β * x) = 1) :
     v (y - α * x) = 1 := by
@@ -533,10 +552,11 @@ private theorem SplitNodal.valuation_eq_one_of_eq_one (hW : SplitNodal v W α β
   exact absurd h' hu'.ne
 
 variable (v W α β) in
-/-- The component of the special fibre a point reduces to, recorded by a value of `v`: `1` on
-`E₀(F)`, `v (y - α x)` when `v (y - β x) ≤ v (y - α x) < 1`, and `v a₆ / v (y - β x)` when
-`v (y - α x) < v (y - β x) < 1`. Its values on the points outside `E₀(F)` lie in the interval
-`(v a₆, 1)` of the value group, and fill it when the valuation ring is Henselian. -/
+/-- The component of the special fibre a point reduces to, recorded by a value of {lean}`v`: $`1` on
+$`E_0(F)`, $`v (y - \alpha x)` when $`v (y - \beta x) \le v (y - \alpha x) < 1`, and
+$`v a_6 / v (y - \beta x)` when $`v (y - \alpha x) < v (y - \beta x) < 1`. Its values on the points
+outside $`E_0(F)` lie in the interval $`(v a_6, 1)` of the value group, and fill it when the
+valuation ring is Henselian. -/
 private noncomputable def componentValue : W.Point → Γ₀
   | .zero => 1
   | .some x y _ =>
@@ -585,7 +605,7 @@ private theorem SplitNodal.integralModel_mem (hW : SplitNodal v W α β) :
 
 variable [DecidableEq F]
 
-/-- **The points with singular reduction are those on which both branch coordinates are small.** -/
+/-- *The points with singular reduction are those on which both branch coordinates are small.* -/
 private theorem SplitNodal.some_notMem_iff (hW : SplitNodal v W α β) {x y : F}
     (h : W.Nonsingular x y) : Point.some x y h ∉ W.nonsingularReduction v ↔
       v (y - α * x) < 1 ∧ v (y - β * x) < 1 := by
@@ -603,8 +623,8 @@ private theorem SplitNodal.some_notMem_iff (hW : SplitNodal v W α β) {x y : F}
       exact this ▸ v.map_sub_lt hu hw
     exact ⟨hx, by simpa using v.map_add_lt hu (hlt hW.α_le hx)⟩
 
-/-- **The branch coordinates of a point with nonsingular reduction**: both are units if the point
-is integral, and both have the valuation of `y`, with `(v y)² = (v x)³`, if it is not. -/
+/-- *The branch coordinates of a point with nonsingular reduction*: both are units if the point
+is integral, and both have the valuation of {lean}`y`, with $`(v y)^2 = (v x)^3`, if it is not. -/
 private theorem SplitNodal.valuation_of_mem (hW : SplitNodal v W α β) {x y : F}
     (h : W.Nonsingular x y) (hP : Point.some x y h ∈ W.nonsingularReduction v) :
     (v x ≤ 1 ∧ v (y - α * x) = 1 ∧ v (y - β * x) = 1) ∨
@@ -634,8 +654,8 @@ private theorem componentValue_of_mem (hW : SplitNodal v W α β) {P : W.Point}
   · rfl
   · simp only [componentValue, (hW.some_notMem_iff h).not.1 (not_not.2 hP), ↓reduceIte]
 
-/-- The squares of the two kinds of values: at least `v a₆` on the first branch, less than `v a₆` on
-the second. -/
+/-- The squares of the two kinds of values: at least $`v a_6` on the first branch, less than
+$`v a_6` on the second. -/
 private theorem SplitNodal.sq_componentValue (hW : SplitNodal v W α β) {x y : F}
     (h : W.Nonsingular x y)
     (hP : Point.some x y h ∉ W.nonsingularReduction v) :
@@ -654,8 +674,8 @@ private theorem SplitNodal.sq_componentValue (hW : SplitNodal v W α β) {x y : 
       hW.sub]) (by ring) (by rw [mul_comm]; exact hW.equation_iff.1 h.left) hw huw
     exact mul_lt_mul_of_pos_left hlt (pos_iff_ne_zero.2 hW.valuation_a₆_ne_zero)
 
-/-- **The values of the component** on the points outside `E₀(F)` lie in `(v a₆, 1)`, and are
-values of `v`. -/
+/-- *The values of the component* on the points outside $`E_0(F)` lie in $`(v a_6, 1)`, and are
+values of {lean}`v`. -/
 private theorem SplitNodal.componentValue_mem (hW : SplitNodal v W α β) {P : W.Point}
     (hP : P ∉ W.nonsingularReduction v) :
     componentValue v W α β P ∈ Set.range v ∩ Set.Ioo (v W.a₆) 1 := by
@@ -673,9 +693,10 @@ private theorem SplitNodal.componentValue_mem (hW : SplitNodal v W α β) {P : W
       exact mul_lt_of_lt_one_right (pos_iff_ne_zero.2 hW.valuation_a₆_ne_zero) hw
     · rwa [div_lt_one₀ hw0]
 
-/-- **Adding a point of `E₀(F)` to a point on the first branch.** If `(x₁, y₁)` has singular
-reduction with `v (y₁ - β x₁) ≤ v (y₁ - α x₁)` and `(x₂, y₂)` has nonsingular reduction, then their
-sum `(x₃, y₃)` has `v (y₃ - α x₃) = v (y₁ - α x₁)` and `v (y₃ - β x₃) ≤ v (y₁ - α x₁)`. -/
+/-- *Adding a point of $`E_0(F)` to a point on the first branch.* If $`(x_1, y_1)` has singular
+reduction with {lean}`v (y₁ - β * x₁) ≤ v (y₁ - α * x₁)` and $`(x_2, y_2)` has nonsingular
+reduction, then their sum $`(x_3, y_3)` has $`v (y_3 - \alpha x_3) = v (y_1 - \alpha x_1)` and
+$`v (y_3 - \beta x_3) \le v (y_1 - \alpha x_1)`. -/
 private theorem SplitNodal.valuation_add_of_le (hW : SplitNodal v W α β) {x₁ y₁ x₂ y₂ : F}
     (h₁ : W.Nonsingular x₁ y₁) (h₂ : W.Nonsingular x₂ y₂)
     (hP : Point.some x₁ y₁ h₁ ∉ W.nonsingularReduction v)
@@ -698,7 +719,7 @@ private theorem SplitNodal.valuation_add_of_le (hW : SplitNodal v W α β) {x₁
   exact valuation_eq_and_le_of_nonsingular v (by rw [hAB, hW.sub]) hW.a₆_lt he₁ he₂ hc₂ hu hu0 hwu
     hmem
 
-/-- **The component is constant on the cosets of `E₀(F)`.** -/
+/-- *The component is constant on the cosets of $`E_0(F)`.* -/
 private theorem SplitNodal.componentValue_add_of_mem (hW : SplitNodal v W α β) (P : W.Point)
     {T : W.Point} (hT : T ∈ W.nonsingularReduction v) :
     componentValue v W α β (P + T) = componentValue v W α β P := by
@@ -721,9 +742,10 @@ private theorem SplitNodal.componentValue_add_of_mem (hW : SplitNodal v W α β)
     rw [componentValue_some_of_ge hW h₁ hw huw,
       componentValue_some_of_ge hW _ (h1 ▸ hw) (h2.trans h1.ge), h1]
 
-/-- **Two points on opposite branches with matching valuations sum into `E₀(F)`.** If
-`(x₁, y₁)` has singular reduction with `v (y₁ - β x₁) ≤ v (y₁ - α x₁)`, and `(x₂, y₂)` has
-`v (y₂ - α x₂) ≤ v (y₂ - β x₂) = v (y₁ - α x₁)`, their sum has nonsingular reduction. -/
+/-- *Two points on opposite branches with matching valuations sum into $`E_0(F)`.* If $`(x_1, y_1)`
+has singular reduction with {lean}`v (y₁ - β * x₁) ≤ v (y₁ - α * x₁)`, and $`(x_2, y_2)` has
+$`v (y_2 - \alpha x_2) \le v (y_2 - \beta x_2) = v (y_1 - \alpha x_1)`, their sum has nonsingular
+reduction. -/
 private theorem SplitNodal.add_mem_of_valuation_eq (hW : SplitNodal v W α β) {x₁ y₁ x₂ y₂ : F}
     (h₁ : W.Nonsingular x₁ y₁) (h₂ : W.Nonsingular x₂ y₂)
     (hP : Point.some x₁ y₁ h₁ ∉ W.nonsingularReduction v)
@@ -748,7 +770,7 @@ private theorem SplitNodal.add_mem_of_valuation_eq (hW : SplitNodal v W α β) {
   rw [hw₃, v.map_neg] at hw
   exact not_le.2 hw h1
 
-/-- **The component separates the cosets of `E₀(F)`.** -/
+/-- *The component separates the cosets of $`E_0(F)`.* -/
 private theorem SplitNodal.neg_add_mem_of_componentValue_eq (hW : SplitNodal v W α β)
     {P Q : W.Point} (h : componentValue v W α β P = componentValue v W α β Q) :
     -P + Q ∈ W.nonsingularReduction v := by
@@ -797,10 +819,11 @@ private theorem SplitNodal.neg_add_mem_of_componentValue_eq (hW : SplitNodal v W
 
 end
 
-/-- **Points on a prescribed branch.** Over a Henselian valuation ring, for every `z` with
-`v z < 1` and `v a₆ ≤ (v z)²` there is a point with `y - α x = z` and `v (y - β x) ≤ v z`: putting
-`y - β x = z t`, the equation becomes `t = z (1 - t)³ / (β - α)³ + a₆ / z²`, whose reduction has the
-simple root `a₆ / z²`. -/
+/-- *Points on a prescribed branch.* Over a Henselian valuation ring, for every {lean}`z` with
+{lean}`v z < 1` and $`v a_6 \le (v z)^2` there is a point with $`y - \alpha x = z` and
+$`v (y - \beta x) \le v z`: putting $`y - \beta x = z t`, the equation becomes
+$`t = z (1 - t)^3 / (\beta - \alpha)^3 + a_6 / z^2`, whose reduction has the simple root
+$`a_6 / z^2`. -/
 private theorem SplitNodal.exists_point [HenselianLocalRing v.valuationSubring]
     (hW : SplitNodal v W α β) {z : F} (hz : v z < 1) (hz₆ : v W.a₆ ≤ v z ^ 2) :
     ∃ x y : F, W.Nonsingular x y ∧ y - α * x = z ∧ v (y - β * x) ≤ v z := by
@@ -853,7 +876,7 @@ private theorem SplitNodal.exists_point [HenselianLocalRing v.valuationSubring]
   · rw [hw, map_mul]
     exact mul_le_of_le_one_right' t.property
 
-/-- **Every value of `v` in `(v a₆, 1)` is the component of a point.** -/
+/-- *Every value of {lean}`v` in $`(v a_6, 1)` is the component of a point.* -/
 private theorem SplitNodal.exists_componentValue_eq [HenselianLocalRing v.valuationSubring]
     (hW : SplitNodal v W α β) {γ : Γ₀} (hγ : γ ∈ Set.range v) (h₁ : v W.a₆ < γ) (h₂ : γ < 1) :
     ∃ P : W.Point, componentValue v W α β P = γ := by
@@ -874,14 +897,15 @@ private theorem SplitNodal.exists_componentValue_eq [HenselianLocalRing v.valuat
 
 end Component
 
-/-! ### The index of `E₀(F)` -/
+/-! ### The index of $`E_0(F)` -/
 
 section Index
 
 variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀]
   {v : Valuation F Γ₀} {W : Affine F} [IsIntegral v.valuationSubring W]
 
-/-- A root `α` of the monic quadratic `T² + a₁ T - a₂` is integral, as `a₁` and `a₂` are. -/
+/-- A root {lean}`α` of the monic quadratic $`T^2 + a_1 T - a_2` is integral, as {name}`a₁` and
+{name}`a₂` are. -/
 private theorem valuation_le_one_of_isRoot {α : F} (hαr : α ^ 2 + W.a₁ * α - W.a₂ = 0) :
     v α ≤ 1 := not_lt.1 fun h ↦ by
   have := v.map_quadratic_eq_of_one_lt (valuation_a₁_le_one (W := W) v)
@@ -889,7 +913,8 @@ private theorem valuation_le_one_of_isRoot {α : F} (hαr : α ^ 2 + W.a₁ * α
   rw [← sub_eq_add_neg, hαr, map_zero] at this
   exact pow_ne_zero 2 (zero_lt_one.trans h).ne' this.symm
 
-/-- The hypotheses of the main theorem put `W` in split nodal normal form, with `β = -a₁ - α`. -/
+/-- The hypotheses of the main theorem put {lean}`W` in split nodal normal form, with
+$`\beta = -a_1 - \alpha`. -/
 private theorem splitNodal_of_isRoot [W.IsElliptic] (h₃ : W.a₃ = 0) (h₄ : W.a₄ = 0)
     (h₆ : v W.a₆ < 1) (hb₂ : v W.b₂ = 1) {α : F}
     (hαr : α ^ 2 + W.a₁ * α - W.a₂ = 0) : SplitNodal v W α (-W.a₁ - α) where
@@ -910,13 +935,14 @@ private theorem splitNodal_of_isRoot [W.IsElliptic] (h₃ : W.a₃ = 0) (h₄ : 
 
 variable [DecidableEq F]
 
-/-- **The index of `E₀(F)` at a split node is the number of values of `v` in `(v a₆, 1]`.** Let
-`v` be a valuation on `F` whose valuation ring is Henselian, and `W` an elliptic curve over `F`
-with an integral model whose reduction is a split node at the origin, centred so that
-`a₃ = a₄ = 0`: `a₆` lies in the maximal ideal, `b₂` is a unit, and the tangent quadratic
-`T² + a₁ T - a₂` has a root `α` in `F` (necessarily in the valuation ring). Then the index of the
-subgroup `E₀(F)` of points with nonsingular reduction is the number of values `γ` of `v` with
-`v a₆ < γ ≤ 1`, both sides being `0` when infinite. -/
+/-- *The index of $`E_0(F)` at a split node is the number of values of {lean}`v` in $`(v a_6, 1]`.*
+Let {lean}`v` be a valuation on {lean}`F` whose valuation ring is Henselian, and {lean}`W` an
+elliptic curve over {lean}`F` with an integral model whose reduction is a split node at the origin,
+centred so that $`a_3 = a_4 = 0`: {name}`a₆` lies in the maximal ideal, {name}`b₂` is a unit, and
+the tangent quadratic $`T^2 + a_1 T - a_2` has a root {lean}`α` in {lean}`F` (necessarily in the
+valuation ring). Then the index of the subgroup $`E_0(F)` of points with nonsingular reduction is
+the number of values $`\gamma` of {lean}`v` with $`v a_6 < \gamma \le 1`, both sides being $`0` when
+infinite. -/
 theorem index_nonsingularReduction_eq_natCard_of_tangentQuadratic_root
     [HenselianLocalRing v.valuationSubring]
     [W.IsElliptic] (h₃ : W.a₃ = 0) (h₄ : W.a₄ = 0) (h₆ : v W.a₆ < 1) (hb₂ : v W.b₂ = 1) {α : F}
@@ -949,12 +975,13 @@ theorem index_nonsingularReduction_eq_natCard_of_tangentQuadratic_root
     · exact ⟨(0 : W.Point ⧸ W.nonsingularReduction v),
         Subtype.ext (componentValue_zero (v := v) (W := W) (α := α) (β := -W.a₁ - α))⟩
 
-/-- **The local index at split multiplicative reduction `Iₙ` is `n`.** Let `v` be a valuation on
-`F` whose valuation ring is Henselian with maximal ideal generated by `ϖ`, and `W` an elliptic curve
-over `F` with an integral model, centred at the singular point of its reduction so that
-`a₃ = a₄ = 0`, with `b₂` a unit, `v a₆ = v ϖ ^ n` for some `n > 0`, and tangent quadratic
-`T² + a₁ T - a₂` with a root `α` in `F` (necessarily in the valuation ring). Then the points with
-nonsingular reduction have index `[E(F) : E₀(F)] = n`. -/
+/-- *The local index at split multiplicative reduction $`I_n` is {lean}`n`.* Let {lean}`v` be a
+valuation on {lean}`F` whose valuation ring is Henselian with maximal ideal generated by {lean}`ϖ`,
+and {lean}`W` an elliptic curve over {lean}`F` with an integral model, centred at the singular point
+of its reduction so that $`a_3 = a_4 = 0`, with {name}`b₂` a unit, $`v a_6 = v \varpi^n` for some
+$`n > 0`, and tangent quadratic $`T^2 + a_1 T - a_2` with a root {lean}`α` in {lean}`F` (necessarily
+in the valuation ring). Then the points with nonsingular reduction have index
+$`[E(F) : E_0(F)] = n`. -/
 theorem index_nonsingularReduction_eq_of_tangentQuadratic_root
     [HenselianLocalRing v.valuationSubring] [W.IsElliptic] (h₃ : W.a₃ = 0) (h₄ : W.a₄ = 0)
     (hb₂ : v W.b₂ = 1) {α : F} (hαr : α ^ 2 + W.a₁ * α - W.a₂ = 0)

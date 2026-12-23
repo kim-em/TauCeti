@@ -11,6 +11,8 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Galois
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Automorphism
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.GenericPoint
 
+set_option doc.verso true
+
 /-!
 # Negation on the places of a Weierstrass curve
 
@@ -20,7 +22,7 @@ at infinity. This action determines how principal divisors supported at rational
 under negation.
 
 The proof of the action on places adapts
-`WeierstrassCurve.Affine.translation_smul_pointEquivDegreeOnePlace`.
+{name}`WeierstrassCurve.Affine.translation_smul_pointEquivDegreeOnePlace`.
 -/
 
 public section

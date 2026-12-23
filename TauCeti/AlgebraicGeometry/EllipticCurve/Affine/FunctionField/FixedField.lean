@@ -8,14 +8,17 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Basis
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Basic
 import TauCeti.FieldTheory.RatFunc.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed functions on a base-changed Weierstrass curve
 
-`WeierstrassCurve.functionFieldMapBaseChange_basis_repr` gives the coefficient action on the
-basis `{1, y}`. `WeierstrassCurve.mem_range_functionFieldMap_of_forall_fixed` then descends
-fixed functions when every common fixed constant comes from the ground field, using
-`RatFunc.mem_range_mapRingHom_of_forall_fixed` on both coefficients.
+{forward}`WeierstrassCurve.functionFieldMapBaseChange_basis_repr` gives the coefficient action on
+the basis $`\{1, y\}`. {forward}`WeierstrassCurve.mem_range_functionFieldMap_of_forall_fixed` then
+descends fixed functions when every common fixed constant comes from the ground field, using
+{name}`RatFunc.mem_range_mapRingHom_of_forall_fixed` on both coefficients.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace WeierstrassCurve
 
 variable {F K : Type*} [Field F] [Field K] [Algebra F K] (W : WeierstrassCurve F)
 
-/-- The coefficients of a function in the basis `{1, y}` transform by the coefficient action on
+/-- The coefficients of a function in the basis $`\{1, y\}` transform by the coefficient action on
 rational functions. -/
 theorem functionFieldMapBaseChange_basis_repr (σ : K →ₐ[F] K)
     (z : (W⁄K).toAffine.FunctionField) (i : Fin 2) :

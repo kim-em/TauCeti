@@ -20,36 +20,41 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GeneratedByY
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.CoordinateRingIntegral
 -- Proof-only: the different exponent vanishes where the derivative of the equation is a unit.
 import TauCeti.FieldTheory.FunctionField.Different.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A wild place: `y² + y = x³` over `𝔽₂`
+# A wild place: $`y^2 + y = x^3` over $`\mathbb{F}_2`
 
-Let `W` be the Weierstrass curve `y² + y = x³` over `𝔽₂`, Mathlib's model `ofJ0` of `j = 0`,
-an elliptic curve, and let `F(W) = 𝔽₂(x, y)` be its function field, a quadratic extension of
-`𝔽₂(x)`. This file computes the different of `F(W) / 𝔽₂(x)` and finds it concentrated at the place
-at infinity, with exponent `4`, twice the ramification index `2`: the place at infinity is wildly
-ramified, and Dedekind's tame formula `d = e - 1` fails there (Stichtenoth, Theorem 3.5.1 and
-Proposition 3.7.8).
+Let $`W` be the Weierstrass curve $`y^2 + y = x^3` over $`\mathbb{F}_2`, Mathlib's model
+{name}`WeierstrassCurve.ofJ0` of $`j = 0`, an elliptic curve, and let $`F(W) = \mathbb{F}_2(x, y)`
+be its function field, a quadratic extension of $`\mathbb{F}_2(x)`. This file computes the different
+of $`F(W) / \mathbb{F}_2(x)` and finds it concentrated at the place at infinity, with exponent $`4`,
+twice the ramification index $`2`: the place at infinity is wildly ramified, and Dedekind's tame
+formula $`d = e - 1` fails there (Stichtenoth, Theorem 3.5.1 and Proposition 3.7.8).
 
 The computation runs the Hurwitz genus formula backwards. Away from infinity the derivative
-`2y + 1 = 1` of the defining equation is a unit, so every finite place is unramified with
-different exponent `0`. The place at infinity is the unique place over the infinite place of
-`𝔽₂(x)`, with ramification index `2`. Since `F(W)` has genus `1`, the Hurwitz genus formula
-`2g - 2 = -2 [F(W) : 𝔽₂(x)] + deg Diff` gives `deg Diff = 4`, and the place at infinity is
-rational, so its different exponent is `4`.
+$`2y + 1 = 1` of the defining equation is a unit, so every finite place is unramified with different
+exponent $`0`. The place at infinity is the unique place over the infinite place of
+$`\mathbb{F}_2(x)`, with ramification index $`2`. Since $`F(W)` has genus $`1`, the Hurwitz genus
+formula $`2g - 2 = -2 [F(W) : \mathbb{F}_2(x)] + \deg \operatorname{Diff}` gives
+$`\deg \operatorname{Diff} = 4`, and the place at infinity is rational, so its different exponent is
+$`4`.
 
 ## Main results
 
-* `TauCeti.ArtinSchreier.differentExponent_eq_zero_of_ne_infinity`: every finite place of
-  `𝔽₂(x, y)` is unramified over `𝔽₂(x)`.
-* `TauCeti.ArtinSchreier.differentExponent_infinity`: the different exponent at infinity is `4`.
-* `TauCeti.ArtinSchreier.isWild_infinity` and
-  `TauCeti.ArtinSchreier.ramificationIdx_infinity_ne_differentExponent_add_one`: the place at
-  infinity is wild, and the tame formula `e = d + 1` fails there.
+* {forward}`TauCeti.ArtinSchreier.differentExponent_eq_zero_of_ne_infinity`: every finite place of
+  $`\mathbb{F}_2(x, y)` is unramified over $`\mathbb{F}_2(x)`.
+* {forward}`TauCeti.ArtinSchreier.differentExponent_infinity`: the different exponent at infinity is
+  $`4`.
+* {forward}`TauCeti.ArtinSchreier.isWild_infinity` and
+  {forward}`TauCeti.ArtinSchreier.ramificationIdx_infinity_ne_differentExponent_add_one`: the place
+  at infinity is wild, and the tame formula $`e = d + 1` fails there.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.5.1, Corollary 3.5.5 and Proposition 3.7.8.
 -/
 
@@ -63,18 +68,20 @@ namespace TauCeti.ArtinSchreier
 
 open AlgebraicGeometry
 
-/-- `3 = 1` is a unit in `𝔽₂`, so Mathlib's model `y² + y = x³` of `j = 0` is an elliptic curve. -/
+/-- $`3 = 1` is a unit in $`\mathbb{F}_2`, so Mathlib's model $`y^2 + y = x^3` of $`j = 0` is an
+elliptic curve. -/
 instance : Fact (IsUnit (3 : ZMod 2)) := ⟨IsUnit.of_mul_eq_one 1 (by decide)⟩
 
-/-- The function field `𝔽₂(x, y)` has characteristic `2`, which is what makes the derivative
-`2y + 1` of the defining equation equal to `1`. -/
+/-- The function field $`\mathbb{F}_2(x, y)` has characteristic $`2`, which is what makes the
+derivative $`2y + 1` of the defining equation equal to $`1`. -/
 instance : CharP (ofJ0 (ZMod 2)).toAffine.FunctionField 2 :=
   charP_of_injective_algebraMap
     (algebraMap (ZMod 2) (ofJ0 (ZMod 2)).toAffine.FunctionField).injective 2
 
-/-- **Away from infinity, `y² + y = x³` is unramified**: at a place `Q` of `𝔽₂(x, y)` other
-than the place at infinity, `x` is regular and the derivative `2y + 1 = 1` of the defining
-equation is a unit, so the different exponent of `Q` over `𝔽₂(x)` is `0`. -/
+/-- *Away from infinity, $`y^2 + y = x^3` is unramified*: at a place {lean}`Q` of
+$`\mathbb{F}_2(x, y)` other than the place at infinity, $`x` is regular and the derivative
+$`2y + 1 = 1` of the defining equation is a unit, so the different exponent of {lean}`Q` over
+$`\mathbb{F}_2(x)` is $`0`. -/
 @[simp]
 theorem differentExponent_eq_zero_of_ne_infinity
     (Q : Place (ZMod 2) (ofJ0 (ZMod 2)).toAffine.FunctionField)
@@ -111,8 +118,8 @@ theorem differentExponent_eq_zero_of_ne_infinity
   · rw [hψ]
     simp [h2]
 
-/-- The different of `𝔽₂(x, y) / 𝔽₂(x)` is supported at the place at infinity, with multiplicity
-its different exponent there. -/
+/-- The different of $`\mathbb{F}_2(x, y) / \mathbb{F}_2(x)` is supported at the place at infinity,
+with multiplicity its different exponent there. -/
 theorem different_eq :
     Divisor.different (ZMod 2) (ofJ0 (ZMod 2)).toAffine.FunctionField
         (IsFunctionField.ratFunc (ZMod 2)) =
@@ -126,9 +133,9 @@ theorem different_eq :
   · rw [differentExponent_eq_zero_of_ne_infinity Q hQ, WeilDivisor.coeff_ofPoint_of_ne hQ,
       mul_zero, Nat.cast_zero]
 
-/-- **The different exponent at infinity is `4`**: the Hurwitz genus formula over `𝔽₂(x)`, with
-genus `1` and degree `2`, gives `deg Diff = 4`, and the different is concentrated at the rational
-place at infinity. -/
+/-- *The different exponent at infinity is $`4`*: the Hurwitz genus formula over $`\mathbb{F}_2(x)`,
+with genus $`1` and degree $`2`, gives $`\deg \operatorname{Diff} = 4`, and the different is
+concentrated at the rational place at infinity. -/
 @[simp]
 theorem differentExponent_infinity :
     Place.differentExponent (ZMod 2) (RatFunc (ZMod 2)) (Place.infinity (ofJ0 (ZMod 2)).toAffine) =
@@ -139,15 +146,15 @@ theorem differentExponent_infinity :
     Divisor.degree_zsmul, Divisor.degree_ofPoint, Place.degree_infinity] at h
   omega
 
-/-- **The place at infinity of `y² + y = x³` is wild**: its different exponent `4` is at least
-its ramification index `2`. -/
+/-- *The place at infinity of $`y^2 + y = x^3` is wild*: its different exponent $`4` is at least
+its ramification index $`2`. -/
 theorem isWild_infinity :
     Place.IsWild (ZMod 2) (RatFunc (ZMod 2)) (Place.infinity (ofJ0 (ZMod 2)).toAffine) :=
   (Place.ramificationIdx_le_differentExponent_iff _ _ _).mp (by
     rw [Place.ramificationIdx_infinity, differentExponent_infinity]
     norm_num)
 
-/-- **The tame formula fails at infinity**: `e = 2` while `d + 1 = 5`. -/
+/-- *The tame formula fails at infinity*: $`e = 2` while $`d + 1 = 5`. -/
 theorem ramificationIdx_infinity_ne_differentExponent_add_one :
     Place.ramificationIdx (RatFunc (ZMod 2)) (Place.infinity (ofJ0 (ZMod 2)).toAffine) ≠
       Place.differentExponent (ZMod 2) (RatFunc (ZMod 2))

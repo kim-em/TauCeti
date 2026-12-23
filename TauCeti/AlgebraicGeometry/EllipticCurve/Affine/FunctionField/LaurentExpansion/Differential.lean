@@ -11,33 +11,38 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.InvariantDiffe
 public import TauCeti.RingTheory.LaurentSeries.KaehlerDifferential.Expansion
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GeneratedByY
 import TauCeti.FieldTheory.Separable.SimpleRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansions of Kähler differentials on Weierstrass curves
 
-Expanding Kähler differentials of `K(W)` at the point at infinity in the local parameter
-`z = -x / y` sends `f dg` to `f(z) g'(z) dz`, recorded by the `K`-linear map
-`W.functionFieldLaurentExpansion.differentialLaurentExpansion : Ω[K(W)/K] →ₗ[K] K⸨X⸩`. This map
-is injective over any field `K` (`WeierstrassCurve.differentialLaurentExpansion_injective`), because
-`z = -x / y` is a separating element of `K(W) / K`. Whenever the denominator `2y + a₁x + a₃` is
-nonzero (in particular on any elliptic curve), the invariant differential
-`ω = dx / (2y + a₁x + a₃)` expands to the normalised invariant differential of `formalGroup W`.
+Expanding Kähler differentials of $`K(W)` at the point at infinity in the local parameter
+$`z = -x / y` sends $`f\,dg` to $`f(z)\,g'(z)\,dz`, recorded by the $`K`-linear map
+$`\operatorname{differentialLaurentExpansion} : \Omega_{K(W)/K} \to K((X))`. This map is
+injective over any field $`K` ({forward}`WeierstrassCurve.differentialLaurentExpansion_injective`),
+because $`z = -x / y` is a separating element of $`K(W) / K`. Whenever the denominator
+$`2y + a_1x + a_3` is nonzero (in particular on any elliptic curve), the invariant differential
+$`\omega = dx / (2y + a_1x + a_3)` expands to the normalised invariant differential of
+$`\operatorname{formalGroup}(W)`.
 
 ## Main results
 
-* `WeierstrassCurve.transcendental_and_isSeparable_neg_genericX_div_genericY`: `z = -x / y` is a
-  separating element of `K(W) / K` over any field `K` and for any Weierstrass curve `W` (`z` is
-  transcendental over `K` and `K(W)` is separable over `K⟮z⟯`).
-* `WeierstrassCurve.differentialLaurentExpansion_injective`,
-  `WeierstrassCurve.differentialLaurentExpansion_eq_zero_iff`, and
-  `WeierstrassCurve.differentialLaurentExpansion_inj`: injectivity of Laurent expansion on Kähler
-  differentials over any field `K`.
-* `WeierstrassCurve.differentialLaurentExpansion_invariantDifferential`: `ω` expands to the
-  normalised invariant differential of `formalGroup W` whenever its denominator is nonzero.
+* {forward}`WeierstrassCurve.transcendental_and_isSeparable_neg_genericX_div_genericY`:
+  $`z = -x / y` is a separating element of $`K(W) / K` over any field $`K` and for any Weierstrass
+  curve $`W` ($`z` is transcendental over $`K` and $`K(W)` is separable over $`K(z)`).
+* {forward}`WeierstrassCurve.differentialLaurentExpansion_injective`,
+  {forward}`WeierstrassCurve.differentialLaurentExpansion_eq_zero_iff`, and
+  {forward}`WeierstrassCurve.differentialLaurentExpansion_inj`: injectivity of Laurent expansion on
+  Kähler differentials over any field $`K`.
+* {forward}`WeierstrassCurve.differentialLaurentExpansion_invariantDifferential`: $`\omega` expands
+  to the normalised invariant differential of $`\operatorname{formalGroup}(W)` whenever its
+  denominator is nonzero.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.5, IV.1, and IV.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.5, IV.1, and IV.4.
 -/
 
 public section
@@ -49,7 +54,7 @@ namespace WeierstrassCurve
 
 variable {K : Type*} [Field K] (W : WeierstrassCurve K)
 
-/-- The local parameter `z = -x / y` at infinity is transcendental over `K`. -/
+/-- The local parameter $`z = -x / y` at infinity is transcendental over {lean}`K`. -/
 private theorem transcendental_neg_genericX_div_genericY :
     Transcendental K (-W.toAffine.genericX / W.toAffine.genericY) := by
   have hzX : W.functionFieldLaurentExpansion (-W.toAffine.genericX / W.toAffine.genericY) =
@@ -65,7 +70,7 @@ private theorem transcendental_neg_genericX_div_genericY :
   exact (isAlgebraic_algHom_iff W.functionFieldLaurentExpansion
     W.functionFieldLaurentExpansion.injective).not.mp (hzX ▸ hX)
 
-/-- `K(W)` is generated over `K(-x / y)` by `w = -1 / y`. -/
+/-- $`K(W)` is generated over $`K(-x / y)` by $`w = -1 / y`. -/
 private theorem adjoin_neg_inv_genericY_eq_top :
     K⟮-W.toAffine.genericX / W.toAffine.genericY⟯⟮-W.toAffine.genericY⁻¹⟯ = ⊤ := by
   let x : W.toAffine.FunctionField := W.toAffine.genericX
@@ -91,7 +96,7 @@ private theorem adjoin_neg_inv_genericY_eq_top :
   rw [W.toAffine.adjoin_genericX_genericY_eq_top] at hle
   exact eq_top_iff.mpr fun a _ ↦ hle trivial
 
-/-- The cubic `w`-equation polynomial over `K(-x / y)` with root `w = -1 / y`. -/
+/-- The cubic $`w`-equation polynomial over $`K(-x / y)` with root $`w = -1 / y`. -/
 private noncomputable def wEquationPoly : K⟮-W.toAffine.genericX / W.toAffine.genericY⟯[X] :=
   let z' := IntermediateField.AdjoinSimple.gen K (-W.toAffine.genericX / W.toAffine.genericY)
   Polynomial.C (algebraMap K _ W.a₆) * X ^ 3 +
@@ -99,7 +104,7 @@ private noncomputable def wEquationPoly : K⟮-W.toAffine.genericX / W.toAffine.
     Polynomial.C (algebraMap K _ W.a₁ * z' + algebraMap K _ W.a₂ * z' ^ 2 - 1) * X +
     Polynomial.C (z' ^ 3)
 
-/-- `w = -1 / y` is a root of `W.wEquationPoly`. -/
+/-- $`w = -1 / y` is a root of {lean}`W.wEquationPoly`. -/
 private theorem aeval_neg_inv_genericY_wEquationPoly :
     aeval (-W.toAffine.genericY⁻¹) W.wEquationPoly = 0 := by
   have hw_eq : -W.toAffine.genericY⁻¹ =
@@ -121,7 +126,7 @@ private theorem aeval_neg_inv_genericY_wEquationPoly :
     IntermediateField.AdjoinSimple.algebraMap_gen]
   linear_combination -hw_eq
 
-/-- Formula for the derivative of `W.wEquationPoly`. -/
+/-- Formula for the derivative of {lean}`W.wEquationPoly`. -/
 private theorem derivative_wEquationPoly :
     let z' := IntermediateField.AdjoinSimple.gen K (-W.toAffine.genericX / W.toAffine.genericY)
     W.wEquationPoly.derivative =
@@ -132,8 +137,8 @@ private theorem derivative_wEquationPoly :
     derivative_X_pow, derivative_X, mul_one, Nat.cast_ofNat, map_ofNat]
   ring
 
-/-- `w = -1 / y` is a simple root of `W.wEquationPoly`, since the Laurent expansion of
-`P'(-1 / y)` has constant term `-1`. -/
+/-- $`w = -1 / y` is a simple root of {lean}`W.wEquationPoly`, since the Laurent expansion of
+$`P'(-1 / y)` has constant term $`-1`. -/
 private theorem aeval_derivative_wEquationPoly_ne_zero :
     aeval (-W.toAffine.genericY⁻¹) W.wEquationPoly.derivative ≠ 0 := by
   intro h0
@@ -163,10 +168,10 @@ private theorem aeval_derivative_wEquationPoly_ne_zero :
       ((map_eq_zero_iff (ofPowerSeries ℤ K) ofPowerSeries_injective).mp h0')
   simp [D] at hDc
 
-/-- **The local parameter `z = -x / y` at infinity is separating for `K(W) / K`**, over any
-field `K` and for any Weierstrass curve `W` (even singular in characteristic `2`): `z` is
-transcendental over `K` and `K(W)` is separable over `K⟮z⟯`, because `w = -1 / y` is a simple
-root of `W.wEquationPoly` over `K⟮z⟯`. -/
+/-- *The local parameter $`z = -x / y` at infinity is separating for $`K(W) / K`*, over any field
+{lean}`K` and for any Weierstrass curve {lean}`W` (even singular in characteristic $`2`): $`z` is
+transcendental over {lean}`K` and $`K(W)` is separable over $`K(z)`, because $`w = -1 / y` is a
+simple root of {lean}`W.wEquationPoly` over $`K(z)`. -/
 theorem transcendental_and_isSeparable_neg_genericX_div_genericY :
     let z : W.toAffine.FunctionField := -W.toAffine.genericX / W.toAffine.genericY
     Transcendental K z ∧ Algebra.IsSeparable K⟮z⟯ W.toAffine.FunctionField :=
@@ -176,8 +181,8 @@ theorem transcendental_and_isSeparable_neg_genericX_div_genericY :
       W.aeval_neg_inv_genericY_wEquationPoly
       W.aeval_derivative_wEquationPoly_ne_zero⟩
 
-/-- **Laurent expansion of Kähler differentials at infinity is injective**, over any field `K` and
-for any Weierstrass curve `W`. -/
+/-- *Laurent expansion of Kähler differentials at infinity is injective*, over any field {lean}`K`
+and for any Weierstrass curve {lean}`W`. -/
 theorem differentialLaurentExpansion_injective :
     Function.Injective W.functionFieldLaurentExpansion.differentialLaurentExpansion := by
   rw [injective_iff_map_eq_zero]
@@ -196,15 +201,15 @@ theorem differentialLaurentExpansion_injective :
   have hc0 : c = 0 := W.functionFieldLaurentExpansion.injective (by simpa using hη)
   rw [hc0, zero_smul]
 
-/-- **A Kähler differential on `K(W)` vanishes if and only if its Laurent expansion vanishes.** -/
+/-- *A Kähler differential on $`K(W)` vanishes if and only if its Laurent expansion vanishes.* -/
 @[simp]
 theorem differentialLaurentExpansion_eq_zero_iff
     {η : KaehlerDifferential K W.toAffine.FunctionField} :
     W.functionFieldLaurentExpansion.differentialLaurentExpansion η = 0 ↔ η = 0 :=
   map_eq_zero_iff _ W.differentialLaurentExpansion_injective
 
-/-- **Two Kähler differentials on `K(W)` are equal if and only if their Laurent expansions
-agree.** -/
+/-- *Two Kähler differentials on $`K(W)` are equal if and only if their Laurent expansions
+agree.* -/
 @[simp]
 theorem differentialLaurentExpansion_inj
     {η₁ η₂ : KaehlerDifferential K W.toAffine.FunctionField} :
@@ -212,8 +217,8 @@ theorem differentialLaurentExpansion_inj
       W.functionFieldLaurentExpansion.differentialLaurentExpansion η₂ ↔ η₁ = η₂ :=
   W.differentialLaurentExpansion_injective.eq_iff
 
-/-- **The invariant differential expands at infinity to the normalised invariant differential of
-the formal group**, whenever its denominator `2y + a₁x + a₃` is nonzero. -/
+/-- *The invariant differential expands at infinity to the normalised invariant differential of
+the formal group*, whenever its denominator $`2y + a_1x + a_3` is nonzero. -/
 @[simp]
 theorem differentialLaurentExpansion_invariantDifferential
     (hd : Affine.invariantDifferentialDenom W.toAffine ≠ 0) :

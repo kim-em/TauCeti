@@ -8,28 +8,32 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.GenericPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of variables carry translations to translations
 
-Let `W` be an elliptic curve over a field `F` and `C` a change of variables, and write
-`ψ : F(C • W) → F(W)` for the function-field pullback of the isomorphism `W → C • W`. The
-isomorphism is a homomorphism of point groups (`WeierstrassCurve.pointEquivVariableChange`), so it
-intertwines the translations: `τ_P^* ∘ ψ = ψ ∘ τ_{P'}^*`, where `P'` is the point of `C • W`
-corresponding to `P`. Both sides are determined by where they send the generic point of `C • W`,
-and this is computed with tautological points
-(`TauCeti.Isogeny.tautologicalPoint_variableChangePullback`).
+Let $`W` be an elliptic curve over a field $`F` and $`C` a change of variables, and write
+$`\psi : F(C \cdot W) \to F(W)` for the function-field pullback of the isomorphism
+$`W \to C \cdot W`. The isomorphism is a homomorphism of point groups
+({name}`WeierstrassCurve.pointEquivVariableChange`), so it intertwines the translations:
+$`\tau_P^* \circ \psi = \psi \circ \tau_{P'}^*`, where $`P'` is the point of $`C \cdot W`
+corresponding to $`P`. Both sides are determined by where they send the generic point of
+$`C \cdot W`, and this is computed with tautological points
+({name}`TauCeti.Isogeny.tautologicalPoint_variableChangePullback`).
 
 ## Main results
 
-* `WeierstrassCurve.Affine.translation_comp_fieldPullback_variableChangeIsogeny`: a change of
-  variables carries the translation by `P` to the translation by the corresponding point.
-* `WeierstrassCurve.Affine.exists_translation_comp_fieldPullback_variableChangeIsogeny`: the same,
-  for any change of variables `C • W₁ = W₂`.
+* {forward}`WeierstrassCurve.Affine.translation_comp_fieldPullback_variableChangeIsogeny`: a change
+  of variables carries the translation by $`P` to the translation by the corresponding point.
+* {forward}`WeierstrassCurve.Affine.exists_translation_comp_fieldPullback_variableChangeIsogeny`:
+  the same, for any change of variables $`C \cdot W_1 = W_2`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.3.
 -/
 
 public section
@@ -44,10 +48,10 @@ section Conjugation
 
 variable {W₁ W₂ : Affine F} [W₁.IsElliptic] [W₂.IsElliptic] [DecidableEq F]
 
-/-- **Translations are carried to translations by a change of variables.** For a change of
-variables `C`, write `ψ : F(C • W) → F(W)` for the pullback of the isomorphism `W → C • W`. Then
-`τ_P^* ∘ ψ = ψ ∘ τ_{P'}^*`, where `P'` is the point of `C • W` corresponding to `P`: the
-isomorphism is a homomorphism of point groups. -/
+/-- *Translations are carried to translations by a change of variables.* For a change of variables
+{lean}`C`, write $`\psi : F(C \cdot W) \to F(W)` for the pullback of the isomorphism
+$`W \to C \cdot W`. Then $`\tau_P^* \circ \psi = \psi \circ \tau_{P'}^*`, where $`P'` is the point
+of $`C \cdot W` corresponding to {lean}`P`: the isomorphism is a homomorphism of point groups. -/
 theorem translation_comp_fieldPullback_variableChangeIsogeny (C : VariableChange F)
     (P : (W₁⁄F).toAffine.Point) :
     (translation W₁ P : W₁.FunctionField →ₐ[F] W₁.FunctionField).comp
@@ -77,9 +81,10 @@ theorem translation_comp_fieldPullback_variableChangeIsogeny (C : VariableChange
     (IsFractionRing.ringHom_ext (A := (C • W₁).CoordinateRing) fun z ↦ ?_)
   simpa using DFunLike.congr_fun (CoordinatePullback.tautologicalPoint_injective htaut) z
 
-/-- **A change of variables carries translations to translations**, for any change of variables
-`C • W₁ = W₂`: there is a point `P'` of `W₂` with `τ_P^* ∘ ψ = ψ ∘ τ_{P'}^*`, where `ψ` is the
-pullback of the isomorphism `W₁ → W₂`. -/
+/-- *A change of variables carries translations to translations*, for any change of variables
+$`C \cdot W_1 = W_2`: there is a point $`P'` of {lean}`W₂` with
+$`\tau_P^* \circ \psi = \psi \circ \tau_{P'}^*`, where $`\psi` is the pullback of the isomorphism
+$`W_1 \to W_2`. -/
 theorem exists_translation_comp_fieldPullback_variableChangeIsogeny {C : VariableChange F}
     (h : C • W₁ = W₂) (P : (W₁⁄F).toAffine.Point) :
     ∃ P' : (W₂⁄F).toAffine.Point,

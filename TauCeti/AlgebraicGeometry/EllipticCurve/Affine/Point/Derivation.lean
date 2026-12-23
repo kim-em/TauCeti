@@ -7,24 +7,29 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Derivation
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations and the sum of two points
 
-For two nonzero points `P`, `Q` of a Weierstrass curve `W⁄K`, and a derivation `D` on `K` over `R`,
-the derivation of the `x`-coordinate of `P + Q` is expressed through the
-derivations of the `x`-coordinates of `P` and `Q`: this is `Affine/Formula/Derivation.lean`'s
-identity for the coordinates of the addition law, read on the points through `Point.xCoord` and
-`Point.yCoord`.
+For two nonzero points $`P`, $`Q` of a Weierstrass curve $`W/K`, and a derivation $`D` on $`K` over
+$`R`, the derivation of the $`x`-coordinate of $`P + Q` is expressed through the derivations of the
+$`x`-coordinates of $`P` and $`Q`: this is
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Derivation`'s identity for the
+coordinates of the addition law, read on the points through
+{name (full := WeierstrassCurve.Affine.Point.xCoord)}`Point.xCoord` and
+{name (full := WeierstrassCurve.Affine.Point.yCoord)}`Point.yCoord`.
 
 ## Main statements
 
-* `WeierstrassCurve.Affine.Point.derivation_xCoord_add`: if `W_Y = 2Y + a₁X + a₃` does not vanish
-  at `P` and `Q` (when their `x`-coordinates differ), then
-  `D x(P + Q) = W_Y(P + Q) • (W_Y(P)⁻¹ • D x(P) + W_Y(Q)⁻¹ • D x(Q))`.
-* `WeierstrassCurve.Affine.Point.inv_smul_derivation_xCoord_add`: if `W_Y` does not vanish at
-  `P + Q`, nor at `P` and `Q` when their `x`-coordinates differ, then
-  `W_Y(P + Q)⁻¹ • D x(P + Q) = W_Y(P)⁻¹ • D x(P) + W_Y(Q)⁻¹ • D x(Q)`.
+* {forward}`WeierstrassCurve.Affine.Point.derivation_xCoord_add`: if $`W_Y = 2Y + a_1X + a_3` does
+  not vanish at $`P` and $`Q` (when their $`x`-coordinates differ), then
+  $`D x(P + Q) = W_Y(P + Q) \cdot (W_Y(P)^{-1} \cdot D x(P) + W_Y(Q)^{-1} \cdot D x(Q))`.
+* {forward}`WeierstrassCurve.Affine.Point.inv_smul_derivation_xCoord_add`: if $`W_Y` does not vanish
+  at $`P + Q`, nor at $`P` and $`Q` when their $`x`-coordinates differ, then
+  $`W_Y(P + Q)^{-1} \cdot D x(P + Q) = W_Y(P)^{-1} \cdot D x(P) + W_Y(Q)^{-1} \cdot D x(Q)`.
 -/
 
 public section
@@ -37,9 +42,10 @@ variable {R K M : Type*} [CommRing R] [Field K] [Algebra R K] [AddCommGroup M] [
   [Module K M] {W : WeierstrassCurve R} (D : Derivation R K M) [DecidableEq K]
   {P Q : (W⁄K).toAffine.Point}
 
-/-- **The derivation of the `x`-coordinate of a sum of points.** For nonzero points `P`, `Q` of
-`W⁄K`, at both of which `W_Y = 2Y + a₁X + a₃` does not vanish when their
-`x`-coordinates differ, `D x(P + Q) = W_Y(P + Q) • (W_Y(P)⁻¹ • D x(P) + W_Y(Q)⁻¹ • D x(Q))`. -/
+/-- *The derivation of the $`x`-coordinate of a sum of points.* For nonzero points {lean}`P`,
+{lean}`Q` of {lean}`W⁄K`, at both of which $`W_Y = 2Y + a_1X + a_3` does not vanish when their
+$`x`-coordinates differ,
+$`D x(P + Q) = W_Y(P + Q) \cdot (W_Y(P)^{-1} \cdot D x(P) + W_Y(Q)^{-1} \cdot D x(Q))`. -/
 theorem derivation_xCoord_add (hP : P ≠ 0) (hQ : Q ≠ 0)
     (huP : xCoord P ≠ xCoord Q → (W⁄K).toAffine.polynomialY.evalEval (xCoord P) (yCoord P) ≠ 0)
     (huQ : xCoord P ≠ xCoord Q → (W⁄K).toAffine.polynomialY.evalEval (xCoord Q) (yCoord Q) ≠ 0) :
@@ -62,9 +68,10 @@ theorem derivation_xCoord_add (hP : P ≠ 0) (hQ : Q ≠ 0)
   simp only [xCoord_some, yCoord_some] at huP huQ ⊢
   exact derivation_addX_slope D h₁.left h₂.left hxy huP huQ
 
-/-- **The differential `dx / W_Y` is additive on points**: for points `P`, `Q` of `W⁄K`, if `W_Y`
-does not vanish at `P + Q`, nor at `P` and `Q` when their `x`-coordinates differ, then
-`W_Y(P + Q)⁻¹ • D x(P + Q) = W_Y(P)⁻¹ • D x(P) + W_Y(Q)⁻¹ • D x(Q)`. -/
+/-- *The differential $`dx / W_Y` is additive on points*: for points {lean}`P`, {lean}`Q` of
+{lean}`W⁄K`, if $`W_Y` does not vanish at $`P + Q`, nor at {lean}`P` and {lean}`Q` when their
+$`x`-coordinates differ, then
+$`W_Y(P + Q)^{-1} \cdot D x(P + Q) = W_Y(P)^{-1} \cdot D x(P) + W_Y(Q)^{-1} \cdot D x(Q)`. -/
 theorem inv_smul_derivation_xCoord_add
     (huP : xCoord P ≠ xCoord Q → (W⁄K).toAffine.polynomialY.evalEval (xCoord P) (yCoord P) ≠ 0)
     (huQ : xCoord P ≠ xCoord Q → (W⁄K).toAffine.polynomialY.evalEval (xCoord Q) (yCoord Q) ≠ 0)

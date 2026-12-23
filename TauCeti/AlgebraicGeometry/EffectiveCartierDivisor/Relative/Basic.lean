@@ -9,47 +9,55 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 public import TauCeti.RingTheory.Flat.QuotientRegular
 import TauCeti.Algebra.Regular.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative effective Cartier divisors
 
-An effective Cartier divisor on `X` relative to `S` is an effective Cartier divisor whose
-closed subscheme is flat over `S`. This file shows that relative effective Cartier divisors are
-stable under arbitrary base change `T ⟶ S`, with no flatness assumption on `T ⟶ S` or on `X`
-over `S`, so pullback along any `T ⟶ S` carries relative effective Cartier divisors on `X` over
-`S` to relative effective Cartier divisors on `X ×_S T` over `T`. The base change may be taken
-along any pullback square, which is what makes `T ↦ {relative effective Cartier divisors on
-X ×_S T}` functorial in `T`.
+An effective Cartier divisor on $`X` relative to $`S` is an effective Cartier divisor whose closed
+subscheme is flat over $`S`. This file shows that relative effective Cartier divisors are stable
+under arbitrary base change $`T \longrightarrow S`, with no flatness assumption on
+$`T \longrightarrow S` or on $`X` over $`S`, so pullback along any $`T \longrightarrow S` carries
+relative effective Cartier divisors on $`X` over $`S` to relative effective Cartier divisors on
+$`X \times_S T` over $`T`. The base change may be taken along any pullback square, which is what
+makes $`T \mapsto \{\text{relative effective Cartier divisors on } X \times_S T\}` functorial in
+$`T`.
 
-Over affine opens `W ⊆ S` and `U ⊆ X` lying over it, a local equation `a` of the divisor is a
-nonzerodivisor of `Γ(X, U)` with `Γ(X, U) ⧸ (a)` flat over `Γ(S, W)`. For an affine open `V` of
-`T` over `W`, it therefore stays a nonzerodivisor in `Γ(X, U) ⊗[Γ(S, W)] Γ(T, V)`
-(`Module.Flat.isSMulRegular_one_tmul_of_quotient_span_singleton`). There it is a local equation of
-the pulled-back divisor on the open subscheme `Spec (Γ(X, U) ⊗[Γ(S, W)] Γ(T, V))` of `X ×_S T`.
+Over affine opens $`W \subseteq S` and $`U \subseteq X` lying over it, a local equation $`a` of the
+divisor is a nonzerodivisor of $`\Gamma(X, U)` with $`\Gamma(X, U) / (a)` flat over $`\Gamma(S, W)`.
+For an affine open $`V` of $`T` over $`W`, it therefore stays a nonzerodivisor in
+$`\Gamma(X, U) \otimes_{\Gamma(S, W)} \Gamma(T, V)`
+({name}`Module.Flat.isSMulRegular_one_tmul_of_quotient_span_singleton`). There it is a local
+equation of the pulled-back divisor on the open subscheme
+$`\operatorname{Spec} (\Gamma(X, U) \otimes_{\Gamma(S, W)} \Gamma(T, V))` of $`X \times_S T`.
 
 ## Main results
 
-* `Scheme.IdealSheafData.IsRelativeEffectiveCartier`: an effective Cartier divisor flat over
-  the base.
-* `Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap_iff`: after arbitrary base change,
-  relativity reduces to the effective Cartier condition on the pulled-back ideal.
-* `Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap`: a relative effective Cartier
-  divisor remains one after an arbitrary base change.
-* `Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap_of_flat`: it also remains one after
-  pullback along a flat morphism `X' ⟶ X`, relative to the composite `X' ⟶ S`.
-* `Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap_of_isPullback`: base change along any
-  pullback square, not only along the chosen fibre product `X ×_S T`.
-* `Scheme.IdealSheafData.isRelativeEffectiveCartier_top`: the empty divisor is relative
-  effective Cartier over every base.
-* `Scheme.IdealSheafData.isRelativeEffectiveCartier_iff_isEffectiveCartier`: over the spectrum of
-  a field, every effective Cartier divisor is relative effective Cartier.
-* `Scheme.IdealSheafData.IsRelativeEffectiveCartier.isEffectiveCartier_comap_of_field`: the
-  restriction of a relative effective Cartier divisor to any field-valued fibre is effective
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier)}`Scheme.IdealSheafData.IsRelativeEffectiveCartier`:
+  an effective Cartier divisor flat over the base.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap_iff)}`Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap_iff`:
+  after arbitrary base change, relativity reduces to the effective Cartier condition on the
+  pulled-back ideal.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap)}`Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap`:
+  a relative effective Cartier divisor remains one after an arbitrary base change.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap_of_flat)}`Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap_of_flat`:
+  it also remains one after pullback along a flat morphism $`X' \longrightarrow X`, relative to the
+  composite $`X' \longrightarrow S`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap_of_isPullback)}`Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap_of_isPullback`:
+  base change along any pullback square, not only along the chosen fibre product $`X \times_S T`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_top)}`Scheme.IdealSheafData.isRelativeEffectiveCartier_top`:
+  the empty divisor is relative effective Cartier over every base.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeEffectiveCartier_iff_isEffectiveCartier)}`Scheme.IdealSheafData.isRelativeEffectiveCartier_iff_isEffectiveCartier`:
+  over the spectrum of a field, every effective Cartier divisor is relative effective Cartier.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.isEffectiveCartier_comap_of_field)}`Scheme.IdealSheafData.IsRelativeEffectiveCartier.isEffectiveCartier_comap_of_field`:
+  the restriction of a relative effective Cartier divisor to any field-valued fibre is effective
   Cartier.
 
 ## References
 
-* Stacks Project, *Divisors*, Relative effective Cartier divisors (stability under base change).
+* Stacks Project, _Divisors_, Relative effective Cartier divisors (stability under base change).
 -/
 
 public section
@@ -62,8 +70,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {S T X : Scheme.{u}}
 
-/-- An effective Cartier divisor relative to `S` is an effective Cartier divisor whose closed
-subscheme is flat over `S`. -/
+/-- An effective Cartier divisor relative to {lean}`S` is an effective Cartier divisor whose closed
+subscheme is flat over {lean}`S`. -/
 def IsRelativeEffectiveCartier (I : X.IdealSheafData) (f : X ⟶ S) : Prop :=
   I.IsEffectiveCartier ∧ Flat (I.subschemeι ≫ f)
 
@@ -93,9 +101,9 @@ theorem IsRelativeEffectiveCartier.comap_iff (I : X.IdealSheafData) (f : X ⟶ S
   · exact IsRelativeEffectiveCartier.isEffectiveCartier
   · exact fun h ↦ ⟨h, flat_comap_subschemeι_comp_snd I f g⟩
 
-/-- A local equation `a` of a divisor with flat closed subscheme stays a nonzerodivisor in the
-base change `B ⊗[Γ(S, W)] Γ(X, U)` along any `Γ(S, W)`-algebra `B`, because `Γ(X, U) ⧸ (a)` is
-flat over `Γ(S, W)`. -/
+/-- A local equation {lean}`a` of a divisor with flat closed subscheme stays a nonzerodivisor in the
+base change $`B \otimes_{\Gamma(S, W)} \Gamma(X, U)` along any $`\Gamma(S, W)`-algebra {lean}`B`,
+because $`\Gamma(X, U) / (a)` is flat over $`\Gamma(S, W)`. -/
 private theorem isSMulRegular_one_tmul_of_flat_appLE (I : X.IdealSheafData) (f : X ⟶ S)
     [Flat (I.subschemeι ≫ f)] {W : S.Opens} (hW : IsAffineOpen W) (U : X.affineOpens)
     (hUW : U.val ≤ f ⁻¹ᵁ W) {a : Γ(X, U)} (ha : IsSMulRegular Γ(X, U) a)
@@ -111,10 +119,10 @@ private theorem isSMulRegular_one_tmul_of_flat_appLE (I : X.IdealSheafData) (f :
     exact hflat
   exact Module.Flat.isSMulRegular_one_tmul_of_quotient_span_singleton (R := Γ(S, W)) ha B
 
-/-- **Relative effective Cartier divisors are stable under arbitrary base change.** If `I` is a
-relative effective Cartier divisor on `X` over `S`, then for every morphism `g : T ⟶ S` its
-pullback to `X ×_S T` is a relative effective Cartier divisor over `T`. Neither `g` nor `X ⟶ S`
-need be flat. -/
+/-- *Relative effective Cartier divisors are stable under arbitrary base change.* If {lean}`I` is a
+relative effective Cartier divisor on {lean}`X` over {lean}`S`, then for every morphism
+$`g : T \longrightarrow S` its pullback to $`X \times_S T` is a relative effective Cartier divisor
+over {lean}`T`. Neither {lean}`g` nor $`X \longrightarrow S` need be flat. -/
 theorem IsRelativeEffectiveCartier.comap {I : X.IdealSheafData}
     {f : X ⟶ S} (hI : I.IsRelativeEffectiveCartier f) (g : T ⟶ S) :
     (I.comap (pullback.fst f g)).IsRelativeEffectiveCartier (pullback.snd f g) := by
@@ -177,9 +185,10 @@ theorem IsRelativeEffectiveCartier.comap {I : X.IdealSheafData}
       Algebra.TensorProduct.includeLeftRingHom_apply] at h
     exact congrArg (fun r ↦ ofIdealTop (Ideal.span {r})) h.symm
 
-/-- **Flat pullback of relative effective Cartier divisors.** If `I` is a relative effective
-Cartier divisor on `X` over `S` and `g : X' ⟶ X` is flat, then the pullback of `I` to `X'` is a
-relative effective Cartier divisor over `S` through `g ≫ f`. -/
+/-- *Flat pullback of relative effective Cartier divisors.* If {lean}`I` is a relative effective
+Cartier divisor on {lean}`X` over {lean}`S` and $`g : X' \longrightarrow X` is flat, then the
+pullback of {lean}`I` to {lean}`X'` is a relative effective Cartier divisor over {lean}`S` through
+$`g \gg f`. -/
 theorem IsRelativeEffectiveCartier.comap_of_flat {X' : Scheme.{u}} {I : X.IdealSheafData}
     {f : X ⟶ S} (hI : I.IsRelativeEffectiveCartier f) (g : X' ⟶ X) [Flat g] :
     (I.comap g).IsRelativeEffectiveCartier (g ≫ f) := by
@@ -190,10 +199,10 @@ theorem IsRelativeEffectiveCartier.comap_of_flat {X' : Scheme.{u}} {I : X.IdealS
   rw [← comapIso_hom_fst, Category.assoc, pullback.condition_assoc]
   infer_instance
 
-/-- **Relative effective Cartier divisors are stable under base change along a pullback
-square.** Given a pullback square with `g' : X' ⟶ X` over `g : T ⟶ S`, the pullback along `g'` of
-a relative effective Cartier divisor on `X` over `S` is a relative effective Cartier divisor on
-`X'` over `T`. -/
+/-- *Relative effective Cartier divisors are stable under base change along a pullback square.*
+Given a pullback square with $`g' : X' \longrightarrow X` over $`g : T \longrightarrow S`, the
+pullback along {lean}`g'` of a relative effective Cartier divisor on {lean}`X` over {lean}`S` is a
+relative effective Cartier divisor on {lean}`X'` over {lean}`T`. -/
 theorem IsRelativeEffectiveCartier.comap_of_isPullback {X' : Scheme.{u}} {I : X.IdealSheafData}
     {f : X ⟶ S} (hI : I.IsRelativeEffectiveCartier f) {g : T ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ T}
     (h : IsPullback g' f' f g) : (I.comap g').IsRelativeEffectiveCartier f' := by
@@ -215,10 +224,11 @@ theorem isRelativeEffectiveCartier_iff_isEffectiveCartier [Subsingleton S] [IsIn
   rw [isRelativeEffectiveCartier_iff]
   exact ⟨And.left, fun h ↦ ⟨h, inferInstance⟩⟩
 
-/-- **Relative effective Cartier divisors restrict to field-valued fibres.** If `I` is a relative
-effective Cartier divisor on `X` over `S` and `g : Spec K ⟶ S` is any morphism from a field, then
-the pullback of `I` to `X ×_S Spec K` is an effective Cartier divisor. In particular this holds
-for every geometric fibre, and it remains true after any extension of its residue field. -/
+/-- *Relative effective Cartier divisors restrict to field-valued fibres.* If {lean}`I` is a
+relative effective Cartier divisor on {lean}`X` over {lean}`S` and
+$`g : \operatorname{Spec} K \longrightarrow S` is any morphism from a field, then the pullback of
+{lean}`I` to $`X \times_S \operatorname{Spec} K` is an effective Cartier divisor. In particular this
+holds for every geometric fibre, and it remains true after any extension of its residue field. -/
 theorem IsRelativeEffectiveCartier.isEffectiveCartier_comap_of_field
     {I : X.IdealSheafData} {f : X ⟶ S} (hI : I.IsRelativeEffectiveCartier f)
     {K : Type u} [Field K] (g : Spec (CommRingCat.of K) ⟶ S) :
