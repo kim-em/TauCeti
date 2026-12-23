@@ -11,28 +11,33 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 import TauCeti.AlgebraicGeometry.AffineScheme.PullbackOpen
 import TauCeti.AlgebraicGeometry.AffineScheme.SubalgebraOpenImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine charts through quasi-affine opens of finite type
 
-Let `ι : W ⟶ U` be an open of an affine scheme `U` and `p : W ⟶ W'` a morphism to a
-quasi-affine scheme of finite type over `ℤ`, such that `W'` is covered by basic opens whose
-pullbacks to `W` are basic opens of `U` contained in `W`. Then `W'` is an open subscheme of
-`Spec A` for a ring `A` of finite type over `ℤ`, and `U` maps to `Spec A` with `W` the inverse
-image of `W'` (`AlgebraicGeometry.Scheme.Hom.exists_isPullback_isOpenImmersion_of_isQuasiAffine`).
+Let $`\iota : W \longrightarrow U` be an open of an affine scheme $`U` and
+$`p : W \longrightarrow W'` a morphism to a quasi-affine scheme of finite type over $`\mathbb{Z}`,
+such that $`W'` is covered by basic opens whose pullbacks to $`W` are basic opens of $`U` contained
+in $`W`. Then $`W'` is an open subscheme of $`\operatorname{Spec} A` for a ring $`A` of finite type
+over $`\mathbb{Z}`, and $`U` maps to $`\operatorname{Spec} A` with $`W` the inverse image of $`W'`
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_isPullback_isOpenImmersion_of_isQuasiAffine`).
 
-The ring is a finitely generated subring of the fibre product `Γ(U) ×_{Γ(W)} Γ(W')`: `W'` is open
-in the spectrum of this fibre product by the cartesian-square criterion
-`CategoryTheory.IsPullback.isOpenImmersion_ι_comp_SpecMap` (Stacks, Lemma 32.5.2 (01Z9)), and
-it stays open in the spectrum of a finitely generated subring by
-`AlgebraicGeometry.Scheme.Opens.exists_finset_isOpenImmersion_ι_comp_SpecMap_val` (Stacks,
-Lemma 32.5.1 (01Z7)). Gluing `Spec A` to a scheme containing `W'` as an open along `W'` is how an
-affine open is added in absolute Noetherian approximation.
+The ring is a finitely generated subring of the fibre product
+$`\Gamma(U) \times_{\Gamma(W)} \Gamma(W')`: $`W'` is open in the spectrum of this fibre product by
+the cartesian-square criterion {name}`CategoryTheory.IsPullback.isOpenImmersion_ι_comp_SpecMap`
+(Stacks, Lemma 32.5.2 (01Z9)), and it stays open in the spectrum of a finitely generated subring by
+{name}`AlgebraicGeometry.Scheme.Opens.exists_finset_isOpenImmersion_ι_comp_SpecMap_val` (Stacks,
+Lemma 32.5.1 (01Z7)). Gluing $`\operatorname{Spec} A` to a scheme containing $`W'` as an open along
+$`W'` is how an affine open is added in absolute Noetherian approximation.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_isPullback_isOpenImmersion_of_isQuasiAffine`: the affine
-  chart `Spec A` of finite type over `ℤ` containing `W'` as an open, with `W = U ×_{Spec A} W'`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isPullback_isOpenImmersion_of_isQuasiAffine`: the
+  affine chart $`\operatorname{Spec} A` of finite type over $`\mathbb{Z}` containing $`W'` as an
+  open, with $`W = U \times_{\operatorname{Spec} A} W'`.
 
 ## References
 
@@ -49,8 +54,8 @@ namespace AlgebraicGeometry
 
 variable {W U W' : Scheme.{u}} [IsAffine U] (ι : W ⟶ U) [IsOpenImmersion ι]
 
-/-- If the basic opens `D(c l)` of a quasi-compact `W'` cover it and pull back along `p` to the
-basic opens `D(b l) ⊆ W` of `U`, then `W` is quasi-compact. -/
+/-- If the basic opens $`D(c l)` of a quasi-compact {lean}`W'` cover it and pull back along
+{lean}`p` to the basic opens $`D(b l) \subseteq W` of {lean}`U`, then {lean}`W` is quasi-compact. -/
 private theorem compactSpace_of_iSup_basicOpen_eq_top (p : W ⟶ W') [CompactSpace W']
     {κ : Type*} (b : κ → Γ(U, ⊤)) (c : κ → Γ(W', ⊤))
     (hbc : ∀ l, ι.appTop (b l) = p.appTop (c l))
@@ -70,11 +75,14 @@ private theorem compactSpace_of_iSup_basicOpen_eq_top (p : W ⟶ W') [CompactSpa
   have : w ∈ W.basicOpen (p.appTop (c l)) := by rwa [← Scheme.preimage_basicOpen_top]
   rwa [← hbc, ← Scheme.preimage_basicOpen_top] at this
 
-/-- Let `ι : W ⟶ U` be an open immersion into an affine scheme and `p : W ⟶ W'` a morphism to a
-quasi-affine scheme, and let `B'` be the fibre product `Γ(U) ×_{Γ(W)} Γ(W')`. If `W'` is covered by
-basic opens `D(c l)` whose pullbacks to `W` are the basic opens `D(b l) ⊆ W` of `U`, then
-`W' ⟶ Spec Γ(W') ⟶ Spec B'` is an open immersion, and the inverse image of its image under
-`U ⟶ Spec Γ(U) ⟶ Spec B'` is `W`. -/
+/-- Let $`\iota : W \longrightarrow U` be an open immersion into an affine scheme and
+$`p : W \longrightarrow W'` a morphism to a quasi-affine scheme, and let $`B'` be the fibre product
+$`\Gamma(U) \times_{\Gamma(W)} \Gamma(W')`. If {lean}`W'` is covered by basic opens $`D(c l)` whose
+pullbacks to {lean}`W` are the basic opens $`D(b l) \subseteq W` of {lean}`U`, then
+$`W' \longrightarrow \operatorname{Spec} \Gamma(W') \longrightarrow \operatorname{Spec} B'` is an
+open immersion, and the inverse image of its image under
+$`U \longrightarrow \operatorname{Spec} \Gamma(U) \longrightarrow \operatorname{Spec} B'` is
+{lean}`W`. -/
 private theorem isOpenImmersion_and_preimage_opensRange (p : W ⟶ W')
     [W'.IsQuasiAffine] {κ : Type*} (b : κ → Γ(U, ⊤)) (c : κ → Γ(W', ⊤))
     (hbc : ∀ l, ι.appTop (b l) = p.appTop (c l))
@@ -124,14 +132,16 @@ private theorem isOpenImmersion_and_preimage_opensRange (p : W ⟶ W')
     simp only [← Scheme.Hom.comp_apply, ← Category.assoc]
     simp only [Category.assoc, Scheme.toSpecΓ_naturality_assoc, ← Spec.map_comp, hsq.w]
 
-/-- **Attaching an affine chart to a quasi-affine scheme of finite type over `ℤ`.** Let
-`ι : W ⟶ U` be an open of an affine scheme and `p : W ⟶ W'` a morphism to a
-quasi-affine scheme of finite type over `ℤ`. Suppose `W'` is covered by basic opens `D(c l)` whose
-pullbacks to `W` are basic opens `D(b l) ⊆ W` of `U`. Then there is a ring `A` of finite type over
-`ℤ`, an open immersion `e : W' ⟶ Spec A` and a morphism `φ : U ⟶ Spec A` such that `W` is the
-inverse image of `W'` under `φ`, the square being cartesian. Gluing `W'` along `e` therefore
-extends any scheme containing `W'` as an open by `Spec A`, compatibly with `U`.
-Stacks, proof of Lemma 32.5.3 (07RN). -/
+/-- *Attaching an affine chart to a quasi-affine scheme of finite type over $`\mathbb{Z}`.* Let
+$`\iota : W \longrightarrow U` be an open of an affine scheme and $`p : W \longrightarrow W'` a
+morphism to a quasi-affine scheme of finite type over $`\mathbb{Z}`. Suppose {lean}`W'` is covered
+by basic opens $`D(c l)` whose pullbacks to {lean}`W` are basic opens $`D(b l) \subseteq W` of
+{lean}`U`. Then there is a ring $`A` of finite type over $`\mathbb{Z}`, an open immersion
+$`e : W' \longrightarrow \operatorname{Spec} A` and a morphism
+$`\varphi : U \longrightarrow \operatorname{Spec} A` such that {lean}`W` is the inverse image of
+{lean}`W'` under $`\varphi`, the square being cartesian. Gluing {lean}`W'` along $`e` therefore
+extends any scheme containing {lean}`W'` as an open by $`\operatorname{Spec} A`, compatibly with
+{lean}`U`. Stacks, proof of Lemma 32.5.3 (07RN). -/
 @[stacks 07RN "The affine chart in the proof."]
 theorem Scheme.Hom.exists_isPullback_isOpenImmersion_of_isQuasiAffine (p : W ⟶ W')
     [W'.IsQuasiAffine] [LocallyOfFiniteType (terminal.from W')]

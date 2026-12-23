@@ -10,33 +10,39 @@ public import TauCeti.AlgebraicGeometry.Birational.FunctionField.BaseAlgebra
 public import TauCeti.AlgebraicGeometry.Morphisms.Finite.Flat.Degree
 public import TauCeti.AlgebraicGeometry.Scheme.FunctionField
 public import Mathlib.FieldTheory.FinTrdeg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the topological degree and agreement with the rank
 
-For a dominant `k`-rational map `f : X ⤏ Y` of integral schemes locally of finite type over a
-field `k`, the topological degree `e(f) = [K(X) : f^*K(Y)]` is positive exactly when
-`dim X = dim Y`. Otherwise `K(X)` has positive transcendence degree over `f^*K(Y)` and `e(f) = 0`
-is the junk value of `Module.finrank`. The proof compares transcendence degrees in the tower
-`k ⊆ f^*K(Y) ⊆ K(X)`, using that dimension is the transcendence degree of the function field
-(`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_toNat_trdeg_functionField`) and that an
+For a dominant $`k`-rational map $`f : X \dashrightarrow Y` of integral schemes locally of finite
+type over a field $`k`, the topological degree $`e(f) = [K(X) : f^*K(Y)]` is positive exactly when
+$`\dim X = \dim Y`. Otherwise $`K(X)` has positive transcendence degree over $`f^*K(Y)` and
+$`e(f) = 0` is the junk value of {name}`Module.finrank`. The proof compares transcendence degrees in
+the tower $`k \subseteq f^*K(Y) \subseteq K(X)`, using that dimension is the transcendence degree of
+the function field
+({name}`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_toNat_trdeg_functionField`) and that an
 algebraic extension essentially of finite type is finite.
 
-For a finite flat dominant morphism `g : X ⟶ Y` of integral schemes, `e(g)` is Mathlib's rank
-`Scheme.Hom.finrank g y` at every point `y`.
+For a finite flat dominant morphism $`g : X \longrightarrow Y` of integral schemes, $`e(g)` is
+Mathlib's rank {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Scheme.Hom.finrank g y` at every
+point $`y`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.topologicalDegree_toRationalMap_eq_finrank`: `e(g)` is the rank
-  of a finite flat dominant morphism `g` at every point.
-* `AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_pos_iff`: `0 < e(f)` if and only if
-  `dim X = dim Y`.
-* `AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_eq_zero_iff`: `e(f) = 0` if and only if
-  `dim X ≠ dim Y`.
-* `AlgebraicGeometry.Scheme.Hom.finite_functionFieldMap_of_topologicalDegree_ne_zero`: a dominant
-  morphism `g` of integral schemes of nonzero topological degree makes `K(X)` a finite extension of
-  `K(Y)` along `g^*`. Its case of a dominant `k`-morphism of integral schemes of the same
-  dimension is `AlgebraicGeometry.Scheme.Hom.finite_functionFieldMap_of_topologicalKrullDim_eq`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.topologicalDegree_toRationalMap_eq_finrank`: $`e(g)` is the
+  rank of a finite flat dominant morphism $`g` at every point.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_pos_iff`: $`0 < e(f)` if and only
+  if $`\dim X = \dim Y`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_eq_zero_iff`: $`e(f) = 0` if and
+  only if $`\dim X \ne \dim Y`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finite_functionFieldMap_of_topologicalDegree_ne_zero`: a
+  dominant morphism $`g` of integral schemes of nonzero topological degree makes $`K(X)` a finite
+  extension of $`K(Y)` along $`g^*`. Its case of a dominant $`k`-morphism of integral schemes of the
+  same dimension is
+  {forward}`AlgebraicGeometry.Scheme.Hom.finite_functionFieldMap_of_topologicalKrullDim_eq`.
 
 ## References
 
@@ -54,14 +60,14 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
 
-/-- **Agreement with the rank.** The topological degree of a finite flat dominant morphism of
-integral schemes is its rank `Scheme.Hom.finrank g y` at every point `y` of the target. -/
+/-- *Agreement with the rank.* The topological degree of a finite flat dominant morphism of integral
+schemes is its rank {lean}`Scheme.Hom.finrank g y` at every point {lean}`y` of the target. -/
 theorem Hom.topologicalDegree_toRationalMap_eq_finrank (g : X ⟶ Y) [IsFinite g] [Flat g]
     [IsDominant g] (y : Y) : g.toRationalMap.topologicalDegree = g.finrank y := by
   rw [topologicalDegree_toRationalMap, g.finrank_eq_finrank_fieldRange_functionFieldMap y]
 
-/-- A dominant morphism `g : X ⟶ Y` of integral schemes of nonzero topological degree has finite
-pullback of rational functions `g^* : K(Y) → K(X)`. -/
+/-- A dominant morphism $`g : X \longrightarrow Y` of integral schemes of nonzero topological degree
+has finite pullback of rational functions $`g^* : K(Y) \to K(X)`. -/
 theorem Hom.finite_functionFieldMap_of_topologicalDegree_ne_zero (g : X ⟶ Y) [IsDominant g]
     (h : g.toRationalMap.topologicalDegree ≠ 0) : g.functionFieldMap.hom.Finite := by
   rw [g.topologicalDegree_toRationalMap] at h
@@ -74,14 +80,14 @@ theorem Hom.finite_functionFieldMap_of_topologicalDegree_ne_zero (g : X ⟶ Y) [
 variable (k : Type u) [Field k] [X.Over (Spec (.of k))] [Y.Over (Spec (.of k))]
   [LocallyOfFiniteType (X ↘ Spec (.of k))] [LocallyOfFiniteType (Y ↘ Spec (.of k))]
 
-/-- The image `f^*K(Y)` of the pullback of rational functions along a dominant `k`-rational map,
-as an intermediate field of `K(X)` over `k`. -/
+/-- The image $`f^*K(Y)` of the pullback of rational functions along a dominant {lean}`k`-rational
+map, as an intermediate field of $`K(X)` over {lean}`k`. -/
 private noncomputable abbrev pullbackField (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] : IntermediateField k X.functionField :=
   (f.functionFieldAlgHom k).fieldRange
 
 omit [LocallyOfFiniteType (X ↘ Spec (.of k))] [LocallyOfFiniteType (Y ↘ Spec (.of k))] in
-/-- The topological degree is the dimension of `K(X)` over the intermediate field `f^*K(Y)`. -/
+/-- The topological degree is the dimension of $`K(X)` over the intermediate field $`f^*K(Y)`. -/
 private theorem topologicalDegree_eq_finrank_pullbackField (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] :
     f.topologicalDegree = Module.finrank (pullbackField k f) X.functionField := by
@@ -94,7 +100,9 @@ private theorem topologicalDegree_eq_finrank_pullbackField (f : X ⤏ Y) [f.IsDo
   rfl
 
 omit [LocallyOfFiniteType (X ↘ Spec (.of k))] [LocallyOfFiniteType (Y ↘ Spec (.of k))] in
-/-- `trdeg_k K(X) = trdeg_k K(Y) + trdeg_{f^*K(Y)} K(X)`. -/
+/--
+$`\operatorname{trdeg}_k K(X) = \operatorname{trdeg}_k K(Y) + \operatorname{trdeg}_{f^*K(Y)} K(X)`.
+-/
 private theorem trdeg_functionField_eq (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] :
     Algebra.trdeg k X.functionField =
@@ -103,9 +111,9 @@ private theorem trdeg_functionField_eq (f : X ⤏ Y) [f.IsDominant]
     AlgEquiv.ofInjectiveField (f.functionFieldAlgHom k)
   rw [← trdeg_add_eq (A := X.functionField) k (pullbackField k f), e.trdeg_eq]
 
-/-- **Finiteness of the topological degree.** For a dominant `k`-rational map `f : X ⤏ Y` of
-integral schemes locally of finite type over a field `k`, the topological degree is positive if
-and only if `dim X = dim Y`. -/
+/-- *Finiteness of the topological degree.* For a dominant {lean}`k`-rational map {lean}`f : X ⤏ Y`
+of integral schemes locally of finite type over a field {lean}`k`, the topological degree is
+positive if and only if $`\dim X = \dim Y`. -/
 theorem RationalMap.topologicalDegree_pos_iff (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] :
     0 < f.topologicalDegree ↔ topologicalKrullDim X = topologicalKrullDim Y := by
@@ -138,15 +146,16 @@ theorem RationalMap.topologicalDegree_pos_iff (f : X ⤏ Y) [f.IsDominant]
       Algebra.finite_of_essFiniteType_of_isAlgebraic
     exact Module.finrank_pos
 
-/-- The topological degree is the junk value `0` exactly when `dim X ≠ dim Y`. -/
+/-- The topological degree is the junk value $`0` exactly when $`\dim X \ne \dim Y`. -/
 theorem RationalMap.topologicalDegree_eq_zero_iff (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] :
     f.topologicalDegree = 0 ↔ topologicalKrullDim X ≠ topologicalKrullDim Y := by
   rw [Ne, ← topologicalDegree_pos_iff k f, Nat.pos_iff_ne_zero, not_not]
 
-/-- **Dominant morphisms of equal dimension are generically finite.** For a dominant morphism
-`g : X ⟶ Y` of integral schemes locally of finite type over a field `k` with `dim X = dim Y`, the
-function field `K(X)` is finite over `K(Y)` along the pullback of rational functions `g^*`. -/
+/-- *Dominant morphisms of equal dimension are generically finite.* For a dominant morphism
+$`g : X \longrightarrow Y` of integral schemes locally of finite type over a field {lean}`k` with
+$`\dim X = \dim Y`, the function field $`K(X)` is finite over $`K(Y)` along the pullback of rational
+functions $`g^*`. -/
 theorem Hom.finite_functionFieldMap_of_topologicalKrullDim_eq (g : X ⟶ Y) [IsDominant g]
     [g.IsOver (Spec (.of k))] (h : topologicalKrullDim X = topologicalKrullDim Y) :
     g.functionFieldMap.hom.Finite :=

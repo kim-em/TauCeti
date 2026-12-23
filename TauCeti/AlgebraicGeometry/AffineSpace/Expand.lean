@@ -10,25 +10,30 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import TauCeti.RingTheory.MvPolynomial.Expand
 import TauCeti.RingTheory.Polynomial.ExpandBasis
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power map of affine space
 
-For a commutative ring `R`, a set of variables `σ` and `n > 0`, the power map `x_i ↦ x_i ^ n` of
-the affine space `Spec R[x_i]` is `Spec` of `MvPolynomial.expand n`. It is dominant, since
-`expand n` is injective, and flat. For finitely many variables it is finite, and its rank is
-`n ^ |σ|` at every point, `R[x_i]` being free of rank `n ^ |σ|` over `R[x_i ^ n]`
-(`TauCeti.MvPolynomial.finrank_expand`).
+For a commutative ring $`R`, a set of variables $`\sigma` and $`n > 0`, the power map
+$`x_i \mapsto x_i^n` of the affine space $`\operatorname{Spec} R[x_i]` is $`\operatorname{Spec}` of
+{name}`MvPolynomial.expand` $`n`. It is dominant, since $`\operatorname{expand}(n)` is injective,
+and flat. For finitely many variables it is finite, and its rank is $`n^{|\sigma|}` at every point,
+$`R[x_i]` being free of rank $`n^{|\sigma|}` over $`R[x_i^n]`
+({name}`TauCeti.MvPolynomial.finrank_expand`).
 
 ## Main results
 
-* `AlgebraicGeometry.isDominant_SpecMap_expand`, `AlgebraicGeometry.flat_SpecMap_expand` and
-  `AlgebraicGeometry.isFinite_SpecMap_expand`: the power map is dominant and flat, and finite for
-  finitely many variables.
-* `AlgebraicGeometry.finrank_SpecMap_expand`: its rank is `n ^ |σ|` at every point.
-* `AlgebraicGeometry.isFinite_SpecMap_polynomialExpand`,
-  `AlgebraicGeometry.flat_SpecMap_polynomialExpand` and
-  `AlgebraicGeometry.finrank_SpecMap_polynomialExpand`: the univariate forms.
+* {forward}`AlgebraicGeometry.isDominant_SpecMap_expand`,
+  {forward}`AlgebraicGeometry.flat_SpecMap_expand` and
+  {forward}`AlgebraicGeometry.isFinite_SpecMap_expand`: the power map is dominant and flat, and
+  finite for finitely many variables.
+* {forward}`AlgebraicGeometry.finrank_SpecMap_expand`: its rank is $`n^{|\sigma|}` at every point.
+* {forward}`AlgebraicGeometry.isFinite_SpecMap_polynomialExpand`,
+  {forward}`AlgebraicGeometry.flat_SpecMap_polynomialExpand` and
+  {forward}`AlgebraicGeometry.finrank_SpecMap_polynomialExpand`: the univariate forms.
 -/
 
 public section
@@ -39,15 +44,15 @@ namespace AlgebraicGeometry
 
 variable (σ R : Type*) [CommRing R] (n : ℕ) [NeZero n]
 
-/-- The power map `x_i ↦ x_i ^ n` of affine space is dominant, `MvPolynomial.expand n` being
-injective. -/
+/-- The power map $`x_i \mapsto x_i^n` of affine space is dominant, {name}`MvPolynomial.expand` $`n`
+being injective. -/
 instance isDominant_SpecMap_expand :
     IsDominant (Spec.map (CommRingCat.ofHom
       (MvPolynomial.expand n : MvPolynomial σ R →ₐ[R] _).toRingHom)) :=
   ⟨RingHom.denseRange_comap_of_injective _
     (MvPolynomial.expand_injective (Nat.pos_of_neZero n))⟩
 
-/-- The power map `x_i ↦ x_i ^ n` of affine space is flat. -/
+/-- The power map $`x_i \mapsto x_i^n` of affine space is flat. -/
 instance flat_SpecMap_expand :
     Flat (Spec.map (CommRingCat.ofHom
       (MvPolynomial.expand n : MvPolynomial σ R →ₐ[R] _).toRingHom)) :=
@@ -55,14 +60,14 @@ instance flat_SpecMap_expand :
 
 variable [Finite σ]
 
-/-- The power map `x_i ↦ x_i ^ n` of affine space in finitely many variables is finite. -/
+/-- The power map $`x_i \mapsto x_i^n` of affine space in finitely many variables is finite. -/
 instance isFinite_SpecMap_expand :
     IsFinite (Spec.map (CommRingCat.ofHom
       (MvPolynomial.expand n : MvPolynomial σ R →ₐ[R] _).toRingHom)) :=
   (IsFinite.SpecMap_iff _).2 (TauCeti.MvPolynomial.finite_expand (Nat.pos_of_neZero n))
 
-/-- The power map `x_i ↦ x_i ^ n` of affine space in finitely many variables has rank `n ^ |σ|`
-at every point. -/
+/-- The power map $`x_i \mapsto x_i^n` of affine space in finitely many variables has rank
+$`n^{|\sigma|}` at every point. -/
 theorem finrank_SpecMap_expand :
     (Spec.map (CommRingCat.ofHom
       (MvPolynomial.expand n : MvPolynomial σ R →ₐ[R] _).toRingHom)).finrank =

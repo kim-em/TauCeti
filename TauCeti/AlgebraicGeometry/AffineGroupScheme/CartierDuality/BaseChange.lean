@@ -8,37 +8,46 @@ module
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.CartierDuality.BaseChange
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier duality commutes with base change
 
-Pullback along `Spec S ⟶ Spec R` preserves finite local freeness and commutativity, so it acts
-on the category where Cartier duality lives, and it commutes with Cartier duality: the Cartier
-dual of a base-changed group scheme is the base change of the Cartier dual.
+Pullback along $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` preserves finite local
+freeness and commutativity, so it acts on the category where Cartier duality lives, and it commutes
+with Cartier duality: the Cartier dual of a base-changed group scheme is the base change of the
+Cartier dual.
 
 Everything is transported from the coordinate Hopf algebras, where the corresponding statement is
-`TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeDualIso`, itself a repackaging of
-`TauCeti.ConvolutionDual.baseChangeBialgEquiv`.
+{name}`TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeDualIso`, itself a repackaging of
+{name}`TauCeti.ConvolutionDual.baseChangeBialgEquiv`.
 
 ## Main declarations
 
-* `TauCeti.finiteLocallyFreeCommAffineGroupSchemeProperty_baseChange`: pullback preserves finite
-  local freeness and commutativity.
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.baseChangeFunctor`: pullback of finite
-  locally free commutative affine group schemes along `Spec S ⟶ Spec R`.
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.hopfSpecBaseChangeNatIso`: base change of
-  a Hopf spectrum is the Hopf spectrum of the scalar-extended coordinate Hopf algebra.
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coordinateHopfAlgebraBaseChangeNatIso`: the
-  coordinate Hopf algebra of a base change is the scalar extension of the coordinate Hopf
+* {forward}`TauCeti.finiteLocallyFreeCommAffineGroupSchemeProperty_baseChange`: pullback preserves
+  finite local freeness and commutativity.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.baseChangeFunctor`: pullback of finite
+  locally free commutative affine group schemes along
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.hopfSpecBaseChangeNatIso`: base change
+  of a Hopf spectrum is the Hopf spectrum of the scalar-extended coordinate Hopf algebra.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coordinateHopfAlgebraBaseChangeNatIso`:
+  the coordinate Hopf algebra of a base change is the scalar extension of the coordinate Hopf
   algebra.
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeNatIso` and its
-  objectwise form `cartierDualBaseChangeIso`: Cartier duality commutes with base change,
-  identified with the Hopf-level `baseChangeDualIso` by `cartierDualBaseChangeIso_hom`.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeNatIso` and its
+  objectwise form
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeIso)}`cartierDualBaseChangeIso`:
+  Cartier duality commutes with base change, identified with the Hopf-level
+  {name (full := TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeDualIso)}`baseChangeDualIso`
+  by
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeIso_hom)}`cartierDualBaseChangeIso_hom`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), Section 11.c, with Aside 11.17 for a base ring.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 11.c, with Aside 11.17 for a base ring.
 -/
 
 public section
@@ -54,10 +63,10 @@ open finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineG
 variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
 
 open FiniteLocallyFreeCommAffineGroupSchemeCat in
-/-- Pullback along `Spec S ⟶ Spec R` preserves finite local freeness and commutativity, so it
-restricts to the category where Cartier duality lives. No hypothesis beyond commutativity of the
-two rings is needed: finiteness, flatness and local finite presentation are all stable under
-base change. -/
+/-- Pullback along $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` preserves finite
+local freeness and commutativity, so it restricts to the category where Cartier duality lives. No
+hypothesis beyond commutativity of the two rings is needed: finiteness, flatness and local finite
+presentation are all stable under base change. -/
 theorem finiteLocallyFreeCommAffineGroupSchemeProperty_baseChange
     (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)) :
     finiteLocallyFreeCommAffineGroupSchemeProperty (CommRingCat.of S)
@@ -84,7 +93,8 @@ theorem finiteLocallyFreeCommAffineGroupSchemeProperty_baseChange
 
 namespace FiniteLocallyFreeCommAffineGroupSchemeCat
 
-/-- Pullback of finite locally free commutative affine group schemes along `Spec S ⟶ Spec R`. -/
+/-- Pullback of finite locally free commutative affine group schemes along
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`. -/
 noncomputable def baseChangeFunctor :
     FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R) ⥤
       FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of S) :=
@@ -102,8 +112,8 @@ noncomputable def baseChangeFunctorCompιIso :
         AffineGroupSchemeCat.baseChangeFunctor (CommRingCat.ofHom (algebraMap R S)) :=
   (finiteLocallyFreeCommAffineGroupSchemeProperty (CommRingCat.of S)).liftCompιIso _ _
 
-/-- **Base change of a Hopf spectrum is the Hopf spectrum of the scalar-extended coordinate Hopf
-algebra**, restricted to finite locally free commutative objects. -/
+/-- *Base change of a Hopf spectrum is the Hopf spectrum of the scalar-extended coordinate Hopf
+algebra*, restricted to finite locally free commutative objects. -/
 noncomputable def hopfSpecBaseChangeNatIso :
     (finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat
         R).functor ⋙ baseChangeFunctor R S ≅
@@ -127,10 +137,11 @@ noncomputable def hopfSpecBaseChangeNatIso :
         (FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeFunctor R S).op
         (functorCompFullSubcategoryιIso S)).symm
 
-/-- The `rightOp` form of `hopfSpecBaseChangeNatIso`, comparing the two ways of passing from a
-coordinate Hopf algebra over `R` to a group scheme over `S`. It exists only to transport
-`hopfSpecBaseChangeNatIso` across the Hopf-spectrum equivalence in the shape
-`coordinateHopfAlgebraBaseChangeNatIso` needs. -/
+/-- The {name (full := CategoryTheory.Equivalence.rightOp)}`rightOp` form of
+{name}`hopfSpecBaseChangeNatIso`, comparing the two ways of passing from a coordinate Hopf algebra
+over {lean}`R` to a group scheme over {lean}`S`. It exists only to transport
+{name}`hopfSpecBaseChangeNatIso` across the Hopf-spectrum equivalence in the shape
+{forward}`coordinateHopfAlgebraBaseChangeNatIso` needs. -/
 private noncomputable def rightOpHopfSpecBaseChangeNatIso :
     (finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat
         R).rightOp.functor ⋙ (baseChangeFunctor R S).op ≅
@@ -140,8 +151,8 @@ private noncomputable def rightOpHopfSpecBaseChangeNatIso :
   NatIso.ofComponents (fun H => ((hopfSpecBaseChangeNatIso R S).app (op H)).symm.op)
     fun f => Quiver.Hom.unop_inj ((hopfSpecBaseChangeNatIso R S).inv.naturality f.op).symm
 
-/-- **The coordinate Hopf algebra of a base-changed group scheme is the scalar extension of its
-coordinate Hopf algebra**, naturally in the group scheme. -/
+/-- *The coordinate Hopf algebra of a base-changed group scheme is the scalar extension of its
+coordinate Hopf algebra*, naturally in the group scheme. -/
 noncomputable def coordinateHopfAlgebraBaseChangeNatIso :
     (baseChangeFunctor R S).op ⋙
         (finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat
@@ -168,7 +179,7 @@ noncomputable def coordinateHopfAlgebraBaseChangeNatIso :
       (finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat
         S).rightOp.unitIso.symm
 
-/-- **Cartier duality commutes with base change**, naturally in the group scheme. -/
+/-- *Cartier duality commutes with base change*, naturally in the group scheme. -/
 noncomputable def cartierDualBaseChangeNatIso :
     (baseChangeFunctor R S).op ⋙ cartierDualFunctor S ≅
       cartierDualFunctor R ⋙ baseChangeFunctor R S :=
@@ -199,7 +210,7 @@ noncomputable abbrev coordinateHopfAlgebraBaseChangeIso
       FiniteLocallyFreeBicommutativeHopfAlgCat.baseChange S (coordinateHopfAlgebra R G) :=
   (coordinateHopfAlgebraBaseChangeNatIso R S).app (op G)
 
-/-- **Cartier duality commutes with base change**: the Cartier dual of a base-changed finite
+/-- *Cartier duality commutes with base change*: the Cartier dual of a base-changed finite
 locally free commutative affine group scheme is the base change of its Cartier dual. -/
 noncomputable abbrev cartierDualBaseChangeIso
     (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)) :
@@ -207,11 +218,13 @@ noncomputable abbrev cartierDualBaseChangeIso
       (baseChangeFunctor R S).obj (cartierDual R G) :=
   (cartierDualBaseChangeNatIso R S).app (op G)
 
-/-- **`cartierDualBaseChangeIso` is the Hopf-level comparison `baseChangeDualIso` transported by
-`Spec`.** Reading the Cartier dual through its coordinate Hopf algebra, the comparison is finite
-dualization of `coordinateHopfAlgebraBaseChangeIso` followed by `baseChangeDualIso`, and then the
-Hopf-spectrum base-change comparison. This is the identification that lets coherences be proved
-without unfolding the whiskered definition. -/
+/-- *{name}`cartierDualBaseChangeIso` is the Hopf-level comparison
+{name (full := TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeDualIso)}`baseChangeDualIso`
+transported by {name}`Spec`.* Reading the Cartier dual through its coordinate Hopf algebra, the
+comparison is finite dualization of {name}`coordinateHopfAlgebraBaseChangeIso` followed by
+{name (full := TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeDualIso)}`baseChangeDualIso`,
+and then the Hopf-spectrum base-change comparison. This is the identification that lets coherences
+be proved without unfolding the whiskered definition. -/
 theorem cartierDualBaseChangeIso_hom
     (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)) :
     (cartierDualBaseChangeIso S G).hom =

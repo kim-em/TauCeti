@@ -8,6 +8,9 @@ module
 import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth unipotent affine group schemes
@@ -24,17 +27,18 @@ scheme-side predicate needed to formulate reductivity using normal closed subgro
 
 ## Main declarations
 
-* `TauCeti.smoothUnipotentAffineGroupSchemeProperty`: smooth unipotence for finite-type affine
-  group schemes over a field.
-* `TauCeti.smoothUnipotentAffineGroupSchemeProperty_iff`: its coordinate-ring characterization.
-* `TauCeti.SmoothUnipotentAffineGroupSchemeCat`: the corresponding full subcategory.
-* `TauCeti.smoothUnipotentCommHopfAlgCatOpEquivSmoothUnipotentAffineGroupSchemeCat`: the
+* {forward}`TauCeti.smoothUnipotentAffineGroupSchemeProperty`: smooth unipotence for finite-type
+  affine group schemes over a field.
+* {forward}`TauCeti.smoothUnipotentAffineGroupSchemeProperty_iff`: its coordinate-ring
+  characterization.
+* {forward}`TauCeti.SmoothUnipotentAffineGroupSchemeCat`: the corresponding full subcategory.
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgCatOpEquivSmoothUnipotentAffineGroupSchemeCat`: the
   restricted affine Hopf/group-scheme anti-equivalence.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -93,7 +97,7 @@ theorem smooth_of_smoothUnipotentAffineGroupSchemeProperty
   exact (smooth_iff_algebraSmooth_coordinate k G).mpr
     ((smoothUnipotentAffineGroupSchemeProperty_iff k G).mp hG).1
 
-/-- Objects of `SmoothUnipotentAffineGroupSchemeCat k` have smooth structural morphism. -/
+/-- Objects of {lean}`SmoothUnipotentAffineGroupSchemeCat k` have smooth structural morphism. -/
 instance (k : Type u) [Field k] (G : SmoothUnipotentAffineGroupSchemeCat k) :
     Smooth G.obj.obj.obj.X.hom :=
   smooth_of_smoothUnipotentAffineGroupSchemeProperty k G.obj G.property
@@ -108,8 +112,8 @@ theorem smoothUnipotentAffineGroupSchemeProperty_inverseImage
   unfold smoothUnipotentAffineGroupSchemeProperty
   exact ObjectProperty.inverseImage_functor_inverseImage_inverse _ _
 
-/-- `Spec` restricts to an anti-equivalence from smooth unipotent finite-type commutative Hopf
-algebras to smooth unipotent affine group schemes. -/
+/-- $`\operatorname{Spec}` restricts to an anti-equivalence from smooth unipotent finite-type
+commutative Hopf algebras to smooth unipotent affine group schemes. -/
 noncomputable def
     smoothUnipotentCommHopfAlgCatOpEquivSmoothUnipotentAffineGroupSchemeCat
     (k : Type u) [Field k] :
@@ -122,8 +126,10 @@ noncomputable def
 /-- The forward smooth-unipotent anti-equivalence followed by the inclusions into finite-type
 affine group schemes is the finite-type anti-equivalence after forgetting smooth unipotence.
 
-This private isomorphism isolates the representation boundary of `opEquivalence`, `trans`, and
-`congrFullSubcategory` from the public `Spec` compatibility isomorphism below. -/
+This private isomorphism isolates the representation boundary of
+{name (full := CategoryTheory.ObjectProperty.opEquivalence)}`opEquivalence`, {tactic}`trans`, and
+{name (full := CategoryTheory.Equivalence.congrFullSubcategory)}`congrFullSubcategory` from the
+public $`\operatorname{Spec}` compatibility isomorphism below. -/
 private noncomputable def
     smoothUnipotentCommHopfAlgCatOpEquivSmoothUnipotentAffineGroupSchemeCatFunctorCompιIso
     (k : Type u) [Field k] :
@@ -135,9 +141,9 @@ private noncomputable def
   Iso.refl _
 
 /-- The forward smooth-unipotent anti-equivalence, followed by the inclusions into finite-type
-affine group schemes and affine group schemes, is Mathlib's `hopfSpec` after forgetting the
-smooth-unipotent and finite-type proofs. This is the computation interface for the restricted
-equivalence. -/
+affine group schemes and affine group schemes, is Mathlib's
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` after forgetting the smooth-unipotent and
+finite-type proofs. This is the computation interface for the restricted equivalence. -/
 noncomputable def
     smoothUnipotentCommHopfAlgCatOpEquivSmoothUnipotentAffineGroupSchemeCat.functorCompιIso
     (k : Type u) [Field k] :

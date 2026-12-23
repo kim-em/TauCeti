@@ -12,22 +12,25 @@ import TauCeti.AlgebraicGeometry.Blowup.Projective
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Pullback
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Ample
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative ampleness of the exceptional ideal
 
-For the blowup of a scheme `X` along an ideal sheaf `I`, the exceptional ideal is an invertible
-sheaf. It is relatively ample over `X` if and only if the blowup morphism is quasi-compact. Over
-each affine open of `X` it becomes the twisting sheaf `𝒪(1)` of the affine Rees blowup.
-Consequently, the blowup of a projective scheme along an ideal sheaf whose blowup morphism is
-proper is again projective (`AlgebraicGeometry.Scheme.IdealSheafData.isProjectiveOver_blowup`).
+For the blowup of a scheme $`X` along an ideal sheaf $`I`, the exceptional ideal is an invertible
+sheaf. It is relatively ample over $`X` if and only if the blowup morphism is quasi-compact. Over
+each affine open of $`X` it becomes the twisting sheaf $`\mathcal{O}(1)` of the affine Rees blowup.
+Consequently, the blowup of a projective scheme along an ideal sheaf whose blowup morphism is proper
+is again projective ({forward}`AlgebraicGeometry.Scheme.IdealSheafData.isProjectiveOver_blowup`).
 
 ## References
 
 * [The Stacks Project, Lemma 31.33.13](https://stacks.math.columbia.edu/tag/02NS), for blowups of
   finite-type ideals.
-* [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/Blowup/Ample.lean`, for relative ampleness of the exceptional ideal.
+* [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0), the file
+  QPainleve/AlgebraicGeometry/Blowup/Ample.lean, for relative ampleness of the exceptional ideal.
 -/
 
 public section
@@ -73,10 +76,10 @@ theorem isRelativelyAmple_comap_blowupToBase [I.sheaf.IsFiniteType] :
       I.blowupToBase := by
   exact I.isRelativelyAmple_comap_blowupToBase_iff.mpr inferInstance
 
-/-- **The blowup of a projective scheme along a proper blowup morphism is projective.**
-In particular, this applies when the ideal sheaf is of finite type (the blowup morphism is then
-projective by `isProjective_blowupToBase`, hence proper) or the base scheme is locally Noetherian
-(`isProper_blowupToBase_of_isLocallyNoetherian`). -/
+/-- *The blowup of a projective scheme along a proper blowup morphism is projective.* In particular,
+this applies when the ideal sheaf is of finite type (the blowup morphism is then projective by
+{name}`isProjective_blowupToBase`, hence proper) or the base scheme is locally Noetherian
+({name}`isProper_blowupToBase_of_isLocallyNoetherian`). -/
 theorem isProjectiveOver_blowup (R : Type u) [CommRing R] [X.Over (Spec (.of R))]
     [X.IsProjectiveOver R] [I.blowup.Over (Spec (.of R))] [I.blowupToBase.IsOver (Spec (.of R))]
     [IsProper I.blowupToBase] : I.blowup.IsProjectiveOver R :=

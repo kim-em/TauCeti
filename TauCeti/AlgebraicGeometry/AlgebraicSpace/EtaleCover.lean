@@ -7,22 +7,26 @@ module
 
 public import TauCeti.AlgebraicGeometry.AlgebraicSpace.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Zariski.Coproduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic spaces from étale covers
 
-An fppf sheaf `F` on schemes with representable diagonal, together with a family of étale
-morphisms `a i : h_{U i} ⟶ F` that is jointly surjective after every base change to a scheme, is
-an algebraic space: the morphisms glue to an étale atlas `h_{∐ U i} ⟶ F` (Stacks, Lemma 65.8.4
-(02WQ)). The gluing uses `TauCeti.AlgebraicGeometry.existsUnique_uliftYoneda_sigma_desc`, since an
-fppf sheaf is a Zariski sheaf.
+An fppf sheaf $`F` on schemes with representable diagonal, together with a family of étale morphisms
+$`a i : h_{U i} \longrightarrow F` that is jointly surjective after every base change to a scheme,
+is an algebraic space: the morphisms glue to an étale atlas $`h_{\coprod U i} \longrightarrow F`
+(Stacks, Lemma 65.8.4 (02WQ)). The gluing uses
+{name}`TauCeti.AlgebraicGeometry.existsUnique_uliftYoneda_sigma_desc`, since an fppf sheaf is a
+Zariski sheaf.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.of_sigma`: a representable morphism
-  `h_{∐ U i} ⟶ F` whose restrictions to the `h_{U i}` are étale and jointly surjective after every
-  base change to a scheme is an étale atlas.
-* `TauCeti.AlgebraicGeometry.Spaces.isAlgebraicSpace_of_etale_cover`: an fppf sheaf with
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.of_sigma`: a representable morphism
+  $`h_{\coprod U i} \longrightarrow F` whose restrictions to the $`h_{U i}` are étale and jointly
+  surjective after every base change to a scheme is an étale atlas.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.isAlgebraicSpace_of_etale_cover`: an fppf sheaf with
   representable diagonal and a jointly surjective family of étale morphisms from schemes is an
   algebraic space.
 
@@ -43,9 +47,9 @@ universe u
 
 variable {F : SchemePresheaf.{u}} {ι : Type u} {U : ι → Scheme.{u}}
 
-/-- A morphism `b : h_{∐ U i} ⟶ F` that is representable by schemes is an étale atlas if its
-restrictions `a i : h_{U i} ⟶ F` are representable by étale morphisms and are jointly surjective
-after every base change to a scheme. -/
+/-- A morphism $`b : h_{\coprod U i} \longrightarrow F` that is representable by schemes is an étale
+atlas if its restrictions $`a i : h_{U i} \longrightarrow F` are representable by étale morphisms
+and are jointly surjective after every base change to a scheme. -/
 theorem EtaleAtlas.of_sigma {b : yoneda.obj (∐ U) ⟶ F} (hb : yoneda.relativelyRepresentable b)
     {a : ∀ i, yoneda.obj (U i) ⟶ F} (hab : ∀ i, yoneda.map (Sigma.ι U i) ≫ b = a i)
     (ha : ∀ i, MorphismProperty.presheaf @Etale (a i))
@@ -67,11 +71,12 @@ theorem EtaleAtlas.of_sigma {b : yoneda.obj (∐ U) ⟶ F} (hb : yoneda.relative
       (by simpa [hab, Functor.relativelyRepresentable.map_fst'] using (ha i).rep.w g)
     exact ⟨k w, by rw [← Scheme.Hom.comp_apply, hb.lift_snd]⟩
 
-/-- **Algebraic spaces from étale covers.** A sheaf `F` for the fppf topology with representable
-diagonal is an algebraic space as soon as it admits a family of morphisms `h_{U i} ⟶ F` from
-schemes, indexed by a type in the universe of the site, that are representable by étale morphisms
-and jointly surjective after every base change to a scheme (Stacks, Lemma 65.8.4 (02WQ)). The
-étale atlas is the induced morphism `h_{∐ U i} ⟶ F`. -/
+/-- *Algebraic spaces from étale covers.* A sheaf {lean}`F` for the fppf topology with representable
+diagonal is an algebraic space as soon as it admits a family of morphisms
+$`h_{U i} \longrightarrow F` from schemes, indexed by a type in the universe of the site, that are
+representable by étale morphisms and jointly surjective after every base change to a scheme (Stacks,
+Lemma 65.8.4 (02WQ)). The étale atlas is the induced morphism $`h_{\coprod U i} \longrightarrow F`.
+-/
 theorem isAlgebraicSpace_of_etale_cover (hF : Presheaf.IsSheaf Scheme.fppfTopology F)
     (hΔ : RepresentableDiagonal F) (a : ∀ i, yoneda.obj (U i) ⟶ F)
     (ha : ∀ i, MorphismProperty.presheaf @Etale (a i))

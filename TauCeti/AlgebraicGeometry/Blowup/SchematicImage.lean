@@ -9,14 +9,17 @@ public import TauCeti.AlgebraicGeometry.Blowup.Pullback
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+set_option doc.verso true
+
 /-!
 # Schematic images under admissible blowups
 
-Let `v : V ⟶ W` be quasi-compact, let `p : W ⟶ X`, and let `I` be an ideal sheaf on `X`
-whose pullback along `v ≫ p` is an effective Cartier divisor. Inside `W ×[X] Bl_I X`,
-the schematic image of the lift of `v` is the strict transform of `v.image`. Equivalently, it is the
-blowup of `v.image` along the inverse image of `I`. The comparison is an isomorphism respecting
-the closed embeddings into the base-changed blowup and the maps to the original image.
+Let $`v : V \longrightarrow W` be quasi-compact, let $`p : W \longrightarrow X`, and let $`I` be an
+ideal sheaf on $`X` whose pullback along $`v \gg p` is an effective Cartier divisor. Inside
+$`W \times_X \operatorname{Bl}_I X`, the schematic image of the lift of $`v` is the strict transform
+of $`\operatorname{image}(v)`. Equivalently, it is the blowup of $`\operatorname{image}(v)` along
+the inverse image of $`I`. The comparison is an isomorphism respecting the closed embeddings into
+the base-changed blowup and the maps to the original image.
 
 This applies in particular to the closure of a subscheme of a product when one factor is
 blown up away from that subscheme. It permits carrying schematic closures through the
@@ -40,8 +43,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {V W X : Scheme.{u}} (I : X.IdealSheafData) (p : W ⟶ X) (v : V ⟶ W)
 
-/-- The strict transform of the schematic image of `v`, embedded in the base change
-of the blowup along `p`. -/
+/-- The strict transform of the schematic image of {lean}`v`, embedded in the base change
+of the blowup along {lean}`p`. -/
 def blowupImageι : (I.comap (v.imageι ≫ p)).blowup ⟶ pullback p I.blowupToBase :=
   I.blowupBaseChangeHom (v.imageι ≫ p) ≫
     pullback.map (v.imageι ≫ p) I.blowupToBase p I.blowupToBase
@@ -70,7 +73,7 @@ instance isClosedImmersion_blowupImageι : IsClosedImmersion (I.blowupImageι p 
   dsimp only [blowupImageι]
   infer_instance
 
-/-- The canonical lift to the blowup of the schematic image factors any lift of `v`
+/-- The canonical lift to the blowup of the schematic image factors any lift of {lean}`v`
 through the strict-transform embedding. -/
 @[reassoc]
 theorem blowupLift_toImage_blowupImageι (hv : (I.comap (v ≫ p)).IsEffectiveCartier)
@@ -119,7 +122,7 @@ theorem imageBlowupIso_inv_imageι (hv : (I.comap (v ≫ p)).IsEffectiveCartier)
     (I.imageBlowupIso p v hv g hg).inv ≫ g.imageι = I.blowupImageι p v := by
   rw [Iso.inv_comp_eq, imageBlowupIso_hom_blowupImageι]
 
-/-- The comparison carries the map from `V` to its schematic image to the canonical
+/-- The comparison carries the map from {lean}`V` to its schematic image to the canonical
 lift into the blowup of the original schematic image. -/
 @[reassoc (attr := simp)]
 theorem toImage_imageBlowupIso_hom (hv : (I.comap (v ≫ p)).IsEffectiveCartier)

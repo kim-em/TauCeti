@@ -9,41 +9,45 @@ public import TauCeti.AlgebraicGeometry.AffineGrassmannian.WindowTransition
 public import TauCeti.AlgebraicGeometry.Grassmannian.StableLocus.Projective
 public import TauCeti.AlgebraicGeometry.Grassmannian.StableLocus.VaryingRank
 public import TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded.TensorWindow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The finite lattice charts of the loop Grassmannian of `GL_n`
+# The finite lattice charts of the loop Grassmannian of $`\operatorname{GL}_n`
 
-Let `R` be a commutative ring. For a commutative `R`-algebra `A`, the `A`-points of the loop
-Grassmannian of `GL_n` are the finite projective `A⟦X⟧`-lattices `Λ ⊆ A⸨X⸩ⁿ`. Such a lattice has
-*pole order at most `N`* when `X ^ N A⟦X⟧ⁿ ⊆ Λ ⊆ X ^ (-N) A⟦X⟧ⁿ`
-(`TauCeti.ProjectiveLattice.IsBounded`).
+Let $`R` be a commutative ring. For a commutative $`R`-algebra $`A`, the $`A`-points of the loop
+Grassmannian of $`\operatorname{GL}_n` are the finite projective $`A[[X]]`-lattices
+$`\Lambda \subseteq A((X))^n`. Such a lattice has _pole order at most $`N`_ when
+$`X^N A[[X]]^n \subseteq \Lambda \subseteq X^{-N} A[[X]]^n`
+({name}`TauCeti.ProjectiveLattice.IsBounded`).
 
-The *chart of pole order `N`*, `TauCeti.AffineGrassmannian.latticeChart R n N`, is the finite
-scheme coproduct, over the quotient ranks `0 ≤ r ≤ 2 N n`, of the closed subschemes of the
-quotient Grassmannians of the coefficient window `X ^ (-N) R⟦X⟧ⁿ / X ^ N R⟦X⟧ⁿ` cut out by
-stability under truncated multiplication by `X`. It represents the functor of lattices of pole
-order at most `N` on commutative `R`-algebras
-(`TauCeti.AffineGrassmannian.latticeChartEquiv`, natural in the test algebra by
-`TauCeti.AffineGrassmannian.latticeChartEquiv_baseChange`). The test algebras are arbitrary and
-may be nonreduced; the quotient of a lattice point need not have constant rank, which is why the
-chart is a coproduct over all ranks. The chart is projective over `Spec R`
-(`TauCeti.AffineGrassmannian.isProjectiveOver_latticeChart`), with structure morphism
-`TauCeti.AffineGrassmannian.latticeChartToSpec`.
+The _chart of pole order $`N`_, {forward}`TauCeti.AffineGrassmannian.latticeChart` of $`R`, $`n`,
+$`N`, is the finite scheme coproduct, over the quotient ranks $`0 \le r \le 2 N n`, of the closed
+subschemes of the quotient Grassmannians of the coefficient window $`X^{-N} R[[X]]^n / X^N R[[X]]^n`
+cut out by stability under truncated multiplication by $`X`. It represents the functor of lattices
+of pole order at most $`N` on commutative $`R`-algebras
+({forward}`TauCeti.AffineGrassmannian.latticeChartEquiv`, natural in the test algebra by
+{forward}`TauCeti.AffineGrassmannian.latticeChartEquiv_baseChange`). The test algebras are arbitrary
+and may be nonreduced; the quotient of a lattice point need not have constant rank, which is why the
+chart is a coproduct over all ranks. The chart is projective over $`\operatorname{Spec} R`
+({forward}`TauCeti.AffineGrassmannian.isProjectiveOver_latticeChart`), with structure morphism
+{forward}`TauCeti.AffineGrassmannian.latticeChartToSpec`.
 
-Raising the pole order from `N` to `N + 1` is a closed immersion
-`TauCeti.AffineGrassmannian.latticeChartTransition`, assembled from the closed transitions
-`TauCeti.AffineGrassmannian.grassmannianStableWindowTransition` of the rank-`r` summands into the
-rank-`(r + n)` summands. On points it views a lattice of pole order at most `N` as one of pole
-order at most `N + 1`
-(`TauCeti.AffineGrassmannian.latticeChartEquiv_comp_latticeChartTransition`).
+Raising the pole order from $`N` to $`N + 1` is a closed immersion
+{forward}`TauCeti.AffineGrassmannian.latticeChartTransition`, assembled from the closed transitions
+{name}`TauCeti.AffineGrassmannian.grassmannianStableWindowTransition` of the rank-$`r` summands into
+the rank-$`(r + n)` summands. On points it views a lattice of pole order at most $`N` as one of pole
+order at most $`N + 1`
+({forward}`TauCeti.AffineGrassmannian.latticeChartEquiv_comp_latticeChartTransition`).
 
 The windows are the native Hahn-module lattice quotients; the comparison with Laurent-series
-lattices uses Mathlib's localization algebra structure of `A⸨X⸩` over `A⟦X⟧`, as in
-`TauCeti.ProjectiveLattice.boundedEquiv`.
+lattices uses Mathlib's localization algebra structure of $`A((X))` over $`A[[X]]`, as in
+{name}`TauCeti.ProjectiveLattice.boundedEquiv`.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, §1.1.
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, §1.1.
 -/
 
 public section
@@ -58,33 +62,33 @@ namespace TauCeti.AffineGrassmannian
 
 variable (R : Type u) [CommRing R] (n N : ℕ)
 
-/-- The chart of pole order `N` of the loop Grassmannian of `GL_n`: the coproduct over the ranks
-`0 ≤ r ≤ 2 N n` of the stable quotient Grassmannians of the window
-`X ^ (-N) R⟦X⟧ⁿ / X ^ N R⟦X⟧ⁿ` with its truncated multiplication by `X`. -/
+/-- The chart of pole order {lean}`N` of the loop Grassmannian of $`\operatorname{GL}_n`: the
+coproduct over the ranks $`0 \le r \le 2 N n` of the stable quotient Grassmannians of the window
+$`X^{-N} R[[X]]^n / X^N R[[X]]^n` with its truncated multiplication by $`X`. -/
 noncomputable abbrev latticeChart : Scheme.{u} :=
   schemeStableLocusCoproduct (2 * N * n) (latticeQuotientShift R (Fin n → R) (-(N : ℤ)) N)
 
-/-- The structure morphism of the chart of pole order `N`. -/
+/-- The structure morphism of the chart of pole order {lean}`N`. -/
 noncomputable abbrev latticeChartToSpec : latticeChart R n N ⟶ Spec (.of R) :=
   schemeStableLocusCoproductToSpec _ _
 
-/-- The coefficient window of pole order `N` has rank `2 N n` at every prime. -/
+/-- The coefficient window of pole order {lean}`N` has rank {lean}`2 * N * n` at every prime. -/
 private theorem rankAtStalk_latticeChartWindow (p : PrimeSpectrum R) :
     Module.rankAtStalk (latticeQuotient R (Fin n → R) (-(N : ℤ)) N) p = 2 * N * n := by
   have : Nontrivial R := p.nontrivial
   rw [rankAtStalk_latticeQuotient, Module.finrank_fin_fun,
     show ((N : ℤ) - -(N : ℤ)).toNat = 2 * N by omega]
 
-/-- The structure morphism of the chart over `Spec R`, descended from its summands, is
-`latticeChartToSpec`. -/
+/-- The structure morphism of the chart over $`\operatorname{Spec} R`, descended from its summands,
+is {name}`latticeChartToSpec`. -/
 theorem over_latticeChart : latticeChart R n N ↘ Spec (.of R) = latticeChartToSpec R n N := by
   rw [over_sigma]
   exact Sigma.hom_ext _ _ fun r ↦ by
     rw [Sigma.ι_comp_desc, ι_schemeStableLocusCoproductToSpec,
       Scheme.IdealSheafData.over_eq_subschemeι_comp, over_scheme]
 
-/-- The chart of pole order `N` is projective over `Spec R`, with structure morphism
-`latticeChartToSpec` (`TauCeti.AffineGrassmannian.over_latticeChart`). -/
+/-- The chart of pole order {lean}`N` is projective over $`\operatorname{Spec} R`, with structure
+morphism {name}`latticeChartToSpec` ({name}`TauCeti.AffineGrassmannian.over_latticeChart`). -/
 instance isProjectiveOver_latticeChart : (latticeChart R n N).IsProjectiveOver R :=
   isProjectiveOver_sigma_schemeStableLocus _ _
 
@@ -95,11 +99,13 @@ section Points
 variable (A : Type u) [CommRing A] [Algebra R A]
 
 variable (R n N) in
-/-- **The chart of pole order `N` represents the lattices of pole order at most `N`.** For every
-commutative `R`-algebra `A`, possibly nonreduced, the lattices `Λ ⊆ A⸨X⸩ⁿ` with
-`X ^ N A⟦X⟧ⁿ ⊆ Λ ⊆ X ^ (-N) A⟦X⟧ⁿ` correspond to the morphisms `Spec A ⟶ latticeChart R n N`
-over `Spec R`. A lattice goes to the classifying morphism of its image in the window, whose
-quotient may have nonconstant rank. -/
+/-- *The chart of pole order {lean}`N` represents the lattices of pole order at most {lean}`N`.* For
+every commutative {lean}`R`-algebra {lean}`A`, possibly nonreduced, the lattices
+$`\Lambda \subseteq A((X))^n` with $`X^N A[[X]]^n \subseteq \Lambda \subseteq X^{-N} A[[X]]^n`
+correspond to the morphisms
+$`\operatorname{Spec} A \longrightarrow \operatorname{latticeChart}(R, n, N)` over
+$`\operatorname{Spec} R`. A lattice goes to the classifying morphism of its image in the window,
+whose quotient may have nonconstant rank. -/
 noncomputable def latticeChartEquiv :
     {Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (Fin n → A⸨X⸩) // Λ.IsBounded N} ≃
       {f : Spec (.of A) ⟶ latticeChart R n N //
@@ -119,7 +125,7 @@ theorem stableCoproductKernel_latticeChartEquiv
     (hM := fun p ↦ (rankAtStalk_latticeChartWindow R n N p).le)]
   exact congrArg Subtype.val ((stableQuotientEquiv A _ _ _).symm_apply_apply _)
 
-/-- The lattice of a point of the chart consists of the vectors of `X ^ (-N) A⟦X⟧ⁿ` whose class
+/-- The lattice of a point of the chart consists of the vectors of $`X^{-N} A[[X]]^n` whose class
 corresponds to a tensor in the stable kernel classified by the point. -/
 theorem mem_latticeChartEquiv_symm_apply_iff
     (f : {f : Spec (.of A) ⟶ latticeChart R n N //
@@ -144,8 +150,9 @@ attribute [local instance] ProjectiveLattice.instAlgebraPowerSeries
   ProjectiveLattice.instIsScalarTowerPowerSeriesLaurentSeries
   ProjectiveLattice.instIsLocalizationPowerSeriesAlgebraMapSubmonoidPowersXLaurentSeries
 
-/-- **Naturality of the chart points.** The point of the base change of a lattice along `A → B`
-is the composite of the point of the lattice with `Spec B ⟶ Spec A`. -/
+/-- *Naturality of the chart points.* The point of the base change of a lattice along $`A \to B` is
+the composite of the point of the lattice with
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A`. -/
 theorem latticeChartEquiv_baseChange
     (Λ : {Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (Fin n → A⸨X⸩) // Λ.IsBounded N}) :
     (latticeChartEquiv R n N B
@@ -166,21 +173,21 @@ end BaseChange
 section Transition
 
 variable (n N) in
-/-- The summand of the chart of pole order `N + 1` that receives the summand of quotient rank `r`
-of the chart of pole order `N`: its quotient rank is `r + n`. -/
+/-- The summand of the chart of pole order $`N + 1` that receives the summand of quotient rank
+{lean}`r` of the chart of pole order {lean}`N`: its quotient rank is $`r + n`. -/
 -- The body is exposed so that this summand is definitionally the target of the window transition.
 @[expose] def latticeChartTransitionRank (r : Fin (2 * N * n + 1)) : Fin (2 * (N + 1) * n + 1) :=
   Fin.castLE (by linarith) (r.addNat n)
 
-/-- The receiving summand has quotient rank `r + n`. -/
+/-- The receiving summand has quotient rank $`r + n`. -/
 @[simp]
 theorem coe_latticeChartTransitionRank (r : Fin (2 * N * n + 1)) :
     (latticeChartTransitionRank n N r : ℕ) = r + n :=
   (rfl)
 
 variable (R n N) in
-/-- The inclusion of the summand of quotient rank `r + n` into the chart of pole order `N + 1`,
-with the window bounds `-(N + 1)` and `N + 1` written as in the window transition. -/
+/-- The inclusion of the summand of quotient rank $`r + n` into the chart of pole order $`N + 1`,
+with the window bounds $`-(N + 1)` and $`N + 1` written as in the window transition. -/
 noncomputable def latticeChartSuccι (r : Fin (2 * N * n + 1)) :
     (schemeStableLocus (r + n)
       (latticeQuotientShift R (Fin n → R) (-((N : ℤ) + 1)) ((N : ℤ) + 1))).subscheme ⟶
@@ -189,14 +196,14 @@ noncomputable def latticeChartSuccι (r : Fin (2 * N * n + 1)) :
     (latticeQuotientShift R (Fin n → R) (-((N + 1 : ℕ) : ℤ)) ((N + 1 : ℕ) : ℤ))).subscheme)
     (latticeChartTransitionRank n N r)
 
-/-- The summand inclusion is the coprojection of the summand of quotient rank `r + n`. -/
+/-- The summand inclusion is the coprojection of the summand of quotient rank $`r + n`. -/
 theorem latticeChartSuccι_def (r : Fin (2 * N * n + 1)) :
     latticeChartSuccι R n N r = Sigma.ι (fun r : Fin (2 * (N + 1) * n + 1) ↦
       (schemeStableLocus (r : ℕ) (latticeQuotientShift R (Fin n → R) (-((N + 1 : ℕ) : ℤ))
         ((N + 1 : ℕ) : ℤ))).subscheme) (latticeChartTransitionRank n N r) :=
   (rfl)
 
-/-- The summand inclusion lies over `Spec R`. -/
+/-- The summand inclusion lies over $`\operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem latticeChartSuccι_toSpec (r : Fin (2 * N * n + 1)) :
     latticeChartSuccι R n N r ≫ latticeChartToSpec R n (N + 1) =
@@ -211,15 +218,15 @@ instance isClosedImmersion_latticeChartSuccι (r : Fin (2 * N * n + 1)) :
   TauCeti.AlgebraicGeometry.isClosedImmersion_sigmaι _ _
 
 variable (R n N) in
-/-- **The closed transition between lattice charts.** Raising the pole order from `N` to `N + 1`
-sends the summand of quotient rank `r` to the summand of quotient rank `r + n` by the stable
-window transition. -/
+/-- *The closed transition between lattice charts.* Raising the pole order from {lean}`N` to
+$`N + 1` sends the summand of quotient rank $`r` to the summand of quotient rank $`r + n` by the
+stable window transition. -/
 noncomputable def latticeChartTransition : latticeChart R n N ⟶ latticeChart R n (N + 1) :=
   Sigma.desc fun r : Fin (2 * N * n + 1) ↦
     grassmannianStableWindowTransition R n N r ≫ latticeChartSuccι R n N r
 
-/-- On the summand of rank `r` the chart transition is the stable window transition into the
-summand of rank `r + n`. -/
+/-- On the summand of rank {lean}`r` the chart transition is the stable window transition into the
+summand of rank $`r + n`. -/
 @[reassoc (attr := simp)]
 theorem ι_latticeChartTransition (r : Fin (2 * N * n + 1)) :
     Sigma.ι (fun r : Fin (2 * N * n + 1) ↦ (schemeStableLocus (r : ℕ)
@@ -244,7 +251,7 @@ instance isClosedImmersion_latticeChartTransition :
   exact Disjoint.mono (hrange r) (hrange s)
     (TopologicalSpace.Opens.coe_disjoint.mpr (disjoint_opensRange_sigmaι _ _ _ hne))
 
-/-- Raising the pole order is a morphism over `Spec R`. -/
+/-- Raising the pole order is a morphism over $`\operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem latticeChartTransition_toSpec :
     latticeChartTransition R n N ≫ latticeChartToSpec R n (N + 1) = latticeChartToSpec R n N := by
@@ -252,8 +259,8 @@ theorem latticeChartTransition_toSpec :
   rw [ι_latticeChartTransition_assoc, latticeChartSuccι_toSpec, ι_schemeStableLocusCoproductToSpec,
     grassmannianStableWindowTransition_comp_subschemeι_assoc, grassmannianWindowTransition_toSpec]
 
-/-- **The chart transition on points.** The transition sends the point of a lattice of pole order
-at most `N` to the point of the same lattice, of pole order at most `N + 1`. -/
+/-- *The chart transition on points.* The transition sends the point of a lattice of pole order
+at most {lean}`N` to the point of the same lattice, of pole order at most $`N + 1`. -/
 theorem latticeChartEquiv_comp_latticeChartTransition {A : Type u} [CommRing A] [Algebra R A]
     (Λ : {Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (Fin n → A⸨X⸩) // Λ.IsBounded N}) :
     (latticeChartEquiv R n N A Λ).val ≫ latticeChartTransition R n N =

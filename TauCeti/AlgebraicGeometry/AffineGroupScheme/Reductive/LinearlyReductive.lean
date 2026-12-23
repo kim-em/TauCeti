@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.LinearlyReductive
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.LinearlyReductive
 import TauCeti.Algebra.AlgebraicGroup.Reductive.CompleteReducibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductivity and linear reductivity of affine group schemes
@@ -23,19 +26,18 @@ are equivalent for smooth geometrically connected finite-type affine group schem
 
 ## Main declarations
 
-* `TauCeti.reductiveAffineGroupSchemeProperty.
-  of_smooth_of_geometricallyConnected_of_coordinateBaseChange_linearlyReductive`:
-  a smooth geometrically connected finite-type affine group scheme is reductive when the
-  coordinate Hopf algebra of its geometric fibre is linearly reductive.
-* `TauCeti.reductiveAffineGroupSchemeProperty.linearlyReductive`: reductive affine group
+* {forward}`TauCeti.reductiveAffineGroupSchemeProperty.of_smooth_of_geometricallyConnected_of_coordinateBaseChange_linearlyReductive`:
+  a smooth geometrically connected finite-type affine group scheme is reductive when the coordinate
+  Hopf algebra of its geometric fibre is linearly reductive.
+* {forward}`TauCeti.reductiveAffineGroupSchemeProperty.linearlyReductive`: reductive affine group
   schemes in characteristic zero are linearly reductive.
-* `TauCeti.reductiveAffineGroupSchemeProperty_iff_linearlyReductive`: the equivalence for smooth
-  geometrically connected groups in characteristic zero.
+* {forward}`TauCeti.reductiveAffineGroupSchemeProperty_iff_linearlyReductive`: the equivalence for
+  smooth geometrically connected groups in characteristic zero.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 12.45 and §22.42.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 3.2 and 8.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 12.45 and §22.42.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 3.2 and 8.3.
 
 The argument is the scheme-side form of the comparison between reductivity and complete
 reducibility in the theory of affine algebraic groups.

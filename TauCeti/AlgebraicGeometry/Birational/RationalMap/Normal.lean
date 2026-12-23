@@ -11,42 +11,50 @@ public import TauCeti.AlgebraicGeometry.Scheme.Normal
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.Topology.KrullDimension.Basic
 import TauCeti.Topology.NoetherianSpace.ClosedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of rational maps and interior isomorphisms across codimension two
 
-Let `X'` and `X` be schemes over a base scheme `S`, with `X'` locally Noetherian, normal, and
-integral, and `X` universally closed, locally of finite type, and separated over `S`. By the
-existence part of the valuative criterion, any `S`-rational map `f : X' ⤏ X` extends to a
-neighbourhood of every point of `X'` whose local ring is a valuation ring, in particular every
-point of codimension one (`AlgebraicGeometry.Scheme.RationalMap.mem_domainOver_of_coheight_eq_one`).
-The relative maximal representative `f.toPartialMapOver` is therefore defined on an open subscheme
-`V' = f.domainOver sX' sX` whose complement has codimension at least two
-(`AlgebraicGeometry.Scheme.RationalMap.two_le_coheight_of_notMem_domainOver`), and on a normal
-Noetherian surface this indeterminacy locus is a finite set of closed points.
+Let $`X'` and $`X` be schemes over a base scheme $`S`, with $`X'` locally Noetherian, normal, and
+integral, and $`X` universally closed, locally of finite type, and separated over $`S`. By the
+existence part of the valuative criterion, any $`S`-rational map $`f : X' \dashrightarrow X` extends
+to a neighbourhood of every point of $`X'` whose local ring is a valuation ring, in particular every
+point of codimension one
+({forward}`AlgebraicGeometry.Scheme.RationalMap.mem_domainOver_of_coheight_eq_one`). The relative
+maximal representative {name}`AlgebraicGeometry.Scheme.RationalMap.toPartialMapOver` of $`f` is
+therefore defined on an open subscheme $`V'`, the
+{name}`AlgebraicGeometry.Scheme.RationalMap.domainOver` of $`f` with respect to $`sX'` and $`sX`
+whose complement has codimension at least two
+({forward}`AlgebraicGeometry.Scheme.RationalMap.two_le_coheight_of_notMem_domainOver`), and on a
+normal Noetherian surface this indeterminacy locus is a finite set of closed points.
 
-When `f` arises from an `S`-isomorphism `φ : U' ≅ U` between a nonempty (hence dense) open
-`U' ⊆ X'` and an open `U ⊆ X`, with `X'` also separated over `S`, the inverse `φ⁻¹ : U ⟶ U'`
-forces the extension `φExt : V' ⟶ X` to satisfy `φExt⁻¹(U) = U'`, equivalently
-`φExt⁻¹(X \ U) = V' ∩ (X' \ U')`, and to restrict to an isomorphism `φExt⁻¹(U) ≅ U`
-(`exists_extension_of_iso_of_nonempty_opens`).
+When $`f` arises from an $`S`-isomorphism $`\varphi : U' \cong U` between a nonempty (hence dense)
+open $`U' \subseteq X'` and an open $`U \subseteq X`, with $`X'` also separated over $`S`, the
+inverse $`\varphi^{-1} : U \longrightarrow U'` forces the extension
+$`\varphi\mathrm{Ext} : V' \longrightarrow X` to satisfy $`\varphi\mathrm{Ext}^{-1}(U) = U'`,
+equivalently $`\varphi\mathrm{Ext}^{-1}(X \setminus U) = V' \cap (X' \setminus U')`, and to restrict
+to an isomorphism $`\varphi\mathrm{Ext}^{-1}(U) \cong U`
+({forward (full := AlgebraicGeometry.Scheme.exists_extension_of_iso_of_nonempty_opens)}`exists_extension_of_iso_of_nonempty_opens`).
 This extension is the input needed to pull back logarithmic forms between proper normal crossing
-compactifications of a common interior (Deligne, *Théorie de Hodge II*, Théorème (3.2.5) (ii)
-and Hacking–Keel, *Mirror symmetry and cluster algebras*, Remark 2-2).
+compactifications of a common interior (Deligne, _Théorie de Hodge II_, Théorème (3.2.5) (ii) and
+Hacking–Keel, _Mirror symmetry and cluster algebras_, Remark 2-2).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.RationalMap.two_le_coheight_of_notMem_domainOver`:
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.two_le_coheight_of_notMem_domainOver`:
   every point outside the
-  domain of an `S`-rational map from a locally Noetherian normal integral scheme into a scheme
-  universally closed and locally of finite type over `S` has codimension at least two.
-* `AlgebraicGeometry.Scheme.RationalMap.finite_compl_domainOver`:
+  domain of an $`S`-rational map from a locally Noetherian normal integral scheme into a scheme
+  universally closed and locally of finite type over $`S` has codimension at least two.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.finite_compl_domainOver`:
   on a normal Noetherian surface, the indeterminacy locus is finite.
-* `AlgebraicGeometry.Scheme.RationalMap.compl_domainOver_subset_closedPoints`:
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.compl_domainOver_subset_closedPoints`:
   every point of the indeterminacy locus on such a surface is closed.
-* `AlgebraicGeometry.Scheme.exists_extension_of_iso_of_nonempty_opens`: extension of an isomorphism
-  `U' ≅ U` to an open `V' ⊆ X'` with codimension-at-least-two complement, preserving the interior
-  and its complement.
+* {forward}`AlgebraicGeometry.Scheme.exists_extension_of_iso_of_nonempty_opens`: extension of an
+  isomorphism $`U' \cong U` to an open $`V' \subseteq X'` with codimension-at-least-two complement,
+  preserving the interior and its complement.
 
 ## References
 
@@ -56,9 +64,9 @@ and Hacking–Keel, *Mirror symmetry and cluster algebras*, Remark 2-2).
   morphisms from local rings).
 * [The Stacks Project, Tag 0A1Y](https://stacks.math.columbia.edu/tag/0A1Y) (maximal representative
   of a rational map).
-* R. Hartshorne, *Algebraic Geometry*, Theorem II.4.7 and Lemma V.5.1.
-* P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), Théorème (3.2.5) (ii).
-* P. Hacking, S. Keel, *Mirror symmetry and cluster algebras*, Proc. ICM 2018, Vol. 2, Remark 2-2.
+* R. Hartshorne, _Algebraic Geometry_, Theorem II.4.7 and Lemma V.5.1.
+* P. Deligne, _Théorie de Hodge II_, Publ. Math. IHÉS 40 (1971), Théorème (3.2.5) (ii).
+* P. Hacking, S. Keel, _Mirror symmetry and cluster algebras_, Proc. ICM 2018, Vol. 2, Remark 2-2.
 -/
 
 public section
@@ -84,22 +92,22 @@ section Normal
 variable [IsLocallyNoetherian X] [IsNormalScheme X]
 
 /-- Every codimension-one point of a locally Noetherian normal integral scheme lies in the relative
-domain of definition of an `S`-rational map into a universally closed, locally of finite type
-`S`-scheme. -/
+domain of definition of an {lean}`S`-rational map into a universally closed, locally of finite type
+{lean}`S`-scheme. -/
 theorem RationalMap.mem_domainOver_of_coheight_eq_one {x : X} (hx : Order.coheight x = 1) :
     x ∈ f.domainOver sX sY :=
   have := IsNormalScheme.isDiscreteValuationRing_stalk x hx
   f.mem_domainOver_of_valuationRing x
 
-/-- Every point outside `f.domainOver sX sY` on a locally Noetherian normal integral scheme has
-codimension at least two. -/
+/-- Every point outside {lean}`f.domainOver sX sY` on a locally Noetherian normal integral scheme
+has codimension at least two. -/
 theorem RationalMap.two_le_coheight_of_notMem_domainOver {x : X}
     (hx : x ∉ f.domainOver sX sY) : 2 ≤ Order.coheight x :=
   TauCeti.AlgebraicGeometry.Scheme.two_le_coheight_of_notMem (f.dense_domainOver sX sY).nonempty
     (fun _ h ↦ f.mem_domainOver_of_coheight_eq_one h) hx
 
 /-- On a locally Noetherian normal integral scheme of dimension at most two, every indeterminacy
-point outside `f.domainOver sX sY` is a closed point. -/
+point outside {lean}`f.domainOver sX sY` is a closed point. -/
 theorem RationalMap.compl_domainOver_subset_closedPoints (hX : topologicalKrullDim X ≤ 2) :
     ((f.domainOver sX sY : Set X)ᶜ) ⊆ closedPoints X := by
   intro x hx
@@ -107,7 +115,8 @@ theorem RationalMap.compl_domainOver_subset_closedPoints (hX : topologicalKrullD
     (f.two_le_coheight_of_notMem_domainOver hx)
 
 omit [IsLocallyNoetherian X] in
-/-- On a Noetherian normal integral surface, the complement of `f.domainOver sX sY` is finite. -/
+/-- On a Noetherian normal integral surface, the complement of {lean}`f.domainOver sX sY` is finite.
+-/
 theorem RationalMap.finite_compl_domainOver [IsNoetherian X] (hX : topologicalKrullDim X ≤ 2) :
     ((f.domainOver sX sY : Set X)ᶜ).Finite :=
   (f.domainOver sX sY).isOpen.isClosed_compl.finite_of_subset_closedPoints
@@ -125,12 +134,13 @@ section InteriorIso
 
 variable {X' X S : Scheme.{u}} (sX' : X' ⟶ S) (sX : X ⟶ S)
 
-/-- **Extension of an interior isomorphism across codimension two**.
-Given an `S`-isomorphism `e : U' ≅ U` between a nonempty
-open of `X'` and an open of `X`, with `X'` locally Noetherian normal integral and separated over
-`S`, and `X` universally closed, locally of finite type and separated over `S`, `e` extends to an
-`S`-morphism `φExt : V' ⟶ X` on an open `V' ≥ U'` whose complement has codimension at least two,
-such that `φExt⁻¹(U) = V'.ι⁻¹(U')` and `φExt ∣_ U` is an isomorphism. -/
+/-- *Extension of an interior isomorphism across codimension two*. Given an {lean}`S`-isomorphism
+$`e : U' \cong U` between a nonempty open of {lean}`X'` and an open of {lean}`X`, with {lean}`X'`
+locally Noetherian normal integral and separated over {lean}`S`, and {lean}`X` universally closed,
+locally of finite type and separated over {lean}`S`, {lean}`e` extends to an {lean}`S`-morphism
+$`\varphi\mathrm{Ext} : V' \longrightarrow X` on an open $`V' \ge U'` whose complement has
+codimension at least two, such that $`\varphi\mathrm{Ext}^{-1}(U) = \iota_{V'}^{-1}(U')` and
+$`\varphi\mathrm{Ext}|_U` is an isomorphism. -/
 theorem exists_extension_of_iso_of_nonempty_opens [IsIntegral X'] [IsLocallyNoetherian X']
     [IsNormalScheme X'] [IsSeparated sX'] [UniversallyClosed sX]
     [LocallyOfFiniteType sX] [IsSeparated sX] {U' : X'.Opens}

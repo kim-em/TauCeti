@@ -16,23 +16,28 @@ set_option doc.verso true
 # The formal completion of a scheme along a closed subscheme
 
 For a scheme $`X` and an ideal sheaf $`I` on $`X`, the infinitesimal neighbourhoods $`V(I^{n + 1})`
-of the closed subscheme $`V(I)` form an adic thickening system `X.formalCompletion I`, the formal
-completion $`X/V(I)` of $`X` along $`V(I)`, retained as its explicit tower of levels (Stacks, Lemma
-87.14.2 (0AIZ), Definition 87.14.3 (0AMC)). Its transition maps are the inclusions
+of the closed subscheme $`V(I)` form an adic thickening system
+{forward_lean (ns := AlgebraicGeometry.Scheme)}`formalCompletion X I`, the formal completion
+$`X/V(I)` of $`X` along $`V(I)`, retained as its explicit tower of levels (Stacks, Lemma 87.14.2
+(0AIZ), Definition 87.14.3 (0AMC)). Its transition maps are the inclusions
 $`V(I^{n + 1}) \longrightarrow V(I^{n + 2})`, and the ideal sheaf of $`V(I^{m + 1})` in
 $`V(I^{n + 1})` is the inverse image of $`I^{m + 1}`, which is the $`(m + 1)`-st power of the ideal
 sheaf of $`V(I)` in $`V(I^{n + 1})`.
 
-The levels come with closed immersions `formalCompletion.toScheme X I n : V(I ^ (n + 1)) ⟶ X`
-compatible with the transitions. For $`I = \bot` the formal completion is the constant system of
-$`X`
+The levels come with closed immersions
+{forward (full := AlgebraicGeometry.Scheme.formalCompletion.toScheme)}`formalCompletion.toScheme`
+$`X`, $`I`, $`n` from $`V(I^{n + 1})` to $`X` compatible with the transitions. For $`I = \bot` the
+formal completion is the constant system of $`X`
 ({forward (full := AlgebraicGeometry.Scheme.formalCompletion.botIso)}`formalCompletion.botIso`), and
-for $`I = \top` every level is empty. A morphism $`f : X \longrightarrow Y` with `J.comap f ≤ I`,
-i.e. carrying $`V(I)` into $`V(J)` scheme-theoretically, induces a morphism of formal completions
-`formalCompletion.map f : X.formalCompletion I ⟶ Y.formalCompletion J`, functorially in $`f`; it is
-adic when `J.comap f = I`, and then every level $`V(I^{n + 1})` is the inverse image of
-$`V(J^{n + 1})` under $`f`. In particular, for an open immersion $`f` and `I = J.comap f` the levels
-of {forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`formalCompletion.map f` are open
+for $`I = \top` every level is empty. A morphism $`f : X \longrightarrow Y` with
+$`\operatorname{comap}(J, f) \le I`, i.e. carrying $`V(I)` into $`V(J)` scheme-theoretically,
+induces a morphism of formal completions
+{forward (full := AlgebraicGeometry.Scheme.formalCompletion.map)}`formalCompletion.map` $`f` from
+$`X/V(I)` (that is, $`X` completed along $`I`) to $`Y/V(J)` (that is, $`Y` completed along $`J`),
+functorially in $`f`; it is adic when $`\operatorname{comap}(J, f) = I`, and then every level
+$`V(I^{n + 1})` is the inverse image of $`V(J^{n + 1})` under $`f`. In particular, for an open
+immersion $`f` and $`I = \operatorname{comap}(J, f)` the levels of
+{forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`formalCompletion.map f` are open
 immersions onto the inverse images of the image of $`f`, so the formal completions of the members of
 an open cover of $`X` cover the levels of $`X/V(I)`. In particular the formal completions of the
 affine opens of $`X` form a locally directed open cover of $`X/V(I)`
@@ -44,10 +49,10 @@ For an ideal $`J` of a ring $`R`, the formal completion of $`\operatorname{Spec}
 the system $`\operatorname{spf}(J)` of the affine schemes $`\operatorname{Spec} (R / J^{n + 1})`
 ({forward (full := AlgebraicGeometry.Scheme.formalCompletion.specIso)}`formalCompletion.specIso`,
 Stacks, Lemma 87.14.6 (0GBA)). When $`J` is finitely generated, $`R` and its $`J`-adic completion
-$`\hat{R}` have the same reductions, so this is the formal spectrum `Spf R̂` of the adic ring
-$`\hat{R}`
+$`\hat{R}` have the same reductions, so this is the formal spectrum $`\operatorname{Spf} \hat{R}` of
+the adic ring $`\hat{R}`
 ({forward (full := AlgebraicGeometry.Scheme.formalCompletion.specIsoSpfCompletion)}`formalCompletion.specIsoSpfCompletion`).
-For a ring homomorphism `φ : R →+* S`, the morphism of formal completions induced by
+For a ring homomorphism $`\varphi` from $`R` to $`S`, the morphism of formal completions induced by
 $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is, under these identifications, the
 morphism
 $`\operatorname{spfMap}(\varphi) : \operatorname{spf}(J(S)) \longrightarrow \operatorname{spf}(J)`
@@ -62,15 +67,15 @@ given by the maps $`R / J^{n + 1} \to S / (J S)^{n + 1}`.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.toOfScheme`: the canonical morphism from
   $`X/V(I)` to the constant adic thickening system of $`X`.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.subschemeIsoLevelZero`: the canonical
-  isomorphism `V(I) ≅ (X.formalCompletion I).X 0` over $`X`.
+  isomorphism from $`V(I)` to the level $`0` of $`X/V(I)` over $`X`.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.map`: functoriality in pairs $`(X, I)`.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.botIso`: the formal completion along
   $`V(\bot)` is the constant system of $`X`.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.specIso`: the formal completion of
   $`\operatorname{Spec} R` along $`V(J)` is $`\operatorname{spf}(J)`.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.specIsoSpfCompletion`: for $`J` finitely
-  generated, the formal completion of $`\operatorname{Spec} R` along $`V(J)` is `Spf R̂`, the formal
-  spectrum of the $`J`-adic completion.
+  generated, the formal completion of $`\operatorname{Spec} R` along $`V(J)` is
+  $`\operatorname{Spf} \hat{R}`, the formal spectrum of the $`J`-adic completion.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.directedAffineCover`: the formal completions
   of the affine opens of $`X` form a locally directed open cover of $`X/V(I)`.
 
@@ -85,11 +90,14 @@ given by the maps $`R / J^{n + 1} \to S / (J S)^{n + 1}`.
   a locally Noetherian scheme is locally Noetherian.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.isAdicHom_map`:
   {forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`formalCompletion.map f` is adic
-  when `J.comap f = I`.
-* {forward}`AlgebraicGeometry.Scheme.formalCompletion.isPullback_map_app`: when `J.comap f = I`, the
-  level $`V(I^{n + 1})` is the inverse image of $`V(J^{n + 1})` under $`f`.
+  when $`\operatorname{comap}(J, f) = I`.
+* {forward}`AlgebraicGeometry.Scheme.formalCompletion.isPullback_map_app`: when
+  $`\operatorname{comap}(J, f) = I`, the level $`V(I^{n + 1})` is the inverse image of
+  $`V(J^{n + 1})` under $`f`.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.map_app_isoPullback_hom`: naturality of
-  `(isPullback_map_app _ _ n).isoPullback` on `Over` morphisms.
+  the isomorphism {name}`CategoryTheory.IsPullback.isoPullback` given by
+  {forward}`AlgebraicGeometry.Scheme.formalCompletion.isPullback_map_app` at level $`n`, on
+  {name}`CategoryTheory.Over` morphisms.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.isOpenImmersion_map_app`,
   {forward}`AlgebraicGeometry.Scheme.formalCompletion.opensRange_map_app`: for an open immersion
   $`f`, the levels of
@@ -98,7 +106,7 @@ given by the maps $`R / J^{n + 1} \to S / (J S)^{n + 1}`.
 * {forward}`AlgebraicGeometry.Scheme.formalCompletion.spfMap_specIso_inv`: under
   {forward (full := AlgebraicGeometry.Scheme.formalCompletion.specIso)}`specIso`, the morphism of
   formal completions induced by $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is
-  `spfMap`.
+  {name (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfMap)}`spfMap`.
 
 ## References
 
@@ -185,8 +193,8 @@ theorem formalCompletion_levelMap (n : ℕ) :
 
 namespace formalCompletion
 
-/-- The closed immersion `toScheme X I n : V(I ^ (n + 1)) ⟶ X` from the {lean}`n`-th level of the
-formal completion. -/
+/-- The closed immersion $`\operatorname{toScheme}(X, I, n) : V(I^{n + 1}) \longrightarrow X` from
+the {lean}`n`-th level of the formal completion. -/
 noncomputable def toScheme (n : ℕ) : (X.formalCompletion I).X n ⟶ X :=
   (I ^ (n + 1)).subschemeι
 
@@ -209,7 +217,7 @@ theorem ι_toScheme (n : ℕ) :
 
 /-- The canonical morphism $`X/V(I) \longrightarrow X` from the formal completion to the constant
 adic thickening system of {lean}`X`, with components the closed immersions
-`toScheme X I n : V(I ^ (n + 1)) ⟶ X`. -/
+$`\operatorname{toScheme}(X, I, n) : V(I^{n + 1}) \longrightarrow X`. -/
 noncomputable def toOfScheme : X.formalCompletion I ⟶ AdicThickeningSystem.ofScheme.obj X where
   app n := toScheme X I n
   naturality n := (ι_toScheme X I n).trans (Category.comp_id _).symm
@@ -405,7 +413,8 @@ theorem opensRange_map_app (f : X ⟶ Y) [IsOpenImmersion f] (n : ℕ) :
           exact H.isoPullback_hom_snd.symm
     _ = _ := (Scheme.Hom.opensRange_comp_of_isIso _ _).trans (Scheme.Hom.opensRange_pullbackSnd _ _)
 
-/-- Naturality of `(isPullback_map_app _ _ n).isoPullback` with respect to morphisms
+/-- Naturality of the isomorphism {name}`CategoryTheory.IsPullback.isoPullback` given by
+{name}`isPullback_map_app` at level {lean}`n`, with respect to morphisms
 {lean}`g : Over.mk p ⟶ Over.mk q` over {lean}`Z`. -/
 @[reassoc]
 theorem map_app_isoPullback_hom {p : X ⟶ Z} {q : Y ⟶ Z} (hp : K.comap p = I)

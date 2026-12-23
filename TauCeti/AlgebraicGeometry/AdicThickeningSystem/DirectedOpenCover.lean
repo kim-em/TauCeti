@@ -21,7 +21,8 @@ thickening systems
 {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover)}`X i` indexed
 by a preorder, with morphisms $`f i : X i \longrightarrow \mathfrak{X}` and transition morphisms
 $`X i \longrightarrow X j` for $`i \le j` over $`\mathfrak{X}`, such that at every level $`n` the
-components `(f i).app n` are open immersions covering `𝔛.X n`, and the intersection of the images of
+components $`f(i)_n` are open immersions covering the $`n`-th level of $`\mathfrak{X}`, and the
+intersection of the images of
 {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover)}`X i` and
 {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover)}`X j` is
 covered by the images of the
@@ -29,18 +30,18 @@ covered by the images of the
 $`k \le i` and $`k \le j`. The formal completions of the affine opens of a scheme
 {forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.X)}`X` form such
 a cover of its formal completion along a closed subscheme
-(`AlgebraicGeometry.Scheme.formalCompletion.directedAffineCover`).
+({name (scope := "TauCeti.AlgebraicGeometry.AdicThickeningSystem.FormalCompletion")}`AlgebraicGeometry.Scheme.formalCompletion.directedAffineCover`).
 
-At every level $`n`, such a cover is a locally directed open cover of the scheme `𝔛.X n` in the
-sense of Mathlib
-({forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelCover`), so `𝔛.X n`
-is the colimit of the diagram
+At every level $`n`, such a cover is a locally directed open cover of the scheme the $`n`-th level
+of $`\mathfrak{X}` in the sense of Mathlib
+({forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelCover`), so the
+$`n`-th level of $`\mathfrak{X}` is the colimit of the diagram
 {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover)}`levelFunctor n`
 of the $`n`-th levels of the members of the cover
 ({forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.DirectedOpenCover.levelIso`). Sheaves of
-modules on `𝔛.X n` can therefore be glued from modules on the $`n`-th levels of the members of the
-cover, which is how coherent formal modules on $`\mathfrak{X}` are glued from coherent formal
-modules on the members of the cover.
+modules on the $`n`-th level of $`\mathfrak{X}` can therefore be glued from modules on the $`n`-th
+levels of the members of the cover, which is how coherent formal modules on $`\mathfrak{X}` are
+glued from coherent formal modules on the members of the cover.
 
 ## Main definitions
 
@@ -70,9 +71,10 @@ namespace TauCeti.AlgebraicGeometry.AdicThickeningSystem
 /-- A _locally directed open cover_ of an adic thickening system {lean}`𝔛`: adic thickening systems
 {forward_lean}`X i` indexed by a preorder, with morphisms $`f i : X i \longrightarrow \mathfrak{X}`
 and transition morphisms $`X i \longrightarrow X j` for $`i \le j` over {lean}`𝔛`, such that at
-every level $`n` the components `(f i).app n` are open immersions covering `𝔛.X n`, and every point
-of the intersection of the images of {forward_lean}`X i` and {forward_lean}`X j` at level $`n` comes
-from some {forward_lean}`X k` with $`k \le i` and $`k \le j`. -/
+every level $`n` the components $`f(i)_n` are open immersions covering the $`n`-th level of
+$`\mathfrak{X}`, and every point of the intersection of the images of {forward_lean}`X i` and
+{forward_lean}`X j` at level $`n` comes from some {forward_lean}`X k` with $`k \le i` and
+$`k \le j`. -/
 structure DirectedOpenCover (𝔛 : AdicThickeningSystem.{u}) where
   /-- The index set of the cover. -/
   I₀ : Type u
@@ -196,7 +198,7 @@ noncomputable def levelIso (n : ℕ) : colimit (𝒰.levelFunctor n) ≅ 𝔛.X 
     (𝒰.levelCover n).isColimitCoconeOfLocallyDirected
 
 /-- The identification of the colimit with the {lean}`n`-th level of {lean}`𝔛` restricts on the
-{lean}`n`-th level of {forward_lean}`X i` to `(f i).app n`. -/
+{lean}`n`-th level of {forward_lean}`X i` to $`f(i)_n`. -/
 @[reassoc (attr := simp)]
 theorem ι_levelIso_hom (n : ℕ) (i : 𝒰.I₀) :
     colimit.ι (𝒰.levelFunctor n) i ≫ (𝒰.levelIso n).hom = (𝒰.f i).app n :=

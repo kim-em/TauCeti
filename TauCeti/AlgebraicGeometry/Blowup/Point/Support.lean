@@ -11,25 +11,29 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.FiniteLength
 import TauCeti.AlgebraicGeometry.IdealSheaf.Noetherian
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
 
+set_option doc.verso true
+
 /-!
 # The support of an ideal transform at a regular surface point
 
-Let `I` be an ideal sheaf cosupported at a closed point `p` whose local ring is regular of
-dimension two. Blowing up `p` and dividing the total transform by the exceptional divisor to the
-order of `I` leaves an ideal cosupported at finitely many closed regular points of local
+Let $`I` be an ideal sheaf cosupported at a closed point $`p` whose local ring is regular of
+dimension two. Blowing up $`p` and dividing the total transform by the exceptional divisor to the
+order of $`I` leaves an ideal cosupported at finitely many closed regular points of local
 dimension two. At each such point the colength strictly decreases, so these points are eligible
 centres for the next quadratic transformation.
 
-The colength estimate is `length_quotient_stalkIdeal_blowupTransform_lt`. Finite colength at every
-stalk makes the transform's closed subscheme locally Artinian. Its support lies in the fibre over
-`p` and is quasi-compact, hence finite. The exceptional fibre is a projective line; quotienting by
-its Cartier equation computes the ambient local dimension at its closed points.
+The colength estimate is
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.length_quotient_stalkIdeal_blowupTransform_lt)}`length_quotient_stalkIdeal_blowupTransform_lt`.
+Finite colength at every stalk makes the transform's closed subscheme locally Artinian. Its support
+lies in the fibre over $`p` and is quasi-compact, hence finite. The exceptional fibre is a
+projective line; quotienting by its Cartier equation computes the ambient local dimension at its
+closed points.
 
 ## References
 
-* O. Zariski, *Polynomial ideals defined by infinitely near base points*, Amer. J. Math. 60
+* O. Zariski, _Polynomial ideals defined by infinitely near base points_, Amer. J. Math. 60
   (1938), 151–204.
-* C. Huneke, I. Swanson, *Integral Closure of Ideals, Rings, and Modules*, Chapter 14.
+* C. Huneke, I. Swanson, _Integral Closure of Ideals, Rings, and Modules_, Chapter 14.
 * The Stacks Project, Lemma 54.3.1 (Tag 0AGQ), the exceptional projective line.
 -/
 

@@ -11,40 +11,45 @@ import TauCeti.AlgebraicGeometry.Blowup.Restriction
 import TauCeti.AlgebraicGeometry.IdealSheaf.Reduced
 import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict transforms of reduced subschemes and reduced total transforms
 
-Let `π : X' ⟶ X` be the blowup of `X` along an ideal sheaf `I`, with exceptional divisor `E`,
-and let `D` be a closed subscheme of `X` with strict transform `S`. This file describes `S` and
-the reduced inverse image of `D` when `D` is reduced:
+Let $`\pi : X' \longrightarrow X` be the blowup of $`X` along an ideal sheaf $`I`, with exceptional
+divisor $`E`, and let $`D` be a closed subscheme of $`X` with strict transform $`S`. This file
+describes $`S` and the reduced inverse image of $`D` when $`D` is reduced:
 
-* if `D` is reduced, `S` is the reduced closure of `π⁻¹(D) ∖ E`; in particular it is reduced,
-  and the strict transform of the reduced closure of a point off the center is the reduced
+* if $`D` is reduced, $`S` is the reduced closure of $`\pi^{-1}(D) \setminus E`; in particular it is
+  reduced, and the strict transform of the reduced closure of a point off the center is the reduced
   closure of its lift;
-* if moreover `D` contains the center and `E` is reduced, the reduced inverse image of `D` is
-  cut out by `S * E`: it is the union of the strict transform and the exceptional divisor.
+* if moreover $`D` contains the center and $`E` is reduced, the reduced inverse image of $`D` is
+  cut out by $`S \cdot E`: it is the union of the strict transform and the exceptional divisor.
 
-At a closed point `p` of a locally Noetherian scheme whose local ring is regular of
-dimension two, the exceptional divisor of the blowup of `p` is a projective line, hence reduced.
-For a reduced effective Cartier divisor `D` through `p`, the reduced inverse image `S + E` is
-effective Cartier, using `IsEffectiveCartier.isEffectiveCartier_ker_blowupMap_of_isClosed` for
-the strict transform. This is the step of embedded resolution of curves on regular surfaces which
-keeps the reduced inverse image of a curve a Cartier divisor whose components are the strict
-transforms of the original components together with the new exceptional curve
-([Stacks, Lemmas 54.15.5 and 54.15.6][stacks-0BIB-0BIC]).
+At a closed point $`p` of a locally Noetherian scheme whose local ring is regular of dimension two,
+the exceptional divisor of the blowup of $`p` is a projective line, hence reduced. For a reduced
+effective Cartier divisor $`D` through $`p`, the reduced inverse image $`S + E` is effective
+Cartier, using
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.isEffectiveCartier_ker_blowupMap_of_isClosed)}`IsEffectiveCartier.isEffectiveCartier_ker_blowupMap_of_isClosed`
+for the strict transform. This is the step of embedded resolution of curves on regular surfaces
+which keeps the reduced inverse image of a curve a Cartier divisor whose components are the strict
+transforms of the original components together with the new exceptional curve ([Stacks, Lemmas
+54.15.5 and 54.15.6][stacks-0BIB-0BIC]).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.ker_blowupMap_subschemeι_eq_vanishingIdeal`: the
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.ker_blowupMap_subschemeι_eq_vanishingIdeal`: the
   strict transform of a reduced closed subscheme is the reduced closure of its inverse image off
   the exceptional divisor.
-* `AlgebraicGeometry.Scheme.IdealSheafData.radical_comap_blowupToBase_eq_ker_blowupMap_mul`: the
-  reduced inverse image of a reduced subscheme containing the center is cut out by `S * E`, when
-  `E` is reduced; `radical_comap_blowupToBase_eq_ker_blowupMap_mul_of_isClosed` is the case of a
-  regular closed point of local dimension two.
-* `IsEffectiveCartier.isEffectiveCartier_radical_comap_blowupToBase_of_isClosed`: on a locally
-  Noetherian scheme, the reduced inverse image of a reduced effective Cartier divisor
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.radical_comap_blowupToBase_eq_ker_blowupMap_mul`:
+  the reduced inverse image of a reduced subscheme containing the center is cut out by $`S \cdot E`,
+  when $`E` is reduced;
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.radical_comap_blowupToBase_eq_ker_blowupMap_mul_of_isClosed)}`radical_comap_blowupToBase_eq_ker_blowupMap_mul_of_isClosed`
+  is the case of a regular closed point of local dimension two.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.isEffectiveCartier_radical_comap_blowupToBase_of_isClosed)}`IsEffectiveCartier.isEffectiveCartier_radical_comap_blowupToBase_of_isClosed`:
+  on a locally Noetherian scheme, the reduced inverse image of a reduced effective Cartier divisor
   through a regular closed point of local dimension two is effective Cartier.
 
 These results adapt `QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Reduced.lean` and
@@ -64,8 +69,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- The strict transform of a reduced closed subscheme `D` is the reduced closure of the
-inverse image of `D` off the exceptional divisor. -/
+/-- The strict transform of a reduced closed subscheme {lean}`D` is the reduced closure of the
+inverse image of {lean}`D` off the exceptional divisor. -/
 theorem ker_blowupMap_subschemeι_eq_vanishingIdeal (D : X.IdealSheafData)
     [IsReduced D.subscheme] :
     (I.blowupMap D.subschemeι).ker = vanishingIdeal (.closure
@@ -92,8 +97,8 @@ instance isReduced_subscheme_ker_blowupMap_subschemeι (D : X.IdealSheafData)
   rw [ker_blowupMap_subschemeι_eq_vanishingIdeal]
   infer_instance
 
-/-- The strict transform of the reduced closure of the image of a point `x` of the blowup
-lying off the exceptional divisor is the reduced closure of `x`. -/
+/-- The strict transform of the reduced closure of the image of a point {lean}`x` of the blowup
+lying off the exceptional divisor is the reduced closure of {lean}`x`. -/
 theorem ker_blowupMap_vanishingIdeal_closure_singleton {x : I.blowup}
     (hx : x ∉ (I.comap I.blowupToBase).support) :
     (I.blowupMap (vanishingIdeal
@@ -111,9 +116,10 @@ theorem ker_blowupMap_vanishingIdeal_closure_singleton {x : I.blowup}
   apply SetLike.coe_injective
   exact ((isGenericPoint_closure (x := y)).image W.ι.continuous).def.symm
 
-/-- If a reduced closed subscheme `D` contains the center of the blowup and the exceptional
-divisor `E` is reduced, then the reduced inverse image of `D` is cut out by the product of the
-strict-transform ideal and the ideal of `E`: it is the union of the strict transform and `E`. -/
+/-- If a reduced closed subscheme {lean}`D` contains the center of the blowup and the exceptional
+divisor $`E` is reduced, then the reduced inverse image of {lean}`D` is cut out by the product of
+the strict-transform ideal and the ideal of $`E`: it is the union of the strict transform and $`E`.
+-/
 theorem radical_comap_blowupToBase_eq_ker_blowupMap_mul (D : X.IdealSheafData)
     [IsReduced D.subscheme] [IsReduced (I.comap I.blowupToBase).subscheme] (hDI : D ≤ I) :
     (D.comap I.blowupToBase).radical =
@@ -142,11 +148,11 @@ section ClosedPoint
 
 variable {p : X} {D : X.IdealSheafData}
 
-/-- **Reduced total transforms at a regular closed point.** Let `p` be a closed point whose local
-ring is regular of dimension two and let `D` be a reduced closed subscheme through `p`. In the
-blowup of `p`, the reduced inverse image of `D` is cut out by the product of the ideal of the
-strict transform of `D` and the ideal of the exceptional divisor `E`, which is reduced: the
-reduced inverse image is the union of the strict transform and `E`. -/
+/-- *Reduced total transforms at a regular closed point.* Let {lean}`p` be a closed point whose
+local ring is regular of dimension two and let {lean}`D` be a reduced closed subscheme through
+{lean}`p`. In the blowup of {lean}`p`, the reduced inverse image of {lean}`D` is cut out by the
+product of the ideal of the strict transform of {lean}`D` and the ideal of the exceptional divisor
+$`E`, which is reduced: the reduced inverse image is the union of the strict transform and $`E`. -/
 theorem radical_comap_blowupToBase_eq_ker_blowupMap_mul_of_isClosed [IsReduced D.subscheme]
     (hp : IsClosed ({p} : Set X)) [IsRegularLocalRing (X.presheaf.stalk p)]
     (hdim : ringKrullDim (X.presheaf.stalk p) = 2) (hpD : p ∈ D.support) :
@@ -163,12 +169,12 @@ theorem radical_comap_blowupToBase_eq_ker_blowupMap_mul_of_isClosed [IsReduced D
 
 variable [IsLocallyNoetherian X]
 
-/-- **Reduced total transforms of reduced Cartier divisors.** Let `p` be a closed point of a
-locally Noetherian scheme whose local ring is regular of dimension two, and let `D` be a
-reduced effective Cartier divisor through `p`. In the blowup of `p`, the reduced inverse image of
-`D` is an effective Cartier divisor: by
-`radical_comap_blowupToBase_eq_ker_blowupMap_mul_of_isClosed` it is the sum of the strict
-transform of `D` and the exceptional divisor. -/
+/-- *Reduced total transforms of reduced Cartier divisors.* Let {lean}`p` be a closed point of a
+locally Noetherian scheme whose local ring is regular of dimension two, and let {lean}`D` be a
+reduced effective Cartier divisor through {lean}`p`. In the blowup of {lean}`p`, the reduced inverse
+image of {lean}`D` is an effective Cartier divisor: by
+{name}`radical_comap_blowupToBase_eq_ker_blowupMap_mul_of_isClosed` it is the sum of the strict
+transform of {lean}`D` and the exceptional divisor. -/
 theorem IsEffectiveCartier.isEffectiveCartier_radical_comap_blowupToBase_of_isClosed
     (hD : D.IsEffectiveCartier) [IsReduced D.subscheme] (hp : IsClosed ({p} : Set X))
     [IsRegularLocalRing (X.presheaf.stalk p)] (hdim : ringKrullDim (X.presheaf.stalk p) = 2)

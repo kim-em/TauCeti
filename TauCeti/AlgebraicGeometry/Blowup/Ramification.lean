@@ -14,23 +14,29 @@ import TauCeti.AlgebraicGeometry.Blowup.Restriction
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.Data.List.OfFn
 import TauCeti.RingTheory.Ideal.AffineBlowup.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramification ideal of a blowup
 
-For an ideal sheaf `I` of a scheme `X` over `Spec R` whose blowup morphism `Bl_I X ⟶ X` has a
-cotangent cokernel of finite type, we compare the ramification ideal of the blowup morphism with a
-power of the exceptional ideal `I.comap I.blowupToBase`.
+For an ideal sheaf $`I` of a scheme $`X` over $`\operatorname{Spec} R` whose blowup morphism
+$`\operatorname{Bl}_I X \to X` has a cotangent cokernel of finite type, we compare the ramification
+ideal of the blowup morphism with a power of the exceptional ideal
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.comap` of $`I` along
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase` of $`I`.
 
-* `comap_ramificationIdealSheaf_affineBlowupι_blowupChart`: if `I` is generated on an affine
-  open `U` by a weakly regular sequence `a, g₀, …, g_{m-1}`, then on the chart of `a` the
-  ramification ideal agrees with the `m`-th power of the exceptional ideal.
-* `comap_ramificationIdealSheaf_of_subset_compl_support`: on an open of the blowup lying over the
-  complement of the center, both the ramification ideal and any power of the exceptional ideal are
-  the unit ideal.
-* `ramificationIdealSheaf_blowupToBase_of_isLocallyRegular`: on a locally Noetherian scheme, if
-  `I` is locally regular of codimension `c`, then
-  `ramificationIdealSheaf R I.blowupToBase = (I.comap I.blowupToBase) ^ (c - 1)`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_ramificationIdealSheaf_affineBlowupι_blowupChart)}`comap_ramificationIdealSheaf_affineBlowupι_blowupChart`:
+  if $`I` is generated on an affine open $`U` by a weakly regular sequence
+  $`a, g_0, \ldots, g_{m-1}`, then on the chart of $`a` the ramification ideal agrees with the
+  $`m`-th power of the exceptional ideal.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_ramificationIdealSheaf_of_subset_compl_support)}`comap_ramificationIdealSheaf_of_subset_compl_support`:
+  on an open of the blowup lying over the complement of the center, both the ramification ideal and
+  any power of the exceptional ideal are the unit ideal.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.ramificationIdealSheaf_blowupToBase_of_isLocallyRegular)}`ramificationIdealSheaf_blowupToBase_of_isLocallyRegular`:
+  on a locally Noetherian scheme, if $`I` is locally regular of codimension $`c`, then
+  $`\operatorname{ramificationIdealSheaf}(R, \operatorname{blowupToBase}(I)) = \operatorname{comap}(I, \operatorname{blowupToBase}(I))^{c - 1}`.
 
 Adapted from [QPainleve (Apache-2.0)][QPainleve].
 
@@ -55,8 +61,8 @@ section Charts
 
 variable [(cokernel (cotangentMap R I.blowupToBase)).IsFiniteType]
 
-/-- On the blowup chart of the first generator of a weakly regular sequence of length `m + 1`,
-the ramification ideal coincides with the `m`-th power of the exceptional ideal. -/
+/-- On the blowup chart of the first generator of a weakly regular sequence of length $`m + 1`,
+the ramification ideal coincides with the {lean}`m`-th power of the exceptional ideal. -/
 theorem comap_ramificationIdealSheaf_affineBlowupι_blowupChart {U : X.Opens}
     (hU : IsAffineOpen U) {m : ℕ} {a : Γ(X, U)} {g : Fin m → Γ(X, U)}
     (hI : Ideal.ofList (a :: List.ofFn g) = I.ideal ⟨U, hU⟩)
@@ -122,7 +128,7 @@ private lemma ramificationIdealSheaf_blowupToBase_succ_chart [IsLocallyNoetheria
       (hperm.symm.ideal_ofList_eq.trans hof) (hreg i)⟩
 
 /-- On a locally Noetherian scheme, the ramification ideal of the blowup along a locally regular
-ideal sheaf of codimension `c` is the `(c - 1)`-st power of the exceptional ideal. -/
+ideal sheaf of codimension {lean}`c` is the $`(c - 1)`-st power of the exceptional ideal. -/
 theorem ramificationIdealSheaf_blowupToBase_of_isLocallyRegular [IsLocallyNoetherian X]
     {c : ℕ} (hI : I.IsLocallyRegular c) :
     ramificationIdealSheaf R I.blowupToBase = (I.comap I.blowupToBase) ^ (c - 1) := by

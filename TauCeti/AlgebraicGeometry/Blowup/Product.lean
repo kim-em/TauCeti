@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.Blowup.BaseChange
 import TauCeti.AlgebraicGeometry.Blowup.Restriction
 import TauCeti.AlgebraicGeometry.IdealSheaf.OfIdealTop
 
+set_option doc.verso true
+
 /-!
 # A common blowup for two centres
 
@@ -20,11 +22,13 @@ on which both centres become effective Cartier lifts compatibly to all three blo
 For centres of finite type these comparison maps are proper, and centres avoiding a
 specified open give a proper common modification which leaves that open unchanged.
 
-Since the exceptional divisor `(I * J)·𝒪` on the blowup of `I * J` is an effective Cartier
-divisor, factor descent (`Scheme.IdealSheafData.IsEffectiveCartier.of_mul_left` and
-`of_mul_right`) immediately shows that both factor ideals become effective Cartier on the
-product blowup. No Noetherian or finite-generation assumption is needed for the Cartier or
-factorization statements.
+Since the exceptional divisor $`(I \cdot J)\cdot\mathcal{O}` on the blowup of $`I \cdot J` is an
+effective Cartier divisor, factor descent
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.of_mul_left)}`Scheme.IdealSheafData.IsEffectiveCartier.of_mul_left`
+and
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.of_mul_right)}`of_mul_right`)
+immediately shows that both factor ideals become effective Cartier on the product blowup. No
+Noetherian or finite-generation assumption is needed for the Cartier or factorization statements.
 
 ## References
 
@@ -32,8 +36,9 @@ factorization statements.
 * The Stacks Project, Lemma 38.33.4 (Tag 0F3X), for the common blowup used in gluing
   modifications.
 
-The construction uses `Scheme.IdealSheafData.blowupLift` and factor descent from the
-exceptional divisor of `I * J`.
+The construction uses
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupLift)}`Scheme.IdealSheafData.blowupLift`
+and factor descent from the exceptional divisor of $`I \cdot J`.
 -/
 
 public section
@@ -80,11 +85,11 @@ theorem isEffectiveCartier_comap_blowupToBase_mul_right :
   rw [mul_comm I J]
   exact J.isEffectiveCartier_comap_blowupToBase_mul_left I
 
-/-- The canonical morphism from the blowup of `I * J` to the blowup of `I`. -/
+/-- The canonical morphism from the blowup of $`I \cdot J` to the blowup of {lean}`I`. -/
 def blowupMulFst : (I * J).blowup ⟶ I.blowup :=
   I.blowupLift _ (I.isEffectiveCartier_comap_blowupToBase_mul_left J)
 
-/-- The canonical morphism from the blowup of `I * J` to the blowup of `J`. -/
+/-- The canonical morphism from the blowup of $`I \cdot J` to the blowup of {lean}`J`. -/
 def blowupMulSnd : (I * J).blowup ⟶ J.blowup :=
   J.blowupLift _ (I.isEffectiveCartier_comap_blowupToBase_mul_right J)
 
@@ -128,8 +133,8 @@ theorem blowupLift_blowupMulSnd (f : T ⟶ X) (hIJ : ((I * J).comap f).IsEffecti
   apply J.eq_blowupLift
   simp
 
-/-- Two centres of finite type avoiding `U` admit a proper common blowup which still avoids
-`U`. The maps to both original blowups are proper and lie over `X`. -/
+/-- Two centres of finite type avoiding {lean}`U` admit a proper common blowup which still avoids
+{lean}`U`. The maps to both original blowups are proper and lie over {lean}`X`. -/
 theorem exists_blowup_common_refinement
     (hIfg : ∀ V : X.affineOpens, (I.ideal V).FG)
     (hJfg : ∀ V : X.affineOpens, (J.ideal V).FG) (U : X.Opens)

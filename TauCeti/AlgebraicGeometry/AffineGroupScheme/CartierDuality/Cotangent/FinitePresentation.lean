@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.Cotange
 public import TauCeti.RingTheory.Kaehler.Section
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Finite presentation of conormal modules of finite locally free groups
 
@@ -18,7 +20,7 @@ is needed, so this applies in particular over nondiscrete valuation rings.
 
 The coordinate Hopf algebra is finite projective over the base and hence finitely
 presented as an algebra. Mathlib supplies finite presentation of its relative
-Kähler differentials; `AlgHom.kerCotangentEquivTensorKaehler` identifies their
+Kähler differentials; {name}`AlgHom.kerCotangentEquivTensorKaehler` identifies their
 pullback at the counit with the augmentation ideal modulo its square. This gives
 finite presentations for computations of the Fitting ideals of invariant differentials.
 -/

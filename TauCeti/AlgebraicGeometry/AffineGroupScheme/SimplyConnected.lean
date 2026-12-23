@@ -8,43 +8,49 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SimplyConnected.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Semisimple.Reductive
 public import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simply connected semisimple affine group schemes
 
-A semisimple affine group scheme `G` over a field is **simply connected** when every central
-isogeny `G' ⟶ G` from another semisimple affine group scheme is an isomorphism. Restricting the
-source to semisimple affine group schemes is essential: the ambient category of all group schemes
-also contains nonsmooth finite group schemes, whose structural morphisms to the trivial group are
-central isogenies without being isomorphisms.
+A semisimple affine group scheme $`G` over a field is *simply connected* when every central isogeny
+$`G' \longrightarrow G` from another semisimple affine group scheme is an isomorphism. Restricting
+the source to semisimple affine group schemes is essential: the ambient category of all group
+schemes also contains nonsmooth finite group schemes, whose structural morphisms to the trivial
+group are central isogenies without being isomorphisms.
 
-The definition is phrased in `SemisimpleAffineGroupSchemeCat`, so smoothness, geometric
-connectedness, affineness, and finite type remain separate structural properties rather than
-being repeated as hypotheses on every source. It is invariant under isomorphism and therefore
-cuts out the full subcategory `SimplyConnectedSemisimpleAffineGroupSchemeCat`.
+The definition is phrased in
+{forward_lean (ns := TauCeti.semisimpleCommHopfAlgCatOpEquivSemisimpleAffineGroupSchemeCat)}`SemisimpleAffineGroupSchemeCat`,
+so smoothness, geometric connectedness, affineness, and finite type remain separate structural
+properties rather than being repeated as hypotheses on every source. It is invariant under
+isomorphism and therefore cuts out the full subcategory
+{forward (full := TauCeti.SimplyConnectedSemisimpleAffineGroupSchemeCat)}`SimplyConnectedSemisimpleAffineGroupSchemeCat`.
 
 For a central isogeny, being an isomorphism is equivalent to its underlying scheme morphism being
 monic. Indeed, an isogeny is finite, flat, and surjective; a flat, quasi-compact, surjective
 monomorphism of schemes is an isomorphism. This gives the kernel-free characterization
-`simplyConnectedSemisimpleAffineGroupSchemeProperty_iff_forall_mono`.
+{forward (full := TauCeti.simplyConnectedSemisimpleAffineGroupSchemeProperty_iff_forall_mono)}`simplyConnectedSemisimpleAffineGroupSchemeProperty_iff_forall_mono`.
 
 ## Main declarations
 
-* `TauCeti.simplyConnectedSemisimpleAffineGroupSchemeProperty`: simple connectivity for
+* {forward}`TauCeti.simplyConnectedSemisimpleAffineGroupSchemeProperty`: simple connectivity for
   semisimple affine group schemes over a field.
-* `TauCeti.SimplyConnectedSemisimpleAffineGroupSchemeCat`: the corresponding full subcategory.
-* `TauCeti.simplyConnectedSemisimpleAffineGroupSchemeProperty_iff_forall_mono`: a semisimple
-  affine group scheme is simply connected exactly when every central isogeny onto it has monic
-  underlying scheme morphism.
-* `TauCeti.simplyConnectedSemisimpleAffineGroupSchemeProperty_inverseImage`: pulling the scheme
-  property back along `Spec` recovers the coordinate-Hopf property.
+* {forward}`TauCeti.SimplyConnectedSemisimpleAffineGroupSchemeCat`: the corresponding full
+  subcategory.
+* {forward}`TauCeti.simplyConnectedSemisimpleAffineGroupSchemeProperty_iff_forall_mono`: a
+  semisimple affine group scheme is simply connected exactly when every central isogeny onto it has
+  monic underlying scheme morphism.
+* {forward}`TauCeti.simplyConnectedSemisimpleAffineGroupSchemeProperty_inverseImage`: pulling the
+  scheme property back along $`\operatorname{Spec}` recovers the coordinate-Hopf property.
 * The restricted anti-equivalence between the coordinate and scheme models is
-  `simplyConnectedSemisimpleCommHopfAlgCatOpEquivSimplyConnectedSemisimpleAffineGroupSchemeCat`.
+  {forward (full := TauCeti.simplyConnectedSemisimpleCommHopfAlgCatOpEquivSimplyConnectedSemisimpleAffineGroupSchemeCat)}`simplyConnectedSemisimpleCommHopfAlgCatOpEquivSimplyConnectedSemisimpleAffineGroupSchemeCat`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.4.
-* T. A. Springer, *Linear Algebraic Groups*, §9.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.4.
+* T. A. Springer, _Linear Algebraic Groups_, §9.6.
 
 The construction and classification of simply connected covers are not treated here.
 -/
@@ -69,10 +75,10 @@ noncomputable abbrev semisimpleAffineGroupSchemeForget (k : Type u) [Field k] :
 
 /-- The object property selecting simply connected semisimple affine group schemes over a field.
 
-A semisimple affine group scheme `G` is simply connected when every central isogeny `H ⟶ G`
-in the category of semisimple affine group schemes is an isomorphism. The source is required to
-be semisimple; allowing arbitrary group schemes would incorrectly include nonsmooth finite
-central covers among the maps tested by the definition. -/
+A semisimple affine group scheme $`G` is simply connected when every central isogeny
+$`H \longrightarrow G` in the category of semisimple affine group schemes is an isomorphism. The
+source is required to be semisimple; allowing arbitrary group schemes would incorrectly include
+nonsmooth finite central covers among the maps tested by the definition. -/
 def simplyConnectedSemisimpleAffineGroupSchemeProperty (k : Type u) [Field k] :
     ObjectProperty (SemisimpleAffineGroupSchemeCat k) :=
   fun G ↦ ∀ (H : SemisimpleAffineGroupSchemeCat k) (f : H ⟶ G),
@@ -161,8 +167,8 @@ theorem
   exact (GroupScheme.centralIsogenies k).arrow_mk_iso_iff
     (Arrow.isoMk (α.app H) (α.app K) (α.hom.naturality f).symm)
 
-/-- Pulling simple connectivity on semisimple affine group schemes back along `Spec` recovers
-simple connectivity of semisimple commutative Hopf algebras. -/
+/-- Pulling simple connectivity on semisimple affine group schemes back along $`\operatorname{Spec}`
+recovers simple connectivity of semisimple commutative Hopf algebras. -/
 theorem simplyConnectedSemisimpleAffineGroupSchemeProperty_inverseImage
     (k : Type u) [Field k] :
     (simplyConnectedSemisimpleAffineGroupSchemeProperty k).inverseImage
@@ -206,8 +212,8 @@ theorem simplyConnectedSemisimpleAffineGroupSchemeProperty_inverseImage
     let _ : IsIso g := hmap ▸ (inferInstance : IsIso (E.functor.map g'))
     exact IsIso.of_isIso_comp_left e.hom f
 
-/-- `Spec` restricts to an anti-equivalence from simply connected semisimple finite-type
-commutative Hopf algebras to simply connected semisimple affine group schemes. -/
+/-- $`\operatorname{Spec}` restricts to an anti-equivalence from simply connected semisimple
+finite-type commutative Hopf algebras to simply connected semisimple affine group schemes. -/
 noncomputable def
     simplyConnectedSemisimpleCommHopfAlgCatOpEquivSimplyConnectedSemisimpleAffineGroupSchemeCat
     (k : Type u) [Field k] :

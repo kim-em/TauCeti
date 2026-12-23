@@ -12,45 +12,55 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.RingTheory.GradedAlgebra.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The blowup of an affine scheme away from its center
 
-Let `I` be an ideal of a commutative ring `R`. The blowup of `Spec R` along `V(I)` is
-`Proj R[It] ⟶ Spec R`. This file proves that it changes nothing away from the center: over every
-open subset of `Spec R` disjoint from `V(I)` it restricts to an isomorphism.
+Let $`I` be an ideal of a commutative ring $`R`. The blowup of $`\operatorname{Spec} R` along
+$`V(I)` is $`\operatorname{Proj} R[It] \to \operatorname{Spec} R`. This file proves that it changes
+nothing away from the center: over every open subset of $`\operatorname{Spec} R` disjoint from
+$`V(I)` it restricts to an isomorphism.
 
-Locally this is explicit. For `a ∈ I`, the part of the blowup lying over the basic open `D(a)`
-is the basic open `D(a)` of the chart `Spec R[I/a]`, and over it the chart is `Spec` of the
-isomorphism `R_a ≅ R[I/a]_a`: the compatible tower `R → R[I/a] ↪ R_a` identifies the
-localization of the intermediate algebra at `a` with `R_a`; the map from `R` need not be injective.
+Locally this is explicit. For $`a \in I`, the part of the blowup lying over the basic open $`D(a)`
+is the basic open $`D(a)` of the chart $`\operatorname{Spec} R[I/a]`, and over it the chart is
+$`\operatorname{Spec}` of the isomorphism $`R_a \cong R[I/a]_a`: the compatible tower
+$`R \to R[I/a] \hookrightarrow R_a` identifies the localization of the intermediate algebra at $`a`
+with $`R_a`; the map from $`R` need not be injective.
 
-For instance, if `π ∈ I`, this applies to `U = D(π)`: blowing up a center contained in `V(π)`
-changes nothing over `D(π)`. When `R` is an algebra over a discrete valuation ring with
-uniformizer `π`, the open `D(π)` is the generic fibre. The isomorphism over this open preserves
-the generic-fibre identification; no flatness assertion is made here.
+For instance, if $`\pi \in I`, this applies to $`U = D(\pi)`: blowing up a center contained in
+$`V(\pi)` changes nothing over $`D(\pi)`. When $`R` is an algebra over a discrete valuation ring
+with uniformizer $`\pi`, the open $`D(\pi)` is the generic fibre. The isomorphism over this open
+preserves the generic-fibre identification; no flatness assertion is made here.
 
-When `I` is finitely generated, the blowup is moreover proper over `Spec R`.
+When $`I` is finitely generated, the blowup is moreover proper over $`\operatorname{Spec} R`.
 
 ## Main results
 
-All results are in the namespace `TauCeti.AlgebraicGeometry`.
+All results are in the TauCeti.AlgebraicGeometry namespace, as their full names below show.
 
-* `toSpecZero_reesAlgebra_preimage_basicOpen`: the inverse image of `D(a)` in the blowup is the
-  standard open `D₊(a)` of the degree-zero element `a`.
-* `affineBlowupι_image_basicOpen`: for `a ∈ I`, the inverse image of `D(a)` in the blowup is the
-  image of the basic open `D(a)` of the chart `Spec R[I/a]`.
-* `isIso_morphismRestrict_toSpecZero_reesAlgebra_of_disjoint_zeroLocus`: the blowup
-  `Proj R[It] ⟶ Spec R` restricts to an isomorphism over every open subset of `Spec R` that is
-  disjoint from `V(I)`.
-* `isProper_toSpecZero_reesAlgebra`: for finitely generated `I`, the blowup `Proj R[It] ⟶ Spec R`
-  is proper.
-* `quasiCompact_toSpecCoeff_reesAlgebra` and `compactSpace_proj_reesAlgebra`: the blowup morphism
-  is quasi-compact and its source is quasi-compact.
+* {forward (full := TauCeti.AlgebraicGeometry.toSpecZero_reesAlgebra_preimage_basicOpen)}`toSpecZero_reesAlgebra_preimage_basicOpen`:
+  the inverse image of $`D(a)` in the blowup is the standard open $`D_+(a)` of the degree-zero
+  element $`a`.
+* {forward (full := TauCeti.AlgebraicGeometry.affineBlowupι_image_basicOpen)}`affineBlowupι_image_basicOpen`:
+  for $`a \in I`, the inverse image of $`D(a)` in the blowup is the image of the basic open $`D(a)`
+  of the chart $`\operatorname{Spec} R[I/a]`.
+* {forward (full := TauCeti.AlgebraicGeometry.isIso_morphismRestrict_toSpecZero_reesAlgebra_of_disjoint_zeroLocus)}`isIso_morphismRestrict_toSpecZero_reesAlgebra_of_disjoint_zeroLocus`:
+  the blowup $`\operatorname{Proj} R[It] \to \operatorname{Spec} R` restricts to an isomorphism over
+  every open subset of $`\operatorname{Spec} R` that is disjoint from $`V(I)`.
+* {forward (full := TauCeti.AlgebraicGeometry.isProper_toSpecZero_reesAlgebra)}`isProper_toSpecZero_reesAlgebra`:
+  for finitely generated $`I`, the blowup $`\operatorname{Proj} R[It] \to \operatorname{Spec} R` is
+  proper.
+* {forward (full := TauCeti.AlgebraicGeometry.quasiCompact_toSpecCoeff_reesAlgebra)}`quasiCompact_toSpecCoeff_reesAlgebra`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.compactSpace_proj_reesAlgebra)}`compactSpace_proj_reesAlgebra`:
+  the blowup morphism is quasi-compact and its source is quasi-compact.
 
 ## References
 
-* [The Stacks Project, Section *Blowing up*](https://stacks.math.columbia.edu/tag/01OF)
+* [The Stacks Project, Section _Blowing up_](https://stacks.math.columbia.edu/tag/01OF)
 -/
 
 public section
@@ -68,8 +78,9 @@ open _root_.AlgebraicGeometry
 variable {R : Type u} [CommRing R] {I : Ideal R} {a : R}
 
 variable (I) in
-/-- The inverse image of the basic open `D(a)` of `Spec R` in the blowup `Proj R[It]` is the
-standard open `D₊(a)` of the degree-zero element `a`: the homogeneous primes not containing `a`. -/
+/-- The inverse image of the basic open $`D(a)` of $`\operatorname{Spec} R` in the blowup
+$`\operatorname{Proj} R[It]` is the standard open $`D_+(a)` of the degree-zero element {lean}`a`:
+the homogeneous primes not containing {lean}`a`. -/
 theorem toSpecZero_reesAlgebra_preimage_basicOpen (a : R) :
     (Proj.toSpecZero (grade I) ≫ Spec.map (gradeZeroEquiv I).toCommRingCatIso.hom) ⁻¹ᵁ
         PrimeSpectrum.basicOpen a =
@@ -79,8 +90,8 @@ theorem toSpecZero_reesAlgebra_preimage_basicOpen (a : R) :
   rwa [SpecMap_preimage_basicOpen, RingEquiv.toCommRingCatIso_hom, CommRingCat.ofHom_apply,
     Proj.toSpecZero_preimage_basicOpen] at h
 
-/-- Over `D(a)`, the blowup lies inside the chart of `a`: the inverse image of `D(a)` in
-`Proj R[It]` is contained in the standard open `D₊(a t)`. -/
+/-- Over $`D(a)`, the blowup lies inside the chart of {lean}`a`: the inverse image of $`D(a)` in
+$`\operatorname{Proj} R[It]` is contained in the standard open $`D_+(a t)`. -/
 private theorem preimage_basicOpen_le_basicOpen_monomialDegreeOne (ha : a ∈ I) :
     (Proj.toSpecZero (grade I) ≫ Spec.map (gradeZeroEquiv I).toCommRingCatIso.hom) ⁻¹ᵁ
         PrimeSpectrum.basicOpen a ≤
@@ -101,9 +112,9 @@ private theorem preimage_basicOpen_le_basicOpen_monomialDegreeOne (ha : a ∈ I)
 
 variable (S : Type u) [CommRing S] [Algebra R S] [IsLocalization.Away a S]
 
-/-- **The blowup over `D(a)`.** For `a ∈ I`, the inverse image of the basic open `D(a)` of
-`Spec R` in the blowup `Proj R[It]` is the image of the basic open `D(a)` of the chart
-`Spec R[I/a]`. -/
+/-- *The blowup over $`D(a)`.* For $`a \in I`, the inverse image of the basic open $`D(a)` of
+$`\operatorname{Spec} R` in the blowup $`\operatorname{Proj} R[It]` is the image of the basic open
+$`D(a)` of the chart $`\operatorname{Spec} R[I/a]`. -/
 theorem affineBlowupι_image_basicOpen (ha : a ∈ I) :
     affineBlowupι S ha ''ᵁ PrimeSpectrum.basicOpen (algebraMap R (I.affineBlowup a S) a) =
       (Proj.toSpecZero (grade I) ≫ Spec.map (gradeZeroEquiv I).toCommRingCatIso.hom) ⁻¹ᵁ
@@ -121,7 +132,8 @@ theorem affineBlowupι_image_basicOpen (ha : a ∈ I) :
         congrArg (affineBlowupι S ha ''ᵁ ·) h.symm
     _ = _ := by rw [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hle]
 
-/-- Over an open subset `W` of `D(a)`, for `a ∈ I`, the blowup restricts to an isomorphism. -/
+/-- Over an open subset {lean}`W` of $`D(a)`, for $`a \in I`, the blowup restricts to an
+isomorphism. -/
 private theorem isIso_morphismRestrict_of_le_basicOpen (ha : a ∈ I) {W : (Spec (.of R)).Opens}
     (hW : W ≤ PrimeSpectrum.basicOpen a) :
     IsIso ((Proj.toSpecZero (grade I) ≫
@@ -144,9 +156,10 @@ private theorem isIso_morphismRestrict_of_le_basicOpen (ha : a ∈ I) {W : (Spec
   refine f.isIso_morphismRestrict_of_isIso_comp _ hle ?_
   rwa [affineBlowupι_toSpecZero]
 
-/-- **The blowup is an isomorphism away from its center.** The blowup `Proj R[It] ⟶ Spec R` of
-`Spec R` along `V(I)` restricts to an isomorphism over every open subset `U` of `Spec R` that is
-disjoint from `V(I)`. -/
+/-- *The blowup is an isomorphism away from its center.* The blowup
+$`\operatorname{Proj} R[It] \to \operatorname{Spec} R` of $`\operatorname{Spec} R` along $`V(I)`
+restricts to an isomorphism over every open subset {lean}`U` of $`\operatorname{Spec} R` that is
+disjoint from $`V(I)`. -/
 theorem isIso_morphismRestrict_toSpecZero_reesAlgebra_of_disjoint_zeroLocus
     {U : (Spec (.of R)).Opens} (hU : Disjoint (α := Set (PrimeSpectrum R)) (U : Set (Spec (.of R)))
       (PrimeSpectrum.zeroLocus (I : Set R))) :
@@ -169,8 +182,9 @@ theorem isIso_morphismRestrict_toSpecZero_reesAlgebra_of_disjoint_zeroLocus
   exact (MorphismProperty.isomorphisms.iff _).mpr
     (isIso_morphismRestrict_of_le_basicOpen b.property (U.ι.image_preimage_le _))
 
-/-- **The blowup along a finitely generated ideal is proper.** If `I` is finitely generated, the
-blowup `Proj R[It] ⟶ Spec R` of `Spec R` along `V(I)` is proper. -/
+/-- *The blowup along a finitely generated ideal is proper.* If {lean}`I` is finitely generated, the
+blowup $`\operatorname{Proj} R[It] \to \operatorname{Spec} R` of $`\operatorname{Spec} R` along
+$`V(I)` is proper. -/
 theorem isProper_toSpecZero_reesAlgebra (hI : I.FG) :
     IsProper (Proj.toSpecZero (grade I) ≫ Spec.map (gradeZeroEquiv I).toCommRingCatIso.hom) := by
   -- The Rees algebra of a finitely generated ideal is of finite type, so the blowup `Proj` is

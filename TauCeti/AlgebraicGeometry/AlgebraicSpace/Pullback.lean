@@ -11,49 +11,65 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
 import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 import Mathlib.CategoryTheory.Sites.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre products of algebraic spaces
 
-For morphisms `f : F ⟶ H` and `g : G ⟶ H` of algebraic spaces, the fibre product `F ×_H G`,
-computed in presheaves on schemes, is again an algebraic space (Stacks, Lemma 65.7.3 (02X2)), and
-so is the product `F ⨯ G` (Stacks, Lemma 65.7.1 (02X0)). Hence `IsAlgebraicSpace` is closed under
-finite limits of presheaves: the category `Spaces.AlgSpace` has finite limits, computed by Mathlib's
-`Limits.pullback` and `Limits.prod`, the inclusion `AlgSpace.toPresheaf` creates them, and the
-embedding `AlgSpace.ofScheme` of schemes preserves them. Fibre products of algebraic spaces are
-needed to base change morphisms of algebraic spaces, and so to define properties of morphisms of
-algebraic spaces and of algebraic stacks.
+For morphisms $`f : F \longrightarrow H` and $`g : G \longrightarrow H` of algebraic spaces, the
+fibre product $`F \times_H G`, computed in presheaves on schemes, is again an algebraic space
+(Stacks, Lemma 65.7.3 (02X2)), and so is the product $`F \times G` (Stacks, Lemma 65.7.1 (02X0)).
+Hence {forward_lean (ns := TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace)}`IsAlgebraicSpace` is
+closed under finite limits of presheaves: the category
+{name (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace)}`Spaces.AlgSpace` has finite limits,
+computed by Mathlib's {name (full := CategoryTheory.Limits.pullback)}`Limits.pullback` and
+{name (full := CategoryTheory.Limits.prod)}`Limits.prod`, the inclusion
+{name (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace.toPresheaf)}`AlgSpace.toPresheaf` creates
+them, and the embedding
+{name (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace.ofScheme)}`AlgSpace.ofScheme` of schemes
+preserves them. Fibre products of algebraic spaces are needed to base change morphisms of algebraic
+spaces, and so to define properties of morphisms of algebraic spaces and of algebraic stacks.
 
-The three conditions of `Spaces.IsAlgebraicSpace` are checked separately.
+The three conditions of
+{name (full := TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace)}`Spaces.IsAlgebraicSpace` are
+checked separately.
 
 * Sheaves are closed under limits.
-* If `F` and `G` have representable diagonal, so has `F ×_H G`, for any presheaf `H`. The relative
-  diagonal `G ⟶ G ×_H G` is representable by schemes
-  (`CategoryTheory.Functor.relativelyRepresentable.pullback_diagonal`). The projection
-  `F ×_H G ⟶ F` is a base change of `g`, so its relative diagonal is representable as well, and a
-  morphism `h_U ⟶ F ×_H G` is representable because its composite with the projection to `F` is.
-* For étale atlases `h_U ⟶ F` and `h_V ⟶ G`, the presheaf `h_U ×_H h_V` is represented by a
-  scheme `W` because `H` has representable diagonal (Stacks, Lemma 65.5.10 (025W)), and
-  `h_W ⟶ F ×_H G` is an étale atlas: up to isomorphism it is the map of fibre products induced by
-  the two atlases (`CategoryTheory.MorphismProperty.pullbackMap`), whose base changes are étale
-  and surjective.
+* If $`F` and $`G` have representable diagonal, so has $`F \times_H G`, for any presheaf $`H`. The
+  relative diagonal $`G \longrightarrow G \times_H G` is representable by schemes
+  ({name}`CategoryTheory.Functor.relativelyRepresentable.pullback_diagonal`). The projection
+  $`F \times_H G \longrightarrow F` is a base change of $`g`, so its relative diagonal is
+  representable as well, and a morphism $`h_U \longrightarrow F \times_H G` is representable because
+  its composite with the projection to $`F` is.
+* For étale atlases $`h_U \longrightarrow F` and $`h_V \longrightarrow G`, the presheaf
+  $`h_U \times_H h_V` is represented by a scheme $`W` because $`H` has representable diagonal
+  (Stacks, Lemma 65.5.10 (025W)), and $`h_W \longrightarrow F \times_H G` is an étale atlas: up to
+  isomorphism it is the map of fibre products induced by the two atlases
+  ({name}`CategoryTheory.MorphismProperty.pullbackMap`), whose base changes are étale and
+  surjective.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Spaces.RepresentableDiagonal.pullback`: a fibre product of presheaves
-  with representable diagonal has representable diagonal.
-* `TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.pullback_lift`: the scheme representing the fibre
-  product of two étale atlases over the base is an étale atlas of the fibre product.
-* `TauCeti.AlgebraicGeometry.Spaces.isAlgebraicSpace_pullback`: fibre products of algebraic spaces
-  are algebraic spaces; the base only needs to be an fppf sheaf with representable diagonal.
-* `TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.prod`: binary products of algebraic spaces
-  are algebraic spaces.
-* The instance `ObjectProperty.IsClosedUnderFiniteLimits IsAlgebraicSpace`, which gives
-  `Spaces.AlgSpace` finite limits preserved by `AlgSpace.toPresheaf`, and the instance
-  `CreatesFiniteLimits AlgSpace.toPresheaf`.
-* `TauCeti.AlgebraicGeometry.Spaces.AlgSpace.ofScheme_relativelyRepresentable`: every morphism
-  from the algebraic space of a scheme to an algebraic space is representable by schemes in the
-  category of algebraic spaces.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.RepresentableDiagonal.pullback`: a fibre product of
+  presheaves with representable diagonal has representable diagonal.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.pullback_lift`: the scheme representing the
+  fibre product of two étale atlases over the base is an étale atlas of the fibre product.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.isAlgebraicSpace_pullback`: fibre products of algebraic
+  spaces are algebraic spaces; the base only needs to be an fppf sheaf with representable diagonal.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.prod`: binary products of algebraic
+  spaces are algebraic spaces.
+* The instance
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Spaces)}`CategoryTheory.ObjectProperty.IsClosedUnderFiniteLimits IsAlgebraicSpace`,
+  which gives {name (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace)}`Spaces.AlgSpace` finite
+  limits preserved by
+  {name (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace.toPresheaf)}`AlgSpace.toPresheaf`, and
+  the instance
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Spaces)}`CategoryTheory.Limits.CreatesFiniteLimits AlgSpace.toPresheaf`.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.AlgSpace.ofScheme_relativelyRepresentable`: every
+  morphism from the algebraic space of a scheme to an algebraic space is representable by schemes in
+  the category of algebraic spaces.
 
 ## References
 
@@ -62,13 +78,19 @@ The three conditions of `Spaces.IsAlgebraicSpace` are checked separately.
 
 ## Attribution
 
-The proofs of `RepresentableDiagonal.pullback`, `EtaleAtlas.pullback_lift` and
-`isAlgebraicSpace_pullback` are adapted from David Roe's
-[Tau Ceti PR #48078](https://github.com/TauCetiProject/TauCeti/pull/48078) (branch
-`roadmap/isalgebraicspace-pullback-gqm-fix1` of `roed-math/TauCeti`). The finite-limit instances
-are adapted from Moritz Firsching's
-[Tau Ceti PR #42682](https://github.com/TauCetiProject/TauCeti/pull/42682) (branch
-`roadmap/isalgebraicspace-pullback-worker-60` of `mo271/TauCeti`).
+The proofs of
+{forward (full := TauCeti.AlgebraicGeometry.Spaces.RepresentableDiagonal.pullback)}`RepresentableDiagonal.pullback`,
+{forward (full := TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.pullback_lift)}`EtaleAtlas.pullback_lift`
+and
+{forward (full := TauCeti.AlgebraicGeometry.Spaces.isAlgebraicSpace_pullback)}`isAlgebraicSpace_pullback`
+are adapted from David Roe's [Tau Ceti PR
+#48078](https://github.com/TauCetiProject/TauCeti/pull/48078) (branch
+[roadmap/isalgebraicspace-pullback-gqm-fix1](https://github.com/roed-math/TauCeti/tree/roadmap/isalgebraicspace-pullback-gqm-fix1)
+of [roed-math/TauCeti](https://github.com/roed-math/TauCeti)). The finite-limit instances are
+adapted from Moritz Firsching's [Tau Ceti PR
+#42682](https://github.com/TauCetiProject/TauCeti/pull/42682) (branch
+[roadmap/isalgebraicspace-pullback-worker-60](https://github.com/mo271/TauCeti/tree/roadmap/isalgebraicspace-pullback-worker-60)
+of [mo271/TauCeti](https://github.com/mo271/TauCeti)).
 -/
 
 public section
@@ -83,8 +105,8 @@ universe u
 
 variable {F G H : SchemePresheaf.{u}}
 
-/-- A fibre product `F ×_H G` of presheaves on schemes with representable diagonal has
-representable diagonal, whatever the presheaf `H`. -/
+/-- A fibre product $`F \times_H G` of presheaves on schemes with representable diagonal has
+representable diagonal, whatever the presheaf {lean}`H`. -/
 theorem RepresentableDiagonal.pullback (hF : RepresentableDiagonal F)
     (hG : RepresentableDiagonal G) (f : F ⟶ H) (g : G ⟶ H) :
     RepresentableDiagonal (pullback f g) := by
@@ -100,10 +122,12 @@ theorem RepresentableDiagonal.pullback (hF : RepresentableDiagonal F)
     HasOfPostcompProperty.of_postcomp x (pullback.fst f g) hfst
       (hF.relativelyRepresentable (x ≫ pullback.fst f g))
 
-/-- **Étale atlases of a fibre product** (Stacks, Lemma 65.7.3 (02X2)). Let `a : h_U ⟶ F` and
-`b : h_V ⟶ G` be étale atlases and `f : F ⟶ H`, `g : G ⟶ H` morphisms of presheaves on schemes.
-If a scheme `W` with morphisms `p : h_W ⟶ h_U` and `q : h_W ⟶ h_V` represents the fibre product of
-`a ≫ f` and `b ≫ g`, then the induced morphism `h_W ⟶ F ×_H G` is an étale atlas. -/
+/-- *Étale atlases of a fibre product* (Stacks, Lemma 65.7.3 (02X2)). Let
+$`a : h_U \longrightarrow F` and $`b : h_V \longrightarrow G` be étale atlases and
+$`f : F \longrightarrow H`, $`g : G \longrightarrow H` morphisms of presheaves on schemes. If a
+scheme {lean}`W` with morphisms $`p : h_W \longrightarrow h_U` and $`q : h_W \longrightarrow h_V`
+represents the fibre product of $`a \gg f` and $`b \gg g`, then the induced morphism
+$`h_W \longrightarrow F \times_H G` is an étale atlas. -/
 theorem EtaleAtlas.pullback_lift {U V W : Scheme.{u}} {a : yoneda.obj U ⟶ F}
     {b : yoneda.obj V ⟶ G} (ha : EtaleAtlas a) (hb : EtaleAtlas b) {f : F ⟶ H} {g : G ⟶ H}
     {p : yoneda.obj W ⟶ yoneda.obj U} {q : yoneda.obj W ⟶ yoneda.obj V}
@@ -128,10 +152,10 @@ theorem EtaleAtlas.pullback_lift {U V W : Scheme.{u}} {a : yoneda.obj U ⟶ F}
   rw [hc]
   exact ⟨key _ ha.etale hb.etale, key _ ha.surjective hb.surjective⟩
 
-/-- **Fibre products of algebraic spaces are algebraic spaces** (Stacks, Lemma 65.7.3 (02X2)): for
-morphisms `f : F ⟶ H` and `g : G ⟶ H` from algebraic spaces to an fppf sheaf `H` with
-representable diagonal, for instance an algebraic space, the fibre product `F ×_H G` in
-presheaves on schemes is an algebraic space. -/
+/-- *Fibre products of algebraic spaces are algebraic spaces* (Stacks, Lemma 65.7.3 (02X2)): for
+morphisms $`f : F \longrightarrow H` and $`g : G \longrightarrow H` from algebraic spaces to an fppf
+sheaf {lean}`H` with representable diagonal, for instance an algebraic space, the fibre product
+$`F \times_H G` in presheaves on schemes is an algebraic space. -/
 @[stacks 02X2]
 theorem isAlgebraicSpace_pullback (hF : IsAlgebraicSpace F) (hG : IsAlgebraicSpace G)
     (hH : Presheaf.IsSheaf Scheme.fppfTopology H) (hH' : RepresentableDiagonal H) (f : F ⟶ H)
@@ -146,8 +170,8 @@ theorem isAlgebraicSpace_pullback (hF : IsAlgebraicSpace F) (hG : IsAlgebraicSpa
     exact ⟨W, _, ha.pullback_lift hb h⟩
 
 /-- Algebraic spaces are closed under fibre products of presheaves on schemes. Through Mathlib's
-instances for full subcategories, `Spaces.AlgSpace` has pullbacks, created by the inclusion
-`Spaces.AlgSpace.toPresheaf`. -/
+instances for full subcategories, {name}`Spaces.AlgSpace` has pullbacks, created by the inclusion
+{name}`Spaces.AlgSpace.toPresheaf`. -/
 instance : ObjectProperty.IsClosedUnderLimitsOfShape
     (IsAlgebraicSpace : ObjectProperty SchemePresheaf.{u}) WalkingCospan :=
   .mk' (by
@@ -165,8 +189,8 @@ instance : PreservesLimitsOfShape (Discrete PEmpty.{1}) AlgSpace.toPresheaf.{u} 
   preservesLimitsOfShape_pempty_of_preservesTerminal AlgSpace.toPresheaf.{u}
 
 /-- Algebraic spaces are closed under finite limits of presheaves on schemes: they contain the
-terminal presheaf and are closed under fibre products. In particular `Spaces.AlgSpace` has finite
-limits, preserved by `Spaces.AlgSpace.toPresheaf`. -/
+terminal presheaf and are closed under fibre products. In particular {name}`Spaces.AlgSpace` has
+finite limits, preserved by {name}`Spaces.AlgSpace.toPresheaf`. -/
 instance : ObjectProperty.IsClosedUnderFiniteLimits
     (IsAlgebraicSpace : ObjectProperty SchemePresheaf.{u}) where
   isClosedUnderLimitsOfShape J _ _ :=
@@ -175,7 +199,7 @@ instance : ObjectProperty.IsClosedUnderFiniteLimits
       preservesFiniteLimits_of_preservesTerminal_and_pullbacks AlgSpace.toPresheaf.{u}
     ObjectProperty.isClosedUnderLimitsOfShape_of_preservesLimitsOfShape_ι _ J
 
-/-- **Products of algebraic spaces are algebraic spaces** (Stacks, Lemma 65.7.1 (02X0)). -/
+/-- *Products of algebraic spaces are algebraic spaces* (Stacks, Lemma 65.7.1 (02X0)). -/
 @[stacks 02X0]
 theorem IsAlgebraicSpace.prod (hF : IsAlgebraicSpace F) (hG : IsAlgebraicSpace G) :
     IsAlgebraicSpace (F ⨯ G) :=
@@ -187,10 +211,11 @@ namespace AlgSpace
 noncomputable instance : CreatesFiniteLimits toPresheaf.{u} where
   createsFiniteLimits _ _ _ := inferInstance
 
-/-- Every morphism `f : h_U ⟶ F` from the algebraic space of a scheme to an algebraic space is
-representable by schemes in the category of algebraic spaces: for every morphism `h_V ⟶ F` from
-a scheme there is a scheme `W` such that `h_W` is the fibre product `h_U ×_F h_V` of algebraic
-spaces, with second projection induced by a morphism of schemes `W ⟶ V`. -/
+/-- Every morphism $`f : h_U \longrightarrow F` from the algebraic space of a scheme to an algebraic
+space is representable by schemes in the category of algebraic spaces: for every morphism
+$`h_V \longrightarrow F` from a scheme there is a scheme $`W` such that $`h_W` is the fibre product
+$`h_U \times_F h_V` of algebraic spaces, with second projection induced by a morphism of schemes
+$`W \longrightarrow V`. -/
 theorem ofScheme_relativelyRepresentable {U : Scheme.{u}} {F : AlgSpace.{u}}
     (f : ofScheme.obj U ⟶ F) : ofScheme.relativelyRepresentable f := by
   intro V g

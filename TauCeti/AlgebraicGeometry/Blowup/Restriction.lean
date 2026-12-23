@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.RingTheory.Regular.RegularSequence
 
+set_option doc.verso true
+
 /-!
 # Restricting a blowup away from its centre
 
@@ -20,8 +22,8 @@ from the closed subscheme defined by the ideal. No finite-generation hypothesis 
 This allows blowups with centre in a special fibre to preserve the complementary open,
 including its identification with the generic fibre.
 
-The proof uses the affine blowup calculation and the affine charts of relative `Proj`.
-It does not require a global universal property for the blowup.
+The proof uses the affine blowup calculation and the affine charts of relative
+$`\operatorname{Proj}`. It does not require a global universal property for the blowup.
 
 ## References
 
@@ -70,7 +72,7 @@ private theorem isIso_blowupToBase_restrict_of_le_affine {U V : X.Opens}
   · rw [I.blowupChart_blowupToBase hV, morphismRestrict_comp]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ hg hj
 
-/-- **A blowup is an isomorphism away from its centre.** For any ideal sheaf on any scheme,
+/-- *A blowup is an isomorphism away from its centre.* For any ideal sheaf on any scheme,
 the blowup restricts to an isomorphism over every open disjoint from the support of the
 ideal sheaf. In particular, neither finite type nor Noetherianity is required. -/
 theorem isIso_blowupToBase_restrict_of_disjoint_support {U : X.Opens}
@@ -115,8 +117,8 @@ theorem eq_comp_inv_blowupToBase_restrict_compl_support {Y : Scheme.{u}}
   have e := (asIso (I.blowupToBase ∣_ I.support.compl)).eq_comp_inv.mpr (H.lift_snd l g h)
   rw [← H.lift_fst l g h, e, Category.assoc, asIso_inv]
 
-/-- If an ideal sheaf `I` is regular of codimension zero, then the preimage of `V(I)ᶜ` under the
-blowup morphism is all of `Bl_I X`. -/
+/-- If an ideal sheaf {lean}`I` is regular of codimension zero, then the preimage of $`V(I)^c` under
+the blowup morphism is all of $`\operatorname{Bl}_I X`. -/
 theorem preimage_compl_support_blowupToBase_eq_top (hI : I.IsLocallyRegular 0) :
     I.blowupToBase ⁻¹ᵁ I.support.compl = ⊤ := by
   refine top_unique fun z _ ↦ ?_

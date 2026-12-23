@@ -8,27 +8,30 @@ module
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType
 public import TauCeti.Topology.NoetherianSpace.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the components of an affine group scheme
 
-An affine group scheme of finite type over a Noetherian commutative ring has finitely many
-connected components. This is the scheme-side form of the corresponding coordinate-ring fact:
-its structural morphism is locally of finite type over the Noetherian scheme `Spec R`, so its
+An affine group scheme of finite type over a Noetherian commutative ring has finitely many connected
+components. This is the scheme-side form of the corresponding coordinate-ring fact: its structural
+morphism is locally of finite type over the Noetherian scheme $`\operatorname{Spec} R`, so its
 source is locally Noetherian; affineness makes the source compact, hence Noetherian.
 
 ## Main declaration
 
-* `TauCeti.FiniteTypeAffineGroupSchemeCat.instFiniteConnectedComponents`: the connected
+* {forward}`TauCeti.FiniteTypeAffineGroupSchemeCat.instFiniteConnectedComponents`: the connected
   components of the underlying scheme form a finite type.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 2.a.
-* The Stacks Project, Tag 01T6, *Properties of schemes, more on morphisms*.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 2.a.
+* The Stacks Project, Tag 01T6, _Properties of schemes, more on morphisms_.
 
 This is the scheme-side finiteness prerequisite for the identity component and component group. The
-finite group scheme `π₀`, and its étaleness under smoothness hypotheses, are not treated here.
+finite group scheme $`\pi_0`, and its étaleness under smoothness hypotheses, are not treated here.
 -/
 
 public section

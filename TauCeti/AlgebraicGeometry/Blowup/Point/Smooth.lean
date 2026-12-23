@@ -14,16 +14,21 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal.Regular
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 
+set_option doc.verso true
+
 /-!
 # Smoothness of point blowups
 
 Blowing up a smooth scheme over a field at a separable closed point yields another smooth scheme of
 the same relative dimension. This is the closed-point specialization of
-`AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp`.
+{name}`AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp`.
 
 Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/Blowup/Smooth.lean` at commit
-`fbf24d0498f093cb364f38006b99a5182db89c71`.
+[QPainleve/AlgebraicGeometry/Blowup/Smooth.lean][Smooth] at commit
+[fbf24d0498f093cb364f38006b99a5182db89c71][QPainleve-fbf24d0].
+
+[Smooth]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Smooth.lean
+[QPainleve-fbf24d0]: https://github.com/q-painleve-lean/QPainleve/tree/fbf24d0498f093cb364f38006b99a5182db89c71
 -/
 
 public section
@@ -35,9 +40,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 universe u
 
-/-- The blowup of a smooth scheme of relative dimension `n` over a field at a separable closed
-point is smooth of relative dimension `n`. Separability is expressed by the étale residue-field
-morphism. -/
+/-- The blowup of a smooth scheme of relative dimension {lean}`n` over a field at a separable closed
+point is smooth of relative dimension {lean}`n`. Separability is expressed by the étale
+residue-field morphism. -/
 theorem smoothOfRelativeDimension_blowupToBase_comp_of_closedPoint
     {k : Type u} [Field k] {X : Scheme.{u}} {n : ℕ} (f : X ⟶ Spec (.of k))
     [SmoothOfRelativeDimension n f] {x : X} (hx : IsClosed {x})

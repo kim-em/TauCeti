@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
 import TauCeti.Algebra.MvPolynomial.Rename
 import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Coordinate hyperplanes and strata in affine space
 
@@ -33,7 +35,7 @@ section CoordHyperplane
 
 variable (S : Scheme.{u})
 
-/-- The coordinate hyperplane `V(x_i)` on affine space `𝔸(σ; S)` over `S`. -/
+/-- The coordinate hyperplane $`V(x_i)` on affine space {lean}`𝔸(σ; S)` over {lean}`S`. -/
 noncomputable def coordHyperplane {σ : Type u} (i : σ) : (𝔸(σ; S)).IdealSheafData :=
   Scheme.IdealSheafData.ofIdealTop (Ideal.span {AffineSpace.coord S i})
 
@@ -48,8 +50,8 @@ theorem comap_coordHyperplane_eq_ofIdealTop {S Y : Scheme.{u}} {σ : Type u} (i 
     (coordHyperplane S i).comap f = ofIdealTop (Ideal.span {f.appTop (coord S i)}) := by
   rw [coordHyperplane_def, comap_ofIdealTop, Ideal.map_span, Set.image_singleton]
 
-/-- Pulling back a coordinate hyperplane along base change `𝔸(σ; S) ⟶ 𝔸(σ; T)` gives the
-corresponding coordinate hyperplane over `S`. -/
+/-- Pulling back a coordinate hyperplane along base change {lean}`𝔸(σ; S) ⟶ 𝔸(σ; T)` gives the
+corresponding coordinate hyperplane over {lean}`S`. -/
 @[simp]
 theorem comap_coordHyperplane {T : Scheme.{u}} (f : S ⟶ T) {σ : Type u} (i : σ) :
     (coordHyperplane T i).comap (AffineSpace.map σ f) = coordHyperplane S i := by
@@ -61,8 +63,8 @@ section Stratum
 variable {σ : Type u} (J : Finset σ)
 
 open Classical in
-/-- The inclusion of the coordinate subspace `𝔸({i // i ∉ J}; S) ⟶ 𝔸(σ; S)` setting the
-coordinates in `J` to zero. -/
+/-- The inclusion of the coordinate subspace {lean}`𝔸({i // i ∉ J}; S) ⟶ 𝔸(σ; S)` setting the
+coordinates in {lean}`J` to zero. -/
 noncomputable def coordStratumι : 𝔸({i : σ // i ∉ J}; S) ⟶ 𝔸(σ; S) :=
   AffineSpace.homOfVector (𝔸({i : σ // i ∉ J}; S) ↘ S)
     (fun i ↦ if hi : i ∈ J then 0 else AffineSpace.coord S ⟨i, hi⟩)
@@ -73,7 +75,7 @@ theorem coordStratumι_over :
   AffineSpace.homOfVector_over _ _
 
 open Classical in
-/-- The inclusion pulls back the coordinates in `J` to zero and preserves the others. -/
+/-- The inclusion pulls back the coordinates in {lean}`J` to zero and preserves the others. -/
 @[simp]
 theorem coordStratumι_appTop_coord (i : σ) :
     (coordStratumι S J).appTop (AffineSpace.coord S i) =
@@ -151,9 +153,9 @@ theorem ker_coordStratumι :
   -- The images of the polynomial generators under the section map are the standard coordinates.
   exact ofIdealTop_span_coord_eq_iSup S J
 
-/-- **Coordinate strata are smaller affine spaces.** The closed subscheme cut out by the
-coordinate hyperplanes `V(x_i)` for `i ∈ J` in `𝔸(σ; S)` is isomorphic over `S` to
-`𝔸({i : σ // i ∉ J}; S)`. -/
+/-- *Coordinate strata are smaller affine spaces.* The closed subscheme cut out by the
+coordinate hyperplanes $`V(x_i)` for $`i \in J` in {lean}`𝔸(σ; S)` is isomorphic over {lean}`S` to
+{lean}`𝔸({i : σ // i ∉ J}; S)`. -/
 noncomputable def coordStratumIso :
     (⨆ i ∈ J, coordHyperplane S i).subscheme ≅ 𝔸({i : σ // i ∉ J}; S) :=
   let hker : (coordStratumι S J).ker = (⨆ i ∈ J, coordHyperplane S i).subschemeι.ker :=
@@ -172,7 +174,7 @@ theorem coordStratumIso_inv_subschemeι :
   rw [← cancel_epi (coordStratumIso S J).hom, Iso.hom_inv_id_assoc]
   rw [coordStratumIso, asIso_hom, IsClosedImmersion.lift_fac]
 
-/-- The stratum isomorphism is compatible with the structure morphisms to `S`. -/
+/-- The stratum isomorphism is compatible with the structure morphisms to {lean}`S`. -/
 -- Not `@[simp]`: with the instance `Scheme.IdealSheafData.instOverSubscheme`,
 -- `CategoryTheory.comp_over` already rewrites both sides to the structure morphism of the stratum.
 @[reassoc]
@@ -181,8 +183,8 @@ theorem coordStratumIso_hom_over :
       (⨆ i ∈ J, coordHyperplane S i).subschemeι ≫ 𝔸(σ; S) ↘ S := by
   rw [← coordStratumι_over S J, ← coordStratumIso_inv_subschemeι_assoc, Iso.hom_inv_id_assoc]
 
-/-- The intersection of `#J` coordinate hyperplanes in finite-dimensional affine space is smooth
-over the base of relative dimension `Fintype.card σ - #J`. -/
+/-- The intersection of {lean}`J.card` coordinate hyperplanes in finite-dimensional affine space is
+smooth over the base of relative dimension {lean}`Fintype.card σ - J.card`. -/
 theorem smoothOfRelativeDimension_coordStratum [Fintype σ] :
     SmoothOfRelativeDimension (Fintype.card σ - J.card)
       ((⨆ i ∈ J, coordHyperplane S i).subschemeι ≫ 𝔸(σ; S) ↘ S) := by

@@ -12,35 +12,42 @@ import TauCeti.AlgebraicGeometry.Fibers.Dimension.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Over
 import TauCeti.AlgebraicGeometry.ResidueDegree
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of principal cycles along morphisms with positive-dimensional fibres
 
-Let `f : X ⟶ Y` be a proper dominant morphism of integral schemes, with `Y` locally of finite type
-over a field `k`, and with `Y` of smaller dimension than `X`. Then for a nonzero rational function
-`r` on `X`, the pushforward of its principal cycle along `f`, with residue-degree weights,
-vanishes: `f_* div(r) = 0` (`AlgebraicGeometry.Scheme.Hom.map_height_div_eq_zero`; Fulton,
-*Intersection Theory*, Proposition 1.4(a)). Together with
-`AlgebraicGeometry.Scheme.Hom.map_height_div_eq_div_norm`, the case of equal dimensions, this
-computes the pushforward of every principal cycle along a proper dominant morphism.
+Let $`f : X \longrightarrow Y` be a proper dominant morphism of integral schemes, with $`Y` locally
+of finite type over a field $`k`, and with $`Y` of smaller dimension than $`X`. Then for a nonzero
+rational function $`r` on $`X`, the pushforward of its principal cycle along $`f`, with
+residue-degree weights, vanishes: $`f_* \operatorname{div}(r) = 0`
+({forward}`AlgebraicGeometry.Scheme.Hom.map_height_div_eq_zero`; Fulton, _Intersection Theory_,
+Proposition 1.4(a)). Together with
+{name (scope := "TauCeti.AlgebraicGeometry.AlgebraicCycle.Principal.Norm")}`AlgebraicGeometry.Scheme.Hom.map_height_div_eq_div_norm`,
+the case of equal dimensions, this computes the pushforward of every principal cycle along a proper
+dominant morphism.
 
-The cycle `div(r)` lives on the points of codimension one of `X`, of dimension `dim X - 1`, and
-the pushforward with residue-degree weights only sees the points whose closure has the dimension
-of the closure of their image. Hence `f_* div(r)` vanishes when `dim Y < dim X - 1`, and when
-`dim Y = dim X - 1` it is a multiple of the generic point `η` of `Y`. Its coefficient at `η` is
-read on the fibre `X_η = f⁻¹(η)` over the function field `κ(η)` of `Y`
-(`AlgebraicGeometry.Scheme.Hom.map_height_div_apply_genericPoint`): this fibre is integral, has
-the local rings of `X` (`AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_fiberι`), so the orders of
-`r` on it are those on `X`, and the residue degrees over `κ(η)` are those of `f`. Thus the
-coefficient is the degree of the principal cycle of `r` on `X_η`, a proper integral curve over
-`κ(η)`, which vanishes by `TauCeti.AlgebraicGeometry.AlgebraicCycle.degree_div`.
+The cycle $`\operatorname{div}(r)` lives on the points of codimension one of $`X`, of dimension
+$`\dim X - 1`, and the pushforward with residue-degree weights only sees the points whose closure
+has the dimension of the closure of their image. Hence $`f_* \operatorname{div}(r)` vanishes when
+$`\dim Y < \dim X - 1`, and when $`\dim Y = \dim X - 1` it is a multiple of the generic point
+$`\eta` of $`Y`. Its coefficient at $`\eta` is read on the fibre $`X_{\eta} = f^{-1}(\eta)` over the
+function field $`\kappa(\eta)` of $`Y`
+({forward}`AlgebraicGeometry.Scheme.Hom.map_height_div_apply_genericPoint`): this fibre is integral,
+has the local rings of $`X` ({name}`AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_fiberι`), so the
+orders of $`r` on it are those on $`X`, and the residue degrees over $`\kappa(\eta)` are those of
+$`f`. Thus the coefficient is the degree of the principal cycle of $`r` on $`X_{\eta}`, a proper
+integral curve over $`\kappa(\eta)`, which vanishes by
+{name}`TauCeti.AlgebraicGeometry.AlgebraicCycle.degree_div`.
 
 This is the identity that makes proper pushforward of cycles compatible with rational equivalence
 along morphisms that contract the supporting subvarieties.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed. (1998), Proposition 1.4(a).
+* W. Fulton, _Intersection Theory_, 2nd ed. (1998), Proposition 1.4(a).
 * The Stacks Project, Section 42.20, [Tag 02S0](https://stacks.math.columbia.edu/tag/02S0).
 -/
 
@@ -59,11 +66,11 @@ variable {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
 
 variable (k : Type u) [Field k] [Y.Over (Spec (.of k))] [LocallyOfFiniteType (Y ↘ Spec (.of k))]
 
-/-- **The pushforward of a principal cycle at the generic point.** Let `f : X ⟶ Y` be a
-quasi-compact dominant morphism locally of finite type of integral schemes, with `Y` locally of
-finite type over a field. The coefficient at the generic point `η` of `Y` of the pushforward of
-`div r` with residue-degree weights is the degree over `κ(η)` of the principal cycle of `r` on
-the fibre `X_η`. -/
+/-- *The pushforward of a principal cycle at the generic point.* Let $`f : X \longrightarrow Y` be a
+quasi-compact dominant morphism locally of finite type of integral schemes, with {lean}`Y` locally
+of finite type over a field. The coefficient at the generic point $`\eta` of {lean}`Y` of the
+pushforward of $`\operatorname{div}(r)` with residue-degree weights is the degree over
+$`\kappa(\eta)` of the principal cycle of {lean}`r` on the fibre $`X_{\eta}`. -/
 theorem map_height_div_apply_genericPoint (f : X ⟶ Y) [QuasiCompact f] [LocallyOfFiniteType f]
     [IsDominant f] (r : X.functionFieldˣ) :
     haveI := LocallyOfFiniteType.isLocallyNoetherian (f ≫ Y ↘ Spec (.of k))
@@ -86,10 +93,10 @@ theorem map_height_div_apply_genericPoint (f : X ⟶ Y) [QuasiCompact f] [Locall
     RingHom.coe_toMonoidHom, nsmul_eq_mul]
   rw [ord_functionFieldMap_of_isIso_stalkMap, hdeg, mul_comm]
 
-/-- Away from the case of a relative curve, the coefficient at a point `y` of the pushforward of a
-principal cycle along a morphism to a scheme of smaller dimension vanishes: a point `x` over `y`
-contributing to it has codimension one and the dimension of `y`, which forces `y` to be the
-generic point of `Y` and `dim X = dim Y + 1`. -/
+/-- Away from the case of a relative curve, the coefficient at a point {lean}`y` of the pushforward
+of a principal cycle along a morphism to a scheme of smaller dimension vanishes: a point $`x` over
+{lean}`y` contributing to it has codimension one and the dimension of {lean}`y`, which forces
+{lean}`y` to be the generic point of {lean}`Y` and $`\dim X = \dim Y + 1`. -/
 private lemma map_height_div_apply_eq_zero (f : X ⟶ Y) [QuasiCompact f] [LocallyOfFiniteType f]
     (hdim : topologicalKrullDim Y < topologicalKrullDim X) (r : X.functionFieldˣ) {y : Y}
     (hy : ¬(y = genericPoint Y ∧ topologicalKrullDim X = topologicalKrullDim Y + 1)) :
@@ -123,11 +130,11 @@ private lemma map_height_div_apply_eq_zero (f : X ⟶ Y) [QuasiCompact f] [Local
   rw [← TauCeti.AlgebraicGeometry.Scheme.isMax_iff_eq_genericPoint, ← coheight_eq_zero, hc',
     Nat.cast_zero]
 
-/-- **Pushforward of a principal cycle along a morphism with positive-dimensional fibres**
-(Fulton, *Intersection Theory*, Proposition 1.4(a)). Let `f : X ⟶ Y` be a proper dominant morphism
-of integral schemes, with `Y` locally of finite type over a field and of smaller dimension than
-`X`. For a nonzero rational function `r` on `X`, the pushforward of `div r` with residue-degree
-weights vanishes. -/
+/-- *Pushforward of a principal cycle along a morphism with positive-dimensional fibres* (Fulton,
+_Intersection Theory_, Proposition 1.4(a)). Let $`f : X \longrightarrow Y` be a proper dominant
+morphism of integral schemes, with {lean}`Y` locally of finite type over a field and of smaller
+dimension than {lean}`X`. For a nonzero rational function {lean}`r` on {lean}`X`, the pushforward of
+$`\operatorname{div}(r)` with residue-degree weights vanishes. -/
 theorem map_height_div_eq_zero (f : X ⟶ Y) [IsProper f] [IsDominant f]
     (hdim : topologicalKrullDim Y < topologicalKrullDim X) (r : X.functionFieldˣ) :
     haveI := LocallyOfFiniteType.isLocallyNoetherian (f ≫ Y ↘ Spec (.of k))

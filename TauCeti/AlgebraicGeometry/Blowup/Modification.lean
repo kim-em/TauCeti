@@ -13,41 +13,48 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Integral
 import TauCeti.RingTheory.Polynomial.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blowups are modifications
 
-Let `I` be an ideal sheaf on a scheme `X` whose support `V(I)` has empty interior. The open
-complement `X ∖ V(I)` is then dense in `X`, the blowup `Bl_I X ⟶ X` is an isomorphism over it
-(`AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_compl_support`), and its
+Let $`I` be an ideal sheaf on a scheme $`X` whose support $`V(I)` has empty interior. The open
+complement $`X \setminus V(I)` is then dense in $`X`, the blowup $`\operatorname{Bl}_I X \to X` is
+an isomorphism over it
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_compl_support`), and its
 preimage is the complement of the exceptional divisor, an effective Cartier divisor
-(`AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`). The complement
-of an effective Cartier divisor is dense
-(`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.dense_support_compl`). So `X ∖ V(I)`
-is a modification witness for the blowup (`IdealSheafData.witness_blowupToBase`), and when `I` is
-of finite type on affines, so that the blowup is proper, the blowup is a modification
-(`IdealSheafData.isModification_blowupToBase`). Its centre lies in `V(I)`.
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`). The
+complement of an effective Cartier divisor is dense
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.dense_support_compl`). So
+$`X \setminus V(I)` is a modification witness for the blowup
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.witness_blowupToBase)}`IdealSheafData.witness_blowupToBase`),
+and when $`I` is of finite type on affines, so that the blowup is proper, the blowup is a
+modification
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isModification_blowupToBase)}`IdealSheafData.isModification_blowupToBase`).
+Its centre lies in $`V(I)`.
 
-On an irreducible scheme the interior condition says only that `V(I)` is not everything
-(`IdealSheafData.isModification_blowupToBase_of_irreducibleSpace`).
+On an irreducible scheme the interior condition says only that $`V(I)` is not everything
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isModification_blowupToBase_of_irreducibleSpace)}`IdealSheafData.isModification_blowupToBase_of_irreducibleSpace`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.witness_blowupToBase`: the complement of `V(I)` is a
-  modification witness for the blowup.
-* `AlgebraicGeometry.Scheme.IdealSheafData.isModification_blowupToBase`: the blowup along an ideal
-  sheaf of finite type whose support has empty interior is a modification.
-* `AlgebraicGeometry.Scheme.IdealSheafData.centre_blowupToBase_subset`: its centre lies in the
-  support of `I`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_blowup`: the blowup of an integral scheme
-  along an ideal sheaf whose support is not everything is integral.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.witness_blowupToBase`: the complement of $`V(I)`
+  is a modification witness for the blowup.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isModification_blowupToBase`: the blowup along
+  an ideal sheaf of finite type whose support has empty interior is a modification.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.centre_blowupToBase_subset`: its centre lies in
+  the support of $`I`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_blowup`: the blowup of an integral
+  scheme along an ideal sheaf whose support is not everything is integral.
 
 ## References
 
 * [Stacks Project, Definition 29.52.11](https://stacks.math.columbia.edu/tag/0AAZ).
-* `AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_blowup` adapts
-  `QPainleve/AlgebraicGeometry/Blowup/Integral.lean` of
-  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_blowup` adapts
+  [QPainleve/AlgebraicGeometry/Blowup/Integral.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/Blowup/Integral.lean)
+  of [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
 public section
@@ -64,9 +71,10 @@ namespace Scheme.IdealSheafData
 
 variable {I : X.IdealSheafData}
 
-/-- **The complement of the support of `I` is a modification witness for the blowup.** If the
-support of `I` has empty interior, then its open complement is dense, the blowup is an isomorphism
-over it, and its preimage, the complement of the exceptional divisor, is dense in the blowup. -/
+/-- *The complement of the support of {lean}`I` is a modification witness for the blowup.* If the
+support of {lean}`I` has empty interior, then its open complement is dense, the blowup is an
+isomorphism over it, and its preimage, the complement of the exceptional divisor, is dense in the
+blowup. -/
 theorem witness_blowupToBase (hI : interior (I.support : Set X) = ∅) :
     IsModification.Witness I.blowupToBase I.support.compl where
   dense := by
@@ -77,14 +85,15 @@ theorem witness_blowupToBase (hI : interior (I.support : Set X) = ∅) :
     exact I.isEffectiveCartier_comap_blowupToBase.dense_support_compl
   isIso := inferInstance
 
-/-- **Blowups are modifications.** The blowup of `X` along an ideal sheaf `I` that is finitely
-generated on every affine open, and whose support has empty interior, is a modification of `X`. -/
+/-- *Blowups are modifications.* The blowup of {lean}`X` along an ideal sheaf {lean}`I` that is
+finitely generated on every affine open, and whose support has empty interior, is a modification of
+{lean}`X`. -/
 theorem isModification_blowupToBase (hI : ∀ U : X.affineOpens, (I.ideal U).FG)
     (hint : interior (I.support : Set X) = ∅) : IsModification I.blowupToBase :=
   have := I.isProper_blowupToBase hI
   IsModification.of_witness _ (witness_blowupToBase hint)
 
-/-- The centre of the blowup lies in the support of `I`. -/
+/-- The centre of the blowup lies in the support of {lean}`I`. -/
 theorem centre_blowupToBase_subset : I.blowupToBase.centre ⊆ I.support := by
   intro x hx
   by_contra hxI
@@ -100,7 +109,7 @@ theorem isModification_blowupToBase_of_irreducibleSpace [IrreducibleSpace X]
   simpa using I.support.isClosed.dense_iff.1
     ((isOpen_interior.dense ⟨x, hx⟩).mono interior_subset)
 
-/-- **Blowups of integral schemes are integral.** The blowup of an integral scheme along an ideal
+/-- *Blowups of integral schemes are integral.* The blowup of an integral scheme along an ideal
 sheaf whose support is not everything is integral. -/
 theorem isIntegral_blowup [IsIntegral X] (hI : I.support ≠ ⊤) : IsIntegral I.blowup := by
   have hU : Nonempty I.support.compl := by

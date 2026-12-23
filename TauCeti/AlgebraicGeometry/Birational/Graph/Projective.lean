@@ -8,18 +8,21 @@ module
 public import TauCeti.AlgebraicGeometry.Birational.Graph.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Products
 
+set_option doc.verso true
+
 /-!
 # Projectivity of the graph of a rational map
 
-The graph of a rational map over `Spec R` between projective `R`-schemes is projective over `R`
-when the source is reduced. Its structure morphism is the first projection followed by the
-structure morphism of the source. In particular, the graph of a rational map between projective
-varieties is a projective variety, using `RationalMap.isIntegral_graph`.
+The graph of a rational map over $`\operatorname{Spec} R` between projective $`R`-schemes is
+projective over $`R` when the source is reduced. Its structure morphism is the first projection
+followed by the structure morphism of the source. In particular, the graph of a rational map between
+projective varieties is a projective variety, using
+{name (full := AlgebraicGeometry.Scheme.RationalMap.isIntegral_graph)}`RationalMap.isIntegral_graph`.
 
-The absolute graph `RationalMap.graph` is identified with the closure of the graph of a
-representative in the relative product. The latter is a closed subscheme of a projective scheme.
-This supplies a projective scheme on which to evaluate intersection numbers of classes pulled
-back from either factor.
+The absolute graph {name (full := AlgebraicGeometry.Scheme.RationalMap.graph)}`RationalMap.graph` is
+identified with the closure of the graph of a representative in the relative product. The latter is
+a closed subscheme of a projective scheme. This supplies a projective scheme on which to evaluate
+intersection numbers of classes pulled back from either factor.
 -/
 
 public section

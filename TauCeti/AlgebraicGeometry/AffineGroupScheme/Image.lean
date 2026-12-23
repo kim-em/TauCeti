@@ -8,39 +8,45 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme-theoretic images of affine group morphisms
 
-For a morphism `f : H ⟶ K` of commutative Hopf algebras over a field, the represented affine
-group morphism runs from `Spec K` to `Spec H`. Its coordinate image is the quotient
+For a morphism $`f : H \longrightarrow K` of commutative Hopf algebras over a field, the represented
+affine group morphism runs from $`\operatorname{Spec} K` to $`\operatorname{Spec} H`. Its coordinate
+image is the quotient
 
-```text
+```
 H ⟶ H / ker(f) ⟶ K.
 ```
 
-This file identifies `Spec (H / ker(f))` with Mathlib's scheme-theoretic image of `Spec K ⟶ Spec H`.
-The isomorphism carries both maps in the Hopf image factorization to the canonical closed immersion
-and source factor of the scheme-theoretic image. Thus the coordinate construction can be used as an
-actual closed subgroup scheme, rather than merely as an analogous quotient.
+This file identifies $`\operatorname{Spec} (H / \ker(f))` with Mathlib's scheme-theoretic image of
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H`. The isomorphism carries both maps in
+the Hopf image factorization to the canonical closed immersion and source factor of the
+scheme-theoretic image. Thus the coordinate construction can be used as an actual closed subgroup
+scheme, rather than merely as an analogous quotient.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.specTargetImageIdeal_hopfSpec_map`: the scheme-theoretic image ideal is
-  the kernel Hopf ideal's underlying ideal.
-* `TauCeti.CommHopfAlgCat.specTargetImageIsoImage`: the scheme-theoretic image coordinate ring is
-  the quotient-by-kernel Hopf image.
-* `TauCeti.CommHopfAlgCat.hopfSpecImageSchemeIso`: the corresponding isomorphism of schemes.
-* `TauCeti.CommHopfAlgCat.hopfSpecImageSchemeIso_hom_comp_specTargetImageRingHom` and
-  `TauCeti.CommHopfAlgCat.hopfSpec_imageι_comp_hopfSpecImageSchemeIso_hom`: compatibility with
-  the two image factorizations.
+* {forward}`TauCeti.CommHopfAlgCat.specTargetImageIdeal_hopfSpec_map`: the scheme-theoretic image
+  ideal is the kernel Hopf ideal's underlying ideal.
+* {forward}`TauCeti.CommHopfAlgCat.specTargetImageIsoImage`: the scheme-theoretic image coordinate
+  ring is the quotient-by-kernel Hopf image.
+* {forward}`TauCeti.CommHopfAlgCat.hopfSpecImageSchemeIso`: the corresponding isomorphism of
+  schemes.
+* {forward}`TauCeti.CommHopfAlgCat.hopfSpecImageSchemeIso_hom_comp_specTargetImageRingHom` and
+  {forward}`TauCeti.CommHopfAlgCat.hopfSpec_imageι_comp_hopfSpecImageSchemeIso_hom`: compatibility
+  with the two image factorizations.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15--16.
-* `Mathlib.AlgebraicGeometry.AffineScheme`: `specTargetImageIdeal`, `specTargetImage`, and their
-  canonical factorization.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15--16.
+* {module}`Mathlib.AlgebraicGeometry.AffineScheme`: {name}`AlgebraicGeometry.specTargetImageIdeal`,
+  {name}`AlgebraicGeometry.specTargetImage`, and their canonical factorization.
 -/
 
 public section
@@ -59,7 +65,10 @@ variable {k : Type u} [Field k]
 variable {H K : _root_.CommHopfAlgCat.{u} k}
 
 /-- After identifying the source and target Hopf spectra with ordinary spectra, the underlying
-scheme map of `hopfSpec.map f.op` is `Spec.map f`. -/
+scheme map of the image of $`f` under the functor
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` is
+{name (full := AlgebraicGeometry.Spec.map)}`Spec.map` of $`f`.
+-/
 theorem hopfSpec_map_left_comp_eqToHom (f : H ⟶ K) :
     ((hopfSpec (CommRingCat.of k)).map f.op).hom.hom.left ≫
         eqToHom (hopfSpec_obj_X_left k H) =

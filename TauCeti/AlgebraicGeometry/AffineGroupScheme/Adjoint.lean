@@ -8,36 +8,40 @@ module
 import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.Adjoint.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Semisimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint semisimple affine group schemes
 
-A semisimple affine group scheme over a field is **adjoint** when its scheme-theoretic center is
-trivial.  This file transports the Hopf-coordinate property
-`adjointSemisimpleCommHopfAlgProperty` across the anti-equivalence between semisimple finite-type
-commutative Hopf algebras and semisimple affine group schemes.
+A semisimple affine group scheme over a field is *adjoint* when its scheme-theoretic center is
+trivial. This file transports the Hopf-coordinate property
+{forward_lean (ns := TauCeti.adjointSemisimpleCommHopfAlgCatOpEquivAdjointSemisimpleAffineGroupSchemeCat)}`adjointSemisimpleCommHopfAlgProperty`
+across the anti-equivalence between semisimple finite-type commutative Hopf algebras and semisimple
+affine group schemes.
 
 The coordinate characterization says that the Hopf ideal defining the center is the augmentation
-ideal defining the identity subgroup.  By
-`adjointSemisimpleCommHopfAlgProperty_iff_forall_isCentralPoint_eq_one`, this is equivalently the
-all-value-algebras statement that every universally central point is the identity.  In
-particular, adjointness here detects infinitesimal centers and is stronger than triviality of the
-center on points over the ground field alone.
+ideal defining the identity subgroup. By
+{name (full := TauCeti.adjointSemisimpleCommHopfAlgProperty_iff_forall_isCentralPoint_eq_one)}`adjointSemisimpleCommHopfAlgProperty_iff_forall_isCentralPoint_eq_one`,
+this is equivalently the all-value-algebras statement that every universally central point is the
+identity. In particular, adjointness here detects infinitesimal centers and is stronger than
+triviality of the center on points over the ground field alone.
 
 ## Main declarations
 
-* `TauCeti.adjointSemisimpleAffineGroupSchemeProperty`: adjointness for semisimple affine group
-  schemes over a field.
-* `TauCeti.AdjointSemisimpleAffineGroupSchemeCat`: the corresponding full subcategory.
-* `TauCeti.adjointSemisimpleAffineGroupSchemeProperty_iff`: the coordinate-Hopf
+* {forward}`TauCeti.adjointSemisimpleAffineGroupSchemeProperty`: adjointness for semisimple affine
+  group schemes over a field.
+* {forward}`TauCeti.AdjointSemisimpleAffineGroupSchemeCat`: the corresponding full subcategory.
+* {forward}`TauCeti.adjointSemisimpleAffineGroupSchemeProperty_iff`: the coordinate-Hopf
   characterization.
-* `TauCeti.adjointSemisimpleCommHopfAlgCatOpEquivAdjointSemisimpleAffineGroupSchemeCat`: the
-  restricted anti-equivalence between the coordinate and scheme models.
+* {forward}`TauCeti.adjointSemisimpleCommHopfAlgCatOpEquivAdjointSemisimpleAffineGroupSchemeCat`:
+  the restricted anti-equivalence between the coordinate and scheme models.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.k and 21.4.
-* T. A. Springer, *Linear Algebraic Groups*, §9.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.k and 21.4.
+* T. A. Springer, _Linear Algebraic Groups_, §9.6.
 
 This is the definition-level interface for adjoint forms. The represented quotient by the center,
 its adjointness, and the classification of adjoint forms are not treated here.
@@ -57,7 +61,7 @@ variable {k : Type u} [Field k]
 
 It is transported from the condition that the center defining ideal of the coordinate Hopf
 algebra is its augmentation ideal.  The ambient object is already semisimple by belonging to
-`SemisimpleAffineGroupSchemeCat k`. -/
+{lean}`SemisimpleAffineGroupSchemeCat k`. -/
 def adjointSemisimpleAffineGroupSchemeProperty (k : Type u) [Field k] :
     ObjectProperty (SemisimpleAffineGroupSchemeCat k) :=
   (adjointSemisimpleCommHopfAlgProperty k).op.inverseImage
@@ -83,8 +87,8 @@ instance (k : Type u) [Field k] :
 abbrev AdjointSemisimpleAffineGroupSchemeCat (k : Type u) [Field k] :=
   (adjointSemisimpleAffineGroupSchemeProperty k).FullSubcategory
 
-/-- Pulling adjointness on semisimple affine group schemes back along `Spec` recovers adjointness
-of semisimple commutative Hopf algebras. -/
+/-- Pulling adjointness on semisimple affine group schemes back along $`\operatorname{Spec}`
+recovers adjointness of semisimple commutative Hopf algebras. -/
 theorem adjointSemisimpleAffineGroupSchemeProperty_inverseImage
     (k : Type u) [Field k] :
     (adjointSemisimpleAffineGroupSchemeProperty k).inverseImage
@@ -93,8 +97,8 @@ theorem adjointSemisimpleAffineGroupSchemeProperty_inverseImage
   unfold adjointSemisimpleAffineGroupSchemeProperty
   exact ObjectProperty.inverseImage_functor_inverseImage_inverse _ _
 
-/-- `Spec` restricts to an anti-equivalence from adjoint semisimple finite-type commutative Hopf
-algebras to adjoint semisimple affine group schemes. -/
+/-- $`\operatorname{Spec}` restricts to an anti-equivalence from adjoint semisimple finite-type
+commutative Hopf algebras to adjoint semisimple affine group schemes. -/
 noncomputable def adjointSemisimpleCommHopfAlgCatOpEquivAdjointSemisimpleAffineGroupSchemeCat
     (k : Type u) [Field k] :
     (AdjointSemisimpleCommHopfAlgCat.{u} k)ᵒᵖ ≌

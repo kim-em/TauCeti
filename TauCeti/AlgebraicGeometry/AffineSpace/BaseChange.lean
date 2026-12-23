@@ -8,12 +8,15 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
 
+set_option doc.verso true
+
 /-!
 # Polynomial coordinates on base changes of affine space
 
-For `g : T ⟶ S`, the polynomial coordinate map identifies the global functions on
-`T ×_S 𝔸(n; S)` with `Γ(T)[n]` when `T` is affine. Its constants, coordinates and naturality
-laws use the first projection to `T`, as in the functor of ideal sheaves on base changes.
+For $`g : T \longrightarrow S`, the polynomial coordinate map identifies the global functions on
+$`T \times_S \mathbb{A}(n; S)` with $`\Gamma(T)[n]` when $`T` is affine. Its constants, coordinates
+and naturality laws use the first projection to $`T`, as in the functor of ideal sheaves on base
+changes.
 -/
 
 public section
@@ -32,7 +35,7 @@ variable (n : Type u) {S T : Scheme.{u}}
 instance (g : T ⟶ S) [UniversallyClosed g] : UniversallyClosed (map n g) :=
   MorphismProperty.of_isPullback (isPullback_map g).flip inferInstance
 
-/-- The polynomial coordinate map of `T ×_S 𝔸(n; S)` over `T`. -/
+/-- The polynomial coordinate map of $`T \times_S \mathbb{A}(n; S)` over {lean}`T`. -/
 def toΓBaseChange (g : T ⟶ S) :
     MvPolynomial n Γ(T, ⊤) →+* Γ(pullback g (𝔸(n; S) ↘ S), ⊤) :=
   eval₂Hom (pullback.fst g (𝔸(n; S) ↘ S)).appTop.hom

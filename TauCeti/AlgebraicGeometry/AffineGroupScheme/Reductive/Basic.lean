@@ -9,6 +9,9 @@ import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Connected
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductive affine group schemes
@@ -18,32 +21,34 @@ schemes of finite type over a field. The coordinate-ring predicate says that the
 and geometrically connected and that its geometric fibre has no nontrivial connected normal
 smooth unipotent closed subgroup.
 
-The resulting full subcategory is anti-equivalent to reductive finite-type commutative Hopf
-algebras (`ReductiveCommHopfAlgCat`). This synchronizes the coordinate-ring and scheme models of
-reductive groups. Smoothness is part of the transported predicate, while finite type is enforced
-by the ambient category rather than baked into a monolithic notion of algebraic group.
+The resulting full subcategory is anti-equivalent to reductive finite-type commutative Hopf algebras
+({forward_lean (ns := TauCeti.reductiveCommHopfAlgCatOpEquivReductiveAffineGroupSchemeCat)}`ReductiveCommHopfAlgCat`).
+This synchronizes the coordinate-ring and scheme models of reductive groups. Smoothness is part of
+the transported predicate, while finite type is enforced by the ambient category rather than baked
+into a monolithic notion of algebraic group.
 
 ## Main declarations
 
-* `TauCeti.reductiveAffineGroupSchemeProperty`: reductivity for finite-type affine group schemes
-  over a field.
-* `TauCeti.reductiveAffineGroupSchemeProperty_iff`: its coordinate-ring characterization.
-* `TauCeti.ReductiveAffineGroupSchemeCat`: the corresponding full subcategory.
-* `TauCeti.smooth_of_reductiveAffineGroupSchemeProperty` and
-  `TauCeti.geometricallyConnected_of_reductiveAffineGroupSchemeProperty`: structural properties
-  of reductive affine group schemes, with corresponding instances on the bundled category.
-* `TauCeti.reductiveCommHopfAlgCatOpEquivReductiveAffineGroupSchemeCat`: the restricted affine
-  Hopf/group-scheme anti-equivalence.
-* `TauCeti.reductiveCommHopfAlgCatOpEquivReductiveAffineGroupSchemeCat.functorCompιIso`: its
-  `hopfSpec` computation interface.
+* {forward}`TauCeti.reductiveAffineGroupSchemeProperty`: reductivity for finite-type affine group
+  schemes over a field.
+* {forward}`TauCeti.reductiveAffineGroupSchemeProperty_iff`: its coordinate-ring characterization.
+* {forward}`TauCeti.ReductiveAffineGroupSchemeCat`: the corresponding full subcategory.
+* {forward}`TauCeti.smooth_of_reductiveAffineGroupSchemeProperty` and
+  {forward}`TauCeti.geometricallyConnected_of_reductiveAffineGroupSchemeProperty`: structural
+  properties of reductive affine group schemes, with corresponding instances on the bundled
+  category.
+* {forward}`TauCeti.reductiveCommHopfAlgCatOpEquivReductiveAffineGroupSchemeCat`: the restricted
+  affine Hopf/group-scheme anti-equivalence.
+* {forward}`TauCeti.reductiveCommHopfAlgCatOpEquivReductiveAffineGroupSchemeCat.functorCompιIso`:
+  its {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` computation interface.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§6.46 and 19.b.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
-* B. Conrad, *Reductive Group Schemes*, Section 3.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.46 and 19.b.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
+* B. Conrad, _Reductive Group Schemes_, Section 3.
 * The categorical restriction and smoothness transport follow the formal pattern in
-  `TauCeti.AlgebraicGeometry.AffineGroupScheme.Unipotent`.
+  {module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.Unipotent`.
 
 This is the scheme-side form of the geometric definition of reductivity.
 -/
@@ -97,7 +102,7 @@ theorem smooth_of_reductiveAffineGroupSchemeProperty
   exact (smooth_iff_algebraSmooth_coordinate k G).mpr
     ((reductiveAffineGroupSchemeProperty_iff k G).mp hG).smooth
 
-/-- Objects of `ReductiveAffineGroupSchemeCat k` have smooth structural morphism. -/
+/-- Objects of {lean}`ReductiveAffineGroupSchemeCat k` have smooth structural morphism. -/
 instance (k : Type u) [Field k] (G : ReductiveAffineGroupSchemeCat k) :
     Smooth G.obj.obj.obj.X.hom :=
   smooth_of_reductiveAffineGroupSchemeProperty k G.obj G.property
@@ -112,7 +117,7 @@ theorem geometricallyConnected_of_reductiveAffineGroupSchemeProperty
   exact (geometricallyConnected_iff_geometricallyConnected_coordinate k G).mpr
     ((reductiveAffineGroupSchemeProperty_iff k G).mp hG).geometricallyConnected
 
-/-- Objects of `ReductiveAffineGroupSchemeCat k` have geometrically connected structural
+/-- Objects of {lean}`ReductiveAffineGroupSchemeCat k` have geometrically connected structural
 morphism. -/
 instance (k : Type u) [Field k] (G : ReductiveAffineGroupSchemeCat k) :
     GeometricallyConnected G.obj.obj.obj.X.hom :=
@@ -128,8 +133,8 @@ theorem reductiveAffineGroupSchemeProperty_inverseImage
   unfold reductiveAffineGroupSchemeProperty
   exact ObjectProperty.inverseImage_functor_inverseImage_inverse _ _
 
-/-- `Spec` restricts to an anti-equivalence from reductive finite-type commutative Hopf algebras
-to reductive affine group schemes. -/
+/-- $`\operatorname{Spec}` restricts to an anti-equivalence from reductive finite-type commutative
+Hopf algebras to reductive affine group schemes. -/
 noncomputable def reductiveCommHopfAlgCatOpEquivReductiveAffineGroupSchemeCat
     (k : Type u) [Field k] :
     (ReductiveCommHopfAlgCat.{u} k)ᵒᵖ ≌ ReductiveAffineGroupSchemeCat k :=
@@ -140,8 +145,10 @@ noncomputable def reductiveCommHopfAlgCatOpEquivReductiveAffineGroupSchemeCat
 /-- The forward reductive anti-equivalence followed by the inclusions into finite-type affine
 group schemes is definitionally the finite-type anti-equivalence after forgetting reductivity.
 
-This private isomorphism isolates the representation boundary of `opEquivalence`, `trans`, and
-`congrFullSubcategory` from the public `Spec` compatibility isomorphism below. -/
+This private isomorphism isolates the representation boundary of
+{name (full := CategoryTheory.ObjectProperty.opEquivalence)}`opEquivalence`, {tactic}`trans`, and
+{name (full := CategoryTheory.Equivalence.congrFullSubcategory)}`congrFullSubcategory` from the
+public $`\operatorname{Spec}` compatibility isomorphism below. -/
 private noncomputable def
     reductiveCommHopfAlgCatOpEquivReductiveAffineGroupSchemeCatFunctorCompιIso
     (k : Type u) [Field k] :
@@ -152,9 +159,10 @@ private noncomputable def
         (finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat k).functor :=
   Iso.refl _
 
-/-- The forward reductive anti-equivalence, followed by the inclusions into finite-type affine
-group schemes and affine group schemes, is Mathlib's `hopfSpec` after forgetting the reductivity
-and finite-type proofs. This is the computation interface for the restricted equivalence. -/
+/-- The forward reductive anti-equivalence, followed by the inclusions into finite-type affine group
+schemes and affine group schemes, is Mathlib's {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec`
+after forgetting the reductivity and finite-type proofs. This is the computation interface for the
+restricted equivalence. -/
 noncomputable def
     reductiveCommHopfAlgCatOpEquivReductiveAffineGroupSchemeCat.functorCompιIso
     (k : Type u) [Field k] :

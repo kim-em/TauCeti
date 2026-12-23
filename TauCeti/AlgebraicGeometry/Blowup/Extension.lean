@@ -11,13 +11,15 @@ import TauCeti.AlgebraicGeometry.Blowup.Restriction
 import TauCeti.AlgebraicGeometry.IdealSheaf.Extension
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.FlatBaseChange
 
+set_option doc.verso true
+
 /-!
 # Extending blowups from open subschemes
 
-Let `j : X ⟶ Y` be any open immersion into a locally Noetherian scheme. The schematic
-closure in `Y` of a centre on `X` defines a blowup whose base change to `X` is the original
+Let $`j : X \longrightarrow Y` be any open immersion into a locally Noetherian scheme. The schematic
+closure in $`Y` of a centre on $`X` defines a blowup whose base change to $`X` is the original
 blowup, including its full scheme structure. If the original centre avoids the inverse image
-of an open `U ⊆ Y`, the extended blowup is an isomorphism over `U`.
+of an open $`U \subseteq Y`, the extended blowup is an isomorphism over $`U`.
 
 On a locally Noetherian scheme the extended centre is of finite type, so the extended
 blowup is proper. Thus an admissible blowup on an open subscheme extends to a proper
@@ -26,12 +28,13 @@ and glue partial compactifications.
 
 ## References
 
-* The Stacks Project, Section 38.33, *Nagata compactification* (tag 0F41).
-* The Stacks Project, Section 31.33, *Blowing up* (tag 01OF).
+* The Stacks Project, Section 38.33, _Nagata compactification_ (tag 0F41).
+* The Stacks Project, Section 31.33, _Blowing up_ (tag 01OF).
 
 The construction uses schematic closure of the centre, as formalized by
-`Scheme.IdealSheafData.comap_map_of_flat_of_mono`, and the flat base-change property
-`Scheme.IdealSheafData.isPullback_blowupMap_of_flat`.
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_flat_of_mono)}`Scheme.IdealSheafData.comap_map_of_flat_of_mono`,
+and the flat base-change property
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.isPullback_blowupMap_of_flat)}`Scheme.IdealSheafData.isPullback_blowupMap_of_flat`.
 -/
 
 public section
@@ -46,11 +49,11 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X Y : Scheme.{u}} (I : X.IdealSheafData) (j : X ⟶ Y) [IsOpenImmersion j]
 
-/-- A blowup on any open subscheme of a locally Noetherian scheme extends to a proper
-blowup of the ambient scheme. If its centre avoids the inverse image of `U`, the extended
-centre avoids `U` and the extension is an isomorphism over `U`. The cartesian square identifies
-its restriction with the given
-blowup, and the equality of ideals identifies its restricted centre scheme-theoretically. -/
+/-- A blowup on any open subscheme of a locally Noetherian scheme extends to a proper blowup of the
+ambient scheme. If its centre avoids the inverse image of {lean}`U`, the extended centre avoids
+{lean}`U` and the extension is an isomorphism over {lean}`U`. The cartesian square identifies its
+restriction with the given blowup, and the equality of ideals identifies its restricted centre
+scheme-theoretically. -/
 theorem exists_blowup_extension [IsLocallyNoetherian Y] (U : Y.Opens)
     (hU : Disjoint (j ⁻¹' (U : Set Y)) (I.support : Set X)) :
     ∃ (J : Y.IdealSheafData) (b : I.blowup ⟶ J.blowup),

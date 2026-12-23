@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.FiniteL
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Rank
 public import TauCeti.LinearAlgebra.Dual.Rank
 
+set_option doc.verso true
+
 /-!
 # Cartier duality preserves rank
 
@@ -24,8 +26,8 @@ This rank identity is used when passing between finite subgroup schemes and thei
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé VIIA, §3.3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé VIIA, §3.3.
 -/
 
 public section

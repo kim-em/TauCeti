@@ -11,40 +11,46 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Pullback
 
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.SchematicDensity
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective Cartier divisors on the blowup along an ideal sheaf
 
-On the blowup `Bl_I X ⟶ X` of an arbitrary scheme `X` along an arbitrary ideal sheaf `I`, the
-exceptional divisor `I.comap I.blowupToBase` is an effective Cartier divisor, and more generally
-the inverse image `D.comap I.blowupToBase` of any effective Cartier divisor `D` on `X` remains an
-effective Cartier divisor.
+On the blowup $`\operatorname{Bl}_I X \to X` of an arbitrary scheme $`X` along an arbitrary ideal
+sheaf $`I`, the exceptional divisor {name}`AlgebraicGeometry.Scheme.IdealSheafData.comap` of $`I`
+along {name}`AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase` is an effective Cartier divisor,
+and more generally the inverse image of any effective Cartier divisor $`D` on $`X` along
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase` (taken with
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.comap`) remains an effective Cartier divisor.
 
-These results depend only on the affine-chart description of `Bl_I X` (`Blowup.IdealSheaf`) and the
-affine exceptional divisor (`Blowup.Exceptional`), without pulling in the universal property of the
-blowup.
+These results depend only on the affine-chart description of $`\operatorname{Bl}_I X`
+({module}`TauCeti.AlgebraicGeometry.Blowup.IdealSheaf`) and the affine exceptional divisor
+({module}`TauCeti.AlgebraicGeometry.Blowup.Exceptional`), without pulling in the universal property
+of the blowup.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_blowupChart_comap_blowupToBase`: on the chart
-  over an affine open `U`, the exceptional divisor of `Bl_I X` is the exceptional divisor of the
-  blowup of `Spec Γ(X, U)` along `V(I(U))`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_affineBlowupι_blowupChart_self`: on an affine
-  blowup chart `Spec Γ(X, U)[I(U)/a]`, the exceptional divisor is cut out by the single equation
-  `a`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`: the exceptional
-  divisor of `Bl_I X` is an effective Cartier divisor.
-* `AlgebraicGeometry.Scheme.IdealSheafData.range_blowupToBase_subset_closure`: the blowup lies over
-  the closure of the complement of its centre.
-* `AlgebraicGeometry.Scheme.IdealSheafData.isEmpty_blowup`: the blowup along an ideal sheaf whose
-  support is everything, such as the zero ideal, is empty.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.comap_blowupToBase`: pullback of an
-  effective Cartier divisor along an arbitrary blowup is an effective Cartier divisor.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.of_comap_blowupToBase_eq_pow_mul`:
-  if the total transform of an effective Cartier divisor splits as `m E + S`, then the residual
-  part `S` is an effective Cartier divisor.
-* `Scheme.IdealSheafData.IsEffectiveCartier.pullback_mk_toInvertibleSheaf_eq_pow_mul`: the
-  Picard-class formula for the same splitting.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_blowupChart_comap_blowupToBase`: on the
+  chart over an affine open $`U`, the exceptional divisor of $`\operatorname{Bl}_I X` is the
+  exceptional divisor of the blowup of $`\operatorname{Spec} \Gamma(X, U)` along $`V(I(U))`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_affineBlowupι_blowupChart_self`: on an
+  affine blowup chart $`\operatorname{Spec} \Gamma(X, U)[I(U)/a]`, the exceptional divisor is cut
+  out by the single equation $`a`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`: the
+  exceptional divisor of $`\operatorname{Bl}_I X` is an effective Cartier divisor.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.range_blowupToBase_subset_closure`: the blowup
+  lies over the closure of the complement of its centre.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isEmpty_blowup`: the blowup along an ideal sheaf
+  whose support is everything, such as the zero ideal, is empty.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.comap_blowupToBase`: pullback
+  of an effective Cartier divisor along an arbitrary blowup is an effective Cartier divisor.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.of_comap_blowupToBase_eq_pow_mul`:
+  if the total transform of an effective Cartier divisor splits as $`m E + S`, then the residual
+  part $`S` is an effective Cartier divisor.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.pullback_mk_toInvertibleSheaf_eq_pow_mul)}`Scheme.IdealSheafData.IsEffectiveCartier.pullback_mk_toInvertibleSheaf_eq_pow_mul`:
+  the Picard-class formula for the same splitting.
 
 ## References
 
@@ -66,19 +72,19 @@ open TauCeti.AlgebraicGeometry
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- **The exceptional divisor on an affine chart.** Over an affine open `U` of `X`, the inverse
-image of the centre `V(I)` under the blowup `Bl_I X ⟶ X`, restricted to the chart
-`Proj Γ(X, U)[I(U)t]` over `U`, is the exceptional divisor of the blowup of `Spec Γ(X, U)` along
-`V(I(U))`. -/
+/-- *The exceptional divisor on an affine chart.* Over an affine open {lean}`U` of {lean}`X`, the
+inverse image of the centre $`V(I)` under the blowup $`\operatorname{Bl}_I X \to X`, restricted to
+the chart $`\operatorname{Proj} \Gamma(X, U)[I(U)t]` over {lean}`U`, is the exceptional divisor of
+the blowup of {lean}`Spec Γ(X, U)` along $`V(I(U))`. -/
 theorem comap_blowupChart_comap_blowupToBase {U : X.Opens} (hU : IsAffineOpen U) :
     (I.comap I.blowupToBase).comap (I.blowupChart hU) =
       (ofIdealTop ((I.ideal ⟨U, hU⟩).map (Scheme.ΓSpecIso Γ(X, U)).inv.hom)).comap
         (Proj.toSpecCoeff (grade (I.ideal ⟨U, hU⟩))) := by
   rw [← comap_comp, blowupChart_blowupToBase, comap_comp, comap_fromSpec_eq_ofIdealTop]
 
-/-- On the affine blowup chart `Spec Γ(X, U)[I(U)/a]` over an affine open `U` with
-`a ∈ I(U)`, the global exceptional ideal `I.comap I.blowupToBase` pulls back to the principal
-ideal generated by `a`. -/
+/-- On the affine blowup chart $`\operatorname{Spec} \Gamma(X, U)[I(U)/a]` over an affine open
+{lean}`U` with $`a \in I(U)`, the global exceptional ideal {lean}`I.comap I.blowupToBase` pulls back
+to the principal ideal generated by {lean}`a`. -/
 theorem comap_affineBlowupι_blowupChart_self {U : X.Opens} (hU : IsAffineOpen U)
     {a : Γ(X, U)} (S : Type u) [CommRing S] [Algebra Γ(X, U) S] [IsLocalization.Away a S]
     (ha : a ∈ I.ideal ⟨U, hU⟩) :
@@ -89,9 +95,9 @@ theorem comap_affineBlowupι_blowupChart_self {U : X.Opens} (hU : IsAffineOpen U
   rw [comap_comp, comap_blowupChart_comap_blowupToBase, ← affineBlowupExceptionalIdeal_def]
   exact comap_affineBlowupι_affineBlowupExceptionalIdeal S ha
 
-/-- **The exceptional divisor is an effective Cartier divisor.** The inverse image of the centre
-`V(I)` under the blowup `Bl_I X ⟶ X` along an arbitrary ideal sheaf `I` is an effective Cartier
-divisor on `Bl_I X`. -/
+/-- *The exceptional divisor is an effective Cartier divisor.* The inverse image of the centre
+$`V(I)` under the blowup $`\operatorname{Bl}_I X \to X` along an arbitrary ideal sheaf {lean}`I` is
+an effective Cartier divisor on $`\operatorname{Bl}_I X`. -/
 theorem isEffectiveCartier_comap_blowupToBase : (I.comap I.blowupToBase).IsEffectiveCartier := by
   refine isEffectiveCartier_of_forall_exists_isOpenImmersion _ fun x ↦ ?_
   obtain ⟨U, hU, hxU, -⟩ :=
@@ -102,8 +108,8 @@ theorem isEffectiveCartier_comap_blowupToBase : (I.comap I.blowupToBase).IsEffec
   · rw [comap_blowupChart_comap_blowupToBase, ← affineBlowupExceptionalIdeal_def]
     exact isEffectiveCartier_affineBlowupExceptionalIdeal (I.ideal ⟨U, hU⟩)
 
-/-- **The blowup lies over the closure of the complement of its centre.** The image of the blowup
-`Bl_I X ⟶ X` is contained in the closure of `X ∖ V(I)`. -/
+/-- *The blowup lies over the closure of the complement of its centre.* The image of the blowup
+$`\operatorname{Bl}_I X \to X` is contained in the closure of $`X \setminus V(I)`. -/
 theorem range_blowupToBase_subset_closure :
     Set.range I.blowupToBase ⊆ closure (I.support.compl : Set X) := by
   -- The complement of the exceptional divisor is dense in `Bl_I X` and maps into `X ∖ V(I)`.
@@ -129,10 +135,10 @@ theorem blowupExceptionalClass_def :
     I.blowupExceptionalClass =
       (LineBundleClass.mk I.isEffectiveCartier_comap_blowupToBase.toInvertibleSheaf)⁻¹ := (rfl)
 
-/-- **Pullback of an effective Cartier divisor along an arbitrary blowup.** For any scheme `X`,
-any ideal sheaf `I`, and any effective Cartier divisor `D` on `X`, the inverse image
-`D.comap I.blowupToBase` on `Bl_I X` is again an effective Cartier divisor. No flatness,
-integrality, reducedness, or Noetherian assumption is needed. -/
+/-- *Pullback of an effective Cartier divisor along an arbitrary blowup.* For any scheme {lean}`X`,
+any ideal sheaf {lean}`I`, and any effective Cartier divisor {lean}`D` on {lean}`X`, the inverse
+image {lean}`D.comap I.blowupToBase` on $`\operatorname{Bl}_I X` is again an effective Cartier
+divisor. No flatness, integrality, reducedness, or Noetherian assumption is needed. -/
 theorem IsEffectiveCartier.comap_blowupToBase {D : X.IdealSheafData} (hD : D.IsEffectiveCartier)
     (I : X.IdealSheafData) : (D.comap I.blowupToBase).IsEffectiveCartier := by
   refine isEffectiveCartier_of_forall_exists_isOpenImmersion _ fun x ↦ ?_
@@ -145,15 +151,17 @@ theorem IsEffectiveCartier.comap_blowupToBase {D : X.IdealSheafData} (hD : D.IsE
       Ideal.map_span, Set.image_singleton]
     exact Ideal.isEffectiveCartier_comap_toSpecCoeff_span_singleton (I.ideal ⟨U.val, hU⟩) hd
 
-/-- If an effective Cartier divisor `D` has total transform `m E + S` under a blowup, with `E` the
-exceptional divisor, then the residual part `S` is again an effective Cartier divisor. -/
+/-- If an effective Cartier divisor {lean}`D` has total transform $`m E + S` under a blowup, with
+$`E` the exceptional divisor, then the residual part {lean}`S` is again an effective Cartier
+divisor. -/
 theorem IsEffectiveCartier.of_comap_blowupToBase_eq_pow_mul {I D : X.IdealSheafData}
     {S : I.blowup.IdealSheafData} {m : ℕ} (hD : D.IsEffectiveCartier)
     (h : D.comap I.blowupToBase = I.comap I.blowupToBase ^ m * S) : S.IsEffectiveCartier :=
   (h ▸ hD.comap_blowupToBase I).of_mul_right
 
-/-- **Picard classes of a total transform.** If an effective Cartier divisor `B` has total
-transform `m E + S` under a blowup `σ`, then `σ^* 𝒪(-B) ≅ 𝒪(-E)^{⊗ m} ⊗ 𝒪(-S)`. -/
+/-- *Picard classes of a total transform.* If an effective Cartier divisor {lean}`B` has total
+transform $`m E + S` under a blowup $`\sigma`, then
+$`\sigma^* \mathcal{O}(-B) \cong \mathcal{O}(-E)^{\otimes m} \otimes \mathcal{O}(-S)`. -/
 theorem IsEffectiveCartier.pullback_mk_toInvertibleSheaf_eq_pow_mul {I B : X.IdealSheafData}
     {S : I.blowup.IdealSheafData} {m : ℕ} (hB : B.IsEffectiveCartier)
     (h : B.comap I.blowupToBase = I.comap I.blowupToBase ^ m * S) :

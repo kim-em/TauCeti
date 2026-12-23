@@ -9,39 +9,49 @@ public import TauCeti.AlgebraicGeometry.AlgebraicSpace.Category
 public import TauCeti.CategoryTheory.MorphismProperty.Representable.Over
 public import TauCeti.CategoryTheory.ObjectProperty.Over
 public import TauCeti.CategoryTheory.Sites.Over.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic spaces over a base scheme
 
-For a scheme `S`, an *algebraic space over `S`* is a presheaf of sets `P` on the category
-`Over S` of schemes over `S` which is a sheaf for the fppf topology, whose diagonal is
-representable by schemes over `S`, and which admits an étale atlas: a scheme `U` over `S` with a
-morphism `h_U ⟶ P` whose base changes along morphisms `h_T ⟶ P` from schemes over `S` are
-represented by étale surjective morphisms of schemes (Stacks, Definition 65.6.1 (025Y)). This is
-the predicate `IsAlgebraicSpaceOver S`.
+For a scheme $`S`, an _algebraic space over $`S`_ is a presheaf of sets $`P` on the category
+$`\operatorname{Over}(S)` of schemes over $`S` which is a sheaf for the fppf topology, whose
+diagonal is representable by schemes over $`S`, and which admits an étale atlas: a scheme $`U` over
+$`S` with a morphism $`h_U \longrightarrow P` whose base changes along morphisms
+$`h_T \longrightarrow P` from schemes over $`S` are represented by étale surjective morphisms of
+schemes (Stacks, Definition 65.6.1 (025Y)). This is the predicate
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpaceOver)}`IsAlgebraicSpaceOver S`.
 
-Presheaves on `Over S` are presheaves on schemes lying over `h_S`
-(`TauCeti.overYonedaEquivPresheafOver`), and under this correspondence a presheaf on `Over S` is
-an algebraic space over `S` exactly when the presheaf on schemes is an algebraic space
-(`CategoryTheory.Over.isAlgebraicSpaceOver_overYonedaEquivPresheafOver_iff`). Hence
-`AlgSpace.overEquiv S` identifies algebraic spaces over the algebraic space `h_S` with algebraic
-spaces over `S` in the sense of the Stacks Project.
+Presheaves on $`\operatorname{Over}(S)` are presheaves on schemes lying over $`h_S`
+({name}`TauCeti.overYonedaEquivPresheafOver`), and under this correspondence a presheaf on
+$`\operatorname{Over}(S)` is an algebraic space over $`S` exactly when the presheaf on schemes is an
+algebraic space
+({forward}`CategoryTheory.Over.isAlgebraicSpaceOver_overYonedaEquivPresheafOver_iff`). Hence
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpaceOver)}`AlgSpace.overEquiv S`
+identifies algebraic spaces over the algebraic space $`h_S` with algebraic spaces over $`S` in the
+sense of the Stacks Project.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpaceOver S P`: the presheaf `P` on `Over S` is
-  an algebraic space over `S`.
-* `TauCeti.AlgebraicGeometry.Spaces.AlgSpace.overEquiv S`: algebraic spaces over `h_S` are
-  equivalent to the full subcategory of presheaves on `Over S` satisfying
-  `IsAlgebraicSpaceOver S`. Its functor and inverse are compared with those of
-  `TauCeti.overYonedaEquivPresheafOver S` by `AlgSpace.overEquiv_functor_comp_ι` and
-  `AlgSpace.overEquiv_inverse_comp_overPost`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpaceOver S P`: the presheaf $`P` on
+  $`\operatorname{Over}(S)` is an algebraic space over $`S`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Spaces.AlgSpace.overEquiv S`: algebraic spaces over
+  $`h_S` are equivalent to the full subcategory of presheaves on $`\operatorname{Over}(S)`
+  satisfying
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpaceOver)}`IsAlgebraicSpaceOver S`.
+  Its functor and inverse are compared with those of {name}`TauCeti.overYonedaEquivPresheafOver`
+  applied to $`S` by
+  {forward (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace.overEquiv_functor_comp_ι)}`AlgSpace.overEquiv_functor_comp_ι`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace.overEquiv_inverse_comp_overPost)}`AlgSpace.overEquiv_inverse_comp_overPost`.
 
 ## Main results
 
-* `CategoryTheory.Over.isAlgebraicSpaceOver_overYonedaEquivPresheafOver_iff`: a presheaf `F` on
-  schemes over `h_S` is an algebraic space if and only if the corresponding presheaf on `Over S`
-  is an algebraic space over `S`.
+* {forward}`CategoryTheory.Over.isAlgebraicSpaceOver_overYonedaEquivPresheafOver_iff`: a presheaf
+  $`F` on schemes over $`h_S` is an algebraic space if and only if the corresponding presheaf on
+  $`\operatorname{Over}(S)` is an algebraic space over $`S`.
 
 ## References
 
@@ -58,17 +68,18 @@ open _root_.AlgebraicGeometry
 
 universe u
 
-/-- A presheaf of sets `P` on the category of schemes over `S` is an *algebraic space over `S`*
-if it is a sheaf for the fppf topology, its diagonal is representable by schemes over `S`, and it
-admits an étale atlas: a morphism `h_U ⟶ P` from a scheme over `S` whose base changes along
-morphisms from schemes over `S` are represented by étale surjective morphisms of schemes
-(Stacks, Definition 65.6.1 (025Y)). -/
+/-- A presheaf of sets {lean}`P` on the category of schemes over {lean}`S` is an _algebraic space
+over {lean}`S`_ if it is a sheaf for the fppf topology, its diagonal is representable by schemes
+over {lean}`S`, and it admits an étale atlas: a morphism $`h_U \longrightarrow P` from a scheme over
+{lean}`S` whose base changes along morphisms from schemes over {lean}`S` are represented by étale
+surjective morphisms of schemes (Stacks, Definition 65.6.1 (025Y)). -/
 structure IsAlgebraicSpaceOver (S : Scheme.{u}) (P : (Over S)ᵒᵖ ⥤ Type u) : Prop where
-  /-- An algebraic space over `S` is a sheaf for the fppf topology on schemes over `S`. -/
+  /-- An algebraic space over {lean}`S` is a sheaf for the fppf topology on schemes over {lean}`S`.
+-/
   isSheaf : Presheaf.IsSheaf (Scheme.fppfTopology.over S) P
-  /-- An algebraic space over `S` has diagonal representable by schemes over `S`. -/
+  /-- An algebraic space over {lean}`S` has diagonal representable by schemes over {lean}`S`. -/
   representableDiagonal : yoneda.relativelyRepresentable (diag P)
-  /-- An algebraic space over `S` admits an étale atlas by a scheme over `S`. -/
+  /-- An algebraic space over {lean}`S` admits an étale atlas by a scheme over {lean}`S`. -/
   exists_etaleAtlas : ∃ (U : Over S) (a : yoneda.obj U ⟶ P),
     MorphismProperty.presheaf (MorphismProperty.inverseImage @Etale (Over.forget S)) a ∧
       MorphismProperty.presheaf (MorphismProperty.inverseImage @Surjective (Over.forget S)) a
@@ -77,7 +88,7 @@ namespace IsAlgebraicSpaceOver
 
 variable {S : Scheme.{u}}
 
-/-- Being an algebraic space over `S` is invariant under isomorphism of presheaves. -/
+/-- Being an algebraic space over {lean}`S` is invariant under isomorphism of presheaves. -/
 theorem of_iso {P Q : (Over S)ᵒᵖ ⥤ Type u} (e : P ≅ Q) (hP : IsAlgebraicSpaceOver S P) :
     IsAlgebraicSpaceOver S Q where
   isSheaf := (Presheaf.isSheaf_of_iso_iff e).1 hP.isSheaf
@@ -100,8 +111,8 @@ section overYoneda
 
 variable {S : Scheme.{u}} (F : Over (yoneda.obj S))
 
-/-- A presheaf on schemes over `h_S` is an fppf sheaf exactly when the corresponding presheaf
-on `Over S` is. -/
+/-- A presheaf on schemes over $`h_S` is an fppf sheaf exactly when the corresponding presheaf
+on {lean}`Over S` is. -/
 theorem _root_.CategoryTheory.Over.isSheaf_fppfTopology_overYonedaEquivPresheafOver_iff :
     Presheaf.IsSheaf (Scheme.fppfTopology.over S)
         ((overYonedaEquivPresheafOver S).functor.obj F) ↔
@@ -110,8 +121,8 @@ theorem _root_.CategoryTheory.Over.isSheaf_fppfTopology_overYonedaEquivPresheafO
   exact GrothendieckTopology.isSheaf_overYonedaEquivPresheafOver_iff _
     ((isSheaf_iff_isSheaf_of_type _ _).1 (Scheme.fppfTopology.yoneda.obj S).property) F
 
-/-- A presheaf on schemes over `h_S` has representable diagonal exactly when the corresponding
-presheaf on `Over S` has diagonal representable by schemes over `S`. -/
+/-- A presheaf on schemes over $`h_S` has representable diagonal exactly when the corresponding
+presheaf on {lean}`Over S` has diagonal representable by schemes over {lean}`S`. -/
 theorem _root_.CategoryTheory.Over.representableDiagonal_overYonedaEquivPresheafOver_iff :
     yoneda.relativelyRepresentable (diag ((overYonedaEquivPresheafOver S).functor.obj F)) ↔
       RepresentableDiagonal F.left := by
@@ -124,8 +135,8 @@ theorem _root_.CategoryTheory.Over.representableDiagonal_overYonedaEquivPresheaf
     obtain ⟨g, rfl⟩ := (Over.overYonedaEquivPresheafOverHomEquiv Y F).surjective g
     exact (Over.relativelyRepresentable_overYonedaEquivPresheafOverHomEquiv_iff g).2 (h g.left)
 
-/-- A presheaf on schemes over `h_S` has an étale atlas exactly when the corresponding presheaf
-on `Over S` has an étale atlas by a scheme over `S`. -/
+/-- A presheaf on schemes over $`h_S` has an étale atlas exactly when the corresponding presheaf
+on {lean}`Over S` has an étale atlas by a scheme over {lean}`S`. -/
 theorem _root_.CategoryTheory.Over.exists_etaleAtlas_overYonedaEquivPresheafOver_iff :
     (∃ (U : Over S) (a : yoneda.obj U ⟶ (overYonedaEquivPresheafOver S).functor.obj F),
       MorphismProperty.presheaf (MorphismProperty.inverseImage @Etale (Over.forget S)) a ∧
@@ -143,8 +154,8 @@ theorem _root_.CategoryTheory.Over.exists_etaleAtlas_overYonedaEquivPresheafOver
       (MorphismProperty.presheaf_overYonedaEquivPresheafOverHomEquiv_iff _
         (Over.postHomMk a)).2 ha.surjective⟩
 
-/-- A presheaf on schemes lying over `h_S` is an algebraic space exactly when the corresponding
-presheaf on `Over S` is an algebraic space over `S`. -/
+/-- A presheaf on schemes lying over $`h_S` is an algebraic space exactly when the corresponding
+presheaf on {lean}`Over S` is an algebraic space over {lean}`S`. -/
 theorem _root_.CategoryTheory.Over.isAlgebraicSpaceOver_overYonedaEquivPresheafOver_iff :
     IsAlgebraicSpaceOver S ((overYonedaEquivPresheafOver S).functor.obj F) ↔
       IsAlgebraicSpace F.left :=
@@ -159,8 +170,9 @@ end overYoneda
 
 namespace AlgSpace
 
-/-- Algebraic spaces over the algebraic space `h_S` of a scheme `S` are equivalent to algebraic
-spaces over `S`: presheaves on schemes over `S` satisfying `IsAlgebraicSpaceOver S`. -/
+/-- Algebraic spaces over the algebraic space $`h_S` of a scheme {lean}`S` are equivalent to
+algebraic spaces over {lean}`S`: presheaves on schemes over {lean}`S` satisfying
+{lean}`IsAlgebraicSpaceOver S`. -/
 noncomputable def overEquiv (S : Scheme.{u}) :
     Over (ofScheme.obj S) ≌
       ObjectProperty.FullSubcategory
@@ -169,31 +181,31 @@ noncomputable def overEquiv (S : Scheme.{u}) :
     ((overYonedaEquivPresheafOver S).congrFullSubcategory
       (by ext F; exact F.isAlgebraicSpaceOver_overYonedaEquivPresheafOver_iff))
 
-/-- `overEquiv S` is the comparison of over categories of a full subcategory followed by the
-restriction of `TauCeti.overYonedaEquivPresheafOver S` to algebraic spaces. -/
+/-- {lean}`overEquiv S` is the comparison of over categories of a full subcategory followed by the
+restriction of {lean}`TauCeti.overYonedaEquivPresheafOver S` to algebraic spaces. -/
 theorem overEquiv_def (S : Scheme.{u}) :
     overEquiv S = (ObjectProperty.overFullSubcategoryEquiv _ (ofScheme.obj S)).trans
       ((overYonedaEquivPresheafOver S).congrFullSubcategory
         (by ext F; exact F.isAlgebraicSpaceOver_overYonedaEquivPresheafOver_iff)) :=
   (rfl)
 
-/-- The algebraic space over `S` attached to an algebraic space `Y` over `h_S` is the presheaf on
-`Over S` attached to the presheaf `Y` over `h_S`. -/
+/-- The algebraic space over {lean}`S` attached to an algebraic space {lean}`Y` over $`h_S` is the
+presheaf on {lean}`Over S` attached to the presheaf {lean}`Y` over $`h_S`. -/
 @[simp]
 theorem overEquiv_functor_obj_obj (S : Scheme.{u}) (Y : Over (ofScheme.obj S)) :
     ((overEquiv S).functor.obj Y).obj =
       (overYonedaEquivPresheafOver S).functor.obj (Over.mk Y.hom.hom) :=
   (rfl)
 
-/-- After forgetting the full-subcategory wrappers, the functor of `overEquiv S` is
-`Over.post toPresheaf` followed by `TauCeti.overYonedaEquivPresheafOver S`. -/
+/-- After forgetting the full-subcategory wrappers, the functor of {lean}`overEquiv S` is
+{lean}`Over.post toPresheaf` followed by {lean}`TauCeti.overYonedaEquivPresheafOver S`. -/
 theorem overEquiv_functor_comp_ι (S : Scheme.{u}) :
     (overEquiv S).functor ⋙ ObjectProperty.ι _ =
       Over.post toPresheaf ⋙ (overYonedaEquivPresheafOver S).functor :=
   (rfl)
 
-/-- After forgetting the full-subcategory wrappers, the inverse of `overEquiv S` is the inverse
-of `TauCeti.overYonedaEquivPresheafOver S`. -/
+/-- After forgetting the full-subcategory wrappers, the inverse of {lean}`overEquiv S` is the
+inverse of {lean}`TauCeti.overYonedaEquivPresheafOver S`. -/
 theorem overEquiv_inverse_comp_overPost (S : Scheme.{u}) :
     (overEquiv S).inverse ⋙ Over.post toPresheaf =
       ObjectProperty.ι _ ⋙ (overYonedaEquivPresheafOver S).inverse :=

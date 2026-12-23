@@ -8,17 +8,19 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 import TauCeti.Data.Fin.SuccAbove
 
+set_option doc.verso true
+
 /-!
 # Faces and coordinate projections of algebraic cubes
 
-Use affine coordinates on the cube: the coordinate `t / (t - 1)` on `ℙ¹ \ {1}` sends
-its zero and infinity faces to `0` and `1`, respectively. In these coordinates a face
-inserts a constant, while a degeneracy on cycles comes from the projection forgetting
-one coordinate. We construct the scheme maps, the cubical identities, and the pullback
-that exhibits a coordinate projection as a relative affine line.
+Use affine coordinates on the cube: the coordinate $`t / (t - 1)` on $`\mathbb{P}^1 \setminus \{1\}`
+sends its zero and infinity faces to $`0` and $`1`, respectively. In these coordinates a face
+inserts a constant, while a degeneracy on cycles comes from the projection forgetting one
+coordinate. We construct the scheme maps, the cubical identities, and the pullback that exhibits a
+coordinate projection as a relative affine line.
 
 The cube and its indexing conventions in the cycle construction are described in
-Burgos Gil and Feliu, *Higher arithmetic Chow groups*, arXiv:0907.5169v1, §§1.6, 2.1.
+Burgos Gil and Feliu, _Higher arithmetic Chow groups_, arXiv:0907.5169v1, §§1.6, 2.1.
 -/
 
 public section
@@ -33,20 +35,20 @@ universe u
 
 variable {n : ℕ} {S T : Scheme.{u}}
 
-/-- The face of the affine cube obtained by inserting the base section `a` into coordinate `i`.
-The cubical zero and infinity faces are obtained by taking `a = 0` and `a = 1`. -/
+/-- The face of the affine cube obtained by inserting the base section {lean}`a` into coordinate
+{lean}`i`. The cubical zero and infinity faces are obtained by taking $`a = 0` and $`a = 1`. -/
 def cubeFace (S : Scheme.{u}) (i : Fin (n + 1)) (a : Γ(S, ⊤)) :
     𝔸(ULift.{u} (Fin n); S) ⟶ 𝔸(ULift.{u} (Fin (n + 1)); S) :=
   homOfVector (𝔸(ULift.{u} (Fin n); S) ↘ S) fun j ↦
     i.insertNth (α := fun _ ↦ Γ(𝔸(ULift.{u} (Fin n); S), ⊤))
       ((𝔸(ULift.{u} (Fin n); S) ↘ S).appTop a) (fun k ↦ coord S (ULift.up k)) j.down
 
-/-- The projection underlying the `i`-th cubical degeneracy deletes coordinate `i`. -/
+/-- The projection underlying the {lean}`i`-th cubical degeneracy deletes coordinate {lean}`i`. -/
 def cubeForget (S : Scheme.{u}) (i : Fin (n + 1)) :
     𝔸(ULift.{u} (Fin (n + 1)); S) ⟶ 𝔸(ULift.{u} (Fin n); S) :=
   reindex (ULift.up ∘ i.succAbove ∘ ULift.down) S
 
-/-- The cubical projection is reindexing along the order-preserving inclusion omitting `i`. -/
+/-- The cubical projection is reindexing along the order-preserving inclusion omitting {lean}`i`. -/
 lemma cubeForget_def (i : Fin (n + 1)) :
     cubeForget S i = reindex (ULift.up ∘ i.succAbove ∘ ULift.down) S :=
   (rfl)
@@ -147,7 +149,7 @@ lemma cubeFace_cubeForget_succAbove (i : Fin (n + 2)) (j : Fin (n + 1)) (a : Γ(
       ← Fin.succAbove_succAbove_succAbove_predAbove i j k, cubeFace_appTop_coord_succAbove]
 
 /-- Cube faces commute with change of base, with the inserted section pulled back to the new
-base. In particular this applies to insertion at `0` and `1`. -/
+base. In particular this applies to insertion at $`0` and $`1`. -/
 @[reassoc]
 lemma map_cubeFace (i : Fin (n + 1)) (a : Γ(T, ⊤)) (f : S ⟶ T) :
     map (ULift.{u} (Fin n)) f ≫ cubeFace T i a =
@@ -168,8 +170,8 @@ lemma isPullback_map_cubeFace (i : Fin (n + 1)) (a : Γ(T, ⊤)) (f : S ⟶ T) :
   .of_bot (by simpa only [comp_over] using isPullback_map (n := ULift.{u} (Fin n)) f)
     (map_cubeFace i a f) (isPullback_map f)
 
-/-- Keeping all but coordinate `i` and keeping just `i` exhibits the cube as a product over `S`
-with an affine line. -/
+/-- Keeping all but coordinate {lean}`i` and keeping just {lean}`i` exhibits the cube as a product
+over {lean}`S` with an affine line. -/
 lemma isPullback_cubeForget (i : Fin (n + 1)) :
     IsPullback (cubeForget S i) (reindex (fun _ : ULift.{u} (Fin 1) ↦ ULift.up i) S)
       (𝔸(ULift.{u} (Fin n); S) ↘ S) (𝔸(ULift.{u} (Fin 1); S) ↘ S) := by

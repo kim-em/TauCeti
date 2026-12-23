@@ -8,28 +8,39 @@ module
 public import TauCeti.AlgebraicGeometry.AlgebraicCycle.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 import TauCeti.AlgebraicGeometry.ResidueDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of algebraic cycles over a field
 
-Let `k` be a field and `f : X ⟶ Y` a quasi-compact morphism of schemes locally of finite type over
-`k`, over `Spec k`. Mathlib's pushforward of algebraic cycles `AlgebraicCycle.map f height height`
-sends the cycle `[V]` of an integral closed subscheme `V ⊆ X` to `[κ(V) : κ(f(V))] [f(V)]` when
-`f(V)` has the dimension of `V`, and to `0` otherwise. Over a field the dimension condition is
-automatic: when `κ(V)` is finite over `κ(f(V))`, both have the same transcendence degree over `k`
-(`TauCeti.AlgebraicGeometry.height_apply_eq_height_of_residueDegree_ne_zero`), so the
+Let $`k` be a field and $`f : X \longrightarrow Y` a quasi-compact morphism of schemes locally of
+finite type over $`k`, over $`\operatorname{Spec} k`. Mathlib's pushforward of algebraic cycles
+{name (full := AlgebraicGeometry.AlgebraicCycle.map)}`AlgebraicCycle.map` applied to $`f` with the
+weights {name (full := Order.height)}`height` and {name (full := Order.height)}`height` sends the
+cycle $`[V]` of an integral closed subscheme $`V \subseteq X` to
+$`[\kappa(V) : \kappa(f(V))] [f(V)]` when $`f(V)` has the dimension of $`V`, and to $`0` otherwise.
+Over a field the dimension condition is automatic: when $`\kappa(V)` is finite over $`\kappa(f(V))`,
+both have the same transcendence degree over $`k`
+({name}`TauCeti.AlgebraicGeometry.height_apply_eq_height_of_residueDegree_ne_zero`), so the
 multiplicity is just the residue degree. This makes the pushforward functorial and compatible with
 degrees ([Stacks, Sections 42.12 and 42.41](https://stacks.math.columbia.edu/tag/02R3); Fulton,
-*Intersection Theory*, §1.4).
+_Intersection Theory_, §1.4).
 
-* `AlgebraicCycle.mapCoeff_height_eq_residueDegree` and `AlgebraicCycle.map_height_apply`: the
-  multiplicities of the pushforward with height weights are the residue degrees.
-* `AlgebraicCycle.map_height_single`: the pushforward of a point cycle `r [x]` is
-  `r [κ(x) : κ(f x)] [f x]`.
-* `AlgebraicCycle.map_height_comp`: the pushforward with height weights is functorial.
-* `AlgebraicCycle.degree_eq_map_height_apply` and `AlgebraicCycle.degree_map_height`: on
-  quasi-compact schemes, Mathlib's degree along the structure morphism is the pushforward to
-  `Spec k`, and it is preserved by pushforward.
+* {forward (full := AlgebraicGeometry.AlgebraicCycle.mapCoeff_height_eq_residueDegree)}`AlgebraicCycle.mapCoeff_height_eq_residueDegree`
+  and
+  {forward (full := AlgebraicGeometry.AlgebraicCycle.map_height_apply)}`AlgebraicCycle.map_height_apply`:
+  the multiplicities of the pushforward with height weights are the residue degrees.
+* {forward (full := AlgebraicGeometry.AlgebraicCycle.map_height_single)}`AlgebraicCycle.map_height_single`:
+  the pushforward of a point cycle $`r [x]` is $`r [\kappa(x) : \kappa(f x)] [f x]`.
+* {forward (full := AlgebraicGeometry.AlgebraicCycle.map_height_comp)}`AlgebraicCycle.map_height_comp`:
+  the pushforward with height weights is functorial.
+* {forward (full := AlgebraicGeometry.AlgebraicCycle.degree_eq_map_height_apply)}`AlgebraicCycle.degree_eq_map_height_apply`
+  and
+  {forward (full := AlgebraicGeometry.AlgebraicCycle.degree_map_height)}`AlgebraicCycle.degree_map_height`:
+  on quasi-compact schemes, Mathlib's degree along the structure morphism is the pushforward to
+  $`\operatorname{Spec} k`, and it is preserved by pushforward.
 -/
 
 public section
@@ -57,15 +68,16 @@ lemma mapCoeff_height_eq_residueDegree (f : X ⟶ Y) [f.IsOver (Spec (.of k))] (
   · by_contra hx
     exact h (height_apply_eq_height_of_residueDegree_ne_zero k f (Ne.symm hx)).symm
 
-/-- Over a field, Mathlib's pushforward of cycles with height weights has, at a point `y`, the sum
-of the coefficients at the points `x` over `y`, weighted by the residue degrees `[κ(x) : κ(y)]`. -/
+/-- Over a field, Mathlib's pushforward of cycles with height weights has, at a point {lean}`y`, the
+sum of the coefficients at the points $`x` over {lean}`y`, weighted by the residue degrees
+$`[\kappa(x) : \kappa(y)]`. -/
 lemma map_height_apply (f : X ⟶ Y) [f.IsOver (Spec (.of k))] [QuasiCompact f]
     (α : AlgebraicCycle X R) (y : Y) :
     map f height height α y = ∑ᶠ x ∈ f ⁻¹' {y}, α x * (f.residueDegree x : R) := by
   simp only [map, Function.locallyFinsupp.map_apply, mapCoeff_height_eq_residueDegree k]
 
 /-- Over a field, Mathlib's pushforward of cycles with height weights sends the point cycle
-`r [x]` to `r [κ(x) : κ(f x)] [f x]`. -/
+$`r [x]` to $`r [\kappa(x) : \kappa(f x)] [f x]`. -/
 lemma map_height_single [DecidableEq X] [DecidableEq Y] (f : X ⟶ Y) [f.IsOver (Spec (.of k))]
     [QuasiCompact f] (x : X) (r : R) :
     map f height height (Function.locallyFinsuppWithin.single x r) =
@@ -79,7 +91,7 @@ lemma map_height_single [DecidableEq X] [DecidableEq Y] (f : X ⟶ Y) [f.IsOver 
   · simp [Function.locallyFinsuppWithin.single_apply, h, Ne.symm h]
 
 /-- Over a field, Mathlib's pushforward of cycles with height weights is functorial:
-`(g ∘ f)_* = g_* f_*`, by the tower law for residue degrees. -/
+$`(g \circ f)_* = g_* f_*`, by the tower law for residue degrees. -/
 lemma map_height_comp (f : X ⟶ Y) (g : Y ⟶ Z) [f.IsOver (Spec (.of k))]
     [g.IsOver (Spec (.of k))] [QuasiCompact f] [QuasiCompact g] (α : AlgebraicCycle X R) :
     map (f ≫ g) height height α = map g height height (map f height height α) :=
@@ -90,14 +102,14 @@ section Degree
 
 variable [CompactSpace X]
 
-/-- The degree of a cycle on a quasi-compact scheme over `k` is the coefficient of its
-pushforward to `Spec k`. -/
+/-- The degree of a cycle on a quasi-compact scheme over {lean}`k` is the coefficient of its
+pushforward to $`\operatorname{Spec} k`. -/
 lemma degree_eq_map_height_apply (α : AlgebraicCycle X R) :
     degree (X ↘ Spec (.of k)) α = map (X ↘ Spec (.of k)) height height α default :=
   degree_eq_map_of_unique _ _ _ _ fun _ _ hx ↦
     (height_apply_eq_height_of_residueDegree_ne_zero k (X ↘ Spec (.of k)) hx).symm
 
-/-- Pushforward along a morphism over `k` of quasi-compact schemes preserves the degree of
+/-- Pushforward along a morphism over {lean}`k` of quasi-compact schemes preserves the degree of
 cycles. -/
 lemma degree_map_height [CompactSpace Y] (f : X ⟶ Y) [f.IsOver (Spec (.of k))] [QuasiCompact f]
     (α : AlgebraicCycle X R) :

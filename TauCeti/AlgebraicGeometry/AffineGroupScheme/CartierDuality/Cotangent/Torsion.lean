@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Torsion
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.Cotangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of a finite locally free group kills its conormal module
 
-Over a local ring `R`, the coordinate Hopf algebra of a finite locally free commutative affine
-group scheme `G` is free, and its rank, the order of `G`, kills the conormal module `ω_G`
-(`Bialgebra.finrank_smul_cotangentSpace_eq_zero`). So `ω_G` is a torsion module as soon as the
-order is a non-zero-divisor of `R`.
+Over a local ring $`R`, the coordinate Hopf algebra of a finite locally free commutative affine
+group scheme $`G` is free, and its rank, the order of $`G`, kills the conormal module $`\omega_G`
+({name (full := TauCeti.Bialgebra.finrank_smul_cotangentSpace_eq_zero)}`Bialgebra.finrank_smul_cotangentSpace_eq_zero`).
+So $`\omega_G` is a torsion module as soon as the order is a non-zero-divisor of $`R`.
 
 ## Main results
 
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.isTorsion_cotangentSpaceFunctor_obj`: over a
-  local ring, `ω_G` is torsion when the order of `G` is a non-zero-divisor.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.isTorsion_cotangentSpaceFunctor_obj`:
+  over a local ring, $`\omega_G` is torsion when the order of $`G` is a non-zero-divisor.
 -/
 
 public section
@@ -29,7 +32,7 @@ open CategoryTheory Opposite
 namespace TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat
 
 /-- Over a local ring, the conormal module of a group scheme whose order is a non-zero-divisor
-of `R` is torsion: the order kills it. -/
+of {lean}`R` is torsion: the order kills it. -/
 theorem isTorsion_cotangentSpaceFunctor_obj {R : Type*} [CommRing R] [IsLocalRing R]
     (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R))
     (hG : (Module.finrank R (coordinateHopfAlgebra R G) : R) ∈ nonZeroDivisors R) :

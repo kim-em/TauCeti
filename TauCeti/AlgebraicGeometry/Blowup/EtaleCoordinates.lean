@@ -12,6 +12,8 @@ public import TauCeti.RingTheory.Ideal.AffineBlowup.Coordinates
 import Mathlib.AlgebraicGeometry.Pullbacks
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ReesAlgebra
 
+set_option doc.verso true
+
 /-!
 # Étale coordinates on blowup charts
 
@@ -23,15 +25,16 @@ to affine space.
 
 The square with the original map to affine space is cartesian whenever the original map is flat.
 Its right vertical morphism is the spectrum of the polynomial substitution
-`TauCeti.coordinateBlowupSubst`.
+{name}`TauCeti.coordinateBlowupSubst`.
 
 ## References
 
-* J. Kollár, *Lectures on Resolution of Singularities*, (3.60.2).
-* AxiomMath/MMP, revision `53e5ba1a99cff54a19cae10b910942ef991710e2`,
-  `MMP/AlgebraicGeometry/Resolution/BlowupChartCoordinates.lean`, lines 144–200 and 297–377,
-  for the statement and base-change argument. Here the identification is proved for the native
-  affine blowup algebra using its universal property.
+* J. Kollár, _Lectures on Resolution of Singularities_, (3.60.2).
+* AxiomMath/MMP, revision
+  [53e5ba1a99cff54a19cae10b910942ef991710e2](https://github.com/AxiomMath/MMP/tree/53e5ba1a99cff54a19cae10b910942ef991710e2),
+  [MMP/AlgebraicGeometry/Resolution/BlowupChartCoordinates.lean](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/Resolution/BlowupChartCoordinates.lean),
+  lines 144–200 and 297–377, for the statement and base-change argument. Here the identification is
+  proved for the native affine blowup algebra using its universal property.
 -/
 
 public noncomputable section
@@ -68,7 +71,7 @@ theorem coordinateBlowupChartMap_def :
       Spec.map (CommRingCat.ofHom (coordinateBlowupChartHom (R := R) s p A).toRingHom) := (rfl)
 
 /-- The coordinate square of the chart is cartesian whenever the chosen denominator remains
-regular in the tensor product of the original polynomial blowup chart with `A`. -/
+regular in the tensor product of the original polynomial blowup chart with {lean}`A`. -/
 theorem isPullback_coordinateBlowupChartMap
     (hreg : IsLeftRegular (algebraMap A (A ⊗[Poly] B) (x p))) :
     IsPullback
@@ -93,9 +96,9 @@ theorem isPullback_coordinateBlowupChartMap
       map_one, one_mul, coordinateBlowupChartHom_equiv_symm]
   · exact CommRingCat.hom_ext (RingHom.ext E.commutes)
 
-/-- The native standard open of the blowup of `Spec A` is the pullback of the polynomial chart.
-For a flat coordinate map the denominator regularity follows from
-`Ideal.isLeftRegular_algebraMap_tensorProduct_affineBlowup`. -/
+/-- The native standard open of the blowup of $`\operatorname{Spec} A` is the pullback of the
+polynomial chart. For a flat coordinate map the denominator regularity follows from
+{name}`Ideal.isLeftRegular_algebraMap_tensorProduct_affineBlowup`. -/
 theorem isPullback_coordinateBlowupChartMap_affineBlowupι (hp : p ∈ s)
     (hreg : IsLeftRegular (algebraMap A (A ⊗[Poly] B) (x p))) :
     IsPullback

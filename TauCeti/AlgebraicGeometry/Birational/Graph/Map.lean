@@ -8,42 +8,49 @@ module
 public import TauCeti.AlgebraicGeometry.Birational.Composition
 public import TauCeti.AlgebraicGeometry.Birational.Graph.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of graphs induced by morphisms of the factors
 
-Let `f' : X' ⤏ Y'` and `f : X ⤏ Y` be rational maps, and `a : X' ⟶ X`, `b : Y' ⟶ Y` morphisms
-with `a` dominant, such that `b ∘ f' = f ∘ a` as rational maps, in Mathlib's terms
-`f'.compHom b = a.toRationalMap.comp f`. For `X'` reduced and preirreducible and `X` nonempty, as
-the composite `f ∘ a` needs, the product
-`a × b : X' × Y' ⟶ X × Y` maps the graph `Γ_{f'}` into the graph `Γ_f`
-(`AlgebraicGeometry.Scheme.RationalMap.graphMap`), compatibly with the closed immersions and the
-two projections. Indeed on a dense open `W` of the domain of the representative of `f'` the two
-sides agree, so `(a × b) ∘ γ_{f'}` restricted to `W` factors through `γ_f`, and kernels can be
-compared along the scheme-theoretically dominant inclusion of `W`
-(`AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le_of_comp_eq`).
+Let $`f' : X' \dashrightarrow Y'` and $`f : X \dashrightarrow Y` be rational maps, and
+$`a : X' \longrightarrow X`, $`b : Y' \longrightarrow Y` morphisms with $`a` dominant, such that
+$`b \circ f' = f \circ a` as rational maps, in Mathlib's terms $`f'` post-composed with $`b`
+({name}`AlgebraicGeometry.Scheme.RationalMap.compHom`) equals $`a` as a rational map
+({name}`AlgebraicGeometry.Scheme.Hom.toRationalMap`) composed with $`f`
+({name}`AlgebraicGeometry.Scheme.RationalMap.comp`). For $`X'` reduced and preirreducible and $`X`
+nonempty, as the composite $`f \circ a` needs, the product
+$`a \times b : X' \times Y' \longrightarrow X \times Y` maps the graph $`\Gamma_{f'}` into the graph
+$`\Gamma_f` ({forward}`AlgebraicGeometry.Scheme.RationalMap.graphMap`), compatibly with the closed
+immersions and the two projections. Indeed on a dense open $`W` of the domain of the representative
+of $`f'` the two sides agree, so $`(a \times b) \circ \gamma_{f'}` restricted to $`W` factors
+through $`\gamma_f`, and kernels can be compared along the scheme-theoretically dominant inclusion
+of $`W` ({name}`AlgebraicGeometry.Scheme.RationalMap.ker_graphLift_le_of_comp_eq`).
 
-When `X` is reduced, `f` and `f'` are rational maps over a separated base `S` over which `Y` and
-`Y'` are proper, the inclusions of their domains of definition are quasi-compact, and `a` is a
-modification, the morphism `Γ_{f'} ⟶ Γ_f` is a modification, so proper, birational and
-surjective: both first projections are modifications, and the first projection of `Γ_f` after
-`Γ_{f'} ⟶ Γ_f` is the modification `a` after the first projection of `Γ_{f'}`. This applies to
-the lift of a rational self-map to the normalization of a variety, through the normalization.
+When $`X` is reduced, $`f` and $`f'` are rational maps over a separated base $`S` over which $`Y`
+and $`Y'` are proper, the inclusions of their domains of definition are quasi-compact, and $`a` is a
+modification, the morphism $`\Gamma_{f'} \longrightarrow \Gamma_f` is a modification, so proper,
+birational and surjective: both first projections are modifications, and the first projection of
+$`\Gamma_f` after $`\Gamma_{f'} \longrightarrow \Gamma_f` is the modification $`a` after the first
+projection of $`\Gamma_{f'}`. This applies to the lift of a rational self-map to the normalization
+of a variety, through the normalization.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.RationalMap.graphMap`: the morphism `Γ_{f'} ⟶ Γ_f` induced by
-  `a × b`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.graphMap`: the morphism
+  $`\Gamma_{f'} \longrightarrow \Gamma_f` induced by $`a \times b`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.RationalMap.graphMap_graphι`,
-  `AlgebraicGeometry.Scheme.RationalMap.graphMap_graphFst` and
-  `AlgebraicGeometry.Scheme.RationalMap.graphMap_graphSnd`: compatibility with the closed
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.graphMap_graphι`,
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.graphMap_graphFst` and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.graphMap_graphSnd`: compatibility with the closed
   immersions into the products and with the projections.
-* `AlgebraicGeometry.Scheme.RationalMap.isModification_graphMap` and
-  `AlgebraicGeometry.Scheme.RationalMap.surjective_graphMap`: for a modification `a`, the morphism
-  of graphs is a modification, hence surjective.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.isModification_graphMap` and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.surjective_graphMap`: for a modification $`a`, the
+  morphism of graphs is a modification, hence surjective.
 -/
 
 public section
@@ -61,9 +68,10 @@ namespace RationalMap
 variable {X Y X' Y' : Scheme.{u}} [IsReduced X'] [PreirreducibleSpace X'] [Nonempty X]
   {f' : X' ⤏ Y'} {f : X ⤏ Y} {a : X' ⟶ X} [IsDominant a] {b : Y' ⟶ Y}
 
-/-- If `b ∘ f' = f ∘ a` as rational maps, with `X'` reduced and preirreducible and `a` dominant, the
-image of `Γ_{f'}` under `a × b` lies in the graph `Γ_f`: the kernel of `γ_f` is contained in that
-of `(a × b) ∘ (Γ_{f'} → X' × Y')`. -/
+/-- If $`b \circ f' = f \circ a` as rational maps, with {lean}`X'` reduced and preirreducible and
+{lean}`a` dominant, the image of $`\Gamma_{f'}` under $`a \times b` lies in the graph $`\Gamma_f`:
+the kernel of $`\gamma_f` is contained in that of
+$`(a \times b) \circ (\Gamma_{f'} \to X' \times Y')`. -/
 private theorem ker_graphLift_le_ker_graphι_comp_map (h : f'.compHom b = a.toRationalMap.comp f) :
     (graphLift f).ker ≤ (graphι f' ≫
       pullback.map _ _ _ _ a b (𝟙 _) (terminal.hom_ext _ _) (terminal.hom_ext _ _)).ker := by
@@ -96,28 +104,32 @@ private theorem ker_graphLift_le_ker_graphι_comp_map (h : f'.compHom b = a.toRa
     exact e.trans (Category.assoc _ _ _).symm
 
 variable (f' f a b) in
-/-- The morphism `Γ_{f'} ⟶ Γ_f` of graphs induced by `a × b : X' × Y' ⟶ X × Y`, when
-`b ∘ f' = f ∘ a` as rational maps, `X'` is reduced and preirreducible and `a` is dominant. -/
+/-- The morphism $`\Gamma_{f'} \longrightarrow \Gamma_f` of graphs induced by
+$`a \times b : X' \times Y' \longrightarrow X \times Y`, when $`b \circ f' = f \circ a` as rational
+maps, {lean}`X'` is reduced and preirreducible and {lean}`a` is dominant. -/
 def graphMap (h : f'.compHom b = a.toRationalMap.comp f) : graph f' ⟶ graph f :=
   IsClosedImmersion.lift (graphι f)
     (graphι f' ≫ pullback.map _ _ _ _ a b (𝟙 _) (terminal.hom_ext _ _) (terminal.hom_ext _ _))
     ((ker_graphι f).trans_le (ker_graphLift_le_ker_graphι_comp_map h))
 
-/-- The morphism `Γ_{f'} ⟶ Γ_f` is the restriction of `a × b` to the graphs. -/
+/-- The morphism $`\Gamma_{f'} \longrightarrow \Gamma_f` is the restriction of $`a \times b` to the
+graphs. -/
 @[reassoc (attr := simp)]
 theorem graphMap_graphι (h : f'.compHom b = a.toRationalMap.comp f) :
     graphMap f' f a b h ≫ graphι f =
       graphι f' ≫ pullback.map _ _ _ _ a b (𝟙 _) (terminal.hom_ext _ _) (terminal.hom_ext _ _) :=
   IsClosedImmersion.lift_fac _ _ _
 
-/-- The morphism `Γ_{f'} ⟶ Γ_f` is compatible with the first projections and `a`. -/
+/-- The morphism $`\Gamma_{f'} \longrightarrow \Gamma_f` is compatible with the first projections
+and {lean}`a`. -/
 @[reassoc (attr := simp)]
 theorem graphMap_graphFst (h : f'.compHom b = a.toRationalMap.comp f) :
     graphMap f' f a b h ≫ graphFst f = graphFst f' ≫ a := by
   simp only [graphFst, graphClosureFst_def, graphMap_graphι_assoc, pullback.lift_fst]
   simp
 
-/-- The morphism `Γ_{f'} ⟶ Γ_f` is compatible with the second projections and `b`. -/
+/-- The morphism $`\Gamma_{f'} \longrightarrow \Gamma_f` is compatible with the second projections
+and {lean}`b`. -/
 @[reassoc (attr := simp)]
 theorem graphMap_graphSnd (h : f'.compHom b = a.toRationalMap.comp f) :
     graphMap f' f a b h ≫ graphSnd f = graphSnd f' ≫ b := by
@@ -129,11 +141,12 @@ variable {S : Scheme.{u}} (sX' : X' ⟶ S) (sY' : Y' ⟶ S) (sX : X ⟶ S) (sY :
   [QuasiCompact f'.domain.ι] [QuasiCompact f.domain.ι] [IsReduced X] [IsModification a]
 
 include sX' sY' sX sY in
-/-- **The morphism of graphs along a modification is a modification.** Let `f'` and `f` be
-rational maps over a separated base `S` over which `Y'` and `Y` are proper, with `X'` and `X`
-reduced, `X'` preirreducible and the inclusions of the domains of definition quasi-compact. If
-`b ∘ f' = f ∘ a` for a modification `a`, then `Γ_{f'} ⟶ Γ_f` is a modification: it is proper,
-and an isomorphism over a dense open of `Γ_f` with dense preimage. -/
+/-- *The morphism of graphs along a modification is a modification.* Let {lean}`f'` and {lean}`f` be
+rational maps over a separated base {lean}`S` over which {lean}`Y'` and {lean}`Y` are proper, with
+{lean}`X'` and {lean}`X` reduced, {lean}`X'` preirreducible and the inclusions of the domains of
+definition quasi-compact. If $`b \circ f' = f \circ a` for a modification {lean}`a`, then
+$`\Gamma_{f'} \longrightarrow \Gamma_f` is a modification: it is proper, and an isomorphism over a
+dense open of $`\Gamma_f` with dense preimage. -/
 theorem isModification_graphMap (h : f'.compHom b = a.toRationalMap.comp f) :
     IsModification (graphMap f' f a b h) := by
   have := isModification_graphFst f' sX' sY'
@@ -144,8 +157,8 @@ theorem isModification_graphMap (h : f'.compHom b = a.toRationalMap.comp f) :
   exact IsModification.of_comp _ (graphFst f)
 
 include sX' sY' sX sY in
-/-- **The morphism of graphs along a modification is surjective**, under the hypotheses of
-`AlgebraicGeometry.Scheme.RationalMap.isModification_graphMap`: it is a dominant proper
+/-- *The morphism of graphs along a modification is surjective*, under the hypotheses of
+{name}`AlgebraicGeometry.Scheme.RationalMap.isModification_graphMap`: it is a dominant proper
 morphism. -/
 theorem surjective_graphMap (h : f'.compHom b = a.toRationalMap.comp f) :
     Surjective (graphMap f' f a b h) := by

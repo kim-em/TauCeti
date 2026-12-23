@@ -8,28 +8,35 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier duals of finite constant and diagonalizable groups
 
-For a finite commutative group `G` over a commutative ring `R`, the constant group and the
-diagonalizable group `D(G)` are Cartier dual. The constant coordinate algebra is already the
-finite convolution dual of `R[G]`; double-dual evaluation therefore supplies the comparison in
+For a finite commutative group $`G` over a commutative ring $`R`, the constant group and the
+diagonalizable group $`D(G)` are Cartier dual. The constant coordinate algebra is already the
+finite convolution dual of $`R[G]`; double-dual evaluation therefore supplies the comparison in
 the other direction. These identifications concern the existing group schemes, with their group
-laws, and hold without invertibility assumptions on the order of `G`.
+laws, and hold without invertibility assumptions on the order of $`G`.
 
-For `G = Multiplicative (ZMod N)`, with positive `N`, `D(G)` is the group scheme `μ_N`.
-Thus the two isomorphisms specialize to the duality of the constant cyclic group and `μ_N`.
+For {forward_lean}`G = Multiplicative (ZMod N)`, with positive $`N`, $`D(G)` is the group scheme
+$`\mu_N`. Thus the two isomorphisms specialize to the duality of the constant cyclic group and
+$`\mu_N`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 * SGA 3, Exposé VIIA, §3.3.
 
-The coordinate construction is `ConstantGroup.coordinateRing`; biduality is
-`ConvolutionDual.evalBialgEquiv`. The group-scheme comparisons use the transported
-`FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality` and the existing constant and
-diagonalizable `groupScheme` constructions.
+The coordinate construction is
+{name (full := TauCeti.ConstantGroup.coordinateRing)}`ConstantGroup.coordinateRing`; biduality is
+{name (full := TauCeti.ConvolutionDual.evalBialgEquiv)}`ConvolutionDual.evalBialgEquiv`. The
+group-scheme comparisons use the transported
+{name (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality)}`FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality`
+and the existing constant and diagonalizable
+{forward_lean (ns := TauCeti.ConstantGroup)}`groupScheme` constructions.
 -/
 
 public section

@@ -7,48 +7,56 @@ module
 
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational maps at the generic point
 
-General facts about Mathlib's partial and rational maps from an irreducible scheme `X`, read at
-the generic point of `X`: the domain of a partial map is nonempty and contains the generic point,
-the morphism `Spec K(X) ⟶ Y` of a rational map commutes with postcomposition by a morphism, and
-for an `S`-rational map it is a morphism over `S`. The rational map of a morphism is defined
-everywhere.
+General facts about Mathlib's partial and rational maps from an irreducible scheme $`X`, read at the
+generic point of $`X`: the domain of a partial map is nonempty and contains the generic point, the
+morphism $`\operatorname{Spec} K(X) \longrightarrow Y` of a rational map commutes with
+postcomposition by a morphism, and for an $`S`-rational map it is a morphism over $`S`. The rational
+map of a morphism is defined everywhere.
 
-For a reduced source and a separated target, a partial map representing a rational map agrees on
-its domain with the canonical representative `RationalMap.toPartialMap` on the domain of
-definition, and a rational map defined everywhere is the rational map of a morphism
-`RationalMap.toHom`.
+For a reduced source and a separated target, a partial map representing a rational map agrees on its
+domain with the canonical representative
+{name (full := AlgebraicGeometry.Scheme.RationalMap.toPartialMap)}`RationalMap.toPartialMap` on the
+domain of definition, and a rational map defined everywhere is the rational map of a morphism
+{forward (full := AlgebraicGeometry.Scheme.RationalMap.toHom)}`RationalMap.toHom`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.RationalMap.toHom`: a rational map from a reduced scheme to a separated
-  scheme that is defined everywhere, as a morphism.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.toHom`: a rational map from a reduced scheme to a
+  separated scheme that is defined everywhere, as a morphism.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.PartialMap.nonempty_domain` and
-  `AlgebraicGeometry.Scheme.PartialMap.genericPoint_mem_domain`: the domain of a partial map from
-  a nonempty scheme is nonempty, and from an irreducible scheme it contains the generic point.
-* `AlgebraicGeometry.Scheme.RationalMap.fromFunctionField_compHom`: postcomposing a rational map
-  with a morphism postcomposes its morphism `Spec K(X) ⟶ Y`.
-* `AlgebraicGeometry.Scheme.RationalMap.fromFunctionField_comp_over`: the morphism
-  `Spec K(X) ⟶ Y` of an `S`-rational map is over `S`.
-* `AlgebraicGeometry.Scheme.Hom.isOver_toRationalMap`: the rational map of an `S`-morphism is an
-  `S`-rational map.
-* `AlgebraicGeometry.Scheme.Hom.domain_toRationalMap`: the rational map of a morphism is defined
-  everywhere.
-* `AlgebraicGeometry.Scheme.PartialMap.hom_eq_homOfLE_comp_toPartialMap` and
-  `AlgebraicGeometry.Scheme.RationalMap.representative_hom_eq`: for a reduced source and a
-  separated target, any partial map representing a rational map, in particular its
-  representative, is the restriction of `toPartialMap` on the domain of definition.
-* `AlgebraicGeometry.Scheme.RationalMap.toRationalMap_toHom` and
-  `AlgebraicGeometry.Scheme.Hom.toHom_toRationalMap`: `toHom` represents the rational map, and
-  recovers a morphism from its rational map.
-* `AlgebraicGeometry.Scheme.RationalMap.domain_eq_top_iff`: for `X` reduced and `Y` separated, a
-  rational map is defined everywhere exactly when it is the rational map of a morphism.
+* {forward}`AlgebraicGeometry.Scheme.PartialMap.nonempty_domain` and
+  {forward}`AlgebraicGeometry.Scheme.PartialMap.genericPoint_mem_domain`: the domain of a partial
+  map from a nonempty scheme is nonempty, and from an irreducible scheme it contains the generic
+  point.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.fromFunctionField_compHom`: postcomposing a
+  rational map with a morphism postcomposes its morphism
+  $`\operatorname{Spec} K(X) \longrightarrow Y`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.fromFunctionField_comp_over`: the morphism
+  $`\operatorname{Spec} K(X) \longrightarrow Y` of an $`S`-rational map is over $`S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isOver_toRationalMap`: the rational map of an $`S`-morphism
+  is an $`S`-rational map.
+* {forward}`AlgebraicGeometry.Scheme.Hom.domain_toRationalMap`: the rational map of a morphism is
+  defined everywhere.
+* {forward}`AlgebraicGeometry.Scheme.PartialMap.hom_eq_homOfLE_comp_toPartialMap` and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.representative_hom_eq`: for a reduced source and a
+  separated target, any partial map representing a rational map, in particular its representative,
+  is the restriction of {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`toPartialMap` on the
+  domain of definition.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.toRationalMap_toHom` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.toHom_toRationalMap`:
+  {forward (full := AlgebraicGeometry.Scheme.RationalMap.toHom)}`toHom` represents the rational map,
+  and recovers a morphism from its rational map.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.domain_eq_top_iff`: for $`X` reduced and $`Y`
+  separated, a rational map is defined everywhere exactly when it is the rational map of a morphism.
 -/
 
 public section
@@ -71,16 +79,16 @@ theorem PartialMap.genericPoint_mem_domain [IrreducibleSpace X] (f : X.PartialMa
     genericPoint X ∈ f.domain :=
   TauCeti.AlgebraicGeometry.Scheme.genericPoint_mem f.domain
 
-/-- The morphism `Spec K(X) ⟶ Z` of a rational map followed by a morphism `g` is that of the
-rational map followed by `g`. -/
+/-- The morphism $`\operatorname{Spec} K(X) \longrightarrow Z` of a rational map followed by a
+morphism {lean}`g` is that of the rational map followed by {lean}`g`. -/
 theorem RationalMap.fromFunctionField_compHom [IrreducibleSpace X] (f : X ⤏ Y) (g : Y ⟶ Z) :
     (f.compHom g).fromFunctionField = f.fromFunctionField ≫ g := by
   obtain ⟨f, rfl⟩ := f.exists_rep
   rw [← compHom_toRationalMap, fromFunctionField_toRationalMap, fromFunctionField_toRationalMap]
   exact PartialMap.fromSpecStalkOfMem_compHom f g _ _
 
-/-- For an `S`-rational map `f : X ⤏ Y` from an irreducible scheme, the morphism
-`Spec K(X) ⟶ Y` of `f` is a morphism over `S`. -/
+/-- For an {lean}`S`-rational map {lean}`f : X ⤏ Y` from an irreducible scheme, the morphism
+$`\operatorname{Spec} K(X) \longrightarrow Y` of {lean}`f` is a morphism over {lean}`S`. -/
 theorem RationalMap.fromFunctionField_comp_over [IrreducibleSpace X] {S : Scheme.{u}}
     (f : X ⤏ Y) (sX : X ⟶ S) (sY : Y ⟶ S) [f.IsOver sX sY] :
     f.fromFunctionField ≫ sY = X.fromSpecStalk (genericPoint X) ≫ sX := by
@@ -88,7 +96,7 @@ theorem RationalMap.fromFunctionField_comp_over [IrreducibleSpace X] {S : Scheme
     fromFunctionField_toRationalMap, PartialMap.fromFunctionField,
     PartialMap.fromSpecStalkOfMem_toPartialMap]
 
-/-- The rational map of an `S`-morphism is an `S`-rational map. -/
+/-- The rational map of an {lean}`S`-morphism is an {lean}`S`-rational map. -/
 instance Hom.isOver_toRationalMap {S : Scheme.{u}} [X.Over S] [Y.Over S] (g : X ⟶ Y)
     [g.IsOver S] : g.toRationalMap.IsOver (X ↘ S) (Y ↘ S) :=
   haveI := Hom.isOver_toPartialMap (comp_over g S)
@@ -99,12 +107,13 @@ instance Hom.isOver_toRationalMap {S : Scheme.{u}} [X.Over S] [Y.Over S] (g : X 
 theorem Hom.domain_toRationalMap (g : X ⟶ Y) : g.toRationalMap.domain = ⊤ :=
   top_le_iff.1 g.toPartialMap.le_domain_toRationalMap
 
-/-- The domain of the representative `RationalMap.toPartialMap` is the domain of definition. -/
+/-- The domain of the representative {name}`RationalMap.toPartialMap` is the domain of definition.
+-/
 theorem RationalMap.toPartialMap_domain [IsReduced X] [Y.IsSeparated] (f : X ⤏ Y) :
     f.toPartialMap.domain = f.domain := (rfl)
 
 /-- A partial map from a reduced scheme to a separated scheme is the restriction to its domain of
-`toPartialMap` of its rational map. -/
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`toPartialMap` of its rational map. -/
 theorem PartialMap.hom_eq_homOfLE_comp_toPartialMap [IsReduced X] [Y.IsSeparated]
     (P : X.PartialMap Y) {f : X ⤏ Y} (hP : P.toRationalMap = f)
     (h : P.domain ≤ f.toPartialMap.domain) :
@@ -119,7 +128,8 @@ theorem RationalMap.representative_domain_le_domain (f : X ⤏ Y) :
     (congrArg RationalMap.domain f.toRationalMap_representative)
 
 /-- The representative of a rational map from a reduced scheme to a separated scheme lies in the
-domain of definition, where it is the restriction of `toPartialMap`. -/
+domain of definition, where it is the restriction of
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`toPartialMap`. -/
 theorem RationalMap.representative_hom_eq [IsReduced X] [Y.IsSeparated] (f : X ⤏ Y) :
     f.representative.hom = X.homOfLE (f.representative_domain_le_domain.trans_eq
       f.toPartialMap_domain.symm) ≫ f.toPartialMap.hom :=
@@ -128,18 +138,18 @@ theorem RationalMap.representative_hom_eq [IsReduced X] [Y.IsSeparated] (f : X �
 /-! ### Rational maps defined everywhere -/
 
 /-- A rational map from a reduced scheme to a separated scheme which is defined everywhere, as a
-morphism: its representative on its domain of definition `⊤`. -/
+morphism: its representative on its domain of definition {lean}`(⊤ : X.Opens)`. -/
 noncomputable def RationalMap.toHom [IsReduced X] [Y.IsSeparated] (f : X ⤏ Y)
     (hf : f.domain = ⊤) : X ⟶ Y :=
   X.topIso.inv ≫ X.homOfLE (f.toPartialMap_domain.trans hf).ge ≫ f.toPartialMap.hom
 
-/-- Unfolding lemma for `RationalMap.toHom`. -/
+/-- Unfolding lemma for {name}`RationalMap.toHom`. -/
 theorem RationalMap.toHom_def [IsReduced X] [Y.IsSeparated] (f : X ⤏ Y) (hf : f.domain = ⊤) :
     f.toHom hf =
       X.topIso.inv ≫ X.homOfLE (f.toPartialMap_domain.trans hf).ge ≫ f.toPartialMap.hom :=
   (rfl)
 
-/-- On the spectrum of the stalk at a point, `RationalMap.toHom` is the representative of the
+/-- On the spectrum of the stalk at a point, {name}`RationalMap.toHom` is the representative of the
 rational map on its domain of definition. -/
 @[reassoc]
 theorem RationalMap.fromSpecStalk_toHom [IsReduced X] [Y.IsSeparated] (f : X ⤏ Y)
@@ -151,8 +161,8 @@ theorem RationalMap.fromSpecStalk_toHom [IsReduced X] [Y.IsSeparated] (f : X ⤏
   rw [← cancel_mono (Opens.ι _)]
   simp
 
-/-- At the generic point, `RationalMap.toHom` is the morphism `Spec K(X) ⟶ Y` of the rational
-map. -/
+/-- At the generic point, {name}`RationalMap.toHom` is the morphism
+$`\operatorname{Spec} K(X) \longrightarrow Y` of the rational map. -/
 @[reassoc]
 theorem RationalMap.fromSpecStalk_genericPoint_toHom [IsIntegral X] [Y.IsSeparated] (f : X ⤏ Y)
     (hf : f.domain = ⊤) :
@@ -160,7 +170,7 @@ theorem RationalMap.fromSpecStalk_genericPoint_toHom [IsIntegral X] [Y.IsSeparat
   rw [fromSpecStalk_toHom]
   conv_rhs => rw [← f.toRationalMap_toPartialMap, fromFunctionField_toRationalMap]
 
-/-- On the domain of the representative, `RationalMap.toHom` is the representative. -/
+/-- On the domain of the representative, {name}`RationalMap.toHom` is the representative. -/
 @[reassoc]
 theorem RationalMap.representative_domain_ι_toHom [IsReduced X] [Y.IsSeparated] (f : X ⤏ Y)
     (hf : f.domain = ⊤) : f.representative.domain.ι ≫ f.toHom hf = f.representative.hom := by
@@ -169,7 +179,7 @@ theorem RationalMap.representative_domain_ι_toHom [IsReduced X] [Y.IsSeparated]
   rw [← cancel_mono (Opens.ι _), homOfLE_ι, Category.assoc, homOfLE_ι, ← Scheme.topIso_hom]
   simp
 
-/-- The morphism `RationalMap.toHom` represents the rational map. -/
+/-- The morphism {name}`RationalMap.toHom` represents the rational map. -/
 @[simp]
 theorem RationalMap.toRationalMap_toHom [IsReduced X] [Y.IsSeparated] (f : X ⤏ Y)
     (hf : f.domain = ⊤) : (f.toHom hf).toRationalMap = f := by
@@ -180,7 +190,7 @@ theorem RationalMap.toRationalMap_toHom [IsReduced X] [Y.IsSeparated] (f : X ⤏
     homOfLE_rfl, Category.id_comp]
   exact X.homOfLE_ι_assoc le_top _
 
-/-- `RationalMap.toHom` of the rational map of a morphism is the morphism. -/
+/-- {name}`RationalMap.toHom` of the rational map of a morphism is the morphism. -/
 @[simp]
 theorem Hom.toHom_toRationalMap [IsReduced X] [Y.IsSeparated] (g : X ⟶ Y) :
     g.toRationalMap.toHom g.domain_toRationalMap = g := by

@@ -20,7 +20,7 @@ The rings of global sections of the levels form an inverse system. Its limit is 
 compatible functions on the infinitesimal neighbourhoods. On a locally Noetherian scheme,
 restriction to this system detects ambient functions when every point specializes to the center.
 
-The separation argument adapts \[QPainleve's ideal-sheaf completion
+The separation argument adapts [QPainleve's ideal-sheaf completion
 file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/Completion.lean)
 (Apache-2.0). See also the Krull intersection argument in [Stacks, Lemma
 52.28.2](https://stacks.math.columbia.edu/tag/0EL2).

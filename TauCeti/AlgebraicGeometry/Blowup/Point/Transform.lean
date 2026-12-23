@@ -17,43 +17,50 @@ import TauCeti.RingTheory.Ideal.AffineBlowup.Transform
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.LocalRing.Length
 import TauCeti.RingTheory.RegularLocalRing.DimensionTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The colength of the transform of an ideal under a point blowup
 
-Let `p` be a point of a scheme `X` whose local ring is regular of dimension two, and let
-`b : Bl_P X ⟶ X` be the blowup along the ideal `P` of the closure of `p`, the quadratic transform
-at `p`, with exceptional divisor `E = P 𝒪_{Bl}`. For an ideal sheaf `I ≤ Pʳ`, the total transform
-factors as `I 𝒪_{Bl} = Eʳ · I'`, where `I'` is the transform of `I` of order `r`
-(`AlgebraicGeometry.Scheme.IdealSheafData.blowupTransform`). If the stalk of `I` at `p` is primary
-to the maximal ideal and of order exactly `r ≠ 0`, the transform has smaller colength at every
-point `z` over `p`: `ℓ(𝒪_z ⧸ I'_z) < ℓ(𝒪_p ⧸ I_p)`
-(`AlgebraicGeometry.Scheme.IdealSheafData.length_quotient_stalkIdeal_blowupTransform_lt`).
+Let $`p` be a point of a scheme $`X` whose local ring is regular of dimension two, and let
+$`b : \operatorname{Bl}_P X \longrightarrow X` be the blowup along the ideal $`P` of the closure of
+$`p`, the quadratic transform at $`p`, with exceptional divisor
+$`E = P \mathcal{O}_{\operatorname{Bl}}`. For an ideal sheaf $`I \le P^r`, the total transform
+factors as $`I \mathcal{O}_{\operatorname{Bl}} = E^r \cdot I'`, where $`I'` is the transform of $`I`
+of order $`r` ({name}`AlgebraicGeometry.Scheme.IdealSheafData.blowupTransform`). If the stalk of
+$`I` at $`p` is primary to the maximal ideal and of order exactly $`r \ne 0`, the transform has
+smaller colength at every point $`z` over $`p`:
+$`\mathcal{l}(\mathcal{O}_z / I'_z) < \mathcal{l}(\mathcal{O}_p / I_p)`
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.length_quotient_stalkIdeal_blowupTransform_lt`).
 
 This is Zariski's descent of colength along quadratic transforms, read on the local rings of a
 blowup of a scheme. It is the inductive step of the proof that finitely many blowups in closed
 points of a regular surface make an ideal cosupported at finitely many closed points invertible,
 so that they dominate any modification which is an isomorphism away from those points.
 
-The proof base changes along the flat morphism `Spec 𝒪_{X,p} ⟶ X`. The blowup of `Spec 𝒪_{X,p}`
-at its closed point is covered by the two charts `𝒪_{X,p}[𝔪/x]` and `𝒪_{X,p}[𝔪/y]`, for a regular
-system of parameters `x, y`. At a point of a chart, the factorization of the total transform reads
-`I B' = (x B')ʳ · I' B'` in the local ring `B'` of the chart, where the colength drops by the
+The proof base changes along the flat morphism
+$`\operatorname{Spec} \mathcal{O}_{X,p} \longrightarrow X`. The blowup of
+$`\operatorname{Spec} \mathcal{O}_{X,p}` at its closed point is covered by the two charts
+$`\mathcal{O}_{X,p}[\mathfrak{m}/x]` and $`\mathcal{O}_{X,p}[\mathfrak{m}/y]`, for a regular system
+of parameters $`x, y`. At a point of a chart, the factorization of the total transform reads
+$`I B' = (x B')^r \cdot I' B'` in the local ring $`B'` of the chart, where the colength drops by the
 ring-level statement
-`RingTheory.Sequence.IsWeaklyRegular.length_quotient_lt_of_map_eq_span_pow_mul`.
-The local ring of the blowup of `X` at `z` maps flatly and locally to `B'`, which can only increase
-the colength (`IsLocalRing.length_quotient_le_length_quotient_map`).
+{name}`RingTheory.Sequence.IsWeaklyRegular.length_quotient_lt_of_map_eq_span_pow_mul`. The local
+ring of the blowup of $`X` at $`z` maps flatly and locally to $`B'`, which can only increase the
+colength ({name}`IsLocalRing.length_quotient_le_length_quotient_map`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.length_quotient_stalkIdeal_blowupTransform_lt`: the
-  colength of the transform drops at every point over a regular two-dimensional centre.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.length_quotient_stalkIdeal_blowupTransform_lt`:
+  the colength of the transform drops at every point over a regular two-dimensional centre.
 
 ## References
 
-* O. Zariski, *Polynomial ideals defined by infinitely near base points*, Amer. J. Math. 60
+* O. Zariski, _Polynomial ideals defined by infinitely near base points_, Amer. J. Math. 60
   (1938), 151–204.
-* C. Huneke, I. Swanson, *Integral Closure of Ideals, Rings, and Modules*, London Math. Soc.
+* C. Huneke, I. Swanson, _Integral Closure of Ideals, Rings, and Modules_, London Math. Soc.
   Lecture Note Ser. 336, Cambridge University Press, 2006, Chapter 14 (quadratic transforms of
   two-dimensional regular local rings and transforms of ideals).
 -/
@@ -74,11 +81,12 @@ section Chart
 
 variable {Y : Scheme.{u}} [IsAffine Y] (ψ : Y ⟶ X) [Flat ψ]
 
-/-- **The colength drop on one chart of a flat affine base change.** Let `ψ : Y ⟶ X` be flat with
-`Y` affine, let `K = (a, b)` be the ideal of `P` on `Y`, maximal and generated by a weakly regular
-pair, and let `I ≤ Pʳ` with `r ≠ 0` be such that on `Y` its ideal `I_Y` contains a power of `K`,
-lies in `Kʳ` but not in `Kʳ⁺¹`. At the image `z` in `Bl_P X` of a point `v` of the chart
-`Γ(Y)[K/a]` of the blowup of `Y`, the transform of `I` has colength `< ℓ(Γ(Y) ⧸ I_Y)`. -/
+/-- *The colength drop on one chart of a flat affine base change.* Let $`\psi : Y \longrightarrow X`
+be flat with {lean}`Y` affine, let $`K = (a, b)` be the ideal of {lean}`P` on {lean}`Y`, maximal and
+generated by a weakly regular pair, and let $`I \le P^r` with $`r \ne 0` be such that on {lean}`Y`
+its ideal $`I_Y` contains a power of $`K`, lies in $`K^r` but not in $`K^{r+1}`. At the image $`z`
+in $`\operatorname{Bl}_P X` of a point {lean}`v` of the chart $`\Gamma(Y)[K/a]` of the blowup of
+{lean}`Y`, the transform of {lean}`I` has colength $`< \mathcal{l}(\Gamma(Y) / I_Y)`. -/
 private theorem length_quotient_stalkIdeal_blowupTransform_lt_of_chart
     {P I : X.IdealSheafData} {r s : ℕ} (hr : I ≤ P ^ r) (hr0 : r ≠ 0) {a b : Γ(Y, ⊤)}
     (hab : IsWeaklyRegular Γ(Y, ⊤) [a, b]) [(Ideal.span {a, b}).IsMaximal]
@@ -138,11 +146,13 @@ private theorem length_quotient_stalkIdeal_blowupTransform_lt_of_chart
   exact hab.length_quotient_lt_of_map_eq_span_pow_mul (Localization.Away a) hK hs hr₁ hr' hr0
     v.asIdeal.primeCompl (Localization.AtPrime v.asIdeal) hfac'
 
-/-- **The colength drop over a regular local flat affine base change.** Let `ψ : Y ⟶ X` be flat
-with `Y` affine, such that `Γ(Y)` is a two-dimensional regular local ring whose maximal ideal is the
-ideal `K` of `P` on `Y`, and let `I ≤ Pʳ` with `r ≠ 0` be such that its ideal `I_Y` on `Y` contains
-a power of `K`, lies in `Kʳ` but not in `Kʳ⁺¹`. At the image in `Bl_P X` of any point `w` of the
-blowup of `Y`, the transform of `I` has colength `< ℓ(Γ(Y) ⧸ I_Y)`. -/
+/-- *The colength drop over a regular local flat affine base change.* Let
+$`\psi : Y \longrightarrow X` be flat with {lean}`Y` affine, such that $`\Gamma(Y)` is a
+two-dimensional regular local ring whose maximal ideal is the ideal $`K` of {lean}`P` on {lean}`Y`,
+and let $`I \le P^r` with $`r \ne 0` be such that its ideal $`I_Y` on {lean}`Y` contains a power of
+$`K`, lies in $`K^r` but not in $`K^{r+1}`. At the image in $`\operatorname{Bl}_P X` of any point
+{lean}`w` of the blowup of {lean}`Y`, the transform of {lean}`I` has colength
+$`< \mathcal{l}(\Gamma(Y) / I_Y)`. -/
 private theorem length_quotient_stalkIdeal_blowupTransform_lt_of_isRegularLocalRing
     [IsRegularLocalRing Γ(Y, ⊤)] (hdim : ringKrullDim Γ(Y, ⊤) = 2)
     {P I : X.IdealSheafData} {r s : ℕ} (hr : I ≤ P ^ r) (hr0 : r ≠ 0)
@@ -187,12 +197,13 @@ private theorem length_quotient_stalkIdeal_blowupTransform_lt_of_isRegularLocalR
 
 end Chart
 
-/-- **The colength of an ideal drops under the blowup of a regular surface point.** Let `p` be a
-point of `X` whose local ring `𝒪_{X,p}` is regular of dimension two, with maximal ideal `𝔪`, and
-let `P` be the ideal of the closure of `p`. Let `I ≤ Pʳ` with `r ≠ 0`, whose stalk at `p` contains
-a power of `𝔪` and is not contained in `𝔪ʳ⁺¹`. Then at every point `z` of the blowup of `X` along
-`P` lying over `p`, the transform of `I` of order `r` has strictly smaller colength:
-`ℓ(𝒪_z ⧸ I'_z) < ℓ(𝒪_{X,p} ⧸ I_p)`. -/
+/-- *The colength of an ideal drops under the blowup of a regular surface point.* Let {lean}`p` be a
+point of {lean}`X` whose local ring $`\mathcal{O}_{X,p}` is regular of dimension two, with maximal
+ideal $`\mathfrak{m}`, and let $`P` be the ideal of the closure of {lean}`p`. Let $`I \le P^r` with
+$`r \ne 0`, whose stalk at {lean}`p` contains a power of $`\mathfrak{m}` and is not contained in
+$`\mathfrak{m}^{r+1}`. Then at every point {lean}`z` of the blowup of {lean}`X` along $`P` lying
+over {lean}`p`, the transform of {lean}`I` of order {lean}`r` has strictly smaller colength:
+$`\mathcal{l}(\mathcal{O}_z / I'_z) < \mathcal{l}(\mathcal{O}_{X,p} / I_p)`. -/
 theorem length_quotient_stalkIdeal_blowupTransform_lt {p : X}
     [IsRegularLocalRing (X.presheaf.stalk p)] (hdim : ringKrullDim (X.presheaf.stalk p) = 2)
     {I : X.IdealSheafData} {r s : ℕ}

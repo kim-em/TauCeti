@@ -8,21 +8,24 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine group schemes are anti-equivalent to commutative Hopf algebras
 
-Over a commutative ring `S`, the contravariant functor `Spec` is an equivalence from the opposite of
-the category of commutative `S`-Hopf algebras onto the category of affine group schemes over
-`Spec S`.
+Over a commutative ring $`S`, the contravariant functor $`\operatorname{Spec}` is an equivalence
+from the opposite of the category of commutative $`S`-Hopf algebras onto the category of affine
+group schemes over $`\operatorname{Spec} S`.
 
-Mathlib's `AlgebraicGeometry/Group/Affine.lean` provides the functor
-(`AlgebraicGeometry.hopfSpec`), its full faithfulness, and the characterization of its
-essential image as the affine group schemes (`AlgebraicGeometry.essImage_hopfSpec`);
+Mathlib's {module}`Mathlib.AlgebraicGeometry.Group.Affine` provides the functor
+({name}`AlgebraicGeometry.hopfSpec`), its full faithfulness, and the characterization of its
+essential image as the affine group schemes ({name}`AlgebraicGeometry.essImage_hopfSpec`);
 this file composes them into the equivalence with the category
-`TauCeti.AffineGroupSchemeCat` of the parent file.
+{name}`TauCeti.AffineGroupSchemeCat` of the parent file.
 
-`TauCeti.AffineGroupSchemeCat.hopfSpecCoordinateHopfAlgebraIso` identifies an affine group
+{forward}`TauCeti.AffineGroupSchemeCat.hopfSpecCoordinateHopfAlgebraIso` identifies an affine group
 scheme with the Hopf spectrum of its coordinate algebra, using the counit of this equivalence.
 -/
 
@@ -34,20 +37,22 @@ open CategoryTheory AlgebraicGeometry Opposite
 
 universe u
 
-/-- `Spec` as an anti-equivalence from commutative `S`-Hopf algebras onto affine group
-schemes over `Spec S`. The underlying functor is Mathlib's `AlgebraicGeometry.hopfSpec`,
-which is fully faithful with essential image the affine group schemes; the isomorphism
-`commHopfAlgCatOpEquivAffineGroupSchemeCat.functorCompιIso` records this on the level
-of functors, and is the intended interface for computing with the equivalence. -/
+/-- $`\operatorname{Spec}` as an anti-equivalence from commutative {lean}`S`-Hopf algebras onto
+affine group schemes over $`\operatorname{Spec} S`. The underlying functor is Mathlib's
+{name}`AlgebraicGeometry.hopfSpec`, which is fully faithful with essential image the affine group
+schemes; the isomorphism {forward}`commHopfAlgCatOpEquivAffineGroupSchemeCat.functorCompιIso`
+records this on the level of functors, and is the intended interface for computing with the
+equivalence. -/
 noncomputable def commHopfAlgCatOpEquivAffineGroupSchemeCat (S : CommRingCat.{u}) :
     (CommHopfAlgCat S)ᵒᵖ ≌ AffineGroupSchemeCat S :=
   (hopfSpec S).toEssImage.asEquivalence.trans (ObjectProperty.fullSubcategoryCongr
       (funext fun G => propext (essImage_hopfSpec.trans (affineGroupSchemeProperty_iff G).symm)))
 
-/-- The forward functor of `commHopfAlgCatOpEquivAffineGroupSchemeCat`, followed by the
-inclusion of the full subcategory, is `hopfSpec`: the anti-equivalence really does act
-by `Spec`. Consumers should transport along this isomorphism (and its `app` components
-and naturality squares) rather than unfold the equivalence. -/
+/-- The forward functor of {name}`commHopfAlgCatOpEquivAffineGroupSchemeCat`, followed by the
+inclusion of the full subcategory, is {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec`: the
+anti-equivalence really does act by $`\operatorname{Spec}`. Consumers should transport along this
+isomorphism (and its {name (full := CategoryTheory.Iso.app)}`app` components and naturality squares)
+rather than unfold the equivalence. -/
 noncomputable def commHopfAlgCatOpEquivAffineGroupSchemeCat.functorCompιIso (S : CommRingCat.{u}) :
     (commHopfAlgCatOpEquivAffineGroupSchemeCat S).functor ⋙
       (affineGroupSchemeProperty S).ι ≅ hopfSpec S := by
@@ -77,10 +82,12 @@ noncomputable def commHopfAlgCatOpEquivAffineGroupSchemeCat.functorObjIso
     ((commHopfAlgCatOpEquivAffineGroupSchemeCat.functorCompιIso
       (CommRingCat.of R)).app H)
 
-/-- The forward functor of `commHopfAlgCatOpEquivAffineGroupSchemeCat` sends a Hopf algebra to the
-bundled Hopf spectrum, as an equality of objects. Unlike `functorObjIso`, this equality lets one
-transport an arbitrary object property, with no isomorphism invariance needed, so it can be used to
-rewrite `P ((commHopfAlgCatOpEquivAffineGroupSchemeCat _).functor.obj H)`. -/
+/-- The forward functor of {name}`commHopfAlgCatOpEquivAffineGroupSchemeCat` sends a Hopf algebra to
+the bundled Hopf spectrum, as an equality of objects. Unlike
+{name (full := TauCeti.commHopfAlgCatOpEquivAffineGroupSchemeCat.functorObjIso)}`functorObjIso`,
+this equality lets one transport an arbitrary object property, with no isomorphism invariance
+needed, so it can be used to rewrite $`P` applied to
+{lean}`(commHopfAlgCatOpEquivAffineGroupSchemeCat (CommRingCat.of R)).functor.obj H`. -/
 theorem commHopfAlgCatOpEquivAffineGroupSchemeCat.functor_obj
     (R : Type u) [CommRing R] (H : (CommHopfAlgCat.{u} R)ᵒᵖ) :
     (commHopfAlgCatOpEquivAffineGroupSchemeCat (CommRingCat.of R)).functor.obj H =

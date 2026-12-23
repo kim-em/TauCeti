@@ -8,20 +8,24 @@ module
 public import TauCeti.AlgebraicGeometry.AlgebraicCycle.Principal
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import TauCeti.AlgebraicGeometry.StructureSheaf.Stalk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal cycle of a prime element
 
-Let `R` be a Noetherian domain and `p ∈ R` a prime element. The ideal `(p)` is a point of
-`Spec R` of codimension one, by Krull's principal ideal theorem, and the principal cycle of `p`,
-viewed as a rational function on `Spec R`, is the point cycle of `(p)`
-(`AlgebraicCycle.div_eq_single_of_prime`): `p` is a uniformizer of the local ring at `(p)`, and a
-unit in the local ring at every other codimension-one point, since a height-one prime containing
-`p` is `(p)`.
+Let $`R` be a Noetherian domain and $`p \in R` a prime element. The ideal $`(p)` is a point of
+$`\operatorname{Spec} R` of codimension one, by Krull's principal ideal theorem, and the principal
+cycle of $`p`, viewed as a rational function on $`\operatorname{Spec} R`, is the point cycle of
+$`(p)`
+({forward (full := TauCeti.AlgebraicGeometry.AlgebraicCycle.div_eq_single_of_prime)}`AlgebraicCycle.div_eq_single_of_prime`):
+$`p` is a uniformizer of the local ring at $`(p)`, and a unit in the local ring at every other
+codimension-one point, since a height-one prime containing $`p` is $`(p)`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, proof of Proposition 6.2.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, proof of Proposition 6.2.
 -/
 
 public section
@@ -34,10 +38,10 @@ namespace TauCeti.AlgebraicGeometry.AlgebraicCycle
 
 variable {R : CommRingCat.{u}} [IsDomain R] [IsNoetherianRing R] {p : R}
 
-/-- **The principal cycle of a prime element.** On the spectrum of a Noetherian domain `R`, the
-principal cycle of a prime element `p`, viewed as a rational function, is the point cycle `[x]` of
-the point `x = (p)`: `p` generates the maximal ideal of the local ring at `x`, and it is a unit in
-the local ring at every other codimension-one point. -/
+/-- *The principal cycle of a prime element.* On the spectrum of a Noetherian domain {lean}`R`, the
+principal cycle of a prime element {lean}`p`, viewed as a rational function, is the point cycle
+$`[x]` of the point $`x = (p)`: {lean}`p` generates the maximal ideal of the local ring at
+{lean}`x`, and it is a unit in the local ring at every other codimension-one point. -/
 theorem div_eq_single_of_prime [DecidableEq (Spec R)] (hp : Prime p) {x : Spec R}
     (hx : x.asIdeal = Ideal.span {p}) {r : (Spec R).functionFieldˣ}
     (hr : (r : (Spec R).functionField) = algebraMap R (Spec R).functionField p) :

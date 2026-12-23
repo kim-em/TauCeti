@@ -8,14 +8,19 @@ module
 public import Mathlib.Algebra.DualNumber
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 public import TauCeti.AlgebraicGeometry.Blowup.Section.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the blowup of affine space along its zero section
 
-* `isIso_blowupBaseChangeHom_affineSpace_zeroSection`: blowing up the zero section of
-  `𝔸^d_R` commutes with arbitrary base change along `Spec T ⟶ Spec R`.
-* `isIso_blowupBaseChangeHom_affineSpace_zeroSection_dualNumber`: the zero-section blowup of
-  affine two-space commutes with base change along `Spec k ⟶ Spec (DualNumber k)`.
+* {forward (full := TauCeti.AlgebraicGeometry.isIso_blowupBaseChangeHom_affineSpace_zeroSection)}`isIso_blowupBaseChangeHom_affineSpace_zeroSection`:
+  blowing up the zero section of $`\mathbb{A}^d_R` commutes with arbitrary base change along
+  $`\operatorname{Spec} T \longrightarrow \operatorname{Spec} R`.
+* {forward (full := TauCeti.AlgebraicGeometry.isIso_blowupBaseChangeHom_affineSpace_zeroSection_dualNumber)}`isIso_blowupBaseChangeHom_affineSpace_zeroSection_dualNumber`:
+  the zero-section blowup of affine two-space commutes with base change along
+  $`\operatorname{Spec} k \longrightarrow \operatorname{Spec} (\operatorname{DualNumber} k)`.
 -/
 
 public section
@@ -27,7 +32,8 @@ namespace TauCeti.AlgebraicGeometry
 open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme.Hom
 
-/-- The zero-section blowup of `𝔸^d_R` commutes with base change along `Spec T ⟶ Spec R`. -/
+/-- The zero-section blowup of $`\mathbb{A}^d_R` commutes with base change along
+$`\operatorname{Spec} T \longrightarrow \operatorname{Spec} R`. -/
 theorem isIso_blowupBaseChangeHom_affineSpace_zeroSection {R T : Type u} [CommRing R] [CommRing T]
     (d : ℕ) (ψ : R →+* T) :
     IsIso
@@ -43,7 +49,8 @@ theorem isIso_blowupBaseChangeHom_affineSpace_zeroSection {R T : Type u} [CommRi
     exact IsClosedImmersion.spec_of_surjective _ fun r ↦ ⟨MvPolynomial.C r, by simp⟩
   exact isIso_blowupBaseChangeHom_ker_of_comp_eq_id hA.section_ hA.id _
 
-/-- For `d = 2`, the result applies to `k[ε] → k`, non-flat when `k` is nontrivial. -/
+/-- For $`d = 2`, the result applies to $`k[\varepsilon] \to k`, non-flat when {lean}`k` is
+nontrivial. -/
 theorem isIso_blowupBaseChangeHom_affineSpace_zeroSection_dualNumber (k : Type u) [CommRing k] :
     IsIso (((MvPolynomial.aeval (R := DualNumber k)
         (0 : Fin 2 → DualNumber k)).specSplitEpi).section_.ker.blowupBaseChangeHom

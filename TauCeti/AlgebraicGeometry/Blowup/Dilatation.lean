@@ -10,23 +10,28 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Blowup.ExceptionalDivisor
 
+set_option doc.verso true
+
 /-!
 # The universal property of the affine dilatation
 
-Let `I` be an ideal of `R` containing `a`. The affine blowup chart `Spec R[I/a]` is the
-dilatation of `Spec R` with centre `V(I) ⊆ V(a)`. For a test scheme on which the inverse image
-of `V(a)` is an effective Cartier divisor, a morphism into `Spec R` lifts uniquely to this chart
-exactly when its restriction to that divisor factors scheme-theoretically through `V(I)`.
-For models over a discrete valuation ring, taking `a` to be the uniformizer gives the
-lifting criterion for sections whose reductions land in the centre of a smoothening step.
+Let $`I` be an ideal of $`R` containing $`a`. The affine blowup chart $`\operatorname{Spec} R[I/a]`
+is the dilatation of $`\operatorname{Spec} R` with centre $`V(I) \subseteq V(a)`. For a test scheme
+on which the inverse image of $`V(a)` is an effective Cartier divisor, a morphism into
+$`\operatorname{Spec} R` lifts uniquely to this chart exactly when its restriction to that divisor
+factors scheme-theoretically through $`V(I)`. For models over a discrete valuation ring, taking $`a`
+to be the uniformizer gives the lifting criterion for sections whose reductions land in the centre
+of a smoothening step.
 
-We use Mathlib's `Scheme.IdealSheafData.ofIdealTop` and the Tau Ceti results
-`Ideal.affineBlowupLift`, `comap_affineBlowupι_affineBlowupExceptionalIdeal`, and
-`projReesAlgebra_hom_ext`.
+We use Mathlib's
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop)}`Scheme.IdealSheafData.ofIdealTop`
+and the Tau Ceti results {name}`Ideal.affineBlowupLift`,
+{name (full := TauCeti.AlgebraicGeometry.comap_affineBlowupι_affineBlowupExceptionalIdeal)}`comap_affineBlowupι_affineBlowupExceptionalIdeal`,
+and {name (full := TauCeti.AlgebraicGeometry.projReesAlgebra_hom_ext)}`projReesAlgebra_hom_ext`.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert and M. Raynaud, *Néron Models*, §3.2, Proposition 1.
+* S. Bosch, W. Lütkebohmert and M. Raynaud, _Néron Models_, §3.2, Proposition 1.
 * The Stacks Project, [Lemma 31.33.2](https://stacks.math.columbia.edu/tag/0804).
 -/
 
@@ -41,9 +46,10 @@ namespace TauCeti.AlgebraicGeometry
 variable {R : Type u} [CommRing R] {I : Ideal R} {a : R}
   (S : Type u) [CommRing S] [Algebra R S] [IsLocalization.Away a S]
 
-/-- A morphism `f : T ⟶ Spec R` on which `V(a)` pulls back to an effective Cartier divisor
-lifts uniquely to `Spec R[I/a]` exactly when the inverse images of `V(I)` and `V(a)` agree.
-This is the affine case of Bosch–Lütkebohmert–Raynaud, *Néron Models*, §3.2, Proposition 1. -/
+/-- A morphism $`f : T \longrightarrow \operatorname{Spec} R` on which $`V(a)` pulls back to an
+effective Cartier divisor lifts uniquely to $`\operatorname{Spec} R[I/a]` exactly when the inverse
+images of $`V(I)` and $`V(a)` agree. This is the affine case of Bosch–Lütkebohmert–Raynaud, _Néron
+Models_, §3.2, Proposition 1. -/
 theorem existsUnique_comp_affineBlowup_eq_iff (ha : a ∈ I) {T : Scheme.{u}}
     (f : T ⟶ Spec (.of R))
     (hD : ((ofIdealTop ((Ideal.span {a}).map (Scheme.ΓSpecIso (.of R)).inv.hom)).comap

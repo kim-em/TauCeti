@@ -10,11 +10,14 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 import TauCeti.CategoryTheory.Monoidal.Mod.Basic
 
+set_option doc.verso true
+
 /-!
 # Scheme actions from comodule algebras
 
-A right comodule algebra represents a right action. Composing its group coordinate with
-inversion gives a left action on the same affine scheme, with Mathlib's native `ModObj` structure.
+A right comodule algebra represents a right action. Composing its group coordinate with inversion
+gives a left action on the same affine scheme, with Mathlib's native
+{name (full := CategoryTheory.ModObj)}`ModObj` structure.
 -/
 
 public section
@@ -96,8 +99,9 @@ end Bialgebra
 variable (R H A : Type u) [CommRing R] [CommRing H] [HopfAlgebra R H]
   [CommRing A] [Algebra R A] [ComoduleAlgebra R H A]
 
-/-- Reuse Mathlib's braided spectrum functor with its bundled base fixed to `CommRingCat.of R`,
-so instance search does not need to recover that bundled base from its carrier. -/
+/-- Reuse Mathlib's braided spectrum functor with its bundled base fixed to
+{lean}`CommRingCat.of R`, so instance search does not need to recover that bundled base from its
+carrier. -/
 local instance algSpecBraided : (AlgebraicGeometry.algSpec (CommRingCat.of R)).Braided :=
   AlgebraicGeometry.braidedAlgSpec
 

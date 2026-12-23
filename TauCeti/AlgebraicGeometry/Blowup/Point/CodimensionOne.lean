@@ -12,45 +12,50 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.GenericPoint
 import TauCeti.AlgebraicGeometry.Fibers.Composition
 import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Codimension-one points of a point blowup
 
-Let `p` be a closed point of a locally Noetherian scheme `X` whose local ring is regular of
-dimension two, and let `Bl_p X ⟶ X` be the blowup along the reduced point. Its prime divisors are
-the strict transforms of the prime divisors of `X` together with the exceptional curve
-`E ≅ ℙ¹_{κ(p)}`:
+Let $`p` be a closed point of a locally Noetherian scheme $`X` whose local ring is regular of
+dimension two, and let $`\operatorname{Bl}_p X \to X` be the blowup along the reduced point. Its
+prime divisors are the strict transforms of the prime divisors of $`X` together with the exceptional
+curve $`E \cong \mathbb{P}^1_{\kappa(p)}`:
 
-* away from `p` the blowup is an isomorphism, since its centre is `{p}`
-  (`AlgebraicGeometry.Scheme.IdealSheafData.centre_blowupToBase_ker_fromSpecResidueField`), so
-  every point `x ≠ p` has exactly one point above it, with the same local ring and hence the same
-  coheight; a codimension-one point of `X` is never `p`, which has coheight two;
-* the points above `p` form the exceptional curve, an integral effective Cartier divisor, whose
+* away from $`p` the blowup is an isomorphism, since its centre is $`\{p\}`
+  ({name}`AlgebraicGeometry.Scheme.IdealSheafData.centre_blowupToBase_ker_fromSpecResidueField`), so
+  every point $`x \ne p` has exactly one point above it, with the same local ring and hence the same
+  coheight; a codimension-one point of $`X` is never $`p`, which has coheight two;
+* the points above $`p` form the exceptional curve, an integral effective Cartier divisor, whose
   only codimension-one point is its generic point.
 
-So the codimension-one points of `Bl_p X` are in bijection with `Option` of those of `X`, with
-`none` going to the generic point of `E`
-(`AlgebraicGeometry.Scheme.pointBlowupCodimensionOnePointEquiv`). On an arithmetic surface this
-lists the components of the special fibre after blowing up a closed point of it: the strict
+So the codimension-one points of $`\operatorname{Bl}_p X` are in bijection with {name}`Option` of
+those of $`X`, with {name}`none` going to the generic point of $`E`
+({forward}`AlgebraicGeometry.Scheme.pointBlowupCodimensionOnePointEquiv`). On an arithmetic surface
+this lists the components of the special fibre after blowing up a closed point of it: the strict
 transforms of the old components and one new exceptional component.
 
 ## Main results
 
-* `IdealSheafData.mem_isoLocus_blowupToBase_ker_fromSpecResidueField`: the blowup at a closed
-  point `p` is an isomorphism over every point other than `p`.
-* `IdealSheafData.existsUnique_blowupToBase_ker_fromSpecResidueField_apply_eq`: every point other
-  than `p` has exactly one point above it; this holds for every closed point `p`.
-* `IdealSheafData.existsUnique_codimensionOnePoint_blowupToBase_ker_fromSpecResidueField_eq`:
-  exactly one codimension-one point of the blowup lies above `p`, the generic point of the
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.mem_isoLocus_blowupToBase_ker_fromSpecResidueField)}`IdealSheafData.mem_isoLocus_blowupToBase_ker_fromSpecResidueField`:
+  the blowup at a closed point $`p` is an isomorphism over every point other than $`p`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_blowupToBase_ker_fromSpecResidueField_apply_eq)}`IdealSheafData.existsUnique_blowupToBase_ker_fromSpecResidueField_apply_eq`:
+  every point other than $`p` has exactly one point above it; this holds for every closed point
+  $`p`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_codimensionOnePoint_blowupToBase_ker_fromSpecResidueField_eq)}`IdealSheafData.existsUnique_codimensionOnePoint_blowupToBase_ker_fromSpecResidueField_eq`:
+  exactly one codimension-one point of the blowup lies above $`p`, the generic point of the
   exceptional curve.
-* `AlgebraicGeometry.Scheme.pointBlowupCodimensionOnePointEquiv`: the codimension-one points of
-  the blowup are those of `X` and one more.
+* {forward}`AlgebraicGeometry.Scheme.pointBlowupCodimensionOnePointEquiv`: the codimension-one
+  points of the blowup are those of $`X` and one more.
 
-Here `IdealSheafData` is `AlgebraicGeometry.Scheme.IdealSheafData`.
+Here {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`IdealSheafData` is
+{name}`AlgebraicGeometry.Scheme.IdealSheafData`.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.2, for the components of the
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.2, for the components of the
   special fibre of a blowup of a regular fibred surface.
 * [The Stacks Project, Lemma 54.3.1](https://stacks.math.columbia.edu/tag/0AGQ), for the
   exceptional curve of the blowup of a regular point of dimension two.
@@ -68,7 +73,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}} {p : X}
 
-/-- The blowup at a closed point `p` is an isomorphism over every point other than `p`. -/
+/-- The blowup at a closed point {lean}`p` is an isomorphism over every point other than {lean}`p`.
+-/
 theorem mem_isoLocus_blowupToBase_ker_fromSpecResidueField
     (hp : IsClosed ({p} : Set X)) {x : X} (hx : x ≠ p) :
     x ∈ (X.fromSpecResidueField p).ker.blowupToBase.isoLocus :=
@@ -76,8 +82,8 @@ theorem mem_isoLocus_blowupToBase_ker_fromSpecResidueField
     simpa [Scheme.support_ker_fromSpecResidueField_of_isClosed hp] using
       (X.fromSpecResidueField p).ker.centre_blowupToBase_subset h
 
-/-- Away from a closed point `p`, every point of `X` has exactly one point above it in the blowup
-at `p`. -/
+/-- Away from a closed point {lean}`p`, every point of {lean}`X` has exactly one point above it in
+the blowup at {lean}`p`. -/
 theorem existsUnique_blowupToBase_ker_fromSpecResidueField_apply_eq
     (hp : IsClosed ({p} : Set X)) {x : X} (hx : x ≠ p) :
     ∃! y, (X.fromSpecResidueField p).ker.blowupToBase y = x := by
@@ -85,8 +91,8 @@ theorem existsUnique_blowupToBase_ker_fromSpecResidueField_apply_eq
   exact Scheme.Hom.existsUnique_apply_eq_of_isIso_morphismRestrict _ _
     (mem_isoLocus_blowupToBase_ker_fromSpecResidueField hp hx)
 
-/-- A point of the blowup at a closed point `p` lying over a point other than `p` has the same
-coheight as its image. -/
+/-- A point of the blowup at a closed point {lean}`p` lying over a point other than {lean}`p` has
+the same coheight as its image. -/
 theorem coheight_blowupToBase_ker_fromSpecResidueField_apply
     (hp : IsClosed ({p} : Set X)) {y : (X.fromSpecResidueField p).ker.blowup}
     (hy : (X.fromSpecResidueField p).ker.blowupToBase y ≠ p) :
@@ -98,8 +104,8 @@ variable [IsRegularLocalRing (X.presheaf.stalk p)]
 
 variable [IsLocallyNoetherian X]
 
-/-- A codimension-one point of the blowup at `p` lying over `p` is the generic point of the
-exceptional curve. -/
+/-- A codimension-one point of the blowup at {lean}`p` lying over {lean}`p` is the generic point of
+the exceptional curve. -/
 theorem eq_subschemeι_genericPoint_of_blowupToBase_ker_fromSpecResidueField_eq
     (hp : IsClosed ({p} : Set X)) (hdim : ringKrullDim (X.presheaf.stalk p) = 2)
     (y : CodimensionOnePoint (X.fromSpecResidueField p).ker.blowup)
@@ -119,8 +125,8 @@ theorem eq_subschemeι_genericPoint_of_blowupToBase_ker_fromSpecResidueField_eq
     (X.fromSpecResidueField p).ker.blowupToBase.coe_support_comap_ker_fromSpecResidueField hp]
   exact hy
 
-/-- Exactly one codimension-one point of the blowup at `p` lies over `p`: the generic point of
-the exceptional curve. -/
+/-- Exactly one codimension-one point of the blowup at {lean}`p` lies over {lean}`p`: the generic
+point of the exceptional curve. -/
 theorem existsUnique_codimensionOnePoint_blowupToBase_ker_fromSpecResidueField_eq
     (hp : IsClosed ({p} : Set X)) (hdim : ringKrullDim (X.presheaf.stalk p) = 2) :
     ∃! y : CodimensionOnePoint (X.fromSpecResidueField p).ker.blowup,
@@ -146,11 +152,11 @@ open IdealSheafData
 
 variable (X : Scheme.{u}) [IsLocallyNoetherian X] {p : X} [IsRegularLocalRing (X.presheaf.stalk p)]
 
-/-- **The prime divisors of a point blowup.** Let `p` be a closed point of a locally Noetherian
-scheme `X` whose local ring is regular of dimension two. The codimension-one points of the blowup
-`Bl_p X` correspond to `Option` of those of `X`. The generic point of the exceptional curve, the
-only codimension-one point over `p`, goes to `none`; every other codimension-one point goes to its
-image, of which it is the only preimage. -/
+/-- *The prime divisors of a point blowup.* Let {lean}`p` be a closed point of a locally Noetherian
+scheme {lean}`X` whose local ring is regular of dimension two. The codimension-one points of the
+blowup $`\operatorname{Bl}_p X` correspond to {name}`Option` of those of {lean}`X`. The generic
+point of the exceptional curve, the only codimension-one point over {lean}`p`, goes to {name}`none`;
+every other codimension-one point goes to its image, of which it is the only preimage. -/
 def pointBlowupCodimensionOnePointEquiv (hp : IsClosed ({p} : Set X))
     (hdim : ringKrullDim (X.presheaf.stalk p) = 2) :
     CodimensionOnePoint (X.fromSpecResidueField p).ker.blowup ≃
@@ -195,7 +201,8 @@ def pointBlowupCodimensionOnePointEquiv (hp : IsClosed ({p} : Set X))
 
 variable {X}
 
-/-- A codimension-one point of the blowup corresponds to `none` exactly when it lies over `p`. -/
+/-- A codimension-one point of the blowup corresponds to {name}`none` exactly when it lies over
+{lean}`p`. -/
 @[simp]
 theorem pointBlowupCodimensionOnePointEquiv_apply_eq_none_iff (hp : IsClosed ({p} : Set X))
     (hdim : ringKrullDim (X.presheaf.stalk p) = 2)
@@ -205,7 +212,8 @@ theorem pointBlowupCodimensionOnePointEquiv_apply_eq_none_iff (hp : IsClosed ({p
   simp only [pointBlowupCodimensionOnePointEquiv, Equiv.coe_fn_mk]
   split_ifs with hy <;> simp [hy]
 
-/-- A codimension-one point of the blowup corresponds to `some x` exactly when it lies over `x`. -/
+/-- A codimension-one point of the blowup corresponds to {lean}`some x` exactly when it lies over
+{lean}`x`. -/
 @[simp]
 theorem pointBlowupCodimensionOnePointEquiv_apply_eq_some_iff (hp : IsClosed ({p} : Set X))
     (hdim : ringKrullDim (X.presheaf.stalk p) = 2)
@@ -217,8 +225,8 @@ theorem pointBlowupCodimensionOnePointEquiv_apply_eq_some_iff (hp : IsClosed ({p
   · simpa [hy] using (x.coe_ne_of_ringKrullDim_stalk_ne_one (by rw [hdim]; decide)).symm
   · simp [Subtype.ext_iff]
 
-/-- The codimension-one point of the blowup corresponding to `none` is the generic point of the
-exceptional curve, which lies over `p`. -/
+/-- The codimension-one point of the blowup corresponding to {name}`none` is the generic point of
+the exceptional curve, which lies over {lean}`p`. -/
 @[simp]
 theorem blowupToBase_pointBlowupCodimensionOnePointEquiv_symm_none (hp : IsClosed ({p} : Set X))
     (hdim : ringKrullDim (X.presheaf.stalk p) = 2) :
@@ -226,8 +234,9 @@ theorem blowupToBase_pointBlowupCodimensionOnePointEquiv_symm_none (hp : IsClose
       ((X.pointBlowupCodimensionOnePointEquiv hp hdim).symm none) = p :=
   (pointBlowupCodimensionOnePointEquiv_apply_eq_none_iff hp hdim _).mp (Equiv.apply_symm_apply _ _)
 
-/-- The codimension-one point of the blowup corresponding to `some x` is the generic point of the
-strict transform of the prime divisor with generic point `x`, which lies over `x`. -/
+/-- The codimension-one point of the blowup corresponding to {lean}`some x` is the generic point of
+the strict transform of the prime divisor with generic point {lean}`x`, which lies over {lean}`x`.
+-/
 @[simp]
 theorem blowupToBase_pointBlowupCodimensionOnePointEquiv_symm_some (hp : IsClosed ({p} : Set X))
     (hdim : ringKrullDim (X.presheaf.stalk p) = 2) (x : CodimensionOnePoint X) :

@@ -8,50 +8,58 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import TauCeti.CategoryTheory.MorphismProperty.Representable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic spaces
 
-An *algebraic space* is a presheaf of sets `F` on the big category of schemes which is a sheaf
-for the fppf topology, whose diagonal `F ⟶ F ⨯ F` is representable by schemes, and which admits
-an *étale atlas*: a scheme `U` with a morphism `h_U ⟶ F` that is representable by schemes and
-whose base change along every `h_T ⟶ F` is an étale surjective morphism of schemes (Stacks,
-Definition 65.6.1 (025Y)). This file defines the three predicates and their elementary API.
+An _algebraic space_ is a presheaf of sets $`F` on the big category of schemes which is a sheaf for
+the fppf topology, whose diagonal $`F \longrightarrow F \times F` is representable by schemes, and
+which admits an _étale atlas_: a scheme $`U` with a morphism $`h_U \longrightarrow F` that is
+representable by schemes and whose base change along every $`h_T \longrightarrow F` is an étale
+surjective morphism of schemes (Stacks, Definition 65.6.1 (025Y)). This file defines the three
+predicates and their elementary API.
 
-Representability of a morphism of presheaves is Mathlib's `Functor.relativelyRepresentable` for
+Representability of a morphism of presheaves is Mathlib's
+{name (full := CategoryTheory.Functor.relativelyRepresentable)}`Functor.relativelyRepresentable` for
 the Yoneda embedding, and being étale and surjective after every base change is Mathlib's
-`MorphismProperty.presheaf`. By Mathlib's `Functor.relativelyRepresentable.diag_iff`, the diagonal
-of `F` is representable exactly when every morphism `h_U ⟶ F` from a scheme is. Every scheme is
-an algebraic space, with no separatedness hypothesis.
+{name (full := CategoryTheory.MorphismProperty.presheaf)}`MorphismProperty.presheaf`. By Mathlib's
+{name (full := CategoryTheory.Functor.relativelyRepresentable.diag_iff)}`Functor.relativelyRepresentable.diag_iff`,
+the diagonal of $`F` is representable exactly when every morphism $`h_U \longrightarrow F` from a
+scheme is. Every scheme is an algebraic space, with no separatedness hypothesis.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.SchemePresheaf`: presheaves of sets on the category of schemes.
-* `TauCeti.AlgebraicGeometry.Spaces.RepresentableDiagonal F`: the diagonal of `F` is representable
-  by schemes.
-* `TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas a`: a morphism `a : h_U ⟶ F` from a scheme is
-  representable by étale surjective morphisms of schemes.
-* `TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace F`: `F` is an fppf sheaf with representable
-  diagonal and an étale atlas.
+* {forward}`TauCeti.AlgebraicGeometry.SchemePresheaf`: presheaves of sets on the category of
+  schemes.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Spaces.RepresentableDiagonal F`: the diagonal of $`F` is
+  representable by schemes.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas a`: a morphism
+  $`a : h_U \longrightarrow F` from a scheme is representable by étale surjective morphisms of
+  schemes.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace F`: $`F` is an fppf sheaf with
+  representable diagonal and an étale atlas.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Spaces.representableDiagonal_iff`: the diagonal of `F` is
-  representable if and only if every morphism from a scheme to `F` is.
-* `TauCeti.AlgebraicGeometry.Spaces.RepresentableDiagonal.of_mono`: a presheaf with a monomorphism
-  to a presheaf with representable diagonal has representable diagonal.
-* `TauCeti.AlgebraicGeometry.Spaces.RepresentableDiagonal.monomorphisms_diag`: a representable
-  diagonal is representable by monomorphisms of schemes.
-* `TauCeti.AlgebraicGeometry.Spaces.etaleAtlas_yoneda_map_iff`: for a morphism of schemes `f`,
-  `h_f` is an étale atlas if and only if `f` is étale and surjective.
-* `TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.comp`: composing an étale atlas with a morphism
-  whose base changes are étale and surjective gives an étale atlas.
-* `TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.yoneda_map_comp`: precomposing an étale atlas with
-  an étale surjective morphism of schemes gives an étale atlas.
-* `TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.yoneda_obj` and
-  `TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.of_isRepresentable`: every scheme, and every
-  representable presheaf, is an algebraic space.
-* `TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.of_iso`: being an algebraic space is
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.representableDiagonal_iff`: the diagonal of $`F` is
+  representable if and only if every morphism from a scheme to $`F` is.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.RepresentableDiagonal.of_mono`: a presheaf with a
+  monomorphism to a presheaf with representable diagonal has representable diagonal.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.RepresentableDiagonal.monomorphisms_diag`: a
+  representable diagonal is representable by monomorphisms of schemes.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.etaleAtlas_yoneda_map_iff`: for a morphism of schemes
+  $`f`, $`h_f` is an étale atlas if and only if $`f` is étale and surjective.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.comp`: composing an étale atlas with a
+  morphism whose base changes are étale and surjective gives an étale atlas.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.yoneda_map_comp`: precomposing an étale
+  atlas with an étale surjective morphism of schemes gives an étale atlas.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.yoneda_obj` and
+  {forward}`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.of_isRepresentable`: every scheme, and
+  every representable presheaf, is an algebraic space.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.of_iso`: being an algebraic space is
   invariant under isomorphism of presheaves.
 
 ## References
@@ -70,29 +78,31 @@ open _root_.AlgebraicGeometry
 universe u
 
 /-- Presheaves of sets on the category of schemes. Algebraic spaces are the presheaves
-satisfying `Spaces.IsAlgebraicSpace`. -/
+satisfying {forward}`Spaces.IsAlgebraicSpace`. -/
 abbrev SchemePresheaf := Scheme.{u}ᵒᵖ ⥤ Type u
 
 namespace Spaces
 
-/-- The diagonal `F ⟶ F ⨯ F` of a presheaf on schemes is representable by schemes: its base
-change along every morphism `h_T ⟶ F ⨯ F` from a scheme is a morphism of schemes. -/
+/-- The diagonal {lean}`F ⟶ F ⨯ F` of a presheaf on schemes is representable by schemes: its base
+change along every morphism $`h_T \longrightarrow F \times F` from a scheme is a morphism of
+schemes. -/
 def RepresentableDiagonal (F : SchemePresheaf.{u}) : Prop :=
   yoneda.relativelyRepresentable (diag F)
 
-/-- Unfolds `RepresentableDiagonal F` to its defining statement about the diagonal `diag F`. -/
+/-- Unfolds {lean}`RepresentableDiagonal F` to its defining statement about the diagonal
+{lean}`diag F`. -/
 theorem representableDiagonal_iff_diag {F : SchemePresheaf.{u}} :
     RepresentableDiagonal F ↔ yoneda.relativelyRepresentable (diag F) :=
   Iff.rfl
 
-/-- The diagonal of `F` is representable exactly when every morphism from a scheme to `F` is
-representable by schemes. -/
+/-- The diagonal of {lean}`F` is representable exactly when every morphism from a scheme to
+{lean}`F` is representable by schemes. -/
 theorem representableDiagonal_iff {F : SchemePresheaf.{u}} :
     RepresentableDiagonal F ↔
       ∀ ⦃U : Scheme.{u}⦄ (g : yoneda.obj U ⟶ F), yoneda.relativelyRepresentable g :=
   Functor.relativelyRepresentable.diag_iff
 
-/-- If the diagonal of `F` is representable, then every morphism from a scheme to `F` is
+/-- If the diagonal of {lean}`F` is representable, then every morphism from a scheme to {lean}`F` is
 representable by schemes. -/
 theorem RepresentableDiagonal.relativelyRepresentable {F : SchemePresheaf.{u}}
     (hF : RepresentableDiagonal F) {U : Scheme.{u}} (g : yoneda.obj U ⟶ F) :
@@ -106,9 +116,9 @@ theorem RepresentableDiagonal.yoneda_obj (X : Scheme.{u}) :
   representableDiagonal_iff.2 fun _ g ↦ by
     simpa using Functor.relativelyRepresentable.map yoneda (yoneda.preimage g)
 
-/-- A presheaf `G` with a monomorphism to a presheaf `F` with representable diagonal has
-representable diagonal: a pullback of `h_U ⟶ G` and `h_V ⟶ G` is one of their composites with the
-monomorphism `G ⟶ F`. -/
+/-- A presheaf {lean}`G` with a monomorphism to a presheaf {lean}`F` with representable diagonal has
+representable diagonal: a pullback of $`h_U \longrightarrow G` and $`h_V \longrightarrow G` is one
+of their composites with the monomorphism $`G \longrightarrow F`. -/
 theorem RepresentableDiagonal.of_mono {F G : SchemePresheaf.{u}} (hF : RepresentableDiagonal F)
     (ι : G ⟶ F) [Mono ι] : RepresentableDiagonal G := by
   refine representableDiagonal_iff.2 fun U g V h ↦ ?_
@@ -127,9 +137,9 @@ theorem RepresentableDiagonal.monomorphisms_diag {F : SchemePresheaf.{u}}
     MorphismProperty.presheaf (MorphismProperty.monomorphisms Scheme.{u}) (diag F) :=
   MorphismProperty.relative_monomorphisms_of_mono (representableDiagonal_iff_diag.1 hF)
 
-/-- A morphism `a : h_U ⟶ F` from a scheme is an *étale atlas* if it is representable by schemes
-and its base change along every morphism `h_T ⟶ F` from a scheme is an étale surjective morphism
-of schemes. -/
+/-- A morphism $`a : h_U \longrightarrow F` from a scheme is an _étale atlas_ if it is representable
+by schemes and its base change along every morphism $`h_T \longrightarrow F` from a scheme is an
+étale surjective morphism of schemes. -/
 structure EtaleAtlas {F : SchemePresheaf.{u}} {U : Scheme.{u}} (a : yoneda.obj U ⟶ F) : Prop where
   /-- The base changes of an étale atlas along morphisms from schemes are étale. -/
   etale : MorphismProperty.presheaf @Etale a
@@ -172,8 +182,8 @@ theorem comp_iso (ha : EtaleAtlas a) {G : SchemePresheaf.{u}} (e : F ≅ G) :
   ⟨(MorphismProperty.relative_respectsIso _).postcomp _ e.hom _ ha.etale,
     (MorphismProperty.relative_respectsIso _).postcomp _ e.hom _ ha.surjective⟩
 
-/-- Composing an étale atlas `a : h_U ⟶ F` with a morphism `g : F ⟶ G` whose base changes along
-morphisms from schemes are étale and surjective gives an étale atlas. -/
+/-- Composing an étale atlas $`a : h_U \longrightarrow F` with a morphism $`g : F \longrightarrow G`
+whose base changes along morphisms from schemes are étale and surjective gives an étale atlas. -/
 theorem comp (ha : EtaleAtlas a) {G : SchemePresheaf.{u}} {g : F ⟶ G}
     (he : MorphismProperty.presheaf @Etale g) (hs : MorphismProperty.presheaf @Surjective g) :
     EtaleAtlas (a ≫ g) := by
@@ -193,8 +203,8 @@ theorem comp (ha : EtaleAtlas a) {G : SchemePresheaf.{u}} {g : F ⟶ G}
 
 end EtaleAtlas
 
-/-- For a morphism of schemes `f : U ⟶ X`, the induced morphism of functors of points
-`h_U ⟶ h_X` is an étale atlas if and only if `f` is étale and surjective. -/
+/-- For a morphism of schemes $`f : U \longrightarrow X`, the induced morphism of functors of points
+$`h_U \longrightarrow h_X` is an étale atlas if and only if {lean}`f` is étale and surjective. -/
 @[simp]
 theorem etaleAtlas_yoneda_map_iff {U X : Scheme.{u}} (f : U ⟶ X) :
     EtaleAtlas (yoneda.map f) ↔ Etale f ∧ Surjective f :=
@@ -215,7 +225,7 @@ theorem EtaleAtlas.yoneda_map_comp {F : SchemePresheaf.{u}} {U V : Scheme.{u}}
     EtaleAtlas (yoneda.map f ≫ a) :=
   ((etaleAtlas_yoneda_map_iff f).2 ⟨‹_›, ‹_›⟩).comp ha.etale ha.surjective
 
-/-- A presheaf on schemes is an *algebraic space* if it is a sheaf for the fppf topology, its
+/-- A presheaf on schemes is an _algebraic space_ if it is a sheaf for the fppf topology, its
 diagonal is representable by schemes, and it admits an étale atlas (Stacks, Definition 65.6.1
 (025Y)). -/
 structure IsAlgebraicSpace (F : SchemePresheaf.{u}) : Prop where

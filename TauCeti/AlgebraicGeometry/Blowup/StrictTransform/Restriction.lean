@@ -11,20 +11,21 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Colon
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.FlatBaseChange
 
+set_option doc.verso true
+
 /-!
 # Restriction and flat base change of strict transforms
 
 The strict-transform ideal of a closed subscheme is the schematic image of its total transform
 restricted to the exceptional complement. This description gives the comparison with the total
 transform off the exceptional divisor and the behavior under flat base change. Strict transforms
-preserve scheme-theoretic unions. The strict-transform ideal `S` is saturated with respect to
-the locally principal ideal `E` of the exceptional divisor, so `S ⊓ E = S * E`.
+preserve scheme-theoretic unions. The strict-transform ideal $`S` is saturated with respect to
+the locally principal ideal $`E` of the exceptional divisor, so $`S \sqcap E = S \cdot E`.
 
-The description via restriction of the total transform and the identity `S ⊓ E = S * E` adapt
-`QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Basic.lean` from
-[QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
-The union formula generalizes the reduced case from
-`QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Reduced.lean`.
+The description via restriction of the total transform and the identity $`S \sqcap E = S \cdot E`
+adapt `QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Basic.lean` from
+[QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0). The union formula
+generalizes the reduced case from `QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Reduced.lean`.
 -/
 
 public section

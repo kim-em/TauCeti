@@ -11,26 +11,28 @@ public import TauCeti.RingTheory.AffineGrassmannian.Lattice.CoefficientWindow
 
 import TauCeti.LinearAlgebra.TensorProduct.Kernel
 
+set_option doc.verso true
+
 /-!
 # Closed transitions between stable coefficient windows
 
-Enlarging the symmetric Laurent window from `[-N,N)` to `[-N-1,N+1)` sends a
-quotient kernel to its inverse image in `[-N,N+1)`, followed by inclusion in the
-larger window. The quotient rank increases by the coefficient rank `n`.
+Enlarging the symmetric Laurent window from $`[-N,N)` to $`[-N-1,N+1)` sends a
+quotient kernel to its inverse image in $`[-N,N+1)`, followed by inclusion in the
+larger window. The quotient rank increases by the coefficient rank $`n`.
 The image consists of kernels containing the top degree and contained in the
 middle plus top degrees. All constructions use arbitrary commutative coefficient
 algebras, including nonreduced ones. The stable transition composes
-`LinearMap.grassmannianStableComap` and `LinearMap.grassmannianStableMap`, using
+{name}`LinearMap.grassmannianStableComap` and {name}`LinearMap.grassmannianStableMap`, using
 the projection, inclusion and splitting of the native coefficient-window flag.
 
 The windows are the native Hahn-module lattice quotients with their coefficientwise
-scalar action and truncated multiplication by `X`. No Laurent-series algebra
+scalar action and truncated multiplication by $`X`. No Laurent-series algebra
 instance is used. The underlying flag splits as coefficient modules, without an
 invariant complement.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*,
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_,
   §1.1, for the finite lattice charts and their closed transitions.
 -/
 
@@ -45,7 +47,7 @@ namespace TauCeti.AffineGrassmannian
 
 variable (R : Type u) [CommRing R] (n N : ℕ)
 
-/-- The fixed rank-`n` quotient imposing containment in the middle plus top degrees. -/
+/-- The fixed rank-{lean}`n` quotient imposing containment in the middle plus top degrees. -/
 noncomputable def windowTransitionUpperPoint :
     G(n, latticeQuotient R (Fin n → R) (-((N : ℤ) + 1)) ((N : ℤ) + 1); R) :=
   ofSurjective ((latticeQuotientInclusionCokerSingleEquiv R (Fin n → R)
@@ -114,7 +116,7 @@ variable (R : Type u) [CommRing R] (n N : ℕ)
 variable (r : ℕ)
 
 /-- Enlarge the coefficient window, adding the top degree to the kernel and increasing the
-quotient rank by `n`. This is the composite of the two incidence immersions. -/
+quotient rank by {lean}`n`. This is the composite of the two incidence immersions. -/
 noncomputable def grassmannianWindowTransition :
     scheme R (latticeQuotient R (Fin n → R) (-(N : ℤ)) N) r ⟶
       scheme R (latticeQuotient R (Fin n → R) (-((N : ℤ) + 1)) ((N : ℤ) + 1)) (r + n) :=

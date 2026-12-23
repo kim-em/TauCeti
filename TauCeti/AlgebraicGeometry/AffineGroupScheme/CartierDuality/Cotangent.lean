@@ -8,13 +8,17 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conormal modules of finite locally free affine group schemes
 
-`FiniteLocallyFreeCommAffineGroupSchemeCat.cotangentSpaceFunctor` uses the coordinate Hopf
-algebra from the finite locally free Hopf–spectrum anti-equivalence and
-`Bialgebra.CotangentSpace` to take the augmentation ideal modulo its square.
+{forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cotangentSpaceFunctor)}`FiniteLocallyFreeCommAffineGroupSchemeCat.cotangentSpaceFunctor`
+uses the coordinate Hopf algebra from the finite locally free Hopf–spectrum anti-equivalence and
+{name (full := TauCeti.Bialgebra.CotangentSpace)}`Bialgebra.CotangentSpace` to take the augmentation
+ideal modulo its square.
 -/
 
 public section
@@ -27,9 +31,9 @@ universe u
 
 -- The statement of `cotangentSpaceFunctor_map_hom_cotangentMap` needs the body visible
 -- to identify the object carriers with the coordinate cotangent spaces without transport.
-/-- The contravariant conormal functor over `Spec R`. On objects it takes the cotangent space
-at the counit of `coordinateHopfAlgebra`; on morphisms it takes the linear map induced by
-the pullback of coordinate Hopf algebras. -/
+/-- The contravariant conormal functor over $`\operatorname{Spec} R`. On objects it takes the
+cotangent space at the counit of {name}`coordinateHopfAlgebra`; on morphisms it takes the linear map
+induced by the pullback of coordinate Hopf algebras. -/
 @[expose]
 noncomputable def cotangentSpaceFunctor (R : Type u) [CommRing R] :
     (FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R))ᵒᵖ ⥤ ModuleCat.{u} R :=
@@ -49,15 +53,15 @@ noncomputable def cotangentSpaceFunctor (R : Type u) [CommRing R] :
       simp only [h, FiniteLocallyFreeBicommutativeHopfAlgCat.toBialgHom_comp,
         Bialgebra.cotangentSpaceMap_comp, ModuleCat.ofHom_comp] }
 
-/-- The conormal module of `G` is the cotangent space of its `coordinateHopfAlgebra`. -/
+/-- The conormal module of {lean}`G` is the cotangent space of its {name}`coordinateHopfAlgebra`. -/
 lemma cotangentSpaceFunctor_obj {R : Type u} [CommRing R]
     (G : (FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R))ᵒᵖ) :
     (cotangentSpaceFunctor R).obj G =
       ModuleCat.of R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra R G.unop)) := (rfl)
 
-/-- The underlying linear map of the conormal map is `Bialgebra.cotangentSpaceMap` of the pullback
-of coordinate Hopf algebras; the object identifications `cotangentSpaceFunctor_obj` are
-definitional. -/
+/-- The underlying linear map of the conormal map is {name}`Bialgebra.cotangentSpaceMap` of the
+pullback of coordinate Hopf algebras; the object identifications {name}`cotangentSpaceFunctor_obj`
+are definitional. -/
 lemma cotangentSpaceFunctor_map_hom {R : Type u} [CommRing R]
     {G H : (FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R))ᵒᵖ} (f : G ⟶ H) :
     ((cotangentSpaceFunctor R).map f).hom =
@@ -67,7 +71,7 @@ lemma cotangentSpaceFunctor_map_hom {R : Type u} [CommRing R]
             R).rightOp.inverse.map f)) := (rfl)
 
 /-- The conormal map sends the cotangent class of a coordinate to the cotangent class of
-its pullback. The `simp↓` rule fires before simplification expands the coordinate Hopf
+its pullback. The {attr}`simp↓` rule fires before simplification expands the coordinate Hopf
 algebra of the source. -/
 @[simp↓]
 lemma cotangentSpaceFunctor_map_hom_cotangentMap {R : Type u} [CommRing R]

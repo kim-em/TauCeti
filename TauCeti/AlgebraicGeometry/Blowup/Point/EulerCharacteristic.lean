@@ -17,26 +17,29 @@ import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Pullback
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.EulerCharacteristic
 import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 
+set_option doc.verso true
+
 /-!
 # Euler characteristics of exceptional twists at a point blowup
 
-Let `X` be a proper scheme over a field `k` and `π : X' ⟶ X` the blowup of `X`, with its reduced
-structure, at a regular closed point `p` of local dimension two. The exceptional fibre is
-`E ≅ ℙ¹_κ`, where `κ` is the residue field at `p`, and the line bundle `π*L(mE)` restricts to
-`𝒪(-m)` on this projective line. The Cartier ideal sequence therefore gives a change in Euler
-characteristic of `[κ : k] (1 - m)` from the twist by `(m - 1)E` to the twist by `mE`.
-Iterating in both directions gives the exceptional term `[κ : k] m(1 - m) / 2` in the surface
-Riemann–Roch computation.
+Let $`X` be a proper scheme over a field $`k` and $`\pi : X' \longrightarrow X` the blowup of $`X`,
+with its reduced structure, at a regular closed point $`p` of local dimension two. The exceptional
+fibre is $`E \cong \mathbb{P}^1_{\kappa}`, where $`\kappa` is the residue field at $`p`, and the
+line bundle $`\pi^*L(mE)` restricts to $`\mathcal{O}(-m)` on this projective line. The Cartier ideal
+sequence therefore gives a change in Euler characteristic of $`[\kappa : k] (1 - m)` from the twist
+by $`(m - 1)E` to the twist by $`mE`. Iterating in both directions gives the exceptional term
+$`[\kappa : k] m(1 - m) / 2` in the surface Riemann–Roch computation.
 
 The Euler characteristics here are truncated: they sum the cohomology of degrees below a cutoff
-`N ≥ 3`, so they include the cohomology through degree two, as in the surface intersection
+$`N \ge 3`, so they include the cohomology through degree two, as in the surface intersection
 pairing. They agree with the full Euler characteristics when the cohomology vanishes from
-degree `N` on, for instance on a surface.
+degree $`N` on, for instance on a surface.
 
-Adapted from [QPainleve's exceptional twist calculation](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Exceptional/EulerCharacteristic.lean)
-(Apache-2.0). The geometric computation is also described in Hacking, *Compact Complex
-Surfaces*, §7. Here the cohomology over the residue field is compared with that over the
-ground field, allowing nonrational centres.
+Adapted from [QPainleve's exceptional twist
+calculation](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Exceptional/EulerCharacteristic.lean)
+(Apache-2.0). The geometric computation is also described in Hacking, *Compact Complex Surfaces*,
+§7. Here the cohomology over the residue field is compared with that over the ground field, allowing
+nonrational centres.
 -/
 
 public section
@@ -120,9 +123,10 @@ local notation "I[" p "]" =>
   Scheme.IdealSheafData.vanishingIdeal (Closeds.mk (closure {p}) isClosed_closure)
 local notation "π[" p "]" => Scheme.IdealSheafData.blowupToBase I[p]
 
-/-- Let `π : X' ⟶ X` be the blowup of a proper scheme over a field at a regular closed point `p`
-of local dimension two, with exceptional divisor `E`. Passing from the twist `π*a((m - 1)E)` to
-`π*a(mE)` changes the Euler characteristic, truncated at any `N ≥ 3`, by `[κ(p) : k] (1 - m)`. -/
+/-- Let $`\pi : X' \longrightarrow X` be the blowup of a proper scheme over a field at a regular
+closed point {lean}`p` of local dimension two, with exceptional divisor $`E`. Passing from the twist
+$`\pi^*a((m - 1)E)` to $`\pi^*a(mE)` changes the Euler characteristic, truncated at any $`N \ge 3`,
+by $`[\kappa(p) : k] (1 - m)`. -/
 theorem eulerCharBelow_pointBlowup_exceptional_twist_sub_pred
     [IsProper (X ↘ Spec (.of k))] (hp : IsClosed ({p} : Set X))
     [IsRegularLocalRing (X.presheaf.stalk p)] (hdim : ringKrullDim (X.presheaf.stalk p) = 2)
@@ -134,10 +138,11 @@ theorem eulerCharBelow_pointBlowup_exceptional_twist_sub_pred
   exact eulerCharBelow_exceptional_twist_sub_pred_of_ker_eq p k hp hdim _
     (Scheme.ker_fromSpecResidueField_eq_vanishingIdeal p) a m (by omega)
 
-/-- Let `π : X' ⟶ X` be the blowup of a proper scheme over a field at a regular closed point `p`
-of local dimension two, with exceptional divisor `E`. Twice the change in Euler characteristic
-from `a` to `π*a(mE)` is `[κ(p) : k] m(1 - m)`. The formula holds for all integer twists and
-for the Euler characteristics on both schemes truncated at any `N ≥ 3`. -/
+/-- Let $`\pi : X' \longrightarrow X` be the blowup of a proper scheme over a field at a regular
+closed point {lean}`p` of local dimension two, with exceptional divisor $`E`. Twice the change in
+Euler characteristic from {lean}`a` to $`\pi^*a(mE)` is $`[\kappa(p) : k] m(1 - m)`. The formula
+holds for all integer twists and for the Euler characteristics on both schemes truncated at any
+$`N \ge 3`. -/
 theorem two_mul_eulerCharBelow_pointBlowup_exceptional_twist_sub_base
     [IsProper (X ↘ Spec (.of k))] (hp : IsClosed ({p} : Set X))
     [IsRegularLocalRing (X.presheaf.stalk p)] (hdim : ringKrullDim (X.presheaf.stalk p) = 2)

@@ -9,6 +9,9 @@ public import TauCeti.Algebra.HopfAlgebra.FiniteDual.CartierDuality.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence
 public import TauCeti.CategoryTheory.Monoidal.Mon
 import TauCeti.CategoryTheory.Equivalence.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier duality over an affine base
@@ -17,47 +20,62 @@ This file transports finite locally free Cartier duality from coordinate Hopf al
 commutative affine group schemes over an arbitrary commutative ring. A morphism to an affine base
 is finite locally free when it is finite, flat, and locally of finite presentation. For a Hopf
 spectrum these three conditions say exactly that its coordinate algebra is finite projective over
-the base (`TauCeti.moduleProjective_iff_flat_and_locallyOfFinitePresentation_hopfSpec`).
+the base ({name}`TauCeti.moduleProjective_iff_flat_and_locallyOfFinitePresentation_hopfSpec`).
 Commutativity of the group object is cocommutativity of the coordinate Hopf algebra
-(`TauCeti.isCocomm_iff_isCommMonObj_hopfSpec`).
+({name}`TauCeti.isCocomm_iff_isCommMonObj_hopfSpec`).
 
 The resulting anti-equivalence is Cartier duality over an arbitrary affine base. Its objects
 explicitly include flatness and finite presentation; these hypotheses cannot be omitted over a
-general ring. Because the Hopf-algebra equivalence being transported already knows its own
-inverse, so does this one: the inverse is Cartier dualization again, and the counit is the
-inverse of the double-dual isomorphism `cartierDualDualIso`.
+general ring. Because the Hopf-algebra equivalence being transported already knows its own inverse,
+so does this one: the inverse is Cartier dualization again, and the counit is the inverse of the
+double-dual isomorphism
+{forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualDualIso)}`cartierDualDualIso`.
 
 ## Main declarations
 
-* `TauCeti.finiteLocallyFreeCommAffineGroupSchemeProperty`: the object property selecting finite
-  locally free commutative affine group schemes over an affine base.
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`: the category selected by that property.
-* `finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat`:
-  the restricted anti-equivalence over a commutative ring.
-  Its `functorCompFullSubcategoryιIso`, `functorCompιIso`, `inverseCompιIso`, and
-  `rightOpInverseCompιIso` describe the two functors after forgetting the property proofs.
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality`: Cartier duality over an
-  arbitrary affine base, with `cartierDuality_functor` and `cartierDuality_inverse` computing
-  both of its directions as transported finite dualization.
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDual` and
-  `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coordinateHopfAlgebra`: the Cartier dual of a
-  group scheme and its coordinate Hopf algebra, related by `cartierDual_eq` and
-  `coordinateHopfAlgebraCartierDualIso`.
-  `cartierDualFunctor_map` computes the dual of a morphism. The forward coordinate comparison
-  comes from the unit of the equivalence by `coordinateHopfAlgebraCartierDualIso_hom`.
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.hopfSpecCoordinateHopfAlgebraIso`:
+* {forward}`TauCeti.finiteLocallyFreeCommAffineGroupSchemeProperty`: the object property selecting
+  finite locally free commutative affine group schemes over an affine base.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`: the category selected by that
+  property.
+* {forward (full := TauCeti.finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat)}`finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat`:
+  the restricted anti-equivalence over a commutative ring. Its
+  {forward (full := TauCeti.finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat.functorCompFullSubcategoryιIso)}`functorCompFullSubcategoryιIso`,
+  {forward (full := TauCeti.finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat.functorCompιIso)}`functorCompιIso`,
+  {forward (full := TauCeti.finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat.inverseCompιIso)}`inverseCompιIso`,
+  and
+  {forward (full := TauCeti.finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat.rightOpInverseCompιIso)}`rightOpInverseCompιIso`
+  describe the two functors after forgetting the property proofs.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality`: Cartier duality over
+  an arbitrary affine base, with
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality_functor)}`cartierDuality_functor`
+  and
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality_inverse)}`cartierDuality_inverse`
+  computing both of its directions as transported finite dualization.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDual` and
+  {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coordinateHopfAlgebra`: the Cartier
+  dual of a group scheme and its coordinate Hopf algebra, related by
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDual_eq)}`cartierDual_eq`
+  and
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coordinateHopfAlgebraCartierDualIso)}`coordinateHopfAlgebraCartierDualIso`.
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualFunctor_map)}`cartierDualFunctor_map`
+  computes the dual of a morphism. The forward coordinate comparison comes from the unit of the
+  equivalence by
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coordinateHopfAlgebraCartierDualIso_hom)}`coordinateHopfAlgebraCartierDualIso_hom`.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.hopfSpecCoordinateHopfAlgebraIso`:
   the comparison with the Hopf spectrum of the coordinate algebra in the ambient affine category.
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualDualIso`: the double-dual
-  isomorphism `G ≅ D(D(G))`, natural by `cartierDualDualIso_hom_naturality`.
-  `cartierDualDualIso_inv` describes the inverse via evaluation on the coordinate Hopf
-  algebra, the dual of the coordinate comparison and the Hopf spectrum counit.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualDualIso`: the double-dual
+  isomorphism $`G \cong D(D(G))`, natural by
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualDualIso_hom_naturality)}`cartierDualDualIso_hom_naturality`.
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualDualIso_inv)}`cartierDualDualIso_inv`
+  describes the inverse via evaluation on the coordinate Hopf algebra, the dual of the coordinate
+  comparison and the Hopf spectrum counit.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé VIIA, §3.3,
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé VIIA, §3.3,
   for Cartier duality.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), Section 11.c, with Aside 11.17 for a base ring.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 11.c, with Aside 11.17 for a base ring.
 -/
 
 public section
@@ -141,8 +159,8 @@ instance {S : CommRingCat.{u}} (G : FiniteLocallyFreeCommAffineGroupSchemeCat S)
 instance {S : CommRingCat.{u}} (G : FiniteLocallyFreeCommAffineGroupSchemeCat S) :
     IsCommMonObj G.obj.obj.X := G.property.2.2.2
 
-/-- `Spec` as an anti-equivalence from finite locally free bicommutative Hopf algebras to finite
-locally free commutative affine group schemes over an arbitrary commutative ring. -/
+/-- {name}`Spec` as an anti-equivalence from finite locally free bicommutative Hopf algebras to
+finite locally free commutative affine group schemes over an arbitrary commutative ring. -/
 noncomputable def
     finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat
     (R : Type u) [CommRing R] :
@@ -171,7 +189,7 @@ noncomputable def functorCompFullSubcategoryιIso (R : Type u) [CommRing R] :
   Iso.refl _
 
 /-- The restricted anti-equivalence followed by the inclusions into affine group schemes and all
-group schemes is Mathlib's `hopfSpec` after forgetting the finiteness, projectivity, and
+group schemes is Mathlib's {name}`hopfSpec` after forgetting the finiteness, projectivity, and
 cocommutativity proofs. -/
 noncomputable def functorCompιIso (R : Type u) [CommRing R] :
     (finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat
@@ -226,9 +244,9 @@ noncomputable def inverseCompιIso (R : Type u) [CommRing R] :
         (commHopfAlgCatOpEquivAffineGroupSchemeCat (CommRingCat.of R)).inverse :=
   Iso.refl _
 
-/-- The `rightOp` inverse used in scheme-level Cartier duality computes, after forgetting
-finiteness, projectivity and cocommutativity, as the opposite of the unrestricted coordinate
-Hopf-algebra functor. -/
+/-- The {name (full := CategoryTheory.Equivalence.rightOp)}`rightOp` inverse used in scheme-level
+Cartier duality computes, after forgetting finiteness, projectivity and cocommutativity, as the
+opposite of the unrestricted coordinate Hopf-algebra functor. -/
 noncomputable def rightOpInverseCompιIso (R : Type u) [CommRing R] :
     (finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat
       R).rightOp.inverse ⋙
@@ -247,15 +265,15 @@ namespace FiniteLocallyFreeCommAffineGroupSchemeCat
 
 open finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat
 
-/-- **Cartier duality for finite locally free commutative affine group schemes over an arbitrary
-commutative base ring.**
+/-- *Cartier duality for finite locally free commutative affine group schemes over an arbitrary
+commutative base ring.*
 
-Transporting `FiniteLocallyFreeBicommutativeHopfAlgCat.cartierDuality` rather than the bare
+Transporting {name}`FiniteLocallyFreeBicommutativeHopfAlgCat.cartierDuality` rather than the bare
 dualization functor keeps the inverse computable: it is again Cartier dualization, and the counit
-is the inverse of the double-dual evaluation isomorphism `cartierDualDualIso`.
+is the inverse of the double-dual evaluation isomorphism {forward}`cartierDualDualIso`.
 
-The body is exposed so that `cartierDuality_inverse` holds definitionally, without which
-`cartierDualDualNatIso` does not typecheck. -/
+The body is exposed so that {forward}`cartierDuality_inverse` holds definitionally, without which
+{forward}`cartierDualDualNatIso` does not typecheck. -/
 @[expose]
 noncomputable def cartierDuality
     (R : Type u) [CommRing R] :
@@ -286,7 +304,7 @@ noncomputable abbrev cartierDualFunctor (R : Type u) [CommRing R] :
   (cartierDuality R).functor
 
 /-- The inverse of Cartier duality is Cartier dualization again. This is the identification that
-`CategoryTheory.Functor.asEquivalence` cannot provide. -/
+{name}`CategoryTheory.Functor.asEquivalence` cannot provide. -/
 @[simp]
 theorem cartierDuality_inverse (R : Type u) [CommRing R] :
     (cartierDuality R).inverse = (cartierDualFunctor R).rightOp :=
@@ -300,7 +318,7 @@ noncomputable abbrev coordinateHopfAlgebra (R : Type u) [CommRing R]
     R).rightOp.inverse.obj (op G)
 
 /-- The Hopf spectrum of the coordinate Hopf algebra recovers the underlying group scheme
-over `Spec R`. -/
+over $`\operatorname{Spec} R`. -/
 noncomputable def hopfSpecCoordinateHopfAlgebraGrpIso (R : Type u) [CommRing R]
     (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)) :
     (hopfSpec (CommRingCat.of R)).obj (op (coordinateHopfAlgebra R G).obj) ≅
@@ -385,8 +403,8 @@ theorem cartierDualHopfSpecIso_hom (R : Type u) [CommRing R]
           (E.unitIso.app (op H))).op.hom) := by
   rfl
 
-/-- **The coordinate Hopf algebra of a Cartier dual is the finite dual of the coordinate Hopf
-algebra**, naturally in the group scheme. -/
+/-- *The coordinate Hopf algebra of a Cartier dual is the finite dual of the coordinate Hopf
+algebra*, naturally in the group scheme. -/
 noncomputable def coordinateHopfAlgebraCartierDualNatIso (R : Type u) [CommRing R] :
     (cartierDualFunctor R).rightOp ⋙
         (finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat
@@ -410,7 +428,7 @@ open TauCeti renaming
   finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat → E in
 open FiniteLocallyFreeBicommutativeHopfAlgCat (dual) in
 /-- The map from the coordinates of the Cartier dual to the finite dual of the coordinates
-of `G` is the unit of the Hopf spectrum equivalence viewed in the opposite direction. -/
+of {lean}`G` is the unit of the Hopf spectrum equivalence viewed in the opposite direction. -/
 theorem coordinateHopfAlgebraCartierDualIso_hom {R : Type u} [CommRing R]
     (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)) :
     (coordinateHopfAlgebraCartierDualIso R G).hom =
@@ -422,7 +440,7 @@ theorem coordinateHopfAlgebraCartierDualIso_hom {R : Type u} [CommRing R]
   -- so its value at G is definitionally the dual of coordinateHopfAlgebra R G.
   exact (E R).rightOp_unitIso_inv_app (dual (coordinateHopfAlgebra R G))
 
-/-- **Cartier duality is involutive.** Every finite locally free commutative affine group scheme
+/-- *Cartier duality is involutive.* Every finite locally free commutative affine group scheme
 is naturally isomorphic to its Cartier double dual. -/
 noncomputable def cartierDualDualNatIso (R : Type u) [CommRing R] :
     𝟭 (FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)) ≅
@@ -436,14 +454,14 @@ noncomputable abbrev cartierDualDualIso (R : Type u) [CommRing R]
     G ≅ cartierDual R (cartierDual R G) :=
   (cartierDualDualNatIso R).app G
 
-/-- The double-dual isomorphism is the inverse counit of `cartierDuality`. -/
+/-- The double-dual isomorphism is the inverse counit of {name}`cartierDuality`. -/
 @[simp]
 theorem cartierDualDualNatIso_hom_app (R : Type u) [CommRing R]
     (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)) :
     (cartierDualDualNatIso R).hom.app G = (cartierDuality R).counitIso.inv.app G :=
   (rfl)
 
-/-- The inverse double-dual isomorphism is the counit of `cartierDuality`. -/
+/-- The inverse double-dual isomorphism is the counit of {name}`cartierDuality`. -/
 @[simp]
 theorem cartierDualDualNatIso_inv_app (R : Type u) [CommRing R]
     (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)) :
@@ -454,9 +472,9 @@ open TauCeti renaming
   finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat → E in
 open FiniteLocallyFreeBicommutativeHopfAlgCat
   (evalIso dualMap dual dualFunctor_map cartierDuality_counitIso_inv_app) in
-/-- The inverse biduality map from the double Cartier dual to `G` is the Hopf spectrum of
+/-- The inverse biduality map from the double Cartier dual to {lean}`G` is the Hopf spectrum of
 evaluation followed on coordinates by the dual of the coordinate comparison. The counit
-identifies the spectrum of the coordinate algebra of `G` with `G`. -/
+identifies the spectrum of the coordinate algebra of {lean}`G` with {lean}`G`. -/
 @[reassoc]
 theorem cartierDualDualIso_inv {R : Type u} [CommRing R]
     (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)) :

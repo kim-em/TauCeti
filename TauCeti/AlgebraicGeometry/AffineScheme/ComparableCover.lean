@@ -9,28 +9,36 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.RingTheory.Idempotents
 import Mathlib.Order.Disjointed
 import TauCeti.RingTheory.Idempotents.Comparable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-affine covers on comparable rings
 
-For any quasi-compact scheme `X`, the disjoint union of a finite affine open cover yields a single
-affine scheme `Spec T` with a locally-of-finite-type morphism `a : Spec T ⟶ X` through which every
-morphism `Spec O ⟶ X` factors whenever any two elements of `O` become comparable for divisibility
-after partitioning by an idempotent
-(`AlgebraicGeometry.Scheme.exists_locallyOfFiniteType_forall_factors`).
+For any quasi-compact scheme $`X`, the disjoint union of a finite affine open cover yields a single
+affine scheme $`\operatorname{Spec} T` with a locally-of-finite-type morphism
+$`a : \operatorname{Spec} T \longrightarrow X` through which every morphism
+$`\operatorname{Spec} O \longrightarrow X` factors whenever any two elements of $`O` become
+comparable for divisibility after partitioning by an idempotent
+({forward}`AlgebraicGeometry.Scheme.exists_locallyOfFiniteType_forall_factors`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_locallyOfFiniteType_forall_factors`: a quasi-compact scheme `X`
-  admits a locally-of-finite-type `a : Spec T ⟶ X` through which every `O`-valued point factors for
-  every ring `O` with idempotent divisibility-comparability.
+* {forward}`AlgebraicGeometry.Scheme.exists_locallyOfFiniteType_forall_factors`: a quasi-compact
+  scheme $`X` admits a locally-of-finite-type $`a : \operatorname{Spec} T \longrightarrow X` through
+  which every $`O`-valued point factors for every ring $`O` with idempotent
+  divisibility-comparability.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/General/Geometry/PointsOfProperSchemes.lean`
-(`New.Variety.exists_locallyOfFiniteType_forall_factors`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/General/Geometry/PointsOfProperSchemes.lean][PointsOfProperSchemes]
+(the source's theorem New.Variety.exists\_locallyOfFiniteType\_forall\_factors).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PointsOfProperSchemes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Geometry/PointsOfProperSchemes.lean
 -/
 
 public section
@@ -39,8 +47,9 @@ open CategoryTheory Limits AlgebraicGeometry Ideal
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Every quasi-compact scheme `X` admits a locally-of-finite-type morphism `a : Spec T ⟶ X`
-through which every morphism `Spec O ⟶ X` factors whenever any two elements of `O` become
+/-- Every quasi-compact scheme {lean}`X` admits a locally-of-finite-type morphism
+$`a : \operatorname{Spec} T \longrightarrow X` through which every morphism
+$`\operatorname{Spec} O \longrightarrow X` factors whenever any two elements of $`O` become
 comparable for divisibility after partitioning by an idempotent. -/
 theorem exists_locallyOfFiniteType_forall_factors (X : Scheme) [CompactSpace X] :
     ∃ (T : CommRingCat) (a : Spec T ⟶ X),

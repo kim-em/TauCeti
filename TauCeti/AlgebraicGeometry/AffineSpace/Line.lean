@@ -14,22 +14,28 @@ import TauCeti.Algebra.MvPolynomial.Equiv
 import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.RingTheory.Smooth.StandardSmooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial coordinates on the affine line
 
-For a commutative ring `R`, we compare the polynomial spectrum model `Spec R[X] → Spec R`,
-the spectrum of the algebra map `R → R[X]`, with Mathlib's relative affine space
-`𝔸(ULift Unit; Spec R)`. This file records that the polynomial model is smooth of relative dimension
-one, and that the origin, the spectrum of `Polynomial.constantCoeff`, is a section of it. These are
-the facts needed to regard a scheme étale over `Spec k[T]` as a smooth curve over a field `k` with
-the origin as a rational point.
+For a commutative ring $`R`, we compare the polynomial spectrum model
+$`\operatorname{Spec} R[X] \to \operatorname{Spec} R`, the spectrum of the algebra map
+$`R \to R[X]`, with Mathlib's relative affine space
+{forward_lean (ns := AlgebraicGeometry)}`𝔸(ULift Unit; Spec R)`. This file records that the
+polynomial model is smooth of relative dimension one, and that the origin, the spectrum of
+{name}`Polynomial.constantCoeff`, is a section of it. These are the facts needed to regard a scheme
+étale over $`\operatorname{Spec} k[T]` as a smooth curve over a field $`k` with the origin as a
+rational point.
 
-The coordinate map `AlgebraicGeometry.AffineSpace.linePolynomialMap` evaluates a polynomial
+The coordinate map {forward}`AlgebraicGeometry.AffineSpace.linePolynomialMap` evaluates a polynomial
 on a base-changed relative affine line. Over an affine test scheme,
-`AlgebraicGeometry.AffineSpace.affineLineBaseChangeIsoSpec` identifies that line with the spectrum
-of the polynomial ring on global sections. The comparisons over `Spec R` and after changing
-base to `Spec A` identify the relative line and its pullback with `Spec R[X]` and `Spec A[X]`.
+{forward}`AlgebraicGeometry.AffineSpace.affineLineBaseChangeIsoSpec` identifies that line with the
+spectrum of the polynomial ring on global sections. The comparisons over $`\operatorname{Spec} R`
+and after changing base to $`\operatorname{Spec} A` identify the relative line and its pullback with
+$`\operatorname{Spec} R[X]` and $`\operatorname{Spec} A[X]`.
 -/
 
 public section
@@ -43,7 +49,8 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- The affine line `Spec R[X] → Spec R` is smooth of relative dimension one. -/
+/-- The affine line $`\operatorname{Spec} R[X] \to \operatorname{Spec} R` is smooth of relative
+dimension one. -/
 instance smoothOfRelativeDimension_SpecMap_algebraMap_polynomial :
     SmoothOfRelativeDimension 1 (Spec.map (CommRingCat.ofHom (algebraMap R (Polynomial R)))) := by
   rw [HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)]
@@ -51,8 +58,9 @@ instance smoothOfRelativeDimension_SpecMap_algebraMap_polynomial :
   rw [CommRingCat.hom_ofHom, RingHom.isStandardSmoothOfRelativeDimension_algebraMap]
   exact .of_algEquiv (n := 1) (e := MvPolynomial.uniqueAlgEquiv R (Fin 1))
 
-/-- The origin `Spec R → Spec R[X]`, the spectrum of `Polynomial.constantCoeff`, is a section of
-the affine line `Spec R[X] → Spec R`. -/
+/-- The origin $`\operatorname{Spec} R \to \operatorname{Spec} R[X]`, the spectrum of
+{name}`Polynomial.constantCoeff`, is a section of the affine line
+$`\operatorname{Spec} R[X] \to \operatorname{Spec} R`. -/
 @[reassoc]
 theorem SpecMap_constantCoeff_comp_SpecMap_algebraMap :
     Spec.map (CommRingCat.ofHom (Polynomial.constantCoeff (R := R))) ≫

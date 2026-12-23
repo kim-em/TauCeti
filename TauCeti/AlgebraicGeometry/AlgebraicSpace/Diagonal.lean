@@ -8,32 +8,38 @@ module
 public import TauCeti.AlgebraicGeometry.AlgebraicSpace.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal of an algebraic space
 
-The diagonal `F ⟶ F ⨯ F` of an algebraic space `F` is representable by monomorphisms of schemes
-that are locally of finite type, locally quasi-finite and separated.
+The diagonal $`F \longrightarrow F \times F` of an algebraic space $`F` is representable by
+monomorphisms of schemes that are locally of finite type, locally quasi-finite and separated.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.locallyOfFiniteType_diag`: if `F` has representable
-  diagonal and an étale atlas, its diagonal is representable by morphisms locally of finite type.
-* `TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.diagonal_locallyQuasiFinite`: the diagonal of
-  an algebraic space is representable by monomorphisms locally of finite type, locally
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas.locallyOfFiniteType_diag`: if $`F` has
+  representable diagonal and an étale atlas, its diagonal is representable by morphisms locally of
+  finite type.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.diagonal_locallyQuasiFinite`: the
+  diagonal of an algebraic space is representable by monomorphisms locally of finite type, locally
   quasi-finite and separated.
 
 ## Implementation notes
 
-For `a : h_U ⟶ F` an étale atlas and `R = U ×_F U`, the base change of the diagonal along
-`(h_u ≫ a, h_v ≫ a) : h_T ⟶ F ⨯ F` is the base change of `R ⟶ U ⨯ U` along `(u, v)`
-(`CategoryTheory.Functor.relativelyRepresentable.isPullback_diag_snd`). The morphism
-`R ⟶ U ⨯ U` is locally of finite type since its composite with the second projection is étale.
-Every morphism `h_T ⟶ F ⨯ F` takes this form after base change along an étale surjective morphism
-`T' ⟶ T`, and being locally of finite type descends along such morphisms
-(`CategoryTheory.MorphismProperty.relative_of_descendsAlong`). A monomorphism locally of finite
-type is locally quasi-finite and separated. Mathlib's `LocallyQuasiFinite` does not include
-being locally of finite type, so the conclusion records both.
+For $`a : h_U \longrightarrow F` an étale atlas and $`R = U \times_F U`, the base change of the
+diagonal along $`(h_u \gg a, h_v \gg a) : h_T \longrightarrow F \times F` is the base change of
+$`R \longrightarrow U \times U` along $`(u, v)`
+({name}`CategoryTheory.Functor.relativelyRepresentable.isPullback_diag_snd`). The morphism
+$`R \longrightarrow U \times U` is locally of finite type since its composite with the second
+projection is étale. Every morphism $`h_T \longrightarrow F \times F` takes this form after base
+change along an étale surjective morphism $`T' \longrightarrow T`, and being locally of finite type
+descends along such morphisms ({name}`CategoryTheory.MorphismProperty.relative_of_descendsAlong`). A
+monomorphism locally of finite type is locally quasi-finite and separated. Mathlib's
+{name (full := AlgebraicGeometry.LocallyQuasiFinite)}`LocallyQuasiFinite` does not include being
+locally of finite type, so the conclusion records both.
 
 ## References
 
@@ -54,8 +60,8 @@ variable {F : SchemePresheaf.{u}} {U : Scheme.{u}} {a : yoneda.obj U ⟶ F}
 
 namespace EtaleAtlas
 
-/-- If `F` has representable diagonal and an étale atlas, then its diagonal is representable by
-morphisms of schemes locally of finite type. -/
+/-- If {lean}`F` has representable diagonal and an étale atlas, then its diagonal is representable
+by morphisms of schemes locally of finite type. -/
 theorem locallyOfFiniteType_diag (hF : RepresentableDiagonal F) (ha : EtaleAtlas a) :
     MorphismProperty.presheaf @LocallyOfFiniteType (diag F) := by
   have hF : yoneda.relativelyRepresentable (diag F) := representableDiagonal_iff_diag.1 hF

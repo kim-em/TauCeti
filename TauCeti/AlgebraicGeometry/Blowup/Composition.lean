@@ -10,107 +10,140 @@ import TauCeti.AlgebraicGeometry.Blowup.BaseChange
 import TauCeti.AlgebraicGeometry.Blowup.Restriction
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.FinitePresentation
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.FlatBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of blowups
 
-Let `b₁ : Bl_I X ⟶ X` be the blowup of a scheme `X` along an ideal sheaf `I`, and let
-`b₂ : Bl_J (Bl_I X) ⟶ Bl_I X` be a second blowup along an ideal sheaf `J` on `Bl_I X`. This file
-shows that the composite `b₂ ≫ b₁` is isomorphic over `X` to a single blowup `Bl_K X ⟶ X`
-whenever there is an ideal sheaf `K₁` on `X` such that
+Let $`b_1 : \operatorname{Bl}_I X \longrightarrow X` be the blowup of a scheme $`X` along an ideal
+sheaf $`I`, and let
+$`b_2 : \operatorname{Bl}_J(\operatorname{Bl}_I X) \longrightarrow \operatorname{Bl}_I X` be a
+second blowup along an ideal sheaf $`J` on $`\operatorname{Bl}_I X`. This file shows that the
+composite $`b_2 \gg b_1` is isomorphic over $`X` to a single blowup
+$`\operatorname{Bl}_K X \longrightarrow X` whenever there is an ideal sheaf $`K_1` on $`X` such that
 
-`K₁.comap b₁ = E * J`
+$`b_1^* K_1 = E \cdot J`
 
-for an effective Cartier divisor `E` on `Bl_I X` (for example `E = I.comap b₁ ^ d` for `d : ℕ`),
-namely for the product centre `K = I * K₁`.
+for an effective Cartier divisor $`E` on $`\operatorname{Bl}_I X` (for example $`E = (b_1^* I)^d`
+for $`d : \mathbb{N}`), namely for the product centre $`K = I \cdot K_1`.
 
 ## Mathematical overview
 
-1. *Universal-property comparison on an arbitrary scheme.* Multiplying `K₁` by `I` ensures that on
-   `Bl_{I * K₁} X` both `I` and `K₁` pull back to effective Cartier divisors
-   (`isEffectiveCartier_comap_blowupToBase_mul_left`,
-   `isEffectiveCartier_comap_blowupToBase_mul_right`), giving the canonical projection
-   `π₁ = I.blowupMulFst K₁ : Bl_{I * K₁} X ⟶ Bl_I X` over `X`. Pulling `K₁.comap b₁ = E * J`
-   back along `π₁` expresses the effective Cartier divisor `K₁.comap (I * K₁).blowupToBase` as
-   `E.comap π₁ * J.comap π₁`; factor descent (`IsEffectiveCartier.of_mul_right`) then makes
-   `J.comap π₁` effective Cartier, so `π₁` lifts to `Bl_J (Bl_I X)`. Conversely, on `Bl_J (Bl_I X)`
-   both `E.comap b₂` (`IsEffectiveCartier.comap_blowupToBase`) and `J.comap b₂` are effective
-   Cartier, so `(I * K₁).comap (b₂ ≫ b₁)` is effective Cartier and `b₂ ≫ b₁` lifts to
-   `Bl_{I * K₁} X`. By uniqueness of lifts to blowups, the two morphisms are mutually inverse
-   (`blowupCompIso`). Away from `V(I)` the first blowup `b₁` is an isomorphism, so when
-   `K₁.comap b₁ = E * J`, the support `V(I * K₁)` equals `V(I) ∪ b₁(V(E)) ∪ b₁(V(J))`
-   (`coe_support_mul_of_comap_blowupToBase_eq`), and `V(I * K₁)` avoids `s ⊆ X` iff `V(I)` avoids
-   `s` while `V(E)` and `V(J)` avoid `b₁⁻¹(s)`
-   (`disjoint_support_mul_of_comap_blowupToBase_eq_iff`); when `E = I.comap b₁ ^ d`,
-   `b₁(V(E)) ⊆ V(I)`, simplifying the support to `V(I) ∪ b₁(V(J))`
-   (`coe_support_mul_of_comap_blowupToBase_eq_pow_mul`,
-   `disjoint_support_mul_of_comap_blowupToBase_eq_pow_mul_iff`).
+1. _Universal-property comparison on an arbitrary scheme._ Multiplying $`K_1` by $`I` ensures that
+   on $`\operatorname{Bl}_{I \cdot K_1} X` both $`I` and $`K_1` pull back to effective Cartier
+   divisors
+   ({name (full := AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase_mul_left)}`isEffectiveCartier_comap_blowupToBase_mul_left`,
+   {name (full := AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase_mul_right)}`isEffectiveCartier_comap_blowupToBase_mul_right`),
+   giving the canonical projection
+   $`\pi_1 : \operatorname{Bl}_{I \cdot K_1} X \longrightarrow \operatorname{Bl}_I X`, given by
+   {name (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupMulFst)}`blowupMulFst` applied to
+   $`I` and $`K_1` over $`X`. Pulling $`b_1^* K_1 = E \cdot J` back along $`\pi_1` expresses the
+   effective Cartier divisor the pullback of $`K_1` along the blowup map
+   {name (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase)}`blowupToBase` of
+   $`I \cdot K_1` as $`\pi_1^* E \cdot \pi_1^* J`; factor descent
+   ({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.of_mul_right)}`IsEffectiveCartier.of_mul_right`)
+   then makes $`\pi_1^* J` effective Cartier, so $`\pi_1` lifts to
+   $`\operatorname{Bl}_J(\operatorname{Bl}_I X)`. Conversely, on
+   $`\operatorname{Bl}_J(\operatorname{Bl}_I X)` both $`b_2^* E`
+   ({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.comap_blowupToBase)}`IsEffectiveCartier.comap_blowupToBase`)
+   and $`b_2^* J` are effective Cartier, so $`(b_2 \gg b_1)^* (I \cdot K_1)` is effective Cartier
+   and $`b_2 \gg b_1` lifts to $`\operatorname{Bl}_{I \cdot K_1} X`. By uniqueness of lifts to
+   blowups, the two morphisms are mutually inverse
+   ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupCompIso)}`blowupCompIso`). Away
+   from $`V(I)` the first blowup $`b_1` is an isomorphism, so when $`b_1^* K_1 = E \cdot J`, the
+   support $`V(I \cdot K_1)` equals $`V(I) \cup b_1(V(E)) \cup b_1(V(J))`
+   ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.coe_support_mul_of_comap_blowupToBase_eq)}`coe_support_mul_of_comap_blowupToBase_eq`),
+   and $`V(I \cdot K_1)` avoids $`s \subseteq X` iff $`V(I)` avoids $`s` while $`V(E)` and $`V(J)`
+   avoid $`b_1^{-1}(s)`
+   ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_mul_of_comap_blowupToBase_eq_iff)}`disjoint_support_mul_of_comap_blowupToBase_eq_iff`);
+   when $`E = (b_1^* I)^d`, $`b_1(V(E)) \subseteq V(I)`, simplifying the support to
+   $`V(I) \cup b_1(V(J))`
+   ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.coe_support_mul_of_comap_blowupToBase_eq_pow_mul)}`coe_support_mul_of_comap_blowupToBase_eq_pow_mul`,
+   {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_mul_of_comap_blowupToBase_eq_pow_mul_iff)}`disjoint_support_mul_of_comap_blowupToBase_eq_pow_mul_iff`).
 
-2. *Clearing denominators on an affine blowup.* For a finitely generated ideal `I ≤ R` and an
-   ideal sheaf `J` of finite type on `Proj R[It]`, finitely many charts `Spec R[I/aᵢ]` cover
-   `Proj R[It]`. On each chart `R[I/aᵢ] ⊆ R_{aᵢ}`, a finite generating family of `J` clears
-   denominators against a common power `aᵢ^{mᵢ}` (`Ideal.mem_affineBlowup_iff`). On any second
-   chart `Spec R[I/aⱼ]`, the overlap with `D₊(aᵢ t)` is the basic open of `aᵢ / aⱼ`
-   (`affineBlowupι_preimage_basicOpen`), so some power `(aᵢ / aⱼ)^k` multiplies the numerator into
-   `aⱼ^{mᵢ} J(D₊(aⱼ t))`; multiplying by `aⱼ^k` shows that `aᵢ^k` times the numerator lands in
-   `aⱼ^{mᵢ + k} J(D₊(aⱼ t))`. Taking `d` at least the maximum of all `mᵢ + k` produces a finitely
-   generated ideal `K₀ ≤ R` whose pullback to `Proj R[It]` is `I.comap π ^ d * J`
-   (`exists_fg_ideal_comap_toSpecCoeff_eq`), and sandwiching via the `comap`/`map` adjunction shows
-   that the schematic image `((I.comap π ^ d * J).map π)` has the same pullback
-   (`exists_comap_map_toSpecCoeff_eq`). No Noetherian assumption on `R` is required.
+2. _Clearing denominators on an affine blowup._ For a finitely generated ideal $`I \le R` and an
+   ideal sheaf $`J` of finite type on $`\operatorname{Proj} R[It]`, finitely many charts
+   $`\operatorname{Spec} R[I/a_i]` cover $`\operatorname{Proj} R[It]`. On each chart
+   $`R[I/a_i] \subseteq R_{a_i}`, a finite generating family of $`J` clears denominators against a
+   common power $`a_i^{m_i}` ({name}`Ideal.mem_affineBlowup_iff`). On any second chart
+   $`\operatorname{Spec} R[I/a_j]`, the overlap with $`D_+(a_i t)` is the basic open of $`a_i / a_j`
+   ({name (full := TauCeti.AlgebraicGeometry.affineBlowupι_preimage_basicOpen)}`affineBlowupι_preimage_basicOpen`),
+   so some power $`(a_i / a_j)^k` multiplies the numerator into $`a_j^{m_i} J(D_+(a_j t))`;
+   multiplying by $`a_j^k` shows that $`a_i^k` times the numerator lands in
+   $`a_j^{m_i + k} J(D_+(a_j t))`. Taking $`d` at least the maximum of all $`m_i + k` produces a
+   finitely generated ideal $`K_0 \le R` whose pullback to $`\operatorname{Proj} R[It]` is
+   $`(\pi^* I)^d \cdot J`
+   ({forward (full := TauCeti.AlgebraicGeometry.exists_fg_ideal_comap_toSpecCoeff_eq)}`exists_fg_ideal_comap_toSpecCoeff_eq`),
+   and sandwiching via the
+   {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`comap`/{attr}`map` adjunction
+   shows that the schematic image $`\pi_*((\pi^* I)^d \cdot J)` has the same pullback
+   ({forward (full := TauCeti.AlgebraicGeometry.exists_comap_map_toSpecCoeff_eq)}`exists_comap_map_toSpecCoeff_eq`).
+   No Noetherian assumption on $`R` is required.
 
-3. *Global quasi-compact, affine, and locally Noetherian bases.* On a quasi-compact scheme `X`,
-   finitely many affine charts `Spec Γ(X, V) ⟶ X` cover `X`. Since `b₁` is proper for finite-type
-   `I`, schematic images commute with flat base change along `Spec Γ(X, V) ⟶ X`
-   (`comap_map_of_isPullback_of_flat`), so choosing `d` above the bounds on each `V` gives
-   `K₁ = (I.comap b₁ ^ d * J).map b₁` with `K₁.comap b₁ = I.comap b₁ ^ d * J`
-   (`exists_comap_map_blowupToBase_eq`). Combining this with `blowupCompIso` yields
-   `exists_blowup_comp_of_compactSpace` (including properness of `K.blowupToBase` and its exact
-   support `V(I) ∪ b₁(V(J))`), the finite-type centre refinement
-   `exists_blowup_comp_of_isAffine` over any affine base, and `exists_blowup_comp` on any
-   quasi-compact locally Noetherian scheme, together with their `U`-admissible corollaries.
+3. _Global quasi-compact, affine, and locally Noetherian bases._ On a quasi-compact scheme $`X`,
+   finitely many affine charts $`\operatorname{Spec} \Gamma(X, V) \longrightarrow X` cover $`X`.
+   Since $`b_1` is proper for finite-type $`I`, schematic images commute with flat base change along
+   $`\operatorname{Spec} \Gamma(X, V) \longrightarrow X`
+   ({name (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isPullback_of_flat)}`comap_map_of_isPullback_of_flat`),
+   so choosing $`d` above the bounds on each $`V` gives $`K_1 = b_{1*}((b_1^* I)^d \cdot J)` with
+   $`b_1^* K_1 = (b_1^* I)^d \cdot J`
+   ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.exists_comap_map_blowupToBase_eq)}`exists_comap_map_blowupToBase_eq`).
+   Combining this with
+   {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupCompIso)}`blowupCompIso` yields
+   {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_compactSpace)}`exists_blowup_comp_of_compactSpace`
+   (including properness of $`b_K : \operatorname{Bl}_K X \longrightarrow X` and its exact support
+   $`V(I) \cup b_1(V(J))`), the finite-type centre refinement
+   {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_isAffine)}`exists_blowup_comp_of_isAffine`
+   over any affine base, and
+   {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp)}`exists_blowup_comp`
+   on any quasi-compact locally Noetherian scheme, together with their $`U`-admissible corollaries.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.blowupCompHom`: the comparison morphism
-  `J.blowup ⟶ (I * K₁).blowup` over `X` when `K₁.comap I.blowupToBase = E * J` for an effective
-  Cartier divisor `E`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.blowupCompInv`: the inverse morphism
-  `(I * K₁).blowup ⟶ J.blowup` lifting `I.blowupMulFst K₁`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.blowupCompIso`: the resulting isomorphism
-  `J.blowup ≅ (I * K₁).blowup` over `X`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.blowupCompHom`: the comparison morphism
+  $`\operatorname{Bl}_J(\operatorname{Bl}_I X) \longrightarrow \operatorname{Bl}_{I \cdot K_1} X`
+  over $`X` when $`b_1^* K_1 = E \cdot J` for an effective Cartier divisor $`E`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.blowupCompInv`: the inverse morphism
+  $`\operatorname{Bl}_{I \cdot K_1} X \longrightarrow \operatorname{Bl}_J(\operatorname{Bl}_I X)`
+  lifting $`\operatorname{blowupMulFst}(I, K_1)`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.blowupCompIso`: the resulting isomorphism
+  $`\operatorname{Bl}_J(\operatorname{Bl}_I X) \cong \operatorname{Bl}_{I \cdot K_1} X` over $`X`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.coe_support_mul_of_comap_blowupToBase_eq`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_mul_of_comap_blowupToBase_eq_iff`: when
-  `K₁.comap b₁ = E * J`, the support of `I * K₁` is `V(I) ∪ b₁(V(E)) ∪ b₁(V(J))`, so `V(I * K₁)`
-  is disjoint from `s` iff `V(I)` is disjoint from `s` and `V(E)`, `V(J)` are disjoint from
-  `b₁⁻¹(s)`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.coe_support_mul_of_comap_blowupToBase_eq_pow_mul`,
-  `Scheme.IdealSheafData.disjoint_support_mul_of_comap_blowupToBase_eq_pow_mul_iff`: when
-  `K₁.comap b₁ = I.comap b₁ ^ d * J`, `b₁(V(I.comap b₁ ^ d)) ⊆ V(I)` and the support reduces
-  to `V(I) ∪ b₁(V(J))`.
-* `TauCeti.AlgebraicGeometry.exists_fg_ideal_comap_toSpecCoeff_eq`: over `Spec R`, for finitely
-  generated `I` and finite-type `J`, every sufficiently large `d` admits a finitely generated ideal
-  `K₀ ≤ R` pulling back to `I.comap π ^ d * J`.
-* `TauCeti.AlgebraicGeometry.exists_comap_map_toSpecCoeff_eq`: for every sufficiently large `d`,
-  pushing `I.comap π ^ d * J` forward along `π` and pulling back recovers `I.comap π ^ d * J`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.exists_comap_map_blowupToBase_eq`: the global schematic
-  image identity `((I.comap b₁ ^ d * J).map b₁).comap b₁ = I.comap b₁ ^ d * J` on a quasi-compact
-  scheme for finite-type `I` and `J`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_compactSpace`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_compactSpace_of_disjoint_support`:
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.coe_support_mul_of_comap_blowupToBase_eq`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_mul_of_comap_blowupToBase_eq_iff`:
+  when $`b_1^* K_1 = E \cdot J`, the support of $`I \cdot K_1` is
+  $`V(I) \cup b_1(V(E)) \cup b_1(V(J))`, so $`V(I \cdot K_1)` is disjoint from $`s` iff $`V(I)` is
+  disjoint from $`s` and $`V(E)`, $`V(J)` are disjoint from $`b_1^{-1}(s)`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.coe_support_mul_of_comap_blowupToBase_eq_pow_mul`,
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_mul_of_comap_blowupToBase_eq_pow_mul_iff)}`Scheme.IdealSheafData.disjoint_support_mul_of_comap_blowupToBase_eq_pow_mul_iff`:
+  when $`b_1^* K_1 = (b_1^* I)^d \cdot J`, $`b_1(V((b_1^* I)^d)) \subseteq V(I)` and the support
+  reduces to $`V(I) \cup b_1(V(J))`.
+* {forward}`TauCeti.AlgebraicGeometry.exists_fg_ideal_comap_toSpecCoeff_eq`: over
+  $`\operatorname{Spec} R`, for finitely generated $`I` and finite-type $`J`, every sufficiently
+  large $`d` admits a finitely generated ideal $`K_0 \le R` pulling back to $`(\pi^* I)^d \cdot J`.
+* {forward}`TauCeti.AlgebraicGeometry.exists_comap_map_toSpecCoeff_eq`: for every sufficiently large
+  $`d`, pushing $`(\pi^* I)^d \cdot J` forward along $`\pi` and pulling back recovers
+  $`(\pi^* I)^d \cdot J`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_comap_map_blowupToBase_eq`: the global
+  schematic image identity $`b_1^* \, b_{1*}((b_1^* I)^d \cdot J) = (b_1^* I)^d \cdot J` on a
+  quasi-compact scheme for finite-type $`I` and $`J`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_compactSpace`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_compactSpace_of_disjoint_support`:
   composition of two blowups along finite-type centres on a quasi-compact scheme is isomorphic over
-  `X` to a proper blowup with support `V(I) ∪ b₁(V(J))` (and avoiding `U` when `I` and `J` do).
-* `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_isAffine`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_isAffine_of_disjoint_support`: over
-  an affine scheme (without Noetherianity), the composite centre can be chosen of finite type.
-* `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_disjoint_support`: on a
-  quasi-compact locally Noetherian scheme, the composite of any two blowups is isomorphic over `X`
-  to a single proper blowup with support `V(I) ∪ b₁(V(J))`
-  (and avoiding `U` when `I` and `J` do).
+  $`X` to a proper blowup with support $`V(I) \cup b_1(V(J))` (and avoiding $`U` when $`I` and $`J`
+  do).
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_isAffine`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_isAffine_of_disjoint_support`:
+  over an affine scheme (without Noetherianity), the composite centre can be chosen of finite type.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_comp_of_disjoint_support`: on a
+  quasi-compact locally Noetherian scheme, the composite of any two blowups is isomorphic over $`X`
+  to a single proper blowup with support $`V(I) \cup b_1(V(J))`
+  (and avoiding $`U` when $`I` and $`J` do).
 
 ## References
 
@@ -118,7 +151,7 @@ namely for the product centre `K = I * K₁`.
   blowups along finite-type quasi-coherent sheaves of ideals on a quasi-compact scheme, and
   existence of a finite-type centre over an affine base.
 * [The Stacks Project, Tag 0F3V](https://stacks.math.columbia.edu/tag/0F3V): composition of
-  `U`-admissible blowups in the proof of Nagata compactification.
+  $`U`-admissible blowups in the proof of Nagata compactification.
 -/
 
 public section
@@ -135,8 +168,10 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}} {I K₁ : X.IdealSheafData} {E J : I.blowup.IdealSheafData}
 
-/-- When `K₁` pulls back on `Bl_I X` to `E * J` for an effective Cartier divisor `E`, the product
-centre `I * K₁` pulls back along `b₂ ≫ b₁ : Bl_J (Bl_I X) ⟶ X` to an effective Cartier divisor. -/
+/-- When {lean}`K₁` pulls back on $`\operatorname{Bl}_I X` to $`E \cdot J` for an effective Cartier
+divisor {lean}`E`, the product centre $`I \cdot K_1` pulls back along
+$`b_2 \gg b_1 : \operatorname{Bl}_J(\operatorname{Bl}_I X) \longrightarrow X` to an effective
+Cartier divisor. -/
 theorem isEffectiveCartier_comap_mul_blowupToBase_comp_of_comap_eq
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
     ((I * K₁).comap (J.blowupToBase ≫ I.blowupToBase)).IsEffectiveCartier := by
@@ -146,9 +181,10 @@ theorem isEffectiveCartier_comap_mul_blowupToBase_comp_of_comap_eq
     (TauCeti.isEffectiveCartier_mul (hE.comap_blowupToBase J)
       J.isEffectiveCartier_comap_blowupToBase)
 
-/-- When `K₁` pulls back on `Bl_I X` to `E * J`, the second centre `J` pulls back along
-`I.blowupMulFst K₁ : Bl_{I * K₁} X ⟶ Bl_I X` to an effective Cartier divisor, by factor descent
-from `K₁.comap (I * K₁).blowupToBase`. -/
+/-- When {lean}`K₁` pulls back on $`\operatorname{Bl}_I X` to $`E \cdot J`, the second centre
+{lean}`J` pulls back along
+$`\operatorname{blowupMulFst}(I, K_1) : \operatorname{Bl}_{I \cdot K_1} X \longrightarrow \operatorname{Bl}_I X`
+to an effective Cartier divisor, by factor descent from {lean}`K₁.comap (I * K₁).blowupToBase`. -/
 theorem isEffectiveCartier_comap_blowupMulFst_of_comap_eq
     (hK₁ : K₁.comap I.blowupToBase = E * J) :
     (J.comap (I.blowupMulFst K₁)).IsEffectiveCartier := by
@@ -158,35 +194,37 @@ theorem isEffectiveCartier_comap_blowupMulFst_of_comap_eq
   rw [comap_comp, hK₁, comap_mul] at hK
   exact hK.of_mul_right
 
-/-- **The forward comparison for a composite blowup.** When `K₁.comap I.blowupToBase = E * J` for
-an effective Cartier divisor `E`, the composite blowup `J.blowupToBase ≫ I.blowupToBase` lifts to
-`(I * K₁).blowup`. -/
+/-- *The forward comparison for a composite blowup.* When {lean}`K₁.comap I.blowupToBase = E * J`
+for an effective Cartier divisor {lean}`E`, the composite blowup
+{lean}`J.blowupToBase ≫ I.blowupToBase` lifts to {lean}`(I * K₁).blowup`. -/
 def blowupCompHom (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
     J.blowup ⟶ (I * K₁).blowup :=
   (I * K₁).blowupLift (J.blowupToBase ≫ I.blowupToBase)
     (isEffectiveCartier_comap_mul_blowupToBase_comp_of_comap_eq hE hK₁)
 
-/-- **The inverse comparison for a composite blowup.** When `K₁.comap I.blowupToBase = E * J`, the
-first-factor projection `I.blowupMulFst K₁ : (I * K₁).blowup ⟶ I.blowup` lifts to `J.blowup`. -/
+/-- *The inverse comparison for a composite blowup.* When {lean}`K₁.comap I.blowupToBase = E * J`,
+the first-factor projection {lean}`I.blowupMulFst K₁ : (I * K₁).blowup ⟶ I.blowup` lifts to
+{lean}`J.blowup`. -/
 def blowupCompInv (hK₁ : K₁.comap I.blowupToBase = E * J) :
     (I * K₁).blowup ⟶ J.blowup :=
   J.blowupLift (I.blowupMulFst K₁) (isEffectiveCartier_comap_blowupMulFst_of_comap_eq hK₁)
 
-/-- `blowupCompHom` is a morphism over `X`. -/
+/-- {name}`blowupCompHom` is a morphism over {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem blowupCompHom_blowupToBase
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
     blowupCompHom hE hK₁ ≫ (I * K₁).blowupToBase = J.blowupToBase ≫ I.blowupToBase :=
   (I * K₁).blowupLift_blowupToBase _ _
 
-/-- `blowupCompInv` lifts `I.blowupMulFst K₁` through `J.blowupToBase`. -/
+/-- {name}`blowupCompInv` lifts {lean}`I.blowupMulFst K₁` through {lean}`J.blowupToBase`. -/
 @[reassoc (attr := simp)]
 theorem blowupCompInv_blowupToBase
     (hK₁ : K₁.comap I.blowupToBase = E * J) :
     blowupCompInv hK₁ ≫ J.blowupToBase = I.blowupMulFst K₁ :=
   J.blowupLift_blowupToBase _ _
 
-/-- Followed by `I.blowupMulFst K₁`, the forward comparison recovers `J.blowupToBase`. -/
+/-- Followed by {lean}`I.blowupMulFst K₁`, the forward comparison recovers {lean}`J.blowupToBase`.
+-/
 @[reassoc (attr := simp)]
 theorem blowupCompHom_blowupMulFst
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
@@ -196,7 +234,7 @@ theorem blowupCompHom_blowupMulFst
   · rw [Category.assoc, blowupMulFst_blowupToBase, blowupCompHom_blowupToBase, comap_comp]
     exact I.isEffectiveCartier_comap_blowupToBase.comap_blowupToBase J
 
-/-- `blowupCompHom` and `blowupCompInv` compose to the identity on `J.blowup`. -/
+/-- {name}`blowupCompHom` and {name}`blowupCompInv` compose to the identity on {lean}`J.blowup`. -/
 @[reassoc (attr := simp)]
 theorem blowupCompHom_blowupCompInv
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
@@ -206,7 +244,8 @@ theorem blowupCompHom_blowupCompInv
   · rw [Category.assoc, blowupCompInv_blowupToBase, blowupCompHom_blowupMulFst]
     exact J.isEffectiveCartier_comap_blowupToBase
 
-/-- `blowupCompInv` and `blowupCompHom` compose to the identity on `(I * K₁).blowup`. -/
+/-- {name}`blowupCompInv` and {name}`blowupCompHom` compose to the identity on
+{lean}`(I * K₁).blowup`. -/
 @[reassoc (attr := simp)]
 theorem blowupCompInv_blowupCompHom
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
@@ -218,9 +257,10 @@ theorem blowupCompInv_blowupCompHom
       blowupMulFst_blowupToBase]
     exact (I * K₁).isEffectiveCartier_comap_blowupToBase
 
-/-- **Isomorphism of a composite blowup with a single blowup.** On any scheme `X`, if
-`K₁.comap I.blowupToBase = E * J` for an effective Cartier divisor `E`, then the iterated blowup
-`J.blowup` is canonically isomorphic over `X` to `(I * K₁).blowup`. -/
+/-- *Isomorphism of a composite blowup with a single blowup.* On any scheme {lean}`X`, if
+{lean}`K₁.comap I.blowupToBase = E * J` for an effective Cartier divisor {lean}`E`, then the
+iterated blowup {lean}`J.blowup` is canonically isomorphic over {lean}`X` to
+{lean}`(I * K₁).blowup`. -/
 def blowupCompIso (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
     J.blowup ≅ (I * K₁).blowup where
   hom := blowupCompHom hE hK₁
@@ -228,14 +268,14 @@ def blowupCompIso (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase
   hom_inv_id := blowupCompHom_blowupCompInv hE hK₁
   inv_hom_id := blowupCompInv_blowupCompHom hE hK₁
 
-/-- The forward direction of `blowupCompIso` is `blowupCompHom`. -/
+/-- The forward direction of {name}`blowupCompIso` is {name}`blowupCompHom`. -/
 @[simp]
 theorem blowupCompIso_hom
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
     (blowupCompIso hE hK₁).hom = blowupCompHom hE hK₁ :=
   (rfl)
 
-/-- The inverse direction of `blowupCompIso` is `blowupCompInv`. -/
+/-- The inverse direction of {name}`blowupCompIso` is {name}`blowupCompInv`. -/
 @[simp]
 theorem blowupCompIso_inv
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
@@ -248,20 +288,21 @@ instance isIso_blowupCompHom
     IsIso (blowupCompHom hE hK₁) :=
   ⟨blowupCompInv hK₁, blowupCompHom_blowupCompInv hE hK₁, blowupCompInv_blowupCompHom hE hK₁⟩
 
-/-- The inverse composite-blowup comparison is an isomorphism when `E` is effective Cartier. -/
+/-- The inverse composite-blowup comparison is an isomorphism when {lean}`E` is effective Cartier.
+-/
 theorem isIso_blowupCompInv
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
     IsIso (blowupCompInv hK₁) :=
   ⟨blowupCompHom hE hK₁, blowupCompInv_blowupCompHom hE hK₁, blowupCompHom_blowupCompInv hE hK₁⟩
 
-/-- The categorical inverse of `blowupCompHom` is `blowupCompInv`. -/
+/-- The categorical inverse of {name}`blowupCompHom` is {name}`blowupCompInv`. -/
 @[simp]
 theorem inv_blowupCompHom
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J) :
     inv (blowupCompHom hE hK₁) = blowupCompInv hK₁ :=
   (IsIso.eq_inv_of_hom_inv_id (blowupCompHom_blowupCompInv hE hK₁)).symm
 
-/-- The categorical inverse of `blowupCompInv` is `blowupCompHom`. -/
+/-- The categorical inverse of {name}`blowupCompInv` is {name}`blowupCompHom`. -/
 @[simp]
 theorem inv_blowupCompInv
     (hE : E.IsEffectiveCartier) (hK₁ : K₁.comap I.blowupToBase = E * J)
@@ -269,9 +310,9 @@ theorem inv_blowupCompInv
     inv (blowupCompInv hK₁) = blowupCompHom hE hK₁ :=
   (IsIso.eq_inv_of_hom_inv_id (blowupCompInv_blowupCompHom hE hK₁)).symm
 
-/-- When `K₁.comap b₁ = E * J`, the support of the product centre `I * K₁` is the union of `V(I)`,
-`b₁(V(E))`, and `b₁(V(J))`: away from `V(I)`, the first blowup `b₁` is an isomorphism, so every
-point of `V(K₁) \ V(I)` lifts to a point of `V(E) ∪ V(J)`. -/
+/-- When $`b_1^* K_1 = E \cdot J`, the support of the product centre $`I \cdot K_1` is the union of
+$`V(I)`, $`b_1(V(E))`, and $`b_1(V(J))`: away from $`V(I)`, the first blowup $`b_1` is an
+isomorphism, so every point of $`V(K_1) \setminus V(I)` lifts to a point of $`V(E) \cup V(J)`. -/
 theorem coe_support_mul_of_comap_blowupToBase_eq
     (hK₁ : K₁.comap I.blowupToBase = E * J) :
     ((I * K₁).support : Set X) =
@@ -304,9 +345,9 @@ theorem coe_support_mul_of_comap_blowupToBase_eq
       rw [support_comap, Closeds.coe_preimage, Set.mem_preimage] at hzK
       exact Or.inr hzK
 
-/-- For any `s : Set X` and `K₁` satisfying `K₁.comap b₁ = E * J`, the product centre `V(I * K₁)`
-is disjoint from `s` if and only if `V(I)` is disjoint from `s` and both `V(E)` and `V(J)` are
-disjoint from `b₁⁻¹(s)`. -/
+/-- For any {lean}`s : Set X` and {lean}`K₁` satisfying $`b_1^* K_1 = E \cdot J`, the product centre
+$`V(I \cdot K_1)` is disjoint from {lean}`s` if and only if $`V(I)` is disjoint from {lean}`s` and
+both $`V(E)` and $`V(J)` are disjoint from $`b_1^{-1}(s)`. -/
 theorem disjoint_support_mul_of_comap_blowupToBase_eq_iff {s : Set X}
     (hK₁ : K₁.comap I.blowupToBase = E * J) :
     Disjoint s ((I * K₁).support : Set X) ↔
@@ -316,8 +357,8 @@ theorem disjoint_support_mul_of_comap_blowupToBase_eq_iff {s : Set X}
   rw [coe_support_mul_of_comap_blowupToBase_eq hK₁, Set.disjoint_union_right,
     Set.disjoint_union_right, Set.disjoint_image_right, Set.disjoint_image_right, and_assoc]
 
-/-- When `K₁.comap b₁ = I.comap b₁ ^ d * J`, the support of the product centre `I * K₁` simplifies
-to `V(I) ∪ b₁(V(J))` because `b₁(V(I.comap b₁ ^ d)) ⊆ V(I)`. -/
+/-- When $`b_1^* K_1 = (b_1^* I)^d \cdot J`, the support of the product centre $`I \cdot K_1`
+simplifies to $`V(I) \cup b_1(V(J))` because $`b_1(V((b_1^* I)^d)) \subseteq V(I)`. -/
 theorem coe_support_mul_of_comap_blowupToBase_eq_pow_mul {d : ℕ}
     (hK₁ : K₁.comap I.blowupToBase = I.comap I.blowupToBase ^ d * J) :
     ((I * K₁).support : Set X) =
@@ -333,9 +374,9 @@ theorem coe_support_mul_of_comap_blowupToBase_eq_pow_mul {d : ℕ}
       rwa [support_pow_succ, support_comap, Closeds.coe_preimage, Set.mem_preimage] at hz
   rw [coe_support_mul_of_comap_blowupToBase_eq hK₁, Set.union_eq_self_of_subset_right hsub]
 
-/-- For any `s : Set X` and `K₁` satisfying `K₁.comap b₁ = I.comap b₁ ^ d * J`, the product centre
-`V(I * K₁)` is disjoint from `s` if and only if `V(I)` is disjoint from `s` and `V(J)` is disjoint
-from `b₁⁻¹(s)`. -/
+/-- For any {lean}`s : Set X` and {lean}`K₁` satisfying $`b_1^* K_1 = (b_1^* I)^d \cdot J`, the
+product centre $`V(I \cdot K_1)` is disjoint from {lean}`s` if and only if $`V(I)` is disjoint from
+{lean}`s` and $`V(J)` is disjoint from $`b_1^{-1}(s)`. -/
 theorem disjoint_support_mul_of_comap_blowupToBase_eq_pow_mul_iff {s : Set X} {d : ℕ}
     (hK₁ : K₁.comap I.blowupToBase = I.comap I.blowupToBase ^ d * J) :
     Disjoint s ((I * K₁).support : Set X) ↔
@@ -346,7 +387,7 @@ theorem disjoint_support_mul_of_comap_blowupToBase_eq_pow_mul_iff {s : Set X} {d
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
-/-! ### Clearing denominators across the affine charts of `Proj R[It]` -/
+/-! ### Clearing denominators across the affine charts of $`\operatorname{Proj} R[It]` -/
 
 namespace TauCeti.AlgebraicGeometry
 
@@ -356,15 +397,15 @@ section AffineBlowupCharts
 
 variable {R : Type u} [CommRing R] {I : Ideal R}
 
-/-- The ideal of the affine blowup algebra `R[I/a]` corresponding to the restriction of an ideal
-sheaf `J` on `Proj R[It]` to the chart `Spec R[I/a]`. -/
+/-- The ideal of the affine blowup algebra $`R[I/a]` corresponding to the restriction of an ideal
+sheaf {lean}`J` on $`\operatorname{Proj} R[It]` to the chart $`\operatorname{Spec} R[I/a]`. -/
 private def chartIdeal {a : R} (ha : a ∈ I) (J : (Proj (grade I)).IdealSheafData) :
     Ideal (I.affineBlowup a (Localization.Away a)) :=
   (equivOfIsAffine (J.comap (affineBlowupι (Localization.Away a) ha))).map
     (Scheme.ΓSpecIso (.of (I.affineBlowup a (Localization.Away a)))).hom.hom
 
-/-- If `J` is of finite type on `Proj R[It]`, its ideal on each affine blowup chart `R[I/a]` is
-finitely generated. -/
+/-- If {lean}`J` is of finite type on $`\operatorname{Proj} R[It]`, its ideal on each affine blowup
+chart $`R[I/a]` is finitely generated. -/
 private theorem chartIdeal_fg {a : R} (ha : a ∈ I) (J : (Proj (grade I)).IdealSheafData)
     (hJ : ∀ W : (Proj (grade I)).affineOpens, (J.ideal W).FG) :
     (chartIdeal ha J).FG := by
@@ -373,8 +414,8 @@ private theorem chartIdeal_fg {a : R} (ha : a ∈ I) (J : (Proj (grade I)).Ideal
     (locallyOfFinitePresentation_subschemeι_iff J).mpr hJ
   exact Ideal.FG.map ((J.comap _).fg_ideal ⟨⊤, isAffineOpen_top _⟩) _
 
-/-- On the chart `Spec R[I/a]`, the ideal sheaf `I.comap π ^ d * J` is generated by
-`a ^ d * chartIdeal ha J`. -/
+/-- On the chart $`\operatorname{Spec} R[I/a]`, the ideal sheaf $`(\pi^* I)^d \cdot J` is generated
+by $`a^d \cdot \operatorname{chartIdeal}(ha, J)`. -/
 private theorem comap_affineBlowupι_pow_mul_eq {a : R} (ha : a ∈ I)
     (J : (Proj (grade I)).IdealSheafData) (d : ℕ) :
     (((ofIdealTop (I.map (Scheme.ΓSpecIso (.of R)).inv.hom)).comap
@@ -394,10 +435,10 @@ private theorem comap_affineBlowupι_pow_mul_eq {a : R} (ha : a ∈ I)
   rw [comap_mul, comap_pow, hI, hJ, ← ofIdealTop_pow, ← ofIdealTop_mul, ← Ideal.map_pow,
     ← Ideal.map_mul, Ideal.span_singleton_pow]
 
-/-- Clearing denominators for a finitely generated chart ideal `chartIdeal ha J` in `R[I/a]`: there
-exist a single exponent `m` and finitely many elements `c l ∈ R` that land in
-`a ^ m * chartIdeal ha J` and whose `a ^ (d - m)`-multiples generate `a ^ d * chartIdeal ha J` for
-every `d ≥ m`. -/
+/-- Clearing denominators for a finitely generated chart ideal {lean}`chartIdeal ha J` in $`R[I/a]`:
+there exist a single exponent $`m` and finitely many elements $`c l \in R` that land in
+$`a^m \cdot \operatorname{chartIdeal}(ha, J)` and whose $`a^{d - m}`-multiples generate
+$`a^d \cdot \operatorname{chartIdeal}(ha, J)` for every $`d \ge m`. -/
 private theorem exists_fin_clear_chartIdeal {a : R} (ha : a ∈ I)
     (J : (Proj (grade I)).IdealSheafData) (hJ : (chartIdeal ha J).FG) :
     ∃ (n m : ℕ) (c : Fin n → R),
@@ -424,8 +465,8 @@ private theorem exists_fin_clear_chartIdeal {a : R} (ha : a ∈ I)
     dsimp only
     rw [map_mul, map_pow, hc_eq l, ← mul_assoc, ← pow_add, Nat.sub_add_cancel hd]
 
-/-- On `B_b = R[I/b]`, if `(a / b) ^ k` multiplies `c` into `b ^ m * J_b`, then `a ^ (d - m) * c`
-lands in `b ^ d * J_b` for every `d ≥ m + k`. -/
+/-- On $`B_b = R[I/b]`, if $`(a / b)^k` multiplies {lean}`c` into $`b^m \cdot J_b`, then
+$`a^{d - m} \cdot c` lands in $`b^d \cdot J_b` for every $`d \ge m + k`. -/
 private theorem algebraMap_pow_sub_mul_mem_of_divBy_pow_mul_mem {a b : R} (ha : a ∈ I)
     {J_b : Ideal (I.affineBlowup b (Localization.Away b))} {m k : ℕ} {c : R}
     (hk : (⟨TauCeti.Localization.divBy a b, Ideal.divBy_mem_affineBlowup ha⟩ :
@@ -460,9 +501,10 @@ private theorem algebraMap_pow_sub_mul_mem_of_divBy_pow_mul_mem {a b : R} (ha : 
     omega
   rwa [← map_mul, hexp] at hprod
 
-/-- Overlap step between two charts `Spec R[I/a]` and `Spec R[I/b]`: if `c ∈ R` maps into
-`a ^ m * chartIdeal ha J` on the `a`-chart, then some `k : ℕ` makes `a ^ (d - m) * c` map into
-`b ^ d * chartIdeal hb J` on the `b`-chart for every `d ≥ m + k`. -/
+/-- Overlap step between two charts $`\operatorname{Spec} R[I/a]` and $`\operatorname{Spec} R[I/b]`:
+if $`c \in R` maps into $`a^m \cdot \operatorname{chartIdeal}(ha, J)` on the {lean}`a`-chart, then
+some $`k : \mathbb{N}` makes $`a^{d - m} \cdot c` map into
+$`b^d \cdot \operatorname{chartIdeal}(hb, J)` on the {lean}`b`-chart for every $`d \ge m + k`. -/
 private theorem exists_pow_mul_mem_chartIdeal_other {a b : R} (ha : a ∈ I) (hb : b ∈ I)
     (J : (Proj (grade I)).IdealSheafData) {m : ℕ} {c : R}
     (hc : algebraMap R (I.affineBlowup a (Localization.Away a)) c ∈
@@ -507,10 +549,11 @@ private theorem exists_pow_mul_mem_chartIdeal_other {a b : R} (ha : a ∈ I) (hb
     (Ideal.mem_span_singleton_self _)
   exact ⟨k, fun d hd ↦ algebraMap_pow_sub_mul_mem_of_divBy_pow_mul_mem ha hk hd⟩
 
-/-- **Clearing denominators on `Proj R[It]`.** Let `I` be a finitely generated ideal of `R` and let
-`J` be an ideal sheaf of finite type on `Proj R[It]`. Then for every sufficiently large `d : ℕ`
-there exists a finitely generated ideal `K₀` of `R` whose pullback along
-`π = Proj.toSpecCoeff (grade I)` equals `I.comap π ^ d * J`. -/
+/-- *Clearing denominators on $`\operatorname{Proj} R[It]`.* Let {lean}`I` be a finitely generated
+ideal of {lean}`R` and let {lean}`J` be an ideal sheaf of finite type on
+$`\operatorname{Proj} R[It]`. Then for every sufficiently large $`d : \mathbb{N}` there exists a
+finitely generated ideal $`K_0` of {lean}`R` whose pullback along $`\pi = `
+{lean}`Proj.toSpecCoeff (grade I)` equals $`(\pi^* I)^d \cdot J`. -/
 theorem exists_fg_ideal_comap_toSpecCoeff_eq (hI : I.FG)
     (J : (Proj (grade I)).IdealSheafData)
     (hJ : ∀ W : (Proj (grade I)).affineOpens, (J.ideal W).FG) :
@@ -549,9 +592,9 @@ theorem exists_fg_ideal_comap_toSpecCoeff_eq (hI : I.FG)
     rintro _ ⟨l, rfl⟩
     exact ⟨gen ⟨j, l⟩, ⟨⟨j, l⟩, rfl⟩, rfl⟩
 
-/-- **Schematic image recovery on `Proj R[It]`.** For finitely generated `I ≤ R` and finite-type
-`J` on `Proj R[It]`, every sufficiently large `d : ℕ` satisfies
-`((I.comap π ^ d * J).map π).comap π = I.comap π ^ d * J`. -/
+/-- *Schematic image recovery on $`\operatorname{Proj} R[It]`.* For finitely generated $`I \le R`
+and finite-type {lean}`J` on $`\operatorname{Proj} R[It]`, every sufficiently large
+$`d : \mathbb{N}` satisfies $`\pi^* \, \pi_*((\pi^* I)^d \cdot J) = (\pi^* I)^d \cdot J`. -/
 theorem exists_comap_map_toSpecCoeff_eq (hI : I.FG)
     (J : (Proj (grade I)).IdealSheafData)
     (hJ : ∀ W : (Proj (grade I)).affineOpens, (J.ideal W).FG) :
@@ -579,9 +622,10 @@ open TauCeti.AlgebraicGeometry
 
 variable {X : Scheme.{u}}
 
-/-- Over an affine open `V ⊆ X`, if `I(V)` is finitely generated and `J` is of finite type on
-`Bl_I X`, every sufficiently large `d : ℕ` admits a finitely generated `K₀ ≤ Γ(X, V)` pulling
-back on `I.blowupChart hV` to `(I.comap b₁ ^ d * J).comap (I.blowupChart hV)`. -/
+/-- Over an affine open $`V \subseteq X`, if $`I(V)` is finitely generated and {lean}`J` is of
+finite type on $`\operatorname{Bl}_I X`, every sufficiently large $`d : \mathbb{N}` admits a
+finitely generated $`K_0 \le \Gamma(X, V)` pulling back on {lean}`I.blowupChart hV` to the pullback
+of $`(b_1^* I)^d \cdot J` along {lean}`I.blowupChart hV`. -/
 private theorem exists_fg_ideal_comap_blowupChart_eq (I : X.IdealSheafData)
     {V : X.Opens} (hV : IsAffineOpen V) (hIV : (I.ideal ⟨V, hV⟩).FG)
     (J : I.blowup.IdealSheafData) (hJ : ∀ W : I.blowup.affineOpens, (J.ideal W).FG) :
@@ -602,9 +646,9 @@ private theorem exists_fg_ideal_comap_blowupChart_eq (I : X.IdealSheafData)
   dsimp only [CommRingCat.of_carrier] at hK₀
   with_reducible exact hK₀
 
-/-- Over a single affine open `V ⊆ X`, pushing `I.comap b₁ ^ d * J` forward along a quasi-compact
-blowup `b₁ = I.blowupToBase` and pulling back agrees on `I.blowupChart hV` for all sufficiently
-large `d`. -/
+/-- Over a single affine open $`V \subseteq X`, pushing $`(b_1^* I)^d \cdot J` forward along a
+quasi-compact blowup $`b_1 = ` {lean}`I.blowupToBase` and pulling back agrees on
+{lean}`I.blowupChart hV` for all sufficiently large $`d`. -/
 private theorem exists_comap_map_blowupToBase_comap_blowupChart_eq (I : X.IdealSheafData)
     [QuasiCompact I.blowupToBase] {V : X.Opens} (hV : IsAffineOpen V) (hIV : (I.ideal ⟨V, hV⟩).FG)
     (J : I.blowup.IdealSheafData) (hJ : ∀ W : I.blowup.affineOpens, (J.ideal W).FG) :
@@ -620,10 +664,11 @@ private theorem exists_comap_map_blowupToBase_comap_blowupChart_eq (I : X.IdealS
     M.comap_map_of_isPullback_of_flat hV.fromSpec (I.isPullback_blowupChart_fromSpec hV), ← hK₀]
   exact (map_gc _).l_u_l_eq_l _
 
-/-- **Global schematic image identity for blowups.** On a quasi-compact scheme `X`, let `I` be an
-ideal sheaf of finite type on `X` and `J` an ideal sheaf of finite type on `Bl_I X`. Then for
-every sufficiently large `d : ℕ`, pushing `I.comap b₁ ^ d * J` forward along `b₁ = I.blowupToBase`
-and pulling back recovers `I.comap b₁ ^ d * J`. -/
+/-- *Global schematic image identity for blowups.* On a quasi-compact scheme {lean}`X`, let
+{lean}`I` be an ideal sheaf of finite type on {lean}`X` and {lean}`J` an ideal sheaf of finite type
+on $`\operatorname{Bl}_I X`. Then for every sufficiently large $`d : \mathbb{N}`, pushing
+$`(b_1^* I)^d \cdot J` forward along $`b_1 = ` {lean}`I.blowupToBase` and pulling back recovers
+$`(b_1^* I)^d \cdot J`. -/
 theorem exists_comap_map_blowupToBase_eq [CompactSpace X] (I : X.IdealSheafData)
     (hI : ∀ V : X.affineOpens, (I.ideal V).FG) (J : I.blowup.IdealSheafData)
     (hJ : ∀ W : I.blowup.affineOpens, (J.ideal W).FG) :
@@ -650,10 +695,12 @@ theorem exists_comap_map_blowupToBase_eq [CompactSpace X] (I : X.IdealSheafData)
   exact ext_of_comap_iSup_opensRange_eq_top (fun V : s ↦ I.blowupChart (hV V)) hcover fun V ↦
     hN V d ((Finset.le_sup (Finset.mem_univ V)).trans hd)
 
-/-- **Composition of blowups on a quasi-compact scheme.** Let `X` be a quasi-compact scheme, `I` a
-finite-type ideal sheaf on `X`, and `J` a finite-type ideal sheaf on `Bl_I X`. Then there exist an
-ideal sheaf `K` on `X` and an isomorphism `J.blowup ≅ K.blowup` over `X` such that
-`K.blowupToBase` is proper and `V(K) = V(I) ∪ b₁(V(J))`. -/
+/-- *Composition of blowups on a quasi-compact scheme.* Let {lean}`X` be a quasi-compact scheme,
+{lean}`I` a finite-type ideal sheaf on {lean}`X`, and {lean}`J` a finite-type ideal sheaf on
+$`\operatorname{Bl}_I X`. Then there exist an ideal sheaf $`K` on {lean}`X` and an isomorphism
+$`\operatorname{Bl}_J(\operatorname{Bl}_I X) \cong \operatorname{Bl}_K X` over {lean}`X` such that
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase)}`blowupToBase` of $`K` is
+proper and $`V(K) = V(I) \cup b_1(V(J))`. -/
 theorem exists_blowup_comp_of_compactSpace [CompactSpace X] (I : X.IdealSheafData)
     (hI : ∀ V : X.affineOpens, (I.ideal V).FG) (J : I.blowup.IdealSheafData)
     (hJ : ∀ W : I.blowup.affineOpens, (J.ideal W).FG) :
@@ -675,8 +722,9 @@ theorem exists_blowup_comp_of_compactSpace [CompactSpace X] (I : X.IdealSheafDat
   exact ⟨I * K₁, blowupCompIso hE hK₁, hproper,
     coe_support_mul_of_comap_blowupToBase_eq_pow_mul hK₁, blowupCompHom_blowupToBase hE hK₁⟩
 
-/-- If `V(K) = V(I) ∪ b₁(V(J))` while `V(I)` avoids `U` and `V(J)` avoids `b₁⁻¹(U)`, then `V(K)`
-also avoids `U`, so `K.blowupToBase` restricts to an isomorphism over `U`. -/
+/-- If $`V(K) = V(I) \cup b_1(V(J))` while $`V(I)` avoids {lean}`U` and $`V(J)` avoids
+$`b_1^{-1}(U)`, then $`V(K)` also avoids {lean}`U`, so {lean}`K.blowupToBase` restricts to an
+isomorphism over {lean}`U`. -/
 private theorem disjoint_support_and_isIso_blowupToBase_restrict {I K : X.IdealSheafData}
     {J : I.blowup.IdealSheafData} {U : X.Opens}
     (hsupp : (K.support : Set X) =
@@ -689,9 +737,9 @@ private theorem disjoint_support_and_isIso_blowupToBase_restrict {I K : X.IdealS
     exact ⟨hIU, hJU⟩
   exact ⟨hdisj, K.isIso_blowupToBase_restrict_of_disjoint_support hdisj⟩
 
-/-- **Composition of admissible blowups on a quasi-compact scheme.** Corollary of
-`exists_blowup_comp_of_compactSpace` when `V(I)` avoids an open `U ⊆ X` and `V(J)` avoids
-`b₁⁻¹(U)`. -/
+/-- *Composition of admissible blowups on a quasi-compact scheme.* Corollary of
+{name}`exists_blowup_comp_of_compactSpace` when $`V(I)` avoids an open $`U \subseteq X` and $`V(J)`
+avoids $`b_1^{-1}(U)`. -/
 theorem exists_blowup_comp_of_compactSpace_of_disjoint_support [CompactSpace X]
     (I : X.IdealSheafData) (hI : ∀ V : X.affineOpens, (I.ideal V).FG)
     (J : I.blowup.IdealSheafData) (hJ : ∀ W : I.blowup.affineOpens, (J.ideal W).FG)
@@ -705,10 +753,10 @@ theorem exists_blowup_comp_of_compactSpace_of_disjoint_support [CompactSpace X]
   obtain ⟨hdisj, hiso⟩ := disjoint_support_and_isIso_blowupToBase_restrict hsupp hIU hJU
   exact ⟨K, e, hproper, hdisj, hiso, he⟩
 
-/-- **Composition of finite-type blowups over an affine scheme.** When `X` is affine (with no
+/-- *Composition of finite-type blowups over an affine scheme.* When {lean}`X` is affine (with no
 Noetherian assumption), the composite of two blowups along finite-type centres is isomorphic over
-`X` to the blowup along a *finite-type* centre `K` (and hence with proper blowup morphism) having
-exact support `V(I) ∪ b₁(V(J))`. -/
+{lean}`X` to the blowup along a _finite-type_ centre $`K` (and hence with proper blowup morphism)
+having exact support $`V(I) \cup b_1(V(J))`. -/
 theorem exists_blowup_comp_of_isAffine [IsAffine X] (I : X.IdealSheafData)
     (hI : (I.ideal ⟨⊤, isAffineOpen_top X⟩).FG) (J : I.blowup.IdealSheafData)
     (hJ : ∀ W : I.blowup.affineOpens, (J.ideal W).FG) :
@@ -744,9 +792,9 @@ theorem exists_blowup_comp_of_isAffine [IsAffine X] (I : X.IdealSheafData)
   exact ⟨I * K₁, blowupCompIso hE hK₁_eq, hKfg, (I * K₁).isProper_blowupToBase hKfg,
     coe_support_mul_of_comap_blowupToBase_eq_pow_mul hK₁_eq, blowupCompHom_blowupToBase hE hK₁_eq⟩
 
-/-- **Composition of admissible finite-type blowups over an affine scheme.** Corollary of
-`exists_blowup_comp_of_isAffine` when `V(I)` avoids an open `U ⊆ X` and `V(J)` avoids
-`b₁⁻¹(U)`. -/
+/-- *Composition of admissible finite-type blowups over an affine scheme.* Corollary of
+{name}`exists_blowup_comp_of_isAffine` when $`V(I)` avoids an open $`U \subseteq X` and $`V(J)`
+avoids $`b_1^{-1}(U)`. -/
 theorem exists_blowup_comp_of_isAffine_of_disjoint_support [IsAffine X] (I : X.IdealSheafData)
     (hI : (I.ideal ⟨⊤, isAffineOpen_top X⟩).FG) (J : I.blowup.IdealSheafData)
     (hJ : ∀ W : I.blowup.affineOpens, (J.ideal W).FG) (U : X.Opens)
@@ -760,10 +808,12 @@ theorem exists_blowup_comp_of_isAffine_of_disjoint_support [IsAffine X] (I : X.I
   obtain ⟨hdisj, hiso⟩ := disjoint_support_and_isIso_blowupToBase_restrict hsupp hIU hJU
   exact ⟨K, e, hKfg, hproper, hdisj, hiso, he⟩
 
-/-- **Composition of blowups on a quasi-compact locally Noetherian scheme.** Let `X` be a
-quasi-compact locally Noetherian scheme, `I` an ideal sheaf on `X`, and `J` an ideal sheaf on
-`Bl_I X`. Then the composite `J.blowupToBase ≫ I.blowupToBase` is isomorphic over `X` to a single
-proper blowup `K.blowupToBase` whose centre has exact support `V(I) ∪ b₁(V(J))`. -/
+/-- *Composition of blowups on a quasi-compact locally Noetherian scheme.* Let {lean}`X` be a
+quasi-compact locally Noetherian scheme, {lean}`I` an ideal sheaf on {lean}`X`, and {lean}`J` an
+ideal sheaf on $`\operatorname{Bl}_I X`. Then the composite {lean}`J.blowupToBase ≫ I.blowupToBase`
+is isomorphic over {lean}`X` to a single proper blowup
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase)}`blowupToBase` of $`K` whose
+centre has exact support $`V(I) \cup b_1(V(J))`. -/
 theorem exists_blowup_comp [CompactSpace X] [IsLocallyNoetherian X] (I : X.IdealSheafData)
     (J : I.blowup.IdealSheafData) :
     ∃ (K : X.IdealSheafData) (e : J.blowup ≅ K.blowup),
@@ -774,9 +824,9 @@ theorem exists_blowup_comp [CompactSpace X] [IsLocallyNoetherian X] (I : X.Ideal
   have : IsLocallyNoetherian I.blowup := LocallyOfFiniteType.isLocallyNoetherian I.blowupToBase
   exact I.exists_blowup_comp_of_compactSpace I.fg_ideal J J.fg_ideal
 
-/-- **Composition of admissible blowups on a quasi-compact locally Noetherian scheme.** Corollary of
-`exists_blowup_comp_of_compactSpace_of_disjoint_support` when `V(I)` avoids an open `U ⊆ X` and
-`V(J)` avoids `b₁⁻¹(U)`. -/
+/-- *Composition of admissible blowups on a quasi-compact locally Noetherian scheme.* Corollary of
+{name}`exists_blowup_comp_of_compactSpace_of_disjoint_support` when $`V(I)` avoids an open
+$`U \subseteq X` and $`V(J)` avoids $`b_1^{-1}(U)`. -/
 theorem exists_blowup_comp_of_disjoint_support [CompactSpace X] [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (J : I.blowup.IdealSheafData) (U : X.Opens)
     (hIU : Disjoint (U : Set X) (I.support : Set X))

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 public import TauCeti.RingTheory.FiniteType.PointSeparation
 
+set_option doc.verso true
+
 /-!
 # Density of rational points over an algebraically closed field
 

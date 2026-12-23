@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.FinitePresentation
 import TauCeti.Topology.Spectral.ProConstructible
 
+set_option doc.verso true
+
 /-!
 # Separating closed subsets by a blowup
 
@@ -24,7 +26,7 @@ in the same way. The closures are taken in the whole blowup.
 
 ## References
 
-* The Stacks Project, Lemma 38.33.2, *Nagata compactification*, Tag 0F3V.
+* The Stacks Project, Lemma 38.33.2, _Nagata compactification_, Tag 0F3V.
 -/
 
 public section

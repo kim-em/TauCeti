@@ -16,56 +16,63 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
 public import TauCeti.RingTheory.Flat.Projective
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.CategoryTheory.Monoidal.Grp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infrastructure for Hopf spectra
 
-This file computes the underlying scheme maps of Mathlib's `AlgebraicGeometry.hopfSpec` on an
+This file computes the underlying scheme maps of Mathlib's {name}`AlgebraicGeometry.hopfSpec` on an
 arbitrary same-universe commutative Hopf algebra.  It identifies the underlying scheme with the
 ordinary spectrum, the structural morphism with the algebra structure map, the multiplication
 source with the standard affine fibre product, and the group operations with the counit,
 comultiplication, and antipode.
 
 It also records coordinate equality and extensionality lemmas obtained from the full faithfulness
-of `hopfSpec`.
+of {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec`.
 
-These lemmas provide the common projection boundary used by concrete affine group schemes.  The
-same-universe restriction is inherited from Mathlib's current `hopfSpec` construction.
+These lemmas provide the common projection boundary used by concrete affine group schemes. The
+same-universe restriction is inherited from Mathlib's current
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` construction.
 
 ## Main declarations
 
-* `TauCeti.hopfSpec_obj_X_left`: the underlying scheme of a Hopf spectrum.
-* `TauCeti.hopfSpec_obj_X_hom`: its structural morphism.
-* `TauCeti.hopfSpec_obj_eq_asOver`: its bundled identification with the group object on the
+* {forward}`TauCeti.hopfSpec_obj_X_left`: the underlying scheme of a Hopf spectrum.
+* {forward}`TauCeti.hopfSpec_obj_X_hom`: its structural morphism.
+* {forward}`TauCeti.hopfSpec_obj_eq_asOver`: its bundled identification with the group object on the
   ordinary spectrum.
-* `TauCeti.hopfSpec_obj_tensor_X_left`: the source of its multiplication.
-* `TauCeti.algSpec_map_left_ofAlgHom`: the underlying spectrum map of an algebra morphism.
-* `TauCeti.hopfSpec_map_hom_hom_left`: the underlying spectrum map of a Hopf-algebra morphism.
-* `CommHopfAlgCat.isSchemeTheoreticallyDominant_hopfSpec_map_iff`: schematic dominance
-  of this map corresponds to injectivity of the Hopf-algebra morphism.
-* `TauCeti.isIso_lift_hopfSpec_map`: if Hopf-algebra morphisms `A ⟶ C` and `B ⟶ C` induce a
-  bijection `A ⊗[R] B → C`, then `Spec C` is the product of `Spec A` and `Spec B` as group
-  schemes over `Spec R`.
-* `TauCeti.hopfSpec_obj_one_left`, `TauCeti.hopfSpec_obj_mul_left`, and
-  `TauCeti.hopfSpec_obj_inv_left`: its three group operations.
-* `CommHopfAlgCat.preimage_unop_comp_eq_of_hopfSpec_map_comp_eq` and
-  `CommHopfAlgCat.hom_ext_of_preimage_unop_eq`: coordinate equalities and
-  extensionality transported through the full faithfulness of `hopfSpec`.
-* `TauCeti.isCocomm_iff_isCommMonObj_hopfSpec`: cocommutativity corresponds to a commutative
-  group object.
-* `TauCeti.instIsCommMonObjHopfSpec`: a cocommutative Hopf algebra has a commutative Hopf
-  spectrum.
-* `TauCeti.moduleFinite_iff_isFinite_hopfSpec`: module-finiteness corresponds to a finite
-  structural morphism.
-* `TauCeti.moduleFlat_iff_flat_hopfSpec`: module-flatness corresponds to a flat structural
+* {forward}`TauCeti.hopfSpec_obj_tensor_X_left`: the source of its multiplication.
+* {forward}`TauCeti.algSpec_map_left_ofAlgHom`: the underlying spectrum map of an algebra morphism.
+* {forward}`TauCeti.hopfSpec_map_hom_hom_left`: the underlying spectrum map of a Hopf-algebra
   morphism.
-* `TauCeti.algebraFinitePresentation_iff_locallyOfFinitePresentation_hopfSpec`: finite
+* {forward}`CommHopfAlgCat.isSchemeTheoreticallyDominant_hopfSpec_map_iff`: schematic dominance
+  of this map corresponds to injectivity of the Hopf-algebra morphism.
+* {forward}`TauCeti.isIso_lift_hopfSpec_map`: if Hopf-algebra morphisms $`A \longrightarrow C` and
+  $`B \longrightarrow C` induce a bijection $`A \otimes_{R} B \to C`, then $`\operatorname{Spec} C`
+  is the product of $`\operatorname{Spec} A` and $`\operatorname{Spec} B` as group schemes over
+  $`\operatorname{Spec} R`.
+* {forward}`TauCeti.hopfSpec_obj_one_left`, {forward}`TauCeti.hopfSpec_obj_mul_left`, and
+  {forward}`TauCeti.hopfSpec_obj_inv_left`: its three group operations.
+* {forward}`CommHopfAlgCat.preimage_unop_comp_eq_of_hopfSpec_map_comp_eq` and
+  {forward}`CommHopfAlgCat.hom_ext_of_preimage_unop_eq`: coordinate equalities and extensionality
+  transported through the full faithfulness of
+  {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec`.
+* {forward}`TauCeti.isCocomm_iff_isCommMonObj_hopfSpec`: cocommutativity corresponds to a
+  commutative group object.
+* {forward}`TauCeti.instIsCommMonObjHopfSpec`: a cocommutative Hopf algebra has a commutative Hopf
+  spectrum.
+* {forward}`TauCeti.moduleFinite_iff_isFinite_hopfSpec`: module-finiteness corresponds to a finite
+  structural morphism.
+* {forward}`TauCeti.moduleFlat_iff_flat_hopfSpec`: module-flatness corresponds to a flat structural
+  morphism.
+* {forward}`TauCeti.algebraFinitePresentation_iff_locallyOfFinitePresentation_hopfSpec`: finite
   presentation of an algebra corresponds to local finite presentation of its structural morphism.
-* `TauCeti.moduleProjective_iff_flat_and_locallyOfFinitePresentation_hopfSpec`: a finite Hopf
-  algebra is projective as a module exactly when its Hopf spectrum is flat and locally of finite
-  presentation.
-* `TauCeti.finrank_hopfSpec`: the rank function of a finite flat Hopf spectrum is the local rank
-  of its coordinate algebra.
+* {forward}`TauCeti.moduleProjective_iff_flat_and_locallyOfFinitePresentation_hopfSpec`: a finite
+  Hopf algebra is projective as a module exactly when its Hopf spectrum is flat and locally of
+  finite presentation.
+* {forward}`TauCeti.finrank_hopfSpec`: the rank function of a finite flat Hopf spectrum is the local
+  rank of its coordinate algebra.
 -/
 
 public section
@@ -83,10 +90,10 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R] {K Y : _root_.CommHopfAlgCat.{u} R}
 
-/-- **Coordinate equalities transport through `hopfSpec`, one map at a time.** If two
-homomorphisms of affine group schemes out of `Spec Q` agree after composing with the homomorphism
-represented by a coordinate morphism `c : Q ⟶ K`, then their coordinate preimages agree after
-composing with `c`. -/
+/-- *Coordinate equalities transport through {name}`hopfSpec`, one map at a time.* If two
+homomorphisms of affine group schemes out of $`\operatorname{Spec} Q` agree after composing with the
+homomorphism represented by a coordinate morphism $`c : Q \longrightarrow K`, then their coordinate
+preimages agree after composing with {lean}`c`. -/
 theorem preimage_unop_comp_eq_of_hopfSpec_map_comp_eq {Q : _root_.CommHopfAlgCat.{u} R}
     (c : Q ⟶ K)
     (φ ψ : (hopfSpec (CommRingCat.of R)).obj (Opposite.op Q) ⟶
@@ -102,7 +109,7 @@ theorem preimage_unop_comp_eq_of_hopfSpec_map_comp_eq {Q : _root_.CommHopfAlgCat
     (hopfSpec.fullyFaithful (R := CommRingCat.of R)).map_preimage]
   exact hc
 
-/-- **Coordinate extensionality transports through `hopfSpec`.** Two homomorphisms of affine
+/-- *Coordinate extensionality transports through {name}`hopfSpec`.* Two homomorphisms of affine
 group schemes between Hopf spectra are equal as soon as their coordinate preimages are. -/
 theorem hom_ext_of_preimage_unop_eq {Q : _root_.CommHopfAlgCat.{u} R}
     (φ ψ : (hopfSpec (CommRingCat.of R)).obj (Opposite.op Q) ⟶
@@ -119,7 +126,7 @@ end CommHopfAlgCat
 
 namespace TauCeti
 
-/-- The scheme underlying the Hopf spectrum of `H` is its ordinary spectrum. -/
+/-- The scheme underlying the Hopf spectrum of {lean}`H` is its ordinary spectrum. -/
 @[simp↓]
 lemma hopfSpec_obj_X_left (H : CommHopfAlgCat.{u} R) :
     ((AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj
@@ -177,12 +184,12 @@ lemma hopfSpec_obj_tensor_X_left (H : CommHopfAlgCat.{u} R) :
   cases hopfSpec_obj_X_left R H
   exact congrArg (fun k ↦ Limits.pullback k k) (eq_of_heq h)
 
-/-- Applying `algSpec` to an algebra homomorphism has underlying scheme map `Spec.map` of its
-underlying ring homomorphism.
+/-- Applying {name}`algSpec` to an algebra homomorphism has underlying scheme map {name}`Spec.map`
+of its underlying ring homomorphism.
 
-Mathlib's `algSpec_map_left` leaves this map expressed through the `CommAlgCat`/under-category
-equivalence, and no public computation lemma exposes the resulting `Under.Hom.right`. The final
-reduction is therefore definitional and is localized here. -/
+Mathlib's {name}`algSpec_map_left` leaves this map expressed through the
+{name}`CommAlgCat`/under-category equivalence, and no public computation lemma exposes the resulting
+{name}`Under.Hom.right`. The final reduction is therefore definitional and is localized here. -/
 @[simp↓]
 lemma algSpec_map_left_ofAlgHom {A B : Type u} [CommRing A] [CommRing B]
     [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) :
@@ -192,8 +199,8 @@ lemma algSpec_map_left_ofAlgHom {A B : Type u} [CommRing A] [CommRing B]
   rw [AlgebraicGeometry.algSpec_map_left, ← AlgHom.toRingHom_eq_coe]
   rfl
 
-/-- The scheme morphism underlying the `hopfSpec` image of a Hopf-algebra morphism `f` is
-`Spec.map` of its underlying ring homomorphism, over any commutative base ring. -/
+/-- The scheme morphism underlying the {name}`hopfSpec` image of a Hopf-algebra morphism {lean}`f`
+is {name}`Spec.map` of its underlying ring homomorphism, over any commutative base ring. -/
 -- Mathlib has no computation lemma for the underlying scheme morphism of `hopfSpec.map`, so the
 -- reduction is definitional and is localized here.
 lemma hopfSpec_map_hom_hom_left {S : CommRingCat.{u}} {A B : _root_.CommHopfAlgCat.{u} S}
@@ -202,8 +209,8 @@ lemma hopfSpec_map_hom_hom_left {S : CommRingCat.{u}} {A B : _root_.CommHopfAlgC
       Spec.map (CommRingCat.ofHom f.hom.toAlgHom.toRingHom) :=
   rfl
 
-/-- The scheme map of `hopfSpec.map f.op` is schematically dominant exactly when the
-Hopf-algebra morphism `f` is injective. -/
+/-- The scheme map of {lean}`(hopfSpec S).map f.op` is schematically dominant exactly when the
+Hopf-algebra morphism {lean}`f` is injective. -/
 @[simp↓]
 theorem _root_.CommHopfAlgCat.isSchemeTheoreticallyDominant_hopfSpec_map_iff {S : CommRingCat.{u}}
     {A B : _root_.CommHopfAlgCat.{u} S} {f : A ⟶ B} :
@@ -214,11 +221,13 @@ theorem _root_.CommHopfAlgCat.isSchemeTheoreticallyDominant_hopfSpec_map_iff {S 
     (CommRingCat.ofHom f.hom.toAlgHom.toRingHom)).trans (by simp)
 
 variable {R} in
-/-- **Products of Hopf spectra.** Let `a : A ⟶ C` and `b : B ⟶ C` be morphisms of commutative
-Hopf algebras over `R` such that the induced algebra map `A ⊗[R] B → C` is bijective. Then
-`Spec C`, with the two homomorphisms induced by `a` and `b`, is the product of `Spec A` and
-`Spec B` in group schemes over `Spec R`: the morphism `Spec C ⟶ Spec A ×_{Spec R} Spec B` is an
-isomorphism. -/
+/-- *Products of Hopf spectra.* Let $`a : A \longrightarrow C` and $`b : B \longrightarrow C` be
+morphisms of commutative Hopf algebras over {lean}`R` such that the induced algebra map
+$`A \otimes_{R} B \to C` is bijective. Then $`\operatorname{Spec} C`, with the two homomorphisms
+induced by {lean}`a` and {lean}`b`, is the product of $`\operatorname{Spec} A` and
+$`\operatorname{Spec} B` in group schemes over $`\operatorname{Spec} R`: the morphism
+$`\operatorname{Spec} C \longrightarrow \operatorname{Spec} A \times_{\operatorname{Spec} R} \operatorname{Spec} B`
+is an isomorphism. -/
 theorem isIso_lift_hopfSpec_map {A B C : _root_.CommHopfAlgCat.{u} R} (a : A ⟶ C) (b : B ⟶ C)
     (h : Function.Bijective
       (Algebra.TensorProduct.lift a.hom.toAlgHom b.hom.toAlgHom fun _ _ ↦ .all _ _)) :
@@ -252,11 +261,12 @@ theorem isIso_lift_hopfSpec_map {A B C : _root_.CommHopfAlgCat.{u} R} (a : A ⟶
     isIso_of_reflects_iso _ (Grp.forget _)
   rwa [Grp.forget_map, Grp.lift_hom, Mon.lift_hom, hspec, hspec]
 
-/-- Mathlib's `hopfSpec` object is the group object on the ordinary spectrum.
+/-- Mathlib's {name}`hopfSpec` object is the group object on the ordinary spectrum.
 
-This bundled identification carries the group structure across the two instance paths.
-Mathlib's operation computation lemmas are stated for `(Spec H).asOver (Spec R)`, while
-`hopfSpec` reaches that group object through the Hopf-algebra/cogroup equivalence. -/
+This bundled identification carries the group structure across the two instance paths. Mathlib's
+operation computation lemmas are stated for
+{lean}`(Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of R))`, while {name}`hopfSpec` reaches
+that group object through the Hopf-algebra/cogroup equivalence. -/
 lemma hopfSpec_obj_eq_asOver (H : CommHopfAlgCat.{u} R) :
     (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj (Opposite.op H) =
       Grp.mk ((Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of R))) :=

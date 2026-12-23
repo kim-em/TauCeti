@@ -9,22 +9,27 @@ public import TauCeti.AlgebraicGeometry.Blowup.BaseChange
 public import TauCeti.AlgebraicGeometry.Blowup.IdealSheaf
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Conductor.Basic
 import TauCeti.AlgebraicGeometry.IdealSheaf.Conductor.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conductors of finite blowups with a single chart
 
-Let `I` be an ideal of a ring `R` and `a ∈ I` such that the affine chart `Spec R[I/a]` is the
-whole blowup of `Spec R` along `I`, for instance `I = (a, b)` with `b² ∈ aI`
-(`TauCeti.AlgebraicGeometry.isIso_affineBlowupι_of_sq_mem`). Then when the blowup is finite its
-conductor is the ideal sheaf of the ring-level conductor of `R → R[I/a]`
-(`Ideal.conductor_toSpecCoeff_eq_of_isIso_affineBlowupι`).
+Let $`I` be an ideal of a ring $`R` and $`a \in I` such that the affine chart
+$`\operatorname{Spec} R[I/a]` is the whole blowup of $`\operatorname{Spec} R` along $`I`, for
+instance $`I = (a, b)` with $`b^2 \in aI`
+({name}`TauCeti.AlgebraicGeometry.isIso_affineBlowupι_of_sq_mem`). Then when the blowup is finite
+its conductor is the ideal sheaf of the ring-level conductor of $`R \to R[I/a]`
+({forward}`Ideal.conductor_toSpecCoeff_eq_of_isIso_affineBlowupι`).
 
 Since conductors commute with flat base change, the same computation applies to the blowup of a
-scheme `X` along an ideal sheaf `J`, pulled back to a flat algebra `A` over the sections on an
-affine open `U`: if the chart of `a ∈ J(U) A` is the whole blowup of `Spec A` along `J(U) A`, the
-conductor of the blowup pulled back to `Spec A` is the conductor of the chart `A[J(U)A/a]`, by
-`IdealSheafData.comap_conductor_blowupToBase_Spec_algebraMap_fromSpec_eq_ofIdealTop`.
-With `A` a local ring of `X`, this computes the conductor of a finite blowup stalk by stalk.
+scheme $`X` along an ideal sheaf $`J`, pulled back to a flat algebra $`A` over the sections on an
+affine open $`U`: if the chart of $`a \in J(U) A` is the whole blowup of $`\operatorname{Spec} A`
+along $`J(U) A`, the conductor of the blowup pulled back to $`\operatorname{Spec} A` is the
+conductor of the chart $`A[J(U)A/a]`, by
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_conductor_blowupToBase_Spec_algebraMap_fromSpec_eq_ofIdealTop)}`IdealSheafData.comap_conductor_blowupToBase_Spec_algebraMap_fromSpec_eq_ofIdealTop`.
+With $`A` a local ring of $`X`, this computes the conductor of a finite blowup stalk by stalk.
 
 The results are adapted from [QPainleve (Apache-2.0)][QPainleve].
 
@@ -39,9 +44,9 @@ universe u
 
 namespace Ideal
 
-/-- If the chart `Spec R[I/a]` of `a ∈ I` is the whole blowup of `Spec R` along `I` and the
-blowup is finite, its conductor is the ideal sheaf of the conductor of the chart algebra `R[I/a]`
-over `R`. -/
+/-- If the chart $`\operatorname{Spec} R[I/a]` of $`a \in I` is the whole blowup of
+$`\operatorname{Spec} R` along {lean}`I` and the blowup is finite, its conductor is the ideal sheaf
+of the conductor of the chart algebra $`R[I/a]` over {lean}`R`. -/
 theorem conductor_toSpecCoeff_eq_of_isIso_affineBlowupι {R : Type u} [CommRing R]
     (I : Ideal R) {a : R} (ha : a ∈ I) {S : Type u} [CommRing S] [Algebra R S]
     [IsLocalization.Away a S] [IsIso (affineBlowupι S ha)]
@@ -64,10 +69,11 @@ end Ideal
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
-/-- Let `J` be an ideal sheaf with finite blowup, `U` an affine open and `A` a flat
-`Γ(X, U)`-algebra. If the chart `Spec A[J(U)A/a]` of some `a ∈ J(U) A` is the whole blowup of
-`Spec A` along `J(U) A`, then the conductor of the blowup along `J`, pulled back to `Spec A`, is
-the ideal sheaf of the conductor of the chart `A[J(U)A/a]` over `A`. -/
+/-- Let {lean}`J` be an ideal sheaf with finite blowup, {lean}`U` an affine open and {lean}`A` a
+flat $`\Gamma(X, U)`-algebra. If the chart $`\operatorname{Spec} A[J(U)A/a]` of some $`a \in J(U) A`
+is the whole blowup of $`\operatorname{Spec} A` along $`J(U) A`, then the conductor of the blowup
+along {lean}`J`, pulled back to $`\operatorname{Spec} A`, is the ideal sheaf of the conductor of the
+chart $`A[J(U)A/a]` over {lean}`A`. -/
 theorem comap_conductor_blowupToBase_Spec_algebraMap_fromSpec_eq_ofIdealTop
     {X : Scheme.{u}} (J : X.IdealSheafData) [IsFinite J.blowupToBase] (U : X.affineOpens)
     {A : Type u} [CommRing A] [Algebra Γ(X, U) A] [Module.Flat Γ(X, U) A] {a : A}

@@ -14,19 +14,23 @@ import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+
 /-!
 # Completed base rings and functions on infinitesimal fibers
 
-For a morphism to `Spec R` and an ideal `J` of `R`, pullback defines a map from the
-`J`-adic completion of `R` to the inverse limit of the rings of functions on the inverse images
-of `Spec (R ⧸ J ^ (n + 1))`. The comparison is injective for universally closed,
-scheme-theoretically dominant morphisms locally of finite type over a Noetherian ring.
+For a morphism to $`\operatorname{Spec} R` and an ideal $`J` of $`R`, pullback defines a map
+from the $`J`-adic completion of $`R` to the inverse limit of the rings of functions on the
+inverse images of $`\operatorname{Spec}(R / J^{n+1})`. The comparison is injective for
+universally closed, scheme-theoretically dominant morphisms locally of finite type over a
+Noetherian ring.
 In particular, compatible restrictions to infinitesimal fibers detect elements of the completed
 local ring at an exceptional contraction.
 
 The argument adapts [QPainleve's ideal-sheaf completion
 file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/Completion.lean)
-(Apache-2.0). See the use of formal functions in [Stacks, Lemma 54.16.4](https://stacks.math.columbia.edu/tag/0C2L).
+(Apache-2.0). See the use of formal functions in [Stacks, Lemma
+54.16.4](https://stacks.math.columbia.edu/tag/0C2L).
 -/
 
 public section
@@ -47,13 +51,13 @@ local notation "I" =>
 local notation "K" => IdealSheafData.comap I f
 local notation "𝔛" => Scheme.formalCompletion X K
 
-/-- The projections from the infinitesimal inverse images of `V(J)` to the corresponding
-affine thickenings of `V(J)` in the base spectrum. -/
+/-- The projections from the infinitesimal inverse images of $`V(J)` to the corresponding
+affine thickenings of $`V(J)` in the base spectrum. -/
 noncomputable def infinitesimalFiberToSpec : 𝔛 ⟶ AdicThickeningSystem.spf J :=
   formalCompletion.map f le_rfl ≫ (specIso J).hom
 
 /-- At each level the infinitesimal fiber is the base change along
-`Spec (R ⧸ J ^ (n + 1)) ⟶ Spec R`. -/
+$`\operatorname{Spec} (R / J^{n + 1}) \longrightarrow \operatorname{Spec} R`. -/
 theorem isPullback_infinitesimalFiberToSpec (n : ℕ) :
     IsPullback (toScheme X K n) ((f.infinitesimalFiberToSpec J).app n)
       f ((AdicThickeningSystem.spfToSpec J).app n) := by
@@ -87,7 +91,7 @@ noncomputable def completionToInfinitesimalFiberSections :
   limit.lift _ ((Cone.postcompose (f.quotientToInfinitesimalFiberSections J)).obj
     (AdicCompletion.quotientPowSuccCone J))
 
-/-- The component at level `n` reduces a base element modulo `J ^ (n + 1)` and pulls it back
+/-- The component at level {lean}`n` reduces a base element modulo $`J^{n + 1}` and pulls it back
 along the projection from the infinitesimal fiber. -/
 @[reassoc (attr := simp)]
 theorem completionToInfinitesimalFiberSections_π (n : ℕ) :
@@ -145,7 +149,7 @@ private theorem restrict_completedBase_eq_zero (n : ℕ) (d : R̂)
   have hdp : p.appTop ((Scheme.ΓSpecIso _).inv (AdicCompletion.evalₐ J (n + 1) d)) = 0 := hd
   exact (ConcreteCategory.congr_hom hΓ d).trans ((congrArg (t.appTop) hdp).trans (map_zero _))
 
-/-- Every point over the completed base specializes into the inverse image of `V(Ĵ)`: the
+/-- Every point over the completed base specializes into the inverse image of $`V(\hat{J})`: the
 extended ideal of definition lies in every maximal ideal of the completed ring. -/
 private theorem exists_specializes_mem_support_completedBase [UniversallyClosed f]
     (x : ↥(pullback (C := Scheme) f j)) : ∃ y ∈ (K̂).support, x ⤳ y := by

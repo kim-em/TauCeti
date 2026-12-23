@@ -9,66 +9,95 @@ public import TauCeti.AlgebraicGeometry.AdicThickeningSystem.Basic
 public import Mathlib.RingTheory.AdicCompletion.LocalRing
 public import TauCeti.RingTheory.AdicCompletion.Algebra
 public import TauCeti.RingTheory.AdicCompletion.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic rings and the level-preserving formal spectrum
 
-An *adic ring* (`AdicRing`) is a commutative ring `A` bundled with a chosen finitely generated
-ideal `I` with respect to which `A` is complete and separated (`IsAdicComplete I A`, Stacks,
-Definition 15.37.1 (07E8)). By `IsAdicComplete.of_bijective` (`AdicCompletion.ofAlgEquiv`), `A` is
-canonically isomorphic to `AdicCompletion I A`, and by `IsAdicComplete.isLimitQuotientPowSuccCone`
-it is the limit in `CommRingCat` of the quotients `A ⧸ I ^ (n + 1)`.
+An _adic ring_ ({forward (full := TauCeti.AlgebraicGeometry.AdicRing)}`AdicRing`) is a commutative
+ring $`A` bundled with a chosen finitely generated ideal $`I` with respect to which $`A` is complete
+and separated ({name}`IsAdicComplete` $`I` $`A`, Stacks, Definition 15.37.1 (07E8)). By
+{name}`AdicCompletion.of_bijective` ({name}`AdicCompletion.ofAlgEquiv`), $`A` is canonically
+isomorphic to {name}`AdicCompletion` $`I` $`A`, and by
+{name}`IsAdicComplete.isLimitQuotientPowSuccCone` it is the limit in {name}`CommRingCat` of the
+quotients $`A / I^{n + 1}`.
 
-For any commutative ring `R` and ideal `I : Ideal R`, the tower of affine schemes
-`Spec (R ⧸ I ^ (n + 1))` with transitions induced by `Ideal.Quotient.factor` forms an adic
-thickening system `AdicThickeningSystem.spf I` (Stacks, Definition 87.9.9 (0AIF)); for a bundled
-adic ring `A`, we write `Spf A := AdicThickeningSystem.spf A.ideal`.
+For any commutative ring $`R` and ideal $`I` of $`R`, the tower of affine schemes
+$`\operatorname{Spec}(R / I^{n + 1})` with transitions induced by {name}`Ideal.Quotient.factor`
+forms an adic thickening system
+{forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.spf)}`AdicThickeningSystem.spf`
+$`I` (Stacks, Definition 87.9.9 (0AIF)); for a bundled adic ring $`A`, we write
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`Spf A = AdicThickeningSystem.spf A.ideal`.
 
-Unlike the ringed-space formal spectrum `TauCeti.FormalScheme.Spf` (built on topological adic rings
-`TauCeti.IsAdicRing`, whose underlying space and structure sheaf are independent of the ideal of
-definition), `Spf A` retains the explicit tower of levels `(Spec (A ⧸ I ^ (n + 1)))_n` in the
-category `AdicThickeningSystem`. Its morphisms `Spf B ⟶ Spf A` are level-preserving, so when `B` is
-`J`-adically complete they correspond bijectively to ring homomorphisms `φ : A →+* B` satisfying
-`I ≤ J.comap φ` (`AdicThickeningSystem.spfHomEquiv`, `Spf.homEquiv`). Moreover,
-the morphism induced by `φ` is adic (`IsAdicHom`) if and only if
-`(I ^ (n + 1)).map φ ⊔ J ^ (n + 2) = J ^ (n + 1)` for every `n`
-(`AdicThickeningSystem.isAdicHom_spfMap_iff`, `Spf.isAdicHom_map_iff`).
+Unlike the ringed-space formal spectrum
+{name (scope := "TauCeti.AlgebraicGeometry.FormalScheme.Spf.Basic")}`TauCeti.FormalScheme.Spf`
+(built on topological adic rings
+{name (scope := "TauCeti.RingTheory.AdicRing.Basic")}`TauCeti.IsAdicRing`, whose underlying space
+and structure sheaf are independent of the ideal of definition),
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`Spf A` retains the explicit tower of levels
+$`(\operatorname{Spec}(A / I^{n + 1}))_n` in the category
+{name (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem)}`AdicThickeningSystem`. Its
+morphisms {forward_lean (ns := TauCeti.AlgebraicGeometry)}`Spf B ⟶ Spf A` are level-preserving, so
+when $`B` is $`J`-adically complete they correspond bijectively to ring homomorphisms
+$`\varphi : A \to+* B` satisfying $`I \le \operatorname{comap}_\varphi(J)`
+({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfHomEquiv)}`AdicThickeningSystem.spfHomEquiv`,
+{forward (full := TauCeti.AlgebraicGeometry.Spf.homEquiv)}`Spf.homEquiv`). Moreover, the morphism
+induced by $`\varphi` is adic
+({name (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.IsAdicHom)}`IsAdicHom`) if and
+only if $`\operatorname{map}_\varphi(I^{n + 1}) \sqcup J^{n + 2} = J^{n + 1}` for every $`n`
+({forward (full := TauCeti.AlgebraicGeometry.AdicThickeningSystem.isAdicHom_spfMap_iff)}`AdicThickeningSystem.isAdicHom_spfMap_iff`,
+{forward (full := TauCeti.AlgebraicGeometry.Spf.isAdicHom_map_iff)}`Spf.isAdicHom_map_iff`).
 
-For a finitely generated ideal `I` of any commutative ring `R`, the `I`-adic completion `R̂` is an
-adic ring with ideal of definition `I R̂` (`AdicRing.completion`), and `R → R̂` induces isomorphisms
-`R ⧸ I ^ (n + 1) ≅ R̂ ⧸ (I R̂) ^ (n + 1)`, so that `Spf R̂ ≅ spf I` (`Spf.completionIso`).
+For a finitely generated ideal $`I` of any commutative ring $`R`, the $`I`-adic completion
+$`\hat{R}` is an adic ring with ideal of definition $`I\hat{R}`
+({forward (full := TauCeti.AlgebraicGeometry.AdicRing.completion)}`AdicRing.completion`), and
+$`R \to \hat{R}` induces isomorphisms $`R / I^{n + 1} \cong \hat{R} / (I\hat{R})^{n + 1}`, so that
+$`\operatorname{Spf}(\hat{R}) \cong \operatorname{spf}(I)`
+({forward (full := TauCeti.AlgebraicGeometry.Spf.completionIso)}`Spf.completionIso`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.AdicRing`: a commutative ring bundled with a finitely generated ideal
-  with respect to which it is complete and separated.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.spf`, `TauCeti.AlgebraicGeometry.Spf`: the adic
-  thickening system `n ↦ Spec (R ⧸ I ^ (n + 1))`.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfToSpec`,
-  `TauCeti.AlgebraicGeometry.Spf.toSpec`: the canonical morphism `Spf A ⟶ ofScheme.obj (Spec A)`.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfBotIso`,
-  `TauCeti.AlgebraicGeometry.Spf.ofScheme`: for the zero ideal, `Spf A ≅ ofScheme.obj (Spec A)`.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfMap`, `TauCeti.AlgebraicGeometry.Spf.map`:
-  functoriality along ring maps satisfying `I ≤ J.comap φ`.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfHomEquiv`,
-  `TauCeti.AlgebraicGeometry.Spf.homEquiv`: equivalence between `Spf B ⟶ Spf A` and
-  `{φ : A →+* B // I ≤ J.comap φ}` when `B` is `J`-adically complete.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.uniqueSpfMaximalIdeal`: for a local ring `R`,
-  every level of `spf (IsLocalRing.maximalIdeal R)` has a unique point.
-* `TauCeti.AlgebraicGeometry.AdicRing.completion`: the `I`-adic completion of a ring along a
-  finitely generated ideal `I`, as an adic ring.
-* `TauCeti.AlgebraicGeometry.Spf.completionIso`: for `I` finitely generated, `Spf R̂ ≅ spf I`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicRing`: a commutative ring bundled with a finitely
+  generated ideal with respect to which it is complete and separated.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.spf`,
+  {forward}`TauCeti.AlgebraicGeometry.Spf`: the adic thickening system
+  $`n \mapsto \operatorname{Spec}(R / I^{n + 1})`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfToSpec`,
+  {forward}`TauCeti.AlgebraicGeometry.Spf.toSpec`: the canonical morphism
+  $`\operatorname{Spf}(A) \longrightarrow \operatorname{ofScheme}(\operatorname{Spec}(A))`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfBotIso`,
+  {forward}`TauCeti.AlgebraicGeometry.Spf.ofScheme`: for the zero ideal,
+  $`\operatorname{Spf}(A) \cong \operatorname{ofScheme}(\operatorname{Spec}(A))`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfMap`,
+  {forward}`TauCeti.AlgebraicGeometry.Spf.map`: functoriality along ring maps satisfying
+  $`I \le \operatorname{comap}_\varphi(J)`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.spfHomEquiv`,
+  {forward}`TauCeti.AlgebraicGeometry.Spf.homEquiv`: equivalence between
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`Spf B ⟶ Spf A` and
+  $`\{\varphi : A \to+* B \mid I \le \operatorname{comap}_\varphi(J)\}` when $`B` is
+  $`J`-adically complete.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.uniqueSpfMaximalIdeal`: for a local ring
+  $`R`, every level of $`\operatorname{spf}(\mathfrak{m}_R)` (the maximal ideal of $`R`) has a
+  unique point.
+* {forward}`TauCeti.AlgebraicGeometry.AdicRing.completion`: the $`I`-adic completion of a ring along
+  a finitely generated ideal $`I`, as an adic ring.
+* {forward}`TauCeti.AlgebraicGeometry.Spf.completionIso`: for $`I` finitely generated,
+  $`\operatorname{Spf}(\hat{R}) \cong \operatorname{spf}(I)`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.isAdicHom_spfMap_iff`,
-  `TauCeti.AlgebraicGeometry.Spf.isAdicHom_map_iff`: exact ideal-theoretic criterion for `Spf.map`
-  to be an adic morphism.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.isLocallyNoetherian_spf`,
-  `TauCeti.AlgebraicGeometry.Spf.isLocallyNoetherian`: `Spf A` is locally Noetherian when `A` is a
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.isAdicHom_spfMap_iff`,
+  {forward}`TauCeti.AlgebraicGeometry.Spf.isAdicHom_map_iff`: exact ideal-theoretic criterion for
+  {forward (full := TauCeti.AlgebraicGeometry.Spf.map)}`Spf.map` to be an adic morphism.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.isLocallyNoetherian_spf`,
+  {forward}`TauCeti.AlgebraicGeometry.Spf.isLocallyNoetherian`:
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`Spf A` is locally Noetherian when $`A` is a
   Noetherian ring.
-* `TauCeti.AlgebraicGeometry.AdicThickeningSystem.isIso_spfMap_algebraMap`: for `I` finitely
-  generated, the completion map `R → R̂` induces an isomorphism `spf (I R̂) ⟶ spf I`.
+* {forward}`TauCeti.AlgebraicGeometry.AdicThickeningSystem.isIso_spfMap_algebraMap`: for $`I`
+  finitely generated, the completion map $`R \to \hat{R}` induces an isomorphism
+  $`\operatorname{spf}(I\hat{R}) \longrightarrow \operatorname{spf}(I)`.
 
 ## References
 
@@ -102,7 +131,7 @@ attribute [instance] AdicRing.commRing AdicRing.complete
 
 namespace AdicRing
 
-/-- Every commutative ring is an adic ring with respect to the zero ideal `⊥`. -/
+/-- Every commutative ring is an adic ring with respect to the zero ideal $`\bot`. -/
 abbrev ofBot (R : Type u) [CommRing R] : AdicRing.{u} where
   carrier := R
   ideal := ⊥
@@ -117,8 +146,9 @@ theorem ofBot_carrier (R : Type u) [CommRing R] : (ofBot R).carrier = R :=
 theorem ofBot_ideal (R : Type u) [CommRing R] : (ofBot R).ideal = ⊥ :=
   (rfl)
 
-/-- The `I`-adic completion `R̂` of a commutative ring `R` along a finitely generated ideal `I`, as
-an adic ring with ideal of definition `I R̂` (`AdicCompletion.isAdicComplete_self`). -/
+/-- The {lean}`I`-adic completion $`\hat{R}` of a commutative ring {lean}`R` along a finitely
+generated ideal {lean}`I`, as an adic ring with ideal of definition $`I \hat{R}`
+({name}`AdicCompletion.isAdicComplete_self`). -/
 noncomputable abbrev completion {R : Type u} [CommRing R] (I : Ideal R) (fg : I.FG) :
     AdicRing.{u} where
   carrier := AdicCompletion I R
@@ -166,8 +196,8 @@ private lemma spf_levelMap_eq (I : Ideal R) (n : ℕ) :
     ext x
     rfl
 
-/-- The tower of affine thickenings `Spec (R ⧸ I ^ (n + 1))` associated to any ideal `I` of a
-commutative ring `R`. Stacks, Definition 87.9.9 (0AIF). -/
+/-- The tower of affine thickenings $`\operatorname{Spec} (R / I^{n + 1})` associated to any ideal
+{lean}`I` of a commutative ring {lean}`R`. Stacks, Definition 87.9.9 (0AIF). -/
 -- `@[expose]` is forced by dependent typing of component morphisms: without `(spf I).X n`
 -- reducing definitionally to `Spec (CommRingCat.of (R ⧸ I ^ (n + 1)))`, `spf_ι`, `spf_transition`,
 -- `spfToSpec_app`, `spfMap_app`, and `Spec.preimage (f.app n)` in `mk_comp_spfHomEquiv_apply` do
@@ -188,8 +218,8 @@ theorem spf_reduction (I : Ideal R) (n : ℕ) :
     (spf I).reduction n = Spec (CommRingCat.of (R ⧸ I ^ (n + 1))) := by
   rw [reduction_eq, spf_X]
 
-/-- For `m ≤ n`, the composite transition `(spf I).transition h` is `Spec.map` of the quotient
-factorization `R ⧸ I ^ (n + 1) →+* R ⧸ I ^ (m + 1)`. -/
+/-- For $`m \le n`, the composite transition {lean}`(spf I).transition h` is {name}`Spec.map` of the
+quotient factorization {lean}`R ⧸ I ^ (n + 1) →+* R ⧸ I ^ (m + 1)`. -/
 theorem spf_transition (I : Ideal R) {m n : ℕ} (h : m ≤ n) :
     (spf I).transition h =
       Spec.map ((Ideal.quotientPowSuccDiagram I).map (homOfLE h).op) := by
@@ -218,8 +248,8 @@ theorem spf_transition (I : Ideal R) {m n : ℕ} (h : m ≤ n) :
       ext x
       rfl
 
-/-- The canonical morphism `spf I ⟶ ofScheme.obj (Spec R)` assembled from the closed immersions
-`Spec (R ⧸ I ^ (n + 1)) ⟶ Spec R`. -/
+/-- The canonical morphism {lean}`spf I ⟶ ofScheme.obj (Spec (CommRingCat.of R))` assembled from the
+closed immersions $`\operatorname{Spec} (R / I^{n + 1}) \longrightarrow \operatorname{Spec} R`. -/
 noncomputable def spfToSpec (I : Ideal R) :
     spf I ⟶ ofScheme.obj (Spec (CommRingCat.of R)) where
   app n := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))
@@ -233,8 +263,8 @@ theorem spfToSpec_app (I : Ideal R) (n : ℕ) :
     (spfToSpec I).app n = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1)))) :=
   (rfl)
 
-/-- When `I = ⊥`, the formal spectrum `spf I` is canonically isomorphic to the constant system
-`ofScheme.obj (Spec R)`. -/
+/-- When $`I = \bot`, the formal spectrum {lean}`spf I` is canonically isomorphic to the constant
+system {forward_lean}`ofScheme.obj (Spec R)`. -/
 noncomputable def spfIsoOfEqBot {I : Ideal R} (hI : I = ⊥) :
     spf I ≅ ofScheme.obj (Spec (CommRingCat.of R)) := by
   have : IsIso (spfToSpec I) := by
@@ -256,7 +286,8 @@ theorem spfIsoOfEqBot_hom {I : Ideal R} (hI : I = ⊥) :
     (spfIsoOfEqBot hI).hom = spfToSpec I :=
   (rfl)
 
-/-- For the zero ideal `⊥`, `spf ⊥` is canonically isomorphic to the constant system of `Spec R`. -/
+/-- For the zero ideal $`\bot`, {lean}`spf (⊥ : Ideal R)` is canonically isomorphic to the constant
+system of $`\operatorname{Spec} R`. -/
 noncomputable def spfBotIso (R : Type u) [CommRing R] :
     spf (⊥ : Ideal R) ≅ ofScheme.obj (Spec (CommRingCat.of R)) :=
   spfIsoOfEqBot rfl
@@ -266,16 +297,16 @@ theorem spfBotIso_hom (R : Type u) [CommRing R] :
     (spfBotIso R).hom = spfToSpec (⊥ : Ideal R) :=
   (rfl)
 
-/-- If `R` is Noetherian, then every quotient `R ⧸ I ^ (n + 1)` is Noetherian, so `spf I` is
-locally Noetherian. -/
+/-- If {lean}`R` is Noetherian, then every quotient $`R / I^{n + 1}` is Noetherian, so {lean}`spf I`
+is locally Noetherian. -/
 instance isLocallyNoetherian_spf (I : Ideal R) [IsNoetherianRing R] :
     (spf I).IsLocallyNoetherian where
   level n := by
     dsimp only [spf]
     infer_instance
 
-/-- A ring homomorphism `φ : R →+* S` carrying `I` into `J` induces a level-preserving morphism of
-formal spectra `spf J ⟶ spf I`. -/
+/-- A ring homomorphism {lean}`φ : R →+* S` carrying {lean}`I` into {lean}`J` induces a
+level-preserving morphism of formal spectra {lean}`spf J ⟶ spf I`. -/
 noncomputable def spfMap {I : Ideal R} {J : Ideal S} (φ : R →+* S) (hφ : I ≤ J.comap φ) :
     spf J ⟶ spf I where
   app n := Spec.map (CommRingCat.ofHom
@@ -320,7 +351,8 @@ theorem spfMap_comp {I : Ideal R} {J : Ideal S} {K : Ideal T}
   ext x
   rfl
 
-/-- The morphism `spfMap φ hφ : spf J ⟶ spf I` lies over `Spec.map φ : Spec S ⟶ Spec R`. -/
+/-- The morphism {lean}`spfMap φ hφ : spf J ⟶ spf I` lies over
+{lean}`Spec.map (CommRingCat.ofHom φ) : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of R)`. -/
 @[reassoc (attr := simp)]
 theorem spfMap_spfToSpec {I : Ideal R} {J : Ideal S} (φ : R →+* S) (hφ : I ≤ J.comap φ) :
     spfMap φ hφ ≫ spfToSpec I = spfToSpec J ≫ ofScheme.map (Spec.map (CommRingCat.ofHom φ)) := by
@@ -330,9 +362,9 @@ theorem spfMap_spfToSpec {I : Ideal R} {J : Ideal S} (φ : R →+* S) (hφ : I �
   exact (Spec.map_comp _ _).symm.trans
     (Spec.map_comp (CommRingCat.ofHom φ) (CommRingCat.ofHom (Ideal.Quotient.mk (J ^ (n + 1)))))
 
-/-- The level-preserving morphism `spfMap φ hφ : spf J ⟶ spf I` is adic if and only if at every
-level `n`, `(I ^ (n + 1)).map φ ⊔ J ^ (n + 2) = J ^ (n + 1)`. In particular, at `n = 0` an adic
-morphism satisfies `I.map φ ⊔ J ^ 2 = J`. -/
+/-- The level-preserving morphism {lean}`spfMap φ hφ : spf J ⟶ spf I` is adic if and only if at
+every level $`n`, {lean}`∀ n : ℕ, (I ^ (n + 1)).map φ ⊔ J ^ (n + 2) = J ^ (n + 1)`. In particular,
+at $`n = 0` an adic morphism satisfies {lean}`I.map φ ⊔ J ^ 2 = J`. -/
 theorem isAdicHom_spfMap_iff {I : Ideal R} {J : Ideal S} (φ : R →+* S) (hφ : I ≤ J.comap φ) :
     IsAdicHom (spfMap φ hφ) ↔ ∀ n, (I ^ (n + 1)).map φ ⊔ J ^ (n + 2) = J ^ (n + 1) := by
   rw [isAdicHom_iff_ker_comap]
@@ -361,8 +393,8 @@ theorem isAdicHom_spfMap_iff {I : Ideal R} {J : Ideal S} (φ : R →+* S) (hφ :
       rw [Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker]
     rw [← h, Ideal.map_sup, hbot, sup_bot_eq]
 
-/-- Cone over `Ideal.quotientPowSuccDiagram J` with apex `R` extracted from a morphism
-`f : spf J ⟶ spf I`. -/
+/-- Cone over {lean}`Ideal.quotientPowSuccDiagram J` with apex {lean}`R` extracted from a morphism
+{lean}`f : spf J ⟶ spf I`. -/
 private noncomputable def spfHomCone {I : Ideal R} {J : Ideal S} (f : spf J ⟶ spf I) :
     Cone (Ideal.quotientPowSuccDiagram J) where
   pt := CommRingCat.of R
@@ -386,8 +418,9 @@ private noncomputable def spfHomCone {I : Ideal R} {J : Ideal S} (f : spf J ⟶ 
     dsimp only [spf, Ideal.quotientPowSuccDiagram, unop_op] at hmk ⊢
     rw [hring, ← Category.assoc, hmk]
 
-/-- When `S` is `J`-adically complete, morphisms `spf J ⟶ spf I` of adic thickening systems are in
-bijection with ring homomorphisms `φ : R →+* S` carrying `I` into `J`. -/
+/-- When {lean}`S` is {lean}`J`-adically complete, morphisms {lean}`spf J ⟶ spf I` of adic
+thickening systems are in bijection with ring homomorphisms $`\varphi` : {lean}`R →+* S` carrying
+{lean}`I` into {lean}`J`. -/
 noncomputable def spfHomEquiv (I : Ideal R) (J : Ideal S) [IsAdicComplete J S] :
     (spf J ⟶ spf I) ≃ {φ : R →+* S // I ≤ J.comap φ} where
   toFun f :=
@@ -440,8 +473,9 @@ theorem mk_comp_spfHomEquiv_apply {I : Ideal R} {J : Ideal S} [IsAdicComplete J 
   ext x
   exact congr($hn x)
 
-/-- For a finitely generated ideal `I` of `R`, the morphism `spf (I R̂) ⟶ spf I` induced by the
-completion map `R → R̂` is an isomorphism, since `R ⧸ I ^ (n + 1) → R̂ ⧸ (I R̂) ^ (n + 1)` is
+/-- For a finitely generated ideal {lean}`I` of {lean}`R`, the morphism
+$`\operatorname{spf}(I \hat{R}) \longrightarrow \operatorname{spf}(I)` induced by the completion map
+$`R \to \hat{R}` is an isomorphism, since $`R / I^{n + 1} \to \hat{R} / (I \hat{R})^{n + 1}` is
 bijective at every level. -/
 theorem isIso_spfMap_algebraMap (I : Ideal R) (fg : I.FG) :
     IsIso (spfMap (I := I) (J := I.map (algebraMap R (AdicCompletion I R)))
@@ -460,8 +494,9 @@ theorem isIso_spfMap_algebraMap (I : Ideal R) (fg : I.FG) :
 
 end Unbundled
 
-/-- For a local ring `R`, every level of `spf (IsLocalRing.maximalIdeal R)` has a unique point:
-level `0` is isomorphic to the spectrum of the residue field, and all levels are homeomorphic. -/
+/-- For a local ring {lean}`R`, every level of {lean}`spf (IsLocalRing.maximalIdeal R)` has a unique
+point: level $`0` is isomorphic to the spectrum of the residue field, and all levels are
+homeomorphic. -/
 @[instance_reducible]
 noncomputable def uniqueSpfMaximalIdeal (R : Type u) [CommRing R] [IsLocalRing R] (n : ℕ) :
     Unique ((spf (IsLocalRing.maximalIdeal R)).X n) := by
@@ -476,10 +511,10 @@ noncomputable def uniqueSpfMaximalIdeal (R : Type u) [CommRing R] [IsLocalRing R
 
 end AdicThickeningSystem
 
-/-! ### Formal spectrum of a bundled `AdicRing` -/
+/-! # Formal spectrum of a bundled {forward}`AdicRing` -/
 
-/-- The formal spectrum of an adic ring `A` as the adic thickening system of affine reductions
-`Spec (A ⧸ I ^ (n + 1))`. Stacks, Definition 87.9.9 (0AIF). -/
+/-- The formal spectrum of an adic ring {lean}`A` as the adic thickening system of affine reductions
+$`\operatorname{Spec} (A / I^{n + 1})`. Stacks, Definition 87.9.9 (0AIF). -/
 -- `@[expose]` is forced by dependent typing of component morphisms: without `(Spf A).X n`
 -- reducing definitionally to `Spec (CommRingCat.of (A.carrier ⧸ A.ideal ^ (n + 1)))`, `Spf.ι_eq`,
 -- `Spf.toSpec_app`, `Spf.map_app`, and `Spec.preimage (f.app n)` in `Spf.mk_comp_homEquiv_apply`
@@ -505,8 +540,10 @@ theorem ι_eq (A : AdicRing.{u}) (n : ℕ) :
       (Ideal.Quotient.factor (Ideal.pow_le_pow_right (Nat.le_succ (n + 1))))) :=
   (rfl)
 
-/-- The canonical morphism `Spf A ⟶ ofScheme.obj (Spec A)` assembled from the closed immersions of
-the levels `Spec (A ⧸ I ^ (n + 1))` into `Spec A`. -/
+/-- The canonical morphism
+{lean}`Spf A ⟶ AdicThickeningSystem.ofScheme.obj (Spec (CommRingCat.of A.carrier))` assembled from
+the closed immersions of the levels $`\operatorname{Spec} (A / I^{n + 1})` into
+$`\operatorname{Spec} A`. -/
 noncomputable def toSpec (A : AdicRing.{u}) :
     Spf A ⟶ AdicThickeningSystem.ofScheme.obj (Spec (CommRingCat.of A.carrier)) :=
   AdicThickeningSystem.spfToSpec A.ideal
@@ -516,8 +553,9 @@ theorem toSpec_app (A : AdicRing.{u}) (n : ℕ) :
     (toSpec A).app n = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (A.ideal ^ (n + 1)))) :=
   (rfl)
 
-/-- When the chosen ideal of `A` is `⊥`, `Spf A` is canonically isomorphic to the constant system
-`ofScheme.obj (Spec A)`. -/
+/-- When the chosen ideal of {lean}`A` is $`\bot`, {lean}`Spf A` is canonically isomorphic to the
+constant system
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem)}`ofScheme.obj (Spec A)`. -/
 noncomputable def isoOfIdealEqBot (A : AdicRing.{u}) (hI : A.ideal = ⊥) :
     Spf A ≅ AdicThickeningSystem.ofScheme.obj (Spec (CommRingCat.of A.carrier)) :=
   AdicThickeningSystem.spfIsoOfEqBot hI
@@ -527,8 +565,9 @@ theorem isoOfIdealEqBot_hom (A : AdicRing.{u}) (hI : A.ideal = ⊥) :
     (isoOfIdealEqBot A hI).hom = toSpec A :=
   (rfl)
 
-/-- For a discrete ring `R` equipped with the zero ideal, `Spf (AdicRing.ofBot R)` is canonically
-isomorphic to `ofScheme.obj (Spec R)`. -/
+/-- For a discrete ring {lean}`R` equipped with the zero ideal, {lean}`Spf (AdicRing.ofBot R)` is
+canonically isomorphic to
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem)}`ofScheme.obj (Spec R)`. -/
 noncomputable def ofScheme (R : Type u) [CommRing R] :
     Spf (AdicRing.ofBot R) ≅ AdicThickeningSystem.ofScheme.obj (Spec (CommRingCat.of R)) :=
   AdicThickeningSystem.spfBotIso R
@@ -538,8 +577,8 @@ theorem ofScheme_hom (R : Type u) [CommRing R] :
     (ofScheme R).hom = toSpec (AdicRing.ofBot R) :=
   (rfl)
 
-/-- Functoriality of `Spf` along level-preserving ring homomorphisms `φ : A →+* B` with
-`A.ideal ≤ B.ideal.comap φ`. -/
+/-- Functoriality of {name}`Spf` along level-preserving ring homomorphisms $`\varphi` :
+{lean}`A.carrier →+* B.carrier` with {lean}`A.ideal ≤ B.ideal.comap φ`. -/
 noncomputable def map {A B : AdicRing.{u}} (φ : A.carrier →+* B.carrier)
     (hφ : A.ideal ≤ B.ideal.comap φ) : Spf B ⟶ Spf A :=
   AdicThickeningSystem.spfMap φ hφ
@@ -563,16 +602,18 @@ theorem map_comp {A B C : AdicRing.{u}} (φ : A.carrier →+* B.carrier)
     map (ψ.comp φ) (hφ.trans (Ideal.comap_mono hψ)) = map ψ hψ ≫ map φ hφ :=
   AdicThickeningSystem.spfMap_comp φ hφ ψ hψ
 
-/-- `Spf.map φ hφ : Spf B ⟶ Spf A` is adic if and only if
-`(A.ideal ^ (n + 1)).map φ ⊔ B.ideal ^ (n + 2) = B.ideal ^ (n + 1)` for every `n`. -/
+/-- {lean}`Spf.map φ hφ : Spf B ⟶ Spf A` is adic if and only if
+{lean}`∀ n : ℕ, (A.ideal ^ (n + 1)).map φ ⊔ B.ideal ^ (n + 2) = B.ideal ^ (n + 1)` for every $`n`.
+-/
 theorem isAdicHom_map_iff {A B : AdicRing.{u}} (φ : A.carrier →+* B.carrier)
     (hφ : A.ideal ≤ B.ideal.comap φ) :
     AdicThickeningSystem.IsAdicHom (map φ hφ) ↔
       ∀ n, (A.ideal ^ (n + 1)).map φ ⊔ B.ideal ^ (n + 2) = B.ideal ^ (n + 1) :=
   AdicThickeningSystem.isAdicHom_spfMap_iff φ hφ
 
-/-- Level-preserving morphisms `Spf B ⟶ Spf A` between adic rings correspond bijectively to ring
-homomorphisms `φ : A →+* B` carrying `A.ideal` into `B.ideal`. -/
+/-- Level-preserving morphisms {lean}`Spf B ⟶ Spf A` between adic rings correspond bijectively to
+ring homomorphisms $`\varphi` : {lean}`A.carrier →+* B.carrier` carrying {lean}`A.ideal` into
+{lean}`B.ideal`. -/
 noncomputable def homEquiv (A B : AdicRing.{u}) :
     (Spf B ⟶ Spf A) ≃ {φ : A.carrier →+* B.carrier // A.ideal ≤ B.ideal.comap φ} :=
   AdicThickeningSystem.spfHomEquiv A.ideal B.ideal
@@ -588,7 +629,7 @@ theorem mk_comp_homEquiv_apply {A B : AdicRing.{u}} (f : Spf B ⟶ Spf A) (n : �
       (Spec.preimage (f.app n)).hom.comp (Ideal.Quotient.mk (A.ideal ^ (n + 1))) :=
   AdicThickeningSystem.mk_comp_spfHomEquiv_apply f n
 
-/-- For a Noetherian adic ring `A`, `Spf A` is locally Noetherian. -/
+/-- For a Noetherian adic ring {lean}`A`, {lean}`Spf A` is locally Noetherian. -/
 instance isLocallyNoetherian (A : AdicRing.{u}) [IsNoetherianRing A.carrier] :
     (Spf A).IsLocallyNoetherian :=
   AdicThickeningSystem.isLocallyNoetherian_spf A.ideal
@@ -597,9 +638,9 @@ section Completion
 
 variable {R : Type u} [CommRing R] (I : Ideal R) (fg : I.FG)
 
-/-- For a finitely generated ideal `I` of `R`, the formal spectrum of the `I`-adic completion `R̂`
-is the system `spf I` of the affine schemes `Spec (R ⧸ I ^ (n + 1))`, via the completion map
-`R → R̂`. -/
+/-- For a finitely generated ideal {lean}`I` of {lean}`R`, the formal spectrum of the {lean}`I`-adic
+completion $`\hat{R}` is the system {lean}`AdicThickeningSystem.spf I` of the affine schemes
+$`\operatorname{Spec} (R / I^{n + 1})`, via the completion map $`R \to \hat{R}`. -/
 noncomputable def completionIso : Spf (AdicRing.completion I fg) ≅ AdicThickeningSystem.spf I :=
   @asIso _ _ _ _
     (AdicThickeningSystem.spfMap (algebraMap R (AdicCompletion I R)) Ideal.le_comap_map)
@@ -611,7 +652,9 @@ theorem completionIso_hom :
       AdicThickeningSystem.spfMap (algebraMap R (AdicCompletion I R)) Ideal.le_comap_map :=
   (rfl)
 
-/-- `completionIso` lies over the morphism `Spec R̂ ⟶ Spec R` induced by the completion map. -/
+/-- {name}`completionIso` lies over the morphism
+$`\operatorname{Spec} \hat{R} \longrightarrow \operatorname{Spec} R` induced by the completion map.
+-/
 @[reassoc]
 theorem completionIso_hom_spfToSpec :
     (completionIso I fg).hom ≫ AdicThickeningSystem.spfToSpec I =

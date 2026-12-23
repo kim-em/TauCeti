@@ -13,22 +13,24 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 import TauCeti.AlgebraicGeometry.Fibers.Composition
 import TauCeti.RingTheory.RegularLocalRing.AssociatedGraded
 
+set_option doc.verso true
+
 /-!
 # Multiplicity along the exceptional curve of a point blowup
 
-Blow up a closed point `p` with a regular two-dimensional local ring. The order of the total
-transform of an ideal at the generic point of the exceptional curve is its order at `p`.
+Blow up a closed point $`p` with a regular two-dimensional local ring. The order of the total
+transform of an ideal at the generic point of the exceptional curve is its order at $`p`.
 This identifies the exceptional coefficient geometrically, including for nonprincipal ideals
 and for ideals of infinite order. In particular, it applies to the ideal of a special fibre
 on a regular arithmetic surface.
 
-The transform of order equal to the order at `p` does not contain the exceptional curve.
+The transform of order equal to the order at $`p` does not contain the exceptional curve.
 Since that curve is integral, this says that the transform is the unit ideal at its generic
 point. The total-transform factorization then computes the order there.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.2, multiplicities under
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.2, multiplicities under
   blowing up a regular surface point.
 -/
 
@@ -45,7 +47,7 @@ universe u
 variable {X : Scheme.{u}} {p : X} [IsRegularLocalRing (X.presheaf.stalk p)]
 
 /-- At the generic point of the exceptional curve, a total transform has exactly its original
-order at the blown-up regular surface point. Orders take values in `ℕ∞`, so this includes
+order at the blown-up regular surface point. Orders take values in {lean}`ℕ∞`, so this includes
 ideals which vanish on a neighbourhood of the centre. -/
 theorem stalkOrder_comap_blowupToBase_subschemeι_genericPoint
     (hp : IsClosed ({p} : Set X)) (hdim : ringKrullDim (X.presheaf.stalk p) = 2)

@@ -10,10 +10,12 @@ public import TauCeti.AlgebraicGeometry.AffineSpace.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.OfIdealTop
 import TauCeti.CategoryTheory.Comma.Over
 
+set_option doc.verso true
+
 /-!
 # Relative normal crossings of the polynomial coordinate divisor
 
-The product of the first `r` coordinate variables cuts out a relative strict normal crossings
+The product of the first $`r` coordinate variables cuts out a relative strict normal crossings
 divisor on the spectrum of the polynomial algebra over any commutative ring.
 -/
 
@@ -31,7 +33,7 @@ variable (K : Type u) [CommRing K]
 
 open _root_.MvPolynomial
 
-/-- The first `r` coordinate hyperplanes in the polynomial spectrum. -/
+/-- The first {lean}`r` coordinate hyperplanes in the polynomial spectrum. -/
 noncomputable abbrev modelSNCData (n r : ℕ) (hr : r ≤ n) :
     (Spec (.of (MvPolynomial (Fin n) K))).SNCData where
   ι := ULift.{u} (Fin r)
@@ -88,7 +90,7 @@ theorem isRelativeTransverse_modelSNCData (n r : ℕ) (hr : r ≤ n) :
   have hJ' := h (J.map e) hJ.map
   rwa [hs, Finset.card_map] at hJ'
 
-/-- **Coordinate hyperplanes are relatively strict normal crossings** over any base ring. -/
+/-- *Coordinate hyperplanes are relatively strict normal crossings* over any base ring. -/
 theorem isRelativeStrictNormalCrossings_ofIdealTop_span_prod_X (n r : ℕ) (hr : r ≤ n) :
     (ofIdealTop
       ((Ideal.span {∏ i : Fin r, (X (Fin.castLE hr i) : MvPolynomial (Fin n) K)}).map

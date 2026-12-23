@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.ClosedImmersion
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomorphisms of affine group schemes over a field are closed immersions
@@ -15,26 +18,27 @@ import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
 A homomorphism of affine group schemes over a field is a monomorphism of group schemes exactly
 when its underlying morphism of schemes is a closed immersion (Milne, Theorem 5.34). No
 reducedness or finiteness hypothesis is needed: the statement covers nonreduced group schemes such
-as `μ_p` and `α_p` in characteristic `p`.
+as $`\mu_p` and $`\alpha_p` in characteristic $`p`.
 
-Over an arbitrary commutative base ring, the morphism of Hopf spectra induced by a morphism `f` of
-commutative Hopf algebras is a monomorphism of group schemes exactly when `f` is an epimorphism of
+Over an arbitrary commutative base ring, the morphism of Hopf spectra induced by a morphism $`f` of
+commutative Hopf algebras is a monomorphism of group schemes exactly when $`f` is an epimorphism of
 commutative Hopf algebras. Here monomorphisms are tested against all group schemes over the base,
 not only affine ones. Over a field, epimorphisms of commutative Hopf algebras are surjective
-(`CommHopfAlgCat.Hom.epi_iff_surjective`), and surjectivity of the coordinate map is the
+({name}`CommHopfAlgCat.Hom.epi_iff_surjective`), and surjectivity of the coordinate map is the
 closed-immersion condition.
 
 ## Main declarations
 
-* `CommHopfAlgCat.Hom.mono_hopfSpec_map_iff_epi`: a morphism of Hopf spectra is a monomorphism
-  of group schemes exactly when its coordinate map is an epimorphism of commutative Hopf algebras.
-* `CommHopfAlgCat.Hom.mono_hopfSpec_map_iff_isClosedImmersion`: over a field, a morphism of
+* {forward}`CommHopfAlgCat.Hom.mono_hopfSpec_map_iff_epi`: a morphism of Hopf spectra is a
+  monomorphism of group schemes exactly when its coordinate map is an epimorphism of commutative
+  Hopf algebras.
+* {forward}`CommHopfAlgCat.Hom.mono_hopfSpec_map_iff_isClosedImmersion`: over a field, a morphism of
   Hopf spectra is a monomorphism of group schemes exactly when it is a closed immersion.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 5.34.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §15.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 5.34.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §15.3.
 -/
 
 public section
@@ -49,8 +53,8 @@ open AlgebraicGeometry
 
 universe u
 
-/-- The morphism of Hopf spectra induced by a morphism `f` of commutative Hopf algebras is a
-monomorphism of group schemes exactly when `f` is an epimorphism of commutative Hopf algebras.
+/-- The morphism of Hopf spectra induced by a morphism {lean}`f` of commutative Hopf algebras is a
+monomorphism of group schemes exactly when {lean}`f` is an epimorphism of commutative Hopf algebras.
 Monomorphisms are tested against all group schemes over the base, not only affine ones. -/
 theorem mono_hopfSpec_map_iff_epi {S : CommRingCat.{u}} {A B : _root_.CommHopfAlgCat.{u} S}
     (f : A ⟶ B) : Mono ((hopfSpec S).map f.op) ↔ Epi f := by
@@ -66,8 +70,8 @@ theorem mono_hopfSpec_map_iff_epi {S : CommRingCat.{u}} {A B : _root_.CommHopfAl
 
 variable {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{u} k}
 
-/-- **A homomorphism of affine group schemes over a field is a monomorphism exactly when it is a
-closed immersion.** Neither group scheme need be reduced or of finite type, and monomorphisms are
+/-- *A homomorphism of affine group schemes over a field is a monomorphism exactly when it is a
+closed immersion.* Neither group scheme need be reduced or of finite type, and monomorphisms are
 tested against all group schemes over the field. -/
 theorem mono_hopfSpec_map_iff_isClosedImmersion (f : H ⟶ K) :
     Mono ((hopfSpec (CommRingCat.of k)).map f.op) ↔

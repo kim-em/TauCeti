@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Group.Affine
 
+set_option doc.verso true
+
 /-!
 # The relative Γ–Spec hom equivalence over an affine scheme
 

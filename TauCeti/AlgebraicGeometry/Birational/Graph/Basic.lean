@@ -12,12 +12,14 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Composition
 public import TauCeti.AlgebraicGeometry.Morphisms.Modification.GraphClosure
 public import TauCeti.AlgebraicGeometry.Morphisms.Separated
 
+set_option doc.verso true
+
 /-!
 # The graph of a rational map
 
 For a rational map `f : X ⤏ Y` with representative `(V, g)` (Mathlib's
-`Scheme.RationalMap.representative`), the *graph* `Γ_f` is the scheme-theoretic image of
-`γ_f = (ι_V, g) : V → X × Y`, and its *projections* `π_1 : Γ_f → X` and `π_2 : Γ_f → Y` are the
+`Scheme.RationalMap.representative`), the _graph_ `Γ_f` is the scheme-theoretic image of
+`γ_f = (ι_V, g) : V → X × Y`, and its _projections_ `π_1 : Γ_f → X` and `π_2 : Γ_f → Y` are the
 closed immersion `Γ_f → X × Y` followed by the projections of the product. The map `γ_f` factors
 through `Γ_f`, with `π_1 ∘ γ_f = ι_V` and `π_2 ∘ γ_f = g`.
 
@@ -118,8 +120,8 @@ Noetherian and `Y` separated, so all the hypotheses above hold.
 
 ## References
 
-* [T.-C. Dinh and N. Sibony, *Une borne supérieure pour l'entropie topologique d'une application
-  rationnelle*, Ann. of Math. 161 (2005)](https://arxiv.org/abs/math/0303271), the graph of a
+* [T.-C. Dinh and N. Sibony, _Une borne supérieure pour l'entropie topologique d'une application
+  rationnelle_, Ann. of Math. 161 (2005)](https://arxiv.org/abs/math/0303271), the graph of a
   rational map and its projections.
 -/
 
@@ -135,40 +137,40 @@ universe u
 
 variable {X Y S : Scheme.{u}} (f : X ⤏ Y)
 
-/-- The morphism `γ_f = (ι_V, g) : V → X × Y` for the representative `(V, g)` of `f`, with
-`X × Y` the fibre product over the terminal scheme. -/
+/-- The morphism $`\gamma_f = (\iota_V, g) : V \to X \times Y` for the representative $`(V, g)` of
+{lean}`f`, with $`X \times Y` the fibre product over the terminal scheme. -/
 abbrev graphLift :
     f.representative.domain.toScheme ⟶ pullback (terminal.from X) (terminal.from Y) :=
   opensGraph (terminal.from X) (terminal.from Y) f.representative.domain f.representative.hom
     (terminal.hom_ext _ _)
 
-/-- The graph `Γ_f` of a rational map `f : X ⤏ Y`: the scheme-theoretic image of
-`γ_f = (ι_V, g) : V → X × Y` for the representative `(V, g)` of `f`, that is, the graph closure
-of `g` over the terminal scheme. -/
+/-- The graph $`\Gamma_f` of a rational map {lean}`f : X ⤏ Y`: the scheme-theoretic image of
+$`\gamma_f = (\iota_V, g) : V \to X \times Y` for the representative $`(V, g)` of {lean}`f`, that
+is, the graph closure of $`g` over the terminal scheme. -/
 abbrev graph : Scheme.{u} :=
   graphClosure (terminal.from X) (terminal.from Y) f.representative.domain f.representative.hom
     (terminal.hom_ext _ _)
 
-/-- The closed immersion of the graph `Γ_f` into `X × Y`. -/
+/-- The closed immersion of the graph $`\Gamma_f` into $`X \times Y`. -/
 abbrev graphι : graph f ⟶ pullback (terminal.from X) (terminal.from Y) :=
   (graphLift f).imageι
 
-/-- The first projection `π_1 : Γ_f → X` of the graph. -/
+/-- The first projection $`\pi_1 : \Gamma_f \to X` of the graph. -/
 abbrev graphFst : graph f ⟶ X :=
   graphClosureFst (terminal.from X) (terminal.from Y) f.representative.domain f.representative.hom
     (terminal.hom_ext _ _)
 
-/-- The second projection `π_2 : Γ_f → Y` of the graph. -/
+/-- The second projection $`\pi_2 : \Gamma_f \to Y` of the graph. -/
 abbrev graphSnd : graph f ⟶ Y :=
   graphClosureSnd (terminal.from X) (terminal.from Y) f.representative.domain f.representative.hom
     (terminal.hom_ext _ _)
 
-/-- The factorization `V → Γ_f` of `γ_f` through the graph. -/
+/-- The factorization $`V \to \Gamma_f` of $`\gamma_f` through the graph. -/
 abbrev toGraph : f.representative.domain.toScheme ⟶ graph f :=
   toGraphClosure (terminal.from X) (terminal.from Y) f.representative.domain f.representative.hom
     (terminal.hom_ext _ _)
 
-/-- Out of a Noetherian space, `γ_f` is quasi-compact: its source is an open subspace of a
+/-- Out of a Noetherian space, $`\gamma_f` is quasi-compact: its source is an open subspace of a
 Noetherian space. -/
 instance quasiCompact_graphLift [NoetherianSpace X] : QuasiCompact (graphLift f) :=
   have : NoetherianSpace f.representative.domain.toScheme :=
@@ -179,13 +181,14 @@ instance quasiCompact_graphLift [NoetherianSpace X] : QuasiCompact (graphLift f)
 instance isIntegral_graph [IsIntegral X] : IsIntegral (graph f) :=
   inferInstance
 
-/-- The closed immersion `Γ_f → X × Y` has the kernel of `γ_f`. -/
+/-- The closed immersion $`\Gamma_f \to X \times Y` has the kernel of $`\gamma_f`. -/
 theorem ker_graphι : (graphι f).ker = (graphLift f).ker := by
   rw [graphι, Hom.imageι, IdealSheafData.ker_subschemeι]
 
-/-- **Independence of the representative.** If the domains of a partial map `g` representing `f`
-and of the representative of `f` are reduced (for instance if `X` is), the graph of `g` has the
-same kernel as `γ_f`, so the same scheme-theoretic image `Γ_f`. -/
+/-- *Independence of the representative.* If the domains of a partial map {lean}`g` representing
+{lean}`f` and of the representative of {lean}`f` are reduced (for instance if {lean}`X` is), the
+graph of {lean}`g` has the same kernel as $`\gamma_f`, so the same scheme-theoretic image
+$`\Gamma_f`. -/
 theorem ker_opensGraph_eq_ker_graphLift (g : X.PartialMap Y) [IsReduced g.domain]
     [IsReduced f.representative.domain] (hg : g.toRationalMap = f) :
     (opensGraph (terminal.from X) (terminal.from Y) g.domain g.hom
@@ -204,8 +207,8 @@ section Base
 
 variable (sX : X ⟶ S) (sY : Y ⟶ S)
 
-/-- **The second projection of the graph of a dominant rational map is surjective** when `X` is
-proper over a base `S` over which `f` is defined. -/
+/-- *The second projection of the graph of a dominant rational map is surjective* when {lean}`X` is
+proper over a base {lean}`S` over which {lean}`f` is defined. -/
 theorem surjective_graphSnd [f.IsOver sX sY] [IsProper sX] [f.IsDominant] :
     Surjective (graphSnd f) := by
   -- restrict the representative of `f` to a dense open `U` on which it is over `S`
@@ -250,24 +253,25 @@ private theorem ker_imageι_comp_pullbackToProd (hg : g.toRationalMap = f) :
 
 variable [S.IsSeparated]
 
-/-- **The graph lies in `X ×_S Y`.** For a separated base `S` and a partial map `g` over `S`
-representing `f : X ⤏ Y` whose domain and that of `f.representative` are reduced (for instance
-`X` reduced), the graph `Γ_f ⊆ X × Y` is isomorphic to the graph closure of `g` in `X ×_S Y`,
-compatibly with the projections. -/
+/-- *The graph lies in $`X \times_S Y`.* For a separated base {lean}`S` and a partial map {lean}`g`
+over {lean}`S` representing {lean}`f : X ⤏ Y` whose domain and that of {lean}`f.representative` are
+reduced (for instance {lean}`X` reduced), the graph $`\Gamma_f \subseteq X \times Y` is isomorphic
+to the graph closure of {lean}`g` in $`X \times_S Y`, compatibly with the projections. -/
 def graphIsoGraphClosure (hg : g.toRationalMap = f) :
     graph f ≅ graphClosure sX sY g.domain g.hom (g.over sX sY) :=
   have := IsClosedImmersion.isIso_lift _ _ (ker_imageι_comp_pullbackToProd f sX sY g hg)
   asIso (IsClosedImmersion.lift _ (graphι f) (ker_imageι_comp_pullbackToProd f sX sY g hg).le)
 
-/-- The isomorphism `graphIsoGraphClosure` is compatible with the closed immersions into `X × Y`:
-the graph closure embeds in `X × Y` through the closed immersion `X ×_S Y → X × Y`. -/
+/-- The isomorphism {name}`graphIsoGraphClosure` is compatible with the closed immersions into
+$`X \times Y`: the graph closure embeds in $`X \times Y` through the closed immersion
+$`X \times_S Y \to X \times Y`. -/
 @[reassoc (attr := simp)]
 theorem graphIsoGraphClosure_hom_imageι_pullbackToProd (hg : g.toRationalMap = f) :
     (graphIsoGraphClosure f sX sY g hg).hom ≫
       (opensGraph sX sY g.domain g.hom (g.over sX sY)).imageι ≫ pullbackToProd sX sY = graphι f :=
   IsClosedImmersion.lift_fac _ _ _
 
-/-- The isomorphism `graphIsoGraphClosure` is compatible with the first projections. -/
+/-- The isomorphism {name}`graphIsoGraphClosure` is compatible with the first projections. -/
 @[reassoc (attr := simp)]
 theorem graphIsoGraphClosure_hom_graphClosureFst (hg : g.toRationalMap = f) :
     (graphIsoGraphClosure f sX sY g hg).hom ≫
@@ -277,7 +281,7 @@ theorem graphIsoGraphClosure_hom_graphClosureFst (hg : g.toRationalMap = f) :
   rw [graphClosureFst_def, this]
   exact (graphClosureFst_def _ _ _ _ _).symm
 
-/-- The isomorphism `graphIsoGraphClosure` is compatible with the second projections. -/
+/-- The isomorphism {name}`graphIsoGraphClosure` is compatible with the second projections. -/
 @[reassoc (attr := simp)]
 theorem graphIsoGraphClosure_hom_graphClosureSnd (hg : g.toRationalMap = f) :
     (graphIsoGraphClosure f sX sY g hg).hom ≫
@@ -293,17 +297,17 @@ section Projections
 
 variable [IsReduced X]
 
-/-- **The first projection of the graph is proper**, for `X` reduced, when `Y` is proper over a
-separated base `S` over which `f` is defined. -/
+/-- *The first projection of the graph is proper*, for {lean}`X` reduced, when {lean}`Y` is proper
+over a separated base {lean}`S` over which {lean}`f` is defined. -/
 theorem isProper_graphFst (sX : X ⟶ S) (sY : Y ⟶ S) [S.IsSeparated] [f.IsOver sX sY]
     [IsProper sY] : IsProper (graphFst f) := by
   obtain ⟨g, _, rfl⟩ := f.exists_partialMap_over sX sY
   rw [← graphIsoGraphClosure_hom_graphClosureFst g.toRationalMap sX sY g rfl]
   infer_instance
 
-/-- **The first projection of the graph is an isomorphism over the domain of definition** of
-`f`, for `X` reduced, `Y` separated and the inclusion of the domain quasi-compact (for instance
-when `X` is locally Noetherian). -/
+/-- *The first projection of the graph is an isomorphism over the domain of definition* of
+{lean}`f`, for {lean}`X` reduced, {lean}`Y` separated and the inclusion of the domain quasi-compact
+(for instance when {lean}`X` is locally Noetherian). -/
 instance isIso_graphFst_restrict [Y.IsSeparated] [QuasiCompact f.domain.ι] :
     IsIso (graphFst f ∣_ f.domain) := by
   have : QuasiCompact f.toPartialMap.domain.ι := by rwa [f.toPartialMap_domain]
@@ -316,9 +320,10 @@ instance isIso_graphFst_restrict [Y.IsSeparated] [QuasiCompact f.domain.ι] :
     infer_instance
   exact IsIso.comp_isIso' (isPullback_morphismRestrict _ _).isIso_fst_of_isIso h
 
-/-- For `X` reduced, `Y` separated and the inclusion of the domain of definition `U` of `f`
-quasi-compact, let `a : T ⟶ Γ_f` be a morphism with `π_1 ∘ a` landing in `U`, through
-`b : T ⟶ U`. Then `π_2 ∘ a` is `f_U ∘ b`, for the representative `f_U` of `f` on `U`. -/
+/-- For {lean}`X` reduced, {lean}`Y` separated and the inclusion of the domain of definition $`U` of
+{lean}`f` quasi-compact, let $`a : T \longrightarrow \Gamma_f` be a morphism with $`\pi_1 \circ a`
+landing in $`U`, through $`b : T \longrightarrow U`. Then $`\pi_2 \circ a` is $`f_U \circ b`, for
+the representative $`f_U` of {lean}`f` on $`U`. -/
 theorem comp_graphSnd_eq_of_comp_graphFst [Y.IsSeparated] [QuasiCompact f.domain.ι]
     {T : Scheme.{u}} (a : T ⟶ graph f) (b : T ⟶ f.toPartialMap.domain.toScheme)
     (h : b ≫ f.toPartialMap.domain.ι = a ≫ graphFst f) :
@@ -351,9 +356,10 @@ theorem comp_graphSnd_eq_of_comp_graphFst [Y.IsSeparated] [QuasiCompact f.domain
     _ = c ≫ (p ⁻¹ᵁ f.toPartialMap.domain).ι ≫ q := by rw [IsOpenImmersion.lift_fac_assoc]
     _ = b ≫ f.toPartialMap.hom := by rw [← hq, ← Category.assoc, hb]
 
-/-- **The first projection of the graph is a modification**, for `X` reduced, when `Y` is proper
-over a separated base `S` over which `f` is defined and the inclusion of the domain of definition
-of `f` is quasi-compact: it is proper, and an isomorphism over that dense open. -/
+/-- *The first projection of the graph is a modification*, for {lean}`X` reduced, when {lean}`Y` is
+proper over a separated base {lean}`S` over which {lean}`f` is defined and the inclusion of the
+domain of definition of {lean}`f` is quasi-compact: it is proper, and an isomorphism over that dense
+open. -/
 theorem isModification_graphFst (sX : X ⟶ S) (sY : Y ⟶ S) [S.IsSeparated] [f.IsOver sX sY]
     [IsProper sY] [QuasiCompact f.domain.ι] : IsModification (graphFst f) := by
   have := Scheme.IsSeparated.of_isSeparated sY
@@ -364,8 +370,8 @@ theorem isModification_graphFst (sX : X ⟶ S) (sY : Y ⟶ S) [S.IsSeparated] [f
   infer_instance
 
 omit [IsReduced X] in
-/-- The first projection `π_1 : Γ_f → X` is dominant: it maps the factorization of `γ_f` through
-`Γ_f` onto the dense domain of the representative of `f`. -/
+/-- The first projection $`\pi_1 : \Gamma_f \to X` is dominant: it maps the factorization of
+$`\gamma_f` through $`\Gamma_f` onto the dense domain of the representative of {lean}`f`. -/
 instance isDominant_graphFst : IsDominant (graphFst f) := by
   have := Opens.isDominant_ι f.representative.dense_domain
   have : IsDominant (toGraph f ≫ graphFst f) := by
@@ -374,17 +380,18 @@ instance isDominant_graphFst : IsDominant (graphFst f) := by
   exact IsDominant.of_comp (toGraph f) (graphFst f)
 
 omit [IsReduced X] in
-/-- The second projection `π_2 : Γ_f → Y` of the graph of a dominant rational map is dominant:
-after the factorization of `γ_f` through `Γ_f` it is the dominant representative of `f`. -/
+/-- The second projection $`\pi_2 : \Gamma_f \to Y` of the graph of a dominant rational map is
+dominant: after the factorization of $`\gamma_f` through $`\Gamma_f` it is the dominant
+representative of {lean}`f`. -/
 instance isDominant_graphSnd [f.IsDominant] : IsDominant (graphSnd f) := by
   have : IsDominant (toGraph f ≫ graphSnd f) := by
     rw [toGraphClosure_graphClosureSnd]
     infer_instance
   exact IsDominant.of_comp (toGraph f) (graphSnd f)
 
-/-- **The dimension of the graph.** Over a field `K`, for `X` reduced and irreducible and
-`f : X ⤏ Y` a `K`-rational map with `X` and `Y` locally of finite type over `K`, the graph `Γ_f`
-has the topological Krull dimension of `X`. -/
+/-- *The dimension of the graph.* Over a field {lean}`K`, for {lean}`X` reduced and irreducible and
+{lean}`f : X ⤏ Y` a {lean}`K`-rational map with {lean}`X` and {lean}`Y` locally of finite type over
+{lean}`K`, the graph $`\Gamma_f` has the topological Krull dimension of {lean}`X`. -/
 theorem topologicalKrullDim_graph {K : Type u} [Field K]
     (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IrreducibleSpace X] [f.IsOver sX sY]
     [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] :
@@ -396,11 +403,13 @@ theorem topologicalKrullDim_graph {K : Type u} [Field K]
 
 end Projections
 
-/-- **The graph of a rational map between proper schemes over a field.** For `X` integral and
-`f : X ⤏ Y` a `K`-rational map with `X` and `Y` proper over a field `K` (for instance projective
-varieties, by `AlgebraicGeometry.Scheme.IsProjectiveOver.isProper`), the graph `Γ_f` is integral
-and has the dimension of `X`, the first projection is proper and an isomorphism over the domain of
-definition of `f`, and the second projection is surjective when `f` is dominant. -/
+/-- *The graph of a rational map between proper schemes over a field.* For {lean}`X` integral and
+{lean}`f : X ⤏ Y` a {lean}`K`-rational map with {lean}`X` and {lean}`Y` proper over a field
+{lean}`K` (for instance projective varieties, by
+{name (scope := "TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic")}`AlgebraicGeometry.Scheme.IsProjectiveOver.isProper`),
+the graph $`\Gamma_f` is integral and has the dimension of {lean}`X`, the first projection is proper
+and an isomorphism over the domain of definition of {lean}`f`, and the second projection is
+surjective when {lean}`f` is dominant. -/
 theorem graph_isIntegral_and_projections {K : Type u} [Field K] (sX : X ⟶ Spec (.of K))
     (sY : Y ⟶ Spec (.of K)) [IsIntegral X] [IsProper sX] [IsProper sY] [f.IsOver sX sY] :
     IsIntegral (graph f) ∧ topologicalKrullDim (graph f) = topologicalKrullDim X ∧
@@ -412,9 +421,10 @@ theorem graph_isIntegral_and_projections {K : Type u} [Field K] (sX : X ⟶ Spec
   exact ⟨inferInstance, topologicalKrullDim_graph f sX sY, isProper_graphFst f sX sY,
     inferInstance, fun _ ↦ (surjective_graphSnd f sX sY).surj⟩
 
-/-- Let `a : U ⟶ Y × T` be a morphism such that `i ≫ a` is `γ_h` after some `m : V ⟶ V_h`, for
-a scheme-theoretically dominant `i : V ⟶ U`, where `(V_h, g)` is the representative of
-`h : Y ⤏ T`. Then `a` has kernel containing that of `γ_h`: its image lies in the graph `Γ_h`. -/
+/-- Let $`a : U \longrightarrow Y \times T` be a morphism such that $`i \gg a` is $`\gamma_h` after
+some $`m : V \longrightarrow V_h`, for a scheme-theoretically dominant $`i : V \longrightarrow U`,
+where $`(V_h, g)` is the representative of {lean}`h : Y ⤏ T`. Then {lean}`a` has kernel containing
+that of $`\gamma_h`: its image lies in the graph $`\Gamma_h`. -/
 theorem ker_graphLift_le_of_comp_eq {Y T U V : Scheme.{u}} (h : Y ⤏ T) (i : V ⟶ U)
     [IsSchemeTheoreticallyDominant i] (a : U ⟶ pullback (terminal.from Y) (terminal.from T))
     (m : V ⟶ h.representative.domain)
@@ -424,10 +434,11 @@ theorem ker_graphLift_le_of_comp_eq {Y T U V : Scheme.{u}} (h : Y ⤏ T) (i : V 
   Hom.ker_le_ker_of_comp_eq i a m _
     (pullback.hom_ext (by simpa using hfst) (by simpa using hsnd))
 
-/-- Let `r` be a partial map representing `h : X ⤏ T`, and `U` a reduced open contained in the
-domain of `r`. Let `c` be a morphism with source `U` and `p : Q ⟶ X × T` a morphism such that
-`c ≫ p` is the graph of the restriction of `r` to all of `U`. Then `c ≫ p` has kernel containing
-that of `γ_h`: its image lies in the graph `Γ_h`. -/
+/-- Let {lean}`r` be a partial map representing {lean}`h : X ⤏ T`, and {lean}`U` a reduced open
+contained in the domain of {lean}`r`. Let {lean}`c` be a morphism with source {lean}`U` and
+$`p : Q \longrightarrow X \times T` a morphism such that $`c \gg p` is the graph of the restriction
+of {lean}`r` to all of {lean}`U`. Then $`c \gg p` has kernel containing that of $`\gamma_h`: its
+image lies in the graph $`\Gamma_h`. -/
 theorem ker_graphLift_le {X T Q : Scheme.{u}} (h : X ⤏ T) (r : X.PartialMap T)
     (hr : r.toRationalMap = h) {U : X.Opens} [IsReduced U] (hUr : U ≤ r.domain)
     (c : U.toScheme ⟶ Q) (p : Q ⟶ pullback (terminal.from X) (terminal.from T))

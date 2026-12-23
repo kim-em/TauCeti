@@ -10,48 +10,60 @@ public import TauCeti.AlgebraicGeometry.Birational.FunctionField.Determination
 public import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.FunctionField
 public import TauCeti.RingTheory.EssentialFiniteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The function-field functor on dominant rational maps
 
-Let `k` be a commutative ring. Integral `k`-schemes locally of finite type over `k`, with dominant
-`k`-rational maps as morphisms, form a category
-`TauCeti.AlgebraicGeometry.DominantRationalMapCat k`: composition is Mathlib's
-`Scheme.RationalMap.comp` and the identities are `Scheme.RationalMap.id`, with laws
-`Scheme.RationalMap.comp_assoc`, `Scheme.RationalMap.id_comp` and `Scheme.RationalMap.comp_id`;
-`Scheme.RationalMap.isOver_comp` keeps composites over `k`.
+Let $`k` be a commutative ring. Integral $`k`-schemes locally of finite type over $`k`, with
+dominant $`k`-rational maps as morphisms, form a category
+{forward}`TauCeti.AlgebraicGeometry.DominantRationalMapCat` $`k`: composition is Mathlib's
+{name (full := AlgebraicGeometry.Scheme.RationalMap.comp)}`Scheme.RationalMap.comp` and the
+identities are {name (full := AlgebraicGeometry.Scheme.RationalMap.id)}`Scheme.RationalMap.id`, with
+laws
+{name (full := AlgebraicGeometry.Scheme.RationalMap.comp_assoc)}`Scheme.RationalMap.comp_assoc`,
+{name (full := AlgebraicGeometry.Scheme.RationalMap.id_comp)}`Scheme.RationalMap.id_comp` and
+{name (full := AlgebraicGeometry.Scheme.RationalMap.comp_id)}`Scheme.RationalMap.comp_id`;
+{name (full := AlgebraicGeometry.Scheme.RationalMap.isOver_comp)}`Scheme.RationalMap.isOver_comp`
+keeps composites over $`k`.
 
-Pulling back rational functions, `f ↦ f^*`, is a functor to the opposite of the category of
-commutative `k`-algebras (`TauCeti.AlgebraicGeometry.DominantRationalMapCat.functionFieldFunctor`),
-by functoriality of `Scheme.RationalMap.functionFieldAlgHom`. By determination
-(`Scheme.RationalMap.equivFunctionFieldAlgHom`) it is fully faithful
-(`TauCeti.AlgebraicGeometry.DominantRationalMapCat.fullyFaithfulFunctionFieldFunctor`): every
-`k`-algebra map `k(Y) → k(X)` is the pullback along exactly one dominant `k`-rational map
-`X ⤏ Y`.
+Pulling back rational functions, $`f \mapsto f^*`, is a functor to the opposite of the category of
+commutative $`k`-algebras
+({forward}`TauCeti.AlgebraicGeometry.DominantRationalMapCat.functionFieldFunctor`), by functoriality
+of
+{name (full := AlgebraicGeometry.Scheme.RationalMap.functionFieldAlgHom)}`Scheme.RationalMap.functionFieldAlgHom`.
+By determination
+({name (full := AlgebraicGeometry.Scheme.RationalMap.equivFunctionFieldAlgHom)}`Scheme.RationalMap.equivFunctionFieldAlgHom`)
+it is fully faithful
+({forward}`TauCeti.AlgebraicGeometry.DominantRationalMapCat.fullyFaithfulFunctionFieldFunctor`):
+every $`k`-algebra map $`k(Y) \to k(X)` is the pullback along exactly one dominant $`k`-rational map
+$`X \dashrightarrow Y`.
 
-Over a field `k`, its essential image is the finitely generated field extensions of `k`, written
-as fields essentially of finite type over `k` as in Mathlib's `IntermediateField.fg_top_iff`
-(`TauCeti.AlgebraicGeometry.DominantRationalMapCat.essImage_functionFieldFunctor`). Such a field
-`L` is the fraction field of a finitely generated `k`-subalgebra `A`, and `Spec A` has function
-field `L`.
+Over a field $`k`, its essential image is the finitely generated field extensions of $`k`, written
+as fields essentially of finite type over $`k` as in Mathlib's {name}`IntermediateField.fg_top_iff`
+({forward}`TauCeti.AlgebraicGeometry.DominantRationalMapCat.essImage_functionFieldFunctor`). Such a
+field $`L` is the fraction field of a finitely generated $`k`-subalgebra $`A`, and
+$`\operatorname{Spec} A` has function field $`L`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.DominantRationalMapCat k`: integral `k`-schemes locally of finite
-  type over `k`, with dominant `k`-rational maps.
-* `TauCeti.AlgebraicGeometry.DominantRationalMapCat.functionFieldFunctor k`: the function-field
-  functor `X ↦ k(X)` to `(CommAlgCat k)ᵒᵖ`.
-* `TauCeti.AlgebraicGeometry.DominantRationalMapCat.fullyFaithfulFunctionFieldFunctor k`: it is
-  fully faithful.
+* {forward}`TauCeti.AlgebraicGeometry.DominantRationalMapCat` $`k`: integral $`k`-schemes locally of
+  finite type over $`k`, with dominant $`k`-rational maps.
+* {forward}`TauCeti.AlgebraicGeometry.DominantRationalMapCat.functionFieldFunctor` $`k`: the
+  function-field functor $`X \mapsto k(X)` to the opposite of {name}`CommAlgCat` $`k`.
+* {forward}`TauCeti.AlgebraicGeometry.DominantRationalMapCat.fullyFaithfulFunctionFieldFunctor`
+  $`k`: it is fully faithful.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.DominantRationalMapCat.essImage_functionFieldFunctor`: over a
-  field, the essential image is the fields essentially of finite type over `k`.
+* {forward}`TauCeti.AlgebraicGeometry.DominantRationalMapCat.essImage_functionFieldFunctor`: over a
+  field, the essential image is the fields essentially of finite type over $`k`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem I.4.4.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem I.4.4.
 * [Stacks Project, Tag 0BXN](https://stacks.math.columbia.edu/tag/0BXN).
 -/
 
@@ -65,8 +77,8 @@ namespace TauCeti.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k]
 
-/-- Integral schemes over `Spec k`, locally of finite type over `k`, with the dominant
-`k`-rational maps as morphisms. -/
+/-- Integral schemes over $`\operatorname{Spec} k`, locally of finite type over {lean}`k`, with the
+dominant {lean}`k`-rational maps as morphisms. -/
 structure DominantRationalMapCat where
   /-- The underlying scheme. -/
   toScheme : Scheme.{u}
@@ -81,7 +93,8 @@ namespace DominantRationalMapCat
 
 variable {k}
 
-/-- The type of morphisms in `DominantRationalMapCat k`: the dominant `k`-rational maps. -/
+/-- The type of morphisms in {lean}`DominantRationalMapCat k`: the dominant {lean}`k`-rational maps.
+-/
 @[ext]
 structure Hom (X Y : DominantRationalMapCat k) where
   /-- The underlying rational map. -/
@@ -91,8 +104,8 @@ structure Hom (X Y : DominantRationalMapCat k) where
 
 attribute [instance] Hom.isDominant Hom.isOver
 
-/-- Integral `k`-schemes locally of finite type form a category with the dominant `k`-rational
-maps as morphisms. -/
+/-- Integral {lean}`k`-schemes locally of finite type form a category with the dominant
+{lean}`k`-rational maps as morphisms. -/
 noncomputable instance : Category (DominantRationalMapCat k) where
   Hom := Hom
   id X := ⟨Scheme.RationalMap.id X.toScheme⟩
@@ -120,9 +133,9 @@ lemma hom_ext {X Y : DominantRationalMapCat k} {f g : X ⟶ Y}
   Hom.ext h
 
 variable (k) in
-/-- **The function-field functor**: an integral `k`-scheme goes to its function field, and a
-dominant `k`-rational map `f : X ⤏ Y` to its pullback of rational functions
-`f^* : k(Y) → k(X)`. -/
+/-- *The function-field functor*: an integral {lean}`k`-scheme goes to its function field, and a
+dominant {lean}`k`-rational map $`f : X \dashrightarrow Y` to its pullback of rational functions
+$`f^* : k(Y) \to k(X)`. -/
 @[expose, simps obj]
 noncomputable def functionFieldFunctor : DominantRationalMapCat k ⥤ (CommAlgCat.{u} k)ᵒᵖ where
   obj X := op (CommAlgCat.of k X.toScheme.functionField)
@@ -142,9 +155,10 @@ lemma functionFieldFunctor_map_unop_hom {X Y : DominantRationalMapCat k} (f : X 
   (rfl)
 
 variable (k) in
-/-- **Determination, categorically**: the function-field functor is fully faithful. Every
-`k`-algebra map `k(Y) → k(X)` is the pullback of rational functions along exactly one dominant
-`k`-rational map `X ⤏ Y` (`Scheme.RationalMap.equivFunctionFieldAlgHom`). -/
+/-- *Determination, categorically*: the function-field functor is fully faithful. Every
+{lean}`k`-algebra map $`k(Y) \to k(X)` is the pullback of rational functions along exactly one
+dominant {lean}`k`-rational map {forward_lean}`X ⤏ Y`
+({name}`Scheme.RationalMap.equivFunctionFieldAlgHom`). -/
 noncomputable def fullyFaithfulFunctionFieldFunctor : (functionFieldFunctor k).FullyFaithful where
   preimage {X Y} φ :=
     let f := (Scheme.RationalMap.equivFunctionFieldAlgHom k).symm
@@ -161,8 +175,8 @@ noncomputable def fullyFaithfulFunctionFieldFunctor : (functionFieldFunctor k).F
     rw [functionFieldFunctor_map_unop_hom, ← Scheme.RationalMap.equivFunctionFieldAlgHom_apply,
       Equiv.symm_apply_apply]
 
-/-- The dominant rational map recovered from a `k`-algebra map of function fields is
-`Scheme.RationalMap.ofFunctionFieldAlgHom`. -/
+/-- The dominant rational map recovered from a {lean}`k`-algebra map of function fields is
+{name}`Scheme.RationalMap.ofFunctionFieldAlgHom`. -/
 @[simp]
 lemma fullyFaithfulFunctionFieldFunctor_preimage_toRationalMap {X Y : DominantRationalMapCat k}
     (φ : (functionFieldFunctor k).obj X ⟶ (functionFieldFunctor k).obj Y) :
@@ -181,8 +195,9 @@ section CommRing
 
 variable {k : Type u} [CommRing k]
 
-/-- A field `L` that is essentially of finite type over `k` is the function field of the affine
-scheme of a finitely generated `k`-subalgebra `A` of `L` whose fraction field is `L`. -/
+/-- A field {lean}`L` that is essentially of finite type over {lean}`k` is the function field of the
+affine scheme of a finitely generated {lean}`k`-subalgebra $`A` of {lean}`L` whose fraction field is
+{lean}`L`. -/
 private lemma exists_iso_functionFieldFunctor_obj (L : Type u) [Field L] [Algebra k L]
     [Algebra.EssFiniteType k L] :
     ∃ X : DominantRationalMapCat k, Nonempty (CommAlgCat.of k L ≅
@@ -199,9 +214,9 @@ end CommRing
 
 variable {k : Type u} [Field k]
 
-/-- A `k`-algebra isomorphic to the function field of an object of `DominantRationalMapCat k` is a
-field essentially of finite type over `k`, by
-`TauCeti.AlgebraicGeometry.essFiniteType_functionField`. -/
+/-- A {lean}`k`-algebra isomorphic to the function field of an object of
+{lean}`DominantRationalMapCat k` is a field essentially of finite type over {lean}`k`, by
+{name}`TauCeti.AlgebraicGeometry.essFiniteType_functionField`. -/
 private lemma isField_essFiniteType_of_iso {L : CommAlgCat.{u} k} (X : DominantRationalMapCat k)
     (e : L ≅ CommAlgCat.of k X.toScheme.functionField) :
     IsField L ∧ Algebra.EssFiniteType k L := by
@@ -209,10 +224,10 @@ private lemma isField_essFiniteType_of_iso {L : CommAlgCat.{u} k} (X : DominantR
   refine ⟨f.toMulEquiv.isField (Field.toIsField X.toScheme.functionField), ?_⟩
   exact .of_surjective f.symm.toAlgHom f.symm.surjective
 
-/-- **The essential image of the function-field functor** consists of the finitely generated field
-extensions of `k`: a commutative `k`-algebra is isomorphic to the function field of an integral
-`k`-scheme locally of finite type exactly when it is a field essentially of finite type over `k`
-(Stacks Project, Tag 0BXN). -/
+/-- *The essential image of the function-field functor* consists of the finitely generated field
+extensions of {lean}`k`: a commutative {lean}`k`-algebra is isomorphic to the function field of an
+integral {lean}`k`-scheme locally of finite type exactly when it is a field essentially of finite
+type over {lean}`k` (Stacks Project, Tag 0BXN). -/
 theorem essImage_functionFieldFunctor (L : CommAlgCat.{u} k) :
     (functionFieldFunctor k).essImage (op L) ↔ IsField L ∧ Algebra.EssFiniteType k L := by
   -- `(functionFieldFunctor k).obj X` is `op (CommAlgCat.of k k(X))` by definition.

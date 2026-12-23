@@ -14,6 +14,8 @@ import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
 import TauCeti.RingTheory.Localization.NumDen
 import Mathlib.RingTheory.UniqueFactorizationDomain.Ideal
 
+set_option doc.verso true
+
 /-!
 # Affine opens in spectra of unique factorization domains
 

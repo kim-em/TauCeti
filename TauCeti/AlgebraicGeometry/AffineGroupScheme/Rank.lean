@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 
+set_option doc.verso true
+
 /-!
 # Rank of finite flat affine group schemes
 
-The rank of the structural morphism of a finite flat affine group scheme equals the local rank
-of its coordinate Hopf algebra. Neither commutativity of the group nor local finite presentation
-is needed. The comparison uses the Hopf-spectrum anti-equivalence and `TauCeti.finrank_hopfSpec`.
+The rank of the structural morphism of a finite flat affine group scheme equals the local rank of
+its coordinate Hopf algebra. Neither commutativity of the group nor local finite presentation is
+needed. The comparison uses the Hopf-spectrum anti-equivalence and {name}`TauCeti.finrank_hopfSpec`.
 -/
 
 public section

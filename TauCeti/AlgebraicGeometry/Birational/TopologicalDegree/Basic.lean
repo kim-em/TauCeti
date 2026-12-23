@@ -8,31 +8,34 @@ module
 public import Mathlib.FieldTheory.Relrank
 public import TauCeti.AlgebraicGeometry.Birational.Composition
 public import TauCeti.AlgebraicGeometry.Birational.FunctionField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological degree of a dominant rational map
 
-For a dominant rational map `f : X ⤏ Y` of integral schemes, the *topological degree*
-`e(f) = [K(X) : f^*K(Y)]` is the dimension of `K(X)` over the image of the pullback of rational
-functions `f^*` (`AlgebraicGeometry.Scheme.RationalMap.topologicalDegree`). It counts inseparable
-degree, and takes the junk value `0` when the extension is infinite, for instance for the
-projection `ℙ² ⤏ ℙ¹` from a point. For dominant `f` and `g` it is multiplicative under
-composition without any hypothesis on dimensions, because the tower law for `Module.finrank` holds
-with the junk value.
+For a dominant rational map $`f : X \dashrightarrow Y` of integral schemes, the _topological degree_
+$`e(f) = [K(X) : f^*K(Y)]` is the dimension of $`K(X)` over the image of the pullback of rational
+functions $`f^*` ({forward}`AlgebraicGeometry.Scheme.RationalMap.topologicalDegree`). It counts
+inseparable degree, and takes the junk value $`0` when the extension is infinite, for instance for
+the projection $`\mathbb{P}^2 \dashrightarrow \mathbb{P}^1` from a point. For dominant $`f` and $`g`
+it is multiplicative under composition without any hypothesis on dimensions, because the tower law
+for {name}`Module.finrank` holds with the junk value.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.RationalMap.topologicalDegree`: the topological degree
-  `[K(X) : f^*K(Y)]` of a dominant rational map of integral schemes.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.topologicalDegree`: the topological degree
+  $`[K(X) : f^*K(Y)]` of a dominant rational map of integral schemes.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_eq_finrank`: the topological degree is
-  the rank `[K(X) : K(Y)]` for an algebra structure given by `f^*`.
-* `AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_id` and
-  `AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_comp`: `e(id) = 1` and
-  `e(g ∘ f) = e(f)·e(g)`.
-* `AlgebraicGeometry.Scheme.Hom.topologicalDegree_comp`: the topological degree is
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_eq_finrank`: the topological
+  degree is the rank $`[K(X) : K(Y)]` for an algebra structure given by $`f^*`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_id` and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.topologicalDegree_comp`:
+  $`e(\operatorname{id}) = 1` and $`e(g \circ f) = e(f)\cdot e(g)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.topologicalDegree_comp`: the topological degree is
   multiplicative for dominant morphisms.
 
 ## References
@@ -53,20 +56,20 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y Z : Scheme.{u}} [IsIntegral X] [IsIntegral Y] [IsIntegral Z]
 
-/-- The **topological degree** `e(f) = [K(X) : f^*K(Y)]` of a dominant rational map `f : X ⤏ Y`
-of integral schemes: the dimension of `K(X)` over the image of the pullback of rational functions
-`f^*`. It counts inseparable degree, and is `0` when `K(X)` is infinite-dimensional over
-`f^*K(Y)`. -/
+/-- The *topological degree* $`e(f) = [K(X) : f^*K(Y)]` of a dominant rational map {lean}`f : X ⤏ Y`
+of integral schemes: the dimension of $`K(X)` over the image of the pullback of rational functions
+$`f^*`. It counts inseparable degree, and is $`0` when $`K(X)` is infinite-dimensional over
+$`f^*K(Y)`. -/
 noncomputable def RationalMap.topologicalDegree (f : X ⤏ Y) [f.IsDominant] : ℕ :=
   Module.finrank f.functionFieldMap.hom.fieldRange X.functionField
 
-/-- The topological degree is the dimension of `K(X)` over the image of `f^*`. -/
+/-- The topological degree is the dimension of $`K(X)` over the image of $`f^*`. -/
 theorem RationalMap.topologicalDegree_def (f : X ⤏ Y) [f.IsDominant] :
     f.topologicalDegree = Module.finrank f.functionFieldMap.hom.fieldRange X.functionField := by
   rw [topologicalDegree]
 
-/-- The topological degree is the rank of `K(X)` over `K(Y)` for any algebra structure acting
-through the pullback of rational functions `f^*`. -/
+/-- The topological degree is the rank of $`K(X)` over $`K(Y)` for any algebra structure acting
+through the pullback of rational functions $`f^*`. -/
 theorem RationalMap.topologicalDegree_eq_finrank (f : X ⤏ Y) [f.IsDominant]
     [Algebra Y.functionField X.functionField]
     (h : algebraMap Y.functionField X.functionField = f.functionFieldMap.hom) :
@@ -75,30 +78,31 @@ theorem RationalMap.topologicalDegree_eq_finrank (f : X ⤏ Y) [f.IsDominant]
     f.functionFieldMap.hom.rangeRestrictFieldEquiv (.refl _)
     (by ext; simp [Subfield.algebraMap_ofSubfield, h])]
 
-/-- Equal dominant rational maps have equal topological degrees, whatever the `IsDominant`
-instances: rewriting along `f = g` is blocked by the instance argument. -/
+/-- Equal dominant rational maps have equal topological degrees, whatever the {name}`IsDominant`
+instances: rewriting along $`f = g` is blocked by the instance argument. -/
 theorem RationalMap.topologicalDegree_congr {f g : X ⤏ Y} [f.IsDominant] [g.IsDominant]
     (h : f = g) : f.topologicalDegree = g.topologicalDegree := by
   subst h
   rfl
 
-/-- The topological degree of the rational map of a dominant morphism `g` is the dimension of
-`K(X)` over the image of the pullback of rational functions along `g`. -/
+/-- The topological degree of the rational map of a dominant morphism {lean}`g` is the dimension of
+$`K(X)` over the image of the pullback of rational functions along {lean}`g`. -/
 theorem Hom.topologicalDegree_toRationalMap (g : X ⟶ Y) [IsDominant g] :
     g.toRationalMap.topologicalDegree =
       Module.finrank g.functionFieldMap.hom.fieldRange X.functionField := by
   rw [RationalMap.topologicalDegree_def, functionFieldMap_toRationalMap]
 
-/-- The identity rational map has topological degree `1`. -/
+/-- The identity rational map has topological degree $`1`. -/
 @[simp]
 theorem RationalMap.topologicalDegree_id : (RationalMap.id X).topologicalDegree = 1 := by
   rw [topologicalDegree_def, functionFieldMap_id, CommRingCat.hom_id,
     RingHom.fieldRange_eq_top_iff.mpr Function.surjective_id, ← Subfield.relfinrank_top_right,
     Subfield.relfinrank_top_left]
 
-/-- **Multiplicativity of the topological degree**: `e(g ∘ f) = e(f)·e(g)` for dominant rational
-maps `f : X ⤏ Y` and `g : Y ⤏ Z` of integral schemes. No hypothesis on dimensions is needed: if
-one side involves an infinite extension, both sides are the junk value `0`. -/
+/-- *Multiplicativity of the topological degree*: $`e(g \circ f) = e(f)\cdot e(g)` for dominant
+rational maps {lean}`f : X ⤏ Y` and {lean}`g : Y ⤏ Z` of integral schemes. No hypothesis on
+dimensions is needed: if one side involves an infinite extension, both sides are the junk value
+$`0`. -/
 theorem RationalMap.topologicalDegree_comp (f : X ⤏ Y) [f.IsDominant] (g : Y ⤏ Z)
     [g.IsDominant] :
     (f.comp g).topologicalDegree = f.topologicalDegree * g.topologicalDegree := by
@@ -115,8 +119,8 @@ theorem RationalMap.topologicalDegree_comp (f : X ⤏ Y) [f.IsDominant] (g : Y �
   rw [topologicalDegree_def, functionFieldMap_comp, CommRingCat.hom_comp,
     ← Subfield.relfinrank_mul_finrank_top hle, htransport, ← topologicalDegree_def, mul_comm]
 
-/-- **Multiplicativity of the topological degree for morphisms**: `e(a ≫ b) = e(a)·e(b)` for
-dominant morphisms `a : X ⟶ Y` and `b : Y ⟶ Z` of integral schemes. -/
+/-- *Multiplicativity of the topological degree for morphisms*: $`e(a \gg b) = e(a)\cdot e(b)` for
+dominant morphisms $`a : X \longrightarrow Y` and $`b : Y \longrightarrow Z` of integral schemes. -/
 theorem Hom.topologicalDegree_comp (a : X ⟶ Y) [IsDominant a] (b : Y ⟶ Z) [IsDominant b] :
     (a ≫ b).toRationalMap.topologicalDegree =
       a.toRationalMap.topologicalDegree * b.toRationalMap.topologicalDegree := by

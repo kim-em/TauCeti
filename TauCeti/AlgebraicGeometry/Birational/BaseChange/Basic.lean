@@ -7,41 +7,49 @@ module
 
 public import TauCeti.AlgebraicGeometry.Birational.Composition
 public import TauCeti.AlgebraicGeometry.Morphisms.Dominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of rational maps
 
-Consider cartesian squares `X' = X ×_S S'` and `Y' = Y ×_S S'` along a morphism `p : S' ⟶ S`, with
-projections `πX : X' ⟶ X` and `πY : Y' ⟶ Y`, and an `S`-rational map `f : X ⤏ Y`. Its base change
-is the `S'`-rational map `f' : X' ⤏ Y'` defined on `πX⁻¹(U)` for a representative `f_U` of `f`, as
-the map `(πX, f_U ∘ πX)` into the fibre product. This file characterizes it, without fixing a
-choice, as the unique `S'`-rational map with `πY ∘ f' = f ∘ πX`, in Mathlib's terms
-`f'.compHom πY = πX.toRationalMap.comp f`. For a field extension `K'/K` and a geometrically
-integral `X`, this is the base change `f_{K'}` of `f` along `Spec K' ⟶ Spec K`.
+Consider cartesian squares $`X' = X \times_S S'` and $`Y' = Y \times_S S'` along a morphism
+$`p : S' \longrightarrow S`, with projections $`\pi_X : X' \longrightarrow X` and
+$`\pi_Y : Y' \longrightarrow Y`, and an $`S`-rational map $`f : X \dashrightarrow Y`. Its base
+change is the $`S'`-rational map $`f' : X' \dashrightarrow Y'` defined on $`\pi_X^{-1}(U)` for a
+representative $`f_U` of $`f`, as the map $`(\pi_X, f_U \circ \pi_X)` into the fibre product. This
+file characterizes it, without fixing a choice, as the unique $`S'`-rational map with
+$`\pi_Y \circ f' = f \circ \pi_X`, in Mathlib's terms
+$`\operatorname{compHom}(f', \pi_Y) = \operatorname{comp}(\operatorname{toRationalMap}(\pi_X), f)`.
+For a field extension $`K'/K` and a geometrically integral $`X`, this is the base change $`f_{K'}`
+of $`f` along $`\operatorname{Spec} K' \longrightarrow \operatorname{Spec} K`.
 
-Uniqueness only uses that `Y'` is the fibre product: two `S'`-rational maps into `Y'` whose
-composites with `πY` agree, agree on a dense open by the universal property. It needs no
-hypothesis on `X'`.
+Uniqueness only uses that $`Y'` is the fibre product: two $`S'`-rational maps into $`Y'` whose
+composites with $`\pi_Y` agree, agree on a dense open by the universal property. It needs no
+hypothesis on $`X'`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.PartialMap.baseChange`: the base change of an `S`-partial map, defined
-  on the preimage of its domain.
+* {forward}`AlgebraicGeometry.Scheme.PartialMap.baseChange`: the base change of an $`S`-partial map,
+  defined on the preimage of its domain.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.RationalMap.eq_of_compHom_eq_of_isPullback`: `S'`-rational maps into
-  `Y'` are determined by their composites with `πY`.
-* `AlgebraicGeometry.Scheme.RationalMap.existsUnique_compHom_eq_comp`: for `X'` preirreducible
-  and `πX` dominant, there is a unique `S'`-rational map `f'` with
-  `f'.compHom πY = πX.toRationalMap.comp f`.
-* `AlgebraicGeometry.Scheme.RationalMap.comp_compHom_eq_comp`: if `f'` is dominant, then `g' ∘ f'`
-  satisfies the identity characterizing the base change of `g ∘ f`, so `(g ∘ f)' = g' ∘ f'`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.eq_of_compHom_eq_of_isPullback`: $`S'`-rational
+  maps into $`Y'` are determined by their composites with $`\pi_Y`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.existsUnique_compHom_eq_comp`: for $`X'`
+  preirreducible and $`\pi_X` dominant, there is a unique $`S'`-rational map $`f'` with
+  $`\operatorname{compHom}(f', \pi_Y) = \operatorname{comp}(\operatorname{toRationalMap}(\pi_X), f)`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.comp_compHom_eq_comp`: if $`f'` is dominant, then
+  $`g' \circ f'` satisfies the identity characterizing the base change of $`g \circ f`, so
+  $`(g \circ f)' = g' \circ f'`.
 
-The base change `πX` of a universally open morphism such as `Spec K' ⟶ Spec K` pulls dense opens
-back to dense opens
-(`AlgebraicGeometry.Scheme.dense_preimage_of_isPullback_of_universallyOpen`), which supplies the
-density hypothesis of `AlgebraicGeometry.Scheme.PartialMap.baseChange`.
+The base change $`\pi_X` of a universally open morphism such as
+$`\operatorname{Spec} K' \longrightarrow \operatorname{Spec} K` pulls dense opens back to dense
+opens
+({name (scope := "TauCeti.AlgebraicGeometry.Morphisms.UniversallyOpen")}`AlgebraicGeometry.Scheme.dense_preimage_of_isPullback_of_universallyOpen`),
+which supplies the density hypothesis of {forward}`AlgebraicGeometry.Scheme.PartialMap.baseChange`.
 -/
 
 public section
@@ -54,8 +62,8 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y X' Y' S S' : Scheme.{u}}
 
-/-- Two `S'`-partial maps into a fibre product `Y' = Y ×_S S'` are equivalent when their composites
-with the projection `Y' ⟶ Y` are. -/
+/-- Two {lean}`S'`-partial maps into a fibre product $`Y' = Y \times_S S'` are equivalent when their
+composites with the projection $`Y' \longrightarrow Y` are. -/
 theorem PartialMap.equiv_of_compHom_equiv_of_isPullback {πY : Y' ⟶ Y} {sY' : Y' ⟶ S'}
     {sY : Y ⟶ S} {p : S' ⟶ S} (hY : IsPullback πY sY' sY p) {sX' : X' ⟶ S'}
     {f₁ f₂ : X'.PartialMap Y'} [f₁.IsOver sX' sY'] [f₂.IsOver sX' sY']
@@ -69,8 +77,8 @@ theorem PartialMap.equiv_of_compHom_equiv_of_isPullback {πY : Y' ⟶ Y} {sY' : 
     simp [f₁.over sX' sY', f₂.over sX' sY']
   exact ⟨W, hW, hW₁, hW₂, key⟩
 
-/-- Two `S'`-rational maps into a fibre product `Y' = Y ×_S S'` are equal when their composites
-with the projection `Y' ⟶ Y` are. -/
+/-- Two {lean}`S'`-rational maps into a fibre product $`Y' = Y \times_S S'` are equal when their
+composites with the projection $`Y' \longrightarrow Y` are. -/
 theorem RationalMap.eq_of_compHom_eq_of_isPullback {πY : Y' ⟶ Y} {sY' : Y' ⟶ S'}
     {sY : Y ⟶ S} {p : S' ⟶ S} (hY : IsPullback πY sY' sY p) {sX' : X' ⟶ S'}
     {f₁ f₂ : X' ⤏ Y'} [f₁.IsOver sX' sY'] [f₂.IsOver sX' sY']
@@ -82,9 +90,11 @@ theorem RationalMap.eq_of_compHom_eq_of_isPullback {πY : Y' ⟶ Y} {sY' : Y' �
   exact PartialMap.toRationalMap_eq_iff.mpr
     (PartialMap.equiv_of_compHom_equiv_of_isPullback (sX' := sX') hY h)
 
-/-- The base change of an `S`-partial map `f : X ⤏ Y` to an `S'`-partial map `X' ⤏ Y'`, where
-`Y' = Y ×_S S'` and `πX : X' ⟶ X` lies over `S' ⟶ S`: it is defined on `πX⁻¹(dom f)`, where it is
-the morphism into `Y'` with components `f ∘ πX` and the structure morphism of `X'`. -/
+/-- The base change of an {lean}`S`-partial map {lean}`f : X ⤏ Y` to an {lean}`S'`-partial map
+{lean}`X' ⤏ Y'`, where $`Y' = Y \times_S S'` and {lean}`πX : X' ⟶ X` lies over
+$`S' \longrightarrow S`: it is defined on $`\pi_X^{-1}(\operatorname{dom} f)`, where it is the
+morphism into {lean}`Y'` with components $`f \circ \pi_X` and the structure morphism of {lean}`X'`.
+-/
 @[expose, simps domain]
 noncomputable def PartialMap.baseChange {πY : Y' ⟶ Y} {sY' : Y' ⟶ S'} {sY : Y ⟶ S}
     {p : S' ⟶ S} (hY : IsPullback πY sY' sY p) {sX : X ⟶ S} (f : X.PartialMap Y)
@@ -102,24 +112,25 @@ variable {πY : Y' ⟶ Y} {sY' : Y' ⟶ S'} {sY : Y ⟶ S} {p : S' ⟶ S}
   [f.IsOver sX sY] (πX : X' ⟶ X) (sX' : X' ⟶ S') (w : πX ≫ sX = sX' ≫ p)
   (hd : Dense (πX ⁻¹ᵁ f.domain : Set X'))
 
-/-- The base change of `f` followed by the projection to `Y` is `f ∘ πX`. -/
+/-- The base change of {lean}`f` followed by the projection to {lean}`Y` is $`f \circ \pi_X`. -/
 @[reassoc (attr := simp)]
 theorem PartialMap.baseChange_hom_fst :
     (f.baseChange hY πX sX' w hd).hom ≫ πY = πX ∣_ f.domain ≫ f.hom :=
   hY.lift_fst _ _ _
 
-/-- The base change of `f` followed by the structure morphism of `Y'` is the structure morphism
-of `X'`. -/
+/-- The base change of {lean}`f` followed by the structure morphism of {lean}`Y'` is the structure
+morphism of {lean}`X'`. -/
 @[reassoc (attr := simp)]
 theorem PartialMap.baseChange_hom_snd :
     (f.baseChange hY πX sX' w hd).hom ≫ sY' = (πX ⁻¹ᵁ f.domain).ι ≫ sX' :=
   hY.lift_snd _ _ _
 
-/-- The base change of an `S`-partial map is an `S'`-partial map. -/
+/-- The base change of an {lean}`S`-partial map is an {lean}`S'`-partial map. -/
 instance PartialMap.isOver_baseChange : (f.baseChange hY πX sX' w hd).IsOver sX' sY' :=
   ⟨f.baseChange_hom_snd hY πX sX' w hd⟩
 
-/-- The base change `f'` of `f` satisfies `πY ∘ f' = f ∘ πX` as rational maps. -/
+/-- The base change $`f'` of {lean}`f` satisfies $`\pi_Y \circ f' = f \circ \pi_X` as rational maps.
+-/
 theorem PartialMap.baseChange_toRationalMap_compHom [PreirreducibleSpace X'] [Nonempty X]
     [IsDominant πX] :
     (f.baseChange hY πX sX' w hd).toRationalMap.compHom πY =
@@ -148,10 +159,10 @@ theorem PartialMap.baseChange_toRationalMap_compHom [PreirreducibleSpace X'] [No
 
 end baseChange
 
-/-- **Characterization of the base change of a rational map.** Let `Y' = Y ×_S S'`, let `X'` be
-a preirreducible `S'`-scheme with a dominant morphism `πX : X' ⟶ X` over `S' ⟶ S`, and let
-`f : X ⤏ Y` be an `S`-rational map. There is a unique `S'`-rational map `f' : X' ⤏ Y'` with
-`πY ∘ f' = f ∘ πX`. -/
+/-- *Characterization of the base change of a rational map.* Let $`Y' = Y \times_S S'`, let
+{lean}`X'` be a preirreducible {lean}`S'`-scheme with a dominant morphism {lean}`πX : X' ⟶ X` over
+$`S' \longrightarrow S`, and let {lean}`f : X ⤏ Y` be an {lean}`S`-rational map. There is a unique
+{lean}`S'`-rational map $`f' : X' \dashrightarrow Y'` with $`\pi_Y \circ f' = f \circ \pi_X`. -/
 theorem RationalMap.existsUnique_compHom_eq_comp {πY : Y' ⟶ Y} {sY' : Y' ⟶ S'} {sY : Y ⟶ S}
     {p : S' ⟶ S} (hY : IsPullback πY sY' sY p) {sX : X ⟶ S} (f : X ⤏ Y) [f.IsOver sX sY]
     (πX : X' ⟶ X) (sX' : X' ⟶ S') (w : πX ≫ sX = sX' ≫ p) [PreirreducibleSpace X']
@@ -164,9 +175,10 @@ theorem RationalMap.existsUnique_compHom_eq_comp {πY : Y' ⟶ Y} {sY' : Y' ⟶ 
   exact eq_of_compHom_eq_of_isPullback hY (sX' := sX')
     (hf'.trans (g.baseChange_toRationalMap_compHom hY πX sX' w hd).symm)
 
-/-- **Base change commutes with composition.** If `f'` and `g'` satisfy the characterizing
-identities `πY ∘ f' = f ∘ πX` and `πZ ∘ g' = g ∘ πY`, then `g' ∘ f'` satisfies the one of `g ∘ f`.
-Together with `RationalMap.eq_of_compHom_eq_of_isPullback` this gives `(g ∘ f)' = g' ∘ f'`. -/
+/-- *Base change commutes with composition.* If {lean}`f'` and {lean}`g'` satisfy the characterizing
+identities $`\pi_Y \circ f' = f \circ \pi_X` and $`\pi_Z \circ g' = g \circ \pi_Y`, then
+$`g' \circ f'` satisfies the one of $`g \circ f`. Together with
+{name}`RationalMap.eq_of_compHom_eq_of_isPullback` this gives $`(g \circ f)' = g' \circ f'`. -/
 theorem RationalMap.comp_compHom_eq_comp {Z Z' : Scheme.{u}} {πX : X' ⟶ X} {πY : Y' ⟶ Y}
     {πZ : Z' ⟶ Z} [PreirreducibleSpace X'] [IrreducibleSpace X] [IrreducibleSpace Y']
     [Nonempty Y] [IsDominant πX] [IsDominant πY]

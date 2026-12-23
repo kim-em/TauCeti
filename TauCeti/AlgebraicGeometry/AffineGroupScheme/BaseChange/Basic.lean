@@ -8,51 +8,57 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence
 public import TauCeti.AlgebraicGeometry.Pullback.SpecMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of affine group schemes
 
-Pullback along `Spec S ⟶ Spec R` carries an affine group scheme over `Spec R` to an affine
-group scheme over `Spec S`. This file bundles that construction on objects and morphisms as
-`TauCeti.AffineGroupSchemeCat.baseChangeFunctor`, and records comparison isomorphisms for base
-change along the identity ring map and along a composite ring map. The mutual coherence
+Pullback along $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` carries an affine
+group scheme over $`\operatorname{Spec} R` to an affine group scheme over $`\operatorname{Spec} S`.
+This file bundles that construction on objects and morphisms as
+{forward}`TauCeti.AffineGroupSchemeCat.baseChangeFunctor`, and records comparison isomorphisms for
+base change along the identity ring map and along a composite ring map. The mutual coherence
 conditions of those two comparisons — the unit and associativity constraints that would make
-`R ↦ AffineGroupSchemeCat R` a pseudofunctor — are not proved here.
+$`R \mapsto \operatorname{AffineGroupSchemeCat}(R)` a pseudofunctor — are not proved here.
 
-The group structure is transported by Mathlib's left-exact pullback functor on `Over` categories.
-Affineness is preserved because the base `Spec R` is itself affine: a fibre product of affine
-schemes over an affine base is again affine, so the fibre product of `G` with `Spec S` over
-`Spec R` is affine. (Over a general base scheme this argument is unavailable, and a fibre product
-of affine schemes need not be affine.) Thus the construction applies over general commutative
-rings; no field or finite-type hypothesis is needed.
+The group structure is transported by Mathlib's left-exact pullback functor on
+{name}`CategoryTheory.Over` categories. Affineness is preserved because the base
+$`\operatorname{Spec} R` is itself affine: a fibre product of affine schemes over an affine base is
+again affine, so the fibre product of $`G` with $`\operatorname{Spec} S` over
+$`\operatorname{Spec} R` is affine. (Over a general base scheme this argument is unavailable, and a
+fibre product of affine schemes need not be affine.) Thus the construction applies over general
+commutative rings; no field or finite-type hypothesis is needed.
 
 ## Main declarations
 
-* `TauCeti.AffineGroupSchemeCat.baseChange`: base change of one affine group scheme.
-* `TauCeti.AffineGroupSchemeCat.baseChangeMap`: base change of a morphism.
-* `TauCeti.AffineGroupSchemeCat.baseChangeFunctor`: functorial base change.
-* `TauCeti.AffineGroupSchemeCat.baseChangeFunctorIdIso`,
-  `TauCeti.AffineGroupSchemeCat.baseChangeFunctorCompIso`: base change along the identity ring
-  map is the identity, and base change along a composite is the composite of base changes. Their
-  components are computed by simp lemmas in terms of the underlying comparisons
-  `TauCeti.AlgebraicGeometry.Over.pullbackSpecMapId` and
-  `TauCeti.AlgebraicGeometry.Over.pullbackSpecMapComp` of pullback functors.
-* `TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso` and
-  `TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeIso`: base change of a Hopf spectrum agrees
-  with scalar extension of its coordinate Hopf algebra, first for group objects and then through
-  the affine-group-scheme anti-equivalence.
+* {forward}`TauCeti.AffineGroupSchemeCat.baseChange`: base change of one affine group scheme.
+* {forward}`TauCeti.AffineGroupSchemeCat.baseChangeMap`: base change of a morphism.
+* {forward}`TauCeti.AffineGroupSchemeCat.baseChangeFunctor`: functorial base change.
+* {forward}`TauCeti.AffineGroupSchemeCat.baseChangeFunctorIdIso`,
+  {forward}`TauCeti.AffineGroupSchemeCat.baseChangeFunctorCompIso`: base change along the identity
+  ring map is the identity, and base change along a composite is the composite of base changes.
+  Their components are computed by simp lemmas in terms of the underlying comparisons
+  {name}`TauCeti.AlgebraicGeometry.Over.pullbackSpecMapId` and
+  {name}`TauCeti.AlgebraicGeometry.Over.pullbackSpecMapComp` of pullback functors.
+* {forward}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso` and
+  {forward}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeIso`: base change of a Hopf spectrum
+  agrees with scalar extension of its coordinate Hopf algebra, first for group objects and then
+  through the affine-group-scheme anti-equivalence.
 
 The comparison with base change of coordinate Hopf algebras is developed in
-`TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate`.
+{module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate`.
 
 ## References
 
-The coordinate-algebra counterpart of this construction, base change of commutative Hopf
-algebras, is `TauCeti.CommHopfAlgCat.baseChangeFunctor`; the two sides are related by the
-anti-equivalence `TauCeti.commHopfAlgCatOpEquivAffineGroupSchemeCat`.
-`hopfSpecBaseChangeIso` identifies their values on each Hopf algebra. Their natural compatibility
-is developed in `TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate` as
-`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeNatIso`.
+The coordinate-algebra counterpart of this construction, base change of commutative Hopf algebras,
+is {name}`TauCeti.CommHopfAlgCat.baseChangeFunctor`; the two sides are related by the
+anti-equivalence {name}`TauCeti.commHopfAlgCatOpEquivAffineGroupSchemeCat`.
+{forward (full := TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeIso)}`hopfSpecBaseChangeIso`
+identifies their values on each Hopf algebra. Their natural compatibility is developed in
+{module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate` as
+{name (scope := "TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Coordinate")}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeNatIso`.
 -/
 
 public section
@@ -67,10 +73,11 @@ namespace AffineGroupSchemeCat
 
 variable {R S T : CommRingCat.{u}}
 
-/-- Base change of an affine group scheme along a morphism `f : R ⟶ S` of commutative rings.
+/-- Base change of an affine group scheme along a morphism $`f : R \longrightarrow S` of commutative
+rings.
 
-Its underlying scheme is the fibre product with `Spec S` over `Spec R`, and its group-object
-structure is the one transported by pullback. -/
+Its underlying scheme is the fibre product with {lean}`Spec S` over {lean}`Spec R`, and its
+group-object structure is the one transported by pullback. -/
 noncomputable abbrev baseChange (f : R ⟶ S) (G : AffineGroupSchemeCat R) :
     AffineGroupSchemeCat S :=
   ⟨(Over.pullback (Spec.map f)).mapGrp.obj G.obj, by
@@ -87,8 +94,8 @@ lemma baseChange_obj (f : R ⟶ S) (G : AffineGroupSchemeCat R) :
     (baseChange f G).obj = (Over.pullback (Spec.map f)).mapGrp.obj G.obj :=
   (rfl)
 
-/-- The underlying object over `Spec S` of a base-changed affine group scheme is the pullback of
-the original object over `Spec R`. -/
+/-- The underlying object over {lean}`Spec S` of a base-changed affine group scheme is the pullback
+of the original object over {lean}`Spec R`. -/
 lemma baseChange_obj_X (f : R ⟶ S) (G : AffineGroupSchemeCat R) :
     (baseChange f G).obj.X = (Over.pullback (Spec.map f)).obj G.obj.X := by
   simp only [Functor.mapGrp_obj_X]
@@ -104,14 +111,15 @@ noncomputable abbrev baseChangeMap (f : R ⟶ S) {G H : AffineGroupSchemeCat R} 
     baseChange f G ⟶ baseChange f H :=
   ObjectProperty.homMk ((Over.pullback (Spec.map f)).mapGrp.map g.hom)
 
-/-- The underlying group-object morphism of `baseChangeMap` is obtained by applying pullback. -/
+/-- The underlying group-object morphism of {name}`baseChangeMap` is obtained by applying pullback.
+-/
 @[simp]
 lemma hom_baseChangeMap (f : R ⟶ S) {G H : AffineGroupSchemeCat R} (g : G ⟶ H) :
     (baseChangeMap f g).hom = (Over.pullback (Spec.map f)).mapGrp.map g.hom :=
   (rfl)
 
-/-- Pullback along `Spec S ⟶ Spec R` defines a functor from affine group schemes over
-`Spec R` to affine group schemes over `Spec S`. -/
+/-- Pullback along {lean}`Spec S ⟶ Spec R` defines a functor from affine group schemes over
+{lean}`Spec R` to affine group schemes over {lean}`Spec S`. -/
 -- `@[expose]` is forced by the public statements below: with the body hidden, the two sides of
 -- `baseChangeFunctor_map` and of the component lemmas for the comparison isomorphisms are only
 -- definitionally equal, so those statements no longer elaborate.
@@ -121,20 +129,21 @@ lemma hom_baseChangeMap (f : R ⟶ S) {G H : AffineGroupSchemeCat R} (g : G ⟶ 
     ((affineGroupSchemeProperty R).ι ⋙ (Over.pullback (Spec.map f)).mapGrp)
     fun G => (baseChange f G).property
 
-/-- The object part of `baseChangeFunctor` is base change of affine group schemes. -/
+/-- The object part of {name}`baseChangeFunctor` is base change of affine group schemes. -/
 @[simp]
 lemma baseChangeFunctor_obj (f : R ⟶ S) (G : AffineGroupSchemeCat R) :
     (baseChangeFunctor f).obj G = baseChange f G :=
   (rfl)
 
-/-- The morphism part of `baseChangeFunctor` is base change of affine-group-scheme morphisms. -/
+/-- The morphism part of {name}`baseChangeFunctor` is base change of affine-group-scheme morphisms.
+-/
 @[simp]
 lemma baseChangeFunctor_map (f : R ⟶ S) {G H : AffineGroupSchemeCat R} (g : G ⟶ H) :
     (baseChangeFunctor f).map g = baseChangeMap f g :=
   (rfl)
 
-/-- Base change along the identity of `R` is the identity functor on affine group schemes over
-`Spec R`. -/
+/-- Base change along the identity of {lean}`R` is the identity functor on affine group schemes over
+{lean}`Spec R`. -/
 noncomputable def baseChangeFunctorIdIso :
     baseChangeFunctor (𝟙 R) ≅ 𝟭 (AffineGroupSchemeCat R) :=
   NatIso.ofComponents
@@ -143,7 +152,7 @@ noncomputable def baseChangeFunctorIdIso :
     fun g => (affineGroupSchemeProperty R).ι.map_injective
       ((Functor.mapGrpNatIso pullbackSpecMapId ≪≫ Functor.mapGrpIdIso).hom.naturality g.hom)
 
-/-- The morphism of objects over `Spec R` underlying `baseChangeFunctorIdIso.hom`. -/
+/-- The morphism of objects over {lean}`Spec R` underlying {lean}`baseChangeFunctorIdIso.hom`. -/
 @[simp]
 lemma baseChangeFunctorIdIso_hom_app_hom_hom_hom (G : AffineGroupSchemeCat R) :
     (baseChangeFunctorIdIso.hom.app G).hom.hom.hom = pullbackSpecMapId.hom.app G.obj.X := by
@@ -152,7 +161,7 @@ lemma baseChangeFunctorIdIso_hom_app_hom_hom_hom (G : AffineGroupSchemeCat R) :
     Mon.comp_hom', Functor.mapGrpNatIso_hom_app_hom_hom, Functor.mapGrpIdIso_hom_app_hom_hom]
   exact Category.comp_id _
 
-/-- The morphism of objects over `Spec R` underlying `baseChangeFunctorIdIso.inv`. -/
+/-- The morphism of objects over {lean}`Spec R` underlying {lean}`baseChangeFunctorIdIso.inv`. -/
 @[simp]
 lemma baseChangeFunctorIdIso_inv_app_hom_hom_hom (G : AffineGroupSchemeCat R) :
     (baseChangeFunctorIdIso.inv.app G).hom.hom.hom = pullbackSpecMapId.inv.app G.obj.X := by
@@ -161,8 +170,8 @@ lemma baseChangeFunctorIdIso_inv_app_hom_hom_hom (G : AffineGroupSchemeCat R) :
     Mon.comp_hom', Functor.mapGrpIdIso_inv_app_hom_hom, Functor.mapGrpNatIso_inv_app_hom_hom]
   exact Category.id_comp _
 
-/-- Base change along a composite `f ≫ g` of ring maps is base change along `f` followed by base
-change along `g`. -/
+/-- Base change along a composite $`f \gg g` of ring maps is base change along {lean}`f` followed by
+base change along {lean}`g`. -/
 noncomputable def baseChangeFunctorCompIso (f : R ⟶ S) (g : S ⟶ T) :
     baseChangeFunctor (f ≫ g) ≅ baseChangeFunctor f ⋙ baseChangeFunctor g :=
   NatIso.ofComponents
@@ -172,7 +181,8 @@ noncomputable def baseChangeFunctorCompIso (f : R ⟶ S) (g : S ⟶ T) :
       ((Functor.mapGrpNatIso (pullbackSpecMapComp f g) ≪≫
         Functor.mapGrpCompIso).hom.naturality h.hom)
 
-/-- The morphism of objects over `Spec T` underlying `(baseChangeFunctorCompIso f g).hom`. -/
+/-- The morphism of objects over {lean}`Spec T` underlying
+{lean}`(baseChangeFunctorCompIso f g).hom`. -/
 @[simp]
 lemma baseChangeFunctorCompIso_hom_app_hom_hom_hom (f : R ⟶ S) (g : S ⟶ T)
     (G : AffineGroupSchemeCat R) :
@@ -184,7 +194,8 @@ lemma baseChangeFunctorCompIso_hom_app_hom_hom_hom (f : R ⟶ S) (g : S ⟶ T)
     Functor.mapGrpNatIso_hom_app_hom_hom, Functor.mapGrpCompIso_hom_app_hom_hom]
   exact Category.comp_id _
 
-/-- The morphism of objects over `Spec T` underlying `(baseChangeFunctorCompIso f g).inv`. -/
+/-- The morphism of objects over {lean}`Spec T` underlying
+{lean}`(baseChangeFunctorCompIso f g).inv`. -/
 @[simp]
 lemma baseChangeFunctorCompIso_inv_app_hom_hom_hom (f : R ⟶ S) (g : S ⟶ T)
     (G : AffineGroupSchemeCat R) :
@@ -204,11 +215,12 @@ section HopfSpec
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Pulling the Hopf spectrum of `H` from `Spec R` to `Spec S` gives the Hopf spectrum of the
-scalar extension `S ⊗[R] H`, as group objects over `Spec S`.
+/-- Pulling the Hopf spectrum of {lean}`H` from $`\operatorname{Spec} R` to $`\operatorname{Spec} S`
+gives the Hopf spectrum of the scalar extension $`S \otimes_{R} H`, as group objects over
+$`\operatorname{Spec} S`.
 
 The underlying scheme isomorphism first exchanges the two legs of the pullback and then applies
-the affine comparison `pullbackSpecIso'`. Mathlib proves that this map preserves the unit and
+the affine comparison {name}`pullbackSpecIso'`. Mathlib proves that this map preserves the unit and
 multiplication of the Hopf spectra. -/
 noncomputable def hopfSpecBaseChangeGrpIso
     (H : _root_.CommHopfAlgCat.{u} R) :
@@ -224,7 +236,7 @@ noncomputable def hopfSpecBaseChangeGrpIso
   · exact IsMonHom.one_hom (e.hom.asOver (Spec (CommRingCat.of S)))
   · exact IsMonHom.mul_hom (e.hom.asOver (Spec (CommRingCat.of S)))
 
-/-- The underlying scheme map of `hopfSpecBaseChangeGrpIso` is the standard affine pullback
+/-- The underlying scheme map of {name}`hopfSpecBaseChangeGrpIso` is the standard affine pullback
 comparison, after exchanging the two pullback legs. -/
 @[simp]
 lemma hopfSpecBaseChangeGrpIso_hom_hom_hom_left (H : _root_.CommHopfAlgCat.{u} R) :
@@ -235,8 +247,8 @@ lemma hopfSpecBaseChangeGrpIso_hom_hom_hom_left (H : _root_.CommHopfAlgCat.{u} R
           pullbackSpecIso' R S H).hom := by
   rfl
 
-/-- The inverse underlying scheme map of `hopfSpecBaseChangeGrpIso` is the inverse of the standard
-affine pullback comparison. -/
+/-- The inverse underlying scheme map of {name}`hopfSpecBaseChangeGrpIso` is the inverse of the
+standard affine pullback comparison. -/
 @[simp]
 lemma hopfSpecBaseChangeGrpIso_inv_hom_hom_left (H : _root_.CommHopfAlgCat.{u} R) :
     (hopfSpecBaseChangeGrpIso H).inv.hom.hom.left =
@@ -262,9 +274,9 @@ noncomputable def hopfSpecBaseChangeIso (H : _root_.CommHopfAlgCat.{u} R) :
         (CommRingCat.of S)).app
           (.op (CommHopfAlgCat.baseChange (K := S) H))).symm)
 
-/-- The underlying group-scheme morphism of `hopfSpecBaseChangeIso` is the composite of the
-anti-equivalence comparison at `R`, the direct Hopf-spectrum base-change comparison, and the
-inverse anti-equivalence comparison at `S`. -/
+/-- The underlying group-scheme morphism of {name}`hopfSpecBaseChangeIso` is the composite of the
+anti-equivalence comparison at {lean}`R`, the direct Hopf-spectrum base-change comparison, and the
+inverse anti-equivalence comparison at {lean}`S`. -/
 @[simp]
 lemma hopfSpecBaseChangeIso_hom_hom (H : _root_.CommHopfAlgCat.{u} R) :
     (hopfSpecBaseChangeIso H).hom.hom =
@@ -277,7 +289,7 @@ lemma hopfSpecBaseChangeIso_hom_hom (H : _root_.CommHopfAlgCat.{u} R) :
             (.op (CommHopfAlgCat.baseChange (K := S) H)) := by
   rfl
 
-/-- The inverse underlying group-scheme morphism of `hopfSpecBaseChangeIso` is the reverse
+/-- The inverse underlying group-scheme morphism of {name}`hopfSpecBaseChangeIso` is the reverse
 composite of the three comparison isomorphisms. -/
 @[simp]
 lemma hopfSpecBaseChangeIso_inv_hom (H : _root_.CommHopfAlgCat.{u} R) :

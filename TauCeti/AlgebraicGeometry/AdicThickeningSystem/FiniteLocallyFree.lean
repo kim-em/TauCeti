@@ -46,13 +46,14 @@ algebra homomorphisms to be an algebra homomorphism on $`X`. Consequently:
 * When
   {forward_lean (ns := AlgebraicGeometry.Scheme.formalCompletion)}`finiteLocallyFreeCompletionFunctor X I`
   is full and faithful, every compatible tower of algebra homomorphisms on the levels
-  $`V(I^{n + 1})`—and hence every morphism of formal completions over `X.formalCompletion I` between
-  schemes that are finite, flat, and locally of finite presentation over $`X`—algebraizes to a
-  unique morphism over $`X`.
+  $`V(I^{n + 1})`—and hence every morphism of formal completions over
+  {name}`AlgebraicGeometry.Scheme.formalCompletion` of $`X` along $`I` between schemes that are
+  finite, flat, and locally of finite presentation over $`X`—algebraizes to a unique morphism over
+  $`X`.
 
 No Noetherian hypothesis on $`X` is needed: for any morphism $`p : V \longrightarrow X` that is
-finite, flat, and locally of finite presentation, the pushforward `p_* 𝒪_V` is already finite
-locally free
+finite, flat, and locally of finite presentation, the pushforward $`p_* \mathcal{O}_V` is already
+finite locally free
 ({name (full := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward_unit)}`Scheme.Modules.isFiniteLocallyFree_pushforward_unit`).
 
 ## Main definitions
@@ -295,8 +296,10 @@ section RelativeSpec
 variable {X : Scheme.{u}} {I : X.IdealSheafData}
 
 /-- Levelwise identification between the {lean}`n`-th level of the formal completion of
-$`\operatorname{Spec}_X(C)` along `I.comap (Spec_X(C) ⟶ X)` and the relative spectrum over
-$`V(I^{n + 1})` of the pulled-back algebra `(toScheme X I n)^* C`. -/
+$`\operatorname{Spec}_X(C)` along
+$`\operatorname{comap}(I, \operatorname{Spec}_X(C) \longrightarrow X)` and the relative spectrum
+over $`V(I^{n + 1})` of the pulled-back algebra
+{lean}`(QuasicoherentAlgebra.pullback (toScheme X I n)).obj C`. -/
 private noncomputable def relativeSpecLevelIso (C : QuasicoherentAlgebra X) (n : ℕ) :
     (C.obj.relativeSpec.formalCompletion (I.comap C.obj.relativeSpecToBase)).X n ≅
       ((QuasicoherentAlgebra.pullback (toScheme X I n)).obj C).obj.relativeSpec :=

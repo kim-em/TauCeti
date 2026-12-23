@@ -7,50 +7,56 @@ module
 
 public import TauCeti.AlgebraicGeometry.Birational.RationalMap.ValuationRing
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper schemes with valuation rings as local rings sharing a dense open
 
-Let `Y` and `Z` be integral schemes proper over `S` whose local rings are all valuation rings, for
-instance regular proper curves over a field, and let `U` be a nonempty `S`-scheme with open
-immersions `j : U ⟶ Y` and `i : U ⟶ Z` over `S`. Then there is exactly one isomorphism
-`e : Y ≅ Z` over `S` with `j ≫ e.hom = i`.
+Let $`Y` and $`Z` be integral schemes proper over $`S` whose local rings are all valuation rings,
+for instance regular proper curves over a field, and let $`U` be a nonempty $`S`-scheme with open
+immersions $`j : U \longrightarrow Y` and $`i : U \longrightarrow Z` over $`S`. Then there is
+exactly one isomorphism $`e : Y \cong Z` over $`S` with $`e \circ j = i`.
 
-The morphism `Y ⟶ Z` is the extension (`AlgebraicGeometry.Scheme.homOfFunctionField`) of the
-morphism `Spec K(Y) ⟶ U ⟶ Z` through the generic point of `Y`, which lies in the dense open image
-of `j`; its inverse is constructed in the same way. Two `S`-morphisms into a separated `S`-scheme
-that agree on a dense open subscheme of a reduced scheme are equal, which gives both the
-compatibility with `j` and `i` and the uniqueness.
+The morphism $`Y \longrightarrow Z` is the extension
+({name}`AlgebraicGeometry.Scheme.homOfFunctionField`) of the morphism
+$`\operatorname{Spec} K(Y) \longrightarrow U \longrightarrow Z` through the generic point of $`Y`,
+which lies in the dense open image of $`j`; its inverse is constructed in the same way. Two
+$`S`-morphisms into a separated $`S`-scheme that agree on a dense open subscheme of a reduced scheme
+are equal, which gives both the compatibility with $`j` and $`i` and the uniqueness.
 
 For curves this says that a normal curve has, up to unique isomorphism, at most one open immersion
 with dense image into a regular proper curve: the compactification of a normal curve is unique.
 
-The same two facts say that restriction along `j` is a bijection from the `S`-morphisms `Y ⟶ Z` onto
-the `S`-morphisms `U ⟶ Z`, for any `Z` proper over `S`
-(`AlgebraicGeometry.Scheme.homEquivOfIsOpenImmersion`): a morphism from a regular curve into a
-proper scheme is determined by its restriction to any nonempty open subscheme, and every morphism
-on such an open subscheme extends to the whole curve. Separatedness of `Z` cannot be dropped: the
-double of `Y` along a nonempty open subscheme other than `Y` is universally closed and locally of
-finite type over `S` when `Y` is. The two inclusions of `Y` into it are distinct `S`-morphisms
-which agree on that open subscheme (`AlgebraicGeometry.Scheme.pushout_inl_ne_inr`).
+The same two facts say that restriction along $`j` is a bijection from the $`S`-morphisms
+$`Y \longrightarrow Z` onto the $`S`-morphisms $`U \longrightarrow Z`, for any $`Z` proper over $`S`
+({forward}`AlgebraicGeometry.Scheme.homEquivOfIsOpenImmersion`): a morphism from a regular curve
+into a proper scheme is determined by its restriction to any nonempty open subscheme, and every
+morphism on such an open subscheme extends to the whole curve. Separatedness of $`Z` cannot be
+dropped: the double of $`Y` along a nonempty open subscheme other than $`Y` is universally closed
+and locally of finite type over $`S` when $`Y` is. The two inclusions of $`Y` into it are distinct
+$`S`-morphisms which agree on that open subscheme
+({name (scope := "TauCeti.AlgebraicGeometry.Gluing.Double")}`AlgebraicGeometry.Scheme.pushout_inl_ne_inr`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.homEquivOfIsOpenImmersion`: for `Z` proper over `S`, restriction along
-  an open immersion `j : U ⟶ Y` of a nonempty scheme identifies the `S`-morphisms `Y ⟶ Z` with the
-  `S`-morphisms `U ⟶ Z`.
+* {forward}`AlgebraicGeometry.Scheme.homEquivOfIsOpenImmersion`: for $`Z` proper over $`S`,
+  restriction along an open immersion $`j : U \longrightarrow Y` of a nonempty scheme identifies the
+  $`S`-morphisms $`Y \longrightarrow Z` with the $`S`-morphisms $`U \longrightarrow Z`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_isOver_and_comp_eq_of_isOpenImmersion`: an `S`-morphism from a
-  nonempty open subscheme of `Y` into a proper `S`-scheme extends to `Y`.
-* `AlgebraicGeometry.Scheme.existsUnique_iso_comp_hom_eq_of_isOpenImmersion`: open immersions over
-  `S` of a nonempty scheme into two such schemes are related by a unique isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.exists_isOver_and_comp_eq_of_isOpenImmersion`: an $`S`-morphism
+  from a nonempty open subscheme of $`Y` into a proper $`S`-scheme extends to $`Y`.
+* {forward}`AlgebraicGeometry.Scheme.existsUnique_iso_comp_hom_eq_of_isOpenImmersion`: open
+  immersions over $`S` of a nonempty scheme into two such schemes are related by a unique
+  isomorphism.
 
 ## References
 
 * [Stacks Project, Tag 0BY1](https://stacks.math.columbia.edu/tag/0BY1)
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Corollary I.6.12.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Corollary I.6.12.
 -/
 
 public section
@@ -65,9 +71,10 @@ variable {S U Y Z : Scheme.{u}} [U.Over S] [Y.Over S] [Z.Over S] [Nonempty U]
   [IsIntegral Y] [IsIntegral Z] [IsProper (Y ↘ S)] [IsProper (Z ↘ S)]
 
 omit [IsIntegral Z] [IsProper (Y ↘ S)] in
-/-- **A morphism on a dense open extends**: if `j : U ⟶ Y` is an open immersion over `S` of a
-nonempty scheme into an integral scheme whose local rings are valuation rings, every `S`-morphism
-`i : U ⟶ Z` into a proper `S`-scheme extends along `j` to an `S`-morphism `Y ⟶ Z`. -/
+/-- *A morphism on a dense open extends*: if $`j : U \longrightarrow Y` is an open immersion over
+{lean}`S` of a nonempty scheme into an integral scheme whose local rings are valuation rings, every
+{lean}`S`-morphism $`i : U \longrightarrow Z` into a proper {lean}`S`-scheme extends along {lean}`j`
+to an {lean}`S`-morphism $`Y \longrightarrow Z`. -/
 theorem exists_isOver_and_comp_eq_of_isOpenImmersion
     (hY : ∀ y : Y, ValuationRing (Y.presheaf.stalk y)) (j : U ⟶ Y) (i : U ⟶ Z)
     [IsOpenImmersion j] [j.IsOver S] [i.IsOver S] :
@@ -95,11 +102,12 @@ theorem exists_isOver_and_comp_eq_of_isOpenImmersion
   rw [← Category.assoc, hl, fromSpecStalk_homOfFunctionField]
 
 omit [IsIntegral Z] [IsProper (Y ↘ S)] in
-/-- **Morphisms into a proper scheme are determined by their restriction to a dense open, and every
-morphism on it extends**: if `j : U ⟶ Y` is an open immersion over `S` of a nonempty scheme into
-an integral scheme whose local rings are valuation rings (for instance a regular curve over a
-field), restriction along `j` is a bijection from the `S`-morphisms `Y ⟶ Z` onto the
-`S`-morphisms `U ⟶ Z`, for `Z` proper over `S`. -/
+/-- *Morphisms into a proper scheme are determined by their restriction to a dense open, and every
+morphism on it extends*: if $`j : U \longrightarrow Y` is an open immersion over {lean}`S` of a
+nonempty scheme into an integral scheme whose local rings are valuation rings (for instance a
+regular curve over a field), restriction along {lean}`j` is a bijection from the {lean}`S`-morphisms
+$`Y \longrightarrow Z` onto the {lean}`S`-morphisms $`U \longrightarrow Z`, for {lean}`Z` proper
+over {lean}`S`. -/
 noncomputable def homEquivOfIsOpenImmersion (hY : ∀ y : Y, ValuationRing (Y.presheaf.stalk y))
     (j : U ⟶ Y) [IsOpenImmersion j] [j.IsOver S] :
     {f : Y ⟶ Z // f.IsOver S} ≃ {i : U ⟶ Z // i.IsOver S} :=
@@ -114,7 +122,7 @@ noncomputable def homEquivOfIsOpenImmersion (hY : ∀ y : Y, ValuationRing (Y.pr
       exact ⟨⟨f, hfS⟩, Subtype.ext hf⟩⟩
 
 omit [IsIntegral Z] [IsProper (Y ↘ S)] in
-/-- `homEquivOfIsOpenImmersion` restricts a morphism along the open immersion. -/
+/-- {name}`homEquivOfIsOpenImmersion` restricts a morphism along the open immersion. -/
 @[simp]
 theorem homEquivOfIsOpenImmersion_apply_coe (hY : ∀ y : Y, ValuationRing (Y.presheaf.stalk y))
     (j : U ⟶ Y) [IsOpenImmersion j] [j.IsOver S] (f : {f : Y ⟶ Z // f.IsOver S}) :
@@ -122,7 +130,7 @@ theorem homEquivOfIsOpenImmersion_apply_coe (hY : ∀ y : Y, ValuationRing (Y.pr
   (rfl)
 
 omit [IsIntegral Z] [IsProper (Y ↘ S)] in
-/-- The inverse of `homEquivOfIsOpenImmersion` extends a morphism along the open immersion. -/
+/-- The inverse of {name}`homEquivOfIsOpenImmersion` extends a morphism along the open immersion. -/
 @[reassoc (attr := simp)]
 theorem comp_homEquivOfIsOpenImmersion_symm_apply_coe
     (hY : ∀ y : Y, ValuationRing (Y.presheaf.stalk y)) (j : U ⟶ Y) [IsOpenImmersion j]
@@ -130,12 +138,13 @@ theorem comp_homEquivOfIsOpenImmersion_symm_apply_coe
     j ≫ ((homEquivOfIsOpenImmersion hY j).symm i).val = i.val := by
   rw [← homEquivOfIsOpenImmersion_apply_coe hY j, Equiv.apply_symm_apply]
 
-/-- **Proper schemes with valuation rings as local rings are determined by a dense open**: let `Y`
-and `Z` be integral schemes proper over `S` all of whose local rings are valuation rings, for
-instance regular proper curves over a field. Open immersions `j : U ⟶ Y` and `i : U ⟶ Z` over `S`
-of a nonempty `S`-scheme `U` are related by exactly one isomorphism `e : Y ≅ Z` over `S`, the one
-with `j ≫ e.hom = i`. For curves, this is the uniqueness of the regular compactification of a normal
-curve. -/
+/-- *Proper schemes with valuation rings as local rings are determined by a dense open*: let
+{lean}`Y` and {lean}`Z` be integral schemes proper over {lean}`S` all of whose local rings are
+valuation rings, for instance regular proper curves over a field. Open immersions
+$`j : U \longrightarrow Y` and $`i : U \longrightarrow Z` over {lean}`S` of a nonempty
+{lean}`S`-scheme {lean}`U` are related by exactly one isomorphism $`e : Y \cong Z` over {lean}`S`,
+the one with $`e \circ j = i`. For curves, this is the uniqueness of the regular compactification of
+a normal curve. -/
 theorem existsUnique_iso_comp_hom_eq_of_isOpenImmersion
     (hY : ∀ y : Y, ValuationRing (Y.presheaf.stalk y))
     (hZ : ∀ z : Z, ValuationRing (Z.presheaf.stalk z)) (j : U ⟶ Y) (i : U ⟶ Z)

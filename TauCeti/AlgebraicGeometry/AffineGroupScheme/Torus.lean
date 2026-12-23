@@ -9,6 +9,9 @@ import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Reductive
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.MultiplicativeType
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Reductive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus affine group schemes
@@ -23,23 +26,23 @@ coordinate and scheme models.
 
 ## Main declarations
 
-* `TauCeti.torusAffineGroupSchemeProperty`: the torus property for finite-type affine group
+* {forward}`TauCeti.torusAffineGroupSchemeProperty`: the torus property for finite-type affine group
   schemes over a field.
-* `TauCeti.TorusAffineGroupSchemeCat`: the corresponding full subcategory.
-* `TauCeti.torusAffineGroupSchemeProperty.multiplicativeType`: every torus affine group scheme is
-  of multiplicative type.
-* `TauCeti.torusAffineGroupSchemeProperty.reductive`: every torus affine group scheme is
+* {forward}`TauCeti.TorusAffineGroupSchemeCat`: the corresponding full subcategory.
+* {forward}`TauCeti.torusAffineGroupSchemeProperty.multiplicativeType`: every torus affine group
+  scheme is of multiplicative type.
+* {forward}`TauCeti.torusAffineGroupSchemeProperty.reductive`: every torus affine group scheme is
   reductive.
-* `TauCeti.smooth_of_torusAffineGroupSchemeProperty` and
-  `TauCeti.geometricallyConnected_of_torusAffineGroupSchemeProperty`: structural properties of
-  torus affine group schemes.
-* `TauCeti.torusCommHopfAlgCatOpEquivTorusAffineGroupSchemeCat`: the restricted affine
+* {forward}`TauCeti.smooth_of_torusAffineGroupSchemeProperty` and
+  {forward}`TauCeti.geometricallyConnected_of_torusAffineGroupSchemeProperty`: structural properties
+  of torus affine group schemes.
+* {forward}`TauCeti.torusCommHopfAlgCatOpEquivTorusAffineGroupSchemeCat`: the restricted affine
   Hopf/group-scheme anti-equivalence.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17 and Corollary 12.41.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17 and Corollary 12.41.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 
 This supplies the scheme-side torus model and its reductivity theorem.
 -/
@@ -94,7 +97,7 @@ theorem multiplicativeType
   rw [multiplicativeTypeAffineGroupSchemeProperty_iff]
   exact ((torusAffineGroupSchemeProperty_iff k G).mp hG).multiplicativeType k _
 
-/-- **Every torus affine group scheme over a field is reductive.** -/
+/-- *Every torus affine group scheme over a field is reductive.* -/
 @[grind →]
 theorem reductive
     (k : Type u) [Field k]
@@ -116,7 +119,7 @@ theorem smooth_of_torusAffineGroupSchemeProperty
   smooth_of_reductiveAffineGroupSchemeProperty k G
     (torusAffineGroupSchemeProperty.reductive k G hG)
 
-/-- Objects of `TorusAffineGroupSchemeCat k` have smooth structural morphism. -/
+/-- Objects of {lean}`TorusAffineGroupSchemeCat k` have smooth structural morphism. -/
 instance (k : Type u) [Field k] (G : TorusAffineGroupSchemeCat k) :
     Smooth G.obj.obj.obj.X.hom :=
   smooth_of_torusAffineGroupSchemeProperty k G.obj G.property
@@ -131,7 +134,8 @@ theorem geometricallyConnected_of_torusAffineGroupSchemeProperty
   geometricallyConnected_of_reductiveAffineGroupSchemeProperty k G
     (torusAffineGroupSchemeProperty.reductive k G hG)
 
-/-- Objects of `TorusAffineGroupSchemeCat k` have geometrically connected structural morphism. -/
+/-- Objects of {lean}`TorusAffineGroupSchemeCat k` have geometrically connected structural morphism.
+-/
 instance (k : Type u) [Field k] (G : TorusAffineGroupSchemeCat k) :
     GeometricallyConnected G.obj.obj.obj.X.hom :=
   geometricallyConnected_of_torusAffineGroupSchemeProperty k G.obj G.property
@@ -146,8 +150,8 @@ theorem torusAffineGroupSchemeProperty_inverseImage
   unfold torusAffineGroupSchemeProperty
   exact ObjectProperty.inverseImage_functor_inverseImage_inverse _ _
 
-/-- `Spec` restricts to an anti-equivalence from torus coordinate Hopf algebras to torus affine
-group schemes. -/
+/-- $`\operatorname{Spec}` restricts to an anti-equivalence from torus coordinate Hopf algebras to
+torus affine group schemes. -/
 noncomputable def torusCommHopfAlgCatOpEquivTorusAffineGroupSchemeCat
     (k : Type u) [Field k] :
     (TorusCommHopfAlgCat.{u} k)ᵒᵖ ≌ TorusAffineGroupSchemeCat k :=
@@ -167,8 +171,9 @@ private noncomputable def torusCommHopfAlgCatOpEquivTorusAffineGroupSchemeCatFun
   Iso.refl _
 
 /-- The forward torus anti-equivalence, followed by the inclusions into finite-type affine group
-schemes and affine group schemes, is Mathlib's `hopfSpec` after forgetting the torus and
-finite-type proofs. This is the computation interface for the restricted equivalence. -/
+schemes and affine group schemes, is Mathlib's {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec`
+after forgetting the torus and finite-type proofs. This is the computation interface for the
+restricted equivalence. -/
 noncomputable def torusCommHopfAlgCatOpEquivTorusAffineGroupSchemeCat.functorCompιIso
     (k : Type u) [Field k] :
     (torusCommHopfAlgCatOpEquivTorusAffineGroupSchemeCat k).functor ⋙

@@ -11,50 +11,69 @@ public import TauCeti.Algebra.AlgebraicGroup.Fppf.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.FiniteLocallyFree
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.ULiftFreeYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat cohomology with finite locally free commutative coefficients
 
-Let `R` be a commutative ring and `G` a commutative finite locally free group scheme over `R`,
-with coordinate Hopf algebra `H_G`. This file defines the fppf cohomology groups
-`Hⁿ_fppf(A, G)` of commutative `R`-algebras `A`, on Tau Ceti's affine fppf site
-`TauCeti.CommAlgCat.fppfTopology R`, in three steps.
+Let $`R` be a commutative ring and $`G` a commutative finite locally free group scheme over $`R`,
+with coordinate Hopf algebra $`H_G`. This file defines the fppf cohomology groups
+$`H^n_{\mathrm{fppf}}(A, G)` of commutative $`R`-algebras $`A`, on Tau Ceti's affine fppf site
+{name}`TauCeti.CommAlgCat.fppfTopology` $`R`, in three steps.
 
-* The **points** `G(A)` form an abelian group: the convolution group of `R`-algebra maps
-  `H_G → A`, written additively. It is commutative because `H_G` is cocommutative. The sum of
-  `φ` and `ψ` sends `h` to `∑ φ(h₍₁₎) ψ(h₍₂₎)`, the zero point is the counit followed by the
-  structure map, and the negative of `φ` is `φ` composed with the antipode.
-* The **coefficient sheaf** of `G` is the sheafification of the presheaf `Spec A ↦ G(A)` after
-  lifting its values to abelian groups of the universe `u + 1`; sheafification of presheaves of
-  abelian groups of the universe `u` on this large site is not available. Since the points
-  presheaf is already an fppf sheaf (`TauCeti.HopfAlgebra.pointsPresheaf_isSheaf`), the
-  sheafification does not change it: `coefficientSheafIso` identifies its sections over `Spec A`
-  with the universe lift of `G(A)`, naturally in `A`.
-* **Flat cohomology** `Hⁿ_fppf(A, G)` is the `n`-th `Ext` group, in abelian fppf sheaves, from the
-  sheafified free abelian sheaf on the (universe-lifted) representable presheaf of `Spec A` to the
-  coefficient sheaf. This is the model of Mathlib's `CategoryTheory.Sheaf.cohomologyPresheafFunctor`
-  for universe-lifted coefficients. An `R`-algebra map `A → A'` acts through the induced map of
-  free sheaves, giving restriction `Hⁿ_fppf(A, G) → Hⁿ_fppf(A', G)`.
+* The *points* $`G(A)` form an abelian group: the convolution group of $`R`-algebra maps
+  $`H_G \to A`, written additively. It is commutative because $`H_G` is cocommutative. The sum of
+  $`\varphi` and $`\psi` sends $`h` to $`\sum \varphi(h_{(1)}) \psi(h_{(2)})`, the zero point is the
+  counit followed by the structure map, and the negative of $`\varphi` is $`\varphi` composed with
+  the antipode.
+* The *coefficient sheaf* of $`G` is the sheafification of the presheaf
+  $`\operatorname{Spec} A \mapsto G(A)` after lifting its values to abelian groups of the universe
+  $`u + 1`; sheafification of presheaves of abelian groups of the universe $`u` on this large site
+  is not available. Since the points presheaf is already an fppf sheaf
+  ({name}`TauCeti.HopfAlgebra.pointsPresheaf_isSheaf`), the sheafification does not change it:
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coefficientSheafIso)}`coefficientSheafIso`
+  identifies its sections over $`\operatorname{Spec} A` with the universe lift of $`G(A)`, naturally
+  in $`A`.
+* *Flat cohomology* $`H^n_{\mathrm{fppf}}(A, G)` is the $`n`-th $`\operatorname{Ext}` group, in
+  abelian fppf sheaves, from the sheafified free abelian sheaf on the (universe-lifted)
+  representable presheaf of $`\operatorname{Spec} A` to the coefficient sheaf. This is the model of
+  Mathlib's
+  {name (scope := "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic")}`CategoryTheory.Sheaf.cohomologyPresheafFunctor`
+  for universe-lifted coefficients. An $`R`-algebra map $`A \to A'` acts through the induced map of
+  free sheaves, giving restriction $`H^n_{\mathrm{fppf}}(A, G) \to H^n_{\mathrm{fppf}}(A', G)`.
 
-All three constructions are functorial in `G`. In degree zero, `flatCohomologyZeroAddEquiv`
-identifies `H⁰_fppf(A, G)` with `G(A)`, naturally in `A` and in `G`.
+All three constructions are functorial in $`G`. In degree zero,
+{forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.flatCohomologyZeroAddEquiv)}`flatCohomologyZeroAddEquiv`
+identifies $`H^0_{\mathrm{fppf}}(A, G)` with $`G(A)`, naturally in $`A` and in $`G`.
 
 ## Main declarations
 
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.pointsAddFunctor`: the abelian group `G(A)`,
-  functorially in `A`, with `pointsAddMap` its functoriality in `G`;
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.pointsAddPresheaf`, the universe-lifted
-  points presheaf, and `pointsAddPresheaf_isSheaf`: it is an fppf sheaf;
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coefficientSheaf`, with
-  `coefficientSheafIso` describing its sections and `coefficientSheafMap` its functoriality;
-* `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.flatCohomology`, with `flatCohomologyMap`
-  its functoriality in `G` and `flatCohomologyZeroAddEquiv` its degree-zero identification.
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.pointsAddFunctor`: the abelian group
+  $`G(A)`, functorially in $`A`, with
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.pointsAddMap)}`pointsAddMap`
+  its functoriality in $`G`;
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.pointsAddPresheaf`, the
+  universe-lifted points presheaf, and
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.pointsAddPresheaf_isSheaf)}`pointsAddPresheaf_isSheaf`:
+  it is an fppf sheaf;
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coefficientSheaf`, with
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coefficientSheafIso)}`coefficientSheafIso`
+  describing its sections and
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.coefficientSheafMap)}`coefficientSheafMap`
+  its functoriality;
+* {forward}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.flatCohomology`, with
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.flatCohomologyMap)}`flatCohomologyMap`
+  its functoriality in $`G` and
+  {forward (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.flatCohomologyZeroAddEquiv)}`flatCohomologyZeroAddEquiv`
+  its degree-zero identification.
 
 ## References
 
-* K. Česnavičius and P. Scholze, *Purity for flat cohomology*, Ann. of Math. 199 (2024),
+* K. Česnavičius and P. Scholze, _Purity for flat cohomology_, Ann. of Math. 199 (2024),
   §5.2.5.
-* J. S. Milne, *Étale cohomology*, Chapter III.
+* J. S. Milne, _Étale cohomology_, Chapter III.
 -/
 
 public section
@@ -75,13 +94,14 @@ section Points
 
 variable (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R))
 
-/-- The abelian group of points `A ↦ G(A)` of a commutative finite locally free group `G` over
-`R`, as a functor on commutative `R`-algebras: the convolution group of `R`-algebra maps from the
-coordinate Hopf algebra of `G` to `A`, written additively. It is commutative because the
-coordinate Hopf algebra is cocommutative. An algebra map acts by post-composition.
+/-- The abelian group of points $`A \mapsto G(A)` of a commutative finite locally free group
+{lean}`G` over {lean}`R`, as a functor on commutative {lean}`R`-algebras: the convolution group of
+{lean}`R`-algebra maps from the coordinate Hopf algebra of {lean}`G` to $`A`, written additively. It
+is commutative because the coordinate Hopf algebra is cocommutative. An algebra map acts by
+post-composition.
 
-The body is exposed so that elements of `(pointsAddFunctor G).obj A` can be read as algebra maps
-out of the coordinate Hopf algebra, as for `TauCeti.HopfAlgebra.pointsFunctor`. -/
+The body is exposed so that elements of $`G(A)` can be read as algebra maps
+out of the coordinate Hopf algebra, as for {name}`TauCeti.HopfAlgebra.pointsFunctor`. -/
 @[expose]
 noncomputable def pointsAddFunctor : CommAlgCat.{u} R ⥤ AddCommGrpCat.{u} where
   obj A := AddCommGrpCat.of (Additive (WithConv (coordinateHopfAlgebra R G →ₐ[R] A)))
@@ -109,8 +129,8 @@ lemma pointsAddFunctor_map_apply {A B : CommAlgCat.{u} R} (f : A ⟶ B)
   -- Hopf algebra, through the full subcategory or through `CommHopfAlgCat`.
   rfl
 
-/-- The sum of two points `φ` and `ψ` is their convolution: it sends `h` to
-`∑ φ(h₍₁₎) ψ(h₍₂₎)`, where `Δ h = ∑ h₍₁₎ ⊗ h₍₂₎`. -/
+/-- The sum of two points $`\varphi` and $`\psi` is their convolution: it sends {lean}`h` to
+$`\sum \varphi(h_{(1)}) \psi(h_{(2)})`, where $`\Delta(h) = \sum h_{(1)} \otimes h_{(2)}`. -/
 lemma pointsAddFunctor_add_apply {A : CommAlgCat.{u} R} (x y : (pointsAddFunctor G).obj A)
     (h : coordinateHopfAlgebra R G) :
     (Additive.toMul (x + y)).ofConv h =
@@ -134,8 +154,8 @@ lemma pointsAddFunctor_neg_apply {A : CommAlgCat.{u} R} (x : (pointsAddFunctor G
     (Additive.toMul (-x)).ofConv h = (Additive.toMul x).ofConv (HopfAlgebra.antipode R h) :=
   WithConv.algHom_inv_apply (Additive.toMul x) h
 
-/-- The underlying type-valued functor of `pointsAddFunctor G` is the functor of points of the
-coordinate Hopf algebra of `G`, with its group structure forgotten. -/
+/-- The underlying type-valued functor of {lean}`pointsAddFunctor G` is the functor of points of the
+coordinate Hopf algebra of {lean}`G`, with its group structure forgotten. -/
 noncomputable def pointsAddFunctorCompForgetIso :
     pointsAddFunctor G ⋙ forget AddCommGrpCat.{u} ≅
       HopfAlgebra.pointsFunctor (R := R) (H := (coordinateHopfAlgebra R G).obj) ⋙
@@ -143,19 +163,21 @@ noncomputable def pointsAddFunctorCompForgetIso :
   NatIso.ofComponents (fun _ ↦ Additive.toMul.toIso) fun _ ↦ (rfl)
 
 variable (G) in
-/-- The presheaf of points `Spec A ↦ G(A)` on the affine fppf site of `R`, with values lifted to
-abelian groups of the universe `u + 1`. This is the presheaf that `coefficientSheaf G` sheafifies.
+/-- The presheaf of points $`\operatorname{Spec} A \mapsto G(A)` on the affine fppf site of
+{lean}`R`, with values lifted to abelian groups of the universe $`u + 1`. This is the presheaf that
+{lean}`coefficientSheaf G` sheafifies.
 
-It is an abbreviation, like `TauCeti.HopfAlgebra.pointsPresheaf`, so that it can be used
+It is an abbreviation, like {name}`TauCeti.HopfAlgebra.pointsPresheaf`, so that it can be used
 interchangeably with the composite of functors it names. -/
 noncomputable abbrev pointsAddPresheaf :
     (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ AddCommGrpCat.{u + 1} :=
   unopUnop (CommAlgCat.{u} R) ⋙ pointsAddFunctor G ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u}
 
 variable (G) in
-/-- **The points of `G` form an fppf sheaf.** The presheaf `Spec A ↦ G(A)` on the affine fppf site,
-with values lifted to abelian groups of the universe `u + 1`, satisfies the sheaf condition: its
-underlying type-valued presheaf is the universe lift of the representable points presheaf. -/
+/-- *The points of {lean}`G` form an fppf sheaf.* The presheaf $`\operatorname{Spec} A \mapsto G(A)`
+on the affine fppf site, with values lifted to abelian groups of the universe $`u + 1`, satisfies
+the sheaf condition: its underlying type-valued presheaf is the universe lift of the representable
+points presheaf. -/
 theorem pointsAddPresheaf_isSheaf :
     Presheaf.IsSheaf (CommAlgCat.fppfTopology R) (pointsAddPresheaf G) := by
   refine Presheaf.isSheaf_of_isSheaf_comp _ _ (forget AddCommGrpCat.{u + 1}) ?_
@@ -166,9 +188,9 @@ theorem pointsAddPresheaf_isSheaf :
   -- Forgetting the universe-lifted group structure is lifting the underlying type.
   exact (Presieve.isSheaf_comp_uliftFunctor_iff _).2 hpoints
 
-/-- A homomorphism `f : G ⟶ G'` of commutative finite locally free groups induces a natural
-additive map `G(A) → G'(A)`: precomposition with the coordinate Hopf algebra map
-`H_{G'} → H_G` of `f`. -/
+/-- A homomorphism $`f : G \longrightarrow G'` of commutative finite locally free groups induces a
+natural additive map $`G(A) \to G'(A)`: precomposition with the coordinate Hopf algebra map
+$`H_{G'} \to H_G` of {lean}`f`. -/
 noncomputable def pointsAddMap {G G' : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)}
     (f : G ⟶ G') : pointsAddFunctor G ⟶ pointsAddFunctor G' where
   app A := AddCommGrpCat.ofHom (BialgHom.mapDomain (A := A)
@@ -179,7 +201,7 @@ noncomputable def pointsAddMap {G G' : FiniteLocallyFreeCommAffineGroupSchemeCat
     exact congrArg Additive.ofMul
       (BialgHom.mapDomain_mapValue_apply _ χ.hom (Additive.toMul x))
 
-/-- `pointsAddMap f` precomposes a point with the coordinate Hopf algebra map of `f`. -/
+/-- {lean}`pointsAddMap f` precomposes a point with the coordinate Hopf algebra map of {lean}`f`. -/
 -- Not `@[simp]`: `simp` unfolds the abbreviation `coordinateHopfAlgebra` in the type of `h`, so
 -- the left-hand side is not in simp-normal form; use it by name.
 lemma pointsAddMap_app_apply
@@ -227,10 +249,10 @@ section CoefficientSheaf
 
 variable (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R))
 
-/-- The coefficient sheaf of `G` on the affine fppf site of `R`: the presheaf of points
-`Spec A ↦ G(A)`, lifted to abelian groups of the universe `u + 1` and sheafified. The points
-presheaf is already an fppf sheaf (`pointsAddPresheaf_isSheaf`), so the sheafification does not
-change it; `coefficientSheafIso` records this.
+/-- The coefficient sheaf of {lean}`G` on the affine fppf site of {lean}`R`: the presheaf of points
+$`\operatorname{Spec} A \mapsto G(A)`, lifted to abelian groups of the universe $`u + 1` and
+sheafified. The points presheaf is already an fppf sheaf ({name}`pointsAddPresheaf_isSheaf`), so the
+sheafification does not change it; {forward}`coefficientSheafIso` records this.
 
 The body is exposed so that its underlying presheaf can be compared with the points presheaf
 through the unit of sheafification. -/
@@ -238,14 +260,15 @@ through the unit of sheafification. -/
 noncomputable def coefficientSheaf : Sheaf (CommAlgCat.fppfTopology R) AddCommGrpCat.{u + 1} :=
   (presheafToSheaf (CommAlgCat.fppfTopology R) AddCommGrpCat.{u + 1}).obj (pointsAddPresheaf G)
 
-/-- **The sections of the coefficient sheaf are the points.** The presheaf underlying
-`coefficientSheaf G` is the universe-lifted points presheaf: its sections over `Spec A` are the
-universe lift of `G(A)`, naturally in `A`. The inverse is the unit of sheafification. -/
+/-- *The sections of the coefficient sheaf are the points.* The presheaf underlying
+{lean}`coefficientSheaf G` is the universe-lifted points presheaf: its sections over
+$`\operatorname{Spec} A` are the universe lift of $`G(A)`, naturally in $`A`. The inverse is the
+unit of sheafification. -/
 noncomputable def coefficientSheafIso :
     (coefficientSheaf G).obj ≅ pointsAddPresheaf G :=
   (isoSheafify (CommAlgCat.fppfTopology R) (pointsAddPresheaf_isSheaf G)).symm
 
-/-- The inverse of `coefficientSheafIso` is the unit of sheafification. -/
+/-- The inverse of {name}`coefficientSheafIso` is the unit of sheafification. -/
 @[simp]
 lemma coefficientSheafIso_inv :
     (coefficientSheafIso G).inv = toSheafify (CommAlgCat.fppfTopology R) (pointsAddPresheaf G) :=
@@ -253,8 +276,8 @@ lemma coefficientSheafIso_inv :
 
 variable {G}
 
-/-- A homomorphism `f : G ⟶ G'` induces a morphism of coefficient sheaves, the sheafification of
-the map of universe-lifted points presheaves induced by `pointsAddMap f`. -/
+/-- A homomorphism $`f : G \longrightarrow G'` induces a morphism of coefficient sheaves, the
+sheafification of the map of universe-lifted points presheaves induced by {lean}`pointsAddMap f`. -/
 noncomputable def coefficientSheafMap
     {G' : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)} (f : G ⟶ G') :
     coefficientSheaf G ⟶ coefficientSheaf G' :=
@@ -262,8 +285,8 @@ noncomputable def coefficientSheafMap
     (Functor.whiskerLeft (unopUnop (CommAlgCat.{u} R))
       (Functor.whiskerRight (pointsAddMap f) AddCommGrpCat.uliftFunctor.{u + 1, u}))
 
-/-- Under `coefficientSheafIso`, the morphism of coefficient sheaves induced by `f` is the map of
-universe-lifted points induced by `pointsAddMap f`. -/
+/-- Under {name}`coefficientSheafIso`, the morphism of coefficient sheaves induced by {lean}`f` is
+the map of universe-lifted points induced by {lean}`pointsAddMap f`. -/
 @[reassoc]
 lemma coefficientSheafMap_hom_comp_coefficientSheafIso_hom
     {G' : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)} (f : G ⟶ G') :
@@ -274,8 +297,9 @@ lemma coefficientSheafMap_hom_comp_coefficientSheafIso_hom
     coefficientSheafIso_inv]
   exact (toSheafify_naturality _ _).symm
 
-/-- Pointwise form of `coefficientSheafMap_hom_comp_coefficientSheafIso_hom`: on sections over
-`Spec A`, the morphism of coefficient sheaves induced by `f` is `pointsAddMap f`. -/
+/-- Pointwise form of {name}`coefficientSheafMap_hom_comp_coefficientSheafIso_hom`: on sections over
+$`\operatorname{Spec} A`, the morphism of coefficient sheaves induced by {lean}`f` is
+{lean}`pointsAddMap f`. -/
 lemma coefficientSheafIso_hom_app_coefficientSheafMap
     {G' : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)} (f : G ⟶ G')
     (A : CommAlgCat.{u} R) (s : (coefficientSheaf G).obj.obj (op (op A))) :
@@ -314,29 +338,32 @@ open TauCeti.CategoryTheory
 variable (G : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R))
   [HasExt.{w} (Sheaf (CommAlgCat.fppfTopology R) AddCommGrpCat.{u + 1})]
 
-/-- **Fppf cohomology** `A ↦ Hⁿ_fppf(A, G)` of a commutative finite locally free `R`-group `G`,
-as a covariant functor on commutative `R`-algebras. Its value at `A` is the `n`-th `Ext` group,
-in abelian fppf sheaves on affine `R`-schemes, from the sheafified free abelian sheaf on the
-(universe-lifted) representable presheaf of `Spec A` to `coefficientSheaf G`. An algebra map
-`A → A'` acts through the induced map of free sheaves.
+/-- *Fppf cohomology* $`A \mapsto H^n_{\mathrm{fppf}}(A, G)` of a commutative finite locally free
+{lean}`R`-group {lean}`G`, as a covariant functor on commutative {lean}`R`-algebras. Its value at
+$`A` is the {lean}`n`-th $`\operatorname{Ext}` group, in abelian fppf sheaves on affine
+{lean}`R`-schemes, from the sheafified free abelian sheaf on the (universe-lifted) representable
+presheaf of $`\operatorname{Spec} A` to {lean}`coefficientSheaf G`. An algebra map $`A \to A'` acts
+through the induced map of free sheaves.
 
-The body is exposed so that classes in `Hⁿ_fppf(A, G)` can be manipulated as `Ext` classes, as
-for Mathlib's `CategoryTheory.Sheaf.cohomologyPresheafFunctor`. -/
+The body is exposed so that classes in $`H^n_{\mathrm{fppf}}(A, G)` can be manipulated as
+$`\operatorname{Ext}` classes, as for Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic")}`CategoryTheory.Sheaf.cohomologyPresheafFunctor`.
+-/
 @[expose]
 noncomputable def flatCohomology (n : ℕ) : CommAlgCat.{u} R ⥤ AddCommGrpCat.{w} :=
   opOp (CommAlgCat.{u} R) ⋙ (uliftFreeYonedaSheafFunctor.{u + 1} (CommAlgCat.fppfTopology R)).op ⋙
     (Abelian.extFunctor n).flip.obj (coefficientSheaf G)
 
-/-- The value of flat cohomology at `A` is `Ext` from the free abelian sheaf on `Spec A` to the
-coefficient sheaf. -/
+/-- The value of flat cohomology at {lean}`A` is $`\operatorname{Ext}` from the free abelian sheaf
+on $`\operatorname{Spec} A` to the coefficient sheaf. -/
 lemma flatCohomology_obj (n : ℕ) (A : CommAlgCat.{u} R) :
     (flatCohomology G n).obj A = AddCommGrpCat.of (Abelian.Ext
       ((uliftFreeYonedaSheafFunctor.{u + 1} (CommAlgCat.fppfTopology R)).obj (op A))
       (coefficientSheaf G) n) :=
   (rfl)
 
-/-- Restriction along an algebra map `f : A ⟶ B` is precomposition with the induced map of free
-abelian sheaves. -/
+/-- Restriction along an algebra map $`f : A \longrightarrow B` is precomposition with the induced
+map of free abelian sheaves. -/
 lemma flatCohomology_map_apply (n : ℕ) {A B : CommAlgCat.{u} R} (f : A ⟶ B)
     (x : (flatCohomology G n).obj A) :
     (flatCohomology G n).map f x =
@@ -346,8 +373,9 @@ lemma flatCohomology_map_apply (n : ℕ) {A B : CommAlgCat.{u} R} (f : A ⟶ B)
 
 variable {G}
 
-/-- A homomorphism `f : G ⟶ G'` induces maps `Hⁿ_fppf(A, G) → Hⁿ_fppf(A, G')`, natural in `A`:
-postcomposition with the induced morphism of coefficient sheaves. -/
+/-- A homomorphism $`f : G \longrightarrow G'` induces maps
+$`H^n_{\mathrm{fppf}}(A, G) \to H^n_{\mathrm{fppf}}(A, G')`, natural in $`A`: postcomposition with
+the induced morphism of coefficient sheaves. -/
 noncomputable def flatCohomologyMap
     {G' : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)} (f : G ⟶ G') (n : ℕ) :
     flatCohomology G n ⟶ flatCohomology G' n :=
@@ -355,7 +383,7 @@ noncomputable def flatCohomologyMap
     (opOp (CommAlgCat.{u} R) ⋙ (uliftFreeYonedaSheafFunctor.{u + 1} (CommAlgCat.fppfTopology R)).op)
     ((Abelian.extFunctor n).flip.map (coefficientSheafMap f))
 
-/-- The map on flat cohomology induced by `f` is postcomposition with the induced morphism of
+/-- The map on flat cohomology induced by {lean}`f` is postcomposition with the induced morphism of
 coefficient sheaves. -/
 lemma flatCohomologyMap_app_apply
     {G' : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)} (f : G ⟶ G') (n : ℕ)
@@ -381,15 +409,16 @@ lemma flatCohomologyMap_comp
   simp [flatCohomologyMap, flatCohomology]
 
 variable (G) in
-/-- **Degree-zero flat cohomology is the group of points**: `H⁰_fppf(A, G)` is the universe lift
-of `G(A)`. Morphisms out of the free abelian sheaf on `Spec A` are the sections over `Spec A` of
-the coefficient sheaf, and these are the points by `coefficientSheafIso`. -/
+/-- *Degree-zero flat cohomology is the group of points*: $`H^0_{\mathrm{fppf}}(A, G)` is the
+universe lift of $`G(A)`. Morphisms out of the free abelian sheaf on $`\operatorname{Spec} A` are
+the sections over $`\operatorname{Spec} A` of the coefficient sheaf, and these are the points by
+{name}`coefficientSheafIso`. -/
 noncomputable def flatCohomologyZeroAddEquiv (A : CommAlgCat.{u} R) :
     (flatCohomology G 0).obj A ≃+ ULift.{u + 1} ((pointsAddFunctor G).obj A) :=
   (extZeroUliftFreeYonedaSheafEquiv (coefficientSheaf G) (op A)).trans
     ((coefficientSheafIso G).app (op (op A))).addCommGroupIsoToAddEquiv
 
-/-- `flatCohomologyZeroAddEquiv` sends a class to the section of the coefficient sheaf it
+/-- {name}`flatCohomologyZeroAddEquiv` sends a class to the section of the coefficient sheaf it
 represents, read as a point. -/
 lemma flatCohomologyZeroAddEquiv_apply (A : CommAlgCat.{u} R) (x : (flatCohomology G 0).obj A) :
     flatCohomologyZeroAddEquiv G A x =
@@ -397,9 +426,9 @@ lemma flatCohomologyZeroAddEquiv_apply (A : CommAlgCat.{u} R) (x : (flatCohomolo
         (extZeroUliftFreeYonedaSheafEquiv (coefficientSheaf G) (op A) x) :=
   (rfl)
 
-/-- The degree-zero class of a point `p` is the `Ext` class of the morphism out of the free
-abelian sheaf on `Spec A` corresponding to the section `p` of the coefficient sheaf, that is, the
-image of `p` under the unit of sheafification. -/
+/-- The degree-zero class of a point {lean}`p` is the $`\operatorname{Ext}` class of the morphism
+out of the free abelian sheaf on $`\operatorname{Spec} A` corresponding to the section {lean}`p` of
+the coefficient sheaf, that is, the image of {lean}`p` under the unit of sheafification. -/
 lemma flatCohomologyZeroAddEquiv_symm_apply (A : CommAlgCat.{u} R)
     (p : ULift.{u + 1} ((pointsAddFunctor G).obj A)) :
     (flatCohomologyZeroAddEquiv G A).symm p =
@@ -407,8 +436,8 @@ lemma flatCohomologyZeroAddEquiv_symm_apply (A : CommAlgCat.{u} R)
         ((coefficientSheafIso G).inv.app (op (op A)) p)) :=
   (AddEquiv.symm_trans_apply _ _ p).trans (extZeroUliftFreeYonedaSheafEquiv_symm_apply _ _ _)
 
-/-- The degree-zero identification is natural in the algebra: restriction along `f : A ⟶ B`
-corresponds to the map of points induced by `f`. -/
+/-- The degree-zero identification is natural in the algebra: restriction along
+$`f : A \longrightarrow B` corresponds to the map of points induced by {lean}`f`. -/
 @[simp]
 lemma flatCohomologyZeroAddEquiv_naturality {A B : CommAlgCat.{u} R} (f : A ⟶ B)
     (x : (flatCohomology G 0).obj A) :
@@ -420,7 +449,7 @@ lemma flatCohomologyZeroAddEquiv_naturality {A B : CommAlgCat.{u} R} (f : A ⟶ 
   exact NatTrans.naturality_apply (coefficientSheafIso G).hom f.op.op _
 
 /-- The degree-zero identification is natural in the coefficients: the map induced by
-`f : G ⟶ G'` corresponds to `pointsAddMap f`. -/
+$`f : G \longrightarrow G'` corresponds to {lean}`pointsAddMap f`. -/
 @[simp]
 lemma flatCohomologyZeroAddEquiv_flatCohomologyMap
     {G' : FiniteLocallyFreeCommAffineGroupSchemeCat (CommRingCat.of R)} (f : G ⟶ G')

@@ -10,6 +10,8 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.Topology.JacobsonSpace
 
+set_option doc.verso true
+
 /-!
 # Closed points of an affine scheme over an algebraically closed field
 
@@ -18,12 +20,12 @@ spectrum are exactly the kernels of algebra homomorphisms to the base field. Thi
 form of the weak Nullstellensatz connects the augmentation-point API to closed-point
 arguments on schemes. It includes nonreduced algebras.
 
-The construction uses Zariski's lemma `finite_of_finite_type_of_isJacobsonRing` and
-`IsAlgClosed.algebraMap_bijective_of_isIntegral`.
+The construction uses Zariski's lemma {name}`finite_of_finite_type_of_isJacobsonRing` and
+{name}`IsAlgClosed.algebraMap_bijective_of_isIntegral`.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Chapter 4.
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Chapter 4.
 -/
 
 public section

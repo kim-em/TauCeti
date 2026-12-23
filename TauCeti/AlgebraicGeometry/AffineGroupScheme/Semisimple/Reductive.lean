@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Reductive
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Reductive.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Semisimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple affine group schemes are reductive
@@ -19,22 +22,22 @@ normal smooth unipotent closed subgroup, because a unipotent group is solvable. 
 the normal-subgroup condition in the definition of reductivity.
 
 The coordinate-Hopf-algebra implication is
-`TauCeti.semisimpleCommHopfAlgProperty.reductive`. This file transports it through the affine
+{name}`TauCeti.semisimpleCommHopfAlgProperty.reductive`. This file transports it through the affine
 Hopf/group-scheme anti-equivalence and packages the resulting fully faithful inclusion from
 semisimple affine group schemes to reductive affine group schemes. The inclusion leaves the
 underlying finite-type affine group scheme and every morphism unchanged.
 
 ## Main declarations
 
-* `TauCeti.semisimpleAffineGroupSchemeProperty.reductive`: a semisimple finite-type affine group
-  scheme is reductive.
-* `TauCeti.semisimpleToReductiveAffineGroupSchemeFunctor`: the fully faithful inclusion of
+* {forward}`TauCeti.semisimpleAffineGroupSchemeProperty.reductive`: a semisimple finite-type affine
+  group scheme is reductive.
+* {forward}`TauCeti.semisimpleToReductiveAffineGroupSchemeFunctor`: the fully faithful inclusion of
   semisimple affine group schemes into reductive affine group schemes.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 21.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 21.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
 
 This synchronizes the coordinate and affine-group-scheme models used by the simply connected and
 adjoint form constructions.

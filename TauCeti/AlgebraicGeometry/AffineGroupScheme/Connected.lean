@@ -9,27 +9,30 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType
 public import TauCeti.AlgebraicGeometry.Geometrically.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of affine group schemes
 
 This file compares geometric connectedness of a commutative Hopf algebra with Mathlib's
-scheme-theoretic `GeometricallyConnected` predicate on its Hopf spectrum.
+scheme-theoretic {name}`AlgebraicGeometry.GeometricallyConnected` predicate on its Hopf spectrum.
 
 ## Main declarations
 
-* `TauCeti.geometricallyConnectedAffineGroupSchemeProperty`: geometric connectedness of the
+* {forward}`TauCeti.geometricallyConnectedAffineGroupSchemeProperty`: geometric connectedness of the
   structural morphism as an object property on affine group schemes.
-* `TauCeti.geometricallyConnectedCommHopfAlg_iff_geometricallyConnected_hopfSpec`: compatibility
-  of the coordinate-ring and scheme-theoretic predicates.
-* `TauCeti.geometricallyConnected_iff_geometricallyConnected_coordinate`: geometric
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlg_iff_geometricallyConnected_hopfSpec`:
+  compatibility of the coordinate-ring and scheme-theoretic predicates.
+* {forward}`TauCeti.geometricallyConnected_iff_geometricallyConnected_coordinate`: geometric
   connectedness of a finite-type affine group scheme in terms of its coordinate algebra.
-* `TauCeti.geometricallyConnected_hopfSpec_iff_idempotent_eq_zero_or_one`: the idempotent
+* {forward}`TauCeti.geometricallyConnected_hopfSpec_iff_idempotent_eq_zero_or_one`: the idempotent
   characterization of geometric connectedness for a Hopf spectrum.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.a.
 
 This is the geometric-connectedness prerequisite for the identity component and the component group.
 -/
@@ -67,8 +70,8 @@ instance (S : CommRingCat.{u}) :
     (MorphismProperty.over_iso_iff (@GeometricallyConnected)
       ((Grp.forget _).mapIso ((affineGroupSchemeProperty S).ι.mapIso e))).mp hG
 
-/-- **Geometric connectedness agrees across the affine-group-scheme and coordinate-ring
-models.** The structural morphism of a Hopf spectrum is geometrically connected if and only if
+/-- *Geometric connectedness agrees across the affine-group-scheme and coordinate-ring
+models.* The structural morphism of a Hopf spectrum is geometrically connected if and only if
 its coordinate algebra is geometrically connected after every field extension. -/
 theorem geometricallyConnectedCommHopfAlg_iff_geometricallyConnected_hopfSpec
     (k : Type u) [Field k] (H : CommHopfAlgCat.{u} k) :
@@ -111,8 +114,8 @@ theorem geometricallyConnected_iff_geometricallyConnected_coordinate
     (geometricallyConnectedCommHopfAlgProperty k)
     (geometricallyConnectedAffineGroupSchemeProperty_inverseImage k) G
 
-/-- The structural morphism of a Hopf spectrum is geometrically connected exactly when, after
-every extension `K / k` of the base field, every idempotent of `H ⊗[k] K` is zero or one. -/
+/-- The structural morphism of a Hopf spectrum is geometrically connected exactly when, after every
+extension $`K / k` of the base field, every idempotent of $`H \otimes_{k} K` is zero or one. -/
 theorem geometricallyConnected_hopfSpec_iff_idempotent_eq_zero_or_one
     (k : Type u) [Field k] (H : CommHopfAlgCat.{u} k) :
     GeometricallyConnected

@@ -8,40 +8,43 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.LinearlyReductive
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearly reductive affine group schemes
 
-This file transports linear reductivity from commutative Hopf algebras to affine group schemes
-over a field. The coordinate-ring predicate tests finite-dimensional comodules whose carriers
-lie in `Type u`, the universe of the base field and coordinate ring; transport to a finite
-standard basis shows that this implies complete reducibility in every carrier universe. The
-affine Hopf/group-scheme anti-equivalence makes this an intrinsic, isomorphism-invariant property
-of the represented group scheme.
+This file transports linear reductivity from commutative Hopf algebras to affine group schemes over
+a field. The coordinate-ring predicate tests finite-dimensional comodules whose carriers lie in
+{forward_lean}`Type u`, the universe of the base field and coordinate ring; transport to a finite
+standard basis shows that this implies complete reducibility in every carrier universe. The affine
+Hopf/group-scheme anti-equivalence makes this an intrinsic, isomorphism-invariant property of the
+represented group scheme.
 
 The resulting full subcategories remain anti-equivalent. The compatibility isomorphism with
-`hopfSpec` is provided so comparison theorems can compute on coordinate rings without unfolding
-either restricted equivalence.
+{name}`AlgebraicGeometry.hopfSpec` is provided so comparison theorems can compute on coordinate
+rings without unfolding either restricted equivalence.
 
 ## Main declarations
 
-* `TauCeti.linearlyReductiveAffineGroupSchemeProperty`: linear reductivity of affine group
+* {forward}`TauCeti.linearlyReductiveAffineGroupSchemeProperty`: linear reductivity of affine group
   schemes over a field.
-* `TauCeti.LinearlyReductiveAffineGroupSchemeCat`: the corresponding full subcategory.
-* `TauCeti.linearlyReductiveAffineGroupSchemeProperty_hopfSpec_iff`: the characterization on a
-  canonical Hopf spectrum.
-* `TauCeti.linearlyReductiveCommHopfAlgCatOpEquivLinearlyReductiveAffineGroupSchemeCat`: the
-  restricted Hopf-algebra/group-scheme anti-equivalence.
+* {forward}`TauCeti.LinearlyReductiveAffineGroupSchemeCat`: the corresponding full subcategory.
+* {forward}`TauCeti.linearlyReductiveAffineGroupSchemeProperty_hopfSpec_iff`: the characterization
+  on a canonical Hopf spectrum.
+* {forward}`TauCeti.linearlyReductiveCommHopfAlgCatOpEquivLinearlyReductiveAffineGroupSchemeCat`:
+  the restricted Hopf-algebra/group-scheme anti-equivalence.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 3.2.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12.
 
 This synchronizes the coordinate-ring and group-scheme views for the complete-reducibility
 characterization.
 
-The organization follows `TauCeti/AlgebraicGeometry/AffineGroupScheme/Unipotent.lean`.
+The organization follows {module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.Unipotent`.
 -/
 
 public section
@@ -53,7 +56,7 @@ open CategoryTheory AlgebraicGeometry Opposite
 universe u
 
 /-- The object property selecting affine group schemes whose finite-dimensional coordinate-ring
-comodules with carriers in `Type u` are completely reducible.
+comodules with carriers in {lean}`Type u` are completely reducible.
 
 The property is transported through the affine Hopf/group-scheme anti-equivalence and therefore
 does not add smoothness, connectedness, or finite type to the ambient affine group. -/
@@ -62,8 +65,8 @@ def linearlyReductiveAffineGroupSchemeProperty (k : Type u) [Field k] :
   (linearlyReductiveCommHopfAlgProperty.{u, u} k).op.inverseImage
     (commHopfAlgCatOpEquivAffineGroupSchemeCat (CommRingCat.of k)).inverse
 
-/-- An affine group scheme is linearly reductive exactly when finite-dimensional comodules over
-the coordinate Hopf algebra recovered by the affine anti-equivalence, with carriers in `Type u`,
+/-- An affine group scheme is linearly reductive exactly when finite-dimensional comodules over the
+coordinate Hopf algebra recovered by the affine anti-equivalence, with carriers in {lean}`Type u`,
 are completely reducible. -/
 @[simp]
 theorem linearlyReductiveAffineGroupSchemeProperty_iff
@@ -99,7 +102,7 @@ theorem linearlyReductiveAffineGroupSchemeProperty_inverseImage
   exact ObjectProperty.inverseImage_functor_inverseImage_inverse _ _
 
 /-- A canonical Hopf spectrum is linearly reductive exactly when its coordinate Hopf algebra is
-linearly reductive for finite-dimensional comodules with carriers in `Type u`. -/
+linearly reductive for finite-dimensional comodules with carriers in {lean}`Type u`. -/
 theorem linearlyReductiveAffineGroupSchemeProperty_hopfSpec_iff
     (k : Type u) [Field k] (H : CommHopfAlgCat.{u} k) :
     linearlyReductiveAffineGroupSchemeProperty k
@@ -115,8 +118,8 @@ theorem linearlyReductiveAffineGroupSchemeProperty_hopfSpec_iff
     linearlyReductiveAffineGroupSchemeProperty_inverseImage,
     ObjectProperty.op_iff, linearlyReductiveCommHopfAlgProperty_iff]
 
-/-- `Spec` restricts to an anti-equivalence from linearly reductive commutative Hopf algebras to
-linearly reductive affine group schemes. -/
+/-- $`\operatorname{Spec}` restricts to an anti-equivalence from linearly reductive commutative Hopf
+algebras to linearly reductive affine group schemes. -/
 noncomputable def
     linearlyReductiveCommHopfAlgCatOpEquivLinearlyReductiveAffineGroupSchemeCat
     (k : Type u) [Field k] :
@@ -128,10 +131,11 @@ noncomputable def
       (CommRingCat.of k)).congrFullSubcategory
         (linearlyReductiveAffineGroupSchemeProperty_inverseImage k)
 
-/-- The restricted anti-equivalence followed by the inclusion is the unrestricted
-anti-equivalence after forgetting linear reductivity. This private isomorphism composes the
-canonical comparison isomorphisms for the lifts used by `opEquivalence` and
-`congrFullSubcategory`. -/
+/-- The restricted anti-equivalence followed by the inclusion is the unrestricted anti-equivalence
+after forgetting linear reductivity. This private isomorphism composes the canonical comparison
+isomorphisms for the lifts used by
+{name (full := CategoryTheory.ObjectProperty.opEquivalence)}`opEquivalence` and
+{name (full := CategoryTheory.Equivalence.congrFullSubcategory)}`congrFullSubcategory`. -/
 private noncomputable def
     linearlyReductiveCommHopfAlgCatOpEquivLinearlyReductiveAffineGroupSchemeCatFunctorCompιIso
     (k : Type u) [Field k] :
@@ -153,7 +157,8 @@ private noncomputable def
         (CommRingCat.of k)).functor
 
 /-- The restricted anti-equivalence followed by the inclusions into affine group schemes is
-`hopfSpec` after forgetting the proof of linear reductivity. -/
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` after forgetting the proof of linear
+reductivity. -/
 noncomputable def
     linearlyReductiveCommHopfAlgCatOpEquivLinearlyReductiveAffineGroupSchemeCat.functorCompιIso
     (k : Type u) [Field k] :

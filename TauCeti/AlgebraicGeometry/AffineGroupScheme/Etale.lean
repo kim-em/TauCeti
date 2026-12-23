@@ -7,18 +7,23 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale affine group schemes
 
 This file compares étaleness of a commutative Hopf algebra over its base with étaleness of the
-structural morphism of its Hopf spectrum, as `TauCeti.moduleFlat_iff_flat_hopfSpec` does for
-flatness and `TauCeti.algebraSmooth_iff_smooth_hopfSpec` does for smoothness.
+structural morphism of its Hopf spectrum, as {name}`TauCeti.moduleFlat_iff_flat_hopfSpec` does for
+flatness and
+{name (scope := "TauCeti.AlgebraicGeometry.AffineGroupScheme.Smooth")}`TauCeti.algebraSmooth_iff_smooth_hopfSpec`
+does for smoothness.
 
 ## Main declarations
 
-* `TauCeti.algebraEtale_iff_etale_hopfSpec`: a commutative Hopf algebra is étale over its base
-  exactly when the structural morphism of its Hopf spectrum is étale.
+* {forward}`TauCeti.algebraEtale_iff_etale_hopfSpec`: a commutative Hopf algebra is étale over its
+  base exactly when the structural morphism of its Hopf spectrum is étale.
 -/
 
 public section

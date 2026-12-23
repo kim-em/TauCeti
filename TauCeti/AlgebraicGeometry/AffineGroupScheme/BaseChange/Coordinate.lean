@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate compatibility of affine-group-scheme base change
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, and let `S` be a
-commutative `R`-algebra. There are two constructions of the base-changed affine group scheme:
-pull back `Spec H` from `Spec R` to `Spec S`, or first extend scalars on coordinates to
-`S ⊗[R] H` and then take its Hopf spectrum. This file identifies the two constructions.
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, and let $`S` be a commutative
+$`R`-algebra. There are two constructions of the base-changed affine group scheme: pull back
+$`\operatorname{Spec} H` from $`\operatorname{Spec} R` to $`\operatorname{Spec} S`, or first extend
+scalars on coordinates to $`S \otimes_{R} H` and then take its Hopf spectrum. This file identifies
+the two constructions.
 
-The underlying scheme isomorphism is Mathlib's `AlgebraicGeometry.pullbackSpecIso'`, preceded
+The underlying scheme isomorphism is Mathlib's {name}`AlgebraicGeometry.pullbackSpecIso'`, preceded
 by pullback symmetry so that the new base ring is the left tensor factor. Mathlib also proves
 that this isomorphism preserves the monoid-object structure. Here it is bundled as an
 isomorphism of affine group schemes and composed with the established Hopf-spectrum
@@ -23,24 +27,25 @@ anti-equivalence.
 
 ## Main declarations
 
-* `TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeIso`: pullback of a Hopf spectrum is the
+* {name}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeIso`: pullback of a Hopf spectrum is the
   Hopf spectrum of the scalar-extended coordinate Hopf algebra.
-* `TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_hom_naturality`: the underlying
+* {forward}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_hom_naturality`: the underlying
   group-object comparison intertwines pullback and coordinate scalar extension on morphisms.
-* `TauCeti.AffineGroupSchemeCat.mapGrp_map_hopfSpec_eq_of_smul_eq`: coordinate morphisms that
-  agree after multiplication by an element becoming a unit in `S` induce equal morphisms of the
-  base-changed group schemes.
-* `TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_trans_hom_naturality`: a commuting
+* {forward}`TauCeti.AffineGroupSchemeCat.mapGrp_map_hopfSpec_eq_of_smul_eq`: coordinate morphisms
+  that agree after multiplication by an element becoming a unit in $`S` induce equal morphisms of
+  the base-changed group schemes.
+* {forward}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_trans_hom_naturality`: a commuting
   square of coordinate Hopf algebras, with the scalar extensions identified, gives the commuting
-  square of group schemes over `S`; `hopfSpecBaseChangeGrpIso_trans_hom_naturality_inv` is the
-  variant for the inverses of a coordinate square of isomorphisms.
-* `TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeNatIso`: the comparison is natural in the
+  square of group schemes over $`S`;
+  {forward (full := TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso_trans_hom_naturality_inv)}`hopfSpecBaseChangeGrpIso_trans_hom_naturality_inv`
+  is the variant for the inverses of a coordinate square of isomorphisms.
+* {forward}`TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeNatIso`: the comparison is natural in the
   coordinate Hopf algebra.
 
 ## References
 
 This is the base-change compatibility in the Hopf-algebra/affine-group-scheme dictionary; see
-J. S. Milne, *Algebraic Groups* (2017), Section 1.f.
+J. S. Milne, _Algebraic Groups_ (2017), Section 1.f.
 -/
 
 public section
@@ -148,9 +153,9 @@ theorem hopfSpecBaseChangeGrpIso_hom_naturality {H K : CommHopfAlgCat.{u} R}
   rw [Functor.mapGrp_map_hom_hom]
   exact pullbackSpecIso'_natural (R := R) (S := S) f
 
-/-- Morphisms `F F' : A ⟶ B` of commutative Hopf algebras over `R` that agree after
-multiplication by an element `r` that becomes a unit in `S` induce morphisms of Hopf spectra that
-agree after base change to `Spec S`. -/
+/-- Morphisms $`F F' : A \longrightarrow B` of commutative Hopf algebras over {lean}`R` that agree
+after multiplication by an element {lean}`r` that becomes a unit in {lean}`S` induce morphisms of
+Hopf spectra that agree after base change to $`\operatorname{Spec} S`. -/
 theorem mapGrp_map_hopfSpec_eq_of_smul_eq {A B : CommHopfAlgCat.{u} R} {r : R}
     (hr : IsUnit (algebraMap R S r)) {F F' : A ⟶ B} (h : ∀ a, r • F.hom a = r • F'.hom a) :
     (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R S)))).mapGrp.map
@@ -171,10 +176,12 @@ theorem mapGrp_map_hopfSpec_eq_of_smul_eq {A B : CommHopfAlgCat.{u} R} {r : R}
     rw [algebraMap_smul, algebraMap_smul, ← TensorProduct.tmul_smul, ← TensorProduct.tmul_smul, h]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- **A coordinate square gives a group-scheme square.** If `(S ⊗ f) ≫ b = b' ≫ g`, then base
-change of `Spec f` followed by the comparison of the base change of `Spec H'` with `Spec A'`
-(through `Spec (S ⊗ H')`) is the comparison of the base change of `Spec H` with `Spec A`
-(through `Spec (S ⊗ H)`) followed by `Spec g`. -/
+/-- *A coordinate square gives a group-scheme square.* If $`(S \otimes f) \gg b = b' \gg g`, then
+base change of $`\operatorname{Spec} f` followed by the comparison of the base change of
+$`\operatorname{Spec} H'` with $`\operatorname{Spec} A'` (through
+$`\operatorname{Spec} (S \otimes H')`) is the comparison of the base change of
+$`\operatorname{Spec} H` with $`\operatorname{Spec} A` (through
+$`\operatorname{Spec} (S \otimes H)`) followed by $`\operatorname{Spec} g`. -/
 @[reassoc]
 theorem hopfSpecBaseChangeGrpIso_trans_hom_naturality {H H' : CommHopfAlgCat.{u} R}
     {A A' : CommHopfAlgCat.{u} S} (f : H' ⟶ H) (g : A' ⟶ A)
@@ -190,9 +197,10 @@ theorem hopfSpecBaseChangeGrpIso_trans_hom_naturality {H H' : CommHopfAlgCat.{u}
   rw [← Category.assoc, hopfSpecBaseChangeGrpIso_hom_naturality, Category.assoc, Category.assoc,
     ← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, h']
 
-/-- **A coordinate square of isomorphisms gives a group-scheme square of their inverses.** If
-`(S ⊗ e) ≫ b' = b ≫ e'` for isomorphisms `e : H ≅ H'` and `e' : A ≅ A'`, then the square of
-`hopfSpecBaseChangeGrpIso_trans_hom_naturality` commutes for `Spec e.inv` and `Spec e'.inv`. -/
+/-- *A coordinate square of isomorphisms gives a group-scheme square of their inverses.* If
+$`(S \otimes e) \gg b' = b \gg e'` for isomorphisms $`e : H \cong H'` and $`e' : A \cong A'`, then
+the square of {name}`hopfSpecBaseChangeGrpIso_trans_hom_naturality` commutes for
+$`\operatorname{Spec}` of {lean}`e.inv` and $`\operatorname{Spec}` of {lean}`e'.inv`. -/
 @[reassoc]
 theorem hopfSpecBaseChangeGrpIso_trans_hom_naturality_inv {H H' : CommHopfAlgCat.{u} R}
     {A A' : CommHopfAlgCat.{u} S} (e : H ≅ H') (e' : A ≅ A')
@@ -281,16 +289,16 @@ noncomputable def hopfSpecBaseChangeNatIso :
       hopfSpecBaseChangeιNatIso_hom_app] using
       (hopfSpecBaseChangeιNatIso (R := R) (S := S)).hom.naturality f)
 
-/-- The forward component of `hopfSpecBaseChangeNatIso` is
-`hopfSpecBaseChangeIso`. -/
+/-- The forward component of {name}`hopfSpecBaseChangeNatIso` is
+{name}`hopfSpecBaseChangeIso`. -/
 @[simp]
 theorem hopfSpecBaseChangeNatIso_hom_app (H : (CommHopfAlgCat.{u} R)ᵒᵖ) :
     (hopfSpecBaseChangeNatIso (R := R) (S := S)).hom.app H =
       (hopfSpecBaseChangeIso (R := R) (S := S) H.unop).hom :=
   (rfl)
 
-/-- The inverse component of `hopfSpecBaseChangeNatIso` is the inverse of
-`hopfSpecBaseChangeIso`. -/
+/-- The inverse component of {name}`hopfSpecBaseChangeNatIso` is the inverse of
+{name}`hopfSpecBaseChangeIso`. -/
 @[simp]
 theorem hopfSpecBaseChangeNatIso_inv_app (H : (CommHopfAlgCat.{u} R)ᵒᵖ) :
     (hopfSpecBaseChangeNatIso (R := R) (S := S)).inv.app H =

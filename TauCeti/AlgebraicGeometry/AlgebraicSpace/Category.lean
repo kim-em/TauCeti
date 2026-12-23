@@ -8,13 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.AlgebraicSpace.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 import Mathlib.CategoryTheory.Limits.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of algebraic spaces
 
-`Spaces.AlgSpace` is the full subcategory of presheaves on schemes consisting of algebraic
-spaces. The functor `AlgSpace.ofScheme` embeds schemes fully faithfully, and morphisms from
-an embedded scheme to a space are identified with its sections by `AlgSpace.homFromSchemeEquiv`.
+{forward (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace)}`Spaces.AlgSpace` is the full
+subcategory of presheaves on schemes consisting of algebraic spaces. The functor
+{forward (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace.ofScheme)}`AlgSpace.ofScheme` embeds
+schemes fully faithfully, and morphisms from an embedded scheme to a space are identified with its
+sections by
+{forward (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace.homFromSchemeEquiv)}`AlgSpace.homFromSchemeEquiv`.
 This lets schemes serve as test objects without choosing an atlas.
 
 The embedding of schemes preserves limits, so fibre products of schemes are fibre products of
@@ -23,8 +29,10 @@ embedded spectrum of the integers is terminal. In particular, these are the geom
 and terminal objects, even though the initial presheaf itself is not a sheaf on the empty
 scheme.
 
-The construction uses Mathlib's `ObjectProperty.FullSubcategory`, its functor lifting API,
-and the Yoneda lemma. See the Stacks Project, Definition 65.6.1 (025Y) and Section 65.7 (02X0).
+The construction uses Mathlib's
+{name (full := CategoryTheory.ObjectProperty.FullSubcategory)}`ObjectProperty.FullSubcategory`, its
+functor lifting API, and the Yoneda lemma. See the Stacks Project, Definition 65.6.1 (025Y) and
+Section 65.7 (02X0).
 -/
 
 public section

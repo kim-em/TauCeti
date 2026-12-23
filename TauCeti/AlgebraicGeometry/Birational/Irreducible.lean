@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Birational.Birational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility is a birational invariant
@@ -18,10 +21,10 @@ reduced.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Birational.irreducibleSpace`: a scheme birational to an irreducible
-  scheme is irreducible.
-* `AlgebraicGeometry.Scheme.Birational.irreducibleSpace_iff`: birational schemes are irreducible
-  together.
+* {forward}`AlgebraicGeometry.Scheme.Birational.irreducibleSpace`: a scheme birational to an
+  irreducible scheme is irreducible.
+* {forward}`AlgebraicGeometry.Scheme.Birational.irreducibleSpace_iff`: birational schemes are
+  irreducible together.
 -/
 
 public section

@@ -10,32 +10,36 @@ public import TauCeti.AlgebraicGeometry.Blowup.Restriction
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.SchematicDensity
 public import TauCeti.AlgebraicGeometry.Fibers.SchematicDensity
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blowups of flat schemes over a Bezout domain
 
-Let `R` be a Bezout domain, for instance a discrete valuation ring, and let `X` be a flat scheme
-over `R`. The blowup `Bl_I X` of `X` along an arbitrary ideal sheaf `I` is again flat over `R`.
+Let $`R` be a Bezout domain, for instance a discrete valuation ring, and let $`X` be a flat scheme
+over $`R`. The blowup $`\operatorname{Bl}_I X` of $`X` along an arbitrary ideal sheaf $`I` is again
+flat over $`R`.
 
-Indeed, the exceptional divisor of `Bl_I X` is an effective Cartier divisor, so its open
-complement is scheme-theoretically dense in `Bl_I X`. That complement is isomorphic to the open
-`X ∖ V(I)` of `X`, which is flat over `R`. Over a Bezout domain, flatness passes from a
-scheme-theoretically dense open to the whole scheme
-(`AlgebraicGeometry.Scheme.Hom.flat_of_isSchemeTheoreticallyDominant_of_flat_comp`). No hypothesis
-on `I` is needed: no finite type condition, and no condition on where its support lies.
+Indeed, the exceptional divisor of $`\operatorname{Bl}_I X` is an effective Cartier divisor, so its
+open complement is scheme-theoretically dense in $`\operatorname{Bl}_I X`. That complement is
+isomorphic to the open $`X \setminus V(I)` of $`X`, which is flat over $`R`. Over a Bezout domain,
+flatness passes from a scheme-theoretically dense open to the whole scheme
+({name}`AlgebraicGeometry.Scheme.Hom.flat_of_isSchemeTheoreticallyDominant_of_flat_comp`). No
+hypothesis on $`I` is needed: no finite type condition, and no condition on where its support lies.
 
 Over a discrete valuation ring this is what lets blowups of models in centres of the special
 fibre remain flat models.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.flat_blowupToBase_comp`: the blowup of a flat scheme
-  over a Bezout domain is flat over it.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.flat_blowupToBase_comp`: the blowup of a flat
+  scheme over a Bezout domain is flat over it.
 
 ## References
 
-* [The Stacks Project, Section *Blowing up*](https://stacks.math.columbia.edu/tag/01OF).
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002,
+* [The Stacks Project, Section _Blowing up_](https://stacks.math.columbia.edu/tag/01OF).
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002,
   Proposition 4.3.9, for flatness over Dedekind schemes.
 -/
 
@@ -51,8 +55,9 @@ universe u
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- **The blowup of a flat scheme over a Bezout domain is flat.** If `X` is flat over a Bezout
-domain `R`, then so is the blowup `Bl_I X` of `X` along any ideal sheaf `I`. -/
+/-- *The blowup of a flat scheme over a Bezout domain is flat.* If {lean}`X` is flat over a Bezout
+domain {lean}`R`, then so is the blowup $`\operatorname{Bl}_I X` of {lean}`X` along any ideal sheaf
+{lean}`I`. -/
 theorem flat_blowupToBase_comp {R : Type u} [CommRing R] [IsDomain R] [IsBezout R]
     (toBase : X ⟶ Spec (.of R)) [Flat toBase] : Flat (I.blowupToBase ≫ toBase) := by
   -- The complement of the exceptional divisor is dense, and it is `X ∖ V(I)`.

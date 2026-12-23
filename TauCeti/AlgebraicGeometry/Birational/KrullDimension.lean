@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Birational.Irreducible
 public import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension is a birational invariant over a field
@@ -14,13 +17,13 @@ public import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 Two birational schemes share an isomorphic dense open subscheme. For irreducible schemes locally of
 finite type over a field, any nonempty open subscheme has the full Krull dimension of the ambient
 scheme
-(`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpenEmbedding_of_locallyOfFiniteType`), so
-birational irreducible schemes locally of finite type over a field have the same Krull dimension.
+({name}`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpenEmbedding_of_locallyOfFiniteType`),
+so birational irreducible schemes locally of finite type over a field have the same Krull dimension.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Birational.topologicalKrullDim_eq_of_locallyOfFiniteType`: birational
-  irreducible schemes locally of finite type over a field have equal Krull dimension.
+* {forward}`AlgebraicGeometry.Scheme.Birational.topologicalKrullDim_eq_of_locallyOfFiniteType`:
+  birational irreducible schemes locally of finite type over a field have equal Krull dimension.
 -/
 
 public section

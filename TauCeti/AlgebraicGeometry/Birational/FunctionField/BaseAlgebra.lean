@@ -7,21 +7,25 @@ module
 
 public import TauCeti.AlgebraicGeometry.Birational.FunctionField.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pullback of function fields along a `k`-rational map as a `k`-algebra map
+# The pullback of function fields along a $`k`-rational map as a $`k`-algebra map
 
-Over a base ring `k`, the pullback `f^* : K(Y) ⟶ K(X)` of rational functions along a dominant
-`k`-rational map `f : X ⤏ Y` of integral schemes is a `k`-algebra homomorphism
-(`AlgebraicGeometry.Scheme.RationalMap.functionFieldAlgHom`), and the composition law for it needs
-both maps to be dominant. This adapts the `k`-algebra pullback along a dominant `k`-morphism,
-`AlgebraicGeometry.Scheme.Hom.functionFieldAlgHom` and its lemmas in
-`TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra`, to rational maps.
+Over a base ring $`k`, the pullback $`f^* : K(Y) \longrightarrow K(X)` of rational functions along a
+dominant $`k`-rational map {forward_lean (ns := AlgebraicGeometry.Scheme)}`f : X ⤏ Y` of integral
+schemes is a $`k`-algebra homomorphism
+({forward}`AlgebraicGeometry.Scheme.RationalMap.functionFieldAlgHom`), and the composition law for
+it needs both maps to be dominant. This adapts the $`k`-algebra pullback along a dominant
+$`k`-morphism, {name}`AlgebraicGeometry.Scheme.Hom.functionFieldAlgHom` and its lemmas in
+{module}`TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra`, to rational maps.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.RationalMap.functionFieldAlgHom`: the pullback as a `k`-algebra
-  homomorphism, for a dominant `k`-rational map of integral `k`-schemes.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.functionFieldAlgHom`: the pullback as a
+  $`k`-algebra homomorphism, for a dominant $`k`-rational map of integral $`k`-schemes.
 -/
 
 public section
@@ -37,8 +41,9 @@ variable {X Y Z : Scheme.{u}}
 variable (k : Type u) [CommRing k] [X.Over (Spec (.of k))] [Y.Over (Spec (.of k))]
   [Z.Over (Spec (.of k))] [IsIntegral X] [IsIntegral Y] [IsIntegral Z]
 
-/-- The pullback of rational functions along a dominant `k`-rational map of integral schemes over
-`Spec k` is compatible with the `k`-algebra structures of the function fields. -/
+/-- The pullback of rational functions along a dominant {lean}`k`-rational map of integral schemes
+over $`\operatorname{Spec} k` is compatible with the {lean}`k`-algebra structures of the function
+fields. -/
 theorem RationalMap.functionFieldMap_algebraMap (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] (c : k) :
     f.functionFieldMap (algebraMap k Y.functionField c) = algebraMap k X.functionField c :=
@@ -46,8 +51,8 @@ theorem RationalMap.functionFieldMap_algebraMap (f : X ⤏ Y) [f.IsDominant]
     (by rw [SpecMap_functionFieldMap_fromSpecStalk]
         exact f.fromFunctionField_comp_over (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))) c
 
-/-- `RationalMap.functionFieldMap_algebraMap` in simp-normal form, where a scalar `c : k` is the
-germ of its pullback along the structure morphism. -/
+/-- {name}`RationalMap.functionFieldMap_algebraMap` in simp-normal form, where a scalar $`c : k` is
+the germ of its pullback along the structure morphism. -/
 @[simp]
 theorem RationalMap.functionFieldMap_germToFunctionField_appTop (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] (c : k) :
@@ -56,24 +61,25 @@ theorem RationalMap.functionFieldMap_germToFunctionField_appTop (f : X ⤏ Y) [f
       X.germToFunctionField ⊤ ((X ↘ Spec (.of k)).appTop ((ΓSpecIso (.of k)).inv c)) := by
   simpa using f.functionFieldMap_algebraMap k c
 
-/-- The pullback of rational functions `f^* : k(Y) → k(X)` along a dominant `k`-rational map
-`f : X ⤏ Y` of integral schemes over `Spec k`, as a `k`-algebra homomorphism. -/
+/-- The pullback of rational functions $`f^* : k(Y) \to k(X)` along a dominant {lean}`k`-rational
+map {lean}`f : X ⤏ Y` of integral schemes over $`\operatorname{Spec} k`, as a {lean}`k`-algebra
+homomorphism. -/
 noncomputable def RationalMap.functionFieldAlgHom (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] :
     Y.functionField →ₐ[k] X.functionField where
   __ := f.functionFieldMap.hom
   commutes' := f.functionFieldMap_algebraMap k
 
-/-- The `k`-algebra pullback `RationalMap.functionFieldAlgHom` is `RationalMap.functionFieldMap`
-on elements. -/
+/-- The {lean}`k`-algebra pullback {name}`RationalMap.functionFieldAlgHom` is
+{name}`RationalMap.functionFieldMap` on elements. -/
 @[simp]
 theorem RationalMap.functionFieldAlgHom_apply (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] (a : Y.functionField) :
     f.functionFieldAlgHom k a = f.functionFieldMap a :=
   (rfl)
 
-/-- The `k`-algebra pullback along the rational map of a dominant `k`-morphism `g` is the
-`k`-algebra pullback along `g`. -/
+/-- The {lean}`k`-algebra pullback along the rational map of a dominant {lean}`k`-morphism {lean}`g`
+is the {lean}`k`-algebra pullback along {lean}`g`. -/
 @[simp]
 theorem Hom.functionFieldAlgHom_toRationalMap (g : X ⟶ Y) [IsDominant g]
     [g.IsOver (Spec (.of k))] :
@@ -81,14 +87,15 @@ theorem Hom.functionFieldAlgHom_toRationalMap (g : X ⟶ Y) [IsDominant g]
   ext
   simp
 
-/-- The `k`-algebra pullback along the identity rational map is the identity. -/
+/-- The {lean}`k`-algebra pullback along the identity rational map is the identity. -/
 theorem RationalMap.functionFieldAlgHom_id :
     (RationalMap.id X).functionFieldAlgHom k = AlgHom.id k X.functionField := by
   ext
   simp
 
-/-- **Functoriality of the `k`-algebra pullback**: `(g ∘ f)^* = f^* ∘ g^*` for dominant
-`k`-rational maps `f : X ⤏ Y` and `g : Y ⤏ Z` of integral schemes over `Spec k`. -/
+/-- *Functoriality of the {lean}`k`-algebra pullback*: $`(g \circ f)^* = f^* \circ g^*` for dominant
+{lean}`k`-rational maps {lean}`f : X ⤏ Y` and {lean}`g : Y ⤏ Z` of integral schemes over
+$`\operatorname{Spec} k`. -/
 @[simp]
 theorem RationalMap.functionFieldAlgHom_comp (f : X ⤏ Y) [f.IsDominant]
     [f.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))] (g : Y ⤏ Z) [g.IsDominant]

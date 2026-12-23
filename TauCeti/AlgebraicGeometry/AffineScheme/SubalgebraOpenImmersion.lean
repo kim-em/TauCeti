@@ -10,25 +10,30 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 import TauCeti.RingTheory.Localization.Away.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-compact opens of finite type remain open in spectra of subalgebras
 
-Let `R` be a `k`-algebra and `W ⊆ Spec R` a quasi-compact open which is locally of finite type
-over `k`. Then there is a finite set `s ⊆ R` such that for every `k`-subalgebra `A` of `R`
-containing `s`, the composite `W → Spec R → Spec A` is an open immersion whose image has inverse
-image exactly `W` in `Spec R`. Since `R` is the directed union of its finitely generated
-`k`-subalgebras containing `s`, `W` is thereby an open subscheme of `Spec A` for a cofinal family
-of finite-type `k`-subalgebras `A ⊆ R`.
+Let $`R` be a $`k`-algebra and $`W \subseteq \operatorname{Spec} R` a quasi-compact open which is
+locally of finite type over $`k`. Then there is a finite set $`s \subseteq R` such that for every
+$`k`-subalgebra $`A` of $`R` containing $`s`, the composite
+$`W \to \operatorname{Spec} R \to \operatorname{Spec} A` is an open immersion whose image has
+inverse image exactly $`W` in $`\operatorname{Spec} R`. Since $`R` is the directed union of its
+finitely generated $`k`-subalgebras containing $`s`, $`W` is thereby an open subscheme of
+$`\operatorname{Spec} A` for a cofinal family of finite-type $`k`-subalgebras $`A \subseteq R`.
 
-Over `k = ℤ`, this is the step of absolute Noetherian approximation in which an affine chart
-`Spec R` is replaced by the spectrum of a finitely generated ring while keeping a given
-quasi-affine open of finite type over `ℤ` open.
+Over $`k = \mathbb{Z}`, this is the step of absolute Noetherian approximation in which an affine
+chart $`\operatorname{Spec} R` is replaced by the spectrum of a finitely generated ring while
+keeping a given quasi-affine open of finite type over $`\mathbb{Z}` open.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Opens.exists_finset_isOpenImmersion_ι_comp_SpecMap_val`: the open
-  immersion and the inverse image of its range, for all `k`-subalgebras containing a finite set.
+* {forward}`AlgebraicGeometry.Scheme.Opens.exists_finset_isOpenImmersion_ι_comp_SpecMap_val`: the
+  open immersion and the inverse image of its range, for all $`k`-subalgebras containing a finite
+  set.
 
 ## References
 
@@ -47,8 +52,9 @@ variable {k R : Type u} [CommRing k] [CommRing R] [Algebra k R]
 
 namespace Scheme.Opens
 
-/-- If an open `W` of `Spec R` is locally of finite type over `k`, then the localization of `R`
-at every `f` with `D(f) ⊆ W` is of finite type over `k`. -/
+/-- If an open {lean}`W` of $`\operatorname{Spec} R` is locally of finite type over {lean}`k`, then
+the localization of {lean}`R` at every {lean}`f` with $`D(f) \subseteq W` is of finite type over
+{lean}`k`. -/
 lemma finiteType_localizationAway_of_basicOpen_le (W : (Spec (.of R)).Opens)
     [LocallyOfFiniteType (W.ι ≫ Spec.map (CommRingCat.ofHom (algebraMap k R)))] {f : R}
     (hf : PrimeSpectrum.basicOpen f ≤ W) : Algebra.FiniteType k (Localization.Away f) := by
@@ -70,10 +76,11 @@ lemma finiteType_localizationAway_of_basicOpen_le (W : (Spec (.of R)).Opens)
     infer_instance
   exact RingHom.finiteType_algebraMap.mp (HasRingHomProperty.Spec_iff.mp this)
 
-/-- Let `W ⊆ Spec R` be a quasi-compact open which is locally of finite type over `k`. Then there
-is a finite set `s ⊆ R` such that for every `k`-subalgebra `A` of `R` containing `s`, the
-composite `W → Spec R → Spec A` is an open immersion, and the inverse image in `Spec R` of its
-image is `W`. Stacks, Lemma 32.5.1 (01Z7). -/
+/-- Let $`W \subseteq \operatorname{Spec} R` be a quasi-compact open which is locally of finite type
+over {lean}`k`. Then there is a finite set $`s \subseteq R` such that for every {lean}`k`-subalgebra
+$`A` of {lean}`R` containing $`s`, the composite
+$`W \to \operatorname{Spec} R \to \operatorname{Spec} A` is an open immersion, and the inverse image
+in $`\operatorname{Spec} R` of its image is {lean}`W`. Stacks, Lemma 32.5.1 (01Z7). -/
 @[stacks 01Z7]
 theorem exists_finset_isOpenImmersion_ι_comp_SpecMap_val (W : (Spec (.of R)).Opens)
     (hW : IsCompact (W : Set (Spec (.of R))))

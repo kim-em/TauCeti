@@ -11,14 +11,16 @@ import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 import TauCeti.RingTheory.Localization.Pullback
 
+set_option doc.verso true
+
 /-!
 # Open immersions from cartesian squares of rings
 
-For a cartesian square `A → B`, `A → C`, `B → D`, `C → D`, suppose an open
-`W ⊆ Spec C` is covered by principal opens whose defining functions lift to `A`.
-If `Spec D → Spec B` is an isomorphism over the corresponding principal opens of
-`Spec B`, then `W → Spec A` is an open immersion. No finiteness or surjectivity
-assumption on the ring maps is needed.
+For a cartesian square $`A \to B`, $`A \to C`, $`B \to D`, $`C \to D`, suppose an open
+$`W \subseteq \operatorname{Spec} C` is covered by principal opens whose defining functions lift to
+$`A`. If $`\operatorname{Spec} D \to \operatorname{Spec} B` is an isomorphism over the corresponding
+principal opens of $`\operatorname{Spec} B`, then $`W \to \operatorname{Spec} A` is an open
+immersion. No finiteness or surjectivity assumption on the ring maps is needed.
 
 This is the gluing input that allows an affine chart to be attached to an
 approximation of its complement: localization preserves the cartesian ring square,
@@ -40,8 +42,8 @@ namespace CategoryTheory.IsPullback
 variable {A B C D : CommRingCat.{u}} {i : A ⟶ B} {j : A ⟶ C}
   {f : B ⟶ D} {g : C ⟶ D}
 
-/-- In a cartesian square of rings, an isomorphism on the principal open of `Spec B`
-defined by the image of `a : A` induces an isomorphism on `D(a) ⊆ Spec A`. -/
+/-- In a cartesian square of rings, an isomorphism on the principal open of {lean}`Spec B` defined
+by the image of $`a : A` induces an isomorphism on $`D(a) \subseteq \operatorname{Spec} A`. -/
 theorem isIso_SpecMap_morphismRestrict_basicOpen (h : IsPullback i j f g) (a : A)
     (hf : IsIso (Spec.map f ∣_ PrimeSpectrum.basicOpen (i a))) :
     IsIso (Spec.map j ∣_ PrimeSpectrum.basicOpen a) := by
@@ -68,10 +70,10 @@ theorem isIso_SpecMap_morphismRestrict_basicOpen (h : IsPullback i j f g) (a : A
   exact (isIso_SpecMap_morphismRestrict_basicOpen_iff j a).mpr
     ((ConcreteCategory.isIso_iff_bijective j').mp inferInstance)
 
-/-- Let `A = B ×_D C`. Suppose `W ⊆ Spec C` is covered by principal opens `D(cₖ)`
-and the images of the `cₖ` in `D` lift to elements `bₖ` of `B`. If `Spec D → Spec B`
-is an isomorphism over every `D(bₖ)`, then `W → Spec A` is an open immersion.
-The covering family may be infinite. This is Stacks, Lemma 32.5.2 (01Z9). -/
+/-- Let $`A = B \times_D C`. Suppose $`W \subseteq \operatorname{Spec} C` is covered by principal
+opens $`D(c_k)` and the images of the $`c_k` in {lean}`D` lift to elements $`b_k` of {lean}`B`. If
+{lean}`Spec D → Spec B` is an isomorphism over every $`D(b_k)`, then {lean}`W → Spec A` is an open
+immersion. The covering family may be infinite. This is Stacks, Lemma 32.5.2 (01Z9). -/
 @[stacks 01Z9]
 theorem isOpenImmersion_ι_comp_SpecMap (h : IsPullback i j f g)
     {ι : Type*} (b : ι → B) (c : ι → C) (hbc : ∀ k, f (b k) = g (c k))

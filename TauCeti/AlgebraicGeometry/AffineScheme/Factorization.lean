@@ -7,14 +7,18 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorization through a split projection on an affine open
 
-`Scheme.Hom.comp_eq_comp_section_of_preimage_le` descends a map through a split morphism `p` over
-an open where `p` induces an isomorphism on functions and the map lands in an affine open.
-This gives the local factorization in the rigidity lemma, using the affine-target identity
-`Scheme.Hom.toSpecΓ_SpecMap_appLE_fromSpec`.
+{forward (full := AlgebraicGeometry.Scheme.Hom.comp_eq_comp_section_of_preimage_le)}`Scheme.Hom.comp_eq_comp_section_of_preimage_le`
+descends a map through a split morphism $`p` over an open where $`p` induces an isomorphism on
+functions and the map lands in an affine open. This gives the local factorization in the rigidity
+lemma, using the affine-target identity
+{name (full := AlgebraicGeometry.Scheme.Hom.toSpecΓ_SpecMap_appLE_fromSpec)}`Scheme.Hom.toSpecΓ_SpecMap_appLE_fromSpec`.
 -/
 
 public section
@@ -23,9 +27,9 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- Let `a` be a section of `p : X ⟶ Y` and let `p` induce an isomorphism on functions over an
-open `U` of `Y`. If `f : X ⟶ Z` maps `p ⁻¹ᵁ U` into an affine open `V`, its restriction
-to `p ⁻¹ᵁ U` agrees with `p ≫ a ≫ f`. -/
+/-- Let {lean}`a` be a section of $`p : X \longrightarrow Y` and let {lean}`p` induce an isomorphism
+on functions over an open {lean}`U` of {lean}`Y`. If $`f : X \longrightarrow Z` maps {lean}`p ⁻¹ᵁ U`
+into an affine open {lean}`V`, its restriction to {lean}`p ⁻¹ᵁ U` agrees with $`p \gg a \gg f`. -/
 theorem comp_eq_comp_section_of_preimage_le {X Y Z : Scheme}
     (p : X ⟶ Y) {a : Y ⟶ X} (ha : a ≫ p = 𝟙 Y) (f : X ⟶ Z)
     {U : Y.Opens} {V : Z.Opens} [IsIso (p ∣_ U).appTop]

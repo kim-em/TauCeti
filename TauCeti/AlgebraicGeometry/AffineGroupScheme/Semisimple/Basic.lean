@@ -9,6 +9,9 @@ import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Connected
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple affine group schemes
@@ -28,26 +31,26 @@ instances.
 
 ## Main declarations
 
-* `TauCeti.semisimpleAffineGroupSchemeProperty`: semisimplicity for finite-type affine group
-  schemes over a field.
-* `TauCeti.semisimpleAffineGroupSchemeProperty_iff`: its coordinate-ring characterization.
-* `TauCeti.SemisimpleAffineGroupSchemeCat`: the corresponding full subcategory.
-* `TauCeti.smooth_of_semisimpleAffineGroupSchemeProperty` and
-  `TauCeti.geometricallyConnected_of_semisimpleAffineGroupSchemeProperty`: the scheme-side
+* {forward}`TauCeti.semisimpleAffineGroupSchemeProperty`: semisimplicity for finite-type affine
+  group schemes over a field.
+* {forward}`TauCeti.semisimpleAffineGroupSchemeProperty_iff`: its coordinate-ring characterization.
+* {forward}`TauCeti.SemisimpleAffineGroupSchemeCat`: the corresponding full subcategory.
+* {forward}`TauCeti.smooth_of_semisimpleAffineGroupSchemeProperty` and
+  {forward}`TauCeti.geometricallyConnected_of_semisimpleAffineGroupSchemeProperty`: the scheme-side
   smoothness and geometric-connectedness eliminators.
-* `TauCeti.semisimpleCommHopfAlgCatOpEquivSemisimpleAffineGroupSchemeCat`: the restricted affine
-  Hopf/group-scheme anti-equivalence.
-* `TauCeti.semisimpleCommHopfAlgCatOpEquivSemisimpleAffineGroupSchemeCat.functorCompιIso`: its
-  computation isomorphism after forgetting to affine group schemes.
+* {forward}`TauCeti.semisimpleCommHopfAlgCatOpEquivSemisimpleAffineGroupSchemeCat`: the restricted
+  affine Hopf/group-scheme anti-equivalence.
+* {forward}`TauCeti.semisimpleCommHopfAlgCatOpEquivSemisimpleAffineGroupSchemeCat.functorCompιIso`:
+  its computation isomorphism after forgetting to affine group schemes.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§6.46 and 21.10.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.46 and 21.10.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
 
-The formal organization follows `TauCeti.AlgebraicGeometry.AffineGroupScheme.Unipotent`. The
-geometric radical, and the identification of this predicate with its triviality, are not treated
-here.
+The formal organization follows
+{module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.Unipotent`. The geometric radical, and
+the identification of this predicate with its triviality, are not treated here.
 -/
 
 public section
@@ -62,14 +65,14 @@ universe u
 
 The property is transported through the finite-type affine Hopf/group-scheme anti-equivalence.
 Thus its normal-subgroup condition is the coordinate-Hopf universal property used by
-`semisimpleCommHopfAlgProperty`, presented on the scheme side. -/
+{name}`semisimpleCommHopfAlgProperty`, presented on the scheme side. -/
 def semisimpleAffineGroupSchemeProperty (k : Type u) [Field k] :
     ObjectProperty (FiniteTypeAffineGroupSchemeCat (CommRingCat.of k)) :=
   (semisimpleCommHopfAlgProperty k).op.inverseImage
     (finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat k).inverse
 
 /-- A finite-type affine group scheme is semisimple exactly when its coordinate Hopf algebra
-satisfies `semisimpleCommHopfAlgProperty`. -/
+satisfies {name}`semisimpleCommHopfAlgProperty`. -/
 @[simp]
 theorem semisimpleAffineGroupSchemeProperty_iff
     (k : Type u) [Field k]
@@ -99,7 +102,7 @@ theorem smooth_of_semisimpleAffineGroupSchemeProperty
   exact (smooth_iff_algebraSmooth_coordinate k G).mpr
     ((semisimpleAffineGroupSchemeProperty_iff k G).mp hG).smooth
 
-/-- Objects of `SemisimpleAffineGroupSchemeCat k` have smooth structural morphism. -/
+/-- Objects of {lean}`SemisimpleAffineGroupSchemeCat k` have smooth structural morphism. -/
 instance (k : Type u) [Field k] (G : SemisimpleAffineGroupSchemeCat k) :
     Smooth G.obj.obj.obj.X.hom :=
   smooth_of_semisimpleAffineGroupSchemeProperty k G.obj G.property
@@ -114,7 +117,7 @@ theorem geometricallyConnected_of_semisimpleAffineGroupSchemeProperty
   exact (geometricallyConnected_iff_geometricallyConnected_coordinate k G).mpr
     ((semisimpleAffineGroupSchemeProperty_iff k G).mp hG).geometricallyConnected
 
-/-- Objects of `SemisimpleAffineGroupSchemeCat k` have geometrically connected structural
+/-- Objects of {lean}`SemisimpleAffineGroupSchemeCat k` have geometrically connected structural
 morphism. -/
 instance (k : Type u) [Field k] (G : SemisimpleAffineGroupSchemeCat k) :
     GeometricallyConnected G.obj.obj.obj.X.hom :=
@@ -130,8 +133,8 @@ theorem semisimpleAffineGroupSchemeProperty_inverseImage
   unfold semisimpleAffineGroupSchemeProperty
   exact ObjectProperty.inverseImage_functor_inverseImage_inverse _ _
 
-/-- `Spec` restricts to an anti-equivalence from semisimple finite-type commutative Hopf algebras
-to semisimple affine group schemes. -/
+/-- $`\operatorname{Spec}` restricts to an anti-equivalence from semisimple finite-type commutative
+Hopf algebras to semisimple affine group schemes. -/
 noncomputable def semisimpleCommHopfAlgCatOpEquivSemisimpleAffineGroupSchemeCat
     (k : Type u) [Field k] :
     (SemisimpleCommHopfAlgCat.{u} k)ᵒᵖ ≌ SemisimpleAffineGroupSchemeCat k :=
@@ -142,8 +145,10 @@ noncomputable def semisimpleCommHopfAlgCatOpEquivSemisimpleAffineGroupSchemeCat
 /-- The forward semisimple anti-equivalence followed by the inclusions into finite-type affine
 group schemes is definitionally the finite-type anti-equivalence after forgetting semisimplicity.
 
-This private isomorphism isolates the representation boundary of `opEquivalence`, `trans`, and
-`congrFullSubcategory` from the public `Spec` compatibility isomorphism below. -/
+This private isomorphism isolates the representation boundary of
+{name (full := CategoryTheory.ObjectProperty.opEquivalence)}`opEquivalence`, {tactic}`trans`, and
+{name (full := CategoryTheory.Equivalence.congrFullSubcategory)}`congrFullSubcategory` from the
+public $`\operatorname{Spec}` compatibility isomorphism below. -/
 private noncomputable def
     semisimpleCommHopfAlgCatOpEquivSemisimpleAffineGroupSchemeCatFunctorCompιIso
     (k : Type u) [Field k] :
@@ -155,8 +160,9 @@ private noncomputable def
   Iso.refl _
 
 /-- The forward semisimple anti-equivalence, followed by the inclusions into finite-type affine
-group schemes and affine group schemes, is Mathlib's `hopfSpec` after forgetting semisimplicity
-and finite type. This is the computation interface for the restricted equivalence. -/
+group schemes and affine group schemes, is Mathlib's
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` after forgetting semisimplicity and finite
+type. This is the computation interface for the restricted equivalence. -/
 noncomputable def
     semisimpleCommHopfAlgCatOpEquivSemisimpleAffineGroupSchemeCat.functorCompιIso
     (k : Type u) [Field k] :

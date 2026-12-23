@@ -10,13 +10,16 @@ import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 import TauCeti.RingTheory.Flat.TrivSqZeroExt
 import TauCeti.RingTheory.Ideal.Pure
 
+set_option doc.verso true
+
 /-!
 # Nonflat affine thickenings and the dual-number augmentation
 
 For a surjection with nonzero kernel contained in the nilradical,
-`Flat.SpecMap_iff` transports `RingHom.not_flat_of_surjective_of_ker_le_jacobson` to spectra.
-In particular, the dual-number augmentation section of `AlgHom.specSplitEpi` over a nonzero
-ring is not flat, by the simp rule `TauCeti.not_flat_fstHom`.
+{name (full := AlgebraicGeometry.Flat.SpecMap_iff)}`Flat.SpecMap_iff` transports
+{name}`RingHom.not_flat_of_surjective_of_ker_le_jacobson` to spectra. In particular, the dual-number
+augmentation section of {name}`AlgHom.specSplitEpi` over a nonzero ring is not flat, by the simp
+rule {name}`TauCeti.not_flat_fstHom`.
 
 The graph of this section nevertheless projects isomorphically to its parameter.
 -/

@@ -7,18 +7,24 @@ module
 
 public import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 public import Mathlib.RingTheory.Ideal.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres over a point of an affine open
 
-Let `f : X ⟶ Y` be a morphism of schemes, `V ⊆ Y` an affine open and `U = f⁻¹ V` affine. Through
-the ring map `f^* : Γ(Y, V) → Γ(X, U)`, the points of `X` over a point `y ∈ V` are the primes of
-`Γ(X, U)` lying over the prime `p_y` of `Γ(Y, V)` corresponding to `y`
-(`AlgebraicGeometry.IsAffineOpen.preimageSingletonEquivPrimesOver`). This is how the fibre of a
-finite (hence affine) morphism over a point is read off from the rings of an affine
-neighbourhood, and it rests on Mathlib's `AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE`.
+Let $`f : X \longrightarrow Y` be a morphism of schemes, $`V \subseteq Y` an affine open and
+$`U = f^{-1} V` affine. Through the ring map $`f^* : \Gamma(Y, V) \to \Gamma(X, U)`, the points of
+$`X` over a point $`y \in V` are the primes of $`\Gamma(X, U)` lying over the prime $`p_y` of
+$`\Gamma(Y, V)` corresponding to $`y`
+({forward}`AlgebraicGeometry.IsAffineOpen.preimageSingletonEquivPrimesOver`). This is how the fibre
+of a finite (hence affine) morphism over a point is read off from the rings of an affine
+neighbourhood, and it rests on Mathlib's
+{name}`AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE`.
 
-Adapted from the [lookahead formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
+Adapted from the [lookahead
+formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
 -/
 
 public section
@@ -34,8 +40,9 @@ variable {X Y : Scheme.{u}}
 variable {V : Y.Opens} (hV : IsAffineOpen V) (f : X ⟶ Y) {U : X.Opens} (hU : IsAffineOpen U)
   (hUV : f ⁻¹ᵁ V = U) {y : Y} (hy : y ∈ V)
 
-/-- The points of `X` over `y ∈ V`, for affine opens `V ⊆ Y` and `U = f⁻¹ V ⊆ X`, are the primes of
-`Γ(X, U)` over the prime of `y` in `Γ(Y, V)`, through `f^* : Γ(Y, V) → Γ(X, U)`. -/
+/-- The points of {lean}`X` over $`y \in V`, for affine opens $`V \subseteq Y` and
+$`U = f^{-1} V \subseteq X`, are the primes of $`\Gamma(X, U)` over the prime of {lean}`y` in
+$`\Gamma(Y, V)`, through $`f^* : \Gamma(Y, V) \to \Gamma(X, U)`. -/
 noncomputable def IsAffineOpen.preimageSingletonEquivPrimesOver :
     letI := (f.appLE V U hUV.ge).hom.toAlgebra
     (f ⁻¹' {y} : Set X) ≃ (hV.primeIdealOf ⟨y, hy⟩).asIdeal.primesOver Γ(X, U) :=

@@ -12,29 +12,38 @@ import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
 import TauCeti.AlgebraicGeometry.ResidueDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of algebraic cycles
 
 This file records basic support and coefficient lemmas for Mathlib's pushforward
-`AlgebraicGeometry.AlgebraicCycle.map` of algebraic cycles along a quasi-compact morphism.
+{name}`AlgebraicGeometry.AlgebraicCycle.map` of algebraic cycles along a quasi-compact morphism.
 
-* `AlgebraicCycle.support_map_subset_range` and `AlgebraicCycle.map_apply_eq_zero_of_notMem_range`:
+* {forward (full := AlgebraicGeometry.AlgebraicCycle.support_map_subset_range)}`AlgebraicCycle.support_map_subset_range`
+  and
+  {forward (full := AlgebraicGeometry.AlgebraicCycle.map_apply_eq_zero_of_notMem_range)}`AlgebraicCycle.map_apply_eq_zero_of_notMem_range`:
   a pushforward is supported on the image of the morphism.
-* `AlgebraicCycle.finite_preimage_singleton_inter_support` and `AlgebraicCycle.map_add`: a cycle
+* {forward (full := AlgebraicGeometry.AlgebraicCycle.finite_preimage_singleton_inter_support)}`AlgebraicCycle.finite_preimage_singleton_inter_support`
+  and {forward (full := AlgebraicGeometry.AlgebraicCycle.map_add)}`AlgebraicCycle.map_add`: a cycle
   has finitely many points of nonzero coefficient in each fibre, and the pushforward is additive.
-* `AlgebraicCycle.map_comp`: the pushforward is functorial when the multiplicities are
-  multiplicative along composites.
-* `AlgebraicCycle.locallyFinite_support_map` and `AlgebraicCycle.map_locallyFiniteSum`: the
-  pushforward preserves local finiteness of families of supports and commutes with locally finite
-  sums.
-* `AlgebraicCycle.map_height_apply_of_isClosedImmersion`: along a closed immersion, the pushforward
-  with height weights transports coefficients, since closed immersions preserve heights and have
-  residue degree one. Consequently it is injective, supported on the image of the support and
-  compatible with composition (`AlgebraicCycle.map_height_injective_of_isClosedImmersion`,
-  `AlgebraicCycle.support_map_height_of_isClosedImmersion`,
-  `AlgebraicCycle.map_height_comp_of_isClosedImmersion`, the last for a closed immersion followed
-  by any quasi-compact morphism).
+* {forward (full := AlgebraicGeometry.AlgebraicCycle.map_comp)}`AlgebraicCycle.map_comp`: the
+  pushforward is functorial when the multiplicities are multiplicative along composites.
+* {forward (full := AlgebraicGeometry.AlgebraicCycle.locallyFinite_support_map)}`AlgebraicCycle.locallyFinite_support_map`
+  and
+  {forward (full := AlgebraicGeometry.AlgebraicCycle.map_locallyFiniteSum)}`AlgebraicCycle.map_locallyFiniteSum`:
+  the pushforward preserves local finiteness of families of supports and commutes with locally
+  finite sums.
+* {forward (full := AlgebraicGeometry.AlgebraicCycle.map_height_apply_of_isClosedImmersion)}`AlgebraicCycle.map_height_apply_of_isClosedImmersion`:
+  along a closed immersion, the pushforward with height weights transports coefficients, since
+  closed immersions preserve heights and have residue degree one. Consequently it is injective,
+  supported on the image of the support and compatible with composition
+  ({forward (full := AlgebraicGeometry.AlgebraicCycle.map_height_injective_of_isClosedImmersion)}`AlgebraicCycle.map_height_injective_of_isClosedImmersion`,
+  {forward (full := AlgebraicGeometry.AlgebraicCycle.support_map_height_of_isClosedImmersion)}`AlgebraicCycle.support_map_height_of_isClosedImmersion`,
+  {forward (full := AlgebraicGeometry.AlgebraicCycle.map_height_comp_of_isClosedImmersion)}`AlgebraicCycle.map_height_comp_of_isClosedImmersion`,
+  the last for a closed immersion followed by any quasi-compact morphism).
 -/
 
 public section

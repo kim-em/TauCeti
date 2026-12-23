@@ -8,6 +8,9 @@ module
 import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine group schemes of multiplicative type
@@ -23,19 +26,19 @@ category.
 
 ## Main declarations
 
-* `TauCeti.multiplicativeTypeAffineGroupSchemeProperty`: the multiplicative-type property for
-  finite-type affine group schemes over a field.
-* `TauCeti.MultiplicativeTypeAffineGroupSchemeCat`: the corresponding full subcategory.
-* `TauCeti.multiplicativeTypeCommHopfAlgCatOpEquivMultiplicativeTypeAffineGroupSchemeCat`: the
-  restricted affine Hopf/group-scheme anti-equivalence.
+* {forward}`TauCeti.multiplicativeTypeAffineGroupSchemeProperty`: the multiplicative-type property
+  for finite-type affine group schemes over a field.
+* {forward}`TauCeti.MultiplicativeTypeAffineGroupSchemeCat`: the corresponding full subcategory.
+* {forward}`TauCeti.multiplicativeTypeCommHopfAlgCatOpEquivMultiplicativeTypeAffineGroupSchemeCat`:
+  the restricted affine Hopf/group-scheme anti-equivalence.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definition 12.14 and Theorem 12.23.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Definition 12.14 and Theorem 12.23.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 
 The construction follows the transport pattern of
-`TauCeti.AlgebraicGeometry.AffineGroupScheme.Torus`.
+{module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.Torus`.
 -/
 
 public section
@@ -89,8 +92,8 @@ theorem multiplicativeTypeAffineGroupSchemeProperty_inverseImage
   unfold multiplicativeTypeAffineGroupSchemeProperty
   exact ObjectProperty.inverseImage_functor_inverseImage_inverse _ _
 
-/-- `Spec` restricts to an anti-equivalence from multiplicative-type coordinate Hopf algebras to
-affine group schemes of multiplicative type. -/
+/-- $`\operatorname{Spec}` restricts to an anti-equivalence from multiplicative-type coordinate Hopf
+algebras to affine group schemes of multiplicative type. -/
 noncomputable def
     multiplicativeTypeCommHopfAlgCatOpEquivMultiplicativeTypeAffineGroupSchemeCat
     (k : Type u) [Field k] :
@@ -114,8 +117,9 @@ private noncomputable def
   Iso.refl _
 
 /-- The forward multiplicative-type anti-equivalence, followed by the inclusions into finite-type
-affine group schemes and affine group schemes, is Mathlib's `hopfSpec` after forgetting the
-multiplicative-type and finite-type proofs. -/
+affine group schemes and affine group schemes, is Mathlib's
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` after forgetting the multiplicative-type and
+finite-type proofs. -/
 noncomputable def
     multiplicativeTypeCommHopfAlgCatOpEquivMultiplicativeTypeAffineGroupSchemeCat.functorCompιIso
     (k : Type u) [Field k] :

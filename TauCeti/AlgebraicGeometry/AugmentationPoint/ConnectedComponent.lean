@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 public import TauCeti.RingTheory.Idempotents.Connected.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected component defined by an augmentation
@@ -19,20 +22,20 @@ component when the prime spectrum is locally connected.
 
 ## Main declarations
 
-* `AlgHom.map_connectedComponentIdempotent_kernelPoint_eq_one`: the augmentation maps the
+* {forward}`AlgHom.map_connectedComponentIdempotent_kernelPoint_eq_one`: the augmentation maps the
   component idempotent of its kernel point to one.
-* `AlgHom.kernelPointConnectedComponentAlgHom`: the augmentation factored through the
+* {forward}`AlgHom.kernelPointConnectedComponentAlgHom`: the augmentation factored through the
   quotient cutting out the connected component of its kernel point.
-* `PrimeSpectrum.kernelPoint_comp_mkₐ_mem_connectedComponent`: a point of the component
+* {forward}`PrimeSpectrum.kernelPoint_comp_mkₐ_mem_connectedComponent`: a point of the component
   quotient maps into the selected connected component.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 2.a.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 2.a.
 * The Stacks Project, Tags 00EE and 022R.
 
-The connected-component factorization is used to construct the identity component `G°` of an
-algebraic group and its component group `π₀(G)`. It concerns only the ordinary connected
+The connected-component factorization is used to construct the identity component $`G^\circ` of an
+algebraic group and its component group $`\pi_0(G)`. It concerns only the ordinary connected
 component over the ground ring and asserts no compatibility with base change.
 -/
 

@@ -16,42 +16,48 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Descent
 import TauCeti.RingTheory.Ideal.AffineBlowup.Regular
 import TauCeti.RingTheory.RegularLocalRing.DimensionTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blowing up a regular surface at a point
 
-Let `A` be a regular local ring of dimension two. The blowup `Proj A[𝔪t]` of `Spec A` at its
-closed point is covered by the two affine charts `Spec A[𝔪/x]` and `Spec A[𝔪/y]`, for `x, y`
-generating the maximal ideal `𝔪`, and both charts are regular rings
-(`TauCeti.IsRegularLocalRing.isRegularRing_affineBlowup_maximalIdeal`). So the blowup is a regular
-scheme.
+Let $`A` be a regular local ring of dimension two. The blowup
+$`\operatorname{Proj} A[\mathfrak{m}t]` of $`\operatorname{Spec} A` at its closed point is covered
+by the two affine charts $`\operatorname{Spec} A[\mathfrak{m}/x]` and
+$`\operatorname{Spec} A[\mathfrak{m}/y]`, for $`x, y` generating the maximal ideal $`\mathfrak{m}`,
+and both charts are regular rings
+({name}`TauCeti.IsRegularLocalRing.isRegularRing_affineBlowup_maximalIdeal`). So the blowup is a
+regular scheme.
 
-This globalizes. Let `x` be a point of a scheme `X` whose local ring `𝒪_{X,x}` is regular of
-dimension two, and blow up `X` along the closure of `x` with its reduced structure. Over an affine
-open `U ∋ x`, the blowup is `Proj Γ(X, U)[I(U)t]`, and its base change along the flat localization
-`Γ(X, U) → 𝒪_{X,x}` is the blowup of `Spec 𝒪_{X,x}` at its closed point, since blowing up commutes
-with flat base change (`TauCeti.AlgebraicGeometry.isPullback_affineBlowup_of_flat`). Every point of
-the blowup over `x` is the image of a point of this regular scheme, and regularity descends along
-flat morphisms (`AlgebraicGeometry.Scheme.Hom.isRegularLocalRing_stalk_of_flat`). Away from its
+This globalizes. Let $`x` be a point of a scheme $`X` whose local ring $`\mathcal{O}_{X,x}` is
+regular of dimension two, and blow up $`X` along the closure of $`x` with its reduced structure.
+Over an affine open $`U \ni x`, the blowup is $`\operatorname{Proj} \Gamma(X, U)[I(U)t]`, and its
+base change along the flat localization $`\Gamma(X, U) \to \mathcal{O}_{X,x}` is the blowup of
+$`\operatorname{Spec} \mathcal{O}_{X,x}` at its closed point, since blowing up commutes with flat
+base change ({name}`TauCeti.AlgebraicGeometry.isPullback_affineBlowup_of_flat`). Every point of the
+blowup over $`x` is the image of a point of this regular scheme, and regularity descends along flat
+morphisms ({name}`AlgebraicGeometry.Scheme.Hom.isRegularLocalRing_stalk_of_flat`). Away from its
 centre the blowup is an isomorphism, so the blowup of a regular scheme at a closed point with
-two-dimensional local ring is regular. These are the blowups of regular arithmetic surfaces, such
-as regular models of curves over a discrete valuation ring, at closed points of the special fibre.
+two-dimensional local ring is regular. These are the blowups of regular arithmetic surfaces, such as
+regular models of curves over a discrete valuation ring, at closed points of the special fibre.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isRegular_proj_grade_maximalIdeal`: the blowup of the spectrum of a
-  two-dimensional regular local ring at its closed point is regular.
-* `Scheme.IdealSheafData.isRegularLocalRing_stalk_blowup_vanishingIdeal_closure_singleton`:
+* {forward}`TauCeti.AlgebraicGeometry.isRegular_proj_grade_maximalIdeal`: the blowup of the spectrum
+  of a two-dimensional regular local ring at its closed point is regular.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRegularLocalRing_stalk_blowup_vanishingIdeal_closure_singleton)}`Scheme.IdealSheafData.isRegularLocalRing_stalk_blowup_vanishingIdeal_closure_singleton`:
   the blowup of a scheme along the closure of a point with regular two-dimensional local ring has
   regular local rings at the points over that point.
-* `Scheme.IdealSheafData.isRegular_blowup_vanishingIdeal_closure_singleton`: the
-  blowup of a regular scheme at a closed point with two-dimensional local ring is regular.
-* `Scheme.isRegular_blowup_ker_fromSpecResidueField`: the same, for the blowup along the kernel
-  of `Spec κ(x) ⟶ X`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRegular_blowup_vanishingIdeal_closure_singleton)}`Scheme.IdealSheafData.isRegular_blowup_vanishingIdeal_closure_singleton`:
+  the blowup of a regular scheme at a closed point with two-dimensional local ring is regular.
+* {forward (full := AlgebraicGeometry.Scheme.isRegular_blowup_ker_fromSpecResidueField)}`Scheme.isRegular_blowup_ker_fromSpecResidueField`:
+  the same, for the blowup along the kernel of $`\operatorname{Spec} \kappa(x) \longrightarrow X`.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002, Section 8.1
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002, Section 8.1
   (blowing up), where blowups of regular schemes along regular centres are shown to be regular.
 -/
 
@@ -67,9 +73,9 @@ open _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsRegularLocalRing A]
 
-/-- **The blowup of a regular surface at a closed point is regular, locally.** The blowup
-`Proj A[𝔪t]` of the spectrum of a regular local ring `A` of dimension two at its closed point is a
-regular scheme. -/
+/-- *The blowup of a regular surface at a closed point is regular, locally.* The blowup
+$`\operatorname{Proj} A[\mathfrak{m}t]` of the spectrum of a regular local ring {lean}`A` of
+dimension two at its closed point is a regular scheme. -/
 theorem isRegular_proj_grade_maximalIdeal (hdim : ringKrullDim A = 2) :
     IsRegular (Proj (grade (maximalIdeal A))) := by
   obtain ⟨x, y, hxy⟩ := IsRegularLocalRing.exists_span_pair_eq_maximalIdeal hdim
@@ -102,9 +108,10 @@ open TauCeti.AlgebraicGeometry Limits
 
 variable {X : Scheme.{u}}
 
-/-- **Blowing up a regular point of a surface gives regular points over it.** Let `x` be a point of
-a scheme `X` whose local ring is regular of dimension two. Every local ring of the blowup of `X`
-along the closure of `x`, with its reduced structure, at a point over `x` is regular. -/
+/-- *Blowing up a regular point of a surface gives regular points over it.* Let {lean}`x` be a point
+of a scheme {lean}`X` whose local ring is regular of dimension two. Every local ring of the blowup
+of {lean}`X` along the closure of {lean}`x`, with its reduced structure, at a point over {lean}`x`
+is regular. -/
 theorem isRegularLocalRing_stalk_blowup_vanishingIdeal_closure_singleton {x : X}
     [IsRegularLocalRing (X.presheaf.stalk x)] (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     {z : (vanishingIdeal ⟨closure {x}, isClosed_closure⟩).blowup}
@@ -153,8 +160,9 @@ theorem isRegularLocalRing_stalk_blowup_vanishingIdeal_closure_singleton {x : X}
     rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id_assoc, hw]
   exact hφ ▸ (φ ≫ pullback.fst _ _).isRegularLocalRing_stalk_of_flat (inv φ w)
 
-/-- Blowing up the kernel of `Spec κ(x) ⟶ X` gives regular local rings over `x` when
-`𝒪_{X,x}` is regular of dimension two. The point `x` need not be closed. -/
+/-- Blowing up the kernel of $`\operatorname{Spec} \kappa(x) \longrightarrow X` gives regular local
+rings over {lean}`x` when $`\mathcal{O}_{X,x}` is regular of dimension two. The point {lean}`x` need
+not be closed. -/
 theorem isRegularLocalRing_stalk_blowup_ker_fromSpecResidueField {x : X}
     [IsRegularLocalRing (X.presheaf.stalk x)] (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     {z : (X.fromSpecResidueField x).ker.blowup}
@@ -164,9 +172,9 @@ theorem isRegularLocalRing_stalk_blowup_ker_fromSpecResidueField {x : X}
   rw [Scheme.ker_fromSpecResidueField_eq_vanishingIdeal]
   exact fun hz ↦ isRegularLocalRing_stalk_blowup_vanishingIdeal_closure_singleton hdim hz
 
-/-- **The blowup of a regular surface at a closed point is regular.** Let `x` be a closed point of a
-regular scheme `X` whose local ring has dimension two. The blowup of `X` at `x`, with its reduced
-structure, is regular. -/
+/-- *The blowup of a regular surface at a closed point is regular.* Let {lean}`x` be a closed point
+of a regular scheme {lean}`X` whose local ring has dimension two. The blowup of {lean}`X` at
+{lean}`x`, with its reduced structure, is regular. -/
 theorem isRegular_blowup_vanishingIdeal_closure_singleton [IsRegular X] {x : X}
     (hx : IsClosed {x}) (hdim : ringKrullDim (X.presheaf.stalk x) = 2) :
     IsRegular (vanishingIdeal ⟨closure {x}, isClosed_closure⟩).blowup := by
@@ -190,7 +198,7 @@ namespace AlgebraicGeometry.Scheme
 open TauCeti.AlgebraicGeometry
 
 /-- The blowup of a regular scheme at a closed point with two-dimensional local ring, along the
-kernel of `Spec κ(x) ⟶ X`, is regular. -/
+kernel of $`\operatorname{Spec} \kappa(x) \longrightarrow X`, is regular. -/
 theorem isRegular_blowup_ker_fromSpecResidueField {X : Scheme.{u}} [IsRegular X] {x : X}
     (hx : IsClosed ({x} : Set X)) (hdim : ringKrullDim (X.presheaf.stalk x) = 2) :
     IsRegular (X.fromSpecResidueField x).ker.blowup := by

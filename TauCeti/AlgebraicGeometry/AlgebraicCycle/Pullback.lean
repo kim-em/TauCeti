@@ -13,37 +13,43 @@ public import TauCeti.AlgebraicGeometry.Fibers.GenericPoint
 public import TauCeti.Topology.LocallyFinsupp.Comap
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.LocalRing.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of algebraic cycles
 
-Let `f : X ⟶ Y` be a morphism of schemes. The pullback of a cycle `α = Σ n_y [y]` on `Y` is the
-cycle on `X` whose coefficient at `x` is `n_{f x} · m_f(x)`. The multiplicity `m_f(x)` is, at a
-generic point `x` of its fibre (`AlgebraicGeometry.Scheme.Hom.IsFiberGenericPoint`), the length
-`length_{O_{X,x}} (O_{X,x} / m_{f x} O_{X,x})` of the local ring of the fibre, read in `ℕ` (so `0`
-if that length is infinite; it is finite when `X` is locally Noetherian), and `0` at the other
-points. Thus `f^*[y] = Σ_x m_f(x) [x]`, the sum over the generic points `x` of the fibre of `f`
-over `y`. For `f` flat of pure relative dimension between schemes locally of finite type over a
-field, this is the flat pullback of
-[Stacks, Section 42.14](https://stacks.math.columbia.edu/tag/02RA); the version on cycles of
-fixed dimension is `TauCeti.AlgebraicGeometry.Chow.cyclesPullback`.
+Let $`f : X \longrightarrow Y` be a morphism of schemes. The pullback of a cycle
+$`\alpha = \Sigma n_y [y]` on $`Y` is the cycle on $`X` whose coefficient at $`x` is
+$`n_{f x} \cdot m_f(x)`. The multiplicity $`m_f(x)` is, at a generic point $`x` of its fibre
+({name}`AlgebraicGeometry.Scheme.Hom.IsFiberGenericPoint`), the length
+$`\operatorname{length}_{O_{X,x}}(O_{X,x} / m_{f(x)} O_{X,x})` of the local ring of the fibre, read
+in $`\mathbb{N}` (so $`0` if that length is infinite; it is finite when $`X` is locally Noetherian),
+and $`0` at the other points. Thus $`f^*[y] = \Sigma_x m_f(x) [x]`, the sum over the generic points
+$`x` of the fibre of $`f` over $`y`. For $`f` flat of pure relative dimension between schemes
+locally of finite type over a field, this is the flat pullback of [Stacks, Section
+42.14](https://stacks.math.columbia.edu/tag/02RA); the version on cycles of fixed dimension is
+{name (scope := "TauCeti.AlgebraicGeometry.Chow.FlatPullback")}`TauCeti.AlgebraicGeometry.Chow.cyclesPullback`.
 
 ## Main definitions and results
 
-* `AlgebraicGeometry.AlgebraicCycle.pullbackMultiplicity f x`: the multiplicity `m_f(x)`.
-* `AlgebraicGeometry.AlgebraicCycle.pullback f`: the pullback
-  `AlgebraicCycle Y R →+ AlgebraicCycle X R`, for `X` locally Noetherian.
-* `AlgebraicGeometry.AlgebraicCycle.pullback_eq_comap_of_isOpenImmersion`: along an open
+* {forward_lean}`AlgebraicGeometry.AlgebraicCycle.pullbackMultiplicity f x`: the multiplicity
+  $`m_f(x)`.
+* {forward}`AlgebraicGeometry.AlgebraicCycle.pullback` of $`f`: the pullback an additive group
+  homomorphism from the cycles on $`Y` to the cycles on $`X` with coefficients in $`R`, for $`X`
+  locally Noetherian.
+* {forward}`AlgebraicGeometry.AlgebraicCycle.pullback_eq_comap_of_isOpenImmersion`: along an open
   immersion the multiplicities are one
-  (`AlgebraicGeometry.AlgebraicCycle.pullbackMultiplicity_eq_one_of_isOpenImmersion`), and the
-  pullback is the restriction `α ↦ α ∘ f`
-* `AlgebraicGeometry.AlgebraicCycle.pullbackMultiplicity_pos_iff`: for `X` locally Noetherian,
-  `m_f(x)` is positive exactly at the generic points of the fibres, where the local ring of the
-  fibre has finite length
-  (`AlgebraicGeometry.AlgebraicCycle.length_ne_top_of_isFiberGenericPoint`).
-* `AlgebraicGeometry.AlgebraicCycle.pullbackMultiplicity_comp` and
-  `AlgebraicGeometry.AlgebraicCycle.pullback_comp`: for `f` flat, `m_{g ∘ f}(x) = m_g(f x) · m_f(x)`
-  and `(g ∘ f)^* = f^* ∘ g^*`.
+  ({forward}`AlgebraicGeometry.AlgebraicCycle.pullbackMultiplicity_eq_one_of_isOpenImmersion`), and
+  the pullback is the restriction $`\alpha \mapsto \alpha \circ f`
+* {forward}`AlgebraicGeometry.AlgebraicCycle.pullbackMultiplicity_pos_iff`: for $`X` locally
+  Noetherian, $`m_f(x)` is positive exactly at the generic points of the fibres, where the local
+  ring of the fibre has finite length
+  ({forward}`AlgebraicGeometry.AlgebraicCycle.length_ne_top_of_isFiberGenericPoint`).
+* {forward}`AlgebraicGeometry.AlgebraicCycle.pullbackMultiplicity_comp` and
+  {forward}`AlgebraicGeometry.AlgebraicCycle.pullback_comp`: for $`f` flat,
+  $`m_{g \circ f}(x) = m_g(f x) \cdot m_f(x)` and $`(g \circ f)^* = f^* \circ g^*`.
 -/
 
 public section
@@ -57,10 +63,11 @@ namespace AlgebraicGeometry.AlgebraicCycle
 variable {R : Type*} [Semiring R] {X Y : Scheme.{u}}
 
 open scoped Classical in
-/-- The multiplicity of the pullback of cycles along `f : X ⟶ Y` at `x`: for `x` a generic point
-of its fibre, the length `length_{O_{X,x}} (O_{X,x} / m_{f x} O_{X,x})` of the local ring of the
-fibre at `x`, read in `ℕ` through `ENat.toNat` (so `0` if the length is infinite; it is finite and
-positive when `X` is locally Noetherian); zero at the other points. -/
+/-- The multiplicity of the pullback of cycles along $`f : X \longrightarrow Y` at {lean}`x`: for
+{lean}`x` a generic point of its fibre, the length
+$`\operatorname{length}_{O_{X,x}}(O_{X,x} / m_{f(x)} O_{X,x})` of the local ring of the fibre at
+{lean}`x`, read in $`\mathbb{N}` through {name}`ENat.toNat` (so $`0` if the length is infinite; it
+is finite and positive when {lean}`X` is locally Noetherian); zero at the other points. -/
 noncomputable def pullbackMultiplicity (f : X ⟶ Y) (x : X) : ℕ :=
   if f.IsFiberGenericPoint x then
     (Module.length (X.presheaf.stalk x) (X.presheaf.stalk x ⧸
@@ -68,7 +75,7 @@ noncomputable def pullbackMultiplicity (f : X ⟶ Y) (x : X) : ℕ :=
   else 0
 
 /-- At a generic point of its fibre, the multiplicity is the length of the local ring of the
-fibre, through `ENat.toNat`. -/
+fibre, through {name}`ENat.toNat`. -/
 lemma pullbackMultiplicity_of_isFiberGenericPoint (f : X ⟶ Y) {x : X}
     (hx : f.IsFiberGenericPoint x) :
     pullbackMultiplicity f x =
@@ -104,8 +111,9 @@ lemma pullbackMultiplicity_eq_one_of_isOpenImmersion (f : X ⟶ Y) [IsOpenImmers
     isSimpleModule_iff_isCoatom.mpr (Ideal.isMaximal_def.mp inferInstance)
   rw [hmap, Module.length_eq_one, ENat.toNat_one]
 
-/-- At a generic point `x` of its fibre, every prime of `O_{X,x}` containing `m_{f x} O_{X,x}` is
-the maximal ideal: it is a generization of `x` in the fibre of `f`, hence `x` itself. -/
+/-- At a generic point {lean}`x` of its fibre, every prime of $`O_{X,x}` containing
+$`m_{f x} O_{X,x}` is the maximal ideal: it is a generization of {lean}`x` in the fibre of
+{lean}`f`, hence {lean}`x` itself. -/
 private lemma eq_maximalIdeal_of_map_le (f : X ⟶ Y) {x : X} (hx : f.IsFiberGenericPoint x)
     (p : Ideal (X.presheaf.stalk x)) [p.IsPrime]
     (hp : (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x))).map (f.stalkMap x).hom ≤ p) :
@@ -126,9 +134,9 @@ private lemma eq_maximalIdeal_of_map_le (f : X ⟶ Y) {x : X} (hx : f.IsFiberGen
   exact congrArg PrimeSpectrum.asIdeal ((X.fromSpecStalk x).isEmbedding.injective
     (h.trans Scheme.fromSpecStalk_closedPoint.symm))
 
-/-- For `X` locally Noetherian, at a generic point `x` of its fibre the local ring of the fibre
-`O_{X,x} ⧸ m_{f x} O_{X,x}` has finite length: the maximal ideal is the only prime containing
-`m_{f x} O_{X,x}`, so that ideal has maximal radical. -/
+/-- For {lean}`X` locally Noetherian, at a generic point {lean}`x` of its fibre the local ring of
+the fibre $`O_{X,x} / m_{f x} O_{X,x}` has finite length: the maximal ideal is the only prime
+containing $`m_{f x} O_{X,x}`, so that ideal has maximal radical. -/
 lemma length_ne_top_of_isFiberGenericPoint [IsLocallyNoetherian X] (f : X ⟶ Y) {x : X}
     (hx : f.IsFiberGenericPoint x) :
     Module.length (X.presheaf.stalk x) (X.presheaf.stalk x ⧸
@@ -143,9 +151,9 @@ lemma length_ne_top_of_isFiberGenericPoint [IsLocallyNoetherian X] (f : X ⟶ Y)
   exact Module.length_ne_top_iff.mpr (Ideal.isFiniteLength_quotient_of_isMaximal_radical I
     (hI ▸ IsLocalRing.maximalIdeal.isMaximal _))
 
-/-- For `X` locally Noetherian, the multiplicity `m_f(x)` is positive exactly at the generic points
-of the fibres: there it is the length of a nonzero Artinian local ring
-(`length_ne_top_of_isFiberGenericPoint`). -/
+/-- For {lean}`X` locally Noetherian, the multiplicity $`m_f(x)` is positive exactly at the generic
+points of the fibres: there it is the length of a nonzero Artinian local ring
+({name}`length_ne_top_of_isFiberGenericPoint`). -/
 lemma pullbackMultiplicity_pos_iff [IsLocallyNoetherian X] (f : X ⟶ Y) (x : X) :
     0 < pullbackMultiplicity f x ↔ f.IsFiberGenericPoint x := by
   refine ⟨fun h ↦ isFiberGenericPoint_of_pullbackMultiplicity_ne_zero f h.ne', fun hx ↦ ?_⟩
@@ -154,8 +162,8 @@ lemma pullbackMultiplicity_pos_iff [IsLocallyNoetherian X] (f : X ⟶ Y) (x : X)
   rw [← pos_iff_ne_zero, Module.length_pos_iff, Ideal.Quotient.nontrivial_iff]
   exact (IsLocalRing.map_maximalIdeal_lt_top _).ne
 
-/-- For `X` locally Noetherian, the pullback `f^* α`, with coefficient `α (f x) · m_f(x)` at `x`,
-has locally finite support. -/
+/-- For {lean}`X` locally Noetherian, the pullback $`f^* \alpha`, with coefficient
+$`\alpha(f(x)) \cdot m_f(x)` at $`x`, has locally finite support. -/
 private lemma locallyFiniteSupport_mul_pullbackMultiplicity [IsLocallyNoetherian X]
     (f : X ⟶ Y) (α : AlgebraicCycle Y R) :
     LocallyFiniteSupport fun x ↦ α (f x) * pullbackMultiplicity f x := by
@@ -178,11 +186,11 @@ private lemma locallyFiniteSupport_mul_pullbackMultiplicity [IsLocallyNoetherian
   exact Set.mem_biUnion (x := f x) ⟨⟨x, hxU, rfl⟩, left_ne_zero_of_mul hx⟩
     ⟨hxU, rfl, isFiberGenericPoint_of_pullbackMultiplicity_ne_zero f hm⟩
 
-/-- The pullback of cycles along `f : X ⟶ Y`, for `X` locally Noetherian: the coefficient of
-`f^* α` at `x` is `α (f x) · m_f(x)`, so `f^*[y] = Σ m_f(x) [x]` over the generic points `x` of
-the fibre over `y`. For `f` flat of constant relative dimension between schemes locally of finite
-type over a field, this is the flat pullback of
-[Stacks, Section 42.14](https://stacks.math.columbia.edu/tag/02RA). -/
+/-- The pullback of cycles along $`f : X \longrightarrow Y`, for {lean}`X` locally Noetherian: the
+coefficient of $`f^* \alpha` at $`x` is $`\alpha(f(x)) \cdot m_f(x)`, so
+$`f^*[y] = \Sigma m_f(x) [x]` over the generic points $`x` of the fibre over $`y`. For {lean}`f`
+flat of constant relative dimension between schemes locally of finite type over a field, this is the
+flat pullback of [Stacks, Section 42.14](https://stacks.math.columbia.edu/tag/02RA). -/
 noncomputable def pullback [IsLocallyNoetherian X] (f : X ⟶ Y) :
     AlgebraicCycle Y R →+ AlgebraicCycle X R where
   toFun α :=
@@ -197,13 +205,15 @@ noncomputable def pullback [IsLocallyNoetherian X] (f : X ⟶ Y) :
     ext x
     exact add_mul _ _ _
 
-/-- The coefficient of a pullback at `x` is the coefficient at `f x` times the multiplicity. -/
+/-- The coefficient of a pullback at {lean}`x` is the coefficient at {lean}`f x` times the
+multiplicity. -/
 @[simp]
 lemma pullback_apply [IsLocallyNoetherian X] (f : X ⟶ Y) (α : AlgebraicCycle Y R) (x : X) :
     pullback f α x = α (f x) * pullbackMultiplicity f x :=
   (rfl)
 
-/-- Along an open immersion, the pullback of cycles is the restriction `α ↦ α ∘ f`. -/
+/-- Along an open immersion, the pullback of cycles is the restriction
+$`\alpha \mapsto \alpha \circ f`. -/
 lemma pullback_eq_comap_of_isOpenImmersion [IsLocallyNoetherian X] (f : X ⟶ Y)
     [IsOpenImmersion f] (α : AlgebraicCycle Y R) :
     pullback f α =
@@ -223,11 +233,12 @@ section comp
 
 variable {Z : Scheme.{u}}
 
-/-- Along a flat `f`, the multiplicities of the pullback of cycles multiply:
-`m_{g ∘ f}(x) = m_g(f x) · m_f(x)`. At a generic point of the fibre of `g ∘ f` this is the
-multiplicativity of lengths along the flat local homomorphism `O_{Y, f x} → O_{X, x}`
-(`IsLocalRing.length_quotient_map_comp`); flatness also makes `f x` a generic point of its
-`g`-fibre (`AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_comp_iff_of_generalizingMap`). -/
+/-- Along a flat {lean}`f`, the multiplicities of the pullback of cycles multiply:
+$`m_{g \circ f}(x) = m_g(f x) \cdot m_f(x)`. At a generic point of the fibre of $`g \circ f` this is
+the multiplicativity of lengths along the flat local homomorphism $`O_{Y, f x} \to O_{X, x}`
+({name}`IsLocalRing.length_quotient_map_comp`); flatness also makes {lean}`f x` a generic point of
+its {lean}`g`-fibre
+({name}`AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_comp_iff_of_generalizingMap`). -/
 lemma pullbackMultiplicity_comp (f : X ⟶ Y) [Flat f] (g : Y ⟶ Z) (x : X) :
     pullbackMultiplicity (f ≫ g) x = pullbackMultiplicity g (f x) * pullbackMultiplicity f x := by
   by_cases hx : (f ≫ g).IsFiberGenericPoint x
@@ -244,10 +255,10 @@ lemma pullbackMultiplicity_comp (f : X ⟶ Y) [Flat f] (g : Y ⟶ Z) (x : X) :
     · rw [pullbackMultiplicity_of_not_isFiberGenericPoint g fun hg ↦ hx (hg.comp hf), zero_mul]
     · rw [pullbackMultiplicity_of_not_isFiberGenericPoint f hf, mul_zero]
 
-/-- Pullback of cycles is functorial along flat morphisms: `(g ∘ f)^* = f^* ∘ g^*` for `f` flat,
-by the multiplicativity of the multiplicities (`pullbackMultiplicity_comp`). This is the
-functoriality of flat pullback of [Stacks, Section 42.14](https://stacks.math.columbia.edu/tag/02RA)
-and Fulton, *Intersection Theory*, §1.7. -/
+/-- Pullback of cycles is functorial along flat morphisms: $`(g \circ f)^* = f^* \circ g^*` for
+{lean}`f` flat, by the multiplicativity of the multiplicities ({name}`pullbackMultiplicity_comp`).
+This is the functoriality of flat pullback of [Stacks, Section
+42.14](https://stacks.math.columbia.edu/tag/02RA) and Fulton, _Intersection Theory_, §1.7. -/
 lemma pullback_comp [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y) [Flat f]
     (g : Y ⟶ Z) :
     pullback (R := R) (f ≫ g) = (pullback f).comp (pullback g) := by

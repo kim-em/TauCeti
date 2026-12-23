@@ -13,31 +13,34 @@ import TauCeti.AlgebraicGeometry.Morphisms.Finite.Local
 import TauCeti.AlgebraicGeometry.OrderOfVanishing.Norm
 import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of principal cycles and the norm
 
-Let `f : X ⟶ Y` be a proper dominant morphism of integral schemes, with `Y` locally of finite
-type over a field `k`, and with `X` and `Y` of the same dimension. Then `K(X)` is a finite
-extension of `K(Y)`, and for a nonzero rational function `r` on `X` the pushforward of its
-principal cycle along `f`, with residue-degree weights, is the principal cycle of its norm:
-`f_* div(r) = div(N_{K(X)/K(Y)}(r))`
-(`AlgebraicGeometry.Scheme.Hom.map_height_div_eq_div_norm`; Fulton, *Intersection Theory*,
+Let $`f : X \longrightarrow Y` be a proper dominant morphism of integral schemes, with $`Y` locally
+of finite type over a field $`k`, and with $`X` and $`Y` of the same dimension. Then $`K(X)` is a
+finite extension of $`K(Y)`, and for a nonzero rational function $`r` on $`X` the pushforward of its
+principal cycle along $`f`, with residue-degree weights, is the principal cycle of its norm:
+$`f_* \operatorname{div}(r) = \operatorname{div}(N_{K(X)/K(Y)}(r))`
+({forward}`AlgebraicGeometry.Scheme.Hom.map_height_div_eq_div_norm`; Fulton, _Intersection Theory_,
 Proposition 1.4(b)).
 
-Both sides are supported on the points of codimension one of `Y`, and at such a point `y` the
-identity is the order of a norm on an affine neighbourhood of `y` over which `f` is finite
-(`AlgebraicGeometry.Scheme.Hom.ord_norm_eq_finsum_of_isAffineOpen`); such a neighbourhood exists
-since the fibre over `y` is finite (Stacks, Tag 02UP).
+Both sides are supported on the points of codimension one of $`Y`, and at such a point $`y` the
+identity is the order of a norm on an affine neighbourhood of $`y` over which $`f` is finite
+({name}`AlgebraicGeometry.Scheme.Hom.ord_norm_eq_finsum_of_isAffineOpen`); such a neighbourhood
+exists since the fibre over $`y` is finite (Stacks, Tag 02UP).
 
 This is the identity that makes proper pushforward of cycles compatible with rational equivalence
-along generically finite morphisms. For `f` finite and `r = f^* s` pulled back from `Y`, the norm
-is `s ^ [K(X) : K(Y)]`, which recovers
-`AlgebraicGeometry.Scheme.Hom.map_height_div_functionFieldMap`.
+along generically finite morphisms. For $`f` finite and $`r = f^* s` pulled back from $`Y`, the norm
+is $`s^{[K(X) : K(Y)]}`, which recovers
+{name (scope := "TauCeti.AlgebraicGeometry.AlgebraicCycle.Principal.Degree")}`AlgebraicGeometry.Scheme.Hom.map_height_div_functionFieldMap`.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed. (1998), Proposition 1.4(b) and Appendix A.3.
+* W. Fulton, _Intersection Theory_, 2nd ed. (1998), Proposition 1.4(b) and Appendix A.3.
 * The Stacks Project, Section 42.20, [Tag 02S0](https://stacks.math.columbia.edu/tag/02S0)
   (rational equivalence and proper pushforward), and
   [Tag 02UP](https://stacks.math.columbia.edu/tag/02UP).
@@ -57,11 +60,11 @@ open TauCeti.AlgebraicGeometry.AlgebraicCycle (div)
 variable (k : Type u) [Field k] {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
   [Y.Over (Spec (.of k))] [LocallyOfFiniteType (Y ↘ Spec (.of k))]
 
-/-- **Pushforward of a principal cycle is the principal cycle of the norm** (Fulton, *Intersection
-Theory*, Proposition 1.4(b)). Let `f : X ⟶ Y` be a proper dominant morphism of integral schemes of
-the same dimension, with `Y` locally of finite type over a field. For a nonzero rational function
-`r` on `X`, the pushforward of `div r` with residue-degree weights is
-`div (N_{K(X)/K(Y)} r)`. -/
+/-- *Pushforward of a principal cycle is the principal cycle of the norm* (Fulton, *Intersection
+Theory*, Proposition 1.4(b)). Let $`f : X \longrightarrow Y` be a proper dominant morphism of
+integral schemes of the same dimension, with {lean}`Y` locally of finite type over a field. For a
+nonzero rational function {lean}`r` on {lean}`X`, the pushforward of $`\operatorname{div}(r)` with
+residue-degree weights is $`\operatorname{div}(N_{K(X)/K(Y)}(r))`. -/
 theorem map_height_div_eq_div_norm (f : X ⟶ Y) [IsProper f] [IsDominant f]
     (hdim : topologicalKrullDim X = topologicalKrullDim Y) (r : X.functionFieldˣ) :
     letI := f.functionFieldMap.hom.toAlgebra

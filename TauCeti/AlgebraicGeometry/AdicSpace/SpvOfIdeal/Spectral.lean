@@ -19,8 +19,8 @@ set_option doc.verso true
 
 *Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), Lemma 7.5(1).*
 
-Wedhorn gives $`\operatorname{Spv}(A, I)` the subspace topology of $`\operatorname{Spv}(A)` (§7.1, after (7.1.1)) and proves it
-spectral with the sets
+Wedhorn gives $`\operatorname{Spv}(A, I)` the subspace topology of $`\operatorname{Spv}(A)` (§7.1,
+after (7.1.1)) and proves it spectral with the sets
 
 ```
 Spv (A, I)(T/s) = { v ∈ Spv (A, I) | v(t) ≤ v(s) ≠ 0 for all t ∈ T },   I ⊆ √(T · A)
@@ -38,21 +38,21 @@ topology, which is the content of
 The proof is Wedhorn's, via the patch criterion
 {name}`TauCeti.spectralSpace_of_isClopen_generateFrom` (his Proposition 3.31). The compact witness
 topology it consumes is the one *coinduced along the retraction*
-$`r_I : \operatorname{Spv}(A) \to \operatorname{Spv}(A, I)` from the patch topology of $`\operatorname{Spv}(A)`. That choice is what makes the proof short: continuity of $`r_I` holds by
-construction, and compactness is then the image of the compact $`\operatorname{Spv}(A)_{\mathrm{cons}}` under a surjection.
-Wedhorn's step (iii) is still needed, but only as
+$`r_I : \operatorname{Spv}(A) \to \operatorname{Spv}(A, I)` from the patch topology of
+$`\operatorname{Spv}(A)`. That choice is what makes the proof short: continuity of $`r_I` holds by
+construction, and compactness is then the image of the compact
+$`\operatorname{Spv}(A)_{\mathrm{cons}}` under a surjection. Wedhorn's step (iii) is still needed,
+but only as
 {forward (full := TauCeti.ValuationSpectrum.restrictToIdealCodRestrict_preimage)}`restrictToIdealCodRestrict_preimage`,
-which turns clopen-ness of $`\operatorname{Spv}(A)(T/s)` in the patch of $`\operatorname{Spv}(A)` into clopen-ness of
-$`\operatorname{Spv}(A, I)(T/s)`
-in the witness topology.
+which turns clopen-ness of $`\operatorname{Spv}(A)(T/s)` in the patch of $`\operatorname{Spv}(A)`
+into clopen-ness of $`\operatorname{Spv}(A, I)(T/s)` in the witness topology.
 
 Wedhorn's step (i) — stability of the family under intersection — is *not* needed for spectrality:
-the subspace topology is
-{name (full := TopologicalSpace.induced)}`induced` of a
-{name (full := TopologicalSpace.generateFrom)}`generateFrom`, so {name}`induced_generateFrom_eq` reduces
-the basis condition to single subbasic opens, and the patch criterion absorbs finite intersections
-itself. It is needed for the _basis_ claim, and later for the spectral-map half of Lemma 7.5(2), so
-it is proved here all the same:
+the subspace topology is {name (full := TopologicalSpace.induced)}`induced` of a
+{name (full := TopologicalSpace.generateFrom)}`generateFrom`, so {name}`induced_generateFrom_eq`
+reduces the basis condition to single subbasic opens, and the patch criterion absorbs finite
+intersections itself. It is needed for the _basis_ claim, and later for the spectral-map half of
+Lemma 7.5(2), so it is proved here all the same:
 {name (full := TauCeti.ValuationSpectrum.basicOpenFinset_inter)}`basicOpenFinset_inter` supplies the
 identity in $`\operatorname{Spv}(A)`,
 {forward (full := TauCeti.ValuationSpectrum.IsAdmissible.mul)}`IsAdmissible.mul` keeps the product
@@ -60,21 +60,23 @@ pair admissible, and
 {forward (full := TauCeti.ValuationSpectrum.inter_mem_rationalFamily)}`inter_mem_rationalFamily`
 closes the family.
 
-Note that $`\operatorname{Spv}(A, I)` is _not_ pro-constructible in $`\operatorname{Spv}(A)` in general, so
-{name}`TauCeti.IsProConstructible.spectralSpace` cannot be used: that would give a spectral
-inclusion ({name}`TauCeti.IsProConstructible.isSpectralMap_subtypeVal`), which Wedhorn's Remark 7.6
-denies (formalised in the module {module}`TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.NotSpectral`,
+Note that $`\operatorname{Spv}(A, I)` is _not_ pro-constructible in $`\operatorname{Spv}(A)` in
+general, so {name}`TauCeti.IsProConstructible.spectralSpace` cannot be used: that would give a
+spectral inclusion ({name}`TauCeti.IsProConstructible.isSpectralMap_subtypeVal`), which Wedhorn's
+Remark 7.6 denies (formalised in the module
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.NotSpectral`,
 which builds on this one).
 
 ## Main definitions
 
-* {name}`TauCeti.ValuationSpectrum.basicOpenFinset` : Wedhorn's $`\operatorname{Spv}(A)(T/s)` for finite $`T`.
+* {name}`TauCeti.ValuationSpectrum.basicOpenFinset` : Wedhorn's $`\operatorname{Spv}(A)(T/s)` for
+  finite $`T`.
 * {forward}`TauCeti.ValuationSpectrum.IsAdmissible` : his condition $`I \subseteq \sqrt{T \cdot A}`
   on a numerator set.
 * {forward}`TauCeti.ValuationSpectrum.rationalFamily` : Wedhorn's family $`R`, which generates the
-  topology of $`\operatorname{Spv}(A, I)`. (Two things used in the proof are deliberately private: the compact
-  witness topology coinduced along $`r_I`, a device for the patch criterion rather than API, and the
-  cofinal branch lemma of step (ii), whose statement is specific to the case split.
+  topology of $`\operatorname{Spv}(A, I)`. (Two things used in the proof are deliberately private:
+  the compact witness topology coinduced along $`r_I`, a device for the patch criterion rather than
+  API, and the cofinal branch lemma of step (ii), whose statement is specific to the case split.
   {forward (full := TauCeti.ValuationSpectrum.exists_isAdmissible_basicOpenFinset)}`exists_isAdmissible_basicOpenFinset`
   below is the public neighbourhood interface that merges the two branches.)
 
@@ -88,8 +90,9 @@ which builds on this one).
   {forward (full := TauCeti.ValuationSpectrum.IsAdmissible.mul)}`IsAdmissible.mul` and
   {forward (full := TauCeti.ValuationSpectrum.inter_mem_rationalFamily)}`inter_mem_rationalFamily`.
 * {forward (full := TauCeti.ValuationSpectrum.exists_one_mem_basicOpenFinset_subset_of_characteristicSubgroup_eq_top)}`exists_one_mem_basicOpenFinset_subset_of_characteristicSubgroup_eq_top`:
-  the branch $`\Gamma_v = c\Gamma_v` of step (ii), for a finite numerator set: around a point with full
-  characteristic group, every $`\operatorname{Spv}(A)(T/s)` contains a rational open whose numerators include $`1`.
+  the branch $`\Gamma_v = c\Gamma_v` of step (ii), for a finite numerator set: around a point with
+  full characteristic group, every $`\operatorname{Spv}(A)(T/s)` contains a rational open whose
+  numerators include $`1`.
 * {forward}`TauCeti.ValuationSpectrum.exists_vle_one_mul_of_characteristicSubgroup_eq_top` : at a
   point with full characteristic group, every $`s` outside the support has a multiple $`d \cdot s`
   with $`v(d s) \ge 1`, still outside the support.
@@ -105,9 +108,9 @@ which builds on this one).
   {name (full := TauCeti.ValuationSpectrum.isCompact_basicOpenFinset)}`isCompact_basicOpenFinset`
   bounds.
 * {forward}`TauCeti.ValuationSpectrum.isProConstructible_val_preimage_setOfPred_forall_vle_one` :
-  the sub-unit locus of a set of ring elements is pro-constructible in $`\operatorname{Spv}(A, I)` — the form
-  Wedhorn's Theorem 7.35 consumes, proved from the rational family since the inclusion into $`\operatorname{Spv}(A)`
-  is not spectral.
+  the sub-unit locus of a set of ring elements is pro-constructible in $`\operatorname{Spv}(A, I)` —
+  the form Wedhorn's Theorem 7.35 consumes, proved from the rational family since the inclusion into
+  $`\operatorname{Spv}(A)` is not spectral.
 
 ## References
 
@@ -116,42 +119,48 @@ which builds on this one).
 ## Provenance
 
 The corresponding development in AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0),
-project [projects/AdicSpaces/](https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces), file
-[Adic spaces/SpvAITopology.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean), was consulted rather than
-copied, and this file departs from it in two ways. Two revisions are cited below, each for what was
-checked against it: branch [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces) at
+project [projects/AdicSpaces/][AINTLIB-project], file
+[Adic spaces/SpvAITopology.lean][AINTLIB-file], was consulted rather than copied, and this file
+departs from it in two ways. Two revisions are cited below, each for what was
+checked against it: branch [dev/adic-spaces][AINTLIB-dev] at
 [37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], the revision the spectrality material
 here was written against, and [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], the
 revision re-checked when Lemma 7.5(2) was added.
 
-First, AINTLIB equips $`\operatorname{Spv}(A, I)` with a _separate_ topology, [SpvAI.topology][AINTLIB-353], described there as
-strictly finer than the subspace topology. That reading of Remark 7.6 is not Wedhorn's: Remark 7.6
-says the inclusion is not a spectral _map_, whereas Wedhorn's step (ii) proves $`R` to be a basis of
-the subspace topology itself. AINTLIB proves only the trivial half, [SpvAI.topology_le_induced][AINTLIB-1673]; the
-converse is
+First, AINTLIB equips $`\operatorname{Spv}(A, I)` with a _separate_ topology,
+[SpvAI.topology][AINTLIB-353], described there as strictly finer than the subspace topology. That
+reading of Remark 7.6 is not Wedhorn's: Remark 7.6 says the inclusion is not a spectral _map_,
+whereas Wedhorn's step (ii) proves $`R` to be a basis of the subspace topology itself. AINTLIB
+proves only the trivial half, [SpvAI.topology\_le\_induced][AINTLIB-1673]; the converse is
 {forward (full := TauCeti.ValuationSpectrum.instTopologicalSpace_spvOfIdeal_eq_generateFrom)}`instTopologicalSpace_spvOfIdeal_eq_generateFrom`
 here, and the two topologies therefore agree.
 
 Second, AINTLIB's route to compactness and quasi-soberness goes through
-[SpvAI.retraction_continuous][AINTLIB-2baa76f-736]. At [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f] that
-theorem carries a proof, but it rests on [Spv.restrictIdeal_preimage_basicOpen_isOpen][AINTLIB-2baa76f-694] — openness of
-$`r_I^{-1}(\operatorname{Spv}(A)(f/s))` for an _arbitrary_ pair $`(f, s)` — which is a {lean}`sorry` there, as is
-[SpvAI.retraction_preimage_rationalSubset][AINTLIB-2baa76f-746]. Taking the witness topology coinduced along the
-retraction removes the need for continuity in the proof of 7.5(1), and quasi-soberness then comes
-from the patch criterion rather than from a transfer along the retraction. Continuity is proved
-below all the same, as Lemma 7.5(2) in its own right, and by a route that needs only the
-_admissible_ preimages already computed for 7.5(1) — never the general-$`(f, s)` statement.
+[SpvAI.retraction\_continuous][AINTLIB-2baa76f-736]. At
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f] that theorem carries a proof, but it
+rests on [Spv.restrictIdeal\_preimage\_basicOpen\_isOpen][AINTLIB-2baa76f-694] — openness of
+$`r_I^{-1}(\operatorname{Spv}(A)(f/s))` for an _arbitrary_ pair $`(f, s)` — which is a {lean}`sorry`
+there, as is [SpvAI.retraction\_preimage\_rationalSubset][AINTLIB-2baa76f-746]. Taking the
+witness topology coinduced along the retraction removes the need for continuity in the proof of
+7.5(1), and quasi-soberness then comes from the patch criterion rather than from a transfer along
+the retraction. Continuity is proved below all the same, as Lemma 7.5(2) in its own right, and by a
+route that needs only the _admissible_ preimages already computed for 7.5(1) — never the
+general-$`(f, s)` statement.
 
-The two branches of step (ii) below follow AINTLIB's [SpvAI.exists_rationalSubset_microbial][AINTLIB-215] and
-[SpvAI.exists_rationalSubset_cofinality][AINTLIB-291], which are proved there; they are restated against
-the characteristic group
-{name}`Valuation.characteristicSubgroup` being {lean}`⊤` and {name}`Valuation.CofinalValue` rather
-than {name}`Valuation.IsMicrobial`, and the cofinal
-branch takes one exponent per generator instead of a uniform one.
+The two branches of step (ii) below follow AINTLIB's
+[SpvAI.exists\_rationalSubset\_microbial][AINTLIB-215] and
+[SpvAI.exists\_rationalSubset\_cofinality][AINTLIB-291], which are proved there; they are restated
+against the characteristic group {name}`Valuation.characteristicSubgroup` being the top subgroup and
+{name}`Valuation.CofinalValue` rather than [IsMicrobial][AINTLIB-89], and the cofinal branch takes
+one exponent per generator instead of a uniform one.
 
 [AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-dev]: https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces
+[AINTLIB-project]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces
+[AINTLIB-file]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean
 [AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 [AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[AINTLIB-89]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/CharacteristicSubgroup.lean#L89
 [AINTLIB-215]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L215
 [AINTLIB-291]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L291
 [AINTLIB-353]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/SpvAITopology.lean#L353

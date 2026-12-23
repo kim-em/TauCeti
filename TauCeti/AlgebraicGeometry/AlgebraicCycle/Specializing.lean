@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.AlgebraicCycle.Basic
 import TauCeti.AlgebraicGeometry.ResidueDegree
 import TauCeti.Topology.KrullDimension.Basic
 
+set_option doc.verso true
+
 /-!
 # Composition of cycle pushforwards along specializing maps
 

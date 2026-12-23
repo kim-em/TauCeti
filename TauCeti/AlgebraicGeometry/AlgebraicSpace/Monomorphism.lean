@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.AlgebraicSpace.Basic
 import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 
+set_option doc.verso true
+
 /-!
 # Monomorphisms into the spectrum of a field
 

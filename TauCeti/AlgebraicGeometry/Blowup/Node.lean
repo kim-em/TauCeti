@@ -11,73 +11,81 @@ public import TauCeti.RingTheory.Node.Blowup
 public import TauCeti.AlgebraicGeometry.Scheme.Regular.LocalRing
 public import TauCeti.RingTheory.RegularLocalRing.Node.Basic
 import TauCeti.AlgebraicGeometry.Blowup.AwayFromCenter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The blowup of the node `xy = π²a` at its origin
+# The blowup of the node $`xy = \pi^2a` at its origin
 
-Let `π` be a nonzerodivisor of a commutative ring `R`, let `a ∈ R`, and put
-`A = R[x, y] ⧸ (xy - π²a)`. Let `I = (π, x, y)` be the ideal of the origin
-(`TauCeti.NodeAlgebra.originIdeal`). This file describes the blowup `Proj A[It]` of `Spec A`
-along `V(I)` as a scheme over `Spec R`:
+Let $`\pi` be a nonzerodivisor of a commutative ring $`R`, let $`a \in R`, and put
+$`A = R[x, y] / (xy - \pi^2a)`. Let $`I = (\pi, x, y)` be the ideal of the origin
+({name}`TauCeti.NodeAlgebra.originIdeal`). This file describes the blowup
+$`\operatorname{Proj} A[It]` of $`\operatorname{Spec} A` along $`V(I)` as a scheme over
+$`\operatorname{Spec} R`:
 
-* it is covered by three open charts, the `π`-chart `Spec R[u, v] ⧸ (uv - a)` and, for each
-  coordinate, the chart `Spec R[x, t] ⧸ (xt - π)`;
-* on the `π`-chart, the chart of the coordinate `xᵢ = π uᵢ` is the basic open `D(uᵢ)`, so the
-  part of the blowup outside the two coordinate charts is the closed subset `V(u, v)` of the
-  `π`-chart; the part of the blowup over `D(xᵢ)` lies in the chart of `xᵢ`;
+* it is covered by three open charts, the $`\pi`-chart $`\operatorname{Spec} R[u, v] / (uv - a)`
+  and, for each coordinate, the chart $`\operatorname{Spec} R[x, t] / (xt - \pi)`;
+* on the $`\pi`-chart, the chart of the coordinate $`x_i = \pi u_i` is the basic open $`D(u_i)`, so
+  the part of the blowup outside the two coordinate charts is the closed subset $`V(u, v)` of the
+  $`\pi`-chart; the part of the blowup over $`D(x_i)` lies in the chart of $`x_i`;
 * consequently its structure morphism is at worst nodal of relative dimension one over
-  `Spec R`, like `Spec A` itself.
+  $`\operatorname{Spec} R`, like $`\operatorname{Spec} A` itself.
 
-For `a = πⁿ` over a discrete valuation ring with uniformizer `π`, the coordinate charts are
-regular and the `π`-chart is regular exactly when `n ≤ 1`. Thus a single blowup of the origin
-turns the nodes `xy = π²` and `xy = π³` into regular schemes, while for `n ≥ 2` the blowup is
-still singular. More precisely, for `n ≥ 2` the blowup is singular at exactly one point: the
-origin `(π, u, v)` of the `π`-chart, a closed point of the blowup, near which the blowup is the
-node `uv = πⁿ` of thickness lowered by two. This is the local computation behind the resolution
-of nodal models of curves by repeatedly blowing up the remaining singular point.
+For $`a = \pi^n` over a discrete valuation ring with uniformizer $`\pi`, the coordinate charts are
+regular and the $`\pi`-chart is regular exactly when $`n \le 1`. Thus a single blowup of the origin
+turns the nodes $`xy = \pi^2` and $`xy = \pi^3` into regular schemes, while for $`n \ge 2` the
+blowup is still singular. More precisely, for $`n \ge 2` the blowup is singular at exactly one
+point: the origin $`(\pi, u, v)` of the $`\pi`-chart, a closed point of the blowup, near which the
+blowup is the node $`uv = \pi^n` of thickness lowered by two. This is the local computation behind
+the resolution of nodal models of curves by repeatedly blowing up the remaining singular point.
 
 ## Main definitions
 
-* `TauCeti.NodeAlgebra.blowupToSpec π a`: the structure morphism `Proj A[It] ⟶ Spec R` of the
-  blowup.
-* `TauCeti.NodeAlgebra.blowupBaseChartι`: the open immersion of the `π`-chart
-  `Spec R[u, v] ⧸ (uv - a)` into the blowup.
-* `TauCeti.NodeAlgebra.blowupCoordChartι`: the open immersion of the chart
-  `Spec R[x, t] ⧸ (xt - π)` of a coordinate `xᵢ` into the blowup.
-* `TauCeti.NodeAlgebra.blowupBaseChartOrigin`: for a local ring `R` and `a ∈ 𝔪_R`, the origin of
-  the `π`-chart, the image of the maximal ideal `(𝔪_R, u, v)`.
+* {forward_lean}`TauCeti.NodeAlgebra.blowupToSpec π a`: the structure morphism
+  $`\operatorname{Proj} A[It] \longrightarrow \operatorname{Spec} R` of the blowup.
+* {forward}`TauCeti.NodeAlgebra.blowupBaseChartι`: the open immersion of the $`\pi`-chart
+  $`\operatorname{Spec} R[u, v] / (uv - a)` into the blowup.
+* {forward}`TauCeti.NodeAlgebra.blowupCoordChartι`: the open immersion of the chart
+  $`\operatorname{Spec} R[x, t] / (xt - \pi)` of a coordinate $`x_i` into the blowup.
+* {forward}`TauCeti.NodeAlgebra.blowupBaseChartOrigin`: for a local ring $`R` and
+  $`a \in \mathfrak{m}_R`, the origin of the $`\pi`-chart, the image of the maximal ideal
+  $`(\mathfrak{m}_R, u, v)`.
 
 ## Main results
 
-* `TauCeti.NodeAlgebra.opensRange_blowupBaseChartι_sup_iSup_opensRange_blowupCoordChartι`: the
-  three charts cover the blowup.
-* `TauCeti.NodeAlgebra.blowupBaseChartι_blowupToSpec`,
-  `TauCeti.NodeAlgebra.blowupCoordChartι_blowupToSpec`: the charts are morphisms over `Spec R`.
-* `TauCeti.NodeAlgebra.preimage_basicOpen_coord_le_opensRange_blowupCoordChartι`: the part of the
-  blowup lying over `D(xᵢ)` is contained in the chart of `xᵢ`.
-* `TauCeti.NodeAlgebra.isProper_blowup`: the blowup is proper over `Spec A`.
-* `TauCeti.NodeAlgebra.isIso_morphismRestrict_iSup_basicOpen_coord`: the blowup is an isomorphism
-  over `D(x₀) ∪ D(x₁)`.
-* `TauCeti.NodeAlgebra.flat_blowup`, `TauCeti.NodeAlgebra.locallyOfFinitePresentation_blowup`,
-  `TauCeti.NodeAlgebra.pureRelativeDimension_blowup`: the blowup is flat, locally of finite
-  presentation and of pure relative dimension one over `Spec R`.
-* `TauCeti.NodeAlgebra.atWorstNodalOfRelativeDimensionOne_blowup`: the blowup remains a nodal
-  relative curve over `Spec R`.
-* `TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowup_iff`: over a discrete valuation ring,
-  for `a = πⁿ`, every local ring of the blowup is regular exactly when `n ≤ 1`.
-* `TauCeti.NodeAlgebra.blowupBaseChartι_preimage_opensRange_blowupCoordChartι`: the `π`-chart
-  meets the chart of `xᵢ` in the basic open set `D(xᵢ/π)`.
-* `TauCeti.NodeAlgebra.isClosed_singleton_blowupBaseChartOrigin`: the origin of the `π`-chart is
-  a closed point of the blowup.
-* `TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowup_iff_ne`: over a discrete valuation ring,
-  for `a = πⁿ` with `n ≥ 2`, the local ring of the blowup at a point is regular exactly when the
-  point is not the origin of the `π`-chart, where the local ring is that of `uv = πⁿ`
-  (`TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowupBaseChartOrigin_iff`).
+* {forward}`TauCeti.NodeAlgebra.opensRange_blowupBaseChartι_sup_iSup_opensRange_blowupCoordChartι`:
+  the three charts cover the blowup.
+* {forward}`TauCeti.NodeAlgebra.blowupBaseChartι_blowupToSpec`,
+  {forward}`TauCeti.NodeAlgebra.blowupCoordChartι_blowupToSpec`: the charts are morphisms over
+  $`\operatorname{Spec} R`.
+* {forward}`TauCeti.NodeAlgebra.preimage_basicOpen_coord_le_opensRange_blowupCoordChartι`: the part
+  of the blowup lying over $`D(x_i)` is contained in the chart of $`x_i`.
+* {forward}`TauCeti.NodeAlgebra.isProper_blowup`: the blowup is proper over
+  $`\operatorname{Spec} A`.
+* {forward}`TauCeti.NodeAlgebra.isIso_morphismRestrict_iSup_basicOpen_coord`: the blowup is an
+  isomorphism over $`D(x_0) \cup D(x_1)`.
+* {forward}`TauCeti.NodeAlgebra.flat_blowup`,
+  {forward}`TauCeti.NodeAlgebra.locallyOfFinitePresentation_blowup`,
+  {forward}`TauCeti.NodeAlgebra.pureRelativeDimension_blowup`: the blowup is flat, locally of finite
+  presentation and of pure relative dimension one over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.NodeAlgebra.atWorstNodalOfRelativeDimensionOne_blowup`: the blowup remains a
+  nodal relative curve over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowup_iff`: over a discrete valuation
+  ring, for $`a = \pi^n`, every local ring of the blowup is regular exactly when $`n \le 1`.
+* {forward}`TauCeti.NodeAlgebra.blowupBaseChartι_preimage_opensRange_blowupCoordChartι`: the
+  $`\pi`-chart meets the chart of $`x_i` in the basic open set $`D(x_i/\pi)`.
+* {forward}`TauCeti.NodeAlgebra.isClosed_singleton_blowupBaseChartOrigin`: the origin of the
+  $`\pi`-chart is a closed point of the blowup.
+* {forward}`TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowup_iff_ne`: over a discrete valuation
+  ring, for $`a = \pi^n` with $`n \ge 2`, the local ring of the blowup at a point is regular exactly
+  when the point is not the origin of the $`\pi`-chart, where the local ring is that of
+  $`uv = \pi^n` ({forward}`TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowupBaseChartOrigin_iff`).
 
 ## References
 
 * [The Stacks Project, Example 55.14.1](https://stacks.math.columbia.edu/tag/0CDC)
-* [The Stacks Project, Section *Blowing up*](https://stacks.math.columbia.edu/tag/01OF)
+* [The Stacks Project, Section _Blowing up_](https://stacks.math.columbia.edu/tag/01OF)
 -/
 
 public section
@@ -93,8 +101,11 @@ universe u
 variable {R : Type u} [CommRing R]
 
 variable (π a : R) in
-/-- The structure morphism `Proj A[It] ⟶ Spec A ⟶ Spec R` of the blowup of
-`A = R[x, y] ⧸ (xy - π²a)` along `I = (π, x, y)`, as a scheme over `Spec R`. -/
+/-- The structure morphism
+$`\operatorname{Proj} A[It] \longrightarrow \operatorname{Spec} A \longrightarrow \operatorname{Spec} R`
+of the blowup of $`A = R[x, y] / (xy - \pi^2a)` along $`I = (\pi, x, y)`, as a scheme over
+$`\operatorname{Spec} R`.
+-/
 def blowupToSpec : Proj (grade (originIdeal π (π ^ 2 * a))) ⟶ Spec (.of R) :=
   Proj.toSpecZero (grade (originIdeal π (π ^ 2 * a))) ≫
     Spec.map (gradeZeroEquiv (originIdeal π (π ^ 2 * a))).toCommRingCatIso.hom ≫
@@ -108,9 +119,10 @@ theorem blowupToSpec_def (π a : R) :
 
 variable {π : R} (a : R)
 
-/-- **The `π`-chart of the blowup of a node.** For a nonzerodivisor `π` of `R`, the open
-immersion `Spec R[u, v] ⧸ (uv - a) ⟶ Proj A[It]` into the blowup of `A = R[x, y] ⧸ (xy - π²a)`
-along `I = (π, x, y)`, with `u = x/π` and `v = y/π`. Its image is the standard open `D₊(π t)`. -/
+/-- *The {lean}`π`-chart of the blowup of a node.* For a nonzerodivisor {lean}`π` of {lean}`R`, the
+open immersion $`\operatorname{Spec} R[u, v] / (uv - a) \longrightarrow \operatorname{Proj} A[It]`
+into the blowup of $`A = R[x, y] / (xy - \pi^2a)` along $`I = (\pi, x, y)`, with $`u = x/\pi` and
+$`v = y/\pi`. Its image is the standard open $`D_+(\pi t)`. -/
 def blowupBaseChartι (hπ : π ∈ nonZeroDivisors R) :
     Spec (.of (NodeAlgebra R a)) ⟶ Proj (grade (originIdeal π (π ^ 2 * a))) :=
   Spec.map (RingEquiv.toCommRingCatIso (affineBlowupBaseEquiv a
@@ -121,15 +133,17 @@ instance (hπ : π ∈ nonZeroDivisors R) : IsOpenImmersion (blowupBaseChartι a
   rw [blowupBaseChartι]
   infer_instance
 
-/-- The `π`-chart of the blowup of the node is an open immersion onto the standard open
-`D₊(π t)`. -/
+/-- The {lean}`π`-chart of the blowup of the node is an open immersion onto the standard open
+$`D_+(\pi t)`. -/
 theorem opensRange_blowupBaseChartι (hπ : π ∈ nonZeroDivisors R) :
     (blowupBaseChartι a hπ).opensRange =
       Proj.basicOpen _ (monomialDegreeOne (algebraMap_mem_originIdeal π (π ^ 2 * a))) :=
   (Scheme.Hom.opensRange_comp_of_isIso _ _).trans (opensRange_affineBlowupι _ _)
 
-/-- The `π`-chart of the blowup of the node is a morphism over `Spec R`: followed by the
-structure map `Proj A[It] ⟶ Spec A ⟶ Spec R`, it is the structure map of `R[u, v] ⧸ (uv - a)`. -/
+/-- The {lean}`π`-chart of the blowup of the node is a morphism over $`\operatorname{Spec} R`:
+followed by the structure map
+$`\operatorname{Proj} A[It] \longrightarrow \operatorname{Spec} A \longrightarrow \operatorname{Spec} R`,
+it is the structure map of $`R[u, v] / (uv - a)`. -/
 @[reassoc (attr := simp)]
 theorem blowupBaseChartι_blowupToSpec (hπ : π ∈ nonZeroDivisors R) :
     blowupBaseChartι a hπ ≫ blowupToSpec π a =
@@ -140,10 +154,11 @@ theorem blowupBaseChartι_blowupToSpec (hπ : π ∈ nonZeroDivisors R) :
   ext r
   simp [← IsScalarTower.algebraMap_apply]
 
-/-- **The coordinate charts of the blowup of a node.** For a nonzerodivisor `π` of `R`, the open
-immersion `Spec R[x, t] ⧸ (xt - π) ⟶ Proj A[It]` into the blowup of
-`A = R[x₀, x₁] ⧸ (x₀x₁ - π²a)` along `I = (π, x₀, x₁)`, with `x = xᵢ` and `t = π/xᵢ`. Its image
-is the standard open `D₊(xᵢ t)`. -/
+/-- *The coordinate charts of the blowup of a node.* For a nonzerodivisor {lean}`π` of {lean}`R`,
+the open immersion
+$`\operatorname{Spec} R[x, t] / (xt - \pi) \longrightarrow \operatorname{Proj} A[It]` into the
+blowup of $`A = R[x_0, x_1] / (x_0x_1 - \pi^2a)` along $`I = (\pi, x_0, x_1)`, with $`x = x_i` and
+$`t = \pi/x_i`. Its image is the standard open $`D_+(x_i t)`. -/
 def blowupCoordChartι (i : Fin 2) (hπ : π ∈ nonZeroDivisors R) :
     Spec (.of (NodeAlgebra R π)) ⟶ Proj (grade (originIdeal π (π ^ 2 * a))) :=
   Spec.map (RingEquiv.toCommRingCatIso (affineBlowupCoordEquiv a i
@@ -155,16 +170,17 @@ instance (i : Fin 2) (hπ : π ∈ nonZeroDivisors R) :
   rw [blowupCoordChartι]
   infer_instance
 
-/-- The chart of the coordinate `xᵢ` of the blowup of the node is an open immersion onto the
-standard open `D₊(xᵢ t)`. -/
+/-- The chart of the coordinate $`x_i` of the blowup of the node is an open immersion onto the
+standard open $`D_+(x_i t)`. -/
 theorem opensRange_blowupCoordChartι (i : Fin 2) (hπ : π ∈ nonZeroDivisors R) :
     (blowupCoordChartι a i hπ).opensRange =
       Proj.basicOpen _ (monomialDegreeOne (coord_mem_originIdeal π (π ^ 2 * a) i)) :=
   (Scheme.Hom.opensRange_comp_of_isIso _ _).trans (opensRange_affineBlowupι _ _)
 
-/-- The chart of a coordinate of the blowup of the node is a morphism over `Spec R`: followed by
-the structure map `Proj A[It] ⟶ Spec A ⟶ Spec R`, it is the structure map of
-`R[x, t] ⧸ (xt - π)`. -/
+/-- The chart of a coordinate of the blowup of the node is a morphism over $`\operatorname{Spec} R`:
+followed by the structure map
+$`\operatorname{Proj} A[It] \longrightarrow \operatorname{Spec} A \longrightarrow \operatorname{Spec} R`,
+it is the structure map of $`R[x, t] / (xt - \pi)`. -/
 @[reassoc (attr := simp)]
 theorem blowupCoordChartι_blowupToSpec (i : Fin 2) (hπ : π ∈ nonZeroDivisors R) :
     blowupCoordChartι a i hπ ≫ blowupToSpec π a =
@@ -175,9 +191,10 @@ theorem blowupCoordChartι_blowupToSpec (i : Fin 2) (hπ : π ∈ nonZeroDivisor
   ext r
   simp [← IsScalarTower.algebraMap_apply]
 
-/-- **The blowup over `D(xᵢ)` lies in the chart of `xᵢ`.** For a nonzerodivisor `π` of `R`, the
-inverse image in the blowup `Proj A[It]` of `A = R[x₀, x₁] ⧸ (x₀x₁ - π²a)` of the basic open
-`D(xᵢ)` of `Spec A` is contained in the chart `Spec R[x, t] ⧸ (xt - π)` of `xᵢ`. -/
+/-- *The blowup over $`D(x_i)` lies in the chart of $`x_i`.* For a nonzerodivisor {lean}`π` of
+{lean}`R`, the inverse image in the blowup $`\operatorname{Proj} A[It]` of
+$`A = R[x_0, x_1] / (x_0x_1 - \pi^2a)` of the basic open $`D(x_i)` of $`\operatorname{Spec} A` is
+contained in the chart $`\operatorname{Spec} R[x, t] / (xt - \pi)` of $`x_i`. -/
 theorem preimage_basicOpen_coord_le_opensRange_blowupCoordChartι (i : Fin 2)
     (hπ : π ∈ nonZeroDivisors R) :
     (Proj.toSpecZero (grade (originIdeal π (π ^ 2 * a))) ≫
@@ -190,8 +207,9 @@ theorem preimage_basicOpen_coord_le_opensRange_blowupCoordChartι (i : Fin 2)
   exact Scheme.Hom.image_le_opensRange _ _
 
 variable (π) in
-/-- **The blowup of a node is proper.** The morphism `Proj A[It] ⟶ Spec A` from the blowup of
-`A = R[x, y] ⧸ (xy - b)` along `I = (π, x, y)` is proper. -/
+/-- *The blowup of a node is proper.* The morphism
+$`\operatorname{Proj} A[It] \longrightarrow \operatorname{Spec} A` from the blowup of
+$`A = R[x, y] / (xy - b)` along $`I = (\pi, x, y)` is proper. -/
 theorem isProper_blowup (b : R) :
     IsProper (Proj.toSpecZero (grade (originIdeal π b)) ≫
       Spec.map (gradeZeroEquiv (originIdeal π b)).toCommRingCatIso.hom) :=
@@ -199,9 +217,10 @@ theorem isProper_blowup (b : R) :
     rw [originIdeal_def]; exact Submodule.fg_span (Set.toFinite _)
 
 variable (π) in
-/-- **The blowup of a node is an isomorphism away from its center.** The morphism
-`Proj A[It] ⟶ Spec A` from the blowup of `A = R[x₀, x₁] ⧸ (x₀x₁ - b)` along `I = (π, x₀, x₁)`
-is an isomorphism over the open `D(x₀) ∪ D(x₁)`, which is disjoint from `V(I)`. -/
+/-- *The blowup of a node is an isomorphism away from its center.* The morphism
+$`\operatorname{Proj} A[It] \longrightarrow \operatorname{Spec} A` from the blowup of
+$`A = R[x_0, x_1] / (x_0x_1 - b)` along $`I = (\pi, x_0, x_1)` is an isomorphism over the open
+$`D(x_0) \cup D(x_1)`, which is disjoint from $`V(I)`. -/
 theorem isIso_morphismRestrict_iSup_basicOpen_coord (b : R) :
     IsIso ((Proj.toSpecZero (grade (originIdeal π b)) ≫
       Spec.map (gradeZeroEquiv (originIdeal π b)).toCommRingCatIso.hom) ∣_
@@ -213,7 +232,7 @@ theorem isIso_morphismRestrict_iSup_basicOpen_coord (b : R) :
 
 /-! ### The open cover by the three charts -/
 
-/-- The generators `π, x₀, x₁` of `originIdeal`, indexed by `Option (Fin 2)`. -/
+/-- The generators $`\pi, x_0, x_1` of {name}`originIdeal`, indexed by {lean}`Option (Fin 2)`. -/
 private def originGenerator (π a : R) (j : Option (Fin 2)) : NodeAlgebra R a :=
   j.elim (algebraMap R _ π) (coord a)
 
@@ -224,9 +243,10 @@ private theorem span_range_originGenerator (π a : R) :
   ext z
   simp [originGenerator, Option.exists, Fin.exists_fin_two, eq_comm]
 
-/-- **The charts cover the blowup of a node.** For a nonzerodivisor `π` of `R`, the blowup of
-`A = R[x₀, x₁] ⧸ (x₀x₁ - π²a)` along `I = (π, x₀, x₁)` is covered by the `π`-chart
-`Spec R[u, v] ⧸ (uv - a)` and the charts `Spec R[x, t] ⧸ (xt - π)` of the two coordinates. -/
+/-- *The charts cover the blowup of a node.* For a nonzerodivisor {lean}`π` of {lean}`R`, the blowup
+of $`A = R[x_0, x_1] / (x_0x_1 - \pi^2a)` along $`I = (\pi, x_0, x_1)` is covered by the
+{lean}`π`-chart $`\operatorname{Spec} R[u, v] / (uv - a)` and the charts
+$`\operatorname{Spec} R[x, t] / (xt - \pi)` of the two coordinates. -/
 theorem opensRange_blowupBaseChartι_sup_iSup_opensRange_blowupCoordChartι
     (hπ : π ∈ nonZeroDivisors R) :
     (blowupBaseChartι a hπ).opensRange ⊔ ⨆ i, (blowupCoordChartι a i hπ).opensRange = ⊤ := by
@@ -236,17 +256,17 @@ theorem opensRange_blowupBaseChartι_sup_iSup_opensRange_blowupCoordChartι
   simp_rw [opensRange_blowupCoordChartι]
   exact h
 
-/-- Every point of the blowup of a node lies in the `π`-chart or in a coordinate chart. -/
+/-- Every point of the blowup of a node lies in the {lean}`π`-chart or in a coordinate chart. -/
 private theorem mem_opensRange_blowupBaseChartι_sup_iSup (hπ : π ∈ nonZeroDivisors R)
     (x : Proj (grade (originIdeal π (π ^ 2 * a)))) :
     x ∈ (blowupBaseChartι a hπ).opensRange ⊔ ⨆ i, (blowupCoordChartι a i hπ).opensRange := by
   rw [opensRange_blowupBaseChartι_sup_iSup_opensRange_blowupCoordChartι]
   trivial
 
-/-- **The `π`-chart meets a coordinate chart where the coordinate is invertible.** For a
-nonzerodivisor `π` of `R`, the inverse image in the `π`-chart `Spec R[u, v] ⧸ (uv - a)` of the
-chart of the coordinate `xᵢ` of the blowup of `R[x₀, x₁] ⧸ (x₀x₁ - π²a)` is the basic open set
-`D(uᵢ)` of `uᵢ = xᵢ/π`. -/
+/-- *The {lean}`π`-chart meets a coordinate chart where the coordinate is invertible.* For a
+nonzerodivisor {lean}`π` of {lean}`R`, the inverse image in the {lean}`π`-chart
+$`\operatorname{Spec} R[u, v] / (uv - a)` of the chart of the coordinate $`x_i` of the blowup of
+$`R[x_0, x_1] / (x_0x_1 - \pi^2a)` is the basic open set $`D(u_i)` of $`u_i = x_i/\pi`. -/
 theorem blowupBaseChartι_preimage_opensRange_blowupCoordChartι (i : Fin 2)
     (hπ : π ∈ nonZeroDivisors R) :
     blowupBaseChartι a hπ ⁻¹ᵁ (blowupCoordChartι a i hπ).opensRange =
@@ -264,8 +284,8 @@ theorem blowupBaseChartι_preimage_opensRange_blowupCoordChartι (i : Fin 2)
   ext1
   rw [coe_affineBlowupBaseEquiv_coord]
 
-/-- The open cover of the blowup of the node by the `π`-chart (index `none`) and the charts of the
-two coordinates (index `some i`). -/
+/-- The open cover of the blowup of the node by the {lean}`π`-chart (index {name}`none`) and the
+charts of the two coordinates (index {forward_lean}`some i`). -/
 private def blowupOpenCover (hπ : π ∈ nonZeroDivisors R) :
     (Proj (grade (originIdeal π (π ^ 2 * a)))).OpenCover :=
   .mkOfCovers (Option (Fin 2)) (fun j ↦ Spec (.of (NodeAlgebra R (j.elim a fun _ ↦ π))))
@@ -282,8 +302,9 @@ private def blowupOpenCover (hπ : π ∈ nonZeroDivisors R) :
       | none => inferInstanceAs (IsOpenImmersion (blowupBaseChartι a hπ))
       | some i => inferInstanceAs (IsOpenImmersion (blowupCoordChartι a i hπ)))
 
-/-- Each chart of `blowupOpenCover`, followed by the structure map `Proj A[It] ⟶ Spec R`, is the
-structure map of the corresponding node algebra over `R`. -/
+/-- Each chart of {name}`blowupOpenCover`, followed by the structure map
+$`\operatorname{Proj} A[It] \longrightarrow \operatorname{Spec} R`, is the structure map of the
+corresponding node algebra over {lean}`R`. -/
 private theorem blowupOpenCover_f_blowupToSpec (hπ : π ∈ nonZeroDivisors R) (j : Option (Fin 2)) :
     (blowupOpenCover a hπ).f j ≫ blowupToSpec π a =
       Spec.map (CommRingCat.ofHom (algebraMap R (NodeAlgebra R (j.elim a fun _ ↦ π)))) := by
@@ -291,18 +312,19 @@ private theorem blowupOpenCover_f_blowupToSpec (hπ : π ∈ nonZeroDivisors R) 
   | none => exact blowupBaseChartι_blowupToSpec a hπ
   | some i => exact blowupCoordChartι_blowupToSpec a i hπ
 
-/-! ### The origin of the `π`-chart -/
+/-! ### The origin of the $`\pi`-chart -/
 
 section Origin
 
 variable [IsLocalRing R] {a}
 
-/-- **The origin of the `π`-chart of the blowup of a node.** For a nonzerodivisor `π` and `a` in
-the maximal ideal `𝔪_R` of the local ring `R`, the point of the blowup of
-`R[x, y] ⧸ (xy - π²a)` along `(π, x, y)` at which the `π`-chart `Spec R[u, v] ⧸ (uv - a)` has
-its origin: the image of the maximal ideal `(𝔪_R, u, v)`. For `a = πⁿ` with `n ≥ 2` over a
-discrete valuation ring, it is the only singular point of the blowup
-(`TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowup_iff_ne`). -/
+/-- *The origin of the {lean}`π`-chart of the blowup of a node.* For a nonzerodivisor {lean}`π` and
+{lean}`a` in the maximal ideal $`\mathfrak{m}_R` of the local ring {lean}`R`, the point of the
+blowup of $`R[x, y] / (xy - \pi^2a)` along $`(\pi, x, y)` at which the {lean}`π`-chart
+$`\operatorname{Spec} R[u, v] / (uv - a)` has its origin: the image of the maximal ideal
+$`(\mathfrak{m}_R, u, v)`. For $`a = \pi^n` with $`n \ge 2` over a discrete valuation ring, it is
+the only singular point of the blowup
+({forward}`TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowup_iff_ne`). -/
 def blowupBaseChartOrigin (hπ : π ∈ nonZeroDivisors R) (ha : a ∈ IsLocalRing.maximalIdeal R) :
     Proj (grade (originIdeal π (π ^ 2 * a))) :=
   blowupBaseChartι a hπ ⟨((IsLocalRing.maximalIdeal R).comap
@@ -310,7 +332,8 @@ def blowupBaseChartOrigin (hπ : π ∈ nonZeroDivisors R) (ha : a ∈ IsLocalRi
         (NodeAlgebra.mk a : MvPolynomial (Fin 2) R →+* NodeAlgebra R a),
     (isMaximal_map_quotient_X_mul_X_sub_C ha).isPrime⟩
 
-/-- The origin of the `π`-chart is the image under the `π`-chart of the prime `(𝔪_R, u, v)`. -/
+/-- The origin of the {lean}`π`-chart is the image under the {lean}`π`-chart of the prime
+$`(\mathfrak{m}_R, u, v)`. -/
 theorem blowupBaseChartOrigin_def (hπ : π ∈ nonZeroDivisors R)
     (ha : a ∈ IsLocalRing.maximalIdeal R) :
     blowupBaseChartOrigin hπ ha = blowupBaseChartι a hπ ⟨((IsLocalRing.maximalIdeal R).comap
@@ -319,8 +342,9 @@ theorem blowupBaseChartOrigin_def (hπ : π ∈ nonZeroDivisors R)
     (isMaximal_map_quotient_X_mul_X_sub_C ha).isPrime⟩ :=
   (rfl)
 
-/-- The origin of the `π`-chart does not lie in the chart of either coordinate: there both
-coordinates of the `π`-chart vanish, while the coordinate charts are where they are invertible. -/
+/-- The origin of the {lean}`π`-chart does not lie in the chart of either coordinate: there both
+coordinates of the {lean}`π`-chart vanish, while the coordinate charts are where they are
+invertible. -/
 theorem blowupBaseChartOrigin_notMem_opensRange_blowupCoordChartι (hπ : π ∈ nonZeroDivisors R)
     (ha : a ∈ IsLocalRing.maximalIdeal R) (i : Fin 2) :
     blowupBaseChartOrigin hπ ha ∉ (blowupCoordChartι a i hπ).opensRange := by
@@ -331,7 +355,7 @@ theorem blowupBaseChartOrigin_notMem_opensRange_blowupCoordChartι (hπ : π ∈
   rw [← mk_X]
   exact mem_map_of_mem _ (by simp)
 
-/-- **The origin of the `π`-chart is a closed point of the blowup.** -/
+/-- *The origin of the {lean}`π`-chart is a closed point of the blowup.* -/
 theorem isClosed_singleton_blowupBaseChartOrigin (hπ : π ∈ nonZeroDivisors R)
     (ha : a ∈ IsLocalRing.maximalIdeal R) :
     IsClosed {blowupBaseChartOrigin hπ ha} := by
@@ -351,10 +375,10 @@ theorem isClosed_singleton_blowupBaseChartOrigin (hπ : π ∈ nonZeroDivisors R
 
 end Origin
 
-/-! ### The blowup as a relative curve over `Spec R` -/
+/-! ### The blowup as a relative curve over $`\operatorname{Spec} R` -/
 
-/-- **The blowup of a node is flat.** For a nonzerodivisor `π` of `R`, the blowup of
-`R[x, y] ⧸ (xy - π²a)` along `(π, x, y)` is flat over `Spec R`. -/
+/-- *The blowup of a node is flat.* For a nonzerodivisor {lean}`π` of {lean}`R`, the blowup of
+$`R[x, y] / (xy - \pi^2a)` along $`(\pi, x, y)` is flat over $`\operatorname{Spec} R`. -/
 theorem flat_blowup (hπ : π ∈ nonZeroDivisors R) :
     Flat (blowupToSpec π a) := by
   -- Instance search does not infer the ring-hom property `Q` in `HasRingHomProperty @Flat Q`, so
@@ -364,9 +388,9 @@ theorem flat_blowup (hπ : π ∈ nonZeroDivisors R) :
   rw [blowupOpenCover_f_blowupToSpec a hπ j]
   exact flat_spec _
 
-/-- **The blowup of a node is locally of finite presentation.** For a nonzerodivisor `π` of `R`,
-the blowup of `R[x, y] ⧸ (xy - π²a)` along `(π, x, y)` is locally of finite presentation over
-`Spec R`. -/
+/-- *The blowup of a node is locally of finite presentation.* For a nonzerodivisor {lean}`π` of
+{lean}`R`, the blowup of $`R[x, y] / (xy - \pi^2a)` along $`(\pi, x, y)` is locally of finite
+presentation over $`\operatorname{Spec} R`. -/
 theorem locallyOfFinitePresentation_blowup (hπ : π ∈ nonZeroDivisors R) :
     LocallyOfFinitePresentation (blowupToSpec π a) := by
   -- Instance search does not infer the ring-hom property `Q` in
@@ -378,9 +402,9 @@ theorem locallyOfFinitePresentation_blowup (hπ : π ∈ nonZeroDivisors R) :
   rw [blowupOpenCover_f_blowupToSpec a hπ j]
   exact locallyOfFinitePresentation_SpecMap_algebraMap _ _
 
-/-- **The blowup of a node has pure relative dimension one.** For a nonzerodivisor `π` of `R`,
-every fibre of the blowup of `R[x, y] ⧸ (xy - π²a)` along `(π, x, y)` over `Spec R` is a curve
-all of whose irreducible components are one-dimensional. -/
+/-- *The blowup of a node has pure relative dimension one.* For a nonzerodivisor {lean}`π` of
+{lean}`R`, every fibre of the blowup of $`R[x, y] / (xy - \pi^2a)` along $`(\pi, x, y)` over
+$`\operatorname{Spec} R` is a curve all of whose irreducible components are one-dimensional. -/
 theorem pureRelativeDimension_blowup (hπ : π ∈ nonZeroDivisors R) :
     PureRelativeDimension 1 (blowupToSpec π a) := by
   have := locallyOfFinitePresentation_blowup a hπ
@@ -389,9 +413,9 @@ theorem pureRelativeDimension_blowup (hπ : π ∈ nonZeroDivisors R) :
   rw [blowupOpenCover_f_blowupToSpec a hπ j]
   exact pureRelativeDimension_spec _
 
-/-- Blowing up the origin of `xy = π²a` preserves nodality over the base. This holds for
-any nonzerodivisor `π` in a commutative ring: the three charts are the nodal relative curves
-`uv = a` and `xt = π`. -/
+/-- Blowing up the origin of $`xy = \pi^2a` preserves nodality over the base. This holds for
+any nonzerodivisor {lean}`π` in a commutative ring: the three charts are the nodal relative curves
+$`uv = a` and $`xt = \pi`. -/
 theorem atWorstNodalOfRelativeDimensionOne_blowup (hπ : π ∈ nonZeroDivisors R) :
     AtWorstNodalOfRelativeDimensionOne (blowupToSpec π a) := by
   refine IsZariskiLocalAtSource.of_openCover (blowupOpenCover a hπ) fun j ↦ ?_
@@ -400,8 +424,9 @@ theorem atWorstNodalOfRelativeDimensionOne_blowup (hπ : π ∈ nonZeroDivisors 
 
 /-! ### Regularity of the blowup over a discrete valuation ring -/
 
-/-- Over a discrete valuation ring with uniformizer `π`, the blowup of `R[x, y] ⧸ (xy - π²a)` is
-regular along its coordinate charts `Spec R[x, t] ⧸ (xt - π)`. -/
+/-- Over a discrete valuation ring with uniformizer {lean}`π`, the blowup of
+$`R[x, y] / (xy - \pi^2a)` is regular along its coordinate charts
+$`\operatorname{Spec} R[x, t] / (xt - \pi)`. -/
 private theorem isRegularLocalRing_stalk_blowupCoordChartι [IsDomain R]
     [IsDiscreteValuationRing R] (hπ : Irreducible π) (hπ0 : π ∈ nonZeroDivisors R) (i : Fin 2)
     (y : Spec (.of (NodeAlgebra R π))) :
@@ -412,9 +437,9 @@ private theorem isRegularLocalRing_stalk_blowupCoordChartι [IsDomain R]
     rwa [pow_one] at h1
   exact (isRegularLocalRing_stalk_iff_of_isOpenImmersion _ y).mpr inferInstance
 
-/-- **One blowup resolves a node of thickness two or three.** For a uniformizer `π` of a discrete
-valuation ring `R`, every local ring of the blowup of `R[x, y] ⧸ (xy - πⁿ⁺²)` along `(π, x, y)` is
-regular exactly when `n ≤ 1`. -/
+/-- *One blowup resolves a node of thickness two or three.* For a uniformizer {lean}`π` of a
+discrete valuation ring {lean}`R`, every local ring of the blowup of $`R[x, y] / (xy - \pi^{n+2})`
+along $`(\pi, x, y)` is regular exactly when $`n \le 1`. -/
 theorem isRegularLocalRing_stalk_blowup_iff (n : ℕ) [IsDomain R] [IsDiscreteValuationRing R]
     (hπ : Irreducible π) :
     (∀ x : Proj (grade (originIdeal π (π ^ (n + 2)))),
@@ -437,10 +462,10 @@ section IsDiscreteValuationRing
 
 variable [IsDomain R] [IsDiscreteValuationRing R]
 
-/-- **The blowup of `xy = πⁿ⁺²` is regular away from the origin of its `π`-chart.** For a
-uniformizer `π` of a discrete valuation ring `R` and `n ≠ 0`, every local ring of the blowup of
-`R[x, y] ⧸ (xy - π²πⁿ)` along `(π, x, y)` at a point other than the origin of the `π`-chart
-`Spec R[u, v] ⧸ (uv - πⁿ)` is regular. -/
+/-- *The blowup of $`xy = \pi^{n+2}` is regular away from the origin of its {lean}`π`-chart.* For a
+uniformizer {lean}`π` of a discrete valuation ring {lean}`R` and $`n \ne 0`, every local ring of the
+blowup of $`R[x, y] / (xy - \pi^2\pi^n)` along $`(\pi, x, y)` at a point other than the origin of
+the {lean}`π`-chart $`\operatorname{Spec} R[u, v] / (uv - \pi^n)` is regular. -/
 theorem isRegularLocalRing_stalk_blowup_of_ne (hπ : Irreducible π) {n : ℕ}
     {hπ0 : π ∈ nonZeroDivisors R} {ha : π ^ n ∈ IsLocalRing.maximalIdeal R}
     {x : Proj (grade (originIdeal π (π ^ 2 * π ^ n)))} (hx : x ≠ blowupBaseChartOrigin hπ0 ha) :
@@ -459,10 +484,11 @@ theorem isRegularLocalRing_stalk_blowup_of_ne (hπ : Irreducible π) {n : ℕ}
   · obtain ⟨i, y, rfl⟩ := TopologicalSpace.Opens.mem_iSup.mp hx'
     exact isRegularLocalRing_stalk_blowupCoordChartι _ hπ hπ0 i y
 
-/-- **The blowup of `xy = πⁿ⁺²` at the origin of its `π`-chart is the node of thickness `n`.**
-For a uniformizer `π` of a discrete valuation ring `R`, the local ring of the blowup of
-`R[x, y] ⧸ (xy - π²πⁿ)` along `(π, x, y)` at the origin of the `π`-chart is that of
-`R[u, v] ⧸ (uv - πⁿ)` at `(π, u, v)`, so it is regular exactly when `n = 1`. -/
+/-- *The blowup of $`xy = \pi^{n+2}` at the origin of its {lean}`π`-chart is the node of thickness
+{lean}`n`.* For a uniformizer {lean}`π` of a discrete valuation ring {lean}`R`, the local ring of
+the blowup of $`R[x, y] / (xy - \pi^2\pi^n)` along $`(\pi, x, y)` at the origin of the
+{lean}`π`-chart is that of $`R[u, v] / (uv - \pi^n)` at $`(\pi, u, v)`, so it is regular exactly
+when $`n = 1`. -/
 theorem isRegularLocalRing_stalk_blowupBaseChartOrigin_iff (hπ : Irreducible π) {n : ℕ}
     (hπ0 : π ∈ nonZeroDivisors R) (ha : π ^ n ∈ IsLocalRing.maximalIdeal R) :
     IsRegularLocalRing ((Proj (grade (originIdeal π (π ^ 2 * π ^ n)))).presheaf.stalk
@@ -472,11 +498,11 @@ theorem isRegularLocalRing_stalk_blowupBaseChartOrigin_iff (hπ : Irreducible π
   exact (isRegularLocalRing_stalk_iff_of_isOpenImmersion (blowupBaseChartι (π ^ n) hπ0) _).trans
     (isRegularLocalRing_stalk_Spec_iff (.of (NodeAlgebra R (π ^ n))) ⟨_, this⟩)
 
-/-- **The singular locus of the blowup of `xy = πⁿ⁺²` for `n ≥ 2` is one closed point.** For a
-uniformizer `π` of a discrete valuation ring `R` and `n ≥ 2`, the local ring of the blowup of
-`R[x, y] ⧸ (xy - π²πⁿ)` along `(π, x, y)` at a point is regular exactly when the point is not the
-origin of the `π`-chart, a closed point (`isClosed_singleton_blowupBaseChartOrigin`) at which
-the blowup is the node `uv = πⁿ`. -/
+/-- *The singular locus of the blowup of $`xy = \pi^{n+2}` for $`n \ge 2` is one closed point.* For
+a uniformizer {lean}`π` of a discrete valuation ring {lean}`R` and $`n \ge 2`, the local ring of the
+blowup of $`R[x, y] / (xy - \pi^2\pi^n)` along $`(\pi, x, y)` at a point is regular exactly when the
+point is not the origin of the {lean}`π`-chart, a closed point
+({name}`isClosed_singleton_blowupBaseChartOrigin`) at which the blowup is the node $`uv = \pi^n`. -/
 theorem isRegularLocalRing_stalk_blowup_iff_ne (hπ : Irreducible π) {n : ℕ} (hn : 2 ≤ n)
     (hπ0 : π ∈ nonZeroDivisors R) (ha : π ^ n ∈ IsLocalRing.maximalIdeal R)
     (x : Proj (grade (originIdeal π (π ^ 2 * π ^ n)))) :

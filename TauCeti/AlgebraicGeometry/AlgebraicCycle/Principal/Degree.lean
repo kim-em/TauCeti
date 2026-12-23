@@ -15,19 +15,25 @@ import TauCeti.AlgebraicGeometry.AlgebraicCycle.Principal.Norm
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Degree
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.EulerCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree of principal cycles
 
-`Scheme.Hom.map_height_div_functionFieldMap`: along a finite dominant morphism `g : X ⟶ Y` of
-integral schemes over a field, `g_* div(g^* r) = [K(X) : K(Y)] div r`. This is the case of a
-pulled-back function of `Scheme.Hom.map_height_div_eq_div_norm`, whose norm is
-`r ^ [K(X) : K(Y)]`. It reduces `AlgebraicCycle.degree_div` to the Weil divisor case on the
-normalization.
+{forward (full := AlgebraicGeometry.Scheme.Hom.map_height_div_functionFieldMap)}`Scheme.Hom.map_height_div_functionFieldMap`:
+along a finite dominant morphism $`g : X \longrightarrow Y` of integral schemes over a field,
+$`g_* \operatorname{div}(g^* r) = [K(X) : K(Y)] \operatorname{div} r`. This is the case of a
+pulled-back function of
+{name (full := AlgebraicGeometry.Scheme.Hom.map_height_div_eq_div_norm)}`Scheme.Hom.map_height_div_eq_div_norm`,
+whose norm is $`r^{[K(X) : K(Y)]}`. It reduces
+{forward (full := TauCeti.AlgebraicGeometry.AlgebraicCycle.degree_div)}`AlgebraicCycle.degree_div`
+to the Weil divisor case on the normalization.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed. (1998), Proposition 1.4 and Theorem 1.4.
+* W. Fulton, _Intersection Theory_, 2nd ed. (1998), Proposition 1.4 and Theorem 1.4.
 * The Stacks Project, Tags [02R3](https://stacks.math.columbia.edu/tag/02R3),
   [02S0](https://stacks.math.columbia.edu/tag/02S0), and
   [0AZ0](https://stacks.math.columbia.edu/tag/0AZ0).

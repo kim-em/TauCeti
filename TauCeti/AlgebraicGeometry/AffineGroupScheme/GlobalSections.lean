@@ -7,17 +7,21 @@ module
 
 public import Mathlib.AlgebraicGeometry.Group.Affine
 
+set_option doc.verso true
+
 /-!
 # Global sections of affine group schemes
 
-Mathlib equips the global sections of an affine group scheme with a Hopf algebra
-structure by transporting its group operations through `Scheme.isoSpec`. Here we
-identify the resulting Hopf spectrum with the original group scheme, with underlying
-map exactly `Scheme.isoSpec`. In particular, global sections of the spectrum of a
-commutative Hopf algebra recover that Hopf algebra, including its coalgebra structure.
+Mathlib equips the global sections of an affine group scheme with a Hopf algebra structure by
+transporting its group operations through
+{name (full := AlgebraicGeometry.Scheme.isoSpec)}`Scheme.isoSpec`. Here we identify the resulting
+Hopf spectrum with the original group scheme, with underlying map exactly
+{name (full := AlgebraicGeometry.Scheme.isoSpec)}`Scheme.isoSpec`. In particular, global sections of
+the spectrum of a commutative Hopf algebra recover that Hopf algebra, including its coalgebra
+structure.
 
 These comparisons use Mathlib's native global-sections Hopf structure and
-`AlgebraicGeometry.hopfSpec.fullyFaithful`. They supplement the abstract affine
+{name}`AlgebraicGeometry.hopfSpec.fullyFaithful`. They supplement the abstract affine
 anti-equivalence with computation on actual global sections. The base ring is arbitrary;
 no finite-type, flatness or smoothness hypothesis is required.
 -/
@@ -94,7 +98,7 @@ private theorem hopfSpec_map_globalSectionsHopfSpecIso_hom :
       (Y := op (CommHopfAlgCat.of R Γ(Spec (CommRingCat.of H), ⊤)))
       (globalSectionsSpecIso R (Spec (CommRingCat.of H))).hom)
 
-/-- The coordinate comparison on Hopf spectra is the usual `ΓSpecIso` on rings. -/
+/-- The coordinate comparison on Hopf spectra is the usual {name}`ΓSpecIso` on rings. -/
 private theorem globalSectionsHopfSpecIso_hom_toRingHom :
     CommRingCat.ofHom (RingHomClass.toRingHom (globalSectionsHopfSpecIso R H).hom.hom) =
       (Scheme.ΓSpecIso (CommRingCat.of H)).hom := by
@@ -104,7 +108,7 @@ private theorem globalSectionsHopfSpecIso_hom_toRingHom :
   -- this projection of the definition is not exposed by a public Mathlib lemma.
   exact hopfSpec_map_globalSectionsHopfSpecIso_hom R H
 
-/-- The inverse coordinate comparison is the inverse of the usual `ΓSpecIso` on rings. -/
+/-- The inverse coordinate comparison is the inverse of the usual {name}`ΓSpecIso` on rings. -/
 private theorem globalSectionsHopfSpecIso_inv_toRingHom :
     CommRingCat.ofHom (RingHomClass.toRingHom (globalSectionsHopfSpecIso R H).inv.hom) =
       (Scheme.ΓSpecIso (CommRingCat.of H)).inv := by

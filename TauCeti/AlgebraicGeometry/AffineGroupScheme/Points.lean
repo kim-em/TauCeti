@@ -8,18 +8,20 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Scheme points and coordinate Hopf-algebra points
 
 For an arbitrary affine group scheme, the counit
-`TauCeti.AffineGroupSchemeCat.hopfSpecCoordinateHopfAlgebraIso` transports
-`CommHopfAlgCat.pointsFunctorIsoAlgebraPointsFunctor` to its coordinate Hopf algebra.
+{name}`TauCeti.AffineGroupSchemeCat.hopfSpecCoordinateHopfAlgebraIso` transports
+{name}`CommHopfAlgCat.pointsFunctorIsoAlgebraPointsFunctor` to its coordinate Hopf algebra.
 The resulting natural isomorphism of group-valued functors on commutative algebras retains
 multiplication as well as naturality. Both component formulas are explicit: pass to the Hopf
 spectrum through that counit, then use the spectrum-points equivalence. No finite-type
 or smoothness hypothesis is needed.
 
-The naturality calculation is `TauCeti.CommHopfAlgCat.mapMulEquiv_mapValue`.
+The naturality calculation is {name}`TauCeti.CommHopfAlgCat.mapMulEquiv_mapValue`.
 -/
 
 public section

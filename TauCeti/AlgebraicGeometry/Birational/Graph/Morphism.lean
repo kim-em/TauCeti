@@ -6,29 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Birational.Graph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph of a morphism
 
-For a rational map `f : X ⤏ Y` from a reduced scheme to a separated scheme which is defined
-everywhere, `f.domain = ⊤`, the first projection `π_1 : Γ_f → X` of the graph is an isomorphism,
-and the second projection is `π_2 = g ∘ π_1` for the morphism `g = f.toHom` representing `f`. So
-`Γ_f ⊆ X × Y` is the image of the graph morphism `(𝟙, g) : X → X × Y`.
+For a rational map $`f : X \dashrightarrow Y` from a reduced scheme to a separated scheme which is
+defined everywhere, {name}`AlgebraicGeometry.Scheme.RationalMap.domain` of $`f` is $`\top`, the
+first projection $`\pi_1 : \Gamma_f \to X` of the graph is an isomorphism, and the second projection
+is $`\pi_2 = g \circ \pi_1` for the morphism $`g` =
+{name}`AlgebraicGeometry.Scheme.RationalMap.toHom` of $`f` representing $`f`. So
+$`\Gamma_f \subseteq X \times Y` is the image of the graph morphism $`(𝟙, g) : X \to X \times Y`.
 
-The rational map of a morphism `g : X ⟶ Y` is defined everywhere
-(`AlgebraicGeometry.Scheme.Hom.domain_toRationalMap`) and `toHom` gives back `g`
-(`AlgebraicGeometry.Scheme.Hom.toHom_toRationalMap`), so the above applies to the graph of `g`.
-For `g = 𝟙` the graph is the diagonal of `X`.
+The rational map of a morphism $`g : X \longrightarrow Y` is defined everywhere
+({name}`AlgebraicGeometry.Scheme.Hom.domain_toRationalMap`) and
+{name (full := AlgebraicGeometry.Scheme.RationalMap.toHom)}`toHom` gives back $`g`
+({name}`AlgebraicGeometry.Scheme.Hom.toHom_toRationalMap`), so the above applies to the graph of
+$`g`. For $`g = 𝟙` the graph is the diagonal of $`X`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.RationalMap.isIso_graphFst_of_domain_eq_top`,
-  `AlgebraicGeometry.Scheme.RationalMap.graphSnd_eq_graphFst_comp_toHom`,
-  `AlgebraicGeometry.Scheme.RationalMap.graphι_eq_graphFst_comp_lift`: for `f` defined
-  everywhere, `π_1` is an isomorphism, `π_2 = f.toHom ∘ π_1`, and the closed immersion of the
-  graph is `(𝟙, f.toHom) ∘ π_1`.
-* `AlgebraicGeometry.Scheme.Hom.graphSnd_toRationalMap`: for a morphism `g`, `π_2 = g ∘ π_1`.
-* `AlgebraicGeometry.Scheme.RationalMap.graphι_id`: the graph of the identity is the diagonal.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.isIso_graphFst_of_domain_eq_top`,
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.graphSnd_eq_graphFst_comp_toHom`,
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.graphι_eq_graphFst_comp_lift`: for $`f` defined
+  everywhere, $`\pi_1` is an isomorphism, $`\pi_2 = g \circ \pi_1` with $`g` =
+  {name}`AlgebraicGeometry.Scheme.RationalMap.toHom` of $`f`, and the closed immersion of the graph
+  is $`(𝟙, g) \circ \pi_1` with $`g` = {name}`AlgebraicGeometry.Scheme.RationalMap.toHom` of $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.graphSnd_toRationalMap`: for a morphism $`g`,
+  $`\pi_2 = g \circ \pi_1`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.graphι_id`: the graph of the identity is the
+  diagonal.
 -/
 
 public section
@@ -45,8 +54,8 @@ namespace RationalMap
 
 variable (f : X ⤏ Y)
 
-/-- **The first projection of the graph of a rational map defined everywhere is an
-isomorphism**, for `X` reduced and `Y` separated. -/
+/-- *The first projection of the graph of a rational map defined everywhere is an
+isomorphism*, for {lean}`X` reduced and {lean}`Y` separated. -/
 theorem isIso_graphFst_of_domain_eq_top (hf : f.domain = ⊤) : IsIso (graphFst f) := by
   have : QuasiCompact f.domain.ι := by
     rw [hf, ← Scheme.topIso_hom]
@@ -54,8 +63,9 @@ theorem isIso_graphFst_of_domain_eq_top (hf : f.domain = ⊤) : IsIso (graphFst 
   exact IsZariskiLocalAtTarget.of_iSup_eq_top (P := .isomorphisms _) (fun _ : Unit ↦ f.domain)
     (by simp [hf]) fun _ ↦ isIso_graphFst_restrict f
 
-/-- **The second projection of the graph of a rational map defined everywhere** is the first
-projection followed by the morphism `f.toHom` representing `f`: `π_2 = g ∘ π_1`. -/
+/-- *The second projection of the graph of a rational map defined everywhere* is the first
+projection followed by the morphism {lean}`f.toHom` representing {lean}`f`:
+$`\pi_2 = g \circ \pi_1`. -/
 theorem graphSnd_eq_graphFst_comp_toHom (hf : f.domain = ⊤) :
     graphSnd f = graphFst f ≫ f.toHom hf := by
   have := isIso_graphFst_of_domain_eq_top f hf
@@ -69,8 +79,9 @@ theorem graphSnd_eq_graphFst_comp_toHom (hf : f.domain = ⊤) :
   rw [representative_domain_ι_toHom, ← Category.assoc, hι,
     TauCeti.AlgebraicGeometry.toGraphClosure_graphClosureSnd]
 
-/-- **The graph of a rational map defined everywhere is the image of the graph morphism**: the
-closed immersion `Γ_f → X × Y` is `(𝟙, f.toHom) ∘ π_1`. -/
+/-- *The graph of a rational map defined everywhere is the image of the graph morphism*: the closed
+immersion $`\Gamma_f \to X \times Y` is $`(𝟙, g) \circ \pi_1` with $`g` =
+{name}`AlgebraicGeometry.Scheme.RationalMap.toHom` of $`f`. -/
 theorem graphι_eq_graphFst_comp_lift (hf : f.domain = ⊤) :
     graphι f = graphFst f ≫ pullback.lift (𝟙 X) (f.toHom hf) (terminal.hom_ext _ _) := by
   apply pullback.hom_ext
@@ -80,20 +91,20 @@ theorem graphι_eq_graphFst_comp_lift (hf : f.domain = ⊤) :
 
 end RationalMap
 
-/-- **The first projection of the graph of a morphism is an isomorphism.** -/
+/-- *The first projection of the graph of a morphism is an isomorphism.* -/
 instance Hom.isIso_graphFst_toRationalMap (g : X ⟶ Y) :
     IsIso (RationalMap.graphFst g.toRationalMap) :=
   RationalMap.isIso_graphFst_of_domain_eq_top _ g.domain_toRationalMap
 
-/-- **The graph of a morphism**: its second projection is the first followed by the morphism,
-`π_2 = g ∘ π_1`, so `π_2 ∘ π_1⁻¹ = g`. -/
+/-- *The graph of a morphism*: its second projection is the first followed by the morphism,
+$`\pi_2 = g \circ \pi_1`, so $`\pi_2 \circ \pi_1^{-1} = g`. -/
 theorem Hom.graphSnd_toRationalMap (g : X ⟶ Y) :
     RationalMap.graphSnd g.toRationalMap = RationalMap.graphFst g.toRationalMap ≫ g := by
   rw [RationalMap.graphSnd_eq_graphFst_comp_toHom _ g.domain_toRationalMap, toHom_toRationalMap]
 
 omit [Y.IsSeparated] in
-/-- **The graph of the identity is the diagonal**: for `X` reduced and separated, the closed
-immersion of `Γ_{id}` into `X × X` is the diagonal after the isomorphism `π_1`. -/
+/-- *The graph of the identity is the diagonal*: for {lean}`X` reduced and separated, the closed
+immersion of $`\Gamma_{id}` into $`X \times X` is the diagonal after the isomorphism $`\pi_1`. -/
 theorem RationalMap.graphι_id [X.IsSeparated] :
     graphι (RationalMap.id X) = graphFst (RationalMap.id X) ≫ pullback.diagonal _ := by
   rw [graphι_eq_graphFst_comp_lift _ (Hom.domain_toRationalMap (𝟙 X))]

@@ -12,18 +12,20 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Ramification
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.ZeroLocus
 
+set_option doc.verso true
+
 /-!
 # The canonical bundle of a blowup
 
-When a locally Noetherian scheme and the blowup of a locally regular centre of codimension `c`
+When a locally Noetherian scheme and the blowup of a locally regular centre of codimension $`c`
 are smooth of the same relative dimension over the base ring, the canonical bundle of the blowup
-is the pullback of the original canonical bundle twisted by `(c - 1) E`, where `E` is the
+is the pullback of the original canonical bundle twisted by $`(c - 1) E`, where $`E` is the
 exceptional divisor. The twist follows from the ramification ideal formula.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Exercise II.8.5.
-* [P. Hacking, *583C Lecture notes*, Proposition 7.2][Hacking].
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Exercise II.8.5.
+* [P. Hacking, _583C Lecture notes_, Proposition 7.2][Hacking].
 
 [Hacking]: https://paulhacking.github.io/surfaces.pdf#page=35
 -/
@@ -89,11 +91,12 @@ theorem pullbackCanonicalBundleTensorCanonicalBundleDualIsoExceptionalIdealPow_h
   have := SmoothOfRelativeDimension.smooth n (I.blowup ↘ Spec (.of R))
   exact InvertibleSheaf.tensorProductDualIsoOfImageIdealSheaf_hom_sheafιUnit _ _ _
 
-/-- **The canonical bundle formula for a regular-center blowup.** When `X` and `Bl_I X` are smooth
-of relative dimension `n` over `Spec R`, `X` is locally Noetherian, and `I` is locally regular of
-codimension `c`, the canonical bundle `ω_{Bl_I X/R}` is isomorphic to
-`π^* ω_{X/R} ⊗ 𝒪((c - 1) E)`. The comparison is obtained by untwisting
-`pullbackCanonicalBundleTensorCanonicalBundleDualIsoExceptionalIdealPow`. -/
+/-- *The canonical bundle formula for a regular-center blowup.* When {lean}`X` and
+$`\operatorname{Bl}_I X` are smooth of relative dimension {lean}`n` over $`\operatorname{Spec} R`,
+{lean}`X` is locally Noetherian, and {lean}`I` is locally regular of codimension {lean}`c`, the
+canonical bundle $`\omega_{\operatorname{Bl}_I X/R}` is isomorphic to
+$`\pi^* \omega_{X/R} \otimes \mathcal{O}((c - 1) E)`. The comparison is obtained by untwisting
+{name}`pullbackCanonicalBundleTensorCanonicalBundleDualIsoExceptionalIdealPow`. -/
 noncomputable def canonicalBundleIsoPullbackTensorDualExceptionalIdealPow {c : ℕ}
     (hI : I.IsLocallyRegular c) :
     haveI := SmoothOfRelativeDimension.smooth n (X ↘ Spec (.of R))
@@ -110,9 +113,10 @@ noncomputable def canonicalBundleIsoPullbackTensorDualExceptionalIdealPow {c : �
   exact InvertibleSheaf.isoTensorProductDualOfImageIdealSheaf _ hPow
     (I.imageIdealSheaf_twistedToUnit_canonicalBundleMap_blowup R n hI)
 
-/-- **The Picard-group canonical bundle formula for a regular-center blowup.** Under the hypotheses
-of `canonicalBundleIsoPullbackTensorDualExceptionalIdealPow`,
-`[ω_{Bl_I X/R}] = π^* [ω_{X/R}] · [𝒪(E)]^{c - 1}` in `Pic(Bl_I X)`. -/
+/-- *The Picard-group canonical bundle formula for a regular-center blowup.* Under the hypotheses of
+{name}`canonicalBundleIsoPullbackTensorDualExceptionalIdealPow`,
+$`[\omega_{\operatorname{Bl}_I X/R}] = \pi^* [\omega_{X/R}] \cdot [\mathcal{O}(E)]^{c - 1}` in
+$`\operatorname{Pic}(\operatorname{Bl}_I X)`. -/
 theorem mk_canonicalBundle_blowup {c : ℕ} (hI : I.IsLocallyRegular c) :
     haveI := SmoothOfRelativeDimension.smooth n (X ↘ Spec (.of R))
     haveI := SmoothOfRelativeDimension.smooth n (I.blowup ↘ Spec (.of R))

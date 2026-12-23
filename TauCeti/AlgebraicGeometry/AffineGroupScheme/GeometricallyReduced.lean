@@ -8,25 +8,27 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 public import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.CommHopfAlgCat
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric reducedness of affine group schemes
 
-This file compares geometric reducedness of a same-universe commutative Hopf algebra with
-Mathlib's scheme-theoretic `GeometricallyReduced` predicate on its Hopf spectrum.
+This file compares geometric reducedness of a same-universe commutative Hopf algebra with Mathlib's
+scheme-theoretic {name}`AlgebraicGeometry.GeometricallyReduced` predicate on its Hopf spectrum.
 
 ## Main declarations
 
-* `TauCeti.geometricallyReducedCommHopfAlg_iff_geometricallyReduced_hopfSpec`: agreement of the
-  coordinate-ring and scheme-theoretic predicates.
+* {forward}`TauCeti.geometricallyReducedCommHopfAlg_iff_geometricallyReduced_hopfSpec`: agreement of
+  the coordinate-ring and scheme-theoretic predicates.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), for the geometric-reducedness terminology.
+* J. S. Milne, _Algebraic Groups_ (2017), for the geometric-reducedness terminology.
 
-The comparison follows
-`TauCeti.AlgebraicGeometry.AffineGroupScheme.Connected`, especially its Hopf-spectrum
-comparison between the coordinate and scheme models.
+The comparison follows {module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.Connected`,
+especially its Hopf-spectrum comparison between the coordinate and scheme models.
 -/
 
 public section
@@ -42,10 +44,10 @@ universe u
 
 noncomputable section
 
-/-- **Geometric reducedness agrees across the affine-group-scheme and coordinate-ring models.**
+/-- *Geometric reducedness agrees across the affine-group-scheme and coordinate-ring models.*
 The structural morphism of a Hopf spectrum is geometrically reduced if and only if its
-coordinate algebra stays reduced after every extension `K / k` of the base field, meaning that
-`H ⊗[k] K` is reduced for every such `K`. -/
+coordinate algebra stays reduced after every extension $`K / k` of the base field, meaning that
+$`H \otimes_{k} K` is reduced for every such $`K`. -/
 theorem geometricallyReducedCommHopfAlg_iff_geometricallyReduced_hopfSpec
     (k : Type u) [Field k] (H : CommHopfAlgCat.{u} k) :
     geometricallyReducedCommHopfAlgProperty k H ↔

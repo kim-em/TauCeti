@@ -15,25 +15,28 @@ import TauCeti.AlgebraicGeometry.Blowup.Restriction
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Smooth
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of blowups along regular centers
 
 Blowing up a smooth scheme over a locally Noetherian base along a smooth regular closed
 subscheme yields another smooth scheme of the same relative dimension. On an affine chart where
-the center is cut out by a regular sequence of length `c`, the exceptional divisor is the
-projective bundle of a free module of rank `c`. Its projection to the center is smooth of relative
-dimension `c - 1`.
+the center is cut out by a regular sequence of length $`c`, the exceptional divisor is the
+projective bundle of a free module of rank $`c`. Its projection to the center is smooth of relative
+dimension $`c - 1`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.smoothOfRelativeDimension_subschemeMap_exceptional`:
-  for a locally regular ideal sheaf of codimension `c`, the projection from the exceptional divisor
-  to the center is smooth of relative dimension `c - 1`.
-* `AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp`:
-  blowing up a smooth scheme of relative dimension `n` over a locally Noetherian base along a
-  smooth locally regular center of codimension `c` and relative dimension `m` with `m + c = n`
-  is smooth of relative dimension `n`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.smoothOfRelativeDimension_subschemeMap_exceptional`:
+  for a locally regular ideal sheaf of codimension $`c`, the projection from the exceptional divisor
+  to the center is smooth of relative dimension $`c - 1`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp`:
+  blowing up a smooth scheme of relative dimension $`n` over a locally Noetherian base along a
+  smooth locally regular center of codimension $`c` and relative dimension $`m` with $`m + c = n`
+  is smooth of relative dimension $`n`.
 
 ## References
 
@@ -55,8 +58,9 @@ universe u
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- For a locally regular ideal sheaf `I` of codimension `c`, the projection from the exceptional
-divisor `E = I.comap I.blowupToBase` to `V(I)` is smooth of relative dimension `c - 1`. -/
+/-- For a locally regular ideal sheaf {lean}`I` of codimension {lean}`c`, the projection from the
+exceptional divisor $`E` = {lean}`I.comap I.blowupToBase` to $`V(I)` is smooth of relative dimension
+$`c - 1`. -/
 theorem smoothOfRelativeDimension_subschemeMap_exceptional {c : ℕ} (hI : I.IsLocallyRegular c) :
     SmoothOfRelativeDimension (c - 1)
       (subschemeMap (I.comap I.blowupToBase) I I.blowupToBase (I.le_map_comap I.blowupToBase)) := by
@@ -100,7 +104,8 @@ end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- Away from the center, `Bl_I X ⟶ S` is smooth of the same relative dimension as `f`. -/
+/-- Away from the center, $`\operatorname{Bl}_I X \longrightarrow S` is smooth of the same relative
+dimension as {lean}`f`. -/
 theorem smoothOfRelativeDimension_ι_preimage_compl_support_blowupToBase_comp
     {X S : Scheme.{u}} (f : X ⟶ S) {n : ℕ} [SmoothOfRelativeDimension n f]
     (I : X.IdealSheafData) :
@@ -113,10 +118,11 @@ theorem smoothOfRelativeDimension_ι_preimage_compl_support_blowupToBase_comp
   simpa only [Nat.zero_add] using
     (inferInstance : SmoothOfRelativeDimension (0 + n) ((I.blowupToBase ∣_ U) ≫ U.ι ≫ f))
 
-/-- **Smoothness of a blowup along a smooth regular center.** Let `f : X ⟶ S` be smooth of
-relative dimension `n` with locally Noetherian base `S`. If `I` is a locally regular ideal sheaf of
-codimension `c` whose closed subscheme is smooth of relative dimension `m` over `S` with
-`m + c = n`, then `Bl_I X ⟶ S` is also smooth of relative dimension `n`. -/
+/-- *Smoothness of a blowup along a smooth regular center.* Let $`f : X \longrightarrow S` be smooth
+of relative dimension {lean}`n` with locally Noetherian base {lean}`S`. If {lean}`I` is a locally
+regular ideal sheaf of codimension {lean}`c` whose closed subscheme is smooth of relative dimension
+{lean}`m` over {lean}`S` with $`m + c = n`, then $`\operatorname{Bl}_I X \longrightarrow S` is also
+smooth of relative dimension {lean}`n`. -/
 theorem smoothOfRelativeDimension_blowupToBase_comp
     {X S : Scheme.{u}} [IsLocallyNoetherian S] (f : X ⟶ S)
     {c m n : ℕ} [SmoothOfRelativeDimension n f] {I : X.IdealSheafData}

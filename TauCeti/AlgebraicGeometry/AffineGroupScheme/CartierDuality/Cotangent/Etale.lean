@@ -10,17 +10,22 @@ public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Etale
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent.Unramified
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Smooth.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conormal criterion for an étale finite locally free group scheme
 
-The structure morphism of a finite locally free commutative group scheme over an affine base
-is étale precisely when its conormal module at the identity is zero. Here the conormal is the
-value of the contravariant functor `cotangentSpaceFunctor` on the group scheme.
+The structure morphism of a finite locally free commutative group scheme over an affine base is
+étale precisely when its conormal module at the identity is zero. Here the conormal is the value of
+the contravariant functor
+{forward_lean (ns := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat)}`cotangentSpaceFunctor` on
+the group scheme.
 
 ## References
 
-* L. Fargues, *La filtration de Harder–Narasimhan des schémas en groupes finis et plats*, §2.
+* L. Fargues, _La filtration de Harder–Narasimhan des schémas en groupes finis et plats_, §2.
 -/
 
 public section

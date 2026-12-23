@@ -13,13 +13,15 @@ import TauCeti.AlgebraicGeometry.Morphisms.Immersion
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.RingTheory.Localization.Away.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Immersions of quasi-affine schemes into affine space
 
-A morphism locally of finite type from a quasi-affine scheme factors through an immersion
-into a finite-dimensional affine space over its target. The coordinates in
-`AffineSpace.homOfVector` come from a finite cover by affine basic opens and numerators of
-generators on those opens.
+A morphism locally of finite type from a quasi-affine scheme factors through an immersion into a
+finite-dimensional affine space over its target. The coordinates in
+{name (full := AlgebraicGeometry.AffineSpace.homOfVector)}`AffineSpace.homOfVector` come from a
+finite cover by affine basic opens and numerators of generators on those opens.
 
 ## References
 
@@ -94,8 +96,8 @@ private lemma exists_finset_coords_isImmersion_on_basicOpen
   rw [← g.resLE_comp_ι hgW]
   infer_instance
 
-/-- A quasi-affine scheme locally of finite type over `S` admits an immersion into a
-finite-dimensional affine space over `S`. -/
+/-- A quasi-affine scheme locally of finite type over {lean}`S` admits an immersion into a
+finite-dimensional affine space over {lean}`S`. -/
 @[stacks 04II]
 theorem exists_isImmersion_affineSpace {X S : Scheme.{u}} [X.IsQuasiAffine]
     (f : X ⟶ S) [LocallyOfFiniteType f] :

@@ -7,29 +7,33 @@ module
 
 public import Mathlib.AlgebraicGeometry.Birational.Birational
 public import Mathlib.AlgebraicGeometry.Birational.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational map of a partial isomorphism is invertible
 
-A partial isomorphism `φ`, an isomorphism between dense opens of `X` and `Y` (Mathlib's
-`AlgebraicGeometry.Scheme.PartialIso`), has a dominant partial map (Mathlib's
-`AlgebraicGeometry.Scheme.PartialIso.isDominant_toPartialMap_hom`), and its rational map
-`φ.toRationalMap` has inverse `φ.symm.toRationalMap` on both sides.
+A partial isomorphism $`\varphi`, an isomorphism between dense opens of $`X` and $`Y` (Mathlib's
+{name}`AlgebraicGeometry.Scheme.PartialIso`), has a dominant partial map (Mathlib's
+{name}`AlgebraicGeometry.Scheme.PartialIso.isDominant_toPartialMap_hom`), and its rational map
+(Mathlib's {name}`AlgebraicGeometry.Scheme.PartialIso.toRationalMap`) has inverse the rational map
+of $`\varphi^{-1}` on both sides.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.PartialIso.toPartialMap_comp_symm_equiv`: the partial map of `φ`
-  followed by that of `φ.symm` is equivalent to the identity.
-* `AlgebraicGeometry.Scheme.PartialIso.toRationalMap_comp_symm` and
-  `AlgebraicGeometry.Scheme.PartialIso.toRationalMap_symm_comp`: `φ⁻¹ ∘ φ = id` and
-  `φ ∘ φ⁻¹ = id` as rational maps.
-* `AlgebraicGeometry.Scheme.PartialIso.toRationalMap_comp_symm_comp` and
-  `AlgebraicGeometry.Scheme.PartialIso.toRationalMap_symm_comp_comp`: the same, composed with a
-  further rational map.
-* `AlgebraicGeometry.Scheme.PartialIso.eq_symm_toRationalMap_of_comp_eq_id`: a left inverse of
-  the rational map of `φ` is the rational map of `φ.symm`.
-* `AlgebraicGeometry.Scheme.PartialIso.IsOver.toRationalMap`: the rational map of a partial
-  isomorphism over `S` is an `S`-rational map.
+* {forward}`AlgebraicGeometry.Scheme.PartialIso.toPartialMap_comp_symm_equiv`: the partial map of
+  $`\varphi` followed by that of $`\varphi^{-1}` is equivalent to the identity.
+* {forward}`AlgebraicGeometry.Scheme.PartialIso.toRationalMap_comp_symm` and
+  {forward}`AlgebraicGeometry.Scheme.PartialIso.toRationalMap_symm_comp`:
+  $`\varphi^{-1} \circ \varphi = id` and $`\varphi \circ \varphi^{-1} = id` as rational maps.
+* {forward}`AlgebraicGeometry.Scheme.PartialIso.toRationalMap_comp_symm_comp` and
+  {forward}`AlgebraicGeometry.Scheme.PartialIso.toRationalMap_symm_comp_comp`: the same, composed
+  with a further rational map.
+* {forward}`AlgebraicGeometry.Scheme.PartialIso.eq_symm_toRationalMap_of_comp_eq_id`: a left inverse
+  of the rational map of $`\varphi` is the rational map of $`\varphi^{-1}`.
+* {forward}`AlgebraicGeometry.Scheme.PartialIso.IsOver.toRationalMap`: the rational map of a partial
+  isomorphism over $`S` is an $`S`-rational map.
 -/
 
 public section
@@ -63,27 +67,27 @@ theorem toPartialMap_comp_symm_equiv [PreirreducibleSpace X] [Nonempty Y] (φ : 
   rw [reassoc_of% key, Hom.isoImage_inv_ι, Hom.toPartialMap_hom, Category.comp_id, topIso_hom]
   exact (X.homOfLE_ι _).symm
 
-/-- **A partial isomorphism is invertible as a rational map**: `φ⁻¹ ∘ φ = id`. -/
+/-- *A partial isomorphism is invertible as a rational map*: $`\varphi^{-1} \circ \varphi = id`. -/
 @[simp]
 theorem toRationalMap_comp_symm [PreirreducibleSpace X] [Nonempty Y] (φ : X.PartialIso Y) :
     φ.toRationalMap.comp φ.symm.toRationalMap = RationalMap.id X := by
   rw [RationalMap.toRationalMap_comp, PartialMap.toRationalMap_eq_iff]
   exact φ.toPartialMap_comp_symm_equiv
 
-/-- **A partial isomorphism is invertible as a rational map**: `φ ∘ φ⁻¹ = id`. -/
+/-- *A partial isomorphism is invertible as a rational map*: $`\varphi \circ \varphi^{-1} = id`. -/
 @[simp]
 theorem toRationalMap_symm_comp [PreirreducibleSpace Y] [Nonempty X] (φ : X.PartialIso Y) :
     φ.symm.toRationalMap.comp φ.toRationalMap = RationalMap.id Y :=
   φ.symm.toRationalMap_comp_symm
 
-/-- `g ∘ φ⁻¹ ∘ φ = g` for a rational map `g`, as rational maps. -/
+/-- $`g \circ \varphi^{-1} \circ \varphi = g` for a rational map {lean}`g`, as rational maps. -/
 @[simp]
 theorem toRationalMap_comp_symm_comp [IrreducibleSpace X] [IrreducibleSpace Y] {Z : Scheme.{u}}
     (φ : X.PartialIso Y) (g : X ⤏ Z) :
     φ.toRationalMap.comp (φ.symm.toRationalMap.comp g) = g := by
   simp only [← RationalMap.comp_assoc, toRationalMap_comp_symm, RationalMap.id_comp]
 
-/-- `g ∘ φ ∘ φ⁻¹ = g` for a rational map `g`, as rational maps. -/
+/-- $`g \circ \varphi \circ \varphi^{-1} = g` for a rational map {lean}`g`, as rational maps. -/
 @[simp]
 theorem toRationalMap_symm_comp_comp [IrreducibleSpace X] [IrreducibleSpace Y] {Z : Scheme.{u}}
     (φ : X.PartialIso Y) (g : Y ⤏ Z) :
@@ -94,7 +98,7 @@ theorem toRationalMap_symm_comp_comp [IrreducibleSpace X] [IrreducibleSpace Y] {
 @[simp]
 theorem symm_symm (φ : X.PartialIso Y) : φ.symm.symm = φ := rfl
 
-/-- The rational map of a partial isomorphism over `S` is an `S`-rational map. -/
+/-- The rational map of a partial isomorphism over {lean}`S` is an {lean}`S`-rational map. -/
 theorem IsOver.toRationalMap {S : Scheme.{u}} {sX : X ⟶ S} {sY : Y ⟶ S} {φ : X.PartialIso Y}
     (hφ : φ.IsOver sX sY) : φ.toRationalMap.IsOver sX sY :=
   -- `φ.toPartialMap.domain` is `φ.source` and `φ.toPartialMap.hom` is `φ.iso.hom ≫ φ.target.ι`
@@ -102,8 +106,8 @@ theorem IsOver.toRationalMap {S : Scheme.{u}} {sX : X ⟶ S} {sY : Y ⟶ S} {φ 
   have : φ.toPartialMap.IsOver sX sY := ⟨(Category.assoc _ _ _).trans hφ⟩
   inferInstance
 
-/-- A left inverse `g` of the rational map of a partial isomorphism `φ` is the rational map of
-`φ.symm`. -/
+/-- A left inverse {lean}`g` of the rational map of a partial isomorphism {lean}`φ` is the rational
+map of {lean}`φ.symm`. -/
 theorem eq_symm_toRationalMap_of_comp_eq_id [IrreducibleSpace X] [IrreducibleSpace Y]
     (φ : X.PartialIso Y) (g : Y ⤏ X) (h : φ.toRationalMap.comp g = RationalMap.id X) :
     g = φ.symm.toRationalMap :=

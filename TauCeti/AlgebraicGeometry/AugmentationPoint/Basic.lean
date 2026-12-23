@@ -6,35 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum point and section defined by an augmentation
 
-For a commutative ring `R` and a commutative `R`-algebra `A`, an augmentation `f : A →ₐ[R] R` is a
-retraction of the structure map `algebraMap R A`. Hence `Spec f : Spec R ⟶ Spec A` is a section of
-the structure morphism `Spec A ⟶ Spec R`.
+For a commutative ring $`R` and a commutative $`R`-algebra $`A`, an augmentation $`f`, an
+$`R`-algebra homomorphism from $`A` to $`R`, is a retraction of the structure map {name}`algebraMap`
+from $`R` to $`A`. Hence
+$`\operatorname{Spec} f : \operatorname{Spec} R \longrightarrow \operatorname{Spec} A` is a section
+of the structure morphism $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R`.
 
-For example, the projection `TrivSqZeroExt.fstHom R R R` from the dual numbers `R[ε]` to `R`,
-`ε ↦ 0`, is an augmentation, so the structure morphism `Spec R[ε] ⟶ Spec R` is split by the section
-`Spec R ⟶ Spec R[ε]` that it induces. Base change along `Spec R[ε] ⟶ Spec R` is the trivial
-first-order deformation of a scheme over `R`, and base change along the section
-`Spec R ⟶ Spec R[ε]` is reduction modulo `ε`;
-`TauCeti.AlgebraicGeometry.PrestableMap.infinitesimalAut` uses this splitting.
+For example, the first-component projection $`\operatorname{fst}` from the dual numbers
+$`R[\varepsilon]` to $`R`, $`\varepsilon \mapsto 0`, is an augmentation, so the structure morphism
+$`\operatorname{Spec} R[\varepsilon] \longrightarrow \operatorname{Spec} R` is split by the section
+$`\operatorname{Spec} R \longrightarrow \operatorname{Spec} R[\varepsilon]` that it induces. Base
+change along $`\operatorname{Spec} R[\varepsilon] \longrightarrow \operatorname{Spec} R` is the
+trivial first-order deformation of a scheme over $`R`, and base change along the section
+$`\operatorname{Spec} R \longrightarrow \operatorname{Spec} R[\varepsilon]` is reduction modulo
+$`\varepsilon`;
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.StableMaps.Automorphism")}`TauCeti.AlgebraicGeometry.PrestableMap.infinitesimalAut`
+uses this splitting.
 
-An algebra homomorphism `f : H →ₐ[k] k` from a commutative `k`-algebra to an integral domain `k`
-determines a point of the algebra's prime spectrum, whose prime ideal is `ker f`: the image of the
-generic point of `Spec k`. When `k` is a field this is the `k`-rational point cut out by `f`. This
+An algebra homomorphism
+{lean}`fun {k H : Type} [CommRing k] [CommRing H] [Algebra k H] (f : H →ₐ[k] k) => f` from a
+commutative $`k`-algebra to an integral domain $`k` determines a point of the algebra's prime
+spectrum, whose prime ideal is $`\ker f`: the image of the generic point of
+$`\operatorname{Spec} k`. When $`k` is a field this is the $`k`-rational point cut out by $`f`. This
 file records that point and its underlying prime ideal.
 
 ## Main declarations
 
-* `AlgHom.specSplitEpi`: the structure morphism `Spec A ⟶ Spec R`, split by the section induced
-  by an augmentation `A →ₐ[R] R`.
-* `AlgHom.kernelPoint`: the point cut out by the kernel of an augmentation.
-* `AlgHom.comap_kernelPoint`: contraction of a kernel point is the kernel point of the
+* {forward}`AlgHom.specSplitEpi`: the structure morphism
+  $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R`, split by the section induced by an
+  augmentation from $`A` to $`R` (an $`R`-algebra homomorphism).
+* {forward}`AlgHom.kernelPoint`: the point cut out by the kernel of an augmentation.
+* {forward}`AlgHom.comap_kernelPoint`: contraction of a kernel point is the kernel point of the
   composite algebra homomorphism.
-* `AlgHom.comap_kernelPoint_of_apply_eq`: contraction of a kernel point along a ring homomorphism
-  compatible with the augmentations up to an injection of the base rings.
+* {forward}`AlgHom.comap_kernelPoint_of_apply_eq`: contraction of a kernel point along a ring
+  homomorphism compatible with the augmentations up to an injection of the base rings.
 -/
 
 public section
@@ -49,14 +61,16 @@ section SplitEpi
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- The structure morphism `Spec A ⟶ Spec R` of a commutative `R`-algebra `A`, split by the
-section `Spec R ⟶ Spec A` induced by an augmentation `f : A →ₐ[R] R`. -/
+/-- The structure morphism $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R` of a
+commutative {lean}`R`-algebra {lean}`A`, split by the section
+$`\operatorname{Spec} R \longrightarrow \operatorname{Spec} A` induced by an augmentation
+{lean}`f : A →ₐ[R] R`. -/
 noncomputable def specSplitEpi (f : A →ₐ[R] R) :
     SplitEpi (Spec.map (CommRingCat.ofHom (algebraMap R A))) where
   section_ := Spec.map (CommRingCat.ofHom (f : A →+* R))
   id := by simp
 
-/-- The section of `f.specSplitEpi` is induced by the augmentation `f`. -/
+/-- The section of {lean}`f.specSplitEpi` is induced by the augmentation {lean}`f`. -/
 @[simp]
 theorem specSplitEpi_section (f : A →ₐ[R] R) :
     f.specSplitEpi.section_ = Spec.map (CommRingCat.ofHom (f : A →+* R)) :=
@@ -68,8 +82,8 @@ variable {k : Type u} [CommRing k] [IsDomain k]
 variable {H : Type v} [CommRing H] [Algebra k H]
 variable (f : H →ₐ[k] k)
 
-/-- The point of `Spec H` defined by an augmentation `f : H →ₐ[k] k` to an integral domain: the
-contraction of the zero ideal of `k`. Its prime ideal is `ker f`. -/
+/-- The point of $`\operatorname{Spec} H` defined by an augmentation {lean}`f : H →ₐ[k] k` to an
+integral domain: the contraction of the zero ideal of {lean}`k`. Its prime ideal is $`\ker f`. -/
 def kernelPoint : Spec (CommRingCat.of H) :=
   PrimeSpectrum.comap (f : H →+* k) ⊥
 
@@ -96,8 +110,9 @@ theorem comap_kernelPoint {A : Type w} [CommRing A] [Algebra k A] (g : A →ₐ[
     PrimeSpectrum.comap (g : A →+* H) (kernelPoint f) = kernelPoint (f.comp g) :=
   PrimeSpectrum.comap_comp_apply (g : A →+* H) (f : H →+* k) ⊥
 
-/-- Contracting a kernel point along a ring homomorphism `φ` gives the kernel point of `f`, when
-`φ` carries `f` to the given augmentation up to an injective homomorphism `ι` of the base rings. -/
+/-- Contracting a kernel point along a ring homomorphism {lean}`φ` gives the kernel point of
+{lean}`f`, when {lean}`φ` carries {lean}`f` to the given augmentation up to an injective
+homomorphism {lean}`ι` of the base rings. -/
 theorem comap_kernelPoint_of_apply_eq {k' : Type*} [CommRing k'] [IsDomain k'] {S : Type*}
     [CommRing S] [Algebra k' S] (g : S →ₐ[k'] k') (φ : H →+* S) (ι : k →+* k')
     (hι : Function.Injective ι) (h : ∀ y, g (φ y) = ι (f y)) :

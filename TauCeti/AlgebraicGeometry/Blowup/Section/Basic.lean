@@ -31,29 +31,36 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.BaseChange
 import TauCeti.AlgebraicGeometry.RationalPoint.Basic
 import TauCeti.RingTheory.MvPolynomial.Ideal
 import TauCeti.RingTheory.MvPolynomial.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blowing up a section of a smooth morphism
 
-For a closed-immersion section `s : S ⟶ X` of a smooth morphism `f : X ⟶ S`, this file proves
-the following results.
+For a closed-immersion section $`s : S \longrightarrow X` of a smooth morphism
+$`f : X \longrightarrow S`, this file proves the following results.
 
-* `smoothOfRelativeDimension_blowupToBase_comp_of_comp_eq_id`: if `f` is smooth of relative
-  dimension `d`, so is `Bl_s X ⟶ S`.
-* `exists_isPullback_exceptional_projSymmetricAlgebra_of_comp_eq_id`: in relative dimension `d`,
-  the exceptional divisor is locally `Proj (Sym (Fin d → 𝒪_S))`.
-* `exists_isPullback_exceptional_projectiveLine_of_comp_eq_id`: in relative dimension two, the
-  exceptional divisor is locally a projective line.
-* `smoothOfRelativeDimension_exceptional_subschemeι_comp_of_comp_eq_id`: in relative dimension
-  `d`, the exceptional divisor is smooth over `S` of relative dimension `d - 1`.
-* `isProper_exceptional_subschemeι_comp_of_comp_eq_id`: the exceptional divisor is proper over
-  `S`.
-* `isRelativeEffectiveCartier_exceptional_of_comp_eq_id`: the exceptional divisor is relative
-  effective Cartier over `S`.
-* `isIso_blowupBaseChangeHom_ker_of_comp_eq_id`: the blowup commutes with arbitrary base change.
-  `SplitEpi.isPullback_blowupMapOfEq_ker_pullback_section` and
-  `SplitEpi.isPullback_blowupToBase_comp_ker_pullback_section` give the cartesian squares over
-  `X` and over `S`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp_of_comp_eq_id)}`smoothOfRelativeDimension_blowupToBase_comp_of_comp_eq_id`:
+  if $`f` is smooth of relative dimension $`d`, so is $`\operatorname{Bl}_s X \longrightarrow S`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_isPullback_exceptional_projSymmetricAlgebra_of_comp_eq_id)}`exists_isPullback_exceptional_projSymmetricAlgebra_of_comp_eq_id`:
+  in relative dimension $`d`, the exceptional divisor is locally
+  $`\operatorname{Proj}(\operatorname{Sym}(\operatorname{Fin}(d) \to \mathcal{O}_S))`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_isPullback_exceptional_projectiveLine_of_comp_eq_id)}`exists_isPullback_exceptional_projectiveLine_of_comp_eq_id`:
+  in relative dimension two, the exceptional divisor is locally a projective line.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_exceptional_subschemeι_comp_of_comp_eq_id)}`smoothOfRelativeDimension_exceptional_subschemeι_comp_of_comp_eq_id`:
+  in relative dimension $`d`, the exceptional divisor is smooth over $`S` of relative dimension
+  $`d - 1`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isProper_exceptional_subschemeι_comp_of_comp_eq_id)}`isProper_exceptional_subschemeι_comp_of_comp_eq_id`:
+  the exceptional divisor is proper over $`S`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isRelativeEffectiveCartier_exceptional_of_comp_eq_id)}`isRelativeEffectiveCartier_exceptional_of_comp_eq_id`:
+  the exceptional divisor is relative effective Cartier over $`S`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isIso_blowupBaseChangeHom_ker_of_comp_eq_id)}`isIso_blowupBaseChangeHom_ker_of_comp_eq_id`:
+  the blowup commutes with arbitrary base change.
+  {forward (full := CategoryTheory.SplitEpi.isPullback_blowupMapOfEq_ker_pullback_section)}`SplitEpi.isPullback_blowupMapOfEq_ker_pullback_section`
+  and
+  {forward (full := CategoryTheory.SplitEpi.isPullback_blowupToBase_comp_ker_pullback_section)}`SplitEpi.isPullback_blowupToBase_comp_ker_pullback_section`
+  give the cartesian squares over $`X` and over $`S`.
 -/
 
 public section
@@ -156,9 +163,10 @@ private lemma exists_open_smoothOfRelativeDimension_blowup (d : ℕ) (hs : s ≫
     rw [hU]
     exact smoothOfRelativeDimension_ι_preimage_compl_support_blowupToBase_comp f s.ker
 
-/-- **The blowup of a section of a smooth morphism is smooth.** If `s : S ⟶ X` is a
-closed-immersion section of a morphism `f : X ⟶ S` smooth of relative dimension `d`, then
-`Bl_s X ⟶ S` is smooth of relative dimension `d`. -/
+/-- *The blowup of a section of a smooth morphism is smooth.* If $`s : S \longrightarrow X` is a
+closed-immersion section of a morphism $`f : X \longrightarrow S` smooth of relative dimension
+{lean}`d`, then $`\operatorname{Bl}_s X \longrightarrow S` is smooth of relative dimension
+{lean}`d`. -/
 theorem smoothOfRelativeDimension_blowupToBase_comp_of_comp_eq_id {d : ℕ}
     (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s] [SmoothOfRelativeDimension d f] :
     SmoothOfRelativeDimension d (s.ker.blowupToBase ≫ f) := by
@@ -228,9 +236,9 @@ private theorem exists_isPullback_exceptional_projSymmetricAlgebra_of_chart {d :
   exact ⟨W, p, hyW, IsPullback.of_right ((hES.lift_fst _ _ _).symm ▸ hm₀)
     (hES.lift_snd _ _ _) hES⟩
 
-/-- **Local projective-space structure of the exceptional divisor.** Over an affine cover of `S`,
-the exceptional divisor of `Bl_s X` is the projective spectrum of the symmetric algebra on `d`
-generators. -/
+/-- *Local projective-space structure of the exceptional divisor.* Over an affine cover of
+{lean}`S`, the exceptional divisor of $`\operatorname{Bl}_s X` is the projective spectrum of the
+symmetric algebra on {lean}`d` generators. -/
 theorem exists_isPullback_exceptional_projSymmetricAlgebra_of_comp_eq_id {d : ℕ}
     (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s] [SmoothOfRelativeDimension d f] (y : S) :
     ∃ (W : S.affineOpens)
@@ -267,7 +275,7 @@ private lemma morphismProperty_exceptional_of_smooth
   obtain ⟨d, hchart⟩ := f.exists_isStandardSmoothOfRelativeDimension_of_smooth (s y)
   exact ⟨d, hchart, hP d⟩
 
-/-- **The exceptional divisor of a section blowup is smooth** of relative dimension `d - 1`. -/
+/-- *The exceptional divisor of a section blowup is smooth* of relative dimension $`d - 1`. -/
 theorem smoothOfRelativeDimension_exceptional_subschemeι_comp_of_comp_eq_id {d : ℕ}
     (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s] [SmoothOfRelativeDimension d f] :
     SmoothOfRelativeDimension (d - 1)
@@ -278,7 +286,7 @@ theorem smoothOfRelativeDimension_exceptional_subschemeι_comp_of_comp_eq_id {d 
       (n := d) (f := f) (s y), fun W ↦ by simpa only [Nat.card_fin] using
         SymmetricAlgebra.smoothOfRelativeDimension_projToSpec Γ(S, W) (Pi.basisFun Γ(S, W) (Fin d))⟩
 
-/-- **The exceptional divisor of a closed section is proper over the base** for any
+/-- *The exceptional divisor of a closed section is proper over the base* for any
 locally finite type morphism. -/
 theorem isProper_exceptional_subschemeι_comp_of_comp_eq_id
     (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s] [LocallyOfFiniteType f] :
@@ -292,7 +300,7 @@ theorem isProper_exceptional_subschemeι_comp_of_comp_eq_id
     (s.ker.isProper_blowupToBase IsClosedImmersion.fg_ideal_ker)
   infer_instance
 
-/-- **The exceptional divisor of a section blowup is a relative effective Cartier divisor.** -/
+/-- *The exceptional divisor of a section blowup is a relative effective Cartier divisor.* -/
 theorem isRelativeEffectiveCartier_exceptional_of_comp_eq_id
     (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s] [Smooth f] :
     (s.ker.comap s.ker.blowupToBase).IsRelativeEffectiveCartier (s.ker.blowupToBase ≫ f) := by
@@ -304,8 +312,8 @@ theorem isRelativeEffectiveCartier_exceptional_of_comp_eq_id
   exact (Scheme.IdealSheafData.isRelativeEffectiveCartier_iff _ _).mpr
     ⟨s.ker.isEffectiveCartier_comap_blowupToBase, inferInstance⟩
 
-/-- In relative dimension two, the exceptional divisor of a section blowup is locally over `S`
-isomorphic to the projective line `ℙ¹_S`. -/
+/-- In relative dimension two, the exceptional divisor of a section blowup is locally over {lean}`S`
+isomorphic to the projective line $`\mathbb{P}^1_S`. -/
 theorem exists_isPullback_exceptional_projectiveLine_of_comp_eq_id
     (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s] [SmoothOfRelativeDimension 2 f] (y : S) :
     ∃ (W : S.affineOpens)
@@ -352,8 +360,9 @@ private lemma baseChangeHom_injective_on_pullback_chart {T : Scheme.{u}} (g : T 
         using hpush.flip)
   exact reesAlgebra.baseChangeHom_injective_of_flat_mvPolynomial_pushout hAB φ hφ
 
-/-- **Arbitrary base change for section blowups.** `Bl_s X ⟶ X` commutes with base change along
-every morphism `g : T ⟶ S`, without any flatness assumption on `g`. -/
+/-- *Arbitrary base change for section blowups.* $`\operatorname{Bl}_s X \longrightarrow X` commutes
+with base change along every morphism $`g : T \longrightarrow S`, without any flatness assumption on
+{lean}`g`. -/
 theorem isIso_blowupBaseChangeHom_ker_of_comp_eq_id {T : Scheme.{u}}
     (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s] [Smooth f] (g : T ⟶ S) :
     IsIso (s.ker.blowupBaseChangeHom (pullback.fst f g)) := by
@@ -391,8 +400,9 @@ theorem isIso_blowupBaseChangeHom_ker_of_comp_eq_id {T : Scheme.{u}}
       ker_ideal_eq_top_of_disjoint_support s hU (Set.disjoint_left.mpr hUs) ▸
         reesAlgebra.baseChangeHom_injective_top _⟩
 
-/-- The blowup of `X ×_S T` along the inverse image of the section is the base change of
-`Bl_s X ⟶ X` along the projection `X ×_S T ⟶ X`. -/
+/-- The blowup of $`X \times_S T` along the inverse image of the section is the base change of
+$`\operatorname{Bl}_s X \longrightarrow X` along the projection $`X \times_S T \longrightarrow X`.
+-/
 theorem isPullback_blowupMap_ker_of_comp_eq_id {T : Scheme.{u}}
     (hs : s ≫ f = 𝟙 S) [IsClosedImmersion s] [Smooth f] (g : T ⟶ S) :
     IsPullback (s.ker.comap (pullback.fst f g)).blowupToBase
@@ -408,7 +418,7 @@ namespace CategoryTheory.SplitEpi
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme.Hom
 
-/-- The blowup of `X ×_S T` along `(h.pullback g).section_` is the base change of
+/-- The blowup of $`X \times_S T` along {lean}`(h.pullback g).section_` is the base change of
 `Bl_{h.section_} X`. -/
 theorem isPullback_blowupMapOfEq_ker_pullback_section {X S T : Scheme.{u}} {f : X ⟶ S}
     (h : SplitEpi f) [IsClosedImmersion h.section_] [Smooth f] (g : T ⟶ S) :
@@ -418,8 +428,8 @@ theorem isPullback_blowupMapOfEq_ker_pullback_section {X S T : Scheme.{u}} {f : 
   have := isIso_blowupBaseChangeHom_ker_of_comp_eq_id h.section_ h.id g
   h.section_.ker.isPullback_blowupMapOfEq_of_isIso (h.ker_pullback_section g)
 
-/-- Over `g : T ⟶ S`, the blowup of `X ×_S T` along `(h.pullback g).section_` is the base
-change of `Bl_{h.section_} X ⟶ S`. -/
+/-- Over $`g : T \longrightarrow S`, the blowup of $`X \times_S T` along
+{lean}`(h.pullback g).section_` is the base change of `Bl_{h.section_} X ⟶ S`. -/
 theorem isPullback_blowupToBase_comp_ker_pullback_section {X S T : Scheme.{u}} {f : X ⟶ S}
     (h : SplitEpi f) [IsClosedImmersion h.section_] [Smooth f] (g : T ⟶ S) :
     IsPullback ((h.pullback g).section_.ker.blowupToBase ≫ pullback.snd f g)

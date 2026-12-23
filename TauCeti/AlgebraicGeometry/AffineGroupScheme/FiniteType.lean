@@ -9,47 +9,52 @@ public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine group schemes of finite type
 
-This file restricts the anti-equivalence between commutative Hopf algebras and affine group
-schemes to the finite-type objects. On the coordinate side, finite type means
-`Algebra.FiniteType R H`. On the scheme side, it means that the structural morphism
-`G ⟶ Spec R` is locally of finite type. Since the source and target are affine, this is the
-usual finite-type condition for an affine group scheme.
+This file restricts the anti-equivalence between commutative Hopf algebras and affine group schemes
+to the finite-type objects. On the coordinate side, finite type means {name}`Algebra.FiniteType` of
+$`H` over $`R`. On the scheme side, it means that the structural morphism
+$`G \longrightarrow \operatorname{Spec} R` is locally of finite type. Since the source and target
+are affine, this is the usual finite-type condition for an affine group scheme.
 
-The key compatibility theorem is `TauCeti.algebraFiniteType_iff_locallyOfFiniteType_hopfSpec`: the
-coordinate algebra `H` is finitely generated over `R` exactly when the structural morphism of its
-Hopf spectrum is locally of finite type. Restricting the anti-equivalence along this equality gives
+The key compatibility theorem is
+{forward}`TauCeti.algebraFiniteType_iff_locallyOfFiniteType_hopfSpec`: the coordinate algebra $`H`
+is finitely generated over $`R` exactly when the structural morphism of its Hopf spectrum is locally
+of finite type. Restricting the anti-equivalence along this equality gives
 
-`(FiniteTypeCommHopfAlgCat R)ᵒᵖ ≌ FiniteTypeAffineGroupSchemeCat (CommRingCat.of R)`.
+{forward_lean (ns := TauCeti)}`∀ (R : Type u) [CommRing R], (FiniteTypeCommHopfAlgCat R)ᵒᵖ ≌
+  FiniteTypeAffineGroupSchemeCat (CommRingCat.of R)`.
 
 Thus finite type remains a separate object property in both models, while the dictionary records
 that the two predicates correspond.
 
 ## Main declarations
 
-* `TauCeti.finiteTypeAffineGroupSchemeProperty`: the locally-of-finite-type object property
+* {forward}`TauCeti.finiteTypeAffineGroupSchemeProperty`: the locally-of-finite-type object property
   on affine group schemes over an affine base.
-* `TauCeti.FiniteTypeAffineGroupSchemeCat`: the resulting full subcategory.
-* `TauCeti.algebraFiniteType_iff_locallyOfFiniteType_hopfSpec`: compatibility of the
+* {forward}`TauCeti.FiniteTypeAffineGroupSchemeCat`: the resulting full subcategory.
+* {forward}`TauCeti.algebraFiniteType_iff_locallyOfFiniteType_hopfSpec`: compatibility of the
   algebraic and scheme-theoretic finite-type conditions.
-* `TauCeti.finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat`: the restricted
+* {forward}`TauCeti.finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat`: the restricted
   anti-equivalence.
-* `TauCeti.finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat.functorCompιIso`:
-  after both inclusions, the forward functor is Mathlib's `AlgebraicGeometry.hopfSpec`.
-* `TauCeti.finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat.functorObjIso`:
+* {forward}`TauCeti.finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat.functorCompιIso`:
+  after both inclusions, the forward functor is Mathlib's {name}`AlgebraicGeometry.hopfSpec`.
+* {forward}`TauCeti.finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat.functorObjIso`:
   the corresponding object-level isomorphism with the bundled Hopf spectrum.
-* `TauCeti.finiteType_objectProperty_iff_coordinate`: transport of an isomorphism-invariant
+* {forward}`TauCeti.finiteType_objectProperty_iff_coordinate`: transport of an isomorphism-invariant
   object property through the finite-type anti-equivalence.
 
 ## References
 
-The affine anti-equivalence is `TauCeti.commHopfAlgCatOpEquivAffineGroupSchemeCat`, assembled from
-Mathlib's `AlgebraicGeometry.hopfSpec`. The finite-type comparison uses Mathlib's
-`AlgebraicGeometry.HasRingHomProperty.Spec_iff` for locally finite-type morphisms and
-`RingHom.finiteType_algebraMap`.
+The affine anti-equivalence is {name}`TauCeti.commHopfAlgCatOpEquivAffineGroupSchemeCat`, assembled
+from Mathlib's {name}`AlgebraicGeometry.hopfSpec`. The finite-type comparison uses Mathlib's
+{name}`AlgebraicGeometry.HasRingHomProperty.Spec_iff` for locally finite-type morphisms and
+{name}`RingHom.finiteType_algebraMap`.
 -/
 
 public section
@@ -60,9 +65,9 @@ open CategoryTheory AlgebraicGeometry Opposite
 
 universe u
 
-/-- The object property on affine group schemes over `Spec S` selecting those whose structural
-morphism is locally of finite type. Since both the group scheme and the base are affine, these
-are precisely the affine group schemes of finite type over `S`. -/
+/-- The object property on affine group schemes over $`\operatorname{Spec} S` selecting those whose
+structural morphism is locally of finite type. Since both the group scheme and the base are affine,
+these are precisely the affine group schemes of finite type over {lean}`S`. -/
 def finiteTypeAffineGroupSchemeProperty (S : CommRingCat.{u}) :
     ObjectProperty (AffineGroupSchemeCat S) :=
   fun G => LocallyOfFiniteType G.obj.X.hom
@@ -82,14 +87,15 @@ instance (S : CommRingCat.{u}) :
     (MorphismProperty.over_iso_iff (@LocallyOfFiniteType)
       ((Grp.forget _).mapIso ((affineGroupSchemeProperty S).ι.mapIso e))).mp hX
 
-/-- The category of affine group schemes of finite type over the affine base `Spec S`.
+/-- The category of affine group schemes of finite type over the affine base
+$`\operatorname{Spec} S`.
 
 Finite type is kept as an object property rather than included in the definition of an affine
 group scheme. -/
 abbrev FiniteTypeAffineGroupSchemeCat (S : CommRingCat.{u}) : Type _ :=
   (finiteTypeAffineGroupSchemeProperty S).FullSubcategory
 
-/-- An object of `FiniteTypeAffineGroupSchemeCat S` has a locally finite-type structural
+/-- An object of {lean}`FiniteTypeAffineGroupSchemeCat S` has a locally finite-type structural
 morphism by construction. -/
 instance (G : FiniteTypeAffineGroupSchemeCat S) :
     LocallyOfFiniteType G.obj.obj.X.hom :=
@@ -141,11 +147,11 @@ theorem finiteTypeAffineGroupSchemeProperty_inverseImage
     apply (finiteTypeAffineGroupSchemeProperty (CommRingCat.of R)).prop_of_iso e.symm
     exact (algebraFiniteType_iff_locallyOfFiniteType_hopfSpec R H.unop).mp h
 
-/-- `Spec` as an anti-equivalence from finite-type commutative `R`-Hopf algebras to affine
-group schemes of finite type over `Spec R`.
+/-- $`\operatorname{Spec}` as an anti-equivalence from finite-type commutative {lean}`R`-Hopf
+algebras to affine group schemes of finite type over $`\operatorname{Spec} R`.
 
-This is the restriction of `commHopfAlgCatOpEquivAffineGroupSchemeCat` along
-`finiteTypeAffineGroupSchemeProperty_inverseImage`. -/
+This is the restriction of {name}`commHopfAlgCatOpEquivAffineGroupSchemeCat` along
+{name}`finiteTypeAffineGroupSchemeProperty_inverseImage`. -/
 noncomputable def finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat
     (R : Type u) [CommRing R] :
     (FiniteTypeCommHopfAlgCat.{u, u} R)ᵒᵖ ≌
@@ -155,10 +161,12 @@ noncomputable def finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat
       (CommRingCat.of R)).congrFullSubcategory
         (finiteTypeAffineGroupSchemeProperty_inverseImage R)
 
-/-- The forward restricted equivalence followed by the finite-type inclusion is definitionally
-the unrestricted equivalence applied after forgetting the finite-type proof. This private
-isomorphism isolates the representation boundary of `opEquivalence`, `trans`, and
-`congrFullSubcategory` from the public compatibility isomorphism below. -/
+/-- The forward restricted equivalence followed by the finite-type inclusion is definitionally the
+unrestricted equivalence applied after forgetting the finite-type proof. This private isomorphism
+isolates the representation boundary of
+{name (full := CategoryTheory.ObjectProperty.opEquivalence)}`opEquivalence`, {tactic}`trans`, and
+{name (full := CategoryTheory.Equivalence.congrFullSubcategory)}`congrFullSubcategory` from the
+public compatibility isomorphism below. -/
 private noncomputable def
     finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCatFunctorCompιIso
     (R : Type u) [CommRing R] :
@@ -169,9 +177,10 @@ private noncomputable def
         (commHopfAlgCatOpEquivAffineGroupSchemeCat (CommRingCat.of R)).functor :=
   Iso.refl _
 
-/-- The forward finite-type anti-equivalence, followed by the inclusions into affine group
-schemes and then all group schemes, is Mathlib's `hopfSpec` applied after forgetting the
-finite-type proof. This is the computation interface for the restricted equivalence. -/
+/-- The forward finite-type anti-equivalence, followed by the inclusions into affine group schemes
+and then all group schemes, is Mathlib's {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec`
+applied after forgetting the finite-type proof. This is the computation interface for the restricted
+equivalence. -/
 noncomputable def
     finiteTypeCommHopfAlgCatOpEquivFiniteTypeAffineGroupSchemeCat.functorCompιIso
     (R : Type u) [CommRing R] :

@@ -20,8 +20,8 @@ set_option doc.verso true
 Let $`I` be an ideal of a commutative ring $`R`. A coherent formal module $`M` on the formal
 spectrum $`\operatorname{spf}(I)`, whose levels are the affine schemes
 $`\operatorname{Spec} (R / I^{n + 1})`, is a system of finitely presented modules $`M(n)` on these
-levels with reduction isomorphisms $`\iota(n)^* M(n + 1) \cong M(n)`. Taking global sections level by level
-turns it into a tower of $`R`-modules
+levels with reduction isomorphisms $`\iota(n)^* M(n + 1) \cong M(n)`. Taking global sections level
+by level turns it into a tower of $`R`-modules
 $`\Gamma(M 0) \leftarrow \Gamma(M 1) \leftarrow \Gamma(M 2) \leftarrow \cdots`, whose transitions
 pull a section back along the closed immersion
 $`\iota n : \operatorname{Spec} (R / I^{n + 1}) \longrightarrow \operatorname{Spec} (R / I^{n + 2})`
@@ -35,17 +35,18 @@ presented module on an affine scheme
 Morphisms of coherent formal modules on $`\operatorname{spf}(I)` are exactly the morphisms of these
 towers: global sections identify quasi-coherent modules on an affine scheme with modules over its
 ring, and a family of linear maps compatible with the transitions of the towers is compatible with
-the reduction isomorphisms. Thus {lean}`finiteSectionsTower I` is a fully faithful functor from coherent
-formal modules on $`\operatorname{spf}(I)` to the $`I`-adic systems with finite first term, for any
-commutative ring $`R`.
+the reduction isomorphisms. Thus
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule)}`finiteSectionsTower I`
+is a fully faithful functor from coherent formal modules on $`\operatorname{spf}(I)` to the
+$`I`-adic systems with finite first term, for any commutative ring $`R`.
 
 Over a noetherian ring it is moreover essentially surjective, hence an equivalence (Stacks, Lemma
 30.23.1). The $`n`-th term $`M_n` of an $`I`-adic system with $`M_0` finite is a finite, hence
-finitely presented, module over $`R / I^{n + 1}`, and the pullback of the associated sheaf $`\widetilde{M_{n+1}}`
-to $`\operatorname{Spec} (R / I^{n + 1})` is the sheaf associated with
-$`M_{n+1} / I^{n + 1} M_{n+1} \cong M_n`, so the sheaves $`\widetilde{M_n}` form a coherent formal module with
-tower of sections $`(M_n)`. When $`R` is moreover $`I`-adically complete, finite $`I`-adic systems
-are the reductions of finite $`R`-modules
+finitely presented, module over $`R / I^{n + 1}`, and the pullback of the associated sheaf
+$`\widetilde{M_{n+1}}` to $`\operatorname{Spec} (R / I^{n + 1})` is the sheaf associated with
+$`M_{n+1} / I^{n + 1} M_{n+1} \cong M_n`, so the sheaves $`\widetilde{M_n}` form a coherent formal
+module with tower of sections $`(M_n)`. When $`R` is moreover $`I`-adically complete, finite
+$`I`-adic systems are the reductions of finite $`R`-modules
 ({name}`TauCeti.ModuleTower.finiteReduction_isEquivalence`), so for a noetherian adic ring $`A` the
 coherent formal modules on
 {forward_lean (ns := TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModule)}`Spf A`
@@ -272,9 +273,9 @@ theorem mono_of_injective_limMap {M N : CoherentFormalModule (spf I)} (f : M ⟶
     LinearMap.zero_apply, map_zero]
 
 /-- *A morphism of coherent formal modules on {lean}`spf I` with pro-zero kernels is a
-monomorphism.* If for every $`n` there is $`m \ge n` such that every global section of $`M(m)` killed
-by {lean}`f` restricts to zero on the $`n`-th level, then {lean}`f` is a monomorphism, although its
-levels need not be. -/
+monomorphism.* If for every $`n` there is $`m \ge n` such that every global section of $`M(m)`
+killed by {lean}`f` restricts to zero on the $`n`-th level, then {lean}`f` is a monomorphism,
+although its levels need not be. -/
 theorem mono_of_forall_exists_transitionOfLE_eq_zero {M N : CoherentFormalModule (spf I)}
     (f : M ⟶ N) (hf : ∀ n, ∃ m, ∃ h : n ≤ m, ∀ x, ((sectionsTower I).map f).app (op m) x = 0 →
       ((sectionsTower I).obj M).transitionOfLE h x = 0) : Mono f := by
@@ -377,8 +378,8 @@ $`\operatorname{Spec} (R / I^{n + 1})`. The pullback of $`\widetilde{M_{n+1}}` a
 $`\operatorname{Spec} (R / I^{n + 1}) \longrightarrow \operatorname{Spec} (R / I^{n + 2})` is the
 sheaf associated with $`(R / I^{n + 1}) \otimes M_{n+1} = M_{n+1} / I^{n + 1} M_{n+1}`, which the
 transition identifies with $`M_n`. These sheaves therefore form a coherent formal module on
-$`\operatorname{spf}(I)` whose tower of global sections is $`(M_n)`, so {lean}`finiteSectionsTower I` is
-essentially surjective.
+$`\operatorname{spf}(I)` whose tower of global sections is $`(M_n)`, so
+{lean}`finiteSectionsTower I` is essentially surjective.
 -/
 
 section EssSurj
@@ -391,7 +392,9 @@ variable [IsNoetherianRing R] [Module.Finite R (F.obj (op 0))]
 
 /-- The coherent formal module on {lean}`spf I` whose $`n`-th level is the sheaf associated with the
 $`n`-th term $`M_n` of an {lean}`I`-adic system with $`M_0` finite, over a noetherian ring. Its
-reduction isomorphisms are $`\iota(n)^* \widetilde{M_{n+1}} \cong \widetilde{(R / I^{n + 1}) \otimes M_{n+1}} \cong \widetilde{M_n}`. -/
+reduction isomorphisms are
+$`\iota(n)^* \widetilde{M_{n+1}} \cong \widetilde{(R / I^{n + 1}) \otimes M_{n+1}} \cong \widetilde{M_n}`.
+-/
 private def ofAdicSystem : CoherentFormalModule (spf I) where
   obj n := tilde (levelModule hF n)
   isFinitePresentation n :=

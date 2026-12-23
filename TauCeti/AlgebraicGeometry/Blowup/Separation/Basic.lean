@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Blowup.Restriction
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of supports by a blowup
@@ -14,7 +17,7 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
 Blowing up the intersection of two closed subschemes separates the closures of their
 inverse images away from that intersection. If the sum ideal is of finite type and its
 support avoids an open, the blowup is proper and is an isomorphism over that open
-(`AlgebraicGeometry.Scheme.Opens.blowup_separating_of_fg`).
+({forward}`AlgebraicGeometry.Scheme.Opens.blowup_separating_of_fg`).
 
 The separation assertion is topological: no reduced structure is imposed on the blowup
 or on its ambient scheme.
@@ -25,8 +28,8 @@ exceptional divisor, so its strict-transform support misses that entire chart.
 
 ## References
 
-* The Stacks Project, Lemma 38.33.2, *Nagata compactification*, Tag 0F3V.
-* The Stacks Project, Section 31.32, *Blowing up*, Tag 01OF.
+* The Stacks Project, Lemma 38.33.2, _Nagata compactification_, Tag 0F3V.
+* The Stacks Project, Section 31.32, _Blowing up_, Tag 01OF.
 -/
 
 public section
@@ -69,7 +72,7 @@ private theorem disjoint_chart_closure_preimage_zeroLocus_sdiff
     Ideal.span_singleton_le_iff_mem]
   exact hxI ha
 
-/-- Blowing up `I + J` separates the closures of the inverse images of `V(I)` and `V(J)`
+/-- Blowing up $`I + J` separates the closures of the inverse images of $`V(I)` and $`V(J)`
 after their intersection is removed. No finite-generation hypothesis is needed. -/
 theorem disjoint_closure_preimage_zeroLocus_sdiff_blowup (I J : Ideal R) :
     Disjoint
@@ -150,7 +153,7 @@ variable {X : Scheme.{u}}
 is proper and unchanged on that open. The inverse images of the two supports restricted to
 the open have disjoint closures in the whole blowup. This generalizes the sum-centre argument
 for closed-subset separation, using
-`Scheme.IdealSheafData.disjoint_closure_preimage_support_sdiff_blowup`. -/
+{name}`Scheme.IdealSheafData.disjoint_closure_preimage_support_sdiff_blowup`. -/
 theorem blowup_separating_of_fg (U : X.Opens) (I J : X.IdealSheafData)
     (hfg : ∀ V : X.affineOpens, ((I ⊔ J).ideal V).FG)
     (hU : Disjoint (U : Set X) ((I ⊔ J).support : Set X)) :

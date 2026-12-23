@@ -10,36 +10,39 @@ public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth affine group schemes
 
 This file records smoothness of affine group schemes as an object property and compares it with
 smoothness of their coordinate Hopf algebras. On the coordinate side, smoothness is
-`Algebra.Smooth R H`. On the scheme side, it is smoothness of the structural morphism
-`G ⟶ Spec R`.
+{name}`Algebra.Smooth` for $`R` and $`H`. On the scheme side, it is smoothness of the structural
+morphism $`G \longrightarrow \operatorname{Spec} R`.
 
-The key comparison is `TauCeti.algebraSmooth_iff_smooth_hopfSpec`: a commutative Hopf algebra is
-smooth over its base exactly when the structural morphism of its Hopf spectrum is smooth.
+The key comparison is {forward}`TauCeti.algebraSmooth_iff_smooth_hopfSpec`: a commutative Hopf
+algebra is smooth over its base exactly when the structural morphism of its Hopf spectrum is smooth.
 Smoothness remains a separate object property rather than being built into the definition of an
-affine group scheme, so finite-type group schemes that are non-smooth over a characteristic-`p`
-base, such as `μₚ` and `αₚ`, remain in the ambient category.
+affine group scheme, so finite-type group schemes that are non-smooth over a characteristic-$`p`
+base, such as $`\mu_p` and $`\alpha_p`, remain in the ambient category.
 
 ## Main declarations
 
-* `TauCeti.smoothAffineGroupSchemeProperty`: the smooth structural-morphism property on affine
-  group schemes.
-* `TauCeti.algebraSmooth_iff_smooth_hopfSpec`: compatibility of the algebraic and
+* {forward}`TauCeti.smoothAffineGroupSchemeProperty`: the smooth structural-morphism property on
+  affine group schemes.
+* {forward}`TauCeti.algebraSmooth_iff_smooth_hopfSpec`: compatibility of the algebraic and
   scheme-theoretic smoothness conditions.
-* `TauCeti.smooth_iff_algebraSmooth_coordinate`: smoothness of a finite-type affine group
+* {forward}`TauCeti.smooth_iff_algebraSmooth_coordinate`: smoothness of a finite-type affine group
   scheme in terms of the coordinate algebra supplied by the anti-equivalence.
 
 ## References
 
-The comparison uses Mathlib's `AlgebraicGeometry.hopfSpec`,
-`AlgebraicGeometry.HasRingHomProperty.Spec_iff`, and `RingHom.smooth_algebraMap`. Its organization
-follows `AffineGroupScheme/FiniteType.lean`, especially
-`TauCeti.algebraFiniteType_iff_locallyOfFiniteType_hopfSpec`.
+The comparison uses Mathlib's {name}`AlgebraicGeometry.hopfSpec`,
+{name}`AlgebraicGeometry.HasRingHomProperty.Spec_iff`, and {name}`RingHom.smooth_algebraMap`. Its
+organization follows {module}`TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType`, especially
+{name}`TauCeti.algebraFiniteType_iff_locallyOfFiniteType_hopfSpec`.
 -/
 
 public section
@@ -50,8 +53,8 @@ open CategoryTheory AlgebraicGeometry Opposite
 
 universe u
 
-/-- The object property on affine group schemes over `Spec S` selecting those whose structural
-morphism is smooth. -/
+/-- The object property on affine group schemes over $`\operatorname{Spec} S` selecting those whose
+structural morphism is smooth. -/
 def smoothAffineGroupSchemeProperty (S : CommRingCat.{u}) :
     ObjectProperty (AffineGroupSchemeCat S) :=
   fun G => Smooth G.obj.X.hom

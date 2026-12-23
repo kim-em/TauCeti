@@ -10,51 +10,62 @@ public import TauCeti.AlgebraicGeometry.Birational.RationalMap.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.Morphisms.Epi
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of function fields along a dominant rational map
 
-A dominant rational map `f : X ⤏ Y` of irreducible schemes sends the generic point of `X` to the
-generic point of `Y`: Mathlib's `Scheme.RationalMap.fromFunctionField f : Spec K(X) ⟶ Y` hits the
-generic point of `Y`, and its map of stalks there is the *pullback of rational functions*
-`f^* : K(Y) ⟶ K(X)` (`AlgebraicGeometry.Scheme.RationalMap.functionFieldMap`). It is
-characterized by `Spec f^* ≫ (Spec K(Y) ⟶ Y) = f.fromFunctionField`, so it does not depend on a
-representative of `f`, and for an integral source it determines `f`. For the rational map of a
-dominant morphism it is Tau Ceti's `AlgebraicGeometry.Scheme.Hom.functionFieldMap`, and for
-dominant rational maps `f` and `g` it is contravariantly functorial for Mathlib's composition of
-rational maps, `(g ∘ f)^* = f^* ∘ g^*`. The description of the composite at the generic point,
-`(g ∘ f).fromFunctionField = Spec f^* ≫ g.fromFunctionField`, only needs `f` to be dominant.
+A dominant rational map $`f : X \dashrightarrow Y` of irreducible schemes sends the generic point of
+$`X` to the generic point of $`Y`: Mathlib's
+{name (full := AlgebraicGeometry.Scheme.RationalMap.fromFunctionField)}`Scheme.RationalMap.fromFunctionField`
+of $`f`, a morphism $`\operatorname{Spec} K(X) \longrightarrow Y`, hits the generic point of $`Y`,
+and its map of stalks there is the _pullback of rational functions_
+$`f^* : K(Y) \longrightarrow K(X)`
+({forward}`AlgebraicGeometry.Scheme.RationalMap.functionFieldMap`). It is characterized by
+$`\operatorname{Spec} f^* \gg (\operatorname{Spec} K(Y) \longrightarrow Y)` being
+{name}`AlgebraicGeometry.Scheme.RationalMap.fromFunctionField` of $`f`, so it does not depend on a
+representative of $`f`, and for an integral source it determines $`f`. For the rational map of a
+dominant morphism it is Tau Ceti's {name}`AlgebraicGeometry.Scheme.Hom.functionFieldMap`, and for
+dominant rational maps $`f` and $`g` it is contravariantly functorial for Mathlib's composition of
+rational maps, $`(g \circ f)^* = f^* \circ g^*`. The description of the composite at the generic
+point,
+$`\operatorname{fromFunctionField}(g \circ f) = \operatorname{Spec} f^* \gg \operatorname{fromFunctionField}(g)`,
+only needs $`f` to be dominant.
 
 The characterization and functoriality lemmas are modelled on those of the pullback along a
-dominant morphism in `TauCeti.AlgebraicGeometry.Morphisms.Dominant`:
-`AlgebraicGeometry.Scheme.Hom.SpecMap_functionFieldMap_fromSpecStalk`,
-`AlgebraicGeometry.Scheme.Hom.eq_functionFieldMap_iff` and
-`AlgebraicGeometry.Scheme.Hom.functionFieldMap_comp`.
+dominant morphism in {module}`TauCeti.AlgebraicGeometry.Morphisms.Dominant`:
+{name}`AlgebraicGeometry.Scheme.Hom.SpecMap_functionFieldMap_fromSpecStalk`,
+{name}`AlgebraicGeometry.Scheme.Hom.eq_functionFieldMap_iff` and
+{name}`AlgebraicGeometry.Scheme.Hom.functionFieldMap_comp`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.RationalMap.functionFieldMap`: the pullback `f^* : K(Y) ⟶ K(X)` of
-  rational functions along a dominant rational map of irreducible schemes.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.functionFieldMap`: the pullback
+  $`f^* : K(Y) \longrightarrow K(X)` of rational functions along a dominant rational map of
+  irreducible schemes.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.RationalMap.isDominant_iff_fromFunctionField_closedPoint`: a rational
-  map of irreducible schemes is dominant exactly when it sends the closed point of `Spec K(X)` to
-  the generic point of `Y`, and
-  `AlgebraicGeometry.Scheme.RationalMap.isDominant_of_fromFunctionField_eq`: a rational map whose
-  restriction to `Spec K(X)` factors through `Spec K(Y)` is dominant.
-* `AlgebraicGeometry.Scheme.RationalMap.SpecMap_functionFieldMap_fromSpecStalk` and
-  `AlgebraicGeometry.Scheme.RationalMap.eq_functionFieldMap_iff`: the characterization of `f^*`,
-  `AlgebraicGeometry.Scheme.RationalMap.eq_of_functionFieldMap_eq`: a dominant rational map from
-  an integral scheme is determined by `f^*`, and
-  `AlgebraicGeometry.Scheme.RationalMap.eq_of_comp_eq`: left cancellation for dominant rational
-  maps into an integral scheme.
-* `AlgebraicGeometry.Scheme.Hom.functionFieldMap_toRationalMap`: for a dominant morphism, `f^*`
-  is the pullback of rational functions along the morphism.
-* `AlgebraicGeometry.Scheme.RationalMap.functionFieldMap_id` and
-  `AlgebraicGeometry.Scheme.RationalMap.functionFieldMap_comp`: functoriality, for dominant `f`
-  and `g`.
-* `AlgebraicGeometry.Scheme.RationalMap.comp_eq_id_of_comp_eq_id`: a one-sided inverse of a
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.isDominant_iff_fromFunctionField_closedPoint`: a
+  rational map of irreducible schemes is dominant exactly when it sends the closed point of
+  $`\operatorname{Spec} K(X)` to the generic point of $`Y`, and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.isDominant_of_fromFunctionField_eq`: a rational map
+  whose restriction to $`\operatorname{Spec} K(X)` factors through $`\operatorname{Spec} K(Y)` is
+  dominant.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.SpecMap_functionFieldMap_fromSpecStalk` and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.eq_functionFieldMap_iff`: the characterization of
+  $`f^*`, {forward}`AlgebraicGeometry.Scheme.RationalMap.eq_of_functionFieldMap_eq`: a dominant
+  rational map from an integral scheme is determined by $`f^*`, and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.eq_of_comp_eq`: left cancellation for dominant
+  rational maps into an integral scheme.
+* {forward}`AlgebraicGeometry.Scheme.Hom.functionFieldMap_toRationalMap`: for a dominant morphism,
+  $`f^*` is the pullback of rational functions along the morphism.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.functionFieldMap_id` and
+  {forward}`AlgebraicGeometry.Scheme.RationalMap.functionFieldMap_comp`: functoriality, for dominant
+  $`f` and $`g`.
+* {forward}`AlgebraicGeometry.Scheme.RationalMap.comp_eq_id_of_comp_eq_id`: a one-sided inverse of a
   dominant rational map of integral schemes by a dominant rational map is two-sided.
 
 ## References
@@ -72,8 +83,9 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y Z : Scheme.{u}}
 
-/-- A partial map `f` from an irreducible scheme sends the closed point of `Spec K(X)` to the
-image under `f.hom` of the generic point of `X`, which lies in the domain of `f`. -/
+/-- A partial map {lean}`f` from an irreducible scheme sends the closed point of
+$`\operatorname{Spec} K(X)` to the image under {lean}`f.hom` of the generic point of {lean}`X`,
+which lies in the domain of {lean}`f`. -/
 theorem PartialMap.fromFunctionField_closedPoint_eq_hom [IrreducibleSpace X] (f : X.PartialMap Y) :
     f.fromFunctionField (closedPoint _) = f.hom ⟨genericPoint X, f.genericPoint_mem_domain⟩ := by
   have hp : f.domain.fromSpecStalkOfMem (genericPoint X) f.genericPoint_mem_domain
@@ -89,8 +101,9 @@ section Irreducible
 
 variable [IrreducibleSpace X] [IrreducibleSpace Y]
 
-/-- The underlying morphism of a partial map `f` of irreducible schemes is dominant exactly when it
-sends the generic point of `X`, which lies in the domain of `f`, to the generic point of `Y`. -/
+/-- The underlying morphism of a partial map {lean}`f` of irreducible schemes is dominant exactly
+when it sends the generic point of {lean}`X`, which lies in the domain of {lean}`f`, to the generic
+point of {lean}`Y`. -/
 theorem PartialMap.isDominant_hom_iff_genericPoint_eq (f : X.PartialMap Y) :
     IsDominant f.hom ↔ f.hom ⟨genericPoint X, f.genericPoint_mem_domain⟩ = genericPoint Y := by
   -- the generic point of `X` is the generic point of the domain
@@ -99,13 +112,13 @@ theorem PartialMap.isDominant_hom_iff_genericPoint_eq (f : X.PartialMap Y) :
   rw [hη, isDominant_iff_genericPoint_eq]
 
 /-- A partial map of irreducible schemes whose underlying morphism is dominant sends the closed
-point of `Spec K(X)` to the generic point of `Y`. -/
+point of $`\operatorname{Spec} K(X)` to the generic point of {lean}`Y`. -/
 theorem PartialMap.fromFunctionField_closedPoint (f : X.PartialMap Y) [IsDominant f.hom] :
     f.fromFunctionField (closedPoint _) = genericPoint Y :=
   f.fromFunctionField_closedPoint_eq_hom.trans (f.isDominant_hom_iff_genericPoint_eq.mp ‹_›)
 
-/-- A dominant rational map of irreducible schemes sends the closed point of `Spec K(X)` to the
-generic point of `Y`. -/
+/-- A dominant rational map of irreducible schemes sends the closed point of
+$`\operatorname{Spec} K(X)` to the generic point of {lean}`Y`. -/
 theorem RationalMap.fromFunctionField_closedPoint (f : X ⤏ Y) [f.IsDominant] :
     f.fromFunctionField (closedPoint _) = genericPoint Y := by
   obtain ⟨g, rfl⟩ := f.exists_rep
@@ -113,7 +126,7 @@ theorem RationalMap.fromFunctionField_closedPoint (f : X ⤏ Y) [f.IsDominant] :
   exact g.fromFunctionField_closedPoint
 
 /-- A rational map of irreducible schemes is dominant exactly when it sends the closed point of
-`Spec K(X)` to the generic point of `Y`. -/
+$`\operatorname{Spec} K(X)` to the generic point of {lean}`Y`. -/
 theorem RationalMap.isDominant_iff_fromFunctionField_closedPoint (f : X ⤏ Y) :
     f.IsDominant ↔ f.fromFunctionField (closedPoint _) = genericPoint Y := by
   refine ⟨fun _ ↦ f.fromFunctionField_closedPoint, fun h ↦ ?_⟩
@@ -121,46 +134,52 @@ theorem RationalMap.isDominant_iff_fromFunctionField_closedPoint (f : X ⤏ Y) :
   rw [fromFunctionField_toRationalMap, g.fromFunctionField_closedPoint_eq_hom] at h
   exact g.isDominant_toRationalMap_iff.mpr (g.isDominant_hom_iff_genericPoint_eq.mpr h)
 
-/-- **A rational map whose restriction to `Spec K(X)` factors through `Spec K(Y)` is dominant.**
-If `f.fromFunctionField = Spec φ ≫ (Spec K(Y) ⟶ Y)` for a ring map `φ : K(Y) ⟶ K(X)`, then `f`
-sends the closed point of `Spec K(X)` into the image of `Spec K(Y)`, whose only point is the
-generic point of `Y`. -/
+/-- *A rational map whose restriction to $`\operatorname{Spec} K(X)` factors through
+$`\operatorname{Spec} K(Y)` is dominant.* If {lean}`f.fromFunctionField` is {lean}`Spec.map φ`
+followed by $`\operatorname{Spec} K(Y) \longrightarrow Y` for a ring map
+$`\varphi : K(Y) \longrightarrow K(X)`, then {lean}`f` sends the closed point of
+$`\operatorname{Spec} K(X)` into the image of $`\operatorname{Spec} K(Y)`, whose only point is the
+generic point of {lean}`Y`. -/
 theorem RationalMap.isDominant_of_fromFunctionField_eq (f : X ⤏ Y)
     (φ : Y.functionField ⟶ X.functionField)
     (h : f.fromFunctionField = Spec.map φ ≫ Y.fromSpecStalk (genericPoint Y)) : f.IsDominant := by
   rw [isDominant_iff_fromFunctionField_closedPoint, h]
   exact eq_genericPoint_of_mem_range_fromSpecStalk ⟨_, (Scheme.Hom.comp_apply _ _ _).symm⟩
 
-/-- The **pullback of rational functions** `f^* : K(Y) ⟶ K(X)` along a dominant rational map
-`f : X ⤏ Y` of irreducible schemes: the map of stalks of `f.fromFunctionField : Spec K(X) ⟶ Y`
-at the closed point, which it sends to the generic point of `Y`
-(`RationalMap.fromFunctionField_closedPoint`). It is characterized by
-`RationalMap.SpecMap_functionFieldMap_fromSpecStalk` and `RationalMap.eq_functionFieldMap_iff`. -/
+/-- The *pullback of rational functions* $`f^* : K(Y) \longrightarrow K(X)` along a dominant
+rational map {lean}`f : X ⤏ Y` of irreducible schemes: the map of stalks of
+{lean}`f.fromFunctionField`, a morphism $`\operatorname{Spec} K(X) \longrightarrow Y`, at the closed
+point, which it sends to the generic point of {lean}`Y`
+({name}`RationalMap.fromFunctionField_closedPoint`). It is characterized by
+{forward}`RationalMap.SpecMap_functionFieldMap_fromSpecStalk` and
+{forward}`RationalMap.eq_functionFieldMap_iff`. -/
 noncomputable def RationalMap.functionFieldMap (f : X ⤏ Y) [f.IsDominant] :
     Y.functionField ⟶ X.functionField :=
   Y.presheaf.stalkSpecializes (specializes_of_eq f.fromFunctionField_closedPoint) ≫
     stalkClosedPointTo f.fromFunctionField
 
-/-- **The pullback of rational functions describes the rational map at the generic point**: for
-a dominant rational map `f : X ⤏ Y` of irreducible schemes, `Spec f^*` followed by the canonical
-morphism `Spec K(Y) ⟶ Y` is `f.fromFunctionField : Spec K(X) ⟶ Y`. -/
+/-- *The pullback of rational functions describes the rational map at the generic point*: for a
+dominant rational map {lean}`f : X ⤏ Y` of irreducible schemes, $`\operatorname{Spec} f^*` followed
+by the canonical morphism $`\operatorname{Spec} K(Y) \longrightarrow Y` is
+{lean}`f.fromFunctionField`, a morphism $`\operatorname{Spec} K(X) \longrightarrow Y`,. -/
 @[reassoc (attr := simp)]
 theorem RationalMap.SpecMap_functionFieldMap_fromSpecStalk (f : X ⤏ Y) [f.IsDominant] :
     Spec.map f.functionFieldMap ≫ Y.fromSpecStalk (genericPoint Y) = f.fromFunctionField := by
   simp only [functionFieldMap, Spec.map_comp, Category.assoc,
     SpecMap_stalkSpecializes_fromSpecStalk, Spec_stalkClosedPointTo_fromSpecStalk]
 
-/-- **The pullback of rational functions is unique**: a homomorphism `φ : K(Y) ⟶ K(X)` is the
-pullback `f^*` along a dominant rational map `f : X ⤏ Y` of irreducible schemes exactly when
-`Spec φ` followed by the canonical morphism `Spec K(Y) ⟶ Y` is `f.fromFunctionField`. -/
+/-- *The pullback of rational functions is unique*: a homomorphism
+$`\varphi : K(Y) \longrightarrow K(X)` is the pullback $`f^*` along a dominant rational map
+{lean}`f : X ⤏ Y` of irreducible schemes exactly when $`\operatorname{Spec} \varphi` followed by the
+canonical morphism $`\operatorname{Spec} K(Y) \longrightarrow Y` is {lean}`f.fromFunctionField`. -/
 theorem RationalMap.eq_functionFieldMap_iff (f : X ⤏ Y) [f.IsDominant]
     (φ : Y.functionField ⟶ X.functionField) :
     φ = f.functionFieldMap ↔
       Spec.map φ ≫ Y.fromSpecStalk (genericPoint Y) = f.fromFunctionField := by
   rw [← f.SpecMap_functionFieldMap_fromSpecStalk, cancel_mono, Spec.map_inj]
 
-/-- The pullback of rational functions along the rational map of a dominant morphism `g` is the
-pullback of rational functions along `g`. -/
+/-- The pullback of rational functions along the rational map of a dominant morphism {lean}`g` is
+the pullback of rational functions along {lean}`g`. -/
 @[simp]
 theorem Hom.functionFieldMap_toRationalMap (g : X ⟶ Y) [IsDominant g] :
     g.toRationalMap.functionFieldMap = g.functionFieldMap := by
@@ -169,7 +188,7 @@ theorem Hom.functionFieldMap_toRationalMap (g : X ⟶ Y) [IsDominant g] :
     PartialMap.fromFunctionField, PartialMap.fromSpecStalkOfMem_toPartialMap]
 
 /-- Equal dominant rational maps have equal pullbacks of rational functions, whatever the
-`IsDominant` instances: rewriting along `f = g` is blocked by the instance argument. -/
+{name}`IsDominant` instances: rewriting along $`f = g` is blocked by the instance argument. -/
 theorem RationalMap.functionFieldMap_congr {f g : X ⤏ Y} [f.IsDominant] [g.IsDominant]
     (h : f = g) : f.functionFieldMap = g.functionFieldMap := by
   subst h
@@ -179,8 +198,9 @@ theorem RationalMap.functionFieldMap_congr {f g : X ⤏ Y} [f.IsDominant] [g.IsD
 theorem RationalMap.functionFieldMap_id : (RationalMap.id X).functionFieldMap = 𝟙 _ :=
   (Hom.functionFieldMap_toRationalMap (𝟙 X)).trans Hom.functionFieldMap_id
 
-/-- The morphism `Spec K(X) ⟶ Z` of a composite `g ∘ f` of partial maps, with the underlying
-morphism of `f` dominant, is `Spec f^*` followed by the morphism `Spec K(Y) ⟶ Z` of `g`. -/
+/-- The morphism $`\operatorname{Spec} K(X) \longrightarrow Z` of a composite $`g \circ f` of
+partial maps, with the underlying morphism of {lean}`f` dominant, is $`\operatorname{Spec} f^*`
+followed by the morphism $`\operatorname{Spec} K(Y) \longrightarrow Z` of {lean}`g`. -/
 theorem PartialMap.fromFunctionField_comp (f : X.PartialMap Y) [IsDominant f.hom]
     (g : Y.PartialMap Z) :
     (f.comp g).fromFunctionField =
@@ -206,8 +226,9 @@ theorem PartialMap.fromFunctionField_comp (f : X.PartialMap Y) [IsDominant f.hom
     Opens.fromSpecStalkOfMem, Category.assoc] at key ⊢
   exact (reassoc_of% key) g.hom
 
-/-- The morphism `Spec K(X) ⟶ Z` of a composite `g ∘ f` of rational maps, with `f` dominant, is
-`Spec f^*` followed by the morphism `Spec K(Y) ⟶ Z` of `g`. -/
+/-- The morphism $`\operatorname{Spec} K(X) \longrightarrow Z` of a composite $`g \circ f` of
+rational maps, with {lean}`f` dominant, is $`\operatorname{Spec} f^*` followed by the morphism
+$`\operatorname{Spec} K(Y) \longrightarrow Z` of {lean}`g`. -/
 theorem RationalMap.fromFunctionField_comp (f : X ⤏ Y) [f.IsDominant] (g : Y ⤏ Z) :
     (f.comp g).fromFunctionField = Spec.map f.functionFieldMap ≫ g.fromFunctionField := by
   obtain ⟨f, rfl⟩ := f.exists_rep
@@ -216,8 +237,8 @@ theorem RationalMap.fromFunctionField_comp (f : X ⤏ Y) [f.IsDominant] (g : Y �
   simp only [toRationalMap_comp, fromFunctionField_toRationalMap,
     PartialMap.fromFunctionField_comp]
 
-/-- **Functoriality of the pullback of rational functions**: `(g ∘ f)^* = f^* ∘ g^*` for dominant
-rational maps `f : X ⤏ Y` and `g : Y ⤏ Z` of irreducible schemes. -/
+/-- *Functoriality of the pullback of rational functions*: $`(g \circ f)^* = f^* \circ g^*` for
+dominant rational maps {lean}`f : X ⤏ Y` and {lean}`g : Y ⤏ Z` of irreducible schemes. -/
 @[simp]
 theorem RationalMap.functionFieldMap_comp [IrreducibleSpace Z] (f : X ⤏ Y) [f.IsDominant]
     (g : Y ⤏ Z) [g.IsDominant] :
@@ -228,16 +249,17 @@ theorem RationalMap.functionFieldMap_comp [IrreducibleSpace Z] (f : X ⤏ Y) [f.
 
 end Irreducible
 
-/-- **A dominant rational map from an integral scheme is determined by its pullback of rational
-functions.** No finiteness or separatedness is needed, since `f` is determined by
-`f.fromFunctionField` (`RationalMap.eq_of_fromFunctionField_eq`). -/
+/-- *A dominant rational map from an integral scheme is determined by its pullback of rational
+functions.* No finiteness or separatedness is needed, since {lean}`f` is determined by
+{lean}`f.fromFunctionField` ({name}`RationalMap.eq_of_fromFunctionField_eq`). -/
 theorem RationalMap.eq_of_functionFieldMap_eq [IsIntegral X] [IrreducibleSpace Y] {f g : X ⤏ Y}
     [f.IsDominant] [g.IsDominant] (h : f.functionFieldMap = g.functionFieldMap) : f = g :=
   eq_of_fromFunctionField_eq f g <| by
     rw [← SpecMap_functionFieldMap_fromSpecStalk, h, SpecMap_functionFieldMap_fromSpecStalk]
 
-/-- **Left cancellation for dominant rational maps**: if `f : X ⤏ Y` is a dominant rational map
-from an irreducible scheme to an integral scheme, then `g₁ ∘ f = g₂ ∘ f` implies `g₁ = g₂`. -/
+/-- *Left cancellation for dominant rational maps*: if {lean}`f : X ⤏ Y` is a dominant rational map
+from an irreducible scheme to an integral scheme, then $`g_1 \circ f = g_2 \circ f` implies
+$`g_1 = g_2`. -/
 theorem RationalMap.eq_of_comp_eq [IrreducibleSpace X] [IsIntegral Y] (f : X ⤏ Y)
     [f.IsDominant] {g₁ g₂ : Y ⤏ Z} (h : f.comp g₁ = f.comp g₂) : g₁ = g₂ := by
   have : Epi (Spec.map f.functionFieldMap) :=
@@ -245,9 +267,9 @@ theorem RationalMap.eq_of_comp_eq [IrreducibleSpace X] [IsIntegral Y] (f : X ⤏
   refine eq_of_fromFunctionField_eq g₁ g₂ ((cancel_epi (Spec.map f.functionFieldMap)).1 ?_)
   rw [← fromFunctionField_comp, ← fromFunctionField_comp, h]
 
-/-- **One-sided inverses are two-sided.** If `g ∘ f = id` for dominant rational maps
-`f : X ⤏ Y` and `g : Y ⤏ X` of integral schemes, then `f ∘ g = id`: `f^*` is bijective with
-inverse `g^*`, and a dominant rational map is determined by its pullback. -/
+/-- *One-sided inverses are two-sided.* If $`g \circ f = id` for dominant rational maps
+{lean}`f : X ⤏ Y` and {lean}`g : Y ⤏ X` of integral schemes, then $`f \circ g = id`: $`f^*` is
+bijective with inverse $`g^*`, and a dominant rational map is determined by its pullback. -/
 theorem RationalMap.comp_eq_id_of_comp_eq_id [IsIntegral X] [IsIntegral Y] (f : X ⤏ Y)
     [f.IsDominant] (g : Y ⤏ X) [g.IsDominant] (h : f.comp g = RationalMap.id X) :
     g.comp f = RationalMap.id Y := by

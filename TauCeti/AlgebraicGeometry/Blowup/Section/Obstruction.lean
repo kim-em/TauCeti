@@ -7,14 +7,18 @@ module
 
 public import TauCeti.AlgebraicGeometry.Blowup.ExceptionalDivisor
 public import TauCeti.AlgebraicGeometry.Pullback.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections through blowups after base change
 
-`Scheme.IdealSheafData.section_pullback_map_not_mem_range_of_not_isEffectiveCartier`
-rules out extending a base-changed section of a map through a nontrivial blowup.
-It uses `Over.pullback_map_injective_of_isSchemeTheoreticallyDominant` and
-`Scheme.IdealSheafData.isSplitEpi_blowupToBase_iff`.
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.section_pullback_map_not_mem_range_of_not_isEffectiveCartier)}`Scheme.IdealSheafData.section_pullback_map_not_mem_range_of_not_isEffectiveCartier`
+rules out extending a base-changed section of a map through a nontrivial blowup. It uses
+{name (full := CategoryTheory.Over.pullback_map_injective_of_isSchemeTheoreticallyDominant)}`Over.pullback_map_injective_of_isSchemeTheoreticallyDominant`
+and
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.isSplitEpi_blowupToBase_iff)}`Scheme.IdealSheafData.isSplitEpi_blowupToBase_iff`.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- For a separated scheme `X` over `S`, consider the composite of `p` with the blowup
-morphism. A section after schematically dense base change cannot extend over `S` if the
+/-- For a separated scheme {lean}`X` over {lean}`S`, consider the composite of {lean}`p` with the
+blowup morphism. A section after schematically dense base change cannot extend over {lean}`S` if the
 blowup centre is not effective Cartier. -/
 theorem section_pullback_map_not_mem_range_of_not_isEffectiveCartier
     {η Y S : Scheme.{u}} {f : X ⟶ S} (j : η ⟶ S) [IsSeparated f]

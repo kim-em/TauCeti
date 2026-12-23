@@ -12,38 +12,46 @@ public import TauCeti.AlgebraicGeometry.AlgebraicSpace.EtaleEquivRel
 public import TauCeti.AlgebraicGeometry.Cover.Open
 public import TauCeti.RingTheory.Localization.Away.NegX
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of étale equivalence relations
 
 This file collects examples and non-examples of étale equivalence relations on schemes (Stacks,
-Definition 39.3.1 (022P) and Spaces, Definition 65.9.2 (02WS)): the relation `Δ ⊔ Γ` given by the
-diagonal together with the graph of a fixed-point-free involution, in particular the relation on
-the affine line of Stacks, Example 65.14.1 (02Z1); the kernel pair of a fold map; and
-`𝔸¹_k ×_k 𝔸¹_k`, an equivalence relation whose projections are not étale.
+Definition 39.3.1 (022P) and Spaces, Definition 65.9.2 (02WS)): the relation $`\Delta \sqcup \Gamma`
+given by the diagonal together with the graph of a fixed-point-free involution, in particular the
+relation on the affine line of Stacks, Example 65.14.1 (02Z1); the kernel pair of a fold map; and
+$`\mathbb{A}^1_k \times_k \mathbb{A}^1_k`, an equivalence relation whose projections are not étale.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Spaces.EtaleEquivRel.coprodDesc`: for an étale monomorphism
-  `ι : V ⟶ U` and an involution `τ` of `V` without fixed points (no nonempty `f : T ⟶ V` has
-  `f ≫ τ = f`), the relation `Δ ⊔ Γ` on `U`, with total space `U ⨿ V`, target
-  `coprod.desc (𝟙 U) ι` and source `coprod.desc (𝟙 U) (τ ≫ ι)`, is an étale equivalence relation.
-* `TauCeti.AlgebraicGeometry.Spaces.not_mono_coprodDesc`: when `V` is nonempty, its projections
-  are not monomorphisms, in particular not isomorphisms.
-* `TauCeti.AlgebraicGeometry.Spaces.EtaleEquivRel.kernelPair_codiag`: the kernel pair of the fold
-  map `U ⨿ U ⟶ U` is an étale equivalence relation on `U ⨿ U`.
-* `TauCeti.AlgebraicGeometry.Spaces.not_jointlyMono₂_codiag`: for nonempty `U`, the pair
-  `(𝟙 ⊔ 𝟙, 𝟙 ⊔ 𝟙) : U ⨿ U ⟶ U × U` is not jointly monic, so it is not an equivalence relation.
-* `TauCeti.AlgebraicGeometry.Spaces.EtaleEquivRel.coprodDesc_gmToAffineLine`: over a ring `k` in
-  which `2` is a unit, `Δ ⊔ Γ` on `𝔸¹_k = Spec k[X]`, with `Γ = {(x, -x) : x ≠ 0}` the graph of
-  `x ↦ -x` on `Spec k[X, X⁻¹]`, is an étale equivalence relation, and
-  `TauCeti.AlgebraicGeometry.Spaces.not_isIso_coprodDesc_gmToAffineLine`,
-  `TauCeti.AlgebraicGeometry.Spaces.not_isIso_coprodDesc_gmNeg_comp_gmToAffineLine`: for
-  nontrivial `k` its projections are not isomorphisms.
-* `TauCeti.AlgebraicGeometry.Spaces.isEquivalenceRelation_pullback_affineLine`,
-  `TauCeti.AlgebraicGeometry.Spaces.not_etale_pullback_fst_affineLine`, `..._snd_...`:
-  `𝔸¹_k ×_k 𝔸¹_k` is an equivalence relation on `𝔸¹_k` (the kernel pair of the structure
-  morphism) whose projections are not étale for nontrivial `k`.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.EtaleEquivRel.coprodDesc`: for an étale monomorphism
+  $`\iota : V \longrightarrow U` and an involution $`\tau` of $`V` without fixed points (no nonempty
+  $`f : T \longrightarrow V` has $`f \gg \tau = f`), the relation $`\Delta \sqcup \Gamma` on $`U`,
+  with total space $`U \sqcup V`, target $`[\mathbb{1}_U, \iota] : U \sqcup V \longrightarrow U` and
+  source $`[\mathbb{1}_U, \tau \gg \iota] : U \sqcup V \longrightarrow U`, is an étale equivalence
+  relation.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.not_mono_coprodDesc`: when $`V` is nonempty, its
+  projections are not monomorphisms, in particular not isomorphisms.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.EtaleEquivRel.kernelPair_codiag`: the kernel pair of
+  the fold map $`U \sqcup U \longrightarrow U` is an étale equivalence relation on $`U \sqcup U`.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.not_jointlyMono₂_codiag`: for nonempty $`U`, the pair
+  $`(\mathbb{1} \sqcup \mathbb{1}, \mathbb{1} \sqcup \mathbb{1}) : U \sqcup U \longrightarrow U \times U`
+  is not jointly monic, so it is not an equivalence relation.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.EtaleEquivRel.coprodDesc_gmToAffineLine`: over a ring
+  $`k` in which $`2` is a unit, $`\Delta \sqcup \Gamma` on
+  $`\mathbb{A}^1_k = \operatorname{Spec} k[X]`, with $`\Gamma = \{(x, -x) : x \neq 0\}` the graph of
+  $`x \mapsto -x` on $`\operatorname{Spec} k[X, X^{-1}]`, is an étale equivalence relation, and
+  {forward}`TauCeti.AlgebraicGeometry.Spaces.not_isIso_coprodDesc_gmToAffineLine`,
+  {forward}`TauCeti.AlgebraicGeometry.Spaces.not_isIso_coprodDesc_gmNeg_comp_gmToAffineLine`: for
+  nontrivial $`k` its projections are not isomorphisms.
+* {forward}`TauCeti.AlgebraicGeometry.Spaces.isEquivalenceRelation_pullback_affineLine`,
+  {forward}`TauCeti.AlgebraicGeometry.Spaces.not_etale_pullback_fst_affineLine`,
+  {forward}`TauCeti.AlgebraicGeometry.Spaces.not_etale_pullback_snd_affineLine`:
+  $`\mathbb{A}^1_k \times_k \mathbb{A}^1_k` is an equivalence relation on $`\mathbb{A}^1_k` (the
+  kernel pair of the structure morphism) whose projections are not étale for nontrivial $`k`.
 
 ## References
 
@@ -66,8 +74,8 @@ section DeltaGamma
 
 variable {U V : Scheme.{u}} (ι : V ⟶ U) (τ : V ⟶ V)
 
-/-- The pair `t = 𝟙 ⊔ ι`, `s = 𝟙 ⊔ (τ ≫ ι)` on `U ⨿ V` is jointly monic when `ι` is a monomorphism
-and `τ` has no fixed points. -/
+/-- The pair $`t = 𝟙 \sqcup \iota`, $`s = 𝟙 \sqcup (\tau \gg \iota)` on {lean}`U ⨿ V` is jointly
+monic when {lean}`ι` is a monomorphism and {lean}`τ` has no fixed points. -/
 private lemma jointlyMono₂_coprodDesc [Mono ι]
     (hτ : ∀ {T : Scheme.{u}} (f : T ⟶ V), f ≫ τ = f → IsEmpty T) :
     JointlyMono₂ (coprod.desc (𝟙 U) ι) (coprod.desc (𝟙 U) (τ ≫ ι)) := by
@@ -94,10 +102,11 @@ private lemma jointlyMono₂_coprodDesc [Mono ι]
   · have e : 𝒱.f j ≫ a = b := (cancel_mono ι).1 (by simpa using ht')
     simp [← e]
 
-/-- **`Δ ⊔ Γ`.** For an étale monomorphism `ι : V ⟶ U` and an involution `τ` of `V` without fixed
-points (every `f : T ⟶ V` with `f ≫ τ = f` has empty source), the relation on `U` with total space
-`U ⨿ V`, target `coprod.desc (𝟙 U) ι` and source `coprod.desc (𝟙 U) (τ ≫ ι)` is an étale
-equivalence relation: the diagonal together with the graph of `τ` on `V`. -/
+/-- *$`\Delta \sqcup \Gamma`.* For an étale monomorphism $`\iota : V \longrightarrow U` and an
+involution {lean}`τ` of {lean}`V` without fixed points (every $`f : T \longrightarrow V` with
+$`f \gg \tau = f` has empty source), the relation on {lean}`U` with total space {lean}`U ⨿ V`,
+target {lean}`coprod.desc (𝟙 U) ι` and source {lean}`coprod.desc (𝟙 U) (τ ≫ ι)` is an étale
+equivalence relation: the diagonal together with the graph of {lean}`τ` on {lean}`V`. -/
 theorem EtaleEquivRel.coprodDesc [Etale ι] [Mono ι] (hττ : τ ≫ τ = 𝟙 V)
     (hτ : ∀ {T : Scheme.{u}} (f : T ⟶ V), f ≫ τ = f → IsEmpty T) :
     EtaleEquivRel (coprod.desc (𝟙 U) (τ ≫ ι)) (coprod.desc (𝟙 U) ι) := by
@@ -137,9 +146,9 @@ theorem EtaleEquivRel.coprodDesc [Etale ι] [Mono ι] (hττ : τ ≫ τ = 𝟙 
   · infer_instance
   · infer_instance
 
-/-- If `V` is nonempty, no morphism `coprod.desc (𝟙 U) g : U ⨿ V ⟶ U` is a monomorphism: it
-identifies `coprod.inr` with `g ≫ coprod.inl`. In particular neither projection of `Δ ⊔ Γ` is an
-isomorphism. -/
+/-- If {lean}`V` is nonempty, no morphism {lean}`coprod.desc (𝟙 U) g : U ⨿ V ⟶ U` is a monomorphism:
+it identifies {name}`coprod.inr` with {lean}`(g ≫ coprod.inl : V ⟶ U ⨿ V)`. In particular neither
+projection of $`\Delta \sqcup \Gamma` is an isomorphism. -/
 theorem not_mono_coprodDesc [Nonempty V] (g : V ⟶ U) :
     ¬ Mono (coprod.desc (𝟙 U) g) := by
   intro h
@@ -155,15 +164,17 @@ section Fold
 
 variable (U : Scheme.{u})
 
-/-- The kernel pair of the fold map `codiag U : U ⨿ U ⟶ U` is an étale equivalence relation on
-`U ⨿ U`. -/
+/-- The kernel pair of the fold map {lean}`codiag U : U ⨿ U ⟶ U` is an étale equivalence relation on
+{lean}`U ⨿ U`. -/
 theorem EtaleEquivRel.kernelPair_codiag :
     EtaleEquivRel (pullback.snd (Limits.codiag U) (Limits.codiag U))
       (pullback.fst (Limits.codiag U) (Limits.codiag U)) :=
   of_isKernelPair (IsPullback.of_hasPullback (Limits.codiag U) (Limits.codiag U))
 
-/-- For nonempty `U`, the pair `(𝟙 ⊔ 𝟙, 𝟙 ⊔ 𝟙) : U ⨿ U ⟶ U × U` is not jointly monic: `coprod.inl`
-and `coprod.inr` have the same composites. So it is not an equivalence relation. -/
+/-- For nonempty {lean}`U`, the pair
+$`(\mathbb{1} \sqcup \mathbb{1}, \mathbb{1} \sqcup \mathbb{1}) : U \sqcup U \longrightarrow U \times U`
+is not jointly monic: {name}`coprod.inl` and {name}`coprod.inr` have the same composites. So it is
+not an equivalence relation. -/
 theorem not_jointlyMono₂_codiag [Nonempty U] : ¬ JointlyMono₂ (codiag U) (codiag U) := by
   intro h
   obtain ⟨x⟩ := ‹Nonempty U›
@@ -178,17 +189,19 @@ open Polynomial TensorProduct
 
 variable (k : Type u) [CommRing k]
 
-/-- The open immersion `𝔾_m = Spec k[X, X⁻¹] ⟶ 𝔸¹_k = Spec k[X]`. -/
+/-- The open immersion
+$`\mathbb{G}_m = \operatorname{Spec} k[X, X^{-1}] \longrightarrow \mathbb{A}^1_k = \operatorname{Spec} k[X]`.
+-/
 noncomputable abbrev gmToAffineLine :
     Spec (.of (Localization.Away (X : k[X]))) ⟶ Spec (.of k[X]) :=
   Spec.map (CommRingCat.ofHom (algebraMap k[X] (Localization.Away (X : k[X]))))
 
-/-- The involution `x ↦ -x` of `Spec k[X, X⁻¹]`. -/
+/-- The involution $`x \mapsto -x` of $`\operatorname{Spec} k[X, X^{-1}]`. -/
 noncomputable abbrev gmNeg :
     Spec (.of (Localization.Away (X : k[X]))) ⟶ Spec (.of (Localization.Away (X : k[X]))) :=
   Spec.map (CommRingCat.ofHom (negAwayX k).toRingHom)
 
-/-- `x ↦ -x` is an involution of `Spec k[X, X⁻¹]`. -/
+/-- $`x \mapsto -x` is an involution of $`\operatorname{Spec} k[X, X^{-1}]`. -/
 @[reassoc (attr := simp)]
 theorem gmNeg_comp_gmNeg : gmNeg k ≫ gmNeg k = 𝟙 _ := by
   rw [← Spec.map_comp, ← Spec.map_id]
@@ -197,8 +210,10 @@ theorem gmNeg_comp_gmNeg : gmNeg k ≫ gmNeg k = 𝟙 _ := by
   simp
 
 variable {k} in
-/-- When `2` is a unit in `k`, the involution `x ↦ -x` of `Spec k[X, X⁻¹]` has no fixed points:
-every morphism `f : T ⟶ Spec k[X, X⁻¹]` with `f ≫ gmNeg k = f` has empty source. -/
+/-- When $`2` is a unit in {lean}`k`, the involution $`x \mapsto -x` of
+$`\operatorname{Spec} k[X, X^{-1}]` has no fixed points: every morphism
+$`f : T \longrightarrow \operatorname{Spec} k[X, X^{-1}]` with {lean}`f ≫ gmNeg k = f` has empty
+source. -/
 theorem isEmpty_of_comp_gmNeg (h2 : IsUnit (2 : k)) {T : Scheme.{u}}
     (f : T ⟶ Spec (.of (Localization.Away (X : k[X])))) (hf : f ≫ gmNeg k = f) :
     IsEmpty T := by
@@ -226,38 +241,41 @@ theorem isEmpty_of_comp_gmNeg (h2 : IsUnit (2 : k)) {T : Scheme.{u}}
   exact not_subsingleton Γ(T, ⊤) ‹_›
 
 variable {k} in
-/-- **`Δ ⊔ Γ` on the affine line.** When `2` is a unit in `k`, the relation on `𝔸¹_k = Spec k[X]`
-with total space `𝔸¹_k ⨿ 𝔾_m`, the diagonal on `𝔸¹_k` together with the graph
-`Γ = {(x, -x) : x ≠ 0}` of `x ↦ -x` on `𝔾_m = Spec k[X, X⁻¹]`, is an étale equivalence relation
-(Stacks, Example 65.14.1 (02Z1)). -/
+/-- *$`\Delta \sqcup \Gamma` on the affine line.* When $`2` is a unit in {lean}`k`, the relation on
+$`\mathbb{A}^1_k = \operatorname{Spec} k[X]` with total space $`\mathbb{A}^1_k \sqcup \mathbb{G}_m`,
+the diagonal on $`\mathbb{A}^1_k` together with the graph $`\Gamma = \{(x, -x) : x \neq 0\}` of
+$`x \mapsto -x` on $`\mathbb{G}_m = \operatorname{Spec} k[X, X^{-1}]`, is an étale equivalence
+relation (Stacks, Example 65.14.1 (02Z1)). -/
 theorem EtaleEquivRel.coprodDesc_gmToAffineLine (h2 : IsUnit (2 : k)) :
     EtaleEquivRel (coprod.desc (𝟙 _) (gmNeg k ≫ gmToAffineLine k))
       (coprod.desc (𝟙 _) (gmToAffineLine k)) :=
   coprodDesc _ _ (gmNeg_comp_gmNeg k) (isEmpty_of_comp_gmNeg h2)
 
-/-- The target projection of `Δ ⊔ Γ` on `𝔸¹_k` is not an isomorphism. -/
+/-- The target projection of $`\Delta \sqcup \Gamma` on $`\mathbb{A}^1_k` is not an isomorphism. -/
 theorem not_isIso_coprodDesc_gmToAffineLine [Nontrivial k] :
     ¬ IsIso (coprod.desc (𝟙 _) (gmToAffineLine k)) :=
   fun _ ↦ not_mono_coprodDesc (gmToAffineLine k) inferInstance
 
-/-- The source projection of `Δ ⊔ Γ` on `𝔸¹_k` is not an isomorphism. -/
+/-- The source projection of $`\Delta \sqcup \Gamma` on $`\mathbb{A}^1_k` is not an isomorphism. -/
 theorem not_isIso_coprodDesc_gmNeg_comp_gmToAffineLine [Nontrivial k] :
     ¬ IsIso (coprod.desc (𝟙 _) (gmNeg k ≫ gmToAffineLine k)) :=
   fun _ ↦ not_mono_coprodDesc (gmNeg k ≫ gmToAffineLine k) inferInstance
 
-/-- The structure morphism `𝔸¹_k = Spec k[X] ⟶ Spec k`. -/
+/-- The structure morphism
+$`\mathbb{A}^1_k = \operatorname{Spec} k[X] \longrightarrow \operatorname{Spec} k`. -/
 noncomputable abbrev affineLineToSpec : Spec (.of k[X]) ⟶ Spec (.of k) :=
   Spec.map (CommRingCat.ofHom (algebraMap k k[X]))
 
-/-- `𝔸¹_k ×_k 𝔸¹_k` is an equivalence relation on `𝔸¹_k`: it is the kernel pair of the structure
-morphism. -/
+/-- $`\mathbb{A}^1_k \times_k \mathbb{A}^1_k` is an equivalence relation on $`\mathbb{A}^1_k`: it is
+the kernel pair of the structure morphism. -/
 theorem isEquivalenceRelation_pullback_affineLine :
     IsEquivalenceRelation (pullback.fst (affineLineToSpec k) (affineLineToSpec k))
       (pullback.snd (affineLineToSpec k) (affineLineToSpec k)) :=
   IsKernelPair.isEquivalenceRelation (f := affineLineToSpec k) (IsPullback.of_hasPullback _ _)
 
-/-- For nontrivial `k`, the first projection `𝔸¹_k ×_k 𝔸¹_k ⟶ 𝔸¹_k` is not étale: as a
-`k[X]`-algebra, `k[X] ⊗_k k[X] ≅ k[X][Y]` has nonzero Kähler differentials. -/
+/-- For nontrivial {lean}`k`, the first projection
+$`\mathbb{A}^1_k \times_k \mathbb{A}^1_k \longrightarrow \mathbb{A}^1_k` is not étale: as a
+$`k[X]`-algebra, $`k[X] \otimes_k k[X] \cong k[X][Y]` has nonzero Kähler differentials. -/
 theorem not_etale_pullback_fst_affineLine [Nontrivial k] :
     ¬ Etale (pullback.fst (affineLineToSpec k) (affineLineToSpec k)) := by
   intro h
@@ -270,7 +288,8 @@ theorem not_etale_pullback_fst_affineLine [Nontrivial k] :
   exact not_subsingleton k[X][X]
     ((KaehlerDifferential.polynomialEquiv k[X]).toEquiv.subsingleton_congr.mp inferInstance)
 
-/-- For nontrivial `k`, the second projection `𝔸¹_k ×_k 𝔸¹_k ⟶ 𝔸¹_k` is not étale. -/
+/-- For nontrivial {lean}`k`, the second projection
+$`\mathbb{A}^1_k \times_k \mathbb{A}^1_k \longrightarrow \mathbb{A}^1_k` is not étale. -/
 theorem not_etale_pullback_snd_affineLine [Nontrivial k] :
     ¬ Etale (pullback.snd (affineLineToSpec k) (affineLineToSpec k)) := by
   intro h

@@ -16,6 +16,8 @@ import TauCeti.AlgebraicGeometry.LineBundle.LocalRing
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
 
+set_option doc.verso true
+
 /-!
 # Picard groups of point blowups
 
@@ -27,9 +29,9 @@ the exceptional projective line measures its coefficient.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Proposition 3.2.
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Proposition 3.2.
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/Blowup/Picard.lean`.
+  [QPainleve/AlgebraicGeometry/Blowup/Picard.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Blowup/Picard.lean).
 -/
 
 public noncomputable section
@@ -193,7 +195,8 @@ def picardBlowupEquiv (hI : (I.support : Set X) = {p}) (hp : 1 < coheight p)
   AddEquiv.ofBijective (picardBlowupHom I)
     ⟨picardBlowupHom_injective I hI hp hE, picardBlowupHom_surjective I hI hp hE⟩
 
-/-- The coordinates `(L, n)` give `π*L ⊗ 𝒪(nE)` under the Picard group equivalence. -/
+/-- The coordinates $`(L, n)` give $`\pi^* L \otimes \mathcal{O}(nE)` under the Picard group
+equivalence. -/
 @[simp]
 theorem picardBlowupEquiv_apply_toMul (hI : (I.support : Set X) = {p}) (hp : 1 < coheight p)
     (hE : (E).IsExceptionalCurveOfFirstKind) (a : Additive (LineBundleClass X) × ℤ) :

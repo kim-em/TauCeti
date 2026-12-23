@@ -7,30 +7,38 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import TauCeti.CategoryTheory.Sites.QuotientSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient sheaf of a pre-relation of schemes
 
-Let `s t : R ⟶ U` be a pair of morphisms of schemes, a *pre-relation* on `U`: a point `r` of `R`
-relates `t r` to `s r`. The *quotient sheaf* `U/R` is the fppf sheafification of the presheaf
-coequaliser `T ↦ U(T)/R(T)` (Stacks, Definition 39.20.1 (02VG)). It is the instance
-`J := Scheme.fppfTopology` of the quotient sheaf `TauCeti.CategoryTheory.quotientSheaf J s t` of a
-pre-relation on a subcanonical site, whose API applies to it directly: the projection
-`quotientSheaf.π : h_U ⟶ U/R` is the coequaliser of `h_R ⇉ h_U` in fppf sheaves
-(`TauCeti.CategoryTheory.quotientSheaf.isColimit`), is fppf locally surjective
-(`TauCeti.CategoryTheory.quotientSheaf.isLocallySurjective_π`), and has kernel pair `h_R ⇉ h_U`
-when `(t, s)` is an equivalence relation (`TauCeti.CategoryTheory.quotientSheaf.kernelPair`;
-Stacks, Lemma 39.20.4 (045Y), together with the injectivity of `R ⟶ U × U`).
+Let $`s t : R \longrightarrow U` be a pair of morphisms of schemes, a _pre-relation_ on $`U`: a
+point $`r` of $`R` relates $`t(r)` to $`s(r)`. The _quotient sheaf_ $`U/R` is the fppf
+sheafification of the presheaf coequaliser $`T \mapsto U(T)/R(T)` (Stacks, Definition 39.20.1
+(02VG)). It is the instance $`J` :=
+{name (full := AlgebraicGeometry.Scheme.fppfTopology)}`Scheme.fppfTopology` of the quotient sheaf
+{name}`TauCeti.CategoryTheory.quotientSheaf` applied to $`J`, $`s` and $`t` of a pre-relation on a
+subcanonical site, whose API applies to it directly: the projection
+{name (full := TauCeti.CategoryTheory.quotientSheaf.π)}`quotientSheaf.π`
+$`: h_U \longrightarrow U/R` is the coequaliser of $`h_R \rightrightarrows h_U` in fppf sheaves
+({name}`TauCeti.CategoryTheory.quotientSheaf.isColimit`), is fppf locally surjective
+({name}`TauCeti.CategoryTheory.quotientSheaf.isLocallySurjective_π`), and has kernel pair
+$`h_R \rightrightarrows h_U` when $`(t, s)` is an equivalence relation
+({name}`TauCeti.CategoryTheory.quotientSheaf.kernelPair`; Stacks, Lemma 39.20.4 (045Y), together
+with the injectivity of $`R \longrightarrow U \times U`).
 
-Mathlib's type-valued sheafification for the big fppf site of `Scheme.{u}` produces sheaves of
-`Type (u + 1)`, since the site is a large category. The quotient sheaf is therefore a sheaf of
-`Type (u + 1)`, and the representable sheaves are the universe-lifted ones
-`Scheme.fppfTopology.uliftYoneda`.
+Mathlib's type-valued sheafification for the big fppf site of
+{name (full := AlgebraicGeometry.Scheme)}`Scheme` in universe $`u` produces sheaves of
+{forward_lean}`Type (u + 1)`, since the site is a large category. The quotient sheaf is therefore a
+sheaf of {forward_lean}`Type (u + 1)`, and the representable sheaves are the universe-lifted ones
+{lean}`AlgebraicGeometry.Scheme.fppfTopology.uliftYoneda`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.Spaces.quotientSheaf s t`: the fppf sheafification `U/R` of the
-  presheaf quotient.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Spaces.quotientSheaf s t`: the fppf sheafification $`U/R`
+  of the presheaf quotient.
 
 ## References
 
@@ -50,10 +58,11 @@ universe u
 
 variable {R U : Scheme.{u}} (s t : R ⟶ U)
 
-/-- The quotient sheaf `U/R` of a pre-relation `s t : R ⟶ U` of schemes: the fppf sheafification
-of the presheaf quotient `T ↦ U(T)/R(T)` (Stacks, Definition 39.20.1 (02VG)), the instance
-`J := Scheme.fppfTopology` of `TauCeti.CategoryTheory.quotientSheaf`. It is a sheaf of
-`Type (u + 1)`, where Mathlib's sheafification for the big fppf site lands. -/
+/-- The quotient sheaf $`U/R` of a pre-relation $`s t : R \longrightarrow U` of schemes: the fppf
+sheafification of the presheaf quotient $`T \mapsto U(T)/R(T)` (Stacks, Definition 39.20.1 (02VG)),
+the instance $`J` := {name (full := AlgebraicGeometry.Scheme.fppfTopology)}`Scheme.fppfTopology` of
+{name}`TauCeti.CategoryTheory.quotientSheaf`. It is a sheaf of {lean}`Type (u + 1)`, where Mathlib's
+sheafification for the big fppf site lands. -/
 noncomputable abbrev quotientSheaf : Sheaf Scheme.fppfTopology.{u} (Type (u + 1)) :=
   TauCeti.CategoryTheory.quotientSheaf.{u + 1} Scheme.fppfTopology s t
 

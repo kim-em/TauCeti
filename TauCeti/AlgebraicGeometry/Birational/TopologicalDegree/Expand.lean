@@ -7,23 +7,28 @@ module
 
 public import TauCeti.AlgebraicGeometry.AffineSpace.Expand
 public import TauCeti.AlgebraicGeometry.Birational.TopologicalDegree.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological degree of the power map of affine space
 
-For a domain `R`, a finite set of variables `σ` and `n > 0`, the power map `x_i ↦ x_i ^ n` of the
-affine space `Spec R[x_i]` is `Spec` of `MvPolynomial.expand n`. It is dominant, finite and flat
-of rank `n ^ |σ|` (`AlgebraicGeometry.finrank_SpecMap_expand`), so its topological degree is its
-rank `n ^ |σ|`, in every characteristic.
+For a domain $`R`, a finite set of variables $`\sigma` and $`n > 0`, the power map
+$`x_i \mapsto x_i^n` of the affine space $`\operatorname{Spec} R[x_i]` is $`\operatorname{Spec}` of
+{name}`MvPolynomial.expand` $`n`. It is dominant, finite and flat of rank $`n^{|\sigma|}`
+({name}`AlgebraicGeometry.finrank_SpecMap_expand`), so its topological degree is its rank
+$`n^{|\sigma|}`, in every characteristic.
 
-Over a field `K` of characteristic `p`, the case `n = p` is the `K`-linear Frobenius
-`x_i ↦ x_i ^ p` of `𝔸^d_K`, with topological degree `p ^ d` although it is purely inseparable; the
-case `n = 2`, `|σ| = 1` is `z ↦ z²` on the affine line, with topological degree `2`.
+Over a field $`K` of characteristic $`p`, the case $`n = p` is the $`K`-linear Frobenius
+$`x_i \mapsto x_i^p` of $`\mathbb{A}^d_K`, with topological degree $`p^d` although it is purely
+inseparable; the case $`n = 2`, $`|\sigma| = 1` is $`z \mapsto z^2` on the affine line, with
+topological degree $`2`.
 
 ## Main results
 
-* `AlgebraicGeometry.topologicalDegree_toRationalMap_SpecMap_expand`: the topological degree of
-  the power map is `n ^ |σ|`.
+* {forward}`AlgebraicGeometry.topologicalDegree_toRationalMap_SpecMap_expand`: the topological
+  degree of the power map is $`n^{|\sigma|}`.
 -/
 
 public section
@@ -34,9 +39,10 @@ namespace AlgebraicGeometry
 
 variable (σ R : Type*) [CommRing R] (n : ℕ) [NeZero n] [Finite σ]
 
-/-- **The topological degree of the power map of affine space.** For a domain `R`, finitely many
-variables `σ` and `n > 0`, the map `x_i ↦ x_i ^ n` of `Spec R[x_i]` has topological degree
-`n ^ |σ|`. It is finite and flat, and its rank is `n ^ |σ|` at every point. -/
+/-- *The topological degree of the power map of affine space.* For a domain {lean}`R`, finitely many
+variables {lean}`σ` and $`n > 0`, the map $`x_i \mapsto x_i^n` of $`\operatorname{Spec} R[x_i]` has
+topological degree $`n^{|\sigma|}`. It is finite and flat, and its rank is $`n^{|\sigma|}` at every
+point. -/
 theorem topologicalDegree_toRationalMap_SpecMap_expand [IsDomain R] :
     Scheme.RationalMap.topologicalDegree (Spec.map (CommRingCat.ofHom
       (MvPolynomial.expand n : MvPolynomial σ R →ₐ[R] _).toRingHom)).toRationalMap =
