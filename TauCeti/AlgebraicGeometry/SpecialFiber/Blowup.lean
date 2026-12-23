@@ -12,43 +12,48 @@ import TauCeti.AlgebraicGeometry.Blowup.Regular
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
 import TauCeti.RingTheory.DiscreteValuationRing.LocalOrder
 import TauCeti.RingTheory.RegularLocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special-fibre multiplicities of a point blowup
 
-Let `X` be an integral Noetherian scheme over a ring `R`, for instance a regular model of a curve
-over a discrete valuation ring with uniformizer `π`, and let `p` be a closed point of `X` whose
-local ring is regular of dimension two. The prime divisors of the blowup `Bl_p X` are the strict
-transforms of those of `X` and the exceptional curve `E`
-(`AlgebraicGeometry.Scheme.pointBlowupCodimensionOnePointEquiv`). Their multiplicities in the
-divisor of `π`, which for `p` in the special fibre are the multiplicities of the components of the
-special fibre of `Bl_p X`, are as follows.
+Let $`X` be an integral Noetherian scheme over a ring $`R`, for instance a regular model of a curve
+over a discrete valuation ring with uniformizer $`\pi`, and let $`p` be a closed point of $`X` whose
+local ring is regular of dimension two. The prime divisors of the blowup $`\operatorname{Bl}_p X`
+are the strict transforms of those of $`X` and the exceptional curve $`E`
+({name}`AlgebraicGeometry.Scheme.pointBlowupCodimensionOnePointEquiv`). Their multiplicities in the
+divisor of $`\pi`, which for $`p` in the special fibre are the multiplicities of the components of
+the special fibre of $`\operatorname{Bl}_p X`, are as follows.
 
-* A strict transform `C'` of a prime divisor `C` has the multiplicity of `C`, because the blowup
-  is an isomorphism near the generic point of `C'`
-  (`Scheme.Hom.specialFiberMultiplicity_comp_pointBlowupCodimensionOnePointEquiv_symm_some`).
+* A strict transform $`C'` of a prime divisor $`C` has the multiplicity of $`C`, because the blowup
+  is an isomorphism near the generic point of $`C'`
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.specialFiberMultiplicity_comp_pointBlowupCodimensionOnePointEquiv_symm_some)}`Scheme.Hom.specialFiberMultiplicity_comp_pointBlowupCodimensionOnePointEquiv_symm_some`).
   More generally, multiplicities do not change over the iso locus of any dominant morphism
-  (`AlgebraicGeometry.Scheme.Hom.specialFiberMultiplicity_comp_of_mem_isoLocus`).
-* The exceptional curve has multiplicity the order `μ_p(π)` of `π` at `p`, the largest `n` with
-  `π ∈ 𝔪_p^n` (`Scheme.Hom.natCast_specialFiberMultiplicity_comp_blowupToBase_of_apply_eq`).
+  ({name}`AlgebraicGeometry.Scheme.Hom.specialFiberMultiplicity_comp_of_mem_isoLocus`).
+* The exceptional curve has multiplicity the order $`\mu_p(\pi)` of $`\pi` at $`p`, the largest $`n`
+  with $`\pi \in \mathfrak{m}_p^n`
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.natCast_specialFiberMultiplicity_comp_blowupToBase_of_apply_eq)}`Scheme.Hom.natCast_specialFiberMultiplicity_comp_blowupToBase_of_apply_eq`).
 
-So if the special fibre of `X` is `Σᵢ mᵢ Cᵢ`, that of `Bl_p X` is `Σᵢ mᵢ C'ᵢ + μ_p(π) E`. For
-instance, if `p` is a point where two reduced components of the special fibre cross transversally,
-then `π` is a unit times the product of a regular system of parameters at `p`, and the exceptional
-component has multiplicity two.
+So if the special fibre of $`X` is $`\Sigma_i m_i C_i`, that of $`\operatorname{Bl}_p X` is
+$`\Sigma_i m_i C'_i + \mu_p(\pi) E`. For instance, if $`p` is a point where two reduced components
+of the special fibre cross transversally, then $`\pi` is a unit times the product of a regular
+system of parameters at $`p`, and the exceptional component has multiplicity two.
 
-The exceptional multiplicity combines three facts: the total transform of the ideal `(π)` has
-order `μ_p(π)` at the generic point of `E`
-(`AlgebraicGeometry.Scheme.IdealSheafData.stalkOrder_comap_blowupToBase_subschemeι_genericPoint`),
+The exceptional multiplicity combines three facts: the total transform of the ideal $`(\pi)` has
+order $`\mu_p(\pi)` at the generic point of $`E`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.stalkOrder_comap_blowupToBase_subschemeι_genericPoint`),
 the local ring there is regular of dimension one, hence a discrete valuation ring, and in a discrete
 valuation ring the order of a principal ideal is the order of vanishing of its generator
-(`Ideal.localOrder_span_singleton_eq_ord`).
+({name}`Ideal.localOrder_span_singleton_eq_ord`).
 
-Here `Scheme.Hom` is `AlgebraicGeometry.Scheme.Hom`.
+Here {name (full := AlgebraicGeometry.Scheme.Hom)}`Scheme.Hom` is
+{name}`AlgebraicGeometry.Scheme.Hom`.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.2, for multiplicities of the
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.2, for multiplicities of the
   special fibre under blowing up a regular fibred surface.
 * [The Stacks Project, Section 55.9](https://stacks.math.columbia.edu/tag/0C5Y), for the
   multiplicities of the special fibre of a regular model.
@@ -71,9 +76,9 @@ variable {p : X} [IsRegularLocalRing (X.presheaf.stalk p)]
   [IsIntegral (X.fromSpecResidueField p).ker.blowup]
   [IsNoetherian (X.fromSpecResidueField p).ker.blowup]
 
-/-- **Strict transforms keep their multiplicity.** In the blowup of a closed point `p` with
-regular two-dimensional local ring, the strict transform of a prime divisor `C` of `X` has the
-multiplicity of `C` in the divisor of `π`. -/
+/-- *Strict transforms keep their multiplicity.* In the blowup of a closed point {lean}`p` with
+regular two-dimensional local ring, the strict transform of a prime divisor $`C` of {lean}`X` has
+the multiplicity of $`C` in the divisor of {lean}`π`. -/
 theorem specialFiberMultiplicity_comp_pointBlowupCodimensionOnePointEquiv_symm_some
     (hp : IsClosed ({p} : Set X)) (hdim : ringKrullDim (X.presheaf.stalk p) = 2) (π : R)
     (x : CodimensionOnePoint X) :
@@ -90,10 +95,11 @@ theorem specialFiberMultiplicity_comp_pointBlowupCodimensionOnePointEquiv_symm_s
   exact congrArg _ (Subtype.ext hx)
 
 omit [IsIntegral X] [IsNoetherian X] in
-/-- **The multiplicity of the exceptional curve.** In the blowup of a closed point `p` with
-regular two-dimensional local ring, the exceptional curve, the prime divisor lying over `p`, has
-multiplicity in the divisor of `π` the order `μ_p(π)` of `π` at `p`: the largest `n` with
-`π ∈ 𝔪_p^n`, finite because the germ of `π` at `p` is assumed nonzero. -/
+/-- *The multiplicity of the exceptional curve.* In the blowup of a closed point {lean}`p` with
+regular two-dimensional local ring, the exceptional curve, the prime divisor lying over {lean}`p`,
+has multiplicity in the divisor of {lean}`π` the order $`\mu_p(\pi)` of {lean}`π` at {lean}`p`: the
+largest $`n` with $`\pi \in \mathfrak{m}_p^n`, finite because the germ of {lean}`π` at {lean}`p` is
+assumed nonzero. -/
 theorem natCast_specialFiberMultiplicity_comp_blowupToBase_of_apply_eq [IsLocallyNoetherian X]
     (hp : IsClosed ({p} : Set X)) (hdim : ringKrullDim (X.presheaf.stalk p) = 2) {π : R}
     (hπ : X.presheaf.germ ⊤ p trivial (toBase.appTop ((Scheme.ΓSpecIso (.of R)).inv π)) ≠ 0)
@@ -135,8 +141,8 @@ theorem natCast_specialFiberMultiplicity_comp_blowupToBase_of_apply_eq [IsLocall
   exact_mod_cast hcoe
 
 omit [IsIntegral X] [IsNoetherian X] in
-/-- The exceptional curve of the blowup of a closed point `p` with regular two-dimensional local
-ring has multiplicity `μ_p(π)` in the divisor of `π`. -/
+/-- The exceptional curve of the blowup of a closed point {lean}`p` with regular two-dimensional
+local ring has multiplicity $`\mu_p(\pi)` in the divisor of {lean}`π`. -/
 theorem natCast_specialFiberMultiplicity_comp_pointBlowupCodimensionOnePointEquiv_symm_none
     [IsLocallyNoetherian X] (hp : IsClosed ({p} : Set X))
     (hdim : ringKrullDim (X.presheaf.stalk p) = 2) {π : R}

@@ -6,24 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abstract Abel-Jacobi divisor class map
 
 This file adds the point-level divisor-class shadow of the Abel-Jacobi map to the formal divisor
-API. For a smooth projective geometrically connected curve `X` over an algebraically closed field,
-the Abel-Jacobi morphism to the Jacobian `Pic⁰(X)` attached to a base point `x₀` sends a point `x`
-to the degree-zero line bundle `𝒪_X(x - x₀)`. For closed points over a non-algebraically closed
-field, the weighted-degree-corrected divisor is `x - w(x) x₀`, when `x₀` has residue degree `1`.
+API. For a smooth projective geometrically connected curve $`X` over an algebraically closed field,
+the Abel-Jacobi morphism to the Jacobian $`\operatorname{Pic}^0(X)` attached to a base point $`x_0`
+sends a point $`x` to the degree-zero line bundle $`\mathcal{O}_X(x - x_0)`. For closed points over
+a non-algebraically closed field, the weighted-degree-corrected divisor is $`x - w(x) x_0`, when
+$`x_0` has residue degree $`1`.
 
-Here the geometry is abstracted to an `OrderSystem` and an integer-valued weight `w : X → ℤ`. We
-define the formal divisor `[x] - w(x)[x₀]`, prove it has weighted degree zero when `w x₀ = 1`, and
-take its divisor class as an element of the abstract `Pic⁰` subgroup of
-`WeilDivisor.Principal.Basic`. The unweighted specialization recovers `x ↦ [x] - [x₀]`.
+Here the geometry is abstracted to an
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`OrderSystem` and an
+integer-valued weight $`w : X \to \mathbb{Z}`. We define the formal divisor $`[x] - w(x)[x_0]`,
+prove it has weighted degree zero when $`w x_0 = 1`, and take its divisor class as an element of the
+abstract $`\operatorname{Pic}^0` subgroup of
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic`. The unweighted specialization
+recovers $`x \mapsto [x] - [x_0]`.
 
 This stays at the level of formal divisor classes, without line bundles, the Picard scheme or the
-Jacobian variety. No external mathematics is vendored; this reuses Tau Ceti's `WeilDivisor`,
-`OrderSystem.divisorClass`, and `OrderSystem.picZero` API.
+Jacobian variety. No external mathematics is vendored; this reuses Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`WeilDivisor`,
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.divisorClass)}`OrderSystem.divisorClass`,
+and {name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.picZero)}`OrderSystem.picZero`
+API.
 -/
 
 @[expose] public section
@@ -36,7 +46,7 @@ namespace WeilDivisor
 
 variable {X G : Type*} [AddCommGroup G]
 
-/-! ### Abel-Jacobi classes in the abstract Picard group -/
+/-! ## Abel-Jacobi classes in the abstract Picard group -/
 
 namespace OrderSystem
 
@@ -44,8 +54,9 @@ variable (S : OrderSystem X G)
 
 /-- The weighted abstract Abel-Jacobi class of a point.
 
-For a geometric weight `w x = [κ(x) : k]` and a rational base point `x₀` (`w x₀ = 1`), this is
-the class of `[x] - w(x)[x₀]` in the abstract weighted-degree-zero Picard group. -/
+For a geometric weight $`w x = [\kappa(x) : k]` and a rational base point {lean}`x₀`
+({lean}`w x₀ = 1`), this is the class of $`[x] - w(x)[x_0]` in the abstract weighted-degree-zero
+Picard group. -/
 noncomputable def weightedAbelJacobiClass (w : X → ℤ) (hdeg : S.IsWeightedDegreeZero w)
     {x₀ : X} (hx₀ : w x₀ = 1) (x : X) : picZero w hdeg :=
   ⟨S.divisorClass (weightedPointBaseDifference w x₀ x), by

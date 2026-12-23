@@ -7,23 +7,31 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PrincipalParts.Basic
 import Mathlib.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of principal parts
 
 A family of linear maps of local principal parts, one at each codimension-one point, defines a
-morphism of principal-parts sheaves (`principalPartsHomMk`). For `D ≤ E`, the quotients of the
-function field by the stalks of `𝒪(D)` map to those for `𝒪(E)`, giving `principalPartsHomOfLE`;
-for a nonzero rational function `g`, multiplication by `g` maps them to those for
-`𝒪(D - div g)`, giving `principalPartsMul`. Both are compatible with the maps from the
-rational-function sheaf. `principalPartsShortComplexMap` extends any
-commuting square between divisor sheaves and rational functions to their resolutions when
-the map from rational functions to the source principal parts is epimorphic.
+morphism of principal-parts sheaves
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartsHomMk)}`principalPartsHomMk`).
+For $`D \le E`, the quotients of the function field by the stalks of $`\mathcal{O}(D)` map to those
+for $`\mathcal{O}(E)`, giving
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartsHomOfLE)}`principalPartsHomOfLE`;
+for a nonzero rational function $`g`, multiplication by $`g` maps them to those for
+$`\mathcal{O}(D - \operatorname{div}(g))`, giving
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartsMul)}`principalPartsMul`.
+Both are compatible with the maps from the rational-function sheaf.
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartsShortComplexMap)}`principalPartsShortComplexMap`
+extends any commuting square between divisor sheaves and rational functions to their resolutions
+when the map from rational functions to the source principal parts is epimorphic.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, §5.
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Section 7.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, §5.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Section 7.
 -/
 
 public section
@@ -97,7 +105,7 @@ def principalPartsHomMk
       erw [principalPartsMapApp_apply, principalPartsSectionsEquiv_smul_apply,
         principalPartsSectionsEquiv_smul_apply, principalPartsMapApp_apply, map_smul])⟩
 
-/-- Evaluation of `principalPartsHomMk φ` at a codimension-one point is `φ` there. -/
+/-- Evaluation of {lean}`principalPartsHomMk φ` at a codimension-one point is {lean}`φ` there. -/
 @[simp]
 lemma principalPartsHomMk_app_apply
     (φ : ∀ x : CodimensionOnePoint X,
@@ -107,7 +115,7 @@ lemma principalPartsHomMk_app_apply
       φ x.val (principalPartsSectionsEquiv D U s x) :=
   principalPartsMapApp_apply φ U s x
 
-/-- The map of principal-parts sheaves induced by `D ≤ E`, taking each local quotient class
+/-- The map of principal-parts sheaves induced by $`D \le E`, taking each local quotient class
 to the class of the same rational function. -/
 def principalPartsHomOfLE (h : D ≤ E) : principalParts D ⟶ principalParts E :=
   principalPartsHomMk (principalPartMapOfLE h)
@@ -164,8 +172,9 @@ section Mul
 
 variable (g : Additive X.functionFieldˣ)
 
-/-- Multiplying by a nonzero rational function `g` carries the stalk of `𝒪_X(D)` at `x` into
-the stalk of `𝒪_X(D - div g)`, since it adds `ord_x g` to every order of vanishing. -/
+/-- Multiplying by a nonzero rational function {lean}`g` carries the stalk of $`\mathcal{O}_X(D)` at
+{lean}`x` into the stalk of $`\mathcal{O}_X(D - \operatorname{div}(g))`, since it adds
+$`\operatorname{ord}_x g` to every order of vanishing. -/
 lemma mul_mem_stalkSubmodule_sub_principalDivisor {x : CodimensionOnePoint X}
     {f : X.functionField} (hf : f ∈ stalkSubmodule D x) :
     ((Additive.toMul g : X.functionFieldˣ) : X.functionField) * f ∈
@@ -198,7 +207,8 @@ private lemma map_stalkSubmodule_mulLeft (D : SchemeWeilDivisor X)
         Units.symm_mulLeftLinearEquiv_apply,
       hD, toMul_neg] using mul_mem_stalkSubmodule_sub_principalDivisor (-g) hf
 
-/-- Multiplication by `g` identifies local principal parts for `D` and `D - div g`. -/
+/-- Multiplication by {lean}`g` identifies local principal parts for {lean}`D` and
+$`D - \operatorname{div}(g)`. -/
 def principalPartMulEquiv (D : SchemeWeilDivisor X) (x : CodimensionOnePoint X) :
     PrincipalPart D x ≃ₗ[X.presheaf.stalk (x : X)]
       PrincipalPart (D - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) x :=
@@ -206,7 +216,7 @@ def principalPartMulEquiv (D : SchemeWeilDivisor X) (x : CodimensionOnePoint X) 
     ((Additive.toMul g).mulLeftLinearEquiv (X.presheaf.stalk (x : X)) X.functionField)
     (map_stalkSubmodule_mulLeft g D x)
 
-/-- The forward equivalence sends the class of `f` to the class of `g * f`. -/
+/-- The forward equivalence sends the class of {lean}`f` to the class of $`g \cdot f`. -/
 @[simp]
 lemma principalPartMulEquiv_mk (D : SchemeWeilDivisor X) (x : CodimensionOnePoint X)
     (f : X.functionField) :
@@ -215,7 +225,7 @@ lemma principalPartMulEquiv_mk (D : SchemeWeilDivisor X) (x : CodimensionOnePoin
   rw [principalPartMulEquiv, Submodule.Quotient.equiv_apply, Submodule.mapQ_apply,
     LinearEquiv.coe_toLinearMap, Units.mulLeftLinearEquiv_apply]
 
-/-- The inverse sends the class of `f` to the class of `g⁻¹ * f`. -/
+/-- The inverse sends the class of {lean}`f` to the class of $`g^{-1} \cdot f`. -/
 @[simp]
 lemma principalPartMulEquiv_symm_mk (D : SchemeWeilDivisor X) (x : CodimensionOnePoint X)
     (f : X.functionField) :
@@ -225,10 +235,11 @@ lemma principalPartMulEquiv_symm_mk (D : SchemeWeilDivisor X) (x : CodimensionOn
     Submodule.mapQ_apply, LinearEquiv.coe_toLinearMap, Units.symm_mulLeftLinearEquiv_apply,
     Units.val_inv_eq_inv_val]
 
-/-- Multiplication by a nonzero rational function `g`, as a morphism of principal-parts sheaves
-`principalParts D ⟶ principalParts (D - div g)`. It is the map induced on the cokernels of the
-principal-parts resolutions by `SchemeWeilDivisor.sheafMul`
-(`SchemeWeilDivisor.principalPartsMap_sheafMul`). -/
+/-- Multiplication by a nonzero rational function {lean}`g`, as a morphism of principal-parts
+sheaves
+$`\operatorname{principalParts}(D) \longrightarrow \operatorname{principalParts}(D - \operatorname{div}(g))`.
+It is the map induced on the cokernels of the principal-parts resolutions by
+{name}`SchemeWeilDivisor.sheafMul` ({forward}`SchemeWeilDivisor.principalPartsMap_sheafMul`). -/
 def principalPartsMul (D : SchemeWeilDivisor X) :
     principalParts D ⟶
       principalParts (D - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) :=
@@ -242,7 +253,7 @@ lemma principalPartsMul_app_apply (D : SchemeWeilDivisor X) (U : X.Opens)
       principalPartMulEquiv g D x.val (principalPartsSectionsEquiv D U s x) :=
   principalPartsHomMk_app_apply _ U s x
 
-/-- Multiplication by `g` is an isomorphism of principal-parts sheaves. -/
+/-- Multiplication by {lean}`g` is an isomorphism of principal-parts sheaves. -/
 def principalPartsMulIso (D : SchemeWeilDivisor X) :
     principalParts D ≅
       principalParts (D - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) where
@@ -269,7 +280,7 @@ def principalPartsMulIso (D : SchemeWeilDivisor X) :
       LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, Scheme.Modules.Hom.id_app,
       ConcreteCategory.id_apply]
 
-/-- The forward morphism of the principal-parts isomorphism is multiplication by `g`. -/
+/-- The forward morphism of the principal-parts isomorphism is multiplication by {lean}`g`. -/
 @[simp]
 lemma principalPartsMulIso_hom (D : SchemeWeilDivisor X) :
     (principalPartsMulIso g D).hom = principalPartsMul g D :=
@@ -284,7 +295,7 @@ lemma principalPartsMulIso_inv_app_apply (D : SchemeWeilDivisor X) (U : X.Opens)
       (principalPartMulEquiv g D x.val).symm (principalPartsSectionsEquiv _ U s x) :=
   principalPartsHomMk_app_apply _ U s x
 
-/-- Taking principal parts commutes with multiplication by `g`. -/
+/-- Taking principal parts commutes with multiplication by {lean}`g`. -/
 @[reassoc (attr := simp)]
 lemma toPrincipalParts_principalPartsMul (D : SchemeWeilDivisor X) :
     toPrincipalParts D ≫ principalPartsMul g D =
@@ -380,7 +391,7 @@ lemma principalPartsShortComplexMap_τ₃ (φ : sheaf D ⟶ sheaf E)
       principalPartsMap φ ψ hcomm := (rfl)
 
 /-- For a divisor inclusion and the identity on rational functions, the induced map is the
-local quotient map defining `principalPartsHomOfLE`. -/
+local quotient map defining {name}`principalPartsHomOfLE`. -/
 @[simp]
 lemma principalPartsMap_ofLE (h : D ≤ E)
     (hcomm : sheafι D ≫ 𝟙 _ = sheafHomOfLE h ≫ sheafι E) :
@@ -388,7 +399,7 @@ lemma principalPartsMap_ofLE (h : D ≤ E)
   apply (cancel_epi (toPrincipalParts D)).1
   simp
 
-/-- The square formed by `SchemeWeilDivisor.sheafMul` and multiplication on rational functions
+/-- The square formed by {name}`SchemeWeilDivisor.sheafMul` and multiplication on rational functions
 induces multiplication on principal parts. -/
 @[simp]
 lemma principalPartsMap_sheafMul (g : Additive X.functionFieldˣ)

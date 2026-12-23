@@ -8,39 +8,46 @@ module
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Picard
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Cartier.Inverse
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every line bundle on a curve is the sheaf of a Weil divisor
 
-Let `X` be a Noetherian integral scheme of dimension at most one whose codimension-one local rings
-are discrete valuation rings. This file proves that every line bundle `L` on `X` is isomorphic to
-the sheaf `𝒪_X(D)` of a Weil divisor `D`, so that `D ↦ 𝒪_X(D)` identifies the divisor class group
-with the isomorphism classes of line bundles: `Cl(X) ≅ Pic(X)`.
+Let $`X` be a Noetherian integral scheme of dimension at most one whose codimension-one local rings
+are discrete valuation rings. This file proves that every line bundle $`L` on $`X` is isomorphic to
+the sheaf $`\mathcal{O}_X(D)` of a Weil divisor $`D`, so that $`D \mapsto \mathcal{O}_X(D)`
+identifies the divisor class group with the isomorphism classes of line bundles:
+$`\operatorname{Cl}(X) \cong \operatorname{Pic}(X)`.
 
-The divisor is read off from the rational embedding of `L`. A rank-one trivialization of `L` on a
-dense open subset realizes `L` inside the sheaf `𝒦_X` of rational functions
-(`Scheme.Modules.rationalTrivializationHom`), and over the domain `V` of any local rank-one
-trivialization the image consists of the regular multiples of one nonzero rational function
-`f_V`. The classes of the `f_V⁻¹` glue to a Cartier divisor
-(`Scheme.Modules.exists_cartierDivisor_restrict_eq`), whose Weil divisor `D` has coefficient
-`-ord_y f_V` at each codimension-one point `y ∈ V`. A rational function `g` then lies in the image
-of `L` over an open subset of `V` exactly when `g / f_V` has no poles there, which by the algebraic
-Hartogs' principle is the order bound defining `𝒪_X(D)`.
+The divisor is read off from the rational embedding of $`L`. A rank-one trivialization of $`L` on a
+dense open subset realizes $`L` inside the sheaf $`\mathcal{K}_X` of rational functions
+({name (full := AlgebraicGeometry.Scheme.Modules.rationalTrivializationHom)}`Scheme.Modules.rationalTrivializationHom`),
+and over the domain $`V` of any local rank-one trivialization the image consists of the regular
+multiples of one nonzero rational function $`f_V`. The classes of the $`f_V^{-1}` glue to a Cartier
+divisor
+({name (full := AlgebraicGeometry.Scheme.Modules.exists_cartierDivisor_restrict_eq)}`Scheme.Modules.exists_cartierDivisor_restrict_eq`),
+whose Weil divisor $`D` has coefficient $`-\operatorname{ord}_y f_V` at each codimension-one point
+$`y \in V`. A rational function $`g` then lies in the image of $`L` over an open subset of $`V`
+exactly when $`g / f_V` has no poles there, which by the algebraic Hartogs' principle is the order
+bound defining $`\mathcal{O}_X(D)`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.exists_coeff_eq_neg_ord`: the Weil divisor of a rationally
-  trivialized line bundle;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isoSheafOfCoeffEq`: the isomorphism `L ≅ 𝒪_X(D)`
-  through which the rational embedding of `L` factors (`isoSheafOfCoeffEq_hom_sheafι`);
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toLineBundleClass_surjective` and
-  `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.classGroupToLineBundleClass_surjective`;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.classGroupAddEquivLineBundleClass`, the additive
-  equivalence `Cl(X) ≃+ Pic(X)`. The Picard group structure itself comes from Cartier divisors
-  on any integral scheme.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_coeff_eq_neg_ord`: the Weil divisor of a
+  rationally trivialized line bundle;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isoSheafOfCoeffEq`: the isomorphism
+  $`L \cong \mathcal{O}_X(D)` through which the rational embedding of $`L` factors
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isoSheafOfCoeffEq_hom_sheafι)}`isoSheafOfCoeffEq_hom_sheafι`);
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toLineBundleClass_surjective` and
+  {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.classGroupToLineBundleClass_surjective`;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.classGroupAddEquivLineBundleClass`, the
+  additive equivalence $`\operatorname{Cl}(X) \simeq_{+} \operatorname{Pic}(X)`. The Picard group
+  structure itself comes from Cartier divisors on any integral scheme.
 
-The argument follows Hartshorne, *Algebraic Geometry*, Proposition II.6.13 and Corollary II.6.16,
-and the Stacks Project, *Divisors*, Tag 0BE0. No formalization is vendored.
+The argument follows Hartshorne, _Algebraic Geometry_, Proposition II.6.13 and Corollary II.6.16,
+and the Stacks Project, _Divisors_, Tag 0BE0. No formalization is vendored.
 -/
 
 public section
@@ -56,10 +63,10 @@ universe u
 noncomputable section
 
 open _root_.AlgebraicGeometry.Scheme.Modules in
-/-- **The Weil divisor of a rationally trivialized line bundle.** On a Noetherian integral scheme,
-a line bundle `M` with a chosen rank-one trivialization on a dense open subset has a Weil divisor
-whose coefficient at every codimension-one point `y` is minus the order at `y` of the rational
-function of the basis section of any rank-one trivialization defined near `y`. -/
+/-- *The Weil divisor of a rationally trivialized line bundle.* On a Noetherian integral scheme, a
+line bundle {lean}`M` with a chosen rank-one trivialization on a dense open subset has a Weil
+divisor whose coefficient at every codimension-one point $`y` is minus the order at $`y` of the
+rational function of the basis section of any rank-one trivialization defined near $`y`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_coeff_eq_neg_ord
     {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
     (M : X.Modules) [SheafOfModules.isInvertible X M] {U : X.Opens}
@@ -89,8 +96,9 @@ variable [IsLocallyNoetherian X]
 
 open Scheme.Modules
 
-/-- If the coefficients of `D` are minus the orders of the local basis sections of `M`, then the
-rational function of every section of `M` satisfies the order bound imposed by `D`. -/
+/-- If the coefficients of {lean}`D` are minus the orders of the local basis sections of {lean}`M`,
+then the rational function of every section of {lean}`M` satisfies the order bound imposed by
+{lean}`D`. -/
 theorem rationalTrivializationHom_app_mem_sections
     (hD : ∀ (V : X.Opens) [Nonempty V]
       (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V)
@@ -118,10 +126,10 @@ variable (hX : ∀ y : X, coheight y ≤ 1)
 include hX
 
 omit [SheafOfModules.isInvertible X M] in
-/-- Over a chart `V` of `M` on which the coefficients of `D` are minus the orders of the basis
-section, every section of `𝒪_X(D)` over `W` restricts, over `W ⊓ V`, to the rational function of a
-section of `M`: the quotient by the basis section has no poles, hence is regular by the algebraic
-Hartogs' principle. -/
+/-- Over a chart {lean}`V` of {lean}`M` on which the coefficients of {lean}`D` are minus the orders
+of the basis section, every section of $`\mathcal{O}_X(D)` over {lean}`W` restricts, over
+$`W \sqcap V`, to the rational function of a section of {lean}`M`: the quotient by the basis section
+has no poles, hence is regular by the algebraic Hartogs' principle. -/
 private theorem exists_rationalTrivializationHom_app_eq_inf
     {V : X.Opens} [Nonempty V]
     (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V)
@@ -151,10 +159,10 @@ private theorem exists_rationalTrivializationHom_app_eq_inf
     rationalFunction_map, ← coe_trivializationGeneratorRationalUnit, hr,
     Scheme.rationalFunctionsEquiv_map, inv_mul_cancel_right₀ (Units.ne_zero _)]
 
-/-- If the coefficients of `D` are minus the orders of the local basis sections of `M`, then
-every section of `𝒪_X(D)` is the rational function of a section of `M`. Locally the quotient by
-a basis section has no poles, hence is regular by the algebraic Hartogs' principle, and the local
-preimages glue because `M` embeds into the rational functions. -/
+/-- If the coefficients of {lean}`D` are minus the orders of the local basis sections of {lean}`M`,
+then every section of $`\mathcal{O}_X(D)` is the rational function of a section of {lean}`M`.
+Locally the quotient by a basis section has no poles, hence is regular by the algebraic Hartogs'
+principle, and the local preimages glue because {lean}`M` embeds into the rational functions. -/
 theorem exists_rationalTrivializationHom_app_eq
     (hD : ∀ (V : X.Opens) [Nonempty V]
       (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V)
@@ -199,9 +207,9 @@ theorem exists_rationalTrivializationHom_app_eq
   exact (hnat (rationalTrivializationHom M e hU)
     (homOfLE inf_le_left : W' x ⟶ W) g).symm.trans <| by rw [hg x, hs x]
 
-/-- **A line bundle is the sheaf of its divisor.** If the coefficients of `D` are minus the
-orders of the local basis sections of the line bundle `M`, then the rational embedding of `M`
-factors through an isomorphism `M ≅ 𝒪_X(D)`. -/
+/-- *A line bundle is the sheaf of its divisor.* If the coefficients of {lean}`D` are minus the
+orders of the local basis sections of the line bundle {lean}`M`, then the rational embedding of
+{lean}`M` factors through an isomorphism $`M \cong \mathcal{O}_X(D)`. -/
 def isoSheafOfCoeffEq
     (hD : ∀ (V : X.Opens) [Nonempty V]
       (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V)
@@ -214,8 +222,8 @@ def isoSheafOfCoeffEq
       (exists_rationalTrivializationHom_app_eq hX hD)
   asIso (sheafLift D _ (rationalTrivializationHom_app_mem_sections hD))
 
-/-- The isomorphism `isoSheafOfCoeffEq`, followed by the inclusion `𝒪_X(D) ⟶ 𝒦_X`, is the
-rational embedding of the line bundle. -/
+/-- The isomorphism {name}`isoSheafOfCoeffEq`, followed by the inclusion
+$`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X`, is the rational embedding of the line bundle. -/
 @[reassoc (attr := simp)]
 lemma isoSheafOfCoeffEq_hom_sheafι
     (hD : ∀ (V : X.Opens) [Nonempty V]
@@ -234,9 +242,9 @@ variable [IsNoetherian X]
 variable [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
   (hX : ∀ y : X, coheight y ≤ 1)
 include hX in
-/-- **Every line bundle on a curve is the sheaf of a Weil divisor.** On a Noetherian integral
+/-- *Every line bundle on a curve is the sheaf of a Weil divisor.* On a Noetherian integral
 scheme of dimension at most one whose codimension-one local rings are discrete valuation rings,
-every invertible sheaf is isomorphic to `𝒪_X(D)` for some Weil divisor `D`. -/
+every invertible sheaf is isomorphic to $`\mathcal{O}_X(D)` for some Weil divisor $`D`. -/
 theorem exists_nonempty_iso_sheaf (L : InvertibleSheaf X) :
     ∃ D : SchemeWeilDivisor X, Nonempty (L.obj ≅ sheaf D) := by
   obtain ⟨U, -, hU, ⟨e⟩⟩ := TauCeti.SheafOfModules.exists_dense_open_trivialization L.obj
@@ -244,7 +252,8 @@ theorem exists_nonempty_iso_sheaf (L : InvertibleSheaf X) :
   exact ⟨D, ⟨isoSheafOfCoeffEq hX hD⟩⟩
 
 include hX in
-/-- Every line-bundle class on such a curve is the class of `𝒪_X(D)` for a Weil divisor `D`. -/
+/-- Every line-bundle class on such a curve is the class of $`\mathcal{O}_X(D)` for a Weil divisor
+$`D`. -/
 theorem toLineBundleClass_surjective : Function.Surjective (toLineBundleClass (X := X) hX) := by
   intro a
   obtain ⟨L, rfl⟩ := LineBundleClass.mk_surjective a
@@ -254,7 +263,7 @@ theorem toLineBundleClass_surjective : Function.Surjective (toLineBundleClass (X
   exact φ.symm
 
 include hX in
-/-- **The map from divisor classes to line-bundle classes is surjective.** -/
+/-- *The map from divisor classes to line-bundle classes is surjective.* -/
 theorem classGroupToLineBundleClass_surjective :
     Function.Surjective (classGroupToLineBundleClass (X := X) hX) := by
   intro a
@@ -264,9 +273,10 @@ theorem classGroupToLineBundleClass_surjective :
 variable [hX : Fact (∀ y : X, coheight y ≤ 1)]
 
 variable (X) in
-/-- **`Cl(X) ≅ Pic(X)`.** On a Noetherian integral scheme of dimension at most one whose
-codimension-one local rings are discrete valuation rings, `D ↦ 𝒪_X(D)` identifies the divisor
-class group with the line-bundle classes under tensor product. -/
+/-- *$`\operatorname{Cl}(X) \cong \operatorname{Pic}(X)`.* On a Noetherian integral scheme of
+dimension at most one whose codimension-one local rings are discrete valuation rings,
+$`D \mapsto \mathcal{O}_X(D)` identifies the divisor class group with the line-bundle classes under
+tensor product. -/
 def classGroupAddEquivLineBundleClass :
     (WeilDivisor.OrderSystem.ofScheme X).ClassGroup ≃+ Additive (LineBundleClass X) :=
   AddEquiv.ofBijective (classGroupToLineBundleClassHom hX.out) <| by
@@ -278,7 +288,8 @@ def classGroupAddEquivLineBundleClass :
       ⟨classGroupToLineBundleClass_injective hX.out,
         classGroupToLineBundleClass_surjective hX.out⟩
 
-/-- The equivalence `Cl(X) ≃+ Pic(X)` sends a divisor class to the class of its line bundle. -/
+/-- The equivalence $`\operatorname{Cl}(X) \simeq_{+} \operatorname{Pic}(X)` sends a divisor class
+to the class of its line bundle. -/
 @[simp]
 lemma classGroupAddEquivLineBundleClass_apply
     (c : (WeilDivisor.OrderSystem.ofScheme X).ClassGroup) :

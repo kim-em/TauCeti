@@ -10,15 +10,19 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import Mathlib.CategoryTheory.Sites.Over
 import Mathlib.AlgebraicGeometry.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering families of the fppf precoverage
 
-Isomorphisms form singleton coverings in `AlgebraicGeometry.Scheme.fppfPrecoverage`
-(`AlgebraicGeometry.Scheme.hasIsos_fppfPrecoverage`), and the fppf precoverage of `Scheme.{u}` is
-`u`-small (`AlgebraicGeometry.Scheme.small_fppfPrecoverage`). A finite map between field spectra is
-a singleton fppf cover. The pullback of a singleton fppf cover is again a cover, so sheaves
-satisfy the sheaf condition for the base change counit.
+Isomorphisms form singleton coverings in {name}`AlgebraicGeometry.Scheme.fppfPrecoverage`
+({forward}`AlgebraicGeometry.Scheme.hasIsos_fppfPrecoverage`), and the fppf precoverage of
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Scheme.{u}` is $`u`-small
+({forward}`AlgebraicGeometry.Scheme.small_fppfPrecoverage`). A finite map between field spectra is a
+singleton fppf cover. The pullback of a singleton fppf cover is again a cover, so sheaves satisfy
+the sheaf condition for the base change counit.
 -/
 
 public section
@@ -33,8 +37,8 @@ namespace AlgebraicGeometry.Scheme
 instance hasIsos_fppfPrecoverage : fppfPrecoverage.{u}.HasIsos :=
   ⟨fun f _ ↦ f.singleton_mem_fppfPrecoverage⟩
 
-/-- The fppf precoverage is `u`-small: its covering families can be indexed by the points of the
-target. Instance search does not see `fppfPrecoverage` as `precoverage _`. -/
+/-- The fppf precoverage is $`u`-small: its covering families can be indexed by the points of the
+target. Instance search does not see {name}`fppfPrecoverage` as {lean}`precoverage _`. -/
 instance small_fppfPrecoverage : Precoverage.Small.{u} fppfPrecoverage.{u} :=
   inferInstanceAs (Precoverage.Small.{u} (precoverage _))
 
@@ -90,8 +94,9 @@ universe w
 
 variable {S S' : Scheme.{u}} (p : S' ⟶ S)
 
-/-- The base change `T ×_S S' ⟶ T` of a surjective flat morphism `p : S' ⟶ S`, locally of finite
-presentation, generates a covering sieve of `T` on the big fppf site of `S`. -/
+/-- The base change $`T \times_S S' \longrightarrow T` of a surjective flat morphism
+$`p : S' \longrightarrow S`, locally of finite presentation, generates a covering sieve of {lean}`T`
+on the big fppf site of {lean}`S`. -/
 theorem generate_singleton_counit_mem_fppfTopology_over [Surjective p] [Flat p]
     [LocallyOfFinitePresentation p] (T : Over S) :
     Sieve.generate (.singleton ((Over.mapPullbackAdj p).counit.app T)) ∈
@@ -102,8 +107,9 @@ theorem generate_singleton_counit_mem_fppfTopology_over [Surjective p] [Flat p]
   rw [Presieve.ofArrows_pUnit, Over.mapPullbackAdj_counit_app]
   exact (pullback.fst T.hom p).singleton_mem_fppfPrecoverage
 
-/-- A sheaf on the big fppf site of `S` satisfies the sheaf condition for the base change
-`T ×_S S' ⟶ T` of a surjective flat morphism `p : S' ⟶ S`, locally of finite presentation. -/
+/-- A sheaf on the big fppf site of {lean}`S` satisfies the sheaf condition for the base change
+$`T \times_S S' \longrightarrow T` of a surjective flat morphism $`p : S' \longrightarrow S`,
+locally of finite presentation. -/
 theorem isSheafFor_singleton_counit [Surjective p] [Flat p] [LocallyOfFinitePresentation p]
     (F : Sheaf (fppfTopology.over S) (Type w)) (T : Over S) :
     Presieve.IsSheafFor F.obj (.singleton ((Over.mapPullbackAdj p).counit.app T)) :=

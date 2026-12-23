@@ -8,19 +8,24 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Order
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FixedDegree.Basic
 public import Mathlib.Algebra.Order.Hom.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree and the divisor order
 
 This file records the monotonicity of the formal Weil-divisor degree maps with respect to the
-coefficientwise order.  If `D ≤ E`, then the effective difference `E - D` has nonnegative
-weighted degree whenever the weights are nonnegative, so `weightedDegree w D ≤ weightedDegree w E`.
-With positive weights this becomes strict unless `D = E`, and equality of degrees under a
+coefficientwise order. If $`D \le E`, then the effective difference $`E - D` has nonnegative
+weighted degree whenever the weights are nonnegative, so
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.EffectiveDivisorOfDegree)}`weightedDegree w D ≤ weightedDegree w E`.
+With positive weights this becomes strict unless $`D = E`, and equality of degrees under a
 coefficientwise inequality forces equality of divisors.
 
 These are the order-theoretic counterpart of the effective-divisor positivity API. No external
-mathematics is vendored; the proofs reuse Tau Ceti's `WeilDivisor.Order` API and Mathlib's
-ordered-additive-group lemmas.
+mathematics is vendored; the proofs reuse Tau Ceti's
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Order` API and Mathlib's ordered-additive-group
+lemmas.
 -/
 
 public section
@@ -33,7 +38,7 @@ namespace WeilDivisor
 
 variable {X : Type*}
 
-/-! ### Weighted degree -/
+/-! ## Weighted degree -/
 
 /-- With nonnegative weights on the support of the difference, a coefficientwise increase does
 not decrease weighted degree. -/
@@ -91,8 +96,8 @@ lemma eq_of_le_of_weightedDegree_eq_of_pos {w : X → ℤ} (hw : ∀ x, 0 < w x)
     D = E :=
   eq_of_le_of_weightedDegree_eq_of_pos_on_support hDE hdeg fun x _ => hw x
 
-/-- **An effective divisor of weighted degree one is a point divisor**: with positive weights on
-its support, `weightedDegree w D = 1` forces `D = [x]` at a single point `x` of weight one. -/
+/-- *An effective divisor of weighted degree one is a point divisor*: with positive weights on its
+support, {lean}`weightedDegree w D = 1` forces $`D = [x]` at a single point $`x` of weight one. -/
 lemma exists_eq_ofPoint_of_weightedDegree_eq_one {w : X → ℤ} {D : WeilDivisor X}
     (hD : 0 ≤ D) (hw : ∀ x ∈ D.support, 0 < w x) (hdeg : weightedDegree w D = 1) :
     ∃ x, w x = 1 ∧ D = ofPoint x := by
@@ -166,13 +171,13 @@ lemma strictMono_degree : StrictMono (degree : WeilDivisor X → ℤ) := by
 /-! ### Inclusion–exclusion at the level of degrees -/
 
 /-- The lattice-ordered-group inclusion–exclusion identity for the unweighted degree:
-`deg (D ⊓ E) + deg (D ⊔ E) = deg D + deg E`. -/
+$`\deg (D \sqcap E) + \deg (D \sqcup E) = \deg D + \deg E`. -/
 lemma degree_inf_add_degree_sup (D E : WeilDivisor X) :
     degree (D ⊓ E) + degree (D ⊔ E) = degree D + degree E := by
   rw [← map_add, inf_add_sup, map_add]
 
 /-- The lattice-ordered-group inclusion–exclusion identity for the weighted degree:
-`w-deg (D ⊓ E) + w-deg (D ⊔ E) = w-deg D + w-deg E`. -/
+$`w-\deg (D \sqcap E) + w-\deg (D \sqcup E) = w-\deg D + w-\deg E`. -/
 lemma weightedDegree_inf_add_weightedDegree_sup (w : X → ℤ) (D E : WeilDivisor X) :
     weightedDegree w (D ⊓ E) + weightedDegree w (D ⊔ E) =
       weightedDegree w D + weightedDegree w E := by

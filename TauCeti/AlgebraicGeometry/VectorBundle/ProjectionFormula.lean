@@ -8,32 +8,36 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Pullback
 import TauCeti.AlgebraicGeometry.Modules.Pushforward.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection formula for finite locally free sheaves
 
-Let `f : X ⟶ Y` be a morphism of schemes and `E` a finite locally free sheaf on `Y`. The
-projection formula identifies, naturally in the sheaf of modules `N` on `X`,
+Let $`f : X \longrightarrow Y` be a morphism of schemes and $`E` a finite locally free sheaf on
+$`Y`. The projection formula identifies, naturally in the sheaf of modules $`N` on $`X`,
 
-`E ⊗ f_* N ≅ f_* (f^* E ⊗ N)`.
+$`E \otimes f_* N \cong f_*(f^* E \otimes N)`.
 
-No hypothesis on `f` is needed. Both functors are right adjoint to pulling back after tensoring
-with the dual of `E`. Pullback carries the exact pairing of `E` with its dual to an exact pairing,
+No hypothesis on $`f` is needed. Both functors are right adjoint to pulling back after tensoring
+with the dual of $`E`. Pullback carries the exact pairing of $`E` with its dual to an exact pairing,
 so the uniqueness isomorphism has the canonical projection morphism as its forward map.
 
-For the closed subscheme `ι : Z ⟶ X` cut out by an ideal sheaf, the case `N = 𝒪_Z` identifies
-`E ⊗ ι_* 𝒪_Z`, the restriction of `E` to `Z` seen on `X`, with the direct image of the pullback
-`ι^* E` (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.tensorPushforwardUnitIso`). When `f`
-induces isomorphisms on functions over every open of `Y`, the unit map identifies `𝒪_Y` with
-`f_* 𝒪_X`, giving `E ≅ f_* (f^* E)`
-(`AlgebraicGeometry.Scheme.Hom.pushforwardPullbackIsoOfIsIsoApp`).
+For the closed subscheme $`\iota : Z \longrightarrow X` cut out by an ideal sheaf, the case
+$`N = \mathcal{O}_Z` identifies $`E \otimes \iota_* \mathcal{O}_Z`, the restriction of $`E` to $`Z`
+seen on $`X`, with the direct image of the pullback $`\iota^* E`
+({forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.tensorPushforwardUnitIso`). When $`f`
+induces isomorphisms on functions over every open of $`Y`, the unit map identifies $`\mathcal{O}_Y`
+with $`f_* \mathcal{O}_X`, giving $`E \cong f_*(f^* E)`
+({forward}`AlgebraicGeometry.Scheme.Hom.pushforwardPullbackIsoOfIsIsoApp`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.1(d) (the projection formula for a locally
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.1(d) (the projection formula for a locally
   free sheaf of finite rank).
-* The canonical comparison follows
-  [QPainleve's projection formula](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/VectorBundle/ProjectionFormula.lean)
+* The canonical comparison follows [QPainleve's projection
+  formula](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/VectorBundle/ProjectionFormula.lean)
   (Apache-2.0).
 -/
 
@@ -54,7 +58,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLocallyFreeSheaf Y)
 
 open Scheme.Modules
 
-/-- Pullback after tensoring with the dual of `E` is left adjoint to tensoring with `f^* E`
+/-- Pullback after tensoring with the dual of {lean}`E` is left adjoint to tensoring with $`f^* E`
 and then pushing forward, by transport of the exact pairing. -/
 private def projectionAdjunction :
     tensorLeft (dual E).obj ⋙ Scheme.Modules.pullback f ⊣
@@ -102,9 +106,10 @@ private theorem projectionAdjunction_homEquiv_symm (N : X.Modules) :
   rw [whiskerLeft_comp, Category.assoc, h]
   exact ((reassoc_of% F.map_tensorLeftAdjunction_counit_app E.obj D (G.obj N)) _).symm
 
-/-- **The projection formula.** For a finite locally free sheaf `E` on `Y` and any morphism
-`f : X ⟶ Y`, tensoring a direct image with `E` is the direct image of the tensor product with
-`f^* E`: `E ⊗ f_* N ≅ f_* (f^* E ⊗ N)`, naturally in the sheaf of modules `N` on `X`. -/
+/-- *The projection formula.* For a finite locally free sheaf {lean}`E` on {lean}`Y` and any
+morphism $`f : X \longrightarrow Y`, tensoring a direct image with {lean}`E` is the direct image of
+the tensor product with $`f^* E`: $`E \otimes f_* N \cong f_*(f^* E \otimes N)`, naturally in the
+sheaf of modules $`N` on {lean}`X`. -/
 def pushforwardTensorLeftIso :
     pushforward f ⋙ tensorLeft E.obj ≅
       tensorLeft ((pullback f).obj E).obj ⋙ pushforward f :=
@@ -144,8 +149,9 @@ instance _root_.AlgebraicGeometry.Scheme.Hom.isIso_tensorPushforwardHom
   exact IsIso.of_isIso_comp_right _ e
 
 /-- The projection formula for the direct image of the structure sheaf:
-`E ⊗ f_* 𝒪_X ≅ f_* (f^* E)`. For a closed immersion `f` this identifies the restriction of `E` to
-the closed subscheme, seen on `Y`, with the direct image of the pullback of `E`. -/
+$`E \otimes f_* \mathcal{O}_X \cong f_*(f^* E)`. For a closed immersion {lean}`f` this identifies
+the restriction of {lean}`E` to the closed subscheme, seen on {lean}`Y`, with the direct image of
+the pullback of {lean}`E`. -/
 def tensorPushforwardUnitIso :
     E.obj ⊗ (Scheme.Modules.pushforward f).obj (𝟙_ X.Modules) ≅
       (Scheme.Modules.pushforward f).obj ((pullback f).obj E).obj :=
@@ -182,8 +188,8 @@ noncomputable section
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- The projection formula for a finite locally free sheaf `E` tensored on the right:
-`(f_* F) ⊗ E ≅ f_* (F ⊗ f^* E)` for any morphism of schemes `f`. -/
+/-- The projection formula for a finite locally free sheaf {lean}`E` tensored on the right:
+$`(f_* F) \otimes E \cong f_*(F \otimes f^* E)` for any morphism of schemes {lean}`f`. -/
 def pushforwardTensorPullbackIso (F : X.Modules) (E : FiniteLocallyFreeSheaf Y) :
     (Scheme.Modules.pushforward f).obj F ⊗ E.obj ≅
       (Scheme.Modules.pushforward f).obj (F ⊗ (Scheme.Modules.pullback f).obj E.obj) :=
@@ -191,10 +197,12 @@ def pushforwardTensorPullbackIso (F : X.Modules) (E : FiniteLocallyFreeSheaf Y) 
     (Scheme.Modules.pushforward f).mapIso
       (whiskerRightIso ((FiniteLocallyFreeSheaf.pullbackCompιIso f).app E) F ≪≫ β_ _ F)
 
-/-- If `f` induces isomorphisms on functions over every open of `Y`, a finite locally free sheaf
-`E` on `Y` is the direct image of its pullback: `E ≅ E ⊗ f_* 𝒪_X ≅ f_* f^* E` by the projection
-formula. Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/Modules/Pullback/FiniteLocallyFree.lean`. -/
+/-- If {lean}`f` induces isomorphisms on functions over every open of {lean}`Y`, a finite locally
+free sheaf {lean}`E` on {lean}`Y` is the direct image of its pullback:
+$`E \cong E \otimes f_* \mathcal{O}_X \cong f_* f^* E` by the projection formula. Adapted from
+[QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0), the file
+FiniteLocallyFree.lean in the directory QPainleve/AlgebraicGeometry/Modules/Pullback of that
+repository. -/
 def pushforwardPullbackIsoOfIsIsoApp (hf : ∀ U, IsIso (f.app U))
     (E : FiniteLocallyFreeSheaf Y) :
     E.obj ≅ (Scheme.Modules.pushforward f).obj ((FiniteLocallyFreeSheaf.pullback f).obj E).obj :=

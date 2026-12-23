@@ -13,52 +13,58 @@ public import Mathlib.RepresentationTheory.Rep.Basic
 public import Mathlib.RepresentationTheory.Rep.Iso
 
 import TauCeti.RepresentationTheory.Rep.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular chains of a lifted CW structure are free over the group ring
 
-Let `p : E → B` be the quotient covering map of a free action of a group `G` on `E`
-(`IsQuotientCoveringMap p G`), and let `C` be a CW complex in the Hausdorff space `B`. Then
-`p ⁻¹' C` carries the lifted CW structure `TauCeti.cwComplexPreimage`, and `G` permutes its
-cells freely, with one orbit over each cell of `C`, translating characteristic maps
-(`TauCeti.map_smul_cellPreimage`).
+Let $`p : E \to B` be the quotient covering map of a free action of a group $`G` on $`E`
+({name}`IsQuotientCoveringMap`), and let $`C` be a CW complex in the Hausdorff space $`B`. Then
+{forward_lean}`p ⁻¹' C` carries the lifted CW structure {name}`TauCeti.cwComplexPreimage`, and $`G`
+permutes its cells freely, with one orbit over each cell of $`C`, translating characteristic maps
+({name}`TauCeti.map_smul_cellPreimage`).
 
-Translation by `g` is therefore cellular (`TauCeti.isCellular_preimageSMul`) and sends the
-cellular basis vector of a lifted cell to that of its translate. With coefficients in a ring `R`,
-this makes each cellular chain group of `p ⁻¹' C`, the relative homology of consecutive skeleta of
-`p ⁻¹' C` with coefficients in `R`, a representation of `G`
-(`TauCeti.cellularChainRepresentation`), on which `g` acts by the chain map of the translation.
-The cellular differentials are `G`-equivariant, so the cellular chain complex of `p ⁻¹' C` is a
-chain complex of representations (`TauCeti.cellularChainComplexRep`), whose underlying chain
-complex of `R`-modules is the cellular chain complex of `p ⁻¹' C`
-(`TauCeti.cellularChainComplexRepForget₂Iso`).
+Translation by $`g` is therefore cellular ({name}`TauCeti.isCellular_preimageSMul`) and sends the
+cellular basis vector of a lifted cell to that of its translate. With coefficients in a ring $`R`,
+this makes each cellular chain group of {forward_lean}`p ⁻¹' C`, the relative homology of
+consecutive skeleta of {forward_lean}`p ⁻¹' C` with coefficients in $`R`, a representation of $`G`
+({forward}`TauCeti.cellularChainRepresentation`), on which $`g` acts by the chain map of the
+translation. The cellular differentials are $`G`-equivariant, so the cellular chain complex of
+{forward_lean}`p ⁻¹' C` is a chain complex of representations
+({forward}`TauCeti.cellularChainComplexRep`), whose underlying chain complex of $`R`-modules is the
+cellular chain complex of {forward_lean}`p ⁻¹' C`
+({forward}`TauCeti.cellularChainComplexRepForget₂Iso`).
 
-Over a commutative ring `R`, each of its terms is free over `R[G]`, with basis one chosen lift of
-each cell of `C` (`TauCeti.cellularChainRepIsoFree`): for a choice `s` of lifts, the basis vector of
-the lifted cell `g • s i` corresponds to the generator `single i (single g 1)` of
-`Rep.free R G (cell C n)`. So the coefficient of `g` in the coordinate at `i` of a chain is its
-cellular coefficient on the lifted cell `g • s i`
-(`TauCeti.coeff_cellularChainRepIsoFree_hom_hom_apply`). In each dimension in which `C` has finitely
-many cells, the term is therefore finitely generated over `R[G]`
-(`TauCeti.finite_cellularChainComplexRep_X`).
+Over a commutative ring $`R`, each of its terms is free over $`R[G]`, with basis one chosen lift of
+each cell of $`C` ({forward}`TauCeti.cellularChainRepIsoFree`): for a choice $`s` of lifts, the
+basis vector of the lifted cell $`g \cdot s i` corresponds to the generator
+$`\operatorname{single}(i, \operatorname{single}(g, 1))` of the free representation
+{name}`Rep.free` of $`G` over $`R` on the $`n`-cells of $`C`. So the coefficient of $`g` in the
+coordinate at $`i` of a chain is its cellular coefficient on the lifted cell $`g \cdot s i`
+({forward}`TauCeti.coeff_cellularChainRepIsoFree_hom_hom_apply`). In each dimension in
+which $`C` has finitely many cells, the term is therefore finitely generated over $`R[G]`
+({forward}`TauCeti.finite_cellularChainComplexRep_X`).
 
 ## Main definitions
 
-* `TauCeti.cellularChainRepresentation`: the action of `G` on a cellular chain group of the lift.
-* `TauCeti.cellularChainComplexRep`: the cellular chain complex of the lift, as a chain complex
-  of representations of `G`.
-* `TauCeti.cellularChainComplexRepForget₂Iso`: forgetting the action, it is the cellular chain
-  complex of the lift.
-* `TauCeti.cellularChainRepIsoFree`: each of its terms is the free representation on the cells
-  of `C`.
-* `TauCeti.cellularChainComplexRepXIsoFree`: the same, for the terms of the chain complex of
-  representations, given lifts of the cells in every dimension.
+* {forward}`TauCeti.cellularChainRepresentation`: the action of $`G` on a cellular chain group of
+  the lift.
+* {forward}`TauCeti.cellularChainComplexRep`: the cellular chain complex of the lift, as a chain
+  complex of representations of $`G`.
+* {forward}`TauCeti.cellularChainComplexRepForget₂Iso`: forgetting the action, it is the cellular
+  chain complex of the lift.
+* {forward}`TauCeti.cellularChainRepIsoFree`: each of its terms is the free representation on the
+  cells of $`C`.
+* {forward}`TauCeti.cellularChainComplexRepXIsoFree`: the same, for the terms of the chain complex
+  of representations, given lifts of the cells in every dimension.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section I.4, free `G`-complexes
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section I.4, free $`G`-complexes
   and their cellular chains.
-* T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, Section II.1.
+* T. tom Dieck, _Transformation Groups_, de Gruyter, 1987, Section II.1.
 -/
 
 public section
@@ -80,9 +86,9 @@ section ChainComplex
 
 variable (R : Type w) [Ring R]
 
-/-- Translation by `g` sends the cellular basis vector of a lifted cell to that of its translate;
-this is `TauCeti.cellularChainRepresentation_cellularChainBasis` before the representation is
-assembled. -/
+/-- Translation by {lean}`g` sends the cellular basis vector of a lifted cell to that of its
+translate; this is {forward}`TauCeti.cellularChainRepresentation_cellularChainBasis` before the
+representation is assembled. -/
 private lemma cellularChainGroupMap_preimageSMul_cellularChainBasis (g : G) {n : ℕ}
     (c : letI := cwComplexPreimage C hG.isCoveringMap; cell (p ⁻¹' C) n) :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -97,8 +103,8 @@ private lemma cellularChainGroupMap_preimageSMul_cellularChainBasis (g : G) {n :
   exact cellularChainGroupMap_cellularChainBasis _ _ _ R fun x _ _ ↦
     (coe_preimageSMul_apply C hG g _).trans (map_smul_cellPreimage C hG g c x).symm
 
-/-- The action of `G` on the `n`-th cellular chain group of the lift `p ⁻¹' C` of `C`, in which
-`g` acts by the chain map of translation by `g`. -/
+/-- The action of {lean}`G` on the {lean}`n`-th cellular chain group of the lift {lean}`p ⁻¹' C` of
+{lean}`C`, in which $`g` acts by the chain map of translation by $`g`. -/
 def cellularChainRepresentation (n : ℕ) :
     letI := cwComplexPreimage C hG.isCoveringMap
     haveI := hG.isCoveringMap.t2Space
@@ -109,8 +115,8 @@ def cellularChainRepresentation (n : ℕ) :
     (isCellular_preimageSMul C hG) (preimageSMul_one C hG) (preimageSMul_mul C hG)
     (ModuleCat.of R R) n
 
-/-- `TauCeti.cellularChainRepresentation` is `TauCeti.cellularActionRepresentation` specialized to
-the covering translations `TauCeti.preimageSMul`. -/
+/-- {name}`TauCeti.cellularChainRepresentation` is {name}`TauCeti.cellularActionRepresentation`
+specialized to the covering translations {name}`TauCeti.preimageSMul`. -/
 theorem cellularChainRepresentation_eq_cellularActionRepresentation (n : ℕ) :
     letI := cwComplexPreimage C hG.isCoveringMap
     haveI := hG.isCoveringMap.t2Space
@@ -119,8 +125,8 @@ theorem cellularChainRepresentation_eq_cellularActionRepresentation (n : ℕ) :
         (isCellular_preimageSMul C hG) (preimageSMul_one C hG) (preimageSMul_mul C hG) R n :=
   (rfl)
 
-/-- An element `g` acts on the cellular chains of the lift by the chain map of translation by
-`g`. -/
+/-- An element {lean}`g` acts on the cellular chains of the lift by the chain map of translation by
+{lean}`g`. -/
 @[simp]
 lemma cellularChainRepresentation_apply (n : ℕ) (g : G) :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -132,9 +138,9 @@ lemma cellularChainRepresentation_apply (n : ℕ) (g : G) :
   unfold cellularChainRepresentation
   exact cellularActionRepresentation_apply _ _ _ _ _ _ _ _
 
-/-- An element `g` sends the cellular basis vector of a lifted cell to that of its translate.
-This is not a `simp` lemma: `simp` unfolds `TauCeti.cellularChainBasis` by
-`TauCeti.cellularChainBasis_apply` first. -/
+/-- An element {lean}`g` sends the cellular basis vector of a lifted cell to that of its translate.
+This is not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`TauCeti.cellularChainBasis` by
+{name}`TauCeti.cellularChainBasis_apply` first. -/
 lemma cellularChainRepresentation_cellularChainBasis {n : ℕ} (g : G)
     (c : letI := cwComplexPreimage C hG.isCoveringMap; cell (p ⁻¹' C) n) :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -148,7 +154,7 @@ lemma cellularChainRepresentation_cellularChainBasis {n : ℕ} (g : G)
     rw [cellularChainRepresentation_apply]
     exact cellularChainGroupMap_preimageSMul_cellularChainBasis C hG R g c
 
-/-- The cellular differential of the lift is `G`-equivariant, so it is a morphism of
+/-- The cellular differential of the lift is {lean}`G`-equivariant, so it is a morphism of
 representations. -/
 def cellularDifferentialRep (n : ℕ) :
     Rep.of (cellularChainRepresentation C hG R (n + 1)) ⟶
@@ -159,9 +165,9 @@ def cellularDifferentialRep (n : ℕ) :
     (isCellular_preimageSMul C hG) (preimageSMul_one C hG) (preimageSMul_mul C hG)
     (ModuleCat.of R R) n
 
-/-- `TauCeti.cellularDifferentialRep` is `TauCeti.cellularActionDifferential` specialized to
-`TauCeti.preimageSMul`, transported along
-`TauCeti.cellularChainRepresentation_eq_cellularActionRepresentation`. -/
+/-- {name}`TauCeti.cellularDifferentialRep` is {name}`TauCeti.cellularActionDifferential`
+specialized to {name}`TauCeti.preimageSMul`, transported along
+{name}`TauCeti.cellularChainRepresentation_eq_cellularActionRepresentation`. -/
 theorem cellularDifferentialRep_eq_cellularActionDifferential (n : ℕ) :
     letI := cwComplexPreimage C hG.isCoveringMap
     haveI := hG.isCoveringMap.t2Space
@@ -176,7 +182,7 @@ theorem cellularDifferentialRep_eq_cellularActionDifferential (n : ℕ) :
   have := hG.isCoveringMap.t2Space
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- The underlying linear map of `TauCeti.cellularDifferentialRep` is the cellular
+/-- The underlying linear map of {name}`TauCeti.cellularDifferentialRep` is the cellular
 differential. -/
 @[simp]
 lemma cellularDifferentialRep_hom_toLinearMap (n : ℕ) :
@@ -189,9 +195,9 @@ lemma cellularDifferentialRep_hom_toLinearMap (n : ℕ) :
   unfold cellularDifferentialRep
   exact cellularActionDifferential_hom_toLinearMap _ _ _ _ _ _ _
 
-/-- **The cellular chain complex of the lift is a chain complex of representations of `G`**: its
-terms are the representations `TauCeti.cellularChainRepresentation` and its differentials are the
-cellular differentials. -/
+/-- *The cellular chain complex of the lift is a chain complex of representations of {lean}`G`*: its
+terms are the representations {name}`TauCeti.cellularChainRepresentation` and its differentials are
+the cellular differentials. -/
 def cellularChainComplexRep : ChainComplex (Rep.{w} R G) ℕ :=
   letI := cwComplexPreimage C hG.isCoveringMap
   haveI := hG.isCoveringMap.t2Space
@@ -199,8 +205,8 @@ def cellularChainComplexRep : ChainComplex (Rep.{w} R G) ℕ :=
     (isCellular_preimageSMul C hG) (preimageSMul_one C hG) (preimageSMul_mul C hG)
     (ModuleCat.of R R)
 
-/-- `TauCeti.cellularChainComplexRep` is `TauCeti.cellularActionComplex` specialized to
-`TauCeti.preimageSMul`. -/
+/-- {name}`TauCeti.cellularChainComplexRep` is {name}`TauCeti.cellularActionComplex` specialized to
+{name}`TauCeti.preimageSMul`. -/
 theorem cellularChainComplexRep_eq_cellularActionComplex :
     letI := cwComplexPreimage C hG.isCoveringMap
     haveI := hG.isCoveringMap.t2Space
@@ -209,8 +215,8 @@ theorem cellularChainComplexRep_eq_cellularActionComplex :
         (isCellular_preimageSMul C hG) (preimageSMul_one C hG) (preimageSMul_mul C hG) R :=
   (rfl)
 
-/-- The objects of `TauCeti.cellularChainComplexRep` are the representations
-`TauCeti.cellularChainRepresentation`. -/
+/-- The objects of {name}`TauCeti.cellularChainComplexRep` are the representations
+{name}`TauCeti.cellularChainRepresentation`. -/
 @[simp]
 lemma cellularChainComplexRep_X (n : ℕ) :
     (cellularChainComplexRep C hG R).X n = Rep.of (cellularChainRepresentation C hG R n) := by
@@ -219,8 +225,8 @@ lemma cellularChainComplexRep_X (n : ℕ) :
   unfold cellularChainComplexRep cellularChainRepresentation
   exact cellularActionComplex_X _ _ _ _ _ _ _
 
-/-- The differentials of `TauCeti.cellularChainComplexRep` are the equivariant cellular
-differentials, transported across `TauCeti.cellularChainComplexRep_X`. -/
+/-- The differentials of {name}`TauCeti.cellularChainComplexRep` are the equivariant cellular
+differentials, transported across {name}`TauCeti.cellularChainComplexRep_X`. -/
 @[simp]
 lemma cellularChainComplexRep_d (n : ℕ) :
     (cellularChainComplexRep C hG R).d (n + 1) n =
@@ -231,8 +237,8 @@ lemma cellularChainComplexRep_d (n : ℕ) :
   unfold cellularChainComplexRep cellularDifferentialRep
   exact cellularActionComplex_d _ _ _ _ _ _ n
 
-/-- **Forgetting the action of `G`, `TauCeti.cellularChainComplexRep` is the cellular chain
-complex of the lift**: the components of this isomorphism are transports along equalities of
+/-- *Forgetting the action of {lean}`G`, {name}`TauCeti.cellularChainComplexRep` is the cellular
+chain complex of the lift*: the components of this isomorphism are transports along equalities of
 objects that hold by definition. -/
 def cellularChainComplexRepForget₂Iso :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -246,7 +252,7 @@ def cellularChainComplexRepForget₂Iso :
     (isCellular_preimageSMul C hG) (preimageSMul_one C hG) (preimageSMul_mul C hG)
     (ModuleCat.of R R)).symm
 
-/-- The components of `TauCeti.cellularChainComplexRepForget₂Iso` are the transports along the
+/-- The components of {name}`TauCeti.cellularChainComplexRepForget₂Iso` are the transports along the
 equalities of objects that hold by definition. -/
 @[simp]
 lemma cellularChainComplexRepForget₂Iso_hom_f (n : ℕ) :
@@ -268,8 +274,8 @@ variable (R : Type w) [CommRing R] {n : ℕ}
   (s : cell C n → letI := cwComplexPreimage C hG.isCoveringMap; cell (p ⁻¹' C) n)
   (hs : ∀ i, (cellPreimageEquiv C hG.isCoveringMap n (s i)).1 = i)
 
-/-- Translation by `g` sends the cellular basis vector of the lifted cell `h • s i` to that of
-`(g * h) • s i`. -/
+/-- Translation by {lean}`g` sends the cellular basis vector of the lifted cell $`h \cdot s i` to
+that of $`(g \cdot h) \cdot s(i)`. -/
 private lemma cellularChainRepresentation_sigmaSMulLiftEquiv (g h : G) (i : cell C n) :
     letI := cwComplexPreimage C hG.isCoveringMap
     letI := cellPreimageMulAction C hG n
@@ -281,7 +287,7 @@ private lemma cellularChainRepresentation_sigmaSMulLiftEquiv (g h : G) (i : cell
   have := hG.isCoveringMap.t2Space
   simp only [sigmaSMulLiftEquiv_apply, cellularChainRepresentation_cellularChainBasis, mul_smul]
 
-/-- The isomorphism of `TauCeti.cellularChainRepIsoFree`, as an equivalence of
+/-- The isomorphism of {forward}`TauCeti.cellularChainRepIsoFree`, as an equivalence of
 representations from the free representation. -/
 private def freeEquivCellularChainRepresentation :
     (Representation.free R G (cell C n)).Equiv (cellularChainRepresentation C hG R n) :=
@@ -291,17 +297,18 @@ private def freeEquivCellularChainRepresentation :
   (cellularChainRepresentation C hG R n).freeEquivOfBasis (cellularChainBasis (p ⁻¹' C) R n)
     (sigmaSMulLiftEquiv C hG s hs) (cellularChainRepresentation_sigmaSMulLiftEquiv C hG R s hs)
 
-/-- **The cellular chains of the lift are free over the group ring**, with basis one chosen lift
-of each cell of `C`: given a lift `s i` of each `n`-cell `i` of `C`, the `n`-th cellular chain
-group of `p ⁻¹' C` is isomorphic, as a representation of `G`, to the free representation on the
-`n`-cells of `C`, the generator `single i (single g 1)` corresponding to the cellular basis vector
-of the lifted cell `g • s i`. -/
+/-- *The cellular chains of the lift are free over the group ring*, with basis one chosen lift of
+each cell of {lean}`C`: given a lift $`s(i)` of each {lean}`n`-cell $`i` of {lean}`C`, the
+{lean}`n`-th cellular chain group of {lean}`p ⁻¹' C` is isomorphic, as a representation of
+{lean}`G`, to the free representation on the {lean}`n`-cells of {lean}`C`, the generator
+$`\operatorname{single}(i, \operatorname{single}(g, 1))` corresponding to the cellular basis vector
+of the lifted cell $`g \cdot s i`. -/
 def cellularChainRepIsoFree :
     Rep.of (cellularChainRepresentation C hG R n) ≅ Rep.free R G (cell C n) :=
   (Rep.mkIso (freeEquivCellularChainRepresentation C hG R s hs)).symm
 
-/-- The generator `single i (single g 1)` of the free representation corresponds to the cellular
-basis vector of the lifted cell `g • s i`. -/
+/-- The generator $`\operatorname{single}(i, \operatorname{single}(g, 1))` of the free
+representation corresponds to the cellular basis vector of the lifted cell $`g \cdot s i`. -/
 @[simp]
 lemma cellularChainRepIsoFree_inv_hom_single (i : cell C n) (g : G) :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -318,9 +325,10 @@ lemma cellularChainRepIsoFree_inv_hom_single (i : cell C n) (g : G) :
     (cellularChainRepresentation_sigmaSMulLiftEquiv C hG R s hs) i g 1).trans
       (by rw [one_smul, sigmaSMulLiftEquiv_apply])
 
-/-- The cellular basis vector of the lifted cell `g • s i` corresponds to the generator
-`single i (single g 1)` of the free representation. This is not a `simp` lemma: `simp` unfolds
-`TauCeti.cellularChainBasis` by `TauCeti.cellularChainBasis_apply` first. -/
+/-- The cellular basis vector of the lifted cell $`g \cdot s i` corresponds to the generator
+$`\operatorname{single}(i, \operatorname{single}(g, 1))` of the free representation. This is not a
+{tactic}`simp` lemma: {tactic}`simp` unfolds {name}`TauCeti.cellularChainBasis` by
+{name}`TauCeti.cellularChainBasis_apply` first. -/
 lemma cellularChainRepIsoFree_hom_hom_cellularChainBasis (i : cell C n) (g : G) :
     letI := cwComplexPreimage C hG.isCoveringMap
     letI := cellPreimageMulAction C hG n
@@ -329,9 +337,9 @@ lemma cellularChainRepIsoFree_hom_hom_cellularChainBasis (i : cell C n) (g : G) 
       Finsupp.single i (MonoidAlgebra.single g 1) := by
   rw [← cellularChainRepIsoFree_inv_hom_single C hG R s hs, Rep.hom_inv_apply]
 
-/-- **The coordinates over the group ring are the cellular coefficients of the lifts**: the
-coefficient of `g` in the coordinate at `i` of the image of a cellular chain `x` in the free
-representation is the coefficient of `x` on the lifted cell `g • s i`. -/
+/-- *The coordinates over the group ring are the cellular coefficients of the lifts*: the
+coefficient of {lean}`g` in the coordinate at {lean}`i` of the image of a cellular chain {lean}`x`
+in the free representation is the coefficient of {lean}`x` on the lifted cell $`g \cdot s i`. -/
 @[simp]
 lemma coeff_cellularChainRepIsoFree_hom_hom_apply
     (x : letI := cwComplexPreimage C hG.isCoveringMap
@@ -357,14 +365,15 @@ variable (R : Type w) [CommRing R]
   (s : ∀ n, cell C n → letI := cwComplexPreimage C hG.isCoveringMap; cell (p ⁻¹' C) n)
   (hs : ∀ n i, (cellPreimageEquiv C hG.isCoveringMap n (s n i)).1 = i)
 
-/-- The term of degree `n` of the equivariant cellular chain complex, as the free representation
-on the `n`-cells of `C`, the generator at `i` corresponding to the lifted cell `s n i`. -/
+/-- The term of degree {lean}`n` of the equivariant cellular chain complex, as the free
+representation on the {lean}`n`-cells of {lean}`C`, the generator at $`i` corresponding to the
+lifted cell $`s(n, i)`. -/
 def cellularChainComplexRepXIsoFree (n : ℕ) :
     (cellularChainComplexRep C hG R).X n ≅ Rep.free R G (cell C n) :=
   eqToIso (cellularChainComplexRep_X C hG R n) ≪≫ cellularChainRepIsoFree C hG R (s n) (hs n)
 
-/-- `TauCeti.cellularChainComplexRepXIsoFree` is `TauCeti.cellularChainRepIsoFree`, transported
-across `TauCeti.cellularChainComplexRep_X`. -/
+/-- {name}`TauCeti.cellularChainComplexRepXIsoFree` is {name}`TauCeti.cellularChainRepIsoFree`,
+transported across {name}`TauCeti.cellularChainComplexRep_X`. -/
 @[simp]
 lemma cellularChainComplexRepXIsoFree_hom (n : ℕ) :
     (cellularChainComplexRepXIsoFree C hG R s hs n).hom =
@@ -372,8 +381,9 @@ lemma cellularChainComplexRepXIsoFree_hom (n : ℕ) :
         (cellularChainRepIsoFree C hG R (s n) (hs n)).hom := by
   simp [cellularChainComplexRepXIsoFree]
 
-/-- The inverse of `TauCeti.cellularChainComplexRepXIsoFree` is that of
-`TauCeti.cellularChainRepIsoFree`, transported across `TauCeti.cellularChainComplexRep_X`. -/
+/-- The inverse of {name}`TauCeti.cellularChainComplexRepXIsoFree` is that of
+{name}`TauCeti.cellularChainRepIsoFree`, transported across
+{name}`TauCeti.cellularChainComplexRep_X`. -/
 @[simp]
 lemma cellularChainComplexRepXIsoFree_inv (n : ℕ) :
     (cellularChainComplexRepXIsoFree C hG R s hs n).inv =
@@ -387,9 +397,9 @@ section Finite
 
 variable (R : Type w) [CommRing R]
 
-/-- The terms of the lifted cellular chain complex in the dimensions in which `C` has finitely many
-cells are finitely generated modules over the group ring: each is free over the group ring, with
-basis one chosen lift of each cell of `C`. -/
+/-- The terms of the lifted cellular chain complex in the dimensions in which {lean}`C` has finitely
+many cells are finitely generated modules over the group ring: each is free over the group ring,
+with basis one chosen lift of each cell of {lean}`C`. -/
 instance finite_cellularChainComplexRep_X (n : ℕ) [Finite (cell C n)] :
     Module.Finite (MonoidAlgebra R G)
       (Rep.toModuleMonoidAlgebra.obj ((cellularChainComplexRep C hG R).X n)) := by

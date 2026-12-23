@@ -12,84 +12,121 @@ public import TauCeti.RingTheory.ClassGroup.Basic
 import Mathlib.Algebra.GroupWithZero.Torsion
 import TauCeti.NumberTheory.ClassGroup.Equiv
 import TauCeti.RingTheory.FractionalIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `n`-th roots of invertible fractional ideals, and the `n`-th root class map
+# $`n`-th roots of invertible fractional ideals, and the $`n`-th root class map
 
-Let `R` be a Dedekind domain with fraction field `K`. `FractionalIdealDivisor.Basic` identifies the
-group of invertible fractional ideals of `R` with the free Weil-divisor group on the height-one
-primes, by `fractionalIdealDivisorAddEquiv`. In a free abelian group, an element all of whose
-coefficients are divisible by `n` is `n` times an element, and for `n ≠ 0` that element is unique.
-This file transports that division back to fractional ideals and records what it says about the
-ideal class group.
+Let $`R` be a Dedekind domain with fraction field $`K`.
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.FractionalIdealDivisor.Basic` identifies the group of
+invertible fractional ideals of $`R` with the free Weil-divisor group on the height-one primes, by
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`fractionalIdealDivisorAddEquiv`. In a
+free abelian group, an element all of whose coefficients are divisible by $`n` is $`n` times an
+element, and for $`n \ne 0` that element is unique. This file transports that division back to
+fractional ideals and records what it says about the ideal class group.
 
-Everything below is stated for all `n : ℕ`, including the degenerate `n = 0`. There `nDivisible R K
-0` is the trivial subgroup (divisibility by `0` is vanishing), `nthRootHom R K 0` is constantly `1`,
-and the results remain true but say nothing: `1 ^ 0 = 1` is the only instance of `nthRootHom_pow`.
+Everything below is stated for all $`n : \mathbb{N}`, including the degenerate $`n = 0`. There
+$`\operatorname{nDivisible}(R, K, 0)` is the trivial subgroup (divisibility by $`0` is vanishing),
+$`\operatorname{nthRootHom}(R, K, 0)` is constantly $`1`, and the results remain true but say
+nothing: $`1^0 = 1` is the only instance of
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nthRootHom_pow)}`nthRootHom_pow`.
 
 ## Main definitions
 
-* `nDivisible R K n`: the subgroup of invertible fractional ideals all of whose multiplicities
-  `FractionalIdeal.count K v` are divisible by `n`.
-* `nthRootHom R K n`: the **`n`-th root homomorphism** from `nDivisible R K n` to the group of
-  invertible fractional ideals. It is built from a private helper performing coefficientwise
-  integer division of the Weil divisor by `n`; that helper is deliberately not public, since off
-  `nDivisible R K n` integer division rounds and the value obeys no law worth depending on.
-  Restricting to the subgroup is what makes it multiplicative for `n ≠ 0`, integer division being
-  additive on multiples of `n`; for `n = 0` it is constant.
-* `unitsNDivisible R K n`: the subgroup of `x : Kˣ` whose principal fractional ideal `(x)` lies in
-  `nDivisible R K n`.
-* `nthRootClass R K n`: the **`n`-th root class map** `unitsNDivisible R K n →* ClassGroup R`,
-  sending `u` to the ideal class of the `n`-th root of `(u)`. Its codomain is taken to be the whole
-  class group, with `nthRootClass_pow` recording that the image lands in the `n`-torsion.
+* $`\operatorname{nDivisible}(R, K, n)`: the subgroup of invertible fractional ideals all of whose
+  multiplicities {name}`FractionalIdeal.count` (over $`K`, at $`v`) are divisible by $`n`.
+* $`\operatorname{nthRootHom}(R, K, n)`: the *$`n`-th root homomorphism* from
+  $`\operatorname{nDivisible}(R, K, n)` to the group of invertible fractional ideals. It is built
+  from a private helper performing coefficientwise integer division of the Weil divisor by $`n`;
+  that helper is deliberately not public, since off $`\operatorname{nDivisible}(R, K, n)` integer
+  division rounds and the value obeys no law worth depending on. Restricting to the subgroup is what
+  makes it multiplicative for $`n \ne 0`, integer division being additive on multiples of $`n`; for
+  $`n = 0` it is constant.
+* $`\operatorname{unitsNDivisible}(R, K, n)`: the subgroup of $`x : K^x` whose principal fractional
+  ideal $`(x)` lies in $`\operatorname{nDivisible}(R, K, n)`.
+* $`\operatorname{nthRootClass}(R, K, n)`: the *$`n`-th root class map* (a group homomorphism from
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`unitsNDivisible R K n` to
+  {name}`ClassGroup` of $`R`), sending $`u` to the ideal class of the $`n`-th root of $`(u)`. Its
+  codomain is taken to be the whole class group, with
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nthRootClass_pow)}`nthRootClass_pow`
+  recording that the image lands in the $`n`-torsion.
 
 ## Main results
 
-* `nthRootHom_pow`: the `n`-th root homomorphism is a genuine `n`-th root — its value raised to the
-  `n`-th power is the original ideal. For `n ≠ 0` it is the only one, by Mathlib's
-  `HasUniqueRoots` instance on the fractional ideals of a Dedekind domain.
-* `mem_unitsNDivisible_iff_toPrincipalIdeal_mem` and `mem_unitsNDivisible_iff_forall_dvd`:
-  membership in `unitsNDivisible R K n` is membership of `(u)` in `nDivisible R K n`, that is,
-  divisibility by `n` of the `v`-adic valuation of `u` at every height-one prime `v`.
-* `mem_nDivisible_iff_exists_pow`: `nDivisible R K n` is exactly the subgroup of `n`-th powers.
-  The forward direction is `exists_pow_eq_of_nDivisible` — an invertible fractional ideal whose
-  multiplicities are all divisible by `n` is an `n`-th power — and the converse is
-  `pow_mem_nDivisible`, with `pow_mem_unitsNDivisible` the corresponding statement for `Kˣ`.
-* `nthRootClass_pow`: every value of the `n`-th root class map is `n`-torsion.
-* `nthRootClass_eq_one_iff`: the `n`-th root class of `u` is trivial exactly when `u` is a unit of
-  `R` times an `n`-th power in `Kˣ`.
-* `unitsMapEquiv_mem_unitsNDivisible_iff`, `unitsNDivisibleEquiv` and
-  `nthRootClass_unitsNDivisibleEquiv`: an isomorphism `f : R ≃+* B` of Dedekind domains carries
-  `unitsNDivisible R K n` onto `unitsNDivisible B L n` along
-  `IsFractionRing.ringEquivOfRingEquiv f`, and the `n`-th root class map intertwines this with
-  `ClassGroup.mulEquiv f`. The induced isomorphism respects identities, inverses and composites
-  (`unitsNDivisibleEquiv_refl`, `unitsNDivisibleEquiv_symm`, `unitsNDivisibleEquiv_trans`).
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nthRootHom_pow)}`nthRootHom_pow`: the
+  $`n`-th root homomorphism is a genuine $`n`-th root — its value raised to the $`n`-th power is the
+  original ideal. For $`n \ne 0` it is the only one, by Mathlib's {name}`HasUniqueRoots` instance on
+  the fractional ideals of a Dedekind domain.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.mem_unitsNDivisible_iff_toPrincipalIdeal_mem)}`mem_unitsNDivisible_iff_toPrincipalIdeal_mem`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.mem_unitsNDivisible_iff_forall_dvd)}`mem_unitsNDivisible_iff_forall_dvd`:
+  membership in $`\operatorname{unitsNDivisible}(R, K, n)` is membership of $`(u)` in
+  $`\operatorname{nDivisible}(R, K, n)`, that is, divisibility by $`n` of the $`v`-adic valuation of
+  $`u` at every height-one prime $`v`.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.mem_nDivisible_iff_exists_pow)}`mem_nDivisible_iff_exists_pow`:
+  $`\operatorname{nDivisible}(R, K, n)` is exactly the subgroup of $`n`-th powers. The forward
+  direction is
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.exists_pow_eq_of_nDivisible)}`exists_pow_eq_of_nDivisible`
+  — an invertible fractional ideal whose multiplicities are all divisible by $`n` is an $`n`-th
+  power — and the converse is
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.pow_mem_nDivisible)}`pow_mem_nDivisible`,
+  with
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.pow_mem_unitsNDivisible)}`pow_mem_unitsNDivisible`
+  the corresponding statement for $`K^x`.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nthRootClass_pow)}`nthRootClass_pow`:
+  every value of the $`n`-th root class map is $`n`-torsion.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nthRootClass_eq_one_iff)}`nthRootClass_eq_one_iff`:
+  the $`n`-th root class of $`u` is trivial exactly when $`u` is a unit of $`R` times an $`n`-th
+  power in $`K^x`.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.unitsMapEquiv_mem_unitsNDivisible_iff)}`unitsMapEquiv_mem_unitsNDivisible_iff`,
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.unitsNDivisibleEquiv)}`unitsNDivisibleEquiv`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nthRootClass_unitsNDivisibleEquiv)}`nthRootClass_unitsNDivisibleEquiv`:
+  an isomorphism $`f : R \simeq_{+*} B` of Dedekind domains carries
+  $`\operatorname{unitsNDivisible}(R, K, n)` onto $`\operatorname{unitsNDivisible}(B, L, n)` along
+  {name}`IsFractionRing.ringEquivOfRingEquiv` applied to $`f`, and the $`n`-th root class map
+  intertwines this with {name}`ClassGroup.mulEquiv` applied to $`f`. The induced isomorphism
+  respects identities, inverses and composites
+  ({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.unitsNDivisibleEquiv_refl)}`unitsNDivisibleEquiv_refl`,
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.unitsNDivisibleEquiv_symm)}`unitsNDivisibleEquiv_symm`,
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.unitsNDivisibleEquiv_trans)}`unitsNDivisibleEquiv_trans`).
 
-`nthRootClass_pow` and `nthRootClass_eq_one_iff` are the torsion and kernel statements that will
-become exactness at the middle term of the fundamental sequence
-`1 → Rˣ/(Rˣ)ⁿ → K(∅, n) → Cl(R)[n] → 1` once the quotients are formed and the codomain is
-restricted along `nthRootClass_pow`. Neither step is taken here: this file supplies the `n`-th
-root map, the torsion bound, the kernel description and their transport along ring isomorphisms,
-and states no exactness or finiteness result.
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nthRootClass_pow)}`nthRootClass_pow` and
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nthRootClass_eq_one_iff)}`nthRootClass_eq_one_iff`
+are the torsion and kernel statements that will become exactness at the middle term of the
+fundamental sequence $`1 \to R^x/(R^x)^n \to K(\emptyset, n) \to \operatorname{Cl}(R)[n] \to 1` once
+the quotients are formed and the codomain is restricted along
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nthRootClass_pow)}`nthRootClass_pow`.
+Neither step is taken here: this file supplies the $`n`-th root map, the torsion bound, the kernel
+description and their transport along ring isomorphisms, and states no exactness or finiteness
+result.
 
-These are ingredients for the finiteness of the Selmer group `K(S, n)` of
-`Mathlib.RingTheory.DedekindDomain.SelmerGroup`, which the weak Mordell–Weil theorem needs and
-which Mathlib leaves as a `TODO`. The finiteness proof is not in this file.
+These are ingredients for the finiteness of the Selmer group $`K(S, n)` of
+{module}`Mathlib.RingTheory.DedekindDomain.SelmerGroup`, which the weak Mordell–Weil theorem needs
+and which Mathlib leaves as a to-do item. The finiteness proof is not in this file.
 
-None of the definitions here is `@[expose]`: the interface is the membership, coefficient and
-coercion lemmas, not the construction bodies. The characteristic lemmas that hold by
-definition are therefore written `:= (rfl)`, `:= (Iff.rfl)` and `:= (proof)` rather than bare — the
-parentheses keep the proof elaborating where the definition is still available, which is what lets
-the bodies stay unexposed. Do not "simplify" them back.
+None of the definitions here is {attr}`@[expose]`: the interface is the membership, coefficient and
+coercion lemmas, not the construction bodies. The characteristic lemmas that hold by definition
+are therefore written {lit}`:= (rfl)`, {lit}`:= (Iff.rfl)` and {lit}`:= (proof)` rather than
+bare — the parentheses keep the proof elaborating where the definition is still available, which
+is what lets the bodies stay unexposed. Do not "simplify" them back.
 
 Adapted from Michael Stoll's elliptic-curves formalisation
-(`github.com/MichaelStollBayreuth/EllipticCurves`, `EllipticCurves/Mathlib/FractionalIdeal.lean`
-at `66889eada51a`, Apache 2.0, by Michael Stoll). Following this repository's
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves],
+[EllipticCurves/Mathlib/FractionalIdeal.lean][FractionalIdeal] at
+[66889eada51a][EllipticCurves-66889ea], Apache 2.0, by Michael Stoll). Following this repository's
 convention for adapted material, the upstream authorship is credited here rather than in the
-copyright header. The `n`-th root is built here by dividing the coefficients of a Weil divisor and
-transporting along `fractionalIdealDivisorAddEquiv`, where the source builds it from its own
-`ofFinsupp`/`toFinsupp` pair; that pair duplicates the isomorphism this repository already has, so
-it is not ported.
+copyright header. The $`n`-th root is built here by dividing the coefficients of a Weil divisor and
+transporting along
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`fractionalIdealDivisorAddEquiv`, where
+the source builds it from its own ofFinsupp/toFinsupp pair; that pair duplicates the isomorphism
+this repository already has, so it is not ported.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[FractionalIdeal]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/FractionalIdeal.lean
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
 -/
 
 public section
@@ -106,10 +143,10 @@ namespace WeilDivisor
 variable (R : Type*) [CommRing R] [IsDedekindDomain R]
 variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-! ### The `n`-th root homomorphism -/
+/-! ### The $`n`-th root homomorphism -/
 
-/-- The subgroup of invertible fractional ideals all of whose multiplicities are divisible by `n`,
-equivalently those whose Weil divisor is `n` times a divisor. -/
+/-- The subgroup of invertible fractional ideals all of whose multiplicities are divisible by
+{lean}`n`, equivalently those whose Weil divisor is {lean}`n` times a divisor. -/
 def nDivisible (n : ℕ) : Subgroup (FractionalIdeal R⁰ K)ˣ where
   carrier := {I | ∀ v : HeightOneSpectrum R, (n : ℤ) ∣ count K v (I : FractionalIdeal R⁰ K)}
   one_mem' v := by rw [Units.val_one, count_one]; exact dvd_zero _
@@ -121,32 +158,35 @@ def nDivisible (n : ℕ) : Subgroup (FractionalIdeal R⁰ K)ˣ where
     exact (hI v).neg_right
 
 variable {R K} in
-/-- Membership in `nDivisible R K n` is divisibility of every multiplicity by `n`. -/
+/-- Membership in {lean}`nDivisible R K n` is divisibility of every multiplicity by {lean}`n`. -/
 @[simp]
 lemma mem_nDivisible {n : ℕ} {I : (FractionalIdeal R⁰ K)ˣ} :
     I ∈ nDivisible R K n ↔
       ∀ v : HeightOneSpectrum R, (n : ℤ) ∣ count K v (I : FractionalIdeal R⁰ K) :=
   (Iff.rfl)
 
-/-- An `n`-th power is `n`-divisible: every multiplicity of `J ^ n` is `n` times one of `J`. This
-is the introduction rule for `nDivisible R K n`, converse to `exists_pow_eq_of_nDivisible`. -/
+/-- An {lean}`n`-th power is {lean}`n`-divisible: every multiplicity of $`J^n` is {lean}`n` times
+one of {lean}`J`. This is the introduction rule for {lean}`nDivisible R K n`, converse to
+{forward}`exists_pow_eq_of_nDivisible`. -/
 lemma pow_mem_nDivisible (n : ℕ) (J : (FractionalIdeal R⁰ K)ˣ) : J ^ n ∈ nDivisible R K n :=
   mem_nDivisible.mpr fun v ↦ by
     rw [Units.val_pow_eq_pow_val, count_pow]
     exact dvd_mul_right _ _
 
-/-- Coefficientwise integer division of the Weil divisor of an invertible fractional ideal by `n`,
-transported back along `fractionalIdealDivisorAddEquiv`. Since integer division rounds, this is a
-genuine `n`-th root exactly on `nDivisible R K n`, where `nthRootHom` bundles it as a group
-homomorphism; off that subgroup it is only a candidate. -/
+/-- Coefficientwise integer division of the Weil divisor of an invertible fractional ideal by
+{lean}`n`, transported back along {name}`fractionalIdealDivisorAddEquiv`. Since integer division
+rounds, this is a genuine {lean}`n`-th root exactly on {lean}`nDivisible R K n`, where
+{forward}`nthRootHom` bundles it as a group homomorphism; off that subgroup it is only a candidate.
+-/
 private noncomputable def nthRootFun (n : ℕ) (I : (FractionalIdeal R⁰ K)ˣ) :
     (FractionalIdeal R⁰ K)ˣ :=
   Additive.toMul ((fractionalIdealDivisorAddEquiv R K).symm
     (Finsupp.mapRange (· / (n : ℤ)) (Int.zero_ediv _)
       (fractionalIdealDivisor R K (Additive.ofMul I))))
 
-/-- The Weil divisor of the `n`-th root is the Weil divisor of `I` with every coefficient divided
-by `n`: `nthRootFun` read back through the isomorphism defining it. -/
+/-- The Weil divisor of the {lean}`n`-th root is the Weil divisor of {lean}`I` with every
+coefficient divided by {lean}`n`: {name}`nthRootFun` read back through the isomorphism defining it.
+-/
 private lemma fractionalIdealDivisor_nthRootFun (n : ℕ) (I : (FractionalIdeal R⁰ K)ˣ) :
     fractionalIdealDivisor R K (Additive.ofMul (nthRootFun R K n I)) =
       Finsupp.mapRange (· / (n : ℤ)) (Int.zero_ediv _)
@@ -154,7 +194,7 @@ private lemma fractionalIdealDivisor_nthRootFun (n : ℕ) (I : (FractionalIdeal 
   conv_lhs => rw [nthRootFun]
   simp only [ofMul_toMul, ← fractionalIdealDivisorAddEquiv_apply, AddEquiv.apply_symm_apply]
 
-/-- The multiplicities of the `n`-th root are those of `I`, divided by `n`. -/
+/-- The multiplicities of the {lean}`n`-th root are those of {lean}`I`, divided by {lean}`n`. -/
 private lemma count_nthRootFun (n : ℕ) (I : (FractionalIdeal R⁰ K)ˣ) (v : HeightOneSpectrum R) :
     count K v (nthRootFun R K n I : FractionalIdeal R⁰ K) =
       count K v (I : FractionalIdeal R⁰ K) / n := by
@@ -164,10 +204,11 @@ private lemma count_nthRootFun (n : ℕ) (I : (FractionalIdeal R⁰ K)ˣ) (v : H
   rw [key, key I, fractionalIdealDivisor_nthRootFun]
   simp only [coeff, Finsupp.mapRange_apply]
 
-/-- The **`n`-th root homomorphism**: on the subgroup of ideals whose multiplicities are all
-divisible by `n`, dividing every multiplicity by `n` is a group homomorphism. For `n ≠ 0` the
-restriction is what makes this multiplicative, integer division being additive on multiples of `n`
-and not in general; for `n = 0` the map is constantly `1` and the subgroup is trivial. -/
+/-- The *{lean}`n`-th root homomorphism*: on the subgroup of ideals whose multiplicities are all
+divisible by {lean}`n`, dividing every multiplicity by {lean}`n` is a group homomorphism. For
+$`n \ne 0` the restriction is what makes this multiplicative, integer division being additive on
+multiples of {lean}`n` and not in general; for $`n = 0` the map is constantly $`1` and the subgroup
+is trivial. -/
 noncomputable def nthRootHom (n : ℕ) : nDivisible R K n →* (FractionalIdeal R⁰ K)ˣ where
   toFun I := nthRootFun R K n (I : (FractionalIdeal R⁰ K)ˣ)
   map_one' := FractionalIdeal.units_ext_count fun v ↦ by
@@ -179,24 +220,24 @@ noncomputable def nthRootHom (n : ℕ) : nDivisible R K n →* (FractionalIdeal 
       Int.add_ediv_of_dvd_left (mem_nDivisible.mp I.property v)]
 
 variable {R K} in
-/-- The multiplicities of the `n`-th root are those of `I`, divided by `n`. Together with
-`FractionalIdeal.units_ext_count` this determines `nthRootHom` completely, so no lemma below
-needs to unfold it. -/
+/-- The multiplicities of the {lean}`n`-th root are those of {lean}`I`, divided by {lean}`n`.
+Together with {name}`FractionalIdeal.units_ext_count` this determines {name}`nthRootHom` completely,
+so no lemma below needs to unfold it. -/
 @[simp]
 lemma count_nthRootHom (n : ℕ) (I : nDivisible R K n) (v : HeightOneSpectrum R) :
     count K v (nthRootHom R K n I : FractionalIdeal R⁰ K) =
       count K v ((I : (FractionalIdeal R⁰ K)ˣ) : FractionalIdeal R⁰ K) / n :=
   (count_nthRootFun R K n _ v)
 
-/-- The `n`-th root homomorphism is a genuine `n`-th root: raising its value to the `n`-th power
-returns the original ideal. -/
+/-- The {lean}`n`-th root homomorphism is a genuine {lean}`n`-th root: raising its value to the
+{lean}`n`-th power returns the original ideal. -/
 lemma nthRootHom_pow (n : ℕ) (I : nDivisible R K n) :
     nthRootHom R K n I ^ n = (I : (FractionalIdeal R⁰ K)ˣ) :=
   FractionalIdeal.units_ext_count fun v ↦ by
     rw [Units.val_pow_eq_pow_val, count_pow, count_nthRootHom,
       Int.mul_ediv_cancel' (mem_nDivisible.mp I.property v)]
 
-/-- For `n = 0` the `n`-th root homomorphism is trivial: integer division by `0` is `0`. -/
+/-- For $`n = 0` the $`n`-th root homomorphism is trivial: integer division by $`0` is $`0`. -/
 @[simp]
 lemma nthRootHom_zero : nthRootHom R K 0 = 1 :=
   MonoidHom.ext fun I ↦ FractionalIdeal.units_ext_count fun v ↦ by
@@ -204,30 +245,30 @@ lemma nthRootHom_zero : nthRootHom R K 0 = 1 :=
       count_one]
 
 
-/-- **`n`-th roots of invertible fractional ideals.** An invertible fractional ideal all of whose
-multiplicities are divisible by `n` is an `n`-th power. -/
+/-- *{lean}`n`-th roots of invertible fractional ideals.* An invertible fractional ideal all of
+whose multiplicities are divisible by {lean}`n` is an {lean}`n`-th power. -/
 lemma exists_pow_eq_of_nDivisible (n : ℕ) {I : (FractionalIdeal R⁰ K)ˣ}
     (hI : I ∈ nDivisible R K n) : ∃ J : (FractionalIdeal R⁰ K)ˣ, J ^ n = I :=
   ⟨nthRootHom R K n ⟨I, hI⟩, nthRootHom_pow R K n ⟨I, hI⟩⟩
 
 variable {R K} in
-/-- **`nDivisible R K n` is exactly the subgroup of `n`-th powers.** Combining
-`exists_pow_eq_of_nDivisible` with its converse `pow_mem_nDivisible`. -/
+/-- *{lean}`nDivisible R K n` is exactly the subgroup of {lean}`n`-th powers.* Combining
+{name}`exists_pow_eq_of_nDivisible` with its converse {name}`pow_mem_nDivisible`. -/
 lemma mem_nDivisible_iff_exists_pow {n : ℕ} {I : (FractionalIdeal R⁰ K)ˣ} :
     I ∈ nDivisible R K n ↔ ∃ J : (FractionalIdeal R⁰ K)ˣ, J ^ n = I :=
   ⟨exists_pow_eq_of_nDivisible R K n, by rintro ⟨J, rfl⟩; exact pow_mem_nDivisible R K n J⟩
 
-/-! ### The `n`-th root class map -/
+/-! ### The $`n`-th root class map -/
 
-/-- The subgroup of those `x : Kˣ` whose principal fractional ideal `(x)` has all multiplicities
-divisible by `n`. These are exactly the elements for which an `n`-th root of `(x)` exists, so they
-are exactly the elements the `n`-th root class map is defined on. -/
+/-- The subgroup of those $`x : K^x` whose principal fractional ideal $`(x)` has all multiplicities
+divisible by {lean}`n`. These are exactly the elements for which an {lean}`n`-th root of $`(x)`
+exists, so they are exactly the elements the {lean}`n`-th root class map is defined on. -/
 def unitsNDivisible (n : ℕ) : Subgroup Kˣ :=
   Subgroup.comap (toPrincipalIdeal R K) (nDivisible R K n)
 
 variable {R K} in
-/-- Membership in `unitsNDivisible R K n` is divisibility by `n` of every multiplicity of the
-principal fractional ideal generated by `u`. -/
+/-- Membership in {lean}`unitsNDivisible R K n` is divisibility by {lean}`n` of every multiplicity
+of the principal fractional ideal generated by {lean}`u`. -/
 @[simp]
 lemma mem_unitsNDivisible {n : ℕ} {u : Kˣ} :
     u ∈ unitsNDivisible R K n ↔
@@ -236,15 +277,15 @@ lemma mem_unitsNDivisible {n : ℕ} {u : Kˣ} :
   simp only [coe_toPrincipalIdeal]
 
 variable {R K} in
-/-- Membership in `unitsNDivisible R K n` is membership of the principal fractional ideal `(u)` in
-`nDivisible R K n`: the defining comap. -/
+/-- Membership in {lean}`unitsNDivisible R K n` is membership of the principal fractional ideal
+$`(u)` in {lean}`nDivisible R K n`: the defining comap. -/
 lemma mem_unitsNDivisible_iff_toPrincipalIdeal_mem {n : ℕ} {u : Kˣ} :
     u ∈ unitsNDivisible R K n ↔ toPrincipalIdeal R K u ∈ nDivisible R K n :=
   (Iff.rfl)
 
 variable {R K} in
-/-- A unit `u` of `K` lies in `unitsNDivisible R K n` exactly when its `v`-adic valuation is
-divisible by `n` at every height-one prime `v` of `R`. -/
+/-- A unit {lean}`u` of {lean}`K` lies in {lean}`unitsNDivisible R K n` exactly when its $`v`-adic
+valuation is divisible by {lean}`n` at every height-one prime $`v` of {lean}`R`. -/
 lemma mem_unitsNDivisible_iff_forall_dvd {n : ℕ} {u : Kˣ} :
     u ∈ unitsNDivisible R K n ↔
       ∀ v : HeightOneSpectrum R, (n : ℤ) ∣ Multiplicative.toAdd (v.valuationOfNeZero u) := by
@@ -258,33 +299,37 @@ lemma mem_unitsNDivisible_iff_forall_dvd {n : ℕ} {u : Kˣ} :
     rfl
   rw [hv, Int.dvd_neg]
 
-/-- An `n`-th power of a unit of `K` lies in `unitsNDivisible R K n`: the introduction rule, and
-the reason the subgroup contains the `n`-th powers that the quotient `Kˣ/(Kˣ)ⁿ` divides out. -/
+/-- An {lean}`n`-th power of a unit of {lean}`K` lies in {lean}`unitsNDivisible R K n`: the
+introduction rule, and the reason the subgroup contains the {lean}`n`-th powers that the quotient
+$`K^x/(K^x)^n` divides out. -/
 lemma pow_mem_unitsNDivisible (n : ℕ) (w : Kˣ) : w ^ n ∈ unitsNDivisible R K n := by
   rw [unitsNDivisible, Subgroup.mem_comap, map_pow]
   exact pow_mem_nDivisible R K n _
 
-/-- The principal-ideal map restricted to `unitsNDivisible R K n`, with codomain cut down to the
-subgroup `nDivisible R K n` that it lands in by definition. -/
+/-- The principal-ideal map restricted to {lean}`unitsNDivisible R K n`, with codomain cut down to
+the subgroup {lean}`nDivisible R K n` that it lands in by definition. -/
 noncomputable def unitsNDivisibleToNDivisible (n : ℕ) :
     unitsNDivisible R K n →* nDivisible R K n :=
   ((toPrincipalIdeal R K).comp (unitsNDivisible R K n).subtype).codRestrict _ fun x ↦ x.property
 
-/-- Underneath the codomain restriction, `unitsNDivisibleToNDivisible` is `toPrincipalIdeal`. -/
+/-- Underneath the codomain restriction, {name}`unitsNDivisibleToNDivisible` is
+{name}`toPrincipalIdeal`. -/
 @[simp]
 lemma coe_unitsNDivisibleToNDivisible (n : ℕ) (u : unitsNDivisible R K n) :
     (unitsNDivisibleToNDivisible R K n u : (FractionalIdeal R⁰ K)ˣ) =
       toPrincipalIdeal R K (u : Kˣ) :=
   (rfl)
 
-/-- The **`n`-th root class map**: send `u : Kˣ` whose principal ideal `(u)` is `n`-divisible to the
-ideal class of the `n`-th root of `(u)`. This is the map that becomes the right-hand map of
-`1 → Rˣ/(Rˣ)ⁿ → K(∅, n) → Cl(R)[n] → 1` once quotients are formed and the codomain is cut down to
-the `n`-torsion; here it is taken with its full codomain `ClassGroup R`. -/
+/-- The *{lean}`n`-th root class map*: send $`u : K^x` whose principal ideal $`(u)` is
+{lean}`n`-divisible to the ideal class of the {lean}`n`-th root of $`(u)`. This is the map that
+becomes the right-hand map of
+$`1 \to R^x/(R^x)^n \to K(\emptyset, n) \to \operatorname{Cl}(R)[n] \to 1` once quotients are formed
+and the codomain is cut down to the {lean}`n`-torsion; here it is taken with its full codomain
+{lean}`ClassGroup R`. -/
 noncomputable def nthRootClass (n : ℕ) : unitsNDivisible R K n →* ClassGroup R :=
   (ClassGroup.mk K).comp ((nthRootHom R K n).comp (unitsNDivisibleToNDivisible R K n))
 
-/-- The `n`-th root class map is the class of the `n`-th root of the principal ideal, by
+/-- The {lean}`n`-th root class map is the class of the {lean}`n`-th root of the principal ideal, by
 definition. -/
 @[simp]
 lemma nthRootClass_apply (n : ℕ) (u : unitsNDivisible R K n) :
@@ -292,18 +337,20 @@ lemma nthRootClass_apply (n : ℕ) (u : unitsNDivisible R K n) :
       ClassGroup.mk K (nthRootHom R K n (unitsNDivisibleToNDivisible R K n u)) :=
   (rfl)
 
-/-- **Every value of the `n`-th root class map is `n`-torsion.** The `n`-th power of the class of
-the `n`-th root of `(u)` is the class of `(u)` itself, which is trivial because `(u)` is principal.
-This is what lets a consumer cut the codomain down to the `n`-torsion of `ClassGroup R`. -/
+/-- *Every value of the {lean}`n`-th root class map is {lean}`n`-torsion.* The {lean}`n`-th power of
+the class of the {lean}`n`-th root of $`(u)` is the class of $`(u)` itself, which is trivial because
+$`(u)` is principal. This is what lets a consumer cut the codomain down to the {lean}`n`-torsion of
+{lean}`ClassGroup R`. -/
 -- Deliberately not `@[simp]`: `nthRootClass_apply` is already `simp`, so `simp` rewrites this
 -- left-hand side before this lemma could fire, exactly as for `nthRootClass_eq_one_iff` below.
 lemma nthRootClass_pow (n : ℕ) (u : unitsNDivisible R K n) : nthRootClass R K n u ^ n = 1 := by
   rw [nthRootClass_apply, ← map_pow, nthRootHom_pow, coe_unitsNDivisibleToNDivisible,
     ClassGroup.mk_toPrincipalIdeal]
 
-/-- **The kernel of the `n`-th root class map.** The `n`-th root class of `u` is trivial exactly
-when `u` is a unit of `R` times an `n`-th power in `Kˣ`. Passing to quotients, this is what will
-give exactness at the middle term of `1 → Rˣ/(Rˣ)ⁿ → K(∅, n) → Cl(R)[n] → 1`; the quotients are not
+/-- *The kernel of the {lean}`n`-th root class map.* The {lean}`n`-th root class of {lean}`u` is
+trivial exactly when {lean}`u` is a unit of {lean}`R` times an {lean}`n`-th power in $`K^x`. Passing
+to quotients, this is what will give exactness at the middle term of
+$`1 \to R^x/(R^x)^n \to K(\emptyset, n) \to \operatorname{Cl}(R)[n] \to 1`; the quotients are not
 formed here. -/
 -- Deliberately not `@[simp]`: `nthRootClass_apply`, `nthRootHom_apply` and
 -- `coe_unitsNDivisibleToNDivisible` are already `simp` lemmas, so `simp` rewrites this left-hand
@@ -351,9 +398,9 @@ section RingEquiv
 variable {R K} {B : Type*} [CommRing B] [IsDedekindDomain B] (L : Type*) [Field L] [Algebra B L]
   [IsFractionRing B L]
 
-/-- The isomorphism `IsFractionRing.ringEquivOfRingEquiv f` of fraction fields carries a unit with
-`n`-divisible principal fractional ideal to another: the principal ideal of the image is the
-transport of `(u)`, hence of an `n`-th power. -/
+/-- The isomorphism {name}`IsFractionRing.ringEquivOfRingEquiv` applied to $`f` of fraction fields
+carries a unit with {lean}`n`-divisible principal fractional ideal to another: the principal ideal
+of the image is the transport of $`(u)`, hence of an {lean}`n`-th power. -/
 private lemma unitsMapEquiv_mem_unitsNDivisible (f : R ≃+* B) {n : ℕ} {u : Kˣ}
     (hu : u ∈ unitsNDivisible R K n) :
     Units.mapEquiv (IsFractionRing.ringEquivOfRingEquiv (L := L) f).toMulEquiv u ∈
@@ -363,8 +410,8 @@ private lemma unitsMapEquiv_mem_unitsNDivisible (f : R ≃+* B) {n : ℕ} {u : K
     ← coe_unitsNDivisibleToNDivisible R K n ⟨u, hu⟩, ← nthRootHom_pow R K n, map_pow]
   exact pow_mem_nDivisible B L n _
 
-/-- A unit of `K` has `n`-divisible principal fractional ideal exactly when its image under
-`IsFractionRing.ringEquivOfRingEquiv f` does. -/
+/-- A unit of {lean}`K` has {lean}`n`-divisible principal fractional ideal exactly when its image
+under {name}`IsFractionRing.ringEquivOfRingEquiv` applied to $`f` does. -/
 theorem unitsMapEquiv_mem_unitsNDivisible_iff (f : R ≃+* B) (n : ℕ) (u : Kˣ) :
     Units.mapEquiv (IsFractionRing.ringEquivOfRingEquiv (L := L) f).toMulEquiv u ∈
         unitsNDivisible B L n ↔ u ∈ unitsNDivisible R K n := by
@@ -375,9 +422,9 @@ theorem unitsMapEquiv_mem_unitsNDivisible_iff (f : R ≃+* B) (n : ℕ) (u : Kˣ
     MulEquiv.symm_apply_apply] at hback
 
 variable (K) in
-/-- An isomorphism `f : R ≃+* B` of Dedekind domains induces a group isomorphism between the
-subgroups of units with `n`-divisible principal fractional ideal of their fraction fields, given
-by `IsFractionRing.ringEquivOfRingEquiv f`. -/
+/-- An isomorphism {lean}`f : R ≃+* B` of Dedekind domains induces a group isomorphism between the
+subgroups of units with {lean}`n`-divisible principal fractional ideal of their fraction fields,
+given by {name}`IsFractionRing.ringEquivOfRingEquiv` applied to $`f`. -/
 noncomputable def unitsNDivisibleEquiv (f : R ≃+* B) (n : ℕ) :
     unitsNDivisible R K n ≃* unitsNDivisible B L n :=
   (MulEquiv.subgroupMap
@@ -387,8 +434,8 @@ noncomputable def unitsNDivisibleEquiv (f : R ≃+* B) (n : ℕ) :
       rw [← MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_map_equiv,
         ← unitsMapEquiv_mem_unitsNDivisible_iff L f n, MulEquiv.apply_symm_apply]
 
-/-- Underneath the subgroup coercion, `unitsNDivisibleEquiv` acts by
-`IsFractionRing.ringEquivOfRingEquiv f`. -/
+/-- Underneath the subgroup coercion, {name}`unitsNDivisibleEquiv` acts by
+{name}`IsFractionRing.ringEquivOfRingEquiv` applied to $`f`. -/
 @[simp]
 lemma coe_unitsNDivisibleEquiv (f : R ≃+* B) (n : ℕ) (u : unitsNDivisible R K n) :
     (unitsNDivisibleEquiv K L f n u : Lˣ) =
@@ -396,7 +443,7 @@ lemma coe_unitsNDivisibleEquiv (f : R ≃+* B) (n : ℕ) (u : unitsNDivisible R 
   -- `MulEquiv.subgroupMap` and `MulEquiv.subgroupCongr` leave the underlying element unchanged
   (rfl)
 
-/-- The identity isomorphism induces the identity on `unitsNDivisible R K n`. -/
+/-- The identity isomorphism induces the identity on {lean}`unitsNDivisible R K n`. -/
 @[simp]
 theorem unitsNDivisibleEquiv_refl (n : ℕ) :
     unitsNDivisibleEquiv K K (RingEquiv.refl R) n = MulEquiv.refl _ :=
@@ -405,7 +452,8 @@ theorem unitsNDivisibleEquiv_refl (n : ℕ) :
       MulEquiv.refl_apply, RingEquiv.toMulEquiv_eq_coe, RingEquiv.coe_toMulEquiv,
       RingEquiv.refl_apply]
 
-/-- The inverse of `unitsNDivisibleEquiv K L f n` is `unitsNDivisibleEquiv L K f.symm n`. -/
+/-- The inverse of {lean}`unitsNDivisibleEquiv K L f n` is
+{lean}`unitsNDivisibleEquiv L K f.symm n`. -/
 @[simp]
 theorem unitsNDivisibleEquiv_symm (f : R ≃+* B) (n : ℕ) :
     (unitsNDivisibleEquiv K L f n).symm = unitsNDivisibleEquiv L K f.symm n :=
@@ -417,7 +465,7 @@ theorem unitsNDivisibleEquiv_symm (f : R ≃+* B) (n : ℕ) :
       RingEquiv.toMulEquiv_eq_coe, RingEquiv.coe_toMulEquiv_symm, ← Units.mapEquiv_symm,
       MulEquiv.apply_symm_apply]
 
-/-- `unitsNDivisibleEquiv` along a composite of isomorphisms is the composite of the induced
+/-- {name}`unitsNDivisibleEquiv` along a composite of isomorphisms is the composite of the induced
 isomorphisms. -/
 theorem unitsNDivisibleEquiv_trans {C : Type*} [CommRing C] [IsDedekindDomain C] (M : Type*)
     [Field M] [Algebra C M] [IsFractionRing C M] (f : R ≃+* B) (g : B ≃+* C) (n : ℕ) :
@@ -429,11 +477,11 @@ theorem unitsNDivisibleEquiv_trans {C : Type*} [CommRing C] [IsDedekindDomain C]
     simp only [Units.coe_mapEquiv, RingEquiv.toMulEquiv_eq_coe, RingEquiv.coe_toMulEquiv,
       RingEquiv.trans_apply]
 
-/-- **Functoriality of the `n`-th root class map** along an isomorphism `f : R ≃+* B` of Dedekind
-domains: `nthRootClass` intertwines `unitsNDivisibleEquiv K L f n` with `ClassGroup.mulEquiv f`.
-For `n ≠ 0` this is uniqueness of `n`-th roots of fractional ideals (Mathlib's `HasUniqueRoots`
-instance), since the transport of the `n`-th root of `(u)` is an `n`-th root of the transport of
-`(u)`; for `n = 0` both classes are trivial. -/
+/-- *Functoriality of the {lean}`n`-th root class map* along an isomorphism {lean}`f : R ≃+* B` of
+Dedekind domains: {name}`nthRootClass` intertwines {lean}`unitsNDivisibleEquiv K L f n` with
+{lean}`ClassGroup.mulEquiv f`. For $`n \ne 0` this is uniqueness of {lean}`n`-th roots of fractional
+ideals (Mathlib's {name}`HasUniqueRoots` instance), since the transport of the {lean}`n`-th root of
+$`(u)` is an {lean}`n`-th root of the transport of $`(u)`; for $`n = 0` both classes are trivial. -/
 theorem nthRootClass_unitsNDivisibleEquiv (f : R ≃+* B) (n : ℕ) (u : unitsNDivisible R K n) :
     ClassGroup.mulEquiv f (nthRootClass R K n u) =
       nthRootClass B L n (unitsNDivisibleEquiv K L f n u) := by

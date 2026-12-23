@@ -12,45 +12,52 @@ public import TauCeti.FieldTheory.FunctionField.Differential.Weil
 public import TauCeti.FieldTheory.FunctionField.Repartition.IndexOfSpecialty
 public import TauCeti.Topology.KrullDimension.Basic
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LocallyPrincipal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First cohomology as a repartition quotient
 
-Let `X` be an integral separated Noetherian curve over a field `k`, with its codimension-one
-points identified with the places of `k(X)`. The global principal parts of a divisor `D` are the
-quotient of the repartition space `A_{k(X)}` by its divisor filtration `A_{k(X)}(D)`, while first
+Let $`X` be an integral separated Noetherian curve over a field $`k`, with its codimension-one
+points identified with the places of $`k(X)`. The global principal parts of a divisor $`D` are the
+quotient of the repartition space $`A_{k(X)}` by its divisor filtration $`A_{k(X)}(D)`, while first
 cohomology is the quotient of those principal parts by global rational functions. This file
 combines the two quotient descriptions:
 
-`H¹(X, 𝒪_X(D)) ≃ A_{k(X)} / (A_{k(X)}(D) + k(X))`.
+$`H^1(X, \mathcal{O}_X(D)) \simeq A_{k(X)} / (A_{k(X)}(D) + k(X))`.
 
 The right-hand side is finite-dimensional for an algebraic function field. Consequently this gives
-finite-dimensionality of `H¹(X, 𝒪_X(D))` on the
-curves to which the scheme/function-field comparison applies. Since the Weil differentials bounded
-by `D` are by definition the linear forms on repartitions vanishing on `A_{k(X)}(D) + k(X)`, it
-also identifies the dual of `H¹(X, 𝒪_X(D))` with the space `Ω(D)` of such differentials.
+finite-dimensionality of $`H^1(X, \mathcal{O}_X(D))` on the curves to which the
+scheme/function-field comparison applies. Since the Weil differentials bounded by $`D` are by
+definition the linear forms on repartitions vanishing on $`A_{k(X)}(D) + k(X)`, it also identifies
+the dual of $`H^1(X, \mathcal{O}_X(D))` with the space $`\Omega(D)` of such differentials.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.diagonalRationalFunctionsToRepartitions` embeds global rational functions
-  as diagonal repartitions;
-* `SchemeWeilDivisor.repartitionToCohomologyOne` sends a repartition to its first cohomology
-  class, naturally in the divisor (`SchemeWeilDivisor.repartitionToCohomologyOne_naturality`) and
-  under multiplication by a nonzero rational function
-  (`SchemeWeilDivisor.repartitionToCohomologyOne_sheafMul`), and more generally under every
-  morphism of divisor sheaves which is multiplication by a rational function
-  (`SchemeWeilDivisor.cohomologyMapBaseLinear_repartitionToCohomologyOne_of_comp_sheafι_eq`);
-* `SchemeWeilDivisor.repartitionQuotientEquivCohomologyOne` identifies the quotient by the
-  divisor filtration and diagonal rational functions with `H¹(X, 𝒪_X(D))`;
-* `SchemeWeilDivisor.cohomologyOneDualEquivWeilDifferentialFiltration` identifies the dual of
-  `H¹(X, 𝒪_X(D))` with the space `Ω(D)` of Weil differentials bounded by `D`;
-* `SchemeWeilDivisor.finiteDimensional_cohomology_one_sheaf_of_isFunctionField` deduces
-  finite-dimensionality.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.diagonalRationalFunctionsToRepartitions)}`SchemeWeilDivisor.diagonalRationalFunctionsToRepartitions`
+  embeds global rational functions as diagonal repartitions;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.repartitionToCohomologyOne)}`SchemeWeilDivisor.repartitionToCohomologyOne`
+  sends a repartition to its first cohomology class, naturally in the divisor
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.repartitionToCohomologyOne_naturality)}`SchemeWeilDivisor.repartitionToCohomologyOne_naturality`)
+  and under multiplication by a nonzero rational function
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.repartitionToCohomologyOne_sheafMul)}`SchemeWeilDivisor.repartitionToCohomologyOne_sheafMul`),
+  and more generally under every morphism of divisor sheaves which is multiplication by a rational
+  function
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.cohomologyMapBaseLinear_repartitionToCohomologyOne_of_comp_sheafι_eq)}`SchemeWeilDivisor.cohomologyMapBaseLinear_repartitionToCohomologyOne_of_comp_sheafι_eq`);
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.repartitionQuotientEquivCohomologyOne)}`SchemeWeilDivisor.repartitionQuotientEquivCohomologyOne`
+  identifies the quotient by the divisor filtration and diagonal rational functions with
+  $`H^1(X, \mathcal{O}_X(D))`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.cohomologyOneDualEquivWeilDifferentialFiltration)}`SchemeWeilDivisor.cohomologyOneDualEquivWeilDifferentialFiltration`
+  identifies the dual of $`H^1(X, \mathcal{O}_X(D))` with the space $`\Omega(D)` of Weil
+  differentials bounded by $`D`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finiteDimensional_cohomology_one_sheaf_of_isFunctionField)}`SchemeWeilDivisor.finiteDimensional_cohomology_one_sheaf_of_isFunctionField`
+  deduces finite-dimensionality.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, Section 5.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, Section 5.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem I.5.4.
 -/
 
@@ -170,10 +177,11 @@ lemma repartitionToCohomologyOne_apply (D : SchemeWeilDivisor X)
   by
     rw [repartitionToCohomologyOne, LinearMap.comp_apply]
 
-/-- A morphism of divisor sheaves `φ : 𝒪(D) ⟶ 𝒪(E)`, compatible with a map `ψ` of rational
-functions, acts on first cohomology through the induced map on principal parts: if that map
-sends the principal parts of the repartition `a` to those of `b`, the map induced by `φ` on
-`H¹` sends the class of `a` to the class of `b`. -/
+/-- A morphism of divisor sheaves $`\varphi : \mathcal{O}(D) \longrightarrow \mathcal{O}(E)`,
+compatible with a map {lean}`ψ` of rational functions, acts on first cohomology through the induced
+map on principal parts: if that map sends the principal parts of the repartition {lean}`a` to those
+of {lean}`b`, the map induced by {lean}`φ` on $`H^1` sends the class of {lean}`a` to the class of
+{lean}`b`. -/
 lemma cohomologyMapBaseLinear_repartitionToCohomologyOne {D E : SchemeWeilDivisor X}
     [Epi (toPrincipalParts D)] (φ : sheaf D ⟶ sheaf E)
     (ψ : Scheme.rationalFunctions X ⟶ Scheme.rationalFunctions X)
@@ -189,8 +197,8 @@ lemma cohomologyMapBaseLinear_repartitionToCohomologyOne {D E : SchemeWeilDiviso
   rw [repartitionToCohomologyOne_apply, repartitionToCohomologyOne_apply]
   exact hn.trans (congrArg _ hab)
 
-/-- The actual map on first sheaf cohomology induced by `𝒪(D) ⟶ 𝒪(E)` preserves the
-repartition representing a class. -/
+/-- The actual map on first sheaf cohomology induced by
+$`\mathcal{O}(D) \longrightarrow \mathcal{O}(E)` preserves the repartition representing a class. -/
 lemma repartitionToCohomologyOne_naturality {D E : SchemeWeilDivisor X} (h : D ≤ E)
     (a : repartitionSpace k X.functionField) :
     Scheme.Modules.cohomologyMapBaseLinear k X (sheafHomOfLE h) 1
@@ -202,7 +210,8 @@ lemma repartitionToCohomologyOne_naturality {D E : SchemeWeilDivisor X} (h : D �
     rw [principalPartsMap_ofLE, repartitionToPrincipalParts_naturality]
 
 /-- The map on first sheaf cohomology induced by multiplication by a nonzero rational function,
-`𝒪(D) ⟶ 𝒪(D - div g)`, multiplies the repartition representing a class by `g`. -/
+$`\mathcal{O}(D) \longrightarrow \mathcal{O}(D - \operatorname{div}(g))`, multiplies the repartition
+representing a class by {lean}`g`. -/
 lemma repartitionToCohomologyOne_sheafMul (hF : IsFunctionField k X.functionField)
     (g : Additive X.functionFieldˣ) (D : SchemeWeilDivisor X)
     (a : repartitionSpace k X.functionField) :
@@ -217,9 +226,10 @@ lemma repartitionToCohomologyOne_sheafMul (hF : IsFunctionField k X.functionFiel
 
 include hdim in
 omit [X.IsSeparated] in
-/-- A morphism `ψ : 𝒪(D) ⟶ 𝒪(E)` which is multiplication by a nonzero rational function `g`
-inside `𝒦_X` is multiplication by `g`, `𝒪(D) ⟶ 𝒪(D - div g)`, followed by an inclusion of
-divisor sheaves. -/
+/-- A morphism $`\psi : \mathcal{O}(D) \longrightarrow \mathcal{O}(E)` which is multiplication by a
+nonzero rational function {lean}`g` inside $`\mathcal{K}_X` is multiplication by {lean}`g`,
+$`\mathcal{O}(D) \longrightarrow \mathcal{O}(D - \operatorname{div}(g))`, followed by an inclusion
+of divisor sheaves. -/
 private lemma exists_eq_sheafMul_comp_sheafHomOfLE {D E : SchemeWeilDivisor X}
     (ψ : sheaf D ⟶ sheaf E) (g : Additive X.functionFieldˣ)
     (hψ : ψ ≫ sheafι E = sheafι D ≫ Scheme.rationalFunctionsMul X
@@ -242,10 +252,12 @@ private lemma exists_eq_sheafMul_comp_sheafHomOfLE {D E : SchemeWeilDivisor X}
   rw [← sheafMulIso_hom, ← Iso.inv_comp_eq, ← hχdef, ← cancel_mono (sheafι E), hχ,
     sheafHomOfLE_ι]
 
-/-- The map on first sheaf cohomology induced by a morphism `ψ : 𝒪(D) ⟶ 𝒪(E)` which is
-multiplication by a rational function `g` inside `𝒦_X` multiplies the repartition representing
-a class by `g`. Every morphism of divisor sheaves on a curve is of this form
-(`SchemeWeilDivisor.IsLocallyPrincipal.exists_rationalFunctionsMul_eq`). -/
+/-- The map on first sheaf cohomology induced by a morphism
+$`\psi : \mathcal{O}(D) \longrightarrow \mathcal{O}(E)` which is multiplication by a rational
+function {lean}`g` inside $`\mathcal{K}_X` multiplies the repartition representing a class by
+{lean}`g`. Every morphism of divisor sheaves on a curve is of this form
+({name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LinearEquivalence")}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.exists_rationalFunctionsMul_eq`).
+-/
 lemma cohomologyMapBaseLinear_repartitionToCohomologyOne_of_comp_sheafι_eq
     (hF : IsFunctionField k X.functionField) {D E : SchemeWeilDivisor X}
     (ψ : sheaf D ⟶ sheaf E) (g : X.functionField)
@@ -286,8 +298,8 @@ lemma principalPartsBoundary_repartitionToPrincipalParts_diagonalRationalFunctio
     ← LinearMap.mem_ker, ker_principalPartsBoundary]
   exact LinearMap.mem_range_self _ _
 
-/-- The repartitions representing the zero class in `H¹(X, 𝒪_X(D))` are exactly the sums of a
-repartition bounded by `D` and a diagonal rational function. -/
+/-- The repartitions representing the zero class in $`H^1(X, \mathcal{O}_X(D))` are exactly the sums
+of a repartition bounded by {lean}`D` and a diagonal rational function. -/
 theorem ker_repartitionToCohomologyOne (hF : IsFunctionField k X.functionField)
     (D : SchemeWeilDivisor X) :
     LinearMap.ker (repartitionToCohomologyOne hex hdim D) =
@@ -343,9 +355,9 @@ theorem ker_repartitionToCohomologyOne (hF : IsFunctionField k X.functionField)
     rw [← repartitionToPrincipalParts_diagonalRationalFunctionsToRepartitions
       (X := X) (hF := hF) (hex := hex) (hdim := hdim), hc', hac', map_add, hb', zero_add]
 
-/-- **First cohomology as a repartition quotient.** The quotient of the repartition space by
+/-- *First cohomology as a repartition quotient.* The quotient of the repartition space by
 the divisor filtration and diagonal rational functions is linearly equivalent to
-`H¹(X, 𝒪_X(D))`. -/
+$`H^1(X, \mathcal{O}_X(D))`. -/
 def repartitionQuotientEquivCohomologyOne (hF : IsFunctionField k X.functionField)
     (D : SchemeWeilDivisor X) :
     (↥(repartitionSpace k X.functionField) ⧸
@@ -368,9 +380,9 @@ lemma repartitionQuotientEquivCohomologyOne_mk
     Submodule.quotEquivOfEq_mk]
   exact LinearMap.quotKerEquivOfSurjective_apply_mk _ _ a
 
-/-- **The dual of `H¹(X, 𝒪_X(D))` is the space `Ω(D)` of Weil differentials bounded by `D`.**
-First cohomology is the repartition quotient `A_{k(X)} / (A_{k(X)}(D) + k(X))`, whose linear
-forms are the linear forms on repartitions vanishing on `A_{k(X)}(D) + k(X)`. -/
+/-- *The dual of $`H^1(X, \mathcal{O}_X(D))` is the space $`\Omega(D)` of Weil differentials bounded
+by {lean}`D`.* First cohomology is the repartition quotient $`A_{k(X)} / (A_{k(X)}(D) + k(X))`,
+whose linear forms are the linear forms on repartitions vanishing on $`A_{k(X)}(D) + k(X)`. -/
 def cohomologyOneDualEquivWeilDifferentialFiltration (hF : IsFunctionField k X.functionField)
     (D : SchemeWeilDivisor X) :
     Module.Dual k (Scheme.Modules.Cohomology (sheaf D) 1) ≃ₗ[k]
@@ -379,8 +391,8 @@ def cohomologyOneDualEquivWeilDifferentialFiltration (hF : IsFunctionField k X.f
     (Submodule.dualQuotEquivDualAnnihilator _).trans <|
       LinearEquiv.ofEq _ _ (weilDifferentialFiltration_eq_dualAnnihilator _).symm
 
-/-- The Weil differential attached to a linear form `φ` on `H¹(X, 𝒪_X(D))` evaluates a
-repartition by applying `φ` to its cohomology class. -/
+/-- The Weil differential attached to a linear form {lean}`φ` on $`H^1(X, \mathcal{O}_X(D))`
+evaluates a repartition by applying {lean}`φ` to its cohomology class. -/
 @[simp]
 lemma cohomologyOneDualEquivWeilDifferentialFiltration_apply_apply
     (hF : IsFunctionField k X.functionField) (D : SchemeWeilDivisor X)

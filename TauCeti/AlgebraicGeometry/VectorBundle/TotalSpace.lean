@@ -7,72 +7,93 @@ module
 
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric total space of a vector bundle
 
-The geometric total space of a finite locally free sheaf `E` on a scheme `X` is the relative
-spectrum `𝕍(E) = Spec_X (Sym E^∨)` of the symmetric algebra of its dual `E^∨ = 𝓗om(E, 𝒪_X)`.
-Since dualization and relative `Spec` are both contravariant, this is a covariant functor
-`totalSpaceScheme X` from finite locally free sheaves to affine schemes over `X`.
+The geometric total space of a finite locally free sheaf $`E` on a scheme $`X` is the relative
+spectrum $`\mathbb{V}(E) = \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` of the symmetric
+algebra of its dual $`E^\vee = \mathcal{H}om(E, \mathcal{O}_X)`. Since dualization and relative
+$`\operatorname{Spec}` are both contravariant, this is a covariant functor
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceScheme X` from finite locally free
+sheaves to affine schemes over $`X`.
 
-Its points are the sections of `E`: for a scheme `q : T ⟶ X` over `X`, morphisms
-`T ⟶ 𝕍(E)` over `X` correspond to global sections `𝒪_T ⟶ q^* E` of the pullback of `E`
-(`totalSpaceHomEquiv`). This combines the universal property of `Spec_X (Sym F)`, whose points
-are the linear functionals `q^* F ⟶ 𝒪_T`, with the base-change isomorphism
-`q^* (E^∨) ≅ (q^* E)^∨` and the identification of linear functionals on `(q^* E)^∨` with sections
-of `q^* E`, a section corresponding to evaluation at it. The correspondence is natural in the
-vector bundle: a morphism `a : E ⟶ F` acts on points of the total spaces as `q^* a` acts on
-sections (`totalSpaceHomEquiv_comp_map`).
+Its points are the sections of $`E`: for a scheme $`q : T \longrightarrow X` over $`X`, morphisms
+$`T \longrightarrow \mathbb{V}(E)` over $`X` correspond to global sections
+$`\mathcal{O}_T \longrightarrow q^* E` of the pullback of $`E`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceHomEquiv)}`totalSpaceHomEquiv`). This
+combines the universal property of $`\operatorname{Spec}_X(\operatorname{Sym} F)`, whose points are
+the linear functionals $`q^* F \longrightarrow \mathcal{O}_T`, with the base-change isomorphism
+$`q^* (E^\vee) \cong (q^* E)^\vee` and the identification of linear functionals on $`(q^* E)^\vee`
+with sections of $`q^* E`, a section corresponding to evaluation at it. The correspondence is
+natural in the vector bundle: a morphism $`a : E \longrightarrow F` acts on points of the total
+spaces as $`q^* a` acts on sections
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_comp_map)}`totalSpaceHomEquiv_comp_map`).
 
-The total space commutes with base change: for `f : Y ⟶ X`, the total space `𝕍(f^* E)` of the
-pulled-back bundle is the fibre product `Y ×_X 𝕍(E)`, naturally in `E`
-(`totalSpaceSchemeBaseChangeIso`). This combines `f^* (E^∨) ≅ (f^* E)^∨` with the base change
-`Spec_Y (Sym (f^* F)) ≅ Y ×_X Spec_X (Sym F)` of the relative spectrum of a symmetric algebra.
-On points this base change is pullback of sections: the projection `𝕍(f^* E) ⟶ 𝕍(E)`
-(`totalSpacePullbackFst`) sends the point of a section `s` of `q^* f^* E`, for `q : T ⟶ Y`, to
-the point of the section `(q ≫ f)^* E ≅ q^* f^* E` given by `s`
-(`totalSpaceHomEquiv_map_comp_totalSpacePullbackFst`).
+The total space commutes with base change: for $`f : Y \longrightarrow X`, the total space
+$`\mathbb{V}(f^* E)` of the pulled-back bundle is the fibre product $`Y \times_X \mathbb{V}(E)`,
+naturally in $`E`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceSchemeBaseChangeIso)}`totalSpaceSchemeBaseChangeIso`).
+This combines $`f^* (E^\vee) \cong (f^* E)^\vee` with the base change
+$`\operatorname{Spec}_Y(\operatorname{Sym}(f^* F)) \cong Y \times_X \operatorname{Spec}_X(\operatorname{Sym} F)`
+of the relative spectrum of a symmetric algebra. On points this base change is pullback of sections:
+the projection $`\mathbb{V}(f^* E) \longrightarrow \mathbb{V}(E)`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpacePullbackFst)}`totalSpacePullbackFst`) sends
+the point of a section $`s` of $`q^* f^* E`, for $`q : T \longrightarrow Y`, to the point of the
+section $`(q \gg f)^* E \cong q^* f^* E` given by $`s`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_map_comp_totalSpacePullbackFst)}`totalSpaceHomEquiv_map_comp_totalSpacePullbackFst`).
 
 ## Notation
 
-In this file `𝕍(E)` denotes the total space `Spec_X (Sym E^∨)` of a finite locally free sheaf `E`,
-which is covariant in `E` and whose sections are the sections of `E`. The references below use the
-dual convention: Hartshorne (Exercise II.5.18(a)), the Stacks Project (Definition 27.6.1,
-[Tag 01M2](https://stacks.math.columbia.edu/tag/01M2)) and EGA II (1.7.8) define the vector bundle
-of a sheaf `F` as `V(F) = Spec_X (Sym F)`, which is contravariant in `F` and whose sheaf of sections
-is `F^∨` (Hartshorne, Exercise II.5.18(c); EGA II, 1.7.9). Following them, the docs of the relative
-spectrum `Spec_X (Sym F)` and of `linearSpec X` in this library write `𝕍(F) = Spec_X (Sym F)`. In
-that notation the total space of `E` is `𝕍(E^∨)`, whose sheaf of sections is `E^∨∨ ≅ E`. The
-description of its points over an arbitrary scheme `q : T ⟶ X` (`totalSpaceHomEquiv`) is EGA II
-(1.7.8) applied to `F = E^∨`: the points of `V(F)` over `T` are the linear maps `F ⟶ q_* 𝒪_T`.
-Hartshorne's exercise describes only sections over open subsets of `X`.
+In this file $`\mathbb{V}(E)` denotes the total space
+$`\operatorname{Spec}_X(\operatorname{Sym} E^\vee)` of a finite locally free sheaf $`E`, which is
+covariant in $`E` and whose sections are the sections of $`E`. The references below use the dual
+convention: Hartshorne (Exercise II.5.18(a)), the Stacks Project (Definition 27.6.1, [Tag
+01M2](https://stacks.math.columbia.edu/tag/01M2)) and EGA II (1.7.8) define the vector bundle of a
+sheaf $`F` as $`V(F) = \operatorname{Spec}_X(\operatorname{Sym} F)`, which is contravariant in $`F`
+and whose sheaf of sections is $`F^\vee` (Hartshorne, Exercise II.5.18(c); EGA II, 1.7.9). Following
+them, the docs of the relative spectrum $`\operatorname{Spec}_X(\operatorname{Sym} F)` and of
+$`\operatorname{linearSpec}(X)` in this library write
+$`\mathbb{V}(F) = \operatorname{Spec}_X(\operatorname{Sym} F)`. In that notation the total space of
+$`E` is $`\mathbb{V}(E^\vee)`, whose sheaf of sections is $`E^{\vee\vee} \cong E`. The description
+of its points over an arbitrary scheme $`q : T \longrightarrow X`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceHomEquiv)}`totalSpaceHomEquiv`) is EGA II
+(1.7.8) applied to $`F = E^\vee`: the points of $`V(F)` over $`T` are the linear maps
+$`F \longrightarrow q_* \mathcal{O}_T`. Hartshorne's exercise describes only sections over open
+subsets of $`X`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.totalSpaceScheme X`: the functor `E ↦ Spec_X (Sym E^∨)` from finite
-  locally free sheaves on `X` to affine schemes over `X`;
-* `TauCeti.AlgebraicGeometry.totalSpaceHomEquiv E T`: morphisms `T ⟶ Spec_X (Sym E^∨)` over `X`
-  are global sections of `q^* E`;
-* `TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_symm_apply`: the morphism of a section `s` is the
-  one whose linear functional on `q^* (E^∨) ≅ (q^* E)^∨` is evaluation at `s`;
-* `TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_comp_map`: naturality in the vector bundle;
-* `TauCeti.AlgebraicGeometry.totalSpaceSchemeBaseChangeIso`: the total space of `f^* E` is the
-  base change of the total space of `E`, naturally in `E`.
-* `TauCeti.AlgebraicGeometry.totalSpacePullbackFst`: the projection `𝕍(f^* E) ⟶ 𝕍(E)`, the first
-  projection of `Y ×_X 𝕍(E)` under `totalSpaceSchemeBaseChangeIso`
-  (`totalSpaceSchemeBaseChangeIso_hom_app_left_fst`,
-  `totalSpaceSchemeBaseChangeIso_inv_app_left_totalSpacePullbackFst`);
-* `TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_map_comp_totalSpacePullbackFst`: the projection
-  acts on sections by the composition isomorphism `(q ≫ f)^* E ≅ q^* f^* E`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.totalSpaceScheme X`: the functor
+  $`E \mapsto \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` from finite locally free sheaves on
+  $`X` to affine schemes over $`X`;
+* {forward_lean}`TauCeti.AlgebraicGeometry.totalSpaceHomEquiv E T`: morphisms
+  $`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` over $`X` are global
+  sections of $`q^* E`;
+* {forward}`TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_symm_apply`: the morphism of a section $`s`
+  is the one whose linear functional on $`q^* (E^\vee) \cong (q^* E)^\vee` is evaluation at $`s`;
+* {forward}`TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_comp_map`: naturality in the vector bundle;
+* {forward}`TauCeti.AlgebraicGeometry.totalSpaceSchemeBaseChangeIso`: the total space of $`f^* E` is
+  the base change of the total space of $`E`, naturally in $`E`.
+* {forward}`TauCeti.AlgebraicGeometry.totalSpacePullbackFst`: the projection
+  $`\mathbb{V}(f^* E) \longrightarrow \mathbb{V}(E)`, the first projection of
+  $`Y \times_X \mathbb{V}(E)` under
+  {forward (full := TauCeti.AlgebraicGeometry.totalSpaceSchemeBaseChangeIso)}`totalSpaceSchemeBaseChangeIso`
+  ({forward (full := TauCeti.AlgebraicGeometry.totalSpaceSchemeBaseChangeIso_hom_app_left_fst)}`totalSpaceSchemeBaseChangeIso_hom_app_left_fst`,
+  {forward (full := TauCeti.AlgebraicGeometry.totalSpaceSchemeBaseChangeIso_inv_app_left_totalSpacePullbackFst)}`totalSpaceSchemeBaseChangeIso_inv_app_left_totalSpacePullbackFst`);
+* {forward}`TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_map_comp_totalSpacePullbackFst`: the
+  projection acts on sections by the composition isomorphism $`(q \gg f)^* E \cong q^* f^* E`.
 
 ## References
 
-These use the convention `V(F) = Spec_X (Sym F)`; see Notation.
+These use the convention $`V(F) = \operatorname{Spec}_X(\operatorname{Sym} F)`; see Notation.
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.18.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.18.
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 -/
 
 public section
@@ -92,25 +113,27 @@ variable (X : Scheme.{u})
 -- Exposed so that points of `𝕍(E)` are visibly points of `Spec_X (Sym E^∨)`, to which the
 -- universal property `relativeSpecSymmetricAlgebraPullbackHomEquiv` applies, and so that
 -- `totalSpaceScheme_map` can be stated without transport along `totalSpaceScheme_obj`.
-/-- The geometric total space `𝕍(E) = Spec_X (Sym E^∨)` of a finite locally free sheaf `E`, as a
-covariant functor to affine schemes over `X`: the dual `E^∨ = 𝓗om(E, 𝒪_X)`, viewed as a
-quasicoherent sheaf, followed by the relative spectrum of its symmetric algebra. In the notation
-`𝕍(F) = Spec_X (Sym F)` of the references and of `linearSpec X`, it is `𝕍(E^∨)`. -/
+/-- The geometric total space $`\mathbb{V}(E) = \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` of
+a finite locally free sheaf $`E`, as a covariant functor to affine schemes over {lean}`X`: the dual
+$`E^\vee = \mathcal{H}om(E, \mathcal{O}_X)`, viewed as a quasicoherent sheaf, followed by the
+relative spectrum of its symmetric algebra. In the notation
+$`\mathbb{V}(F) = \operatorname{Spec}_X(\operatorname{Sym} F)` of the references and of
+$`\operatorname{linearSpec}(X)`, it is $`\mathbb{V}(E^\vee)`. -/
 @[expose]
 def totalSpaceScheme : FiniteLocallyFreeSheaf X ⥤ AffineSchemeOver X :=
   dualFunctor.rightOp ⋙ (toQuasicoherent X).op ⋙ (symmetricAlgebra X).op ⋙ relativeSpec X
 
 variable {X}
 
-/-- The total space of `E` is the relative spectrum of the symmetric algebra of its dual. -/
+/-- The total space of {lean}`E` is the relative spectrum of the symmetric algebra of its dual. -/
 @[simp]
 theorem totalSpaceScheme_obj (E : FiniteLocallyFreeSheaf X) :
     (totalSpaceScheme X).obj E =
       (relativeSpec X).obj (op ((symmetricAlgebra X).obj ((toQuasicoherent X).obj (dual E)))) :=
   (rfl)
 
-/-- A morphism `a : E ⟶ F` acts on total spaces through the relative spectrum of the symmetric
-algebra of its dual `F^∨ ⟶ E^∨`. -/
+/-- A morphism $`a : E \longrightarrow F` acts on total spaces through the relative spectrum of the
+symmetric algebra of its dual $`F^\vee \longrightarrow E^\vee`. -/
 @[simp]
 theorem totalSpaceScheme_map {E F : FiniteLocallyFreeSheaf X} (a : E ⟶ F) :
     (totalSpaceScheme X).map a =
@@ -118,16 +141,19 @@ theorem totalSpaceScheme_map {E F : FiniteLocallyFreeSheaf X} (a : E ⟶ F) :
         ((toQuasicoherent X).map (dualFunctor.map a.op : dual F ⟶ dual E))).op :=
   (rfl)
 
-/-- **Points of the total space of a vector bundle are sections.** For a finite locally free
-sheaf `E` on `X` and a scheme `q : T ⟶ X` over `X`, morphisms `T ⟶ Spec_X (Sym E^∨)` over `X`
-correspond to global sections `𝒪_T ⟶ q^* E` of the pullback of `E`.
+/-- *Points of the total space of a vector bundle are sections.* For a finite locally free sheaf
+{lean}`E` on {lean}`X` and a scheme $`q : T \longrightarrow X` over {lean}`X`, morphisms
+$`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` over {lean}`X` correspond to
+global sections $`\mathcal{O}_T \longrightarrow q^* E` of the pullback of {lean}`E`.
 
-It is the linear-functional form `relativeSpecSymmetricAlgebraPullbackHomEquiv` of the universal
-property of `Spec_X (Sym E^∨)`, followed by the base-change isomorphism
-`q^* 𝓗om(E, 𝒪_X) ≅ 𝓗om(q^* E, 𝒪_T)` (using `Functor.ihomComparison` for the finite locally free
-source `E` and `Scheme.Modules.pullbackObjUnitIso`) and the identification
-`Scheme.Modules.dualHomUnitEquiv` of linear functionals on `𝓗om(q^* E, 𝒪_T)` with sections of
-`q^* E`. -/
+It is the linear-functional form {name}`relativeSpecSymmetricAlgebraPullbackHomEquiv` of the
+universal property of $`\operatorname{Spec}_X(\operatorname{Sym} E^\vee)`, followed by the
+base-change isomorphism
+$`q^* \mathcal{H}om(E, \mathcal{O}_X) \cong \mathcal{H}om(q^* E, \mathcal{O}_T)` (using
+{name}`Functor.ihomComparison` for the finite locally free source {lean}`E` and
+{name}`Scheme.Modules.pullbackObjUnitIso`) and the identification
+{name}`Scheme.Modules.dualHomUnitEquiv` of linear functionals on
+$`\mathcal{H}om(q^* E, \mathcal{O}_T)` with sections of $`q^* E`. -/
 def totalSpaceHomEquiv (E : FiniteLocallyFreeSheaf X) (T : Over X) :
     (T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E)) ≃
       (𝟙_ T.left.Modules ⟶ (Scheme.Modules.pullback T.hom).obj E.obj) :=
@@ -137,8 +163,11 @@ def totalSpaceHomEquiv (E : FiniteLocallyFreeSheaf X) (T : Over X) :
         (Scheme.Modules.pullbackObjUnitIso T.hom).hom)).homCongr (Iso.refl _)).trans
       (Scheme.Modules.dualHomUnitEquiv ((Scheme.Modules.pullback T.hom).obj E.obj))
 
-/-- The section of a morphism `t : T ⟶ Spec_X (Sym E^∨)` over `X` is the section of the linear
-functional `𝓗om(q^* E, 𝒪_T) ≅ q^* 𝓗om(E, 𝒪_X) ⟶ 𝒪_T` of `t`. -/
+/-- The section of a morphism
+$`t : T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` over {lean}`X` is the
+section of the linear functional
+$`\mathcal{H}om(q^* E, \mathcal{O}_T) \cong q^* \mathcal{H}om(E, \mathcal{O}_X) \longrightarrow \mathcal{O}_T`
+of {lean}`t`. -/
 theorem totalSpaceHomEquiv_apply (E : FiniteLocallyFreeSheaf X) (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E)) :
     totalSpaceHomEquiv E T t =
@@ -150,8 +179,10 @@ theorem totalSpaceHomEquiv_apply (E : FiniteLocallyFreeSheaf X) (T : Over X)
   congrArg (fun φ ↦ Scheme.Modules.dualHomUnitEquiv _ (inv _ ≫ φ))
     (Category.comp_id _ : _ ≫ 𝟙 (𝟙_ T.left.Modules) = _)
 
-/-- The morphism `T ⟶ Spec_X (Sym E^∨)` over `X` of a section `s` of `q^* E` is the one whose
-linear functional `q^* 𝓗om(E, 𝒪_X) ≅ 𝓗om(q^* E, 𝒪_T) ⟶ 𝒪_T` is evaluation at `s`. -/
+/-- The morphism $`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` over
+{lean}`X` of a section {lean}`s` of $`q^* E` is the one whose linear functional
+$`q^* \mathcal{H}om(E, \mathcal{O}_X) \cong \mathcal{H}om(q^* E, \mathcal{O}_T) \longrightarrow \mathcal{O}_T`
+is evaluation at {lean}`s`. -/
 theorem totalSpaceHomEquiv_symm_apply (E : FiniteLocallyFreeSheaf X) (T : Over X)
     (s : 𝟙_ T.left.Modules ⟶ (Scheme.Modules.pullback T.hom).obj E.obj) :
     (totalSpaceHomEquiv E T).symm s =
@@ -167,9 +198,9 @@ theorem totalSpaceHomEquiv_symm_apply (E : FiniteLocallyFreeSheaf X) (T : Over X
   exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·)
     (congrArg (_ ≫ ·) (Scheme.Modules.dualHomUnitEquiv_symm_apply _ s)))
 
-/-- **Naturality of the section correspondence in the vector bundle.** Composing a point
-`t : T ⟶ 𝕍(E)` with the map of total spaces induced by `a : E ⟶ F` corresponds to applying
-`q^* a` to the section of `t`. -/
+/-- *Naturality of the section correspondence in the vector bundle.* Composing a point
+$`t : T \longrightarrow \mathbb{V}(E)` with the map of total spaces induced by
+$`a : E \longrightarrow F` corresponds to applying $`q^* a` to the section of {lean}`t`. -/
 theorem totalSpaceHomEquiv_comp_map {E F : FiniteLocallyFreeSheaf X} (a : E ⟶ F) (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E)) :
     totalSpaceHomEquiv F T (t ≫ (MorphismProperty.Over.forget _ _ X).map
@@ -220,12 +251,12 @@ section BaseChange
 
 variable {Y : Scheme.{u}} (f : Y ⟶ X)
 
-/-- **Base change of the total space of a vector bundle.** For a morphism of schemes `f : Y ⟶ X`
-and a finite locally free sheaf `E` on `X`, the total space `𝕍(f^* E)` of the pulled-back bundle
-is the base change `Y ×_X 𝕍(E)` of the total space of `E`, as affine schemes over `Y` and
-naturally in `E`. It combines the identification `f^* (E^∨) ≅ (f^* E)^∨` (`pullbackDualIso`) with
-the base change of the relative spectrum of a symmetric algebra
-(`relativeSpecSymmetricAlgebraBaseChangeIso`). -/
+/-- *Base change of the total space of a vector bundle.* For a morphism of schemes
+$`f : Y \longrightarrow X` and a finite locally free sheaf $`E` on {lean}`X`, the total space
+$`\mathbb{V}(f^* E)` of the pulled-back bundle is the base change $`Y \times_X \mathbb{V}(E)` of the
+total space of $`E`, as affine schemes over {lean}`Y` and naturally in $`E`. It combines the
+identification $`f^* (E^\vee) \cong (f^* E)^\vee` ({name}`pullbackDualIso`) with the base change of
+the relative spectrum of a symmetric algebra ({name}`relativeSpecSymmetricAlgebraBaseChangeIso`). -/
 def totalSpaceSchemeBaseChangeIso :
     FiniteLocallyFreeSheaf.pullback f ⋙ totalSpaceScheme Y ≅
       totalSpaceScheme X ⋙ baseChangeAffineSchemeOver f :=
@@ -245,10 +276,10 @@ def totalSpaceSchemeBaseChangeIso :
     Functor.isoWhiskerLeft (dualFunctor.rightOp ⋙ (toQuasicoherent X).op)
       (relativeSpecSymmetricAlgebraBaseChangeIso f)
 
-/-- The component of `totalSpaceSchemeBaseChangeIso` at `E` is relative Spec of the symmetric
-algebra of the identification `f^* (E^∨) ≅ (f^* E)^∨` and of the identification of the two
-pullbacks of `E^∨` as a quasicoherent sheaf, followed by the component of
-`relativeSpecSymmetricAlgebraBaseChangeIso` at `E^∨`. -/
+/-- The component of {name}`totalSpaceSchemeBaseChangeIso` at {lean}`E` is relative Spec of the
+symmetric algebra of the identification $`f^* (E^\vee) \cong (f^* E)^\vee` and of the identification
+of the two pullbacks of $`E^\vee` as a quasicoherent sheaf, followed by the component of
+{name}`relativeSpecSymmetricAlgebraBaseChangeIso` at $`E^\vee`. -/
 lemma totalSpaceSchemeBaseChangeIso_hom_app (E : FiniteLocallyFreeSheaf X) :
     (totalSpaceSchemeBaseChangeIso f).hom.app E =
       (relativeSpec Y).map
@@ -260,9 +291,10 @@ lemma totalSpaceSchemeBaseChangeIso_hom_app (E : FiniteLocallyFreeSheaf X) :
   rw [← pullbackDualNatIso_hom_app f (op E), ← Category.comp_id ((pullbackDualNatIso f).hom.app _)]
   rfl
 
-/-- The inverse component of `totalSpaceSchemeBaseChangeIso` at `E`: the inverse component of
-`relativeSpecSymmetricAlgebraBaseChangeIso` at `E^∨`, followed by relative Spec of the symmetric
-algebra of the inverses of the two identifications in `totalSpaceSchemeBaseChangeIso_hom_app`. -/
+/-- The inverse component of {name}`totalSpaceSchemeBaseChangeIso` at {lean}`E`: the inverse
+component of {name}`relativeSpecSymmetricAlgebraBaseChangeIso` at $`E^\vee`, followed by relative
+Spec of the symmetric algebra of the inverses of the two identifications in
+{name}`totalSpaceSchemeBaseChangeIso_hom_app`. -/
 lemma totalSpaceSchemeBaseChangeIso_inv_app (E : FiniteLocallyFreeSheaf X) :
     (totalSpaceSchemeBaseChangeIso f).inv.app E =
       (relativeSpecSymmetricAlgebraBaseChangeIso f).inv.app
@@ -276,11 +308,12 @@ lemma totalSpaceSchemeBaseChangeIso_inv_app (E : FiniteLocallyFreeSheaf X) :
 
 variable (E : FiniteLocallyFreeSheaf X)
 
-/-- The projection `𝕍(f^* E) ⟶ 𝕍(E)` from the total space of the pulled-back bundle, as a morphism
-of schemes over `X`: relative Spec of the symmetric algebras of `f^* (E^∨) ≅ (f^* E)^∨`, followed
-by the projection `Spec_Y (Sym (f^* E^∨)) ⟶ Spec_X (Sym E^∨)`. Under
-`totalSpaceSchemeBaseChangeIso` it is the first projection of the fibre product `Y ×_X 𝕍(E)`
-(`totalSpaceSchemeBaseChangeIso_hom_app_left_fst`). -/
+/-- The projection $`\mathbb{V}(f^* E) \longrightarrow \mathbb{V}(E)` from the total space of the
+pulled-back bundle, as a morphism of schemes over {lean}`X`: relative Spec of the symmetric algebras
+of $`f^* (E^\vee) \cong (f^* E)^\vee`, followed by the projection
+$`\operatorname{Spec}_Y(\operatorname{Sym}(f^* E^\vee)) \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} E^\vee)`.
+Under {name}`totalSpaceSchemeBaseChangeIso` it is the first projection of the fibre product
+$`Y \times_X \mathbb{V}(E)` ({forward}`totalSpaceSchemeBaseChangeIso_hom_app_left_fst`). -/
 def totalSpacePullbackFst :
     (Over.map f).obj ((MorphismProperty.Over.forget _ _ Y).obj
       ((totalSpaceScheme Y).obj ((FiniteLocallyFreeSheaf.pullback f).obj E))) ⟶
@@ -292,8 +325,8 @@ def totalSpacePullbackFst :
           ((symmetricAlgebra Y).map ((pullbackToQuasicoherentIso f).inv.app (dual E))).op)) ≫
     relativeSpecSymmetricAlgebraPullbackFst f ((toQuasicoherent X).obj (dual E))
 
-/-- The isomorphism `totalSpaceSchemeBaseChangeIso` followed by the first projection of the fibre
-product `Y ×_X 𝕍(E)` is the projection `totalSpacePullbackFst`. -/
+/-- The isomorphism {name}`totalSpaceSchemeBaseChangeIso` followed by the first projection of the
+fibre product $`Y \times_X \mathbb{V}(E)` is the projection {name}`totalSpacePullbackFst`. -/
 lemma totalSpaceSchemeBaseChangeIso_hom_app_left_fst :
     ((totalSpaceSchemeBaseChangeIso f).hom.app E).left ≫
         Limits.pullback.fst ((totalSpaceScheme X).obj E).hom f =
@@ -318,8 +351,9 @@ lemma totalSpaceSchemeBaseChangeIso_hom_app_left_fst :
   exact (Category.assoc _ _ _).trans
     (congrArg (_ ≫ ·) (relativeSpecSymmetricAlgebraBaseChangeIso_hom_app_left_fst f _))
 
-/-- The inverse of `totalSpaceSchemeBaseChangeIso` followed by the projection
-`totalSpacePullbackFst` is the first projection of the fibre product `Y ×_X 𝕍(E)`. -/
+/-- The inverse of {name}`totalSpaceSchemeBaseChangeIso` followed by the projection
+{name}`totalSpacePullbackFst` is the first projection of the fibre product
+$`Y \times_X \mathbb{V}(E)`. -/
 @[reassoc]
 lemma totalSpaceSchemeBaseChangeIso_inv_app_left_totalSpacePullbackFst :
     ((totalSpaceSchemeBaseChangeIso f).inv.app E).left ≫ (totalSpacePullbackFst f E).left =
@@ -330,9 +364,10 @@ lemma totalSpaceSchemeBaseChangeIso_inv_app_left_totalSpacePullbackFst :
   -- transparency.
   exact AffineSchemeOver.inv_left_hom_left_assoc ((totalSpaceSchemeBaseChangeIso f).app E) _
 
-/-- The linear functional on `(q ≫ f)^* E^∨` of the projection to `𝕍(E)` of a point `t` of
-`𝕍(f^* E)` over `q : T ⟶ Y` is the base-change map `(q ≫ f)^* E^∨ ≅ q^* f^* E^∨ ⟶ q^* (f^* E)^∨`
-followed by the linear functional of `t`. -/
+/-- The linear functional on $`(q \gg f)^* E^\vee` of the projection to $`\mathbb{V}(E)` of a point
+{lean}`t` of $`\mathbb{V}(f^* E)` over $`q : T \longrightarrow Y` is the base-change map
+$`(q \gg f)^* E^\vee \cong q^* f^* E^\vee \longrightarrow q^* (f^* E)^\vee` followed by the linear
+functional of {lean}`t`. -/
 lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_totalSpacePullbackFst
     {T : Over Y} (t : T ⟶ (MorphismProperty.Over.forget _ _ Y).obj
       ((totalSpaceScheme Y).obj ((FiniteLocallyFreeSheaf.pullback f).obj E))) :
@@ -373,9 +408,11 @@ lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_totalSpacePullbackFs
 -- The equation `M' = f^* M` is a hypothesis so that it can be eliminated: the sheaf underlying a
 -- pulled-back finite locally free sheaf is equal, but not syntactically equal, to the pullback
 -- of the underlying sheaf.
-/-- `Scheme.Hom.dualHomUnitEquiv_inv_pullback_ihomComparison_app_unit_comp` for a sheaf `M'` equal
-to `f^* M`: a functional on `(q ≫ f)^* M^∨` obtained from a functional `ψ` on `q^* M'^∨`
-corresponds to the section of `q^* M'` of `ψ`, through `q^* f^* M ≅ (q ≫ f)^* M`. -/
+/-- {name}`Scheme.Hom.dualHomUnitEquiv_inv_pullback_ihomComparison_app_unit_comp` for a sheaf
+{lean}`M'` equal to $`f^* M`: a functional on $`(q \gg f)^* M^\vee` obtained from a functional
+{lean}`ψ` on $`q^* {M'}^\vee` corresponds to the section of $`q^* M'` of {lean}`ψ`, through
+$`q^* f^* M \cong (q \gg f)^* M`.
+-/
 private lemma dualHomUnitEquiv_inv_comp_eq_of_pullbackComp {T : Scheme.{u}} (q : T ⟶ Y)
     (M : X.Modules) [M.IsLocallyFree] [M.IsFiniteType]
     (M' : Y.Modules) [M'.IsLocallyFree] [M'.IsFiniteType]
@@ -406,9 +443,10 @@ private lemma dualHomUnitEquiv_inv_comp_eq_of_pullbackComp {T : Scheme.{u}} (q :
   simp only [eqToHom_refl, Category.comp_id, Category.id_comp]
   exact Scheme.Hom.dualHomUnitEquiv_inv_pullback_ihomComparison_app_unit_comp q f M ψ
 
-/-- **Base change of the total space on points.** For a scheme `q : T ⟶ Y` over `Y` and a point
-`t : T ⟶ 𝕍(f^* E)` over `Y`, the section of `(q ≫ f)^* E` of the projection of `t` to `𝕍(E)` is
-the section of `q^* f^* E` of `t`, through the composition isomorphism of pullback. -/
+/-- *Base change of the total space on points.* For a scheme $`q : T \longrightarrow Y` over
+{lean}`Y` and a point $`t : T \longrightarrow \mathbb{V}(f^* E)` over {lean}`Y`, the section of
+$`(q \gg f)^* E` of the projection of {lean}`t` to $`\mathbb{V}(E)` is the section of $`q^* f^* E`
+of {lean}`t`, through the composition isomorphism of pullback. -/
 theorem totalSpaceHomEquiv_map_comp_totalSpacePullbackFst {T : Over Y}
     (t : T ⟶ (MorphismProperty.Over.forget _ _ Y).obj
       ((totalSpaceScheme Y).obj ((FiniteLocallyFreeSheaf.pullback f).obj E))) :
@@ -422,8 +460,9 @@ theorem totalSpaceHomEquiv_map_comp_totalSpacePullbackFst {T : Over Y}
     (FiniteLocallyFreeSheaf.pullback_obj_obj f E) _ _
     (relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_totalSpacePullbackFst f E t)
 
-/-- The projection to `𝕍(E)` of the point of `𝕍(f^* E)` of a section `s` of `q^* f^* E` is the
-point of the section `(q ≫ f)^* E ≅ q^* f^* E` corresponding to `s`. -/
+/-- The projection to $`\mathbb{V}(E)` of the point of $`\mathbb{V}(f^* E)` of a section {lean}`s`
+of $`q^* f^* E` is the point of the section $`(q \gg f)^* E \cong q^* f^* E` corresponding to
+{lean}`s`. -/
 theorem map_totalSpaceHomEquiv_symm_comp_totalSpacePullbackFst {T : Over Y}
     (s : 𝟙_ T.left.Modules ⟶
       (Scheme.Modules.pullback T.hom).obj ((FiniteLocallyFreeSheaf.pullback f).obj E).obj) :

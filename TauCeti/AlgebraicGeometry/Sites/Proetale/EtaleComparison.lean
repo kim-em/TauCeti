@@ -11,46 +11,60 @@ public import Mathlib.CategoryTheory.Sites.Pullback
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Subcanonical
 import TauCeti.CategoryTheory.Functor.KanExtension.Flat
 import TauCeti.CategoryTheory.Sites.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The morphism of sites from the pro-étale site to the étale site
 
-Let `X` be a scheme. An étale morphism is weakly étale, so the small étale site `X.Etale` of
-étale `X`-schemes is a full subcategory of Mathlib's small pro-étale site `X.ProEt` of weakly étale
-`X`-schemes. This file defines the inclusion `AlgebraicGeometry.Scheme.toProEt X : X.Etale ⥤
-X.ProEt`, proves that it preserves finite limits and is continuous from the small étale topology
-to the pro-étale topology, and so obtains the morphism of sites `ν : X_proét → X_ét` through its
-direct image `AlgebraicGeometry.Scheme.proetalePushforward X A` (`ν_*`, restriction of a pro-étale
-sheaf to the étale `X`-schemes) and, when it exists, its inverse image
-`AlgebraicGeometry.Scheme.proetalePullback X A` (`ν^*`), left adjoint to the direct image
-(`AlgebraicGeometry.Scheme.proetaleAdjunction`).
+Let $`X` be a scheme. An étale morphism is weakly étale, so the small étale site
+{forward_lean (ns := AlgebraicGeometry.Scheme)}`AlgebraicGeometry.Scheme.Etale X` of étale
+$`X`-schemes is a full subcategory of Mathlib's small pro-étale site
+{forward_lean (ns := AlgebraicGeometry.Scheme)}`AlgebraicGeometry.Scheme.ProEt X` of weakly étale
+$`X`-schemes. This file defines the inclusion {forward}`AlgebraicGeometry.Scheme.toProEt` applied to
+$`X`, a functor from {name}`AlgebraicGeometry.Scheme.Etale` of $`X` to
+{name}`AlgebraicGeometry.Scheme.ProEt` of $`X`, proves that it preserves finite limits and is
+continuous from the small étale topology to the pro-étale topology, and so obtains the morphism of
+sites $`\nu : X_{\text{proét}} \to X_{\text{ét}}` through its direct image
+{forward}`AlgebraicGeometry.Scheme.proetalePushforward` applied to $`X` and $`A` ($`\nu_*`,
+restriction of a pro-étale sheaf to the étale $`X`-schemes) and, when it exists, its inverse image
+{forward}`AlgebraicGeometry.Scheme.proetalePullback` applied to $`X` and $`A` ($`\nu^*`), left
+adjoint to the direct image ({forward}`AlgebraicGeometry.Scheme.proetaleAdjunction`).
 
-Continuity comes from comparing the two topologies after forgetting to `Over X`: both small
-topologies are restricted from the big topologies on `Over X` along the forgetful functors, the
-inclusion followed by the forgetful functor of `X.ProEt` is the forgetful functor of `X.Etale`,
-and the big étale topology is coarser than the big pro-étale topology (Mathlib's
-`AlgebraicGeometry.Scheme.etaleTopology_le_proetaleTopology`).
+Continuity comes from comparing the two topologies after forgetting to
+{forward_lean}`CategoryTheory.Over (X : AlgebraicGeometry.Scheme)`: both small topologies are
+restricted from the big topologies on
+{forward_lean}`CategoryTheory.Over (X : AlgebraicGeometry.Scheme)` along the forgetful functors, the
+inclusion followed by the forgetful functor of
+{forward_lean (ns := AlgebraicGeometry.Scheme)}`AlgebraicGeometry.Scheme.ProEt X` is the forgetful
+functor of {forward_lean (ns := AlgebraicGeometry.Scheme)}`AlgebraicGeometry.Scheme.Etale X`, and
+the big étale topology is coarser than the big pro-étale topology (Mathlib's
+{name}`AlgebraicGeometry.Scheme.etaleTopology_le_proetaleTopology`).
 
-The site `X.ProEt` is large (its objects form a type in the universe above that of its
-morphisms), so the inverse image is defined under the hypothesis that the direct image is a right
-adjoint. Mathlib's `CategoryTheory.Functor.sheafPullback` supplies it when the left Kan extensions
-along the inclusion and pro-étale sheafification exist.
+The site {forward_lean (ns := AlgebraicGeometry.Scheme)}`AlgebraicGeometry.Scheme.ProEt X` is large
+(its objects form a type in the universe above that of its morphisms), so the inverse image is
+defined under the hypothesis that the direct image is a right adjoint. Mathlib's
+{name}`CategoryTheory.Functor.sheafPullback` supplies it when the left Kan extensions along the
+inclusion and pro-étale sheafification exist.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.toProEt`: the inclusion `X.Etale ⥤ X.ProEt`, fully faithful
-  (`AlgebraicGeometry.Scheme.toProEtFullyFaithful`), with `toProEt_comp_forget`.
-* `AlgebraicGeometry.Scheme.preservesFiniteLimits_toProEt` and
-  `AlgebraicGeometry.Scheme.isContinuous_toProEt`: the inclusion is a morphism of sites; it is
-  final (`AlgebraicGeometry.Scheme.final_toProEt`).
-* `AlgebraicGeometry.Scheme.proetalePushforward`, `AlgebraicGeometry.Scheme.proetalePullback`,
-  `AlgebraicGeometry.Scheme.proetaleAdjunction`: the direct and inverse images of `ν`.
-* `AlgebraicGeometry.Scheme.preservesFiniteLimits_proetalePullback`: left exactness of `ν^*`
-  for Grothendieck abelian coefficients.
+* {forward}`AlgebraicGeometry.Scheme.toProEt`: the inclusion $`X_{\text{ét}} \to X_{\text{proét}}`,
+  fully faithful ({forward}`AlgebraicGeometry.Scheme.toProEtFullyFaithful`), with
+  {forward (full := AlgebraicGeometry.Scheme.toProEt_comp_forget)}`toProEt_comp_forget`.
+* {forward}`AlgebraicGeometry.Scheme.preservesFiniteLimits_toProEt` and
+  {forward}`AlgebraicGeometry.Scheme.isContinuous_toProEt`: the inclusion is a morphism of sites; it
+  is final ({forward}`AlgebraicGeometry.Scheme.final_toProEt`).
+* {forward}`AlgebraicGeometry.Scheme.proetalePushforward`,
+  {forward}`AlgebraicGeometry.Scheme.proetalePullback`,
+  {forward}`AlgebraicGeometry.Scheme.proetaleAdjunction`: the direct and inverse images of $`\nu`.
+* {forward}`AlgebraicGeometry.Scheme.preservesFiniteLimits_proetalePullback`: left exactness of
+  $`\nu^*` for Grothendieck abelian coefficients.
 
 ## References
 
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, §5.1.
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, §5.1.
 -/
 
 public section
@@ -63,8 +77,8 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u})
 
-/-- The inclusion of the small étale site of `X` into its small pro-étale site: an étale
-`X`-scheme is weakly étale. -/
+/-- The inclusion of the small étale site of {lean}`X` into its small pro-étale site: an étale
+{lean}`X`-scheme is weakly étale. -/
 -- Exposed so that the objects and morphisms of `toProEt X` are by definition those of `X.Etale`.
 @[expose]
 def toProEt : X.Etale ⥤ X.ProEt :=
@@ -114,7 +128,7 @@ representably flat. -/
 instance final_toProEt : (toProEt X).Final :=
   final_of_representablyFlat _
 
-/-- The small pro-étale topology is restricted from the big pro-étale topology on `X`-schemes
+/-- The small pro-étale topology is restricted from the big pro-étale topology on {lean}`X`-schemes
 along the forgetful functor. -/
 lemma ProEt.topology_eq_restrictedTopology :
     ProEt.topology X = (ProEt.forget X).restrictedTopology (proetaleTopology.over X) := by
@@ -140,7 +154,7 @@ lemma coverPreserving_toProEt :
     exact GrothendieckTopology.over_mono etaleTopology_le_proetaleTopology X _ h
 
 /-- The inclusion of the small étale site into the small pro-étale site is continuous: it is the
-morphism of sites `ν : X_proét → X_ét`. -/
+morphism of sites $`\nu : X_{\text{proét}} \to X_{\text{ét}}`. -/
 instance isContinuous_toProEt :
     (toProEt X).IsContinuous (smallEtaleTopology X) (ProEt.topology X) := by
   rw [Functor.isContinuous_iff_coverPreserving]
@@ -150,8 +164,8 @@ section Images
 
 variable (A : Type u') [Category.{v'} A]
 
-/-- The direct image `ν_*` of the morphism of sites `ν : X_proét → X_ét`: the restriction of a
-pro-étale sheaf on `X` to the étale `X`-schemes. -/
+/-- The direct image $`\nu_*` of the morphism of sites $`\nu : X_{\text{proét}} \to X_{\text{ét}}`:
+the restriction of a pro-étale sheaf on {lean}`X` to the étale {lean}`X`-schemes. -/
 abbrev proetalePushforward : Sheaf (ProEt.topology X) A ⥤ Sheaf (smallEtaleTopology X) A :=
   (toProEt X).sheafPushforwardContinuous A (smallEtaleTopology X) (ProEt.topology X)
 
@@ -164,13 +178,14 @@ example [∀ F : X.Etaleᵒᵖ ⥤ A, (toProEt X).op.HasLeftKanExtension F]
 
 variable [(proetalePushforward X A).IsRightAdjoint]
 
-/-- The inverse image `ν^*` of the morphism of sites `ν : X_proét → X_ét`, Mathlib's pullback of
-sheaves along the inclusion of the small étale site into the small pro-étale site. -/
+/-- The inverse image $`\nu^*` of the morphism of sites $`\nu : X_{\text{proét}} \to X_{\text{ét}}`,
+Mathlib's pullback of sheaves along the inclusion of the small étale site into the small pro-étale
+site. -/
 noncomputable abbrev proetalePullback :
     Sheaf (smallEtaleTopology X) A ⥤ Sheaf (ProEt.topology X) A :=
   (toProEt X).sheafPullback A (smallEtaleTopology X) (ProEt.topology X)
 
-/-- The inverse image `ν^*` is left adjoint to the direct image `ν_*`. -/
+/-- The inverse image $`\nu^*` is left adjoint to the direct image $`\nu_*`. -/
 noncomputable abbrev proetaleAdjunction : proetalePullback X A ⊣ proetalePushforward X A :=
   (toProEt X).sheafAdjunctionContinuous A (smallEtaleTopology X) (ProEt.topology X)
 

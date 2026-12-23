@@ -8,36 +8,40 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.FunctionField
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PrincipalParts.Naturality
 public import TauCeti.FieldTheory.FunctionField.Repartition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Repartitions and scheme-theoretic principal parts
 
-Let `X` be an integral Noetherian separated scheme over a field `k`. Assume that `X → Spec(k)`
-satisfies the existence part of the valuative criterion, every point has coheight at most one,
-the local rings at codimension-one points are discrete valuation rings, and the resulting
-codimension-one points are identified with the normalized places of its function field. A
-repartition of `k(X) / k` determines a finitely supported family of principal parts: at a point
-`x`, take the class of its entry at the corresponding place in `k(X) / 𝒪_X(D)_x`.
+Let $`X` be an integral Noetherian separated scheme over a field $`k`. Assume that
+$`X \to \operatorname{Spec}(k)` satisfies the existence part of the valuative criterion, every point
+has coheight at most one, the local rings at codimension-one points are discrete valuation rings,
+and the resulting codimension-one points are identified with the normalized places of its function
+field. A repartition of $`k(X) / k` determines a finitely supported family of principal parts: at a
+point $`x`, take the class of its entry at the corresponding place in $`k(X) / \mathcal{O}_X(D)_x`.
 
 This file constructs that map and proves that it is surjective, with kernel the repartitions
-bounded by the function-field divisor corresponding to `D`. Thus global principal parts are the
+bounded by the function-field divisor corresponding to $`D`. Thus global principal parts are the
 quotient of the repartition space by one step of its divisor filtration. This is the local
-comparison needed to identify first cohomology of `𝒪_X(D)` with a repartition cokernel.
+comparison needed to identify first cohomology of $`\mathcal{O}_X(D)` with a repartition cokernel.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.repartitionToPrincipalParts`: the linear map from repartitions to global
-  principal parts;
-* `SchemeWeilDivisor.ker_repartitionToPrincipalParts`: its kernel is the divisor filtration;
-* `SchemeWeilDivisor.repartitionToPrincipalParts_surjective`: every finitely supported family of
-  principal parts is represented by a repartition;
-* `SchemeWeilDivisor.adeleFiltrationQuotientEquivPrincipalParts`: global principal parts are the
-  quotient of the repartition space by the divisor filtration.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.repartitionToPrincipalParts)}`SchemeWeilDivisor.repartitionToPrincipalParts`:
+  the linear map from repartitions to global principal parts;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.ker_repartitionToPrincipalParts)}`SchemeWeilDivisor.ker_repartitionToPrincipalParts`:
+  its kernel is the divisor filtration;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.repartitionToPrincipalParts_surjective)}`SchemeWeilDivisor.repartitionToPrincipalParts_surjective`:
+  every finitely supported family of principal parts is represented by a repartition;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.adeleFiltrationQuotientEquivPrincipalParts)}`SchemeWeilDivisor.adeleFiltrationQuotientEquivPrincipalParts`:
+  global principal parts are the quotient of the repartition space by the divisor filtration.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, Section 5.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, Section 5.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.5.
 -/
 
@@ -62,7 +66,8 @@ section
 
 variable [IsLocallyNoetherian X]
 
-/-- Membership in the stalk of `𝒪_X(D)` at `x` is the valuation bound imposed by `D(x)`. -/
+/-- Membership in the stalk of $`\mathcal{O}_X(D)` at {lean}`x` is the valuation bound imposed by
+$`D(x)`. -/
 theorem mem_stalkSubmodule_iff_valuation_le_exp (D : SchemeWeilDivisor X)
     (x : CodimensionOnePoint X) (f : X.functionField) :
     f ∈ stalkSubmodule D x ↔
@@ -160,8 +165,8 @@ def repartitionToPrincipalParts (D : SchemeWeilDivisor X) :
     rw [hgerm, IsScalarTower.algebraMap_apply k
       (X.presheaf.stalk (x.val : X)) X.functionField]
 
-/-- The principal part of a repartition at `x` is the class of its entry at the place attached
-to `x`. -/
+/-- The principal part of a repartition at {lean}`x` is the class of its entry at the place attached
+to {lean}`x`. -/
 @[simp]
 theorem repartitionToPrincipalParts_apply (D : SchemeWeilDivisor X)
     (a : repartitionSpace k X.functionField)
@@ -187,8 +192,9 @@ lemma repartitionToPrincipalParts_naturality {D E : SchemeWeilDivisor X} (h : D 
   rw [principalPartsHomOfLE_app_apply, repartitionToPrincipalParts_apply,
     repartitionToPrincipalParts_apply, principalPartMapOfLE_mk]
 
-/-- The principal-parts map of a repartition is compatible with multiplication by a nonzero
-rational function `g`: multiplying the principal parts by `g` multiplies the repartition by `g`. -/
+/-- The principal-parts map of a repartition is compatible with multiplication by a nonzero rational
+function {lean}`g`: multiplying the principal parts by {lean}`g` multiplies the repartition by
+{lean}`g`. -/
 lemma repartitionToPrincipalParts_principalPartsMul (hF : IsFunctionField k X.functionField)
     (g : Additive X.functionFieldˣ) (D : SchemeWeilDivisor X)
     (a : repartitionSpace k X.functionField) :
@@ -292,8 +298,9 @@ theorem repartitionToPrincipalParts_surjective (D : SchemeWeilDivisor X) :
   have hx := congrArg (fun v : principalPartsSections D ⊤ ↦ v x) hu
   simpa only [DFinsupp.mapRange_apply, q, Submodule.mkQ_apply] using hx
 
-/-- **Global principal parts as a repartition quotient.** The quotient of the repartition space
-by the repartitions bounded by `D` is linearly equivalent to the global principal parts of `D`. -/
+/-- *Global principal parts as a repartition quotient.* The quotient of the repartition space by the
+repartitions bounded by {lean}`D` is linearly equivalent to the global principal parts of {lean}`D`.
+-/
 def adeleFiltrationQuotientEquivPrincipalParts (D : SchemeWeilDivisor X) :
     (↥(repartitionSpace k X.functionField) ⧸
       (adeleFiltration (equivFunctionFieldDivisor hex hdim D)).submoduleOf

@@ -9,24 +9,27 @@ public import TauCeti.AlgebraicTopology.Cellular.Augmentation
 public import TauCeti.AlgebraicTopology.Cellular.Map
 public import TauCeti.RepresentationTheory.Rep.ChangeOfGroup
 public import TauCeti.RepresentationTheory.Rep.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular chains with a monoid action
 
 A family of cellular self-maps satisfying the action laws induces representations on cellular
-chains. Naturality of the cellular differential assembles these into a complex in `Rep`.
+chains. Naturality of the cellular differential assembles these into a complex in {name}`Rep`.
 The forgetful isomorphism identifies it with the original cellular chain complex.
 
 A cellular map intertwining two cellular monoid actions along a monoid homomorphism induces
-morphisms of representations in every degree (`TauCeti.cellularActionGroupMap`) and a chain map
-into the restricted target complex (`TauCeti.cellularActionComplexMap`), respecting identity,
-composition, and the forgetful identifications
-(`TauCeti.cellularActionComplexForget₂Iso_hom_naturality`).
+morphisms of representations in every degree ({forward}`TauCeti.cellularActionGroupMap`) and a chain
+map into the restricted target complex ({forward}`TauCeti.cellularActionComplexMap`), respecting
+identity, composition, and the forgetful identifications
+({forward}`TauCeti.cellularActionComplexForget₂Iso_hom_naturality`).
 
-Naturality of the cellular augmentation under cellular maps likewise makes the degree-`0`
+Naturality of the cellular augmentation under cellular maps likewise makes the degree-$`0`
 augmentation a morphism to the trivial representation, assembling into a chain-map augmentation
-`TauCeti.cellularActionComplexAugmentation` which is a quasi-isomorphism whenever the CW complex
-is contractible (`TauCeti.quasiIso_cellularActionComplexAugmentation`).
+{forward}`TauCeti.cellularActionComplexAugmentation` which is a quasi-isomorphism whenever the CW
+complex is contractible ({forward}`TauCeti.quasiIso_cellularActionComplexAugmentation`).
 
 The maps act on the CW subset itself; no extension to its ambient space or compatibility with
 chosen characteristic maps is required.
@@ -353,7 +356,7 @@ theorem cellularActionComplexForget₂Iso_hom_naturality (φ : G →* H)
 
 end Functoriality
 
-/-- The cellular augmentation in degree `0`, as a morphism to the trivial representation. -/
+/-- The cellular augmentation in degree $`0`, as a morphism to the trivial representation. -/
 def cellularActionAugmentation :
     Rep.of (cellularActionRepresentation C ρ hcell hone hmul R 0) ⟶ Rep.trivial R G R :=
   Rep.ofHom
@@ -364,14 +367,14 @@ def cellularActionAugmentation :
         exact ConcreteCategory.congr_hom
           (cellularChainGroupMap_comp_cellularAugmentation C C (hcell g) (ModuleCat.of R R)) x }
 
-/-- The underlying linear map of `TauCeti.cellularActionAugmentation` is the cellular augmentation
-of `C`. -/
+/-- The underlying linear map of {name}`TauCeti.cellularActionAugmentation` is the cellular
+augmentation of {lean}`C`. -/
 @[simp]
 theorem cellularActionAugmentation_hom_toLinearMap :
     (cellularActionAugmentation C ρ hcell hone hmul R).hom.toLinearMap =
       (cellularAugmentation C (ModuleCat.of R R)).hom := (rfl)
 
-/-- The equivariant cellular augmentation vanishes on the boundaries of `1`-cells. -/
+/-- The equivariant cellular augmentation vanishes on the boundaries of $`1`-cells. -/
 @[reassoc (attr := simp)]
 theorem cellularActionDifferential_comp_cellularActionAugmentation :
     cellularActionDifferential C ρ hcell hone hmul R 0 ≫
@@ -383,8 +386,8 @@ theorem cellularActionDifferential_comp_cellularActionAugmentation :
     LinearMap.zero_apply] at h
   simpa [Rep.hom_comp] using h
 
-/-- The augmentation of `TauCeti.cellularActionComplex`, as a chain map in
-`ChainComplex (Rep R G) ℕ` to the trivial representation placed in degree `0`. -/
+/-- The augmentation of {name}`TauCeti.cellularActionComplex`, as a chain map in
+{lean}`ChainComplex (Rep R G) ℕ` to the trivial representation placed in degree $`0`. -/
 def cellularActionComplexAugmentation :
     cellularActionComplex C ρ hcell hone hmul R ⟶
       (ChainComplex.single₀ (Rep.{u} R G)).obj (Rep.trivial R G R) :=
@@ -393,8 +396,8 @@ def cellularActionComplexAugmentation :
         cellularActionAugmentation C ρ hcell hone hmul R, by
       simp [cellularActionComplex_d]⟩
 
-/-- In degree `0` the equivariant chain-map augmentation is
-`TauCeti.cellularActionAugmentation`. -/
+/-- In degree $`0` the equivariant chain-map augmentation is
+{name}`TauCeti.cellularActionAugmentation`. -/
 @[simp]
 theorem cellularActionComplexAugmentation_f_zero :
     (cellularActionComplexAugmentation C ρ hcell hone hmul R).f 0 =
@@ -402,7 +405,8 @@ theorem cellularActionComplexAugmentation_f_zero :
         cellularActionAugmentation C ρ hcell hone hmul R :=
   ChainComplex.toSingle₀Equiv_symm_apply_f_zero _ _
 
-/-- **When `C` is contractible, the equivariant cellular augmentation is a quasi-isomorphism.** -/
+/-- *When {lean}`C` is contractible, the equivariant cellular augmentation is a quasi-isomorphism.*
+-/
 theorem quasiIso_cellularActionComplexAugmentation [ContractibleSpace C] :
     QuasiIso (cellularActionComplexAugmentation C ρ hcell hone hmul R) := by
   rw [← HomologicalComplex.quasiIso_map_iff_of_preservesHomology _ (forget₂ _ (ModuleCat R)),

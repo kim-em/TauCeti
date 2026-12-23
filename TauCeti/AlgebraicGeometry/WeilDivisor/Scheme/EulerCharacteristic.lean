@@ -9,50 +9,65 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Degree
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Degree
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.ResidueSequence.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler characteristic of `𝒪_X(D)` and the degree of a line bundle
+# The Euler characteristic of $`\mathcal{O}_X(D)` and the degree of a line bundle
 
-Let `X` be a Noetherian integral scheme over a field `k` whose codimension-one local rings are
+Let $`X` be a Noetherian integral scheme over a field $`k` whose codimension-one local rings are
 discrete valuation rings, and whose codimension-one points are closed with finite residue fields
-over `k`. Adding a point `y` to a Weil divisor `D` changes the Euler characteristic by the residue
-degree `[κ(y) : k]` (`SchemeWeilDivisor.eulerCharBelow_sheaf_add_ofPoint`). Inducting over the
-divisor gives
+over $`k`. Adding a point $`y` to a Weil divisor $`D` changes the Euler characteristic by the
+residue degree $`[\kappa(y) : k]`
+({name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eulerCharBelow_sheaf_add_ofPoint)}`SchemeWeilDivisor.eulerCharBelow_sheaf_add_ofPoint`).
+Inducting over the divisor gives
 
-`χ(𝒪_X(D)) = deg D + χ(𝒪_X)`,
+$`\chi(\mathcal{O}_X(D)) = \deg D + \chi(\mathcal{O}_X)`,
 
-where `deg D = Σ_y D(y) [κ(y) : k]` is `SchemeWeilDivisor.relativeDegree (X ↘ Spec k)` and
-`χ(M) = dim H⁰(X, M) - dim H¹(X, M)`. The same induction shows that whether `Hⁱ(X, 𝒪_X(D))` is
-finite-dimensional does not depend on `D`, so the only finiteness input needed is that of the
-cohomology of `𝒪_X` itself.
+where $`\deg D = \Sigma_y D(y) [\kappa(y) : k]` is
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.relativeDegree)}`SchemeWeilDivisor.relativeDegree`
+of the structure morphism $`X \to \operatorname{Spec} k`,
+and $`\chi(M) = \dim H^0(X, M) - \dim H^1(X, M)`. The same induction shows that whether
+$`H^i(X, \mathcal{O}_X(D))` is finite-dimensional does not depend on $`D`, so the only finiteness
+input needed is that of the cohomology of $`\mathcal{O}_X` itself.
 
-On a proper curve over `k`, `H⁰` is always finite-dimensional
-(`SchemeWeilDivisor.finiteDimensional_cohomology_zero_sheaf`) and every line bundle is some
-`𝒪_X(D)` (`SchemeWeilDivisor.exists_nonempty_iso_sheaf`). As soon as `H¹(X, 𝒪_X)` is
-finite-dimensional, the Euler-characteristic degree `χ(L) - χ(𝒪_X)` of a line bundle therefore
-agrees with the degree of any divisor of `L`, and is additive under tensor product.
+On a proper curve over $`k`, $`H^0` is always finite-dimensional
+({name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finiteDimensional_cohomology_zero_sheaf)}`SchemeWeilDivisor.finiteDimensional_cohomology_zero_sheaf`)
+and every line bundle is some $`\mathcal{O}_X(D)`
+({name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_nonempty_iso_sheaf)}`SchemeWeilDivisor.exists_nonempty_iso_sheaf`).
+As soon as $`H^1(X, \mathcal{O}_X)` is finite-dimensional, the Euler-characteristic degree
+$`\chi(L) - \chi(\mathcal{O}_X)` of a line bundle therefore agrees with the degree of any divisor of
+$`L`, and is additive under tensor product.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.finiteDimensional_cohomology_sheaf_iff`: `Hⁱ(X, 𝒪_X(D))` is
-  finite-dimensional exactly when `Hⁱ(X, 𝒪_X(E))` is;
-* `SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add`: `χ(𝒪_X(D)) = deg D + χ(𝒪_X)`;
-* `SchemeWeilDivisor.relativeDegree_eq_of_linearlyEquivalent` and
-  `SchemeWeilDivisor.relativeDegree_principalDivisor`: the degree is a linear-equivalence
-  invariant, and a principal divisor has degree zero;
-* `SchemeWeilDivisor.finiteDimensional_cohomology_one_sheaf` and
-  `InvertibleSheaf.finiteDimensional_cohomology_one`: on a proper curve with `H¹(X, 𝒪_X)`
-  finite-dimensional, `H¹` of every `𝒪_X(D)` and of every line bundle is finite-dimensional;
-* `InvertibleSheaf.eulerDegree_eq_relativeDegree` and
-  `LineBundleClass.eulerDegree_toLineBundleClass`: the Euler-characteristic degree of `𝒪_X(D)` is
-  `deg D`;
-* `LineBundleClass.eulerDegree_mul` and `LineBundleClass.eulerDegree_inv`: the
-  Euler-characteristic degree is additive under tensor product.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finiteDimensional_cohomology_sheaf_iff)}`SchemeWeilDivisor.finiteDimensional_cohomology_sheaf_iff`:
+  $`H^i(X, \mathcal{O}_X(D))` is finite-dimensional exactly when $`H^i(X, \mathcal{O}_X(E))` is;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add)}`SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add`:
+  $`\chi(\mathcal{O}_X(D)) = \deg D + \chi(\mathcal{O}_X)`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.relativeDegree_eq_of_linearlyEquivalent)}`SchemeWeilDivisor.relativeDegree_eq_of_linearlyEquivalent`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.relativeDegree_principalDivisor)}`SchemeWeilDivisor.relativeDegree_principalDivisor`:
+  the degree is a linear-equivalence invariant, and a principal divisor has degree zero;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finiteDimensional_cohomology_one_sheaf)}`SchemeWeilDivisor.finiteDimensional_cohomology_one_sheaf`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.finiteDimensional_cohomology_one)}`InvertibleSheaf.finiteDimensional_cohomology_one`:
+  on a proper curve with $`H^1(X, \mathcal{O}_X)` finite-dimensional, $`H^1` of every
+  $`\mathcal{O}_X(D)` and of every line bundle is finite-dimensional;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree_eq_relativeDegree)}`InvertibleSheaf.eulerDegree_eq_relativeDegree`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_toLineBundleClass)}`LineBundleClass.eulerDegree_toLineBundleClass`:
+  the Euler-characteristic degree of $`\mathcal{O}_X(D)` is $`\deg D`;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_mul)}`LineBundleClass.eulerDegree_mul`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_inv)}`LineBundleClass.eulerDegree_inv`:
+  the Euler-characteristic degree is additive under tensor product.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, IV, Theorem 1.3 and its proof.
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, §3.
+* R. Hartshorne, _Algebraic Geometry_, IV, Theorem 1.3 and its proof.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, §3.
 -/
 
 public section
@@ -76,7 +91,7 @@ section Noetherian
 variable [IsNoetherian X]
 
 /-- Adding an integer multiple of a closed point of finite degree does not change whether
-`Hⁱ(X, 𝒪_X(E))` is finite-dimensional. -/
+$`H^i(X, \mathcal{O}_X(E))` is finite-dimensional. -/
 private lemma finiteDimensional_cohomology_sheaf_add_zsmul_ofPoint_iff {y : CodimensionOnePoint X}
     (hclosed : IsClosed ({(y : X)} : Set X)) (hy : (X ↘ Spec (.of k)).residueDegree y ≠ 0)
     (i : ℕ) (E : SchemeWeilDivisor X) (n : ℤ) :
@@ -92,9 +107,9 @@ private lemma finiteDimensional_cohomology_sheaf_add_zsmul_ofPoint_iff {y : Codi
     rw [← ih, ← finiteDimensional_cohomology_sheaf_add_ofPoint_iff k hclosed hy i, add_assoc,
       ← add_one_zsmul, sub_add_cancel]
 
-/-- **Finite-dimensionality of `Hⁱ(X, 𝒪_X(D))` does not depend on `D`.** If every
-codimension-one point of `X` is closed with finite residue field over `k`, then `Hⁱ(X, 𝒪_X(D))`
-is finite-dimensional exactly when `Hⁱ(X, 𝒪_X(E))` is. -/
+/-- *Finite-dimensionality of $`H^i(X, \mathcal{O}_X(D))` does not depend on {lean}`D`.* If every
+codimension-one point of {lean}`X` is closed with finite residue field over {lean}`k`, then
+$`H^i(X, \mathcal{O}_X(D))` is finite-dimensional exactly when $`H^i(X, \mathcal{O}_X(E))` is. -/
 theorem finiteDimensional_cohomology_sheaf_iff
     (hclosed : ∀ y : CodimensionOnePoint X, IsClosed ({(y : X)} : Set X))
     (hdeg : ∀ y : CodimensionOnePoint X, (X ↘ Spec (.of k)).residueDegree y ≠ 0) (i : ℕ)
@@ -112,8 +127,9 @@ theorem finiteDimensional_cohomology_sheaf_iff
     rw [add_comm, WeilDivisor.single_eq_zsmul_ofPoint,
       finiteDimensional_cohomology_sheaf_add_zsmul_ofPoint_iff k (hclosed a) (hdeg a), ih]
 
-/-- Adding `n` times a closed point `y` of finite degree changes the Euler characteristic of
-`𝒪_X(E)` by `n [κ(y) : k]`, provided every `𝒪_X(E')` has finite-dimensional `H⁰` and `H¹`. -/
+/-- Adding {lean}`n` times a closed point {lean}`y` of finite degree changes the Euler
+characteristic of $`\mathcal{O}_X(E)` by $`n [\kappa(y) : k]`, provided every $`\mathcal{O}_X(E')`
+has finite-dimensional $`H^0` and $`H^1`. -/
 private lemma eulerCharBelow_sheaf_add_zsmul_ofPoint {y : CodimensionOnePoint X}
     (hclosed : IsClosed ({(y : X)} : Set X)) (hy : (X ↘ Spec (.of k)).residueDegree y ≠ 0)
     (hfd₀ : ∀ E : SchemeWeilDivisor X,
@@ -136,14 +152,15 @@ private lemma eulerCharBelow_sheaf_add_zsmul_ofPoint {y : CodimensionOnePoint X}
     rw [add_assoc, ← add_one_zsmul, sub_add_cancel, ih] at h
     linear_combination -h
 
-/-- **`χ(𝒪_X(D)) = deg D + χ(𝒪_X(0))`.** Let `X` be a Noetherian integral scheme over a field `k`
-whose codimension-one local rings are discrete valuation rings and whose codimension-one points
-are closed with finite residue fields over `k`. If `H⁰(X, 𝒪_X(0))` and `H¹(X, 𝒪_X(0))` are
-finite-dimensional, then for every Weil divisor `D`
+/-- *$`\chi(\mathcal{O}_X(D)) = \deg D + \chi(\mathcal{O}_X(0))`.* Let {lean}`X` be a Noetherian
+integral scheme over a field {lean}`k` whose codimension-one local rings are discrete valuation
+rings and whose codimension-one points are closed with finite residue fields over {lean}`k`. If
+$`H^0(X, \mathcal{O}_X(0))` and $`H^1(X, \mathcal{O}_X(0))` are finite-dimensional, then for every
+Weil divisor {lean}`D`
 
-`χ(𝒪_X(D)) = Σ_y D(y) [κ(y) : k] + χ(𝒪_X(0))`,
+$`\chi(\mathcal{O}_X(D)) = \Sigma_y D(y) [\kappa(y) : k] + \chi(\mathcal{O}_X(0))`,
 
-where `χ(M) = dim H⁰(X, M) - dim H¹(X, M)`. -/
+where $`\chi(M) = \dim H^0(X, M) - \dim H^1(X, M)`. -/
 theorem eulerCharBelow_sheaf_eq_relativeDegree_add_sheaf_zero
     (hclosed : ∀ y : CodimensionOnePoint X, IsClosed ({(y : X)} : Set X))
     (hdeg : ∀ y : CodimensionOnePoint X, (X ↘ Spec (.of k)).residueDegree y ≠ 0)
@@ -173,8 +190,8 @@ variable [IsLocallyNoetherian X] [IsProper (X ↘ Spec (.of k))]
 
 omit [IsIntegral X]
   [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))] in
-/-- On a proper curve over `k`, codimension-one points are closed of finite degree over `k`, and
-`X` is Noetherian. -/
+/-- On a proper curve over {lean}`k`, codimension-one points are closed of finite degree over
+{lean}`k`, and {lean}`X` is Noetherian. -/
 private lemma isNoetherian_and_isClosed_and_residueDegree_ne_zero
     (hX : ∀ y : X, coheight y ≤ 1) :
     IsNoetherian X ∧ (∀ y : CodimensionOnePoint X, IsClosed ({(y : X)} : Set X)) ∧
@@ -186,16 +203,16 @@ private lemma isNoetherian_and_isClosed_and_residueDegree_ne_zero
     Scheme.Hom.residueDegree_ne_zero_of_isClosed _ (hclosed y)⟩
 
 omit [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))] in
-/-- On a curve, `𝒪_X(0)` is the trivial line bundle `𝒪_X`. -/
+/-- On a curve, $`\mathcal{O}_X(0)` is the trivial line bundle $`\mathcal{O}_X`. -/
 noncomputable def sheafZeroIsoTrivial (hX : ∀ y : X, coheight y ≤ 1) :
     sheaf (0 : SchemeWeilDivisor X) ≅ (InvertibleSheaf.trivial X).obj :=
   (unitIsoSheafZero hX).symm ≪≫ (TauCeti.SheafOfModules.freePUnitIsoUnit X.ringCatSheaf).symm ≪≫
     eqToIso (InvertibleSheaf.trivial_obj X).symm
 
-/-- **`H¹(X, 𝒪_X(D))` is finite-dimensional once `H¹(X, 𝒪_X)` is.** On a proper integral curve
-over a field `k` whose codimension-one local rings are discrete valuation rings, if
-`H¹(X, 𝒪_X)` is finite-dimensional over `k`, then so is `H¹(X, 𝒪_X(D))` for every Weil
-divisor `D`. -/
+/-- *$`H^1(X, \mathcal{O}_X(D))` is finite-dimensional once $`H^1(X, \mathcal{O}_X)` is.* On a
+proper integral curve over a field {lean}`k` whose codimension-one local rings are discrete
+valuation rings, if $`H^1(X, \mathcal{O}_X)` is finite-dimensional over {lean}`k`, then so is
+$`H^1(X, \mathcal{O}_X(D))` for every Weil divisor {lean}`D`. -/
 theorem finiteDimensional_cohomology_one_sheaf (hX : ∀ y : X, coheight y ≤ 1)
     [FiniteDimensional k
       (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
@@ -206,13 +223,13 @@ theorem finiteDimensional_cohomology_one_sheaf (hX : ∀ y : X, coheight y ≤ 1
   exact (Scheme.Modules.finiteDimensional_cohomology_congr k (sheafZeroIsoTrivial hX) 1).mpr
     inferInstance
 
-/-- **`χ(𝒪_X(D)) = deg D + χ(𝒪_X)`.** On a proper integral curve over a field `k` whose
-codimension-one local rings are discrete valuation rings, if `H¹(X, 𝒪_X)` is finite-dimensional
-over `k`, then for every Weil divisor `D`
+/-- *$`\chi(\mathcal{O}_X(D)) = \deg D + \chi(\mathcal{O}_X)`.* On a proper integral curve over a
+field {lean}`k` whose codimension-one local rings are discrete valuation rings, if
+$`H^1(X, \mathcal{O}_X)` is finite-dimensional over {lean}`k`, then for every Weil divisor {lean}`D`
 
-`χ(𝒪_X(D)) = Σ_y D(y) [κ(y) : k] + χ(𝒪_X)`,
+$`\chi(\mathcal{O}_X(D)) = \Sigma_y D(y) [\kappa(y) : k] + \chi(\mathcal{O}_X)`,
 
-where `χ(M) = dim H⁰(X, M) - dim H¹(X, M)`. -/
+where $`\chi(M) = \dim H^0(X, M) - \dim H^1(X, M)`. -/
 theorem eulerCharBelow_sheaf_eq_relativeDegree_add (hX : ∀ y : X, coheight y ≤ 1)
     [FiniteDimensional k
       (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
@@ -235,10 +252,10 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
   (k : Type u) [Field k] [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
   [FiniteDimensional k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
 
-/-- **The degree is a linear-equivalence invariant.** On a proper integral curve over `k` whose
-codimension-one local rings are discrete valuation rings, with `H¹(X, 𝒪_X)` finite-dimensional,
-linearly equivalent Weil divisors have the same degree: their sheaves are isomorphic, so their
-Euler characteristics agree. -/
+/-- *The degree is a linear-equivalence invariant.* On a proper integral curve over {lean}`k` whose
+codimension-one local rings are discrete valuation rings, with $`H^1(X, \mathcal{O}_X)`
+finite-dimensional, linearly equivalent Weil divisors have the same degree: their sheaves are
+isomorphic, so their Euler characteristics agree. -/
 theorem relativeDegree_eq_of_linearlyEquivalent (hX : ∀ y : X, coheight y ≤ 1)
     {D E : SchemeWeilDivisor X}
     (h : (WeilDivisor.OrderSystem.ofScheme X).LinearlyEquivalent D E) :
@@ -250,9 +267,9 @@ theorem relativeDegree_eq_of_linearlyEquivalent (hX : ∀ y : X, coheight y ≤ 
     eulerCharBelow_sheaf_eq_relativeDegree_add k hX E] at hχ
   exact add_right_cancel hχ
 
-/-- **A principal divisor has degree zero.** On a proper integral curve over `k` whose
-codimension-one local rings are discrete valuation rings, with `H¹(X, 𝒪_X)` finite-dimensional,
-the divisor of a nonzero rational function has degree zero. -/
+/-- *A principal divisor has degree zero.* On a proper integral curve over {lean}`k` whose
+codimension-one local rings are discrete valuation rings, with $`H^1(X, \mathcal{O}_X)`
+finite-dimensional, the divisor of a nonzero rational function has degree zero. -/
 theorem relativeDegree_principalDivisor (hX : ∀ y : X, coheight y ≤ 1)
     (f : Additive X.functionFieldˣ) :
     relativeDegree (X ↘ Spec (.of k))
@@ -262,9 +279,9 @@ theorem relativeDegree_principalDivisor (hX : ∀ y : X, coheight y ≤ 1)
     (by simpa using WeilDivisor.OrderSystem.linearlyEquivalent_add_principalDivisor _ 0 f)
   rwa [map_zero] at h
 
-/-- **The residue-degree weights kill principal divisors.** This is
-`SchemeWeilDivisor.relativeDegree_principalDivisor` in the form consumed by the abstract
-degree-zero divisor class group `WeilDivisor.OrderSystem.picZero`. -/
+/-- *The residue-degree weights kill principal divisors.* This is
+{name}`SchemeWeilDivisor.relativeDegree_principalDivisor` in the form consumed by the abstract
+degree-zero divisor class group {name}`WeilDivisor.OrderSystem.picZero`. -/
 theorem isWeightedDegreeZero_residueDegree (hX : ∀ y : X, coheight y ≤ 1) :
     (WeilDivisor.OrderSystem.ofScheme X).IsWeightedDegreeZero
       fun y : CodimensionOnePoint X ↦ ((X ↘ Spec (.of k)).residueDegree y : ℤ) := fun f ↦ by
@@ -282,10 +299,10 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
   (k : Type u) [Field k] [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
 
 omit [IsLocallyNoetherian X] in
-/-- **`H¹` of a line bundle on a proper curve is finite-dimensional once `H¹(X, 𝒪_X)` is.** On a
-proper integral curve over a field `k` whose codimension-one local rings are discrete valuation
-rings, if `H¹(X, 𝒪_X)` is finite-dimensional over `k`, then so is `H¹(X, L)` for every line
-bundle `L`. -/
+/-- *$`H^1` of a line bundle on a proper curve is finite-dimensional once $`H^1(X, \mathcal{O}_X)`
+is.* On a proper integral curve over a field {lean}`k` whose codimension-one local rings are
+discrete valuation rings, if $`H^1(X, \mathcal{O}_X)` is finite-dimensional over {lean}`k`, then so
+is $`H^1(X, L)` for every line bundle {lean}`L`. -/
 theorem finiteDimensional_cohomology_one (hX : ∀ y : X, coheight y ≤ 1)
     [FiniteDimensional k
       (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
@@ -298,10 +315,10 @@ theorem finiteDimensional_cohomology_one (hX : ∀ y : X, coheight y ≤ 1)
   have := SchemeWeilDivisor.finiteDimensional_cohomology_one_sheaf k hX D
   exact (Scheme.Modules.finiteDimensional_cohomology_congr k e 1).mpr this
 
-/-- **The Euler-characteristic degree of `𝒪_X(D)` is `deg D`.** On a proper integral curve over
-a field `k` whose codimension-one local rings are discrete valuation rings, with `H¹(X, 𝒪_X)`
-finite-dimensional over `k`, a line bundle `L ≅ 𝒪_X(D)` has
-`χ(L) - χ(𝒪_X) = Σ_y D(y) [κ(y) : k]`. -/
+/-- *The Euler-characteristic degree of $`\mathcal{O}_X(D)` is $`\deg D`.* On a proper integral
+curve over a field {lean}`k` whose codimension-one local rings are discrete valuation rings, with
+$`H^1(X, \mathcal{O}_X)` finite-dimensional over {lean}`k`, a line bundle
+$`L \cong \mathcal{O}_X(D)` has $`\chi(L) - \chi(\mathcal{O}_X) = \Sigma_y D(y) [\kappa(y) : k]`. -/
 theorem eulerDegree_eq_relativeDegree (hX : ∀ y : X, coheight y ≤ 1)
     [FiniteDimensional k
       (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
@@ -320,9 +337,9 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
   (hX : ∀ y : X, coheight y ≤ 1)
   [FiniteDimensional k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
 
-/-- The Euler-characteristic degree of the line-bundle class of `𝒪_X(D)` is `deg D`, on a
-proper integral curve over `k` whose codimension-one local rings are discrete valuation rings
-and whose `H¹(X, 𝒪_X)` is finite-dimensional. -/
+/-- The Euler-characteristic degree of the line-bundle class of $`\mathcal{O}_X(D)` is $`\deg D`, on
+a proper integral curve over {lean}`k` whose codimension-one local rings are discrete valuation
+rings and whose $`H^1(X, \mathcal{O}_X)` is finite-dimensional. -/
 @[simp]
 theorem eulerDegree_toLineBundleClass (D : SchemeWeilDivisor X) :
     eulerDegree k (@SchemeWeilDivisor.toLineBundleClass X _
@@ -338,9 +355,9 @@ theorem eulerDegree_toLineBundleClass (D : SchemeWeilDivisor X) :
     (eqToIso (SchemeWeilDivisor.toInvertibleSheaf_obj hX D))
 
 include hX in
-/-- **The Euler-characteristic degree is additive under tensor product**, on a proper integral
-curve over `k` whose codimension-one local rings are discrete valuation rings and whose
-`H¹(X, 𝒪_X)` is finite-dimensional. -/
+/-- *The Euler-characteristic degree is additive under tensor product*, on a proper integral
+curve over {lean}`k` whose codimension-one local rings are discrete valuation rings and whose
+$`H^1(X, \mathcal{O}_X)` is finite-dimensional. -/
 @[simp]
 theorem eulerDegree_mul (a b : LineBundleClass X) :
     eulerDegree k (a * b) = eulerDegree k a + eulerDegree k b := by
@@ -355,12 +372,13 @@ theorem eulerDegree_mul (a b : LineBundleClass X) :
 include hX in
 omit [IsLocallyNoetherian X]
   [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))] in
-/-- The inverse class has the opposite Euler-characteristic degree, on a proper integral curve
-over `k` whose codimension-one local rings are discrete valuation rings and whose `H¹(X, 𝒪_X)` is
-finite-dimensional.
+/-- The inverse class has the opposite Euler-characteristic degree, on a proper integral curve over
+{lean}`k` whose codimension-one local rings are discrete valuation rings and whose
+$`H^1(X, \mathcal{O}_X)` is finite-dimensional.
 
-The discrete-valuation-ring instance comes after `hX`, so that `simp` rejects this lemma when it
-cannot discharge `hX` before searching for that instance, a search that can time out. -/
+The discrete-valuation-ring instance comes after {lean}`hX`, so that {tactic}`simp` rejects this
+lemma when it cannot discharge {lean}`hX` before searching for that instance, a search that can time
+out. -/
 @[simp]
 theorem eulerDegree_inv
     [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]

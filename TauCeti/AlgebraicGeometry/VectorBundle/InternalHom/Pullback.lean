@@ -10,14 +10,17 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
 import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 
+set_option doc.verso true
+
 /-!
 # Pullback of internal Hom from a finite locally free sheaf
 
-For a finite locally free sheaf `E` and an arbitrary sheaf of modules `F` on `Y`, the canonical
-comparison `f* 𝓗om(E, F) ⟶ 𝓗om(f* E, f* F)` is an isomorphism for every scheme morphism
-`f : X ⟶ Y`. No flatness assumption on `f` or finiteness assumption on `F` is needed.
+For a finite locally free sheaf $`E` and an arbitrary sheaf of modules $`F` on $`Y`, the canonical
+comparison $`f^* \mathcal{H}om(E, F) \longrightarrow \mathcal{H}om(f^* E, f^* F)` is an isomorphism
+for every scheme morphism $`f : X \longrightarrow Y`. No flatness assumption on $`f` or finiteness
+assumption on $`F` is needed.
 
-The comparison is `CategoryTheory.Functor.ihomComparison` for module pullback. Its
+The comparison is {name}`CategoryTheory.Functor.ihomComparison` for module pullback. Its
 exact-pairing criterion applies using the internal-Hom dual of a finite locally free sheaf.
 
 ## References
@@ -39,7 +42,8 @@ noncomputable section
 
 variable {X Y : Scheme.{u}} (E : FiniteLocallyFreeSheaf Y) (f : X ⟶ Y)
 
-/-- The internal-Hom dual of `E` forms an exact pairing with `E` in sheaves of modules. -/
+/-- The internal-Hom dual of {lean}`E` forms an exact pairing with {lean}`E` in sheaves of modules.
+-/
 local instance : ExactPairing (dual E).obj E.obj :=
   exactPairingOfIsIsoDualTensorIhom (Y := E.obj)
 

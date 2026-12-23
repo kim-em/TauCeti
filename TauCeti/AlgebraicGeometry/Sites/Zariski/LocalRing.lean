@@ -8,21 +8,25 @@ module
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsors on the small Zariski site of a local ring
 
-For a local ring `A`, the only open subset of `PrimeSpectrum A` (the underlying space of
-`Spec A`) containing the closed point is the whole space, so every covering of the whole space
-in the small Zariski site has the whole space as a member. Hence every torsor under a sheaf of
-groups on this site has a global section, and `NonabelianH1 G` is a point for every sheaf of
-groups `G`.
+For a local ring $`A`, the only open subset of {name}`PrimeSpectrum` $`A` (the underlying space of
+$`\operatorname{Spec} A`) containing the closed point is the whole space, so every covering of the
+whole space in the small Zariski site has the whole space as a member. Hence every torsor under a
+sheaf of groups on this site has a global section, and
+{name (full := CategoryTheory.Sheaf.NonabelianH1)}`NonabelianH1` $`G` is a point for every sheaf of
+groups $`G`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.NonabelianH1.subsingleton_of_isLocalRing`: for a local ring `A` and a
-  sheaf of groups `G` on the small Zariski site of `PrimeSpectrum A`, `NonabelianH1 G` is a
-  subsingleton.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.subsingleton_of_isLocalRing`: for a local ring $`A`
+  and a sheaf of groups $`G` on the small Zariski site of {name}`PrimeSpectrum` $`A`,
+  {name (full := CategoryTheory.Sheaf.NonabelianH1)}`NonabelianH1` $`G` is a subsingleton.
 -/
 
 public section

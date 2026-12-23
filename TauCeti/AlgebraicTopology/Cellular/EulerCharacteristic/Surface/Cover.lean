@@ -11,6 +11,8 @@ public import TauCeti.Topology.Covering.Degree
 public import TauCeti.Topology.Covering.IsFiniteCover
 public import TauCeti.Topology.Covering.Proper
 
+set_option doc.verso true
+
 /-!
 # Euler characteristic obstruction for finite covers of surfaces
 

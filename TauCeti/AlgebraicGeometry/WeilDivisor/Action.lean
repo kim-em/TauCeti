@@ -7,32 +7,39 @@ module
 
 public import Mathlib.Data.Finsupp.SMul
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoid and group actions on Weil divisors
 
-A monoid `G` acting on a type of points `X` acts on the formal divisors `WeilDivisor X` by
-pushing point coefficients forward: `g • ∑ n_x [x] = ∑ n_x [g • x]`. This file registers
-that action and records how it interacts with the divisor vocabulary — coefficients, point
-divisors, the order, effectivity, and the (weighted) degree.
+A monoid $`G` acting on a type of points $`X` acts on the formal divisors
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor X` by pushing point
+coefficients forward: $`g \cdot \sum n_x [x] = \sum n_x [g \cdot x]`. This file registers that
+action and records how it interacts with the divisor vocabulary — coefficients, point divisors, the
+order, effectivity, and the (weighted) degree.
 
-The underlying scalar multiplication is Mathlib's `Finsupp.comapSMul`, the action on the domain
-of a finitely supported function; Mathlib keeps it out of the instance graph because on a
-general `α →₀ M` it competes with the action on the values `M`. The same overlap exists here
-whenever `G` also acts on `ℤ` (for instance `ℕ` acting on `WeilDivisor ℕ`), so the domain action
-is only a scoped instance, available after `open scoped TauCeti.AlgebraicGeometry.WeilDivisor`;
-`TauCeti.AlgebraicGeometry.WeilDivisor.smul_def` identifies it with the formal pushforward.
-Concrete settings where no competing action exists, such as automorphisms of a function field
-acting on its divisors, register it globally.
+The underlying scalar multiplication is Mathlib's {name}`Finsupp.comapSMul`, the action on the
+domain of a finitely supported function; Mathlib keeps it out of the instance graph because on a
+general type of finitely supported functions from $`\alpha` to $`M` ({name}`Finsupp`) it competes
+with the action on the values $`M`. The same overlap exists here whenever $`G` also acts on
+$`\mathbb{Z}` (for instance $`\mathbb{N}` acting on
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor ℕ`), so the domain action
+is only a scoped instance, available after
+{syntax command}`open scoped TauCeti.AlgebraicGeometry.WeilDivisor`;
+{forward}`TauCeti.AlgebraicGeometry.WeilDivisor.smul_def` identifies it with the formal pushforward.
+Concrete settings where no competing action exists, such as automorphisms of a function field acting
+on its divisors, register it globally.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.WeilDivisor.degree_smul` and
-  `TauCeti.AlgebraicGeometry.WeilDivisor.weightedDegree_smul`: an action preserves the
+* {forward}`TauCeti.AlgebraicGeometry.WeilDivisor.degree_smul` and
+  {forward}`TauCeti.AlgebraicGeometry.WeilDivisor.weightedDegree_smul`: an action preserves the
   unweighted degree, and transports a weighted degree to the weight composed with the action;
-* `TauCeti.AlgebraicGeometry.WeilDivisor.smul_nonneg_iff` and
-  `TauCeti.AlgebraicGeometry.WeilDivisor.smul_le_smul_iff`: the action preserves effectivity and
-  the coefficientwise order.
+* {forward}`TauCeti.AlgebraicGeometry.WeilDivisor.smul_nonneg_iff` and
+  {forward}`TauCeti.AlgebraicGeometry.WeilDivisor.smul_le_smul_iff`: the action preserves
+  effectivity and the coefficientwise order.
 -/
 
 public section
@@ -49,10 +56,10 @@ section Monoid
 
 variable [Monoid G] [MulAction G X]
 
-/-- **A monoid acting on the points acts on the divisors** by pushing point coefficients
-forward. This is Mathlib's `Finsupp.comapSMul`, the action on the domain of a finitely supported
-function. It is scoped because it overlaps with the coefficientwise action whenever `G` also
-acts on `ℤ`. -/
+/-- *A monoid acting on the points acts on the divisors* by pushing point coefficients forward. This
+is Mathlib's {name}`Finsupp.comapSMul`, the action on the domain of a finitely supported function.
+It is scoped because it overlaps with the coefficientwise action whenever {lean}`G` also acts on
+$`\mathbb{Z}`. -/
 noncomputable scoped instance instDistribMulAction : DistribMulAction G (WeilDivisor X) :=
   Finsupp.comapDistribMulAction
 
@@ -60,7 +67,7 @@ noncomputable scoped instance instDistribMulAction : DistribMulAction G (WeilDiv
 theorem smul_def (g : G) (D : WeilDivisor X) : g • D = pushforward (g • ·) D :=
   (Finsupp.comapSMul_def g D).trans (pushforward_apply (g • ·) D).symm
 
-/-- The action carries the point divisor at `x` to the point divisor at `g • x`. -/
+/-- The action carries the point divisor at {lean}`x` to the point divisor at $`g \cdot x`. -/
 @[simp]
 theorem smul_ofPoint (g : G) (x : X) : g • ofPoint x = ofPoint (g • x) := by
   rw [smul_def, pushforward_ofPoint]
@@ -85,7 +92,8 @@ section Group
 
 variable [Group G] [MulAction G X] (g : G)
 
-/-- The coefficient of `x` in `g • D` is the coefficient of `g⁻¹ • x` in `D`. -/
+/-- The coefficient of {lean}`x` in $`g \cdot D` is the coefficient of $`g^{-1} \cdot x` in
+{lean}`D`. -/
 @[simp]
 theorem coeff_smul (D : WeilDivisor X) (x : X) : coeff (g • D) x = coeff D (g⁻¹ • x) := by
   exact Finsupp.comapSMul_apply g D x

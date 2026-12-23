@@ -13,41 +13,45 @@ import Mathlib.Analysis.Convex.Contractible
 import TauCeti.Geometry.Manifold.CoordinateBall
 import TauCeti.Geometry.Manifold.ModelTransport.Finrank
 import TauCeti.Topology.Homotopy.Punctured.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of a space with finitely many points removed
 
-Let `X` be a Hausdorff space charted on a `d`-dimensional real normed space `E`, for instance a
-topological `d`-manifold without boundary, and let `S ⊆ X` be finite. If `X` and `X \ S` have
-finite CW type, then
+Let $`X` be a Hausdorff space charted on a $`d`-dimensional real normed space $`E`, for instance a
+topological $`d`-manifold without boundary, and let $`S \subseteq X` be finite. If $`X` and
+$`X \setminus S` have finite CW type, then
 
-```text
+```
 χ(X \ S) = χ(X) - (-1)ᵈ · #S.
 ```
 
-For a surface, removing `k` points lowers the Euler characteristic by `k`. This is the count by
+For a surface, removing $`k` points lowers the Euler characteristic by $`k`. This is the count by
 which a branched covering of compact surfaces is compared with the unbranched covering obtained by
 deleting the branch values and their preimages, as in the topological proof of the
 Riemann--Hurwitz formula.
 
-The proof covers `X` by the open sets `X \ S` and a union `V` of pairwise disjoint coordinate
-balls centred at the points of `S` (`Set.Finite.exists_isOpenEmbedding_prod_ball`). In
-coordinates, `V` is `S × B` for a ball `B ⊆ E`, so
-`χ(V) = #S`. The intersection is `S × (B \ {0})`, and a punctured ball retracts onto a sphere
-(`StarConvex.sphereHomotopyEquiv`), so `χ(V \ S) = #S · (1 - (-1)ᵈ)`. Additivity of the Euler
-characteristic along the open cover (`TauCeti.eulerChar_add_eulerChar_inter_of_union_eq_univ`)
-then gives the formula. The model space is first replaced by a Euclidean space of the same
-dimension in the universe of `X`, so that `E` and `X` may live in different universes.
+The proof covers $`X` by the open sets $`X \setminus S` and a union $`V` of pairwise disjoint
+coordinate balls centred at the points of $`S`
+({name}`Set.Finite.exists_isOpenEmbedding_prod_ball`). In coordinates, $`V` is $`S \times B` for a
+ball $`B \subseteq E`, so $`\chi(V) = \#S`. The intersection is $`S \times (B \setminus \{0\})`, and
+a punctured ball retracts onto a sphere ({name}`StarConvex.sphereHomotopyEquiv`), so
+$`\chi(V \setminus S) = \#S \cdot (1 - (-1)^d)`. Additivity of the Euler characteristic along the
+open cover ({name}`TauCeti.eulerChar_add_eulerChar_inter_of_union_eq_univ`) then gives the formula.
+The model space is first replaced by a Euclidean space of the same dimension in the universe of
+$`X`, so that $`E` and $`X` may live in different universes.
 
 ## Main results
 
-* `TauCeti.eulerChar_compl_of_finite`: `χ(X \ S) = χ(X) - (-1)ᵈ · #S`.
+* {forward}`TauCeti.eulerChar_compl_of_finite`: $`\chi(X \setminus S) = \chi(X) - (-1)^d \cdot \#S`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Theorem 2.44 and the Mayer--Vietoris sequences.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer,
   1981, §17 (the Riemann--Hurwitz formula).
 -/
 
@@ -64,7 +68,8 @@ namespace TauCeti
 
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {S : Set X}
 
-/-- The case of `eulerChar_compl_of_finite` where the model space lives in the universe of `X`. -/
+/-- The case of {forward}`eulerChar_compl_of_finite` where the model space lives in the universe of
+{lean}`X`. -/
 private theorem eulerChar_compl_of_finite_aux {E : Type w} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E X] (hS : S.Finite) [FiniteCWType X]
     [FiniteCWType ↥Sᶜ] : eulerChar ↥Sᶜ = eulerChar X - (-1) ^ finrank ℝ E * S.ncard := by
@@ -108,9 +113,10 @@ private theorem eulerChar_compl_of_finite_aux {E : Type w} [NormedAddCommGroup E
     eulerChar_of_discreteTopology (X := S), Nat.card_coe_set_eq] at key
   linear_combination -key
 
-/-- **The Euler characteristic of the complement of finitely many points.** Let `X` be a
-Hausdorff space charted on a finite-dimensional real normed space `E`, and `S ⊆ X` a finite set.
-If `X` and `X \ S` have finite CW type, then `χ(X \ S) = χ(X) - (-1) ^ dim E · #S`. -/
+/-- *The Euler characteristic of the complement of finitely many points.* Let {lean}`X` be a
+Hausdorff space charted on a finite-dimensional real normed space {lean}`E`, and $`S \subseteq X` a
+finite set. If {lean}`X` and $`X \setminus S` have finite CW type, then
+$`\chi(X \setminus S) = \chi(X) - (-1)^{\dim E} \cdot \#S`. -/
 theorem eulerChar_compl_of_finite {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E X] (hS : S.Finite) [FiniteCWType X]
     [FiniteCWType ↥Sᶜ] : eulerChar ↥Sᶜ = eulerChar X - (-1) ^ finrank ℝ E * S.ncard := by

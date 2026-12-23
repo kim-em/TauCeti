@@ -10,40 +10,49 @@ public import TauCeti.AlgebraicGeometry.Sites.Nisnevich.Basic
 public import TauCeti.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine Nisnevich site and Nisnevich sheafification
 
-Let `S` be a scheme. The category `S.AffineEtale` of affine schemes `Spec R` étale over `S` is
-essentially small, and `Spec : S.AffineEtale ⥤ S.Etale` is fully faithful. Every étale
-`S`-scheme is covered by its affine opens, and Zariski coverings are Nisnevich coverings, so this
-functor exhibits `S.AffineEtale`, with the induced topology, as a `1`-hypercover dense subsite of
-the small Nisnevich site of `S`. As for the small étale site
-(`Mathlib.AlgebraicGeometry.Sites.AffineEtale`), the categories of sheaves on the two sites are
-equivalent, and presheaves on the small Nisnevich site of `S : Scheme.{u}` can be sheafified with
-values in a concrete category whose forgetful functor preserves limits and filtered colimits and
-reflects isomorphisms, such as `Type u`, `AddCommGrpCat.{u}` or `ModuleCat.{u} Λ`.
+Let $`S` be a scheme. The category $`\operatorname{AffineEtale}(S)` of affine schemes
+$`\operatorname{Spec} R` étale over $`S` is essentially small, and
+{name}`AlgebraicGeometry.Scheme.AffineEtale.Spec`, a functor from
+{name}`AlgebraicGeometry.Scheme.AffineEtale` of $`S` to {name}`AlgebraicGeometry.Scheme.Etale` of
+$`S` is fully faithful. Every étale $`S`-scheme is covered by its affine opens, and Zariski
+coverings are Nisnevich coverings, so this functor exhibits
+{name}`AlgebraicGeometry.Scheme.AffineEtale` of $`S`, with the induced topology, as a
+$`1`-hypercover dense subsite of the small Nisnevich site of $`S`. As for the small étale site
+({module}`Mathlib.AlgebraicGeometry.Sites.AffineEtale`), the categories of sheaves on the two sites
+are equivalent, and presheaves on the small Nisnevich site of
+{forward_lean}`(S : AlgebraicGeometry.Scheme.{u})` can be sheafified with values in a concrete
+category whose forgetful functor preserves limits and filtered colimits and reflects isomorphisms,
+such as {forward_lean}`Type u`, {forward_lean}`AddCommGrpCat.{u}` or
+{forward_lean}`fun (Λ : Type u) [Ring Λ] => ModuleCat.{u} Λ`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.AffineEtale.nisnevichTopology S`: the topology on `S.AffineEtale`
-  induced by `Spec` from the small Nisnevich topology.
-* `AlgebraicGeometry.Scheme.AffineEtale.nisnevichSheafEquiv`: sheaves on the affine Nisnevich site
-  are equivalent to sheaves on the small Nisnevich site.
-* `AlgebraicGeometry.Scheme.AffineEtale.mem_nisnevichTopology_iff`,
-  `AlgebraicGeometry.Scheme.AffineEtale.ofArrows_mem_nisnevichTopology_iff`: covering sieves of
-  the affine Nisnevich topology.
-* `AlgebraicGeometry.Scheme.AffineEtale.hasSheafify_nisnevichTopology`: sheafification on the
-  affine Nisnevich site, for a concrete category `A` whose forgetful functor preserves limits and
-  filtered colimits and reflects isomorphisms.
-* `AlgebraicGeometry.Scheme.hasSheafify_smallNisnevichTopology`: sheafification on the small
-  Nisnevich site, for any `A` with limits in which presheaves on the affine Nisnevich site can be
-  sheafified.
-* `AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallNisnevichTopology`: sheaves on the
-  small Nisnevich site with values in a Grothendieck abelian category, in which presheaves on the
-  affine Nisnevich site can be sheafified, form a Grothendieck abelian category, by
-  `CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify`
-  (`TauCeti.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf`).
+* {forward_lean}`AlgebraicGeometry.Scheme.AffineEtale.nisnevichTopology S`: the topology on
+  {name}`AlgebraicGeometry.Scheme.AffineEtale` of $`S` induced by $`\operatorname{Spec}` from the
+  small Nisnevich topology.
+* {forward}`AlgebraicGeometry.Scheme.AffineEtale.nisnevichSheafEquiv`: sheaves on the affine
+  Nisnevich site are equivalent to sheaves on the small Nisnevich site.
+* {forward}`AlgebraicGeometry.Scheme.AffineEtale.mem_nisnevichTopology_iff`,
+  {forward}`AlgebraicGeometry.Scheme.AffineEtale.ofArrows_mem_nisnevichTopology_iff`: covering
+  sieves of the affine Nisnevich topology.
+* {forward}`AlgebraicGeometry.Scheme.AffineEtale.hasSheafify_nisnevichTopology`: sheafification on
+  the affine Nisnevich site, for a concrete category $`A` whose forgetful functor preserves limits
+  and filtered colimits and reflects isomorphisms.
+* {forward}`AlgebraicGeometry.Scheme.hasSheafify_smallNisnevichTopology`: sheafification on the
+  small Nisnevich site, for any $`A` with limits in which presheaves on the affine Nisnevich site
+  can be sheafified.
+* {forward}`AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallNisnevichTopology`: sheaves on
+  the small Nisnevich site with values in a Grothendieck abelian category, in which presheaves on
+  the affine Nisnevich site can be sheafified, form a Grothendieck abelian category, by
+  {name}`CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify`
+  ({module}`TauCeti.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf`).
 -/
 
 public noncomputable section
@@ -58,8 +67,8 @@ variable {S : Scheme.{u}}
 
 namespace AffineEtale
 
-/-- Every étale `S`-scheme has a Nisnevich covering by affine étale `S`-schemes: the members of
-an affine open cover. -/
+/-- Every étale {lean}`S`-scheme has a Nisnevich covering by affine étale {lean}`S`-schemes: the
+members of an affine open cover. -/
 theorem exists_mem_smallNisnevichTopology (X : S.Etale) :
     ∃ (ι : Type u) (U : ι → S.AffineEtale) (f : ∀ i, (AffineEtale.Spec S).obj (U i) ⟶ X),
       Sieve.ofArrows _ f ∈ S.smallNisnevichTopology X := by
@@ -78,7 +87,7 @@ instance isCoverDense_smallNisnevichTopology :
     exact fun i ↦ Presieve.in_coverByImage _ (f i)
 
 variable (S) in
-/-- The topology on the small affine étale site induced by `Spec` from the small Nisnevich
+/-- The topology on the small affine étale site induced by {name}`Spec` from the small Nisnevich
 site. -/
 def nisnevichTopology : GrothendieckTopology S.AffineEtale :=
   (AffineEtale.Spec S).inducedTopology S.smallNisnevichTopology
@@ -89,7 +98,7 @@ theorem nisnevichTopology_def :
   (rfl)
 
 /-- A sieve is a covering sieve for the affine Nisnevich topology if and only if its image under
-`Spec` is a covering sieve for the small Nisnevich topology. -/
+{name}`Spec` is a covering sieve for the small Nisnevich topology. -/
 @[simp]
 theorem mem_nisnevichTopology_iff {X : S.AffineEtale} (R : Sieve X) :
     R ∈ nisnevichTopology S X ↔
@@ -97,9 +106,9 @@ theorem mem_nisnevichTopology_iff {X : S.AffineEtale} (R : Sieve X) :
         S.smallNisnevichTopology ((AffineEtale.Spec S).obj X) :=
   Functor.mem_inducedTopology_iff_of_isCoverDense _ _ R
 
-/-- The sieve generated by a family of morphisms of affine étale `S`-schemes is a covering sieve
-for the affine Nisnevich topology if and only if the underlying morphisms of schemes form a
-Nisnevich covering. It takes precedence over `mem_nisnevichTopology_iff` in `simp`. -/
+/-- The sieve generated by a family of morphisms of affine étale {lean}`S`-schemes is a covering
+sieve for the affine Nisnevich topology if and only if the underlying morphisms of schemes form a
+Nisnevich covering. It takes precedence over {name}`mem_nisnevichTopology_iff` in {tactic}`simp`. -/
 @[simp 1100]
 theorem ofArrows_mem_nisnevichTopology_iff {X : S.AffineEtale} {ι : Type*}
     {Y : ι → S.AffineEtale} (f : ∀ i, Y i ⟶ X) :

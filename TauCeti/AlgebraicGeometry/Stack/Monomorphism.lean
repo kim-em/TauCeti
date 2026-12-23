@@ -7,23 +7,28 @@ module
 
 public import TauCeti.AlgebraicGeometry.Stack.Inertia
 public import TauCeti.AlgebraicGeometry.Stack.Representable.Property
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomorphisms of stacks in groupoids
 
-A morphism `f : X ⟶ Y` of stacks in groupoids is a *monomorphism* if it is representable by
-algebraic spaces and its base change `T ×_Y X ⟶ T` along every morphism from a scheme is a
-monomorphism of algebraic spaces (Stacks, Definition 100.8.1). This is the representable property
-`RepresentableProperty` for the class of monomorphisms of presheaves on schemes.
+A morphism $`f : X \longrightarrow Y` of stacks in groupoids is a _monomorphism_ if it is
+representable by algebraic spaces and its base change $`T \times_Y X \longrightarrow T` along every
+morphism from a scheme is a monomorphism of algebraic spaces (Stacks, Definition 100.8.1). This is
+the representable property
+{forward_lean (ns := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism)}`RepresentableProperty`
+for the class of monomorphisms of presheaves on schemes.
 
 The main result is the comparison with the categorical notion of
-`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseFullyFaithful`: a morphism is a
-monomorphism exactly when it is representable by algebraic spaces and fully faithful on every
-fibre, equivalently when it is representable by algebraic spaces and its relative diagonal
-`X ⟶ X ×_Y X` is a fiberwise equivalence (Stacks, Lemma 100.8.4). This lets monomorphisms be
-recognised on fibre categories, where for instance the morphism `h_T ⟶ BG` attached to a
-nontrivial group `G` visibly fails to be one, while statements about monomorphisms of algebraic
-spaces apply to their base changes.
+{name}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseFullyFaithful`: a morphism is a
+monomorphism exactly when it is representable by algebraic spaces and fully faithful on every fibre,
+equivalently when it is representable by algebraic spaces and its relative diagonal
+$`X \longrightarrow X \times_Y X` is a fiberwise equivalence (Stacks, Lemma 100.8.4). This lets
+monomorphisms be recognised on fibre categories, where for instance the morphism
+$`h_T \longrightarrow BG` attached to a nontrivial group $`G` visibly fails to be one, while
+statements about monomorphisms of algebraic spaces apply to their base changes.
 
 Monomorphisms contain the fiberwise equivalences, are stable under base change and are injective on
 point sets, the square of relative diagonals along a monomorphism is 2-cartesian, and a morphism
@@ -33,24 +38,24 @@ monomorphism does not change automorphism groups of objects.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism`: monomorphisms of stacks in
-  groupoids.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.isMonomorphism_iff`: a monomorphism is a
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism`: monomorphisms of stacks
+  in groupoids.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.isMonomorphism_iff`: a monomorphism is a
   morphism representable by algebraic spaces which is fiberwise fully faithful.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.isMonomorphism_iff_isFiberwiseEquiv_diagonal`:
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.isMonomorphism_iff_isFiberwiseEquiv_diagonal`:
   a monomorphism is a morphism representable by algebraic spaces whose relative diagonal is a
   fiberwise equivalence.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.twoFiberProduct.isMonomorphism_fst`: monomorphisms
-  are stable under base change.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism.pointSetMap_injective`: a
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.twoFiberProduct.isMonomorphism_fst`:
+  monomorphisms are stable under base change.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism.pointSetMap_injective`: a
   monomorphism is injective on point sets.
-* `StackInGroupoids.Hom.IsMonomorphism.isFiberwiseEquiv_diagonalSquareLift`: for a monomorphism
-  `f : X ⟶ X'` and any `g : X' ⟶ Y`, the square of relative diagonals of `f ≫ g` and `g` is
-  2-cartesian.
-* `StackInGroupoids.Hom.IsMonomorphism.isFiberwiseEquiv_inertia_toTwoFiberProduct`: for a
-  monomorphism `f : X ⟶ Y`, the comparison `I_X ⟶ I_Y ×_Y X` of inertias is a fiberwise
-  equivalence.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.isMonomorphism_ofSheafMap_yoneda_map_iff`: a
+* {forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism.isFiberwiseEquiv_diagonalSquareLift)}`StackInGroupoids.Hom.IsMonomorphism.isFiberwiseEquiv_diagonalSquareLift`:
+  for a monomorphism $`f : X \longrightarrow X'` and any $`g : X' \longrightarrow Y`, the square of
+  relative diagonals of $`f \gg g` and $`g` is 2-cartesian.
+* {forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism.isFiberwiseEquiv_inertia_toTwoFiberProduct)}`StackInGroupoids.Hom.IsMonomorphism.isFiberwiseEquiv_inertia_toTwoFiberProduct`:
+  for a monomorphism $`f : X \longrightarrow Y`, the comparison
+  $`I_X \longrightarrow I_Y \times_Y X` of inertias is a fiberwise equivalence.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.isMonomorphism_ofSheafMap_yoneda_map_iff`: a
   morphism of schemes induces a monomorphism of represented stacks exactly when it is a
   monomorphism.
 
@@ -77,9 +82,10 @@ namespace Hom
 
 variable {X Y : StackInGroupoids.{u}}
 
-/-- A morphism `f : X ⟶ Y` of stacks in groupoids is a *monomorphism* if it is representable by
-algebraic spaces and its base change `T ×_Y X ⟶ T` along every morphism `h_T ⟶ Y` from a scheme
-is a monomorphism of algebraic spaces (Stacks, Definition 100.8.1). -/
+/-- A morphism $`f : X \longrightarrow Y` of stacks in groupoids is a _monomorphism_ if it is
+representable by algebraic spaces and its base change $`T \times_Y X \longrightarrow T` along every
+morphism $`h_T \longrightarrow Y` from a scheme is a monomorphism of algebraic spaces (Stacks,
+Definition 100.8.1). -/
 def IsMonomorphism (f : Hom X Y) : Prop :=
   RepresentableProperty (MorphismProperty.monomorphisms SchemePresheaf.{u}) f
 
@@ -131,18 +137,20 @@ theorem IsMonomorphism.pointSetMap_injective {f : Hom X Y} (hf : f.IsMonomorphis
     Function.Injective (SchPseudofunctor.pointSetMap f) :=
   hf.isFiberwiseFullyFaithful.pointSetMap_injective
 
-/-- **Inertia of a monomorphism.** For a monomorphism `f : X ⟶ Y` of stacks in groupoids, the
-comparison morphism `I_X ⟶ I_Y ×_Y X` from the inertia of `X` to the base change of the inertia of
-`Y` is a fiberwise equivalence (Stacks, Lemma 101.5.6). -/
+/-- *Inertia of a monomorphism.* For a monomorphism $`f : X \longrightarrow Y` of stacks in
+groupoids, the comparison morphism $`I_X \longrightarrow I_Y \times_Y X` from the inertia of
+{lean}`X` to the base change of the inertia of {lean}`Y` is a fiberwise equivalence (Stacks, Lemma
+101.5.6). -/
 theorem IsMonomorphism.isFiberwiseEquiv_inertia_toTwoFiberProduct {f : Hom X Y}
     (hf : f.IsMonomorphism) :
     IsFiberwiseEquiv (Y := twoFiberProduct (inertia.π Y) f) (inertia.toTwoFiberProduct f) :=
   hf.isFiberwiseFullyFaithful.isFiberwiseEquiv_inertia_toTwoFiberProduct
 
-/-- **The square of diagonals along a monomorphism is 2-cartesian.** For a monomorphism
-`f : X ⟶ X'` and any `g : X' ⟶ Y`, the square formed by the relative diagonals `X ⟶ X ×_Y X` and
-`X' ⟶ X' ×_Y X'` is 2-cartesian: the induced morphism `X ⟶ X' ×_{X' ×_Y X'} (X ×_Y X)` is a
-fiberwise equivalence (Stacks, Properties of Algebraic Stacks, Lemma 100.8.6). -/
+/-- *The square of diagonals along a monomorphism is 2-cartesian.* For a monomorphism
+$`f : X \longrightarrow X'` and any $`g : X' \longrightarrow Y`, the square formed by the relative
+diagonals $`X \longrightarrow X \times_Y X` and $`X' \longrightarrow X' \times_Y X'` is 2-cartesian:
+the induced morphism $`X \longrightarrow X' \times_{X' \times_Y X'} (X \times_Y X)` is a fiberwise
+equivalence (Stacks, Properties of Algebraic Stacks, Lemma 100.8.6). -/
 theorem IsMonomorphism.isFiberwiseEquiv_diagonalSquareLift {X' : StackInGroupoids.{u}}
     {f : Hom X X'} (hf : f.IsMonomorphism) (g : Hom X' Y) :
     IsFiberwiseEquiv
@@ -153,8 +161,8 @@ theorem IsMonomorphism.isFiberwiseEquiv_diagonalSquareLift {X' : StackInGroupoid
   hf.isFiberwiseFullyFaithful.isFiberwiseEquiv_diagonalSquareLift g
 
 /-- A morphism of stacks in groupoids is a monomorphism exactly when it is representable by
-algebraic spaces and its relative diagonal `X ⟶ X ×_Y X` is a fiberwise equivalence (Stacks,
-Lemma 100.8.4). -/
+algebraic spaces and its relative diagonal $`X \longrightarrow X \times_Y X` is a fiberwise
+equivalence (Stacks, Lemma 100.8.4). -/
 theorem isMonomorphism_iff_isFiberwiseEquiv_diagonal (f : Hom X Y) :
     f.IsMonomorphism ↔ IsRepresentableBySpaces f ∧
       IsFiberwiseEquiv (Y := twoFiberProduct f f)
@@ -179,16 +187,16 @@ namespace twoFiberProduct
 
 variable {X Y Z : StackInGroupoids.{u}} (f : Hom X Z) (g : Hom Y Z)
 
-/-- **Base change of a monomorphism.** The first projection `X ×_Z Y ⟶ X` of the 2-fibre product
-along a monomorphism `g` is a monomorphism. -/
+/-- *Base change of a monomorphism.* The first projection $`X \times_Z Y \longrightarrow X` of the
+2-fibre product along a monomorphism {lean}`g` is a monomorphism. -/
 theorem isMonomorphism_fst (hg : g.IsMonomorphism) :
     Hom.IsMonomorphism (X := twoFiberProduct f g) (Stack.twoFiberProduct.fst.{u + 1, u} f g) :=
   RepresentableProperty.baseChange hg f
 
 end twoFiberProduct
 
-/-- A morphism of schemes `t` induces a monomorphism of the represented stacks exactly when `t`
-is a monomorphism of schemes. -/
+/-- A morphism of schemes {lean}`t` induces a monomorphism of the represented stacks exactly when
+{lean}`t` is a monomorphism of schemes. -/
 theorem isMonomorphism_ofSheafMap_yoneda_map_iff {X Y : Scheme.{u}} (t : X ⟶ Y) :
     Hom.IsMonomorphism (ofSheafMap (Scheme.fppfTopology.yoneda.map t)) ↔ Mono t := by
   rw [Hom.isMonomorphism_iff, Hom.isFiberwiseFullyFaithful_ofSheafMap_iff,

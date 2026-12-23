@@ -11,59 +11,67 @@ public import TauCeti.AlgebraicTopology.AlexanderSpanier.Basic
 
 import all TauCeti.AlgebraicTopology.AlexanderSpanier.Basic
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product in Alexander–Spanier cohomology
 
-Let `X` be a topological space and `Λ` an algebra over a commutative ring `R`. The **cup product**
-of Alexander–Spanier cochains `φ : X^{p+1} → Λ` and `ψ : X^{q+1} → Λ` is
+Let $`X` be a topological space and $`\Lambda` an algebra over a commutative ring $`R`. The *cup
+product* of Alexander–Spanier cochains $`\varphi : X^{p+1} \to \Lambda` and
+$`\psi : X^{q+1} \to \Lambda` is
 
-`(φ ⌣ ψ)(x₀, …, x_{p+q}) = φ(x₀, …, x_p) · ψ(x_p, …, x_{p+q})`,
+$`(\varphi \smile \psi)(x_0, \ldots, x_{p+q}) = \varphi(x_0, \ldots, x_p) \cdot \psi(x_p, \ldots, x_{p+q})`,
 
-the value of `φ` on the front `p`-face times the value of `ψ` on the back `q`-face. If `φ` or `ψ`
-is locally zero then so is `φ ⌣ ψ`, since the faces of a tuple of points of an open set `U` are
-again tuples of points of `U`. So the cup product descends to an `R`-bilinear map of
-Alexander–Spanier cochains (`TauCeti.AlexanderSpanier.cup`), given on classes of functions by the
-displayed formula (`TauCeti.AlexanderSpanier.cup_cochainClass`). No sign enters, since the
-coefficients form a single algebra placed in degree `0`.
+the value of $`\varphi` on the front $`p`-face times the value of $`\psi` on the back $`q`-face. If
+$`\varphi` or $`\psi` is locally zero then so is $`\varphi \smile \psi`, since the faces of a tuple
+of points of an open set $`U` are again tuples of points of $`U`. So the cup product descends to an
+$`R`-bilinear map of Alexander–Spanier cochains ({forward}`TauCeti.AlexanderSpanier.cup`), given on
+classes of functions by the displayed formula
+({forward}`TauCeti.AlexanderSpanier.cup_cochainClass`). No sign enters, since the coefficients form
+a single algebra placed in degree $`0`.
 
 The cup product of cochains satisfies:
 
-* the **Leibniz rule** `δ(a ⌣ b) = δa ⌣ b + (-1)ᵖ a ⌣ δb` for `a` of degree `p`
-  (`TauCeti.AlexanderSpanier.d_cup`);
-* **associativity** (`TauCeti.AlexanderSpanier.cup_assoc`);
-* the **unit**: the class of the constant function `1`
-  (`TauCeti.AlexanderSpanier.oneCochain`) is a `0`-cocycle and a two-sided unit
-  (`TauCeti.AlexanderSpanier.d_oneCochain`, `TauCeti.AlexanderSpanier.oneCochain_cup`,
-  `TauCeti.AlexanderSpanier.cup_oneCochain`);
-* **naturality** under pullback along continuous maps
-  (`TauCeti.AlexanderSpanier.cochainComplexMap_f_cup`).
+* the *Leibniz rule* $`\delta(a \smile b) = \delta a \smile b + (-1)^p a \smile \delta b` for $`a`
+  of degree $`p` ({forward}`TauCeti.AlexanderSpanier.d_cup`);
+* *associativity* ({forward}`TauCeti.AlexanderSpanier.cup_assoc`);
+* the *unit*: the class of the constant function $`1`
+  ({forward}`TauCeti.AlexanderSpanier.oneCochain`) is a $`0`-cocycle and a two-sided unit
+  ({forward}`TauCeti.AlexanderSpanier.d_oneCochain`,
+  {forward}`TauCeti.AlexanderSpanier.oneCochain_cup`,
+  {forward}`TauCeti.AlexanderSpanier.cup_oneCochain`);
+* *naturality* under pullback along continuous maps
+  ({forward}`TauCeti.AlexanderSpanier.cochainComplexMap_f_cup`).
 
-By the Leibniz rule the cup product descends to an `R`-bilinear product
-`Hᵖ(X; Λ) × H^q(X; Λ) → H^{p+q}(X; Λ)` on Alexander–Spanier cohomology
-(`TauCeti.AlexanderSpanier.cohomologyCup`), an instance of the general product on the cohomology of
-cochain complexes of modules `TauCeti.CochainComplex.moduleCatHomologyMap₂`. It is computed on
-classes of cocycles by the cup product of representatives
-(`TauCeti.AlexanderSpanier.cohomologyCup_homologyπ`), is natural under continuous maps
-(`TauCeti.AlexanderSpanier.cohomologyMap_cohomologyCup`) and associative
-(`TauCeti.AlexanderSpanier.cohomologyCup_assoc`), with unit the class
-`TauCeti.AlexanderSpanier.cohomologyOne` of the constant function `1`, which corresponds to the
-constant locally constant function `1` under `H⁰(X; Λ) ≅ LocallyConstant X Λ`
-(`TauCeti.AlexanderSpanier.cohomologyZeroIso_hom_cohomologyOne`). So `H^*(X; Λ)` is a graded
-`R`-algebra, natural in `X`. For nonzero coefficients its unit is nonzero exactly when `X` is
-nonempty (`TauCeti.AlexanderSpanier.cohomologyOne_ne_zero_iff`).
+By the Leibniz rule the cup product descends to an $`R`-bilinear product
+$`H^p(X; \Lambda) \times H^q(X; \Lambda) \to H^{p+q}(X; \Lambda)` on Alexander–Spanier cohomology
+({forward}`TauCeti.AlexanderSpanier.cohomologyCup`), an instance of the general product on the
+cohomology of cochain complexes of modules {name}`TauCeti.CochainComplex.moduleCatHomologyMap₂`. It
+is computed on classes of cocycles by the cup product of representatives
+({forward}`TauCeti.AlexanderSpanier.cohomologyCup_homologyπ`), is natural under continuous maps
+({forward}`TauCeti.AlexanderSpanier.cohomologyMap_cohomologyCup`) and associative
+({forward}`TauCeti.AlexanderSpanier.cohomologyCup_assoc`), with unit the class
+{forward}`TauCeti.AlexanderSpanier.cohomologyOne` of the constant function $`1`, which corresponds
+to the constant locally constant function $`1` under
+$`H^0(X; \Lambda) \cong \operatorname{LocallyConstant}(X, \Lambda)`
+({forward}`TauCeti.AlexanderSpanier.cohomologyZeroIso_hom_cohomologyOne`). So $`H^*(X; \Lambda)` is
+a graded $`R`-algebra, natural in $`X`. For nonzero coefficients its unit is nonzero exactly when
+$`X` is nonempty ({forward}`TauCeti.AlexanderSpanier.cohomologyOne_ne_zero_iff`).
 
 The Leibniz rule is the same identity between front and back faces as for the cup product of Čech
-cochains (`TauCeti.CategoryTheory.d_cechCup`), here for functions on tuples of points rather than
-for sections over intersections of a cover; both are instances of
-`Fin.sum_neg_one_pow_zsmul_mul_succAbove`.
+cochains
+({name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cup.Basic")}`TauCeti.CategoryTheory.d_cechCup`),
+here for functions on tuples of points rather than for sections over intersections of a cover; both
+are instances of {name}`Fin.sum_neg_one_pow_zsmul_mul_succAbove`.
 
-The relative cup product `Hᵖ(X; Λ) × H^q(X, A; Λ) → H^{p+q}(X, A; Λ)` is in
-`TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Relative`.
+The relative cup product $`H^p(X; \Lambda) \times H^q(X, A; \Lambda) \to H^{p+q}(X, A; \Lambda)` is
+in {module -checked}`TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Relative`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.5.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.5.
 -/
 
 public section
@@ -84,7 +92,8 @@ section Cochain
 variable (p q n : ℕ) (h : p + q = n)
 
 variable (R X Λ) in
-/-- The cup product of functions on tuples: `φ(x₀, …, x_p) · ψ(x_p, …, x_n)`. -/
+/-- The cup product of functions on tuples:
+$`\varphi(x_0, \ldots, x_p) \cdot \psi(x_p, \ldots, x_n)`. -/
 private def cupFun :
     ((Fin (p + 1) → X) → Λ) →ₗ[R] ((Fin (q + 1) → X) → Λ) →ₗ[R] (Fin (n + 1) → X) → Λ :=
   LinearMap.mk₂ R
@@ -124,9 +133,11 @@ private lemma locallyZero_le_ker_flip_cupFun :
   exact ⟨U, hU, fun y hy ↦ by rw [cupFun_apply, hψU (y ∘ _) fun i ↦ hy _, mul_zero]⟩
 
 variable (R X Λ) in
-/-- The **cup product** of Alexander–Spanier cochains: for cochains of degrees `p` and `q` with
-`p + q = n`, the class of `(x₀, …, xₙ) ↦ φ(x₀, …, x_p) · ψ(x_p, …, xₙ)`, the value of `φ` on the
-front `p`-face times the value of `ψ` on the back `q`-face (`cup_cochainClass`). -/
+/-- The *cup product* of Alexander–Spanier cochains: for cochains of degrees {lean}`p` and {lean}`q`
+with $`p + q = n`, the class of
+$`(x_0, \ldots, x_n) \mapsto \varphi(x_0, \ldots, x_p) \cdot \psi(x_p, \ldots, x_n)`, the value of
+$`\varphi` on the front {lean}`p`-face times the value of $`\psi` on the back {lean}`q`-face
+({forward}`cup_cochainClass`). -/
 def cup :
     (cochainComplex R X Λ).X p →ₗ[R] (cochainComplex R X Λ).X q →ₗ[R]
       (cochainComplex R X Λ).X n :=
@@ -135,8 +146,8 @@ def cup :
 
 variable {p q n}
 
-/-- The cup product of the classes of `φ` and `ψ` is the class of
-`(x₀, …, xₙ) ↦ φ(x₀, …, x_p) · ψ(x_p, …, xₙ)`. -/
+/-- The cup product of the classes of {lean}`φ` and {lean}`ψ` is the class of
+$`(x_0, \ldots, x_n) \mapsto \varphi(x_0, \ldots, x_p) \cdot \psi(x_p, \ldots, x_n)`. -/
 @[simp]
 theorem cup_cochainClass (φ : (Fin (p + 1) → X) → Λ) (ψ : (Fin (q + 1) → X) → Λ) :
     cup R X Λ p q n h (cochainClass R X Λ p φ) (cochainClass R X Λ q ψ) =
@@ -152,8 +163,9 @@ private lemma apply_comp_eq_of_val {m k : ℕ} (φ : (Fin (m + 1) → X) → Λ)
     φ (y ∘ σ) = φ (y ∘ σ') := by
   rw [show σ = σ' from funext fun i ↦ Fin.ext (h i)]
 
-/-- The **Leibniz rule** for the Alexander–Spanier cup product:
-`δ(a ⌣ b) = δa ⌣ b + (-1) ^ p a ⌣ δb` for a cochain `a` of degree `p`. -/
+/-- The *Leibniz rule* for the Alexander–Spanier cup product:
+$`\delta(a \smile b) = \delta a \smile b + (-1)^p a \smile \delta b` for a cochain {lean}`a` of
+degree {lean}`p`. -/
 theorem d_cup (a : (cochainComplex R X Λ).X p) (b : (cochainComplex R X Λ).X q) :
     ((cochainComplex R X Λ).d n (n + 1)).hom (cup R X Λ p q n h a b) =
       cup R X Λ (p + 1) q (n + 1) (by omega) (((cochainComplex R X Λ).d p (p + 1)).hom a) b +
@@ -167,7 +179,7 @@ theorem d_cup (a : (cochainComplex R X Λ).X p) (b : (cochainComplex R X Λ).X q
   funext y
   exact Fin.sum_neg_one_pow_zsmul_mul_succAbove (fun σ ↦ φ (y ∘ σ)) (fun σ ↦ ψ (y ∘ σ))
 
-/-- **Associativity** of the Alexander–Spanier cup product, at the level of cochains. -/
+/-- *Associativity* of the Alexander–Spanier cup product, at the level of cochains. -/
 theorem cup_assoc {r m l : ℕ} (h₁ : p + q = m) (h₂ : m + r = n) (h₃ : q + r = l)
     (h₄ : p + l = n) (a : (cochainComplex R X Λ).X p) (b : (cochainComplex R X Λ).X q)
     (c : (cochainComplex R X Λ).X r) :
@@ -185,12 +197,12 @@ theorem cup_assoc {r m l : ℕ} (h₁ : p + q = m) (h₂ : m + r = n) (h₃ : q 
       (apply_comp_eq_of_val _ y fun i ↦ by grind)
 
 variable (R X Λ) in
-/-- The **unit cochain**: the class of the constant function `1` on points. -/
+/-- The *unit cochain*: the class of the constant function $`1` on points. -/
 def oneCochain : (cochainComplex R X Λ).X 0 :=
   cochainClass R X Λ 0 1
 
 variable (R X Λ) in
-/-- The unit cochain is the class of the constant function `1`. -/
+/-- The unit cochain is the class of the constant function $`1`. -/
 theorem oneCochain_def : oneCochain R X Λ = cochainClass R X Λ 0 1 :=
   (rfl)
 
@@ -223,7 +235,7 @@ theorem cup_oneCochain (a : (cochainComplex R X Λ).X p) :
   rw [Pi.one_apply, mul_one]
   exact apply_comp_eq_of_val _ y fun i ↦ by simp
 
-/-- **Naturality** of the cup product of cochains: pulling back along a continuous map `f`
+/-- *Naturality* of the cup product of cochains: pulling back along a continuous map {lean}`f`
 commutes with the cup product. -/
 @[simp]
 theorem cochainComplexMap_f_cup {Y : Type u} [TopologicalSpace Y] (f : C(Y, X))
@@ -247,8 +259,9 @@ end Cochain
 section Cohomology
 
 variable (R X Λ) in
-/-- The **cup product in Alexander–Spanier cohomology** `Hᵖ(X; Λ) × H^q(X; Λ) → Hⁿ(X; Λ)`, for
-`p + q = n`: the class of the cup product of representing cocycles (`cohomologyCup_homologyπ`). -/
+/-- The *cup product in Alexander–Spanier cohomology*
+$`H^p(X; \Lambda) \times H^q(X; \Lambda) \to H^n(X; \Lambda)`, for $`p + q = n`: the class of the
+cup product of representing cocycles ({forward}`cohomologyCup_homologyπ`). -/
 def cohomologyCup (p q n : ℕ) (h : p + q = n) :
     cohomology R X Λ p →ₗ[R] cohomology R X Λ q →ₗ[R] cohomology R X Λ n :=
   TauCeti.CochainComplex.moduleCatHomologyMap₂ (cup R X Λ) (fun _ _ _ h a b ↦ d_cup h a b) p q n h
@@ -272,8 +285,8 @@ theorem cohomologyCup_homologyπ {p q n : ℕ} (h : p + q = n)
           p q n h a b) :=
   TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ _ _ p q n h a b
 
-/-- **Naturality** of the cup product in Alexander–Spanier cohomology: the map induced by a
-continuous map `f` is multiplicative. -/
+/-- *Naturality* of the cup product in Alexander–Spanier cohomology: the map induced by a
+continuous map {lean}`f` is multiplicative. -/
 @[simp]
 theorem cohomologyMap_cohomologyCup {Y : Type u} [TopologicalSpace Y] (f : C(Y, X))
     {p q n : ℕ} (h : p + q = n) (α : cohomology R X Λ p) (β : cohomology R X Λ q) :
@@ -283,7 +296,7 @@ theorem cohomologyMap_cohomologyCup {Y : Type u} [TopologicalSpace Y] (f : C(Y, 
   TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂ _ _ _ _ _ _ _
     (fun _ _ _ h a b ↦ cochainComplexMap_f_cup h f a b) p q n h α β
 
-/-- **Associativity** of the cup product in Alexander–Spanier cohomology. -/
+/-- *Associativity* of the cup product in Alexander–Spanier cohomology. -/
 theorem cohomologyCup_assoc {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m + r = n)
     (h₃ : q + r = l) (h₄ : p + l = n) (α : cohomology R X Λ p) (β : cohomology R X Λ q)
     (γ : cohomology R X Λ r) :
@@ -293,7 +306,8 @@ theorem cohomologyCup_assoc {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m + r
     (cup_assoc h₁ h₂ h₃ h₄) α β γ
 
 variable (R X Λ) in
-/-- The **unit class** `1 ∈ H⁰(X; Λ)`: the class of the unit cocycle, the constant function `1`. -/
+/-- The *unit class* $`1 \in H^0(X; \Lambda)`: the class of the unit cocycle, the constant function
+$`1`. -/
 def cohomologyOne : cohomology R X Λ 0 :=
   ((cochainComplex R X Λ).homologyπ 0).hom
     ((cochainComplex R X Λ).moduleCatCyclesMk (oneCochain R X Λ) 1 (by simp) d_oneCochain)
@@ -304,8 +318,8 @@ theorem cohomologyOne_def :
       ((cochainComplex R X Λ).moduleCatCyclesMk (oneCochain R X Λ) 1 (by simp) d_oneCochain) :=
   (rfl)
 
-/-- Under the identification `H⁰(X; Λ) ≅ LocallyConstant X Λ`, the unit class is the constant
-function `1`. -/
+/-- Under the identification $`H^0(X; \Lambda) \cong \operatorname{LocallyConstant}(X, \Lambda)`,
+the unit class is the constant function $`1`. -/
 @[simp]
 theorem cohomologyZeroIso_hom_cohomologyOne :
     (cohomologyZeroIso R X Λ).hom.hom (cohomologyOne R X Λ) = 1 := by
@@ -314,15 +328,15 @@ theorem cohomologyZeroIso_hom_cohomologyOne :
     d_oneCochain
   exact cohomologyZeroIso_hom_homologyπ_apply (φ := 1) h x
 
-/-- Under the identification `H⁰(X; Λ) ≅ LocallyConstant X Λ`, the constant function `1` is the
-unit class. -/
+/-- Under the identification $`H^0(X; \Lambda) \cong \operatorname{LocallyConstant}(X, \Lambda)`,
+the constant function $`1` is the unit class. -/
 @[simp]
 theorem cohomologyZeroIso_inv_one :
     (cohomologyZeroIso R X Λ).inv.hom 1 = cohomologyOne R X Λ := by
   rw [← cohomologyZeroIso_hom_cohomologyOne (R := R), Iso.hom_inv_id_apply]
 
-/-- For nonzero coefficients, the unit class of `H⁰(X; Λ)` is nonzero exactly when `X` is
-nonempty: it is the constant function `1`, which vanishes only on the empty space. -/
+/-- For nonzero coefficients, the unit class of $`H^0(X; \Lambda)` is nonzero exactly when {name}`X`
+is nonempty: it is the constant function $`1`, which vanishes only on the empty space. -/
 theorem cohomologyOne_ne_zero_iff [Nontrivial Λ] : cohomologyOne R X Λ ≠ 0 ↔ Nonempty X := by
   have h : cohomologyOne R X Λ = 0 ↔ (1 : LocallyConstant X Λ) = 0 := by
     rw [← cohomologyZeroIso_hom_cohomologyOne (R := R),

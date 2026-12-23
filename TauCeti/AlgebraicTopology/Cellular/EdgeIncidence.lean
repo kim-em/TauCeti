@@ -7,36 +7,41 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.LocalDegree
 public import TauCeti.AlgebraicTopology.Singular.IntervalGenerator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Incidence numbers of `1`-cells
+# Incidence numbers of $`1`-cells
 
-The boundary sphere of a `1`-cell `j` is `S⁰ = {-e₀, e₀}`, and the standard generator of its reduced
-homology is `[-e₀] - [e₀]` (`TauCeti.reducedSingularHomologyTopCatSphereIso_zero_inv_ι`). Hence
-the cellular boundary of `j` is the difference of the `0`-cells at the two endpoints of its
-attaching map: the incidence coefficient of a `0`-cell `i` is `1` if the endpoint `-e₀` is the
-point of `i`, minus `1` if the endpoint `e₀` is (`TauCeti.cellularIncidence_zero`).
+The boundary sphere of a $`1`-cell $`j` is $`S^0 = \{-e_0, e_0\}`, and the standard generator of its
+reduced homology is $`[-e_0] - [e_0]`
+({name}`TauCeti.reducedSingularHomologyTopCatSphereIso_zero_inv_ι`). Hence the cellular boundary of
+$`j` is the difference of the $`0`-cells at the two endpoints of its attaching map: the incidence
+coefficient of a $`0`-cell $`i` is $`1` if the endpoint $`-e_0` is the point of $`i`, minus $`1` if
+the endpoint $`e_0` is ({forward}`TauCeti.cellularIncidence_zero`).
 
-If the attaching map of `j` is injective, its two endpoints are distinct, so every `0`-cell in the
-frontier of `j` has incidence number `1` or `-1`
-(`TauCeti.isUnit_cellularIncidence_zero_of_injective`). This is the case of `0`-dimensional faces
-left out of `TauCeti.isUnit_cellularIncidence_of_injective`, where the boundary sphere is
-connected. At the other extreme, if the complex has a single `0`-cell, both endpoints lie at it and
-every incidence number of a `1`-cell vanishes
-(`TauCeti.cellularIncidence_zero_eq_zero_of_subsingleton`).
+If the attaching map of $`j` is injective, its two endpoints are distinct, so every $`0`-cell in the
+frontier of $`j` has incidence number $`1` or $`-1`
+({forward}`TauCeti.isUnit_cellularIncidence_zero_of_injective`). This is the case of
+$`0`-dimensional faces left out of
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.Regular")}`TauCeti.isUnit_cellularIncidence_of_injective`,
+where the boundary sphere is connected. At the other extreme, if the complex has a single $`0`-cell,
+both endpoints lie at it and every incidence number of a $`1`-cell vanishes
+({forward}`TauCeti.cellularIncidence_zero_eq_zero_of_subsingleton`).
 
 ## Main results
 
-* `TauCeti.cellularIncidence_zero`: the incidence numbers of a `1`-cell are differences of
+* {forward}`TauCeti.cellularIncidence_zero`: the incidence numbers of a $`1`-cell are differences of
   endpoint indicators.
-* `TauCeti.isUnit_cellularIncidence_zero_of_injective`: injective attaching maps of `1`-cells have
-  unit incidence numbers.
-* `TauCeti.cellularIncidence_zero_eq_zero_of_subsingleton`: in a CW complex with a single
-  `0`-cell, every incidence number of a `1`-cell vanishes.
+* {forward}`TauCeti.isUnit_cellularIncidence_zero_of_injective`: injective attaching maps of
+  $`1`-cells have unit incidence numbers.
+* {forward}`TauCeti.cellularIncidence_zero_eq_zero_of_subsingleton`: in a CW complex with a single
+  $`0`-cell, every incidence number of a $`1`-cell vanishes.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, the cellular boundary formula in degree one.
 -/
 
@@ -56,9 +61,10 @@ variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X}
 variable (R : Type w) [Ring R]
 
 open scoped Classical in
-/-- **The incidence numbers of a `1`-cell.** The incidence coefficient of a `0`-cell `i` in the
-cellular boundary of a `1`-cell `j` counts the endpoint `-e₀` of the attaching map of `j` with
-sign `+1` and the endpoint `e₀` with sign `-1`, whenever it is the point of `i`. -/
+/-- *The incidence numbers of a $`1`-cell.* The incidence coefficient of a $`0`-cell {lean}`i` in
+the cellular boundary of a $`1`-cell {lean}`j` counts the endpoint $`-e_0` of the attaching map of
+{lean}`j` with sign $`+1` and the endpoint $`e_0` with sign $`-1`, whenever it is the point of
+{lean}`i`. -/
 theorem cellularIncidence_zero (i : cell C 0) (j : cell C 1) :
     cellularIncidence C R 0 i j =
       (if ((cellAttachingMap j sphereMinus : skeletonObj C 1) : X) ∈ openCell 0 i then 1 else 0) -
@@ -112,9 +118,9 @@ theorem cellularIncidence_zero (i : cell C 0) (j : cell C 1) :
   erw [hval]
   split_ifs <;> simp [hL]
 
-/-- **Injective attaching maps of `1`-cells have unit incidence numbers.** If the attaching map
-of a `1`-cell `j` is injective, then every `0`-cell in the frontier of `j` has incidence number
-`1` or `-1` in the cellular boundary of `j`; in particular it is a unit. -/
+/-- *Injective attaching maps of $`1`-cells have unit incidence numbers.* If the attaching map of a
+$`1`-cell {lean}`j` is injective, then every $`0`-cell in the frontier of {lean}`j` has incidence
+number $`1` or $`-1` in the cellular boundary of {lean}`j`; in particular it is a unit. -/
 theorem isUnit_cellularIncidence_zero_of_injective {i : cell C 0} {j : cell C 1}
     (hinj : Function.Injective (cellAttachingMap j))
     (hi : openCell 0 i ⊆ cellFrontier 1 j) :
@@ -136,9 +142,9 @@ theorem isUnit_cellularIncidence_zero_of_injective {i : cell C 0} {j : cell C 1}
   · simp [sphereMinus_ne_spherePlus.symm]
   · simp [sphereMinus_ne_spherePlus]
 
-/-- **A single `0`-cell kills the incidence numbers of `1`-cells.** If a CW complex has a single
-`0`-cell `i`, both endpoints of the attaching map of a `1`-cell `j` lie at it, so the incidence
-number of `i` in the cellular boundary of `j` is `1 - 1 = 0`. -/
+/-- *A single $`0`-cell kills the incidence numbers of $`1`-cells.* If a CW complex has a single
+$`0`-cell {lean}`i`, both endpoints of the attaching map of a $`1`-cell {lean}`j` lie at it, so the
+incidence number of {lean}`i` in the cellular boundary of {lean}`j` is $`1 - 1 = 0`. -/
 theorem cellularIncidence_zero_eq_zero_of_subsingleton {C : Set X} [CWComplex C]
     [Subsingleton (cell C 0)] (i : cell C 0) (j : cell C 1) :
     cellularIncidence C R 0 i j = 0 := by

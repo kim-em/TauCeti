@@ -8,36 +8,50 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Basic
 public import Mathlib.Algebra.GCDMonoid.Finset
 import TauCeti.LinearAlgebra.Span.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The content and primitive part of a Weil divisor
 
-The **content** of a Weil divisor `D = Σᵢ nᵢ xᵢ` is the nonnegative greatest common divisor
-`m = gcd(nᵢ)` of its coefficients, and its **primitive part** is the divisor
-`D_ind = Σᵢ (nᵢ / m) xᵢ`, so that `D = m • D_ind`. The terminology follows Mathlib's
-`Polynomial.content` and `Polynomial.primPart` for the coefficients of a polynomial.
+The *content* of a Weil divisor $`D = \Sigma_i n_i x_i` is the nonnegative greatest common divisor
+$`m = \gcd(n_i)` of its coefficients, and its *primitive part* is the divisor
+$`D_{\mathrm{ind}} = \Sigma_i (n_i / m) x_i`, so that $`D = m \cdot D_{\mathrm{ind}}`. The
+terminology follows Mathlib's
+{name (scope := "Mathlib.RingTheory.Polynomial.Content")}`Polynomial.content` and
+{name (scope := "Mathlib.RingTheory.Polynomial.Content")}`Polynomial.primPart` for the coefficients
+of a polynomial.
 
-For a divisor of fiber type on a surface, written `F = Σᵢ nᵢ Cᵢ`, the content is the multiplicity
-of the fiber and the primitive part is the indecomposable fiber `F_ind`: a fiber of a genus-one
-fibration is a multiple fiber exactly when its content exceeds one. The primitive part is
-different from the reduced divisor `Σᵢ xᵢ` with coefficient one on the support, which is
-`WeilDivisor.ofFinset D.support`: the primitive part of a Kodaira fiber of type `I₀*` has
-content one, but its central component has coefficient two.
+For a divisor of fiber type on a surface, written $`F = \Sigma_i n_i C_i`, the content is the
+multiplicity of the fiber and the primitive part is the indecomposable fiber $`F_{\mathrm{ind}}`: a
+fiber of a genus-one fibration is a multiple fiber exactly when its content exceeds one. The
+primitive part is different from the reduced divisor $`\Sigma_i x_i` with coefficient one on the
+support, which is
+{name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.FiniteSum")}`TauCeti.AlgebraicGeometry.WeilDivisor.ofFinset`
+applied to the support of $`D`: the primitive part of a Kodaira fiber of type $`I_0^*` has content
+one, but its central component has coefficient two.
 
 ## Main declarations
 
-* `WeilDivisor.content D`: the nonnegative gcd of the coefficients, zero exactly for `D = 0`
-  (`WeilDivisor.content_eq_zero_iff`).
-* `WeilDivisor.primPart D`: the coefficients divided by the content, so that
-  `D.content • D.primPart = D` (`WeilDivisor.content_smul_primPart`). The primitive part has the
-  same support as `D` and has content one when `D` is nonzero (`WeilDivisor.content_primPart`).
-* `WeilDivisor.primPart_zsmul`: positive multiples have the same primitive part.
-* `WeilDivisor.exists_eq_zsmul_primPart`: a divisor whose coefficients are proportional to those of
-  a nonzero divisor `D` is an integer multiple of `D.primPart`.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor.content D`: the
+  nonnegative gcd of the coefficients, zero exactly for $`D = 0`
+  ({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.content_eq_zero_iff)}`WeilDivisor.content_eq_zero_iff`).
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor.primPart D`: the
+  coefficients divided by the content, so that
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`(D : WeilDivisor X).content • D.primPart = D`
+  ({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.content_smul_primPart)}`WeilDivisor.content_smul_primPart`).
+  The primitive part has the same support as $`D` and has content one when $`D` is nonzero
+  ({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.content_primPart)}`WeilDivisor.content_primPart`).
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.primPart_zsmul)}`WeilDivisor.primPart_zsmul`:
+  positive multiples have the same primitive part.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.exists_eq_zsmul_primPart)}`WeilDivisor.exists_eq_zsmul_primPart`:
+  a divisor whose coefficients are proportional to those of a nonzero divisor $`D` is an integer
+  multiple of {forward_lean (ns := TauCeti.AlgebraicGeometry)}`(D : WeilDivisor X).primPart`.
 
 ## References
 
-* M. Schröer, *There is no Enriques surface over the integers*, Ann. of Math. 197 (2023), §3:
+* M. Schröer, _There is no Enriques surface over the integers_, Ann. of Math. 197 (2023), §3:
   the multiplicity and the indecomposable divisor of a divisor of fiber type.
 -/
 
@@ -49,7 +63,7 @@ variable {X : Type*}
 
 noncomputable section
 
-/-- The **content** of a Weil divisor: the nonnegative greatest common divisor of its
+/-- The *content* of a Weil divisor: the nonnegative greatest common divisor of its
 coefficients. For a divisor of fiber type on a surface it is the multiplicity of the fiber. -/
 def content (D : WeilDivisor X) : ℤ :=
   D.support.gcd D
@@ -111,7 +125,7 @@ theorem content_zero : (0 : WeilDivisor X).content = 0 :=
 theorem content_pos {D : WeilDivisor X} (hD : D ≠ 0) : 0 < D.content :=
   (content_nonneg D).lt_of_ne' (mt content_eq_zero_iff.mp hD)
 
-/-- The content of an integer multiple `n • D` is `|n|` times the content of `D`. -/
+/-- The content of an integer multiple $`n \cdot D` is $`|n|` times the content of {lean}`D`. -/
 @[simp]
 theorem content_zsmul (n : ℤ) (D : WeilDivisor X) : (n • D).content = |n| * D.content := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -120,13 +134,13 @@ theorem content_zsmul (n : ℤ) (D : WeilDivisor X) : (n • D).content = |n| * 
     ← Finset.gcd_mul_left]
   exact Finset.gcd_congr rfl fun x _ ↦ by simp
 
-/-- The **primitive part** of a Weil divisor: its coefficients divided by its content. For a
+/-- The *primitive part* of a Weil divisor: its coefficients divided by its content. For a
 divisor of fiber type on a surface it is the indecomposable fiber. The primitive part of the zero
 divisor is zero. -/
 def primPart (D : WeilDivisor X) : WeilDivisor X :=
   Finsupp.mapRange (· / D.content) (Int.zero_ediv _) D
 
-/-- The coefficients of the primitive part are those of `D` divided by its content. -/
+/-- The coefficients of the primitive part are those of {lean}`D` divided by its content. -/
 @[simp]
 theorem primPart_apply (D : WeilDivisor X) (x : X) : D.primPart x = D x / D.content :=
   (rfl)
@@ -177,9 +191,9 @@ theorem primPart_zsmul {n : ℤ} (hn : 0 < n) (D : WeilDivisor X) : (n • D).pr
     simp only [primPart_apply, smul_apply, smul_eq_mul, content_zsmul, abs_of_pos hn]
     exact Int.mul_ediv_mul_of_pos _ _ hn
 
-/-- **Uniqueness of the content and the primitive part.** A Weil divisor `D` is a positive multiple
-`m • E` of a divisor `E` with content one exactly when `m` is the content of `D` and `E` is its
-primitive part. -/
+/-- *Uniqueness of the content and the primitive part.* A Weil divisor {lean}`D` is a positive
+multiple $`m \cdot E` of a divisor {lean}`E` with content one exactly when {lean}`m` is the content
+of {lean}`D` and {lean}`E` is its primitive part. -/
 theorem eq_zsmul_iff_eq_content_and_eq_primPart {D E : WeilDivisor X} {m : ℤ} (hm : 0 < m)
     (hE : E.content = 1) : D = m • E ↔ m = D.content ∧ E = D.primPart := by
   refine ⟨?_, fun ⟨hmD, hED⟩ ↦ by rw [hmD, hED, content_smul_primPart]⟩
@@ -188,10 +202,10 @@ theorem eq_zsmul_iff_eq_content_and_eq_primPart {D E : WeilDivisor X} {m : ℤ} 
     primPart_eq_self_of_content_eq_one hE]
   exact ⟨rfl, rfl⟩
 
-/-- **Vectors proportional to a nonzero divisor.** A vector `c` on the support of a nonzero
-divisor `D` is proportional to the coefficients of `D`, that is `D y * c x = D x * c y` for all
-`x` and `y`, exactly when it is an integer multiple of the restriction of the primitive part
-of `D`. -/
+/-- *Vectors proportional to a nonzero divisor.* A vector {lean}`c` on the support of a nonzero
+divisor {lean}`D` is proportional to the coefficients of {lean}`D`, that is
+$`D(y) \cdot c(x) = D(x) \cdot c(y)` for all $`x` and $`y`, exactly when it is an integer multiple
+of the restriction of the primitive part of {lean}`D`. -/
 theorem forall_mul_eq_iff_mem_span_primPart {D : WeilDivisor X} (hD : D ≠ 0)
     (c : D.support → ℤ) :
     (∀ x y : D.support, D y * c x = D x * c y) ↔
@@ -201,9 +215,9 @@ theorem forall_mul_eq_iff_mem_span_primPart {D : WeilDivisor X} (hD : D ≠ 0)
     forall_mul_eq_iff_mem_span_div_gcd (fun x : D.support ↦ D x)
       ⟨⟨x₀, hx₀⟩, Finsupp.mem_support_iff.mp hx₀⟩ c
 
-/-- **Divisors proportional to a nonzero divisor.** If the coefficients of `E` are proportional to
-those of a nonzero divisor `D`, that is `D y * E x = D x * E y` for all `x` and `y`, then `E` is an
-integer multiple of the primitive part of `D`. -/
+/-- *Divisors proportional to a nonzero divisor.* If the coefficients of {lean}`E` are proportional
+to those of a nonzero divisor {lean}`D`, that is $`D(y) \cdot E(x) = D(x) \cdot E(y)` for all $`x`
+and $`y`, then {lean}`E` is an integer multiple of the primitive part of {lean}`D`. -/
 theorem exists_eq_zsmul_primPart {D E : WeilDivisor X} (hD : D ≠ 0)
     (h : ∀ x y, D y * E x = D x * E y) : ∃ t : ℤ, E = t • D.primPart := by
   obtain ⟨x₀, hx₀⟩ := Finsupp.support_nonempty_iff.mpr hD

@@ -7,20 +7,26 @@ module
 
 public import Mathlib.Data.Finsupp.Multiset
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective Weil divisors of fixed degree
 
-This file packages the fixed-degree part of the effective Weil-divisor monoid.  For a type of
-points `X`, the type `EffectiveDivisorOfDegree X d` consists of effective formal divisors of
-degree `d`.  It is equivalent to Mathlib's symmetric power `Sym X d`, by reading a multiset as
-its finitely supported multiplicity function and conversely reading an effective divisor by its
-natural-number coefficients.
+This file packages the fixed-degree part of the effective Weil-divisor monoid. For a type of points
+$`X`, the type
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.EffectiveDivisorOfDegree)}`EffectiveDivisorOfDegree X d`
+consists of effective formal divisors of degree $`d`. It is equivalent to Mathlib's symmetric power
+{forward_lean}`Sym X d`, by reading a multiset as its finitely supported multiplicity function and
+conversely reading an effective divisor by its natural-number coefficients.
 
-The scheme-level construction of `Symᵈ X` and of relative effective Cartier divisors is not
-attempted here.
+The scheme-level construction of $`\operatorname{Sym}^d X` and of relative effective Cartier
+divisors is not attempted here.
 
-This file is built from Tau Ceti's `WeilDivisor` API. No external mathematics is vendored.
+This file is built from Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.EffectiveDivisorOfDegree)}`WeilDivisor`
+API. No external mathematics is vendored.
 -/
 
 public section
@@ -35,7 +41,7 @@ variable {X Y : Type*}
 
 noncomputable section
 
-/-- The effective Weil divisors of degree `d`. -/
+/-- The effective Weil divisors of degree {lean}`d`. -/
 abbrev EffectiveDivisorOfDegree (X : Type*) (d : ℕ) : Type _ :=
   {D : WeilDivisor X // 0 ≤ D ∧ degree D = d}
 
@@ -45,7 +51,7 @@ namespace EffectiveDivisorOfDegree
 lemma ext {D E : EffectiveDivisorOfDegree X d} (h : (D : WeilDivisor X) = E) : D = E :=
   Subtype.ext h
 
-/-- The zero effective divisor, regarded as the unique effective divisor of degree `0`. -/
+/-- The zero effective divisor, regarded as the unique effective divisor of degree $`0`. -/
 abbrev zero (X : Type*) : EffectiveDivisorOfDegree X 0 :=
   ⟨0, le_rfl, map_zero degree⟩
 
@@ -60,7 +66,7 @@ protected def cast {d e : ℕ} (h : d = e) :
   toFun D := ⟨D, D.property.1, D.property.2.trans (by exact_mod_cast h)⟩
   invFun D := ⟨D, D.property.1, D.property.2.trans (by exact_mod_cast h.symm)⟩
 
-/-- Changing the degree index along `rfl` leaves a fixed-degree divisor unchanged. -/
+/-- Changing the degree index along {name}`rfl` leaves a fixed-degree divisor unchanged. -/
 @[simp]
 lemma cast_rfl (D : EffectiveDivisorOfDegree X d) :
     EffectiveDivisorOfDegree.cast rfl D = D :=
@@ -81,8 +87,8 @@ lemma coe_nonneg (D : EffectiveDivisorOfDegree X d) : 0 ≤ (D : WeilDivisor X) 
 lemma degree_eq (D : EffectiveDivisorOfDegree X d) : degree (D : WeilDivisor X) = d :=
   D.property.2
 
-/-- An effective divisor of degree `d` from finitely supported natural multiplicities whose
-total multiplicity is `d`. -/
+/-- An effective divisor of degree {lean}`d` from finitely supported natural multiplicities whose
+total multiplicity is {lean}`d`. -/
 abbrev ofFinsupp (m : X →₀ ℕ) (hm : m.sum (fun _ n => n) = d) :
     EffectiveDivisorOfDegree X d :=
   ⟨WeilDivisor.ofFinsupp m, ofFinsupp_nonneg m, by
@@ -116,7 +122,8 @@ lemma ofFinsupp_multiplicityFinsupp (D : EffectiveDivisorOfDegree X d) :
     WeilDivisor.ofFinsupp D.multiplicityFinsupp = (D : WeilDivisor X) := by
   rw [multiplicityFinsupp, ← nonnegEquivFinsupp_symm_apply, Equiv.symm_apply_apply]
 
-/-- The natural multiplicity function of a degree-`d` effective divisor has total mass `d`. -/
+/-- The natural multiplicity function of a degree-{lean}`d` effective divisor has total mass
+{lean}`d`. -/
 lemma sum_multiplicityFinsupp (D : EffectiveDivisorOfDegree X d) :
     D.multiplicityFinsupp.sum (fun _ n => n) = d := by
   have hcast :
@@ -141,7 +148,7 @@ lemma multiplicityFinsupp_ofFinsupp (m : X →₀ ℕ) (hm : m.sum (fun _ n => n
   simp only [multiplicityFinsupp_apply, WeilDivisor.coeff_ofFinsupp, Int.toNat_natCast]
 
 /-- Fixed-degree effective divisors are equivalently finitely supported natural multiplicities
-with total mass `d`. -/
+with total mass {lean}`d`. -/
 abbrev equivFinsupp :
     EffectiveDivisorOfDegree X d ≃ {m : X →₀ ℕ // m.sum (fun _ n => n) = d} where
   toFun D := ⟨D.multiplicityFinsupp, D.sum_multiplicityFinsupp⟩
@@ -163,7 +170,7 @@ lemma equivFinsupp_symm_apply (m : {m : X →₀ ℕ // m.sum (fun _ n => n) = d
 
 section Sym
 
-/-- The effective divisor associated to an unordered degree-`d` collection of points. -/
+/-- The effective divisor associated to an unordered degree-{lean}`d` collection of points. -/
 def ofSym (s : Sym X d) : EffectiveDivisorOfDegree X d :=
   letI := Classical.decEq X
   equivFinsupp.symm (Sym.equivNatSum X d s)
@@ -183,7 +190,7 @@ lemma coeff_ofSym (s : Sym X d) (x : X) :
   rw [coe_ofSym, WeilDivisor.coeff_ofFinsupp]
   exact_mod_cast Sym.coe_equivNatSum_apply_apply X d s x
 
-/-- Effective degree-`d` divisors are the same data as the `d`-th symmetric power of the
+/-- Effective degree-{lean}`d` divisors are the same data as the {lean}`d`-th symmetric power of the
 underlying point type. -/
 def equivSym : EffectiveDivisorOfDegree X d ≃ Sym X d := by
   letI := Classical.decEq X
@@ -197,7 +204,7 @@ lemma equivSym_apply (D : EffectiveDivisorOfDegree X d) :
   classical
   rfl
 
-/-- The inverse of the symmetric-power equivalence is `ofSym`. -/
+/-- The inverse of the symmetric-power equivalence is {name}`ofSym`. -/
 @[simp]
 lemma equivSym_symm_apply (s : Sym X d) :
     (equivSym.symm s : EffectiveDivisorOfDegree X d) = ofSym s := by
@@ -248,7 +255,7 @@ lemma pushforward_comp {Z : Type*} (g : Y → Z) (f : X → Y) (D : EffectiveDiv
   rw [coe_pushforward, coe_pushforward, coe_pushforward, WeilDivisor.pushforward_comp]
   rfl
 
-/-- Pushing forward a divisor built from multiplicities corresponds to `Finsupp.mapDomain`. -/
+/-- Pushing forward a divisor built from multiplicities corresponds to {name}`Finsupp.mapDomain`. -/
 @[simp]
 lemma pushforward_ofFinsupp (f : X → Y) (m : X →₀ ℕ) (hm : m.sum (fun _ n => n) = d) :
     (ofFinsupp m hm).pushforward f = ofFinsupp (m.mapDomain f) (by
@@ -269,7 +276,7 @@ lemma multiplicityFinsupp_pushforward (f : X → Y) (D : EffectiveDivisorOfDegre
   rw [ofFinsupp_multiplicityFinsupp_eq D] at h
   rw [h, multiplicityFinsupp_ofFinsupp]
 
-/-- The symmetric-power equivalence sends divisor pushforward to `Sym.map`. -/
+/-- The symmetric-power equivalence sends divisor pushforward to {name}`Sym.map`. -/
 @[simp]
 lemma equivSym_pushforward (f : X → Y) (D : EffectiveDivisorOfDegree X d) :
     equivSym (D.pushforward f) = Sym.map f (equivSym D) := by

@@ -19,68 +19,75 @@ public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
 public import TauCeti.Topology.VectorBundle.Orientation.ThomClass
 public import TauCeti.Topology.VectorBundle.Thom.Gysin
 public import TauCeti.Topology.VectorBundle.Thom.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology ring of complex projective space
 
-Let `K` be a commutative ring. The cohomology of `CPⁿ` with coefficients in `K` is `K` in the
-degrees `0, 2, …, 2n` and zero otherwise
-(`TauCeti.ComplexProjectiveSpace.singularCohomologyEquivSelf`,
-`TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_of_odd`), so all of it lies in the even
-cohomology ring `⨁ i, H²ⁱ(CPⁿ; K)` (`TopCat.evenSingularCohomologyGCommRing`), a commutative
-`K`-algebra graded by `i`. This file computes its products: for every class `c` spanning
-`H²(CPⁿ; K)` (one exists: `TauCeti.ComplexProjectiveSpace.exists_span_singleton_eq_top`), the cup
-power `cⁱ` is a basis of `H²ⁱ(CPⁿ; K)` for `i ≤ n`
-(`TauCeti.ComplexProjectiveSpace.span_of_one_pow_apply_eq_top`,
-`TauCeti.ComplexProjectiveSpace.smul_left_injective_of_one_pow_apply`; for the cup power
-`TopCat.singularCohomologyPow`, `TauCeti.ComplexProjectiveSpace.span_singularCohomologyPow_eq_top`,
-`TauCeti.ComplexProjectiveSpace.smul_left_injective_singularCohomologyPow`), and `cⁿ⁺¹ = 0`
-(`TauCeti.ComplexProjectiveSpace.of_one_pow_eq_zero_of_lt`). So the
+Let $`K` be a commutative ring. The cohomology of $`CP^n` with coefficients in $`K` is $`K` in the
+degrees $`0, 2, \ldots, 2n` and zero otherwise
+({name}`TauCeti.ComplexProjectiveSpace.singularCohomologyEquivSelf`,
+{name}`TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_of_odd`), so all of it lies in the
+even cohomology ring $`\bigoplus_i H^{2i}(CP^n; K)`
+({name}`TopCat.evenSingularCohomologyGCommRing`), a commutative $`K`-algebra graded by $`i`. This
+file computes its products: for every class $`c` spanning $`H^2(CP^n; K)` (one exists:
+{forward}`TauCeti.ComplexProjectiveSpace.exists_span_singleton_eq_top`), the cup power $`c^i` is a
+basis of $`H^{2i}(CP^n; K)` for $`i \le n`
+({forward}`TauCeti.ComplexProjectiveSpace.span_of_one_pow_apply_eq_top`,
+{forward}`TauCeti.ComplexProjectiveSpace.smul_left_injective_of_one_pow_apply`; for the cup power
+{name}`TopCat.singularCohomologyPow`,
+{forward}`TauCeti.ComplexProjectiveSpace.span_singularCohomologyPow_eq_top`,
+{forward}`TauCeti.ComplexProjectiveSpace.smul_left_injective_singularCohomologyPow`), and
+$`c^{n+1} = 0` ({forward}`TauCeti.ComplexProjectiveSpace.of_one_pow_eq_zero_of_lt`). So the
 cohomology ring is a truncated polynomial ring (Hatcher, Theorem 3.12):
 
-`H*(CPⁿ; K) ≅ K[X] / (X ^ (n + 1))`,  `X ↦ c`
+$`H^*(CP^n; K) \cong K[X] / (X^{n + 1})`,  $`X \mapsto c`
 
-(`TauCeti.ComplexProjectiveSpace.evenSingularCohomologyAlgEquiv`). With `K = ℤ` this is
-`ℤ[c] / (cⁿ⁺¹)`; the finite models `BTₙ = (CPⁿ)^ι` of the classifying space of a torus are
-products of these spaces.
+({forward}`TauCeti.ComplexProjectiveSpace.evenSingularCohomologyAlgEquiv`). With $`K = \mathbb{Z}`
+this is $`\mathbb{Z}[c] / (c^{n+1})`; the finite models $`BT_n = (CP^n)^\iota` of the classifying
+space of a torus are products of these spaces.
 
-A class of `H²ⁱ(CPⁿ; K)`, `i ≤ n`, generates it exactly when its evaluation on the generator of
-`H₂ᵢ(CPⁿ; K)` is a unit (`TauCeti.ComplexProjectiveSpace.span_singleton_eq_top_iff_isUnit`). The
-cup product of generators of complementary degrees generates the top cohomology `H²ⁿ(CPⁿ; K)`
-(`TauCeti.ComplexProjectiveSpace.span_singularCup_eq_top`), a form of Poincaré duality over any
-commutative ring: `CPⁿ` has a homological orientation
-(`TauCeti.ComplexProjectiveSpace.nonempty_homologicalOrientation`), capping with its fundamental
-class is an isomorphism `H²ⁱ(CPⁿ; K) → H₂ⱼ(CPⁿ; K)` for `i + j = n`, and
-`⟨x ⌣ y, [CPⁿ]⟩ = ⟨y, [CPⁿ] ⌢ x⟩`.
+A class of $`H^{2i}(CP^n; K)`, $`i \le n`, generates it exactly when its evaluation on the generator
+of $`H_{2i}(CP^n; K)` is a unit
+({forward}`TauCeti.ComplexProjectiveSpace.span_singleton_eq_top_iff_isUnit`). The cup product of
+generators of complementary degrees generates the top cohomology $`H^{2n}(CP^n; K)`
+({forward}`TauCeti.ComplexProjectiveSpace.span_singularCup_eq_top`), a form of Poincaré duality over
+any commutative ring: $`CP^n` has a homological orientation
+({name}`TauCeti.ComplexProjectiveSpace.nonempty_homologicalOrientation`), capping with its
+fundamental class is an isomorphism $`H^{2i}(CP^n; K) \to H_{2j}(CP^n; K)` for $`i + j = n`, and
+$`\langle x \smile y, [CP^n] \rangle = \langle y, [CP^n] \frown x \rangle`.
 
 ## The argument
 
-The products come from the **Gysin sequence** of the Hopf line `L = S²ⁿ⁺¹ ×_{U(1)} ℂ → CPⁿ`, a
-complex line bundle whose unit sphere bundle is the Hopf sphere: `x ↦ [x, 1]` is a homeomorphism
-`S²ⁿ⁺¹ ≃ S(L)` over the Hopf projection
-(`TauCeti.ComplexProjectiveSpace.hopfLineSphereBundleHomeomorph`). The complex orientation of `L`
-gives a Thom class `u` with coefficients in `K`
-(`TauCeti.VectorBundleOrientation.exists_isThomClass`), whose Thom map is bijective because `CPⁿ`
-is compact (`TauCeti.bijective_thomMap_of_compactSpace`). For its Euler class `e ∈ H²(CPⁿ; K)`
-the Gysin sequence (`TauCeti.exact_singularCup_eulerClass_singularCohomologyMap_sphereBundleProj`)
+The products come from the *Gysin sequence* of the Hopf line
+$`L = S^{2n+1} \times_{U(1)} \mathbb{C} \to CP^n`, a complex line bundle whose unit sphere bundle is
+the Hopf sphere: $`x \mapsto [x, 1]` is a homeomorphism $`S^{2n+1} \simeq S(L)` over the Hopf
+projection ({name}`TauCeti.ComplexProjectiveSpace.hopfLineSphereBundleHomeomorph`). The complex
+orientation of $`L` gives a Thom class $`u` with coefficients in $`K`
+({name}`TauCeti.VectorBundleOrientation.exists_isThomClass`), whose Thom map is bijective because
+$`CP^n` is compact ({name}`TauCeti.bijective_thomMap_of_compactSpace`). For its Euler class
+$`e \in H^2(CP^n; K)` the Gysin sequence
+({name}`TauCeti.exact_singularCup_eulerClass_singularCohomologyMap_sphereBundleProj`)
 
-`H²ⁱ(CPⁿ; K) ⟶ H²ⁱ⁺²(CPⁿ; K) ⟶ H²ⁱ⁺²(S²ⁿ⁺¹; K)`,  `a ↦ a ⌣ e`,
+$`H^{2i}(CP^n; K) \to H^{2i+2}(CP^n; K) \to H^{2i+2}(S^{2n+1}; K)`,  $`a \mapsto a \smile e`,
 
-is exact, and the last group vanishes, since a sphere of odd dimension has no cohomology in
-positive even degrees. So `a ↦ a ⌣ e` is onto `H²ⁱ⁺²(CPⁿ; K)` for every `i`. Starting from the
-unit class, which spans `H⁰` of the path-connected space `CPⁿ`, every class of degree `2i` is a
-multiple of `eⁱ`. In particular the Euler class of every Thom class of the Hopf line spans
-`H²(CPⁿ; K)` (`TauCeti.ComplexProjectiveSpace.span_eulerClass_eq_top`). A class `c` spanning
-`H²(CPⁿ; K)` is a multiple of `e` and conversely, so the powers of `c` span as well. Since
-`H²ⁱ(CPⁿ; K) ≅ K` for `i ≤ n`, a spanning class there is a basis. Above the dimension the
-cohomology vanishes, so `cⁿ⁺¹ = 0`.
+is exact, and the last group vanishes, since a sphere of odd dimension has no cohomology in positive
+even degrees. So $`a \mapsto a \smile e` is onto $`H^{2i+2}(CP^n; K)` for every $`i`. Starting from
+the unit class, which spans $`H^0` of the path-connected space $`CP^n`, every class of degree $`2i`
+is a multiple of $`e^i`. In particular the Euler class of every Thom class of the Hopf line spans
+$`H^2(CP^n; K)` ({forward}`TauCeti.ComplexProjectiveSpace.span_eulerClass_eq_top`). A class $`c`
+spanning $`H^2(CP^n; K)` is a multiple of $`e` and conversely, so the powers of $`c` span as well.
+Since $`H^{2i}(CP^n; K) \cong K` for $`i \le n`, a spanning class there is a basis. Above the
+dimension the cohomology vanishes, so $`c^{n+1} = 0`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Theorem 3.12 (the cohomology ring of `CPⁿ`), Section 3.3, Theorem 3.30 and Proposition 3.38
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Theorem 3.12 (the cohomology ring of $`CP^n`), Section 3.3, Theorem 3.30 and Proposition 3.38
   (Poincaré duality and the cup product pairing), and Section 4.D (the Gysin sequence).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the Gysin sequence).
 -/
 
@@ -95,7 +102,7 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-- The unit sphere bundle of the Hopf line, a sphere of dimension `2n + 1`, has no cohomology in
+/-- The unit sphere bundle of the Hopf line, a sphere of dimension $`2n + 1`, has no cohomology in
 positive even degrees. -/
 private theorem isZero_singularCohomology_hopfLineSphereBundle (K : Type) [CommRing K]
     (M : ModuleCat.{0} K) {m : ℕ} (hm : Even m) (hm₀ : m ≠ 0) :
@@ -111,10 +118,10 @@ variable {K : Type} [CommRing K]
 local notation "H" K:max n:max i:max => TopCat.singularCohomology (𝟙_ (ModuleCat K)) K
   (𝟙_ (ModuleCat K)) (TopCat.of (ComplexProjectiveSpace n)) (2 * i)
 
-/-- **The Gysin step.** For a Thom class `u` of the Hopf line, its Euler class `e ∈ H²(CPⁿ; K)`
-satisfies `H²ⁱ(CPⁿ; K) ⌣ e = H²⁽ⁱ⁺¹⁾(CPⁿ; K)` for every `i`. The class `e` is returned in the degree
-`2 * 1` of the even cohomology ring, together with the transfer of spanning back to the Euler class
-in its own degree `finrank ℝ ℂ`. -/
+/-- *The Gysin step.* For a Thom class {lean}`u` of the Hopf line, its Euler class
+$`e \in H^2(CP^n; K)` satisfies $`H^{2i}(CP^n; K) \smile e = H^{2(i+1)}(CP^n; K)` for every $`i`.
+The class $`e` is returned in the degree $`2 \cdot 1` of the even cohomology ring, together with the
+transfer of spanning back to the Euler class in its own degree {lean}`finrank ℝ ℂ`. -/
 private theorem exists_forall_exists_of_mul_of_eulerClass
     {u : (thomPair ℂ (AssociatedBundle Circle (MapFiber (mk n)) ℂ)).singularCohomology
       (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ ℂ)}
@@ -172,8 +179,8 @@ private theorem exists_forall_exists_of_mul_of_eulerClass
   refine ⟨a, ?_⟩
   rw [TopCat.of_mul_of_evenSingularCohomology, ← ha, LinearMap.flip_apply, unitors_equal]
 
-/-- If cupping with `e ∈ H²(CPⁿ; K)` maps `H²ⁱ(CPⁿ; K)` onto `H²⁽ⁱ⁺¹⁾(CPⁿ; K)` for every `i`, the
-powers of `e` span every even degree. -/
+/-- If cupping with $`e \in H^2(CP^n; K)` maps $`H^{2i}(CP^n; K)` onto $`H^{2(i+1)}(CP^n; K)` for
+every {lean}`i`, the powers of {lean}`e` span every even degree. -/
 private theorem span_of_one_pow_apply_eq_top_of_forall_exists {e : H K n 1} :
     (∀ (i : ℕ) (y : H K n (i + 1)),
       ∃ a : H K n i, DirectSum.of (fun i ↦ (H K n i : Type)) i a * DirectSum.of _ 1 e =
@@ -203,9 +210,9 @@ private theorem span_of_one_pow_apply_eq_top_of_forall_exists {e : H K n 1} :
   refine ⟨r, ?_⟩
   rw [← DirectSum.smul_apply, ← hr, DirectSum.of_eq_same]
 
-/-- **The Euler class of the Hopf line spans `H²(CPⁿ; K)`**: for every Thom class `u` of the Hopf
-line `S²ⁿ⁺¹ ×_{U(1)} ℂ → CPⁿ` with coefficients in `K`, its Euler class, of degree
-`finrank ℝ ℂ = 2`, generates the cohomology of `CPⁿ` in that degree. -/
+/-- *The Euler class of the Hopf line spans $`H^2(CP^n; K)`*: for every Thom class {lean}`u` of the
+Hopf line $`S^{2n+1} \times_{U(1)} \mathbb{C} \to CP^n` with coefficients in {lean}`K`, its Euler
+class, of degree {lean}`finrank ℝ ℂ = 2`, generates the cohomology of $`CP^n` in that degree. -/
 theorem span_eulerClass_eq_top
     {u : (thomPair ℂ (AssociatedBundle Circle (MapFiber (mk n)) ℂ)).singularCohomology
       (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ ℂ)}
@@ -215,8 +222,8 @@ theorem span_eulerClass_eq_top
   obtain ⟨e, he, hspan⟩ := exists_forall_exists_of_mul_of_eulerClass hu
   exact hspan (by simpa using span_of_one_pow_apply_eq_top_of_forall_exists he 1)
 
-/-- Some class `e ∈ H²(CPⁿ; K)`, the Euler class of the Hopf line, has powers spanning every even
-degree. -/
+/-- Some class $`e \in H^2(CP^n; K)`, the Euler class of the Hopf line, has powers spanning every
+even degree. -/
 private theorem exists_forall_span_of_one_pow_apply_eq_top :
     ∃ e : H K n 1, ∀ i, Submodule.span K
       {(DirectSum.of (fun i ↦ (H K n i : Type)) 1 e ^ i) i} = ⊤ := by
@@ -227,21 +234,21 @@ private theorem exists_forall_span_of_one_pow_apply_eq_top :
   obtain ⟨e, he, -⟩ := exists_forall_exists_of_mul_of_eulerClass hu
   exact ⟨e, span_of_one_pow_apply_eq_top_of_forall_exists he⟩
 
-/-- **The cohomology `H²ⁱ(CPⁿ; K)` is generated by a single class**, in every degree `2 i`: for
-`i ≤ n` it is free of rank one, and above the dimension it vanishes. -/
+/-- *The cohomology $`H^{2i}(CP^n; K)` is generated by a single class*, in every degree $`2i`: for
+$`i \le n` it is free of rank one, and above the dimension it vanishes. -/
 theorem exists_span_singleton_eq_top (i : ℕ) : ∃ c : H K n i, Submodule.span K {c} = ⊤ := by
   obtain ⟨e, he⟩ := exists_forall_span_of_one_pow_apply_eq_top (n := n) (K := K)
   exact ⟨_, he i⟩
 
-/-- **The generators of `H²ⁱ(CPⁿ; K)`.** For `i ≤ n`, a class generates the free module
-`H²ⁱ(CPⁿ; K)` of rank one exactly when its evaluation on the generator of `H₂ᵢ(CPⁿ; K)`
-(`TauCeti.ComplexProjectiveSpace.singularCohomologyEquivSelf`) is a unit. -/
+/-- *The generators of $`H^{2i}(CP^n; K)`.* For $`i \le n`, a class generates the free module
+$`H^{2i}(CP^n; K)` of rank one exactly when its evaluation on the generator of $`H_{2i}(CP^n; K)`
+({name}`TauCeti.ComplexProjectiveSpace.singularCohomologyEquivSelf`) is a unit. -/
 theorem span_singleton_eq_top_iff_isUnit {i : ℕ} (hi : i ≤ n) {x : H K n i} :
     Submodule.span K {x} = ⊤ ↔ IsUnit (singularCohomologyEquivSelf K (ModuleCat.of K K) hi x) :=
   LinearEquiv.span_singleton_eq_top_iff_isUnit _
 
-/-- **The powers of a generator of `H²(CPⁿ; K)` span the even cohomology.** If `c` spans
-`H²(CPⁿ; K)`, then `cⁱ` spans `H²ⁱ(CPⁿ; K)` for every `i`. -/
+/-- *The powers of a generator of $`H^2(CP^n; K)` span the even cohomology.* If {lean}`c` spans
+$`H^2(CP^n; K)`, then $`c^i` spans $`H^{2i}(CP^n; K)` for every {lean}`i`. -/
 theorem span_of_one_pow_apply_eq_top {c : H K n 1} (hc : Submodule.span K {c} = ⊤) (i : ℕ) :
     Submodule.span K {(DirectSum.of (fun i ↦ (H K n i : Type)) 1 c ^ i) i} = ⊤ := by
   obtain ⟨e, he⟩ := exists_forall_span_of_one_pow_apply_eq_top (n := n) (K := K)
@@ -250,21 +257,21 @@ theorem span_of_one_pow_apply_eq_top {c : H K n 1} (hc : Submodule.span K {c} = 
   rw [DirectSum.of_smul, _root_.smul_pow, DirectSum.smul_apply]
   exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
 
-/-- The cohomology `H²ⁱ(CPⁿ; K)` vanishes above the dimension, for `n < i`. -/
+/-- The cohomology $`H^{2i}(CP^n; K)` vanishes above the dimension, for $`n < i`. -/
 private theorem eq_zero_of_lt {i : ℕ} (hi : n < i) (y : H K n i) : y = 0 :=
   (ModuleCat.isZero_iff_subsingleton.1 (isZero_singularCohomology_of_lt (𝟙_ (ModuleCat K))
     (𝟙_ (ModuleCat K)) (by omega : 2 * n < 2 * i))).elim y 0
 
-/-- **The powers of a class of `H²(CPⁿ; K)` vanish above the dimension**: `cᵈ = 0` in the even
-cohomology ring for `n < d`, since `H²ᵈ(CPⁿ; K) = 0`. -/
+/-- *The powers of a class of $`H^2(CP^n; K)` vanish above the dimension*: $`c^d = 0` in the even
+cohomology ring for $`n < d`, since $`H^{2d}(CP^n; K) = 0`. -/
 theorem of_one_pow_eq_zero_of_lt (c : H K n 1) {d : ℕ} (hd : n < d) :
     DirectSum.of (fun i ↦ (H K n i : Type)) 1 c ^ d = 0 := by
   rw [DirectSum.of_one_pow_eq_of_apply,
     eq_zero_of_lt hd ((DirectSum.of (fun i ↦ (H K n i : Type)) 1 c ^ d) d), map_zero]
 
-/-- **The powers of a generator of `H²(CPⁿ; K)` are free up to the dimension.** If `c` spans
-`H²(CPⁿ; K)` and `i ≤ n`, then `r ↦ r • cⁱ` is injective, so `cⁱ` is a basis of
-`H²ⁱ(CPⁿ; K) ≅ K`. -/
+/-- *The powers of a generator of $`H^2(CP^n; K)` are free up to the dimension.* If {lean}`c` spans
+$`H^2(CP^n; K)` and $`i \le n`, then $`r \mapsto r \cdot c^i` is injective, so $`c^i` is a basis of
+$`H^{2i}(CP^n; K) \cong K`. -/
 theorem smul_left_injective_of_one_pow_apply {c : H K n 1} (hc : Submodule.span K {c} = ⊤) {i : ℕ}
     (hi : i ≤ n) :
     Function.Injective fun r : K ↦ r • (DirectSum.of (fun i ↦ (H K n i : Type)) 1 c ^ i) i := by
@@ -281,55 +288,57 @@ theorem smul_left_injective_of_one_pow_apply {c : H K n 1} (hc : Submodule.span 
   simp only [map_smul, smul_comm s, hs] at h'
   simpa using h'
 
-/-- **The cup powers of a generator of `H²(CPⁿ; K)` span the even cohomology.** If `c` spans
-`H²(CPⁿ; K)`, then the cup power `cⁱ` (`TopCat.singularCohomologyPow`) spans `H²ⁱ(CPⁿ; K)` for
-every `i`. -/
+/-- *The cup powers of a generator of $`H^2(CP^n; K)` span the even cohomology.* If {lean}`c` spans
+$`H^2(CP^n; K)`, then the cup power $`c^i` ({name}`TopCat.singularCohomologyPow`) spans
+$`H^{2i}(CP^n; K)` for every {lean}`i`. -/
 theorem span_singularCohomologyPow_eq_top {c : H K n 1} (hc : Submodule.span K {c} = ⊤) (i : ℕ) :
     Submodule.span K {TopCat.singularCohomologyPow c i (mul_comm i 2)} = ⊤ := by
   rw [TopCat.singularCohomologyPow_eq_of_one_pow_apply]
   exact span_of_one_pow_apply_eq_top hc i
 
-/-- **The cup powers of a generator of `H²(CPⁿ; K)` are free up to the dimension.** If `c` spans
-`H²(CPⁿ; K)` and `i ≤ n`, then `r ↦ r • cⁱ` is injective for the cup power `cⁱ`
-(`TopCat.singularCohomologyPow`), so `cⁱ` is a basis of `H²ⁱ(CPⁿ; K) ≅ K`. -/
+/-- *The cup powers of a generator of $`H^2(CP^n; K)` are free up to the dimension.* If {lean}`c`
+spans $`H^2(CP^n; K)` and $`i \le n`, then $`r \mapsto r \cdot c^i` is injective for the cup power
+$`c^i` ({name}`TopCat.singularCohomologyPow`), so $`c^i` is a basis of $`H^{2i}(CP^n; K) \cong K`.
+-/
 theorem smul_left_injective_singularCohomologyPow {c : H K n 1} (hc : Submodule.span K {c} = ⊤)
     {i : ℕ} (hi : i ≤ n) :
     Function.Injective fun r : K ↦ r • TopCat.singularCohomologyPow c i (mul_comm i 2) := by
   rw [TopCat.singularCohomologyPow_eq_of_one_pow_apply]
   exact smul_left_injective_of_one_pow_apply hc hi
 
-/-- **The powers of a generator of `H²(CPⁿ; K)` vanish exactly above the dimension.** For a class
-`c` spanning `H²(CPⁿ; K)`, over a nontrivial ring, `cᵈ = 0` in the even cohomology ring exactly
-when `n < d`. -/
+/-- *The powers of a generator of $`H^2(CP^n; K)` vanish exactly above the dimension.* For a class
+{lean}`c` spanning $`H^2(CP^n; K)`, over a nontrivial ring, $`c^d = 0` in the even cohomology ring
+exactly when $`n < d`. -/
 theorem of_one_pow_eq_zero_iff [Nontrivial K] {c : H K n 1} (hc : Submodule.span K {c} = ⊤)
     {d : ℕ} : DirectSum.of (fun i ↦ (H K n i : Type)) 1 c ^ d = 0 ↔ n < d := by
   refine ⟨fun h ↦ not_le.1 fun hd ↦ one_ne_zero (smul_left_injective_of_one_pow_apply hc hd ?_),
     of_one_pow_eq_zero_of_lt c⟩
   simp [h]
 
-/-- The polynomials in a generator `c` of `H²(CPⁿ; K)` exhaust the even cohomology ring. -/
+/-- The polynomials in a generator {lean}`c` of $`H^2(CP^n; K)` exhaust the even cohomology ring. -/
 theorem surjective_aeval_of_one {c : H K n 1} (hc : Submodule.span K {c} = ⊤) :
     Function.Surjective (aeval (R := K) (DirectSum.of (fun i ↦ (H K n i : Type)) 1 c)) :=
   DirectSum.surjective_aeval_of_one (span_of_one_pow_apply_eq_top hc)
 
-/-- The relations among the powers of a generator `c` of `H²(CPⁿ; K)` are the multiples of
-`cⁿ⁺¹ = 0`: the kernel of evaluation at `c` is generated by `X ^ (n + 1)`. -/
+/-- The relations among the powers of a generator {lean}`c` of $`H^2(CP^n; K)` are the multiples of
+$`c^{n+1} = 0`: the kernel of evaluation at {lean}`c` is generated by $`X^{n + 1}`. -/
 theorem ker_aeval_of_one {c : H K n 1} (hc : Submodule.span K {c} = ⊤) :
     RingHom.ker (aeval (R := K) (DirectSum.of (fun i ↦ (H K n i : Type)) 1 c) :
         K[X] →+* ⨁ i, (H K n i : Type)) = Ideal.span {X ^ (n + 1)} :=
   DirectSum.ker_aeval_of_one (of_one_pow_eq_zero_of_lt c (Nat.lt_succ_self n)) fun _ ↦
     smul_left_injective_of_one_pow_apply hc
 
-/-- **The cohomology ring of complex projective space is a truncated polynomial ring**: for a
-class `c` spanning `H²(CPⁿ; K)`, evaluating polynomials at `c` is an isomorphism of `K`-algebras
-`K[X] / (X ^ (n + 1)) ≃ ⨁ i, H²ⁱ(CPⁿ; K)`. -/
+/-- *The cohomology ring of complex projective space is a truncated polynomial ring*: for a class
+{lean}`c` spanning $`H^2(CP^n; K)`, evaluating polynomials at {lean}`c` is an isomorphism of
+{lean}`K`-algebras $`K[X] / (X^{n + 1}) \simeq \bigoplus_i H^{2i}(CP^n; K)`. -/
 def evenSingularCohomologyAlgEquiv {c : H K n 1} (hc : Submodule.span K {c} = ⊤) :
     (K[X] ⧸ Ideal.span {(X : K[X]) ^ (n + 1)}) ≃ₐ[K] ⨁ i, (H K n i : Type) :=
   DirectSum.truncatedPolynomialAlgEquiv (surjective_aeval_of_one hc)
     (of_one_pow_eq_zero_of_lt c (Nat.lt_succ_self n)) fun _ ↦
       smul_left_injective_of_one_pow_apply hc
 
-/-- The isomorphism `K[X] / (X ^ (n + 1)) ≃ H*(CPⁿ; K)` evaluates a polynomial at `c`. -/
+/-- The isomorphism $`K[X] / (X^{n + 1}) \simeq H^*(CP^n; K)` evaluates a polynomial at {lean}`c`.
+-/
 @[simp]
 theorem evenSingularCohomologyAlgEquiv_mk {c : H K n 1} (hc : Submodule.span K {c} = ⊤)
     (p : K[X]) :
@@ -339,10 +348,11 @@ theorem evenSingularCohomologyAlgEquiv_mk {c : H K n 1} (hc : Submodule.span K {
 
 /-! ### Poincaré duality -/
 
-/-- **The cup product of generators of complementary degrees generates the top cohomology of
-`CPⁿ`**, a form of Poincaré duality over any commutative ring `K`: for `i + j = n`, if `x`
-generates `H²ⁱ(CPⁿ; K)` and `y` generates `H²ʲ(CPⁿ; K)`, then `x ⌣ y` generates
-`H²ⁿ(CPⁿ; K)`. -/
+/-- *The cup product of generators of complementary degrees generates the top cohomology of
+$`CP^n`*, a form of Poincaré duality over any commutative ring {lean}`K`: for $`i + j = n`, if
+{lean}`x` generates $`H^{2i}(CP^n; K)` and {lean}`y` generates $`H^{2j}(CP^n; K)`, then
+$`x \smile y` generates $`H^{2n}(CP^n; K)`.
+-/
 theorem span_singularCup_eq_top {i j : ℕ}
     {x : (TopCat.of (ComplexProjectiveSpace (i + j))).singularCohomology (𝟙_ (ModuleCat K)) K
       (𝟙_ (ModuleCat K)) (2 * i)}

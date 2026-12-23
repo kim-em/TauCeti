@@ -7,19 +7,28 @@ module
 
 public import Mathlib.Data.Finsupp.Indicator
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums of point divisors
 
 This file adds an API for the effective Weil divisors represented by finitely supported
 natural-number multiplicities and by named finite-set constructors. A finite collection of points
-gives the divisor `Σ nₓ[x]`.
+gives the divisor $`\Sigma n_x[x]`.
 
 The API records the coefficient, support, degree, weighted degree, pushforward, and degree-zero
-normal forms, and that `ofFinsupp` is injective with every effective divisor in its image.
+normal forms, and that
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.ofFinsupp)}`ofFinsupp` is injective with
+every effective divisor in its image.
 
-No external mathematics is vendored; the proofs use Tau Ceti's `WeilDivisor.ofPoint`, `degree`,
-`weightedDegree`, and `pushforward` API together with Mathlib's finite-sum lemmas.
+No external mathematics is vendored; the proofs use Tau Ceti's
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.ofPoint)}`WeilDivisor.ofPoint`,
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`degree`,
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`weightedDegree`, and
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`pushforward` API together with
+Mathlib's finite-sum lemmas.
 -/
 
 public section
@@ -34,7 +43,7 @@ variable {X Y : Type*}
 
 noncomputable section
 
-/-! ### Finitely supported multiplicities -/
+/-! ## Finitely supported multiplicities -/
 
 /-- Every Weil divisor is the finite sum of its coefficients times point divisors over its
 support. -/
@@ -292,7 +301,7 @@ lemma ofFinsetWithMultiplicity_mem_degreeZeroSubgroup_iff (s : Finset X) (m : X 
 
 /-! ### Named coefficient-one finite-set constructors -/
 
-/-- The Weil divisor with coefficient `1` on each point of a finite set. -/
+/-- The Weil divisor with coefficient $`1` on each point of a finite set. -/
 noncomputable def ofFinset (s : Finset X) : WeilDivisor X :=
   ofFinsetWithMultiplicity s fun _ => 1
 
@@ -314,7 +323,7 @@ lemma ofFinset_insert [DecidableEq X] {s : Finset X} {x : X} (hx : x ∉ s) :
     ofFinset (insert x s) = ofPoint x + ofFinset s := by
   simpa [ofFinset] using ofFinsetWithMultiplicity_insert hx fun _ => 1
 
-/-- Coefficients of the named coefficient-one finite-set divisor are `1` on the set and `0` off
+/-- Coefficients of the named coefficient-one finite-set divisor are $`1` on the set and $`0` off
 it. -/
 @[simp]
 lemma coeff_ofFinset [DecidableEq X] (s : Finset X) (x : X) :

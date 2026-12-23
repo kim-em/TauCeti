@@ -11,44 +11,50 @@ import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy
 import TauCeti.AlgebraicTopology.AlexanderSpanier.Relative
 import TauCeti.Topology.UniformSpace.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of Alexander–Spanier cohomology for compact subsets
 
-Let `S` be a compact subset of a uniform space `X`, for instance of a metric space. A class of the
-Alexander–Spanier cohomology `H^n(X; M)` that restricts to zero on `S` already restricts to zero on
-a neighbourhood of `S`
-(`TauCeti.AlexanderSpanier.exists_mem_nhdsSet_cohomologyMap_subtypeVal_apply_eq_zero`), hence on
-every smaller set containing `S`, such as a closed neighbourhood inside it
-(`TauCeti.AlexanderSpanier.eventually_smallSets_cohomologyMap_subtypeVal_apply_eq_zero`). Applied
-with a neighbourhood of `S` in place of `X`, this is the injectivity half of the tautness of compact
-subsets: a class on a neighbourhood of `S` that vanishes on `S` vanishes on a smaller
+Let $`S` be a compact subset of a uniform space $`X`, for instance of a metric space. A class of the
+Alexander–Spanier cohomology $`H^n(X; M)` that restricts to zero on $`S` already restricts to zero
+on a neighbourhood of $`S`
+({forward}`TauCeti.AlexanderSpanier.exists_mem_nhdsSet_cohomologyMap_subtypeVal_apply_eq_zero`),
+hence on every smaller set containing $`S`, such as a closed neighbourhood inside it
+({forward}`TauCeti.AlexanderSpanier.eventually_smallSets_cohomologyMap_subtypeVal_apply_eq_zero`).
+Applied with a neighbourhood of $`S` in place of $`X`, this is the injectivity half of the tautness
+of compact subsets: a class on a neighbourhood of $`S` that vanishes on $`S` vanishes on a smaller
 neighbourhood.
 
 Consequently, if a class restricts to zero on the intersection of a directed family of compact
 closed sets, it restricts to zero on one member of the family
-(`TauCeti.AlexanderSpanier.exists_cohomologyMap_subtypeVal_apply_eq_zero_of_directed`). This is how
-vanishing on the intersection `⋂ₜ Nₜ` of a decreasing family of compact sets passes to some `Nₜ`,
-as in the cohomological index arguments of Conley and Zehnder for maximal invariant sets of flows.
+({forward}`TauCeti.AlexanderSpanier.exists_cohomologyMap_subtypeVal_apply_eq_zero_of_directed`).
+This is how vanishing on the intersection $`\bigcap_t N_t` of a decreasing family of compact sets
+passes to some $`N_t`, as in the cohomological index arguments of Conley and Zehnder for maximal
+invariant sets of flows.
 
 ## Implementation notes
 
-Represent the class by a function `φ` on `(n + 1)`-tuples of `X` whose coboundary `δφ` is locally
-zero. Its restriction to `S` is a coboundary `δψ` up to a function `η` that is locally zero on `S`
-(in degree zero, `φ` itself is locally zero on `S`). Choose a map `r` from a neighbourhood `U` of
-`S` into `S` that is close to the identity relative to the neighbourhoods on which `δφ` and `η`
-vanish (`IsCompact.exists_mem_nhdsSet_mapsTo_forall_exists_nhds`); it need not be continuous.
-The prism operator `P` of `r` and of the inclusion `U → X` (`TauCeti.AlexanderSpanier.prism`)
-satisfies, on tuples of `U`,
+Represent the class by a function $`\varphi` on $`(n + 1)`-tuples of $`X` whose coboundary
+$`\delta\varphi` is locally zero. Its restriction to $`S` is a coboundary $`\delta\psi` up to a
+function $`\eta` that is locally zero on $`S` (in degree zero, $`\varphi` itself is locally zero on
+$`S`). Choose a map $`r` from a neighbourhood $`U` of $`S` into $`S` that is close to the identity
+relative to the neighbourhoods on which $`\delta\varphi` and $`\eta` vanish
+({name}`IsCompact.exists_mem_nhdsSet_mapsTo_forall_exists_nhds`); it need not be continuous. The
+prism operator $`P` of $`r` and of the inclusion $`U \to X` ({name}`TauCeti.AlexanderSpanier.prism`)
+satisfies, on tuples of $`U`,
 
-`φ - φ ∘ r = δ (P φ) + P (δφ)`,
+$`\varphi - \varphi \circ r = \delta(P(\varphi)) + P(\delta\varphi)`,
 
-and `φ ∘ r = δ (ψ ∘ r) + η ∘ r`. Both `P (δφ)` and `η ∘ r` are locally zero on `U` by the choice of
-`r`, so on `U` the function `φ` is the coboundary of `P φ + ψ ∘ r` up to a locally zero function.
+and $`\varphi \circ r = \delta (\psi \circ r) + \eta \circ r`. Both $`P(\delta\varphi)` and
+$`\eta \circ r` are locally zero on $`U` by the choice of $`r`, so on $`U` the function $`\varphi`
+is the coboundary of $`P \varphi + \psi \circ r` up to a locally zero function.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Section 6.6.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Section 6.6.
 * C. C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Inventiones Mathematicae 73 (1983), 33–49.
 -/
@@ -69,11 +75,11 @@ section Uniform
 
 variable [UniformSpace X] {S : Set X}
 
-/-- The local step of the continuity theorem. Let `φ` be a function on `(k + 1)`-tuples of `X`
-with locally zero coboundary, and `η` a locally zero function on `(k + 1)`-tuples of a compact set
-`S`. There are a neighbourhood `U` of `S` and a map `ρ : U → S` for which the prism of the
-coboundary of `φ`, between `ρ` and the inclusion, and the pullback of `η` along `ρ` are locally zero
-on `U`. -/
+/-- The local step of the continuity theorem. Let {lean}`φ` be a function on $`(k + 1)`-tuples of
+{lean}`X` with locally zero coboundary, and {lean}`η` a locally zero function on $`(k + 1)`-tuples
+of a compact set {lean}`S`. There are a neighbourhood $`U` of {lean}`S` and a map $`\rho : U \to S`
+for which the prism of the coboundary of {lean}`φ`, between $`\rho` and the inclusion, and the
+pullback of {lean}`η` along $`\rho` are locally zero on $`U`. -/
 private lemma exists_mem_nhdsSet_isLocallyZero_prism (hS : IsCompact S) {k : ℕ}
     {φ : (Fin (k + 1) → X) → M}
     (hφ : IsLocallyZero fun y : Fin (k + 2) → X ↦
@@ -106,9 +112,9 @@ private lemma exists_mem_nhdsSet_isLocallyZero_prism (hS : IsCompact S) {k : ℕ
     exact ⟨Subtype.val ⁻¹' V, continuous_subtypeVal.continuousAt.preimage_mem_nhds hV,
       fun y hy ↦ hTη s _ fun i ↦ (hrV ⟨hy i, (y i).property⟩).2⟩
 
-/-- Continuity on cochains in degree zero. Let `φ` be a function on points of `X` with locally
-zero coboundary, that is, a locally constant function, which is locally zero on a compact set `S`.
-Then `φ` is locally zero on a neighbourhood of `S`. -/
+/-- Continuity on cochains in degree zero. Let {lean}`φ` be a function on points of {lean}`X` with
+locally zero coboundary, that is, a locally constant function, which is locally zero on a compact
+set {lean}`S`. Then {lean}`φ` is locally zero on a neighbourhood of {lean}`S`. -/
 private lemma exists_mem_nhdsSet_isLocallyZero_zero (hS : IsCompact S) {φ : (Fin 1 → X) → M}
     (hφ : IsLocallyZero fun y : Fin 2 → X ↦
       ∑ i : Fin 2, (-1 : ℤ) ^ (i : ℕ) • φ (y ∘ Fin.succAbove i))
@@ -121,10 +127,11 @@ private lemma exists_mem_nhdsSet_isLocallyZero_zero (hS : IsCompact S) {φ : (Fi
   funext y
   rw [Pi.add_apply, prism_zero_apply_coboundary, Function.comp_assoc, sub_add_cancel]
 
-/-- Continuity on cochains in positive degree. Let `φ` be a function on `(m + 2)`-tuples of `X`
-with locally zero coboundary, whose restriction to a compact set `S` is the coboundary of a
-function `ψ` up to a locally zero function. Then on a neighbourhood `U` of `S` the restriction of
-`φ` is the coboundary of some function `χ` up to a locally zero function. -/
+/-- Continuity on cochains in positive degree. Let {lean}`φ` be a function on $`(m + 2)`-tuples of
+{lean}`X` with locally zero coboundary, whose restriction to a compact set {lean}`S` is the
+coboundary of a function {lean}`ψ` up to a locally zero function. Then on a neighbourhood $`U` of
+{lean}`S` the restriction of {lean}`φ` is the coboundary of some function $`\chi` up to a locally
+zero function. -/
 private lemma exists_mem_nhdsSet_isLocallyZero_succ (hS : IsCompact S) {m : ℕ}
     {φ : (Fin (m + 2) → X) → M}
     (hφ : IsLocallyZero fun y : Fin (m + 3) → X ↦
@@ -150,9 +157,9 @@ private lemma exists_mem_nhdsSet_isLocallyZero_succ (hS : IsCompact S) {m : ℕ}
   abel
 
 variable (R M) in
-/-- **Continuity of Alexander–Spanier cohomology for compact subsets.** Let `S` be a compact
-subset of a uniform space `X`. A class of `H^n(X; M)` that restricts to zero on `S` restricts to
-zero on a neighbourhood of `S`. -/
+/-- *Continuity of Alexander–Spanier cohomology for compact subsets.* Let {lean}`S` be a compact
+subset of a uniform space {lean}`X`. A class of $`H^n(X; M)` that restricts to zero on {lean}`S`
+restricts to zero on a neighbourhood of {lean}`S`. -/
 theorem exists_mem_nhdsSet_cohomologyMap_subtypeVal_apply_eq_zero (hS : IsCompact S) {n : ℕ}
     (c : cohomology R X M n)
     (hc : (cohomologyMap R M (ContinuousMap.subtypeVal S) n).hom c = 0) :
@@ -201,10 +208,10 @@ theorem exists_mem_nhdsSet_cohomologyMap_subtypeVal_apply_eq_zero (hS : IsCompac
       cochainClass_eq_cochainClass_iff]
 
 variable (R M) in
-/-- **Continuity of Alexander–Spanier cohomology for compact subsets**, for all small
-neighbourhoods. Let `S` be a compact subset of a uniform space `X`. A class of `H^n(X; M)` that
-restricts to zero on `S` restricts to zero on every subset of some neighbourhood of `S`, for
-instance on a closed neighbourhood of `S` inside it. -/
+/-- *Continuity of Alexander–Spanier cohomology for compact subsets*, for all small neighbourhoods.
+Let {lean}`S` be a compact subset of a uniform space {lean}`X`. A class of $`H^n(X; M)` that
+restricts to zero on {lean}`S` restricts to zero on every subset of some neighbourhood of {lean}`S`,
+for instance on a closed neighbourhood of {lean}`S` inside it. -/
 theorem eventually_smallSets_cohomologyMap_subtypeVal_apply_eq_zero (hS : IsCompact S) {n : ℕ}
     (c : cohomology R X M n)
     (hc : (cohomologyMap R M (ContinuousMap.subtypeVal S) n).hom c = 0) :
@@ -213,10 +220,10 @@ theorem eventually_smallSets_cohomologyMap_subtypeVal_apply_eq_zero (hS : IsComp
     (exists_mem_nhdsSet_cohomologyMap_subtypeVal_apply_eq_zero R M hS c hc)
 
 variable (R M) in
-/-- **Continuity along a decreasing family of compact sets.** Let `K i` be a directed family of
-compact closed subsets of a uniform space `X`, decreasing in the sense that any two members contain
-a third. A class of `H^n(X; M)` that restricts to zero on the intersection `⋂ i, K i` restricts to
-zero on some `K i`. -/
+/-- *Continuity along a decreasing family of compact sets.* Let $`K(i)` be a directed family of
+compact closed subsets of a uniform space {lean}`X`, decreasing in the sense that any two members
+contain a third. A class of $`H^n(X; M)` that restricts to zero on the intersection {lean}`⋂ i, K i`
+restricts to zero on some $`K(i)`. -/
 theorem exists_cohomologyMap_subtypeVal_apply_eq_zero_of_directed {ι : Type*} [Nonempty ι]
     {K : ι → Set X} (hK : Directed (· ⊇ ·) K) (hKc : ∀ i, IsCompact (K i))
     (hKcl : ∀ i, IsClosed (K i)) {n : ℕ} (c : cohomology R X M n)

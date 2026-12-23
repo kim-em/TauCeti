@@ -64,13 +64,15 @@ proved here.
 * {forward}`CategoryTheory.MorphismProperty.of_etale_commSq` and
   {forward}`CategoryTheory.MorphismProperty.iff_of_etale_surjective_commSq`: the two implications
   for a commutative square with étale vertical sides.
-* the instances `MorphismProperty.IsLocalAtSource P Scheme.etalePrecoverage`,
-  `MorphismProperty.IsLocalAtTarget P Scheme.etalePrecoverage` and
-  `MorphismProperty.RespectsRight P @IsOpenImmersion` for $`P` smooth, flat, étale and locally of
-  finite presentation, and the last two for $`P` locally of finite type. For $`P` étale, locally of
-  finite presentation or locally of finite type, the two-sided
-  {lean}`CategoryTheory.MorphismProperty.Respects P @AlgebraicGeometry.IsOpenImmersion` is also
-  recorded, as Mathlib does for smooth and flat morphisms.
+* the following instances, for $`P` smooth, flat, étale and locally of finite presentation, and the
+  last two also for $`P` locally of finite type:
+  * {forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.MorphismProperty.IsLocalAtSource P Scheme.etalePrecoverage`
+  * {forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.MorphismProperty.IsLocalAtTarget P Scheme.etalePrecoverage`
+  * {forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.MorphismProperty.RespectsRight P @IsOpenImmersion`
+
+  For $`P` étale, locally of finite presentation or locally of finite type, the two-sided
+  {forward_lean}`CategoryTheory.MorphismProperty.Respects P @AlgebraicGeometry.IsOpenImmersion` is
+  also recorded, as Mathlib does for smooth and flat morphisms.
 
 ## Implementation notes
 
@@ -86,9 +88,10 @@ This bounded-geometric-fibres induction and the statements of
 {forward}`CategoryTheory.MorphismProperty.respects_etale_of_isLocal`,
 {forward}`CategoryTheory.MorphismProperty.of_etale_commSq` and
 {forward}`CategoryTheory.MorphismProperty.iff_of_etale_surjective_commSq` are adapted from the
-closed Tau Ceti GitHub PR #42682 (branch `roadmap/isalgebraicspace-pullback-worker-60` of
-[mo271/TauCeti](https://github.com/mo271/TauCeti), commit `198e214`), by another Tau Ceti
-contributor.
+closed Tau Ceti GitHub PR #42682 (branch
+[roadmap/isalgebraicspace-pullback-worker-60](https://github.com/mo271/TauCeti/tree/roadmap/isalgebraicspace-pullback-worker-60)
+of [mo271/TauCeti](https://github.com/mo271/TauCeti), commit
+[198e214](https://github.com/mo271/TauCeti/commit/198e214)), by another Tau Ceti contributor.
 
 ## References
 
@@ -440,7 +443,7 @@ theorem iff_of_etale_surjective_commSq (P : MorphismProperty Scheme.{u})
 
 end CategoryTheory.MorphismProperty
 
-/-! ### Smooth, flat and étale morphisms, and morphisms locally of finite presentation or type
+/-! # Smooth, flat and étale morphisms, and morphisms locally of finite presentation or type
 
 Instance search does not apply the instances stated for a bundled {name}`MorphismProperty` to the
 predicates {lean}`@Smooth`, {lean}`@Flat`, {lean}`@Etale` and {lean}`@LocallyOfFinitePresentation`,

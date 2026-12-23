@@ -18,6 +18,8 @@ public import TauCeti.RingTheory.Henselian.Strict
 
 import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 
+set_option doc.verso true
+
 /-!
 # Étale stalks over a strictly henselian local ring
 
@@ -31,8 +33,8 @@ derived degrees.
 * CommRingCat.existsUnique_lift_localClosedPoint gives the section through a
   residue-field point, already over a henselian local base.
 * CommRingCat.localClosedPointSheafFiberIso identifies sections with the stalk.
-* CommRingCat.localClosedPointCompSheafFiberIso identifies sections over an étale
-  neighbourhood `Spec R ⟶ Y` with the stalk at the image of the closed point.
+* CommRingCat.localClosedPointCompSheafFiberIso identifies sections over an étale neighbourhood
+  $`\operatorname{Spec} R \longrightarrow Y` with the stalk at the image of the closed point.
 * CommRingCat.smallEtalePushforwardLocalClosedPointStalkIso computes direct-image stalks.
 * CommRingCat.isZero_rightDerived_sheafSections_localClosedPoint_succ gives vanishing.
 
@@ -73,13 +75,13 @@ section EtaleNeighbourhood
 variable {Y : Scheme.{u}} (j : Spec R ⟶ Y) {p : Spec (.of (ResidueField R)) ⟶ Y}
   (hp : localClosedPoint R ≫ j = p)
 
-/-- The residue-field point as an element in the fibre of the étale neighbourhood `j` at the
-geometric point `p` through which it factors. -/
+/-- The residue-field point as an element in the fibre of the étale neighbourhood {lean}`j` at the
+geometric point {lean}`p` through which it factors. -/
 noncomputable def localClosedPointCompFiber [Etale j] :
     (pointSmallEtale p).fiber.obj (Etale.mk j) :=
   Over.homMk (localClosedPoint R) hp
 
-/-- The fibre element of the étale neighbourhood `j` is the residue-field point. -/
+/-- The fibre element of the étale neighbourhood {lean}`j` is the residue-field point. -/
 @[simp]
 theorem localClosedPointCompFiber_left [Etale j] :
     (localClosedPointCompFiber R j hp).left = localClosedPoint R :=
@@ -87,8 +89,8 @@ theorem localClosedPointCompFiber_left [Etale j] :
 
 variable [Etale j]
 
-/-- An étale neighbourhood of `p` receives a unique map from `j` through the residue-field
-point. -/
+/-- An étale neighbourhood of {lean}`p` receives a unique map from {lean}`j` through the
+residue-field point. -/
 theorem existsUnique_map_localClosedPointCompFiber (U : Y.Etale)
     (s : (pointSmallEtale p).fiber.obj U) :
     ∃! g : Etale.mk j ⟶ U,
@@ -99,9 +101,10 @@ theorem existsUnique_map_localClosedPointCompFiber (U : Y.Etale)
   apply MorphismProperty.Over.Hom.ext
   exact hg_unique f.left ⟨MorphismProperty.Over.w f, congrArg Over.Hom.left hf⟩
 
-/-- For an étale morphism `j : Spec R ⟶ Y` from a strictly henselian local spectrum, sections
-over the étale neighbourhood `j` are naturally isomorphic to the geometric stalk at the image
-`p = localClosedPoint R ≫ j` of the closed point. The comparison sends a section to its germ. -/
+/-- For an étale morphism {lean}`j : Spec R ⟶ Y` from a strictly henselian local spectrum, sections
+over the étale neighbourhood {lean}`j` are naturally isomorphic to the geometric stalk at the image
+{lean}`p = localClosedPoint R ≫ j` of the closed point. The comparison sends a section to its germ.
+-/
 noncomputable def localClosedPointCompSheafFiberIso :
     (sheafSections (smallEtaleTopology Y) A).obj (op (Etale.mk j)) ≅
       (pointSmallEtale p).sheafFiber :=
@@ -134,7 +137,7 @@ noncomputable def localClosedPointFiber :
   localClosedPointCompFiber R (𝟙 _) (Category.comp_id _)
 
 /-- The fibre element of the identity neighbourhood is the étale-neighbourhood fibre element at
-`j = 𝟙`, transported along `localClosedPointEtalePoint_def`. -/
+$`j = 𝟙`, transported along {name}`localClosedPointEtalePoint_def`. -/
 theorem localClosedPointFiber_def :
     localClosedPointEtalePoint_def R ▸ localClosedPointFiber R =
       localClosedPointCompFiber R (𝟙 _) (Category.comp_id _) :=

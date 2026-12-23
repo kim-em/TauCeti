@@ -11,23 +11,29 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.Functoriality
 -- Proof-only: identify the full-subcategory lifts with their underlying module functors.
 import all TauCeti.AlgebraicGeometry.VectorBundle.SymmetricPower.Basic
 import all TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of symmetric powers of vector bundles
 
-For any scheme morphism `f : X ⟶ Y`, the canonical comparison
-`f^* (Symⁿ E) ⟶ Symⁿ (f^* E)` is an isomorphism of finite locally free sheaves,
-natural in `E`. Its underlying map is `Scheme.Modules.pullbackSymmetricPowerComparison`,
+For any scheme morphism $`f : X \longrightarrow Y`, the canonical comparison
+$`f^*(\operatorname{Sym}^n E) \longrightarrow \operatorname{Sym}^n(f^* E)` is an isomorphism of
+finite locally free sheaves, natural in $`E`. Its underlying map is
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackSymmetricPowerComparison)}`Scheme.Modules.pullbackSymmetricPowerComparison`,
 which is invertible on every sheaf of modules. No choice of a local basis is involved, and no
 flatness or constant-rank hypothesis is needed.
 
-`pullbackSymmetricPowerIso_hom_app_id` and `pullbackSymmetricPowerIso_hom_app_comp` express
-compatibility with the identity and composition isomorphisms of vector-bundle pullback. These
-allow symmetric powers to be used together with successive changes of base.
+{forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackSymmetricPowerIso_hom_app_id)}`pullbackSymmetricPowerIso_hom_app_id`
+and
+{forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackSymmetricPowerIso_hom_app_comp)}`pullbackSymmetricPowerIso_hom_app_comp`
+express compatibility with the identity and composition isomorphisms of vector-bundle pullback.
+These allow symmetric powers to be used together with successive changes of base.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 5.16.
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 5.16.
 -/
 
 public section
@@ -44,8 +50,8 @@ noncomputable section
 
 variable {X Y Z : Scheme.{u}}
 
-/-- Pullback commutes naturally with the `n`-th symmetric power of finite locally free sheaves.
-The forward map is the canonical symmetric-power comparison of module sheaves. -/
+/-- Pullback commutes naturally with the {lean}`n`-th symmetric power of finite locally free
+sheaves. The forward map is the canonical symmetric-power comparison of module sheaves. -/
 def pullbackSymmetricPowerIso (f : X ⟶ Y) (n : ℕ) :
     symmetricPower Y n ⋙ pullback f ≅ pullback f ⋙ symmetricPower X n :=
   NatIso.ofComponents
@@ -94,8 +100,9 @@ theorem pullbackSymmetricPowerIso_hom_app_id (n : ℕ) (E : FiniteLocallyFreeShe
   -- The remaining object transports are identities, by the defining full-subcategory lifts.
   exact pullbackSymmetricPowerComparison_id n E.obj
 
-/-- The symmetric-power comparison along `f ≫ g` is the composite of the comparisons along
-`g` and `f`, through the canonical composition isomorphisms of vector-bundle pullback. -/
+/-- The symmetric-power comparison along $`f \gg g` is the composite of the comparisons along
+{lean}`g` and {lean}`f`, through the canonical composition isomorphisms of vector-bundle pullback.
+-/
 @[reassoc]
 theorem pullbackSymmetricPowerIso_hom_app_comp (f : X ⟶ Y) (g : Y ⟶ Z) (n : ℕ)
     (E : FiniteLocallyFreeSheaf Z) :

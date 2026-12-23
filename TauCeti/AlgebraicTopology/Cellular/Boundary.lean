@@ -8,42 +8,46 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.Coproduct
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.CellMap
 import Mathlib.Algebra.Category.ModuleCat.AB
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular boundary on a cell generator
 
-The boundary of an `(n + 1)`-cell is the image of the fundamental class of its boundary sphere
-under the attaching map, followed by the quotient to `Hₙ(Xⁿ, Xⁿ⁻¹)`.  The theorem
-`TauCeti.ι_cellularChainGroupIso_inv_comp_cellularDifferential` expresses this formula using the
-coproduct identification of cellular chains. Its first half,
-`TauCeti.ι_cellularChainGroupIso_inv_comp_skeletonPairδ`, says that the connecting morphism
-`Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ)` sends a cell to the image of the sphere under its attaching
-map.  Thus computing the differential reduces to computing the maps induced by the attaching
-spheres, rather than choosing singular chains representing each cell.
+The boundary of an $`(n + 1)`-cell is the image of the fundamental class of its boundary sphere
+under the attaching map, followed by the quotient to $`H_n(X^n, X^{n-1})`. The theorem
+{forward}`TauCeti.ι_cellularChainGroupIso_inv_comp_cellularDifferential` expresses this formula
+using the coproduct identification of cellular chains. Its first half,
+{forward}`TauCeti.ι_cellularChainGroupIso_inv_comp_skeletonPairδ`, says that the connecting morphism
+$`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n)` sends a cell to the image of the sphere under its
+attaching map. Thus computing the differential reduces to computing the maps induced by the
+attaching spheres, rather than choosing singular chains representing each cell.
 
-The attaching maps here are restrictions of the characteristic maps, read on Euclidean disks
-through the same radial rescaling as the cellular generators.  As a continuous map to `X`, the
-characteristic map of one cell is `TauCeti.characteristicCellMap`, and as a map to the complex
-`TauCeti.characteristicCellMapIn`; on the `1`-disk it reads a point through its coordinate
-(`TauCeti.characteristicCellMap_one_apply`).  The sphere class uses reduced
+The attaching maps here are restrictions of the characteristic maps, read on Euclidean disks through
+the same radial rescaling as the cellular generators. As a continuous map to $`X`, the
+characteristic map of one cell is {forward}`TauCeti.characteristicCellMap`, and as a map to the
+complex {forward}`TauCeti.characteristicCellMapIn`; on the $`1`-disk it reads a point through its
+coordinate ({forward}`TauCeti.characteristicCellMap_one_apply`). The sphere class uses reduced
 homology: for a one-cell its boundary is the difference of the two endpoints, not their sum.
-Coefficients are objects in an abelian category with coproducts; only the coproduct indexed by
-the source cells needs to be exact.
+Coefficients are objects in an abelian category with coproducts; only the coproduct indexed by the
+source cells needs to be exact.
 
-The mathematical source is Hatcher, *Algebraic Topology*, Section 2.2, the cellular boundary
+The mathematical source is Hatcher, _Algebraic Topology_, Section 2.2, the cellular boundary
 formula.  This file proves its factorization through the attaching map; no identification of
 individual matrix entries with integer degrees is asserted here.
 
-As a first consequence, if the boundary sphere of every `(n + 1)`-cell lies in the
-`(n - 1)`-skeleton, its class comes from `Hₙ(Xⁿ⁻¹)` and so vanishes in `Hₙ(Xⁿ, Xⁿ⁻¹)`: the
-cellular differential leaving degree `n + 1` is zero
-(`TauCeti.cellularDifferential_eq_zero_of_cellFrontier_subset`). In particular, all cellular
-differentials vanish when every cell is attached along the base
-(`TauCeti.cellularChainComplex_d_eq_zero_of_cellFrontier_subset`).
+As a first consequence, if the boundary sphere of every $`(n + 1)`-cell lies in the
+$`(n - 1)`-skeleton, its class comes from $`H_n(X^{n-1})` and so vanishes in $`H_n(X^n, X^{n-1})`:
+the cellular differential leaving degree $`n + 1` is zero
+({forward}`TauCeti.cellularDifferential_eq_zero_of_cellFrontier_subset`). In particular, all
+cellular differentials vanish when every cell is attached along the base
+({forward}`TauCeti.cellularChainComplex_d_eq_zero_of_cellFrontier_subset`).
 
 With module coefficients, the same naturality shows that the connecting morphism
-`Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ)` of the skeletal pair takes values in the span of the images of the
-attaching maps of the `(n + 1)`-cells (`TauCeti.skeletonPairδ_mem_iSup_range`).
+$`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n)` of the skeletal pair takes values in the span of
+the images of the attaching maps of the $`(n + 1)`-cells
+({forward}`TauCeti.skeletonPairδ_mem_iSup_range`).
 -/
 
 public section
@@ -68,7 +72,7 @@ def characteristicCellPairMap {n : ℕ} (j : cell C n) :
     (sigmaDiskBoundaryPairIso (cell C n) n).hom ≫ characteristicPairMap C n
 
 /-- The characteristic map of one cell is the inclusion of its disk pair into the disjoint union of
-the disk pairs of all `n`-cells, followed by the characteristic map of all `n`-cells. -/
+the disk pairs of all {lean}`n`-cells, followed by the characteristic map of all {lean}`n`-cells. -/
 lemma characteristicCellPairMap_def {n : ℕ} (j : cell C n) :
     characteristicCellPairMap C j =
       TopPair.sigmaι (fun _ : cell C n ↦ diskBoundaryPair.{w} n) j ≫
@@ -93,7 +97,7 @@ lemma coe_characteristicCellPairMap_fst_apply {n : ℕ} (j : cell C n)
   rw [coe_diskHomeomorphClosedBall_apply]
 
 /-- The ambient component of the single-cell pair map is the characteristic map of the cell in the
-sup-norm coordinates `TauCeti.diskHomeomorphClosedBall` of the disk. -/
+sup-norm coordinates {name}`TauCeti.diskHomeomorphClosedBall` of the disk. -/
 lemma coe_characteristicCellPairMap_fst_apply_eq_map_diskHomeomorphClosedBall {n : ℕ}
     (j : cell C n) (x : TopCat.disk.{w} n) :
     (ConcreteCategory.hom (X := TopCat.disk.{w} n)
@@ -104,7 +108,7 @@ lemma coe_characteristicCellPairMap_fst_apply_eq_map_diskHomeomorphClosedBall {n
     (congrArg (map n j) (coe_diskHomeomorphClosedBall_apply x).symm)
 
 /-- The ambient component of the single-cell pair map is the characteristic map
-`TauCeti.cellDiskHom` of the cell. -/
+{name}`TauCeti.cellDiskHom` of the cell. -/
 lemma characteristicCellPairMap_fst {n : ℕ} (j : cell C n) :
     TopPair.Hom.fst (characteristicCellPairMap C j) = cellDiskHom j := by
   ext x
@@ -112,14 +116,14 @@ lemma characteristicCellPairMap_fst {n : ℕ} (j : cell C n) :
     (coe_characteristicCellPairMap_fst_apply_eq_map_diskHomeomorphClosedBall C j x).trans
       (coe_cellDiskHom_apply j x).symm
 
-/-- The characteristic map of a `0`-cell sends the centre of the disk to the centre of the cell. -/
+/-- The characteristic map of a $`0`-cell sends the centre of the disk to the centre of the cell. -/
 lemma characteristicCellPairMap_fst_diskCenter (k : cell C 0) :
     TopPair.Hom.fst (characteristicCellPairMap C k) (diskCenter 0) = zeroCellCenter C k :=
   Subtype.ext ((coe_characteristicCellPairMap_fst_apply C k _).trans
     (congrArg (map 0 k) (Subsingleton.elim _ _)))
 
-/-- The characteristic map of an `n`-cell `j` sends the centre of the disk to the centre `χⱼ(0)` of
-the cell. -/
+/-- The characteristic map of an {lean}`n`-cell {lean}`j` sends the centre of the disk to the centre
+$`\chi_j(0)` of the cell. -/
 lemma coe_characteristicCellPairMap_fst_diskCenter {n : ℕ} (j : cell C n) :
     (ConcreteCategory.hom (X := TopCat.disk.{w} n)
       (Y := TopCat.of (skeletonLT C ((n + 1 : ℕ) : ℕ∞)))
@@ -128,7 +132,7 @@ lemma coe_characteristicCellPairMap_fst_diskCenter {n : ℕ} (j : cell C n) :
     coe_diskHomeomorphClosedBall_diskCenter]
 
 /-- The subspace component of the single-cell pair map is the attaching map
-`TauCeti.cellAttachingMap` of the cell. -/
+{name}`TauCeti.cellAttachingMap` of the cell. -/
 lemma characteristicCellPairMap_snd {n : ℕ} (j : cell C n) :
     TopPair.Hom.snd (characteristicCellPairMap C j) = cellAttachingMap j := by
   ext x
@@ -138,17 +142,17 @@ lemma characteristicCellPairMap_snd {n : ℕ} (j : cell C n) :
       (TopCat.diskBoundaryInclusion n x))).trans <|
     (coe_cellDiskHom_apply j _).trans (coe_cellAttachingMap_apply j x).symm
 
-/-- The characteristic map of one cell, as a continuous map from the Euclidean disk to `X`: the
-ambient component `TauCeti.cellDiskHom` of `TauCeti.characteristicCellPairMap`, followed by the
-inclusion of the skeleton. -/
+/-- The characteristic map of one cell, as a continuous map from the Euclidean disk to {lean}`X`:
+the ambient component {name}`TauCeti.cellDiskHom` of {name}`TauCeti.characteristicCellPairMap`,
+followed by the inclusion of the skeleton. -/
 @[expose] def characteristicCellMap {n : ℕ} (j : cell C n) : C(TopCat.disk.{w} n, X) :=
   ⟨fun x ↦ (ConcreteCategory.hom (X := TopCat.disk.{w} n)
       (Y := TopCat.of (skeletonLT C ((n + 1 : ℕ) : ℕ∞)))
       (TopPair.Hom.fst (characteristicCellPairMap C j)) x).val,
     continuous_subtypeVal.comp (TopPair.Hom.fst (characteristicCellPairMap C j)).hom.continuous⟩
 
-/-- `TauCeti.characteristicCellMap` is the characteristic map of the cell in rescaled Euclidean
-coordinates. -/
+/-- {name}`TauCeti.characteristicCellMap` is the characteristic map of the cell in rescaled
+Euclidean coordinates. -/
 @[simp]
 lemma characteristicCellMap_apply {n : ℕ} (j : cell C n) (x : TopCat.disk.{w} n) :
     characteristicCellMap C j x =
@@ -163,22 +167,22 @@ lemma characteristicCellMap_one_apply (j : cell C 1) (x : TopCat.disk.{w} 1) :
     (congrArg (map 1 j) ((coe_diskHomeomorphClosedBall_apply x).symm.trans
       (coe_diskHomeomorphClosedBall_one_apply x)))
 
-/-- The characteristic map of a `1`-cell sends the pole `-e₀` to the end point `χⱼ(-1)`. -/
+/-- The characteristic map of a $`1`-cell sends the pole $`-e_0` to the end point $`\chi_j(-1)`. -/
 lemma characteristicCellMap_sphereMinus (j : cell C 1) :
     characteristicCellMap C j ((diskBoundaryPair.{w} 1).map sphereMinus) = map 1 j fun _ ↦ -1 :=
   (characteristicCellMap_one_apply C j _).trans
     (congrArg (fun a ↦ map 1 j fun _ ↦ a) sphereMinus_coord)
 
-/-- The characteristic map of a `1`-cell sends the pole `e₀` to the end point `χⱼ(1)`. -/
+/-- The characteristic map of a $`1`-cell sends the pole $`e_0` to the end point $`\chi_j(1)`. -/
 lemma characteristicCellMap_spherePlus (j : cell C 1) :
     characteristicCellMap C j ((diskBoundaryPair.{w} 1).map spherePlus) = map 1 j fun _ ↦ 1 :=
   (characteristicCellMap_one_apply C j _).trans
     (congrArg (fun a ↦ map 1 j fun _ ↦ a) spherePlus_coord)
 
 /-- The characteristic map of one cell, as a continuous map from the Euclidean disk to the complex
-`C`: the ambient component of `TauCeti.characteristicCellPairMap`, followed by the inclusion of the
-skeleton into `C`. Its composite with the inclusion of `C` is `TauCeti.characteristicCellMap`
-(`TauCeti.coe_characteristicCellMapIn_apply`). -/
+{lean}`C`: the ambient component of {name}`TauCeti.characteristicCellPairMap`, followed by the
+inclusion of the skeleton into {lean}`C`. Its composite with the inclusion of {lean}`C` is
+{name}`TauCeti.characteristicCellMap` ({forward}`TauCeti.coe_characteristicCellMapIn_apply`). -/
 @[expose] def characteristicCellMapIn {n : ℕ} (j : cell C n) :
     C(TopCat.disk.{w} n, TopCat.of C) :=
   (ContinuousMap.inclusion (skeletonLT C ((n + 1 : ℕ) : ℕ∞)).subset_complex).comp
@@ -190,21 +194,22 @@ lemma characteristicCellMapIn_def {n : ℕ} (j : cell C n) :
         (TopPair.Hom.fst (characteristicCellPairMap C j)).hom :=
   (rfl)
 
-/-- The characteristic map into `C`, read in the ambient space, is
-`TauCeti.characteristicCellMap`. -/
+/-- The characteristic map into {lean}`C`, read in the ambient space, is
+{name}`TauCeti.characteristicCellMap`. -/
 @[simp]
 lemma coe_characteristicCellMapIn_apply {n : ℕ} (j : cell C n) (x : TopCat.disk.{w} n) :
     (characteristicCellMapIn C j x : X) = characteristicCellMap C j x :=
   (rfl)
 
-/-- The characteristic map of a `1`-cell into `C` sends the pole `-e₀` to the end point
-`χⱼ(-1)`. -/
+/-- The characteristic map of a $`1`-cell into {lean}`C` sends the pole $`-e_0` to the end point
+$`\chi_j(-1)`. -/
 lemma characteristicCellMapIn_sphereMinus (j : cell C 1) :
     characteristicCellMapIn C j ((diskBoundaryPair.{w} 1).map sphereMinus) =
       ⟨map 1 j fun _ ↦ -1, map_const_mem_complex C j (-1) (by norm_num)⟩ :=
   Subtype.ext (characteristicCellMap_sphereMinus C j)
 
-/-- The characteristic map of a `1`-cell into `C` sends the pole `e₀` to the end point `χⱼ(1)`. -/
+/-- The characteristic map of a $`1`-cell into {lean}`C` sends the pole $`e_0` to the end point
+$`\chi_j(1)`. -/
 lemma characteristicCellMapIn_spherePlus (j : cell C 1) :
     characteristicCellMapIn C j ((diskBoundaryPair.{w} 1).map spherePlus) =
       ⟨map 1 j fun _ ↦ 1, map_const_mem_complex C j 1 (by norm_num)⟩ :=
@@ -212,8 +217,9 @@ lemma characteristicCellMapIn_spherePlus (j : cell C 1) :
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
 
-/-- The inverse of `TauCeti.cellularChainGroupIso` on the summand of the cell `j` is the inverse of
-`Hₙ(Dⁿ, Sⁿ⁻¹) ≅ R` followed by the map induced by the characteristic map of `j`. -/
+/-- The inverse of {name}`TauCeti.cellularChainGroupIso` on the summand of the cell {lean}`j` is the
+inverse of $`H_n(D^n, S^{n-1}) \cong R` followed by the map induced by the characteristic map of
+{lean}`j`. -/
 @[reassoc]
 lemma ι_cellularChainGroupIso_inv_eq_singularHomologyMap_characteristicCellPairMap (n : ℕ)
     [HasExactColimitsOfShape (Discrete (cell C n)) A] (j : cell C n) :
@@ -222,10 +228,10 @@ lemma ι_cellularChainGroupIso_inv_eq_singularHomologyMap_characteristicCellPair
         TopPair.singularHomologyMap (characteristicCellPairMap C j) R n :=
   ι_cellularChainGroupIso_inv C R n j
 
-/-- **The skeletal connecting morphism on a cell generator**: the connecting morphism
-`Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ)` sends the generator of an `(n + 1)`-cell to the image of the reduced
-fundamental class of the boundary sphere, included in ordinary homology, under the attaching
-map. -/
+/-- *The skeletal connecting morphism on a cell generator*: the connecting morphism
+$`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n)` sends the generator of an $`(n + 1)`-cell to the
+image of the reduced fundamental class of the boundary sphere, included in ordinary homology, under
+the attaching map. -/
 @[reassoc]
 lemma ι_cellularChainGroupIso_inv_comp_skeletonPairδ (n : ℕ)
     [HasExactColimitsOfShape (Discrete (cell C (n + 1))) A] (j : cell C (n + 1)) :
@@ -243,7 +249,7 @@ lemma ι_cellularChainGroupIso_inv_comp_skeletonPairδ (n : ℕ)
     Category.assoc]
   rfl
 
-/-- **The cellular boundary on a cell generator**: take the reduced fundamental class of the
+/-- *The cellular boundary on a cell generator*: take the reduced fundamental class of the
 boundary sphere, include it in ordinary homology, apply the attaching map, and pass to the
 relative homology of consecutive skeleta.  This includes one-cells, whose reduced boundary
 class gives the signed difference of their endpoints. -/
@@ -262,9 +268,9 @@ lemma ι_cellularChainGroupIso_inv_comp_cellularDifferential (n : ℕ)
   exact (ι_cellularChainGroupIso_inv_comp_skeletonPairδ_assoc C R n j _).trans
     (congrArg (_ ≫ ·) (Category.assoc _ _ _))
 
-/-- **The cellular differential vanishes on cells attached two skeleta down.** If the boundary
-sphere of every `(n + 1)`-cell lies in the `(n - 1)`-skeleton `skeletonLT C n`, then the cellular
-differential `Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹)` vanishes. -/
+/-- *The cellular differential vanishes on cells attached two skeleta down.* If the boundary sphere
+of every $`(n + 1)`-cell lies in the $`(n - 1)`-skeleton {lean}`skeletonLT C n`, then the cellular
+differential $`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n, X^{n-1})` vanishes. -/
 theorem cellularDifferential_eq_zero_of_cellFrontier_subset (n : ℕ)
     [HasExactColimitsOfShape (Discrete (cell C (n + 1))) A]
     (h : ∀ j : cell C (n + 1), cellFrontier (n + 1) j ⊆ skeletonLT C n) :
@@ -291,9 +297,9 @@ theorem cellularDifferential_eq_zero_of_cellFrontier_subset (n : ℕ)
     (reducedSingularHomologyι R n).app (TopCat.diskBoundary.{w} (n + 1)) ≫ t) hzero).trans
       ((congrArg (_ ≫ ·) comp_zero).trans comp_zero)
 
-/-- **The cellular differentials of a complex attached along its base vanish.** If the boundary
-sphere of every cell lies in the base `D`, then every differential of the cellular chain complex
-is zero. -/
+/-- *The cellular differentials of a complex attached along its base vanish.* If the boundary sphere
+of every cell lies in the base {lean}`D`, then every differential of the cellular chain complex is
+zero. -/
 theorem cellularChainComplex_d_eq_zero_of_cellFrontier_subset
     [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A]
     (h : ∀ m (j : cell C m), cellFrontier m j ⊆ D) (i j : ℕ) :
@@ -309,10 +315,10 @@ section Module
 
 variable {k : Type w} [Ring k] (M : ModuleCat.{w} k)
 
-/-- **The connecting morphism of a skeletal pair lands in the span of the attaching maps.** For
-module coefficients `M`, every class in the image of the connecting morphism
-`Hₙ₊₁(Xⁿ⁺¹, Xⁿ; M) ⟶ Hₙ(Xⁿ; M)` is a sum of images of classes of the boundary spheres of the
-`(n + 1)`-cells under their attaching maps. -/
+/-- *The connecting morphism of a skeletal pair lands in the span of the attaching maps.* For module
+coefficients {lean}`M`, every class in the image of the connecting morphism
+$`H_{n+1}(X^{n+1}, X^n; M) \to H_n(X^n; M)` is a sum of images of classes of the boundary spheres of
+the $`(n + 1)`-cells under their attaching maps. -/
 theorem skeletonPairδ_mem_iSup_range (n : ℕ)
     (a : cellularChainGroup (A := ModuleCat.{w} k) C M (n + 1)) :
     (skeletonPairδ C M n).hom a ∈

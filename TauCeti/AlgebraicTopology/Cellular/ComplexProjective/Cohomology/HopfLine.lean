@@ -10,41 +10,46 @@ public import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Cohomology.Ri
 public import TauCeti.AlgebraicTopology.Cohomology.IntegralCup.ULift
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Torus.Character
 public import TauCeti.Topology.VectorBundle.Thom.IntegralCoefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first Chern class of the Hopf line generates `H²(CPⁿ; ℤ)`
+# The first Chern class of the Hopf line generates $`H^2(\mathbb{CP}^n; \mathbb{Z})`
 
-The first Chern class `c = c₁(S²ⁿ⁺¹ ×_{U(1)} ℂ)` of the Hopf line
-(`TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass`), the tautological line `O(-1)`, is an
-Euler class formed with chain coefficients and cochain values `ULift ℤ`. This file shows that, read
-in unit coefficients through `TopCat.uliftIntegralCohomologyEquiv`, it generates `H²(CPⁿ; ℤ)`
-(`TauCeti.ComplexProjectiveSpace.span_uliftIntegralCohomologyEquiv_hopfLineFirstChernClass_eq_top`).
-So `c` and `-c`, the hyperplane class, are both admissible generators for the truncated polynomial
-presentation `H*(CPⁿ; ℤ) ≅ ℤ[X] / (Xⁿ⁺¹)` of
-`TauCeti.ComplexProjectiveSpace.evenSingularCohomologyAlgEquiv`.
+The first Chern class $`c = c_1(S^{2n+1} \times_{U(1)} \mathbb{C})` of the Hopf line
+({name}`TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass`), the tautological line $`O(-1)`, is
+an Euler class formed with chain coefficients and cochain values {lean}`ULift ℤ`. This file shows
+that, read in unit coefficients through {name}`TopCat.uliftIntegralCohomologyEquiv`, it generates
+$`H^2(\mathbb{CP}^n; \mathbb{Z})`
+({forward}`TauCeti.ComplexProjectiveSpace.span_uliftIntegralCohomologyEquiv_hopfLineFirstChernClass_eq_top`).
+So $`c` and $`-c`, the hyperplane class, are both admissible generators for the truncated polynomial
+presentation $`H^*(\mathbb{CP}^n; \mathbb{Z}) \cong \mathbb{Z}[X] / (X^{n+1})` of
+{name}`TauCeti.ComplexProjectiveSpace.evenSingularCohomologyAlgEquiv`.
 
-The Gysin argument of `TauCeti.ComplexProjectiveSpace.span_eulerClass_eq_top` shows that the Euler
-class of every Thom class of the Hopf line with coefficients in a commutative ring `K` generates
-`H²(CPⁿ; K)`. The Thom class of an orientation of the Hopf line, with coefficients `ULift ℤ`, is
-carried to an integral Thom class by `TopPair.uliftIntCoeffMap`
-(`TauCeti.IsThomClass.uliftIntCoeffMap`), whose Euler class is the original Euler class with its
-coefficients changed along `ULift ℤ ≅ ℤ`
-(`TauCeti.singularCohomologyChainCoefficientMap_eulerClass_uliftIntCoeffMap`). Every change made on
-the way, of chain coefficients, of cochain values and of the presentation of the `ℤ`-linear
-structure of `ModuleCat ℤ`, is an isomorphism, so generators go to generators
-(`TauCeti.ComplexProjectiveSpace.span_uliftIntegralCohomologyEquiv_eulerClass_eq_top`).
+The Gysin argument of {name}`TauCeti.ComplexProjectiveSpace.span_eulerClass_eq_top` shows that the
+Euler class of every Thom class of the Hopf line with coefficients in a commutative ring $`K`
+generates $`H^2(\mathbb{CP}^n; K)`. The Thom class of an orientation of the Hopf line, with
+coefficients {lean}`ULift ℤ`, is carried to an integral Thom class by
+{name}`TopPair.uliftIntCoeffMap` ({name}`TauCeti.IsThomClass.uliftIntCoeffMap`), whose Euler class
+is the original Euler class with its coefficients changed along {lean}`ULift ℤ ≅ ℤ`
+({name}`TauCeti.singularCohomologyChainCoefficientMap_eulerClass_uliftIntCoeffMap`). Every change
+made on the way, of chain coefficients, of cochain values and of the presentation of the
+$`\mathbb{Z}`-linear structure of {lean}`ModuleCat ℤ`, is an isomorphism, so generators go to
+generators
+({forward}`TauCeti.ComplexProjectiveSpace.span_uliftIntegralCohomologyEquiv_eulerClass_eq_top`).
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.span_uliftIntegralCohomologyEquiv_eulerClass_eq_top`: the Euler
-  class of every orientation of the Hopf line generates `H²(CPⁿ; ℤ)`.
-* `TauCeti.ComplexProjectiveSpace.span_uliftIntegralCohomologyEquiv_hopfLineFirstChernClass_eq_top`:
-  the first Chern class of the Hopf line generates `H²(CPⁿ; ℤ)`.
+* {forward}`TauCeti.ComplexProjectiveSpace.span_uliftIntegralCohomologyEquiv_eulerClass_eq_top`: the
+  Euler class of every orientation of the Hopf line generates $`H^2(\mathbb{CP}^n; \mathbb{Z})`.
+* {forward}`TauCeti.ComplexProjectiveSpace.span_uliftIntegralCohomologyEquiv_hopfLineFirstChernClass_eq_top`:
+  the first Chern class of the Hopf line generates $`H^2(\mathbb{CP}^n; \mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 4.D
-  (the Gysin sequence of the Hopf bundle and the generator of `H²(CPⁿ; ℤ)`).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 4.D
+  (the Gysin sequence of the Hopf bundle and the generator of $`H^2(\mathbb{CP}^n; \mathbb{Z})`).
 -/
 
 public section
@@ -61,9 +66,9 @@ variable {B : Type} [TopologicalSpace B] {F : Type} [NormedAddCommGroup F] [Norm
   {E : B → Type} [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)]
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- A generator condition on the Euler class can be moved from the degree `finrank ℝ F` to any
-degree `a` equal to it. The statement is generic in `F` and `K`, so that the rank and the linear
-structure are those of the Thom class lemmas it is applied to. -/
+/-- A generator condition on the Euler class can be moved from the degree {lean}`finrank ℝ F` to any
+degree {lean}`a` equal to it. The statement is generic in {lean}`F` and {lean}`K`, so that the rank
+and the linear structure are those of the Thom class lemmas it is applied to. -/
 private theorem span_eulerClass_eq_top_of_finrank_eq {K : Type} [CommRing K] {a : ℕ}
     (ha : finrank ℝ F = a)
     (y : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) a)
@@ -79,9 +84,10 @@ namespace ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-- **The integral Euler class of the Hopf line generates `H²(CPⁿ; ℤ)`.** For every orientation `o`
-of the Hopf line `S²ⁿ⁺¹ ×_{U(1)} ℂ → CPⁿ`, its Euler class, formed with coefficients `ULift ℤ` and
-read in unit coefficients, spans `H²(CPⁿ; ℤ)`. -/
+/-- *The integral Euler class of the Hopf line generates $`H^2(\mathbb{CP}^n; \mathbb{Z})`.* For
+every orientation {lean}`o` of the Hopf line $`S^{2n+1} \times_{U(1)} \mathbb{C} \to \mathbb{CP}^n`,
+its Euler class, formed with coefficients {lean}`ULift ℤ` and read in unit coefficients, spans
+$`H^2(\mathbb{CP}^n; \mathbb{Z})`. -/
 theorem span_uliftIntegralCohomologyEquiv_eulerClass_eq_top {m : ℕ}
     (o : VectorBundleOrientation ℂ (AssociatedBundle Circle (MapFiber (mk n)) ℂ) (Fin (m + 1)))
     (hF : finrank ℝ ℂ = m + 1) :
@@ -115,8 +121,9 @@ theorem span_uliftIntegralCohomologyEquiv_eulerClass_eq_top {m : ℕ}
   rw [eulerClass_eqToHom Linear.preadditiveIntLinear ModuleCat.instLinear (Subsingleton.elim _ _)]
   exact (ModuleCat.span_singleton_apply_eq_top_iff _).2 hspan
 
-/-- **The first Chern class of the Hopf line generates `H²(CPⁿ; ℤ)`.** The class
-`c = c₁(S²ⁿ⁺¹ ×_{U(1)} ℂ)`, read in unit coefficients, spans `H²(CPⁿ; ℤ)`. -/
+/-- *The first Chern class of the Hopf line generates $`H^2(\mathbb{CP}^n; \mathbb{Z})`.* The class
+$`c = c_1(S^{2n+1} \times_{U(1)} \mathbb{C})`, read in unit coefficients, spans
+$`H^2(\mathbb{CP}^n; \mathbb{Z})`. -/
 theorem span_uliftIntegralCohomologyEquiv_hopfLineFirstChernClass_eq_top :
     Submodule.span ℤ {((TopCat.of (ComplexProjectiveSpace n)).uliftIntegralCohomologyEquiv 2
       (hopfLineFirstChernClass n))} = ⊤ := by

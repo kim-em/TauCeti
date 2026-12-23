@@ -12,54 +12,68 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.PicZeroQuotient
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.EulerCharacteristic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.FunctionField
 public import TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The degree homomorphism on the Picard group, and `Pic⁰` of a curve
+# The degree homomorphism on the Picard group, and $`\operatorname{Pic}^0` of a curve
 
-Let `X` be a proper integral curve over a field `k` whose codimension-one local rings are
-discrete valuation rings and whose `H¹(X, 𝒪_X)` is finite-dimensional. Tensor product makes the
-isomorphism classes of line bundles on `X` into the Picard group `Pic X`, and on it the
-Euler-characteristic degree `deg L = χ(L) - χ(𝒪_X)` is additive. This file bundles that degree as
-a homomorphism `Pic X →+ ℤ` and defines `Pic⁰ X`, the degree-zero part of the Picard group, as
-its kernel.
+Let $`X` be a proper integral curve over a field $`k` whose codimension-one local rings are discrete
+valuation rings and whose $`H^1(X, \mathcal{O}_X)` is finite-dimensional. Tensor product makes the
+isomorphism classes of line bundles on $`X` into the Picard group $`\operatorname{Pic} X`, and on it
+the Euler-characteristic degree $`\deg L = \chi(L) - \chi(\mathcal{O}_X)` is additive. This file
+bundles that degree as a homomorphism from $`\operatorname{Pic} X` to $`\mathbb{Z}` and defines
+$`\operatorname{Pic}^0 X`, the degree-zero part of the Picard group, as its kernel.
 
-`Pic⁰ X` is then compared with the divisor-side degree-zero class group. Under the isomorphism
-`Cl(X) ≅ Pic X` of `TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Picard`, the degree of a line
-bundle is the residue-degree-weighted degree `Σ_y D(y) [κ(y) : k]` of any divisor `D` of it, so
-the two degree-zero subgroups correspond. Composing with the description of the abstract `Pic⁰`
-as degree-zero divisors modulo principal divisors puts `Pic⁰ X` in the concrete form
+$`\operatorname{Pic}^0 X` is then compared with the divisor-side degree-zero class group. Under the
+isomorphism $`\operatorname{Cl}(X) \cong \operatorname{Pic} X` of
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Picard`, the degree of a line bundle is the
+residue-degree-weighted degree $`\Sigma_y D(y) [\kappa(y) : k]` of any divisor $`D` of it, so the
+two degree-zero subgroups correspond. Composing with the description of the abstract
+$`\operatorname{Pic}^0` as degree-zero divisors modulo principal divisors puts
+$`\operatorname{Pic}^0 X` in the concrete form
 
-`Pic⁰ X ≅ {D : deg D = 0} / {div f}`.
+$`\operatorname{Pic}^0 X \cong \{D : \deg D = 0\} / \{\operatorname{div} f\}`.
 
-At a codimension-one point of residue degree one — for instance the image of a `k`-rational
-point — the degree is surjective, so `Pic X ⧸ Pic⁰ X ≅ ℤ`. Choosing this point gives
-`lineBundleClassAddEquivPicZeroProdInt` from the weighted divisor-class splitting and
-`abelJacobiPicZero`, which subtracts the degree contribution of the base point.
+At a codimension-one point of residue degree one — for instance the image of a $`k`-rational point —
+the degree is surjective, so $`\operatorname{Pic} X / \operatorname{Pic}^0 X \cong \mathbb{Z}`.
+Choosing this point gives
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.lineBundleClassAddEquivPicZeroProdInt)}`lineBundleClassAddEquivPicZeroProdInt`
+from the weighted divisor-class splitting and
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.abelJacobiPicZero)}`abelJacobiPicZero`,
+which subtracts the degree contribution of the base point.
 
-For every nonzero integer `n`, all `n`-torsion classes have degree zero. Thus inclusion
-identifies `Pic⁰(X)[n]` with `Pic(X)[n]`, without requiring a rational point or any restriction
-on the characteristic. This compares torsion line bundles with torsion in the degree-zero
-Picard group.
+For every nonzero integer $`n`, all $`n`-torsion classes have degree zero. Thus inclusion identifies
+$`\operatorname{Pic}^0(X)[n]` with $`\operatorname{Pic}(X)[n]`, without requiring a rational point
+or any restriction on the characteristic. This compares torsion line bundles with torsion in the
+degree-zero Picard group.
 
 ## Main declarations
 
-* `LineBundleClass.eulerDegreeHom`, the degree `Pic X →+ ℤ`, and `LineBundleClass.picZero`,
-  the subgroup `Pic⁰ X` it cuts out;
-* `SchemeWeilDivisor.eulerDegree_classGroupToLineBundleClass`: the degree of the line
-  bundle of a divisor class is the weighted degree of that class;
-* `SchemeWeilDivisor.classGroupPicZeroAddEquivPicZero`, the isomorphism `Cl⁰(X) ≅ Pic⁰(X)`, and
-  `SchemeWeilDivisor.weightedDegreeZeroQuotientAddEquivPicZero`, which presents `Pic⁰ X` as the
-  degree-zero divisors modulo the principal ones;
-* `SchemeWeilDivisor.picZeroAddEquivDegreeZeroClassGroup`: `Pic⁰ X ≅ Cl⁰(k(X))`, the degree-zero
-  divisor class group of the function field;
-* `SchemeWeilDivisor.eulerDegreeHom_surjective` and
-  `SchemeWeilDivisor.picQuotientPicZeroAddEquivInt`: at a point of residue degree one the degree
-  is onto `ℤ`, so `Pic X ⧸ Pic⁰ X ≅ ℤ`.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegreeHom)}`LineBundleClass.eulerDegreeHom`,
+  the degree from $`\operatorname{Pic} X` to $`\mathbb{Z}`, and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.picZero)}`LineBundleClass.picZero`,
+  the subgroup $`\operatorname{Pic}^0 X` it cuts out;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eulerDegree_classGroupToLineBundleClass)}`SchemeWeilDivisor.eulerDegree_classGroupToLineBundleClass`:
+  the degree of the line bundle of a divisor class is the weighted degree of that class;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.classGroupPicZeroAddEquivPicZero)}`SchemeWeilDivisor.classGroupPicZeroAddEquivPicZero`,
+  the isomorphism $`\operatorname{Cl}^0(X) \cong \operatorname{Pic}^0(X)`, and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.weightedDegreeZeroQuotientAddEquivPicZero)}`SchemeWeilDivisor.weightedDegreeZeroQuotientAddEquivPicZero`,
+  which presents $`\operatorname{Pic}^0 X` as the degree-zero divisors modulo the principal ones;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.picZeroAddEquivDegreeZeroClassGroup)}`SchemeWeilDivisor.picZeroAddEquivDegreeZeroClassGroup`:
+  $`\operatorname{Pic}^0 X \cong \operatorname{Cl}^0(k(X))`, the degree-zero divisor class group of
+  the function field;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eulerDegreeHom_surjective)}`SchemeWeilDivisor.eulerDegreeHom_surjective`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.picQuotientPicZeroAddEquivInt)}`SchemeWeilDivisor.picQuotientPicZeroAddEquivInt`:
+  at a point of residue degree one the degree is onto $`\mathbb{Z}`, so
+  $`\operatorname{Pic} X / \operatorname{Pic}^0 X \cong \mathbb{Z}`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 6 and Chapter IV, Section 1.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Chapter 7, Section 3.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 6 and Chapter IV, Section 1.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Chapter 7, Section 3.
 -/
 
 public section
@@ -82,9 +96,10 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [IsIntegral X]
 namespace LineBundleClass
 
 variable (X) in
-/-- The degree homomorphism `deg : Pic X →+ ℤ` of a proper curve over `k`, sending the class of a
-line bundle `L` to `χ(L) - χ(𝒪_X)`. The Picard group is written additively, as `Additive` of the
-tensor-product monoid of line-bundle classes. -/
+/-- The degree homomorphism $`\deg` from $`\operatorname{Pic} X` to $`\mathbb{Z}` of a proper curve
+over {lean}`k`, sending the class of a line bundle $`L` to $`\chi(L) - \chi(\mathcal{O}_X)`. The
+Picard group is written additively, as {name}`Additive` of the tensor-product monoid of line-bundle
+classes. -/
 def eulerDegreeHom : Additive (LineBundleClass X) →+ ℤ :=
   AddMonoidHom.mk' (fun a ↦ eulerDegree k a.toMul) fun a b ↦
     have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
@@ -98,11 +113,11 @@ lemma eulerDegreeHom_apply (a : Additive (LineBundleClass X)) :
 
 omit [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))] in
 /-- The Euler-characteristic degree of an integer tensor power is the integer multiple of the
-original degree, on a proper integral curve over `k` whose codimension-one local rings are
-discrete valuation rings and whose `H¹(X, 𝒪_X)` is finite-dimensional.
+original degree, on a proper integral curve over {lean}`k` whose codimension-one local rings are
+discrete valuation rings and whose $`H^1(X, \mathcal{O}_X)` is finite-dimensional.
 
-The discrete-valuation-ring instance comes last, so that `simp` rejects this lemma when it cannot
-find the other instances before searching for that one, a search that can time out. -/
+The discrete-valuation-ring instance comes last, so that {tactic}`simp` rejects this lemma when it
+cannot find the other instances before searching for that one, a search that can time out. -/
 @[simp]
 theorem eulerDegree_zpow
     [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
@@ -111,17 +126,17 @@ theorem eulerDegree_zpow
   simpa using (eulerDegreeHom k X).map_zsmul n (Additive.ofMul a)
 
 variable (X) in
-/-- **`Pic⁰ X`**, the degree-zero part of the Picard group of a proper curve over `k`: the kernel
-of the Euler-characteristic degree. -/
+/-- *$`\operatorname{Pic}^0 X`*, the degree-zero part of the Picard group of a proper curve over
+{lean}`k`: the kernel of the Euler-characteristic degree. -/
 def picZero : AddSubgroup (Additive (LineBundleClass X)) :=
   (eulerDegreeHom k X).ker
 
 variable (X) in
-/-- `Pic⁰ X` is the kernel of the degree. -/
+/-- $`\operatorname{Pic}^0 X` is the kernel of the degree. -/
 lemma picZero_eq_ker : picZero k X = (eulerDegreeHom k X).ker :=
   (rfl)
 
-/-- A line-bundle class lies in `Pic⁰ X` exactly when its degree vanishes. -/
+/-- A line-bundle class lies in $`\operatorname{Pic}^0 X` exactly when its degree vanishes. -/
 @[simp]
 lemma mem_picZero_iff {a : Additive (LineBundleClass X)} :
     a ∈ picZero k X ↔ eulerDegree k a.toMul = 0 := by
@@ -137,9 +152,9 @@ theorem torsionBy_le_picZero {n : ℤ} (hn : n ≠ 0) :
   rw [map_zsmul, map_zero, zsmul_eq_mul] at h
   exact (mul_eq_zero.mp h).resolve_left hn
 
-/-- Inclusion of degree-zero classes identifies `Pic⁰(X)[n]` with `Pic(X)[n]` for every
-nonzero integer `n`. The equivalence preserves the underlying line-bundle class and does not
-require a rational point. -/
+/-- Inclusion of degree-zero classes identifies $`\operatorname{Pic}^0(X)[n]` with
+$`\operatorname{Pic}(X)[n]` for every nonzero integer {lean}`n`. The equivalence preserves the
+underlying line-bundle class and does not require a rational point. -/
 def picZeroTorsionAddEquiv {n : ℤ} (hn : n ≠ 0) :
     AddSubgroup.torsionBy (picZero k X) n ≃+
       AddSubgroup.torsionBy (Additive (LineBundleClass X)) n :=
@@ -170,9 +185,10 @@ namespace SchemeWeilDivisor
 
 variable [IsNoetherian X]
 
-/-- **The degree on the Picard group computes the weighted degree of a divisor class.** Under
-`Cl(X) ≅ Pic X`, the Euler-characteristic degree of the line bundle of a divisor class is the
-residue-degree-weighted degree `Σ_y D(y) [κ(y) : k]` of that class. -/
+/-- *The degree on the Picard group computes the weighted degree of a divisor class.* Under
+$`\operatorname{Cl}(X) \cong \operatorname{Pic} X`, the Euler-characteristic degree of the line
+bundle of a divisor class is the residue-degree-weighted degree $`\Sigma_y D(y) [\kappa(y) : k]` of
+that class. -/
 @[simp]
 theorem eulerDegree_classGroupToLineBundleClass
     (c : (WeilDivisor.OrderSystem.ofScheme X).ClassGroup) :
@@ -188,7 +204,8 @@ theorem eulerDegree_classGroupToLineBundleClass
   simpa using hdegree
 
 variable (X) in
-/-- `Cl(X) ≅ Pic X` carries the degree-zero divisor classes onto `Pic⁰ X`. -/
+/-- $`\operatorname{Cl}(X) \cong \operatorname{Pic} X` carries the degree-zero divisor classes onto
+$`\operatorname{Pic}^0 X`. -/
 theorem map_picZero :
     ((WeilDivisor.OrderSystem.ofScheme X).picZero
         (fun y : CodimensionOnePoint X ↦ ((X ↘ Spec (.of k)).residueDegree y : ℤ))
@@ -212,9 +229,10 @@ theorem map_picZero :
     exact (LineBundleClass.mem_picZero_iff (k := k)).mp ha
 
 variable (X) in
-/-- **`Cl⁰(X) ≅ Pic⁰(X)`.** On a proper integral curve over `k` whose codimension-one local rings
-are discrete valuation rings, `D ↦ 𝒪_X(D)` identifies the degree-zero divisor classes with the
-degree-zero part of the Picard group. -/
+/-- *$`\operatorname{Cl}^0(X) \cong \operatorname{Pic}^0(X)`.* On a proper integral curve over
+{lean}`k` whose codimension-one local rings are discrete valuation rings,
+$`D \mapsto \mathcal{O}_X(D)` identifies the degree-zero divisor classes with the degree-zero part
+of the Picard group. -/
 def classGroupPicZeroAddEquivPicZero :
     (WeilDivisor.OrderSystem.ofScheme X).picZero
         (fun y : CodimensionOnePoint X ↦ ((X ↘ Spec (.of k)).residueDegree y : ℤ))
@@ -222,7 +240,8 @@ def classGroupPicZeroAddEquivPicZero :
   ((classGroupAddEquivLineBundleClass X).addSubgroupMap _).trans
     (AddEquiv.addSubgroupCongr (map_picZero k X))
 
-/-- `Cl⁰(X) ≅ Pic⁰(X)` is the restriction of `Cl(X) ≅ Pic X`. -/
+/-- $`\operatorname{Cl}^0(X) \cong \operatorname{Pic}^0(X)` is the restriction of
+$`\operatorname{Cl}(X) \cong \operatorname{Pic} X`. -/
 @[simp]
 lemma coe_classGroupPicZeroAddEquivPicZero_apply
     (c : (WeilDivisor.OrderSystem.ofScheme X).picZero
@@ -232,7 +251,8 @@ lemma coe_classGroupPicZeroAddEquivPicZero_apply
       classGroupAddEquivLineBundleClass X (c : (WeilDivisor.OrderSystem.ofScheme X).ClassGroup) :=
   (rfl)
 
-/-- The inverse of `Cl⁰(X) ≅ Pic⁰(X)` is the restriction of the inverse of `Cl(X) ≅ Pic X`. -/
+/-- The inverse of $`\operatorname{Cl}^0(X) \cong \operatorname{Pic}^0(X)` is the restriction of the
+inverse of $`\operatorname{Cl}(X) \cong \operatorname{Pic} X`. -/
 @[simp]
 lemma coe_classGroupPicZeroAddEquivPicZero_symm_apply (b : LineBundleClass.picZero k X) :
     ((classGroupPicZeroAddEquivPicZero k X).symm b :
@@ -246,7 +266,8 @@ open WeilDivisor
 
 variable {x₀ : CodimensionOnePoint X} (hx₀ : (X ↘ Spec (.of k)).residueDegree x₀ = 1)
 
-/-- A base point of residue degree one splits the Picard group into `Pic⁰(X)` and `ℤ`. -/
+/-- A base point of residue degree one splits the Picard group into $`\operatorname{Pic}^0(X)` and
+$`\mathbb{Z}`. -/
 def lineBundleClassAddEquivPicZeroProdInt :
     Additive (LineBundleClass X) ≃+ LineBundleClass.picZero k X × ℤ :=
   (classGroupAddEquivLineBundleClass X).symm.trans <|
@@ -297,7 +318,8 @@ lemma lineBundleClassAddEquivPicZeroProdInt_symm_apply
     coe_classGroupPicZeroAddEquivPicZero_symm_apply, AddEquiv.apply_symm_apply,
     classGroupAddEquivLineBundleClass_apply, classGroupToLineBundleClass_divisorClass]
 
-/-- The Abel–Jacobi class in `Pic⁰(X)` subtracts the residue degree times the base point. -/
+/-- The Abel–Jacobi class in $`\operatorname{Pic}^0(X)` subtracts the residue degree times the base
+point. -/
 def abelJacobiPicZero (x : CodimensionOnePoint X) : LineBundleClass.picZero k X :=
   classGroupPicZeroAddEquivPicZero k X
     ((OrderSystem.ofScheme X).weightedAbelJacobiClass _
@@ -314,7 +336,8 @@ lemma coe_abelJacobiPicZero (x : CodimensionOnePoint X) :
     OrderSystem.coe_weightedAbelJacobiClass, classGroupAddEquivLineBundleClass_apply,
     classGroupToLineBundleClass_divisorClass, weightedPointBaseDifference_eq_ofPoint_sub_zsmul]
 
-/-- At a point of residue degree one, `abelJacobiPicZero` is the class of `𝒪_X(x - x₀)`. -/
+/-- At a point of residue degree one, {name}`abelJacobiPicZero` is the class of
+$`\mathcal{O}_X(x - x_0)`. -/
 lemma coe_abelJacobiPicZero_of_residueDegree_eq_one
     {x : CodimensionOnePoint X} (hx : (X ↘ Spec (.of k)).residueDegree x = 1) :
     (abelJacobiPicZero k hx₀ x : Additive (LineBundleClass X)) =
@@ -342,7 +365,7 @@ lemma lineBundleClassAddEquivPicZeroProdInt_toLineBundleClass_ofPoint (x : Codim
 end
 
 variable (X) in
-/-- **`Pic⁰ X` is the group of degree-zero divisors modulo principal divisors.** -/
+/-- *$`\operatorname{Pic}^0 X` is the group of degree-zero divisors modulo principal divisors.* -/
 def weightedDegreeZeroQuotientAddEquivPicZero :
     WeilDivisor.weightedDegreeZeroSubgroup
         (fun y : CodimensionOnePoint X ↦ ((X ↘ Spec (.of k)).residueDegree y : ℤ)) ⧸
@@ -352,8 +375,8 @@ def weightedDegreeZeroQuotientAddEquivPicZero :
   ((WeilDivisor.OrderSystem.ofScheme X).weightedDegreeZeroQuotientEquivPicZero _
     (isWeightedDegreeZero_residueDegree k hX.out)).trans (classGroupPicZeroAddEquivPicZero k X)
 
-/-- `Div⁰(X) / (principal divisors) ≅ Pic⁰ X` sends the class of a degree-zero divisor `D` to the
-class of `𝒪_X(D)`. -/
+/-- $`\operatorname{Div}^0(X) / (\text{principal divisors}) \cong \operatorname{Pic}^0 X` sends the
+class of a degree-zero divisor {lean}`D` to the class of $`\mathcal{O}_X(D)`. -/
 @[simp]
 lemma coe_weightedDegreeZeroQuotientAddEquivPicZero_mk
     (D : WeilDivisor.weightedDegreeZeroSubgroup
@@ -372,9 +395,9 @@ variable {x₀ : CodimensionOnePoint X} (hx₀ : (X ↘ Spec (.of k)).residueDeg
 
 include hx₀
 
-/-- **The degree is onto `ℤ` at a point of residue degree one.** A codimension-one point with
-residue field `k` — for instance the image of a `k`-rational point — carries a line bundle of
-every degree. -/
+/-- *The degree is onto $`\mathbb{Z}` at a point of residue degree one.* A codimension-one point
+with residue field {lean}`k` — for instance the image of a {lean}`k`-rational point — carries a line
+bundle of every degree. -/
 theorem eulerDegreeHom_surjective :
     Function.Surjective (LineBundleClass.eulerDegreeHom k X) := fun n ↦ by
   obtain ⟨c, hc⟩ := (WeilDivisor.OrderSystem.ofScheme X).weightedDegreeClass_surjective
@@ -384,14 +407,16 @@ theorem eulerDegreeHom_surjective :
     rw [LineBundleClass.eulerDegreeHom_apply, classGroupAddEquivLineBundleClass_apply,
       toMul_ofMul, eulerDegree_classGroupToLineBundleClass, hc]⟩
 
-/-- **`Pic X ⧸ Pic⁰ X ≅ ℤ`** on a proper curve carrying a codimension-one point of residue
-degree one, the isomorphism being the Euler-characteristic degree. -/
+/-- *$`\operatorname{Pic} X / \operatorname{Pic}^0 X \cong \mathbb{Z}`* on a proper curve carrying a
+codimension-one point of residue degree one, the isomorphism being the Euler-characteristic degree.
+-/
 def picQuotientPicZeroAddEquivInt :
     Additive (LineBundleClass X) ⧸ LineBundleClass.picZero k X ≃+ ℤ :=
   (QuotientAddGroup.quotientAddEquivOfEq (LineBundleClass.picZero_eq_ker k X)).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective _ (eulerDegreeHom_surjective k hx₀))
 
-/-- The isomorphism `Pic X ⧸ Pic⁰ X ≅ ℤ` sends the class of a line bundle to its degree. -/
+/-- The isomorphism $`\operatorname{Pic} X / \operatorname{Pic}^0 X \cong \mathbb{Z}` sends the
+class of a line bundle to its degree. -/
 @[simp]
 lemma picQuotientPicZeroAddEquivInt_mk (a : Additive (LineBundleClass X)) :
     picQuotientPicZeroAddEquivInt k hx₀ (QuotientAddGroup.mk a) =
@@ -410,10 +435,10 @@ section FunctionField
 
 variable (hF : IsFunctionField k X.functionField)
 
-/-- **`Pic⁰ X` is the degree-zero divisor class group of the function field.** On a proper integral
-curve over `k` whose codimension-one local rings are discrete valuation rings, `Pic⁰ X ≅ Cl⁰(k(X))`:
-the line bundle `𝒪_X(D)` of a divisor of degree zero corresponds to the class of the
-function-field divisor of `D`. -/
+/-- *$`\operatorname{Pic}^0 X` is the degree-zero divisor class group of the function field.* On a
+proper integral curve over {lean}`k` whose codimension-one local rings are discrete valuation rings,
+$`\operatorname{Pic}^0 X \cong \operatorname{Cl}^0(k(X))`: the line bundle $`\mathcal{O}_X(D)` of a
+divisor of degree zero corresponds to the class of the function-field divisor of $`D`. -/
 def picZeroAddEquivDegreeZeroClassGroup :
     LineBundleClass.picZero k X ≃+ (Divisor.degreeClass hF).ker :=
   haveI : X.IsSeparated := ⟨by rw [← Limits.terminal.comp_from (X ↘ Spec (.of k))]; infer_instance⟩
@@ -429,8 +454,8 @@ def picZeroAddEquivDegreeZeroClassGroup :
         rw [CodimensionOnePoint.equivPlace_apply, X.toPlace_degree_eq_residueDegree])).trans
     (AddEquiv.addSubgroupCongr (Divisor.ker_degreeClass_eq_picZero hF).symm)
 
-/-- `picZeroAddEquivDegreeZeroClassGroup` is the restriction of the composite
-`Pic X ≅ Cl(X) ≅ Cl(k(X))`. -/
+/-- {name}`picZeroAddEquivDegreeZeroClassGroup` is the restriction of the composite
+$`\operatorname{Pic} X \cong \operatorname{Cl}(X) \cong \operatorname{Cl}(k(X))`. -/
 lemma coe_picZeroAddEquivDegreeZeroClassGroup_apply [X.IsSeparated]
     (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k))) (a : LineBundleClass.picZero k X) :
     (picZeroAddEquivDegreeZeroClassGroup k hF a : (Place.orderSystem hF).ClassGroup) =
@@ -445,9 +470,9 @@ lemma coe_picZeroAddEquivDegreeZeroClassGroup_apply [X.IsSeparated]
   rw [← hD, WeilDivisor.OrderSystem.classGroupCongr_divisorClass,
     classGroupEquivFunctionField_divisorClass, equivFunctionFieldDivisor_eq_domCongr]
 
-/-- The inverse of `picZeroAddEquivDegreeZeroClassGroup` sends the class of a function-field
-divisor `E` of degree zero to the class of the line bundle `𝒪_X(D)`, where `D` is the divisor on
-`X` corresponding to `E`. -/
+/-- The inverse of {name}`picZeroAddEquivDegreeZeroClassGroup` sends the class of a function-field
+divisor {lean}`E` of degree zero to the class of the line bundle $`\mathcal{O}_X(D)`, where $`D` is
+the divisor on {lean}`X` corresponding to {lean}`E`. -/
 lemma coe_picZeroAddEquivDegreeZeroClassGroup_symm_apply [X.IsSeparated]
     (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k))) {c : (Divisor.degreeClass hF).ker}
     {E : Divisor k X.functionField}

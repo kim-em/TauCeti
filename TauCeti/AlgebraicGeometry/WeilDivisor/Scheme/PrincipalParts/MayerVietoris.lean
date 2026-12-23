@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PrincipalParts.FirstCohomology
 public import TauCeti.AlgebraicGeometry.Cohomology.SectionsQuotient.Boundary
 
+set_option doc.verso true
+
 /-!
 # Principal parts and two-open cohomology classes
 

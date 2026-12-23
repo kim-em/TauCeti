@@ -8,18 +8,23 @@ module
 public import Mathlib.Topology.CWComplex.Classical.Finite
 public import TauCeti.AlgebraicTopology.Singular.Triple
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular chain complex of a relative CW complex
 
 The skeleta of a relative CW complex filter it by closed subspaces, and the relative singular
-homology of consecutive skeleta assembles into a chain complex: the cellular chain complex.  Its
-group in degree `n` is `Hₙ(Xⁿ, Xⁿ⁻¹)`, and its differential is the connecting morphism of the long
-exact sequence of the triple `(Xⁿ⁺¹, Xⁿ, Xⁿ⁻¹)` of three consecutive skeleta.  That connecting
-morphism factors as `Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹)` through the singular homology of the
-middle skeleton.  Composing two consecutive differentials puts the map `Hₙ₊₁(Xⁿ⁺¹) ⟶ Hₙ₊₁(Xⁿ⁺¹, Xⁿ)`
-next to the connecting morphism `Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ)`; those two are consecutive in the long
-exact sequence of the pair `(Xⁿ⁺¹, Xⁿ)`, so they compose to zero, and hence so do the two
+homology of consecutive skeleta assembles into a chain complex: the cellular chain complex. Its
+group in degree $`n` is $`H_n(X^n, X^{n-1})`, and its differential is the connecting morphism of the
+long exact sequence of the triple $`(X^{n+1}, X^n, X^{n-1})` of three consecutive skeleta. That
+connecting morphism factors as
+$`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n) \longrightarrow H_n(X^n, X^{n-1})` through the
+singular homology of the middle skeleton. Composing two consecutive differentials puts the map
+$`H_{n+1}(X^{n+1}) \longrightarrow H_{n+1}(X^{n+1}, X^n)` next to the connecting morphism
+$`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n)`; those two are consecutive in the long exact
+sequence of the pair $`(X^{n+1}, X^n)`, so they compose to zero, and hence so do the two
 differentials.
 
 A degree carrying no cells has equal consecutive skeleta, hence a zero cellular chain group, so
@@ -27,42 +32,45 @@ the cellular chain complex of a finite-dimensional complex vanishes in high degr
 
 Inclusions between arbitrary skeleta and into the whole complex give maps of pairs relative to
 the base. Their induced homology maps connect skeletal relative homology to the homology of the
-whole pair `(X, X⁻¹)` and are used in the cellular-to-singular comparison.
+whole pair $`(X, X^{-1})` and are used in the cellular-to-singular comparison.
 
-Coefficients are an object `R` of an abelian category with coproducts, as everywhere in relative
+Coefficients are an object $`R` of an abelian category with coproducts, as everywhere in relative
 singular homology; no ring or module structure is needed.
 
 ## Main definitions
 
-* `TauCeti.skeletonPair`, `TauCeti.skeletonTriple`: the pair and the triple of consecutive
-  skeleta.
-* `TauCeti.skeletonBasePair`, `TauCeti.skeletonBaseTriple`: the pair `(Xⁿ, X⁻¹)` of a skeleton
-  relative to the base, and the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)`.
-* `TauCeti.skeletonBasePairToSucc`, `TauCeti.skeletonBasePairToSkeletonPair`: the maps of pairs
-  `(Xⁿ, X⁻¹) ⟶ (Xⁿ⁺¹, X⁻¹)` and `(Xⁿ, X⁻¹) ⟶ (Xⁿ, Xⁿ⁻¹)`.
-* `TauCeti.skeletonBasePairInclusion`: the inclusion `(Xⁿ, X⁻¹) ⟶ (Xᵐ, X⁻¹)` for `n ≤ m`.
-* `TauCeti.complexBasePair`: the whole relative CW complex as the pair `(X, X⁻¹)`.
-* `TauCeti.skeletonBasePairToComplex`: the inclusion `(Xⁿ, X⁻¹) ⟶ (X, X⁻¹)`.
-* `TauCeti.cellularChainGroup`: the relative homology `Hₙ(Xⁿ, Xⁿ⁻¹)`.
-* `TauCeti.cellularDifferential`: the cellular differential.
-* `TauCeti.cellularChainComplex`: the resulting chain complex.
-* `TauCeti.skeletonObjIsoOfRangeEq`, `TauCeti.skeletonObjIsoOfEqUniv`: a space embedded onto a
-  skeleton, and a skeleton equal to the whole space, as skeleta; through them an embedding onto
-  the `(j - 1)`-skeleton `skeletonLT C j` of a space whose `j`-skeleton `skeletonLT C (j + 1)` is
-  everything is the inclusion of the skeletal pair `(Xʲ, Xʲ⁻¹)`
-  (`TauCeti.skeletonObjIsoOfRangeEq_hom_comp_map_comp`).
+* {forward}`TauCeti.skeletonPair`, {forward}`TauCeti.skeletonTriple`: the pair and the triple of
+  consecutive skeleta.
+* {forward}`TauCeti.skeletonBasePair`, {forward}`TauCeti.skeletonBaseTriple`: the pair
+  $`(X^n, X^{-1})` of a skeleton relative to the base, and the triple $`(X^{n+1}, X^n, X^{-1})`.
+* {forward}`TauCeti.skeletonBasePairToSucc`, {forward}`TauCeti.skeletonBasePairToSkeletonPair`: the
+  maps of pairs $`(X^n, X^{-1}) \longrightarrow (X^{n+1}, X^{-1})` and
+  $`(X^n, X^{-1}) \longrightarrow (X^n, X^{n-1})`.
+* {forward}`TauCeti.skeletonBasePairInclusion`: the inclusion
+  $`(X^n, X^{-1}) \longrightarrow (X^m, X^{-1})` for $`n \le m`.
+* {forward}`TauCeti.complexBasePair`: the whole relative CW complex as the pair $`(X, X^{-1})`.
+* {forward}`TauCeti.skeletonBasePairToComplex`: the inclusion
+  $`(X^n, X^{-1}) \longrightarrow (X, X^{-1})`.
+* {forward}`TauCeti.cellularChainGroup`: the relative homology $`H_n(X^n, X^{n-1})`.
+* {forward}`TauCeti.cellularDifferential`: the cellular differential.
+* {forward}`TauCeti.cellularChainComplex`: the resulting chain complex.
+* {forward}`TauCeti.skeletonObjIsoOfRangeEq`, {forward}`TauCeti.skeletonObjIsoOfEqUniv`: a space
+  embedded onto a skeleton, and a skeleton equal to the whole space, as skeleta; through them an
+  embedding onto the $`(j - 1)`-skeleton $`\operatorname{skeletonLT}(C, j)` of a space whose
+  $`j`-skeleton $`\operatorname{skeletonLT}(C, j + 1)` is everything is the inclusion of the
+  skeletal pair $`(X^j, X^{j-1})` ({forward}`TauCeti.skeletonObjIsoOfRangeEq_hom_comp_map_comp`).
 
 ## Main results
 
-* `TauCeti.cellularDifferential_eq_singularHomologyδ`: the cellular differential is the
+* {forward}`TauCeti.cellularDifferential_eq_singularHomologyδ`: the cellular differential is the
   connecting morphism of the triple of three consecutive skeleta.
-* `TauCeti.cellularDifferential_comp_cellularDifferential`: consecutive cellular differentials
-  compose to zero.
-* `TauCeti.isZero_cellularChainGroup` and `TauCeti.eventually_isZero_cellularChainGroup`:
-  vanishing of the cellular chain groups in degrees without cells, and in all high degrees of a
-  finite-dimensional complex.
+* {forward}`TauCeti.cellularDifferential_comp_cellularDifferential`: consecutive cellular
+  differentials compose to zero.
+* {forward}`TauCeti.isZero_cellularChainGroup` and
+  {forward}`TauCeti.eventually_isZero_cellularChainGroup`: vanishing of the cellular chain groups in
+  degrees without cells, and in all high degrees of a finite-dimensional complex.
 
-The source is Hatcher, *Algebraic Topology*, Section 2.2.
+The source is Hatcher, _Algebraic Topology_, Section 2.2.
 -/
 
 public section
@@ -77,29 +85,29 @@ namespace TauCeti
 
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X} (C : Set X) [RelCWComplex C D]
 
-/-- Consecutive skeleta of a relative CW complex are nested.  This is `skeletonLT_mono` in the
+/-- Consecutive skeleta of a relative CW complex are nested.  This is {name}`skeletonLT_mono` in the
 natural-number indexing used by the skeletal filtration below. -/
 lemma skeletonLT_subset_skeletonLT_succ (n : ℕ) :
     (skeletonLT C (n : ℕ∞) : Set X) ⊆ skeletonLT C ((n + 1 : ℕ) : ℕ∞) :=
   skeletonLT_mono (mod_cast n.le_succ)
 
-/-- The topological pair of consecutive skeleta of a relative CW complex.  In the indexing used
-here `skeletonPair C n` is the pair `(Xⁿ, Xⁿ⁻¹)`: its ambient space is `skeletonLT C (n + 1)`,
-the `n`-skeleton, and its subspace is `skeletonLT C n`. -/
+/-- The topological pair of consecutive skeleta of a relative CW complex. In the indexing used here
+{lean}`skeletonPair C n` is the pair $`(X^n, X^{n-1})`: its ambient space is
+{lean}`skeletonLT C (n + 1)`, the {lean}`n`-skeleton, and its subspace is {lean}`skeletonLT C n`. -/
 abbrev skeletonPair (n : ℕ) : TopPair.{w} :=
   TopPair.ofInclusion (X := TopCat.of X) (skeletonLT_subset_skeletonLT_succ C n)
 
-/-- The triple `(Xⁿ⁺¹, Xⁿ, Xⁿ⁻¹)` of three consecutive skeleta of a relative CW complex.  Its
-outer pair is `skeletonPair C (n + 1)` and its inner pair is `skeletonPair C n`. -/
+/-- The triple $`(X^{n+1}, X^n, X^{n-1})` of three consecutive skeleta of a relative CW complex. Its
+outer pair is {lean}`skeletonPair C (n + 1)` and its inner pair is {lean}`skeletonPair C n`. -/
 abbrev skeletonTriple (n : ℕ) : TopTriple.{w} :=
   TopTriple.ofInclusions (X := TopCat.of X) (skeletonLT_subset_skeletonLT_succ C n)
     (skeletonLT_subset_skeletonLT_succ C (n + 1))
 
-/-- The subspace of the `n`-th skeletal pair is the `(n-1)`-skeleton. -/
+/-- The subspace of the {lean}`n`-th skeletal pair is the $`(n-1)`-skeleton. -/
 @[simp]
 lemma skeletonPair_snd (n : ℕ) : (skeletonPair C n).snd = skeletonObj C n := rfl
 
-/-- The ambient space of the `n`-th skeletal pair is the `n`-skeleton. -/
+/-- The ambient space of the {lean}`n`-th skeletal pair is the {lean}`n`-skeleton. -/
 @[simp]
 lemma skeletonPair_fst (n : ℕ) : (skeletonPair C n).fst = skeletonObj C (n + 1) := rfl
 
@@ -109,35 +117,36 @@ section SkeletonPresentation
 
 variable {C} {Z : Type w} [TopologicalSpace Z]
 
-/-- An embedding `f : Z → X` onto `skeletonLT C m`, the `(m - 1)`-skeleton, identifies `Z` with
-`skeletonObj C m`. -/
+/-- An embedding $`f : Z \to X` onto {lean}`skeletonLT C m`, the $`(m - 1)`-skeleton, identifies
+{lean}`Z` with {lean}`skeletonObj C m`. -/
 def skeletonObjIsoOfRangeEq {f : C(Z, X)} (hf : IsEmbedding f) {m : ℕ}
     (hm : Set.range f = skeletonLT C (m : ℕ∞)) : TopCat.of Z ≅ skeletonObj C m :=
   TopCat.isoOfHomeo (hf.toHomeomorph.trans (Homeomorph.setCongr hm))
 
-/-- The identification of `Z` with `skeletonObj C m`, the `(m - 1)`-skeleton, is `f`. Not
-`@[simp]`: its left side is not in simp normal form, since `simp` rewrites the coercion of
-`skeletonObj C m` to a type inside it (`SetLike.coe_sort_coe`). -/
+/-- The identification of {lean}`Z` with {lean}`skeletonObj C m`, the $`(m - 1)`-skeleton, is
+{lean}`f`. Not {attr}`@[simp]`: its left side is not in simp normal form, since {tactic}`simp`
+rewrites the coercion of {lean}`skeletonObj C m` to a type inside it ({name}`SetLike.coe_sort_coe`).
+-/
 lemma coe_skeletonObjIsoOfRangeEq_hom_apply {f : C(Z, X)} (hf : IsEmbedding f) {m : ℕ}
     (hm : Set.range f = skeletonLT C (m : ℕ∞)) (z : Z) :
     ((skeletonObjIsoOfRangeEq hf hm).hom z : X) = f z :=
   (rfl)
 
-/-- A skeleton `skeletonLT C m` that is the whole space is the whole space. -/
+/-- A skeleton {lean}`skeletonLT C m` that is the whole space is the whole space. -/
 def skeletonObjIsoOfEqUniv {m : ℕ} (hm : (skeletonLT C (m : ℕ∞) : Set X) = Set.univ) :
     skeletonObj C m ≅ TopCat.of X :=
   TopCat.isoOfHomeo ((Homeomorph.setCongr hm).trans (Homeomorph.Set.univ X))
 
-/-- The identification of a skeleton equal to the whole space is the inclusion. Not `@[simp]`,
-for the same reason as `TauCeti.coe_skeletonObjIsoOfRangeEq_hom_apply`. -/
+/-- The identification of a skeleton equal to the whole space is the inclusion. Not {attr}`@[simp]`,
+for the same reason as {name}`TauCeti.coe_skeletonObjIsoOfRangeEq_hom_apply`. -/
 lemma skeletonObjIsoOfEqUniv_hom_apply {m : ℕ} (hm : (skeletonLT C (m : ℕ∞) : Set X) = Set.univ)
     (x : skeletonObj C m) : (skeletonObjIsoOfEqUniv hm).hom x = (x : X) :=
   (rfl)
 
-/-- **An embedding onto the `(j - 1)`-skeleton of a space whose `j`-skeleton is everything** is,
-up to the identifications `skeletonObjIsoOfRangeEq` and `skeletonObjIsoOfEqUniv`, the inclusion
-of the skeletal pair `(Xʲ, Xʲ⁻¹)`. Here the `(j - 1)`-skeleton is `skeletonLT C j` and the
-`j`-skeleton is `skeletonLT C (j + 1)`. -/
+/-- *An embedding onto the $`(j - 1)`-skeleton of a space whose {lean}`j`-skeleton is everything*
+is, up to the identifications {name}`skeletonObjIsoOfRangeEq` and {name}`skeletonObjIsoOfEqUniv`,
+the inclusion of the skeletal pair $`(X^j, X^{j-1})`. Here the $`(j - 1)`-skeleton is
+{lean}`skeletonLT C j` and the {lean}`j`-skeleton is {lean}`skeletonLT C (j + 1)`. -/
 lemma skeletonObjIsoOfRangeEq_hom_comp_map_comp {f : C(Z, X)} (hf : IsEmbedding f) {j : ℕ}
     (hj : Set.range f = skeletonLT C (j : ℕ∞))
     (hu : (skeletonLT C ((j + 1 : ℕ) : ℕ∞) : Set X) = Set.univ) :
@@ -149,60 +158,66 @@ lemma skeletonObjIsoOfRangeEq_hom_comp_map_comp {f : C(Z, X)} (hf : IsEmbedding 
 
 end SkeletonPresentation
 
-/-- The base `X⁻¹ = skeletonLT C 0` of the skeletal filtration lies in every skeleton. -/
+/-- The base $`X^{-1} = \operatorname{skeletonLT}(C, 0)` of the skeletal filtration lies in every
+skeleton. -/
 lemma skeletonLT_zero_subset_skeletonLT (n : ℕ) :
     (skeletonLT C ((0 : ℕ) : ℕ∞) : Set X) ⊆ skeletonLT C (n : ℕ∞) :=
   skeletonLT_mono (mod_cast n.zero_le)
 
-/-- The pair `(Xⁿ, X⁻¹)` of the `n`-skeleton relative to the base of a relative CW complex.  Its
-ambient space is `skeletonLT C (n + 1)` and its subspace is `skeletonLT C 0`, which is the base
-of the complex (`TauCeti.range_skeletonBasePair_snd`). -/
+/-- The pair $`(X^n, X^{-1})` of the {lean}`n`-skeleton relative to the base of a relative CW
+complex. Its ambient space is {lean}`skeletonLT C (n + 1)` and its subspace is
+{lean}`skeletonLT C 0`, which is the base of the complex
+({forward}`TauCeti.range_skeletonBasePair_snd`). -/
 abbrev skeletonBasePair (n : ℕ) : TopPair.{w} :=
   TopPair.ofInclusion (X := TopCat.of X) (skeletonLT_zero_subset_skeletonLT C (n + 1))
 
-/-- The subspace of the `n`-th base pair is the `(-1)`-skeleton. -/
+/-- The subspace of the {lean}`n`-th base pair is the $`(-1)`-skeleton. -/
 lemma skeletonBasePair_snd (n : ℕ) : (skeletonBasePair C n).snd = skeletonObj C 0 := rfl
 
-/-- The ambient space of the `n`-th base pair is the `n`-skeleton. -/
+/-- The ambient space of the {lean}`n`-th base pair is the {lean}`n`-skeleton. -/
 lemma skeletonBasePair_fst (n : ℕ) : (skeletonBasePair C n).fst = skeletonObj C (n + 1) := rfl
 
-/-- The subspace `X⁻¹` of the base pair `(Xⁿ, X⁻¹)` is the base of the relative CW complex. -/
+/-- The subspace $`X^{-1}` of the base pair $`(X^n, X^{-1})` is the base of the relative CW complex.
+-/
 lemma range_skeletonBasePair_snd (n : ℕ) :
     Set.range (fun x : (skeletonBasePair C n).snd ↦ (x.val : X)) = D :=
   Subtype.range_coe.trans <| by rw [Nat.cast_zero, skeletonLT_zero_eq_base]
 
-/-- The triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)`.  Its inner pair is `skeletonBasePair C n`, its total pair is
-`skeletonBasePair C (n + 1)`, and its outer pair is `skeletonPair C (n + 1)`
-(`TauCeti.innerPair_obj_skeletonBaseTriple`, `TauCeti.totalPair_obj_skeletonBaseTriple`,
-`TauCeti.outerPair_obj_skeletonBaseTriple`). -/
+/-- The triple $`(X^{n+1}, X^n, X^{-1})`. Its inner pair is {lean}`skeletonBasePair C n`, its total
+pair is {lean}`skeletonBasePair C (n + 1)`, and its outer pair is {lean}`skeletonPair C (n + 1)`
+({forward}`TauCeti.innerPair_obj_skeletonBaseTriple`,
+{forward}`TauCeti.totalPair_obj_skeletonBaseTriple`,
+{forward}`TauCeti.outerPair_obj_skeletonBaseTriple`). -/
 abbrev skeletonBaseTriple (n : ℕ) : TopTriple.{w} :=
   TopTriple.ofInclusions (X := TopCat.of X) (skeletonLT_zero_subset_skeletonLT C (n + 1))
     (skeletonLT_subset_skeletonLT_succ C (n + 1))
 
-/-- The inner pair of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)` is the base pair `(Xⁿ, X⁻¹)`. -/
+/-- The inner pair of the triple $`(X^{n+1}, X^n, X^{-1})` is the base pair $`(X^n, X^{-1})`. -/
 lemma innerPair_obj_skeletonBaseTriple (n : ℕ) :
     TopTriple.innerPair.obj (skeletonBaseTriple C n) = skeletonBasePair C n := rfl
 
-/-- The total pair of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)` is the base pair `(Xⁿ⁺¹, X⁻¹)`. -/
+/-- The total pair of the triple $`(X^{n+1}, X^n, X^{-1})` is the base pair $`(X^{n+1}, X^{-1})`. -/
 lemma totalPair_obj_skeletonBaseTriple (n : ℕ) :
     TopTriple.totalPair.obj (skeletonBaseTriple C n) = skeletonBasePair C (n + 1) := rfl
 
-/-- The outer pair of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)` is the skeletal pair `(Xⁿ⁺¹, Xⁿ)`. -/
+/-- The outer pair of the triple $`(X^{n+1}, X^n, X^{-1})` is the skeletal pair $`(X^{n+1}, X^n)`.
+-/
 lemma outerPair_obj_skeletonBaseTriple (n : ℕ) :
     TopTriple.outerPair.obj (skeletonBaseTriple C n) = skeletonPair C (n + 1) := rfl
 
-/-- The inclusion `(Xⁿ, X⁻¹) ⟶ (Xⁿ⁺¹, X⁻¹)` of consecutive base pairs.  It is the map from the
-inner pair to the total pair of the triple `TauCeti.skeletonBaseTriple C n`
-(`TauCeti.skeletonBasePairToSucc_def`). -/
+/-- The inclusion $`(X^n, X^{-1}) \longrightarrow (X^{n+1}, X^{-1})` of consecutive base pairs. It
+is the map from the inner pair to the total pair of the triple
+{lean}`TauCeti.skeletonBaseTriple C n` ({forward}`TauCeti.skeletonBasePairToSucc_def`). -/
 def skeletonBasePairToSucc (n : ℕ) : skeletonBasePair C n ⟶ skeletonBasePair C (n + 1) :=
   TopTriple.innerToTotal.app (skeletonBaseTriple C n)
 
-/-- `TauCeti.skeletonBasePairToSucc` is the map from the inner pair to the total pair of the
-triple `TauCeti.skeletonBaseTriple C n`. -/
+/-- {name}`TauCeti.skeletonBasePairToSucc` is the map from the inner pair to the total pair of the
+triple {lean}`TauCeti.skeletonBaseTriple C n`. -/
 lemma skeletonBasePairToSucc_def (n : ℕ) :
     skeletonBasePairToSucc C n = TopTriple.innerToTotal.app (skeletonBaseTriple C n) := (rfl)
 
-/-- The map of pairs `(Xⁿ, X⁻¹) ⟶ (Xⁿ, Xⁿ⁻¹)` which is the identity on `Xⁿ`. -/
+/-- The map of pairs $`(X^n, X^{-1}) \longrightarrow (X^n, X^{n-1})` which is the identity on
+$`X^n`. -/
 def skeletonBasePairToSkeletonPair (n : ℕ) : skeletonBasePair C n ⟶ skeletonPair C n :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.id _)
     fun _ hx ↦ skeletonLT_zero_subset_skeletonLT C n hx
@@ -222,19 +237,20 @@ lemma skeletonBasePairToSkeletonPair_snd (n : ℕ) :
   ext x
   exact Subtype.ext (TopPair.ofInclusionMap_snd_apply _ _ _)
 
-/-- On the ambient spaces, `TauCeti.skeletonBasePairToSucc` is the inclusion `Xⁿ ⊆ Xⁿ⁺¹`. -/
+/-- On the ambient spaces, {name}`TauCeti.skeletonBasePairToSucc` is the inclusion
+$`X^n \subseteq X^{n+1}`. -/
 @[simp]
 lemma coe_skeletonBasePairToSucc_fst_apply (n : ℕ) (x : (skeletonBasePair C n).fst) :
     (TopPair.Hom.fst (skeletonBasePairToSucc C n) x).val = x.val :=
   congrArg (fun f ↦ (f x).val) (TopTriple.innerToTotal_app_fst (T := skeletonBaseTriple C n))
 
-/-- On the subspaces, `TauCeti.skeletonBasePairToSucc` is the identity of `X⁻¹`. -/
+/-- On the subspaces, {name}`TauCeti.skeletonBasePairToSucc` is the identity of $`X^{-1}`. -/
 @[simp]
 lemma skeletonBasePairToSucc_snd_apply (n : ℕ) (x : (skeletonBasePair C n).snd) :
     TopPair.Hom.snd (skeletonBasePairToSucc C n) x = x :=
   congrArg (fun f ↦ f x) (TopTriple.innerToTotal_app_snd (T := skeletonBaseTriple C n))
 
-/-- In degree `0` the map `(X⁰, X⁻¹) ⟶ (X⁰, X⁻¹)` is the identity. -/
+/-- In degree $`0` the map $`(X^0, X^{-1}) \longrightarrow (X^0, X^{-1})` is the identity. -/
 @[simp]
 lemma skeletonBasePairToSkeletonPair_zero :
     skeletonBasePairToSkeletonPair C 0 = 𝟙 (skeletonPair C 0) := by
@@ -242,8 +258,8 @@ lemma skeletonBasePairToSkeletonPair_zero :
   · exact Subtype.ext (congrArg (fun g ↦ (g x).val) (skeletonBasePairToSkeletonPair_snd C 0))
   · exact congrArg (fun g ↦ g x) (skeletonBasePairToSkeletonPair_fst C 0)
 
-/-- In positive degree the map `(Xⁿ⁺¹, X⁻¹) ⟶ (Xⁿ⁺¹, Xⁿ)` is the map from the total pair to the
-outer pair of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)`. -/
+/-- In positive degree the map $`(X^{n+1}, X^{-1}) \longrightarrow (X^{n+1}, X^n)` is the map from
+the total pair to the outer pair of the triple $`(X^{n+1}, X^n, X^{-1})`. -/
 lemma skeletonBasePairToSkeletonPair_succ (n : ℕ) :
     skeletonBasePairToSkeletonPair C (n + 1) =
       TopTriple.totalToOuter.app (skeletonBaseTriple C n) := by
@@ -255,7 +271,7 @@ lemma skeletonBasePairToSkeletonPair_succ (n : ℕ) :
     ext x
     exact congrArg (fun g ↦ g x) (skeletonBasePairToSkeletonPair_fst C (n + 1))
 
-/-- Inclusion of base pairs `(Xⁿ, X⁻¹) ⟶ (Xᵐ, X⁻¹)` for `n ≤ m`. -/
+/-- Inclusion of base pairs $`(X^n, X^{-1}) \longrightarrow (X^m, X^{-1})` for $`n \le m`. -/
 def skeletonBasePairInclusion {n m : ℕ} (h : n ≤ m) :
     skeletonBasePair C n ⟶ skeletonBasePair C m :=
   TopPair.ofInclusionMap _ _
@@ -300,11 +316,12 @@ lemma skeletonBasePairInclusion_succ (n : ℕ) :
     exact Subtype.ext ((coe_skeletonBasePairInclusion_fst_apply C _ x).trans
       (coe_skeletonBasePairToSucc_fst_apply C n x).symm)
 
-/-- The whole relative CW complex as a pair with its base `X⁻¹ = skeletonLT C 0`. -/
+/-- The whole relative CW complex as a pair with its base
+$`X^{-1} = \operatorname{skeletonLT}(C, 0)`. -/
 abbrev complexBasePair : TopPair.{w} :=
   TopPair.ofInclusion (X := TopCat.of X) (skeletonLT C 0).subset_complex
 
-/-- The base in `complexBasePair` is the actual base `D` of the relative CW complex. -/
+/-- The base in {name}`complexBasePair` is the actual base {lean}`D` of the relative CW complex. -/
 lemma complexBasePair_eq_ofInclusion :
     complexBasePair C = TopPair.ofInclusion (X := TopCat.of X) (base_subset_complex (C := C)) := by
   simp only [complexBasePair, skeletonLT_zero_eq_base]
@@ -359,28 +376,29 @@ section
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
 
-/-- The singular homology, with coefficients in `R`, of the `n`-th stage of the skeletal
-filtration of a relative CW complex, in degree `k`. -/
+/-- The singular homology, with coefficients in {lean}`R`, of the {lean}`n`-th stage of the skeletal
+filtration of a relative CW complex, in degree {lean}`k`. -/
 abbrev skeletonHomology (n k : ℕ) : A := (TopCat.toSSet.obj (skeletonObj C n)).homology R k
 
-/-- The cellular chain group of a relative CW complex in degree `n` with coefficients in `R`: the
-relative singular homology `Hₙ(Xⁿ, Xⁿ⁻¹)` of the pair of consecutive skeleta. -/
+/-- The cellular chain group of a relative CW complex in degree {lean}`n` with coefficients in
+{lean}`R`: the relative singular homology $`H_n(X^n, X^{n-1})` of the pair of consecutive skeleta.
+-/
 abbrev cellularChainGroup (n : ℕ) : A := (skeletonPair C n).singularHomology R n
 
-/-- The connecting morphism `Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ)` of the long exact sequence of the skeletal
-pair. -/
+/-- The connecting morphism $`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n)` of the long exact
+sequence of the skeletal pair. -/
 abbrev skeletonPairδ (n : ℕ) : cellularChainGroup C R (n + 1) ⟶ skeletonHomology C R (n + 1) n :=
   (skeletonPair C (n + 1)).singularHomologyδ R (n + 1) n
 
-/-- The map `Hₙ(Xⁿ) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹)` from the singular homology of the `n`-skeleton to the
-relative homology of the skeletal pair. -/
+/-- The map $`H_n(X^n) \longrightarrow H_n(X^n, X^{n-1})` from the singular homology of the
+{lean}`n`-skeleton to the relative homology of the skeletal pair. -/
 abbrev skeletonPairπ (n : ℕ) : skeletonHomology C R (n + 1) n ⟶ cellularChainGroup C R n :=
   (skeletonPair C n).singularHomologyπ R n
 
-/-- The cellular differential `Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹)`, namely the connecting morphism of
-the skeletal pair followed by the map to the relative homology of the next skeletal pair.  It is
-the connecting morphism of the triple of three consecutive skeleta, by
-`TauCeti.cellularDifferential_eq_singularHomologyδ`. -/
+/-- The cellular differential $`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n, X^{n-1})`, namely the
+connecting morphism of the skeletal pair followed by the map to the relative homology of the next
+skeletal pair. It is the connecting morphism of the triple of three consecutive skeleta, by
+{forward}`TauCeti.cellularDifferential_eq_singularHomologyδ`. -/
 def cellularDifferential (n : ℕ) :
     cellularChainGroup C R (n + 1) ⟶ cellularChainGroup C R n :=
   skeletonPairδ C R n ≫ skeletonPairπ C R n
@@ -391,14 +409,14 @@ lemma cellularDifferential_eq_skeletonPairδ_comp_skeletonPairπ (n : ℕ) :
     cellularDifferential C R n = skeletonPairδ C R n ≫ skeletonPairπ C R n := (rfl)
 
 /-- The cellular differential is the connecting morphism of the long exact sequence of the triple
-`(Xⁿ⁺¹, Xⁿ, Xⁿ⁻¹)` of three consecutive skeleta. -/
+$`(X^{n+1}, X^n, X^{n-1})` of three consecutive skeleta. -/
 lemma cellularDifferential_eq_singularHomologyδ (n : ℕ) :
     cellularDifferential C R n = (skeletonTriple C n).singularHomologyδ R (n + 1) n :=
   ((skeletonTriple C n).singularHomologyδ_eq_comp_singularHomologyπ R (n + 1) n).symm
 
 /-- The map from the singular homology of a skeleton to the relative homology of the skeletal
 pair below it, followed by the connecting morphism of that pair, is zero: these are consecutive
-maps in the long exact sequence of the pair `(Xⁿ⁺¹, Xⁿ)`. -/
+maps in the long exact sequence of the pair $`(X^{n+1}, X^n)`. -/
 @[simp]
 lemma skeletonPairπ_comp_skeletonPairδ (n : ℕ) :
     skeletonPairπ C R (n + 1) ≫ skeletonPairδ C R n = 0 :=
@@ -411,7 +429,7 @@ lemma cellularDifferential_comp_cellularDifferential (n : ℕ) :
   simp only [cellularDifferential_eq_skeletonPairδ_comp_skeletonPairπ, Category.assoc,
     reassoc_of% skeletonPairπ_comp_skeletonPairδ C R n, zero_comp, comp_zero]
 
-/-- The cellular chain complex of a relative CW complex with coefficients in `R`. -/
+/-- The cellular chain complex of a relative CW complex with coefficients in {lean}`R`. -/
 def cellularChainComplex : ChainComplex A ℕ :=
   ChainComplex.of (cellularChainGroup C R) (cellularDifferential C R)
     (cellularDifferential_comp_cellularDifferential C R)
@@ -422,7 +440,7 @@ lemma cellularChainComplex_X (n : ℕ) :
     (cellularChainComplex C R).X n = cellularChainGroup C R n := (rfl)
 
 /-- The differentials of the cellular chain complex are the cellular differentials, transported
-across `TauCeti.cellularChainComplex_X`. -/
+across {name}`TauCeti.cellularChainComplex_X`. -/
 @[simp]
 lemma cellularChainComplex_d (n : ℕ) :
     (cellularChainComplex C R).d (n + 1) n =
@@ -442,14 +460,16 @@ section Vanishing
 
 variable (n : ℕ) [IsEmpty (cell C n)]
 
-/-- A relative CW complex with no `n`-cells has equal `n`-skeleton and `(n-1)`-skeleton. -/
+/-- A relative CW complex with no {lean}`n`-cells has equal {lean}`n`-skeleton and
+$`(n-1)`-skeleton. -/
 lemma skeletonLT_succ_eq_of_isEmpty_cell :
     (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) = skeletonLT C (n : ℕ∞) := by
   push_cast
   rw [← skeletonLT_union_iUnion_closedCell_eq_skeletonLT_succ]
   simp
 
-/-- With no `n`-cells the inclusion `Xⁿ⁻¹ ⟶ Xⁿ` of the skeletal pair is an isomorphism. -/
+/-- With no {lean}`n`-cells the inclusion $`X^{n-1} \longrightarrow X^n` of the skeletal pair is an
+isomorphism. -/
 lemma isIso_skeletonPair_map : IsIso (skeletonPair C n).map :=
   ⟨⟨TopCat.ofHom (ContinuousMap.inclusion (skeletonLT_succ_eq_of_isEmpty_cell C n).subset),
     by ext x; rfl, by ext x; rfl⟩⟩

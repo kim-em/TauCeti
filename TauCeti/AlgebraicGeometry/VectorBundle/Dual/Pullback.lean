@@ -10,18 +10,23 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.InternalHom.Evaluation
 public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Bidual
 public import TauCeti.AlgebraicGeometry.VectorBundle.Functoriality
 public import TauCeti.AlgebraicGeometry.VectorBundle.InternalHom.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of dual vector bundles
 
-For a finite locally free sheaf `E`, pulling back its dual agrees with taking the dual of
-its pullback. The comparison uses the canonical base-change map for internal Hom and the
-canonical identification of the pullback of the structure sheaf with the structure sheaf.
-The comparison is natural in `E`, so it assembles into a natural isomorphism between
-dualizing then pulling back and pulling back then dualizing. It is also coherent: along the
-identity it is the identity comparison of pullback, and along a composite `f ≫ g` it is the
-comparison along `g` followed by the comparison along `f`, through the composition comparison of
-pullback (`pullbackDualIso_hom_id` and `pullbackDualIso_hom_comp`).
+For a finite locally free sheaf $`E`, pulling back its dual agrees with taking the dual of its
+pullback. The comparison uses the canonical base-change map for internal Hom and the canonical
+identification of the pullback of the structure sheaf with the structure sheaf. The comparison is
+natural in $`E`, so it assembles into a natural isomorphism between dualizing then pulling back and
+pulling back then dualizing. It is also coherent: along the identity it is the identity comparison
+of pullback, and along a composite $`f \gg g` it is the comparison along $`g` followed by the
+comparison along $`f`, through the composition comparison of pullback
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDualIso_hom_id)}`pullbackDualIso_hom_id`
+and
+{forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDualIso_hom_comp)}`pullbackDualIso_hom_comp`).
 
 ## References
 
@@ -78,7 +83,7 @@ def pullbackDualIso :
         (pullback_obj_obj f E).symm))
 
 /-- The underlying map is the canonical internal-Hom base-change comparison, followed by
-the identification `f* 𝒪_Y ≅ 𝒪_X`. -/
+the identification $`f^* \mathcal{O}_Y \cong \mathcal{O}_X`. -/
 @[simp]
 theorem pullbackDualIso_hom_hom :
     (pullbackDualIso f E).hom.hom =
@@ -119,21 +124,21 @@ def pullbackDualNatIso : dualFunctor ⋙ pullback f ≅ (pullback f).op ⋙ dual
   NatIso.ofComponents (fun E ↦ pullbackDualIso f E.unop)
     fun g ↦ pullbackDualIso_naturality f g.unop
 
-/-- The forward component of the natural dual pullback comparison is `pullbackDualIso`. -/
+/-- The forward component of the natural dual pullback comparison is {name}`pullbackDualIso`. -/
 @[simp]
 theorem pullbackDualNatIso_hom_app (E : (FiniteLocallyFreeSheaf Y)ᵒᵖ) :
     (pullbackDualNatIso f).hom.app E = (pullbackDualIso f E.unop).hom :=
   (rfl)
 
-/-- The inverse component of the natural dual pullback comparison is `pullbackDualIso`. -/
+/-- The inverse component of the natural dual pullback comparison is {name}`pullbackDualIso`. -/
 @[simp]
 theorem pullbackDualNatIso_inv_app (E : (FiniteLocallyFreeSheaf Y)ᵒᵖ) :
     (pullbackDualNatIso f).inv.app E = (pullbackDualIso f E.unop).inv :=
   (rfl)
 
 /-- Along the identity, the dual pullback comparison is the identity comparison of pullback:
-composed with the dual of the inverse identity comparison of `E`, it is the identity comparison
-of `dual E`. -/
+composed with the dual of the inverse identity comparison of {lean}`E`, it is the identity
+comparison of {lean}`dual E`. -/
 @[reassoc]
 theorem pullbackDualIso_hom_id (E : FiniteLocallyFreeSheaf X) :
     (pullbackDualIso (𝟙 X) E).hom ≫ dualFunctor.map ((pullbackId X).inv.app E).op =
@@ -154,10 +159,10 @@ theorem pullbackDualIso_hom_id (E : FiniteLocallyFreeSheaf X) :
     simp only [Functor.id_obj, pre_id, NatTrans.id_app, Category.comp_id]
   exact h
 
-/-- Along a composite `f ≫ g`, the dual pullback comparison is the comparison along `g` followed by
-the comparison along `f`: composed with the dual of the composition comparison of `E`, it is the
-inverse composition comparison of `dual E` followed by the pullback along `f` of the comparison
-along `g` and the comparison along `f`. -/
+/-- Along a composite $`f \gg g`, the dual pullback comparison is the comparison along {lean}`g`
+followed by the comparison along {lean}`f`: composed with the dual of the composition comparison of
+{lean}`E`, it is the inverse composition comparison of {lean}`dual E` followed by the pullback along
+{lean}`f` of the comparison along {lean}`g` and the comparison along {lean}`f`. -/
 @[reassoc]
 theorem pullbackDualIso_hom_comp (g : Y ⟶ Z) (E : FiniteLocallyFreeSheaf Z) :
     (pullbackDualIso (f ≫ g) E).hom ≫ dualFunctor.map ((pullbackComp f g).hom.app E).op =

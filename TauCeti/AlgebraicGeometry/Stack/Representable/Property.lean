@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Stack.Representable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properties of morphisms representable by algebraic spaces
 
-Let `P` be a property of morphisms of presheaves on schemes, such as being a monomorphism or
-`MorphismProperty.presheaf` of a property of morphisms of schemes. A morphism `f : X ⟶ Y` of
-pseudofunctors on schemes which is representable by algebraic spaces *has `P`* if, for every
-scheme `T` and every morphism `y : h_T ⟶ Y`, the base change `T ×_Y X ⟶ T`, which is a morphism
-from an algebraic space to `T`, has `P` (Stacks, Section 94.10 (03YJ)).
+Let $`P` be a property of morphisms of presheaves on schemes, such as being a monomorphism or
+{name (full := CategoryTheory.MorphismProperty.presheaf)}`MorphismProperty.presheaf` of a property
+of morphisms of schemes. A morphism $`f : X \longrightarrow Y` of pseudofunctors on schemes which is
+representable by algebraic spaces _has $`P`_ if, for every scheme $`T` and every morphism
+$`y : h_T \longrightarrow Y`, the base change $`T \times_Y X \longrightarrow T`, which is a morphism
+from an algebraic space to $`T`, has $`P` (Stacks, Section 94.10 (03YJ)).
 
-The base change is an algebraic space only up to equivalence, so the condition is imposed on
-every presentation of it: whenever `φ : F ⟶ T ×_Y X` is a morphism from the stack in setoids of
-an fppf sheaf `F` whose components are equivalences, the composite `φ ≫ fst : F ⟶ h_T`, which is
-induced by a unique morphism of sheaves `α : F ⟶ h_T` (`StackInGroupoids.exists_ofSheafMap_eq`),
-satisfies `P α`. Since `f` is representable by algebraic spaces such presentations exist, so the
-condition is not vacuous.
+The base change is an algebraic space only up to equivalence, so the condition is imposed on every
+presentation of it: whenever $`\varphi : F \longrightarrow T \times_Y X` is a morphism from the
+stack in setoids of an fppf sheaf $`F` whose components are equivalences, the composite
+$`\varphi \gg \operatorname{fst} : F \longrightarrow h_T`, which is induced by a unique morphism of
+sheaves $`\alpha : F \longrightarrow h_T`
+({name (full := TauCeti.AlgebraicGeometry.StackInGroupoids.exists_ofSheafMap_eq)}`StackInGroupoids.exists_ofSheafMap_eq`),
+satisfies $`P \alpha`. Since $`f` is representable by algebraic spaces such presentations exist, so
+the condition is not vacuous.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.RepresentableProperty`: the morphisms representable by algebraic
-  spaces all of whose base changes to schemes have `P`.
-* `TauCeti.AlgebraicGeometry.representableProperty_iff_forall_exists`: for a property respecting
-  isomorphisms, one presentation of each base change with the property suffices.
-* `TauCeti.AlgebraicGeometry.RepresentableProperty.baseChange`: the property is stable under base
-  change.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.exists_isIso_comp_eq`: presentations by stacks in
-  setoids of fppf sheaves are unique up to isomorphism of sheaves.
+* {forward}`TauCeti.AlgebraicGeometry.RepresentableProperty`: the morphisms representable by
+  algebraic spaces all of whose base changes to schemes have $`P`.
+* {forward}`TauCeti.AlgebraicGeometry.representableProperty_iff_forall_exists`: for a property
+  respecting isomorphisms, one presentation of each base change with the property suffices.
+* {forward}`TauCeti.AlgebraicGeometry.RepresentableProperty.baseChange`: the property is stable
+  under base change.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.exists_isIso_comp_eq`: presentations by
+  stacks in setoids of fppf sheaves are unique up to isomorphism of sheaves.
 
 ## References
 
@@ -52,10 +58,12 @@ universe u
 
 namespace StackInGroupoids
 
-/-- Presentations of a pseudofunctor `Z` on schemes by stacks in setoids of fppf sheaves are
-unique up to isomorphism of sheaves, compatibly with a morphism `p` from `Z` to the stack in
-setoids of a sheaf `G`: if `φ₁ : F₁ ⟶ Z` and `φ₂ : F₂ ⟶ Z` have equivalence components and
-`φᵢ ≫ p` is induced by `αᵢ : Fᵢ ⟶ G`, then `α₂ = β ≫ α₁` for an isomorphism `β : F₂ ⟶ F₁`. -/
+/-- Presentations of a pseudofunctor {lean}`Z` on schemes by stacks in setoids of fppf sheaves are
+unique up to isomorphism of sheaves, compatibly with a morphism {lean}`p` from {lean}`Z` to the
+stack in setoids of a sheaf {lean}`G`: if $`\varphi_1 : F_1 \longrightarrow Z` and
+$`\varphi_2 : F_2 \longrightarrow Z` have equivalence components and $`\varphi_i \gg p` is induced
+by $`\alpha_i : F_i \longrightarrow G`, then $`\alpha_2 = \beta \gg \alpha_1` for an isomorphism
+$`\beta : F_2 \longrightarrow F_1`. -/
 theorem exists_isIso_comp_eq {Z : SchPseudofunctor.{u}} {G : Sheaf Scheme.fppfTopology.{u} (Type u)}
     (p : Z ⟶ (ofSheaf G).toSchPseudofunctor) {F₁ F₂ : Sheaf Scheme.fppfTopology.{u} (Type u)}
     (φ₁ : (ofSheaf F₁).toSchPseudofunctor ⟶ Z) (φ₂ : (ofSheaf F₂).toSchPseudofunctor ⟶ Z)
@@ -81,11 +89,13 @@ theorem exists_isIso_comp_eq {Z : SchPseudofunctor.{u}} {G : Sheaf Scheme.fppfTo
 
 end StackInGroupoids
 
-/-- A morphism `f : X ⟶ Y` of pseudofunctors on schemes *has the property `P` of morphisms of
-algebraic spaces* if it is representable by algebraic spaces and, for every scheme `T` and every
-`y : h_T ⟶ Y`, the base change `T ×_Y X ⟶ T` has `P` (Stacks, Section 94.10 (03YJ)): for every
-fppf sheaf `F` and every morphism `φ : F ⟶ T ×_Y X` whose components are equivalences, the
-morphism of sheaves `α : F ⟶ h_T` inducing `φ ≫ fst` satisfies `P`. -/
+/-- A morphism $`f : X \longrightarrow Y` of pseudofunctors on schemes *has the property {lean}`P`
+of morphisms of algebraic spaces* if it is representable by algebraic spaces and, for every scheme
+$`T` and every $`y : h_T \longrightarrow Y`, the base change $`T \times_Y X \longrightarrow T` has
+{lean}`P` (Stacks, Section 94.10 (03YJ)): for every fppf sheaf $`F` and every morphism
+$`\varphi : F \longrightarrow T \times_Y X` whose components are equivalences, the morphism of
+sheaves $`\alpha : F \longrightarrow h_T` inducing $`\varphi \gg \operatorname{fst}` satisfies
+{lean}`P`. -/
 def RepresentableProperty (P : MorphismProperty SchemePresheaf.{u})
     {X Y : SchPseudofunctor.{u}} (f : X ⟶ Y) : Prop :=
   IsRepresentableBySpaces f ∧
@@ -96,9 +106,9 @@ def RepresentableProperty (P : MorphismProperty SchemePresheaf.{u})
       (∀ S, (φ.app S).toFunctor.IsEquivalence) →
         φ ≫ twoFiberProduct.fst.{u + 1, u} y f = StackInGroupoids.ofSheafMap α → P α.hom
 
-/-- Unfolding `RepresentableProperty`: the morphism is representable by algebraic spaces, and every
-presentation `φ` of a base change `T ×_Y X` by an fppf sheaf `F` has `φ ≫ fst` induced by a
-morphism of sheaves with `P`. -/
+/-- Unfolding {name}`RepresentableProperty`: the morphism is representable by algebraic spaces, and
+every presentation $`\varphi` of a base change $`T \times_Y X` by an fppf sheaf $`F` has
+$`\varphi \gg \operatorname{fst}` induced by a morphism of sheaves with {lean}`P`. -/
 lemma representableProperty_iff (P : MorphismProperty SchemePresheaf.{u})
     {X Y : SchPseudofunctor.{u}} (f : X ⟶ Y) :
     RepresentableProperty P f ↔ IsRepresentableBySpaces f ∧
@@ -119,8 +129,9 @@ variable {P Q : MorphismProperty SchemePresheaf.{u}} {X Y : SchPseudofunctor.{u}
 lemma isRepresentableBySpaces (hf : RepresentableProperty P f) : IsRepresentableBySpaces f :=
   hf.1
 
-/-- The base change `T ×_Y X ⟶ T` of a morphism with the representable property `P`, presented
-by `φ : F ⟶ T ×_Y X` with equivalence components, is induced by a morphism of sheaves with `P`. -/
+/-- The base change $`T \times_Y X \longrightarrow T` of a morphism with the representable property
+{lean}`P`, presented by $`\varphi : F \longrightarrow T \times_Y X` with equivalence components, is
+induced by a morphism of sheaves with {lean}`P`. -/
 lemma prop {T : Scheme.{u}} (hf : RepresentableProperty P f)
     (y : (StackInGroupoids.ofScheme T).toSchPseudofunctor ⟶ Y)
     {F : Sheaf Scheme.fppfTopology.{u} (Type u)}
@@ -133,9 +144,10 @@ lemma prop {T : Scheme.{u}} (hf : RepresentableProperty P f)
 lemma of_le (hf : RepresentableProperty P f) (hPQ : P ≤ Q) : RepresentableProperty Q f :=
   ⟨hf.1, fun _ y _ φ α hφ hα ↦ hPQ _ (hf.2 y φ α hφ hα)⟩
 
-/-- A representable property is stable under base change: if `f : X ⟶ Y` has `P`, so does the
-projection `Y' ×_Y X ⟶ Y'` of its 2-fibre product with any `g : Y' ⟶ Y`. By the pasting law, a
-presentation of `T ×_{Y'} (Y' ×_Y X)` is one of `T ×_Y X`, with the same projection to `T`. -/
+/-- A representable property is stable under base change: if $`f : X \longrightarrow Y` has
+{lean}`P`, so does the projection $`Y' \times_Y X \longrightarrow Y'` of its 2-fibre product with
+any $`g : Y' \longrightarrow Y`. By the pasting law, a presentation of
+$`T \times_{Y'} (Y' \times_Y X)` is one of $`T \times_Y X`, with the same projection to $`T`. -/
 lemma baseChange (hf : RepresentableProperty P f) {Y' : SchPseudofunctor.{u}} (g : Y' ⟶ Y) :
     RepresentableProperty P (twoFiberProduct.fst.{u + 1, u} g f) := by
   refine ⟨hf.1.baseChange g, fun T y F φ α hφ hα ↦
@@ -152,10 +164,11 @@ lemma baseChange (hf : RepresentableProperty P f) {Y' : SchPseudofunctor.{u}} (g
 
 end RepresentableProperty
 
-/-- For a property `P` respecting isomorphisms, a morphism `f` has the representable property `P`
-exactly when, for every scheme `T` and every `y : h_T ⟶ Y`, the base change `T ×_Y X` has one
-presentation by an algebraic space `F` whose projection to `T` is induced by a morphism of sheaves
-with `P`: presentations are unique up to isomorphism (`StackInGroupoids.exists_isIso_comp_eq`). -/
+/-- For a property {lean}`P` respecting isomorphisms, a morphism {lean}`f` has the representable
+property {lean}`P` exactly when, for every scheme $`T` and every $`y : h_T \longrightarrow Y`, the
+base change $`T \times_Y X` has one presentation by an algebraic space $`F` whose projection to $`T`
+is induced by a morphism of sheaves with {lean}`P`: presentations are unique up to isomorphism
+({name}`StackInGroupoids.exists_isIso_comp_eq`). -/
 theorem representableProperty_iff_forall_exists {P : MorphismProperty SchemePresheaf.{u}}
     [P.RespectsIso] {X Y : SchPseudofunctor.{u}} (f : X ⟶ Y) :
     RepresentableProperty P f ↔

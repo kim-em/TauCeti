@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.LinearSystem.Addition
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Order
 
+set_option doc.verso true
+
 /-!
 # Effective monotonicity of complete linear systems
 
 This file records the elementary monotonicity calculus for complete linear systems of Weil
-divisors. If `D ≤ D'` coefficientwise, then adding the effective difference `D' - D` sends
-`|D|` into `|D'|`; in particular nonemptiness of complete linear systems is monotone under
+divisors. If $`D \le D'` coefficientwise, then adding the effective difference $`D' - D` sends
+$`|D|` into $`|D'|`; in particular nonemptiness of complete linear systems is monotone under
 the divisor order.
 
 No external mathematics is vendored; the proofs reuse Tau Ceti's complete-linear-system addition API
@@ -32,10 +34,10 @@ namespace OrderSystem
 
 variable {X G : Type*} [AddCommGroup G] (S : OrderSystem X G)
 
-/-! ### Monotonicity for the divisor order -/
+/-! ## Monotonicity for the divisor order -/
 
-/-- If `D ≤ D'`, then translating a member of `|D|` by the effective difference `D' - D`
-gives a member of `|D'|`. -/
+/-- If $`D \le D'`, then translating a member of $`|D|` by the effective difference $`D' - D`
+gives a member of $`|D'|`. -/
 lemma add_sub_mem_completeLinearSystem_of_le {D D' E : WeilDivisor X} (hDD' : D ≤ D')
     (hE : E ∈ S.completeLinearSystem D) :
     E + (D' - D) ∈ S.completeLinearSystem D' := by
@@ -44,7 +46,7 @@ lemma add_sub_mem_completeLinearSystem_of_le {D D' E : WeilDivisor X} (hDD' : D 
     S.add_effective_mem_completeLinearSystem hdiff hE
   rwa [add_sub_cancel] at hmem
 
-/-- The order-induced translation map sends `|D|` into `|D'|` whenever `D ≤ D'`. -/
+/-- The order-induced translation map sends $`|D|` into $`|D'|` whenever $`D \le D'`. -/
 lemma mapsTo_add_sub_completeLinearSystem_of_le {D D' : WeilDivisor X} (hDD' : D ≤ D') :
     Set.MapsTo (fun E => E + (D' - D)) (S.completeLinearSystem D)
       (S.completeLinearSystem D') :=

@@ -8,25 +8,29 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Product
 public import TauCeti.Topology.CWComplex.Classical.ComplexProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of complex projective space
 
-Complex projective space `CPⁿ` has Euler characteristic `n + 1`: its CW structure
-(`TauCeti.ComplexProjectiveSpace.cwComplex`) has one cell in each even dimension `0, 2, …, 2n` and
-none in odd dimensions, so every cell counts with sign `+1`.
+Complex projective space $`\mathbb{C}P^n` has Euler characteristic $`n + 1`: its CW structure
+({name}`TauCeti.ComplexProjectiveSpace.cwComplex`) has one cell in each even dimension
+$`0, 2, \ldots, 2n` and none in odd dimensions, so every cell counts with sign $`+1`.
 
-* `TauCeti.ComplexProjectiveSpace.cwEulerChar_cwComplex`: the alternating cell count of the CW
-  structure on `CPⁿ`.
-* `TauCeti.eulerChar_complexProjectiveSpace`: `χ(CPⁿ) = n + 1`.
-* `TauCeti.eulerChar_projectivization_complex`: `χ(ℙ ℂ V) = dim V`, transported along the
-  homeomorphism `CPⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)`
-  (`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`). In particular
-  `χ(ℙ ℂ (Fin (n + 1) → ℂ)) = n + 1`.
+* {forward}`TauCeti.ComplexProjectiveSpace.cwEulerChar_cwComplex`: the alternating cell count of the
+  CW structure on $`\mathbb{C}P^n`.
+* {forward}`TauCeti.eulerChar_complexProjectiveSpace`: $`\chi(\mathbb{C}P^n) = n + 1`.
+* {forward}`TauCeti.eulerChar_projectivization_complex`: $`\chi(\mathbb{P} \mathbb{C} V) = \dim V`,
+  transported along the homeomorphism
+  $`\mathbb{C}P^n \simeq_{t} \mathbb{P} \mathbb{C} (\operatorname{Fin}(n + 1) \to \mathbb{C})`
+  ({name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`). In particular
+  $`\chi(\mathbb{P} \mathbb{C} (\operatorname{Fin}(n + 1) \to \mathbb{C})) = n + 1`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, the Euler characteristic after Theorem 2.44, and Example 0.6.
 -/
 
@@ -40,8 +44,8 @@ namespace ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-- The CW structure on `CPⁿ`, with one cell in each even dimension `m ≤ 2n`, has alternating cell
-count `n + 1`. -/
+/-- The CW structure on $`\mathbb{C}P^n`, with one cell in each even dimension $`m \le 2n`, has
+alternating cell count $`n + 1`. -/
 theorem cwEulerChar_cwComplex :
     letI := cwComplex n
     cwEulerChar (univ : Set (ComplexProjectiveSpace n)) = n + 1 := by
@@ -69,7 +73,7 @@ theorem cwEulerChar_cwComplex :
 end ComplexProjectiveSpace
 
 open ComplexProjectiveSpace in
-/-- **The Euler characteristic of complex projective space.** `χ(CPⁿ) = n + 1`. -/
+/-- *The Euler characteristic of complex projective space.* $`\chi(\mathbb{C}P^n) = n + 1`. -/
 theorem eulerChar_complexProjectiveSpace (n : ℕ) :
     eulerChar (ComplexProjectiveSpace n) = n + 1 := by
   let := cwComplex n
@@ -78,9 +82,10 @@ theorem eulerChar_complexProjectiveSpace (n : ℕ) :
     cwEulerChar_cwComplex]
 
 open scoped LinearAlgebra.Projectivization in
-/-- **The Euler characteristic of complex projective space** on the projectivization carrier:
-`χ(ℙ ℂ V) = dim V` for a finite-dimensional Hausdorff complex topological vector space `V`. For
-`V = Fin (n + 1) → ℂ` this is `n + 1`; for `V = 0` the projectivization is empty. -/
+/-- *The Euler characteristic of complex projective space* on the projectivization carrier:
+$`\chi(\mathbb{P} \mathbb{C} V) = \dim V` for a finite-dimensional Hausdorff complex topological
+vector space {lean}`V`. For {forward_lean}`V = Fin (n + 1) → ℂ` this is $`n + 1`; for $`V = 0` the
+projectivization is empty. -/
 @[simp]
 theorem eulerChar_projectivization_complex {V : Type*} [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V] [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℂ V]

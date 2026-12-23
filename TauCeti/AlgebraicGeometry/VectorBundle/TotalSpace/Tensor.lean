@@ -8,44 +8,62 @@ module
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.FunctorOfPoints
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.Group
 import TauCeti.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the total space of a tensor-product bundle
 
-For finite locally free sheaves `E` and `F` on a scheme `X`, the tensor product `E ⊗ F` is finite
-locally free, so it has a geometric total space `𝕍(E ⊗ F) = Spec_X (Sym (E ⊗ F)^∨)`. This file
-identifies its points: for a scheme `q : T ⟶ X`
-over `X`, morphisms `T ⟶ 𝕍(E ⊗ F)` over `X` correspond to global sections
-`𝒪_T ⟶ q^* E ⊗ q^* F` of the tensor product of the pulled-back sheaves
-(`totalSpaceTensorHomEquiv`). The correspondence is natural in both bundles: the map of total
-spaces induced by `a ⊗ b` acts on points as `q^* a ⊗ q^* b` acts on sections
-(`totalSpaceTensorHomEquiv_comp_map`).
+For finite locally free sheaves $`E` and $`F` on a scheme $`X`, the tensor product $`E \otimes F` is
+finite locally free, so it has a geometric total space
+$`\mathbb{V}(E \otimes F) = \operatorname{Spec}_X(\operatorname{Sym}(E \otimes F)^\vee)`. This file
+identifies its points: for a scheme $`q : T \longrightarrow X` over $`X`, morphisms
+$`T \longrightarrow \mathbb{V}(E \otimes F)` over $`X` correspond to global sections
+$`\mathcal{O}_T \longrightarrow q^* E \otimes q^* F` of the tensor product of the pulled-back
+sheaves
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceTensorHomEquiv)}`totalSpaceTensorHomEquiv`).
+The correspondence is natural in both bundles: the map of total spaces induced by $`a \otimes b`
+acts on points as $`q^* a \otimes q^* b` acts on sections
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceTensorHomEquiv_comp_map)}`totalSpaceTensorHomEquiv_comp_map`).
 
-The bijection combines the section-valued universal property `totalSpaceHomEquiv` of the total
-space with the tensor comparison `q^* (E ⊗ F) ≅ q^* E ⊗ q^* F` of module pullback, which is an
+The bijection combines the section-valued universal property
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceHomEquiv` of the total space with the
+tensor comparison $`q^* (E \otimes F) \cong q^* E \otimes q^* F` of module pullback, which is an
 isomorphism for arbitrary module sheaves
-(`AlgebraicGeometry.Scheme.Modules.isIso_pullback_δ`).
+({name}`AlgebraicGeometry.Scheme.Modules.isIso_pullback_δ`).
 
-Pulling sections back along a morphism of schemes over `X` is compatible with tensor products of
-sections (`pullbackSectionsPresheaf_map_tensorHom`), because module pullback is a monoidal functor
-and its composition and congruence isomorphisms are monoidal. Hence tensoring sections is a
-morphism of schemes: the *fibrewise tensor product* `𝕍(E) ×_X 𝕍(F) ⟶ 𝕍(E ⊗ F)`
-(`totalSpaceTensor`) sends a pair of points with sections `s` and `s'` to the point with section
-`s ⊗ s'` (`totalSpaceTensorHomEquiv_lift_comp_totalSpaceTensor`) and is natural in both bundles
-(`totalSpaceScheme_map_tensorHom_comp_totalSpaceTensor`). Restricted to the diagonal it is the
-*squaring map* `𝕍(E) ⟶ 𝕍(E ⊗ E)`, `s ↦ s ⊗ s` (`totalSpaceSquare`,
-`totalSpaceTensorHomEquiv_comp_totalSpaceSquare`), which is natural in `E`
-(`totalSpaceScheme_map_comp_totalSpaceSquare`) and even, `(-s) ⊗ (-s) = s ⊗ s`
-(`neg_comp_totalSpaceSquare`). For a line bundle `E` the squaring map is the map whose fibres over a
-section of `E ⊗ E` are the double covers of `TauCeti.AlgebraicGeometry.squareRootScheme`.
+Pulling sections back along a morphism of schemes over $`X` is compatible with tensor products of
+sections
+({forward (full := TauCeti.AlgebraicGeometry.pullbackSectionsPresheaf_map_tensorHom)}`pullbackSectionsPresheaf_map_tensorHom`),
+because module pullback is a monoidal functor and its composition and congruence isomorphisms are
+monoidal. Hence tensoring sections is a morphism of schemes: the _fibrewise tensor product_
+$`\mathbb{V}(E) \times_X \mathbb{V}(F) \longrightarrow \mathbb{V}(E \otimes F)`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceTensor)}`totalSpaceTensor`) sends a pair of
+points with sections $`s` and $`s'` to the point with section $`s \otimes s'`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceTensorHomEquiv_lift_comp_totalSpaceTensor)}`totalSpaceTensorHomEquiv_lift_comp_totalSpaceTensor`)
+and is natural in both bundles
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceScheme_map_tensorHom_comp_totalSpaceTensor)}`totalSpaceScheme_map_tensorHom_comp_totalSpaceTensor`).
+Restricted to the diagonal it is the _squaring map_
+$`\mathbb{V}(E) \longrightarrow \mathbb{V}(E \otimes E)`, $`s \mapsto s \otimes s`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceSquare)}`totalSpaceSquare`,
+{forward (full := TauCeti.AlgebraicGeometry.totalSpaceTensorHomEquiv_comp_totalSpaceSquare)}`totalSpaceTensorHomEquiv_comp_totalSpaceSquare`),
+which is natural in $`E`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceScheme_map_comp_totalSpaceSquare)}`totalSpaceScheme_map_comp_totalSpaceSquare`)
+and even, $`(-s) \otimes (-s) = s \otimes s`
+({forward (full := TauCeti.AlgebraicGeometry.neg_comp_totalSpaceSquare)}`neg_comp_totalSpaceSquare`).
+For a line bundle $`E` the squaring map is the map whose fibres over a section of $`E \otimes E` are
+the double covers of
+{name (scope := "TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.SquareRoot")}`TauCeti.AlgebraicGeometry.squareRootScheme`.
 
-Here `𝕍(E)` means `Spec_X (Sym E^∨)`, covariantly in the sheaf of sections `E`; see
-`TauCeti.AlgebraicGeometry.totalSpaceScheme`. In the convention `V(F) = Spec_X (Sym F)` of the
-references, `𝕍(E ⊗ F)` is `V((E ⊗ F)^∨)`.
+Here $`\mathbb{V}(E)` means $`\operatorname{Spec}_X(\operatorname{Sym} E^\vee)`, covariantly in the
+sheaf of sections $`E`; see {name}`TauCeti.AlgebraicGeometry.totalSpaceScheme`. In the convention
+$`V(F) = \operatorname{Spec}_X(\operatorname{Sym} F)` of the references, $`\mathbb{V}(E \otimes F)`
+is $`V((E \otimes F)^\vee)`.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
 -/
 
@@ -63,9 +81,10 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- **Points of the tensor-product bundle are sections of the tensor product.** For finite
-locally free sheaves `E` and `F` on `X` and a scheme `q : T ⟶ X` over `X`, morphisms
-`T ⟶ 𝕍(E ⊗ F)` over `X` correspond to global sections `𝒪_T ⟶ q^* E ⊗ q^* F`. -/
+/-- *Points of the tensor-product bundle are sections of the tensor product.* For finite locally
+free sheaves {lean}`E` and {lean}`F` on {lean}`X` and a scheme $`q : T \longrightarrow X` over
+{lean}`X`, morphisms $`T \longrightarrow \mathbb{V}(E \otimes F)` over {lean}`X` correspond to
+global sections $`\mathcal{O}_T \longrightarrow q^* E \otimes q^* F`. -/
 def totalSpaceTensorHomEquiv (E F : FiniteLocallyFreeSheaf X) (T : Over X) :
     (T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (E ⊗ F))) ≃
       (𝟙_ T.left.Modules ⟶
@@ -73,8 +92,9 @@ def totalSpaceTensorHomEquiv (E F : FiniteLocallyFreeSheaf X) (T : Over X) :
   (totalSpaceHomEquiv (E ⊗ F) T).trans
     ((Iso.refl _).homCongr (asIso (δ (Scheme.Modules.pullback T.hom) E.obj F.obj)))
 
-/-- The section of `q^* E ⊗ q^* F` of a point `t : T ⟶ 𝕍(E ⊗ F)` is its section of
-`q^* (E ⊗ F)`, carried across the tensor comparison of pullback. -/
+/-- The section of $`q^* E \otimes q^* F` of a point
+$`t : T \longrightarrow \mathbb{V}(E \otimes F)` is its section of $`q^* (E \otimes F)`, carried
+across the tensor comparison of pullback. -/
 theorem totalSpaceTensorHomEquiv_apply (E F : FiniteLocallyFreeSheaf X) (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (E ⊗ F))) :
     totalSpaceTensorHomEquiv E F T t =
@@ -82,8 +102,10 @@ theorem totalSpaceTensorHomEquiv_apply (E F : FiniteLocallyFreeSheaf X) (T : Ove
   -- Unfolding the bijection leaves the identity of the conjugation by `Iso.refl`.
   Category.id_comp (totalSpaceHomEquiv (E ⊗ F) T t ≫ δ (Scheme.Modules.pullback T.hom) E.obj F.obj)
 
-/-- The point of `𝕍(E ⊗ F)` of a section `s` of `q^* E ⊗ q^* F` is the point whose section of
-`q^* (E ⊗ F)` is `s` read through the inverse tensor comparison of pullback. -/
+/-- The point of $`\mathbb{V}(E \otimes F)` of a section {lean}`s` of $`q^* E \otimes q^* F` is the
+point whose section of $`q^* (E \otimes F)` is {lean}`s` read through the inverse tensor comparison
+of pullback.
+-/
 theorem totalSpaceTensorHomEquiv_symm_apply (E F : FiniteLocallyFreeSheaf X) (T : Over X)
     (s : 𝟙_ T.left.Modules ⟶
       (Scheme.Modules.pullback T.hom).obj E.obj ⊗ (Scheme.Modules.pullback T.hom).obj F.obj) :
@@ -93,9 +115,10 @@ theorem totalSpaceTensorHomEquiv_symm_apply (E F : FiniteLocallyFreeSheaf X) (T 
   congrArg (totalSpaceHomEquiv (E ⊗ F) T).symm
     (Category.id_comp (s ≫ inv (δ (Scheme.Modules.pullback T.hom) E.obj F.obj)))
 
-/-- **Naturality in both bundles.** Composing a point of `𝕍(E ⊗ F)` with the map of total spaces
-induced by `a ⊗ b`, for `a : E ⟶ E'` and `b : F ⟶ F'`, corresponds to applying `q^* a ⊗ q^* b` to
-its section of `q^* E ⊗ q^* F`. -/
+/-- *Naturality in both bundles.* Composing a point of $`\mathbb{V}(E \otimes F)` with the map of
+total spaces induced by $`a \otimes b`, for $`a : E \longrightarrow E'` and
+$`b : F \longrightarrow F'`, corresponds to applying $`q^* a \otimes q^* b` to its section of
+$`q^* E \otimes q^* F`. -/
 theorem totalSpaceTensorHomEquiv_comp_map {E E' F F' : FiniteLocallyFreeSheaf X} (a : E ⟶ E')
     (b : F ⟶ F') (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (E ⊗ F))) :
@@ -113,9 +136,10 @@ section TensorMap
 
 variable (E F : FiniteLocallyFreeSheaf X)
 
-/-- **Restriction of sections is monoidal.** Pulling back the tensor product
-`𝒪_T ≅ 𝒪_T ⊗ 𝒪_T ⟶ q^* E ⊗ q^* F ≅ q^* (E ⊗ F)` of sections `x` and `y` along a morphism
-`g : T' ⟶ T` over `X` gives the tensor product of the pulled-back sections. -/
+/-- *Restriction of sections is monoidal.* Pulling back the tensor product
+$`\mathcal{O}_T \cong \mathcal{O}_T \otimes \mathcal{O}_T \longrightarrow q^* E \otimes q^* F \cong q^* (E \otimes F)`
+of sections {lean}`x` and {lean}`y` along a morphism $`g : T' \longrightarrow T` over {lean}`X`
+gives the tensor product of the pulled-back sections. -/
 theorem pullbackSectionsPresheaf_map_tensorHom {T' T : Over X} (g : T' ⟶ T)
     (x : 𝟙_ T.left.Modules ⟶ (Scheme.Modules.pullback T.hom).obj E.obj)
     (y : 𝟙_ T.left.Modules ⟶ (Scheme.Modules.pullback T.hom).obj F.obj) :
@@ -153,9 +177,10 @@ theorem pullbackSectionsPresheaf_map_tensorHom {T' T : Over X} (g : T' ⟶ T)
     ← tensorHom_def'_assoc]
   simp only [tensorHom_comp_tensorHom]
 
-/-- **The fibrewise tensor product of total spaces.** The morphism
-`𝕍(E) ×_X 𝕍(F) ⟶ 𝕍(E ⊗ F)` over `X` sending a pair of points with sections `s` and `s'` to the
-point with section `s ⊗ s'` (`totalSpaceTensorHomEquiv_lift_comp_totalSpaceTensor`). -/
+/-- *The fibrewise tensor product of total spaces.* The morphism
+$`\mathbb{V}(E) \times_X \mathbb{V}(F) \longrightarrow \mathbb{V}(E \otimes F)` over {lean}`X`
+sending a pair of points with sections $`s` and $`s'` to the point with section $`s \otimes s'`
+({forward}`totalSpaceTensorHomEquiv_lift_comp_totalSpaceTensor`). -/
 def totalSpaceTensor :
     (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E) ⊗
         (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj F) ⟶
@@ -163,9 +188,12 @@ def totalSpaceTensor :
   (totalSpaceTensorHomEquiv E F _).symm
     ((λ_ _).inv ≫ (totalSpaceHomEquiv E _ (fst _ _) ⊗ₘ totalSpaceHomEquiv F _ (snd _ _)))
 
-/-- **The tensor product of points is the tensor product of sections.** For points `e` of `𝕍(E)`
-and `e'` of `𝕍(F)` over `q : T ⟶ X`, the point `(e, e') ↦ e ⊗ e'` of `𝕍(E ⊗ F)` has section
-`𝒪_T ≅ 𝒪_T ⊗ 𝒪_T ⟶ q^* E ⊗ q^* F`, the tensor product of the sections of `e` and `e'`. -/
+/-- *The tensor product of points is the tensor product of sections.* For points {lean}`e` of
+$`\mathbb{V}(E)` and {lean}`e'` of $`\mathbb{V}(F)` over $`q : T \longrightarrow X`, the point
+$`(e, e') \mapsto e \otimes e'` of $`\mathbb{V}(E \otimes F)` has section
+$`\mathcal{O}_T \cong \mathcal{O}_T \otimes \mathcal{O}_T \longrightarrow q^* E \otimes q^* F`, the
+tensor product of the sections of {lean}`e` and {lean}`e'`.
+-/
 theorem totalSpaceTensorHomEquiv_lift_comp_totalSpaceTensor {T : Over X}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E))
     (e' : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj F)) :
@@ -198,17 +226,19 @@ theorem totalSpaceScheme_map_tensorHom_comp_totalSpaceTensor
     totalSpaceTensorHomEquiv_comp_map, hTensor, totalSpaceHomEquiv_comp_map,
     totalSpaceHomEquiv_comp_map, Category.assoc, tensorHom_comp_tensorHom]
 
-/-- **The squaring map of a vector bundle.** The morphism `𝕍(E) ⟶ 𝕍(E ⊗ E)` over `X` sending a
-point with section `s` to the point with section `s ⊗ s`
-(`totalSpaceTensorHomEquiv_comp_totalSpaceSquare`). -/
+/-- *The squaring map of a vector bundle.* The morphism
+$`\mathbb{V}(E) \longrightarrow \mathbb{V}(E \otimes E)` over {lean}`X` sending a point with section
+$`s` to the point with section $`s \otimes s`
+({forward}`totalSpaceTensorHomEquiv_comp_totalSpaceSquare`). -/
 def totalSpaceSquare :
     (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E) ⟶
       (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (E ⊗ E)) :=
   lift (𝟙 _) (𝟙 _) ≫ totalSpaceTensor E E
 
-/-- **Squaring points squares sections.** The square of a point `e` of `𝕍(E)` over `q : T ⟶ X` is
-the point of `𝕍(E ⊗ E)` whose section is `𝒪_T ≅ 𝒪_T ⊗ 𝒪_T ⟶ q^* E ⊗ q^* E`, the tensor square of
-the section of `e`. -/
+/-- *Squaring points squares sections.* The square of a point {lean}`e` of $`\mathbb{V}(E)` over
+$`q : T \longrightarrow X` is the point of $`\mathbb{V}(E \otimes E)` whose section is
+$`\mathcal{O}_T \cong \mathcal{O}_T \otimes \mathcal{O}_T \longrightarrow q^* E \otimes q^* E`, the
+tensor square of the section of {lean}`e`. -/
 theorem totalSpaceTensorHomEquiv_comp_totalSpaceSquare {T : Over X}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E)) :
     totalSpaceTensorHomEquiv E E T (e ≫ totalSpaceSquare E) =
@@ -216,8 +246,8 @@ theorem totalSpaceTensorHomEquiv_comp_totalSpaceSquare {T : Over X}
   rw [totalSpaceSquare, ← Category.assoc, comp_lift, Category.comp_id,
     totalSpaceTensorHomEquiv_lift_comp_totalSpaceTensor]
 
-/-- **Squaring is even**: a point and its negative have the same square, since
-`(-s) ⊗ (-s) = s ⊗ s`. -/
+/-- *Squaring is even*: a point and its negative have the same square, since
+$`(-s) \otimes (-s) = s \otimes s`. -/
 @[reassoc (attr := simp)]
 theorem neg_comp_totalSpaceSquare {T : Over X}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E)) :
@@ -230,8 +260,9 @@ theorem neg_comp_totalSpaceSquare {T : Over X}
     totalSpaceHomAddEquiv_apply]
 
 variable {E} in
-/-- **Squaring is natural in the vector bundle**: for `a : E ⟶ F`, squaring the image of a point
-under `a` is applying `a ⊗ a` to its square, as `(a s) ⊗ (a s) = (a ⊗ a) (s ⊗ s)`. -/
+/-- *Squaring is natural in the vector bundle*: for $`a : E \longrightarrow F`, squaring the image
+of a point under {lean}`a` is applying $`a \otimes a` to its square, as
+$`(a s) \otimes (a s) = (a \otimes a) (s \otimes s)`. -/
 @[reassoc]
 theorem totalSpaceScheme_map_comp_totalSpaceSquare {F : FiniteLocallyFreeSheaf X} (a : E ⟶ F) :
     (MorphismProperty.Over.forget _ _ X).map ((totalSpaceScheme X).map a) ≫ totalSpaceSquare F =

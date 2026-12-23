@@ -8,39 +8,46 @@ module
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.Regular
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LocallyPrincipal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartier divisor of a locally principal Weil divisor
 
-Let `X` be a locally Noetherian integral scheme of dimension at most one whose codimension-one
-local rings are discrete valuation rings. A Weil divisor `D` on `X` which is locally principal
-is described near every point by one nonzero rational function, its *local equation* there.
+Let $`X` be a locally Noetherian integral scheme of dimension at most one whose codimension-one
+local rings are discrete valuation rings. A Weil divisor $`D` on $`X` which is locally principal
+is described near every point by one nonzero rational function, its _local equation_ there.
 This file glues those local equations into a single Cartier divisor, that is, into a global
-section of `𝒦_X^× / 𝒪_X^×`.
+section of $`\mathcal{K}_X^\times / \mathcal{O}_X^\times`.
 
 The gluing is possible because two local equations for the same divisor on the same open subset
 differ by a rational function of order zero at every codimension-one point, and such a function is
 a regular unit by the one-dimensional algebraic Hartogs' principle of
-`TauCeti/AlgebraicGeometry/Scheme/Regular.lean`. The resulting Cartier divisor is characterized —
-and hence uniquely determined — by the requirement that it restrict to the class of `g` over every
-open subset carrying a local equation `g`.
+{module}`TauCeti.AlgebraicGeometry.Scheme.Regular`. The resulting Cartier divisor is characterized —
+and hence uniquely determined — by the requirement that it restrict to the class of $`g` over every
+open subset carrying a local equation $`g`.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.rationalUnitClass_eq_of_forall_coeff_eq`: two local equations of the same
-  divisor have the same Cartier class;
-* `SchemeWeilDivisor.IsLocallyPrincipal.existsUnique_cartierDivisor`: the characterizing
-  existence-and-uniqueness statement;
-* `SchemeWeilDivisor.IsLocallyPrincipal.cartierDivisor`, the Cartier divisor of `D`, with its
-  defining property `SchemeWeilDivisor.IsLocallyPrincipal.cartierDivisor_restrict`;
-* `SchemeWeilDivisor.IsLocallyPrincipal.cartierDivisor_add` and
-  `SchemeWeilDivisor.cartierDivisor_principalDivisor`: the construction is additive and sends the
-  divisor of `g` to the principal Cartier divisor of `g`;
-* `SchemeWeilDivisor.toCartierDivisorHom`, the resulting homomorphism from the group of locally
-  principal Weil divisors to the group of Cartier divisors.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.rationalUnitClass_eq_of_forall_coeff_eq)}`SchemeWeilDivisor.rationalUnitClass_eq_of_forall_coeff_eq`:
+  two local equations of the same divisor have the same Cartier class;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.existsUnique_cartierDivisor)}`SchemeWeilDivisor.IsLocallyPrincipal.existsUnique_cartierDivisor`:
+  the characterizing existence-and-uniqueness statement;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.cartierDivisor)}`SchemeWeilDivisor.IsLocallyPrincipal.cartierDivisor`,
+  the Cartier divisor of $`D`, with its defining property
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.cartierDivisor_restrict)}`SchemeWeilDivisor.IsLocallyPrincipal.cartierDivisor_restrict`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.cartierDivisor_add)}`SchemeWeilDivisor.IsLocallyPrincipal.cartierDivisor_add`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.cartierDivisor_principalDivisor)}`SchemeWeilDivisor.cartierDivisor_principalDivisor`:
+  the construction is additive and sends the divisor of $`g` to the principal Cartier divisor of
+  $`g`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toCartierDivisorHom)}`SchemeWeilDivisor.toCartierDivisorHom`,
+  the resulting homomorphism from the group of locally principal Weil divisors to the group of
+  Cartier divisors.
 
-The construction follows Hartshorne, *Algebraic Geometry*, II.6.11, and the Stacks Project,
-*Divisors*, Tag 0BE9. The gluing uses Mathlib's unique gluing for sheaves on a topological space,
+The construction follows Hartshorne, _Algebraic Geometry_, II.6.11, and the Stacks Project,
+_Divisors_, Tag 0BE9. The gluing uses Mathlib's unique gluing for sheaves on a topological space,
 applied to the Cartier-divisor sheaf.
 -/
 
@@ -64,12 +71,13 @@ section Curve
 
 variable [IsLocallyNoetherian X]
 
-/-- **Rational functions with the same orders agree as Cartier divisors.** If two nonzero rational
-functions have the same order at every codimension-one point of a nonempty open subset `U` whose
-local rings are integrally closed, then they have the same class in `𝒦_X^× / 𝒪_X^×` over `U`.
+/-- *Rational functions with the same orders agree as Cartier divisors.* If two nonzero rational
+functions have the same order at every codimension-one point of a nonempty open subset {lean}`U`
+whose local rings are integrally closed, then they have the same class in
+$`\mathcal{K}_X^\times / \mathcal{O}_X^\times` over {lean}`U`.
 
-Their ratio has order zero at every codimension-one point of `U`, hence is a regular unit on `U`
-by algebraic Hartogs' principle, and regular units have zero class. -/
+Their ratio has order zero at every codimension-one point of {lean}`U`, hence is a regular unit on
+{lean}`U` by algebraic Hartogs' principle, and regular units have zero class. -/
 theorem rationalUnitClass_eq_of_forall_orderAt_eq {U : X.Opens} [Nonempty U]
     (hU : ∀ y ∈ U, IsIntegrallyClosed (X.presheaf.stalk y)) {g h : Additive X.functionFieldˣ}
     (hord : ∀ y : CodimensionOnePoint X, (y : X) ∈ U → orderAt y g = orderAt y h) :
@@ -88,9 +96,10 @@ theorem rationalUnitClass_eq_of_forall_orderAt_eq {U : X.Opens} [Nonempty U]
   rw [← map_sub]
   simpa only [Scheme.rationalUnitClass_apply, ofMul_toMul] using hzero
 
-/-- **Two local equations agree as Cartier divisors.** If two nonzero rational functions both have
-the coefficients of `D` as their orders at every codimension-one point of a nonempty open subset
-`U` of a curve, then they have the same class in `𝒦_X^× / 𝒪_X^×` over `U`. -/
+/-- *Two local equations agree as Cartier divisors.* If two nonzero rational functions both have the
+coefficients of {lean}`D` as their orders at every codimension-one point of a nonempty open subset
+{lean}`U` of a curve, then they have the same class in
+$`\mathcal{K}_X^\times / \mathcal{O}_X^\times` over {lean}`U`. -/
 theorem rationalUnitClass_eq_of_forall_coeff_eq {D : SchemeWeilDivisor X}
     {U : X.Opens} [Nonempty U] (hDVR : ∀ y : CodimensionOnePoint X, (y : X) ∈ U →
       IsDiscreteValuationRing (X.presheaf.stalk (y : X)))
@@ -102,9 +111,9 @@ theorem rationalUnitClass_eq_of_forall_coeff_eq {D : SchemeWeilDivisor X}
     (Scheme.isIntegrallyClosed_stalk_of_coheight_le_one hDVR hU) fun y hy ↦
       (hg y hy).symm.trans (hh y hy)
 
-/-- **The local criterion for the Cartier divisor of `D`.** If a Cartier divisor `E` restricts,
-near every point, to the class of a local equation of `D`, then it does so over *every* nonempty
-open subset carrying a local equation of `D`.
+/-- *The local criterion for the Cartier divisor of {lean}`D`.* If a Cartier divisor {lean}`E`
+restricts, near every point, to the class of a local equation of {lean}`D`, then it does so over
+_every_ nonempty open subset carrying a local equation of {lean}`D`.
 
 This is the sheaf-separatedness step: the two sections agree on a cover of the given open
 subset. -/
@@ -155,9 +164,9 @@ namespace IsLocallyPrincipal
 variable {D E : SchemeWeilDivisor X}
   [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
 
-/-- **The Cartier divisor of a locally principal Weil divisor exists and is unique.** On a curve,
-a locally principal Weil divisor `D` determines a unique Cartier divisor whose restriction to
-every nonempty open subset carrying a local equation `g` of `D` is the class of `g`. -/
+/-- *The Cartier divisor of a locally principal Weil divisor exists and is unique.* On a curve,
+a locally principal Weil divisor {lean}`D` determines a unique Cartier divisor whose restriction to
+every nonempty open subset carrying a local equation $`g` of {lean}`D` is the class of $`g`. -/
 theorem existsUnique_cartierDivisor (hX : ∀ y : X, coheight y ≤ 1)
     (hD : IsLocallyPrincipal D) :
     ∃! E : Scheme.CartierDivisor X, ∀ (U : X.Opens) (_ : Nonempty U)
@@ -206,16 +215,17 @@ def cartierDivisor (hX : ∀ y : X, coheight y ≤ 1) (hD : IsLocallyPrincipal D
     Scheme.CartierDivisor X :=
   (existsUnique_cartierDivisor hX hD).choose
 
-/-- **The defining property of the associated Cartier divisor.** Over a nonempty open subset
-carrying a local equation `g` of `D`, the Cartier divisor of `D` restricts to the class of `g`. -/
+/-- *The defining property of the associated Cartier divisor.* Over a nonempty open subset carrying
+a local equation {lean}`g` of {lean}`D`, the Cartier divisor of {lean}`D` restricts to the class of
+{lean}`g`. -/
 theorem cartierDivisor_restrict (hX : ∀ y : X, coheight y ≤ 1) (hD : IsLocallyPrincipal D)
     (U : X.Opens) [Nonempty U] (g : Additive X.functionFieldˣ)
     (hg : ∀ y : CodimensionOnePoint X, (y : X) ∈ U → WeilDivisor.coeff D y = orderAt y g) :
     (cartierDivisor hX hD) |_ U = Scheme.rationalUnitClass X U g :=
   (existsUnique_cartierDivisor hX hD).choose_spec.1 U ‹_› g hg
 
-/-- A Cartier divisor which restricts, near every point, to the class of a local equation of `D`
-is the Cartier divisor of `D`. -/
+/-- A Cartier divisor which restricts, near every point, to the class of a local equation of
+{lean}`D` is the Cartier divisor of {lean}`D`. -/
 theorem eq_cartierDivisor (hX : ∀ y : X, coheight y ≤ 1) (hD : IsLocallyPrincipal D)
     {E : Scheme.CartierDivisor X}
     (hE : ∀ x : X, ∃ (W : X.Opens) (_ : Nonempty W) (k : Additive X.functionFieldˣ), x ∈ W ∧
@@ -240,7 +250,7 @@ theorem cartierDivisor_zero (hX : ∀ y : X, coheight y ≤ 1) :
     exact map_zero ((Scheme.cartierDivisorSheaf X).obj.map
       (homOfLE (le_refl (⊤ : X.Opens))).op).hom
 
-/-- **The construction is additive.** The Cartier divisor of a sum of locally principal Weil
+/-- *The construction is additive.* The Cartier divisor of a sum of locally principal Weil
 divisors is the sum of their Cartier divisors: local equations multiply. -/
 @[simp]
 theorem cartierDivisor_add (hX : ∀ y : X, coheight y ≤ 1) (hD : IsLocallyPrincipal D)
@@ -269,7 +279,7 @@ theorem cartierDivisor_congr (hX : ∀ y : X, coheight y ≤ 1) (hD : IsLocallyP
   subst h
   rfl
 
-/-- **The construction respects negation.** -/
+/-- *The construction respects negation.* -/
 @[simp]
 theorem cartierDivisor_neg (hX : ∀ y : X, coheight y ≤ 1) (hD : IsLocallyPrincipal D) :
     cartierDivisor hX hD.neg = -cartierDivisor hX hD :=
@@ -283,7 +293,7 @@ end IsLocallyPrincipal
 
 variable [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
 
-/-- **The Weil-to-Cartier homomorphism.** On a curve, the group of locally principal Weil divisors
+/-- *The Weil-to-Cartier homomorphism.* On a curve, the group of locally principal Weil divisors
 maps to the group of Cartier divisors, compatibly with local equations. -/
 def toCartierDivisorHom (hX : ∀ y : X, coheight y ≤ 1) :
     locallyPrincipalSubgroup X →+ Scheme.CartierDivisor X where
@@ -307,7 +317,7 @@ section Noetherian
 variable [IsNoetherian X]
   [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
 
-/-- **A principal Weil divisor has the principal Cartier divisor of the same rational function.**
+/-- *A principal Weil divisor has the principal Cartier divisor of the same rational function.*
 The rational function is a global equation, so the two constructions agree over the whole
 scheme. -/
 @[simp]

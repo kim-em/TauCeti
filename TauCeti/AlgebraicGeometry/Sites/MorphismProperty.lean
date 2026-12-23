@@ -8,41 +8,52 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.AlgebraicGeometry.Sites.MorphismProperty
 public import Mathlib.CategoryTheory.MorphismProperty.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality of morphism properties for the precoverage of a morphism property
 
-For a property `Q` of morphisms of schemes, `Scheme.precoverage Q` is the precoverage by jointly
-surjective families of morphisms with `Q`. This file records what locality on the source or on the
-target for such a precoverage gives under mild conditions on `Q`: that it contains identities, that
+For a property $`Q` of morphisms of schemes,
+{forward_lean (ns := AlgebraicGeometry.Scheme)}`Scheme.precoverage Q` is the precoverage by jointly
+surjective families of morphisms with $`Q`. This file records what locality on the source or on the
+target for such a precoverage gives under mild conditions on $`Q`: that it contains identities, that
 its precoverage is stable under base change, or that it is local at the source for the Zariski
 topology, as each result requires.
 
-Adjoining the identity of `U` to a morphism `e : U' ⟶ U` with `Q` gives a covering family `{e, 𝟙 U}`
-of `U` whenever `Q` contains identities. So a property `P` local at the source for
-`Scheme.precoverage Q` is stable under precomposition with morphisms with `Q`, and a property local
-at the target is stable under base change along them, although `e` need not be surjective.
+Adjoining the identity of $`U` to a morphism $`e : U' \longrightarrow U` with $`Q` gives a covering
+family $`\{e, \mathbb{1}_U\}` of $`U` whenever $`Q` contains identities. So a property $`P` local at
+the source for {forward_lean (ns := AlgebraicGeometry.Scheme)}`Scheme.precoverage Q` is stable under
+precomposition with morphisms with $`Q`, and a property local at the target is stable under base
+change along them, although $`e` need not be surjective.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.ofArrows_pair_mem_precoverage`: two morphisms with `Q` whose images
-  cover a scheme form a covering family of `Scheme.precoverage Q`.
-* `CategoryTheory.MorphismProperty.respectsLeft_of_isLocalAtSource_precoverage`: source locality
-  for `Scheme.precoverage Q` gives stability under precomposition with morphisms with `Q`.
-* `CategoryTheory.MorphismProperty.isStableUnderBaseChangeAgainst_of_isLocalAtTarget_precoverage`:
-  target locality for `Scheme.precoverage Q` gives stability under base change along morphisms with
-  `Q`.
-* `CategoryTheory.MorphismProperty.of_isPullback_pair_of_isLocalAtSource_precoverage`: a source
-  local property can be checked on the base changes of a two-member covering family of any scheme
-  to which the source maps.
-* `CategoryTheory.MorphismProperty.isLocalAtSource_precoverage_of_comp_surjective`: source locality
-  for `Scheme.precoverage Q` from descent along a single surjective morphism with `Q`.
+* {forward}`AlgebraicGeometry.Scheme.ofArrows_pair_mem_precoverage`: two morphisms with $`Q` whose
+  images cover a scheme form a covering family of
+  {forward_lean (ns := AlgebraicGeometry.Scheme)}`Scheme.precoverage Q`.
+* {forward}`CategoryTheory.MorphismProperty.respectsLeft_of_isLocalAtSource_precoverage`: source
+  locality for {forward_lean (ns := AlgebraicGeometry.Scheme)}`Scheme.precoverage Q` gives stability
+  under precomposition with morphisms with $`Q`.
+* {forward}`CategoryTheory.MorphismProperty.isStableUnderBaseChangeAgainst_of_isLocalAtTarget_precoverage`:
+  target locality for {forward_lean (ns := AlgebraicGeometry.Scheme)}`Scheme.precoverage Q` gives
+  stability under base change along morphisms with $`Q`.
+* {forward}`CategoryTheory.MorphismProperty.of_isPullback_pair_of_isLocalAtSource_precoverage`: a
+  source local property can be checked on the base changes of a two-member covering family of any
+  scheme to which the source maps.
+* {forward}`CategoryTheory.MorphismProperty.isLocalAtSource_precoverage_of_comp_surjective`: source
+  locality for {forward_lean (ns := AlgebraicGeometry.Scheme)}`Scheme.precoverage Q` from descent
+  along a single surjective morphism with $`Q`.
 
 ## Implementation notes
 
-These precoverage lemmas are adapted from the file `Sites/MorphismProperty.lean` of the closed Tau
-Ceti GitHub PR #42682 (branch `roadmap/isalgebraicspace-pullback-worker-60` of `mo271/TauCeti`,
-commit `198e214`), by another Tau Ceti contributor.
+These precoverage lemmas are adapted from the file
+{module}`TauCeti.AlgebraicGeometry.Sites.MorphismProperty` of the closed Tau Ceti GitHub PR #42682
+(branch
+[roadmap/isalgebraicspace-pullback-worker-60](https://github.com/mo271/TauCeti/tree/roadmap/isalgebraicspace-pullback-worker-60)
+of [mo271/TauCeti](https://github.com/mo271/TauCeti), commit
+[198e214](https://github.com/mo271/TauCeti/commit/198e214)), by another Tau Ceti contributor.
 -/
 
 public section
@@ -53,8 +64,9 @@ open CategoryTheory Limits
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Two morphisms `e₁ : U₁ ⟶ U` and `e₂ : U₂ ⟶ U` with `Q` whose images cover `U` form a covering
-family of `U` for `Scheme.precoverage Q`. -/
+/-- Two morphisms $`e_1 : U_1 \longrightarrow U` and $`e_2 : U_2 \longrightarrow U` with {lean}`Q`
+whose images cover {lean}`U` form a covering family of {lean}`U` for {lean}`Scheme.precoverage Q`.
+-/
 theorem ofArrows_pair_mem_precoverage {Q : MorphismProperty Scheme.{u}}
     {U₁ U₂ U : Scheme.{u}} (e₁ : U₁ ⟶ U) (e₂ : U₂ ⟶ U) (he₁ : Q e₁) (he₂ : Q e₂)
     (hcov : ∀ x : U, x ∈ Set.range e₁ ∨ x ∈ Set.range e₂) :
@@ -72,22 +84,22 @@ open AlgebraicGeometry
 
 variable {P Q : MorphismProperty Scheme.{u}}
 
-/-- A property local at the source for `Scheme.precoverage Q` holds for every morphism out of an
-empty scheme, which the empty family covers. -/
+/-- A property local at the source for {lean}`Scheme.precoverage Q` holds for every morphism out of
+an empty scheme, which the empty family covers. -/
 theorem of_isEmpty_of_isLocalAtSource_precoverage (Q : MorphismProperty Scheme.{u})
     [P.IsLocalAtSource (Scheme.precoverage Q)] {U V : Scheme.{u}} (f : U ⟶ V) [IsEmpty U] : P f :=
   IsLocalAtSource.of_forall_comp (Scheme.bot_mem_precoverage Q U) fun _ _ hg ↦ False.elim hg
 
-/-- If `P` is local at the source for `Scheme.precoverage Q` and `Q` contains identities, then `P`
-is stable under precomposition with morphisms with `Q`. -/
+/-- If {lean}`P` is local at the source for {lean}`Scheme.precoverage Q` and {name}`Q` contains
+identities, then {lean}`P` is stable under precomposition with morphisms with {name}`Q`. -/
 theorem respectsLeft_of_isLocalAtSource_precoverage (P Q : MorphismProperty Scheme.{u})
     [Q.ContainsIdentities] [P.IsLocalAtSource (Scheme.precoverage Q)] : P.RespectsLeft Q where
   precomp e he _ hf := IsLocalAtSource.comp
     (Scheme.ofArrows_pair_mem_precoverage e (𝟙 _) he (Q.id_mem _) fun x ↦ .inr ⟨x, rfl⟩)
     e (.mk true) hf
 
-/-- If `P` is local at the target for `Scheme.precoverage Q` and `Q` contains identities, then `P`
-is stable under base change along morphisms with `Q`. -/
+/-- If {lean}`P` is local at the target for {lean}`Scheme.precoverage Q` and {name}`Q` contains
+identities, then {lean}`P` is stable under base change along morphisms with {name}`Q`. -/
 theorem isStableUnderBaseChangeAgainst_of_isLocalAtTarget_precoverage
     (P Q : MorphismProperty Scheme.{u}) [Q.ContainsIdentities]
     [P.IsLocalAtTarget (Scheme.precoverage Q)] : P.IsStableUnderBaseChangeAgainst Q where
@@ -99,10 +111,12 @@ theorem isStableUnderBaseChangeAgainst_of_isLocalAtTarget_precoverage
         (Scheme.ofArrows_pair_mem_precoverage e (𝟙 _) he (Q.id_mem _) fun x ↦ .inr ⟨x, rfl⟩)
         (.mk true) hf⟩
 
-/-- Let `Scheme.precoverage Q` be stable under base change, let `e₁ : U₁ ⟶ Z` and `e₂ : U₂ ⟶ Z`
-be morphisms with `Q` whose images cover `Z`, and let `q : X ⟶ Z`. A property `P` local at the
-source for `Scheme.precoverage Q` holds for `g : X ⟶ Y` as soon as it holds for the composites of
-`g` with the base changes `p₁`, `p₂` of `e₁`, `e₂` along `q`. -/
+/-- Let {lean}`Scheme.precoverage Q` be stable under base change, let $`e_1 : U_1 \longrightarrow Z`
+and $`e_2 : U_2 \longrightarrow Z` be morphisms with {name}`Q` whose images cover {lean}`Z`, and let
+$`q : X \longrightarrow Z`. A property {lean}`P` local at the source for
+{lean}`Scheme.precoverage Q` holds for $`g : X \longrightarrow Y` as soon as it holds for the
+composites of {lean}`g` with the base changes {lean}`p₁`, {lean}`p₂` of {lean}`e₁`, {lean}`e₂` along
+{lean}`q`. -/
 theorem of_isPullback_pair_of_isLocalAtSource_precoverage
     [P.IsLocalAtSource (Scheme.precoverage Q)] [(Scheme.precoverage Q).IsStableUnderBaseChange]
     {U₁ U₂ W₁ W₂ X Y Z : Scheme.{u}} {q : X ⟶ Z} {g : X ⟶ Y} {e₁ : U₁ ⟶ Z} {e₂ : U₂ ⟶ Z}
@@ -120,11 +134,12 @@ theorem of_isPullback_pair_of_isLocalAtSource_precoverage
   rintro _ _ ⟨_ | _⟩
   exacts [h₂, h₁]
 
-/-- **Source locality from descent along one surjection.** Let `Q` be local at the source for the
-Zariski topology, and let `P` be local at the source for the Zariski topology and stable under
-precomposition with morphisms with `Q`. If `P f` follows from `P (g ≫ f)` for every surjective
-`g` with `Q`, then `P` is local at the source for `Scheme.precoverage Q`: the members of a covering
-family assemble into a single surjective morphism with `Q` out of their coproduct. -/
+/-- *Source locality from descent along one surjection.* Let {name}`Q` be local at the source for
+the Zariski topology, and let {lean}`P` be local at the source for the Zariski topology and stable
+under precomposition with morphisms with {name}`Q`. If $`P(f)` follows from $`P (g \gg f)` for every
+surjective $`g` with {name}`Q`, then {lean}`P` is local at the source for
+{lean}`Scheme.precoverage Q`: the members of a covering family assemble into a single surjective
+morphism with {name}`Q` out of their coproduct. -/
 theorem isLocalAtSource_precoverage_of_comp_surjective [IsZariskiLocalAtSource P]
     [IsZariskiLocalAtSource Q] [P.RespectsLeft Q] [P.HasOfPrecompProperty (@Surjective ⊓ Q)] :
     P.IsLocalAtSource (Scheme.precoverage Q) := by

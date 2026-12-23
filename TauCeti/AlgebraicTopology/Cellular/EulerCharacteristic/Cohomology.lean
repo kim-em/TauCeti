@@ -7,28 +7,31 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic from singular cohomology
 
-Over a field `k`, singular cohomology is the dual of singular homology
-(`TopCat.singularCohomologyDualEquiv`).  For a space of finite CW type the homology is
+Over a field $`k`, singular cohomology is the dual of singular homology
+({name}`TopCat.singularCohomologyDualEquiv`).  For a space of finite CW type the homology is
 finite-dimensional and vanishes in large degrees, so the cohomology is finite-dimensional of the
 same dimension in every degree and also vanishes in large degrees.  Hence the Euler characteristic
-is also the alternating sum of the dimensions of singular cohomology with coefficients in `k`.
+is also the alternating sum of the dimensions of singular cohomology with coefficients in $`k`.
 
 ## Main declarations
 
-* `TauCeti.finite_singularCohomology_of_finiteCWType` and
-  `TauCeti.eventually_isZero_singularCohomology_of_finiteCWType`: over a field, the singular
-  cohomology of a space of finite CW type is finite-dimensional in every degree and vanishes in all
-  large degrees.
-* `TauCeti.eulerChar_eq_finsum_finrank_singularCohomology`: `eulerChar X` is the alternating sum of
-  the dimensions of the singular cohomology of `X` over any field.
+* {forward}`TauCeti.finite_singularCohomology_of_finiteCWType` and
+  {forward}`TauCeti.eventually_isZero_singularCohomology_of_finiteCWType`: over a field, the
+  singular cohomology of a space of finite CW type is finite-dimensional in every degree and
+  vanishes in all large degrees.
+* {forward}`TauCeti.eulerChar_eq_finsum_finrank_singularCohomology`: $`\operatorname{eulerChar}(X)`
+  is the alternating sum of the dimensions of the singular cohomology of $`X` over any field.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Theorem 2.44, and Section 3.1, Theorem 3.2.
 -/
 
@@ -62,7 +65,7 @@ theorem eventually_isZero_singularCohomology_of_finiteCWType :
   have := ((TopCat.of X).singularCohomologyDualEquiv (k := k) n).subsingleton
   exact ModuleCat.isZero_of_subsingleton _
 
-/-- **Euler--Poincaré in cohomology** for a space of finite CW type: its Euler characteristic is
+/-- *Euler--Poincaré in cohomology* for a space of finite CW type: its Euler characteristic is
 the alternating sum of the dimensions of its singular cohomology over any field. -/
 theorem eulerChar_eq_finsum_finrank_singularCohomology :
     eulerChar X = ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * finrank k

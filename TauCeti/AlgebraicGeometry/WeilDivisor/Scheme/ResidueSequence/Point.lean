@@ -7,30 +7,36 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PointSeparation
 
+set_option doc.verso true
+
 /-!
 # The point-residue connecting map in positive genus
 
-Let `X` be a proper regular integral curve over a field `k`, with `k` algebraically closed
-in its function field, and let `p` be a closed point of residue degree one. In positive genus,
-the inclusion `𝒪_X ⟶ 𝒪_X(p)` induces a bijection on global sections: a rational function
-with at most a single simple pole at `p` is constant. Hence the connecting map
+Let $`X` be a proper regular integral curve over a field $`k`, with $`k` algebraically closed in its
+function field, and let $`p` be a closed point of residue degree one. In positive genus, the
+inclusion $`\mathcal{O}_X \longrightarrow \mathcal{O}_X(p)` induces a bijection on global sections:
+a rational function with at most a single simple pole at $`p` is constant. Hence the connecting map
 
-`H⁰(X, κ(p)_p) ⟶ H¹(X, 𝒪_X)`
+$`H^0(X, \kappa(p)_p) \longrightarrow H^1(X, \mathcal{O}_X)`
 
 of the point-residue sequence is injective. In genus one it is bijective. The source is
-one-dimensional over `k`; choosing a local parameter identifies it with the space of simple
-principal parts at `p`. This is the cohomological input to tangent separation for the
+one-dimensional over $`k`; choosing a local parameter identifies it with the space of simple
+principal parts at $`p`. This is the cohomological input to tangent separation for the
 Abel–Jacobi map. No identification with a differential of a represented Picard functor is
 asserted here.
 
-The residue sequence and its connecting map are the existing `residueShortComplex` and
-`Scheme.Modules.cohomologyδ`; the dimension calculation uses
-`Divisor.dim_ofPoint_eq_one_of_genus_pos` through the scheme/function-field comparison.
+The residue sequence and its connecting map are the existing
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.residueShortComplex)}`residueShortComplex`
+and
+{name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδ)}`Scheme.Modules.cohomologyδ`;
+the dimension calculation uses
+{name (full := TauCeti.Divisor.dim_ofPoint_eq_one_of_genus_pos)}`Divisor.dim_ofPoint_eq_one_of_genus_pos`
+through the scheme/function-field comparison.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Section 1 and Theorem 4.17.
-* J. S. Milne, *Jacobian Varieties*, Section 2 (the tangent map of the canonical map).
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Section 1 and Theorem 4.17.
+* J. S. Milne, _Jacobian Varieties_, Section 2 (the tangent map of the canonical map).
 -/
 
 public section
@@ -80,8 +86,9 @@ theorem cohomologyδ_residueShortComplex_zero_injective_of_genus_pos (hgenus : 0
   obtain ⟨z, rfl⟩ := hi y
   exact (Scheme.Modules.exact_cohomologyMap_cohomologyMap hS 0 _).mpr ⟨z, rfl⟩
 
-/-- In genus one the point-residue connecting map `H⁰(X, κ(p)_p) ⟶ H¹(X, 𝒪_X)`
-at a rational closed point is bijective. -/
+/-- In genus one the point-residue connecting map
+$`H^0(X, \kappa(p)_p) \longrightarrow H^1(X, \mathcal{O}_X)` at a rational closed point is
+bijective. -/
 theorem cohomologyδ_residueShortComplex_zero_bijective_of_genus_eq_one
     (hgenus : X.genus k = 1) :
     Function.Bijective (Scheme.Modules.cohomologyδ

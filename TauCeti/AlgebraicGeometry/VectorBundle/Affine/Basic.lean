@@ -14,28 +14,33 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.Rank
 import TauCeti.AlgebraicGeometry.Modules.Localization
 import TauCeti.AlgebraicGeometry.VectorBundle.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally free sheaves on an affine scheme
 
-For a commutative ring `R`, Mathlib's equivalence `AlgebraicGeometry.tildeEquiv` identifies
-`R`-modules with quasicoherent sheaves on `Spec R` by `M ↦ M~`, with inverse the global sections.
-It restricts to an equivalence between finitely generated projective `R`-modules and finite locally
-free sheaves on `Spec R`.
+For a commutative ring $`R`, Mathlib's equivalence {name}`AlgebraicGeometry.tildeEquiv` identifies
+$`R`-modules with quasicoherent sheaves on $`\operatorname{Spec} R` by $`M \mapsto \widetilde{M}`,
+with inverse the global sections. It restricts to an equivalence between finitely generated
+projective $`R`-modules and finite locally free sheaves on $`\operatorname{Spec} R`.
 
-The sheaf `M~` is finite locally free exactly when `M` is finitely generated and projective. One
-direction is `TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde`. Conversely, a finite locally
-free sheaf is dualizable in the category of quasicoherent sheaves, and the dualizable quasicoherent
-sheaves on `Spec R` are those whose global sections are finitely generated and projective
-(`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.nonempty_hasLeftDual_iff_finite_projective`).
-Applied over the affine charts of an arbitrary scheme `X`, a quasi-coherent `𝒪_X`-module is finite
-locally free if and only if its sections over every affine open `U` of `X` form a finitely
-generated projective `Γ(X, U)`-module.
+The sheaf $`\widetilde{M}` is finite locally free exactly when $`M` is finitely generated and
+projective. One direction is {name}`TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde`.
+Conversely, a finite locally free sheaf is dualizable in the category of quasicoherent sheaves, and
+the dualizable quasicoherent sheaves on $`\operatorname{Spec} R` are those whose global sections are
+finitely generated and projective
+({name}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.nonempty_hasLeftDual_iff_finite_projective`).
+Applied over the affine charts of an arbitrary scheme $`X`, a quasi-coherent $`\mathcal{O}_X`-module
+is finite locally free if and only if its sections over every affine open $`U` of $`X` form a
+finitely generated projective $`\Gamma(X, U)`-module.
 
-Under this equivalence, the rank of a finite locally free sheaf at a prime `p` is the rank of the
-free `R_p`-module `M_p` (Mathlib's `Module.rankAtStalk`). Indeed, the pullback of `M~` along
-`Spec R_p ⟶ Spec R` is the sheaf associated with `R_p ⊗_R M ≅ M_p`, hence free on a basis of `M_p`,
-and its rank at the closed point is the rank of `M~` at `p`.
+Under this equivalence, the rank of a finite locally free sheaf at a prime $`p` is the rank of the
+free $`R_p`-module $`M_p` (Mathlib's {name}`Module.rankAtStalk`). Indeed, the pullback of
+$`\widetilde{M}` along $`\operatorname{Spec} R_p \longrightarrow \operatorname{Spec} R` is the sheaf
+associated with $`R_p \otimes_R M \cong M_p`, hence free on a basis of $`M_p`, and its rank at the
+closed point is the rank of $`\widetilde{M}` at $`p`.
 
 A finite locally free sheaf whose global sections have a basis is free on the same index type. Over
 a local ring every finitely generated projective module is free, so a finite locally free sheaf on
@@ -43,34 +48,40 @@ the spectrum of a local ring is free, on as many generators as its rank.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde_iff`: `M~` is finite locally free if and
-  only if `M` is finitely generated and projective;
-* `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pullback_fromSpec_iff`: the pullback of a
-  quasi-coherent module `M` along an affine chart `Spec Γ(X, U) ⟶ X` is finite locally free if
-  and only if `Γ(M, U)` is finitely generated and projective over `Γ(X, U)`;
-* `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_finite_projective_sections`: a
+* {forward}`TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde_iff`: $`\widetilde{M}` is finite
+  locally free if and only if $`M` is finitely generated and projective;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pullback_fromSpec_iff`: the
+  pullback of a quasi-coherent module $`M` along an affine chart
+  $`\operatorname{Spec} \Gamma(X, U) \longrightarrow X` is finite locally free if and only if
+  $`\Gamma(M, U)` is finitely generated and projective over $`\Gamma(X, U)`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_finite_projective_sections`: a
   quasi-coherent module whose sections over each member of a chosen affine open cover are finitely
   generated and projective is finite locally free;
-* `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_isAffineOpen`: a quasi-coherent
-  module on `X` is finite locally free if and only if its sections on every affine open are
-  finitely generated and projective;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finite_projective_moduleSpecΓ`: the global
-  sections of a finite locally free sheaf on `Spec R` are finitely generated and projective;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finiteProjectiveEquiv`: the equivalence between
-  finitely generated projective `R`-modules and finite locally free sheaves on `Spec R`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_finiteProjectiveEquiv_functor_obj_apply`
-  and `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_apply_eq_rankAtStalk`: the rank of a
-  finite locally free sheaf on `Spec R` is the rank at stalks of its module of global sections;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isoFreeOfBasis`: a finite locally free sheaf on
-  `Spec R` whose global sections have a basis indexed by `I` is the free sheaf on `I`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.tildePiIsoFree`: the sheaf `(R^d)~` on
-  `Spec R` is the free sheaf on `d` generators;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isoFreeOfIsLocalRing`: over a local ring, a
-  finite locally free sheaf of rank `n` on `Spec R` is free on `n` generators.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_isAffineOpen`: a
+  quasi-coherent module on $`X` is finite locally free if and only if its sections on every affine
+  open are finitely generated and projective;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finite_projective_moduleSpecΓ`: the
+  global sections of a finite locally free sheaf on $`\operatorname{Spec} R` are finitely generated
+  and projective;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finiteProjectiveEquiv`: the equivalence
+  between finitely generated projective $`R`-modules and finite locally free sheaves on
+  $`\operatorname{Spec} R`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_finiteProjectiveEquiv_functor_obj_apply`
+  and {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_apply_eq_rankAtStalk`: the
+  rank of a finite locally free sheaf on $`\operatorname{Spec} R` is the rank at stalks of its
+  module of global sections;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isoFreeOfBasis`: a finite locally free
+  sheaf on $`\operatorname{Spec} R` whose global sections have a basis indexed by $`I` is the free
+  sheaf on $`I`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.tildePiIsoFree`: the sheaf
+  $`\widetilde{R^d}` on $`\operatorname{Spec} R` is the free sheaf on $`d` generators;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isoFreeOfIsLocalRing`: over a local
+  ring, a finite locally free sheaf of rank $`n` on $`\operatorname{Spec} R` is free on $`n`
+  generators.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Corollary II.5.5
+* R. Hartshorne, _Algebraic Geometry_, Corollary II.5.5
 * [The Stacks Project, Tag 00NX](https://stacks.math.columbia.edu/tag/00NX)
 * [The Stacks Project, Tag 00NZ](https://stacks.math.columbia.edu/tag/00NZ)
 -/
@@ -93,8 +104,8 @@ variable {R : CommRingCat.{u}}
 
 namespace FiniteLocallyFreeSheaf
 
-/-- The global sections of a finite locally free sheaf on `Spec R` form a finitely generated
-projective `R`-module. -/
+/-- The global sections of a finite locally free sheaf on {lean}`Spec R` form a finitely generated
+projective {lean}`R`-module. -/
 theorem finite_projective_moduleSpecΓ (E : FiniteLocallyFreeSheaf (Spec R)) :
     Module.Finite R (moduleSpecΓFunctor.obj E.obj) ∧
       Module.Projective R (moduleSpecΓFunctor.obj E.obj) :=
@@ -104,8 +115,8 @@ theorem finite_projective_moduleSpecΓ (E : FiniteLocallyFreeSheaf (Spec R)) :
 
 end FiniteLocallyFreeSheaf
 
-/-- The sheaf `M~` on `Spec R` associated with an `R`-module `M` is finite locally free if and only
-if `M` is finitely generated and projective. -/
+/-- The sheaf $`\widetilde{M}` on {lean}`Spec R` associated with an {lean}`R`-module {lean}`M` is
+finite locally free if and only if {lean}`M` is finitely generated and projective. -/
 theorem isFiniteLocallyFree_tilde_iff (M : ModuleCat.{u} R) :
     Scheme.Modules.isFiniteLocallyFree (Spec R) (tilde M) ↔
       Module.Finite R M ∧ Module.Projective R M := by
@@ -117,9 +128,10 @@ theorem isFiniteLocallyFree_tilde_iff (M : ModuleCat.{u} R) :
   let e := (tilde.toTildeΓNatIso.app M).toLinearEquiv
   exact ⟨Module.Finite.equiv e.symm, Module.Projective.of_equiv e.symm⟩
 
-/-- For a quasi-coherent `𝒪_X`-module `M` and an affine open `U` of `X`, the pullback of `M`
-along the affine chart `Spec Γ(X, U) ⟶ X` is finite locally free if and only if `Γ(M, U)` is a
-finitely generated projective `Γ(X, U)`-module. -/
+/-- For a quasi-coherent $`\mathcal{O}_X`-module {lean}`M` and an affine open {lean}`U` of
+{lean}`X`, the pullback of {lean}`M` along the affine chart {lean}`Spec Γ(X, U) ⟶ X` is finite
+locally free if and only if $`\Gamma(M, U)` is a finitely generated projective
+$`\Gamma(X, U)`-module. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pullback_fromSpec_iff
     {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) :
     Scheme.Modules.isFiniteLocallyFree (Spec Γ(X, U))
@@ -142,9 +154,9 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pullback_fro
   exact he.trans ⟨fun ⟨_, _⟩ ↦ ⟨Module.Finite.equiv eΓ.symm, Module.Projective.of_equiv eΓ.symm⟩,
     fun ⟨_, _⟩ ↦ ⟨Module.Finite.equiv eΓ, Module.Projective.of_equiv eΓ⟩⟩
 
-/-- A quasi-coherent `𝒪_X`-module is finite locally free if its sections over each member of an
-affine open cover `U` of `X`, indexed by an arbitrary sort, form a finitely generated projective
-module over the corresponding coordinate ring. -/
+/-- A quasi-coherent $`\mathcal{O}_X`-module is finite locally free if its sections over each member
+of an affine open cover {lean}`U` of {lean}`X`, indexed by an arbitrary sort, form a finitely
+generated projective module over the corresponding coordinate ring. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_finite_projective_sections
     {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent] {ι : Sort*} (U : ι → X.Opens)
     (hU : ∀ i, IsAffineOpen (U i)) (hcov : ⨆ i, U i = ⊤)
@@ -156,8 +168,9 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_finite_pr
       fun i ↦ hU i.down).openCover M).mpr fun i ↦
     (Scheme.Modules.isFiniteLocallyFree_pullback_fromSpec_iff M (hU i.down)).mpr (hM i.down)
 
-/-- A quasi-coherent `𝒪_X`-module is finite locally free if and only if, on every affine open `U`
-of `X`, its sections `Γ(M, U)` form a finitely generated projective `Γ(X, U)`-module. -/
+/-- A quasi-coherent $`\mathcal{O}_X`-module is finite locally free if and only if, on every affine
+open $`U` of {lean}`X`, its sections $`\Gamma(M, U)` form a finitely generated projective
+$`\Gamma(X, U)`-module. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_isAffineOpen
     {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent] :
     Scheme.Modules.isFiniteLocallyFree X M ↔
@@ -172,7 +185,7 @@ namespace FiniteLocallyFreeSheaf
 
 open _root_.AlgebraicGeometry.Scheme.Modules Opposite in
 /-- Sections of a finite locally free sheaf on an affine open of a scheme flat over
-`Spec R` form a flat `R`-module. -/
+$`\operatorname{Spec} R` form a flat {lean}`R`-module. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.flat_sectionsBase_of_isAffineOpen
     (R : Type u) [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
     [Flat (X ↘ Spec (.of R))] (M : X.Modules) [M.IsQuasicoherent]
@@ -193,9 +206,9 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.flat_sectionsBase_of_isAffineOpe
 -- The body is exposed because the dependent unit and counit component equations below only
 -- typecheck when the corresponding functor projections reduce.
 variable (R) in
-/-- Finitely generated projective `R`-modules are equivalent to finite locally free sheaves on
-`Spec R`, by `M ↦ M~` with inverse the global sections. This is the restriction of Mathlib's
-`AlgebraicGeometry.tildeEquiv` to these full subcategories. -/
+/-- Finitely generated projective {lean}`R`-modules are equivalent to finite locally free sheaves on
+{lean}`Spec R`, by $`M \mapsto \widetilde{M}` with inverse the global sections. This is the
+restriction of Mathlib's {name}`AlgebraicGeometry.tildeEquiv` to these full subcategories. -/
 @[expose, simps! functor_obj_obj functor_map_hom inverse_obj_obj inverse_map_hom
   unitIso_hom_app_hom]
 def finiteProjectiveEquiv :
@@ -218,15 +231,15 @@ def finiteProjectiveEquiv :
   functor_unitIso_comp M :=
     ObjectProperty.hom_ext _ (tilde.adjunction.left_triangle_components M.obj)
 
-/-- The counit of `finiteProjectiveEquiv` is the canonical isomorphism from the sheaf associated
-with the global sections of a finite locally free sheaf to the sheaf itself. -/
+/-- The counit of {name}`finiteProjectiveEquiv` is the canonical isomorphism from the sheaf
+associated with the global sections of a finite locally free sheaf to the sheaf itself. -/
 @[simp]
 theorem finiteProjectiveEquiv_counitIso_hom_app_hom (E : FiniteLocallyFreeSheaf (Spec R)) :
     ((finiteProjectiveEquiv R).counitIso.hom.app E).hom = Scheme.Modules.fromTildeΓ E.obj :=
   rfl
 
-/-- The rank of the sheaf `M~` associated with a finitely generated projective `R`-module `M` at
-a prime `p` is the rank of the free `R_p`-module `M_p`. -/
+/-- The rank of the sheaf $`\widetilde{M}` associated with a finitely generated projective
+{lean}`R`-module {lean}`M` at a prime {lean}`p` is the rank of the free $`R_p`-module $`M_p`. -/
 @[simp]
 theorem rank_finiteProjectiveEquiv_functor_obj_apply
     (M : (finiteProjectiveModules R).FullSubcategory) (p : Spec R) :
@@ -257,8 +270,8 @@ theorem rank_finiteProjectiveEquiv_functor_obj_apply
   -- `Module.rankAtStalk M p` is by definition the rank of `Mₚ` over `Rₚ`.
   rfl
 
-/-- The rank of a finite locally free sheaf `E` on `Spec R` at a prime `p` is the rank at `p` of
-its module of global sections. -/
+/-- The rank of a finite locally free sheaf {lean}`E` on {lean}`Spec R` at a prime {lean}`p` is the
+rank at {lean}`p` of its module of global sections. -/
 theorem rank_apply_eq_rankAtStalk (E : FiniteLocallyFreeSheaf (Spec R)) (p : Spec R) :
     E.rank p = Module.rankAtStalk (moduleSpecΓFunctor.obj E.obj) p :=
   -- `E` is the sheaf associated with its module of global sections.
@@ -266,16 +279,17 @@ theorem rank_apply_eq_rankAtStalk (E : FiniteLocallyFreeSheaf (Spec R)) (p : Spe
     ((finiteProjectiveEquiv R).counitIso.app E).symm)) p).trans
       (rank_finiteProjectiveEquiv_functor_obj_apply ((finiteProjectiveEquiv R).inverse.obj E) p)
 
-/-- A finite locally free sheaf `E` on `Spec R` whose module of global sections has a basis
-indexed by `I` is isomorphic to the free sheaf on `I`. -/
+/-- A finite locally free sheaf {lean}`E` on {lean}`Spec R` whose module of global sections has a
+basis indexed by {lean}`I` is isomorphic to the free sheaf on {lean}`I`. -/
 def isoFreeOfBasis (E : FiniteLocallyFreeSheaf (Spec R)) {I : Type u} [Finite I]
     (b : Module.Basis I R (moduleSpecΓFunctor.obj E.obj)) : E ≅ free (Spec R) I :=
   ((finiteProjectiveEquiv R).counitIso.app E).symm ≪≫
     ObjectProperty.isoMk _ ((tilde.functor R).mapIso b.repr.toModuleIso ≪≫ tildeFinsupp I ≪≫
       eqToIso (free_obj (Spec R) I).symm)
 
-/-- `isoFreeOfBasis` is the inverse of the counit `(Γ E)~ ≅ E`, followed by the sheafification
-of `b.repr : Γ E ≃ (I →₀ R)` and `tildeFinsupp`. -/
+/-- {name}`isoFreeOfBasis` is the inverse of the counit $`\widetilde{\Gamma(E)} \cong E`, followed
+by the sheafification of the $`R`-linear equivalence {lean}`b.repr` from $`\Gamma(E)` to
+{lean}`I →₀ R` and {name}`tildeFinsupp`. -/
 lemma isoFreeOfBasis_hom (E : FiniteLocallyFreeSheaf (Spec R)) {I : Type u} [Finite I]
     (b : Module.Basis I R (moduleSpecΓFunctor.obj E.obj)) :
     (isoFreeOfBasis E b).hom = (finiteProjectiveEquiv R).counitIso.inv.app E ≫
@@ -284,8 +298,9 @@ lemma isoFreeOfBasis_hom (E : FiniteLocallyFreeSheaf (Spec R)) {I : Type u} [Fin
   (rfl)
 
 variable (R) in
-/-- The sheaf `(R^d)~` on `Spec R` is the free sheaf on a universe lift of `Fin d`, the
-underlying sheaf of `FixedRank.free (Spec R) d`. -/
+/-- The sheaf $`\widetilde{R^d}` on {lean}`Spec R` is the free sheaf on a universe lift of
+{lean}`Fin d`, the underlying sheaf of the free
+vector bundle of rank $`d` on {lean}`Spec R`. -/
 def tildePiIsoFree (d : ℕ) :
     tilde (.of R (Fin d → R)) ≅ (free (Spec R) (ULift.{u} (Fin d))).obj :=
   (tilde.functor R).mapIso (LinearEquiv.funCongrLeft R R Equiv.ulift ≪≫ₗ
@@ -293,16 +308,16 @@ def tildePiIsoFree (d : ℕ) :
     eqToIso (free_obj (Spec R) _).symm
 
 variable (R) in
-/-- `tildePiIsoFree` is the sheafification of `R^d ≃ (ULift (Fin d) →₀ R)` followed by
-`tildeFinsupp`. -/
+/-- {name}`tildePiIsoFree` is the sheafification of {lean}`(Fin d → R) ≃ₗ[R] (ULift (Fin d) →₀ R)`
+followed by {name}`tildeFinsupp`. -/
 lemma tildePiIsoFree_hom (d : ℕ) :
     (tildePiIsoFree R d).hom = (tilde.functor R).map (LinearEquiv.funCongrLeft R R Equiv.ulift ≪≫ₗ
       (Finsupp.linearEquivFunOnFinite R R _).symm).toModuleIso.hom ≫ (tildeFinsupp _).hom ≫
         eqToHom (free_obj (Spec R) _).symm :=
   (rfl)
 
-/-- The dimension of a free module of global sections of a finite locally free sheaf on `Spec R`
-is the rank of the sheaf, at any point. -/
+/-- The dimension of a free module of global sections of a finite locally free sheaf on
+{lean}`Spec R` is the rank of the sheaf, at any point. -/
 theorem finrank_moduleSpecΓ (E : FiniteLocallyFreeSheaf (Spec R))
     [Module.Free R (moduleSpecΓFunctor.obj E.obj)] (p : Spec R) :
     Module.finrank R (moduleSpecΓFunctor.obj E.obj) = E.rank p :=
@@ -312,24 +327,25 @@ theorem finrank_moduleSpecΓ (E : FiniteLocallyFreeSheaf (Spec R))
 
 variable [IsLocalRing R]
 
-/-- Over a local ring `R`, the global sections of a finite locally free sheaf on `Spec R` form a
-free module. -/
+/-- Over a local ring {lean}`R`, the global sections of a finite locally free sheaf on
+{lean}`Spec R` form a free module. -/
 instance free_moduleSpecΓ (E : FiniteLocallyFreeSheaf (Spec R)) :
     Module.Free R (moduleSpecΓFunctor.obj E.obj) :=
   have := (finite_projective_moduleSpecΓ E).1
   have := (finite_projective_moduleSpecΓ E).2
   Module.free_of_flat_of_isLocalRing
 
-/-- **A finite locally free sheaf on the spectrum of a local ring is free.** If `E` has rank `n`
-at the closed point of `Spec R`, then `E` is isomorphic to the free sheaf on `n` generators. -/
+/-- *A finite locally free sheaf on the spectrum of a local ring is free.* If {lean}`E` has rank
+{lean}`n` at the closed point of {lean}`Spec R`, then {lean}`E` is isomorphic to the free sheaf on
+{lean}`n` generators. -/
 def isoFreeOfIsLocalRing (E : FiniteLocallyFreeSheaf (Spec R)) {n : ℕ}
     (hn : E.rank (IsLocalRing.closedPoint R) = n) : E ≅ free (Spec R) (ULift.{u} (Fin n)) :=
   have := (finite_projective_moduleSpecΓ E).1
   isoFreeOfBasis E ((Module.finBasisOfFinrankEq R _
     ((finrank_moduleSpecΓ E _).trans hn)).reindex Equiv.ulift.symm)
 
-/-- `isoFreeOfIsLocalRing` is `isoFreeOfBasis` for the basis of the global sections indexed by
-`ULift (Fin n)` given by `Module.finBasisOfFinrankEq`. -/
+/-- {name}`isoFreeOfIsLocalRing` is {name}`isoFreeOfBasis` for the basis of the global sections
+indexed by {lean}`ULift (Fin n)` given by {name}`Module.finBasisOfFinrankEq`. -/
 lemma isoFreeOfIsLocalRing_def (E : FiniteLocallyFreeSheaf (Spec R)) {n : ℕ}
     (hn : E.rank (IsLocalRing.closedPoint R) = n) :
     haveI := (finite_projective_moduleSpecΓ E).1

@@ -11,36 +11,41 @@ public import TauCeti.AlgebraicTopology.Singular.Empty
 public import TauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
 public import TauCeti.Topology.CWComplex.Classical.CompactSupport
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular and singular homology of CW pairs
 
-The inclusions `(Xᵐ, A) ⟶ (Xᵐ⁺¹, A)` induce isomorphisms in degree `k < m`: the two
-adjacent homology groups of `(Xᵐ⁺¹, Xᵐ)` vanish. Hence all inclusions of skeleta above
-degree `k` induce isomorphisms in that degree, and so does the inclusion `(Xᵐ, A) ⟶ (X, A)`
-into the whole complex. There are two reasons for the last statement.
+The inclusions $`(X^m, A) \longrightarrow (X^{m+1}, A)` induce isomorphisms in degree $`k < m`: the
+two adjacent homology groups of $`(X^{m+1}, X^m)` vanish. Hence all inclusions of skeleta above
+degree $`k` induce isomorphisms in that degree, and so does the inclusion
+$`(X^m, A) \longrightarrow (X, A)` into the whole complex. There are two reasons for the last
+statement.
 
 * For a finite-dimensional relative CW complex, a sufficiently large skeleton is the whole
   complex.
 * For an arbitrary relative CW complex, a compact subset lies in a finite skeleton
-  (`TauCeti.exists_subset_skeletonLT_of_isCompact`), so singular homology of `X` is the colimit
-  of the singular homology of its skeleta (`TauCeti.isColimitMapCoconeSingularHomology`),
-  provided sequential colimits are exact in the coefficient category, as they are for modules.
-  The skeleta from `Xᵐ` on all have the same homology in degree `k < m`, so the colimit is
-  attained at `Xᵐ`. This gives the statement first for absolute homology, and then for the
-  pairs relative to the base through their long exact sequences.
+  ({name}`TauCeti.exists_subset_skeletonLT_of_isCompact`), so singular homology of $`X` is the
+  colimit of the singular homology of its skeleta
+  ({name}`TauCeti.isColimitMapCoconeSingularHomology`), provided sequential colimits are exact in
+  the coefficient category, as they are for modules. The skeleta from $`X^m` on all have the same
+  homology in degree $`k < m`, so the colimit is attained at $`X^m`. This gives the statement first
+  for absolute homology, and then for the pairs relative to the base through their long exact
+  sequences.
 
-Composing the inclusion-induced isomorphism `Hₙ(Xⁿ⁺¹, A) ≅ Hₙ(X, A)` with
-`TauCeti.cellularHomologyIso` identifies cellular homology with relative singular homology.
+Composing the inclusion-induced isomorphism $`H_n(X^{n+1}, A) \cong H_n(X, A)` with
+{name}`TauCeti.cellularHomologyIso` identifies cellular homology with relative singular homology.
 The formula on cellular cycles specifies the comparison using the inclusion of pairs, without
-choosing singular-chain representatives. No finiteness of the set of cells is required.
-Composing with the quotient map for the empty subspace identifies cellular homology of a
-CW complex with its ordinary singular homology
-(`TauCeti.cellularSingularHomologyIsoOfCWComplex`, `TauCeti.cellularSingularHomologyIsoUniv`).
-Coefficients lie in any abelian category with coproducts exact for the cell indexing types; for
-an infinite-dimensional complex, sequential colimits must be exact as well.
+choosing singular-chain representatives. No finiteness of the set of cells is required. Composing
+with the quotient map for the empty subspace identifies cellular homology of a CW complex with its
+ordinary singular homology ({forward}`TauCeti.cellularSingularHomologyIsoOfCWComplex`,
+{forward}`TauCeti.cellularSingularHomologyIsoUniv`). Coefficients lie in any abelian category with
+coproducts exact for the cell indexing types; for an infinite-dimensional complex, sequential
+colimits must be exact as well.
 
-The source is A. Hatcher, *Algebraic Topology*, Section 2.2, Lemma 2.34 and Theorem 2.35, and
+The source is A. Hatcher, _Algebraic Topology_, Section 2.2, Lemma 2.34 and Theorem 2.35, and
 Proposition A.1 of the Appendix for compact subsets of CW complexes.
 -/
 
@@ -60,7 +65,7 @@ variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X}
   (C : Set X) [RelCWComplex C D]
   {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
 
-/-- Attaching cells of dimension `m + 1` leaves homology in degree `k < m` unchanged. -/
+/-- Attaching cells of dimension $`m + 1` leaves homology in degree $`k < m` unchanged. -/
 lemma isIso_singularHomologyMap_skeletonBasePairToSucc {m k : ℕ}
     [HasExactColimitsOfShape (Discrete (cell C (m + 1))) A] (hk : k < m) :
     IsIso ((skeletonBasePair C m).singularHomologyMap (skeletonBasePairToSucc C m) R k) := by
@@ -76,9 +81,9 @@ lemma isIso_singularHomologyMap_skeletonBasePairToSucc {m k : ℕ}
       ((isZero_singularHomology_skeletonPair_of_ne C R (by lia)).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-/-- Homology in degree `k` is stable under inclusions of skeleta of dimension greater than `k`.
-The isomorphism is induced by the actual inclusion of pairs. Exactness of coproducts is needed
-only for cell dimensions `n < j ≤ m`. -/
+/-- Homology in degree {lean}`k` is stable under inclusions of skeleta of dimension greater than
+{lean}`k`. The isomorphism is induced by the actual inclusion of pairs. Exactness of coproducts is
+needed only for cell dimensions $`n < j \le m`. -/
 lemma isIso_singularHomologyMap_skeletonBasePairInclusion {n m k : ℕ}
     (h : n ≤ m) (hk : k < n)
     (hExact : ∀ j, n < j → j ≤ m → HasExactColimitsOfShape (Discrete (cell C j)) A) :
@@ -99,9 +104,10 @@ lemma isIso_singularHomologyMap_skeletonBasePairInclusion {n m k : ℕ}
     rw [← skeletonBasePairInclusion_comp C h m.le_succ, TopPair.singularHomologyMap_comp]
     infer_instance
 
-/-- Attaching the cells of dimension `j` leaves the singular homology of the skeleta unchanged
-in every degree `k` with `k ≠ j` and `k + 1 ≠ j`: the inclusion `Xʲ⁻¹ ⟶ Xʲ` induces an
-isomorphism on `Hₖ`, since `Hₖ₊₁(Xʲ, Xʲ⁻¹)` and `Hₖ(Xʲ, Xʲ⁻¹)` vanish. -/
+/-- Attaching the cells of dimension {lean}`j` leaves the singular homology of the skeleta unchanged
+in every degree {lean}`k` with $`k \ne j` and $`k + 1 \ne j`: the inclusion
+$`X^{j-1} \longrightarrow X^j` induces an isomorphism on $`H_k`, since $`H_{k+1}(X^j, X^{j-1})` and
+$`H_k(X^j, X^{j-1})` vanish. -/
 lemma isIso_homologyMap_skeletonPair_map {j k : ℕ}
     [HasExactColimitsOfShape (Discrete (cell C j)) A] (hk : k ≠ j) (hk' : k + 1 ≠ j) :
     IsIso (SSet.homologyMap (TopCat.toSSet.map (skeletonPair C j).map) R k) := by
@@ -113,10 +119,11 @@ lemma isIso_homologyMap_skeletonPair_map {j k : ℕ}
       ((isZero_singularHomology_skeletonPair_of_ne C R hk).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-/-- **Attaching the top cells leaves homology unchanged away from their dimension.** If an
-embedding `f : Z → X` maps onto the `(j - 1)`-skeleton `skeletonLT C j` of a relative CW structure
-on `X` whose `j`-skeleton `skeletonLT C (j + 1)` is all of `X`, so that `X` is `Z` with cells of
-dimension `j` attached, then `f` induces an isomorphism on `Hₖ` for `k ≠ j` and `k ≠ j - 1`. -/
+/-- *Attaching the top cells leaves homology unchanged away from their dimension.* If an embedding
+$`f : Z \to X` maps onto the $`(j - 1)`-skeleton {lean}`skeletonLT C j` of a relative CW structure
+on {lean}`X` whose {lean}`j`-skeleton {lean}`skeletonLT C (j + 1)` is all of {lean}`X`, so that
+{lean}`X` is {lean}`Z` with cells of dimension {lean}`j` attached, then {lean}`f` induces an
+isomorphism on $`H_k` for $`k \ne j` and $`k \ne j - 1`. -/
 lemma isIso_singularHomologyMap_of_range_eq_skeletonLT {Z : Type w} [TopologicalSpace Z]
     {f : C(Z, X)} (hf : IsEmbedding f) {j k : ℕ} (hj : Set.range f = skeletonLT C (j : ℕ∞))
     (hu : (skeletonLT C ((j + 1 : ℕ) : ℕ∞) : Set X) = Set.univ)
@@ -135,10 +142,10 @@ section Colimit
 
 variable [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A]
 
-/-- **The singular homology of a relative CW complex is that of its skeleta in low degrees.**
-When sequential colimits are exact in the coefficient category, the inclusion `Xᵐ ⟶ X` of the
-`m`-skeleton induces an isomorphism on `Hₖ` for `k < m`, with no dimension bound on the complex.
-Exactness of coproducts is needed only for cell dimensions above `m`. -/
+/-- *The singular homology of a relative CW complex is that of its skeleta in low degrees.* When
+sequential colimits are exact in the coefficient category, the inclusion $`X^m \longrightarrow X` of
+the {lean}`m`-skeleton induces an isomorphism on $`H_k` for $`k < m`, with no dimension bound on the
+complex. Exactness of coproducts is needed only for cell dimensions above {lean}`m`. -/
 lemma isIso_homologyMap_skeletonBasePairToComplex_fst {m k : ℕ} (hk : k < m)
     (hExact : ∀ j, m < j → HasExactColimitsOfShape (Discrete (cell C j)) A) :
     IsIso (SSet.homologyMap
@@ -161,10 +168,11 @@ lemma isIso_homologyMap_skeletonBasePairToComplex_fst {m k : ℕ} (hk : k < m)
   -- The leg of the colimit cocone at `m + 1` is by definition the homology map of the inclusion.
   exact hconst.isIso_ι_of_isColimit hc
 
-/-- **Homology of the whole pair from a skeleton, without a dimension bound.** When sequential
-colimits are exact in the coefficient category, inclusion of the `m`-skeleton relative to the
-base into the whole relative CW complex induces an isomorphism on degree-`k` relative singular
-homology for `k < m`. Exactness of coproducts is needed only for cell dimensions above `m`. -/
+/-- *Homology of the whole pair from a skeleton, without a dimension bound.* When sequential
+colimits are exact in the coefficient category, inclusion of the {lean}`m`-skeleton relative to the
+base into the whole relative CW complex induces an isomorphism on degree-{lean}`k` relative singular
+homology for $`k < m`. Exactness of coproducts is needed only for cell dimensions above {lean}`m`.
+-/
 lemma isIso_singularHomologyMap_skeletonBasePairToComplex_of_hasExactColimitsOfShape
     {m k : ℕ} (hk : k < m)
     (hExact : ∀ j, m < j → HasExactColimitsOfShape (Discrete (cell C j)) A) :
@@ -197,9 +205,9 @@ section FiniteDimensional
 
 variable [FiniteDimensional C]
 
-/-- For a finite-dimensional relative CW complex, inclusion of any skeleton of dimension
-greater than `k` induces an isomorphism on degree-`k` relative singular homology. Exactness of
-coproducts is needed only for cell dimensions above `m`. -/
+/-- For a finite-dimensional relative CW complex, inclusion of any skeleton of dimension greater
+than {lean}`k` induces an isomorphism on degree-{lean}`k` relative singular homology. Exactness of
+coproducts is needed only for cell dimensions above {lean}`m`. -/
 lemma isIso_singularHomologyMap_skeletonBasePairToComplex {m k : ℕ} (hk : k < m)
     (hExact : ∀ j, m < j → HasExactColimitsOfShape (Discrete (cell C j)) A) :
     IsIso ((skeletonBasePair C m).singularHomologyMap (skeletonBasePairToComplex C m) R k) := by
@@ -222,16 +230,17 @@ end FiniteDimensional
 
 variable [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A]
 
-/-- For a finite-dimensional relative CW complex, `(Xⁿ⁺¹, X⁻¹) ⟶ (X, X⁻¹)` induces an
-isomorphism on `Hₙ`. -/
+/-- For a finite-dimensional relative CW complex, $`(X^{n+1}, X^{-1}) \longrightarrow (X, X^{-1})`
+induces an isomorphism on $`H_n`. -/
 instance isIso_singularHomologyMap_skeletonBasePairToComplex_succ_of_finiteDimensional
     [FiniteDimensional C] (n : ℕ) :
     IsIso ((skeletonBasePair C (n + 1)).singularHomologyMap
       (skeletonBasePairToComplex C (n + 1)) R n) :=
   isIso_singularHomologyMap_skeletonBasePairToComplex C R (by lia) fun _ _ ↦ inferInstance
 
-/-- For any relative CW complex, `(Xⁿ⁺¹, X⁻¹) ⟶ (X, X⁻¹)` induces an isomorphism on `Hₙ` when
-sequential colimits are exact in the coefficient category, for instance for modules. -/
+/-- For any relative CW complex, $`(X^{n+1}, X^{-1}) \longrightarrow (X, X^{-1})` induces an
+isomorphism on $`H_n` when sequential colimits are exact in the coefficient category, for instance
+for modules. -/
 instance isIso_singularHomologyMap_skeletonBasePairToComplex_succ_of_hasExactColimitsOfShape
     [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A] (n : ℕ) :
     IsIso ((skeletonBasePair C (n + 1)).singularHomologyMap
@@ -242,12 +251,12 @@ instance isIso_singularHomologyMap_skeletonBasePairToComplex_succ_of_hasExactCol
 variable (n : ℕ) [IsIso ((skeletonBasePair C (n + 1)).singularHomologyMap
   (skeletonBasePairToComplex C (n + 1)) R n)]
 
-/-- **Cellular homology is singular homology**: cellular homology of a relative CW complex is its
-relative singular homology. The second map is induced by inclusion of the `(n + 1)`-skeleton into
-the complex, an isomorphism on `Hₙ` for every finite-dimensional complex
-(`TauCeti.isIso_singularHomologyMap_skeletonBasePairToComplex_succ_of_finiteDimensional`) and,
+/-- *Cellular homology is singular homology*: cellular homology of a relative CW complex is its
+relative singular homology. The second map is induced by inclusion of the $`(n + 1)`-skeleton into
+the complex, an isomorphism on $`H_n` for every finite-dimensional complex
+({name}`TauCeti.isIso_singularHomologyMap_skeletonBasePairToComplex_succ_of_finiteDimensional`) and,
 when sequential colimits are exact in the coefficient category, for every complex
-(`TauCeti.isIso_singularHomologyMap_skeletonBasePairToComplex_succ_of_hasExactColimitsOfShape`).
+({name}`TauCeti.isIso_singularHomologyMap_skeletonBasePairToComplex_succ_of_hasExactColimitsOfShape`).
 -/
 def cellularSingularHomologyIso :
     (cellularChainComplex C R).homology n ≅ (complexBasePair C).singularHomology R n :=
@@ -256,7 +265,7 @@ def cellularSingularHomologyIso :
       (skeletonBasePairToComplex C (n + 1)) R n)
 
 /-- The cellular–singular comparison on cycles is the homology map induced by inclusion
-of the `n`-skeleton into the whole pair. -/
+of the {lean}`n`-skeleton into the whole pair. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_comp_cellularSingularHomologyIso_hom :
     (cellularChainComplex C R).homologyπ n ≫ (cellularSingularHomologyIso C R n).hom =
@@ -275,10 +284,10 @@ variable {X : Type w} [TopologicalSpace X] [T2Space X] (C : Set X) [CWComplex C]
   {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
   [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A]
 
-/-- **Cellular homology is ordinary singular homology**: cellular homology of a CW complex is the
+/-- *Cellular homology is ordinary singular homology*: cellular homology of a CW complex is the
 singular homology of the complex, through the quotient map for the empty subspace. As for
-`TauCeti.cellularSingularHomologyIso`, the inclusion of the `(n + 1)`-skeleton must induce an
-isomorphism on `Hₙ`, which holds for every finite-dimensional complex and, when sequential
+{name}`TauCeti.cellularSingularHomologyIso`, the inclusion of the $`(n + 1)`-skeleton must induce an
+isomorphism on $`H_n`, which holds for every finite-dimensional complex and, when sequential
 colimits are exact in the coefficient category, for every complex. -/
 def cellularSingularHomologyIsoOfCWComplex (n : ℕ)
     [IsIso ((skeletonBasePair C (n + 1)).singularHomologyMap
@@ -288,7 +297,7 @@ def cellularSingularHomologyIsoOfCWComplex (n : ℕ)
   cellularSingularHomologyIso C R n ≪≫ (asIso ((complexBasePair C).singularHomologyπ R n)).symm
 
 /-- The absolute cellular–singular comparison followed by the quotient map for the empty
-subspace is the relative comparison `TauCeti.cellularSingularHomologyIso`. -/
+subspace is the relative comparison {name}`TauCeti.cellularSingularHomologyIso`. -/
 @[simp, reassoc]
 lemma cellularSingularHomologyIsoOfCWComplex_hom_comp_singularHomologyπ (n : ℕ)
     [IsIso ((skeletonBasePair C (n + 1)).singularHomologyMap
@@ -303,8 +312,8 @@ lemma cellularSingularHomologyIsoOfCWComplex_hom_comp_singularHomologyπ (n : �
     (((cellularSingularHomologyIso C R n).hom ≫=
       (asIso ((complexBasePair C).singularHomologyπ R n)).inv_hom_id).trans (Category.comp_id _))
 
-/-- **Cellular homology is ordinary singular homology** for a CW structure on the whole
-space `X`. -/
+/-- *Cellular homology is ordinary singular homology* for a CW structure on the whole
+space {lean}`X`. -/
 def cellularSingularHomologyIsoUniv [CWComplex (Set.univ : Set X)]
     [∀ m, HasExactColimitsOfShape (Discrete (cell (Set.univ : Set X) m)) A] (n : ℕ)
     [IsIso ((skeletonBasePair (Set.univ : Set X) (n + 1)).singularHomologyMap
@@ -315,8 +324,9 @@ def cellularSingularHomologyIsoUniv [CWComplex (Set.univ : Set X)]
     ((AlgebraicTopology.singularHomologyFunctor.{w} A n).obj R).mapIso
       (TopCat.isoOfHomeo (Homeomorph.Set.univ X))
 
-/-- The comparison `TauCeti.cellularSingularHomologyIsoUniv` is the absolute comparison for
-`Set.univ`, followed by the map induced by the homeomorphism `Set.univ ≃ₜ X`. -/
+/-- The comparison {name}`TauCeti.cellularSingularHomologyIsoUniv` is the absolute comparison for
+{name}`Set.univ`, followed by the map induced by the homeomorphism {lean}`(Set.univ : Set X) ≃ₜ X`.
+-/
 lemma cellularSingularHomologyIsoUniv_hom [CWComplex (Set.univ : Set X)]
     [∀ m, HasExactColimitsOfShape (Discrete (cell (Set.univ : Set X) m)) A] (n : ℕ)
     [IsIso ((skeletonBasePair (Set.univ : Set X) (n + 1)).singularHomologyMap

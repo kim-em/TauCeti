@@ -8,36 +8,41 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.Regular
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of a principal Weil divisor is a line bundle
 
-Let `X` be a locally Noetherian integral scheme of dimension at most one whose codimension-one
-local rings are discrete valuation rings. This file identifies the sheaf `𝒪_X(0)` of the zero
-divisor with the structure sheaf. When `X` is moreover Noetherian, which is the hypothesis under
-which the divisor `div g` of a rational function is available, it deduces that `𝒪_X(D)` is an
-invertible sheaf whenever `D` is the divisor of a nonzero rational function.
+Let $`X` be a locally Noetherian integral scheme of dimension at most one whose codimension-one
+local rings are discrete valuation rings. This file identifies the sheaf $`\mathcal{O}_X(0)` of the
+zero divisor with the structure sheaf. When $`X` is moreover Noetherian, which is the hypothesis
+under which the divisor $`\operatorname{div}(g)` of a rational function is available, it deduces
+that $`\mathcal{O}_X(D)` is an invertible sheaf whenever $`D` is the divisor of a nonzero rational
+function.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.mem_sections_zero_iff`: the sections of `𝒪_X(0)`
-  over an open subset are exactly the regular functions there;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.unitIsoSheafZero`: the induced isomorphism
-  `𝒪_X ≅ 𝒪_X(0)`;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafPrincipalDivisorIsoUnit`: the trivialization
-  `𝒪_X(div g) ≅ 𝒪_X` of the sheaf of a principal divisor, whose forward map is multiplication by
-  `g` (`sheafPrincipalDivisorIsoUnit_hom_toRationalFunctions`);
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isInvertible_sheaf_principalDivisor`: the sheaf of
-  a principal divisor is an invertible sheaf on `X`.
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.mem_sections_zero_iff`: the sections of
+  $`\mathcal{O}_X(0)` over an open subset are exactly the regular functions there;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.unitIsoSheafZero`: the induced isomorphism
+  $`\mathcal{O}_X \cong \mathcal{O}_X(0)`;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafPrincipalDivisorIsoUnit`: the
+  trivialization $`\mathcal{O}_X(\operatorname{div}(g)) \cong \mathcal{O}_X` of the sheaf of a
+  principal divisor, whose forward map is multiplication by $`g`
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafPrincipalDivisorIsoUnit_hom_toRationalFunctions)}`sheafPrincipalDivisorIsoUnit_hom_toRationalFunctions`);
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isInvertible_sheaf_principalDivisor`: the
+  sheaf of a principal divisor is an invertible sheaf on $`X`.
 
-Together with the already available fact that linearly equivalent divisors have isomorphic
-sheaves, this is the statement that the map `D ↦ 𝒪_X(D)` sends the trivial divisor class to the
-trivial line bundle.
+Together with the already available fact that linearly equivalent divisors have isomorphic sheaves,
+this is the statement that the map $`D \mapsto \mathcal{O}_X(D)` sends the trivial divisor class to
+the trivial line bundle.
 
-The identification `𝒪_X(0) = 𝒪_X` follows Hartshorne, *Algebraic Geometry*, Proposition II.6.11.
-The construction reuses the submodule-of-a-sheaf API and the multiplication isomorphisms of
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Sheaf.lean`, and Mathlib's fully faithful forgetful
-functor from `𝒪_X`-modules to presheaves of abelian groups.
+The identification $`\mathcal{O}_X(0) = \mathcal{O}_X` follows Hartshorne, _Algebraic Geometry_,
+Proposition II.6.11. The construction reuses the submodule-of-a-sheaf API and the multiplication
+isomorphisms of {module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf`, and Mathlib's fully
+faithful forgetful functor from $`\mathcal{O}_X`-modules to presheaves of abelian groups.
 -/
 
 public section
@@ -61,10 +66,11 @@ section LocallyNoetherian
 
 variable [IsLocallyNoetherian X]
 
-/-- **The sections of `𝒪_X(0)` are the regular functions.** On a locally Noetherian scheme whose
-codimension-one local rings are discrete valuation rings, let `U` be an open subset of dimension at
-most one. A rational function with no poles on `U` is regular on `U`, so the sections of the sheaf
-of the zero divisor over `U` are exactly the images of the sections of `𝒪_X`. -/
+/-- *The sections of $`\mathcal{O}_X(0)` are the regular functions.* On a locally Noetherian scheme
+whose codimension-one local rings are discrete valuation rings, let {lean}`U` be an open subset of
+dimension at most one. A rational function with no poles on {lean}`U` is regular on {lean}`U`, so
+the sections of the sheaf of the zero divisor over {lean}`U` are exactly the images of the sections
+of $`\mathcal{O}_X`. -/
 theorem mem_sections_zero_iff {U : X.Opens} (hU : ∀ y ∈ U, coheight y ≤ 1)
     (s : Γ(Scheme.rationalFunctions X, U)) :
     s ∈ sections (0 : SchemeWeilDivisor X) U ↔
@@ -92,38 +98,40 @@ theorem mem_sections_zero_iff {U : X.Opens} (hU : ∀ y ∈ U, coheight y ≤ 1)
   · rintro ⟨a, rfl⟩
     exact toRationalFunctions_app_mem_sections le_rfl U a
 
-/-- **The sheaf of the zero divisor is the structure sheaf.** The canonical factorization of
-`𝒪_X ⟶ 𝒦_X` through `𝒪_X(0)` is an isomorphism: it is injective because `𝒪_X ⟶ 𝒦_X` is, and
-surjective because a rational function without poles is regular. -/
+/-- *The sheaf of the zero divisor is the structure sheaf.* The canonical factorization of
+$`\mathcal{O}_X \longrightarrow \mathcal{K}_X` through $`\mathcal{O}_X(0)` is an isomorphism: it is
+injective because $`\mathcal{O}_X \longrightarrow \mathcal{K}_X` is, and surjective because a
+rational function without poles is regular. -/
 theorem isIso_unitToSheaf_zero (hX : ∀ y : X, coheight y ≤ 1) :
     IsIso (unitToSheaf (D := (0 : SchemeWeilDivisor X)) le_rfl) := by
   apply isIso_unitToSheaf le_rfl
   intro U t ht
   exact (mem_sections_zero_iff (fun y _ ↦ hX y) t).mp ht
 
-/-- The isomorphism `𝒪_X ≅ 𝒪_X(0)` given by `SchemeWeilDivisor.isIso_unitToSheaf_zero`. -/
+/-- The isomorphism $`\mathcal{O}_X \cong \mathcal{O}_X(0)` given by
+{name}`SchemeWeilDivisor.isIso_unitToSheaf_zero`. -/
 def unitIsoSheafZero (hX : ∀ y : X, coheight y ≤ 1) :
     @Iso X.Modules _ (SheafOfModules.unit X.ringCatSheaf) (sheaf (0 : SchemeWeilDivisor X)) :=
   @asIso _ _ _ _ (unitToSheaf (D := (0 : SchemeWeilDivisor X)) le_rfl)
     (isIso_unitToSheaf_zero hX)
 
-/-- The forward map of `SchemeWeilDivisor.unitIsoSheafZero` is the canonical factorization of
-`𝒪_X ⟶ 𝒦_X` through `𝒪_X(0)`. -/
+/-- The forward map of {name}`SchemeWeilDivisor.unitIsoSheafZero` is the canonical factorization of
+$`\mathcal{O}_X \longrightarrow \mathcal{K}_X` through $`\mathcal{O}_X(0)`. -/
 @[simp]
 lemma unitIsoSheafZero_hom (hX : ∀ y : X, coheight y ≤ 1) :
     (unitIsoSheafZero hX).hom =
       unitToSheaf (D := (0 : SchemeWeilDivisor X)) le_rfl :=
   (rfl)
 
-/-- The inverse of `SchemeWeilDivisor.unitIsoSheafZero`, included into `𝒦_X`, is the
-canonical inclusion of `𝒪_X(0)`. -/
+/-- The inverse of {name}`SchemeWeilDivisor.unitIsoSheafZero`, included into $`\mathcal{K}_X`, is
+the canonical inclusion of $`\mathcal{O}_X(0)`. -/
 @[simp, reassoc]
 lemma unitIsoSheafZero_inv_toRationalFunctions (hX : ∀ y : X, coheight y ≤ 1) :
     (unitIsoSheafZero hX).inv ≫ Scheme.toRationalFunctions X =
       sheafι (0 : SchemeWeilDivisor X) :=
   (Iso.inv_comp_eq (unitIsoSheafZero hX)).mpr (by rw [unitIsoSheafZero_hom, unitToSheaf_ι])
 
-/-- The sheaf of the zero divisor is an invertible sheaf, `X` being locally Noetherian of
+/-- The sheaf of the zero divisor is an invertible sheaf, {lean}`X` being locally Noetherian of
 dimension at most one. -/
 theorem isInvertible_sheaf_zero (hX : ∀ y : X, coheight y ≤ 1) :
     SheafOfModules.isInvertible X (sheaf (0 : SchemeWeilDivisor X)) :=
@@ -137,16 +145,18 @@ section Noetherian
 
 variable [IsNoetherian X]
 
-/-- **The sheaf of a principal divisor is trivial.** On a Noetherian scheme of dimension at most
-one, multiplication by `g` identifies `𝒪_X(div g)` with `𝒪_X(0)`, which is the structure sheaf. -/
+/-- *The sheaf of a principal divisor is trivial.* On a Noetherian scheme of dimension at most one,
+multiplication by {lean}`g` identifies $`\mathcal{O}_X(\operatorname{div}(g))` with
+$`\mathcal{O}_X(0)`, which is the structure sheaf. -/
 def sheafPrincipalDivisorIsoUnit (hX : ∀ y : X, coheight y ≤ 1)
     (g : Additive X.functionFieldˣ) :
     sheaf ((WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) ≅
       SheafOfModules.unit X.ringCatSheaf :=
   sheafMulIso g _ ≪≫ eqToIso (congrArg sheaf (sub_self _)) ≪≫ (unitIsoSheafZero hX).symm
 
-/-- The trivialization `SchemeWeilDivisor.sheafPrincipalDivisorIsoUnit`, read inside `𝒦_X`, is
-multiplication by `g`: it sends a section `s` of `𝒪_X(div g)` to the regular function `g * s`. -/
+/-- The trivialization {name}`SchemeWeilDivisor.sheafPrincipalDivisorIsoUnit`, read inside
+$`\mathcal{K}_X`, is multiplication by {lean}`g`: it sends a section $`s` of
+$`\mathcal{O}_X(\operatorname{div}(g))` to the regular function $`g \cdot s`. -/
 @[simp, reassoc]
 lemma sheafPrincipalDivisorIsoUnit_hom_toRationalFunctions (hX : ∀ y : X, coheight y ≤ 1)
     (g : Additive X.functionFieldˣ) :
@@ -162,8 +172,8 @@ lemma sheafPrincipalDivisorIsoUnit_hom_toRationalFunctions (hX : ∀ y : X, cohe
   rw [hhom, sheafMulIso_hom, unitIsoSheafZero_inv_toRationalFunctions,
     eqToHom_sheafι (sub_self _), sheafMul_ι]
 
-/-- The inverse principal-divisor trivialization, included into `𝒦_X`, is multiplication by
-`g⁻¹` after including a regular function into the rational functions. -/
+/-- The inverse principal-divisor trivialization, included into $`\mathcal{K}_X`, is multiplication
+by $`g^{-1}` after including a regular function into the rational functions. -/
 @[simp, reassoc]
 lemma sheafPrincipalDivisorIsoUnit_inv_sheafι (hX : ∀ y : X, coheight y ≤ 1)
     (g : Additive X.functionFieldˣ) :
@@ -181,7 +191,7 @@ lemma sheafPrincipalDivisorIsoUnit_inv_sheafι (hX : ∀ y : X, coheight y ≤ 1
     Category.comp_id] at h
   exact h.trans (Category.assoc _ _ _)
 
-/-- **The sheaf of a principal Weil divisor is a line bundle.** On a Noetherian integral scheme
+/-- *The sheaf of a principal Weil divisor is a line bundle.* On a Noetherian integral scheme
 of dimension at most one whose codimension-one local rings are discrete valuation rings, this is
 the case of the divisor-to-line-bundle dictionary in which the divisor is globally the divisor of
 a rational function; it sends the trivial divisor class to the trivial line bundle. -/

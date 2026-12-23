@@ -8,13 +8,15 @@ module
 public import TauCeti.Data.Sym.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FixedDegree.Basic
 
+set_option doc.verso true
+
 /-!
 # Addition of fixed-degree effective Weil divisors
 
 This file records the degree-indexed addition operation on effective Weil divisors of fixed
-degree.  Adding an effective divisor of degree `d` to one of degree `e` gives an effective
-divisor of degree `d + e`; under the equivalence with Mathlib's symmetric powers, this is
-exactly `Sym.append`.
+degree.  Adding an effective divisor of degree $`d` to one of degree $`e` gives an effective
+divisor of degree $`d + e`; under the equivalence with Mathlib's symmetric powers, this is
+exactly {name}`Sym.append`.
 
 This file supplies the additive compatibility between unordered collections of points and the
 effective-divisor model. No external mathematics is vendored.
@@ -104,7 +106,7 @@ lemma multiplicityFinsupp_add (D : EffectiveDivisorOfDegree X d)
   rw [ofFinsupp_multiplicityFinsupp_eq D, ofFinsupp_multiplicityFinsupp_eq E] at h
   rw [h, multiplicityFinsupp_ofFinsupp]
 
-/-- The symmetric-power equivalence sends fixed-degree divisor addition to `Sym.append`. -/
+/-- The symmetric-power equivalence sends fixed-degree divisor addition to {name}`Sym.append`. -/
 @[simp]
 lemma equivSym_add (D : EffectiveDivisorOfDegree X d) (E : EffectiveDivisorOfDegree X e) :
     equivSym (add D E) = (equivSym D).append (equivSym E) := by
@@ -140,7 +142,7 @@ lemma pushforward_add (f : X → Y) (D : EffectiveDivisorOfDegree X d)
   simp [WeilDivisor.pushforward_add]
 
 /-- On symmetric powers, pushforward compatibility for fixed-degree divisor addition is the
-usual compatibility of `Sym.map` with `Sym.append`. -/
+usual compatibility of {name}`Sym.map` with {name}`Sym.append`. -/
 lemma equivSym_pushforward_add (f : X → Y) (D : EffectiveDivisorOfDegree X d)
     (E : EffectiveDivisorOfDegree X e) :
     equivSym ((add D E).pushforward f) =

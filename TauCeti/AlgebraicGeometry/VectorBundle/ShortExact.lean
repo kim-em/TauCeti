@@ -11,34 +11,39 @@ import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Exact
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.WeakSerre
 import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 import TauCeti.AlgebraicGeometry.VectorBundle.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of finite locally free sheaves
 
-Let `0 → E → M → G → 0` be a short exact sequence of `𝒪_X`-modules on a scheme `X` whose end terms
-`E` and `G` are finite locally free. Then `M` is finite locally free, and its rank is the sum of the
-ranks of `E` and `G` at every point.
+Let $`0 \to E \to M \to G \to 0` be a short exact sequence of $`\mathcal{O}_X`-modules on a scheme
+$`X` whose end terms $`E` and $`G` are finite locally free. Then $`M` is finite locally free, and
+its rank is the sum of the ranks of $`E` and $`G` at every point.
 
-Over an affine open `U`, taking sections gives a short exact sequence
-`0 → Γ(E, U) → Γ(M, U) → Γ(G, U) → 0` of modules over `Γ(X, U)`
-(`AlgebraicGeometry.Scheme.Modules.shortExact_map_sectionsFunctor`), which splits since `Γ(G, U)`
-is projective (`AlgebraicGeometry.Scheme.Modules.nonempty_linearEquiv_prod_sections`). So
-`Γ(M, U) ≅ Γ(E, U) × Γ(G, U)` is finitely generated and projective, and the rank of `M` at a point
-of `U`, being the rank of `Γ(M, U)` at the corresponding prime
-(`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rankAtStalk_sections`), is the sum of the ranks.
+Over an affine open $`U`, taking sections gives a short exact sequence
+$`0 \to \Gamma(E, U) \to \Gamma(M, U) \to \Gamma(G, U) \to 0` of modules over $`\Gamma(X, U)`
+({name}`AlgebraicGeometry.Scheme.Modules.shortExact_map_sectionsFunctor`), which splits since
+$`\Gamma(G, U)` is projective
+({name}`AlgebraicGeometry.Scheme.Modules.nonempty_linearEquiv_prod_sections`). So
+$`\Gamma(M, U) \cong \Gamma(E, U) \times \Gamma(G, U)` is finitely generated and projective, and the
+rank of $`M` at a point of $`U`, being the rank of $`\Gamma(M, U)` at the corresponding prime
+({name}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rankAtStalk_sections`), is the sum of the
+ranks.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isClosedUnderExtensions_isFiniteLocallyFree`: finite locally
-  free `𝒪_X`-modules are closed under extensions;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_apply_of_shortExact`: the rank is additive
-  on short exact sequences;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.ofShortExact`: the middle term of an
-  extension of fixed-rank sheaves, bundled with the sum of their ranks.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isClosedUnderExtensions_isFiniteLocallyFree`: finite
+  locally free $`\mathcal{O}_X`-modules are closed under extensions;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_apply_of_shortExact`: the rank is
+  additive on short exact sequences;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.ofShortExact`: the middle
+  term of an extension of fixed-rank sheaves, bundled with the sum of their ranks.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 5.16(d)
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 5.16(d)
 -/
 
 public section
@@ -53,9 +58,9 @@ open _root_.AlgebraicGeometry
 
 variable {X : Scheme.{u}}
 
-/-- **Extensions of finite locally free sheaves.** Finite locally free `𝒪_X`-modules are closed
-under extensions: in a short exact sequence `0 → E → M → G → 0` of `𝒪_X`-modules with `E` and `G`
-finite locally free, `M` is finite locally free. -/
+/-- *Extensions of finite locally free sheaves.* Finite locally free $`\mathcal{O}_X`-modules are
+closed under extensions: in a short exact sequence $`0 \to E \to M \to G \to 0` of
+$`\mathcal{O}_X`-modules with $`E` and $`G` finite locally free, $`M` is finite locally free. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isClosedUnderExtensions_isFiniteLocallyFree
     (X : Scheme.{u}) :
     ObjectProperty.IsClosedUnderExtensions (Scheme.Modules.isFiniteLocallyFree X) where
@@ -72,8 +77,9 @@ instance _root_.AlgebraicGeometry.Scheme.Modules.isClosedUnderExtensions_isFinit
 
 namespace FiniteLocallyFreeSheaf
 
-/-- **Additivity of the rank.** In a short exact sequence `0 → E → F → G → 0` of finite locally free
-sheaves, the rank of `F` at every point is the sum of the ranks of `E` and `G`. -/
+/-- *Additivity of the rank.* In a short exact sequence $`0 \to E \to F \to G \to 0` of finite
+locally free sheaves, the rank of {lean}`F` at every point is the sum of the ranks of {lean}`E` and
+{lean}`G`. -/
 theorem rank_apply_of_shortExact {E F G : FiniteLocallyFreeSheaf X} {f : E.obj ⟶ F.obj}
     {g : F.obj ⟶ G.obj} {hz : f ≫ g = 0} (h : (ShortComplex.mk f g hz).ShortExact) (x : X) :
     F.rank x = E.rank x + G.rank x := by
@@ -92,8 +98,9 @@ variable {n r : ℕ} {E : FixedRank X n} {G : FixedRank X r} {M : X.Modules}
   {f : E.obj.obj ⟶ M} {g : M ⟶ G.obj.obj} {hz : f ≫ g = 0}
 
 -- Expose the underlying module so the original sequence maps can be used with the bundled term.
-/-- In a short exact sequence `0 → E → M → G → 0` with `E` and `G` finite locally free of constant
-ranks `n` and `r`, the middle term `M` as a finite locally free sheaf of rank `n + r`. -/
+/-- In a short exact sequence $`0 \to E \to M \to G \to 0` with {lean}`E` and {lean}`G` finite
+locally free of constant ranks {lean}`n` and {lean}`r`, the middle term {lean}`M` as a finite
+locally free sheaf of rank $`n + r`. -/
 @[expose]
 def ofShortExact (h : (ShortComplex.mk f g hz).ShortExact) : FixedRank X (n + r) :=
   let F : FiniteLocallyFreeSheaf X :=
@@ -102,7 +109,8 @@ def ofShortExact (h : (ShortComplex.mk f g hz).ShortExact) : FixedRank X (n + r)
   ⟨F, (isConstantRank_iff F (n + r)).2 fun x ↦ (rank_apply_of_shortExact (F := F) h x).trans
     (congrArg₂ Nat.add (E.rank_apply x) (G.rank_apply x))⟩
 
-/-- The underlying `𝒪_X`-module of `ofShortExact` is the middle term of the sequence. -/
+/-- The underlying $`\mathcal{O}_X`-module of {name}`ofShortExact` is the middle term of the
+sequence. -/
 @[simp]
 lemma ofShortExact_obj_obj (h : (ShortComplex.mk f g hz).ShortExact) :
     (ofShortExact h).obj.obj = M :=

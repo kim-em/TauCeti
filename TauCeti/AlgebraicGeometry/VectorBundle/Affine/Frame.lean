@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.FixedRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine frames of vector bundles of fixed rank
 
-A finite locally free sheaf `E` of constant rank `r` on a scheme `X` is trivial near every point:
-every point `x` has arbitrarily small affine open neighbourhoods `U` on which the
-`Γ(X, U)`-module of sections `Γ(E, U)` has a basis indexed by `Fin r`, a *frame* of `E` over `U`.
-For finitely many such sheaves the frames can be chosen over a common neighbourhood. Such frames
-reduce sheaf-level constructions on vector bundles, such as determinants, to computations with free
-modules over the rings of sections.
+A finite locally free sheaf $`E` of constant rank $`r` on a scheme $`X` is trivial near every point:
+every point $`x` has arbitrarily small affine open neighbourhoods $`U` on which the
+$`\Gamma(X, U)`-module of sections $`\Gamma(E, U)` has a basis indexed by {forward_lean}`Fin r`, a
+_frame_ of $`E` over $`U`. For finitely many such sheaves the frames can be chosen over a common
+neighbourhood. Such frames reduce sheaf-level constructions on vector bundles, such as determinants,
+to computations with free modules over the rings of sections.
 
 ## Main declarations
 
-* `FiniteLocallyFreeSheaf.FixedRank.exists_isAffineOpen_basis_sections`: a vector bundle of
-  fixed rank `r` has a frame indexed by `Fin r` over arbitrarily small affine neighbourhoods of
-  each point;
-* `FiniteLocallyFreeSheaf.FixedRank.exists_isAffineOpen_basis_sections_pi`: the same
-  simultaneously for a finite family of vector bundles.
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.exists_isAffineOpen_basis_sections)}`FiniteLocallyFreeSheaf.FixedRank.exists_isAffineOpen_basis_sections`:
+  a vector bundle of fixed rank $`r` has a frame indexed by {forward_lean}`Fin r` over arbitrarily
+  small affine neighbourhoods of each point;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.exists_isAffineOpen_basis_sections_pi)}`FiniteLocallyFreeSheaf.FixedRank.exists_isAffineOpen_basis_sections_pi`:
+  the same simultaneously for a finite family of vector bundles.
 
-This file is adapted from `QPainleve.AlgebraicGeometry.VectorBundle.Affine` in
+This file is adapted from the module QPainleve.AlgebraicGeometry.VectorBundle.Affine in
 [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache 2.0).
 -/
 
@@ -39,10 +42,10 @@ namespace TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank
 
 open _root_.AlgebraicGeometry
 
-/-- **Frames of finitely many vector bundles.** Finitely many finite locally free sheaves `E i` of
-constant ranks `r i` have frames over a common affine neighbourhood `U` of any point `x`: the
-sections `Γ(E i, U)` have bases indexed by `Fin (r i)`. The neighbourhood can be chosen inside any
-given open neighbourhood `W` of `x`. -/
+/-- *Frames of finitely many vector bundles.* Finitely many finite locally free sheaves $`E(i)` of
+constant ranks $`r(i)` have frames over a common affine neighbourhood $`U` of any point {lean}`x`:
+the sections $`\Gamma(E i, U)` have bases indexed by {name}`Fin` $`(r(i))`. The neighbourhood can be
+chosen inside any given open neighbourhood {lean}`W` of {lean}`x`. -/
 theorem exists_isAffineOpen_basis_sections_pi {X : Scheme.{u}} {ι : Type*} [Finite ι]
     {r : ι → ℕ} (E : (i : ι) → FixedRank X (r i)) {x : X} {W : X.Opens} (hx : x ∈ W) :
     ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ U ≤ W ∧
@@ -58,9 +61,9 @@ theorem exists_isAffineOpen_basis_sections_pi {X : Scheme.{u}} {ι : Type*} [Fin
   exact ⟨(Module.Basis.ofEquivFun (LinearEquiv.ofBijective _ hb).symm).reindex
     (Fintype.equivFinOfCardEq ((hκ i).trans ((E i).rank_apply x)))⟩
 
-/-- **Frames of a vector bundle.** A finite locally free sheaf `E` of constant rank `r` has a frame
-over arbitrarily small affine neighbourhoods `U` of any point `x`: the sections `Γ(E, U)` have a
-basis indexed by `Fin r`. -/
+/-- *Frames of a vector bundle.* A finite locally free sheaf {lean}`E` of constant rank {lean}`r`
+has a frame over arbitrarily small affine neighbourhoods $`U` of any point {lean}`x`: the sections
+$`\Gamma(E, U)` have a basis indexed by {lean}`Fin r`. -/
 theorem exists_isAffineOpen_basis_sections {X : Scheme.{u}} {r : ℕ}
     (E : FixedRank X r) {x : X} {W : X.Opens} (hx : x ∈ W) :
     ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ U ≤ W ∧

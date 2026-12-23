@@ -15,45 +15,52 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Principal
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf
 public import TauCeti.FieldTheory.FunctionField.Divisor.Principal
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisors on a scheme of dimension at most one and divisors of its function field
 
-Let `X` be a separated integral scheme over a field `k`, of dimension at most one. If every
+Let $`X` be a separated integral scheme over a field $`k`, of dimension at most one. If every
 codimension-one local ring is a discrete valuation ring and the structure morphism satisfies the
-existence part of the valuative criterion, codimension-one points of `X` are equivalent to
-normalized places of `k(X)`. Reindexing finite formal sums along this equivalence identifies
+existence part of the valuative criterion, codimension-one points of $`X` are equivalent to
+normalized places of $`k(X)`. Reindexing finite formal sums along this equivalence identifies
 scheme-theoretic Weil divisors with divisors of the function field.
 
 This file records the characteristic properties of that identification. It preserves point
 divisors, coefficientwise order and effectivity, the residue-degree-weighted degree, and principal
 divisors. Consequently it also preserves linear equivalence, and identifies the divisor class
-group of `X` with that of `k(X)`. These comparisons allow the scheme-theoretic divisor and
+group of $`X` with that of $`k(X)`. These comparisons allow the scheme-theoretic divisor and
 principal-parts constructions to use the function-field divisor API.
 
-On global sections, a section of the divisor sheaf `𝒪_X(D)` is a rational function whose order
-at every codimension-one point `x` is at least `-D(x)`, which is exactly membership in the
-Riemann–Roch space `L(D)` of the corresponding function-field divisor. Hence
-`H⁰(X, 𝒪_X(D)) = L(D)`.
+On global sections, a section of the divisor sheaf $`\mathcal{O}_X(D)` is a rational function whose
+order at every codimension-one point $`x` is at least $`-D(x)`, which is exactly membership in the
+Riemann–Roch space $`L(D)` of the corresponding function-field divisor. Hence
+$`H^0(X, \mathcal{O}_X(D)) = L(D)`.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.equivFunctionFieldDivisor`: the additive equivalence between divisors on
-  `X` and divisors of `k(X)`;
-* `SchemeWeilDivisor.degree_equivFunctionFieldDivisor`: compatibility with divisor degree;
-* `SchemeWeilDivisor.equivFunctionFieldDivisor_principalDivisor`: compatibility with principal
-  divisors;
-* `SchemeWeilDivisor.linearlyEquivalent_equivFunctionFieldDivisor_iff`: compatibility with
-  linear equivalence;
-* `SchemeWeilDivisor.classGroupEquivFunctionField`: the induced isomorphism `Cl(X) ≃+ Cl(k(X))` of
-  divisor class groups;
-* `SchemeWeilDivisor.globalSectionsEquivRiemannRochSpace`: `Γ(X, 𝒪_X(D)) ≃ L(D)`;
-* `SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_dim`: `dim_k H⁰(X, 𝒪_X(D)) = ℓ(D)`.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.equivFunctionFieldDivisor)}`SchemeWeilDivisor.equivFunctionFieldDivisor`:
+  the additive equivalence between divisors on $`X` and divisors of $`k(X)`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.degree_equivFunctionFieldDivisor)}`SchemeWeilDivisor.degree_equivFunctionFieldDivisor`:
+  compatibility with divisor degree;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.equivFunctionFieldDivisor_principalDivisor)}`SchemeWeilDivisor.equivFunctionFieldDivisor_principalDivisor`:
+  compatibility with principal divisors;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.linearlyEquivalent_equivFunctionFieldDivisor_iff)}`SchemeWeilDivisor.linearlyEquivalent_equivFunctionFieldDivisor_iff`:
+  compatibility with linear equivalence;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.classGroupEquivFunctionField)}`SchemeWeilDivisor.classGroupEquivFunctionField`:
+  the induced isomorphism $`\operatorname{Cl}(X) \simeq_{+} \operatorname{Cl}(k(X))` of divisor
+  class groups;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.globalSectionsEquivRiemannRochSpace)}`SchemeWeilDivisor.globalSectionsEquivRiemannRochSpace`:
+  $`\Gamma(X, \mathcal{O}_X(D)) \simeq L(D)`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_dim)}`SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_dim`:
+  $`\dim_k H^0(X, \mathcal{O}_X(D)) = \mathcal{l}(D)`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter I, Section 6, and Chapter II, Section 6.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, Chapter I, Section 6, and Chapter II, Section 6.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.4.
 -/
 
@@ -81,7 +88,7 @@ def equivFunctionFieldDivisor
     SchemeWeilDivisor X ≃+ Divisor k X.functionField :=
   Finsupp.domCongr (CodimensionOnePoint.equivPlace hex hdim)
 
-/-- `equivFunctionFieldDivisor` is reindexing along `CodimensionOnePoint.equivPlace`. -/
+/-- {name}`equivFunctionFieldDivisor` is reindexing along {name}`CodimensionOnePoint.equivPlace`. -/
 theorem equivFunctionFieldDivisor_eq_domCongr
     (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k)))
     (hdim : ∀ x : X, coheight x ≤ 1) :
@@ -102,7 +109,7 @@ theorem coeff_equivFunctionFieldDivisor
     simp only [equivFunctionFieldDivisor, Finsupp.domCongr_apply, WeilDivisor.coeff,
       Finsupp.equivMapDomain_apply]
 
-/-- The coefficient at the place attached to `x` is the coefficient at `x`. -/
+/-- The coefficient at the place attached to {lean}`x` is the coefficient at {lean}`x`. -/
 -- Not `@[simp]`: `coeff_equivFunctionFieldDivisor` first simplifies the left-hand side, so the
 -- `simpNF` linter rejects this specialized rule.
 theorem coeff_equivFunctionFieldDivisor_toPlace
@@ -245,11 +252,12 @@ section GlobalSections
 variable [IsLocallyNoetherian X] (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k)))
   (hdim : ∀ x : X, coheight x ≤ 1)
 
-/-- A rational function is a global section of `𝒪_X(D)` exactly when it lies in the Riemann–Roch
-space of the corresponding function-field divisor.
+/-- A rational function is a global section of $`\mathcal{O}_X(D)` exactly when it lies in the
+Riemann–Roch space of the corresponding function-field divisor.
 
-Not `@[simp]`: the simp lemma `SchemeWeilDivisor.mem_sections` already rewrites the left-hand
-side, and `k`, `hex` and `hdim` do not occur in it, so simp could not instantiate them. -/
+Not {attr}`@[simp]`: the simp lemma {name}`SchemeWeilDivisor.mem_sections` already rewrites the
+left-hand side, and {lean}`k`, {lean}`hex` and {lean}`hdim` do not occur in it, so simp could not
+instantiate them. -/
 theorem rationalFunctionsEquiv_symm_mem_sections_top_iff (D : SchemeWeilDivisor X)
     (f : X.functionField) :
     (Scheme.rationalFunctionsEquiv ⊤).symm f ∈ sections D ⊤ ↔
@@ -262,10 +270,11 @@ theorem rationalFunctionsEquiv_symm_mem_sections_top_iff (D : SchemeWeilDivisor 
     CodimensionOnePoint.equivPlace_apply, coeff_equivFunctionFieldDivisor_toPlace,
     CodimensionOnePoint.toPlace_ord]
 
-/-- **Global sections of `𝒪_X(D)` form the Riemann–Roch space `L(D)`.** A global section of the
-sheaf of a Weil divisor `D` is a rational function `f` with `ord_x f ≥ -D(x)` at every
-codimension-one point `x`, and the map to the function field identifies these with the
-Riemann–Roch space of the function-field divisor corresponding to `D`. -/
+/-- *Global sections of $`\mathcal{O}_X(D)` form the Riemann–Roch space $`L(D)`.* A global section
+of the sheaf of a Weil divisor {lean}`D` is a rational function $`f` with
+$`\operatorname{ord}_x f \ge -D(x)` at every codimension-one point $`x`, and the map to the function
+field identifies these with the Riemann–Roch space of the function-field divisor corresponding to
+{lean}`D`. -/
 def globalSectionsEquivRiemannRochSpace (D : SchemeWeilDivisor X) :
     Γ(sheaf D, ⊤) ≃ₗ[k] riemannRochSpace (equivFunctionFieldDivisor hex hdim D) :=
   let ι : Γ(sheaf D, ⊤) →ₗ[k] X.functionField :=
@@ -288,8 +297,8 @@ def globalSectionsEquivRiemannRochSpace (D : SchemeWeilDivisor X) :
       LinearEquiv.eq_symm_apply]
   (LinearEquiv.ofInjective ι hι).trans (LinearEquiv.ofEq _ _ hrange)
 
-/-- The Riemann–Roch space element attached to a global section of `𝒪_X(D)` is its underlying
-rational function. -/
+/-- The Riemann–Roch space element attached to a global section of $`\mathcal{O}_X(D)` is its
+underlying rational function. -/
 @[simp]
 lemma coe_globalSectionsEquivRiemannRochSpace_apply (D : SchemeWeilDivisor X)
     (s : Γ(sheaf D, ⊤)) :
@@ -297,8 +306,9 @@ lemma coe_globalSectionsEquivRiemannRochSpace_apply (D : SchemeWeilDivisor X)
       Scheme.rationalFunctionsEquiv ⊤ ((sheafι D).app ⊤ s) := by
   simp [globalSectionsEquivRiemannRochSpace]
 
-/-- **`dim_k H⁰(X, 𝒪_X(D)) = ℓ(D)`**: the dimension of the zeroth cohomology of `𝒪_X(D)` is the
-dimension of the Riemann–Roch space of the corresponding function-field divisor. -/
+/-- *$`\dim_k H^0(X, \mathcal{O}_X(D)) = \mathcal{l}(D)`*: the dimension of the zeroth cohomology of
+$`\mathcal{O}_X(D)` is the dimension of the Riemann–Roch space of the corresponding function-field
+divisor. -/
 theorem finrank_cohomology_zero_sheaf_eq_dim (D : SchemeWeilDivisor X) :
     Module.finrank k (Scheme.Modules.Cohomology (sheaf D) 0) =
       Divisor.dim (equivFunctionFieldDivisor hex hdim D) := by
@@ -408,9 +418,9 @@ theorem linearlyEquivalent_equivFunctionFieldDivisor_iff
     refine ⟨g, ?_⟩
     rw [← equivFunctionFieldDivisor_principalDivisor, ← map_sub, hg]
 
-/-- **The divisor class group of `X` is the divisor class group of `k(X)`.** Reindexing along the
-equivalence between codimension-one points and places carries principal divisors to principal
-divisors, so it induces `Cl(X) ≃+ Cl(k(X))`. -/
+/-- *The divisor class group of {lean}`X` is the divisor class group of $`k(X)`.* Reindexing along
+the equivalence between codimension-one points and places carries principal divisors to principal
+divisors, so it induces $`\operatorname{Cl}(X) \simeq_{+} \operatorname{Cl}(k(X))`. -/
 def classGroupEquivFunctionField
     (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k)))
     (hdim : ∀ x : X, coheight x ≤ 1) (hF : IsFunctionField k X.functionField) :
@@ -418,8 +428,8 @@ def classGroupEquivFunctionField
   WeilDivisor.OrderSystem.classGroupCongr (CodimensionOnePoint.equivPlace hex hdim)
     (AddEquiv.refl _) (equivFunctionFieldDivisor_principalDivisor hex hdim hF)
 
-/-- `classGroupEquivFunctionField` sends the class of a divisor to the class of the corresponding
-function-field divisor. -/
+/-- {name}`classGroupEquivFunctionField` sends the class of a divisor to the class of the
+corresponding function-field divisor. -/
 @[simp]
 theorem classGroupEquivFunctionField_divisorClass
     (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k)))
@@ -429,8 +439,8 @@ theorem classGroupEquivFunctionField_divisorClass
       (Place.orderSystem hF).divisorClass (equivFunctionFieldDivisor hex hdim D) :=
   WeilDivisor.OrderSystem.classGroupCongr_divisorClass _ _ _ D
 
-/-- The inverse of `classGroupEquivFunctionField` sends the class of a function-field divisor to
-the class of the corresponding divisor on `X`. -/
+/-- The inverse of {name}`classGroupEquivFunctionField` sends the class of a function-field divisor
+to the class of the corresponding divisor on {lean}`X`. -/
 @[simp]
 theorem classGroupEquivFunctionField_symm_divisorClass
     (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k)))

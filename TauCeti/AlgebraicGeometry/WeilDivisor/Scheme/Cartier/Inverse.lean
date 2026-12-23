@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.LocalEquations
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Cartier.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil divisor associated with a Cartier divisor
@@ -17,24 +20,27 @@ equation, since two equations differ by a regular unit near the point. Only fini
 are nonzero, so they form a Weil divisor.
 
 This file constructs the resulting homomorphism from Cartier divisors to Weil divisors. It proves
-that its values are locally principal, that it is injective on any Noetherian normal integral
-scheme (`Scheme.CartierDivisor.toWeilDivisor_injective`), and that on a one-dimensional scheme
-whose codimension-one local rings are discrete valuation rings it is inverse to the construction
-which glues the local equations of a Weil divisor. Consequently, Weil divisors and Cartier divisors
-are additively equivalent under these hypotheses.
+that its values are locally principal, that it is injective on any Noetherian normal integral scheme
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisor_injective)}`Scheme.CartierDivisor.toWeilDivisor_injective`),
+and that on a one-dimensional scheme whose codimension-one local rings are discrete valuation rings
+it is inverse to the construction which glues the local equations of a Weil divisor. Consequently,
+Weil divisors and Cartier divisors are additively equivalent under these hypotheses.
 
 ## Main declarations
 
-* `Scheme.CartierDivisor.orderAt` is the order of a Cartier divisor at a codimension-one point;
-* `Scheme.CartierDivisor.toWeilDivisorHom` sends a Cartier divisor to its Weil divisor;
-* `Scheme.CartierDivisor.isLocallyPrincipal_toWeilDivisor` supplies its local equations;
-* `Scheme.CartierDivisor.toWeilDivisor_injective` proves injectivity on Noetherian normal integral
-  schemes;
-* `SchemeWeilDivisor.equivCartierDivisor` is the one-dimensional Weil--Cartier additive
-  equivalence.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.orderAt)}`Scheme.CartierDivisor.orderAt`
+  is the order of a Cartier divisor at a codimension-one point;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorHom)}`Scheme.CartierDivisor.toWeilDivisorHom`
+  sends a Cartier divisor to its Weil divisor;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.isLocallyPrincipal_toWeilDivisor)}`Scheme.CartierDivisor.isLocallyPrincipal_toWeilDivisor`
+  supplies its local equations;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisor_injective)}`Scheme.CartierDivisor.toWeilDivisor_injective`
+  proves injectivity on Noetherian normal integral schemes;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.equivCartierDivisor)}`SchemeWeilDivisor.equivCartierDivisor`
+  is the one-dimensional Weil--Cartier additive equivalence.
 
-The construction follows Hartshorne, *Algebraic Geometry*, II.6.11, and the Stacks Project,
-*Divisors*, Tag 0BE9.
+The construction follows Hartshorne, _Algebraic Geometry_, II.6.11, and the Stacks Project,
+_Divisors_, Tag 0BE9.
 -/
 
 public section
@@ -234,8 +240,8 @@ theorem coeff_toWeilDivisor (D : CartierDivisor X) (x : CodimensionOnePoint X) :
     WeilDivisor.coeff D.toWeilDivisor x = D.orderAt x :=
   congrFun Finsupp.ofSupportFinite_coe x
 
-/-- If `f` is a local equation of `D` on `V`, then the coefficient of the Weil divisor of `D` at a
-codimension-one point of `V` is the order of `f` there. -/
+/-- If {lean}`f` is a local equation of {lean}`D` on {lean}`V`, then the coefficient of the Weil
+divisor of {lean}`D` at a codimension-one point of {lean}`V` is the order of {lean}`f` there. -/
 theorem coeff_toWeilDivisor_eq_ord (D : CartierDivisor X) (y : CodimensionOnePoint X)
     {V : X.Opens} [Nonempty V] (hyV : (y : X) ∈ V) (f : X.functionFieldˣ)
     (hV : rationalUnitClass X V (Additive.ofMul f) = D |_ V) :
@@ -291,10 +297,10 @@ theorem isLocallyPrincipal_toWeilDivisor (D : CartierDivisor X) :
   rw [coeff_toWeilDivisor,
     orderAt_eq_of_restrict_eq_rationalUnitClass D y U hy g hDg]
 
-/-- **Cartier divisors embed into Weil divisors on a Noetherian normal integral scheme.** On a
-Noetherian normal integral scheme `X`, the map `toWeilDivisor : CartierDivisor X →
-SchemeWeilDivisor X` sending a Cartier divisor to its Weil divisor of local orders is injective.
-Hartshorne, Proposition II.6.11. -/
+/-- *Cartier divisors embed into Weil divisors on a Noetherian normal integral scheme.* On a
+Noetherian normal integral scheme {lean}`X`, the map
+{lean}`toWeilDivisor : CartierDivisor X → SchemeWeilDivisor X` sending a Cartier divisor to its Weil
+divisor of local orders is injective. Hartshorne, Proposition II.6.11. -/
 theorem toWeilDivisor_injective [IsNormalScheme X] :
     Function.Injective (toWeilDivisor (X := X)) := by
   have hinj : Function.Injective (toWeilDivisorHom (X := X)) := by
@@ -369,7 +375,7 @@ theorem cartierDivisor_toWeilDivisor (hX : ∀ x : X, coheight x ≤ 1)
       ⟨D.toWeilDivisor, mem_locallyPrincipalSubgroup.mpr
         (Scheme.CartierDivisor.isLocallyPrincipal_toWeilDivisor D)⟩)
 
-/-- **The Weil--Cartier equivalence.** On a Noetherian integral curve whose codimension-one local
+/-- *The Weil--Cartier equivalence.* On a Noetherian integral curve whose codimension-one local
 rings are discrete valuation rings, Weil divisors are additively equivalent to Cartier divisors. -/
 def equivCartierDivisor (hX : ∀ x : X, coheight x ≤ 1) :
     SchemeWeilDivisor X ≃+ Scheme.CartierDivisor X where

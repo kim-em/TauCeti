@@ -10,29 +10,36 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Degree
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.ResidueSequence.Basic
 public import TauCeti.FieldTheory.FunctionField.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.HighDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue interpolation by global sections on curves
 
-Let `X` be a proper integral curve over a field `k`, with discrete valuation local rings at
-codimension-one points and exact constant field `k`. If `deg D > 2g - 2`, the residue morphism
-`𝒪_X(D + y) ⟶ κ(y)_y` is surjective on global sections. Equivalently, sections of `𝒪_X(E)`
-can prescribe their leading coefficient at `y` whenever `deg E - [κ(y) : k] > 2g - 2`.
-The closed point `y` may have any residue degree; no rational point is required.
+Let $`X` be a proper integral curve over a field $`k`, with discrete valuation local rings at
+codimension-one points and exact constant field $`k`. If $`\deg D > 2g - 2`, the residue morphism
+$`\mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y` is surjective on global sections. Equivalently,
+sections of $`\mathcal{O}_X(E)` can prescribe their leading coefficient at $`y` whenever
+$`\deg E - [\kappa(y) : k] > 2g - 2`. The closed point $`y` may have any residue degree; no rational
+point is required.
 
 The map is the actual residue morphism from the divisor-sheaf residue sequence: after choosing
-a rational function `g` of order `D(y) + 1`, it takes the residue of `g f`. A prescribed nonzero
-residue is realized by a global section with exact order `-D(y) - 1` at `y`. Thus the result
+a rational function $`g` of order $`D(y) + 1`, it takes the residue of $`g f`. A prescribed nonzero
+residue is realized by a global section with exact order $`-D(y) - 1` at $`y`. Thus the result
 provides the pointwise generation input for complete linear systems, without asserting a
 relative generation or Picard representability theorem.
 
-The main results are `surjective_toSkyscraperResidueField_app_top_of_high_degree`, its
-Riemann–Roch-space form `surjective_residueMap_of_high_degree`, and
-`exists_globalSection_residue_eq_and_ord_eq_of_high_degree`.
+The main results are
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.surjective_toSkyscraperResidueField_app_top_of_high_degree)}`surjective_toSkyscraperResidueField_app_top_of_high_degree`,
+its Riemann–Roch-space form
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.surjective_residueMap_of_high_degree)}`surjective_residueMap_of_high_degree`,
+and
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_globalSection_residue_eq_and_ord_eq_of_high_degree)}`exists_globalSection_residue_eq_and_ord_eq_of_high_degree`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Corollary 3.2 and its proof.
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Corollary 3.2 and its proof.
 * The Stacks Project, Lemma 53.22.4, Tag 0E3D (restriction to a closed point).
 -/
 
@@ -58,9 +65,9 @@ include hdim hF hk
 -- The order and residue-map statements need the locally Noetherian structure
 -- supplied by properness.
 
-/-- If `deg D > 2g - 2`, every global section of the residue skyscraper at a closed point `y`
-is the residue of a global section of `𝒪_X(D + y)`. For `E = D + y`, the bound is
-`deg E - [κ(y) : k] > 2g - 2`, including points of higher residue degree. -/
+/-- If $`\deg D > 2g - 2`, every global section of the residue skyscraper at a closed point
+{lean}`y` is the residue of a global section of $`\mathcal{O}_X(D + y)`. For $`E = D + y`, the bound
+is $`\deg E - [\kappa(y) : k] > 2g - 2`, including points of higher residue degree. -/
 theorem surjective_toSkyscraperResidueField_app_top_of_high_degree :
     letI : IsLocallyNoetherian X :=
       LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
@@ -89,7 +96,7 @@ theorem surjective_toSkyscraperResidueField_app_top_of_high_degree :
     (residueShortComplex_shortExact hclosed hg) hvan'
   rwa [residueShortComplex_def] at hsurj
 
-/-- For `deg D > 2g - 2`, the existing residue linear map `L(D + y) → κ(y)` is surjective.
+/-- For $`\deg D > 2g - 2`, the existing residue linear map $`L(D + y) \to \kappa(y)` is surjective.
 The source is the submodule of global rational functions satisfying the divisor bounds. -/
 theorem surjective_residueMap_of_high_degree :
     letI : IsLocallyNoetherian X :=
@@ -111,9 +118,10 @@ theorem surjective_residueMap_of_high_degree :
   rw [hs, e.apply_symm_apply] at hres
   simpa only [Units.val_mk0] using hres
 
-/-- A nonzero prescribed residue is realized by a global section of `𝒪_X(D + y)` with the
-exact allowed order at `y`, provided `deg D > 2g - 2`. The residue uses any multiplier `g`
-of order `D(y) + 1`; the conclusion concerns the associated rational function of the section. -/
+/-- A nonzero prescribed residue is realized by a global section of $`\mathcal{O}_X(D + y)` with the
+exact allowed order at {lean}`y`, provided $`\deg D > 2g - 2`. The residue uses any multiplier
+{lean}`g` of order $`D(y) + 1`; the conclusion concerns the associated rational function of the
+section. -/
 theorem exists_globalSection_residue_eq_and_ord_eq_of_high_degree :
     letI : IsLocallyNoetherian X :=
       LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))

@@ -29,10 +29,10 @@ because the small étale site has enough points, so that sheafification is compa
 products ({name}`CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.isMonoidal_W`).
 
 The stalk {name}`TauCeti.AlgebraicGeometry.Scheme.etaleStalk` at a geometric point $`s` is a
-monoidal functor, because fibre functors of points commute with sheafification and with filtered colimits,
-which commute with tensor products of modules. In particular the stalk of $`F \otimes G` is the
-tensor product of the stalks ({name}`CategoryTheory.Functor.Monoidal.μIso`), and the stalk of the
-unit is $`\Lambda` ({name}`CategoryTheory.Functor.Monoidal.εIso`).
+monoidal functor, because fibre functors of points commute with sheafification and with filtered
+colimits, which commute with tensor products of modules. In particular the stalk of
+$`F \otimes G` is the tensor product of the stalks ({name}`CategoryTheory.Functor.Monoidal.μIso`),
+and the stalk of the unit is $`\Lambda` ({name}`CategoryTheory.Functor.Monoidal.εIso`).
 
 Change of coefficients also commutes with stalks: for restriction of scalars this is Mathlib's
 {name}`CategoryTheory.GrothendieckTopology.Point.sheafFiberCompIso`, and for extension of scalars,

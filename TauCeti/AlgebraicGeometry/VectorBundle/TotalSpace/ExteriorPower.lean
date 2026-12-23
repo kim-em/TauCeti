@@ -7,30 +7,37 @@ module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.ExteriorPower.Pullback
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the total space of an exterior-power bundle
 
-For a finite locally free sheaf `E` on a scheme `X` and `n : ℕ`, the exterior power `⋀ⁿ E` is
-finite locally free, so it has a geometric total space `𝕍(⋀ⁿ E) = Spec_X (Sym (⋀ⁿ E)^∨)`. This
-file identifies its points: for a scheme `q : T ⟶ X`
-over `X`, morphisms `T ⟶ 𝕍(⋀ⁿ E)` over `X` correspond to global sections
-`𝒪_T ⟶ ⋀ⁿ (q^* E)` of the exterior power of the pulled-back sheaf
-(`totalSpaceExteriorPowerHomEquiv`). The correspondence is natural in the bundle: the map of
-total spaces induced by `⋀ⁿ a` acts on points as `⋀ⁿ (q^* a)` acts on sections
-(`totalSpaceExteriorPowerHomEquiv_comp_map`).
+For a finite locally free sheaf $`E` on a scheme $`X` and $`n : \mathbb{N}`, the exterior power
+$`\bigwedge^n E` is finite locally free, so it has a geometric total space
+$`\mathbb{V}(\bigwedge^n E) = \operatorname{Spec}_X(\operatorname{Sym}(\bigwedge^n E)^\vee)`. This
+file identifies its points: for a scheme $`q : T \longrightarrow X` over $`X`, morphisms
+$`T \longrightarrow \mathbb{V}(\bigwedge^n E)` over $`X` correspond to global sections
+$`\mathcal{O}_T \longrightarrow \bigwedge^n (q^* E)` of the exterior power of the pulled-back sheaf
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceExteriorPowerHomEquiv)}`totalSpaceExteriorPowerHomEquiv`).
+The correspondence is natural in the bundle: the map of total spaces induced by $`\bigwedge^n a`
+acts on points as $`\bigwedge^n (q^* a)` acts on sections
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceExteriorPowerHomEquiv_comp_map)}`totalSpaceExteriorPowerHomEquiv_comp_map`).
 
-The bijection combines the section-valued universal property `totalSpaceHomEquiv` of the total
-space with the base-change isomorphism `q^* (⋀ⁿ E) ≅ ⋀ⁿ (q^* E)`
-(`FiniteLocallyFreeSheaf.pullbackExteriorPowerIso`).
+The bijection combines the section-valued universal property
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceHomEquiv` of the total space with the
+base-change isomorphism $`q^* (\bigwedge^n E) \cong \bigwedge^n (q^* E)`
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackExteriorPowerIso)}`FiniteLocallyFreeSheaf.pullbackExteriorPowerIso`).
 
-Here `𝕍(E)` means `Spec_X (Sym E^∨)`, covariantly in the sheaf of sections `E`; see
-`TauCeti.AlgebraicGeometry.totalSpaceScheme`. In the convention `V(F) = Spec_X (Sym F)` of the
-references, `𝕍(⋀ⁿ E)` is `V((⋀ⁿ E)^∨)`.
+Here $`\mathbb{V}(E)` means $`\operatorname{Spec}_X(\operatorname{Sym} E^\vee)`, covariantly in the
+sheaf of sections $`E`; see {name}`TauCeti.AlgebraicGeometry.totalSpaceScheme`. In the convention
+$`V(F) = \operatorname{Spec}_X(\operatorname{Sym} F)` of the references,
+$`\mathbb{V}(\bigwedge^n E)` is $`V((\bigwedge^n E)^\vee)`.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
 -/
 
@@ -48,9 +55,11 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- **Points of the exterior-power bundle are sections of the exterior power.** For a finite
-locally free sheaf `E` on `X`, `n : ℕ` and a scheme `q : T ⟶ X` over `X`, morphisms
-`T ⟶ 𝕍(⋀ⁿ E)` over `X` correspond to global sections `𝒪_T ⟶ ⋀ⁿ (q^* E)`. -/
+/-- *Points of the exterior-power bundle are sections of the exterior power.* For a finite locally
+free sheaf {lean}`E` on {lean}`X`, $`n : \mathbb{N}` and a scheme $`q : T \longrightarrow X` over
+{lean}`X`, morphisms $`T \longrightarrow \mathbb{V}(\bigwedge^n E)` over {lean}`X` correspond to
+global sections $`\mathcal{O}_T \longrightarrow \bigwedge^n (q^* E)`.
+-/
 def totalSpaceExteriorPowerHomEquiv (n : ℕ) (E : FiniteLocallyFreeSheaf X) (T : Over X) :
     (T ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((totalSpaceScheme X).obj ((exteriorPower X n).obj E))) ≃
@@ -60,8 +69,9 @@ def totalSpaceExteriorPowerHomEquiv (n : ℕ) (E : FiniteLocallyFreeSheaf X) (T 
       (Scheme.Modules.isFiniteLocallyFree T.left).ι.mapIso
         ((pullbackExteriorPowerIso T.hom n).app E)))
 
-/-- The section of `⋀ⁿ (q^* E)` of a point `t : T ⟶ 𝕍(⋀ⁿ E)` is its section of
-`q^* (⋀ⁿ E)`, carried across the base-change isomorphism `q^* (⋀ⁿ E) ≅ ⋀ⁿ (q^* E)`. -/
+/-- The section of $`\bigwedge^n (q^* E)` of a point
+$`t : T \longrightarrow \mathbb{V}(\bigwedge^n E)` is its section of $`q^* (\bigwedge^n E)`, carried
+across the base-change isomorphism $`q^* (\bigwedge^n E) \cong \bigwedge^n (q^* E)`. -/
 theorem totalSpaceExteriorPowerHomEquiv_apply (n : ℕ) (E : FiniteLocallyFreeSheaf X)
     (T : Over X) (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((totalSpaceScheme X).obj ((exteriorPower X n).obj E))) :
@@ -73,8 +83,9 @@ theorem totalSpaceExteriorPowerHomEquiv_apply (n : ℕ) (E : FiniteLocallyFreeSh
   Category.id_comp (totalSpaceHomEquiv ((exteriorPower X n).obj E) T t ≫
     eqToHom (pullback_obj_obj T.hom _).symm ≫ ((pullbackExteriorPowerIso T.hom n).hom.app E).hom)
 
-/-- The point of `𝕍(⋀ⁿ E)` of a section `s` of `⋀ⁿ (q^* E)` is the point whose section of
-`q^* (⋀ⁿ E)` is `s` read through the inverse base-change isomorphism. -/
+/-- The point of $`\mathbb{V}(\bigwedge^n E)` of a section {lean}`s` of $`\bigwedge^n (q^* E)` is
+the point whose section of $`q^* (\bigwedge^n E)` is {lean}`s` read through the inverse base-change
+isomorphism. -/
 theorem totalSpaceExteriorPowerHomEquiv_symm_apply (n : ℕ) (E : FiniteLocallyFreeSheaf X)
     (T : Over X)
     (s : 𝟙_ T.left.Modules ⟶ ((exteriorPower T.left n).obj ((pullback T.hom).obj E)).obj) :
@@ -86,9 +97,9 @@ theorem totalSpaceExteriorPowerHomEquiv_symm_apply (n : ℕ) (E : FiniteLocallyF
     (Category.id_comp (s ≫ ((pullbackExteriorPowerIso T.hom n).inv.app E).hom ≫
       eqToHom (pullback_obj_obj T.hom _)))
 
-/-- **Naturality in the vector bundle.** Composing a point of `𝕍(⋀ⁿ E)` with the map of total
-spaces induced by `⋀ⁿ a`, for `a : E ⟶ F`, corresponds to applying `⋀ⁿ (q^* a)` to its
-section of `⋀ⁿ (q^* E)`. -/
+/-- *Naturality in the vector bundle.* Composing a point of $`\mathbb{V}(\bigwedge^n E)` with the
+map of total spaces induced by $`\bigwedge^n a`, for $`a : E \longrightarrow F`, corresponds to
+applying $`\bigwedge^n (q^* a)` to its section of $`\bigwedge^n (q^* E)`. -/
 theorem totalSpaceExteriorPowerHomEquiv_comp_map (n : ℕ) {E F : FiniteLocallyFreeSheaf X}
     (a : E ⟶ F) (T : Over X) (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((totalSpaceScheme X).obj ((exteriorPower X n).obj E))) :

@@ -11,91 +11,102 @@ public import Mathlib.Topology.Homotopy.Equiv
 public import TauCeti.AlgebraicTopology.AlexanderSpanier.Relative
 import TauCeti.Data.Fin.SuccAbove
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of Alexander–Spanier cohomology
 
-Homotopic maps `f₀ ≃ f₁ : X → Y` out of a compact space `X` induce the same map
-`H^n(Y; M) ⟶ H^n(X; M)` in Alexander–Spanier cohomology
-(`TauCeti.AlexanderSpanier.cohomologyMap_eq_of_homotopic`). Consequently a homotopy equivalence
-between compact spaces induces isomorphisms in Alexander–Spanier cohomology
-(`TauCeti.AlexanderSpanier.cohomologyIsoOfHomotopyEquiv`). In particular the cohomology of a compact
-contractible space vanishes in positive degree
-(`TauCeti.AlexanderSpanier.subsingleton_cohomology_of_contractibleSpace`), since its identity is
-homotopic to a constant map, which factors through a point. A compact space homotopy equivalent to
-`Y × F`, for `F` compact and contractible, has the cohomology of `Y`
-(`TauCeti.AlexanderSpanier.bijective_cohomologyMap_fst_comp_of_homotopyEquiv`).
+Homotopic maps $`f_0 \simeq f_1 : X \to Y` out of a compact space $`X` induce the same map
+$`H^n(Y; M) \longrightarrow H^n(X; M)` in Alexander–Spanier cohomology
+({forward}`TauCeti.AlexanderSpanier.cohomologyMap_eq_of_homotopic`). Consequently a homotopy
+equivalence between compact spaces induces isomorphisms in Alexander–Spanier cohomology
+({forward}`TauCeti.AlexanderSpanier.cohomologyIsoOfHomotopyEquiv`). In particular the cohomology of
+a compact contractible space vanishes in positive degree
+({forward}`TauCeti.AlexanderSpanier.subsingleton_cohomology_of_contractibleSpace`), since its
+identity is homotopic to a constant map, which factors through a point. A compact space homotopy
+equivalent to $`Y \times F`, for $`F` compact and contractible, has the cohomology of $`Y`
+({forward}`TauCeti.AlexanderSpanier.bijective_cohomologyMap_fst_comp_of_homotopyEquiv`).
 
-The same holds for relative cohomology and maps of pairs. Let `X` be compact and `A` closed in `Y`.
-Maps of pairs `f₀ f₁ : (X, B) → (Y, A)` that are homotopic through maps of pairs, that is, by a
-homotopy `F` with `F_t(B) ⊆ A` for every `t` (Mathlib's `ContinuousMap.HomotopicWith`), induce the
-same map `H^n(Y, A; M) ⟶ H^n(X, B; M)`
-(`TauCeti.AlexanderSpanier.homologyMap_relativeCochainComplexMap_eq_of_homotopicWith`). So a
-homotopy equivalence of pairs between compact spaces with closed subspaces induces isomorphisms in
-relative cohomology (`TauCeti.AlexanderSpanier.relativeCohomologyIsoOfHomotopicWith`).
+The same holds for relative cohomology and maps of pairs. Let $`X` be compact and $`A` closed in
+$`Y`. Maps of pairs $`f_0 f_1 : (X, B) \to (Y, A)` that are homotopic through maps of pairs, that
+is, by a homotopy $`F` with $`F_t(B) \subseteq A` for every $`t` (Mathlib's
+{name}`ContinuousMap.HomotopicWith`), induce the same map
+$`H^n(Y, A; M) \longrightarrow H^n(X, B; M)`
+({forward}`TauCeti.AlexanderSpanier.homologyMap_relativeCochainComplexMap_eq_of_homotopicWith`). So
+a homotopy equivalence of pairs between compact spaces with closed subspaces induces isomorphisms in
+relative cohomology ({forward}`TauCeti.AlexanderSpanier.relativeCohomologyIsoOfHomotopicWith`).
 
-For a compact contractible subspace `A ⊆ X`, the map `H^n(X, A; M) ⟶ H^n(X; M)` is bijective in
-every positive degree
-(`TauCeti.AlexanderSpanier.relativeCohomologyMap_bijective_of_contractibleSpace`).
+For a compact contractible subspace $`A \subseteq X`, the map
+$`H^n(X, A; M) \longrightarrow H^n(X; M)` is bijective in every positive degree
+({forward}`TauCeti.AlexanderSpanier.relativeCohomologyMap_bijective_of_contractibleSpace`).
 
 ## The prism operator
 
-For arbitrary functions `f g : X → Y`, the **prism operator**
-(`TauCeti.AlexanderSpanier.prism`) sends a function `ψ` on `(n + 2)`-tuples of `Y` to the function
-on `(n + 1)`-tuples of `X`
+For arbitrary functions $`f g : X \to Y`, the *prism operator*
+({forward}`TauCeti.AlexanderSpanier.prism`) sends a function $`\psi` on $`(n + 2)`-tuples of $`Y` to
+the function on $`(n + 1)`-tuples of $`X`
 
-`(P ψ)(x₀, …, xₙ) = ∑ₖ (-1)ᵏ ψ(f x₀, …, f xₖ, g xₖ, …, g xₙ)`.
+$`(P \psi)(x_0, \ldots, x_n) = \sum_k (-1)^k \psi(f(x_0), \ldots, f(x_k), g(x_k), \ldots, g(x_n))`.
 
-It is a chain homotopy between the pullbacks of all functions along `f` and `g`: writing `δ` for
-the Alexander–Spanier coboundary, `ψ ∘ g - ψ ∘ f` is `P (δ ψ)` in degree `0`
-(`TauCeti.AlexanderSpanier.prism_zero_apply_coboundary`) and `δ (P ψ) + P (δ ψ)` in higher degrees
-(`TauCeti.AlexanderSpanier.coboundary_prism_add_prism_coboundary_apply`). These identities come from
-Mathlib's simplicial homotopy `CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy`, applied to
-the maps of tuples `(x₀, …, xₙ) ↦ (f x₀, …, f xₙ)` and `(g x₀, …, g xₙ)`, which are simplicially
-homotopic for every pair of functions `f`, `g`.
+It is a chain homotopy between the pullbacks of all functions along $`f` and $`g`: writing $`\delta`
+for the Alexander–Spanier coboundary, $`\psi \circ g - \psi \circ f` is $`P(\delta \psi)` in degree
+$`0` ({forward}`TauCeti.AlexanderSpanier.prism_zero_apply_coboundary`) and
+$`\delta(P \psi) + P(\delta \psi)` in higher degrees
+({forward}`TauCeti.AlexanderSpanier.coboundary_prism_add_prism_coboundary_apply`). These identities
+come from Mathlib's simplicial homotopy
+{name}`CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy`, applied to the maps of tuples
+$`(x_0, \ldots, x_n) \mapsto (f x_0, \ldots, f x_n)` and $`(g x_0, \ldots, g x_n)`, which are
+simplicially homotopic for every pair of functions $`f`, $`g`.
 
 The prism operator does not preserve locally zero functions in general. It does on the functions
-`ψ` that vanish on all tuples of points of `f(V) ∪ g(V)`, for some neighbourhood `V` of each point
-of `X` (`TauCeti.AlexanderSpanier.isLocallyZero_prism`). So two maps `f`, `g` induce the same map on
-the class of a cocycle `φ` as soon as they are close relative to the coboundary of `φ`: every point
-of `X` has a neighbourhood `V` such that `δ φ` vanishes on all tuples of points of `f(V) ∪ g(V)`
-(`TauCeti.AlexanderSpanier.cohomologyMap_homologyπ_eq_of_forall_nhds`). On cochains, the pullbacks
-of the class of `φ` along `f` and `g` then differ by the coboundary of the class of `P φ`
-(`TauCeti.AlexanderSpanier.cochainComplexMap_f_succ_cochainClass_eq_add_of_forall_nhds`), and agree
-in degree `0` (`TauCeti.AlexanderSpanier.cochainComplexMap_f_zero_cochainClass_eq_of_forall_nhds`).
+$`\psi` that vanish on all tuples of points of $`f(V) \cup g(V)`, for some neighbourhood $`V` of
+each point of $`X` ({forward}`TauCeti.AlexanderSpanier.isLocallyZero_prism`). So two maps $`f`, $`g`
+induce the same map on the class of a cocycle $`\varphi` as soon as they are close relative to the
+coboundary of $`\varphi`: every point of $`X` has a neighbourhood $`V` such that $`\delta \varphi`
+vanishes on all tuples of points of $`f(V) \cup g(V)`
+({forward}`TauCeti.AlexanderSpanier.cohomologyMap_homologyπ_eq_of_forall_nhds`). On cochains, the
+pullbacks of the class of $`\varphi` along $`f` and $`g` then differ by the coboundary of the class
+of $`P \varphi`
+({forward}`TauCeti.AlexanderSpanier.cochainComplexMap_f_succ_cochainClass_eq_add_of_forall_nhds`),
+and agree in degree $`0`
+({forward}`TauCeti.AlexanderSpanier.cochainComplexMap_f_zero_cochainClass_eq_of_forall_nhds`).
 
-For maps of pairs `f g : (X, B) → (Y, A)` and a relative cocycle represented by a function `φ`
-that vanishes on all tuples of points of `A`, the prism `P φ` vanishes on all tuples of points of
-`B`, since the entries of its prism tuples lie in `f(B) ∪ g(B) ⊆ A`
-(`TauCeti.AlexanderSpanier.prism_apply_eq_zero_of_mapsTo`). So `P φ` is a relative cochain
-of `(X, B)`, and the same closeness condition makes `f` and `g` induce the same map on the relative
-class
-(`TauCeti.AlexanderSpanier.homologyMap_relativeCochainComplexMap_homologyπ_eq_of_forall_nhds`).
-When `A` is closed every relative cochain of `(Y, A)` has such a representative
-(`TauCeti.AlexanderSpanier.exists_relativeCochainComplexι_f_eq_cochainClass_of_isClosed`), which is
-where closedness of `A` enters.
+For maps of pairs $`f g : (X, B) \to (Y, A)` and a relative cocycle represented by a function
+$`\varphi` that vanishes on all tuples of points of $`A`, the prism $`P \varphi` vanishes on all
+tuples of points of $`B`, since the entries of its prism tuples lie in $`f(B) \cup g(B) \subseteq A`
+({forward}`TauCeti.AlexanderSpanier.prism_apply_eq_zero_of_mapsTo`). So $`P \varphi` is a relative
+cochain of $`(X, B)`, and the same closeness condition makes $`f` and $`g` induce the same map on
+the relative class
+({forward}`TauCeti.AlexanderSpanier.homologyMap_relativeCochainComplexMap_homologyπ_eq_of_forall_nhds`).
+When $`A` is closed every relative cochain of $`(Y, A)` has such a representative
+({name}`TauCeti.AlexanderSpanier.exists_relativeCochainComplexι_f_eq_cochainClass_of_isClosed`),
+which is where closedness of $`A` enters.
 
 ## Implementation notes
 
-The simplicial homotopy between the pullbacks along `f` and `g`, and the local tactic
-`prism_tuple_ext` that checks its simplicial identities case by case, are adapted from
-`CategoryTheory.Arrow.mapCechNerveHomotopy` and its local tactic `cech_nerve_homotopy_ext` in
-`TauCeti.AlgebraicTopology.CechNerve`.
+The simplicial homotopy between the pullbacks along $`f` and $`g`, and the local tactic
+that checks its simplicial identities case by case, are adapted from
+{name (scope := "TauCeti.AlgebraicTopology.CechNerve")}`CategoryTheory.Arrow.mapCechNerveHomotopy`
+and the corresponding local tactic in
+{module -checked}`TauCeti.AlgebraicTopology.CechNerve`.
 
-Let `F` be a homotopy from `f₀` to `f₁` and fix a cocycle `φ` on `Y`. Its coboundary is locally
-zero, so each point of `Y` has a neighbourhood on whose tuples `δ φ` vanishes. By continuity of
-`F` and compactness of `X` (the tube lemma `IsCompact.eventually_forall_of_forall_eventually`), the
-maps `F_s` and `F_t` are close relative to `δ φ` for all `s` near `t`. So `t ↦ F_t^* [φ]` is locally
+Let $`F` be a homotopy from $`f_0` to $`f_1` and fix a cocycle $`\varphi` on $`Y`. Its coboundary is
+locally zero, so each point of $`Y` has a neighbourhood on whose tuples $`\delta \varphi` vanishes.
+By continuity of $`F` and compactness of $`X` (the tube lemma
+{name}`IsCompact.eventually_forall_of_forall_eventually`), the maps $`F_s` and $`F_t` are close
+relative to $`\delta \varphi` for all $`s` near $`t`. So $`t \mapsto F_t^* [\varphi]` is locally
 constant on the unit interval, hence constant since the interval is connected. The same argument
 applies to a homotopy through maps of pairs and a relative cocycle.
 
-The compactness of `X` is what makes the subdivision of the homotopy uniform. Spanier proves the
+The compactness of $`X` is what makes the subdivision of the homotopy uniform. Spanier proves the
 homotopy axiom for Alexander–Spanier cohomology on arbitrary spaces by a different argument; the
 compact case is the one used for the cohomology of compact pairs.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.5.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.5.
 -/
 
 public section
@@ -113,8 +124,9 @@ section Prism
 
 variable {R : Type w} [Ring R] {M : Type v} [AddCommGroup M] [Module R M] {X Y : Type u}
 
-/-- The `k`-th prism tuple of an `(n + 1)`-tuple `x` of points of `X` for functions `f g : X → Y`:
-the `(n + 2)`-tuple `(f x₀, …, f xₖ, g xₖ, …, g xₙ)` of points of `Y`. -/
+/-- The {lean}`k`-th prism tuple of an $`(n + 1)`-tuple {lean}`x` of points of {lean}`X` for
+functions $`f g : X \to Y`: the $`(n + 2)`-tuple $`(f x_0, \ldots, f x_k, g x_k, \ldots, g x_n)` of
+points of {lean}`Y`. -/
 def prismTuple (f g : X → Y) {n : ℕ} (k : Fin (n + 1)) (x : Fin (n + 1) → X) : Fin (n + 2) → Y :=
   fun j ↦ (if j ≤ k.castSucc then f else g) (x (k.predAbove j))
 
@@ -123,7 +135,8 @@ lemma prismTuple_apply (f g : X → Y) {n : ℕ} (k : Fin (n + 1)) (x : Fin (n +
     prismTuple f g k x j = (if j ≤ k.castSucc then f else g) (x (k.predAbove j)) :=
   (rfl)
 
-/-- Every entry of a prism tuple of `x` is the image under `f` or under `g` of an entry of `x`. -/
+/-- Every entry of a prism tuple of {lean}`x` is the image under {lean}`f` or under {lean}`g` of an
+entry of {lean}`x`. -/
 lemma prismTuple_mem (f g : X → Y) {n : ℕ} (k : Fin (n + 1)) (x : Fin (n + 1) → X)
     (j : Fin (n + 2)) :
     prismTuple f g k x j ∈ f '' Set.range x ∪ g '' Set.range x := by
@@ -133,8 +146,9 @@ lemma prismTuple_mem (f g : X → Y) {n : ℕ} (k : Fin (n + 1)) (x : Fin (n + 1
   · exact Or.inr ⟨_, Set.mem_range_self _, rfl⟩
 
 variable (R M) in
-/-- The **prism operator** of functions `f g : X → Y`, from functions on `(n + 2)`-tuples of `Y` to
-functions on `(n + 1)`-tuples of `X`: `(P ψ)(x) = ∑ₖ (-1)ᵏ ψ(f x₀, …, f xₖ, g xₖ, …, g xₙ)`. -/
+/-- The *prism operator* of functions $`f g : X \to Y`, from functions on $`(n + 2)`-tuples of
+{lean}`Y` to functions on $`(n + 1)`-tuples of {lean}`X`:
+$`(P \psi)(x) = \sum_k (-1)^k \psi(f(x_0), \ldots, f(x_k), g(x_k), \ldots, g(x_n))`. -/
 def prism (f g : X → Y) (n : ℕ) : ((Fin (n + 2) → Y) → M) →ₗ[R] ((Fin (n + 1) → X) → M) :=
   ∑ k : Fin (n + 1), ((-1 : ℤ) ^ (k : ℕ)) • LinearMap.funLeft R M (prismTuple f g k)
 
@@ -146,13 +160,13 @@ lemma prism_apply (f g : X → Y) {n : ℕ} (ψ : (Fin (n + 2) → Y) → M) (x 
 /-! ### The prism identities
 
 The cochains of all functions on tuples form a cosimplicial module. We read it as a simplicial
-object in the opposite category of modules, in which pulling back along `f` and along `g` are
+object in the opposite category of modules, in which pulling back along $`f` and along $`g` are
 simplicially homotopic, with the prism tuples as the components of the homotopy. Mathlib turns the
 simplicial homotopy into a chain homotopy, whose components are the negated prism operators. -/
 
 variable (R M) in
-/-- Precomposition with a function `g : α → β`, as a morphism `(α → M) ⟶ (β → M)` of the opposite
-category of modules. -/
+/-- Precomposition with a function $`g : \alpha \to \beta`, as a morphism
+$`(\alpha \to M) \longrightarrow (\beta \to M)` of the opposite category of modules. -/
 private abbrev opFunLeft {α β : Type u} (g : α → β) :
     op (ModuleCat.of.{max u v} R (α → M)) ⟶ op (ModuleCat.of.{max u v} R (β → M)) :=
   (ModuleCat.ofHom (LinearMap.funLeft R M g)).op
@@ -166,8 +180,8 @@ private lemma opFunLeft_comp_eq {α β γ : Type u} {g₁ : α → β} {g₂ : �
   rfl
 
 variable (R M) in
-/-- The functions on tuples of points of `X`, as a simplicial object in the opposite category of
-modules: a map `θ` of the simplex category acts by precomposing tuples with `θ`. -/
+/-- The functions on tuples of points of {lean}`X`, as a simplicial object in the opposite category
+of modules: a map $`\theta` of the simplex category acts by precomposing tuples with $`\theta`. -/
 private def tupleFunctions (X : Type u) : SimplicialObject (ModuleCat.{max u v} R)ᵒᵖ where
   obj n := op (ModuleCat.of R ((Fin (n.unop.len + 1) → X) → M))
   map θ := opFunLeft R M fun x : Fin _ → X ↦ x ∘ ⇑θ.unop.toOrderHom
@@ -175,7 +189,7 @@ private def tupleFunctions (X : Type u) : SimplicialObject (ModuleCat.{max u v} 
   map_comp _ _ := rfl
 
 variable (R M) in
-/-- Pulling back functions on tuples along `f : X → Y`, as a map of simplicial objects. -/
+/-- Pulling back functions on tuples along $`f : X \to Y`, as a map of simplicial objects. -/
 private def tupleFunctionsMap (f : X → Y) : tupleFunctions R M X ⟶ tupleFunctions R M Y where
   app _ := opFunLeft R M fun x ↦ f ∘ x
   naturality _ _ _ := rfl
@@ -193,7 +207,7 @@ local macro "prism_tuple_ext" : tactic => `(tactic| (
     split_ifs at * <;> omega))
 
 variable (R M) in
-/-- Pulling back along any two functions `f g : X → Y` gives simplicially homotopic maps of
+/-- Pulling back along any two functions $`f g : X \to Y` gives simplicially homotopic maps of
 functions on tuples, with the prism tuples as the components of the homotopy. -/
 private def tupleFunctionsHomotopy (f g : X → Y) :
     SimplicialObject.Homotopy (tupleFunctionsMap R M f) (tupleFunctionsMap R M g) where
@@ -213,8 +227,8 @@ private def tupleFunctionsHomotopy (f g : X → Y) :
   h_comp_σ_succ_of_lt i j hji := opFunLeft_comp_eq fun x ↦ funext fun k ↦ by
     prism_tuple_ext
 
-/-- The components of the chain homotopy induced by `tupleFunctionsHomotopy` are the negated prism
-operators. -/
+/-- The components of the chain homotopy induced by {name}`tupleFunctionsHomotopy` are the negated
+prism operators. -/
 private lemma unop_hom_toChainHomotopy_hom (f g : X → Y) (n : ℕ) :
     ((tupleFunctionsHomotopy R M f g).toChainHomotopy.hom n (n + 1)).unop.hom =
       -prism R M f g n := by
@@ -223,7 +237,7 @@ private lemma unop_hom_toChainHomotopy_hom (f g : X → Y) (n : ℕ) :
   -- prism tuple, whose underlying linear map is `LinearMap.funLeft` of that tuple.
   rfl
 
-/-- The differential of the alternating face map complex of `tupleFunctions` is the
+/-- The differential of the alternating face map complex of {name}`tupleFunctions` is the
 Alexander–Spanier coboundary of functions. -/
 private lemma unop_hom_d (n : ℕ) :
     (((alternatingFaceMapComplex _).obj (tupleFunctions R M X)).d (n + 1) n).unop.hom =
@@ -243,7 +257,7 @@ private lemma unop_hom_map_f (f : X → Y) (n : ℕ) :
   rfl
 
 /-- The Alexander–Spanier coboundary, as the alternating sum of the precompositions with the faces,
-evaluated at a function `ψ` on `(n + 1)`-tuples. -/
+evaluated at a function {lean}`ψ` on $`(n + 1)`-tuples. -/
 private lemma coboundary_apply {Z : Type u} (n : ℕ) (ψ : (Fin (n + 1) → Z) → M) :
     (∑ i : Fin (n + 2), ((-1 : ℤ) ^ (i : ℕ)) •
         LinearMap.funLeft R M fun y : Fin (n + 2) → Z ↦ y ∘ i.succAbove) ψ =
@@ -252,9 +266,10 @@ private lemma coboundary_apply {Z : Type u} (n : ℕ) (ψ : (Fin (n + 1) → Z) 
   simp [Finset.sum_apply]
 
 variable (R M) in
-/-- The chain-homotopy identity of `tupleFunctionsHomotopy` in degree `n`, read as an equation of
-linear maps on functions: pulling back along `f` is `D`, plus minus the prism of the coboundary,
-plus pulling back along `g`, where `D` is the `dNext` term of the chain homotopy. -/
+/-- The chain-homotopy identity of {name}`tupleFunctionsHomotopy` in degree {lean}`n`, read as an
+equation of linear maps on functions: pulling back along {lean}`f` is {lean}`D`, plus minus the
+prism of the coboundary, plus pulling back along {lean}`g`, where {lean}`D` is the {name}`dNext`
+term of the chain homotopy. -/
 private lemma funLeft_comp_eq_add (f g : X → Y) (n : ℕ)
     (D : ((Fin (n + 1) → Y) → M) →ₗ[R] ((Fin (n + 1) → X) → M))
     (hD : (dNext n (tupleFunctionsHomotopy R M f g).toChainHomotopy.hom).unop.hom = D) :
@@ -268,9 +283,9 @@ private lemma funLeft_comp_eq_add (f g : X → Y) (n : ℕ)
   rw [unop_hom_map_f, unop_hom_map_f, unop_hom_d, unop_hom_toChainHomotopy_hom, hD] at h
   exact h
 
-/-- **The prism identity in degree zero.** For functions `f g : X → Y` and `ψ : Y → M`, read as a
-function on one-element tuples, the prism operator applied to the coboundary
-`(y₀, y₁) ↦ ψ(y₁) - ψ(y₀)` of `ψ` is `ψ ∘ g - ψ ∘ f`. -/
+/-- *The prism identity in degree zero.* For functions $`f g : X \to Y` and $`\psi : Y \to M`, read
+as a function on one-element tuples, the prism operator applied to the coboundary
+$`(y_0, y_1) \mapsto \psi(y_1) - \psi(y_0)` of {lean}`ψ` is $`\psi \circ g - \psi \circ f`. -/
 theorem prism_zero_apply_coboundary (f g : X → Y) (ψ : (Fin 1 → Y) → M) (x : Fin 1 → X) :
     prism R M f g 0 (fun y ↦ ∑ i : Fin 2, (-1 : ℤ) ^ (i : ℕ) • ψ (y ∘ Fin.succAbove i)) x =
       ψ (g ∘ x) - ψ (f ∘ x) := by
@@ -286,9 +301,9 @@ theorem prism_zero_apply_coboundary (f g : X → Y) (ψ : (Fin 1 → Y) → M) (
   rw [this]
   abel
 
-/-- **The prism identity.** For functions `f g : X → Y` and `ψ` on `(n + 2)`-tuples of `Y`, the
-coboundary of the prism `P ψ` plus the prism of the coboundary `δ ψ` is `ψ ∘ g - ψ ∘ f`:
-`δ (P ψ) + P (δ ψ) = g^* ψ - f^* ψ`. -/
+/-- *The prism identity.* For functions $`f g : X \to Y` and {lean}`ψ` on $`(n + 2)`-tuples of
+{lean}`Y`, the coboundary of the prism $`P \psi` plus the prism of the coboundary $`\delta \psi` is
+$`\psi \circ g - \psi \circ f`: $`\delta(P \psi) + P(\delta \psi) = g^* \psi - f^* \psi`. -/
 theorem coboundary_prism_add_prism_coboundary_apply (f g : X → Y) {n : ℕ}
     (ψ : (Fin (n + 2) → Y) → M) (x : Fin (n + 2) → X) :
     (∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • prism R M f g n ψ (x ∘ Fin.succAbove i)) +
@@ -309,8 +324,8 @@ theorem coboundary_prism_add_prism_coboundary_apply (f g : X → Y) {n : ℕ}
   rw [this]
   abel
 
-/-- If `f` and `g` map `B` into `A` and `ψ` vanishes on all tuples of points of `A`, then the prism
-`P ψ` vanishes on all tuples of points of `B`. -/
+/-- If {lean}`f` and {lean}`g` map {lean}`B` into {lean}`A` and {lean}`ψ` vanishes on all tuples of
+points of {lean}`A`, then the prism $`P \psi` vanishes on all tuples of points of {lean}`B`. -/
 lemma prism_apply_eq_zero_of_mapsTo {f g : X → Y} {B : Set X} {A : Set Y} (hf : Set.MapsTo f B A)
     (hg : Set.MapsTo g B A) {n : ℕ} {ψ : (Fin (n + 2) → Y) → M}
     (hψ : ∀ y : Fin (n + 2) → Y, (∀ i, y i ∈ A) → ψ y = 0) {x : Fin (n + 1) → X}
@@ -323,8 +338,8 @@ lemma prism_apply_eq_zero_of_mapsTo {f g : X → Y} {B : Set X} {A : Set Y} (hf 
 
 variable [TopologicalSpace X]
 
-/-- The prism of a function `ψ` is locally zero when every point of `X` has a neighbourhood `V`
-such that `ψ` vanishes on all tuples of points of `f(V) ∪ g(V)`. -/
+/-- The prism of a function {lean}`ψ` is locally zero when every point of {lean}`X` has a
+neighbourhood $`V` such that {lean}`ψ` vanishes on all tuples of points of $`f(V) \cup g(V)`. -/
 theorem isLocallyZero_prism {f g : X → Y} {n : ℕ} {ψ : (Fin (n + 2) → Y) → M}
     (h : ∀ x, ∃ V ∈ 𝓝 x, ∀ y : Fin (n + 2) → Y, (∀ i, y i ∈ f '' V ∪ g '' V) → ψ y = 0) :
     IsLocallyZero (prism R M f g n ψ) := by
@@ -345,10 +360,10 @@ variable {R : Type w} [Ring R] {M : Type v} [AddCommGroup M] [Module R M] {X Y :
   [TopologicalSpace X] [TopologicalSpace Y]
 
 variable (R M) in
-/-- **Maps close relative to a function, in degree zero.** Let `φ` be a function on points of `Y`.
-If every point of `X` has a neighbourhood `V` such that the coboundary of `φ` vanishes on all pairs
-of points of `f(V) ∪ g(V)`, then the continuous maps `f g : X → Y` pull the class of `φ` back to the
-same Alexander–Spanier `0`-cochain. -/
+/-- *Maps close relative to a function, in degree zero.* Let {lean}`φ` be a function on points of
+{lean}`Y`. If every point of {lean}`X` has a neighbourhood $`V` such that the coboundary of
+{lean}`φ` vanishes on all pairs of points of $`f(V) \cup g(V)`, then the continuous maps
+$`f g : X \to Y` pull the class of {lean}`φ` back to the same Alexander–Spanier $`0`-cochain. -/
 theorem cochainComplexMap_f_zero_cochainClass_eq_of_forall_nhds {f g : C(X, Y)}
     {φ : (Fin 1 → Y) → M}
     (h : ∀ x, ∃ V ∈ 𝓝 x, ∀ y : Fin 2 → Y, (∀ i, y i ∈ f '' V ∪ g '' V) →
@@ -363,10 +378,11 @@ theorem cochainComplexMap_f_zero_cochainClass_eq_of_forall_nhds {f g : C(X, Y)}
   abel
 
 variable (R M) in
-/-- **Maps close relative to a function, in positive degree.** Let `φ` be a function on
-`(n + 2)`-tuples of `Y`. If every point of `X` has a neighbourhood `V` such that the coboundary of
-`φ` vanishes on all tuples of points of `f(V) ∪ g(V)`, then the pullbacks of the class of `φ` along
-the continuous maps `f g : X → Y` differ by the coboundary of the class of the prism `P φ`. -/
+/-- *Maps close relative to a function, in positive degree.* Let {lean}`φ` be a function on
+$`(n + 2)`-tuples of {lean}`Y`. If every point of {lean}`X` has a neighbourhood $`V` such that the
+coboundary of {lean}`φ` vanishes on all tuples of points of $`f(V) \cup g(V)`, then the pullbacks of
+the class of {lean}`φ` along the continuous maps $`f g : X \to Y` differ by the coboundary of the
+class of the prism $`P \varphi`. -/
 theorem cochainComplexMap_f_succ_cochainClass_eq_add_of_forall_nhds {f g : C(X, Y)} {n : ℕ}
     {φ : (Fin (n + 2) → Y) → M}
     (h : ∀ x, ∃ V ∈ 𝓝 x, ∀ y : Fin (n + 3) → Y, (∀ i, y i ∈ f '' V ∪ g '' V) →
@@ -383,10 +399,11 @@ theorem cochainComplexMap_f_succ_cochainClass_eq_add_of_forall_nhds {f g : C(X, 
   abel
 
 variable (R M) in
-/-- **Maps close relative to a cocycle induce the same class.** Let `z` be an Alexander–Spanier
-`n`-cocycle of `Y`, represented by `φ`. If every point of `X` has a neighbourhood `V` such that the
-coboundary of `φ` vanishes on all tuples of points of `f(V) ∪ g(V)`, then the continuous maps
-`f g : X → Y` send the class of `z` to the same class in `H^n(X; M)`. -/
+/-- *Maps close relative to a cocycle induce the same class.* Let {lean}`z` be an Alexander–Spanier
+{lean}`n`-cocycle of {lean}`Y`, represented by {lean}`φ`. If every point of {lean}`X` has a
+neighbourhood $`V` such that the coboundary of {lean}`φ` vanishes on all tuples of points of
+$`f(V) \cup g(V)`, then the continuous maps $`f g : X \to Y` send the class of {lean}`z` to the same
+class in $`H^n(X; M)`. -/
 theorem cohomologyMap_homologyπ_eq_of_forall_nhds {f g : C(X, Y)} {n : ℕ}
     (z : (cochainComplex R Y M).cycles n) {φ : (Fin (n + 1) → Y) → M}
     (hz : ((cochainComplex R Y M).iCycles n).hom z = cochainClass R Y M n φ)
@@ -424,10 +441,11 @@ theorem cohomologyMap_homologyπ_eq_of_forall_nhds {f g : C(X, Y)} {n : ℕ}
       simp
     rw [key, map_add, h0, add_zero]
 
-/-- **The tube lemma for homotopies.** Let `F` be a homotopy of maps out of a compact space `X`,
-and `ψ` a locally zero function on tuples of points of `Y`. For all `s` near `t`, the maps `F_s` and
-`F_t` are close relative to `ψ`: every point of `X` has a neighbourhood `V` such that `ψ` vanishes
-on all tuples of points of `F_s(V) ∪ F_t(V)`. -/
+/-- *The tube lemma for homotopies.* Let {lean}`F` be a homotopy of maps out of a compact space
+{lean}`X`, and {lean}`ψ` a locally zero function on tuples of points of {lean}`Y`. For all $`s` near
+{lean}`t`, the maps $`F_s` and $`F_t` are close relative to {lean}`ψ`: every point of {lean}`X` has
+a neighbourhood $`V` such that {lean}`ψ` vanishes on all tuples of points of $`F_s(V) \cup F_t(V)`.
+-/
 private lemma eventually_forall_exists_nhds_of_isLocallyZero [CompactSpace X] {ι : Type*}
     {f₀ f₁ : C(X, Y)} (F : f₀.Homotopy f₁) {ψ : (ι → Y) → M} (hψ : IsLocallyZero ψ)
     (t : unitInterval) :
@@ -450,8 +468,9 @@ private lemma eventually_forall_exists_nhds_of_isLocallyZero [CompactSpace X] {�
   filter_upwards [hclose] with s hs x using hs x trivial
 
 variable (R M) in
-/-- **Homotopy invariance of Alexander–Spanier cohomology.** Homotopic continuous maps
-`f₀ f₁ : X → Y` out of a compact space induce the same map `H^n(Y; M) ⟶ H^n(X; M)`. -/
+/-- *Homotopy invariance of Alexander–Spanier cohomology.* Homotopic continuous maps
+$`f_0 f_1 : X \to Y` out of a compact space induce the same map
+$`H^n(Y; M) \longrightarrow H^n(X; M)`. -/
 theorem cohomologyMap_eq_of_homotopic [CompactSpace X] {f₀ f₁ : C(X, Y)}
     (h : f₀.Homotopic f₁) (n : ℕ) : cohomologyMap R M f₀ n = cohomologyMap R M f₁ n := by
   obtain ⟨F⟩ := h
@@ -476,9 +495,9 @@ theorem cohomologyMap_eq_of_homotopic [CompactSpace X] {f₀ f₁ : C(X, Y)}
   rwa [F.curry_zero, F.curry_one] at h01
 
 variable (R M) in
-/-- A homotopy equivalence `e : X ≃ₕ Y` between compact spaces induces isomorphisms
-`H^n(Y; M) ≅ H^n(X; M)` in Alexander–Spanier cohomology, given by pulling back along `e` and along
-its homotopy inverse. -/
+/-- A homotopy equivalence $`e : X \simeq_h Y` between compact spaces induces isomorphisms
+$`H^n(Y; M) \cong H^n(X; M)` in Alexander–Spanier cohomology, given by pulling back along {lean}`e`
+and along its homotopy inverse. -/
 def cohomologyIsoOfHomotopyEquiv [CompactSpace X] [CompactSpace Y]
     (e : ContinuousMap.HomotopyEquiv X Y) (n : ℕ) :
     cohomology R Y M n ≅ cohomology R X M n where
@@ -489,15 +508,15 @@ def cohomologyIsoOfHomotopyEquiv [CompactSpace X] [CompactSpace Y]
   inv_hom_id := by
     rw [← cohomologyMap_comp, cohomologyMap_eq_of_homotopic R M e.left_inv, cohomologyMap_id]
 
-/-- The isomorphism induced by a homotopy equivalence `e` is pullback along `e`. -/
+/-- The isomorphism induced by a homotopy equivalence {lean}`e` is pullback along {lean}`e`. -/
 @[simp]
 lemma cohomologyIsoOfHomotopyEquiv_hom [CompactSpace X] [CompactSpace Y]
     (e : ContinuousMap.HomotopyEquiv X Y) (n : ℕ) :
     (cohomologyIsoOfHomotopyEquiv R M e n).hom = cohomologyMap R M e.toFun n :=
   (rfl)
 
-/-- The inverse of the isomorphism induced by a homotopy equivalence `e` is pullback along the
-homotopy inverse of `e`. -/
+/-- The inverse of the isomorphism induced by a homotopy equivalence {lean}`e` is pullback along the
+homotopy inverse of {lean}`e`. -/
 @[simp]
 lemma cohomologyIsoOfHomotopyEquiv_inv [CompactSpace X] [CompactSpace Y]
     (e : ContinuousMap.HomotopyEquiv X Y) (n : ℕ) :
@@ -505,8 +524,8 @@ lemma cohomologyIsoOfHomotopyEquiv_inv [CompactSpace X] [CompactSpace Y]
   (rfl)
 
 variable (R M) in
-/-- **The Alexander–Spanier cohomology of a compact contractible space vanishes in positive
-degree.** -/
+/-- *The Alexander–Spanier cohomology of a compact contractible space vanishes in positive
+degree.* -/
 theorem subsingleton_cohomology_of_contractibleSpace [CompactSpace X] [ContractibleSpace X]
     {n : ℕ} (hn : n ≠ 0) : Subsingleton (cohomology R X M n) := by
   -- `X` is homotopy equivalent to a point, whose cohomology of degree `n` is trivial.
@@ -523,10 +542,11 @@ section ContractibleFactor
 variable {R : Type w} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
 
 variable (R M) in
-/-- **A space homotopy equivalent to `Y × F`, for `F` contractible, has the cohomology of `Y`.**
-Let `e : E ≃ₕ Y × F` be a homotopy equivalence of compact spaces with `F` contractible. Then
-pullback along `pr₁ ∘ e : E → Y` is bijective, `Hʲ(Y; M) ≅ Hʲ(E; M)`, in every degree `j`, as the
-projection `Y × F → Y` is a homotopy equivalence too. -/
+/-- *A space homotopy equivalent to $`Y \times F`, for {lean}`F` contractible, has the cohomology of
+{lean}`Y`.* Let $`e : E \simeq_h Y \times F` be a homotopy equivalence of compact spaces with
+{lean}`F` contractible. Then pullback along $`pr_1 \circ e : E \to Y` is bijective,
+$`H^j(Y; M) \cong H^j(E; M)`, in every degree {lean}`j`, as the projection $`Y \times F \to Y` is a
+homotopy equivalence too. -/
 theorem bijective_cohomologyMap_fst_comp_of_homotopyEquiv {Y E : Type (max u u')}
     [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace E] [CompactSpace E] {F : Type u'}
     [TopologicalSpace F] [CompactSpace F] [ContractibleSpace F]
@@ -548,11 +568,12 @@ variable {R : Type w} [Ring R] {M : Type v} [AddCommGroup M] [Module R M] {X Y :
   [TopologicalSpace X] [TopologicalSpace Y] {B : Set X} {A : Set Y}
 
 variable (R M) in
-/-- **Maps of pairs close relative to a cocycle induce the same relative class.** Let `f g : X → Y`
-be maps of pairs `(X, B) → (Y, A)`, and let `z` be a relative Alexander–Spanier `n`-cocycle of
-`(Y, A)`, represented by a function `φ` that vanishes on all tuples of points of `A`. If every point
-of `X` has a neighbourhood `V` such that the coboundary of `φ` vanishes on all tuples of points of
-`f(V) ∪ g(V)`, then `f` and `g` send the class of `z` to the same class in `H^n(X, B; M)`. -/
+/-- *Maps of pairs close relative to a cocycle induce the same relative class.* Let $`f g : X \to Y`
+be maps of pairs $`(X, B) \to (Y, A)`, and let {lean}`z` be a relative Alexander–Spanier
+{lean}`n`-cocycle of $`(Y, A)`, represented by a function {lean}`φ` that vanishes on all tuples of
+points of {lean}`A`. If every point of {lean}`X` has a neighbourhood $`V` such that the coboundary
+of {lean}`φ` vanishes on all tuples of points of $`f(V) \cup g(V)`, then {lean}`f` and {lean}`g`
+send the class of {lean}`z` to the same class in $`H^n(X, B; M)`. -/
 theorem homologyMap_relativeCochainComplexMap_homologyπ_eq_of_forall_nhds {f g : C(X, Y)}
     (hf : Set.MapsTo f B A) (hg : Set.MapsTo g B A) {n : ℕ}
     (z : (relativeCochainComplex R M A).cycles n) {φ : (Fin (n + 1) → Y) → M}
@@ -610,9 +631,9 @@ theorem homologyMap_relativeCochainComplexMap_homologyπ_eq_of_forall_nhds {f g 
     rw [key, map_add, h0, add_zero]
 
 variable (R M) in
-/-- **Homotopy invariance of relative Alexander–Spanier cohomology.** Let `X` be compact and `A`
-closed in `Y`. Maps of pairs `f₀ f₁ : (X, B) → (Y, A)` that are homotopic through maps of pairs
-induce the same map `H^n(Y, A; M) ⟶ H^n(X, B; M)`. -/
+/-- *Homotopy invariance of relative Alexander–Spanier cohomology.* Let {lean}`X` be compact and
+{lean}`A` closed in {lean}`Y`. Maps of pairs $`f_0 f_1 : (X, B) \to (Y, A)` that are homotopic
+through maps of pairs induce the same map $`H^n(Y, A; M) \longrightarrow H^n(X, B; M)`. -/
 theorem homologyMap_relativeCochainComplexMap_eq_of_homotopicWith [CompactSpace X]
     (hA : IsClosed A) {f₀ f₁ : C(X, Y)} (h₀ : Set.MapsTo f₀ B A) (h₁ : Set.MapsTo f₁ B A)
     (h : f₀.HomotopicWith f₁ fun f ↦ Set.MapsTo f B A) (n : ℕ) :
@@ -641,10 +662,11 @@ theorem homologyMap_relativeCochainComplexMap_eq_of_homotopicWith [CompactSpace 
   exact h01
 
 variable (R M) in
-/-- A homotopy equivalence of pairs `f : (X, B) → (Y, A)`, with homotopy inverse
-`g : (Y, A) → (X, B)` and both composites homotopic to the identity through maps of pairs, between
-compact spaces with closed subspaces, induces isomorphisms `H^n(Y, A; M) ≅ H^n(X, B; M)` in
-relative Alexander–Spanier cohomology, given by pulling back along `f` and along `g`. -/
+/-- A homotopy equivalence of pairs $`f : (X, B) \to (Y, A)`, with homotopy inverse
+$`g : (Y, A) \to (X, B)` and both composites homotopic to the identity through maps of pairs,
+between compact spaces with closed subspaces, induces isomorphisms
+$`H^n(Y, A; M) \cong H^n(X, B; M)` in relative Alexander–Spanier cohomology, given by pulling back
+along {lean}`f` and along {lean}`g`. -/
 def relativeCohomologyIsoOfHomotopicWith [CompactSpace X] [CompactSpace Y] (hB : IsClosed B)
     (hA : IsClosed A) {f : C(X, Y)} {g : C(Y, X)} (hf : Set.MapsTo f B A)
     (hg : Set.MapsTo g A B)
@@ -664,7 +686,8 @@ def relativeCohomologyIsoOfHomotopicWith [CompactSpace X] [CompactSpace Y] (hB :
       homologyMap_relativeCochainComplexMap_eq_of_homotopicWith R M hB _ hid hgf,
       relativeCochainComplexMap_id, HomologicalComplex.homologyMap_id]
 
-/-- The isomorphism induced by a homotopy equivalence of pairs `f` is pullback along `f`. -/
+/-- The isomorphism induced by a homotopy equivalence of pairs {lean}`f` is pullback along
+{lean}`f`. -/
 @[simp]
 lemma relativeCohomologyIsoOfHomotopicWith_hom [CompactSpace X] [CompactSpace Y]
     (hB : IsClosed B) (hA : IsClosed A) {f : C(X, Y)} {g : C(Y, X)} (hf : Set.MapsTo f B A)
@@ -676,7 +699,7 @@ lemma relativeCohomologyIsoOfHomotopicWith_hom [CompactSpace X] [CompactSpace Y]
   (rfl)
 
 /-- The inverse of the isomorphism induced by a homotopy equivalence of pairs is pullback along the
-homotopy inverse `g`. -/
+homotopy inverse {lean}`g`. -/
 @[simp]
 lemma relativeCohomologyIsoOfHomotopicWith_inv [CompactSpace X] [CompactSpace Y]
     (hB : IsClosed B) (hA : IsClosed A) {f : C(X, Y)} {g : C(Y, X)} (hf : Set.MapsTo f B A)
@@ -695,11 +718,11 @@ variable {R : Type w} [Ring R] {M : Type v} [AddCommGroup M] [Module R M] {X : T
   [TopologicalSpace X] (A : Set X) [CompactSpace A] [ContractibleSpace A]
 
 variable (R M) in
-/-- **Relative cohomology modulo a compact contractible subspace.** If `A ⊆ X` is compact and
-contractible, the map `H^n(X, A; M) ⟶ H^n(X; M)` of the long exact sequence of the pair is
-bijective in every positive degree `n`. Indeed `H^n(A; M)` vanishes for `n ≠ 0`, and in degree zero
-restriction to the connected subspace `A` is surjective, so the connecting morphism out of
-`H⁰(A; M)` vanishes. -/
+/-- *Relative cohomology modulo a compact contractible subspace.* If $`A \subseteq X` is compact and
+contractible, the map $`H^n(X, A; M) \longrightarrow H^n(X; M)` of the long exact sequence of the
+pair is bijective in every positive degree {lean}`n`. Indeed $`H^n(A; M)` vanishes for $`n \ne 0`,
+and in degree zero restriction to the connected subspace {lean}`A` is surjective, so the connecting
+morphism out of $`H^0(A; M)` vanishes. -/
 theorem relativeCohomologyMap_bijective_of_contractibleSpace {n : ℕ} (hn : n ≠ 0) :
     Function.Bijective (relativeCohomologyMap R M A n).hom := by
   refine ⟨?_, fun c ↦ ?_⟩

@@ -8,22 +8,27 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.TopHomology
 public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientability of complex projective space
 
-Complex projective space `CPⁿ`, a compact connected manifold of real dimension `2 n` modelled on
-`Fin n → ℂ`, has a homological orientation
-(`TauCeti.ComplexProjectiveSpace.nonempty_homologicalOrientation`). This is read off its integral
-top homology: a compact connected manifold of dimension `m` is orientable exactly when `H_m(M; ℤ)`
-is nonzero (`TauCeti.nontrivial_singularHomology_iff_nonempty_homologicalOrientation`), and the
-cellular computation gives `H₂ₙ(CPⁿ; ℤ) ≅ ℤ` (`TauCeti.ComplexProjectiveSpace.singularHomologyIso`).
-Compare `TauCeti.RealProjectiveSpace.nonempty_homologicalOrientation_projectivization_iff` for
-real projective space, which is orientable only in dimension zero and in odd dimensions.
+Complex projective space $`\mathbb{CP}^n`, a compact connected manifold of real dimension $`2n`
+modelled on {forward_lean}`Fin n → ℂ`, has a homological orientation
+({forward}`TauCeti.ComplexProjectiveSpace.nonempty_homologicalOrientation`). This is read off its
+integral top homology: a compact connected manifold of dimension $`m` is orientable exactly when
+$`H_m(M; \mathbb{Z})` is nonzero
+({name}`TauCeti.nontrivial_singularHomology_iff_nonempty_homologicalOrientation`), and the cellular
+computation gives $`H_{2n}(\mathbb{CP}^n; \mathbb{Z}) \cong \mathbb{Z}`
+({name}`TauCeti.ComplexProjectiveSpace.singularHomologyIso`). Compare
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.RealProjective.Orientation")}`TauCeti.RealProjectiveSpace.nonempty_homologicalOrientation_projectivization_iff`
+for real projective space, which is orientable only in dimension zero and in odd dimensions.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Theorem 3.26.
 -/
 
@@ -31,9 +36,9 @@ public section
 
 namespace TauCeti.ComplexProjectiveSpace
 
-/-- **Orientability of complex projective space.** `CPⁿ`, a compact connected manifold of real
-dimension `2 n`, has a homological orientation, since its top integral homology
-`H₂ₙ(CPⁿ; ℤ) ≅ ℤ` is nonzero. -/
+/-- *Orientability of complex projective space.* $`\mathbb{CP}^n`, a compact connected manifold of
+real dimension $`2n`, has a homological orientation, since its top integral homology
+$`H_{2n}(\mathbb{CP}^n; \mathbb{Z}) \cong \mathbb{Z}` is nonzero. -/
 theorem nonempty_homologicalOrientation (n : ℕ) :
     Nonempty (HomologicalOrientation (ComplexProjectiveSpace n) (Fin n → ℂ) (2 * n)) := by
   rw [← nontrivial_singularHomology_iff_nonempty_homologicalOrientation

@@ -7,21 +7,25 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.Topology.CWComplex.Classical.RealProjective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of real projective space
 
-Real projective space `RPⁿ` has Euler characteristic `1` for even `n` and `0` for odd `n`: its CW
-structure (`TauCeti.RealProjectiveSpace.cwComplex`) has one cell in each dimension `0, 1, …, n`, so
-the alternating cell count is `1 - 1 + 1 - ⋯ ± 1`.
+Real projective space $`\mathrm{RP}^n` has Euler characteristic $`1` for even $`n` and $`0` for odd
+$`n`: its CW structure ({name}`TauCeti.RealProjectiveSpace.cwComplex`) has one cell in each
+dimension $`0, 1, \ldots, n`, so the alternating cell count is $`1 - 1 + 1 - \cdots \pm 1`.
 
-* `TauCeti.RealProjectiveSpace.cwEulerChar_cwComplex`: the alternating cell count of the CW
-  structure on `RPⁿ`.
-* `TauCeti.eulerChar_realProjectiveSpace`: `χ(RPⁿ)` is `1` for even `n` and `0` for odd `n`.
+* {forward}`TauCeti.RealProjectiveSpace.cwEulerChar_cwComplex`: the alternating cell count of the CW
+  structure on $`\mathrm{RP}^n`.
+* {forward}`TauCeti.eulerChar_realProjectiveSpace`: $`\chi(\mathrm{RP}^n)` is $`1` for even $`n` and
+  $`0` for odd $`n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, the Euler characteristic after Theorem 2.44, and Example 0.4.
 -/
 
@@ -35,8 +39,8 @@ namespace RealProjectiveSpace
 
 variable {n : ℕ}
 
-/-- The CW structure on `RPⁿ`, with one cell in each dimension `m ≤ n`, has alternating cell count
-`1` for even `n` and `0` for odd `n`. -/
+/-- The CW structure on $`\mathrm{RP}^n`, with one cell in each dimension $`m \le n`, has
+alternating cell count $`1` for even {lean}`n` and $`0` for odd {lean}`n`. -/
 theorem cwEulerChar_cwComplex :
     letI := cwComplex n
     cwEulerChar (univ : Set (RealProjectiveSpace n)) = if Even n then 1 else 0 := by
@@ -52,8 +56,8 @@ theorem cwEulerChar_cwComplex :
 end RealProjectiveSpace
 
 open RealProjectiveSpace in
-/-- **The Euler characteristic of real projective space.** `χ(RPⁿ)` is `1` for even `n` and `0`
-for odd `n`. -/
+/-- *The Euler characteristic of real projective space.* $`\chi(\mathrm{RP}^n)` is $`1` for even
+{lean}`n` and $`0` for odd {lean}`n`. -/
 @[simp]
 theorem eulerChar_realProjectiveSpace (n : ℕ) :
     eulerChar (RealProjectiveSpace n) = if Even n then 1 else 0 := by

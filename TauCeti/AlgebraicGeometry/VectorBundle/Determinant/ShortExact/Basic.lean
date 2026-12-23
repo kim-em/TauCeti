@@ -19,56 +19,67 @@ import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Frame
 import TauCeti.AlgebraicGeometry.VectorBundle.ExteriorPower.Tensor
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.FreeShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of an extension of vector bundles
 
-Let `0 → E → M → G → 0` be a short exact sequence of `𝒪_X`-modules on a scheme `X` whose end terms
-`E` and `G` are finite locally free of constant ranks `n` and `r`. Then the top exterior powers
-satisfy
+Let $`0 \to E \to M \to G \to 0` be a short exact sequence of $`\mathcal{O}_X`-modules on a scheme
+$`X` whose end terms $`E` and $`G` are finite locally free of constant ranks $`n` and $`r`. Then the
+top exterior powers satisfy
 
-`⋀ⁿ E ⊗ ⋀ʳ G ≅ ⋀ⁿ⁺ʳ M`,
+$`\bigwedge^n E \otimes \bigwedge^r G \cong \bigwedge^{n+r} M`,
 
-through the isomorphism sending `(e₁ ∧ ⋯ ∧ eₙ) ⊗ (g₁ ∧ ⋯ ∧ gᵣ)` to `e₁ ∧ ⋯ ∧ eₙ ∧ z₁ ∧ ⋯ ∧ zᵣ`
-for any local lifts `zⱼ` of the `gⱼ` to `M`; the subsheaf factor comes first. This holds on every
-open of `X`. The middle term `M` is itself finite locally free of constant rank `n + r`, and
-`FixedRank.ofShortExact` bundles it as a vector bundle `F` of that rank. The comparison gives an
-isomorphism `det E ⊗ det G ≅ det F` of invertible sheaves, and the class of `det F` in the Picard
-group is the product of the classes of `det E` and `det G`.
+through the isomorphism sending $`(e_1 \land \cdots \land e_n) \otimes (g_1 \land \cdots \land g_r)`
+to $`e_1 \land \cdots \land e_n \land z_1 \land \cdots \land z_r` for any local lifts $`z_j` of the
+$`g_j` to $`M`; the subsheaf factor comes first. This holds on every open of $`X`. The middle term
+$`M` is itself finite locally free of constant rank $`n + r`, and
+{name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.ofShortExact)}`FixedRank.ofShortExact`
+bundles it as a vector bundle $`F` of that rank. The comparison gives an isomorphism
+$`\det E \otimes \det G \cong \det F` of invertible sheaves, and the class of $`\det F` in the
+Picard group is the product of the classes of $`\det E` and $`\det G`.
 
 The isomorphism is glued from the determinant comparison
-`TauCeti.exteriorPower.shortExactEquivOfBasis` of short exact sequences of finite free modules,
-applied to the sections over the affine opens on which `E` and `G` are free (their frames): the
-sections functor over an affine open is exact on quasi-coherent modules, and the wedge formula
-makes the local comparisons compatible with restriction.
+{name}`TauCeti.exteriorPower.shortExactEquivOfBasis` of short exact sequences of finite free
+modules, applied to the sections over the affine opens on which $`E` and $`G` are free (their
+frames): the sections functor over an affine open is exact on quasi-coherent modules, and the wedge
+formula makes the local comparisons compatible with restriction.
 
 The comparison is natural for morphisms of short exact sequences, and it is associative for a
-filtration `A ⊆ B ⊆ C` with finite locally free subquotients: the two identifications of
-`⋀ᵃ A ⊗ ⋀ᵖ (B / A) ⊗ ⋀^q (C / B)` with `⋀ᵃ⁺ᵖ⁺q C` agree. Both are checked on wedges of sections
-over affine opens, which determine morphisms out of tensor products of exterior powers of finite
-locally free sheaves (`exteriorPower_tensor_hom_ext`, `exteriorPower_tensor_tensor_hom_ext`).
+filtration $`A \subseteq B \subseteq C` with finite locally free subquotients: the two
+identifications of $`\bigwedge^a A \otimes \bigwedge^p (B / A) \otimes \bigwedge^q (C / B)` with
+$`\bigwedge^{a+p+q} C` agree. Both are checked on wedges of sections over affine opens, which
+determine morphisms out of tensor products of exterior powers of finite locally free sheaves
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPower_tensor_hom_ext)}`exteriorPower_tensor_hom_ext`,
+{name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPower_tensor_tensor_hom_ext)}`exteriorPower_tensor_tensor_hom_ext`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerShortExactIso`: the isomorphism
-  `⋀ⁿ E ⊗ ⋀ʳ G ≅ ⋀ⁿ⁺ʳ M` of `𝒪_X`-modules, characterized by its value on wedges
-  (`exteriorPowerShortExactIso_hom_app`, `eq_exteriorPowerShortExactIso_hom`);
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerShortExactIso_naturality` and
-  `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerShortExactIso_associativity`: its
-  naturality and its associativity for filtrations;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinantShortExactIso`: the isomorphism
-  `det E ⊗ det G ≅ det F` of invertible sheaves for a vector bundle `F` of rank `n + r`;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.mk_determinant_obj_of_shortExact`: the class of
-  `det F` in the Picard group is the product of the classes of `det E` and `det G`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerShortExactIso`: the
+  isomorphism $`\bigwedge^n E \otimes \bigwedge^r G \cong \bigwedge^{n+r} M` of
+  $`\mathcal{O}_X`-modules, characterized by its value on wedges
+  ({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerShortExactIso_hom_app)}`exteriorPowerShortExactIso_hom_app`,
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.eq_exteriorPowerShortExactIso_hom)}`eq_exteriorPowerShortExactIso_hom`);
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerShortExactIso_naturality`
+  and
+  {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerShortExactIso_associativity`:
+  its naturality and its associativity for filtrations;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinantShortExactIso`: the
+  isomorphism $`\det E \otimes \det G \cong \det F` of invertible sheaves for a vector bundle $`F`
+  of rank $`n + r`;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mk_determinant_obj_of_shortExact`: the class
+  of $`\det F` in the Picard group is the product of the classes of $`\det E` and $`\det G`.
 
 The construction of the comparison is adapted from
-`QPainleve.AlgebraicGeometry.VectorBundle.Determinant` in
+the module QPainleve.AlgebraicGeometry.VectorBundle.Determinant in
 [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache 2.0). Its naturality and
 associativity are the sheaf versions of Stacks Project Tags 0FJC and 0FJD.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 5.16(d)
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 5.16(d)
 * [The Stacks Project, Tag 0FJB](https://stacks.math.columbia.edu/tag/0FJB)
 * [The Stacks Project, Tag 0FJC](https://stacks.math.columbia.edu/tag/0FJC)
 * [The Stacks Project, Tag 0FJD](https://stacks.math.columbia.edu/tag/0FJD)
@@ -93,7 +104,7 @@ variable {X : Scheme.{u}} {n r : ℕ} {E : FixedRank X n} {G : FixedRank X r}
 local notation "D[" d "," A "]" =>
   (Functor.obj (_root_.SheafOfModules.exteriorPower X.sheaf d) A : X.Modules)
 
-/-- Affine opens over which both `E` and `G` have frames. -/
+/-- Affine opens over which both {lean}`E` and {lean}`G` have frames. -/
 private abbrev FrameOpens (E : FixedRank X n) (G : FixedRank X r) :=
   {U : X.Opens // IsAffineOpen U ∧
     Nonempty (Module.Basis (Fin n) Γ(X, U) Γ(E.obj.obj, U)) ∧
@@ -109,12 +120,13 @@ private lemma isBasis_frameOpens (E : FixedRank X n) (G : FixedRank X r) :
   obtain ⟨U, hU, hxU, hUW, b⟩ := FixedRank.exists_isAffineOpen_basis_sections_pi F hx
   exact ⟨U, ⟨⟨U, hU, b true, b false⟩, rfl⟩, hxU, hUW⟩
 
-/-- The section of `⋀ᵈ A` determined by a wedge of sections of `A`. -/
+/-- The section of $`\bigwedge^d A` determined by a wedge of sections of {lean}`A`. -/
 private def wedgeSection {A : X.Modules} {U : X.Opens} {d : ℕ} (v : Fin d → Γ(A, U)) :
     Γ(D[d,A], U) :=
   A.exteriorPowerSections U d (ModuleCat.exteriorPower.mk v)
 
-/-- The section `(v₁ ∧ ⋯ ∧ vₙ) ⊗ (w₁ ∧ ⋯ ∧ wᵣ)` of `⋀ⁿ E ⊗ ⋀ʳ G`. -/
+/-- The section $`(v_1 \land \cdots \land v_n) \otimes (w_1 \land \cdots \land w_r)` of
+$`\bigwedge^n E \otimes \bigwedge^r G`. -/
 private def tensorWedge (E : FixedRank X n) (G : FixedRank X r) {U : X.Opens}
     (v : Fin n → Γ(E.obj.obj, U)) (w : Fin r → Γ(G.obj.obj, U)) :
     Γ(D[n,E.obj.obj] ⊗ D[r,G.obj.obj], U) :=
@@ -127,8 +139,8 @@ private lemma map_tensorWedge {U V : X.Opens} (j : V ⟶ U) (v : Fin n → Γ(E.
   simp only [tensorWedge, map_tmulRight]
   simp only [wedgeSection, exteriorPowerSections_restrict_mk, Function.comp_def]
 
-/-- On an affine open, the sections of `⋀ⁿ E ⊗ ⋀ʳ G` are the tensor product of the exterior powers
-of the sections. -/
+/-- On an affine open, the sections of $`\bigwedge^n E \otimes \bigwedge^r G` are the tensor product
+of the exterior powers of the sections. -/
 private def tensorWedgeEquiv (E : FixedRank X n) (G : FixedRank X r) {U : X.Opens}
     (hU : IsAffineOpen U) :
     ((⋀[Γ(X, U)]^n Γ(E.obj.obj, U)) ⊗[Γ(X, U)] (⋀[Γ(X, U)]^r Γ(G.obj.obj, U))) ≃ₗ[Γ(X, U)]
@@ -193,8 +205,8 @@ private lemma equivOnFrame_apply (U : FrameOpens E G)
     (equivOfFrames_apply h U v z)).trans (M.exteriorPowerSectionsEquiv_apply _ _ _)
 
 include h in
-/-- Over a frame open every section of `⋀ⁿ E ⊗ ⋀ʳ G` is a multiple of a tensor of wedges whose
-quotient factor is the image of a wedge of sections of `M`. -/
+/-- Over a frame open every section of $`\bigwedge^n E \otimes \bigwedge^r G` is a multiple of a
+tensor of wedges whose quotient factor is the image of a wedge of sections of {lean}`M`. -/
 private lemma exists_smul_tensorWedge (U : FrameOpens E G)
     (s : Γ(D[n,E.obj.obj] ⊗ D[r,G.obj.obj], U.val)) :
     ∃ (a : Γ(X, U.val)) (v : Fin n → Γ(E.obj.obj, U.val)) (z : Fin r → Γ(M, U.val)),
@@ -258,10 +270,12 @@ private lemma exteriorPowerShortExactHom_app_frame (U : FrameOpens E G)
     (exteriorPowerShortExactHom h).app U.val s = equivOnFrame h U s :=
   SheafOfModules.homOfIsBasis_app _ _ _ U s
 
-/-- **The determinant of an extension.** For a short exact sequence `0 → E → M → G → 0` of
-`𝒪_X`-modules whose end terms are finite locally free of constant ranks `n` and `r`, the
-isomorphism `⋀ⁿ E ⊗ ⋀ʳ G ≅ ⋀ⁿ⁺ʳ M` sending `(e₁ ∧ ⋯ ∧ eₙ) ⊗ (g₁ ∧ ⋯ ∧ gᵣ)` to
-`e₁ ∧ ⋯ ∧ eₙ ∧ z₁ ∧ ⋯ ∧ zᵣ` for lifts `zⱼ` of the `gⱼ` (`exteriorPowerShortExactIso_hom_app`). -/
+/-- *The determinant of an extension.* For a short exact sequence $`0 \to E \to M \to G \to 0` of
+$`\mathcal{O}_X`-modules whose end terms are finite locally free of constant ranks {lean}`n` and
+{lean}`r`, the isomorphism $`\bigwedge^n E \otimes \bigwedge^r G \cong \bigwedge^{n+r} M` sending
+$`(e_1 \land \cdots \land e_n) \otimes (g_1 \land \cdots \land g_r)` to
+$`e_1 \land \cdots \land e_n \land z_1 \land \cdots \land z_r` for lifts $`z_j` of the $`g_j`
+({forward}`exteriorPowerShortExactIso_hom_app`). -/
 def exteriorPowerShortExactIso : D[n,E.obj.obj] ⊗ D[r,G.obj.obj] ≅ D[n + r,M] := by
   have : IsIso (exteriorPowerShortExactHom h) := by
     refine Hom.isIso_of_isBasis _ (isBasis_frameOpens E G) fun U ↦ ?_
@@ -272,9 +286,10 @@ def exteriorPowerShortExactIso : D[n,E.obj.obj] ⊗ D[r,G.obj.obj] ≅ D[n + r,M
     exact (equivOnFrame h U).bijective
   exact asIso (exteriorPowerShortExactHom h)
 
-/-- On the sections over any open `U`, the determinant comparison sends
-`(v₁ ∧ ⋯ ∧ vₙ) ⊗ (g(z₁) ∧ ⋯ ∧ g(zᵣ))` to `f(v₁) ∧ ⋯ ∧ f(vₙ) ∧ z₁ ∧ ⋯ ∧ zᵣ`: the images of the
-subsheaf sections come first, followed by the lifts of the quotient sections. -/
+/-- On the sections over any open {lean}`U`, the determinant comparison sends
+$`(v_1 \land \cdots \land v_n) \otimes (g(z_1) \land \cdots \land g(z_r))` to
+$`f(v_1) \land \cdots \land f(v_n) \land z_1 \land \cdots \land z_r`: the images of the subsheaf
+sections come first, followed by the lifts of the quotient sections. -/
 @[simp↓] -- Apply the determinant formula before converting the wedges to `exteriorPowerMk`.
 theorem exteriorPowerShortExactIso_hom_app {U : X.Opens}
     (v : Fin n → Γ(E.obj.obj, U)) (z : Fin r → Γ(M, U)) :
@@ -293,8 +308,9 @@ theorem exteriorPowerShortExactIso_hom_app {U : X.Opens}
   rw [← Hom.naturality_apply (exteriorPowerShortExactIso h).hom j]
   exact (exteriorPowerShortExactHom_app_frame h V _).trans (equivOnFrame_restrict h j v z)
 
-/-- The inverse determinant comparison sends `f(v₁) ∧ ⋯ ∧ f(vₙ) ∧ z₁ ∧ ⋯ ∧ zᵣ` to
-`(v₁ ∧ ⋯ ∧ vₙ) ⊗ (g(z₁) ∧ ⋯ ∧ g(zᵣ))`. -/
+/-- The inverse determinant comparison sends
+$`f(v_1) \land \cdots \land f(v_n) \land z_1 \land \cdots \land z_r` to
+$`(v_1 \land \cdots \land v_n) \otimes (g(z_1) \land \cdots \land g(z_r))`. -/
 @[simp↓] -- Apply the inverse formula before converting the wedge to `exteriorPowerMk`.
 theorem exteriorPowerShortExactIso_inv_app {U : X.Opens}
     (v : Fin n → Γ(E.obj.obj, U)) (z : Fin r → Γ(M, U)) :
@@ -308,7 +324,8 @@ theorem exteriorPowerShortExactIso_inv_app {U : X.Opens}
     ← Hom.comp_app, Iso.hom_inv_id, Hom.id_app, ConcreteCategory.id_apply]
 
 /-- The wedge formula characterizes the determinant comparison: a morphism
-`⋀ⁿ E ⊗ ⋀ʳ G ⟶ ⋀ⁿ⁺ʳ M` satisfying it on the sections over every affine open is the comparison. -/
+$`\bigwedge^n E \otimes \bigwedge^r G \to \bigwedge^{n+r} M` satisfying it on the sections over
+every affine open is the comparison. -/
 theorem eq_exteriorPowerShortExactIso_hom (φ : D[n,E.obj.obj] ⊗ D[r,G.obj.obj] ⟶ D[n + r,M])
     (hφ : ∀ U : X.Opens, IsAffineOpen U →
       ∀ (v : Fin n → Γ(E.obj.obj, U)) (z : Fin r → Γ(M, U)),
@@ -330,10 +347,12 @@ variable {E₁ E₂ : FixedRank X n} {G₁ G₂ : FixedRank X r} {M₁ M₂ : X.
   {f₁ : E₁.obj.obj ⟶ M₁} {g₁ : M₁ ⟶ G₁.obj.obj} {hz₁ : f₁ ≫ g₁ = 0}
   {f₂ : E₂.obj.obj ⟶ M₂} {g₂ : M₂ ⟶ G₂.obj.obj} {hz₂ : f₂ ≫ g₂ = 0}
 
-/-- **Naturality of the determinant of an extension.** A morphism `φ` from a short exact sequence
-`0 → E₁ → M₁ → G₁ → 0` to a short exact sequence `0 → E₂ → M₂ → G₂ → 0`, whose end terms are
-finite locally free of constant ranks `n` and `r`, intertwines the determinant comparisons:
-`⋀ⁿ⁺ʳ φ₂ ∘ γ₁ = γ₂ ∘ (⋀ⁿ φ₁ ⊗ ⋀ʳ φ₃)`. -/
+/-- *Naturality of the determinant of an extension.* A morphism {lean}`φ` from a short exact
+sequence $`0 \to E_1 \to M_1 \to G_1 \to 0` to a short exact sequence
+$`0 \to E_2 \to M_2 \to G_2 \to 0`, whose end terms are finite locally free of constant ranks
+{lean}`n` and {lean}`r`, intertwines the determinant comparisons:
+$`\bigwedge^{n+r} \varphi_2 \circ \gamma_1 = \gamma_2 \circ (\bigwedge^n \varphi_1 \otimes \bigwedge^r \varphi_3)`.
+-/
 @[reassoc]
 theorem exteriorPowerShortExactIso_naturality (h₁ : (ShortComplex.mk f₁ g₁ hz₁).ShortExact)
     (h₂ : (ShortComplex.mk f₂ g₂ hz₂).ShortExact)
@@ -378,13 +397,15 @@ variable {a p q : ℕ} {A : FixedRank X a} {B : FixedRank X (a + p)} {P : FixedR
   {f₃ : P.obj.obj ⟶ D.obj.obj} {g₃ : D.obj.obj ⟶ Q.obj.obj} {hz₃ : f₃ ≫ g₃ = 0}
   {f₄ : A.obj.obj ⟶ C} {g₄ : C ⟶ D.obj.obj} {hz₄ : f₄ ≫ g₄ = 0}
 
-/-- **Associativity of the determinant of an extension.** For a filtration `A ⊆ B ⊆ C` with
-finite locally free subquotients `P = B / A`, `Q = C / B` and `D = C / A` of constant ranks,
-given by short exact sequences `0 → A → B → P → 0`, `0 → B → C → Q → 0`, `0 → P → D → Q → 0`
-and `0 → A → C → D → 0` whose maps are compatible (`f₁ ≫ f₂ = f₄`, `g₄ ≫ g₃ = g₂` and
-`f₂ ≫ g₄ = g₁ ≫ f₃`), the two ways of identifying `⋀ᵃ A ⊗ ⋀ᵖ P ⊗ ⋀^q Q` with `⋀ᵃ⁺ᵖ⁺q C` through
-the determinant comparisons agree: first combining `A` with `P` and then with `Q`, or first `P`
-with `Q` and then `A` with the result. -/
+/-- *Associativity of the determinant of an extension.* For a filtration
+$`A \subseteq B \subseteq C` with finite locally free subquotients $`P = B / A`, $`Q = C / B` and
+$`D = C / A` of constant ranks, given by short exact sequences $`0 \to A \to B \to P \to 0`,
+$`0 \to B \to C \to Q \to 0`, $`0 \to P \to D \to Q \to 0` and $`0 \to A \to C \to D \to 0` whose
+maps are compatible ($`f_1 \gg f_2 = f_4`, $`g_4 \gg g_3 = g_2` and $`f_2 \gg g_4 = g_1 \gg f_3`),
+the two ways of identifying $`\bigwedge^a A \otimes \bigwedge^p P \otimes \bigwedge^q Q` with
+$`\bigwedge^{a+p+q} C` through the determinant comparisons agree: first combining {lean}`A` with
+{lean}`P` and then with {lean}`Q`, or first {lean}`P` with {lean}`Q` and then {lean}`A` with the
+result. -/
 @[reassoc]
 theorem exteriorPowerShortExactIso_associativity (h₁ : (ShortComplex.mk f₁ g₁ hz₁).ShortExact)
     (h₂ : (ShortComplex.mk f₂ g₂ hz₂).ShortExact) (h₃ : (ShortComplex.mk f₃ g₃ hz₃).ShortExact)
@@ -447,15 +468,16 @@ section Determinant
 variable {F : FixedRank X (n + r)} {f : E.obj.obj ⟶ F.obj.obj} {g : F.obj.obj ⟶ G.obj.obj}
   {hz : f ≫ g = 0}
 
-/-- The underlying sheaf of `det E` is the top exterior power of the underlying sheaf of `E`. -/
+/-- The underlying sheaf of $`\det E` is the top exterior power of the underlying sheaf of
+{lean}`E`. -/
 private def determinantObjIso {d : ℕ} (E : FixedRank X d) :
     ((determinant X d).obj E).obj ≅ D[d,E.obj.obj] :=
   eqToIso (determinant_obj_obj E)
 
-/-- **The determinant of an extension of vector bundles.** For a short exact sequence
-`0 → E → F → G → 0` of finite locally free sheaves of constant ranks `n`, `n + r` and `r`, the
-isomorphism `det E ⊗ det G ≅ det F` of invertible sheaves, given on sections by
-`exteriorPowerShortExactIso`: the subsheaf factor comes first. -/
+/-- *The determinant of an extension of vector bundles.* For a short exact sequence
+$`0 \to E \to F \to G \to 0` of finite locally free sheaves of constant ranks {lean}`n`, $`n + r`
+and {lean}`r`, the isomorphism $`\det E \otimes \det G \cong \det F` of invertible sheaves, given on
+sections by {name}`exteriorPowerShortExactIso`: the subsheaf factor comes first. -/
 def determinantShortExactIso (h : (ShortComplex.mk f g hz).ShortExact) :
     InvertibleSheaf.tensorProduct ((determinant X n).obj E) ((determinant X r).obj G) ≅
       (determinant X (n + r)).obj F :=
@@ -463,9 +485,9 @@ def determinantShortExactIso (h : (ShortComplex.mk f g hz).ShortExact) :
     (determinantObjIso E ⊗ᵢ determinantObjIso G) ≪≫ exteriorPowerShortExactIso h ≪≫
       (determinantObjIso F).symm)
 
-/-- The underlying morphism of `determinantShortExactIso` is the determinant comparison
-`exteriorPowerShortExactIso` of the underlying sheaves, after identifying the tensor product of
-invertible sheaves with the monoidal tensor product. -/
+/-- The underlying morphism of {name}`determinantShortExactIso` is the determinant comparison
+{name}`exteriorPowerShortExactIso` of the underlying sheaves, after identifying the tensor product
+of invertible sheaves with the monoidal tensor product. -/
 theorem determinantShortExactIso_hom_hom (h : (ShortComplex.mk f g hz).ShortExact) :
     (determinantShortExactIso h).hom.hom =
       (InvertibleSheaf.tensorProductObjIso _ _).hom ≫
@@ -485,9 +507,10 @@ variable {X : Scheme.{u}} {n r : ℕ} {E : FixedRank X n} {G : FixedRank X r}
   {F : FixedRank X (n + r)} {f : E.obj.obj ⟶ F.obj.obj} {g : F.obj.obj ⟶ G.obj.obj}
   {hz : f ≫ g = 0}
 
-/-- **The determinant is multiplicative on extensions.** For a short exact sequence
-`0 → E → F → G → 0` of finite locally free sheaves of constant ranks `n`, `n + r` and `r`, the
-class of `det F` in the Picard group is the product of the classes of `det E` and `det G`. -/
+/-- *The determinant is multiplicative on extensions.* For a short exact sequence
+$`0 \to E \to F \to G \to 0` of finite locally free sheaves of constant ranks {lean}`n`, $`n + r`
+and {lean}`r`, the class of $`\det F` in the Picard group is the product of the classes of $`\det E`
+and $`\det G`. -/
 theorem mk_determinant_obj_of_shortExact (h : (ShortComplex.mk f g hz).ShortExact) :
     mk ((determinant X (n + r)).obj F) =
       mk ((determinant X n).obj E) * mk ((determinant X r).obj G) := by

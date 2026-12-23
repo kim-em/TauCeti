@@ -9,75 +9,83 @@ public import Mathlib.Topology.Sheaves.Functors
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback
 public import TauCeti.AlgebraicGeometry.Sites.Nisnevich.EtaleComparison
 public import TauCeti.AlgebraicGeometry.Sites.Nisnevich.ZariskiComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change for the Nisnevich comparison morphisms
 
-Let `f : Y ⟶ X` be a morphism of schemes. Base change of étale schemes
-`f.smallEtaleBaseChange : X.Etale ⥤ Y.Etale`, `V ↦ V ×_X Y`, sends Nisnevich coverings to
-Nisnevich coverings, as Nisnevich coverings are stable under base change
-(`TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering.of_isPullback`). It is therefore continuous
-for the small Nisnevich topologies, which gives the direct image
-`AlgebraicGeometry.Scheme.Hom.smallNisnevichPushforward f A` of Nisnevich sheaves along `f`, and,
-when it exists, its left adjoint, the inverse image
-`AlgebraicGeometry.Scheme.Hom.smallNisnevichPullback f A`. The left adjoint exists for instance
-when `f` is étale: postcomposition with `f` is then continuous for the small Nisnevich topologies
-and left adjoint to base change
-(`AlgebraicGeometry.Scheme.Hom.isRightAdjoint_smallNisnevichPushforward_of_etale`).
+Let $`f : Y \longrightarrow X` be a morphism of schemes. Base change of étale schemes
+{name}`AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChange` applied to $`f`, the functor from
+{name}`AlgebraicGeometry.Scheme.Etale` of $`X` to that of $`Y` given by
+$`V \mapsto V \times_X Y`, sends Nisnevich coverings to Nisnevich coverings, as Nisnevich
+coverings are stable under base change
+({name}`TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering.of_isPullback`). It is therefore
+continuous for the small Nisnevich topologies, which gives the direct image
+{forward}`AlgebraicGeometry.Scheme.Hom.smallNisnevichPushforward` applied to $`f` and $`A` of
+Nisnevich sheaves along $`f`, and, when it exists, its left adjoint, the inverse image
+{forward}`AlgebraicGeometry.Scheme.Hom.smallNisnevichPullback` applied to $`f` and $`A`. The left
+adjoint exists for instance when $`f` is étale: postcomposition with $`f` is then continuous for the
+small Nisnevich topologies and left adjoint to base change
+({forward}`AlgebraicGeometry.Scheme.Hom.isRightAdjoint_smallNisnevichPushforward_of_etale`).
 
-This file proves that the comparison morphisms of topoi `X_ét → X_Nis` and `X_Nis → X_Zar` are
-compatible with the morphisms induced by `f`, first for direct images and then, by uniqueness of
-left adjoints, for inverse images.
+This file proves that the comparison morphisms of topoi $`X_{\text{ét}} \to X_{\text{Nis}}` and
+$`X_{\text{Nis}} \to X_{\text{Zar}}` are compatible with the morphisms induced by $`f`, first for
+direct images and then, by uniqueness of left adjoints, for inverse images.
 
-* `X_ét → X_Nis`: the direct image along `f` of an étale sheaf, regarded as a Nisnevich sheaf, is
-  the Nisnevich direct image of the underlying Nisnevich sheaf
-  (`AlgebraicGeometry.Scheme.etaleToNisnevichPushforwardBaseChangeIso`). Both are restriction
-  along `f.smallEtaleBaseChange`, so the isomorphism is the identity. Dually, Nisnevich pullback
-  followed by étale sheafification is étale sheafification followed by étale pullback
-  (`AlgebraicGeometry.Scheme.etaleToNisnevichPullbackBaseChangeIso`).
-* `X_Nis → X_Zar`: restricting the Nisnevich direct image to the open subschemes of `X` is the
-  Zariski direct image of the restriction to the open subschemes of `Y`
-  (`AlgebraicGeometry.Scheme.nisnevichToZariskiPushforwardBaseChangeIso`). Here the two direct
-  images are restrictions along two different functors `X.Opens ⥤ Y.Etale`, `U ↦ U ×_X Y` and
-  `U ↦ f⁻¹ U`, which are isomorphic
-  (`AlgebraicGeometry.Scheme.Hom.opensToEtaleCompSmallEtaleBaseChangeIso`). Dually for the inverse
-  images (`AlgebraicGeometry.Scheme.nisnevichToZariskiPullbackBaseChangeIso`).
+* $`X_{\text{ét}} \to X_{\text{Nis}}`: the direct image along $`f` of an étale sheaf, regarded as a
+  Nisnevich sheaf, is the Nisnevich direct image of the underlying Nisnevich sheaf
+  ({forward}`AlgebraicGeometry.Scheme.etaleToNisnevichPushforwardBaseChangeIso`). Both are
+  restriction along {name}`AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChange` of $`f`, so the
+  isomorphism is the identity. Dually, Nisnevich pullback followed by étale sheafification is étale
+  sheafification followed by étale pullback
+  ({forward}`AlgebraicGeometry.Scheme.etaleToNisnevichPullbackBaseChangeIso`).
+* $`X_{\text{Nis}} \to X_{\text{Zar}}`: restricting the Nisnevich direct image to the open
+  subschemes of $`X` is the Zariski direct image of the restriction to the open subschemes of $`Y`
+  ({forward}`AlgebraicGeometry.Scheme.nisnevichToZariskiPushforwardBaseChangeIso`). Here the two
+  direct images are restrictions along two different functors from the open subschemes of $`X` to
+  étale $`Y`-schemes, $`U \mapsto U \times_X Y` and $`U \mapsto f^{-1} U`, which are isomorphic
+  ({name}`AlgebraicGeometry.Scheme.Hom.opensToEtaleCompSmallEtaleBaseChangeIso`). Dually for the
+  inverse images ({forward}`AlgebraicGeometry.Scheme.nisnevichToZariskiPullbackBaseChangeIso`).
 
-The Zariski direct and inverse images along `f` are written as Mathlib's
-`CategoryTheory.Functor.sheafPushforwardContinuous` and `CategoryTheory.Functor.sheafPullback`
-along `TopologicalSpace.Opens.map f.base`. The direct image is by definition Mathlib's
-`TopCat.Sheaf.pushforward`, but that name is not reducible, so stating the isomorphisms with it
-would block rewriting with the general lemmas about `sheafPushforwardContinuous`.
+The Zariski direct and inverse images along $`f` are written as Mathlib's
+{name}`CategoryTheory.Functor.sheafPushforwardContinuous` and
+{name}`CategoryTheory.Functor.sheafPullback` along {name}`TopologicalSpace.Opens.map` applied to
+the underlying continuous map {name}`AlgebraicGeometry.PresheafedSpace.Hom.base` of $`f`. The direct
+image is by definition Mathlib's {name}`TopCat.Sheaf.pushforward`, but that name is not reducible,
+so stating the isomorphisms with it would block rewriting with the general lemmas about
+{name}`CategoryTheory.Functor.sheafPushforwardContinuous`.
 
-The corresponding statements for the comparisons `ε` and `a_X` out of the big fppf site are in
-`TauCeti/AlgebraicGeometry/Sites/Fppf/EtaleComparison.lean`.
-The Nisnevich dense-subsite and postcomposition continuity instances adapt
-`AlgebraicGeometry.Scheme.Etale.isDenseSubsite_iteratedSliceEquiv_inverse`,
-`AlgebraicGeometry.Scheme.Etale.isContinuous_hom_smallEtaleMap`, and
-`AlgebraicGeometry.Scheme.Hom.isContinuous_smallEtaleMap` from
-`TauCeti/AlgebraicGeometry/Sites/Etale/Over/Basic.lean`.
+The corresponding statements for the comparisons $`\varepsilon` and $`a_X` out of the big fppf site
+are in {module -checked}`TauCeti.AlgebraicGeometry.Sites.Fppf.EtaleComparison`. The Nisnevich
+dense-subsite and postcomposition continuity instances adapt
+{name}`AlgebraicGeometry.Scheme.Etale.isDenseSubsite_iteratedSliceEquiv_inverse`,
+{name}`AlgebraicGeometry.Scheme.Etale.isContinuous_hom_smallEtaleMap`, and
+{name}`AlgebraicGeometry.Scheme.Hom.isContinuous_smallEtaleMap` from
+{module}`TauCeti.AlgebraicGeometry.Sites.Etale.Over.Basic`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.coverPreserving_smallEtaleBaseChange_smallNisnevichTopology`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.coverPreserving_smallEtaleBaseChange_smallNisnevichTopology`:
   base change of étale schemes preserves Nisnevich coverings.
-* `AlgebraicGeometry.Scheme.Hom.smallNisnevichPushforward`,
-  `AlgebraicGeometry.Scheme.Hom.smallNisnevichPullback`,
-  `AlgebraicGeometry.Scheme.Hom.smallNisnevichAdjunction`: direct and inverse image of Nisnevich
-  sheaves along a morphism of schemes.
-* `AlgebraicGeometry.Scheme.Hom.isRightAdjoint_smallNisnevichPushforward_of_etale`: along an étale
-  morphism the inverse image exists.
-* `AlgebraicGeometry.Scheme.etaleToNisnevichPushforwardBaseChangeIso`,
-  `AlgebraicGeometry.Scheme.etaleToNisnevichPullbackBaseChangeIso`: base change for
-  `X_ét → X_Nis`.
-* `AlgebraicGeometry.Scheme.nisnevichToZariskiPushforwardBaseChangeIso`,
-  `AlgebraicGeometry.Scheme.nisnevichToZariskiPullbackBaseChangeIso`: base change for
-  `X_Nis → X_Zar`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smallNisnevichPushforward`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.smallNisnevichPullback`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.smallNisnevichAdjunction`: direct and inverse image of
+  Nisnevich sheaves along a morphism of schemes.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isRightAdjoint_smallNisnevichPushforward_of_etale`: along
+  an étale morphism the inverse image exists.
+* {forward}`AlgebraicGeometry.Scheme.etaleToNisnevichPushforwardBaseChangeIso`,
+  {forward}`AlgebraicGeometry.Scheme.etaleToNisnevichPullbackBaseChangeIso`: base change for
+  $`X_{\text{ét}} \to X_{\text{Nis}}`.
+* {forward}`AlgebraicGeometry.Scheme.nisnevichToZariskiPushforwardBaseChangeIso`,
+  {forward}`AlgebraicGeometry.Scheme.nisnevichToZariskiPullbackBaseChangeIso`: base change for
+  $`X_{\text{Nis}} \to X_{\text{Zar}}`.
 
 ## References
 
-* The Stacks Project, Chapter *Étale Cohomology*, Section *Comparing topologies*.
-* F. Morel, V. Voevodsky, *A¹-homotopy theory of schemes*, Publ. Math. IHÉS 90 (1999), §3.1.
+* The Stacks Project, Chapter _Étale Cohomology_, Section _Comparing topologies_.
+* F. Morel, V. Voevodsky, _A¹-homotopy theory of schemes_, Publ. Math. IHÉS 90 (1999), §3.1.
 -/
 
 public section
@@ -92,9 +100,10 @@ namespace Hom
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X)
 
-/-- Base change of étale schemes along `f : Y ⟶ X` sends Nisnevich coverings of an étale
-`X`-scheme `W` to Nisnevich coverings of `W ×_X Y`: for each member `Z ⟶ W`, the square formed by
-`Z ×_X Y ⟶ W ×_X Y` over `Z ⟶ W` is a pullback square. -/
+/-- Base change of étale schemes along $`f : Y \longrightarrow X` sends Nisnevich coverings of an
+étale {lean}`X`-scheme $`W` to Nisnevich coverings of $`W \times_X Y`: for each member
+$`Z \longrightarrow W`, the square formed by $`Z \times_X Y \longrightarrow W \times_X Y` over
+$`Z \longrightarrow W` is a pullback square. -/
 theorem coverPreserving_smallEtaleBaseChange_smallNisnevichTopology :
     CoverPreserving (smallNisnevichTopology X) (smallNisnevichTopology Y)
       f.smallEtaleBaseChange where
@@ -106,8 +115,8 @@ theorem coverPreserving_smallEtaleBaseChange_smallNisnevichTopology :
       fun i ↦ ?_
     exact f.isPullback_smallEtaleBaseChange_map (g i)
 
-/-- Base change of étale schemes along `f : Y ⟶ X` is continuous for the small Nisnevich
-topologies. -/
+/-- Base change of étale schemes along $`f : Y \longrightarrow X` is continuous for the small
+Nisnevich topologies. -/
 instance isContinuous_smallEtaleBaseChange_smallNisnevichTopology :
     f.smallEtaleBaseChange.IsContinuous (smallNisnevichTopology X) (smallNisnevichTopology Y) :=
   Functor.isContinuous_of_coverPreserving (compatiblePreservingOfFlat _ _)
@@ -115,8 +124,10 @@ instance isContinuous_smallEtaleBaseChange_smallNisnevichTopology :
 
 variable (A : Type u') [Category.{v'} A]
 
-/-- The direct image `f_*` of sheaves on the small Nisnevich site along `f : Y ⟶ X`: the sections
-of `f_* F` over an étale `X`-scheme `V` are the sections of `F` over `V ×_X Y`. -/
+/-- The direct image $`f_*` of sheaves on the small Nisnevich site along $`f : Y \longrightarrow X`:
+the sections of $`f_* F` over an étale {lean}`X`-scheme $`V` are the sections of $`F` over
+$`V \times_X Y`.
+-/
 noncomputable abbrev smallNisnevichPushforward :
     Sheaf (smallNisnevichTopology Y) A ⥤ Sheaf (smallNisnevichTopology X) A :=
   f.smallEtaleBaseChange.sheafPushforwardContinuous A (smallNisnevichTopology X)
@@ -124,13 +135,13 @@ noncomputable abbrev smallNisnevichPushforward :
 
 variable [(f.smallNisnevichPushforward A).IsRightAdjoint]
 
-/-- The inverse image `f^*` of sheaves on the small Nisnevich site along `f : Y ⟶ X`, Mathlib's
-pullback of sheaves along base change of étale schemes. -/
+/-- The inverse image $`f^*` of sheaves on the small Nisnevich site along
+$`f : Y \longrightarrow X`, Mathlib's pullback of sheaves along base change of étale schemes. -/
 noncomputable abbrev smallNisnevichPullback :
     Sheaf (smallNisnevichTopology X) A ⥤ Sheaf (smallNisnevichTopology Y) A :=
   f.smallEtaleBaseChange.sheafPullback A (smallNisnevichTopology X) (smallNisnevichTopology Y)
 
-/-- The inverse image of Nisnevich sheaves along `f` is left adjoint to the direct image. -/
+/-- The inverse image of Nisnevich sheaves along {lean}`f` is left adjoint to the direct image. -/
 noncomputable abbrev smallNisnevichAdjunction :
     f.smallNisnevichPullback A ⊣ f.smallNisnevichPushforward A :=
   f.smallEtaleBaseChange.sheafAdjunctionContinuous A (smallNisnevichTopology X)
@@ -144,9 +155,10 @@ namespace Etale
 
 variable {S : Scheme.{u}} (U : S.Etale)
 
-/-- `U.iteratedSliceEquiv.inverse : U.left.Etale ⥤ CategoryTheory.Over U` identifies
-`smallNisnevichTopology U.left` with the localized topology `(smallNisnevichTopology S).over U`:
-in both, a family is covering when its underlying morphisms of schemes form a Nisnevich covering. -/
+/-- {lean}`U.iteratedSliceEquiv.inverse : U.left.Etale ⥤ CategoryTheory.Over U` identifies
+{lean}`smallNisnevichTopology U.left` with the localized topology
+{lean}`(smallNisnevichTopology S).over U`: in both, a family is covering when its underlying
+morphisms of schemes form a Nisnevich covering. -/
 instance isDenseSubsite_iteratedSliceEquiv_inverse_smallNisnevichTopology :
     U.iteratedSliceEquiv.inverse.IsDenseSubsite
       (smallNisnevichTopology U.left) ((smallNisnevichTopology S).over U) where
@@ -158,8 +170,8 @@ instance isDenseSubsite_iteratedSliceEquiv_inverse_smallNisnevichTopology :
     simp_rw [iteratedSliceEquiv_inverse_map_left_left]
     exact Iff.rfl
 
-/-- For `U : S.Etale`, postcomposition `U.hom.smallEtaleMap` is continuous for the small Nisnevich
-topologies. -/
+/-- For {lean}`U : S.Etale`, postcomposition {lean}`U.hom.smallEtaleMap` is continuous for the small
+Nisnevich topologies. -/
 instance isContinuous_hom_smallEtaleMap_smallNisnevichTopology :
     U.hom.smallEtaleMap.IsContinuous (smallNisnevichTopology U.left) (smallNisnevichTopology S) :=
   have := Functor.isContinuous_comp U.iteratedSliceEquiv.inverse (CategoryTheory.Over.forget U)
@@ -173,15 +185,15 @@ namespace Hom
 
 variable {X Y : Scheme.{u}} (j : Y ⟶ X) [Etale j]
 
-/-- Postcomposition `j.smallEtaleMap` along an étale morphism is continuous for the small
+/-- Postcomposition {lean}`j.smallEtaleMap` along an étale morphism is continuous for the small
 Nisnevich topologies. -/
 instance isContinuous_smallEtaleMap_smallNisnevichTopology :
     j.smallEtaleMap.IsContinuous (smallNisnevichTopology Y) (smallNisnevichTopology X) :=
   (Etale.mk j).isContinuous_hom_smallEtaleMap_smallNisnevichTopology
 
-/-- For an étale morphism `j`, the direct image of Nisnevich sheaves along `j` has a left adjoint,
-the restriction of sheaves along postcomposition `j.smallEtaleMap`, since
-`j.smallEtaleMap ⊣ j.smallEtaleBaseChange`. -/
+/-- For an étale morphism {lean}`j`, the direct image of Nisnevich sheaves along {lean}`j` has a
+left adjoint, the restriction of sheaves along postcomposition {lean}`j.smallEtaleMap`, since
+{lean}`j.smallEtaleMap ⊣ j.smallEtaleBaseChange`. -/
 instance isRightAdjoint_smallNisnevichPushforward_of_etale (A : Type u') [Category.{v'} A] :
     (j.smallNisnevichPushforward A).IsRightAdjoint :=
   j.smallEtaleMapBaseChangeAdj.isRightAdjoint_sheafPushforwardContinuous A
@@ -191,11 +203,12 @@ end Hom
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X) (A : Type u') [Category.{v'} A]
 
-/-! ### Base change for the comparison `X_ét → X_Nis` -/
+/-! ### Base change for the comparison $`X_{\text{ét}} \to X_{\text{Nis}}` -/
 
-/-- **`X_ét → X_Nis` commutes with base change, direct images.** For `f : Y ⟶ X`, regarding the
-étale direct image of an étale sheaf on `Y` as a Nisnevich sheaf is the Nisnevich direct image of
-the underlying Nisnevich sheaf: both are restriction along `f.smallEtaleBaseChange`. -/
+/-- *$`X_{\text{ét}} \to X_{\text{Nis}}` commutes with base change, direct images.* For
+$`f : Y \longrightarrow X`, regarding the étale direct image of an étale sheaf on {lean}`Y` as a
+Nisnevich sheaf is the Nisnevich direct image of the underlying Nisnevich sheaf: both are
+restriction along {lean}`f.smallEtaleBaseChange`. -/
 noncomputable def etaleToNisnevichPushforwardBaseChangeIso :
     f.smallEtalePushforward A ⋙ etaleToNisnevichPushforward X A ≅
       etaleToNisnevichPushforward Y A ⋙ f.smallNisnevichPushforward A :=
@@ -204,7 +217,7 @@ noncomputable def etaleToNisnevichPushforwardBaseChangeIso :
   -- identity, so `Iso.refl` typechecks.
   Iso.refl _
 
-/-- The components of `etaleToNisnevichPushforwardBaseChangeIso` are identities. -/
+/-- The components of {name}`etaleToNisnevichPushforwardBaseChangeIso` are identities. -/
 @[simp]
 theorem etaleToNisnevichPushforwardBaseChangeIso_hom_app_hom
     (F : Sheaf (smallEtaleTopology Y) A) :
@@ -212,7 +225,8 @@ theorem etaleToNisnevichPushforwardBaseChangeIso_hom_app_hom
   -- The iso is `Iso.refl _`; the two sides differ only in how the presheaf is written.
   ext; rfl
 
-/-- The components of the inverse of `etaleToNisnevichPushforwardBaseChangeIso` are identities. -/
+/-- The components of the inverse of {name}`etaleToNisnevichPushforwardBaseChangeIso` are
+identities. -/
 @[simp]
 theorem etaleToNisnevichPushforwardBaseChangeIso_inv_app_hom
     (F : Sheaf (smallEtaleTopology Y) A) :
@@ -225,10 +239,11 @@ section EtaleToNisnevichPullback
 variable [HasWeakSheafify (smallEtaleTopology X) A] [HasWeakSheafify (smallEtaleTopology Y) A]
   [(f.smallEtalePushforward A).IsRightAdjoint] [(f.smallNisnevichPushforward A).IsRightAdjoint]
 
-/-- **`X_ét → X_Nis` commutes with base change, inverse images.** For `f : Y ⟶ X`, pulling a
-Nisnevich sheaf back along `f` and then sheafifying for the étale topology of `Y` is the same as
-sheafifying for the étale topology of `X` and then pulling back along `f`: the left adjoints of the
-two composites in `etaleToNisnevichPushforwardBaseChangeIso` agree. -/
+/-- *$`X_{\text{ét}} \to X_{\text{Nis}}` commutes with base change, inverse images.* For
+$`f : Y \longrightarrow X`, pulling a Nisnevich sheaf back along {lean}`f` and then sheafifying for
+the étale topology of {lean}`Y` is the same as sheafifying for the étale topology of {lean}`X` and
+then pulling back along {lean}`f`: the left adjoints of the two composites in
+{name}`etaleToNisnevichPushforwardBaseChangeIso` agree. -/
 noncomputable def etaleToNisnevichPullbackBaseChangeIso :
     f.smallNisnevichPullback A ⋙ etaleToNisnevichPullback Y A ≅
       etaleToNisnevichPullback X A ⋙ f.smallEtalePullback A :=
@@ -236,9 +251,9 @@ noncomputable def etaleToNisnevichPullbackBaseChangeIso :
     (((etaleToNisnevichAdjunction X A).comp (f.smallEtaleAdjunction A)).ofNatIsoRight
       (etaleToNisnevichPushforwardBaseChangeIso f A))
 
-/-- `etaleToNisnevichPullbackBaseChangeIso` is characterized by the units of the two composite
-adjunctions: it carries the unit through the small Nisnevich site of `Y` to the unit through the
-small étale site of `X`, followed by `etaleToNisnevichPushforwardBaseChangeIso`. -/
+/-- {name}`etaleToNisnevichPullbackBaseChangeIso` is characterized by the units of the two composite
+adjunctions: it carries the unit through the small Nisnevich site of {lean}`Y` to the unit through
+the small étale site of {lean}`X`, followed by {name}`etaleToNisnevichPushforwardBaseChangeIso`. -/
 @[reassoc]
 theorem unit_etaleToNisnevichPullbackBaseChangeIso_hom :
     ((f.smallNisnevichAdjunction A).comp (etaleToNisnevichAdjunction Y A)).unit ≫
@@ -260,13 +275,14 @@ noncomputable example [Etale f] (Λ : Type u) [Ring Λ] :
       etaleToNisnevichPullback X (ModuleCat.{u} Λ) ⋙ f.smallEtalePullback (ModuleCat.{u} Λ) :=
   etaleToNisnevichPullbackBaseChangeIso f (ModuleCat.{u} Λ)
 
-/-! ### Base change for the comparison `X_Nis → X_Zar` -/
+/-! ### Base change for the comparison $`X_{\text{Nis}} \to X_{\text{Zar}}` -/
 
-/-- **`X_Nis → X_Zar` commutes with base change, direct images.** For `f : Y ⟶ X`, restricting
-the Nisnevich direct image of a Nisnevich sheaf on `Y` to the open subschemes of `X` is the
-Zariski direct image of its restriction to the open subschemes of `Y`. The first is restriction
-along `U ↦ U ×_X Y` and the second along `U ↦ f⁻¹ U`, which agree up to
-`Hom.opensToEtaleCompSmallEtaleBaseChangeIso`. -/
+/-- *$`X_{\text{Nis}} \to X_{\text{Zar}}` commutes with base change, direct images.* For
+$`f : Y \longrightarrow X`, restricting the Nisnevich direct image of a Nisnevich sheaf on {lean}`Y`
+to the open subschemes of {lean}`X` is the Zariski direct image of its restriction to the open
+subschemes of {lean}`Y`. The first is restriction along $`U \mapsto U \times_X Y` and the second
+along $`U \mapsto f^{-1} U`, which agree up to {name}`Hom.opensToEtaleCompSmallEtaleBaseChangeIso`.
+-/
 noncomputable def nisnevichToZariskiPushforwardBaseChangeIso :
     f.smallNisnevichPushforward A ⋙ nisnevichToZariskiPushforward X A ≅
       nisnevichToZariskiPushforward Y A ⋙ (Opens.map f.base).sheafPushforwardContinuous A
@@ -277,9 +293,9 @@ noncomputable def nisnevichToZariskiPushforwardBaseChangeIso :
       (Opens.grothendieckTopology X) (smallNisnevichTopology X) (smallNisnevichTopology Y) ≪≫
     (Functor.sheafPushforwardContinuousComp _ _ _ _ _ _).symm
 
-/-- On sections over an open `U` of `X`, `nisnevichToZariskiPushforwardBaseChangeIso` is the
-restriction along the inverse of `Hom.opensToEtaleCompSmallEtaleBaseChangeIso`, from
-`U ×_X Y` to `f⁻¹ U`. -/
+/-- On sections over an open {lean}`U` of {lean}`X`,
+{name}`nisnevichToZariskiPushforwardBaseChangeIso` is the restriction along the inverse of
+{name}`Hom.opensToEtaleCompSmallEtaleBaseChangeIso`, from $`U \times_X Y` to $`f^{-1} U`. -/
 @[simp]
 theorem nisnevichToZariskiPushforwardBaseChangeIso_hom_app_hom_app
     (F : Sheaf (smallNisnevichTopology Y) A) (U : X.Opensᵒᵖ) :
@@ -293,9 +309,9 @@ theorem nisnevichToZariskiPushforwardBaseChangeIso_hom_app_hom_app
     Functor.sheafPushforwardContinuousComp_inv_app_hom_app]
   exact Category.comp_id _
 
-/-- On sections over an open `U` of `X`, the inverse of
-`nisnevichToZariskiPushforwardBaseChangeIso` is the restriction along
-`Hom.opensToEtaleCompSmallEtaleBaseChangeIso`, from `f⁻¹ U` to `U ×_X Y`. -/
+/-- On sections over an open {lean}`U` of {lean}`X`, the inverse of
+{name}`nisnevichToZariskiPushforwardBaseChangeIso` is the restriction along
+{name}`Hom.opensToEtaleCompSmallEtaleBaseChangeIso`, from $`f^{-1} U` to $`U \times_X Y`. -/
 @[simp]
 theorem nisnevichToZariskiPushforwardBaseChangeIso_inv_app_hom_app
     (F : Sheaf (smallNisnevichTopology Y) A) (U : X.Opensᵒᵖ) :
@@ -317,10 +333,11 @@ variable [HasWeakSheafify (smallNisnevichTopology X) A]
   [((Opens.map f.base).sheafPushforwardContinuous A (Opens.grothendieckTopology X)
     (Opens.grothendieckTopology Y)).IsRightAdjoint]
 
-/-- **`X_Nis → X_Zar` commutes with base change, inverse images.** For `f : Y ⟶ X`, the Zariski
-inverse image along `f` followed by the inverse image of `Y_Nis → Y_Zar` is the inverse image of
-`X_Nis → X_Zar` followed by the Nisnevich inverse image along `f`: the left adjoints of the two
-composites in `nisnevichToZariskiPushforwardBaseChangeIso` agree. -/
+/-- *$`X_{\text{Nis}} \to X_{\text{Zar}}` commutes with base change, inverse images.* For
+$`f : Y \longrightarrow X`, the Zariski inverse image along {lean}`f` followed by the inverse image
+of $`Y_{\text{Nis}} \to Y_{\text{Zar}}` is the inverse image of $`X_{\text{Nis}} \to X_{\text{Zar}}`
+followed by the Nisnevich inverse image along {lean}`f`: the left adjoints of the two composites in
+{name}`nisnevichToZariskiPushforwardBaseChangeIso` agree. -/
 noncomputable def nisnevichToZariskiPullbackBaseChangeIso :
     (Opens.map f.base).sheafPullback A (Opens.grothendieckTopology X)
         (Opens.grothendieckTopology Y) ⋙ nisnevichToZariskiPullback Y A ≅
@@ -330,9 +347,10 @@ noncomputable def nisnevichToZariskiPullbackBaseChangeIso :
     (((nisnevichToZariskiAdjunction X A).comp (f.smallNisnevichAdjunction A)).ofNatIsoRight
       (nisnevichToZariskiPushforwardBaseChangeIso f A))
 
-/-- `nisnevichToZariskiPullbackBaseChangeIso` is characterized by the units of the two composite
-adjunctions: it carries the unit through the Zariski site of `Y` to the unit through the small
-Nisnevich site of `X`, followed by `nisnevichToZariskiPushforwardBaseChangeIso`. -/
+/-- {name}`nisnevichToZariskiPullbackBaseChangeIso` is characterized by the units of the two
+composite adjunctions: it carries the unit through the Zariski site of {lean}`Y` to the unit through
+the small Nisnevich site of {lean}`X`, followed by
+{name}`nisnevichToZariskiPushforwardBaseChangeIso`. -/
 @[reassoc]
 theorem unit_nisnevichToZariskiPullbackBaseChangeIso_hom :
     (((Opens.map f.base).sheafAdjunctionContinuous A (Opens.grothendieckTopology X)

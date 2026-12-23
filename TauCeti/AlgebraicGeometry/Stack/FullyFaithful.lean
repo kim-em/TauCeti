@@ -10,49 +10,55 @@ public import TauCeti.AlgebraicGeometry.Stack.TwoFiberProduct
 public import TauCeti.AlgebraicGeometry.Stack.Yoneda
 public import TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct.Diagonal.Square
 public import TauCeti.CategoryTheory.Sites.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fiberwise fully faithful morphisms of stacks in groupoids
 
-A morphism `f : X ⟶ Y` of stacks in groupoids is *fiberwise fully faithful* if its component on
-the fibre over every scheme is a fully faithful functor. Monomorphisms of algebraic stacks are
-exactly the morphisms with this property (Stacks, Lemma 100.8.4), and this file proves the parts
-of that characterization which are statements about stacks in groupoids:
+A morphism $`f : X \longrightarrow Y` of stacks in groupoids is _fiberwise fully faithful_ if its
+component on the fibre over every scheme is a fully faithful functor. Monomorphisms of algebraic
+stacks are exactly the morphisms with this property (Stacks, Lemma 100.8.4), and this file proves
+the parts of that characterization which are statements about stacks in groupoids:
 
-* `f` is fiberwise fully faithful exactly when its relative diagonal `X ⟶ X ×_Y X` is a fiberwise
-  equivalence;
-* `f` is fiberwise fully faithful exactly when its base change `T ×_Y X ⟶ T` along every morphism
-  `h_T ⟶ Y` from the stack of a scheme is;
+* $`f` is fiberwise fully faithful exactly when its relative diagonal
+  $`X \longrightarrow X \times_Y X` is a fiberwise equivalence;
+* $`f` is fiberwise fully faithful exactly when its base change $`T \times_Y X \longrightarrow T`
+  along every morphism $`h_T \longrightarrow Y` from the stack of a scheme is;
 * a morphism of fppf sheaves is a monomorphism exactly when the induced morphism of stacks in
   setoids is fiberwise fully faithful.
 
 For a morphism whose base changes to schemes are stacks in setoids of fppf sheaves, such as a
 morphism representable by algebraic spaces, the last two statements reduce fiberwise full
-faithfulness to the base changes being monomorphisms of sheaves. Fiberwise fully faithful
-morphisms contain the fiberwise equivalences and are stable under composition and base change, and
+faithfulness to the base changes being monomorphisms of sheaves. Fiberwise fully faithful morphisms
+contain the fiberwise equivalences and are stable under composition and base change, and
 precomposition with a fiberwise equivalence does not change whether a morphism is fiberwise fully
 faithful. A fiberwise fully faithful morphism is injective on point sets: two field-valued objects
 whose images become isomorphic over a common field extension are already isomorphic there. For
-`f : X ⟶ X'` fiberwise fully faithful and any `g : X' ⟶ Y`, the square formed by the relative
-diagonals `X ⟶ X ×_Y X` and `X' ⟶ X' ×_Y X'` is 2-cartesian (Stacks, Lemma 100.8.6).
+$`f : X \longrightarrow X'` fiberwise fully faithful and any $`g : X' \longrightarrow Y`, the square
+formed by the relative diagonals $`X \longrightarrow X \times_Y X` and
+$`X' \longrightarrow X' \times_Y X'` is 2-cartesian (Stacks, Lemma 100.8.6).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseFullyFaithful`: the component over
-  every scheme is full and faithful.
-* `StackInGroupoids.Hom.isFiberwiseFullyFaithful_iff_isFiberwiseEquiv_diagonal`: `f` is
-  fiberwise fully faithful exactly when its relative diagonal is a fiberwise equivalence.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.twoFiberProduct.isFiberwiseFullyFaithful_fst`,
-  `TauCeti.AlgebraicGeometry.StackInGroupoids.twoFiberProduct.isFiberwiseFullyFaithful_snd` and
-  `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.isFiberwiseFullyFaithful_iff_forall_fst`:
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseFullyFaithful`: the component
+  over every scheme is full and faithful.
+* {forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.isFiberwiseFullyFaithful_iff_isFiberwiseEquiv_diagonal)}`StackInGroupoids.Hom.isFiberwiseFullyFaithful_iff_isFiberwiseEquiv_diagonal`:
+  $`f` is fiberwise fully faithful exactly when its relative diagonal is a fiberwise equivalence.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.twoFiberProduct.isFiberwiseFullyFaithful_fst`,
+  {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.twoFiberProduct.isFiberwiseFullyFaithful_snd`
+  and
+  {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.isFiberwiseFullyFaithful_iff_forall_fst`:
   fiberwise full faithfulness is stable under base change, and is checked on base changes along
   morphisms from the stacks of schemes.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.isFiberwiseFullyFaithful_ofSheafMap_iff`: for
-  a morphism `α` of fppf sheaves, `ofSheafMap α` is fiberwise fully faithful exactly when `α` is a
-  monomorphism.
-* `StackInGroupoids.Hom.IsFiberwiseFullyFaithful.isFiberwiseEquiv_diagonalSquareLift`: the square
-  of relative diagonals along a fiberwise fully faithful morphism is 2-cartesian.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseFullyFaithful.pointSetMap_injective`:
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.isFiberwiseFullyFaithful_ofSheafMap_iff`:
+  for a morphism $`\alpha` of fppf sheaves,
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseFullyFaithful)}`ofSheafMap α`
+  is fiberwise fully faithful exactly when $`\alpha` is a monomorphism.
+* {forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseFullyFaithful.isFiberwiseEquiv_diagonalSquareLift)}`StackInGroupoids.Hom.IsFiberwiseFullyFaithful.isFiberwiseEquiv_diagonalSquareLift`:
+  the square of relative diagonals along a fiberwise fully faithful morphism is 2-cartesian.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseFullyFaithful.pointSetMap_injective`:
   a fiberwise fully faithful morphism is injective on point sets.
 
 ## References
@@ -109,8 +115,8 @@ lemma IsFiberwiseFullyFaithful.comp {f : Hom X Y} {g : Hom Y Z} (hf : f.IsFiberw
   ⟨inferInstanceAs ((f.app (.mk (op T))).toFunctor ⋙ (g.app (.mk (op T))).toFunctor).Full,
     inferInstanceAs ((f.app (.mk (op T))).toFunctor ⋙ (g.app (.mk (op T))).toFunctor).Faithful⟩
 
-/-- Precomposition with a fiberwise equivalence `f` neither creates nor destroys fiberwise full
-faithfulness: `f ≫ g` is fiberwise fully faithful exactly when `g` is. -/
+/-- Precomposition with a fiberwise equivalence {lean}`f` neither creates nor destroys fiberwise
+full faithfulness: $`f \gg g` is fiberwise fully faithful exactly when {lean}`g` is. -/
 lemma IsFiberwiseEquiv.isFiberwiseFullyFaithful_vcomp_iff {f : Hom X Y} (hf : f.IsFiberwiseEquiv)
     (g : Hom Y Z) :
     IsFiberwiseFullyFaithful (Pseudofunctor.StrongTrans.vcomp f g) ↔
@@ -129,15 +135,15 @@ lemma IsFiberwiseEquiv.isFiberwiseFullyFaithful_vcomp_iff {f : Hom X Y} (hf : f.
   exact ⟨Functor.Full.of_iso (e.invFunIdAssoc _), Functor.Faithful.of_iso (e.invFunIdAssoc _)⟩
 
 /-- A morphism of stacks in groupoids is fiberwise fully faithful exactly when its relative
-diagonal `X ⟶ X ×_Y X` is a fiberwise equivalence (Stacks, Lemma 100.8.4). -/
+diagonal $`X \longrightarrow X \times_Y X` is a fiberwise equivalence (Stacks, Lemma 100.8.4). -/
 theorem isFiberwiseFullyFaithful_iff_isFiberwiseEquiv_diagonal (f : Hom X Y) :
     f.IsFiberwiseFullyFaithful ↔
       IsFiberwiseEquiv (Y := twoFiberProduct f f) (Stack.twoFiberProduct.diagonal.{u + 1, u} f) :=
   (forall_congr' fun _ ↦ (Stack.twoFiberProduct.isEquivalence_diagonal_app_iff f _).symm).trans
     (isFiberwiseEquiv_iff (Y := twoFiberProduct f f) _).symm
 
-/-- For a morphism `α` of fppf sheaves, the induced morphism of stacks in setoids is fiberwise
-fully faithful exactly when `α` is a monomorphism. -/
+/-- For a morphism {lean}`α` of fppf sheaves, the induced morphism of stacks in setoids is fiberwise
+fully faithful exactly when {lean}`α` is a monomorphism. -/
 theorem isFiberwiseFullyFaithful_ofSheafMap_iff {F G : Sheaf Scheme.fppfTopology.{u} (Type u)}
     (α : F ⟶ G) : (ofSheafMap α).IsFiberwiseFullyFaithful ↔ Mono α := by
   -- The components are faithful functors between discrete categories, which are full exactly
@@ -156,8 +162,8 @@ namespace twoFiberProduct
 
 variable {X Y Z : StackInGroupoids.{u}} (f : Hom X Z) (g : Hom Y Z)
 
-/-- **2-base change of a fiberwise fully faithful morphism.** The first projection of the 2-fibre
-product along a fiberwise fully faithful `g` is fiberwise fully faithful. -/
+/-- *2-base change of a fiberwise fully faithful morphism.* The first projection of the 2-fibre
+product along a fiberwise fully faithful {lean}`g` is fiberwise fully faithful. -/
 theorem isFiberwiseFullyFaithful_fst (hg : g.IsFiberwiseFullyFaithful) :
     Hom.IsFiberwiseFullyFaithful (X := twoFiberProduct f g)
       (Stack.twoFiberProduct.fst.{u + 1, u} f g) := fun T ↦
@@ -166,8 +172,8 @@ theorem isFiberwiseFullyFaithful_fst (hg : g.IsFiberwiseFullyFaithful) :
   ⟨Stack.twoFiberProduct.full_fst_app.{u + 1, u} f g (.mk (op T)),
     Stack.twoFiberProduct.faithful_fst_app.{u + 1, u} f g (.mk (op T))⟩
 
-/-- **2-base change of a fiberwise fully faithful morphism.** The second projection of the
-2-fibre product along a fiberwise fully faithful `f` is fiberwise fully faithful. -/
+/-- *2-base change of a fiberwise fully faithful morphism.* The second projection of the
+2-fibre product along a fiberwise fully faithful {lean}`f` is fiberwise fully faithful. -/
 theorem isFiberwiseFullyFaithful_snd (hf : f.IsFiberwiseFullyFaithful) :
     Hom.IsFiberwiseFullyFaithful (X := twoFiberProduct f g)
       (Stack.twoFiberProduct.snd.{u + 1, u} f g) := fun T ↦
@@ -183,7 +189,8 @@ namespace Hom
 variable {X Y : StackInGroupoids.{u}}
 
 /-- A morphism of stacks in groupoids is fiberwise fully faithful exactly when its base change
-`T ×_Y X ⟶ T` along every morphism `y : h_T ⟶ Y` from the stack of a scheme is. -/
+$`T \times_Y X \longrightarrow T` along every morphism $`y : h_T \longrightarrow Y` from the stack
+of a scheme is. -/
 theorem isFiberwiseFullyFaithful_iff_forall_fst (f : Hom X Y) :
     f.IsFiberwiseFullyFaithful ↔ ∀ ⦃T : Scheme.{u}⦄ (y : Hom (ofScheme T) Y),
       IsFiberwiseFullyFaithful (X := twoFiberProduct y f)
@@ -210,11 +217,11 @@ theorem isFiberwiseFullyFaithful_iff_forall_fst (f : Hom X Y) :
         (f.app (.mk (op T))).toFunctor).Faithful := (hπ x).2
     exact CategoricalPullback.map_injective_of_faithful_π₁ (hy x) hg
 
-/-- **The square of diagonals along a fiberwise fully faithful morphism is 2-cartesian.** For
-`f : X ⟶ X'` fiberwise fully faithful and any `g : X' ⟶ Y`, the morphism
-`X ⟶ X' ×_{X' ×_Y X'} (X ×_Y X)` induced by `f`, the relative diagonal of `f ≫ g` and the
-2-commutativity of the square of relative diagonals is a fiberwise equivalence (Stacks, Properties
-of Algebraic Stacks, Lemma 100.8.6). -/
+/-- *The square of diagonals along a fiberwise fully faithful morphism is 2-cartesian.* For
+$`f : X \longrightarrow X'` fiberwise fully faithful and any $`g : X' \longrightarrow Y`, the
+morphism $`X \longrightarrow X' \times_{X' \times_Y X'} (X \times_Y X)` induced by {lean}`f`, the
+relative diagonal of $`f \gg g` and the 2-commutativity of the square of relative diagonals is a
+fiberwise equivalence (Stacks, Properties of Algebraic Stacks, Lemma 100.8.6). -/
 theorem IsFiberwiseFullyFaithful.isFiberwiseEquiv_diagonalSquareLift {X' : StackInGroupoids.{u}}
     {f : Hom X X'} (hf : f.IsFiberwiseFullyFaithful) (g : Hom X' Y) :
     IsFiberwiseEquiv

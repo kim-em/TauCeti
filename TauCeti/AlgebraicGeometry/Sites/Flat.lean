@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Sites.MorphismProperty
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
 
+set_option doc.verso true
+
 /-!
 # Finite flat coverings of affine schemes
 

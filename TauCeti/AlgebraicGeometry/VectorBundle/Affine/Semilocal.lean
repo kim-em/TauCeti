@@ -12,36 +12,41 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.FixedRank
 public import TauCeti.AlgebraicGeometry.VectorBundle.ProjectionFormula
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Tensor
 import TauCeti.AlgebraicGeometry.Modules.Biprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector bundles on semilocal affine schemes are free
 
-A finitely generated flat module over a semilocal ring which has the same rank `n` at every
-maximal ideal is free of rank `n` (Mathlib's `Module.free_of_flat_of_finrank_eq`, Stacks 02M9).
-Through the equivalence `FiniteLocallyFreeSheaf.finiteProjectiveEquiv` between finitely generated
-projective modules and finite locally free sheaves on an affine scheme, a finite locally free sheaf
-of constant rank `n` on an affine scheme whose ring of global functions has finitely many maximal
-ideals is the free sheaf on `n` generators.
+A finitely generated flat module over a semilocal ring which has the same rank $`n` at every maximal
+ideal is free of rank $`n` (Mathlib's {name}`Module.free_of_flat_of_finrank_eq`, Stacks 02M9).
+Through the equivalence
+{name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finiteProjectiveEquiv)}`FiniteLocallyFreeSheaf.finiteProjectiveEquiv`
+between finitely generated projective modules and finite locally free sheaves on an affine scheme, a
+finite locally free sheaf of constant rank $`n` on an affine scheme whose ring of global functions
+has finitely many maximal ideals is the free sheaf on $`n` generators.
 
-This applies to every scheme finite over a field `k`: its ring of global functions is a
-finite-dimensional `k`-algebra, hence Artinian, hence semilocal. So on such a scheme, for instance
+This applies to every scheme finite over a field $`k`: its ring of global functions is a
+finite-dimensional $`k`-algebra, hence Artinian, hence semilocal. So on such a scheme, for instance
 on the closed subscheme cut out by an effective Cartier divisor on a curve, every vector bundle of
 constant rank is trivial. For schemes finite over a field this is the higher-rank analogue of the
 triviality of line bundles on discrete schemes
-(`TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_of_discreteTopology`).
+({name (scope := "TauCeti.AlgebraicGeometry.LineBundle.LocalRing")}`TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_of_discreteTopology`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.nonempty_iso_free_of_finite_maximalSpectrum`:
-  over a semilocal ring `R`, a finite locally free sheaf of constant rank `n` on `Spec R` is free on
-  `n` generators;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.nonempty_iso_free_of_isAffine`: the
-  same on an affine scheme with semilocal ring of global functions;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.nonempty_iso_free_of_isFinite`: on a
-  scheme finite over a field, every vector bundle of constant rank `r` is `𝒪^r`;
-* `AlgebraicGeometry.Scheme.Hom.tensorPushforwardIsoBiproduct`: for a morphism `f : Z ⟶ X` from
-  such an affine scheme `Z` and a vector bundle `E` of constant rank `r` on `X`,
-  `E ⊗ f_* G ≅ (f_* G)^{⊕r}` for every sheaf of modules `G` on `Z`, by the projection formula.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.nonempty_iso_free_of_finite_maximalSpectrum`:
+  over a semilocal ring $`R`, a finite locally free sheaf of constant rank $`n` on
+  $`\operatorname{Spec} R` is free on $`n` generators;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.nonempty_iso_free_of_isAffine`:
+  the same on an affine scheme with semilocal ring of global functions;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.nonempty_iso_free_of_isFinite`:
+  on a scheme finite over a field, every vector bundle of constant rank $`r` is $`\mathcal{O}^r`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.tensorPushforwardIsoBiproduct`: for a morphism
+  $`f : Z \longrightarrow X` from such an affine scheme $`Z` and a vector bundle $`E` of constant
+  rank $`r` on $`X`, $`E \otimes f_* G \cong (f_* G)^{\oplus r}` for every sheaf of modules $`G` on
+  $`Z`, by the projection formula.
 
 ## References
 
@@ -64,9 +69,9 @@ noncomputable section
 
 namespace FiniteLocallyFreeSheaf
 
-/-- **Vector bundles over a semilocal ring are free.** If `R` has finitely many maximal ideals,
-a finite locally free sheaf `E` on `Spec R` of rank `n` at every point is isomorphic to the free
-sheaf on `n` generators. -/
+/-- *Vector bundles over a semilocal ring are free.* If {lean}`R` has finitely many maximal ideals,
+a finite locally free sheaf {lean}`E` on {lean}`Spec R` of rank {lean}`n` at every point is
+isomorphic to the free sheaf on {lean}`n` generators. -/
 theorem nonempty_iso_free_of_finite_maximalSpectrum {R : CommRingCat.{u}}
     [Finite (MaximalSpectrum R)] (E : FiniteLocallyFreeSheaf (Spec R)) {n : ℕ}
     (hn : ∀ x, E.rank x = n) : Nonempty (E ≅ free (Spec R) (ULift.{u} (Fin n))) := by
@@ -91,9 +96,9 @@ namespace FixedRank
 
 variable {X : Scheme.{u}} {r : ℕ}
 
-/-- **Vector bundles on a semilocal affine scheme are free.** On an affine scheme `X` whose ring
+/-- *Vector bundles on a semilocal affine scheme are free.* On an affine scheme {lean}`X` whose ring
 of global functions has finitely many maximal ideals, every finite locally free sheaf of constant
-rank `r` is isomorphic to the free sheaf `𝒪_X^r`. -/
+rank {lean}`r` is isomorphic to the free sheaf $`\mathcal{O}_X^r`. -/
 theorem nonempty_iso_free_of_isAffine [IsAffine X] [Finite (MaximalSpectrum Γ(X, ⊤))]
     (E : FixedRank X r) : Nonempty (E ≅ free X r) := by
   let φ := X.isoSpec
@@ -108,9 +113,10 @@ theorem nonempty_iso_free_of_isAffine [IsAffine X] [Finite (MaximalSpectrum Γ(X
     (FiniteLocallyFreeSheaf.pullback φ.hom).mapIso e ≪≫
     FiniteLocallyFreeSheaf.pullbackFreeIso φ.hom _ ≪≫ eqToIso (free_obj X r).symm)⟩
 
-/-- **Vector bundles on a scheme finite over a field are free.** If `X` is finite over a field
-`k`, every finite locally free sheaf of constant rank `r` on `X` is isomorphic to `𝒪_X^r`: the
-ring of global functions of `X` is a finite-dimensional `k`-algebra, hence semilocal. -/
+/-- *Vector bundles on a scheme finite over a field are free.* If {lean}`X` is finite over a field
+{lean}`k`, every finite locally free sheaf of constant rank {lean}`r` on {lean}`X` is isomorphic to
+$`\mathcal{O}_X^r`: the ring of global functions of {lean}`X` is a finite-dimensional
+{lean}`k`-algebra, hence semilocal. -/
 theorem nonempty_iso_free_of_isFinite (k : Type u) [Field k] [X.Over (Spec (.of k))]
     [IsFinite (X ↘ Spec (.of k))] (E : FixedRank X r) : Nonempty (E ≅ free X r) := by
   have : IsAffine X := isAffine_of_isAffineHom (X ↘ Spec (.of k))
@@ -139,12 +145,13 @@ universe u
 
 variable {X Z : Scheme.{u}} (f : Z ⟶ X) [IsAffine Z] [Finite (MaximalSpectrum Γ(Z, ⊤))]
 
-/-- **Twisting a direct image from a semilocal affine scheme by a vector bundle.** Let `Z` be an
-affine scheme with finitely many closed points, `f : Z ⟶ X` a morphism and `E` a vector bundle of
-constant rank `r` on `X`. For every sheaf of modules `G` on `Z`, `E ⊗ f_* G ≅ (f_* G)^{⊕r}`,
-through the projection formula `E ⊗ f_* G ≅ f_* (f^* E ⊗ G)` and a chosen trivialization
-`f^* E ≅ 𝒪_Z^r` of the pullback of `E` to the semilocal scheme `Z`; the isomorphism depends on that
-choice. -/
+/-- *Twisting a direct image from a semilocal affine scheme by a vector bundle.* Let {lean}`Z` be an
+affine scheme with finitely many closed points, $`f : Z \longrightarrow X` a morphism and {lean}`E`
+a vector bundle of constant rank {lean}`r` on {lean}`X`. For every sheaf of modules {lean}`G` on
+{lean}`Z`, $`E \otimes f_* G \cong (f_* G)^{\oplus r}`, through the projection formula
+$`E \otimes f_* G \cong f_* (f^* E \otimes G)` and a chosen trivialization
+$`f^* E \cong \mathcal{O}_Z^r` of the pullback of {lean}`E` to the semilocal scheme {lean}`Z`; the
+isomorphism depends on that choice. -/
 noncomputable def tensorPushforwardIsoBiproduct {r : ℕ} (E : FiniteLocallyFreeSheaf.FixedRank X r)
     (G : Z.Modules) :
     E.obj.obj ⊗ (pushforward f).obj G ≅ ⨁ fun _ : Fin r ↦ (pushforward f).obj G :=

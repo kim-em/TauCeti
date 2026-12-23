@@ -7,35 +7,46 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.LinearSystem.Basic
 public import Mathlib.Order.Int.ConditionallyCompleteOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed and moving parts of systems of effective Weil divisors
 
-For a nonempty set `S` of effective Weil divisors, the **fixed part** `fixedPart S hS` is the
-greatest lower bound of its members (`isGLB_fixedPart`). Its coefficient at each point is the
-least coefficient of a member there (`isLeast_coeff_fixedPart`).
+For a nonempty set $`S` of effective Weil divisors, the *fixed part*
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.fixedPart)}`fixedPart` of $`S` and the
+nonemptiness proof $`hS` is the greatest lower bound of its members
+({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.isGLB_fixedPart)}`isGLB_fixedPart`). Its
+coefficient at each point is the least coefficient of a member there
+({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.isLeast_coeff_fixedPart)}`isLeast_coeff_fixedPart`).
 
-The **moving part** `movingPart S hS` is the system obtained by subtracting the fixed part from
-every member. It has no fixed part (`fixedPart_movingPart`). If `S` is nonempty, then for every
-coefficient index there is a member of the moving part whose coefficient at that index is zero.
-For Weil divisors on a scheme these indices are codimension-one points. Adding the fixed part
-back recovers `S` (`image_add_fixedPart_movingPart`).
+The *moving part* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.movingPart)}`movingPart`
+of $`S` and the nonemptiness proof $`hS` is the system obtained by subtracting the fixed part from
+every member. It has no fixed part
+({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.fixedPart_movingPart)}`fixedPart_movingPart`).
+If $`S` is nonempty, then for every coefficient index there is a member of the moving part whose
+coefficient at that index is zero. For Weil divisors on a scheme these indices are codimension-one
+points. Adding the fixed part back recovers $`S`
+({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.image_add_fixedPart_movingPart)}`image_add_fixedPart_movingPart`).
 
-For a complete linear system `|D|` of an order system, removing the fixed part `F` leaves the
-complete linear system `|D - F|` (`OrderSystem.movingPart_completeLinearSystem`). Thus
-`|D| = F + |D - F|` with `|D - F|` free of fixed components, which is the decomposition of a
+For a complete linear system $`|D|` of an order system, removing the fixed part $`F` leaves the
+complete linear system $`|D - F|`
+({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.movingPart_completeLinearSystem)}`OrderSystem.movingPart_completeLinearSystem`).
+Thus $`|D| = F + |D - F|` with $`|D - F|` free of fixed components, which is the decomposition of a
 linear system into its fixed and moving parts used to study base points of linear systems on
 surfaces.
 
-The empty system has fixed part `0` and empty moving part.
+The empty system has fixed part $`0` and empty moving part.
 
 ## References
 
-* P. Hacking, *583C Lecture notes*, §7.2.
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, §1 (fixed components of linear systems).
+* P. Hacking, _583C Lecture notes_, §7.2.
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, §1 (fixed components of linear systems).
 
-The definitions and proofs adapt `QPainleve/AlgebraicGeometry/WeilDivisor/LinearSystem/FixedPart`
-from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+The definitions and proofs adapt the file
+QPainleve/AlgebraicGeometry/WeilDivisor/LinearSystem/FixedPart.lean from
+[QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
 public section
@@ -56,9 +67,9 @@ private lemma sInf_image_coeff_nonneg (hS : ∀ D ∈ S, 0 ≤ D) (x : X) :
   · simp
   · exact le_csInf (hne.image _) fun _ ⟨E, hE, h⟩ ↦ h ▸ coeff_nonneg (hS E hE) x
 
-/-- The **fixed part** of a nonempty system `S` of effective Weil divisors is the greatest lower
-bound of its members (`isGLB_fixedPart`). Its coefficient at each point is the least coefficient
-of a member there. The fixed part of the empty system is `0`. -/
+/-- The *fixed part* of a nonempty system {lean}`S` of effective Weil divisors is the greatest lower
+bound of its members ({forward}`isGLB_fixedPart`). Its coefficient at each point is the least
+coefficient of a member there. The fixed part of the empty system is $`0`. -/
 def fixedPart (S : Set (WeilDivisor X)) (hS : ∀ D ∈ S, 0 ≤ D) : WeilDivisor X :=
   Finsupp.ofSupportFinite (fun x ↦ sInf ((fun D : WeilDivisor X ↦ coeff D x) '' S)) (by
     rcases S.eq_empty_or_nonempty with rfl | ⟨D, hD⟩
@@ -67,7 +78,8 @@ def fixedPart (S : Set (WeilDivisor X)) (hS : ∀ D ∈ S, 0 ≤ D) : WeilDiviso
     exact le_antisymm ((csInf_le (bddBelow_image_coeff hS x) ⟨D, hD, rfl⟩).trans_eq hDx)
       (sInf_image_coeff_nonneg hS x))
 
-/-- The coefficient of the fixed part is given by `sInf` of the coefficients of the members. -/
+/-- The coefficient of the fixed part is given by {name}`sInf` of the coefficients of the members.
+-/
 theorem coeff_fixedPart (hS : ∀ D ∈ S, 0 ≤ D) (x : X) :
     coeff (fixedPart S hS) x = sInf ((fun D : WeilDivisor X ↦ coeff D x) '' S) :=
   congrFun Finsupp.ofSupportFinite_coe x
@@ -128,7 +140,7 @@ theorem fixedPart_eq_zero_iff (hne : S.Nonempty) (hS : ∀ D ∈ S, 0 ≤ D) :
   · obtain ⟨D, hD, hDx⟩ := h x
     exact (fixedPart_le hS hD x).trans_eq hDx
 
-/-- The **moving part** of a system of effective Weil divisors: the system of divisors left by
+/-- The *moving part* of a system of effective Weil divisors: the system of divisors left by
 subtracting the fixed part from each member. -/
 def movingPart (S : Set (WeilDivisor X)) (hS : ∀ D ∈ S, 0 ≤ D) : Set (WeilDivisor X) :=
   (fun D ↦ D - fixedPart S hS) '' S
@@ -178,8 +190,8 @@ namespace OrderSystem
 
 variable {G : Type*} [AddCommGroup G] (P : OrderSystem X G)
 
-/-- Removing the fixed part `F` of a complete linear system `|D|` gives the complete linear system
-`|D - F|`. -/
+/-- Removing the fixed part $`F` of a complete linear system $`|D|` gives the complete linear system
+$`|D - F|`. -/
 theorem movingPart_completeLinearSystem (D : WeilDivisor X) :
     movingPart (P.completeLinearSystem D) (fun _ ↦ P.nonneg_of_mem_completeLinearSystem) =
       P.completeLinearSystem (D -

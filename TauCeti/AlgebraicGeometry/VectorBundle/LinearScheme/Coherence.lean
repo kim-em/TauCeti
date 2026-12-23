@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.LinearScheme.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent base change of linear spectra
 
-The base-change comparison for `linearSpec` respects identity morphisms and composition.
-Thus taking a linear spectrum before changing the base agrees with changing the base of its
-degree-one sheaf, independently of whether a change of base is performed in one or two steps.
-The equations retain the grading of the linear schemes.
+The base-change comparison for
+{forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentLinearScheme)}`linearSpec` respects
+identity morphisms and composition. Thus taking a linear spectrum before changing the base agrees
+with changing the base of its degree-one sheaf, independently of whether a change of base is
+performed in one or two steps. The equations retain the grading of the linear schemes.
 
 The comparisons are induced by the unit and counit of the linear-spectrum equivalence.
 Their coherence follows from naturality and the triangle identities of that equivalence.
@@ -21,7 +25,7 @@ Their coherence follows from naturality and the triangle identities of that equi
 ## References
 
 * The Stacks Project, Section 27.6, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.7.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.7.
 -/
 
 public section

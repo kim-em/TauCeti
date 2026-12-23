@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Sites.BigZariski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing morphisms out of a coproduct of schemes into a Zariski sheaf
 
-A presheaf `F` on schemes that is a sheaf for the big Zariski topology sends coproducts of schemes
-to products. Hence morphisms `a i : h_{U i} ⟶ F` from the functors of points of schemes `U i` glue
-to a morphism `h_{∐ U i} ⟶ F` restricting to each `a i`.
+A presheaf $`F` on schemes that is a sheaf for the big Zariski topology sends coproducts of schemes
+to products. Hence morphisms $`a i : h_{U i} \longrightarrow F` from the functors of points of
+schemes $`U i` glue to a morphism $`h_{\coprod U i} \longrightarrow F` restricting to each $`a i`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.existsUnique_uliftYoneda_sigma_desc`: morphisms `h_{U i} ⟶ F` to a
-  Zariski sheaf glue uniquely to a morphism `h_{∐ U i} ⟶ F`.
+* {forward}`TauCeti.AlgebraicGeometry.existsUnique_uliftYoneda_sigma_desc`: morphisms
+  $`h_{U i} \longrightarrow F` to a Zariski sheaf glue uniquely to a morphism
+  $`h_{\coprod U i} \longrightarrow F`.
 -/
 
 public section
@@ -30,8 +34,8 @@ open _root_.AlgebraicGeometry
 
 universe u v w
 
-/-- Morphisms `a i : h_{U i} ⟶ F` from schemes to a sheaf for the Zariski topology glue to a
-morphism `h_{∐ U i} ⟶ F` uniquely restricting to each `a i`. -/
+/-- Morphisms $`a i : h_{U i} \longrightarrow F` from schemes to a sheaf for the Zariski topology
+glue to a morphism $`h_{\coprod U i} \longrightarrow F` uniquely restricting to each $`a i`. -/
 theorem existsUnique_uliftYoneda_sigma_desc {F : Scheme.{u}ᵒᵖ ⥤ Type (max u w)}
     {ι : Type v} [Small.{u} ι] {U : ι → Scheme.{u}}
     (hF : Presieve.IsSheaf Scheme.zariskiTopology F)

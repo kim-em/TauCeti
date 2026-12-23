@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Sum.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.BasepointChange
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+
 /-!
 # Changing the base point in Abel-Jacobi divisor sums
 
@@ -16,17 +18,19 @@ This file combines the point-level base-point-change API for the abstract Abel-J
 with the divisor-level Abel-Jacobi sum.
 
 For an order system whose principal divisors have weighted degree zero, and two weight-one
-base points `x₀` and `y₀`, the divisor-level Abel-Jacobi sums satisfy
+base points $`x_0` and $`y_0`, the divisor-level Abel-Jacobi sums satisfy
 
-`AJ_{y₀}(D) = AJ_{x₀}(D) + deg(D) • ([x₀] - [y₀])`.
+$`\operatorname{AJ}_{y_0}(D) = \operatorname{AJ}_{x_0}(D) + \operatorname{deg}(D) \cdot ([x_0] - [y_0])`.
 
-Here `deg(D)` is the weighted degree for the chosen weight `w`. The unweighted specialization is the
-same formula with the ordinary degree. For the Abel maps `D ↦ 𝒪_X(D - d·x₀)` this says that changing
-the normalizing base point translates the degree-`d` Abel map by `d` times the class of
-`[x₀] - [y₀]`.
+Here $`\deg(D)` is the weighted degree for the chosen weight $`w`. The unweighted specialization is
+the same formula with the ordinary degree. For the Abel maps
+$`D \mapsto \mathcal{O}_X(D - d\cdot x_0)` this says that changing the normalizing base point
+translates the degree-$`d` Abel map by $`d` times the class of $`[x_0] - [y_0]`.
 
-No external mathematics is vendored; the proofs reuse Tau Ceti's `weightedAbelJacobiDivisorClass`,
-`weightedBasepointChangeClass`, and divisor-class API.
+No external mathematics is vendored; the proofs reuse Tau Ceti's
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedAbelJacobiDivisorClass`,
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedBasepointChangeClass`, and
+divisor-class API.
 -/
 
 public section
@@ -43,14 +47,14 @@ namespace OrderSystem
 
 variable (S : OrderSystem X G)
 
-/-! ### Weighted base-point change for divisor sums -/
+/-! ## Weighted base-point change for divisor sums -/
 
 /-- Changing the base point in the weighted Abel-Jacobi sum adds the weighted degree times the
 base-point-change class.
 
-Geometrically, for the residue-degree weight and rational base points `x₀`, `y₀`, this is the
-formal divisor-class identity
-`[D - deg(D)y₀] = [D - deg(D)x₀] + deg(D)[x₀ - y₀]` in `Pic⁰`. -/
+Geometrically, for the residue-degree weight and rational base points {lean}`x₀`, {lean}`y₀`, this
+is the formal divisor-class identity $`[D - \deg(D)y_0] = [D - \deg(D)x_0] + \deg(D)[x_0 - y_0]` in
+$`\operatorname{Pic}^0`. -/
 lemma weightedAbelJacobiDivisorClass_change_base (w : X → ℤ)
     (h : S.IsWeightedDegreeZero w) {x₀ y₀ : X} (hx₀ : w x₀ = 1) (hy₀ : w y₀ = 1)
     (D : WeilDivisor X) :
@@ -65,7 +69,7 @@ lemma weightedAbelJacobiDivisorClass_change_base (w : X → ℤ)
   rw [S.degreeCorrection_change_base w h x₀ y₀, weightedDegreeClass_divisorClass]
 
 /-- In the class group, the difference between weighted Abel-Jacobi divisor sums with two
-base points is the weighted degree times the class `[x₀] - [y₀]`. -/
+base points is the weighted degree times the class $`[x_0] - [y_0]`. -/
 lemma weightedAbelJacobiDivisorClass_sub_change_base_coe (w : X → ℤ)
     (h : S.IsWeightedDegreeZero w) {x₀ y₀ : X} (hx₀ : w x₀ = 1) (hy₀ : w y₀ = 1)
     (D : WeilDivisor X) : (S.weightedAbelJacobiDivisorClass w h hy₀ D : S.ClassGroup) -

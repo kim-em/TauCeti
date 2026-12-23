@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import TauCeti.AlgebraicGeometry.Fibers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special fibre as the fibre at the closed point
@@ -20,25 +23,26 @@ including its projection identities.
 The comparison lets statements about the special fibre be transported between its base-change
 presentation and the fibre over the closed point, while preserving both projections; in
 particular, the underlying set of the special fibre is the preimage of the closed point
-(`TauCeti.range_specialFiberι`).
+({forward}`TauCeti.range_specialFiberι`).
 
 Every point of the spectrum of a local domain of Krull dimension at most one, such as a discrete
 valuation ring, is its generic point or its closed point, which coincide when the ring is a field
-(`IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top`). Combined with the generic-point comparison of
-`TauCeti.AlgebraicGeometry.Fibers`, a property of morphisms invariant under isomorphism therefore
-holds on every fibre of a scheme over such a ring exactly when it holds on the generic and the
-special fibre (`TauCeti.forall_fiberToSpecResidueField_iff`). This turns
-fibrewise criteria, such as the one for nodal curves, into conditions on these two fibres. The same
-dichotomy identifies the image of `genericFiberι` over a non-field base with the complement of the
-special fibre (`TauCeti.range_genericFiberι_eq_setOf_ne_closedPoint`,
-`TauCeti.range_genericFiberι_of_isDiscreteValuationRing`), showing that any point outside the
-special fibre witnesses nonemptiness of the generic fibre
-(`AlgebraicGeometry.Scheme.Hom.nonempty_genericFiber_of_base_ne_closedPoint`).
+({name}`IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top`). Combined with the generic-point comparison
+of {module}`TauCeti.AlgebraicGeometry.Fibers`, a property of morphisms invariant under isomorphism
+therefore holds on every fibre of a scheme over such a ring exactly when it holds on the generic and
+the special fibre ({forward}`TauCeti.forall_fiberToSpecResidueField_iff`). This turns fibrewise
+criteria, such as the one for nodal curves, into conditions on these two fibres. The same dichotomy
+identifies the image of {forward_lean (ns := TauCeti)}`genericFiberι` over a non-field base with the
+complement of the special fibre ({forward}`TauCeti.range_genericFiberι_eq_setOf_ne_closedPoint`,
+{forward}`TauCeti.range_genericFiberι_of_isDiscreteValuationRing`), showing that any point outside
+the special fibre witnesses nonemptiness of the generic fibre
+({forward}`AlgebraicGeometry.Scheme.Hom.nonempty_genericFiber_of_base_ne_closedPoint`).
 
-For a local homomorphism `φ : R →+* R'` of local rings, the residue field map makes the square of
-spectra `Spec κ(R') ⟶ Spec R' ⟶ Spec R = Spec κ(R') ⟶ Spec κ(R) ⟶ Spec R` commute
-(`TauCeti.specMap_residue_comp_specMap`), so the special fibre over `R'` lies over the special fibre
-over `R`.
+For a local ring homomorphism $`\varphi : R \to R'` of local rings, the residue field map makes the
+square of spectra
+$`\operatorname{Spec} \kappa(R') \longrightarrow \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R = \operatorname{Spec} \kappa(R') \longrightarrow \operatorname{Spec} \kappa(R) \longrightarrow \operatorname{Spec} R`
+commute ({forward}`TauCeti.specMap_residue_comp_specMap`), so the special fibre over $`R'` lies over
+the special fibre over $`R`.
 -/
 
 public section
@@ -165,8 +169,8 @@ lemma specialFiberIsoFiberClosedPoint_inv_specialFiberι :
       ((Spec R).fromSpecResidueField (closedPoint R)))
 
 /-- The inverse closed-point fibre comparison preserves the maps to the residue-field
-spectrum. The structure morphism `(specialFiber R toBase).hom` is written in its simp normal
-form, the pullback projection given by `specialFiber_hom`. -/
+spectrum. The structure morphism {lean}`(specialFiber R toBase).hom` is written in its simp normal
+form, the pullback projection given by {name}`specialFiber_hom`. -/
 @[simp, reassoc]
 lemma specialFiberIsoFiberClosedPoint_inv_fiberToSpecResidueField :
     (specialFiberIsoFiberClosedPoint R toBase).inv ≫
@@ -180,8 +184,8 @@ lemma specialFiberIsoFiberClosedPoint_inv_fiberToSpecResidueField :
 
 end ClosedPoint
 
-/-- The special fibre of a scheme over a local ring is, as a set, the preimage of the closed
-point: the special fibre is isomorphic over `X` to Mathlib's fibre of `toBase` at the closed
+/-- The special fibre of a scheme over a local ring is, as a set, the preimage of the closed point:
+the special fibre is isomorphic over {lean}`X` to Mathlib's fibre of {lean}`toBase` at the closed
 point. -/
 theorem range_specialFiberι (R : Type u) [CommRing R] [IsLocalRing R]
     {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) :
@@ -212,10 +216,11 @@ variable {R : CommRingCat.{u}} [IsLocalRing R] [IsDomain R] [Ring.DimensionLEOne
 variable (K : Type u) [CommRing K] [Algebra R K] [IsFractionRing R K]
 variable {X : Scheme.{u}} (toBase : X ⟶ Spec R)
 
-/-- **Fibrewise properties over a local domain of dimension at most one.** A property of
-morphisms invariant under isomorphism holds for every fibre `X_y ⟶ Spec κ(y)` of a scheme over
-such a ring `R`, for instance a discrete valuation ring, exactly when it holds for the generic
-fibre over the fraction field and for the special fibre over the residue field. -/
+/-- *Fibrewise properties over a local domain of dimension at most one.* A property of morphisms
+invariant under isomorphism holds for every fibre
+$`X_y \longrightarrow \operatorname{Spec} \kappa(y)` of a scheme over such a ring {lean}`R`, for
+instance a discrete valuation ring, exactly when it holds for the generic fibre over the fraction
+field and for the special fibre over the residue field. -/
 theorem forall_fiberToSpecResidueField_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso] :
     (∀ y, P (toBase.fiberToSpecResidueField y)) ↔
       P (genericFiber R K toBase).hom ∧ P (specialFiber R toBase).hom := by
@@ -237,9 +242,9 @@ theorem forall_fiberToSpecResidueField_iff (P : MorphismProperty Scheme.{u}) [P.
 
 end DimensionLEOne
 
-/-- **The generic fibre is the complement of the special fibre.** Over a non-field local domain `R`
-of dimension at most one with fraction ring `K`, `Set.range (genericFiberι R K toBase)` is the
-complement of the special fibre. -/
+/-- *The generic fibre is the complement of the special fibre.* Over a non-field local domain
+{lean}`R` of dimension at most one with fraction ring {lean}`K`,
+{lean}`Set.range (genericFiberι R K toBase)` is the complement of the special fibre. -/
 theorem range_genericFiberι_eq_setOf_ne_closedPoint (R K : Type u) [CommRing R] [IsDomain R]
     [IsLocalRing R] [Ring.DimensionLEOne R] [CommRing K] [Algebra R K] [IsFractionRing R K]
     (hR : maximalIdeal R ≠ ⊥) {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) :
@@ -249,16 +254,17 @@ theorem range_genericFiberι_eq_setOf_ne_closedPoint (R K : Type u) [CommRing R]
   exact ⟨fun h hc ↦ hR (congrArg PrimeSpectrum.asIdeal (h.symm.trans hc)).symm, fun h ↦
     (IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top (toBase x)).resolve_right h⟩
 
-/-- Over a DVR `R` with fraction ring `K`, the range of `genericFiberι` is the complement of the
-special fibre. -/
+/-- Over a DVR {lean}`R` with fraction ring {lean}`K`, the range of {name}`genericFiberι` is the
+complement of the special fibre. -/
 theorem range_genericFiberι_of_isDiscreteValuationRing (R K : Type u) [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] [CommRing K] [Algebra R K] [IsFractionRing R K]
     {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) :
     Set.range (genericFiberι R K toBase) = {x : X | toBase x ≠ closedPoint R} :=
   range_genericFiberι_eq_setOf_ne_closedPoint R K (IsDiscreteValuationRing.not_a_field R) toBase
 
-/-- If a scheme over a local domain `R` of dimension at most one has a point outside the special
-fibre, then its generic fibre `X_K` over a fraction ring `K` of `R` is nonempty. -/
+/-- If a scheme over a local domain {lean}`R` of dimension at most one has a point outside the
+special fibre, then its generic fibre $`X_K` over a fraction ring {lean}`K` of {lean}`R` is
+nonempty. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.nonempty_genericFiber_of_base_ne_closedPoint
     {R : Type u} [CommRing R] [IsLocalRing R] [Ring.DimensionLEOne R] [IsDomain R]
     {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
@@ -270,9 +276,11 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.nonempty_genericFiber_of_base_ne_clo
     exact (IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top (toBase x)).resolve_right hx
   exact ⟨y⟩
 
-/-- For a local homomorphism `φ : R →+* R'` of local rings, `Spec κ(R') ⟶ Spec R' ⟶ Spec R` is
-`Spec κ(R') ⟶ Spec κ(R) ⟶ Spec R`: the special fibre over `R'` lies over the special fibre over
-`R`. -/
+/-- For a local homomorphism {lean}`φ : R →+* R'` of local rings,
+$`\operatorname{Spec} \kappa(R') \longrightarrow \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`
+is
+$`\operatorname{Spec} \kappa(R') \longrightarrow \operatorname{Spec} \kappa(R) \longrightarrow \operatorname{Spec} R`:
+the special fibre over {lean}`R'` lies over the special fibre over {lean}`R`. -/
 @[reassoc]
 theorem specMap_residue_comp_specMap {R R' : Type u} [CommRing R] [CommRing R'] [IsLocalRing R]
     [IsLocalRing R'] (φ : R →+* R') [IsLocalHom φ] :

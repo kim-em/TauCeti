@@ -10,39 +10,44 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.UniversallyInjective.Basic
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointwise criterion for elementary distinguished squares
 
-Let `j : U ⟶ X` be an open immersion and `p : V ⟶ X` an étale morphism. The pair is an elementary
-distinguished square (`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare`), that is,
-the base change of `p` to the reduced closed complement `Z` of `U` is an isomorphism, if and only
-if every point `x` of `X` outside `U` has exactly one preimage `v` under `p`, and `p` induces an
-isomorphism of residue fields at `v`
-(`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isIso_pullback_snd_iff`).
+Let $`j : U \longrightarrow X` be an open immersion and $`p : V \longrightarrow X` an étale
+morphism. The pair is an elementary distinguished square
+({name}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare`), that is, the base change
+of $`p` to the reduced closed complement $`Z` of $`U` is an isomorphism, if and only if every point
+$`x` of $`X` outside $`U` has exactly one preimage $`v` under $`p`, and $`p` induces an isomorphism
+of residue fields at $`v`
+({forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isIso_pullback_snd_iff`).
 
-Uniqueness among all preimages is essential: `X = Spec ℝ`, `U = ∅`, `V = Spec ℝ ⊔ Spec ℂ` has
-exactly one preimage with residue field `ℝ` and is not an elementary distinguished square. No
-finiteness of `p⁻¹(Z) ⟶ Z` is needed: the base change is étale, injective with trivial residue
-field extensions, hence universally injective
-(`AlgebraicGeometry.UniversallyInjective.of_injective_of_isIso_residueFieldMap`) and so an open
-immersion, and it is surjective.
+Uniqueness among all preimages is essential: $`X = \operatorname{Spec} \mathbb{R}`,
+$`U = \emptyset`, $`V = \operatorname{Spec} \mathbb{R} \sqcup \operatorname{Spec} \mathbb{C}` has
+exactly one preimage with residue field $`\mathbb{R}` and is not an elementary distinguished square.
+No finiteness of $`p^{-1}(Z) \longrightarrow Z` is needed: the base change is étale, injective with
+trivial residue field extensions, hence universally injective
+({name}`AlgebraicGeometry.UniversallyInjective.of_injective_of_isIso_residueFieldMap`) and so an
+open immersion, and it is surjective.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.ofPointwise`: the elementary
-  distinguished square of `j` and `p` under the pointwise hypotheses.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.ofPointwise`: the
+  elementary distinguished square of $`j` and $`p` under the pointwise hypotheses.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isIso_pullback_snd_iff`: the
-  pointwise criterion.
-* `TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.eq_of_p_eq`: over the complement
-  of `U`, the étale morphism of an elementary distinguished square is injective.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isIso_pullback_snd_iff`:
+  the pointwise criterion.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.eq_of_p_eq`: over the
+  complement of $`U`, the étale morphism of an elementary distinguished square is injective.
 
 ## References
 
-* F. Morel and V. Voevodsky, *𝔸¹-homotopy theory of schemes*, Publ. Math. IHÉS 90 (1999),
+* F. Morel and V. Voevodsky, _𝔸¹-homotopy theory of schemes_, Publ. Math. IHÉS 90 (1999),
   §3.1, Definition 1.3: the defining condition that the criterion here characterises.
 -/
 
@@ -63,11 +68,11 @@ section Pointwise
 variable {X U V : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) (p : V ⟶ X) [IsOpenImmersion j]
   [Etale p]
 
-/-- **The pointwise criterion**, sufficiency direction, for the defining condition of an
-elementary distinguished square (Morel–Voevodsky 1999, §3.1, Definition 1.3): for an open immersion
-`j` and an étale `p`, the base change of `p` to the reduced closed complement of `U` is an
-isomorphism if every point outside `U` has exactly one preimage under `p`, at which `p` induces an
-isomorphism of residue fields. -/
+/-- *The pointwise criterion*, sufficiency direction, for the defining condition of an elementary
+distinguished square (Morel–Voevodsky 1999, §3.1, Definition 1.3): for an open immersion {name}`j`
+and an étale {name}`p`, the base change of {name}`p` to the reduced closed complement of {name}`U`
+is an isomorphism if every point outside {name}`U` has exactly one preimage under {name}`p`, at
+which {name}`p` induces an isomorphism of residue fields. -/
 theorem isIso_pullback_snd_of_pointwise (h : ∀ x ∉ Set.range j, ∃! v, p v = x)
     (hres : ∀ v, p v ∉ Set.range j → IsIso (p.residueFieldMap v)) :
     IsIso (pullback.snd p
@@ -96,9 +101,9 @@ theorem isIso_pullback_snd_of_pointwise (h : ∀ x ∉ Set.range j, ∃! v, p v 
   have := UniversallyInjective.of_injective_of_isIso_residueFieldMap _ hinj hres'
   exact isIso_of_etale_of_universallyInjective_of_surjective _
 
-/-- The elementary distinguished square of an open immersion `j` and an étale `p` such that every
-point outside `U` has exactly one preimage under `p`, at which `p` induces an isomorphism of
-residue fields. -/
+/-- The elementary distinguished square of an open immersion {name}`j` and an étale {name}`p` such
+that every point outside {name}`U` has exactly one preimage under {name}`p`, at which {name}`p`
+induces an isomorphism of residue fields. -/
 @[expose]
 noncomputable def ofPointwise (h : ∀ x ∉ Set.range j, ∃! v, p v = x)
     (hres : ∀ v, p v ∉ Set.range j → IsIso (p.residueFieldMap v)) :
@@ -125,7 +130,7 @@ end Pointwise
 
 variable {X : AlgebraicGeometry.Scheme.{u}} (Q : ElementaryDistinguishedSquare X)
 
-/-- Over the complement of `U`, the étale morphism of an elementary distinguished square is
+/-- Over the complement of {name}`U`, the étale morphism of an elementary distinguished square is
 injective. -/
 theorem eq_of_p_eq {v₁ v₂ : Q.V} (h : Q.p v₁ = Q.p v₂) (hv : Q.p v₂ ∉ Set.range Q.j) :
     v₁ = v₂ := by
@@ -140,25 +145,25 @@ theorem eq_of_p_eq {v₁ v₂ : Q.V} (h : Q.p v₁ = Q.p v₂) (hv : Q.p v₂ �
       (hw₁'.trans hw₂'.symm)
   exact hw₁.symm.trans hw₂
 
-/-- Every point outside `U` has exactly one preimage under the étale morphism of an elementary
+/-- Every point outside {name}`U` has exactly one preimage under the étale morphism of an elementary
 distinguished square. -/
 theorem existsUnique_p_eq (x : X) (hx : x ∉ Set.range Q.j) : ∃! v, Q.p v = x := by
   obtain ⟨v, hv, -⟩ := Q.exists_isIso_residueFieldMap_p x hx
   exact ⟨v, hv, fun v' hv' ↦ Q.eq_of_p_eq (hv'.trans hv.symm) (hv ▸ hx)⟩
 
-/-- At every point over the complement of `U`, the étale morphism of an elementary distinguished
-square induces an isomorphism of residue fields. -/
+/-- At every point over the complement of {name}`U`, the étale morphism of an elementary
+distinguished square induces an isomorphism of residue fields. -/
 theorem isIso_residueFieldMap_p (v : Q.V) (hv : Q.p v ∉ Set.range Q.j) :
     IsIso (Q.p.residueFieldMap v) := by
   obtain ⟨v', hv', hiso⟩ := Q.exists_isIso_residueFieldMap_p _ hv
   obtain rfl := Q.eq_of_p_eq hv' (hv' ▸ hv)
   exact hiso
 
-/-- **The pointwise criterion**, characterising the defining condition of an elementary
-distinguished square (Morel–Voevodsky 1999, §3.1, Definition 1.3): for an open immersion `j` and an
-étale `p`, the base change of `p` to the reduced closed complement of `U` is an isomorphism if and
-only if every point outside `U` has exactly one preimage under `p`, and `p`
-induces an isomorphism of residue fields at it. -/
+/-- *The pointwise criterion*, characterising the defining condition of an elementary distinguished
+square (Morel–Voevodsky 1999, §3.1, Definition 1.3): for an open immersion {name}`j` and an étale
+{name}`p`, the base change of {name}`p` to the reduced closed complement of {name}`U` is an
+isomorphism if and only if every point outside {name}`U` has exactly one preimage under {name}`p`,
+and {name}`p` induces an isomorphism of residue fields at it. -/
 theorem isIso_pullback_snd_iff {U V : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) (p : V ⟶ X)
     [IsOpenImmersion j] [Etale p] :
     IsIso (pullback.snd p

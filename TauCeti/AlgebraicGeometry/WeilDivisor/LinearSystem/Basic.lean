@@ -6,37 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete linear systems of Weil divisors
 
-This file adds the **complete linear system** `|D|` of a Weil divisor, on top of the formal Weil
-divisor group (`TauCeti.AlgebraicGeometry.WeilDivisor.Basic`) and the principal divisors and divisor
-class group of an order system (`TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic`).
+This file adds the *complete linear system* $`|D|` of a Weil divisor, on top of the formal Weil
+divisor group ({module}`TauCeti.AlgebraicGeometry.WeilDivisor.Basic`) and the principal divisors and
+divisor class group of an order system
+({module}`TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic`).
 
-For an `OrderSystem S` on a type of points `X`, the complete linear system of a divisor `D` is
-the set of *effective* divisors linearly equivalent to `D`:
+For an {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`OrderSystem S` on a
+type of points $`X`, the complete linear system of a divisor $`D` is the set of _effective_ divisors
+linearly equivalent to $`D`:
 
-`|D| = { E | E effective and E ∼ D }`.
+$`|D| = \{ E \mid E \text{ effective and } E \sim D \}`.
 
-Classically `|D|` is the set of effective divisors of the form `D + div f` for a rational function
-`f` with `D + div f ≥ 0`; its members are the effective divisors in the linear equivalence class of
-`D`, and the associated projective space is `ℙ(L(D))` for the Riemann–Roch space `L(D)`. The
-vector-space structure of `L(D)` needs coherent cohomology, so it is not built here; this file
-supplies the set `|D|`, its description in terms of principal divisors, and the facts that make it
-well behaved: it depends only on the divisor class of `D`, every member shares the class and hence —
-when principal divisors have weighted degree zero — the weighted degree of `D`, a divisor of
-negative weighted degree has empty linear system, and a weighted-degree-zero divisor has only the
-zero effective representative.
+Classically $`|D|` is the set of effective divisors of the form $`D + \operatorname{div}(f)` for a
+rational function $`f` with $`D + \operatorname{div}(f) \ge 0`; its members are the effective
+divisors in the linear equivalence class of $`D`, and the associated projective space is
+$`\mathbb{P}(L(D))` for the Riemann–Roch space $`L(D)`. The vector-space structure of $`L(D)` needs
+coherent cohomology, so it is not built here; this file supplies the set $`|D|`, its description in
+terms of principal divisors, and the facts that make it well behaved: it depends only on the divisor
+class of $`D`, every member shares the class and hence — when principal divisors have weighted
+degree zero — the weighted degree of $`D`, a divisor of negative weighted degree has empty linear
+system, and a weighted-degree-zero divisor has only the zero effective representative.
 
-Those facts are stated at the weighted level, for a weight `w : X → ℤ`, and are not restated for
-the unweighted `degree`. The unweighted statements are the constant weight `w = fun _ => 1`, where
-`weightedDegree_one_eq_degree` — a `simp` lemma — identifies `weightedDegree (fun _ => 1)` with
-`degree`, so a `degree`-shaped goal is reached from the weighted lemma by supplying that weight and
-normalising with it.
+Those facts are stated at the weighted level, for a weight $`w : X \to \mathbb{Z}`, and are not
+restated for the unweighted
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`degree`. The unweighted
+statements are the constant weight {forward_lean}`w = fun _ => 1`, where
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.weightedDegree_one_eq_degree)}`weightedDegree_one_eq_degree`
+— a {tactic}`simp` lemma — identifies
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`weightedDegree (fun _ => 1)`
+with {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`degree`, so a
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`degree`-shaped goal is
+reached from the weighted lemma by supplying that weight and normalising with it.
 
-This file reuses Tau Ceti's `WeilDivisor` and `OrderSystem` API and Mathlib's `Set` and
-quotient-group machinery; no external mathematics is vendored.
+This file reuses Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`WeilDivisor` and
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`OrderSystem` API and
+Mathlib's {name}`Set` and quotient-group machinery; no external mathematics is vendored.
 -/
 
 public section
@@ -51,11 +63,12 @@ namespace OrderSystem
 
 variable {X G : Type*} [AddCommGroup G] (S : OrderSystem X G)
 
-/-- The **complete linear system** `|D|` of a Weil divisor `D` with respect to an order system
-`S`: the set of effective divisors linearly equivalent to `D`.
+/-- The *complete linear system* $`|D|` of a Weil divisor {lean}`D` with respect to an order system
+{lean}`S`: the set of effective divisors linearly equivalent to {lean}`D`.
 
-Classically these are the divisors `D + div f` for a rational function `f` with `D + div f`
-effective; see `mem_completeLinearSystem_iff_exists_principalDivisor`. -/
+Classically these are the divisors $`D + \operatorname{div}(f)` for a rational function $`f` with
+$`D + \operatorname{div}(f)` effective; see
+{forward}`mem_completeLinearSystem_iff_exists_principalDivisor`. -/
 def completeLinearSystem (D : WeilDivisor X) : Set (WeilDivisor X) :=
   {E | 0 ≤ E ∧ S.LinearlyEquivalent D E}
 
@@ -77,20 +90,20 @@ lemma self_mem_completeLinearSystem {D : WeilDivisor X} (hD : 0 ≤ D) :
     D ∈ S.completeLinearSystem D :=
   ⟨hD, LinearlyEquivalent.refl S D⟩
 
-/-- Membership in the complete linear system in terms of the divisor class: `|D|` consists of
-the effective divisors whose class equals that of `D`. -/
+/-- Membership in the complete linear system in terms of the divisor class: $`|D|` consists of
+the effective divisors whose class equals that of {lean}`D`. -/
 lemma mem_completeLinearSystem_iff_divisorClass {D E : WeilDivisor X} :
     E ∈ S.completeLinearSystem D ↔ 0 ≤ E ∧ S.divisorClass D = S.divisorClass E := by
   rw [mem_completeLinearSystem]
   exact and_congr_right fun _ => S.divisorClass_eq_iff.symm
 
-/-- Every member of `|D|` has the same divisor class as `D`. -/
+/-- Every member of $`|D|` has the same divisor class as {lean}`D`. -/
 lemma divisorClass_eq_of_mem_completeLinearSystem {D E : WeilDivisor X}
     (hE : E ∈ S.completeLinearSystem D) : S.divisorClass E = S.divisorClass D :=
   ((S.mem_completeLinearSystem_iff_divisorClass.mp hE).2).symm
 
-/-- The classical description of the complete linear system: its members are exactly the
-effective divisors `D + div g` obtained from `D` by adding a principal divisor. -/
+/-- The classical description of the complete linear system: its members are exactly the effective
+divisors $`D + \operatorname{div}(g)` obtained from {lean}`D` by adding a principal divisor. -/
 lemma mem_completeLinearSystem_iff_exists_principalDivisor {D E : WeilDivisor X} :
     E ∈ S.completeLinearSystem D ↔ 0 ≤ E ∧ ∃ g, E = D + S.principalDivisor g := by
   rw [mem_completeLinearSystem]
@@ -125,14 +138,14 @@ lemma mem_completeLinearSystem_zero {E : WeilDivisor X} :
   rw [mem_completeLinearSystem_iff_exists_principalDivisor]
   simp
 
-/-! ### Degree along a complete linear system
+/-! ## Degree along a complete linear system
 
 When principal divisors have weighted degree zero (the geometric fact that a rational function
 has as many zeros as poles, counted with residue-field degrees), the weighted degree is
 constant on a complete linear system, so a negative-degree divisor has none. -/
 
-/-- When principal divisors have weighted degree zero, every member of `|D|` has the same
-weighted degree as `D`. -/
+/-- When principal divisors have weighted degree zero, every member of $`|D|` has the same
+weighted degree as {lean}`D`. -/
 lemma weightedDegree_eq_of_mem_completeLinearSystem {w : X → ℤ} (h : S.IsWeightedDegreeZero w)
     {D E : WeilDivisor X} (hE : E ∈ S.completeLinearSystem D) :
     weightedDegree w E = weightedDegree w D := by
@@ -198,7 +211,7 @@ lemma nonempty_completeLinearSystem_iff_divisorClass_eq_zero_of_weightedDegree_z
       hw h hD).mpr ⟨rfl, hclass⟩
 
 /-- With positive weights and weighted-degree-zero principal divisors, the complete linear system
-of `D` is `{0}` exactly when its divisor class is zero. -/
+of {lean}`D` is {lean}`({0} : Set (WeilDivisor X))` exactly when its divisor class is zero. -/
 lemma completeLinearSystem_eq_singleton_zero_iff_divisorClass_eq_zero_of_isWeightedDegreeZero
     {w : X → ℤ} (hw : ∀ x, 0 < w x) (h : S.IsWeightedDegreeZero w) {D : WeilDivisor X} :
     S.completeLinearSystem D = {0} ↔ S.divisorClass D = 0 := by
@@ -219,7 +232,7 @@ lemma completeLinearSystem_eq_singleton_zero_iff_divisorClass_eq_zero_of_isWeigh
       exact (S.mem_completeLinearSystem_iff_eq_zero_and_divisorClass_eq_zero_of_weightedDegree_zero
         hw h hD).mpr ⟨rfl, hclass⟩
 
-/-- A complete linear system is nonempty exactly when the divisor class of `D` contains an
+/-- A complete linear system is nonempty exactly when the divisor class of {lean}`D` contains an
 effective divisor. -/
 lemma nonempty_completeLinearSystem_iff {D : WeilDivisor X} : (S.completeLinearSystem D).Nonempty ↔
       ∃ E, 0 ≤ E ∧ S.divisorClass E = S.divisorClass D := by

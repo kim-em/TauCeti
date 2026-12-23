@@ -11,44 +11,54 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 public import TauCeti.AlgebraicGeometry.Stack.OfSheaf
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.LiftingProblem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DVR lifting after extension for morphisms of stacks in groupoids
 
-The existence part of the valuative criterion for a morphism `f : X ⟶ Y` of stacks in groupoids
-cannot ask for lifts over a discrete valuation ring `R` itself: a nontrivial `ℤ/2`-torsor over
-the fraction field `K` of `ℂ[[t]]` does not extend over `ℂ[[t]]`, although `B(ℤ/2)` is proper over
-`ℂ`. It asks instead for lifts after an extension of the generic point. Given a DVR `R` with
-fraction field `K` and a lifting problem `P` for `f` along `Spec K ⟶ Spec R` (an object `x` of `X`
-over `Spec K`, an object `y` of `Y` over `Spec R`, and an identification of the two images in `Y`
-over `Spec K`), we ask for a field extension `K'` of `K` and a valuation ring `R' ⊆ K'` dominating
-`R`, such that the pullback of `P` along `Spec R' ⟶ Spec R` has a lift in the sense of
-`CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift`: an object `a` of `X` over
-`Spec R'` with isomorphisms `a|_{Spec K'} ≅ x|_{Spec K'}` and `y|_{Spec R'} ≅ f a` compatible
-with the given identification (a nonempty category of dotted arrows, Stacks, Definition 0CLA). This
-is the lifting hypothesis of the Noetherian valuative criterion for properness of morphisms of
-algebraic stacks (Stacks, Lemma 0CQM, with test diagrams through the identity of `X`).
+The existence part of the valuative criterion for a morphism $`f : X \longrightarrow Y` of stacks in
+groupoids cannot ask for lifts over a discrete valuation ring $`R` itself: a nontrivial
+$`\mathbb{Z}/2`-torsor over the fraction field $`K` of $`\mathbb{C}[[t]]` does not extend over
+$`\mathbb{C}[[t]]`, although $`B(\mathbb{Z}/2)` is proper over $`\mathbb{C}`. It asks instead for
+lifts after an extension of the generic point. Given a DVR $`R` with fraction field $`K` and a
+lifting problem $`P` for $`f` along $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} R`
+(an object $`x` of $`X` over $`\operatorname{Spec} K`, an object $`y` of $`Y` over
+$`\operatorname{Spec} R`, and an identification of the two images in $`Y` over
+$`\operatorname{Spec} K`), we ask for a field extension $`K'` of $`K` and a valuation ring
+$`R' \subseteq K'` dominating $`R`, such that the pullback of $`P` along
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R` has a lift in the sense of
+{name}`CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift`: an object $`a` of $`X` over
+$`\operatorname{Spec} R'` with isomorphisms
+$`a|_{\operatorname{Spec} K'} \cong x|_{\operatorname{Spec} K'}` and
+$`y|_{\operatorname{Spec} R'} \cong f a` compatible with the given identification (a nonempty
+category of dotted arrows, Stacks, Definition 0CLA). This is the lifting hypothesis of the
+Noetherian valuative criterion for properness of morphisms of algebraic stacks (Stacks, Lemma 0CQM,
+with test diagrams through the identity of $`X`).
 
-The ring `R'` need not be a discrete valuation ring and the extension `K'/K` need not be finite.
-A morphism has this property as soon as every such lifting problem has a lift over `R` itself
-(`StackInGroupoids.Hom.DVRLiftingAfterExtension.of_nonempty_lift`); for instance every morphism
-which is an equivalence over every scheme has it
-(`StackInGroupoids.Hom.IsFiberwiseEquiv.dvrLiftingAfterExtension`). So does the morphism of stacks
-in setoids induced by a morphism of schemes satisfying the existence part of Mathlib's valuative
-criterion, for instance a universally closed or proper one such as a closed immersion
-(`StackInGroupoids.Hom.dvrLiftingAfterExtension_ofSheafMap_yoneda_map`): there a lifting problem
-is a commutative square of schemes and a lift is a dotted arrow.
+The ring $`R'` need not be a discrete valuation ring and the extension $`K'/K` need not be finite. A
+morphism has this property as soon as every such lifting problem has a lift over $`R` itself
+({forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.DVRLiftingAfterExtension.of_nonempty_lift)}`StackInGroupoids.Hom.DVRLiftingAfterExtension.of_nonempty_lift`);
+for instance every morphism which is an equivalence over every scheme has it
+({forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseEquiv.dvrLiftingAfterExtension)}`StackInGroupoids.Hom.IsFiberwiseEquiv.dvrLiftingAfterExtension`).
+So does the morphism of stacks in setoids induced by a morphism of schemes satisfying the existence
+part of Mathlib's valuative criterion, for instance a universally closed or proper one such as a
+closed immersion
+({forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.dvrLiftingAfterExtension_ofSheafMap_yoneda_map)}`StackInGroupoids.Hom.dvrLiftingAfterExtension_ofSheafMap_yoneda_map`):
+there a lifting problem is a commutative square of schemes and a lift is a dotted arrow.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.DVRLiftingAfterExtension`: every lifting
-  problem along `Spec K ⟶ Spec R`, for a DVR `R` with fraction field `K`, has a lift after
-  extending `K` and replacing `R` by a dominating valuation ring.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.DVRLiftingAfterExtension.of_nonempty_lift`:
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.DVRLiftingAfterExtension`: every lifting
+  problem along $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} R`, for a DVR $`R` with
+  fraction field $`K`, has a lift after extending $`K` and replacing $`R` by a dominating valuation
+  ring.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.DVRLiftingAfterExtension.of_nonempty_lift`:
   lifts without extension suffice.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.dvrLiftingAfterExtension_ofSheafMap_yoneda_map`:
-  a morphism of schemes satisfying the existence part of the valuative criterion induces a
-  morphism of stacks with DVR lifting after extension.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.dvrLiftingAfterExtension_ofSheafMap_yoneda_map`:
+  a morphism of schemes satisfying the existence part of the valuative criterion induces a morphism
+  of stacks with DVR lifting after extension.
 
 ## References
 
@@ -71,12 +81,14 @@ namespace StackInGroupoids.Hom
 
 variable {X Y : StackInGroupoids.{u}}
 
-/-- A morphism `f : X ⟶ Y` of stacks in groupoids has DVR lifting after extension if for every
-discrete valuation ring `R` with fraction field `K` and every lifting problem `P` for `f` along
-`Spec K ⟶ Spec R`, there are a field extension `K'` of `K`, a valuation ring `R'` of `K'` and a
-local ring map `φ : R →+* R'` compatible with `R → K → K'` (so `R'` dominates `R`), such that the
-pullback of `P` along `Spec R' ⟶ Spec R` has a lift. The extension `K'/K` need not be finite
-and `R'` need not be a discrete valuation ring (compare the hypothesis of Stacks, Lemma 0CQM). -/
+/-- A morphism $`f : X \longrightarrow Y` of stacks in groupoids has DVR lifting after extension if
+for every discrete valuation ring $`R` with fraction field $`K` and every lifting problem $`P` for
+{lean}`f` along $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} R`, there are a field
+extension $`K'` of $`K`, a valuation ring $`R'` of $`K'` and a local ring map $`\varphi`, a ring
+homomorphism from $`R` to $`R'`, compatible with $`R \to K \to K'` (so $`R'` dominates $`R`), such
+that the pullback of $`P` along $`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R` has
+a lift. The extension $`K'/K` need not be finite and $`R'` need not be a discrete valuation ring
+(compare the hypothesis of Stacks, Lemma 0CQM). -/
 def DVRLiftingAfterExtension (f : X.Hom Y) : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (K : Type u) [Field K]
     [Algebra R K] [IsFractionRing R K]
@@ -95,9 +107,10 @@ lemma dvrLiftingAfterExtension_iff (f : X.Hom Y) :
           IsLocalHom φ ∧ Nonempty (P.pullback (commSq_SpecMap_ofHom hφ)).Lift :=
   Iff.rfl
 
-/-- If every lifting problem for `f` along `Spec K ⟶ Spec R`, for a DVR `R` with fraction field
-`K`, has a lift over `R` itself, then `f` has DVR lifting after extension: take `K' = K` and for
-`R'` the image of `R` in `K`. -/
+/-- If every lifting problem for {lean}`f` along
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} R`, for a DVR {lean}`R` with fraction
+field {lean}`K`, has a lift over {lean}`R` itself, then {lean}`f` has DVR lifting after extension:
+take $`K' = K` and for $`R'` the image of {lean}`R` in {lean}`K`. -/
 lemma DVRLiftingAfterExtension.of_nonempty_lift {f : X.Hom Y}
     (h : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (K : Type u)
       [Field K] [Algebra R K] [IsFractionRing R K]
@@ -125,10 +138,11 @@ lemma dvrLiftingAfterExtension_id (X : StackInGroupoids.{u}) :
   (isFiberwiseEquiv_id X).dvrLiftingAfterExtension
 
 attribute [local instance] uliftCategory in
-/-- A morphism of schemes `f : X ⟶ Y` satisfying the existence part of the valuative criterion
-induces a morphism of the stacks in setoids of their functors of points with DVR lifting after
-extension, without needing to extend: a lifting problem is a commutative square
-`Spec K ⟶ X`, `Spec R ⟶ Y`, and a lift of it is a dotted arrow `Spec R ⟶ X`. -/
+/-- A morphism of schemes $`f : X \longrightarrow Y` satisfying the existence part of the valuative
+criterion induces a morphism of the stacks in setoids of their functors of points with DVR lifting
+after extension, without needing to extend: a lifting problem is a commutative square
+$`\operatorname{Spec} K \longrightarrow X`, $`\operatorname{Spec} R \longrightarrow Y`, and a lift
+of it is a dotted arrow $`\operatorname{Spec} R \longrightarrow X`. -/
 lemma dvrLiftingAfterExtension_ofSheafMap_yoneda_map {X Y : Scheme.{u}} {f : X ⟶ Y}
     (hf : ValuativeCriterion.Existence f) :
     (ofSheafMap (Scheme.fppfTopology.yoneda.map f)).DVRLiftingAfterExtension := by

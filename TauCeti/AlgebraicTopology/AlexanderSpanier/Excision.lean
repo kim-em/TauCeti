@@ -11,62 +11,70 @@ public import TauCeti.AlgebraicTopology.AlexanderSpanier.Relative
 import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
 import TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy
 import TauCeti.Topology.UniformSpace.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excision in Alexander–Spanier cohomology
 
-Let `A` and `B` be subsets of a topological space `X`. The inclusion `B → X` is a map of pairs
-`(B, B ∩ A) → (X, A)`, so it restricts relative Alexander–Spanier cochains of `(X, A)` to relative
-cochains of `(B, B ∩ A)`. This is the **excision map**
-`C^*(X, A; M) ⟶ C^*(B, B ∩ A; M)` (`TauCeti.AlexanderSpanier.excisionMap`); in this file the
-subset `B ∩ A` of `B` is written `B ↓∩ A`.
+Let $`A` and $`B` be subsets of a topological space $`X`. The inclusion $`B \to X` is a map of pairs
+$`(B, B \cap A) \to (X, A)`, so it restricts relative Alexander–Spanier cochains of $`(X, A)` to
+relative cochains of $`(B, B \cap A)`. This is the *excision map*
+$`C^*(X, A; M) \to C^*(B, B \cap A; M)` ({forward}`TauCeti.AlexanderSpanier.excisionMap`); in this
+file the subset $`B \cap A` of $`B` is written $`B \downarrow\cap A`.
 
-The excision map is an isomorphism of cochain complexes when `B ∩ A` is closed in `B` and the
-interiors of `A` and `B` cover `X` (`TauCeti.AlexanderSpanier.isIso_excisionMap`); this holds in
-particular when `A` is closed. It therefore induces isomorphisms `H^n(X, A; M) ≅ H^n(B, B ∩ A; M)`
-of relative Alexander–Spanier cohomology (`TauCeti.AlexanderSpanier.excisionIso`). The two halves
-hold separately, each under one of the two hypotheses.
+The excision map is an isomorphism of cochain complexes when $`B \cap A` is closed in $`B` and the
+interiors of $`A` and $`B` cover $`X` ({forward}`TauCeti.AlexanderSpanier.isIso_excisionMap`); this
+holds in particular when $`A` is closed. It therefore induces isomorphisms
+$`H^n(X, A; M) \cong H^n(B, B \cap A; M)` of relative Alexander–Spanier cohomology
+({forward}`TauCeti.AlexanderSpanier.excisionIso`). The two halves hold separately, each under one of
+the two hypotheses.
 
-* It is injective in every degree as soon as `interior A ∪ interior B = X`
-  (`TauCeti.AlexanderSpanier.excisionMap_f_injective`). A function `φ` on `X^{n+1}` whose
-  restrictions to `A^{n+1}` and to `B^{n+1}` are locally zero is locally zero, since every point of
-  `X` has `A` or `B` as a neighbourhood and being locally zero is a local property
-  (`TauCeti.AlexanderSpanier.isLocallyZero_of_forall_nhds`).
-* It is surjective in every degree as soon as `B ∩ A` is closed in `B`
-  (`TauCeti.AlexanderSpanier.excisionMap_f_surjective`). If `ψ` is a function on `B^{n+1}` whose
-  restriction to `(B ∩ A)^{n+1}` is locally zero, then the function on `X^{n+1}` equal to `ψ` on the
-  tuples of points of `B` that are not all in `A`, and to `0` elsewhere, vanishes on `A^{n+1}` and
-  differs from `ψ` on `B^{n+1}` only on `(B ∩ A)^{n+1}`. Near a point of `B ∩ A` that difference is
-  zero on small tuples because `ψ` is locally zero there, and a point of `B` outside `A` has a
-  neighbourhood in `B` that misses `B ∩ A`.
+* It is injective in every degree as soon as
+  $`\operatorname{interior}(A) \cup \operatorname{interior}(B) = X`
+  ({forward}`TauCeti.AlexanderSpanier.excisionMap_f_injective`). A function $`\varphi` on $`X^{n+1}`
+  whose restrictions to $`A^{n+1}` and to $`B^{n+1}` are locally zero is locally zero, since every
+  point of $`X` has $`A` or $`B` as a neighbourhood and being locally zero is a local property
+  ({name}`TauCeti.AlexanderSpanier.isLocallyZero_of_forall_nhds`).
+* It is surjective in every degree as soon as $`B \cap A` is closed in $`B`
+  ({forward}`TauCeti.AlexanderSpanier.excisionMap_f_surjective`). If $`\psi` is a function on
+  $`B^{n+1}` whose restriction to $`(B \cap A)^{n+1}` is locally zero, then the function on
+  $`X^{n+1}` equal to $`\psi` on the tuples of points of $`B` that are not all in $`A`, and to $`0`
+  elsewhere, vanishes on $`A^{n+1}` and differs from $`\psi` on $`B^{n+1}` only on
+  $`(B \cap A)^{n+1}`. Near a point of $`B \cap A` that difference is zero on small tuples because
+  $`\psi` is locally zero there, and a point of $`B` outside $`A` has a neighbourhood in $`B` that
+  misses $`B \cap A`.
 
 Unlike singular cochains, Alexander–Spanier cochains need no subdivision here: the isomorphism
 holds already for the cochain complexes.
 
 ## Closed covers
 
-For a cover `X = A ∪ B` by two closed sets the interiors need not cover `X`, and the excision map
-need not be injective: a cochain may vanish near `A` on tuples of points of `A` and on tuples of
-points of `B`, but not on small tuples mixing points of `A \ B` and `B \ A` near `A ∩ B`. It is
-still a quasi-isomorphism when `X` is a uniform space and `A ∩ B` is compact, for instance when `X`
-is a compact metric space (`TauCeti.AlexanderSpanier.quasiIso_excisionMap_of_isClosed`), so it
-induces isomorphisms `H^n(X, A; M) ≅ H^n(B, B ∩ A; M)`
-(`TauCeti.AlexanderSpanier.excisionIsoOfIsClosed`).
+For a cover $`X = A \cup B` by two closed sets the interiors need not cover $`X`, and the excision
+map need not be injective: a cochain may vanish near $`A` on tuples of points of $`A` and on tuples
+of points of $`B`, but not on small tuples mixing points of $`A \setminus B` and $`B \setminus A`
+near $`A \cap B`. It is still a quasi-isomorphism when $`X` is a uniform space and $`A \cap B` is
+compact, for instance when $`X` is a compact metric space
+({forward}`TauCeti.AlexanderSpanier.quasiIso_excisionMap_of_isClosed`), so it induces isomorphisms
+$`H^n(X, A; M) \cong H^n(B, B \cap A; M)`
+({forward}`TauCeti.AlexanderSpanier.excisionIsoOfIsClosed`).
 
-The excision map is still surjective, so it suffices that its kernel is acyclic. Let `φ` be a
-relative cocycle of `(X, A)` vanishing on tuples of points of `A` and locally zero on `B`. Choose a
-map `ρ : X → X`, not necessarily continuous, that preserves `A` and `B`, sends the points near any
-point of `X` into `A` or into `B`, and is close to the identity relative to `φ`
-(`IsCompact.exists_mapsTo_mapsTo_forall_exists_nhds`); near `A ∩ B` it sends points into `A ∩ B`.
-Then `φ ∘ ρ` is locally zero. The prism `P φ` between `ρ` and the
-identity (`TauCeti.AlexanderSpanier.prism`) satisfies `φ = δ (P φ) + P (δφ) + φ ∘ ρ`, it vanishes
-on tuples of points of `A` and is locally zero on `B`, and `P (δφ)` is locally zero. So `φ` is the
-coboundary of `P φ` in the kernel, up to a locally zero function. Spanier deduces excision for
-closed pairs from tautness instead.
+The excision map is still surjective, so it suffices that its kernel is acyclic. Let $`\varphi` be a
+relative cocycle of $`(X, A)` vanishing on tuples of points of $`A` and locally zero on $`B`. Choose
+a map $`\rho : X \to X`, not necessarily continuous, that preserves $`A` and $`B`, sends the points
+near any point of $`X` into $`A` or into $`B`, and is close to the identity relative to $`\varphi`
+({name}`IsCompact.exists_mapsTo_mapsTo_forall_exists_nhds`); near $`A \cap B` it sends points into
+$`A \cap B`. Then $`\varphi \circ \rho` is locally zero. The prism $`P \varphi` between $`\rho` and
+the identity ({name}`TauCeti.AlexanderSpanier.prism`) satisfies
+$`\varphi = \delta(P(\varphi)) + P(\delta\varphi) + \varphi \circ \rho`, it vanishes on tuples of
+points of $`A` and is locally zero on $`B`, and $`P(\delta\varphi)` is locally zero. So $`\varphi`
+is the coboundary of $`P \varphi` in the kernel, up to a locally zero function. Spanier deduces
+excision for closed pairs from tautness instead.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Sections 6.4–6.6.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Sections 6.4–6.6.
 -/
 
 public section
@@ -85,24 +93,26 @@ section Topological
 variable (R : Type w) [Ring R] {X : Type u} [TopologicalSpace X] (M : Type v) [AddCommGroup M]
   [Module R M] (A B : Set X)
 
-/-- The **excision map** `C^*(X, A; M) ⟶ C^*(B, B ∩ A; M)`: the restriction of relative
-Alexander–Spanier cochains along the map of pairs `(B, B ∩ A) → (X, A)` given by the inclusion of
-`B`. -/
+/-- The *excision map* $`C^*(X, A; M) \to C^*(B, B \cap A; M)`: the restriction of relative
+Alexander–Spanier cochains along the map of pairs $`(B, B \cap A) \to (X, A)` given by the inclusion
+of {lean}`B`. -/
 abbrev excisionMap : relativeCochainComplex R M A ⟶ relativeCochainComplex R M (B ↓∩ A) :=
   relativeCochainComplexMap R M A (B ↓∩ A) (ContinuousMap.subtypeVal B) fun _ h ↦ h
 
 variable {R M A B}
 
-/-- A relative cochain of `(X, A)` restricted to `(B, B ∩ A)` by the excision map, viewed as an
-absolute cochain of `B`, is the restriction to `B` of the underlying absolute cochain of `X`. -/
+/-- A relative cochain of $`(X, A)` restricted to $`(B, B \cap A)` by the excision map, viewed as an
+absolute cochain of {lean}`B`, is the restriction to {lean}`B` of the underlying absolute cochain of
+{lean}`X`. -/
 lemma relativeCochainComplexι_f_excisionMap_f_apply (n : ℕ)
     (c : (relativeCochainComplex R M A).X n) :
     ((relativeCochainComplexι R M (B ↓∩ A)).f n).hom (((excisionMap R M A B).f n).hom c) =
       ((restriction R M B).f n).hom (((relativeCochainComplexι R M A).f n).hom c) :=
   relativeCochainComplexι_f_relativeCochainComplexMap_f_apply R M A _ _ _ n c
 
-/-- A relative cochain `c` of `(X, A)` represented by a function `φ` on `X^{n+1}` lies in the
-kernel of the excision map exactly when the restriction of `φ` to `B^{n+1}` is locally zero. -/
+/-- A relative cochain {lean}`c` of $`(X, A)` represented by a function {lean}`φ` on $`X^{n+1}` lies
+in the kernel of the excision map exactly when the restriction of {lean}`φ` to $`B^{n+1}` is locally
+zero. -/
 lemma excisionMap_f_eq_zero_iff {n : ℕ} {c : (relativeCochainComplex R M A).X n}
     {φ : (Fin (n + 1) → X) → M}
     (hφ : ((relativeCochainComplexι R M A).f n).hom c = cochainClass R X M n φ) :
@@ -112,8 +122,8 @@ lemma excisionMap_f_eq_zero_iff {n : ℕ} {c : (relativeCochainComplex R M A).X 
     relativeCochainComplexι_f_excisionMap_f_apply, hφ, restriction_f_cochainClass,
     cochainClass_eq_zero_iff]
 
-/-- The excision map is injective in degree `n` as soon as every function on `X^{n+1}` whose
-restrictions to `A^{n+1}` and to `B^{n+1}` are locally zero is itself locally zero. -/
+/-- The excision map is injective in degree {lean}`n` as soon as every function on $`X^{n+1}` whose
+restrictions to $`A^{n+1}` and to $`B^{n+1}` are locally zero is itself locally zero. -/
 private lemma excisionMap_f_injective_of_isLocallyZero {n : ℕ}
     (h : ∀ φ : (Fin (n + 1) → X) → M,
       (IsLocallyZero fun y : Fin (n + 1) → A ↦ φ (Subtype.val ∘ y)) →
@@ -127,9 +137,9 @@ private lemma excisionMap_f_injective_of_isLocallyZero {n : ℕ}
   rw [map_zero, ← hφ, cochainClass_eq_zero_iff]
   exact h φ hφA ((excisionMap_f_eq_zero_iff hφ.symm).1 hc)
 
-/-- The excision map is **injective** in every degree when the interiors of `A` and `B` cover
-`X`: a relative cochain of `(X, A)` whose restriction to `B` is locally zero on `B` is itself
-locally zero. -/
+/-- The excision map is *injective* in every degree when the interiors of {lean}`A` and {lean}`B`
+cover {lean}`X`: a relative cochain of $`(X, A)` whose restriction to {lean}`B` is locally zero on
+{lean}`B` is itself locally zero. -/
 theorem excisionMap_f_injective (hAB : interior A ∪ interior B = Set.univ) (n : ℕ) :
     Function.Injective ((excisionMap R M A B).f n).hom :=
   excisionMap_f_injective_of_isLocallyZero fun _ hφA hφB ↦ isLocallyZero_of_forall_nhds fun x ↦ by
@@ -138,9 +148,9 @@ theorem excisionMap_f_injective (hAB : interior A ∪ interior B = Set.univ) (n 
     · exact ⟨A, mem_interior_iff_mem_nhds.1 hx, hφA⟩
     · exact ⟨B, mem_interior_iff_mem_nhds.1 hx, hφB⟩
 
-/-- The excision map is **surjective** in every degree when `B ∩ A` is closed in `B`: every
-relative cochain of `(B, B ∩ A)` is the restriction of a cochain of `X` that vanishes on
-`A^{n+1}`. -/
+/-- The excision map is *surjective* in every degree when $`B \cap A` is closed in {lean}`B`: every
+relative cochain of $`(B, B \cap A)` is the restriction of a cochain of {lean}`X` that vanishes on
+$`A^{n+1}`. -/
 theorem excisionMap_f_surjective (hA : IsClosed (B ↓∩ A)) (n : ℕ) :
     Function.Surjective ((excisionMap R M A B).f n).hom := by
   classical
@@ -172,8 +182,8 @@ theorem excisionMap_f_surjective (hA : IsClosed (B ↓∩ A)) (n : ℕ) :
     have hyA : ∃ i, (y i : X) ∉ A := ⟨0, hy 0⟩
     simp [φ, hyA]
 
-/-- In degree zero the excision map is injective as soon as `A ∪ B = X`: a function on points
-that vanishes on `A` and on `B` vanishes. -/
+/-- In degree zero the excision map is injective as soon as $`A \cup B = X`: a function on points
+that vanishes on {lean}`A` and on {lean}`B` vanishes. -/
 private lemma excisionMap_f_zero_injective (hAB : A ∪ B = Set.univ) :
     Function.Injective ((excisionMap R M A B).f 0).hom :=
   excisionMap_f_injective_of_isLocallyZero fun φ hφA hφB ↦
@@ -186,10 +196,10 @@ private lemma excisionMap_f_zero_injective (hAB : A ∪ B = Set.univ) :
       · rw [hy]
         exact hφB.apply_const ⟨y 0, h⟩⟩
 
-/-- **Excision for Alexander–Spanier cochains.** If `B ∩ A` is closed in `B` (for instance, if `A`
-is closed) and the interiors of `A` and `B` cover `X`, restriction along the inclusion
-`(B, B ∩ A) → (X, A)` is an isomorphism of relative cochain complexes
-`C^*(X, A; M) ≅ C^*(B, B ∩ A; M)`. -/
+/-- *Excision for Alexander–Spanier cochains.* If $`B \cap A` is closed in {lean}`B` (for instance,
+if {lean}`A` is closed) and the interiors of {lean}`A` and {lean}`B` cover {lean}`X`, restriction
+along the inclusion $`(B, B \cap A) \to (X, A)` is an isomorphism of relative cochain complexes
+$`C^*(X, A; M) \cong C^*(B, B \cap A; M)`. -/
 theorem isIso_excisionMap (hA : IsClosed (B ↓∩ A)) (hAB : interior A ∪ interior B = Set.univ) :
     IsIso (excisionMap R M A B) :=
   have (n : ℕ) : IsIso ((excisionMap R M A B).f n) :=
@@ -198,9 +208,11 @@ theorem isIso_excisionMap (hA : IsClosed (B ↓∩ A)) (hAB : interior A ∪ int
   HomologicalComplex.Hom.isIso_of_components _
 
 variable (R M) in
-/-- **Excision in Alexander–Spanier cohomology.** If `B ∩ A` is closed in `B` (for instance, if
-`A` is closed) and the interiors of `A` and `B` cover `X`, restriction along the inclusion
-`(B, B ∩ A) → (X, A)` is an isomorphism `H^n(X, A; M) ≅ H^n(B, B ∩ A; M)`. -/
+/-- *Excision in Alexander–Spanier cohomology.* If $`B \cap A` is closed in {lean}`B` (for instance,
+if {lean}`A` is closed) and the interiors of {lean}`A` and {lean}`B` cover {lean}`X`, restriction
+along the inclusion $`(B, B \cap A) \to (X, A)` is an isomorphism
+$`H^n(X, A; M) \cong H^n(B, B \cap A; M)`.
+-/
 def excisionIso (hA : IsClosed (B ↓∩ A)) (hAB : interior A ∪ interior B = Set.univ) (n : ℕ) :
     relativeCohomology R M A n ≅ relativeCohomology R M (B ↓∩ A) n :=
   have := isIso_excisionMap (R := R) (M := M) hA hAB
@@ -221,14 +233,16 @@ section Uniform
 variable {R : Type w} [Ring R] {X : Type u} [UniformSpace X] {M : Type v} [AddCommGroup M]
   [Module R M] {A B : Set X}
 
-/-- The cochain step of excision for a closed cover `X = A ∪ B` with `A ∩ B` compact. Let `φ` be a
-function on `(m + 2)`-tuples with locally zero coboundary, vanishing on the tuples of points of `A`
-and locally zero on `B`. Then `φ` is the coboundary of a function `ψ` with the same two properties,
-up to a locally zero function.
+/-- The cochain step of excision for a closed cover $`X = A \cup B` with $`A \cap B` compact. Let
+{lean}`φ` be a function on $`(m + 2)`-tuples with locally zero coboundary, vanishing on the tuples
+of points of {lean}`A` and locally zero on {lean}`B`. Then {lean}`φ` is the coboundary of a function
+$`\psi` with the same two properties, up to a locally zero function.
 
-Take `ψ` to be the prism `P φ` between a near retraction `ρ` preserving `A` and `B` and the
-identity. By the prism identity `δ (P φ) - φ = -(P (δ φ) + φ ∘ ρ)`, and both terms on the right are
-locally zero because `ρ` sends the tuples of points near any point into `A` or into `B`. -/
+Take $`\psi` to be the prism $`P \varphi` between a near retraction $`\rho` preserving {lean}`A` and
+{lean}`B` and the identity. By the prism identity
+$`\delta(P(\varphi)) - \varphi = -(P(\delta \varphi) + \varphi \circ \rho)`, and both terms on the
+right are locally zero because $`\rho` sends the tuples of points near any point into {lean}`A` or
+into {lean}`B`. -/
 private lemma exists_isLocallyZero_coboundary_sub (hC : IsCompact (A ∩ B)) (hA : IsClosed A)
     (hB : IsClosed B) (hAB : A ∪ B = Set.univ) {m : ℕ} {φ : (Fin (m + 2) → X) → M}
     (hδ : IsLocallyZero fun y : Fin (m + 3) → X ↦
@@ -284,10 +298,10 @@ private lemma exists_isLocallyZero_coboundary_sub (hC : IsCompact (A ∩ B)) (hA
     refine Eq.trans ?_ key
     abel
 
-/-- The cochain form of excision for a closed cover `X = A ∪ B` with `A ∩ B` compact: a relative
-cocycle of `(X, A)` of positive degree whose restriction to `(B, B ∩ A)` vanishes is the coboundary
-of a relative cochain whose restriction vanishes. That is, the kernel of the excision map is
-acyclic in positive degrees. -/
+/-- The cochain form of excision for a closed cover $`X = A \cup B` with $`A \cap B` compact: a
+relative cocycle of $`(X, A)` of positive degree whose restriction to $`(B, B \cap A)` vanishes is
+the coboundary of a relative cochain whose restriction vanishes. That is, the kernel of the excision
+map is acyclic in positive degrees. -/
 private lemma exists_excisionMap_f_eq_zero_d_eq (hC : IsCompact (A ∩ B)) (hA : IsClosed A)
     (hB : IsClosed B) (hAB : A ∪ B = Set.univ) {m : ℕ}
     (c : (relativeCochainComplex R M A).X (m + 1))
@@ -313,12 +327,12 @@ private lemma exists_excisionMap_f_eq_zero_d_eq (hC : IsCompact (A ∩ B)) (hA :
     cochainClass_eq_cochainClass_iff]
 
 variable (R M) in
-/-- **Excision for closed covers, on cochains.** Let `X = A ∪ B` be a uniform space covered by two
+/-- *Excision for closed covers, on cochains.* Let $`X = A \cup B` be a uniform space covered by two
 closed sets whose intersection is compact, for instance a compact metric space covered by two
-closed sets. Then the excision map `C^*(X, A; M) ⟶ C^*(B, B ∩ A; M)` is a quasi-isomorphism.
+closed sets. Then the excision map $`C^*(X, A; M) \to C^*(B, B \cap A; M)` is a quasi-isomorphism.
 
-Unlike the case where the interiors of `A` and `B` cover `X`, the excision map need not be an
-isomorphism of cochain complexes here. -/
+Unlike the case where the interiors of {lean}`A` and {lean}`B` cover {lean}`X`, the excision map
+need not be an isomorphism of cochain complexes here. -/
 theorem quasiIso_excisionMap_of_isClosed (hC : IsCompact (A ∩ B)) (hA : IsClosed A)
     (hB : IsClosed B) (hAB : A ∪ B = Set.univ) : QuasiIso (excisionMap R M A B) where
   quasiIsoAt n := by
@@ -363,10 +377,10 @@ theorem quasiIso_excisionMap_of_isClosed (hC : IsCompact (A ∩ B)) (hA : IsClos
         exact ⟨e + b', by rw [map_add, hde, sub_add_cancel]⟩
 
 variable (R M) in
-/-- **Excision for closed covers.** Let `X = A ∪ B` be a uniform space covered by two closed sets
+/-- *Excision for closed covers.* Let $`X = A \cup B` be a uniform space covered by two closed sets
 whose intersection is compact, for instance a compact metric space covered by two closed sets.
-Restriction along the inclusion `(B, B ∩ A) → (X, A)` is an isomorphism
-`H^n(X, A; M) ≅ H^n(B, B ∩ A; M)`. -/
+Restriction along the inclusion $`(B, B \cap A) \to (X, A)` is an isomorphism
+$`H^n(X, A; M) \cong H^n(B, B \cap A; M)`. -/
 def excisionIsoOfIsClosed (hC : IsCompact (A ∩ B)) (hA : IsClosed A) (hB : IsClosed B)
     (hAB : A ∪ B = Set.univ) (n : ℕ) :
     relativeCohomology R M A n ≅ relativeCohomology R M (B ↓∩ A) n :=

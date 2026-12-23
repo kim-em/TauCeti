@@ -11,58 +11,68 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PicZero
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PointSeparation
 public import TauCeti.FieldTheory.FunctionField.Elliptic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Divisors and `Pic⁰` of a curve of genus one
+# Divisors and $`\operatorname{Pic}^0` of a curve of genus one
 
-Let `X` be a proper integral curve over a field `k` whose codimension-one local rings are discrete
-valuation rings, with `k` integrally closed in the function field `k(X)`, and suppose that `X` has
-genus one, `dim_k H¹(X, 𝒪_X) = 1`.
+Let $`X` be a proper integral curve over a field $`k` whose codimension-one local rings are discrete
+valuation rings, with $`k` integrally closed in the function field $`k(X)`, and suppose that $`X`
+has genus one, $`\dim_k H^1(X, \mathcal{O}_X) = 1`.
 
-By Riemann–Roch, every divisor `D` of positive degree has `dim_k H⁰(X, 𝒪_X(D)) = deg D`. In
-particular, for a codimension-one point `x` and `n ≥ 1`, `dim_k H⁰(X, 𝒪_X(n x)) = n deg x`, which
-is `n` at a point of residue degree one. This is the cohomological form of the function-field
-ladder `TauCeti.Divisor.dim_natCast_zsmul_ofPoint_of_genus_eq_one`; it is deduced from the
-cohomology of line bundles of high degree.
+By Riemann–Roch, every divisor $`D` of positive degree has
+$`\dim_k H^0(X, \mathcal{O}_X(D)) = \deg D`. In particular, for a codimension-one point $`x` and
+$`n \ge 1`, $`\dim_k H^0(X, \mathcal{O}_X(n x)) = n \deg x`, which is $`n` at a point of residue
+degree one. This is the cohomological form of the function-field ladder
+{name}`TauCeti.Divisor.dim_natCast_zsmul_ofPoint_of_genus_eq_one`; it is deduced from the cohomology
+of line bundles of high degree.
 
-Fix a codimension-one point `x₀` of residue degree one, for instance the image of a `k`-rational
+Fix a codimension-one point $`x_0` of residue degree one, for instance the image of a $`k`-rational
 point. This file also proves that the Abel–Jacobi map
 
-`x ↦ [𝒪_X(x - x₀)]`
+$`x \mapsto [\mathcal{O}_X(x - x_0)]`
 
 is a bijection from the codimension-one points of residue degree one onto the degree-zero part
-`Pic⁰ X` of the Picard group, sending `x₀` to zero. Under it the group law of `Pic⁰ X` is read
-on points by linear equivalence: the images of `x` and `y` add up to the image of `z` exactly when
-the divisors `x + y` and `z + x₀` are linearly equivalent.
+$`\operatorname{Pic}^0 X` of the Picard group, sending $`x_0` to zero. Under it the group law of
+$`\operatorname{Pic}^0 X` is read on points by linear equivalence: the images of $`x` and $`y` add
+up to the image of $`z` exactly when the divisors $`x + y` and $`z + x_0` are linearly equivalent.
 
-The two inputs are consequences of the Riemann–Roch theorem in genus one: a divisor of degree one
-is linearly equivalent to exactly one point of residue degree one. They are transported from the
-corresponding facts for elliptic function fields along the identification of codimension-one
-points of `X` with the places of `k(X)` (`SchemeWeilDivisor.equivFunctionFieldDivisor`), which
-preserves degrees and linear equivalence; the genus of `X` is the genus of `k(X)` by
-`SchemeWeilDivisor.genus_eq_genus_functionField`.
+The two inputs are consequences of the Riemann–Roch theorem in genus one: a divisor of degree one is
+linearly equivalent to exactly one point of residue degree one. They are transported from the
+corresponding facts for elliptic function fields along the identification of codimension-one points
+of $`X` with the places of $`k(X)`
+({name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.equivFunctionFieldDivisor)}`SchemeWeilDivisor.equivFunctionFieldDivisor`),
+which preserves degrees and linear equivalence; the genus of $`X` is the genus of $`k(X)` by
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.genus_eq_genus_functionField)}`SchemeWeilDivisor.genus_eq_genus_functionField`.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_relativeDegree_of_genus_eq_one`: in genus
-  one, `dim_k H⁰(X, 𝒪_X(D)) = deg D` for every divisor `D` of positive degree;
-* `SchemeWeilDivisor.finrank_cohomology_zero_sheaf_natCast_zsmul_ofPoint_of_genus_eq_one`: the
-  ladder `dim_k H⁰(X, 𝒪_X(n x)) = n deg x` for `n ≥ 1`;
-* `SchemeWeilDivisor.exists_linearlyEquivalent_ofPoint_of_genus_eq_one`: in genus one a divisor of
-  degree one is linearly equivalent to a point of residue degree one; uniqueness follows from
-  `SchemeWeilDivisor.eq_of_linearlyEquivalent_ofPoint_of_genus_pos`;
-* `SchemeWeilDivisor.degreeOneEquivPicZero`: the bijection `x ↦ [𝒪_X(x - x₀)]` from the points of
-  residue degree one onto `Pic⁰ X`, with `SchemeWeilDivisor.coe_degreeOneEquivPicZero_apply`;
-* `SchemeWeilDivisor.degreeOneEquivPicZero_base` and
-  `SchemeWeilDivisor.degreeOneEquivPicZero_add_eq_iff`: the base point goes to zero, and the group
-  law of `Pic⁰ X` read on points.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_relativeDegree_of_genus_eq_one)}`SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_relativeDegree_of_genus_eq_one`:
+  in genus one, $`\dim_k H^0(X, \mathcal{O}_X(D)) = \deg D` for every divisor $`D` of positive
+  degree;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finrank_cohomology_zero_sheaf_natCast_zsmul_ofPoint_of_genus_eq_one)}`SchemeWeilDivisor.finrank_cohomology_zero_sheaf_natCast_zsmul_ofPoint_of_genus_eq_one`:
+  the ladder $`\dim_k H^0(X, \mathcal{O}_X(n x)) = n \deg x` for $`n \ge 1`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_linearlyEquivalent_ofPoint_of_genus_eq_one)}`SchemeWeilDivisor.exists_linearlyEquivalent_ofPoint_of_genus_eq_one`:
+  in genus one a divisor of degree one is linearly equivalent to a point of residue degree one;
+  uniqueness follows from
+  {name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eq_of_linearlyEquivalent_ofPoint_of_genus_pos)}`SchemeWeilDivisor.eq_of_linearlyEquivalent_ofPoint_of_genus_pos`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.degreeOneEquivPicZero)}`SchemeWeilDivisor.degreeOneEquivPicZero`:
+  the bijection $`x \mapsto [\mathcal{O}_X(x - x_0)]` from the points of residue degree one onto
+  $`\operatorname{Pic}^0 X`, with
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.coe_degreeOneEquivPicZero_apply)}`SchemeWeilDivisor.coe_degreeOneEquivPicZero_apply`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.degreeOneEquivPicZero_base)}`SchemeWeilDivisor.degreeOneEquivPicZero_base`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.degreeOneEquivPicZero_add_eq_iff)}`SchemeWeilDivisor.degreeOneEquivPicZero_add_eq_iff`:
+  the base point goes to zero, and the group law of $`\operatorname{Pic}^0 X` read on points.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009,
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., GTM 106, Springer, 2009,
   Proposition III.3.4.
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Section 4.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Section 4.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Propositions 6.1.6 and 6.1.7.
 -/
 
@@ -89,9 +99,10 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
 
 section GlobalSections
 
-/-- **Riemann–Roch on a curve of genus one.** Let `X` be a proper integral curve of genus one over
-`k` whose codimension-one local rings are discrete valuation rings, with `k` integrally closed in
-`k(X)`. Every divisor `D` of positive degree has `dim_k H⁰(X, 𝒪_X(D)) = deg D`. -/
+/-- *Riemann–Roch on a curve of genus one.* Let {lean}`X` be a proper integral curve of genus one
+over {lean}`k` whose codimension-one local rings are discrete valuation rings, with {lean}`k`
+integrally closed in $`k(X)`. Every divisor {lean}`D` of positive degree has
+$`\dim_k H^0(X, \mathcal{O}_X(D)) = \deg D`. -/
 theorem finrank_cohomology_zero_sheaf_eq_relativeDegree_of_genus_eq_one
     (hk : IsIntegrallyClosedIn k X.functionField) (hg : X.genus k = 1) {D : SchemeWeilDivisor X}
     (hD : 0 < relativeDegree (X ↘ Spec (.of k)) D) :
@@ -110,11 +121,11 @@ theorem finrank_cohomology_zero_sheaf_eq_relativeDegree_of_genus_eq_one
   rw [toInvertibleSheaf_obj, hdeg, hg] at h
   omega
 
-/-- **The section-dimension ladder on a curve of genus one.** Let `X` be a proper integral curve
-of genus one over `k` whose codimension-one local rings are discrete valuation rings, with `k`
-integrally closed in `k(X)`. For every codimension-one point `x` and every `n ≥ 1`,
-`dim_k H⁰(X, 𝒪_X(n x)) = n deg x`; at a point of residue degree one, such as a `k`-rational
-point, this reads `dim_k H⁰(X, 𝒪_X(n x)) = n`. -/
+/-- *The section-dimension ladder on a curve of genus one.* Let {lean}`X` be a proper integral curve
+of genus one over {lean}`k` whose codimension-one local rings are discrete valuation rings, with
+{lean}`k` integrally closed in $`k(X)`. For every codimension-one point {lean}`x` and every
+$`n \ge 1`, $`\dim_k H^0(X, \mathcal{O}_X(n x)) = n \deg x`; at a point of residue degree one, such
+as a {lean}`k`-rational point, this reads $`\dim_k H^0(X, \mathcal{O}_X(n x)) = n`. -/
 theorem finrank_cohomology_zero_sheaf_natCast_zsmul_ofPoint_of_genus_eq_one
     (hk : IsIntegrallyClosedIn k X.functionField) (hg : X.genus k = 1)
     (x : CodimensionOnePoint X) {n : ℕ} (hn : 1 ≤ n) :
@@ -141,9 +152,9 @@ end GlobalSections
 
 section DegreeOne
 
-/-- **A divisor of degree one on a curve of genus one is linearly equivalent to a point of residue
-degree one.** Here `X` is a proper integral curve over `k` whose codimension-one local rings are
-discrete valuation rings, with `k` integrally closed in `k(X)`. -/
+/-- *A divisor of degree one on a curve of genus one is linearly equivalent to a point of residue
+degree one.* Here {lean}`X` is a proper integral curve over {lean}`k` whose codimension-one local
+rings are discrete valuation rings, with {lean}`k` integrally closed in $`k(X)`. -/
 theorem exists_linearlyEquivalent_ofPoint_of_genus_eq_one
     (hk : IsIntegrallyClosedIn k X.functionField) (hg : X.genus k = 1) {D : SchemeWeilDivisor X}
     (hD : relativeDegree (X ↘ Spec (.of k)) D = 1) :
@@ -172,13 +183,13 @@ theorem exists_linearlyEquivalent_ofPoint_of_genus_eq_one
 
 end DegreeOne
 
-/-! ### The points of residue degree one as `Pic⁰ X` -/
+/-! ### The points of residue degree one as $`\operatorname{Pic}^0 X` -/
 
 section PicZero
 
 variable {x₀ : CodimensionOnePoint X} (hx₀ : (X ↘ Spec (.of k)).residueDegree x₀ = 1)
 
-/-- Equality in `Pic⁰ X` is linear equivalence of divisor representatives. -/
+/-- Equality in $`\operatorname{Pic}^0 X` is linear equivalence of divisor representatives. -/
 private lemma picZero_eq_iff_linearlyEquivalent
     {d e : LineBundleClass.picZero k X} {D E : SchemeWeilDivisor X}
     (hd : (d : Additive (LineBundleClass X)) = Additive.ofMul (toLineBundleClass hX.out D))
@@ -189,8 +200,8 @@ private lemma picZero_eq_iff_linearlyEquivalent
 variable (hg : X.genus k = 1)
 include hg
 /-- In genus one, every degree-zero divisor class is the Abel–Jacobi class of a point of residue
-degree one: if `D` has degree zero, then `D + x₀` is linearly equivalent to a point `x`, so that
-`D ∼ x - x₀`. -/
+degree one: if $`D` has degree zero, then $`D + x_0` is linearly equivalent to a point $`x`, so that
+$`D \sim x - x_0`. -/
 lemma abelJacobiPicZero_surjective_of_residueDegree_eq_one :
     Function.Surjective fun x : {x : CodimensionOnePoint X //
       (X ↘ Spec (.of k)).residueDegree x = 1} ↦ abelJacobiPicZero k hx₀ x.val := by
@@ -216,11 +227,11 @@ lemma abelJacobiPicZero_surjective_of_residueDegree_eq_one :
   rw [hdiff, ← WeilDivisor.OrderSystem.linearlyEquivalent_iff]
   exact hlin.symm
 
-/-- **The points of residue degree one of a curve of genus one form `Pic⁰`.** On a proper integral
-curve of genus one over `k` with discrete valuation rings in codimension one and a base point
-`x₀` of residue degree one, the Abel–Jacobi map
-`x ↦ [𝒪_X(x - x₀)]` is a bijection from the codimension-one points of residue degree one onto
-`Pic⁰ X`. -/
+/-- *The points of residue degree one of a curve of genus one form $`\operatorname{Pic}^0`.* On a
+proper integral curve of genus one over {lean}`k` with discrete valuation rings in codimension one
+and a base point {lean}`x₀` of residue degree one, the Abel–Jacobi map
+$`x \mapsto [\mathcal{O}_X(x - x_0)]` is a bijection from the codimension-one points of residue
+degree one onto $`\operatorname{Pic}^0 X`. -/
 def degreeOneEquivPicZero :
     {x : CodimensionOnePoint X // (X ↘ Spec (.of k)).residueDegree x = 1} ≃
       LineBundleClass.picZero k X :=
@@ -237,21 +248,21 @@ theorem degreeOneEquivPicZero_apply
     degreeOneEquivPicZero k hx₀ hg x = abelJacobiPicZero k hx₀ x.val := by
   rfl
 
-/-- The class attached to a point `x` by `degreeOneEquivPicZero` is the class of
-the line bundle `𝒪_X(x - x₀)`. -/
+/-- The class attached to a point {lean}`x` by {name}`degreeOneEquivPicZero` is the class of
+the line bundle $`\mathcal{O}_X(x - x_0)`. -/
 theorem coe_degreeOneEquivPicZero_apply
     (x : {x : CodimensionOnePoint X // (X ↘ Spec (.of k)).residueDegree x = 1}) :
     (degreeOneEquivPicZero k hx₀ hg x : Additive (LineBundleClass X)) =
       Additive.ofMul (toLineBundleClass hX.out (WeilDivisor.pointDifference x.val x₀)) := by
   rw [degreeOneEquivPicZero_apply, coe_abelJacobiPicZero_of_residueDegree_eq_one k hx₀ x.property]
 
-/-- The base point goes to zero in `Pic⁰ X`. -/
+/-- The base point goes to zero in $`\operatorname{Pic}^0 X`. -/
 theorem degreeOneEquivPicZero_base : degreeOneEquivPicZero k hx₀ hg ⟨x₀, hx₀⟩ = 0 := by
   rw [degreeOneEquivPicZero_apply, abelJacobiPicZero_base]
 
-/-- **The group law of `Pic⁰ X` on the points of residue degree one.** The classes of `x` and `y`
-add up to the class of `z` exactly when the divisors `x + y` and `z + x₀` are linearly
-equivalent. -/
+/-- *The group law of $`\operatorname{Pic}^0 X` on the points of residue degree one.* The classes of
+{lean}`x` and {lean}`y` add up to the class of {lean}`z` exactly when the divisors $`x + y` and
+$`z + x_0` are linearly equivalent. -/
 theorem degreeOneEquivPicZero_add_eq_iff
     (x y z : {x : CodimensionOnePoint X // (X ↘ Spec (.of k)).residueDegree x = 1}) :
     degreeOneEquivPicZero k hx₀ hg x + degreeOneEquivPicZero k hx₀ hg y =

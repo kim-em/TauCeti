@@ -10,45 +10,51 @@ public import TauCeti.Algebra.Category.ModuleCat.ForgetCorepresentable
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Over.Basic
 public import TauCeti.CategoryTheory.Sites.Point.InitialElement
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.LocalSite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale sheaves on a separably closed field
 
-Let `Ω` be a separably closed field. Every étale covering of `Spec Ω` has a section, so the small
-étale site of `Spec Ω` is a local site in the sense of Mathlib's
-`CategoryTheory.GrothendieckTopology.IsLocalSite`: the only covering sieve of its terminal
-object is the maximal one. This file deduces that étale sheaves on `Spec Ω` are just their global
-sections. For a coefficient category `A` such as `ModuleCat Λ`, `AddCommGrpCat` or `Type u`, the
-constant sheaf functor and the global sections functor are inverse equivalences between `A` and
-the sheaves on the small étale site of `Spec Ω` with values in `A`. In particular a geometric
-point has no étale cohomology in positive degrees, by the local-site instance
-`CategoryTheory.Sheaf.subsingleton_H_succ_of_isLocalSite`. Using that instance for `Sheaf.H`
-also needs `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt`, which provides the `Ext`
-groups of étale abelian sheaves and is not imported here.
+Let $`\Omega` be a separably closed field. Every étale covering of $`\operatorname{Spec} \Omega` has
+a section, so the small étale site of $`\operatorname{Spec} \Omega` is a local site in the sense of
+Mathlib's {name}`CategoryTheory.GrothendieckTopology.IsLocalSite`: the only covering sieve of its
+terminal object is the maximal one. This file deduces that étale sheaves on
+$`\operatorname{Spec} \Omega` are just their global sections. For a coefficient category $`A` such
+as $`\operatorname{ModuleCat}(\Lambda)`, {name}`AddCommGrpCat` or {forward_lean}`Type u`, the
+constant sheaf functor and the global sections functor are inverse equivalences between $`A` and the
+sheaves on the small étale site of $`\operatorname{Spec} \Omega` with values in $`A`. In particular
+a geometric point has no étale cohomology in positive degrees, by the local-site instance
+{name}`CategoryTheory.Sheaf.subsingleton_H_succ_of_isLocalSite`. Using that instance for
+{name (full := CategoryTheory.Sheaf.H)}`Sheaf.H` also needs
+{module -checked}`Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt`, which provides the
+$`\operatorname{Ext}` groups of étale abelian sheaves and is not imported here.
 
 The global sections functor is identified with the stalk functor at the geometric point
-`𝟙 (Spec Ω)`, and that point alone is a conservative family of points by Mathlib's
-`AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`. More generally, the stalk at any
-geometric point `s : Spec Ω ⟶ S` which is itself étale is the value at `s`, viewed as an object of
-the small étale site of `S`, because `s` corepresents the fibre functor of the point.
-The fully faithfulness of the constant sheaf functor and the description of global sections come
-from Mathlib's theory of local sites.
+$`𝟙 (\operatorname{Spec} \Omega)`, and that point alone is a conservative family of points by
+Mathlib's {name}`AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`. More generally, the stalk
+at any geometric point $`s : \operatorname{Spec} \Omega \longrightarrow S` which is itself étale is
+the value at $`s`, viewed as an object of the small étale site of $`S`, because $`s` corepresents
+the fibre functor of the point. The fully faithfulness of the constant sheaf functor and the
+description of global sections come from Mathlib's theory of local sites.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.pointSmallEtaleSheafFiberIso`: the stalk of a sheaf at an étale
-  geometric point `s` is its sections over `s`.
-* `AlgebraicGeometry.Scheme.isLocalSite_smallEtaleTopology`: the small étale site of a separably
-  closed field is a local site.
-* `AlgebraicGeometry.Scheme.pointSmallEtaleIdSheafFiberIso`: the stalk at the geometric point of
-  `Spec Ω` is the global sections functor.
-* `AlgebraicGeometry.Scheme.isEquivalence_constantSheaf`,
-  `AlgebraicGeometry.Scheme.isEquivalence_Γ`: étale sheaves on `Spec Ω` are equivalent to the
-  coefficient category, through constant sheaves and global sections.
+* {forward}`AlgebraicGeometry.Scheme.pointSmallEtaleSheafFiberIso`: the stalk of a sheaf at an étale
+  geometric point $`s` is its sections over $`s`.
+* {forward}`AlgebraicGeometry.Scheme.isLocalSite_smallEtaleTopology`: the small étale site of a
+  separably closed field is a local site.
+* {forward}`AlgebraicGeometry.Scheme.pointSmallEtaleIdSheafFiberIso`: the stalk at the geometric
+  point of $`\operatorname{Spec} \Omega` is the global sections functor.
+* {forward}`AlgebraicGeometry.Scheme.isEquivalence_constantSheaf`,
+  {forward}`AlgebraicGeometry.Scheme.isEquivalence_Γ`: étale sheaves on
+  $`\operatorname{Spec} \Omega` are equivalent to the coefficient category, through constant sheaves
+  and global sections.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé VIII, §2, for sheaves on the étale
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé VIII, §2, for sheaves on the étale
   site of a field as discrete Galois modules; here the Galois group is trivial.
 -/
 
@@ -65,31 +71,33 @@ section EtalePoint
 variable {S : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ S)
   [Etale s]
 
-/-- An étale geometric point `s` of `S` is an object of the small étale site of `S`, and it
-corepresents the fibre functor of the point `pointSmallEtale s`: a lift of `s` to an étale
-`S`-scheme `X` is a morphism from `s` to `X` in the small étale site. -/
+/-- An étale geometric point {lean}`s` of {lean}`S` is an object of the small étale site of
+{lean}`S`, and it corepresents the fibre functor of the point {lean}`pointSmallEtale s`: a lift of
+{lean}`s` to an étale {lean}`S`-scheme $`X` is a morphism from {lean}`s` to $`X` in the small étale
+site. -/
 noncomputable def pointSmallEtaleFiberCorepresentableBy :
     (pointSmallEtale s).fiber.CorepresentableBy (Etale.mk s) where
   homEquiv := (Etale.forgetFullyFaithful S).homEquiv
   homEquiv_comp _ _ := (Etale.forget S).map_comp _ _
 
-/-- The bijection of `pointSmallEtaleFiberCorepresentableBy` sends a morphism of the small étale
-site to the underlying morphism of `S`-schemes. -/
+/-- The bijection of {name}`pointSmallEtaleFiberCorepresentableBy` sends a morphism of the small
+étale site to the underlying morphism of {lean}`S`-schemes. -/
 @[simp]
 lemma pointSmallEtaleFiberCorepresentableBy_homEquiv_apply {X : S.Etale} (f : Etale.mk s ⟶ X) :
     (pointSmallEtaleFiberCorepresentableBy s).homEquiv f = (Etale.forget S).map f := by
   rfl
 
-/-- The inverse bijection of `pointSmallEtaleFiberCorepresentableBy` sends a lift of `s` to `X`
-to the morphism of the small étale site whose underlying morphism of `S`-schemes is that lift. -/
+/-- The inverse bijection of {name}`pointSmallEtaleFiberCorepresentableBy` sends a lift of {lean}`s`
+to {lean}`X` to the morphism of the small étale site whose underlying morphism of {lean}`S`-schemes
+is that lift. -/
 @[simp]
 lemma forget_map_pointSmallEtaleFiberCorepresentableBy_homEquiv_symm {X : S.Etale}
     (x : (pointSmallEtale s).fiber.obj X) :
     (Etale.forget S).map ((pointSmallEtaleFiberCorepresentableBy s).homEquiv.symm x) = x :=
   (pointSmallEtaleFiberCorepresentableBy s).homEquiv.apply_symm_apply x
 
-/-- Every covering sieve of an object `X` of the small étale site contains every morphism to `X`
-from an étale geometric point. -/
+/-- Every covering sieve of an object {lean}`X` of the small étale site contains every morphism to
+{lean}`X` from an étale geometric point. -/
 theorem mem_of_mem_smallEtaleTopology {X : S.Etale} {R : Sieve X}
     (hR : R ∈ smallEtaleTopology S X) (f : Etale.mk s ⟶ X) : R f := by
   obtain ⟨Y, g, hg, y, hy⟩ :=
@@ -102,22 +110,24 @@ theorem mem_of_mem_smallEtaleTopology {X : S.Etale} {R : Sieve X}
 
 variable {A : Type u'} [Category.{w} A] [HasColimitsOfSize.{u, u} A]
 
-/-- The stalk functor on presheaves at an étale geometric point `s` is evaluation at `s`: the
-geometric point with its universal element is initial among elements of the fibre functor. -/
+/-- The stalk functor on presheaves at an étale geometric point {lean}`s` is evaluation at
+{lean}`s`: the geometric point with its universal element is initial among elements of the fibre
+functor. -/
 noncomputable def pointSmallEtalePresheafFiberNatIso :
     (pointSmallEtale s).presheafFiber (A := A) ≅
       (CategoryTheory.evaluation _ A).obj (op (Etale.mk s)) :=
   ((pointSmallEtale s).presheafFiberIsoOfIsInitial A _
     (Functor.Elements.isInitialOfCorepresentableBy (pointSmallEtaleFiberCorepresentableBy s))).symm
 
-/-- The stalk of a presheaf at an étale geometric point `s` is its value at `s`, viewed as an
-object of the small étale site. -/
+/-- The stalk of a presheaf at an étale geometric point {lean}`s` is its value at {lean}`s`, viewed
+as an object of the small étale site. -/
 noncomputable def pointSmallEtalePresheafFiberIso (P : S.Etaleᵒᵖ ⥤ A) :
     (pointSmallEtale s).presheafFiber.obj P ≅ P.obj (op (Etale.mk s)) :=
   (pointSmallEtalePresheafFiberNatIso s).app P
 
-/-- Under `pointSmallEtalePresheafFiberIso`, the germ at the geometric point `s` of a section
-over `X`, through a lift `x` of `s` to `X`, is its restriction along that lift. -/
+/-- Under {name}`pointSmallEtalePresheafFiberIso`, the germ at the geometric point {lean}`s` of a
+section over {lean}`X`, through a lift {lean}`x` of {lean}`s` to {lean}`X`, is its restriction along
+that lift. -/
 @[reassoc (attr := simp)]
 theorem toPresheafFiber_pointSmallEtalePresheafFiberIso_hom (P : S.Etaleᵒᵖ ⥤ A) (X : S.Etale)
     (x : (pointSmallEtale s).fiber.obj X) :
@@ -145,7 +155,7 @@ lemma pointSmallEtalePresheafFiberNatIso_inv_app (P : S.Etaleᵒᵖ ⥤ A) :
       (pointSmallEtalePresheafFiberIso s P).inv := by
   rfl
 
-/-- **The stalk of a sheaf at an étale geometric point is its sections there.** -/
+/-- *The stalk of a sheaf at an étale geometric point is its sections there.* -/
 noncomputable def pointSmallEtaleSheafFiberIso :
     (pointSmallEtale s).sheafFiber (A := A) ≅
       (sheafSections (smallEtaleTopology S) A).obj (op (Etale.mk s)) :=
@@ -161,8 +171,9 @@ lemma pointSmallEtaleSheafFiberIso_inv_app (F : Sheaf (smallEtaleTopology S) A) 
     (pointSmallEtaleSheafFiberIso s).inv.app F = (pointSmallEtalePresheafFiberIso s F.obj).inv := by
   rfl
 
-/-- Under `pointSmallEtaleSheafFiberIso`, the germ at the geometric point `s` of a section over
-`X`, through a lift `x` of `s` to `X`, is its restriction along that lift. -/
+/-- Under {name}`pointSmallEtaleSheafFiberIso`, the germ at the geometric point {lean}`s` of a
+section over {lean}`X`, through a lift {lean}`x` of {lean}`s` to {lean}`X`, is its restriction along
+that lift. -/
 @[reassoc]
 theorem toPresheafFiber_pointSmallEtaleSheafFiberIso_hom_app (F : Sheaf (smallEtaleTopology S) A)
     (X : S.Etale) (x : (pointSmallEtale s).fiber.obj X) :
@@ -176,9 +187,9 @@ section SepClosed
 
 variable (Ω : Type u) [Field Ω] [IsSepClosed Ω]
 
-/-- **The small étale site of a separably closed field is a local site**: the only covering sieve
-of its terminal object is the maximal sieve, since every étale covering of `Spec Ω` has a
-section. -/
+/-- *The small étale site of a separably closed field is a local site*: the only covering sieve of
+its terminal object is the maximal sieve, since every étale covering of
+$`\operatorname{Spec} \Omega` has a section. -/
 instance isLocalSite_smallEtaleTopology :
     (smallEtaleTopology (Spec (.of Ω))).IsLocalSite where
   eq_top_of_mem R hR := by
@@ -186,8 +197,8 @@ instance isLocalSite_smallEtaleTopology :
     rw [← Sieve.id_mem_iff_eq_top, ← e.hom_inv_id]
     exact R.downward_closed (mem_of_mem_smallEtaleTopology (𝟙 _) hR e.inv) _
 
-/-- The geometric point `𝟙 (Spec Ω)` alone is a conservative family of points of the small
-étale site of `Spec Ω`. -/
+/-- The geometric point $`𝟙 (\operatorname{Spec} \Omega)` alone is a conservative family of points
+of the small étale site of $`\operatorname{Spec} \Omega`. -/
 private theorem isConservativeFamilyOfPoints_pointSmallEtale_id :
     (ObjectProperty.ofObj fun _ : Unit ↦
       pointSmallEtale (𝟙 (Spec (.of Ω)))).IsConservativeFamilyOfPoints :=
@@ -197,7 +208,8 @@ private theorem isConservativeFamilyOfPoints_pointSmallEtale_id :
 variable {A : Type u'} [Category.{w} A] [HasColimitsOfSize.{u, u} A]
   [HasWeakSheafify (smallEtaleTopology (Spec (.of Ω))) A]
 
-/-- The stalk functor at the geometric point `𝟙 (Spec Ω)` is the global sections functor. -/
+/-- The stalk functor at the geometric point $`𝟙 (\operatorname{Spec} \Omega)` is the global
+sections functor. -/
 noncomputable def pointSmallEtaleIdSheafFiberIso :
     (pointSmallEtale (𝟙 (Spec (.of Ω)))).sheafFiber (A := A) ≅
       Sheaf.Γ (smallEtaleTopology (Spec (.of Ω))) A :=
@@ -218,9 +230,9 @@ lemma pointSmallEtaleIdSheafFiberIso_inv_app (F : Sheaf (smallEtaleTopology (Spe
         (pointSmallEtalePresheafFiberIso (𝟙 _) F.obj).inv := by
   rfl
 
-/-- Under `pointSmallEtaleIdSheafFiberIso`, the germ at the geometric point of `Spec Ω` of a
-section over `X`, through a point `x` of `X` over it, is the global section given by restricting
-along `x`. -/
+/-- Under {name}`pointSmallEtaleIdSheafFiberIso`, the germ at the geometric point of
+$`\operatorname{Spec} \Omega` of a section over {lean}`X`, through a point {lean}`x` of {lean}`X`
+over it, is the global section given by restricting along {lean}`x`. -/
 @[reassoc]
 theorem toPresheafFiber_pointSmallEtaleIdSheafFiberIso_hom_app
     (F : Sheaf (smallEtaleTopology (Spec (.of Ω))) A) (X : (Spec (.of Ω)).Etale)
@@ -253,8 +265,9 @@ instance reflectsIsomorphisms_Γ :
 variable [HasProducts.{u} A]
 
 include FC CC in
-/-- **Étale sheaves on a separably closed field are constant**: the constant sheaf functor is an
-equivalence from `A` to the sheaves on the small étale site of `Spec Ω` with values in `A`. -/
+/-- *Étale sheaves on a separably closed field are constant*: the constant sheaf functor is an
+equivalence from {lean}`A` to the sheaves on the small étale site of $`\operatorname{Spec} \Omega`
+with values in {lean}`A`. -/
 instance isEquivalence_constantSheaf :
     (constantSheaf (smallEtaleTopology (Spec (.of Ω))) A).IsEquivalence := by
   let adj := constantSheafΓAdj (smallEtaleTopology (Spec (.of Ω))) A

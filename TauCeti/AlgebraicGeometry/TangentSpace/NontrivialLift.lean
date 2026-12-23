@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.AffineSpace.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.FormallyEtale
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.EtaleCoordinates
 
+set_option doc.verso true
+
 /-!
 # Nonconstant first-order lifts of rational points
 
@@ -34,8 +36,8 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- A `K`-point of a smooth scheme of positive relative dimension over a local ring `K` lifts to a
-`K`-point over the dual numbers distinct from its constant lift. -/
+/-- A {lean}`K`-point of a smooth scheme of positive relative dimension over a local ring {lean}`K`
+lifts to a {lean}`K`-point over the dual numbers distinct from its constant lift. -/
 theorem exists_ne_trivial_dualNumber_lift {K : Type u} [CommRing K] [IsLocalRing K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) {d : ℕ} [SmoothOfRelativeDimension d f] (hd : 0 < d)
     (e : Spec (.of K) ⟶ X) (he : e ≫ f = 𝟙 _) :

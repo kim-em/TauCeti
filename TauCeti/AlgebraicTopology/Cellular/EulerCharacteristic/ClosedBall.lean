@@ -8,22 +8,25 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.Analysis.Complex.UnitDisc.Basic
 public import TauCeti.Topology.CWComplex.Classical.ClosedBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of a closed ball
 
 A closed ball of nonnegative radius in a real normed space is contractible, so it has Euler
-characteristic one. Its finite CW type is `TauCeti.finiteCWType_closedBall`. In particular the
-closed unit disc `Complex.UnitClosedDisc` has Euler characteristic one.
+characteristic one. Its finite CW type is {name}`TauCeti.finiteCWType_closedBall`. In particular the
+closed unit disc {name}`Complex.UnitClosedDisc` has Euler characteristic one.
 
 ## Main declarations
 
-* `TauCeti.eulerChar_closedBall`: a closed ball of nonnegative radius has `χ = 1`.
-* `Complex.UnitClosedDisc.eulerChar_eq_one`: the closed unit disc has `χ = 1`.
+* {forward}`TauCeti.eulerChar_closedBall`: a closed ball of nonnegative radius has $`\chi = 1`.
+* {forward}`Complex.UnitClosedDisc.eulerChar_eq_one`: the closed unit disc has $`\chi = 1`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, the Euler characteristic after Theorem 2.44.
 -/
 
@@ -48,7 +51,7 @@ namespace Complex.UnitClosedDisc
 open TauCeti
 open scoped Complex.UnitDisc
 
-/-- The Euler characteristic of the closed unit disc is `1`, the disc being contractible. -/
+/-- The Euler characteristic of the closed unit disc is $`1`, the disc being contractible. -/
 @[simp]
 theorem eulerChar_eq_one : eulerChar 𝕔𝔻 = 1 :=
   eulerChar_of_contractibleSpace

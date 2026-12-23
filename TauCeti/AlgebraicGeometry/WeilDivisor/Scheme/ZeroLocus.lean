@@ -9,46 +9,52 @@ public import TauCeti.AlgebraicGeometry.Scheme.Opens
 public import TauCeti.AlgebraicGeometry.Scheme.ZeroLocusComponents
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Principal
 public import TauCeti.RingTheory.OrderOfVanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor of zeros of a global function
 
-Let `X` be an integral locally Noetherian scheme and `a` a nonzero global function on `X`. At a
-codimension-one point `x`, the order of vanishing of `a` is zero exactly when `a` is a unit at
-`x`, and positive exactly when `a` vanishes at `x`; the order is never negative because `a` is a
-regular function. When `X` is moreover Noetherian, the principal divisor of `a` is therefore an
+Let $`X` be an integral locally Noetherian scheme and $`a` a nonzero global function on $`X`. At a
+codimension-one point $`x`, the order of vanishing of $`a` is zero exactly when $`a` is a unit at
+$`x`, and positive exactly when $`a` vanishes at $`x`; the order is never negative because $`a` is a
+regular function. When $`X` is moreover Noetherian, the principal divisor of $`a` is therefore an
 effective Weil divisor whose support consists exactly of the codimension-one points of the zero
-locus `V(a)`, that is, by `TauCeti.AlgebraicGeometry.Scheme.maximal_mem_zeroLocus_iff`, of the
-generic points of the irreducible components of `V(a)`. In particular `V(a)` has finitely many
+locus $`V(a)`, that is, by {name}`TauCeti.AlgebraicGeometry.Scheme.maximal_mem_zeroLocus_iff`, of
+the generic points of the irreducible components of $`V(a)`. In particular $`V(a)` has finitely many
 irreducible components.
 
-This is the divisor of zeros of a regular function: `div(a) = ∑ ord_C(a) [C]` over the
-components `C` of `V(a)`, with all coefficients positive. Its application is to a model of a
-curve over a discrete valuation ring, where `a` is the uniformizer and `V(a)` is the special
-fibre, whose components then carry the multiplicities `ord_C(π)`.
+This is the divisor of zeros of a regular function:
+$`\operatorname{div}(a) = \sum \operatorname{ord}_C(a) [C]` over the components $`C` of $`V(a)`,
+with all coefficients positive. Its application is to a model of a curve over a discrete valuation
+ring, where $`a` is the uniformizer and $`V(a)` is the special fibre, whose components then carry
+the multiplicities $`\operatorname{ord}_C(\pi)`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Scheme.ord_algebraMap_eq_zero_iff_isUnit`: a nonzero germ at a
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ord_algebraMap_eq_zero_iff_isUnit`: a nonzero germ at a
   codimension-one point is a unit exactly when its order there is zero;
-* `TauCeti.AlgebraicGeometry.Scheme.ord_germToFunctionField_eq_zero_iff`: the order of a nonzero
-  regular function at a codimension-one point vanishes exactly when the function is a unit there;
-* `TauCeti.AlgebraicGeometry.Scheme.ord_germToFunctionField_pos_iff`: the order of a nonzero
-  regular function at a codimension-one point is positive exactly when the function vanishes there;
-* `TauCeti.AlgebraicGeometry.Scheme.exists_coheight_eq_one_specializes_ord_pos`: a nonzero germ
-  vanishing at a point has positive order at a codimension-one generization of it, by Krull's
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ord_germToFunctionField_eq_zero_iff`: the order of a
+  nonzero regular function at a codimension-one point vanishes exactly when the function is a unit
+  there;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ord_germToFunctionField_pos_iff`: the order of a
+  nonzero regular function at a codimension-one point is positive exactly when the function vanishes
+  there;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.exists_coheight_eq_one_specializes_ord_pos`: a nonzero
+  germ vanishing at a point has positive order at a codimension-one generization of it, by Krull's
   principal ideal theorem;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finite_setOf_mem_zeroLocus`: the zero locus of a
-  nonzero global function on a Noetherian integral scheme contains finitely many codimension-one
-  points;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalDivisor_ofMul_mk0_nonneg`: the
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finite_setOf_mem_zeroLocus`: the zero locus
+  of a nonzero global function on a Noetherian integral scheme contains finitely many
+  codimension-one points;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalDivisor_ofMul_mk0_nonneg`: the
   principal divisor of a nonzero global function is effective;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.mem_support_principalDivisor_ofMul_mk0`: its
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.mem_support_principalDivisor_ofMul_mk0`: its
   support is the set of codimension-one points of the zero locus.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Section II.6, the divisor of a rational function.
+* R. Hartshorne, _Algebraic Geometry_, Section II.6, the divisor of a rational function.
 -/
 
 public section
@@ -67,8 +73,8 @@ namespace Scheme
 
 variable [IsLocallyNoetherian X]
 
-/-- **Germs of order zero are the units.** A nonzero germ at a codimension-one point `x` is a
-unit of the local ring exactly when its rational function has order zero at `x`. -/
+/-- *Germs of order zero are the units.* A nonzero germ at a codimension-one point {lean}`x` is a
+unit of the local ring exactly when its rational function has order zero at {lean}`x`. -/
 theorem ord_algebraMap_eq_zero_iff_isUnit {x : X} (hx : coheight x = 1)
     {a : X.presheaf.stalk x} (ha : a ≠ 0) :
     X.ord (algebraMap (X.presheaf.stalk x) X.functionField a) x = 0 ↔ IsUnit a := by
@@ -79,8 +85,8 @@ theorem ord_algebraMap_eq_zero_iff_isUnit {x : X} (hx : coheight x = 1)
   simp only [Scheme.ordHom]
   exact Ring.isUnit_iff_ordFrac_one.symm
 
-/-- The order of a nonzero regular function on `U` at a codimension-one point of `U` vanishes
-exactly when the function is a unit at that point. -/
+/-- The order of a nonzero regular function on {lean}`U` at a codimension-one point of {lean}`U`
+vanishes exactly when the function is a unit at that point. -/
 theorem ord_germToFunctionField_eq_zero_iff {U : X.Opens} [Nonempty U] {a : Γ(X, U)}
     (ha : a ≠ 0) {x : X} (hxU : x ∈ U) (hx : coheight x = 1) :
     X.ord (X.germToFunctionField U a) x = 0 ↔ x ∈ X.basicOpen a := by
@@ -89,8 +95,8 @@ theorem ord_germToFunctionField_eq_zero_iff {U : X.Opens} [Nonempty U] {a : Γ(X
   rw [← X.algebraMap_germ_eq_germToFunctionField hxU, ord_algebraMap_eq_zero_iff_isUnit hx hα,
     X.mem_basicOpen'' a x, exists_prop_of_true hxU]
 
-/-- The order of a nonzero regular function on `U` at a codimension-one point of `U` is positive
-exactly when the function vanishes at that point. -/
+/-- The order of a nonzero regular function on {lean}`U` at a codimension-one point of {lean}`U` is
+positive exactly when the function vanishes at that point. -/
 theorem ord_germToFunctionField_pos_iff {U : X.Opens} [Nonempty U] {a : Γ(X, U)} (ha : a ≠ 0)
     {x : X} (hxU : x ∈ U) (hx : coheight x = 1) :
     0 < X.ord (X.germToFunctionField U a) x ↔ x ∈ X.zeroLocus {a} := by
@@ -99,9 +105,9 @@ theorem ord_germToFunctionField_pos_iff {U : X.Opens} [Nonempty U] {a : Γ(X, U)
   have h := ord_germToFunctionField_nonneg a hxU
   omega
 
-/-- **A nonunit vanishes in codimension one.** A nonzero germ `b` in the maximal ideal of the
-local ring at `w` has positive order at some codimension-one generization of `w`, the generic
-point of a component of the zero locus of `b` through `w`. -/
+/-- *A nonunit vanishes in codimension one.* A nonzero germ {lean}`b` in the maximal ideal of the
+local ring at {lean}`w` has positive order at some codimension-one generization of {lean}`w`, the
+generic point of a component of the zero locus of {lean}`b` through {lean}`w`. -/
 theorem exists_coheight_eq_one_specializes_ord_pos {w : X} {b : X.presheaf.stalk w}
     (hb : b ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk w)) (hb0 : b ≠ 0) :
     ∃ η : X, coheight η = 1 ∧ η ⤳ w ∧

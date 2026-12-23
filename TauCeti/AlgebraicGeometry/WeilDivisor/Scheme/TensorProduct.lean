@@ -6,41 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LineBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of a sum of Weil divisors
 
-Sections of `𝒪_X(D)` and of `𝒪_X(E)` multiply inside the sheaf `𝒦_X` of rational functions, and
-their product satisfies the order bound imposed by `D + E`, because orders of vanishing add. This
-file assembles those products into a morphism from the sectionwise tensor product of `𝒪_X(D)` and
-`𝒪_X(E)` to `𝒪_X(D + E)`, and shows that on an integral Noetherian curve whose codimension-one
-local rings are discrete valuation rings it becomes an isomorphism after sheafification:
-`𝒪_X(D) ⊗ 𝒪_X(E) ≅ 𝒪_X(D + E)`.
+Sections of $`\mathcal{O}_X(D)` and of $`\mathcal{O}_X(E)` multiply inside the sheaf
+$`\mathcal{K}_X` of rational functions, and their product satisfies the order bound imposed by
+$`D + E`, because orders of vanishing add. This file assembles those products into a morphism from
+the sectionwise tensor product of $`\mathcal{O}_X(D)` and $`\mathcal{O}_X(E)` to
+$`\mathcal{O}_X(D + E)`, and shows that on an integral Noetherian curve whose codimension-one local
+rings are discrete valuation rings it becomes an isomorphism after sheafification:
+$`\mathcal{O}_X(D) \otimes \mathcal{O}_X(E) \cong \mathcal{O}_X(D + E)`.
 
-What makes multiplication locally bijective is a local equation: over an open subset on which `E`
-is cut out by a single rational function `g`, multiplying by `g` and by `g⁻¹` inverts it.
+What makes multiplication locally bijective is a local equation: over an open subset on which $`E`
+is cut out by a single rational function $`g`, multiplying by $`g` and by $`g^{-1}` inverts it.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.sectionsMul`, the product of a section of `𝒪_X(D)` and a section of
-  `𝒪_X(E)`, with `SchemeWeilDivisor.sectionsMulLift` its linear form on the tensor product of
-  sections and `SchemeWeilDivisor.tensorPresheafHom` the resulting morphism of presheaves of
-  modules;
-* `SchemeWeilDivisor.exists_sectionsMul_eq` and `SchemeWeilDivisor.sectionsMulLift_injective`,
-  the surjectivity and injectivity of multiplication over an open subset on which `E` has a local
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sectionsMul)}`SchemeWeilDivisor.sectionsMul`,
+  the product of a section of $`\mathcal{O}_X(D)` and a section of $`\mathcal{O}_X(E)`, with
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sectionsMulLift)}`SchemeWeilDivisor.sectionsMulLift`
+  its linear form on the tensor product of sections and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.tensorPresheafHom)}`SchemeWeilDivisor.tensorPresheafHom`
+  the resulting morphism of presheaves of modules;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_sectionsMul_eq)}`SchemeWeilDivisor.exists_sectionsMul_eq`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sectionsMulLift_injective)}`SchemeWeilDivisor.sectionsMulLift_injective`,
+  the surjectivity and injectivity of multiplication over an open subset on which $`E` has a local
   equation, the latter through the explicit retraction
-  `SchemeWeilDivisor.sectionsMulRetraction`;
-* `SchemeWeilDivisor.tensorProductSheafIso`, the isomorphism `𝒪_X(D) ⊗ 𝒪_X(E) ≅ 𝒪_X(D + E)`,
-  whose forward map is the sheafified multiplication
-  (`SchemeWeilDivisor.tensorProductSheafIso_hom`);
-* `SchemeWeilDivisor.toLineBundleClass_add` and
-  `SchemeWeilDivisor.classGroupToLineBundleClassHom`, saying that `D ↦ [𝒪_X(D)]` carries
-  addition of divisors, and of divisor classes, to tensor product of line bundles;
-* `SchemeWeilDivisor.isUnit_toLineBundleClass`: the class of `𝒪_X(D)` is invertible, with inverse
-  the class of `𝒪_X(-D)`.
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sectionsMulRetraction)}`SchemeWeilDivisor.sectionsMulRetraction`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.tensorProductSheafIso)}`SchemeWeilDivisor.tensorProductSheafIso`,
+  the isomorphism $`\mathcal{O}_X(D) \otimes \mathcal{O}_X(E) \cong \mathcal{O}_X(D + E)`, whose
+  forward map is the sheafified multiplication
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.tensorProductSheafIso_hom)}`SchemeWeilDivisor.tensorProductSheafIso_hom`);
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toLineBundleClass_add)}`SchemeWeilDivisor.toLineBundleClass_add`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.classGroupToLineBundleClassHom)}`SchemeWeilDivisor.classGroupToLineBundleClassHom`,
+  saying that $`D \mapsto [\mathcal{O}_X(D)]` carries addition of divisors, and of divisor classes,
+  to tensor product of line bundles;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isUnit_toLineBundleClass)}`SchemeWeilDivisor.isUnit_toLineBundleClass`:
+  the class of $`\mathcal{O}_X(D)` is invertible, with inverse the class of $`\mathcal{O}_X(-D)`.
 
-The construction follows Hartshorne, *Algebraic Geometry*, II.6.13, and the Stacks Project,
-*Divisors*, Tag 0BE0.
+The construction follows Hartshorne, _Algebraic Geometry_, II.6.13, and the Stacks Project,
+_Divisors_, Tag 0BE0.
 -/
 
 public section
@@ -64,8 +75,8 @@ section LocallyNoetherian
 
 variable [IsLocallyNoetherian X]
 
-/-- **Orders of vanishing add.** The product inside `𝒦_X` of a section of `𝒪_X(D)` and a section
-of `𝒪_X(E)` is a section of `𝒪_X(D + E)`. -/
+/-- *Orders of vanishing add.* The product inside $`\mathcal{K}_X` of a section of
+$`\mathcal{O}_X(D)` and a section of $`\mathcal{O}_X(E)` is a section of $`\mathcal{O}_X(D + E)`. -/
 lemma rationalFunctionsMulBilin_mem_sections {D E : SchemeWeilDivisor X} {U : X.Opens}
     {s t : Γ(Scheme.rationalFunctions X, U)} (hs : s ∈ sections D U) (ht : t ∈ sections E U) :
     Scheme.rationalFunctionsMulBilin X U s t ∈ sections (D + E) U := by
@@ -90,14 +101,14 @@ section Multiplication
 
 variable (D E : SchemeWeilDivisor X) (U : X.Opens)
 
-/-- The product inside `𝒦_X` of a section of `𝒪_X(D)` and a section of `𝒪_X(E)`, as a section of
-`𝒪_X(D + E)`. -/
+/-- The product inside $`\mathcal{K}_X` of a section of $`\mathcal{O}_X(D)` and a section of
+$`\mathcal{O}_X(E)`, as a section of $`\mathcal{O}_X(D + E)`. -/
 def sectionsMul (s : Γ(sheaf D, U)) (t : Γ(sheaf E, U)) : Γ(sheaf (D + E), U) :=
   sectionMk (Scheme.rationalFunctionsMulBilin X U
       (Scheme.Modules.Hom.app (sheafι D) U s) (Scheme.Modules.Hom.app (sheafι E) U t))
     (rationalFunctionsMulBilin_mem_sections (sheafι_app_mem D U s) (sheafι_app_mem E U t))
 
-/-- The product of two sections, read inside `𝒦_X`, is the product of the two rational
+/-- The product of two sections, read inside $`\mathcal{K}_X`, is the product of the two rational
 functions. -/
 @[simp]
 lemma sheafι_app_sectionsMul (s : Γ(sheaf D, U)) (t : Γ(sheaf E, U)) :
@@ -142,8 +153,8 @@ lemma sectionsMul_map {V : X.Opens} (i : V ⟶ U) (s : Γ(sheaf D, U)) (t : Γ(s
 
 variable (D E U)
 
-/-- Multiplication inside `𝒦_X`, as a linear map on the tensor product of the sections of
-`𝒪_X(D)` and `𝒪_X(E)` over `U`. -/
+/-- Multiplication inside $`\mathcal{K}_X`, as a linear map on the tensor product of the sections of
+$`\mathcal{O}_X(D)` and $`\mathcal{O}_X(E)` over {lean}`U`. -/
 def sectionsMulLift :
     TensorProduct Γ(X, U) Γ(sheaf D, U) Γ(sheaf E, U) →ₗ[Γ(X, U)] Γ(sheaf (D + E), U) :=
   TensorProduct.lift <| LinearMap.mk₂ Γ(X, U) (sectionsMul D E U)
@@ -157,8 +168,9 @@ lemma sectionsMulLift_tmul (s : Γ(sheaf D, U)) (t : Γ(sheaf E, U)) :
     sectionsMulLift D E U (s ⊗ₜ t) = sectionsMul D E U s t :=
   (rfl)
 
-/-- Multiplication inside `𝒦_X`, as a morphism from the sectionwise tensor product of the
-presheaves of modules underlying `𝒪_X(D)` and `𝒪_X(E)` to the one underlying `𝒪_X(D + E)`. -/
+/-- Multiplication inside $`\mathcal{K}_X`, as a morphism from the sectionwise tensor product of the
+presheaves of modules underlying $`\mathcal{O}_X(D)` and $`\mathcal{O}_X(E)` to the one underlying
+$`\mathcal{O}_X(D + E)`. -/
 def tensorPresheafHom :
     PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := X.sheaf.obj) (sheaf D).val
       (sheaf E).val ⟶
@@ -174,7 +186,7 @@ def tensorPresheafHom :
     -- naturality square is `sectionsMul_map`; no rewriting is needed to see it.
     ModuleCat.MonoidalCategory.tensor_ext fun s t ↦ sectionsMul_map f.unop s t
 
-/-- The multiplication morphism acts on the sections over `U` as `sectionsMulLift`. -/
+/-- The multiplication morphism acts on the sections over {lean}`U` as {name}`sectionsMulLift`. -/
 @[simp]
 lemma tensorPresheafHom_app :
     ModuleCat.Hom.hom (R := X.sheaf.obj.obj (op U)) ((tensorPresheafHom D E).app (op U)) =
@@ -193,7 +205,7 @@ variable {E : SchemeWeilDivisor X} {V : X.Opens} [Nonempty V] {g : Additive X.fu
 
 include hg
 
-/-- A local equation for `E` over `V` is a section of `𝒪_X(-E)` there. -/
+/-- A local equation for {lean}`E` over {lean}`V` is a section of $`\mathcal{O}_X(-E)` there. -/
 lemma localEquation_mem_sections_neg :
     (Scheme.rationalFunctionsEquiv V).symm
       ((Additive.toMul g : X.functionFieldˣ) : X.functionField) ∈ sections (-E) V := by
@@ -203,8 +215,8 @@ lemma localEquation_mem_sections_neg :
 
 variable (D : SchemeWeilDivisor X)
 
-/-- Multiplying a section of `𝒪_X(D + E)` by a local equation for `E` gives a section of
-`𝒪_X(D)`. -/
+/-- Multiplying a section of $`\mathcal{O}_X(D + E)` by a local equation for {lean}`E` gives a
+section of $`\mathcal{O}_X(D)`. -/
 lemma mul_localEquation_mem_sections (s : Γ(sheaf (D + E), V)) :
     Scheme.rationalFunctionsMulBilin X V
       (Scheme.Modules.Hom.app (sheafι (D + E)) V s)
@@ -214,9 +226,9 @@ lemma mul_localEquation_mem_sections (s : Γ(sheaf (D + E), V)) :
     rationalFunctionsMulBilin_mem_sections (sheafι_app_mem (D + E) V s)
       (localEquation_mem_sections_neg hg)
 
-/-- **Local surjectivity of multiplication.** Where `E` has a local equation `g`, every section
-of `𝒪_X(D + E)` over `V` is the product of a section of `𝒪_X(D)` and a section of `𝒪_X(E)`:
-multiply by `g` and by `g⁻¹`. -/
+/-- *Local surjectivity of multiplication.* Where {lean}`E` has a local equation {lean}`g`, every
+section of $`\mathcal{O}_X(D + E)` over {lean}`V` is the product of a section of $`\mathcal{O}_X(D)`
+and a section of $`\mathcal{O}_X(E)`: multiply by {lean}`g` and by $`g^{-1}`. -/
 theorem exists_sectionsMul_eq (s : Γ(sheaf (D + E), V)) :
     ∃ (a : Γ(sheaf D, V)) (b : Γ(sheaf E, V)), sectionsMul D E V a b = s := by
   refine ⟨sectionMk _ (mul_localEquation_mem_sections hg D s),
@@ -224,12 +236,12 @@ theorem exists_sectionsMul_eq (s : Γ(sheaf (D + E), V)) :
   refine sheafι_app_injective _ V ((Scheme.rationalFunctionsEquiv V).injective ?_)
   simp
 
-/-- Division by a local equation `g` for `E`, as a map from the sections of `𝒪_X(D + E)` over `V`
-to the sectionwise tensor product of the sections of `𝒪_X(D)` and of `𝒪_X(E)`: it sends `s` to
-`(s · g) ⊗ g⁻¹`.
+/-- Division by a local equation {lean}`g` for {lean}`E`, as a map from the sections of
+$`\mathcal{O}_X(D + E)` over {lean}`V` to the sectionwise tensor product of the sections of
+$`\mathcal{O}_X(D)` and of $`\mathcal{O}_X(E)`: it sends $`s` to $`(s \cdot g) \otimes g^{-1}`.
 
-It retracts multiplication (`sectionsMulRetraction_sectionsMul`), which is why multiplication is
-injective on sections over `V`. -/
+It retracts multiplication ({forward}`sectionsMulRetraction_sectionsMul`), which is why
+multiplication is injective on sections over {lean}`V`. -/
 def sectionsMulRetraction :
     Γ(sheaf (D + E), V) →ₗ[Γ(X, V)] TensorProduct Γ(X, V) Γ(sheaf D, V) Γ(sheaf E, V) where
   toFun s := sectionMk _ (mul_localEquation_mem_sections hg D s) ⊗ₜ
@@ -243,7 +255,7 @@ def sectionsMulRetraction :
     congr 1
     exact sheafι_app_injective D V (by simp)
 
-/-- Dividing by a local equation sends `s` to `(s · g) ⊗ g⁻¹`. -/
+/-- Dividing by a local equation sends {lean}`s` to $`(s \cdot g) \otimes g^{-1}`. -/
 @[simp]
 lemma sectionsMulRetraction_apply (s : Γ(sheaf (D + E), V)) :
     sectionsMulRetraction hg D s = sectionMk _ (mul_localEquation_mem_sections hg D s) ⊗ₜ
@@ -276,9 +288,9 @@ theorem sectionsMulRetraction_sectionsMul (hV : ∀ y ∈ V, coheight y ≤ 1)
     exact (Scheme.rationalFunctionsEquiv V).injective (by simp)
   rw [sectionsMulRetraction_apply, h1, TensorProduct.smul_tmul, h2]
 
-/-- **Local injectivity of multiplication.** Where `E` has a local equation, multiplication is
-injective on the sectionwise tensor product over `V`, because dividing by that equation retracts
-it. -/
+/-- *Local injectivity of multiplication.* Where {lean}`E` has a local equation, multiplication is
+injective on the sectionwise tensor product over {lean}`V`, because dividing by that equation
+retracts it. -/
 theorem sectionsMulLift_injective (hV : ∀ y ∈ V, coheight y ≤ 1) :
     Function.Injective (sectionsMulLift D E V) := by
   have key : Function.LeftInverse (sectionsMulRetraction hg D) (sectionsMulLift D E V) := by
@@ -307,9 +319,10 @@ lemma exists_localEquation_le (U : X.Opens) {x : X} (hx : x ∈ U) :
     isLocallyPrincipal_iff.mp (isLocallyPrincipal_of_forall_coheight_le_one hX E) x
   exact ⟨U ⊓ W, inf_le_left, ⟨hx, hxW⟩, g, fun y hy ↦ hg y hy.2⟩
 
-/-- **Multiplication is locally surjective.** On a curve every point has a neighbourhood on which
-`E` has a local equation (`exists_localEquation_le`), and over such a neighbourhood every section of
-`𝒪_X(D + E)` is a product of sections of `𝒪_X(D)` and `𝒪_X(E)` (`exists_sectionsMul_eq`). -/
+/-- *Multiplication is locally surjective.* On a curve every point has a neighbourhood on which
+{lean}`E` has a local equation ({name}`exists_localEquation_le`), and over such a neighbourhood
+every section of $`\mathcal{O}_X(D + E)` is a product of sections of $`\mathcal{O}_X(D)` and
+$`\mathcal{O}_X(E)` ({name}`exists_sectionsMul_eq`). -/
 theorem isLocallySurjective_tensorPresheafHom :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology X)
       ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map (tensorPresheafHom D E)) where
@@ -323,9 +336,10 @@ theorem isLocallySurjective_tensorPresheafHom :
     refine ⟨V, homOfLE hVU, ⟨a ⊗ₜ b, ?_⟩, hxV⟩
     exact hab
 
-/-- **Multiplication is locally injective.** On a curve every point has a neighbourhood on which
-`E` has a local equation (`exists_localEquation_le`), and over such a neighbourhood multiplication
-is injective on the sectionwise tensor product (`sectionsMulLift_injective`). -/
+/-- *Multiplication is locally injective.* On a curve every point has a neighbourhood on which
+{lean}`E` has a local equation ({name}`exists_localEquation_le`), and over such a neighbourhood
+multiplication is injective on the sectionwise tensor product ({name}`sectionsMulLift_injective`).
+-/
 theorem isLocallyInjective_tensorPresheafHom :
     Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
       ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map (tensorPresheafHom D E)) where
@@ -353,9 +367,9 @@ theorem isIso_sheafification_map_tensorPresheafHom :
   rw [← PresheafOfModules.inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms]
   exact (Opens.grothendieckTopology X).W_of_isLocallyBijective _
 
-/-- **The sheaf of a sum of Weil divisors is the tensor product of their sheaves.** On a curve
-whose codimension-one local rings are discrete valuation rings, multiplication inside `𝒦_X`
-identifies `𝒪_X(D) ⊗ 𝒪_X(E)` with `𝒪_X(D + E)`. -/
+/-- *The sheaf of a sum of Weil divisors is the tensor product of their sheaves.* On a curve whose
+codimension-one local rings are discrete valuation rings, multiplication inside $`\mathcal{K}_X`
+identifies $`\mathcal{O}_X(D) \otimes \mathcal{O}_X(E)` with $`\mathcal{O}_X(D + E)`. -/
 def tensorProductSheafIso :
     TauCeti.SheafOfModules.tensorProduct X.sheaf (sheaf D) (sheaf E) ≅ sheaf (D + E) :=
   -- The instance argument of `asIso` is supplied by hand: the tensor product is presented here
@@ -365,10 +379,10 @@ def tensorProductSheafIso :
     @asIso _ _ _ _ _ (isIso_sheafification_map_tensorPresheafHom hX D E) ≪≫
     TauCeti.SheafOfModules.sheafificationIso X.ringCatSheaf (sheaf (D + E))
 
-/-- The forward map of `tensorProductSheafIso` is the sheafification of the multiplication morphism
-`tensorPresheafHom`, read through the defining identification of the tensor product
-(`TauCeti.SheafOfModules.tensorProductIso`) and the identification of `𝒪_X(D + E)` with its own
-sheafification (`TauCeti.SheafOfModules.sheafificationIso`). -/
+/-- The forward map of {name}`tensorProductSheafIso` is the sheafification of the multiplication
+morphism {name}`tensorPresheafHom`, read through the defining identification of the tensor product
+({name}`TauCeti.SheafOfModules.tensorProductIso`) and the identification of $`\mathcal{O}_X(D + E)`
+with its own sheafification ({name}`TauCeti.SheafOfModules.sheafificationIso`). -/
 theorem tensorProductSheafIso_hom :
     (tensorProductSheafIso hX D E).hom =
       (TauCeti.SheafOfModules.tensorProductIso X.sheaf (sheaf D) (sheaf E)).hom ≫
@@ -377,8 +391,8 @@ theorem tensorProductSheafIso_hom :
         (TauCeti.SheafOfModules.sheafificationIso X.ringCatSheaf (sheaf (D + E))).hom :=
   (rfl)
 
-/-- **The divisor-to-line-bundle map is multiplicative.** The class of `𝒪_X(D + E)` is the
-product of the classes of `𝒪_X(D)` and `𝒪_X(E)`. -/
+/-- *The divisor-to-line-bundle map is multiplicative.* The class of $`\mathcal{O}_X(D + E)` is the
+product of the classes of $`\mathcal{O}_X(D)` and $`\mathcal{O}_X(E)`. -/
 @[simp]
 theorem toLineBundleClass_add :
     toLineBundleClass hX (D + E) = toLineBundleClass hX D * toLineBundleClass hX E := by
@@ -391,7 +405,8 @@ theorem toLineBundleClass_add :
   simp only [toInvertibleSheaf_obj, InvertibleSheaf.tensorProduct_obj]
   exact (tensorProductSheafIso hX D E).symm
 
-/-- Every divisorial line-bundle class is invertible, `𝒪_X(-D)` inverting `𝒪_X(D)`. -/
+/-- Every divisorial line-bundle class is invertible, $`\mathcal{O}_X(-D)` inverting
+$`\mathcal{O}_X(D)`. -/
 theorem isUnit_toLineBundleClass : IsUnit (toLineBundleClass hX D) :=
   ⟨⟨toLineBundleClass hX D, toLineBundleClass hX (-D),
     by rw [← toLineBundleClass_add, add_neg_cancel, toLineBundleClass_zero],
@@ -418,7 +433,7 @@ def classGroupToLineBundleClassHom :
   map_zero' := congrArg Additive.ofMul (classGroupToLineBundleClass_zero hX)
   map_add' c c' := congrArg Additive.ofMul (classGroupToLineBundleClass_add hX c c')
 
-/-- Applying the bundled divisor-class comparison recovers `classGroupToLineBundleClass`. -/
+/-- Applying the bundled divisor-class comparison recovers {name}`classGroupToLineBundleClass`. -/
 @[simp]
 lemma classGroupToLineBundleClassHom_apply
     (c : (WeilDivisor.OrderSystem.ofScheme X).ClassGroup) :

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
 
+set_option doc.verso true
+
 /-!
 # Functorial pullback of finite locally free sheaves
 
@@ -18,8 +20,8 @@ comparison of composite pullbacks around a commutative square. These comparisons
 for base-change naturality of the vector-bundle equivalence.
 
 The construction follows the full-subcategory comparisons for invertible sheaves in
-`TauCeti/AlgebraicGeometry/LineBundle/Functoriality.lean`; finite local freeness replaces
-invertibility throughout.
+{module -checked}`TauCeti.AlgebraicGeometry.LineBundle.Functoriality`; finite local freeness
+replaces invertibility throughout.
 -/
 
 public section
@@ -130,8 +132,8 @@ theorem pullbackComp_inv_app_hom (f : X ⟶ Y) (g : Y ⟶ Z)
     Iso.trans_inv, eqToIso.inv, ObjectProperty.homMk_hom, Iso.app_inv,
     Category.assoc]
 
-/-- The comparison `t^* r^* ≅ l^* b^*` around a commutative square of schemes, obtained by
-lifting `Scheme.Modules.pullbackCompIsoOfCommSq` to finite locally free sheaves. -/
+/-- The comparison $`t^* r^* \cong l^* b^*` around a commutative square of schemes, obtained by
+lifting {name}`Scheme.Modules.pullbackCompIsoOfCommSq` to finite locally free sheaves. -/
 def pullbackCompIsoOfCommSq {t : X ⟶ Y} {l : X ⟶ W} {r : Y ⟶ Z} {b : W ⟶ Z}
     (sq : CommSq t l r b) : pullback r ⋙ pullback t ≅ pullback b ⋙ pullback l :=
   pullbackComp t r ≪≫ eqToIso (congrArg (fun k ↦ pullback k) sq.w) ≪≫ (pullbackComp l b).symm
@@ -158,15 +160,16 @@ lemma pullbackCompIsoOfCommSq_inv_app_hom {t : X ⟶ Y} {l : X ⟶ W} {r : Y ⟶
         eqToHom (by simp only [Functor.comp_obj, pullback_obj_obj]) := by
   simp [pullbackCompIsoOfCommSq, Scheme.Modules.pullbackCongr]
 
-/-- The pullback of the structure sheaf, the unit `𝒪_Y` of finite locally free sheaves on `Y`, is
-the structure sheaf `𝒪_X`: the identification `f^* 𝒪_Y ≅ 𝒪_X` of
-`Scheme.Modules.pullbackObjUnitIso`, as finite locally free sheaves. -/
+/-- The pullback of the structure sheaf, the unit $`\mathcal{O}_Y` of finite locally free sheaves on
+{lean}`Y`, is the structure sheaf $`\mathcal{O}_X`: the identification
+$`f^* \mathcal{O}_Y \cong \mathcal{O}_X` of {name}`Scheme.Modules.pullbackObjUnitIso`, as finite
+locally free sheaves. -/
 def pullbackUnitIso (f : X ⟶ Y) :
     (pullback f).obj (𝟙_ (FiniteLocallyFreeSheaf Y)) ≅ 𝟙_ (FiniteLocallyFreeSheaf X) :=
   ObjectProperty.isoMk _
     (eqToIso (pullback_obj_obj f _) ≪≫ Scheme.Modules.pullbackObjUnitIso f)
 
-/-- On underlying modules, the unit comparison is `Scheme.Modules.pullbackObjUnitIso`. -/
+/-- On underlying modules, the unit comparison is {name}`Scheme.Modules.pullbackObjUnitIso`. -/
 @[simp]
 theorem pullbackUnitIso_hom_hom (f : X ⟶ Y) :
     (pullbackUnitIso f).hom.hom =
@@ -175,7 +178,7 @@ theorem pullbackUnitIso_hom_hom (f : X ⟶ Y) :
     ObjectProperty.homMk_hom]
 
 /-- On underlying modules, the inverse unit comparison is the inverse of
-`Scheme.Modules.pullbackObjUnitIso`. -/
+{name}`Scheme.Modules.pullbackObjUnitIso`. -/
 @[simp]
 theorem pullbackUnitIso_inv_hom (f : X ⟶ Y) :
     (pullbackUnitIso f).inv.hom =

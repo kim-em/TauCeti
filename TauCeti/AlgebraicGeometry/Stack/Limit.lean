@@ -7,24 +7,31 @@ module
 
 public import TauCeti.AlgebraicGeometry.Stack.StackInGroupoids
 public import TauCeti.CategoryTheory.Sites.Descent.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-limits of stacks in groupoids
 
 A small diagram of scheme pseudofunctors whose objects are fppf stacks in groupoids has a
-pseudo-limit which is again an fppf stack in groupoids (`StackInGroupoids.limit`). Its fibre
-over a scheme is the pseudo-limit of the fibre groupoids. Its underlying pseudofunctor is the
-site-level `TauCeti.Stack.limit` by definition (`StackInGroupoids.limit.toSchPseudofunctor_eq`),
-so its projection cone, the morphism induced by a pseudo-cone, the comparisons of that morphism
-with the projections, and the modifications into it are the site-level `TauCeti.Stack.limit.cone`,
-`.lift`, `.liftCompπ`, `.isoLift`, `.homMk`, `.isoMk` and `.hom_ext`.
+pseudo-limit which is again an fppf stack in groupoids
+({forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.limit)}`StackInGroupoids.limit`). Its
+fibre over a scheme is the pseudo-limit of the fibre groupoids. Its underlying pseudofunctor is the
+site-level {name}`TauCeti.Stack.limit` by definition
+({forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.limit.toSchPseudofunctor_eq)}`StackInGroupoids.limit.toSchPseudofunctor_eq`),
+so its projection cone, the morphism induced by a pseudo-cone, the comparisons of that morphism with
+the projections, and the modifications into it are the site-level {name}`TauCeti.Stack.limit.cone`,
+{name}`TauCeti.Stack.limit.lift`, {name}`TauCeti.Stack.limit.liftCompπ`,
+{name}`TauCeti.Stack.limit.isoLift`, {name}`TauCeti.Stack.limit.homMk`,
+{name}`TauCeti.Stack.limit.isoMk` and {name}`TauCeti.Stack.limit.hom_ext`.
 
 Diagrams are expressed in the bicategory of scheme pseudofunctors, with the stack and groupoid
-conditions on their objects. This retains the unit and composition modifications of the
-diagram. For an index category with objects and arrows in `Type w`, the scheme universe is
-`max u w`: scheme objects lie in `Type (max u w + 1)`, and the fibre categories have objects
-in `Type (max u w + 1)` and arrows in `Type (max u w)`. Taking `w = 0` includes finite diagrams
-over schemes in any universe `u`.
+conditions on their objects. This retains the unit and composition modifications of the diagram. For
+an index category with objects and arrows in {forward_lean}`Type w`, the scheme universe is
+$`\max(u, w)`: scheme objects lie in {forward_lean}`Type (max u w + 1)`, and the fibre categories
+have objects in {forward_lean}`Type (max u w + 1)` and arrows in {forward_lean}`Type (max u w)`.
+Taking $`w = 0` includes finite diagrams over schemes in any universe $`u`.
 -/
 
 public section
@@ -54,9 +61,11 @@ noncomputable def limit : StackInGroupoids.{max u w} where
 namespace limit
 
 /-- The underlying pseudofunctor of the pseudo-limit of stacks in groupoids is the site-level
-pseudo-limit `TauCeti.Stack.limit D`, so its projections, lifts and modifications are
-`TauCeti.Stack.limit.cone`, `.lift`, `.liftCompπ`, `.isoLift`, `.homMk`, `.isoMk` and
-`.hom_ext`. -/
+pseudo-limit {lean}`TauCeti.Stack.limit D`, so its projections, lifts and modifications are
+{name}`TauCeti.Stack.limit.cone`, {name}`TauCeti.Stack.limit.lift`,
+{name}`TauCeti.Stack.limit.liftCompπ`, {name}`TauCeti.Stack.limit.isoLift`,
+{name}`TauCeti.Stack.limit.homMk`, {name}`TauCeti.Stack.limit.isoMk` and
+{name}`TauCeti.Stack.limit.hom_ext`. -/
 @[simp]
 theorem toSchPseudofunctor_eq :
     (limit D).toSchPseudofunctor = Stack.limit.{w, max u w + 1, u} D :=

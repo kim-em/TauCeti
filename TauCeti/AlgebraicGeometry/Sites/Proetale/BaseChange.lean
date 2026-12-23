@@ -8,31 +8,38 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.WeaklyEtale
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Over.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Proetale.EtaleComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Base change of small pro-étale sites, and naturality of `ν`
+# Base change of small pro-étale sites, and naturality of $`\nu`
 
-For a morphism of schemes `f : X ⟶ Y`, weakly étale morphisms are stable under base change, so
-base change along `f` defines a functor `AlgebraicGeometry.Scheme.Hom.smallProEtBaseChange f :
-Y.ProEt ⥤ X.ProEt` sending a weakly étale `V ⟶ Y` to `V ×_Y X ⟶ X`, as
-`AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChange f` does for étale `Y`-schemes.
+For a morphism of schemes $`f : X \longrightarrow Y`, weakly étale morphisms are stable under base
+change, so base change along $`f` defines a functor
+{forward_lean}`AlgebraicGeometry.Scheme.Hom.smallProEtBaseChange f` from
+{name}`AlgebraicGeometry.Scheme.ProEt` of $`Y` to {name}`AlgebraicGeometry.Scheme.ProEt` of $`X`,
+sending a weakly étale $`V \longrightarrow Y` to $`V \times_Y X \longrightarrow X`, as
+{forward_lean}`AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChange f` does for étale $`Y`-schemes.
 
-The inclusion `AlgebraicGeometry.Scheme.toProEt` of the small étale site into the small pro-étale
-site, which defines the morphism of sites `ν : X_proét → X_ét`, is natural in the scheme: base
-change of an étale `Y`-scheme followed by the inclusion is the inclusion followed by base change
-of the weakly étale `Y`-scheme (`AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeCompToProEtIso`).
-Both functors send `V` to `V ×_Y X ⟶ X`, so the isomorphism has identity components.
+The inclusion {name}`AlgebraicGeometry.Scheme.toProEt` of the small étale site into the small
+pro-étale site, which defines the morphism of sites $`\nu : X_{\text{proét}} \to X_{\text{ét}}`, is
+natural in the scheme: base change of an étale $`Y`-scheme followed by the inclusion is the
+inclusion followed by base change of the weakly étale $`Y`-scheme
+({forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeCompToProEtIso`). Both functors send
+$`V` to $`V \times_Y X \longrightarrow X`, so the isomorphism has identity components.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.smallProEtBaseChange`: base change `Y.ProEt ⥤ X.ProEt` along
-  `f : X ⟶ Y`.
-* `AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeCompToProEtIso`: the isomorphism
-  `f.smallEtaleBaseChange ⋙ toProEt X ≅ toProEt Y ⋙ f.smallProEtBaseChange`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smallProEtBaseChange`: base change from
+  {name}`AlgebraicGeometry.Scheme.ProEt` of $`Y` to {name}`AlgebraicGeometry.Scheme.ProEt` of $`X`
+  along $`f : X \longrightarrow Y`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeCompToProEtIso`: the isomorphism
+  $`\operatorname{smallEtaleBaseChange}(f) \ggg \operatorname{toProEt}(X) \cong \operatorname{toProEt}(Y) \ggg \operatorname{smallProEtBaseChange}(f)`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, §5.1.
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, §5.1.
 -/
 
 public section
@@ -47,8 +54,9 @@ namespace Scheme.Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- Base change along `f : X ⟶ Y`, from weakly étale `Y`-schemes to weakly étale `X`-schemes: a
-weakly étale `V ⟶ Y` is sent to `V ×_Y X ⟶ X`. -/
+/-- Base change along $`f : X \longrightarrow Y`, from weakly étale {lean}`Y`-schemes to weakly
+étale {lean}`X`-schemes: a weakly étale $`V \longrightarrow Y` is sent to
+$`V \times_Y X \longrightarrow X`. -/
 -- Exposed so `(f.smallProEtBaseChange.obj V).left` and `.hom` reduce in dependent types.
 @[expose]
 noncomputable def smallProEtBaseChange : Y.ProEt ⥤ X.ProEt :=
@@ -68,16 +76,17 @@ lemma smallProEtBaseChange_map_left {V W : Y.ProEt} (g : V ⟶ W) :
       pullback.lift (pullback.fst V.hom f ≫ g.left) (pullback.snd V.hom f)
         (by simp [pullback.condition]) := (rfl)
 
-/-- On underlying schemes, `f.smallProEtBaseChange.map g` is `pullback.map` along `g.left` and
-`𝟙 X`. -/
+/-- On underlying schemes, {lean}`f.smallProEtBaseChange.map g` is {name}`pullback.map` along
+{lean}`g.left` and {lean}`𝟙 X`. -/
 lemma smallProEtBaseChange_map_left_eq_pullback_map {V W : Y.ProEt} (g : V ⟶ W) :
     (f.smallProEtBaseChange.map g).left =
       pullback.map V.hom f W.hom f g.left (𝟙 X) (𝟙 Y) (by simp) (by simp) :=
   MorphismProperty.Over.pullback_map_left_eq_pullback_map _ _ f g
 
-/-- **Naturality of `ν`**: base change of étale `Y`-schemes along `f`
-followed by the inclusion into weakly étale `X`-schemes is the inclusion of étale `Y`-schemes
-followed by base change of weakly étale `Y`-schemes. Both send `V` to `V ×_Y X ⟶ X`. -/
+/-- *Naturality of $`\nu`*: base change of étale {lean}`Y`-schemes along {lean}`f` followed by the
+inclusion into weakly étale {lean}`X`-schemes is the inclusion of étale {lean}`Y`-schemes followed
+by base change of weakly étale {lean}`Y`-schemes. Both send $`V` to
+$`V \times_Y X \longrightarrow X`. -/
 noncomputable def smallEtaleBaseChangeCompToProEtIso :
     f.smallEtaleBaseChange ⋙ toProEt X ≅ toProEt Y ⋙ f.smallProEtBaseChange :=
   Iso.refl _

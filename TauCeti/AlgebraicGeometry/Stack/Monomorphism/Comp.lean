@@ -9,34 +9,40 @@ public import TauCeti.AlgebraicGeometry.AlgebraicSpace.OfMono
 public import TauCeti.AlgebraicGeometry.Stack.Monomorphism
 public import TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct.RightEquiv
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete.EssImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composites of monomorphisms of stacks in groupoids
 
 A composite of monomorphisms of stacks in groupoids is a monomorphism (Stacks, Lemma 100.8.3
-(04ZY)). Full faithfulness on fibres composes, so the content is that the composite is
-representable by algebraic spaces. For `f : X ⟶ Y`, `g : Y ⟶ Z` and a scheme `T` over `Z`, the
-2-fibre product `T ×_Z X` is `(T ×_Z Y) ×_Y X`, a base change of the monomorphism `f` along a
-morphism from an algebraic space. So it suffices that such a base change is an algebraic space.
+(04ZY)). Full faithfulness on fibres composes, so the content is that the composite is representable
+by algebraic spaces. For $`f : X \longrightarrow Y`, $`g : Y \longrightarrow Z` and a scheme $`T`
+over $`Z`, the 2-fibre product $`T \times_Z X` is $`(T \times_Z Y) \times_Y X`, a base change of the
+monomorphism $`f` along a morphism from an algebraic space. So it suffices that such a base change
+is an algebraic space.
 
-Let `f : X ⟶ Y` be a monomorphism and `w : F ⟶ Y` a morphism from the stack in setoids of an
-fppf sheaf `F`. The first projection `F ×_Y X ⟶ F` is fully faithful on fibres, so `F ×_Y X` is
-equivalent to the stack in setoids of the essential image `G ⊆ F` of this projection
-(`CategoryTheory.Pseudofunctor.StrongTrans.toEssImage`). This subpresheaf is a sheaf: for a
-section `s` of `F` over a scheme `T`, the pullbacks of `s` lying in `G` are the morphisms to `T`
-through the representing space of `T ×_Y X`, a subsheaf of `h_T` because `f` is a monomorphism.
-When `F` is an algebraic space, the base change of `G` along an étale atlas `h_U ⟶ F` is
-`U ×_Y X`, an algebraic space, so `G` is one
-(`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.of_mono`).
+Let $`f : X \longrightarrow Y` be a monomorphism and $`w : F \longrightarrow Y` a morphism from the
+stack in setoids of an fppf sheaf $`F`. The first projection $`F \times_Y X \longrightarrow F` is
+fully faithful on fibres, so $`F \times_Y X` is equivalent to the stack in setoids of the essential
+image $`G \subseteq F` of this projection
+({name}`CategoryTheory.Pseudofunctor.StrongTrans.toEssImage`). This subpresheaf is a sheaf: for a
+section $`s` of $`F` over a scheme $`T`, the pullbacks of $`s` lying in $`G` are the morphisms to
+$`T` through the representing space of $`T \times_Y X`, a subsheaf of $`h_T` because $`f` is a
+monomorphism. When $`F` is an algebraic space, the base change of $`G` along an étale atlas
+$`h_U \longrightarrow F` is $`U \times_Y X`, an algebraic space, so $`G` is one
+({name}`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace.of_mono`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism.isSheaf_essImage_fst`: the
-  essential image of a base change `F ×_Y X ⟶ F` of a monomorphism along a sheaf is a sheaf.
-* `StackInGroupoids.Hom.IsMonomorphism.isRepresentableBySpace_twoFiberProduct`: the base change of
-  a monomorphism along a morphism from a pseudofunctor representable by an algebraic space is
-  representable by an algebraic space.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism.comp`: a composite of
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism.isSheaf_essImage_fst`: the
+  essential image of a base change $`F \times_Y X \longrightarrow F` of a monomorphism along a sheaf
+  is a sheaf.
+* {forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism.isRepresentableBySpace_twoFiberProduct)}`StackInGroupoids.Hom.IsMonomorphism.isRepresentableBySpace_twoFiberProduct`:
+  the base change of a monomorphism along a morphism from a pseudofunctor representable by an
+  algebraic space is representable by an algebraic space.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsMonomorphism.comp`: a composite of
   monomorphisms is a monomorphism.
 
 ## References
@@ -60,10 +66,10 @@ universe u
 
 variable {X Y : StackInGroupoids.{u}} {f : Hom X Y}
 
-/-- **Base change of a monomorphism along a sheaf.** For a monomorphism `f : X ⟶ Y` and a
-morphism `w : F ⟶ Y` from the stack in setoids of an fppf sheaf `F`, the essential image of the
-first projection `F ×_Y X ⟶ F`, the subpresheaf of the sections of `F` whose image in `Y` comes
-from `X`, is an fppf sheaf. -/
+/-- *Base change of a monomorphism along a sheaf.* For a monomorphism $`f : X \longrightarrow Y` and
+a morphism $`w : F \longrightarrow Y` from the stack in setoids of an fppf sheaf {lean}`F`, the
+essential image of the first projection $`F \times_Y X \longrightarrow F`, the subpresheaf of the
+sections of {lean}`F` whose image in {lean}`Y` comes from {lean}`X`, is an fppf sheaf. -/
 theorem isSheaf_essImage_fst (hf : f.IsMonomorphism) {F : Sheaf Scheme.fppfTopology.{u} (Type u)}
     (w : (ofSheaf F).toSchPseudofunctor ⟶ Y.toSchPseudofunctor) :
     Presheaf.IsSheaf Scheme.fppfTopology
@@ -154,9 +160,10 @@ private lemma isRepresentableBySpace_twoFiberProduct_ofSheaf (hf : f.IsMonomorph
       (Stack.twoFiberProduct.pullbackRightPullbackFst.{u + 1, u} w f (ofSheafMap a'))]
   exact (isRepresentableBySpaces_iff f).1 hf.isRepresentableBySpaces (ofSheafMap a' ≫ w)
 
-/-- **Base change of a monomorphism along an algebraic space.** For a monomorphism `f : X ⟶ Y`
-and a morphism `w : P ⟶ Y` from a pseudofunctor `P` representable by an algebraic space, the
-2-fibre product `P ×_Y X` is representable by an algebraic space. -/
+/-- *Base change of a monomorphism along an algebraic space.* For a monomorphism
+$`f : X \longrightarrow Y` and a morphism $`w : P \longrightarrow Y` from a pseudofunctor {lean}`P`
+representable by an algebraic space, the 2-fibre product $`P \times_Y X` is representable by an
+algebraic space. -/
 theorem isRepresentableBySpace_twoFiberProduct (hf : f.IsMonomorphism) {P : SchPseudofunctor.{u}}
     (hP : IsRepresentableBySpace P) (w : P ⟶ Y.toSchPseudofunctor) :
     IsRepresentableBySpace (Stack.twoFiberProduct.{u + 1, u} w f) := by
@@ -173,7 +180,7 @@ theorem isRepresentableBySpace_twoFiberProduct (hf : f.IsMonomorphism) {P : SchP
 
 variable {Z : StackInGroupoids.{u}} {g : Hom Y Z}
 
-/-- **Composites of monomorphisms.** A composite of monomorphisms of stacks in groupoids is a
+/-- *Composites of monomorphisms.* A composite of monomorphisms of stacks in groupoids is a
 monomorphism (Stacks, Lemma 100.8.3 (04ZY)). -/
 theorem comp (hf : f.IsMonomorphism) (hg : g.IsMonomorphism) :
     IsMonomorphism (Pseudofunctor.StrongTrans.vcomp f g) := by

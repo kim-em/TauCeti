@@ -7,28 +7,30 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Effective
 
+set_option doc.verso true
+
 /-!
 # Surjectivity of the normalized Abel map on line-bundle classes
 
-Let `X` be a proper regular integral curve over `k` with constant global functions and finite
-first cohomology of its structure sheaf, and fix a divisor `B` of
-degree `d ≥ g`. Every degree-zero line-bundle class is `𝒪_X(E - B)` for an effective divisor `E`
-of degree `d`. In particular, taking `B = d[x₀]` gives the class-level surjectivity assertion
-underlying the normalized degree-`d` Abel map. The normalization need not itself be effective,
-and a rational point is not required if a divisor `B` of the desired degree is already given.
+Let $`X` be a proper regular integral curve over $`k` with constant global functions and finite
+first cohomology of its structure sheaf, and fix a divisor $`B` of degree $`d \ge g`. Every
+degree-zero line-bundle class is $`\mathcal{O}_X(E - B)` for an effective divisor $`E` of degree
+$`d`. In particular, taking $`B = d[x_0]` gives the class-level surjectivity assertion underlying
+the normalized degree-$`d` Abel map. The normalization need not itself be effective, and a rational
+point is not required if a divisor $`B` of the desired degree is already given.
 
 The statement is over the ground field, with residue-degree-weighted divisor degree. It concerns
 actual line bundles, rather than all points of the fppf Picard sheaf. It does not assert
 surjectivity of a morphism of schemes or identify effective divisors with relative closed
 subschemes. Those comparisons are needed to pass from this result to a scheme-level Abel map.
 
-The proof applies the effective-representative theorem to `L ⊗ 𝒪_X(B)`, where `L` represents the
-given degree-zero class, and uses the divisor/line-bundle degree comparison.
+The proof applies the effective-representative theorem to $`L \otimes \mathcal{O}_X(B)`, where $`L`
+represents the given degree-zero class, and uses the divisor/line-bundle degree comparison.
 
 ## References
 
-* J. S. Milne, *Jacobian Varieties*, Section 5.
-* R. Hartshorne, *Algebraic Geometry*, IV.1.3.
+* J. S. Milne, _Jacobian Varieties_, Section 5.
+* R. Hartshorne, _Algebraic Geometry_, IV.1.3.
 -/
 
 public section
@@ -48,8 +50,9 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   (hφ : Function.Surjective (Scheme.Modules.baseRingToGlobalSections k X))
 
 include hφ in
-/-- If `deg B ≥ g`, every degree-zero line-bundle class `a` equals `𝒪_X(E) / 𝒪_X(B)` for some
-effective Weil divisor `E` with `deg E = deg B`. -/
+/-- If $`\deg B \ge g`, every degree-zero line-bundle class {lean}`a` equals
+$`\mathcal{O}_X(E) / \mathcal{O}_X(B)` for some effective Weil divisor $`E` with $`\deg E = \deg B`.
+-/
 theorem exists_nonneg_toLineBundleClass_div_eq (B : SchemeWeilDivisor X)
     (hB : (finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) : ℤ) ≤
       relativeDegree (X ↘ Spec (.of k)) B)

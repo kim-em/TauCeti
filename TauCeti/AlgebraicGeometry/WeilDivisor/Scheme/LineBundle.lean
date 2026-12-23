@@ -8,28 +8,35 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Class
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LinearEquivalence
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LocalTriviality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line-bundle classes attached to Weil divisors
 
 On a Noetherian integral scheme of dimension at most one whose codimension-one local rings are
-discrete valuation rings, every Weil divisor `D` is locally principal. Its sheaf `𝓞_X(D)` is
-therefore a line bundle. Linearly equivalent divisors have isomorphic sheaves, so this
-construction descends from Weil divisors to the divisor class group.
+discrete valuation rings, every Weil divisor $`D` is locally principal. Its sheaf
+$`\mathcal{O}_X(D)` is therefore a line bundle. Linearly equivalent divisors have isomorphic
+sheaves, so this construction descends from Weil divisors to the divisor class group.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.toInvertibleSheaf` packages `𝓞_X(D)` as an invertible sheaf;
-* `SchemeWeilDivisor.toLineBundleClass` is its isomorphism class;
-* `SchemeWeilDivisor.classGroupToLineBundleClass` is the induced map from the divisor class
-  group to line-bundle classes, and
-  `SchemeWeilDivisor.classGroupToLineBundleClass_injective` says that it is injective: a divisor
-  is determined up to linear equivalence by the isomorphism class of its sheaf.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toInvertibleSheaf)}`SchemeWeilDivisor.toInvertibleSheaf`
+  packages $`\mathcal{O}_X(D)` as an invertible sheaf;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toLineBundleClass)}`SchemeWeilDivisor.toLineBundleClass`
+  is its isomorphism class;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.classGroupToLineBundleClass)}`SchemeWeilDivisor.classGroupToLineBundleClass`
+  is the induced map from the divisor class group to line-bundle classes, and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.classGroupToLineBundleClass_injective)}`SchemeWeilDivisor.classGroupToLineBundleClass_injective`
+  says that it is injective: a divisor is determined up to linear equivalence by the isomorphism
+  class of its sheaf.
 
 This is the set-level divisor-to-line-bundle comparison. Its compatibility with addition,
-`𝓞_X(D + E) ≅ 𝓞_X(D) ⊗ 𝓞_X(E)`, needs the tensor product of module sheaves and is proved in
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/TensorProduct.lean`, and its surjectivity in
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Picard.lean`.
+$`\mathcal{O}_X(D + E) \cong \mathcal{O}_X(D) \otimes \mathcal{O}_X(E)`, needs the tensor product of
+module sheaves and is proved in
+{module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.TensorProduct`, and its surjectivity
+in {module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Picard`.
 -/
 
 public section
@@ -51,24 +58,24 @@ noncomputable section
 
 variable (hX : ∀ y : X, coheight y ≤ 1)
 
-/-- The invertible sheaf `𝓞_X(D)` associated to a Weil divisor on a Noetherian integral
+/-- The invertible sheaf $`\mathcal{O}_X(D)` associated to a Weil divisor on a Noetherian integral
 scheme of dimension at most one whose codimension-one local rings are DVRs. -/
 def toInvertibleSheaf (D : SchemeWeilDivisor X) : InvertibleSheaf X :=
   (isLocallyPrincipal_of_forall_coheight_le_one hX D).toInvertibleSheaf hX
 
-/-- The underlying sheaf of `SchemeWeilDivisor.toInvertibleSheaf` is `𝓞_X(D)`. -/
+/-- The underlying sheaf of {name}`SchemeWeilDivisor.toInvertibleSheaf` is $`\mathcal{O}_X(D)`. -/
 @[simp]
 lemma toInvertibleSheaf_obj (D : SchemeWeilDivisor X) :
     (toInvertibleSheaf hX D).obj = sheaf D :=
   IsLocallyPrincipal.toInvertibleSheaf_obj
     (isLocallyPrincipal_of_forall_coheight_le_one hX D) hX
 
-/-- The isomorphism class of the line bundle `𝓞_X(D)` associated to a Weil divisor. -/
+/-- The isomorphism class of the line bundle $`\mathcal{O}_X(D)` associated to a Weil divisor. -/
 def toLineBundleClass (D : SchemeWeilDivisor X) : LineBundleClass X :=
   LineBundleClass.mk (toInvertibleSheaf hX D)
 
-/-- The line-bundle class of `D` equals the class of `L` exactly when their underlying sheaves
-are isomorphic. -/
+/-- The line-bundle class of {lean}`D` equals the class of {lean}`L` exactly when their underlying
+sheaves are isomorphic. -/
 lemma toLineBundleClass_eq_mk_iff {D : SchemeWeilDivisor X} {L : InvertibleSheaf X} :
     toLineBundleClass hX D = LineBundleClass.mk L ↔
       Nonempty ((toInvertibleSheaf hX D).obj ≅ L.obj) := by
@@ -102,7 +109,7 @@ lemma toLineBundleClass_principalDivisor (g : Additive X.functionFieldˣ) :
     ((WeilDivisor.OrderSystem.ofScheme X).linearlyEquivalent_add_principalDivisor 0 g)
 
 /-- The map from the divisor class group to isomorphism classes of line bundles which sends
-the class of `D` to the class of `𝓞_X(D)`. -/
+the class of $`D` to the class of $`\mathcal{O}_X(D)`. -/
 def classGroupToLineBundleClass :
     (WeilDivisor.OrderSystem.ofScheme X).ClassGroup → LineBundleClass X :=
   Quotient.lift (toLineBundleClass hX) fun D E hDE ↦ by
@@ -112,8 +119,8 @@ def classGroupToLineBundleClass :
       QuotientAddGroup.mk'_apply]
     exact QuotientAddGroup.eq.mpr (QuotientAddGroup.leftRel_apply.mp hDE)
 
-/-- The map from divisor classes to line-bundle classes sends the class of `D` to the class of
-`𝓞_X(D)`. -/
+/-- The map from divisor classes to line-bundle classes sends the class of {lean}`D` to the class of
+$`\mathcal{O}_X(D)`. -/
 @[simp]
 lemma classGroupToLineBundleClass_divisorClass (D : SchemeWeilDivisor X) :
     classGroupToLineBundleClass hX
@@ -122,9 +129,9 @@ lemma classGroupToLineBundleClass_divisorClass (D : SchemeWeilDivisor X) :
   rw [WeilDivisor.OrderSystem.divisorClass_eq_mk']
   rfl
 
-/-- **Two Weil divisors have the same line-bundle class exactly when they are linearly
-equivalent.** Every divisor on such a curve is locally principal, so
-`SchemeWeilDivisor.nonempty_iso_sheaf_iff_linearlyEquivalent` applies to all of them. -/
+/-- *Two Weil divisors have the same line-bundle class exactly when they are linearly
+equivalent.* Every divisor on such a curve is locally principal, so
+{name}`SchemeWeilDivisor.nonempty_iso_sheaf_iff_linearlyEquivalent` applies to all of them. -/
 theorem toLineBundleClass_eq_iff {D E : SchemeWeilDivisor X} :
     toLineBundleClass hX D = toLineBundleClass hX E ↔
       (WeilDivisor.OrderSystem.ofScheme X).LinearlyEquivalent D E := by
@@ -134,7 +141,7 @@ theorem toLineBundleClass_eq_iff {D E : SchemeWeilDivisor X} :
     (isLocallyPrincipal_of_forall_coheight_le_one hX D)
     (isLocallyPrincipal_of_forall_coheight_le_one hX E)
 
-/-- **The map from divisor classes to line-bundle classes is injective.** -/
+/-- *The map from divisor classes to line-bundle classes is injective.* -/
 theorem classGroupToLineBundleClass_injective :
     Function.Injective (classGroupToLineBundleClass hX) := by
   intro c₁ c₂ h

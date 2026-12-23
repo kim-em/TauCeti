@@ -8,27 +8,33 @@ module
 public import TauCeti.Algebra.BigOperators.Finset.Range
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.Topology.CWComplex.Classical.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicativity of the Euler characteristic for products
 
-The `n`-cells of the product `C ×ˢ D` of two finite CW complexes are the pairs of a `p`-cell of
-`C` and a `q`-cell of `D` with `p + q = n` (`TauCeti.nat_card_cell_prod`).  Since
-`(-1)ⁿ = (-1)ᵖ (-1)^q`, the alternating cell count of the product is the product of the
-alternating cell counts (`TauCeti.cwEulerChar_prod`).  A product of spaces of finite CW type is
-homotopy equivalent to the product of finite CW models of the factors, so the Euler
-characteristic is multiplicative on spaces of finite CW type (`TauCeti.eulerChar_prod`), and by
-induction on the number of factors on finite products (`TauCeti.eulerChar_pi`).
+The $`n`-cells of the product {forward_lean}`C ×ˢ D` of two finite CW complexes are the pairs of a
+$`p`-cell of $`C` and a $`q`-cell of $`D` with $`p + q = n` ({name}`TauCeti.nat_card_cell_prod`).
+Since $`(-1)^n = (-1)^p (-1)^q`, the alternating cell count of the product is the product of the
+alternating cell counts ({forward}`TauCeti.cwEulerChar_prod`). A product of spaces of finite CW type
+is homotopy equivalent to the product of finite CW models of the factors, so the Euler
+characteristic is multiplicative on spaces of finite CW type ({forward}`TauCeti.eulerChar_prod`),
+and by induction on the number of factors on finite products ({forward}`TauCeti.eulerChar_pi`).
 
 ## Main results
 
-* `TauCeti.cwEulerChar_prod`: `χ(C ×ˢ D) = χ(C) · χ(D)` for finite CW complexes.
-* `TauCeti.eulerChar_prod`: `χ(X × Y) = χ(X) · χ(Y)` for spaces of finite CW type.
-* `TauCeti.eulerChar_pi`: `χ(∏ᵢ Xᵢ) = ∏ᵢ χ(Xᵢ)` for finitely many spaces of finite CW type.
+* {forward}`TauCeti.cwEulerChar_prod`: $`\chi(C \times D) = \chi(C) \cdot \chi(D)` for finite CW
+  complexes.
+* {forward}`TauCeti.eulerChar_prod`: $`\chi(X \times Y) = \chi(X) \cdot \chi(Y)` for spaces of
+  finite CW type.
+* {forward}`TauCeti.eulerChar_pi`: $`\chi(\prod_i X_i) = \prod_i \chi(X_i)` for finitely many spaces
+  of finite CW type.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Theorem 2.44, and Chapter 0, products of CW complexes.
 -/
 
@@ -42,9 +48,9 @@ namespace TauCeti
 
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **Multiplicativity of the Euler characteristic** for finite CW complexes: the alternating cell
-count of the product CW complex `C ×ˢ D` is the product of the alternating cell counts of `C` and
-`D`. -/
+/-- *Multiplicativity of the Euler characteristic* for finite CW complexes: the alternating cell
+count of the product CW complex {lean}`C ×ˢ D` is the product of the alternating cell counts of
+{lean}`C` and {lean}`D`. -/
 theorem cwEulerChar_prod (C : Set X) (D : Set Y) [CWComplex C] [CWComplex D]
     [RelCWComplex.Finite C] [RelCWComplex.Finite D] :
     cwEulerChar (C ×ˢ D) = cwEulerChar C * cwEulerChar D := by
@@ -75,8 +81,8 @@ theorem cwEulerChar_prod (C : Set X) (D : Set Y) [CWComplex C] [CWComplex D]
       ring
     _ = _ := sum_range_add_antidiagonal_of_support N N f hf
 
-/-- **Multiplicativity of the Euler characteristic** for spaces of finite CW type:
-`χ(X × Y) = χ(X) · χ(Y)`. -/
+/-- *Multiplicativity of the Euler characteristic* for spaces of finite CW type:
+$`\chi(X \times Y) = \chi(X) \cdot \chi(Y)`. -/
 theorem eulerChar_prod [hX : FiniteCWType X] [hY : FiniteCWType Y] :
     eulerChar (X × Y) = eulerChar X * eulerChar Y := by
   obtain ⟨X', _, _, C, _, _, ⟨e⟩⟩ := hX.exists_homotopyEquiv
@@ -85,8 +91,9 @@ theorem eulerChar_prod [hX : FiniteCWType X] [hY : FiniteCWType Y] :
     eulerChar_eq_cwEulerChar ((e.prodCongr f).trans (Homeomorph.Set.prod C D).symm.toHomotopyEquiv),
     cwEulerChar_prod]
 
-/-- **Multiplicativity of the Euler characteristic** for finite products of spaces of finite CW
-type: `χ(∏ᵢ Xᵢ) = ∏ᵢ χ(Xᵢ)`.  The empty product is a point, of Euler characteristic one. -/
+/-- *Multiplicativity of the Euler characteristic* for finite products of spaces of finite CW type:
+$`\chi(\prod_i X_i) = \prod_i \chi(X_i)`. The empty product is a point, of Euler characteristic one.
+-/
 theorem eulerChar_pi {ι : Type v} [Fintype ι] (X : ι → Type u) [∀ i, TopologicalSpace (X i)]
     [∀ i, FiniteCWType (X i)] : eulerChar (∀ i, X i) = ∏ i, eulerChar (X i) := by
   revert X

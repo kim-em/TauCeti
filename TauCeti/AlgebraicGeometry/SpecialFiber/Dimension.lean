@@ -10,27 +10,31 @@ public import TauCeti.AlgebraicGeometry.SpecialFiber.Components
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Subscheme
 public import TauCeti.AlgebraicGeometry.Cohomology.Genus
 import TauCeti.AlgebraicGeometry.Curves.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The components of the special fibre are curves
 
-Let `R` be a local ring and let `X → Spec R` be a scheme over `R`. The closure of a point of the
-special fibre, with its reduced structure, is a closed subscheme of the special fibre, hence a
-scheme over the residue field `κ` of `R` (`TauCeti.subschemeOverResidueField`). If all points of
-`X` have codimension at most `d + 1`, then the closure of a point of the special fibre which is
-not the generic point of an irreducible component of `X` has relative dimension at most `d` over
-`κ`. For a regular model of a curve, with `d = 1`, the irreducible components of the special
-fibre are therefore curves over the residue field. When `X` is moreover proper over `R`, they are
-proper curves, so `H¹` of their structure sheaves is finite-dimensional over `κ`.
+Let $`R` be a local ring and let $`X \to \operatorname{Spec} R` be a scheme over $`R`. The closure
+of a point of the special fibre, with its reduced structure, is a closed subscheme of the special
+fibre, hence a scheme over the residue field $`\kappa` of $`R`
+({name}`TauCeti.subschemeOverResidueField`). If all points of $`X` have codimension at most
+$`d + 1`, then the closure of a point of the special fibre which is not the generic point of an
+irreducible component of $`X` has relative dimension at most $`d` over $`\kappa`. For a regular
+model of a curve, with $`d = 1`, the irreducible components of the special fibre are therefore
+curves over the residue field. When $`X` is moreover proper over $`R`, they are proper curves, so
+$`H^1` of their structure sheaves is finite-dimensional over $`\kappa`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.relativeDimensionLE_subscheme_vanishingIdeal_closure_singleton`:
-  the closure of a non-generic point of the special fibre has relative dimension at most `d` over
-  the residue field when all points of `X` have codimension at most `d + 1`.
-* `AlgebraicGeometry.Scheme.Hom.finiteDimensional_cohomology_one_subscheme_closure_singleton`:
-  `H¹` of the structure sheaf of each component of the special fibre is finite-dimensional over
-  the residue field when `X` is proper over `R` and all its points have codimension at most two.
+* {forward}`AlgebraicGeometry.Scheme.Hom.relativeDimensionLE_subscheme_vanishingIdeal_closure_singleton`:
+  the closure of a non-generic point of the special fibre has relative dimension at most $`d` over
+  the residue field when all points of $`X` have codimension at most $`d + 1`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finiteDimensional_cohomology_one_subscheme_closure_singleton`:
+  $`H^1` of the structure sheaf of each component of the special fibre is finite-dimensional over
+  the residue field when $`X` is proper over $`R` and all its points have codimension at most two.
 -/
 
 public section
@@ -45,11 +49,11 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
 
-/-- **The components of the special fibre are curves.** If all points of `X` have codimension at
-most `d + 1`, then the closure of a point of the special fibre which is not a generic point of an
-irreducible component of `X`, with its reduced structure, has relative dimension at most `d` over
-the residue field. For a regular model of a curve, the components of the special fibre are
-codimension-one points and `d = 1`. -/
+/-- *The components of the special fibre are curves.* If all points of {lean}`X` have codimension at
+most $`d + 1`, then the closure of a point of the special fibre which is not a generic point of an
+irreducible component of {lean}`X`, with its reduced structure, has relative dimension at most
+{lean}`d` over the residue field. For a regular model of a curve, the components of the special
+fibre are codimension-one points and $`d = 1`. -/
 theorem relativeDimensionLE_subscheme_vanishingIdeal_closure_singleton {d : ℕ}
     (hX : ∀ x : X, coheight x ≤ d + 1) {η : X} (hmax : ¬IsMax η)
     (hη : toBase η = closedPoint R) :
@@ -64,10 +68,11 @@ theorem relativeDimensionLE_subscheme_vanishingIdeal_closure_singleton {d : ℕ}
     IdealSheafData.range_subschemeι, IdealSheafData.coe_support_vanishingIdeal]
   exact topologicalKrullDim_closure_singleton_le_of_not_isMax hX hmax
 
-/-- **The components of the special fibre have finite-dimensional `H¹`.** If `X` is proper over
-`R` and all its points have codimension at most two, then each component `C` of the special fibre,
-with its reduced structure, is an integral proper scheme of dimension at most one over the residue
-field `κ`, so `H¹(C, 𝒪_C)` is finite-dimensional over `κ`. -/
+/-- *The components of the special fibre have finite-dimensional $`H^1`.* If {lean}`X` is proper
+over {lean}`R` and all its points have codimension at most two, then each component $`C` of the
+special fibre, with its reduced structure, is an integral proper scheme of dimension at most one
+over the residue field $`\kappa`, so $`H^1(C, \mathcal{O}_C)` is finite-dimensional over $`\kappa`.
+-/
 theorem finiteDimensional_cohomology_one_subscheme_closure_singleton [IsProper toBase]
     (hX : ∀ x : X, coheight x ≤ 2) (η : CodimensionOnePoint X) (hc : toBase η = closedPoint R) :
     letI := subschemeOverResidueField

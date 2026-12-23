@@ -12,80 +12,89 @@ import all TauCeti.AlgebraicTopology.AlexanderSpanier.Basic
 import all TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy
 import all TauCeti.AlgebraicTopology.AlexanderSpanier.Relative
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order-reversing operator on Alexander–Spanier cochains
 
-Let `X` be a topological space and `M` a module over a ring `R`. The **order-reversing operator**
-`ρ` (`TauCeti.AlexanderSpanier.reverse`) reads every Alexander–Spanier cochain backwards: for a
-function `φ : X^{n+1} → M`,
+Let $`X` be a topological space and $`M` a module over a ring $`R`. The *order-reversing operator*
+$`\rho` ({forward}`TauCeti.AlexanderSpanier.reverse`) reads every Alexander–Spanier cochain
+backwards: for a function $`\varphi : X^{n+1} \to M`,
 
-`(ρ φ)(x₀, …, xₙ) = (-1) ^ (n (n + 1) / 2) φ(xₙ, …, x₀)`
+$`(\rho \varphi)(x_0, \ldots, x_n) = (-1)^{n (n + 1) / 2} \varphi(x_n, \ldots, x_0)`
 
-(`TauCeti.AlexanderSpanier.reverse_f_cochainClass`). The sign, written `(-1) ^ (n + 1).choose 2`,
-is the sign of the permutation reversing `n + 1` vertices; with it `ρ` commutes with the
-coboundary, so it is a cochain map. It is an involution
-(`TauCeti.AlexanderSpanier.reverse_comp_reverse`) and natural under continuous maps
-(`TauCeti.AlexanderSpanier.cochainComplexMap_comp_reverse`).
+({forward}`TauCeti.AlexanderSpanier.reverse_f_cochainClass`). The sign, written
+{forward_lean}`(-1) ^ (n + 1).choose 2`, is the sign of the permutation reversing $`n + 1` vertices;
+with it $`\rho` commutes with the coboundary, so it is a cochain map. It is an involution
+({forward}`TauCeti.AlexanderSpanier.reverse_comp_reverse`) and natural under continuous maps
+({forward}`TauCeti.AlexanderSpanier.cochainComplexMap_comp_reverse`).
 
-The operator `ρ` is homotopic to the identity (`TauCeti.AlexanderSpanier.reverseHomotopy`), so it
-induces the identity on Alexander–Spanier cohomology
-(`TauCeti.AlexanderSpanier.homologyMap_reverse`): the class of a cocycle and the class of its
-reversal agree. The homotopy `H` is an explicit operator on functions on tuples, built by the cone
-construction at the first vertex. For `φ` on `(n + 3)`-tuples and `y = (y₀, …, y_{n+1})`, write
-`φ_y(z) = φ(y₀, z)` for the cone of `φ` at `y₀`; then `H₀ = 0` and
+The operator $`\rho` is homotopic to the identity
+({forward}`TauCeti.AlexanderSpanier.reverseHomotopy`), so it induces the identity on
+Alexander–Spanier cohomology ({forward}`TauCeti.AlexanderSpanier.homologyMap_reverse`): the class of
+a cocycle and the class of its reversal agree. The homotopy $`H` is an explicit operator on
+functions on tuples, built by the cone construction at the first vertex. For $`\varphi` on
+$`(n + 3)`-tuples and $`y = (y_0, \ldots, y_{n+1})`, write $`\varphi_y(z) = \varphi(y_0, z)` for the
+cone of $`\varphi` at $`y_0`; then $`H_0 = 0` and
 
-`(H_{n+1} φ)(y) = (ρ φ_y)(y) - φ_y(y) - (δ (H_n φ_y))(y)`.
+$`(H_{n+1} \varphi)(y) = (\rho \varphi_y)(y) - \varphi_y(y) - (\delta (H_n \varphi_y))(y)`.
 
-Every tuple at which `H φ` evaluates `φ` has its entries among those of `y`, so `H` preserves
-locally zero functions and descends to cochains. By the cone identity
-`(δ φ)(x, z) = φ(z) - (δ φ_x)(z)`
-(`TauCeti.AlexanderSpanier.sum_neg_one_pow_smul_cons_comp_succAbove`) and induction on the
-degree, `δ H + H δ = ρ - 1` on functions. This is the dual of the acyclic models argument for the
-chain complex of tuples, with the first vertex of each tuple as the cone point.
+Every tuple at which $`H \varphi` evaluates $`\varphi` has its entries among those of $`y`, so $`H`
+preserves locally zero functions and descends to cochains. By the cone identity
+$`(\delta \varphi)(x, z) = \varphi(z) - (\delta \varphi_x)(z)`
+({name}`TauCeti.AlexanderSpanier.sum_neg_one_pow_smul_cons_comp_succAbove`) and induction on the
+degree, $`\delta H + H \delta = \rho - 1` on functions. This is the dual of the acyclic models
+argument for the chain complex of tuples, with the first vertex of each tuple as the cone point.
 
-The operator `ρ` and the homotopy `H` commute with pullback along continuous maps
-(`TauCeti.AlexanderSpanier.reverseHomotopy_hom_comp_cochainComplexMap_f`), in particular with
-restriction to a subspace `A`. So they preserve the relative cochains of `(X, A)`, and `ρ` induces
-the identity on relative cohomology too (`TauCeti.AlexanderSpanier.relativeReverse`,
-`TauCeti.AlexanderSpanier.relativeReverseHomotopy`).
+The operator $`\rho` and the homotopy $`H` commute with pullback along continuous maps
+({forward}`TauCeti.AlexanderSpanier.reverseHomotopy_hom_comp_cochainComplexMap_f`), in particular
+with restriction to a subspace $`A`. So they preserve the relative cochains of $`(X, A)`, and
+$`\rho` induces the identity on relative cohomology too
+({forward}`TauCeti.AlexanderSpanier.relativeReverse`,
+{forward}`TauCeti.AlexanderSpanier.relativeReverseHomotopy`).
 
 Reversing the vertices exchanges the front and back faces used by the cup product, which is how
-`ρ` makes the cup product graded commutative on cohomology
-(`TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Commutativity`).
+$`\rho` makes the cup product graded commutative on cohomology
+({module -checked}`TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Commutativity`).
 
 The operator, its sign and its interaction with the cup product follow the Čech version
-`TauCeti.CategoryTheory.cechReverse`. The homotopy is different: there it comes from the
-alternating Čech complex, here from the cone construction above, which needs no ordering of `X`.
-The identity `δ δ = 0` on functions on tuples is read off from the complex of
-`TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy`.
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Reverse")}`TauCeti.CategoryTheory.cechReverse`.
+The homotopy is different: there it comes from the alternating Čech complex, here from the cone
+construction above, which needs no ordering of $`X`. The identity $`\delta \delta = 0` on functions
+on tuples is read off from the complex of
+{module}`TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy`.
 
 ## Main definitions
 
-* `TauCeti.AlexanderSpanier.reverse R X M`: the order-reversing cochain map of `C^*(X; M)`.
-* `TauCeti.AlexanderSpanier.reverseHomotopy R X M`: a homotopy from `reverse R X M` to the
-  identity.
-* `TauCeti.AlexanderSpanier.relativeReverse R M A`,
-  `TauCeti.AlexanderSpanier.relativeReverseHomotopy R M A`: the same for the relative cochains of a
-  pair `(X, A)`.
+* {forward}`TauCeti.AlexanderSpanier.reverse` applied to $`R`, $`X`, $`M`: the order-reversing
+  cochain map of $`C^*(X; M)`.
+* {forward}`TauCeti.AlexanderSpanier.reverseHomotopy` applied to $`R`, $`X`, $`M`: a homotopy from
+  {forward_lean (ns := TauCeti.AlexanderSpanier)}`reverse R X M` to the identity.
+* {forward}`TauCeti.AlexanderSpanier.relativeReverse` applied to $`R`, $`M`, $`A`,
+  {forward}`TauCeti.AlexanderSpanier.relativeReverseHomotopy` applied to $`R`, $`M`, $`A`: the same
+  for the relative cochains of a pair $`(X, A)`.
 
 ## Main results
 
-* `TauCeti.AlexanderSpanier.reverse_f_cochainClass`: the reversal of the class of a function.
-* `TauCeti.AlexanderSpanier.reverse_comp_reverse`: `ρ` is an involution.
-* `TauCeti.AlexanderSpanier.cochainComplexMap_comp_reverse`: naturality of `ρ`.
-* `TauCeti.AlexanderSpanier.homologyMap_reverse`: `ρ` induces the identity on cohomology.
-* `TauCeti.AlexanderSpanier.homologyπ_cyclesMap_reverse`: a cocycle and its reversal have the same
-  class.
-* `TauCeti.AlexanderSpanier.reverseHomotopy_hom_comp_cochainComplexMap_f`: naturality of the
-  homotopy.
-* `TauCeti.AlexanderSpanier.homologyMap_relativeReverse`,
-  `TauCeti.AlexanderSpanier.homologyπ_cyclesMap_relativeReverse`: the relative versions.
+* {forward}`TauCeti.AlexanderSpanier.reverse_f_cochainClass`: the reversal of the class of a
+  function.
+* {forward}`TauCeti.AlexanderSpanier.reverse_comp_reverse`: $`\rho` is an involution.
+* {forward}`TauCeti.AlexanderSpanier.cochainComplexMap_comp_reverse`: naturality of $`\rho`.
+* {forward}`TauCeti.AlexanderSpanier.homologyMap_reverse`: $`\rho` induces the identity on
+  cohomology.
+* {forward}`TauCeti.AlexanderSpanier.homologyπ_cyclesMap_reverse`: a cocycle and its reversal have
+  the same class.
+* {forward}`TauCeti.AlexanderSpanier.reverseHomotopy_hom_comp_cochainComplexMap_f`: naturality of
+  the homotopy.
+* {forward}`TauCeti.AlexanderSpanier.homologyMap_relativeReverse`,
+  {forward}`TauCeti.AlexanderSpanier.homologyπ_cyclesMap_relativeReverse`: the relative versions.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.5.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 3.11, for the
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.5.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 3.11, for the
   order-reversing operator on singular chains and its homotopy to the identity.
 -/
 
@@ -105,19 +114,20 @@ section Fun
 
 variable {X : Type u} {M : Type v} [AddCommGroup M]
 
-/-- The alternating face sum of a function on `(n + 1)`-tuples:
-`(δ φ)(y₀, …, y_{n+1}) = ∑ᵢ (-1)ⁱ φ(y₀, …, yᵢ₋₁, yᵢ₊₁, …, y_{n+1})`. -/
+/-- The alternating face sum of a function on $`(n + 1)`-tuples:
+$`(\delta \varphi)(y_0, \ldots, y_{n+1}) = \sum_i (-1)^i \varphi(y_0, \ldots, y_{i-1}, y_{i+1}, \ldots, y_{n+1})`.
+-/
 private def cob {n : ℕ} (φ : (Fin (n + 1) → X) → M) (y : Fin (n + 2) → X) : M :=
   ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • φ (y ∘ Fin.succAbove i)
 
-/-- The reversal of a function on `(n + 1)`-tuples:
-`(ρ φ)(y₀, …, yₙ) = (-1) ^ (n (n + 1) / 2) φ(yₙ, …, y₀)`. -/
+/-- The reversal of a function on $`(n + 1)`-tuples:
+$`(\rho \varphi)(y_0, \ldots, y_n) = (-1)^{n (n + 1) / 2} \varphi(y_n, \ldots, y_0)`. -/
 private def revFun {n : ℕ} (φ : (Fin (n + 1) → X) → M) (y : Fin (n + 1) → X) : M :=
   (-1 : ℤ) ^ (n + 1).choose 2 • φ (y ∘ Fin.rev)
 
-/-- The homotopy from the reversal to the identity, on functions on tuples: `H₀ = 0` and
-`(H_{n+1} φ)(y) = (ρ φ_y)(y) - φ_y(y) - (δ (H_n φ_y))(y)`, for the cone `φ_y(z) = φ(y₀, z)` of `φ`
-at the first entry of `y`. -/
+/-- The homotopy from the reversal to the identity, on functions on tuples: $`H_0 = 0` and
+$`(H_{n+1} \varphi)(y) = (\rho \varphi_y)(y) - \varphi_y(y) - (\delta (H_n \varphi_y))(y)`, for the
+cone $`\varphi_y(z) = \varphi(y_0, z)` of $`\varphi` at the first entry of $`y`. -/
 private def htpy : (n : ℕ) → ((Fin (n + 2) → X) → M) → (Fin (n + 1) → X) → M
   | 0, _ => 0
   | n + 1, φ => fun y ↦
@@ -194,10 +204,10 @@ private lemma htpy_smul {R : Type w} [Ring R] [Module R M] (c : R) :
       cob_smul]
     simp only [Pi.smul_apply, smul_sub]
 
-/-- The alternating face sum squares to zero on functions on tuples: this is `d ∘ d = 0` for the
-complex of all functions on tuples (`tupleFunctions` of
-`TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy`), before passing to the quotient by the
-locally zero functions. -/
+/-- The alternating face sum squares to zero on functions on tuples: this is $`d \circ d = 0` for
+the complex of all functions on tuples (the simplicial object of functions on tuples in
+{module}`TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy`), before passing to the quotient by
+the locally zero functions. -/
 private lemma cob_cob {n : ℕ} (φ : (Fin (n + 1) → X) → M) : cob (cob φ) = 0 := by
   have h := congrArg (fun f ↦ f.unop.hom φ)
     (((alternatingFaceMapComplex _).obj (tupleFunctions ℤ M X)).d_comp_d (n + 2) (n + 1) n)
@@ -215,9 +225,11 @@ private lemma cob_revFun {n : ℕ} (φ : (Fin (n + 1) → X) → M) : cob (revFu
     funext fun x ↦ congrArg y (Fin.rev_succAbove j x).symm
   rw [Fin.revPerm_apply, hσ, Fin.neg_one_pow_val_rev_mul]
 
-/-- One step of the homotopy identity: if `δ (H_n (δ φ')) = ρ (δ φ') - δ φ'` for all `φ'` of
-degree `n`, then `δ H + H δ = ρ - 1` on functions of degree `n + 1`. The cone identity rewrites
-`H_{n+1} (δ φ)` at `y` in terms of `φ` and of `δ φ'` for the cone `φ'` of `φ` at `y₀`. -/
+/-- One step of the homotopy identity: if
+$`\delta (H_n (\delta \varphi')) = \rho (\delta \varphi') - \delta \varphi'` for all $`\varphi'` of
+degree {lean}`n`, then $`\delta H + H \delta = \rho - 1` on functions of degree $`n + 1`. The cone
+identity rewrites $`H_{n+1} (\delta \varphi)` at $`y` in terms of {lean}`φ` and of
+$`\delta \varphi'` for the cone $`\varphi'` of {lean}`φ` at $`y_0`. -/
 private lemma cob_htpy_add_htpy_cob_of_forall {n : ℕ}
     (hkey : ∀ φ' : (Fin (n + 1) → X) → M, cob (htpy n (cob φ')) = revFun (cob φ') - cob φ')
     (φ : (Fin (n + 2) → X) → M) : cob (htpy n φ) + htpy (n + 1) (cob φ) = revFun φ - φ := by
@@ -233,8 +245,8 @@ private lemma cob_htpy_add_htpy_cob_of_forall {n : ℕ}
   rw [hk]
   abel
 
-/-- **The homotopy identity on functions.** `δ H + H δ = ρ - 1` on functions on tuples, in every
-positive degree. -/
+/-- *The homotopy identity on functions.* $`\delta H + H \delta = \rho - 1` on functions on tuples,
+in every positive degree. -/
 private lemma cob_htpy_add_htpy_cob : ∀ (n : ℕ) (φ : (Fin (n + 2) → X) → M),
     cob (htpy n φ) + htpy (n + 1) (cob φ) = revFun φ - φ
   | 0, φ => cob_htpy_add_htpy_cob_of_forall (fun φ' ↦ by
@@ -248,12 +260,12 @@ private lemma cob_htpy_add_htpy_cob : ∀ (n : ℕ) (φ : (Fin (n + 2) → X) �
       rw [← eq_sub_iff_add_eq'] at h
       rw [h, cob_sub, cob_sub, cob_cob, sub_zero, cob_revFun]) φ
 
-/-- In degree `0`, `H δ = ρ - 1 = 0`. -/
+/-- In degree $`0`, $`H \delta = \rho - 1 = 0`. -/
 private lemma htpy_zero_cob (φ : (Fin 1 → X) → M) : htpy 0 (cob φ) = revFun φ - φ := by
   rw [htpy_zero, revFun_zero, sub_self]
 
-/-- If `φ` vanishes on all tuples of points of `U`, then so does `H φ`: every tuple at which
-`H φ` evaluates `φ` has its entries among those of its argument. -/
+/-- If {lean}`φ` vanishes on all tuples of points of {lean}`U`, then so does $`H \varphi`: every
+tuple at which $`H \varphi` evaluates {lean}`φ` has its entries among those of its argument. -/
 private lemma htpy_eq_zero {U : Set X} :
     ∀ (n : ℕ) {φ : (Fin (n + 2) → X) → M}, (∀ z, (∀ i, z i ∈ U) → φ z = 0) →
       ∀ y : Fin (n + 1) → X, (∀ i, y i ∈ U) → htpy n φ y = 0
@@ -279,7 +291,7 @@ private lemma isLocallyZero_htpy [TopologicalSpace X] {n : ℕ} {φ : (Fin (n + 
   obtain ⟨U, hU, hφU⟩ := hφ x
   exact ⟨U, hU, htpy_eq_zero n hφU⟩
 
-/-- Pulling back along a map of spaces commutes with the homotopy operator `H`. -/
+/-- Pulling back along a map of spaces commutes with the homotopy operator $`H`. -/
 private lemma htpy_comp {Y : Type*} (f : Y → X) :
     ∀ (n : ℕ) (φ : (Fin (n + 2) → X) → M) (y : Fin (n + 1) → Y),
       htpy n (fun z ↦ φ (f ∘ z)) y = htpy n φ (f ∘ y)
@@ -304,8 +316,8 @@ section Reverse
 variable (R : Type w) [Ring R] (X : Type u) [TopologicalSpace X] (M : Type v) [AddCommGroup M]
   [Module R M]
 
-/-- The reversal `φ ↦ (-1) ^ (n (n + 1) / 2) φ ∘ rev` as a linear map of functions on
-`(n + 1)`-tuples. -/
+/-- The reversal $`\varphi \mapsto (-1)^{n(n+1)/2} \varphi \circ \operatorname{rev}` as a linear map
+of functions on $`(n + 1)`-tuples. -/
 private def revLinearMap (n : ℕ) : ((Fin (n + 1) → X) → M) →ₗ[R] (Fin (n + 1) → X) → M :=
   (-1 : ℤ) ^ (n + 1).choose 2 • LinearMap.funLeft R M fun y ↦ y ∘ Fin.rev
 
@@ -321,7 +333,7 @@ private lemma locallyZero_le_comap_revLinearMap (n : ℕ) :
     rw [Submodule.mem_comap, revLinearMap_apply]
     exact isLocallyZero_revFun hφ
 
-/-- The degree `n` component of the order-reversing operator. -/
+/-- The degree {lean}`n` component of the order-reversing operator. -/
 private def reverseX (n : ℕ) : (cochainComplex R X M).X n ⟶ (cochainComplex R X M).X n :=
   ModuleCat.ofHom (Submodule.mapQ _ _ (revLinearMap R X M n)
     (locallyZero_le_comap_revLinearMap R X M n))
@@ -331,11 +343,13 @@ private lemma reverseX_cochainClass (n : ℕ) (φ : (Fin (n + 1) → X) → M) :
     (reverseX R X M n).hom (cochainClass R X M n φ) = cochainClass R X M n (revFun φ) :=
   rfl
 
-/-- The **order-reversing operator** `ρ` on Alexander–Spanier cochains: the class of
-`φ : X^{n+1} → M` goes to the class of `(x₀, …, xₙ) ↦ (-1) ^ (n (n + 1) / 2) φ(xₙ, …, x₀)`
-(`reverse_f_cochainClass`). The sign is that of the permutation reversing `n + 1` vertices, and
-it makes `ρ` a cochain map. It is an involution (`reverse_comp_reverse`), natural in `X`
-(`cochainComplexMap_comp_reverse`), and homotopic to the identity (`reverseHomotopy`). -/
+/-- The *order-reversing operator* $`\rho` on Alexander–Spanier cochains: the class of
+$`\varphi : X^{n+1} \to M` goes to the class of
+$`(x_0, \ldots, x_n) \mapsto (-1)^{n (n + 1) / 2} \varphi(x_n, \ldots, x_0)`
+({forward}`reverse_f_cochainClass`). The sign is that of the permutation reversing $`n + 1`
+vertices, and it makes $`\rho` a cochain map. It is an involution ({forward}`reverse_comp_reverse`),
+natural in {name}`X` ({forward}`cochainComplexMap_comp_reverse`), and homotopic to the identity
+({forward}`reverseHomotopy`). -/
 def reverse : cochainComplex R X M ⟶ cochainComplex R X M where
   f := reverseX R X M
   comm' := by
@@ -345,8 +359,8 @@ def reverse : cochainComplex R X M ⟶ cochainComplex R X M where
       cochainComplex_d_cochainClass]
     exact congrArg (cochainClass R X M (n + 1)) (cob_revFun φ)
 
-/-- The reversal of the class of `φ : X^{n+1} → M` is the class of
-`(x₀, …, xₙ) ↦ (-1) ^ (n (n + 1) / 2) φ(xₙ, …, x₀)`. -/
+/-- The reversal of the class of $`\varphi : X^{n+1} \to M` is the class of
+$`(x_0, \ldots, x_n) \mapsto (-1)^{n (n + 1) / 2} \varphi(x_n, \ldots, x_0)`. -/
 @[simp]
 theorem reverse_f_cochainClass (n : ℕ) (φ : (Fin (n + 1) → X) → M) :
     ((reverse R X M).f n).hom (cochainClass R X M n φ) =
@@ -370,7 +384,7 @@ theorem reverse_comp_reverse : reverse R X M ≫ reverse R X M = 𝟙 _ := by
   funext y
   simp [Function.comp_assoc, Fin.rev_involutive.comp_self]
 
-/-- **Naturality** of the order-reversing operator: it commutes with the pullback along a
+/-- *Naturality* of the order-reversing operator: it commutes with the pullback along a
 continuous map. -/
 @[reassoc]
 theorem cochainComplexMap_comp_reverse {Y : Type u} [TopologicalSpace Y] (f : C(Y, X)) :
@@ -383,14 +397,14 @@ theorem cochainComplexMap_comp_reverse {Y : Type u} [TopologicalSpace Y] (f : C(
 
 /-! ### The homotopy to the identity -/
 
-/-- The homotopy operator `H` as a linear map from functions on `(n + 2)`-tuples to functions on
-`(n + 1)`-tuples. -/
+/-- The homotopy operator $`H` as a linear map from functions on $`(n + 2)`-tuples to functions on
+$`(n + 1)`-tuples. -/
 private def htpyLinearMap (n : ℕ) : ((Fin (n + 2) → X) → M) →ₗ[R] (Fin (n + 1) → X) → M where
   toFun := htpy n
   map_add' := htpy_add n
   map_smul' c := htpy_smul c n
 
-/-- The degree `n + 1` component of the homotopy from the order-reversing operator to the
+/-- The degree $`n + 1` component of the homotopy from the order-reversing operator to the
 identity. -/
 private def reverseHomotopyX (n : ℕ) :
     (cochainComplex R X M).X (n + 1) ⟶ (cochainComplex R X M).X n :=
@@ -402,9 +416,10 @@ private lemma reverseHomotopyX_cochainClass (n : ℕ) (φ : (Fin (n + 2) → X) 
       cochainClass R X M n (htpy n φ) :=
   rfl
 
-/-- **The order-reversing operator is homotopic to the identity.** The homotopy is the cone
-construction at the first vertex: `H₀ = 0` and
-`(H_{n+1} φ)(y) = (ρ φ_y)(y) - φ_y(y) - (δ (H_n φ_y))(y)` for `φ_y(z) = φ(y₀, z)`. -/
+/-- *The order-reversing operator is homotopic to the identity.* The homotopy is the cone
+construction at the first vertex: $`H_0 = 0` and
+$`(H_{n+1} \varphi)(y) = (\rho \varphi_y)(y) - \varphi_y(y) - (\delta (H_n \varphi_y))(y)` for
+$`\varphi_y(z) = \varphi(y_0, z)`. -/
 def reverseHomotopy : Homotopy (reverse R X M) (𝟙 _) :=
   Homotopy.equivSubZero.symm <| Homotopy.mkCochainComplex _ (reverseHomotopyX R X M)
     (by
@@ -431,7 +446,7 @@ theorem homologyMap_reverse (n : ℕ) : homologyMap (reverse R X M) n = 𝟙 _ :
   rw [(reverseHomotopy R X M).homologyMap_eq, homologyMap_id]
 
 variable {R X M} in
-/-- **The reversal of a cocycle has the same class.** -/
+/-- *The reversal of a cocycle has the same class.* -/
 @[simp]
 theorem homologyπ_cyclesMap_reverse {n : ℕ} (z : (cochainComplex R X M).cycles n) :
     ((cochainComplex R X M).homologyπ n).hom ((cyclesMap (reverse R X M) n).hom z) =
@@ -443,7 +458,7 @@ private lemma reverseHomotopy_hom_succ (n : ℕ) :
     (reverseHomotopy R X M).hom (n + 1) n = reverseHomotopyX R X M n :=
   Homotopy.mkCochainComplex_hom_succ _ _ _ _ n
 
-/-- **Naturality** of the homotopy from the order-reversing operator to the identity: its
+/-- *Naturality* of the homotopy from the order-reversing operator to the identity: its
 components commute with the pullback along a continuous map. -/
 @[reassoc]
 theorem reverseHomotopy_hom_comp_cochainComplexMap_f {Y : Type u} [TopologicalSpace Y]
@@ -466,9 +481,9 @@ section Relative
 
 variable {X} (A : Set X)
 
-/-- The **order-reversing operator on relative cochains** of `(X, A)`: the restriction of
-`reverse R X M` to the relative cochains, which it preserves because it commutes with the
-restriction to `A` (`relativeReverse_comp_relativeCochainComplexι`). -/
+/-- The *order-reversing operator on relative cochains* of $`(X, A)`: the restriction of
+{lean}`reverse R X M` to the relative cochains, which it preserves because it commutes with the
+restriction to {lean}`A` ({forward}`relativeReverse_comp_relativeCochainComplexι`). -/
 def relativeReverse : relativeCochainComplex R M A ⟶ relativeCochainComplex R M A :=
   kernel.map (restriction R M A) (restriction R M A) (reverse R X M) (reverse R A M)
     (cochainComplexMap_comp_reverse R X M (ContinuousMap.subtypeVal A))
@@ -480,7 +495,7 @@ theorem relativeReverse_comp_relativeCochainComplexι :
       relativeCochainComplexι R M A ≫ reverse R X M :=
   kernel.lift_ι _ _ _
 
-/-- Elementwise form of `relativeReverse_comp_relativeCochainComplexι`. -/
+/-- Elementwise form of {name}`relativeReverse_comp_relativeCochainComplexι`. -/
 @[simp]
 theorem relativeCochainComplexι_f_relativeReverse_f_apply (n : ℕ)
     (c : (relativeCochainComplex R M A).X n) :
@@ -490,7 +505,7 @@ theorem relativeCochainComplexι_f_relativeReverse_f_apply (n : ℕ)
     ← HomologicalComplex.comp_f, relativeReverse_comp_relativeCochainComplexι]
 
 /-- The homotopy from the order-reversing operator to the identity preserves relative cochains,
-since it commutes with the restriction to `A`. -/
+since it commutes with the restriction to {lean}`A`. -/
 private lemma reverseHomotopy_hom_relativeCochainComplexι_mem (i j : ℕ)
     (c : (relativeCochainComplex R M A).X i) :
     ((reverseHomotopy R X M).hom i j).hom (((relativeCochainComplexι R M A).f i).hom c) ∈
@@ -515,8 +530,8 @@ private lemma relativeReverseHomotopyHom_comp (i j : ℕ) :
   refine ModuleCat.hom_ext (LinearMap.ext fun c ↦ ?_)
   simp [relativeReverseHomotopyHom]
 
-/-- **The order-reversing operator on relative cochains is homotopic to the identity**, by the
-restriction of `reverseHomotopy R X M`. -/
+/-- *The order-reversing operator on relative cochains is homotopic to the identity*, by the
+restriction of {lean}`reverseHomotopy R X M`. -/
 def relativeReverseHomotopy : Homotopy (relativeReverse R M A) (𝟙 _) :=
   haveI : ∀ i, Mono ((relativeCochainComplexι R M A).f i) := fun i ↦
     (ModuleCat.mono_iff_injective _).2 (relativeCochainComplexι_f_injective R M A i)
@@ -531,7 +546,7 @@ theorem homologyMap_relativeReverse (n : ℕ) : homologyMap (relativeReverse R M
   rw [(relativeReverseHomotopy R M A).homologyMap_eq, homologyMap_id]
 
 variable {R M A} in
-/-- **The reversal of a relative cocycle has the same relative class.** -/
+/-- *The reversal of a relative cocycle has the same relative class.* -/
 @[simp]
 theorem homologyπ_cyclesMap_relativeReverse {n : ℕ}
     (z : (relativeCochainComplex R M A).cycles n) :

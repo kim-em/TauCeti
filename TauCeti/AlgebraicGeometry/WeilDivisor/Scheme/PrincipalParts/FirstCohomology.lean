@@ -6,41 +6,46 @@ Authors: The Tau Ceti contributors, Axel Delaval, Jie Xu, Shitan Xu
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PrincipalParts.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First cohomology as principal parts modulo rational functions
 
-For a Weil divisor `D` on an integral Noetherian scheme, suppose that the codimension-one points
+For a Weil divisor $`D` on an integral Noetherian scheme, suppose that the codimension-one points
 are closed and their local rings are discrete valuation rings. The principal-parts resolution
 
-`0 ⟶ 𝒪_X(D) ⟶ 𝒦_X ⟶ 𝒦_X / 𝒪_X(D) ⟶ 0`
+$`0 \longrightarrow \mathcal{O}_X(D) \longrightarrow \mathcal{K}_X \longrightarrow \mathcal{K}_X / \mathcal{O}_X(D) \longrightarrow 0`
 
-is then short exact, and the rational-function sheaf `𝒦_X` is flasque. This file records the
-resulting concrete description
+is then short exact, and the rational-function sheaf $`\mathcal{K}_X` is flasque. This file records
+the resulting concrete description
 
-`H¹(X, 𝒪_X(D)) ≃ Γ(X, 𝒦_X / 𝒪_X(D)) / im(Γ(X, 𝒦_X))`.
+$`H^1(X, \mathcal{O}_X(D)) \simeq \Gamma(X, \mathcal{K}_X / \mathcal{O}_X(D)) / im(\Gamma(X, \mathcal{K}_X))`.
 
 Unlike the general short-exact-sequence result
-`Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque`, the source here is expressed directly in
-global rational functions and global principal parts. This is the form used to pair cohomology
-classes with rational differentials by summing residues: a functional on principal parts descends
-to first cohomology precisely when it vanishes on the image of every global rational function.
+{name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque)}`Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque`,
+the source here is expressed directly in global rational functions and global principal parts. This
+is the form used to pair cohomology classes with rational differentials by summing residues: a
+functional on principal parts descends to first cohomology precisely when it vanishes on the image
+of every global rational function.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.globalToPrincipalPartsBaseLinear` sends a global rational function to its
-  family of principal parts, as a map linear over the base ring;
-* `SchemeWeilDivisor.principalPartsBoundary` is the connecting map from global principal parts to
-  `H¹(X, 𝒪_X(D))`;
-* `SchemeWeilDivisor.principalPartsQuotientEquivCohomologyOne` is the displayed linear
-  equivalence;
-* `SchemeWeilDivisor.principalPartsBoundary_naturality` gives naturality of the boundary for
-  every morphism of the principal-parts resolutions.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.globalToPrincipalPartsBaseLinear)}`SchemeWeilDivisor.globalToPrincipalPartsBaseLinear`
+  sends a global rational function to its family of principal parts, as a map linear over the base
+  ring;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartsBoundary)}`SchemeWeilDivisor.principalPartsBoundary`
+  is the connecting map from global principal parts to $`H^1(X, \mathcal{O}_X(D))`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartsQuotientEquivCohomologyOne)}`SchemeWeilDivisor.principalPartsQuotientEquivCohomologyOne`
+  is the displayed linear equivalence;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartsBoundary_naturality)}`SchemeWeilDivisor.principalPartsBoundary_naturality`
+  gives naturality of the boundary for every morphism of the principal-parts resolutions.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, §5.
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Proposition 2.5 and Section 7.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, §5.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Proposition 2.5 and Section 7.
 -/
 
 public section
@@ -61,11 +66,11 @@ variable (R : Type u) [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
   [IsIntegral X] [IsNoetherian X]
   [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))]
 
-/-- The map from global rational functions to global principal parts of `D`, linear over the base
-ring of the scheme.
+/-- The map from global rational functions to global principal parts of {lean}`D`, linear over the
+base ring of the scheme.
 
-It is the degree-zero cohomology map of `toPrincipalParts D`, transported through the canonical
-identifications of zeroth cohomology with global sections. -/
+It is the degree-zero cohomology map of {lean}`toPrincipalParts D`, transported through the
+canonical identifications of zeroth cohomology with global sections. -/
 def globalToPrincipalPartsBaseLinear (D : SchemeWeilDivisor X) :
     Γ(Scheme.rationalFunctions X, ⊤) →ₗ[R] Γ(principalParts D, ⊤) :=
   (Scheme.Modules.cohomologyZeroBaseLinearEquiv R X (principalParts D)).toLinearMap.comp
@@ -73,8 +78,8 @@ def globalToPrincipalPartsBaseLinear (D : SchemeWeilDivisor X) :
       (Scheme.Modules.cohomologyZeroBaseLinearEquiv R X
         (Scheme.rationalFunctions X)).symm.toLinearMap)
 
-/-- `globalToPrincipalPartsBaseLinear` is the global-sections map induced by
-`toPrincipalParts D`. -/
+/-- {name}`globalToPrincipalPartsBaseLinear` is the global-sections map induced by
+{lean}`toPrincipalParts D`. -/
 @[simp]
 lemma globalToPrincipalPartsBaseLinear_apply (D : SchemeWeilDivisor X)
     (f : Γ(Scheme.rationalFunctions X, ⊤)) :
@@ -107,9 +112,9 @@ private def globalPrincipalPartsQuotientEquiv (D : SchemeWeilDivisor X) :
   rw [hcomp]
   exact LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range e₂.symm)
 
-/-- **First cohomology as principal parts modulo rational functions.** The first cohomology of
-`𝒪_X(D)` is linearly equivalent to global principal parts modulo the principal parts of global
-rational functions. -/
+/-- *First cohomology as principal parts modulo rational functions.* The first cohomology of
+$`\mathcal{O}_X(D)` is linearly equivalent to global principal parts modulo the principal parts of
+global rational functions. -/
 def principalPartsQuotientEquivCohomologyOne (D : SchemeWeilDivisor X) :
     (Γ(principalParts D, ⊤) ⧸ LinearMap.range (globalToPrincipalPartsBaseLinear R D)) ≃ₗ[R]
       Scheme.Modules.Cohomology (sheaf D) 1 :=
@@ -120,10 +125,10 @@ def principalPartsQuotientEquivCohomologyOne (D : SchemeWeilDivisor X) :
     (Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque R
       (principalPartsShortComplex_shortExact hclosed D))
 
-/-- The connecting map from global principal parts of `D` to `H¹(X, 𝒪_X(D))`.
+/-- The connecting map from global principal parts of {lean}`D` to $`H^1(X, \mathcal{O}_X(D))`.
 
-It is surjective because the middle term `𝒦_X` of the principal-parts resolution is
-flasque. Its kernel is the image of `globalToPrincipalPartsBaseLinear`. -/
+It is surjective because the middle term $`\mathcal{K}_X` of the principal-parts resolution is
+flasque. Its kernel is the image of {name}`globalToPrincipalPartsBaseLinear`. -/
 def principalPartsBoundary (D : SchemeWeilDivisor X) :
     Γ(principalParts D, ⊤) →ₗ[R] Scheme.Modules.Cohomology (sheaf D) 1 :=
   (principalPartsQuotientEquivCohomologyOne R hclosed D).toLinearMap.comp
@@ -161,8 +166,8 @@ lemma principalPartsBoundary_apply (D : SchemeWeilDivisor X)
     (principalPartsShortComplex_shortExact hclosed D)
     ((Scheme.Modules.cohomologyZeroBaseLinearEquiv R X (principalParts D)).symm p)
 
-/-- Every first-cohomology class of `𝒪_X(D)` is represented by a global family of principal
-parts. -/
+/-- Every first-cohomology class of $`\mathcal{O}_X(D)` is represented by a global family of
+principal parts. -/
 lemma principalPartsBoundary_surjective (D : SchemeWeilDivisor X) :
     Function.Surjective (principalPartsBoundary R hclosed D) := by
   exact (principalPartsQuotientEquivCohomologyOne R hclosed D).surjective.comp

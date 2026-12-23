@@ -12,34 +12,46 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Bidual
 public import TauCeti.AlgebraicGeometry.VectorBundle.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.PairingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of duals of vector bundles on an affine scheme
 
-For a finite locally free sheaf `E` on `Spec R`, the `n`-th exterior power of the dual is the dual
-of the `n`-th exterior power: `⋀ⁿ (E^∨) ≅ (⋀ⁿ E)^∨`. When `E` has constant rank `r`, the case
-`n = r` is `det (E^∨) ≅ (det E)^∨`.
+For a finite locally free sheaf $`E` on $`\operatorname{Spec} R`, the $`n`-th exterior power of the
+dual is the dual of the $`n`-th exterior power: $`\bigwedge^n (E^\vee) \cong (\bigwedge^n E)^\vee`.
+When $`E` has constant rank $`r`, the case $`n = r` is $`\det (E^\vee) \cong (\det E)^\vee`.
 
-The sheaf `E` is `M~` for the finite projective module `M = Γ(Spec R, E)`
-(`FiniteLocallyFreeSheaf.finiteProjectiveEquiv`), and the isomorphism is assembled from the
-module isomorphism `⋀ⁿ (M^*) ≃ (⋀ⁿ M)^*` (`exteriorPower.pairingDualEquiv`) and the compatibility
-of `M ↦ M~` with exterior powers (`TauCeti.AlgebraicGeometry.tildeExteriorPowerIso`) and with
-duals (`FiniteLocallyFreeSheaf.finiteProjectiveEquivDualIso`).
+The sheaf $`E` is $`\widetilde{M}` for the finite projective module
+$`M = \Gamma(\operatorname{Spec} R, E)`
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finiteProjectiveEquiv)}`FiniteLocallyFreeSheaf.finiteProjectiveEquiv`),
+and the isomorphism is assembled from the module isomorphism
+$`\bigwedge^n (M^*) \simeq (\bigwedge^n M)^*` ({name}`exteriorPower.pairingDualEquiv`) and the
+compatibility of $`M \mapsto \widetilde{M}` with exterior powers
+({name}`TauCeti.AlgebraicGeometry.tildeExteriorPowerIso`) and with duals
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finiteProjectiveEquivDualIso)}`FiniteLocallyFreeSheaf.finiteProjectiveEquivDualIso`).
 
 ## Main declarations
 
-* `FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfFiniteProjective`: `⋀ⁿ ((M~)^∨) ≅ (⋀ⁿ M~)^∨` for a
-  finite projective `R`-module `M`;
-* `FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfSpec`: `⋀ⁿ (E^∨) ≅ (⋀ⁿ E)^∨` for every finite
-  locally free sheaf `E` on `Spec R`.
-* `FiniteLocallyFreeSheaf.exteriorPowerFiniteProjectiveEquivDualIso_hom_hom`: the sheaf comparison
-  underlying both is the sheafified pairing `exteriorPower.pairingDual`; the `_def` lemmas of the
-  two isomorphisms express them through it.
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfFiniteProjective)}`FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfFiniteProjective`:
+  $`\bigwedge^n (\widetilde{M}^\vee) \cong (\bigwedge^n \widetilde{M})^\vee` for a finite projective
+  $`R`-module $`M`;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfSpec)}`FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfSpec`:
+  $`\bigwedge^n (E^\vee) \cong (\bigwedge^n E)^\vee` for every finite locally free sheaf $`E` on
+  $`\operatorname{Spec} R`.
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerFiniteProjectiveEquivDualIso_hom_hom)}`FiniteLocallyFreeSheaf.exteriorPowerFiniteProjectiveEquivDualIso_hom_hom`:
+  the sheaf comparison underlying both is the sheafified pairing {name}`exteriorPower.pairingDual`;
+  the lemmas
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfFiniteProjective_def)}`FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfFiniteProjective_def`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfSpec_def)}`FiniteLocallyFreeSheaf.exteriorPowerDualIsoOfSpec_def`
+  express the two isomorphisms through it.
 
 ## References
 
-* N. Bourbaki, *Algebra I*, Chapter III, §11 (duality in the exterior algebra).
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 and Exercise II.5.16.
+* N. Bourbaki, _Algebra I_, Chapter III, §11 (duality in the exterior algebra).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 and Exercise II.5.16.
 -/
 
 public section
@@ -56,8 +68,8 @@ noncomputable section
 
 variable {R : CommRingCat.{u}}
 
-/-- The sheaf associated with `⋀ⁿ M` is the `n`-th exterior power of the sheaf associated with a
-module `M`, as finite locally free sheaves. -/
+/-- The sheaf associated with $`\bigwedge^n M` is the {lean}`n`-th exterior power of the sheaf
+associated with a module {lean}`M`, as finite locally free sheaves. -/
 def finiteProjectiveEquivExteriorPowerIso
     (M : (finiteProjectiveModules R).FullSubcategory) (n : ℕ) :
     (finiteProjectiveEquiv R).functor.obj (FiniteProjectiveModules.exteriorPower M n) ≅
@@ -65,8 +77,8 @@ def finiteProjectiveEquivExteriorPowerIso
   ObjectProperty.isoMk _ (tildeExteriorPowerIso n M.obj ≪≫
     eqToIso (exteriorPower_obj_obj (X := Spec R) n ((finiteProjectiveEquiv R).functor.obj M)).symm)
 
-/-- The sheaf version of `⋀ⁿ (M^*) ≃ (⋀ⁿ M)^*`: the `n`-th exterior power of the sheaf associated
-with `M^*` is the sheaf associated with `(⋀ⁿ M)^*`. -/
+/-- The sheaf version of $`\bigwedge^n (M^*) \simeq (\bigwedge^n M)^*`: the {lean}`n`-th exterior
+power of the sheaf associated with $`M^*` is the sheaf associated with $`(\bigwedge^n M)^*`. -/
 def exteriorPowerFiniteProjectiveEquivDualIso
     (M : (finiteProjectiveModules R).FullSubcategory) (n : ℕ) :
     (exteriorPower (Spec R) n).obj
@@ -78,7 +90,8 @@ def exteriorPowerFiniteProjectiveEquivDualIso
     (tildeExteriorPowerIso n (ModuleCat.of R (Module.Dual R M.obj))).symm ≪≫
     (tilde.functor R).mapIso (exteriorPower.pairingDualEquiv R M.obj n).toModuleIso)
 
-/-- The comparison `finiteProjectiveEquivExteriorPowerIso` is `tildeExteriorPowerIso`. -/
+/-- The comparison {name}`finiteProjectiveEquivExteriorPowerIso` is {name}`tildeExteriorPowerIso`.
+-/
 @[simp]
 theorem finiteProjectiveEquivExteriorPowerIso_hom_hom
     (M : (finiteProjectiveModules R).FullSubcategory) (n : ℕ) :
@@ -88,8 +101,8 @@ theorem finiteProjectiveEquivExteriorPowerIso_hom_hom
           ((finiteProjectiveEquiv R).functor.obj M)).symm :=
   (rfl)
 
-/-- The inverse of the comparison `finiteProjectiveEquivExteriorPowerIso` is the inverse of
-`tildeExteriorPowerIso`. -/
+/-- The inverse of the comparison {name}`finiteProjectiveEquivExteriorPowerIso` is the inverse of
+{name}`tildeExteriorPowerIso`. -/
 @[simp]
 theorem finiteProjectiveEquivExteriorPowerIso_inv_hom
     (M : (finiteProjectiveModules R).FullSubcategory) (n : ℕ) :
@@ -98,8 +111,8 @@ theorem finiteProjectiveEquivExteriorPowerIso_inv_hom
         (tildeExteriorPowerIso n M.obj).inv :=
   (rfl)
 
-/-- The sheaf comparison `exteriorPowerFiniteProjectiveEquivDualIso` is the sheafified pairing
-`exteriorPower.pairingDual`. -/
+/-- The sheaf comparison {name}`exteriorPowerFiniteProjectiveEquivDualIso` is the sheafified pairing
+{name}`exteriorPower.pairingDual`. -/
 @[simp]
 theorem exteriorPowerFiniteProjectiveEquivDualIso_hom_hom
     (M : (finiteProjectiveModules R).FullSubcategory) (n : ℕ) :
@@ -115,10 +128,11 @@ theorem exteriorPowerFiniteProjectiveEquivDualIso_hom_hom
   rw [h]
   rfl
 
-/-- **Exterior powers of the dual on `Spec R`, for an associated sheaf.** For a finite projective
-`R`-module `M`, the `n`-th exterior power of the dual of `M~` is the dual of `⋀ⁿ M~`. It is the
-sheaf version of `⋀ⁿ (M^*) ≃ (⋀ⁿ M)^*` (`exteriorPower.pairingDualEquiv`), transported through
-the compatibility of `M ↦ M~` with exterior powers and duals. -/
+/-- *Exterior powers of the dual on {lean}`Spec R`, for an associated sheaf.* For a finite
+projective {lean}`R`-module {lean}`M`, the {lean}`n`-th exterior power of the dual of
+$`\widetilde{M}` is the dual of $`\bigwedge^n \widetilde{M}`. It is the sheaf version of
+$`\bigwedge^n (M^*) \simeq (\bigwedge^n M)^*` ({name}`exteriorPower.pairingDualEquiv`), transported
+through the compatibility of $`M \mapsto \widetilde{M}` with exterior powers and duals. -/
 def exteriorPowerDualIsoOfFiniteProjective (M : (finiteProjectiveModules R).FullSubcategory)
     (n : ℕ) :
     (exteriorPower (Spec R) n).obj (dual ((finiteProjectiveEquiv R).functor.obj M)) ≅
@@ -128,9 +142,10 @@ def exteriorPowerDualIsoOfFiniteProjective (M : (finiteProjectiveModules R).Full
     finiteProjectiveEquivDualIso R (FiniteProjectiveModules.exteriorPower M n) ≪≫
     dualIsoOfIso (finiteProjectiveEquivExteriorPowerIso M n).symm
 
-/-- `exteriorPowerDualIsoOfFiniteProjective` is the sheafified pairing
-`exteriorPowerFiniteProjectiveEquivDualIso`, composed with the comparisons of `M ↦ M~` with duals
-(`finiteProjectiveEquivDualIso`) and exterior powers (`finiteProjectiveEquivExteriorPowerIso`). -/
+/-- {name}`exteriorPowerDualIsoOfFiniteProjective` is the sheafified pairing
+{name}`exteriorPowerFiniteProjectiveEquivDualIso`, composed with the comparisons of
+$`M \mapsto \widetilde{M}` with duals ({name}`finiteProjectiveEquivDualIso`) and exterior powers
+({name}`finiteProjectiveEquivExteriorPowerIso`). -/
 theorem exteriorPowerDualIsoOfFiniteProjective_def
     (M : (finiteProjectiveModules R).FullSubcategory) (n : ℕ) :
     exteriorPowerDualIsoOfFiniteProjective M n =
@@ -140,10 +155,11 @@ theorem exteriorPowerDualIsoOfFiniteProjective_def
         dualIsoOfIso (finiteProjectiveEquivExteriorPowerIso M n).symm :=
   (rfl)
 
-/-- **Exterior powers of the dual on an affine scheme.** For every finite locally free sheaf `E` on
-`Spec R`, the `n`-th exterior power of the dual of `E` is the dual of `⋀ⁿ E`. For `E` of constant
-rank `r` and `n = r` this is `det (E^∨) ≅ (det E)^∨`. The sheaf `E` is identified with the sheaf
-associated with its global sections, where `exteriorPowerDualIsoOfFiniteProjective` applies. -/
+/-- *Exterior powers of the dual on an affine scheme.* For every finite locally free sheaf {lean}`E`
+on {lean}`Spec R`, the {lean}`n`-th exterior power of the dual of {lean}`E` is the dual of
+$`\bigwedge^n E`. For {lean}`E` of constant rank $`r` and $`n = r` this is
+$`\det (E^\vee) \cong (\det E)^\vee`. The sheaf {lean}`E` is identified with the sheaf associated
+with its global sections, where {name}`exteriorPowerDualIsoOfFiniteProjective` applies. -/
 def exteriorPowerDualIsoOfSpec (E : FiniteLocallyFreeSheaf (Spec R)) (n : ℕ) :
     (exteriorPower (Spec R) n).obj (dual E) ≅ dual ((exteriorPower (Spec R) n).obj E) :=
   (exteriorPower (Spec R) n).mapIso
@@ -152,8 +168,8 @@ def exteriorPowerDualIsoOfSpec (E : FiniteLocallyFreeSheaf (Spec R)) (n : ℕ) :
     (dualIsoOfIso ((exteriorPower (Spec R) n).mapIso
       ((finiteProjectiveEquiv R).counitIso.app E))).symm
 
-/-- `exteriorPowerDualIsoOfSpec E n` is `exteriorPowerDualIsoOfFiniteProjective` for the global
-sections of `E`, transported along the counit `Γ(E)~ ≅ E`. -/
+/-- {lean}`exteriorPowerDualIsoOfSpec E n` is {name}`exteriorPowerDualIsoOfFiniteProjective` for the
+global sections of {lean}`E`, transported along the counit $`\widetilde{\Gamma(E)} \cong E`. -/
 theorem exteriorPowerDualIsoOfSpec_def (E : FiniteLocallyFreeSheaf (Spec R)) (n : ℕ) :
     exteriorPowerDualIsoOfSpec E n =
       (exteriorPower (Spec R) n).mapIso

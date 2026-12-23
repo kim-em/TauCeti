@@ -9,47 +9,64 @@ public import TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic
 public import TauCeti.AlgebraicGeometry.Cohomology.Skyscraper
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Space
 import Mathlib.Topology.Sheaves.LocallySurjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The residue sequence `0 ⟶ 𝒪_X(D) ⟶ 𝒪_X(D + y) ⟶ κ(y)_y ⟶ 0`
+# The residue sequence
+$`0 \longrightarrow \mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y \longrightarrow 0`
 
-Let `X` be a Noetherian integral scheme whose codimension-one local rings are discrete valuation
-rings, `D` a Weil divisor on `X` and `y` a codimension-one point. Near `y` a section `f` of
-`𝒪_X(D + y)` has order at least `-D(y) - 1` at `y`, so for a rational function `g` of order
-`D(y) + 1` at `y` the product `g f` lies in the local ring `𝒪_{X,y}`, and `f` is a section of
-`𝒪_X(D)` exactly when `g f` vanishes at `y`. Taking the residue of `g f` at `y` therefore defines
-a morphism from `𝒪_X(D + y)` to the skyscraper sheaf `κ(y)_y` with kernel `𝒪_X(D)`. When `y` is a
-closed point, as every codimension-one point of a curve is, this morphism is an epimorphism and
-gives a short exact sequence
+Let $`X` be a Noetherian integral scheme whose codimension-one local rings are discrete valuation
+rings, $`D` a Weil divisor on $`X` and $`y` a codimension-one point. Near $`y` a section $`f` of
+$`\mathcal{O}_X(D + y)` has order at least $`-D(y) - 1` at $`y`, so for a rational function $`g` of
+order $`D(y) + 1` at $`y` the product $`g f` lies in the local ring $`\mathcal{O}_{X,y}`, and $`f`
+is a section of $`\mathcal{O}_X(D)` exactly when $`g f` vanishes at $`y`. Taking the residue of
+$`g f` at $`y` therefore defines a morphism from $`\mathcal{O}_X(D + y)` to the skyscraper sheaf
+$`\kappa(y)_y` with kernel $`\mathcal{O}_X(D)`. When $`y` is a closed point, as every
+codimension-one point of a curve is, this morphism is an epimorphism and gives a short exact
+sequence
 
-`0 ⟶ 𝒪_X(D) ⟶ 𝒪_X(D + y) ⟶ κ(y)_y ⟶ 0`.
+$`0 \longrightarrow \mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y \longrightarrow 0`.
 
-The morphism depends on the choice of `g`, through multiplication by a unit of `κ(y)`; its kernel
-does not. When `y` is closed its image is the whole skyscraper sheaf
-(`epi_toSkyscraperResidueField`), whatever the choice of `g`.
+The morphism depends on the choice of $`g`, through multiplication by a unit of $`\kappa(y)`; its
+kernel does not. When $`y` is closed its image is the whole skyscraper sheaf
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.epi_toSkyscraperResidueField)}`epi_toSkyscraperResidueField`),
+whatever the choice of $`g`.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.toSkyscraperResidueField g hg`, the morphism `𝒪_X(D + y) ⟶ κ(y)_y`, described
-  on sections by `SchemeWeilDivisor.skyscraperResidueFieldEquiv_toSkyscraperResidueField_app`;
-* `SchemeWeilDivisor.toSkyscraperResidueField_app_eq_zero_iff`: its kernel on sections is
-  `𝒪_X(D)`;
-* `SchemeWeilDivisor.residueShortComplex g hg`, the sequence
-  `𝒪_X(D) ⟶ 𝒪_X(D + y) ⟶ κ(y)_y`, exact in the middle (`residueShortComplex_exact`), and short
-  exact when `y` is closed (`residueShortComplex_shortExact`), since `toSkyscraperResidueField` is
-  then an epimorphism (`epi_toSkyscraperResidueField`).
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toSkyscraperResidueField)}`SchemeWeilDivisor.toSkyscraperResidueField`,
+  applied to $`g` and its order hypothesis, the morphism
+  $`\mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y`, described on sections by
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.skyscraperResidueFieldEquiv_toSkyscraperResidueField_app)}`SchemeWeilDivisor.skyscraperResidueFieldEquiv_toSkyscraperResidueField_app`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toSkyscraperResidueField_app_eq_zero_iff)}`SchemeWeilDivisor.toSkyscraperResidueField_app_eq_zero_iff`:
+  its kernel on sections is $`\mathcal{O}_X(D)`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.residueShortComplex)}`SchemeWeilDivisor.residueShortComplex`,
+  applied to $`g` and its order hypothesis, the sequence
+  $`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y`, exact in the
+  middle
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.residueShortComplex_exact)}`residueShortComplex_exact`),
+  and short exact when $`y` is closed
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.residueShortComplex_shortExact)}`residueShortComplex_shortExact`),
+  since
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toSkyscraperResidueField)}`toSkyscraperResidueField`
+  is then an epimorphism
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.epi_toSkyscraperResidueField)}`epi_toSkyscraperResidueField`).
 
-Over a base field `k`, the long exact cohomology sequence of the residue sequence gives
+Over a base field $`k`, the long exact cohomology sequence of the residue sequence gives
 
-* `SchemeWeilDivisor.finiteDimensional_cohomology_sheaf_add_ofPoint_iff`: when `[κ(y) : k]` is
-  finite, `Hⁱ(X, 𝒪_X(D + y))` is finite-dimensional exactly when `Hⁱ(X, 𝒪_X(D))` is, and
-* `SchemeWeilDivisor.eulerCharBelow_sheaf_add_ofPoint`: `χ(𝒪_X(D + y)) = χ(𝒪_X(D)) + [κ(y) : k]`,
-  the induction step of the Riemann–Roch formula `χ(𝒪_X(D)) = deg D + χ(𝒪_X)`.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finiteDimensional_cohomology_sheaf_add_ofPoint_iff)}`SchemeWeilDivisor.finiteDimensional_cohomology_sheaf_add_ofPoint_iff`:
+  when $`[\kappa(y) : k]` is finite, $`H^i(X, \mathcal{O}_X(D + y))` is finite-dimensional exactly
+  when $`H^i(X, \mathcal{O}_X(D))` is, and
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eulerCharBelow_sheaf_add_ofPoint)}`SchemeWeilDivisor.eulerCharBelow_sheaf_add_ofPoint`:
+  $`\chi(\mathcal{O}_X(D + y)) = \chi(\mathcal{O}_X(D)) + [\kappa(y) : k]`, the induction step of
+  the Riemann–Roch formula $`\chi(\mathcal{O}_X(D)) = \deg D + \chi(\mathcal{O}_X)`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, IV, proof of Theorem 1.3.
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, §3.
+* R. Hartshorne, _Algebraic Geometry_, IV, proof of Theorem 1.3.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, §3.
 -/
 
 public section
@@ -74,8 +91,8 @@ section LocallyNoetherian
 variable [IsLocallyNoetherian X] {D : SchemeWeilDivisor X} {y : CodimensionOnePoint X}
   {g : X.functionFieldˣ}
 
-/-- The `𝒪_X(D + y)`-section form of `exists_algebraMap_eq_mul` for a rational function `g` of
-order `D(y) + 1` at `y`. -/
+/-- The $`\mathcal{O}_X(D + y)`-section form of {name}`exists_algebraMap_eq_mul` for a rational
+function {lean}`g` of order $`D(y) + 1` at {lean}`y`. -/
 private lemma exists_algebraMap_eq_mul_sheaf
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) {U : X.Opens} [Nonempty U]
     (hy : (y : X) ∈ U) (t : Γ(sheaf (D + WeilDivisor.ofPoint y), U)) :
@@ -84,8 +101,8 @@ private lemma exists_algebraMap_eq_mul_sheaf
   exists_algebraMap_eq_mul
     (by rw [WeilDivisor.coeff_add, WeilDivisor.coeff_ofPoint_self, hg]) hy (sheafι_app_mem _ U t)
 
-/-- The residue at `y` of `g` times a section of `𝒪_X(D + y)` over an open subset containing
-`y`. -/
+/-- The residue at {lean}`y` of {lean}`g` times a section of $`\mathcal{O}_X(D + y)` over an open
+subset containing {lean}`y`. -/
 private def localResidueFun (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1)
     (U : X.Opens) [Nonempty U] (hy : (y : X) ∈ U) (t : Γ(sheaf (D + WeilDivisor.ofPoint y), U)) :
     X.residueField y :=
@@ -102,7 +119,7 @@ private lemma localResidueFun_eq (hg : X.ord (g : X.functionField) y = WeilDivis
   exact IsFractionRing.injective _ X.functionField
     ((exists_algebraMap_eq_mul_sheaf hg hy t).choose_spec.trans hr.symm)
 
-/-- `localResidueFun` as an additive map. -/
+/-- {name}`localResidueFun` as an additive map. -/
 private def localResidue (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1)
     (U : X.Opens) [Nonempty U] (hy : (y : X) ∈ U) :
     Γ(sheaf (D + WeilDivisor.ofPoint y), U) →+ X.residueField y where
@@ -116,8 +133,8 @@ private def localResidue (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff
       localResidueFun_eq hg U hy (s + t) (r := a + b) (by simp [ha, hb, mul_add]), map_add]
 
 open Classical in
-/-- The morphism `𝒪_X(D + y) ⟶ κ(y)_y` on sections over `U`: the residue at `y` of `g` times a
-section when `y ∈ U`, and zero otherwise. -/
+/-- The morphism $`\mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y` on sections over {lean}`U`: the
+residue at {lean}`y` of {lean}`g` times a section when $`y \in U`, and zero otherwise. -/
 private def residueApp (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1)
     (U : X.Opens) :
     Γ(sheaf (D + WeilDivisor.ofPoint y), U) →+ Γ(Scheme.skyscraperResidueField (y : X), U) :=
@@ -180,10 +197,11 @@ private lemma residueApp_smul
     exact Subsingleton.elim _ _
 
 variable (g) in
-/-- The morphism `𝒪_X(D + y) ⟶ κ(y)_y` sending a section `f` near `y` to the residue at `y` of
-`g f`, for a rational function `g` of order `D(y) + 1` at `y`. Its kernel is `𝒪_X(D)`
-(`toSkyscraperResidueField_app_eq_zero_iff`), and it is an epimorphism when `y` is closed
-(`epi_toSkyscraperResidueField`). -/
+/-- The morphism $`\mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y` sending a section $`f` near
+{lean}`y` to the residue at {lean}`y` of $`g f`, for a rational function {lean}`g` of order
+$`D(y) + 1` at {lean}`y`. Its kernel is $`\mathcal{O}_X(D)`
+({forward}`toSkyscraperResidueField_app_eq_zero_iff`), and it is an epimorphism when {lean}`y` is
+closed ({forward}`epi_toSkyscraperResidueField`). -/
 def toSkyscraperResidueField (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) :
     sheaf (D + WeilDivisor.ofPoint y) ⟶ Scheme.skyscraperResidueField (y : X) :=
   ⟨PresheafOfModules.homMk
@@ -193,9 +211,10 @@ def toSkyscraperResidueField (hg : X.ord (g : X.functionField) y = WeilDivisor.c
         exact residueApp_naturality hg i.unop t }
     (fun U a t ↦ residueApp_smul hg a t)⟩
 
-/-- **The morphism to the skyscraper sheaf on sections.** Over an open subset `U` containing `y`,
-`toSkyscraperResidueField g hg` sends a section `t` of `𝒪_X(D + y)` to the residue at `y` of the
-element `r` of the local ring at `y` which is `g t` as a rational function. -/
+/-- *The morphism to the skyscraper sheaf on sections.* Over an open subset {lean}`U` containing
+{lean}`y`, {lean}`toSkyscraperResidueField g hg` sends a section {lean}`t` of
+$`\mathcal{O}_X(D + y)` to the residue at {lean}`y` of the element {lean}`r` of the local ring at
+{lean}`y` which is $`g t` as a rational function. -/
 lemma skyscraperResidueFieldEquiv_toSkyscraperResidueField_app
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) {U : X.Opens} [Nonempty U]
     (hy : (y : X) ∈ U) (t : Γ(sheaf (D + WeilDivisor.ofPoint y), U))
@@ -220,8 +239,9 @@ lemma residueMap_sheafι_app
   rw [residueMap_eq_residue hg _ hr,
     skyscraperResidueFieldEquiv_toSkyscraperResidueField_app hg (by simp) s hr]
 
-/-- **The kernel of `𝒪_X(D + y) ⟶ κ(y)_y` is `𝒪_X(D)`**, on sections: a section of
-`𝒪_X(D + y)` is sent to zero exactly when it is a section of `𝒪_X(D)`. -/
+/-- *The kernel of $`\mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y` is $`\mathcal{O}_X(D)`*, on
+sections: a section of $`\mathcal{O}_X(D + y)` is sent to zero exactly when it is a section of
+$`\mathcal{O}_X(D)`. -/
 @[simp]
 lemma toSkyscraperResidueField_app_eq_zero_iff
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) (U : X.Opens)
@@ -258,9 +278,10 @@ lemma sheafHomOfLE_toSkyscraperResidueField
   exact sheafι_app_mem D U t
 
 variable (g) in
-/-- The sequence `𝒪_X(D) ⟶ 𝒪_X(D + y) ⟶ κ(y)_y` of `𝒪_X`-modules. It is exact in the middle
-(`residueShortComplex_exact`), and short exact when `y` is a closed point
-(`residueShortComplex_shortExact`). -/
+/-- The sequence
+$`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y` of
+$`\mathcal{O}_X`-modules. It is exact in the middle ({forward}`residueShortComplex_exact`), and
+short exact when {lean}`y` is a closed point ({forward}`residueShortComplex_shortExact`). -/
 def residueShortComplex (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) :
     ShortComplex X.Modules :=
   ShortComplex.mk (sheafHomOfLE (WeilDivisor.le_add_ofPoint D y)) (toSkyscraperResidueField g hg)
@@ -300,7 +321,7 @@ lemma residueShortComplex_g
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) :
     HEq (residueShortComplex g hg).g (toSkyscraperResidueField g hg) := (HEq.rfl)
 
-/-- `𝒪_X(D)` is the kernel of `𝒪_X(D + y) ⟶ κ(y)_y`. -/
+/-- $`\mathcal{O}_X(D)` is the kernel of $`\mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y`. -/
 def isLimitKernelForkSheafHomOfLE
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) :
     IsLimit (KernelFork.ofι (sheafHomOfLE (WeilDivisor.le_add_ofPoint D y))
@@ -316,7 +337,9 @@ def isLimitKernelForkSheafHomOfLE
     (fun φ hφ m hm ↦ by
       rw [← cancel_mono (sheafι D), sheafLift_ι, ← hm, Category.assoc, sheafHomOfLE_ι])
 
-/-- The sequence `𝒪_X(D) ⟶ 𝒪_X(D + y) ⟶ κ(y)_y` is exact in the middle. -/
+/-- The sequence
+$`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y` is exact in the
+middle. -/
 lemma residueShortComplex_exact
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) :
     (residueShortComplex g hg).Exact :=
@@ -329,8 +352,9 @@ section Noetherian
 variable [IsNoetherian X] {D : SchemeWeilDivisor X} {y : CodimensionOnePoint X}
   {g : X.functionFieldˣ}
 
-/-- **Sections of `κ(y)_y` lift near `y`.** An element of `κ(y)` is, near `y`, the image of a
-section of `𝒪_X(D + y)`: lift it to the local ring at `y` and divide by `g`. -/
+/-- *Sections of $`\kappa(y)_y` lift near {lean}`y`.* An element of $`\kappa(y)` is, near {lean}`y`,
+the image of a section of $`\mathcal{O}_X(D + y)`: lift it to the local ring at {lean}`y` and divide
+by {lean}`g`. -/
 private lemma exists_toSkyscraperResidueField_app_eq_of_mem
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) {U : X.Opens}
     (t : Γ(Scheme.skyscraperResidueField (y : X), U)) (hy : (y : X) ∈ U) :
@@ -362,7 +386,8 @@ private lemma exists_toSkyscraperResidueField_app_eq_of_mem
   rw [sheafι_app_sectionMk, Scheme.rationalFunctionsEquiv_map, LinearEquiv.apply_symm_apply, hf,
     ← mul_assoc, Units.mul_inv, one_mul]
 
-/-- **`𝒪_X(D + y) ⟶ κ(y)_y` is an epimorphism** when `y` is a closed point. -/
+/-- *$`\mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y` is an epimorphism* when {lean}`y` is a
+closed point. -/
 theorem epi_toSkyscraperResidueField (hclosed : IsClosed ({(y : X)} : Set X))
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) :
     Epi (toSkyscraperResidueField g hg) := by
@@ -381,9 +406,10 @@ theorem epi_toSkyscraperResidueField (hclosed : IsClosed ({(y : X)} : Set X))
       exact ⟨V, inf_le_left, ⟨0, @Subsingleton.elim _ this _ _⟩, ⟨hz, hzy⟩⟩
   exact (Scheme.Modules.toSheaf X).epi_of_epi_map hepi
 
-/-- **The residue sequence** `0 ⟶ 𝒪_X(D) ⟶ 𝒪_X(D + y) ⟶ κ(y)_y ⟶ 0` at a closed codimension-one
-point `y`, on a Noetherian integral scheme whose codimension-one local rings are discrete
-valuation rings. -/
+/-- *The residue sequence*
+$`0 \longrightarrow \mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D + y) \longrightarrow \kappa(y)_y \longrightarrow 0`
+at a closed codimension-one point {lean}`y`, on a Noetherian integral scheme whose codimension-one
+local rings are discrete valuation rings. -/
 theorem residueShortComplex_shortExact (hclosed : IsClosed ({(y : X)} : Set X))
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) :
     (residueShortComplex g hg).ShortExact :=
@@ -402,9 +428,9 @@ section Cohomology
 variable (k : Type u) [Field k] [X.Over (Spec (.of k))] {D : SchemeWeilDivisor X}
   {y : CodimensionOnePoint X}
 
-/-- **Adding a point preserves finite-dimensionality of cohomology.** If `y` is a closed
-codimension-one point with finite residue field over `k`, and `Hⁱ(X, 𝒪_X(D))` is
-finite-dimensional, then so is `Hⁱ(X, 𝒪_X(D + y))`. -/
+/-- *Adding a point preserves finite-dimensionality of cohomology.* If {lean}`y` is a closed
+codimension-one point with finite residue field over {lean}`k`, and $`H^i(X, \mathcal{O}_X(D))` is
+finite-dimensional, then so is $`H^i(X, \mathcal{O}_X(D + y))`. -/
 theorem finiteDimensional_cohomology_sheaf_add_ofPoint (hclosed : IsClosed ({(y : X)} : Set X))
     (hy : (X ↘ Spec (.of k)).residueDegree y ≠ 0) (i : ℕ)
     [hD : FiniteDimensional k (Scheme.Modules.Cohomology (sheaf D) i)] :
@@ -425,9 +451,9 @@ theorem finiteDimensional_cohomology_sheaf_add_ofPoint (hclosed : IsClosed ({(y 
   exact Scheme.Modules.finite_cohomology_X₂ k X
     (residueShortComplex_shortExact (g := Additive.toMul g) hclosed hg) i
 
-/-- **Removing a point preserves finite-dimensionality of cohomology.** If `y` is a closed
-codimension-one point with finite residue field over `k`, and `Hⁱ(X, 𝒪_X(D + y))` is
-finite-dimensional, then so is `Hⁱ(X, 𝒪_X(D))`. -/
+/-- *Removing a point preserves finite-dimensionality of cohomology.* If {lean}`y` is a closed
+codimension-one point with finite residue field over {lean}`k`, and $`H^i(X, \mathcal{O}_X(D + y))`
+is finite-dimensional, then so is $`H^i(X, \mathcal{O}_X(D))`. -/
 theorem finiteDimensional_cohomology_sheaf_of_add_ofPoint
     (hclosed : IsClosed ({(y : X)} : Set X))
     (hy : (X ↘ Spec (.of k)).residueDegree y ≠ 0) (i : ℕ)
@@ -455,9 +481,10 @@ theorem finiteDimensional_cohomology_sheaf_of_add_ofPoint
       exact Scheme.finiteDimensional_cohomology_skyscraperResidueField k hy i
     exact Scheme.Modules.finite_cohomology_X₁ k X hS i (i + 1) rfl
 
-/-- **Finite-dimensionality of cohomology is unchanged by adding a point.** For a closed
-codimension-one point `y` with finite residue field over `k`, `Hⁱ(X, 𝒪_X(D + y))` is
-finite-dimensional exactly when `Hⁱ(X, 𝒪_X(D))` is. -/
+/-- *Finite-dimensionality of cohomology is unchanged by adding a point.* For a closed
+codimension-one point {lean}`y` with finite residue field over {lean}`k`,
+$`H^i(X, \mathcal{O}_X(D + y))` is finite-dimensional exactly when $`H^i(X, \mathcal{O}_X(D))` is.
+-/
 theorem finiteDimensional_cohomology_sheaf_add_ofPoint_iff
     (hclosed : IsClosed ({(y : X)} : Set X))
     (hy : (X ↘ Spec (.of k)).residueDegree y ≠ 0) (i : ℕ) :
@@ -466,15 +493,15 @@ theorem finiteDimensional_cohomology_sheaf_add_ofPoint_iff
   ⟨fun _ ↦ finiteDimensional_cohomology_sheaf_of_add_ofPoint k hclosed hy i,
     fun _ ↦ finiteDimensional_cohomology_sheaf_add_ofPoint k hclosed hy i⟩
 
-/-- **The Euler characteristic of `𝒪_X(D + y)`.** If `y` is a closed codimension-one point with
-residue degree `[κ(y) : k]` finite and nonzero, and `H⁰(X, 𝒪_X(D))` and `H¹(X, 𝒪_X(D))` are
-finite-dimensional, then
+/-- *The Euler characteristic of $`\mathcal{O}_X(D + y)`.* If {lean}`y` is a closed codimension-one
+point with residue degree $`[\kappa(y) : k]` finite and nonzero, and $`H^0(X, \mathcal{O}_X(D))` and
+$`H^1(X, \mathcal{O}_X(D))` are finite-dimensional, then
 
-`χ(𝒪_X(D + y)) = χ(𝒪_X(D)) + [κ(y) : k]`,
+$`\chi(\mathcal{O}_X(D + y)) = \chi(\mathcal{O}_X(D)) + [\kappa(y) : k]`,
 
-where `χ(M) = dim H⁰(X, M) - dim H¹(X, M)` is the Euler characteristic truncated at degree `2`
-(the full Euler characteristic on a curve). No vanishing of `H²` is needed: the skyscraper sheaf
-has no `H¹`, so the connecting map into `H²(X, 𝒪_X(D))` vanishes. -/
+where $`\chi(M) = \dim H^0(X, M) - \dim H^1(X, M)` is the Euler characteristic truncated at degree
+$`2` (the full Euler characteristic on a curve). No vanishing of $`H^2` is needed: the skyscraper
+sheaf has no $`H^1`, so the connecting map into $`H^2(X, \mathcal{O}_X(D))` vanishes. -/
 theorem eulerCharBelow_sheaf_add_ofPoint (hclosed : IsClosed ({(y : X)} : Set X))
     (hy : (X ↘ Spec (.of k)).residueDegree y ≠ 0)
     [hD₀ : FiniteDimensional k (Scheme.Modules.Cohomology (sheaf D) 0)]

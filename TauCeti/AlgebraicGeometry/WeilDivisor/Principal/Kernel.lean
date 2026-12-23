@@ -8,26 +8,35 @@ module
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic
 
+set_option doc.verso true
+
 /-!
 # The kernel of the principal-divisor map
 
 This file records the exactness at the rational-function side of the formal divisor-class
-sequence built in `TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic`.
+sequence built in {module}`TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic`.
 
-For an order system `S : OrderSystem X G`, the homomorphism
-`S.principalDivisor : G →+ WeilDivisor X` sends a function to its principal divisor. Its kernel is
-the subgroup of functions with zero order at every point. Quotienting `G` by this kernel gives
-the abstract group of principal divisors, canonically identified with
-`S.principalSubgroup`.
+For an order system $`S` on $`X` with values in $`G` (a term of
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`OrderSystem`), the additive
+homomorphism
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.principalDivisor)}`OrderSystem.principalDivisor`
+of $`S`, from $`G` to {name (full := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor` $`X`,
+sends a function to its principal divisor. Its kernel is
+the subgroup of functions with zero order at every point. Quotienting $`G` by this kernel gives the
+abstract group of principal divisors, canonically identified with
+{name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic")}`OrderSystem.principalSubgroup`
+of $`S`.
 
-In geometric applications, `G` is the additive form of the multiplicative group of a function
+In geometric applications, $`G` is the additive form of the multiplicative group of a function
 field. After additional geometric input identifying the zero-principal-divisor functions with
 constants, this quotient specializes to rational functions modulo constants, embedded as
 principal divisors before taking the divisor class quotient.
 
 The class group is the quotient by principal divisors, and this file packages the source-side
-quotient that maps onto that subgroup. It reuses Tau Ceti's `OrderSystem.principalDivisor` API and
-Mathlib's first isomorphism theorem for quotient groups; no external mathematics is vendored.
+quotient that maps onto that subgroup. It reuses Tau Ceti's
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.principalDivisor)}`OrderSystem.principalDivisor`
+API and Mathlib's first isomorphism theorem for quotient groups; no external mathematics is
+vendored.
 -/
 
 public section
@@ -44,7 +53,7 @@ variable {X G : Type*} [AddCommGroup G] (S : OrderSystem X G)
 
 noncomputable section
 
-/-! ### The kernel of the principal-divisor map -/
+/-! ## The kernel of the principal-divisor map -/
 
 /-- The subgroup of functions whose principal divisor is zero.
 

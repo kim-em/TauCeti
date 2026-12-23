@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting divisor class groups along a reindexing of points
 
-Let `S` be an order system on points `X` with functions `G`, and `T` an order system on points
-`Y` with functions `H`. An equivalence `e : X ≃ Y` reindexes Weil divisors by
-`Finsupp.domCongr e`. Suppose that, for an additive equivalence `φ : G ≃+ H`, reindexing carries
-the principal divisor of every `g : G` to the principal divisor of `φ g`. Then reindexing carries
-the principal divisors of `S` onto those of `T`, so it descends to an isomorphism of divisor class
-groups `S.ClassGroup ≃+ T.ClassGroup`. If weights `v` on `X` and `w` on `Y` correspond under `e`,
-the isomorphism preserves weighted degrees and restricts to an isomorphism of the degree-zero
-parts `S.picZero v ≃+ T.picZero w`.
+Let $`S` be an order system on points $`X` with functions $`G`, and $`T` an order system on points
+$`Y` with functions $`H`. An equivalence $`e : X \simeq Y` reindexes Weil divisors by
+{name}`Finsupp.domCongr` applied to $`e`. Suppose that, for an additive equivalence
+$`\varphi : G \simeq_{+} H`, reindexing carries the principal divisor of every $`g : G` to the
+principal divisor of $`\varphi g`. Then reindexing carries the principal divisors of $`S` onto those
+of $`T`, so it descends to an isomorphism of divisor class groups
+$`\operatorname{ClassGroup}(S) \simeq_{+} \operatorname{ClassGroup}(T)`. If weights $`v` on $`X` and
+$`w` on $`Y` correspond under $`e`, the isomorphism preserves weighted degrees and restricts to an
+isomorphism of the degree-zero parts
+$`\operatorname{picZero}(S, v) \simeq_{+} \operatorname{picZero}(T, w)`.
 
 This is the mechanism for comparing divisor class groups of two models of one curve: for
 instance, the codimension-one points of a curve and the places of its function field, or the
@@ -25,8 +30,10 @@ places of two isomorphic function fields.
 
 ## Main declarations
 
-* `WeilDivisor.OrderSystem.classGroupCongr`: the induced isomorphism of divisor class groups;
-* `WeilDivisor.OrderSystem.picZeroCongr`: its restriction to the degree-zero parts.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.classGroupCongr)}`WeilDivisor.OrderSystem.classGroupCongr`:
+  the induced isomorphism of divisor class groups;
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.picZeroCongr)}`WeilDivisor.OrderSystem.picZeroCongr`:
+  its restriction to the degree-zero parts.
 -/
 
 public section
@@ -46,8 +53,8 @@ variable {G H : Type*} [AddCommGroup G] [AddCommGroup H] {S : OrderSystem X G}
   (h : ∀ g, Finsupp.domCongr e (S.principalDivisor g) = T.principalDivisor (φ g))
 
 include h in
-/-- Reindexing along `e` carries the principal divisors of `S` onto those of `T`, when it carries
-the principal divisor of each `g` to that of `φ g`. -/
+/-- Reindexing along {lean}`e` carries the principal divisors of {lean}`S` onto those of {lean}`T`,
+when it carries the principal divisor of each $`g` to that of $`\varphi g`. -/
 lemma map_domCongr_principalSubgroup :
     S.principalSubgroup.map (Finsupp.domCongr e : WeilDivisor X ≃+ WeilDivisor Y).toAddMonoidHom =
       T.principalSubgroup := by
@@ -59,13 +66,13 @@ lemma map_domCongr_principalSubgroup :
   · rintro ⟨g, rfl⟩
     exact ⟨_, ⟨φ.symm g, rfl⟩, by rw [h, φ.apply_symm_apply]⟩
 
-/-- **Transport of divisor class groups.** If reindexing Weil divisors along `e : X ≃ Y` carries
-the principal divisor of every `g` to the principal divisor of `φ g`, it induces an isomorphism
-`S.ClassGroup ≃+ T.ClassGroup`. -/
+/-- *Transport of divisor class groups.* If reindexing Weil divisors along $`e : X \simeq Y` carries
+the principal divisor of every $`g` to the principal divisor of $`\varphi g`, it induces an
+isomorphism {lean}`S.ClassGroup ≃+ T.ClassGroup`. -/
 noncomputable def classGroupCongr : S.ClassGroup ≃+ T.ClassGroup :=
   QuotientAddGroup.congr _ _ (Finsupp.domCongr e) (map_domCongr_principalSubgroup e φ h)
 
-/-- `classGroupCongr` sends the class of `D` to the class of its reindexing. -/
+/-- {name}`classGroupCongr` sends the class of {lean}`D` to the class of its reindexing. -/
 @[simp]
 lemma classGroupCongr_divisorClass (D : WeilDivisor X) :
     classGroupCongr e φ h (S.divisorClass D) = T.divisorClass (Finsupp.domCongr e D) := by
@@ -74,8 +81,8 @@ lemma classGroupCongr_divisorClass (D : WeilDivisor X) :
   -- Mathlib states this only for multiplicative quotients (`QuotientGroup.congr_mk`).
   rfl
 
-/-- The inverse of `classGroupCongr` sends the class of `D` to the class of its reindexing along
-`e.symm`. -/
+/-- The inverse of {name}`classGroupCongr` sends the class of {lean}`D` to the class of its
+reindexing along {lean}`e.symm`. -/
 @[simp]
 lemma classGroupCongr_symm_divisorClass (D : WeilDivisor Y) :
     (classGroupCongr e φ h).symm (T.divisorClass D) =
@@ -89,8 +96,8 @@ variable {v : X → ℤ} {w : Y → ℤ} (hv : S.IsWeightedDegreeZero v) (hw : T
   (hvw : ∀ x, w (e x) = v x)
 
 include hvw in
-/-- `classGroupCongr` preserves the weighted degree of divisor classes, for weights that
-correspond under `e`. -/
+/-- {name}`classGroupCongr` preserves the weighted degree of divisor classes, for weights that
+correspond under {lean}`e`. -/
 lemma weightedDegreeClass_classGroupCongr (c : S.ClassGroup) :
     weightedDegreeClass w hw (classGroupCongr e φ h c) = weightedDegreeClass v hv c := by
   obtain ⟨D, rfl⟩ := S.divisorClass_surjective c
@@ -100,27 +107,29 @@ lemma weightedDegreeClass_classGroupCongr (c : S.ClassGroup) :
   exact congrArg (weightedDegree · D) (funext hvw)
 
 include hvw in
-/-- `classGroupCongr` carries the degree-zero part of `S` onto that of `T`. -/
+/-- {name}`classGroupCongr` carries the degree-zero part of {lean}`S` onto that of {lean}`T`. -/
 lemma map_picZero_classGroupCongr :
     (picZero v hv).map (classGroupCongr e φ h).toAddMonoidHom = picZero w hw := by
   ext c
   rw [AddSubgroup.mem_map_equiv, mem_picZero, mem_picZero, ← weightedDegreeClass_classGroupCongr
     e φ h hv hw hvw, AddEquiv.apply_symm_apply]
 
-/-- **Transport of the degree-zero part of the class group.** The isomorphism `classGroupCongr`
-restricts to an isomorphism `S.picZero v ≃+ T.picZero w` for weights that correspond under `e`. -/
+/-- *Transport of the degree-zero part of the class group.* The isomorphism {name}`classGroupCongr`
+restricts to an isomorphism $`\operatorname{picZero}(S, v) \simeq_{+} \operatorname{picZero}(T, w)`
+for weights that correspond under {lean}`e`. -/
 noncomputable def picZeroCongr : picZero v hv ≃+ picZero w hw :=
   ((classGroupCongr e φ h).addSubgroupMap _).trans
     (AddEquiv.addSubgroupCongr (map_picZero_classGroupCongr e φ h hv hw hvw))
 
-/-- `picZeroCongr` is the restriction of `classGroupCongr`. -/
+/-- {name}`picZeroCongr` is the restriction of {name}`classGroupCongr`. -/
 @[simp]
 lemma coe_picZeroCongr_apply (c : picZero v hv) :
     (picZeroCongr e φ h hv hw hvw c : T.ClassGroup) = classGroupCongr e φ h c := by
   rw [picZeroCongr, AddEquiv.trans_apply]
   exact (AddEquiv.addSubgroupCongr_apply _ _).trans (AddEquiv.coe_addSubgroupMap_apply _ _ c)
 
-/-- The inverse of `picZeroCongr` is the restriction of the inverse of `classGroupCongr`. -/
+/-- The inverse of {name}`picZeroCongr` is the restriction of the inverse of
+{name}`classGroupCongr`. -/
 @[simp]
 lemma coe_picZeroCongr_symm_apply (c : picZero w hw) :
     ((picZeroCongr e φ h hv hw hvw).symm c : S.ClassGroup) = (classGroupCongr e φ h).symm c := by

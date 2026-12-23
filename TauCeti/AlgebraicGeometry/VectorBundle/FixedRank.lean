@@ -9,38 +9,53 @@ public import TauCeti.AlgebraicGeometry.LineBundle.TensorProduct
 public import TauCeti.AlgebraicGeometry.LineBundle.Pullback
 public import TauCeti.AlgebraicGeometry.VectorBundle.Functoriality
 public import TauCeti.AlgebraicGeometry.VectorBundle.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally free sheaves of fixed rank
 
 A finite locally free sheaf has a locally constant rank, which need not be constant on a
-disconnected scheme. This file packages the sheaves whose rank is constantly `r` as the full
-subcategory `FiniteLocallyFreeSheaf.FixedRank X r`. The package is stable under arbitrary
-pullback, tensor products and direct sums, and the free sheaf on a universe lift of `Fin r` gives
-its standard object.
+disconnected scheme. This file packages the sheaves whose rank is constantly $`r` as the full
+subcategory
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank)}`FiniteLocallyFreeSheaf.FixedRank X r`.
+The package is stable under arbitrary pullback, tensor products and direct sums, and the free sheaf
+on a universe lift of {forward_lean}`Fin r` gives its standard object.
 
-In rank one, fixed-rank finite locally free sheaves are exactly invertible sheaves. The
-equivalence `InvertibleSheaf.fixedRankOneEquiv` is the identity on underlying sheaves and
-morphisms; it only changes which equivalent rank-one condition is bundled with the object.
+In rank one, fixed-rank finite locally free sheaves are exactly invertible sheaves. The equivalence
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.fixedRankOneEquiv)}`InvertibleSheaf.fixedRankOneEquiv`
+is the identity on underlying sheaves and morphisms; it only changes which equivalent rank-one
+condition is bundled with the object.
 
 ## Main declarations
 
-* `FiniteLocallyFreeSheaf.isConstantRank`: the property that the rank is constantly `r`;
-* `FiniteLocallyFreeSheaf.FixedRank X r`: finite locally free sheaves of fixed rank `r`;
-* `FiniteLocallyFreeSheaf.FixedRank.pullback`: pullback of fixed-rank sheaves, with its identity
-  and composition comparisons `FixedRank.pullbackId` and `FixedRank.pullbackComp`;
-* `FiniteLocallyFreeSheaf.pullbackFixedRank`: the pullback of a finite locally free sheaf along a
-  morphism into the locus where it has rank `r`, as a sheaf of fixed rank `r`;
-* `FiniteLocallyFreeSheaf.FixedRank.twist`: the twist `E ⊗ L` of a fixed-rank sheaf by an
-  invertible sheaf, with its isomorphisms `FixedRank.twistCongr`, `FixedRank.twistTrivialIso` and
-  `FixedRank.twistTensorProductIso`;
-* `FiniteLocallyFreeSheaf.FixedRank.tensor`: the tensor product of fixed-rank sheaves of ranks `r`
-  and `s`, of rank `r * s`;
-* `FiniteLocallyFreeSheaf.FixedRank.biprod`: the direct sum of fixed-rank sheaves of ranks `r` and
-  `s`, of rank `r + s`, with `FixedRank.biprodObjIso` identifying its underlying sheaf with the
-  direct sum of the underlying sheaves;
-* `InvertibleSheaf.fixedRankOneEquiv`: the equivalence between invertible sheaves and finite
-  locally free sheaves of fixed rank one.
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isConstantRank)}`FiniteLocallyFreeSheaf.isConstantRank`:
+  the property that the rank is constantly $`r`;
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank)}`FiniteLocallyFreeSheaf.FixedRank X r`:
+  finite locally free sheaves of fixed rank $`r`;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.pullback)}`FiniteLocallyFreeSheaf.FixedRank.pullback`:
+  pullback of fixed-rank sheaves, with its identity and composition comparisons
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.pullbackId)}`FixedRank.pullbackId`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.pullbackComp)}`FixedRank.pullbackComp`;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackFixedRank)}`FiniteLocallyFreeSheaf.pullbackFixedRank`:
+  the pullback of a finite locally free sheaf along a morphism into the locus where it has rank
+  $`r`, as a sheaf of fixed rank $`r`;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.twist)}`FiniteLocallyFreeSheaf.FixedRank.twist`:
+  the twist $`E \otimes L` of a fixed-rank sheaf by an invertible sheaf, with its isomorphisms
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.twistCongr)}`FixedRank.twistCongr`,
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.twistTrivialIso)}`FixedRank.twistTrivialIso`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.twistTensorProductIso)}`FixedRank.twistTensorProductIso`;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.tensor)}`FiniteLocallyFreeSheaf.FixedRank.tensor`:
+  the tensor product of fixed-rank sheaves of ranks $`r` and $`s`, of rank $`r \cdot s`;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.biprod)}`FiniteLocallyFreeSheaf.FixedRank.biprod`:
+  the direct sum of fixed-rank sheaves of ranks $`r` and $`s`, of rank $`r + s`, with
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.biprodObjIso)}`FixedRank.biprodObjIso`
+  identifying its underlying sheaf with the direct sum of the underlying sheaves;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.fixedRankOneEquiv)}`InvertibleSheaf.fixedRankOneEquiv`:
+  the equivalence between invertible sheaves and finite locally free sheaves of fixed rank one.
 -/
 
 public section
@@ -61,12 +76,12 @@ variable {X : Scheme.{u}}
 
 namespace FiniteLocallyFreeSheaf
 
-/-- The property that a finite locally free sheaf has rank `r` at every point. -/
+/-- The property that a finite locally free sheaf has rank {lean}`r` at every point. -/
 def isConstantRank (X : Scheme.{u}) (r : ℕ) : ObjectProperty (FiniteLocallyFreeSheaf X) :=
   fun E ↦ ∀ x, E.rank x = r
 
-/-- A finite locally free sheaf has constant rank `r` exactly when its rank is `r` at every
-point. -/
+/-- A finite locally free sheaf has constant rank {lean}`r` exactly when its rank is {lean}`r` at
+every point. -/
 @[simp]
 theorem isConstantRank_iff (E : FiniteLocallyFreeSheaf X) (r : ℕ) :
     isConstantRank X r E ↔ ∀ x, E.rank x = r :=
@@ -80,7 +95,8 @@ instance (X : Scheme.{u}) (r : ℕ) : (isConstantRank X r).IsClosedUnderIsomorph
     exact (congrArg (fun q : LocallyConstant X ℕ ↦ q x) (rank_eq_of_iso
       ((Scheme.Modules.isFiniteLocallyFree X).ι.mapIso e))).symm
 
-/-- The full category of finite locally free sheaves of rank `r` at every point of `X`. -/
+/-- The full category of finite locally free sheaves of rank {lean}`r` at every point of {lean}`X`.
+-/
 abbrev FixedRank (X : Scheme.{u}) (r : ℕ) : Type _ :=
   (isConstantRank X r).FullSubcategory
 
@@ -101,13 +117,13 @@ theorem rank_apply (E : FixedRank X r) (x : X) : E.obj.rank x = r :=
 
 variable (X) (r)
 
-/-- The free sheaf on a universe lift of `Fin r`, as a finite locally free sheaf of fixed rank
-`r`. -/
+/-- The free sheaf on a universe lift of {lean}`Fin r`, as a finite locally free sheaf of fixed rank
+{lean}`r`. -/
 def free : FixedRank X r :=
   ⟨FiniteLocallyFreeSheaf.free X (ULift.{u} (Fin r)), fun x ↦ by simp⟩
 
 /-- Forgetting the fixed rank of the standard free sheaf gives the free finite locally free
-sheaf on a universe lift of `Fin r`. -/
+sheaf on a universe lift of {lean}`Fin r`. -/
 @[simp]
 theorem free_obj :
     (free X r).obj = FiniteLocallyFreeSheaf.free X (ULift.{u} (Fin r)) :=
@@ -138,7 +154,8 @@ theorem pullback_map_hom {Y : Scheme.{u}} (f : X ⟶ Y) {E F : FixedRank Y r}
 
 variable (X r) in
 /-- Pullback of fixed-rank sheaves along the identity is naturally isomorphic to the identity
-functor. On underlying finite locally free sheaves it is `FiniteLocallyFreeSheaf.pullbackId`. -/
+functor. On underlying finite locally free sheaves it is {name}`FiniteLocallyFreeSheaf.pullbackId`.
+-/
 def pullbackId : pullback (r := r) (𝟙 X) ≅ 𝟭 (FixedRank X r) :=
   NatIso.ofComponents
     (fun E ↦ ObjectProperty.isoMk _ ((FiniteLocallyFreeSheaf.pullbackId X).app E.obj))
@@ -148,7 +165,7 @@ def pullbackId : pullback (r := r) (𝟙 X) ≅ 𝟭 (FixedRank X r) :=
 
 variable (X r) in
 /-- On underlying finite locally free sheaves, the identity comparison of fixed-rank pullback is
-`FiniteLocallyFreeSheaf.pullbackId`. -/
+{name}`FiniteLocallyFreeSheaf.pullbackId`. -/
 @[simp]
 theorem pullbackId_hom_app_hom (E : FixedRank X r) :
     ((pullbackId X r).hom.app E).hom =
@@ -157,7 +174,7 @@ theorem pullbackId_hom_app_hom (E : FixedRank X r) :
 
 variable (X r) in
 /-- On underlying finite locally free sheaves, the inverse identity comparison of fixed-rank
-pullback is the inverse of `FiniteLocallyFreeSheaf.pullbackId`. -/
+pullback is the inverse of {name}`FiniteLocallyFreeSheaf.pullbackId`. -/
 @[simp]
 theorem pullbackId_inv_app_hom (E : FixedRank X r) :
     ((pullbackId X r).inv.app E).hom =
@@ -165,8 +182,8 @@ theorem pullbackId_inv_app_hom (E : FixedRank X r) :
         eqToHom (pullback_obj_obj (𝟙 X) E).symm :=
   (Category.comp_id _).symm
 
-/-- Pullback of fixed-rank sheaves along a composite is naturally isomorphic to successive
-pullback. On underlying finite locally free sheaves it is `FiniteLocallyFreeSheaf.pullbackComp`. -/
+/-- Pullback of fixed-rank sheaves along a composite is naturally isomorphic to successive pullback.
+On underlying finite locally free sheaves it is {name}`FiniteLocallyFreeSheaf.pullbackComp`. -/
 def pullbackComp {Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     pullback (r := r) g ⋙ pullback f ≅ pullback (f ≫ g) :=
   NatIso.ofComponents
@@ -176,7 +193,7 @@ def pullbackComp {Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
       ((FiniteLocallyFreeSheaf.pullbackComp f g).hom.naturality φ.hom)
 
 /-- On underlying finite locally free sheaves, the composition comparison of fixed-rank pullback
-is `FiniteLocallyFreeSheaf.pullbackComp`. -/
+is {name}`FiniteLocallyFreeSheaf.pullbackComp`. -/
 @[simp]
 theorem pullbackComp_hom_app_hom {Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (E : FixedRank Z r) :
@@ -187,7 +204,7 @@ theorem pullbackComp_hom_app_hom {Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
   ((Category.id_comp _).trans (congrArg _ (Category.comp_id _))).symm
 
 /-- On underlying finite locally free sheaves, the inverse composition comparison of fixed-rank
-pullback is the inverse of `FiniteLocallyFreeSheaf.pullbackComp`. -/
+pullback is the inverse of {name}`FiniteLocallyFreeSheaf.pullbackComp`. -/
 @[simp]
 theorem pullbackComp_inv_app_hom {Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (E : FixedRank Z r) :
@@ -197,27 +214,28 @@ theorem pullbackComp_inv_app_hom {Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
         eqToHom (by simp only [Functor.comp_obj, pullback_obj_obj]) :=
   ((Category.id_comp _).trans (congrArg _ (Category.comp_id _))).symm
 
-/-- The twist `E ⊗ L` of a finite locally free sheaf `E` of constant rank `r` by an invertible
-sheaf `L`. It has constant rank `r · 1 = r`. -/
+/-- The twist $`E \otimes L` of a finite locally free sheaf {lean}`E` of constant rank {lean}`r` by
+an invertible sheaf {lean}`L`. It has constant rank $`r \cdot 1 = r`. -/
 def twist (E : FixedRank X r) (L : InvertibleSheaf X) : FixedRank X r :=
   ⟨E.obj ⊗ (InvertibleSheaf.toFiniteLocallyFree X).obj L, fun x ↦ by
     rw [rank_tensor_apply, rank_apply, InvertibleSheaf.rank_toFiniteLocallyFree_apply, mul_one]⟩
 
-/-- The underlying sheaf of the twist `E ⊗ L` is the tensor product of the underlying sheaves. -/
+/-- The underlying sheaf of the twist $`E \otimes L` is the tensor product of the underlying
+sheaves. -/
 @[simp]
 theorem twist_obj_obj (E : FixedRank X r) (L : InvertibleSheaf X) :
     (E.twist L).obj.obj = E.obj.obj ⊗ L.obj :=
   (rfl)
 
-/-- Twisting transports isomorphisms in both factors: `E ≅ F` and `L ≅ M` give
-`E ⊗ L ≅ F ⊗ M`. -/
+/-- Twisting transports isomorphisms in both factors: $`E \cong F` and $`L \cong M` give
+$`E \otimes L \cong F \otimes M`. -/
 def twistCongr {E F : FixedRank X r} {L M : InvertibleSheaf X} (e : E ≅ F) (f : L ≅ M) :
     E.twist L ≅ F.twist M :=
   ObjectProperty.isoMk _
     (tensorIso ((toFiniteLocallyFree X r).mapIso e)
       ((InvertibleSheaf.toFiniteLocallyFree X).mapIso f))
 
-/-- On underlying sheaves, `twistCongr e f` is the tensor product of the underlying
+/-- On underlying sheaves, {lean}`twistCongr e f` is the tensor product of the underlying
 isomorphisms. -/
 @[simp]
 theorem twistCongr_hom_hom_hom {E F : FixedRank X r} {L M : InvertibleSheaf X} (e : E ≅ F)
@@ -226,7 +244,7 @@ theorem twistCongr_hom_hom_hom {E F : FixedRank X r} {L M : InvertibleSheaf X} (
         eqToHom (twist_obj_obj F M).symm :=
   ((Category.id_comp _).trans (congrArg _ (Category.comp_id _))).symm
 
-/-- On underlying sheaves, the inverse of `twistCongr e f` is the tensor product of the
+/-- On underlying sheaves, the inverse of {lean}`twistCongr e f` is the tensor product of the
 underlying inverse isomorphisms. -/
 @[simp]
 theorem twistCongr_inv_hom_hom {E F : FixedRank X r} {L M : InvertibleSheaf X} (e : E ≅ F)
@@ -235,7 +253,7 @@ theorem twistCongr_inv_hom_hom {E F : FixedRank X r} {L M : InvertibleSheaf X} (
         eqToHom (twist_obj_obj E L).symm :=
   ((Category.id_comp _).trans (congrArg _ (Category.comp_id _))).symm
 
-/-- Twisting by the trivial line bundle is the identity: `E ⊗ 𝒪_X ≅ E`. -/
+/-- Twisting by the trivial line bundle is the identity: $`E \otimes \mathcal{O}_X \cong E`. -/
 def twistTrivialIso (E : FixedRank X r) : E.twist (InvertibleSheaf.trivial X) ≅ E :=
   ObjectProperty.isoMk _
     (whiskerLeftIso E.obj
@@ -244,8 +262,8 @@ def twistTrivialIso (E : FixedRank X r) : E.twist (InvertibleSheaf.trivial X) �
           (InvertibleSheaf.toFiniteLocallyFree X).obj (InvertibleSheaf.trivial X) ≅ 𝟙_ _) ≪≫
       ρ_ E.obj)
 
-/-- On underlying sheaves, `twistTrivialIso E` identifies `𝒪_X` with the monoidal unit and then
-applies the right unitor. -/
+/-- On underlying sheaves, {lean}`twistTrivialIso E` identifies $`\mathcal{O}_X` with the monoidal
+unit and then applies the right unitor. -/
 @[simp]
 theorem twistTrivialIso_hom_hom_hom (E : FixedRank X r) :
     (twistTrivialIso E).hom.hom.hom =
@@ -253,8 +271,8 @@ theorem twistTrivialIso_hom_hom_hom (E : FixedRank X r) :
         (E.obj.obj ◁ (InvertibleSheaf.trivialObjIsoUnit X).hom ≫ (ρ_ E.obj.obj).hom) :=
   (Category.id_comp _).symm
 
-/-- On underlying sheaves, the inverse of `twistTrivialIso E` is the inverse right unitor followed
-by the identification of the monoidal unit with `𝒪_X`. -/
+/-- On underlying sheaves, the inverse of {lean}`twistTrivialIso E` is the inverse right unitor
+followed by the identification of the monoidal unit with $`\mathcal{O}_X`. -/
 @[simp]
 theorem twistTrivialIso_inv_hom_hom (E : FixedRank X r) :
     (twistTrivialIso E).inv.hom.hom =
@@ -262,7 +280,8 @@ theorem twistTrivialIso_inv_hom_hom (E : FixedRank X r) :
         eqToHom (twist_obj_obj E _).symm :=
   (Category.comp_id _).symm
 
-/-- Twisting twice is twisting by the tensor product: `(E ⊗ L) ⊗ M ≅ E ⊗ (L ⊗ M)`. -/
+/-- Twisting twice is twisting by the tensor product:
+$`(E \otimes L) \otimes M \cong E \otimes (L \otimes M)`. -/
 def twistTensorProductIso (E : FixedRank X r) (L M : InvertibleSheaf X) :
     (E.twist L).twist M ≅ E.twist (InvertibleSheaf.tensorProduct L M) :=
   ObjectProperty.isoMk _
@@ -270,8 +289,8 @@ def twistTensorProductIso (E : FixedRank X r) (L M : InvertibleSheaf X) :
       (ObjectProperty.isoMk (Scheme.Modules.isFiniteLocallyFree X)
         (InvertibleSheaf.tensorProductObjIso L M).symm))
 
-/-- On underlying sheaves, `twistTensorProductIso E L M` is the associator followed by the
-identification of `L ⊗ M` with the tensor product of line bundles. -/
+/-- On underlying sheaves, {lean}`twistTensorProductIso E L M` is the associator followed by the
+identification of $`L \otimes M` with the tensor product of line bundles. -/
 @[simp]
 theorem twistTensorProductIso_hom_hom_hom (E : FixedRank X r) (L M : InvertibleSheaf X) :
     (twistTensorProductIso E L M).hom.hom.hom =
@@ -281,8 +300,8 @@ theorem twistTensorProductIso_hom_hom_hom (E : FixedRank X r) (L M : InvertibleS
         eqToHom (twist_obj_obj E _).symm :=
   ((Category.id_comp _).trans (congrArg _ (Category.comp_id _))).symm
 
-/-- On underlying sheaves, the inverse of `twistTensorProductIso E L M` is the identification of
-the tensor product of line bundles with `L ⊗ M` followed by the inverse associator. -/
+/-- On underlying sheaves, the inverse of {lean}`twistTensorProductIso E L M` is the identification
+of the tensor product of line bundles with $`L \otimes M` followed by the inverse associator. -/
 @[simp]
 theorem twistTensorProductIso_inv_hom_hom (E : FixedRank X r) (L M : InvertibleSheaf X) :
     (twistTensorProductIso E L M).inv.hom.hom =
@@ -292,31 +311,32 @@ theorem twistTensorProductIso_inv_hom_hom (E : FixedRank X r) (L M : InvertibleS
         eqToHom (by simp only [twist_obj_obj]) :=
   ((Category.id_comp _).trans (congrArg _ (Category.comp_id _))).symm
 
-/-- The tensor product `E ⊗ F` of finite locally free sheaves of constant ranks `r` and `s`, of
-constant rank `r * s`. -/
+/-- The tensor product $`E \otimes F` of finite locally free sheaves of constant ranks {lean}`r` and
+{lean}`s`, of constant rank $`r \cdot s`. -/
 def tensor {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) : FixedRank X (r * s) :=
   ⟨E.obj ⊗ F.obj, fun x ↦ by rw [rank_tensor_apply, rank_apply, rank_apply]⟩
 
-/-- The underlying sheaf of the tensor product `E ⊗ F` is the tensor product of the underlying
-sheaves. -/
+/-- The underlying sheaf of the tensor product $`E \otimes F` is the tensor product of the
+underlying sheaves. -/
 @[simp]
 theorem tensor_obj_obj {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
     (E.tensor F).obj.obj = E.obj.obj ⊗ F.obj.obj :=
   (rfl)
 
-/-- The direct sum `E ⊞ F` of finite locally free sheaves of constant ranks `r` and `s`, of
-constant rank `r + s`. -/
+/-- The direct sum $`E \boxplus F` of finite locally free sheaves of constant ranks {lean}`r` and
+{lean}`s`, of constant rank $`r + s`. -/
 def biprod {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) : FixedRank X (r + s) :=
   ⟨E.obj ⊞ F.obj, fun x ↦ by rw [rank_biprod_apply, rank_apply, rank_apply]⟩
 
-/-- Forgetting the fixed rank of the direct sum `E ⊞ F` gives the direct sum of the underlying
-finite locally free sheaves. -/
+/-- Forgetting the fixed rank of the direct sum $`E \boxplus F` gives the direct sum of the
+underlying finite locally free sheaves. -/
 @[simp]
 theorem biprod_obj {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
     (E.biprod F).obj = (E.obj ⊞ F.obj) :=
   (rfl)
 
-/-- The underlying sheaf of the direct sum `E ⊞ F` is the direct sum of the underlying sheaves. -/
+/-- The underlying sheaf of the direct sum $`E \boxplus F` is the direct sum of the underlying
+sheaves. -/
 def biprodObjIso {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
     (E.biprod F).obj.obj ≅ E.obj.obj ⊞ F.obj.obj :=
   -- The inclusion of finite locally free sheaves preserves binary products, hence biproducts.
@@ -324,8 +344,8 @@ def biprodObjIso {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
     (Scheme.Modules.isFiniteLocallyFree X).ι
   (Scheme.Modules.isFiniteLocallyFree X).ι.mapBiprod E.obj F.obj
 
-/-- The first component of `biprodObjIso` is the first projection of `E ⊞ F`, transported along
-`biprod_obj`. -/
+/-- The first component of {name}`biprodObjIso` is the first projection of $`E \boxplus F`,
+transported along {name}`biprod_obj`. -/
 @[reassoc (attr := simp)]
 theorem biprodObjIso_hom_fst {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
     (biprodObjIso E F).hom ≫ Limits.biprod.fst =
@@ -334,8 +354,8 @@ theorem biprodObjIso_hom_fst {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
   simp only [biprodObjIso, Functor.mapBiprod_hom, ObjectProperty.ι_map]
   exact (Limits.biprod.lift_fst _ _).trans (Category.id_comp _).symm
 
-/-- The second component of `biprodObjIso` is the second projection of `E ⊞ F`, transported along
-`biprod_obj`. -/
+/-- The second component of {name}`biprodObjIso` is the second projection of $`E \boxplus F`,
+transported along {name}`biprod_obj`. -/
 @[reassoc (attr := simp)]
 theorem biprodObjIso_hom_snd {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
     (biprodObjIso E F).hom ≫ Limits.biprod.snd =
@@ -344,8 +364,8 @@ theorem biprodObjIso_hom_snd {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
   simp only [biprodObjIso, Functor.mapBiprod_hom, ObjectProperty.ι_map]
   exact (Limits.biprod.lift_snd _ _).trans (Category.id_comp _).symm
 
-/-- The inverse of `biprodObjIso` restricts on the first summand to the first inclusion of
-`E ⊞ F`, transported along `biprod_obj`. -/
+/-- The inverse of {name}`biprodObjIso` restricts on the first summand to the first inclusion of
+$`E \boxplus F`, transported along {name}`biprod_obj`. -/
 @[reassoc (attr := simp)]
 theorem inl_biprodObjIso_inv {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
     Limits.biprod.inl ≫ (biprodObjIso E F).inv =
@@ -354,8 +374,8 @@ theorem inl_biprodObjIso_inv {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
   simp only [biprodObjIso, Functor.mapBiprod_inv, ObjectProperty.ι_map]
   exact (Limits.biprod.inl_desc _ _).trans (Category.comp_id _).symm
 
-/-- The inverse of `biprodObjIso` restricts on the second summand to the second inclusion of
-`E ⊞ F`, transported along `biprod_obj`. -/
+/-- The inverse of {name}`biprodObjIso` restricts on the second summand to the second inclusion of
+$`E \boxplus F`, transported along {name}`biprod_obj`. -/
 @[reassoc (attr := simp)]
 theorem inr_biprodObjIso_inv {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
     Limits.biprod.inr ≫ (biprodObjIso E F).inv =
@@ -366,12 +386,13 @@ theorem inr_biprodObjIso_inv {s : ℕ} (E : FixedRank X r) (F : FixedRank X s) :
 
 end FixedRank
 
-/-- The pullback of a finite locally free sheaf `E` along a morphism `f : X ⟶ Y` such that `E` has
-rank `r` at every point of the image of `f`, as a sheaf of fixed rank `r` on `X`. It is the pullback
-`f^* E` (`pullbackFixedRank_obj`); for the inclusion of an open `U`, it is the restriction of `E`
-to an open on which `E` has constant rank `r`. Its underlying module is, by definition, the module
-pullback of `E`, so that the pullbacks of morphisms out of and into `E` are morphisms out of and
-into it. -/
+/-- The pullback of a finite locally free sheaf {lean}`E` along a morphism
+$`f : X \longrightarrow Y` such that {lean}`E` has rank {lean}`r` at every point of the image of
+{lean}`f`, as a sheaf of fixed rank {lean}`r` on {lean}`X`. It is the pullback $`f^* E`
+({forward}`pullbackFixedRank_obj`); for the inclusion of an open $`U`, it is the restriction of
+{lean}`E` to an open on which {lean}`E` has constant rank {lean}`r`. Its underlying module is, by
+definition, the module pullback of {lean}`E`, so that the pullbacks of morphisms out of and into
+{lean}`E` are morphisms out of and into it. -/
 @[expose]
 def pullbackFixedRank {Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLocallyFreeSheaf Y) {r : ℕ}
     (hE : ∀ x, E.rank (f x) = r) : FixedRank X r :=
@@ -383,8 +404,8 @@ def pullbackFixedRank {Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLocallyFreeSheaf
         (ObjectProperty.FullSubcategory.ext (pullback_obj_obj f E).symm)).trans
         ((rank_pullback_apply f E x).trans (hE x))⟩
 
-/-- The underlying finite locally free sheaf of `pullbackFixedRank f E hE` is the pullback of `E`
-along `f`. -/
+/-- The underlying finite locally free sheaf of {lean}`pullbackFixedRank f E hE` is the pullback of
+{lean}`E` along {lean}`f`. -/
 @[simp]
 theorem pullbackFixedRank_obj {Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLocallyFreeSheaf Y)
     {r : ℕ} (hE : ∀ x, E.rank (f x) = r) : (pullbackFixedRank f E hE).obj = (pullback f).obj E :=
@@ -407,9 +428,10 @@ theorem toFixedRankOne_obj_obj (X : Scheme.{u}) (L : InvertibleSheaf X) :
     ((toFixedRankOne X).obj L).obj = (toFiniteLocallyFree X).obj L :=
   (rfl)
 
-/-- Pulling back the finite locally free sheaf underlying an invertible sheaf `L` gives the sheaf
-underlying the pullback of `L`. Not `@[simp]`: `simp` already reduces both sides to the pullback
-of `L.obj`, through `FiniteLocallyFreeSheaf.pullback_obj_obj` and `pullback_obj_obj`. -/
+/-- Pulling back the finite locally free sheaf underlying an invertible sheaf {lean}`L` gives the
+sheaf underlying the pullback of {lean}`L`. Not {attr}`@[simp]`: {tactic}`simp` already reduces both
+sides to the pullback of {lean}`L.obj`, through {name}`FiniteLocallyFreeSheaf.pullback_obj_obj` and
+{name}`pullback_obj_obj`. -/
 theorem pullback_toFiniteLocallyFree_obj_obj {Y : Scheme.{u}} (f : Y ⟶ X)
     (L : InvertibleSheaf X) :
     ((FiniteLocallyFreeSheaf.pullback f).obj ((toFiniteLocallyFree X).obj L)).obj =
@@ -456,7 +478,7 @@ end FiniteLocallyFreeSheaf.FixedRank
 
 namespace InvertibleSheaf
 
-/-- Invertible sheaves on `X` are equivalent to finite locally free sheaves of fixed rank one.
+/-- Invertible sheaves on {lean}`X` are equivalent to finite locally free sheaves of fixed rank one.
 Both functors preserve the underlying sheaves and module morphisms. -/
 def fixedRankOneEquiv (X : Scheme.{u}) :
     InvertibleSheaf X ≌ FiniteLocallyFreeSheaf.FixedRank X 1 where

@@ -8,52 +8,60 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.Genus.GeometricallyIntegral
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann–Roch without a rational point
 
-On a geometrically integral proper curve with discrete valuation stalks, every divisor `D`
-satisfies `dim H⁰(𝒪_X(D)) - dim H¹(𝒪_X(D)) = deg D + 1 - g`. Here the degree is the
-residue-degree-weighted divisor degree and the genus is `dim H¹(𝒪_X)`.
+On a geometrically integral proper curve with discrete valuation stalks, every divisor $`D`
+satisfies $`\dim H^0(\mathcal{O}_X(D)) - \dim H^1(\mathcal{O}_X(D)) = \deg D + 1 - g`. Here the
+degree is the residue-degree-weighted divisor degree and the genus is $`\dim H^1(\mathcal{O}_X)`.
 
 No rational point or perfectness assumption on the ground field is needed. Finiteness of the
 cohomology follows from properness and the divisor-sheaf finiteness theorems. Geometric
-integrality supplies the constant term `1`, through the bijectivity of the canonical map to
+integrality supplies the constant term $`1`, through the bijectivity of the canonical map to
 global functions. Consequently every divisor of degree at least the genus is linearly
 equivalent to an effective divisor, even on a curve without a rational point. This is the
 point-free effectivity input for Abel maps from spaces of effective divisors.
 
-The constant term is a statement about every universally closed geometrically integral scheme
-`X` over `k`: `dim H⁰(X, 𝒪_X) = 1`, so `χ(𝒪_X) = 1 - g`
-(`eulerCharBelow_trivial_eq_one_sub_genus_of_geometricallyIntegral` in
-`TauCeti.AlgebraicGeometry.Cohomology.Genus.GeometricallyIntegral`), and therefore every line
-bundle `L` satisfies `χ(L) = deg L + 1 - g` for the Euler-characteristic degree
-`deg L = χ(L) - χ(𝒪_X)`. Here `χ` is the truncation `dim H⁰ - dim H¹`. On a proper curve, where
-cohomology vanishes above degree one, this is the Riemann–Roch theorem for line bundles. It
-applies to every smooth proper geometrically connected curve, which is geometrically integral by
-`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`.
+The constant term is a statement about every universally closed geometrically integral scheme $`X`
+over $`k`: $`\dim H^0(X, \mathcal{O}_X) = 1`, so $`\chi(\mathcal{O}_X) = 1 - g`
+({name (full := TauCeti.AlgebraicGeometry.eulerCharBelow_trivial_eq_one_sub_genus_of_geometricallyIntegral)}`eulerCharBelow_trivial_eq_one_sub_genus_of_geometricallyIntegral`
+in {module}`TauCeti.AlgebraicGeometry.Cohomology.Genus.GeometricallyIntegral`), and therefore every
+line bundle $`L` satisfies $`\chi(L) = \deg L + 1 - g` for the Euler-characteristic degree
+$`\deg L = \chi(L) - \chi(\mathcal{O}_X)`. Here $`\chi` is the truncation $`\dim H^0 - \dim H^1`. On
+a proper curve, where cohomology vanishes above degree one, this is the Riemann–Roch theorem for
+line bundles. It applies to every smooth proper geometrically connected curve, which is
+geometrically integral by
+{name (scope := "TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic")}`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`.
 
-The divisor-degree formula `SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add`
+The divisor-degree formula
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add)}`SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add`
 relates the Euler characteristics of a divisor sheaf and the structure sheaf.
-`Scheme.baseRingToGlobalSections_bijective_of_geometricallyIntegral` identifies global
-functions with the ground field.
+{name (full := AlgebraicGeometry.Scheme.baseRingToGlobalSections_bijective_of_geometricallyIntegral)}`Scheme.baseRingToGlobalSections_bijective_of_geometricallyIntegral`
+identifies global functions with the ground field.
 
 ## Main results
 
-* `InvertibleSheaf.eulerCharBelow_eq_eulerDegree_add_one_sub_genus_of_geometricallyIntegral`:
-  Riemann–Roch `χ(L) = deg L + 1 - g` for line bundles without a rational point;
-* in the namespace `SchemeWeilDivisor`, without a rational point:
-  * `finrank_cohomology_zero_sheaf_sub_finrank_cohomology_one_sheaf_of_geometricallyIntegral`:
-    Riemann–Roch `dim H⁰(𝒪_X(D)) - dim H¹(𝒪_X(D)) = deg D + 1 - g` for divisor sheaves;
-  * `relativeDegree_add_one_sub_genus_le_finrank_cohomology_zero_sheaf_of_geometricallyIntegral`:
-    Riemann's inequality `deg D + 1 - g ≤ dim H⁰(𝒪_X(D))`;
-  * `nonempty_completeLinearSystem_of_genus_le_relativeDegree_of_geometricallyIntegral`:
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerCharBelow_eq_eulerDegree_add_one_sub_genus_of_geometricallyIntegral)}`InvertibleSheaf.eulerCharBelow_eq_eulerDegree_add_one_sub_genus_of_geometricallyIntegral`:
+  Riemann–Roch $`\chi(L) = \deg L + 1 - g` for line bundles without a rational point;
+* in the namespace
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.InvertibleSheaf)}`SchemeWeilDivisor`, without a
+  rational point:
+  * {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finrank_cohomology_zero_sheaf_sub_finrank_cohomology_one_sheaf_of_geometricallyIntegral)}`finrank_cohomology_zero_sheaf_sub_finrank_cohomology_one_sheaf_of_geometricallyIntegral`:
+    Riemann–Roch $`\dim H^0(\mathcal{O}_X(D)) - \dim H^1(\mathcal{O}_X(D)) = \deg D + 1 - g` for
+    divisor sheaves;
+  * {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.relativeDegree_add_one_sub_genus_le_finrank_cohomology_zero_sheaf_of_geometricallyIntegral)}`relativeDegree_add_one_sub_genus_le_finrank_cohomology_zero_sheaf_of_geometricallyIntegral`:
+    Riemann's inequality $`\deg D + 1 - g \le \dim H^0(\mathcal{O}_X(D))`;
+  * {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_completeLinearSystem_of_genus_le_relativeDegree_of_geometricallyIntegral)}`nonempty_completeLinearSystem_of_genus_le_relativeDegree_of_geometricallyIntegral`:
     every divisor of degree at least the genus is linearly equivalent to an effective divisor.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Theorem 1.3 and Corollary 1.3.2.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Chapter 7, Theorem 3.17.
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Theorem 1.3 and Corollary 1.3.2.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Chapter 7, Theorem 3.17.
 -/
 
 public section
@@ -71,11 +79,12 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   [UniversallyClosed (X ↘ Spec (.of k))] [GeometricallyIntegral (X ↘ Spec (.of k))]
   [FiniteDimensional k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
 
-/-- **The Riemann–Roch theorem for line bundles, without a rational point.** On a universally
-closed geometrically integral scheme over a field `k` with finite-dimensional `H¹(X, 𝒪_X)`, every
-line bundle `L` satisfies `χ(L) = deg L + 1 - g`. Here `χ(L) = dim H⁰(X, L) - dim H¹(X, L)`,
-`deg L = χ(L) - χ(𝒪_X)` is the Euler-characteristic degree and `g` is the genus. For instance,
-this holds on every smooth proper geometrically connected curve over any field. -/
+/-- *The Riemann–Roch theorem for line bundles, without a rational point.* On a universally closed
+geometrically integral scheme over a field {lean}`k` with finite-dimensional
+$`H^1(X, \mathcal{O}_X)`, every line bundle {lean}`L` satisfies $`\chi(L) = \deg L + 1 - g`. Here
+$`\chi(L) = \dim H^0(X, L) - \dim H^1(X, L)`, $`\deg L = \chi(L) - \chi(\mathcal{O}_X)` is the
+Euler-characteristic degree and $`g` is the genus. For instance, this holds on every smooth proper
+geometrically connected curve over any field. -/
 theorem InvertibleSheaf.eulerCharBelow_eq_eulerDegree_add_one_sub_genus_of_geometricallyIntegral
     (L : InvertibleSheaf X) :
     Scheme.Modules.eulerCharBelow k X L.obj 2 = L.eulerDegree k + 1 - X.genus k := by
@@ -116,7 +125,7 @@ theorem finrank_cohomology_zero_sheaf_sub_finrank_cohomology_one_sheaf_of_geomet
   ring
 
 /-- Riemann's inequality on a geometrically integral proper curve, without assuming a rational
-point: a divisor has at least `deg D + 1 - g` independent global sections. -/
+point: a divisor has at least $`\deg D + 1 - g` independent global sections. -/
 theorem relativeDegree_add_one_sub_genus_le_finrank_cohomology_zero_sheaf_of_geometricallyIntegral
     (D : SchemeWeilDivisor X) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))

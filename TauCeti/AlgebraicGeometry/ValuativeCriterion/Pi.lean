@@ -12,33 +12,39 @@ import Mathlib.AlgebraicGeometry.PointsPi
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.RingTheory.Localization.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuative criterion for products of valuation domains
 
-Let `f : X ⟶ Y` be a separated, universally closed morphism of schemes, `{Vᵢ}` a family of
-valuation domains, and `L` a localization of `Π i, V i` at a submonoid `M` of non-zero-divisors.
-Restriction along `Spec L ⟶ Spec (Π i, V i)` is a bijection from `X`-points over a fixed
-`Π i, V i`-point of `Y` to `X`-points over its restriction.
+Let $`f : X \longrightarrow Y` be a separated, universally closed morphism of schemes, $`\{V_i\}` a
+family of valuation domains, and $`L` a localization of $`\Pi i, V i` at a submonoid $`M` of
+non-zero-divisors. Restriction along
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec}(\Pi(i), V(i))` is a bijection from
+$`X`-points over a fixed $`\Pi i, V i`-point of $`Y` to $`X`-points over its restriction.
 
 ## Main results
 
-* `AlgebraicGeometry.existsUnique_lift_isLocalization_pi`,
-  `AlgebraicGeometry.bijective_restrict_isLocalization_pi`: existence, uniqueness, and bijectivity
-  of lifts of `X`-points along `Spec L ⟶ Spec (Π i, V i)` over a fixed `Π i, V i`-point of `Y`.
+* {forward}`AlgebraicGeometry.existsUnique_lift_isLocalization_pi`,
+  {forward}`AlgebraicGeometry.bijective_restrict_isLocalization_pi`: existence, uniqueness, and
+  bijectivity of lifts of $`X`-points along
+  $`\operatorname{Spec} L \longrightarrow \operatorname{Spec}(\Pi(i), V(i))` over a fixed
+  $`\Pi i, V i`-point of $`Y`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem II.4.7.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem II.4.7.
 * The Stacks Project, Tag 01KF, the valuative criterion for universal closedness.
-* B. Bhatt and A. Mathew, *The arc-topology*, Duke Math. J. 170 (2021), 1899–1988.
+* B. Bhatt and A. Mathew, _The arc-topology_, Duke Math. J. 170 (2021), 1899–1988.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean`
-(`New.Variety.PadicTest.bijective_generic_points`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean)
+(the source's theorem New.Variety.PadicTest.bijective_generic_points).
 -/
 
 public section
@@ -58,8 +64,9 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [UniversallyClosed f]
   (b : Spec (.of (∀ i, V i)) ⟶ Y)
 include hM
 
-/-- **Valuative criterion for products of valuation domains.** Every `L`-point of `X` over a
-`Π i, V i`-point `b` of `Y` extends uniquely to a `Π i, V i`-point of `X` over `b`. -/
+/-- *Valuative criterion for products of valuation domains.* Every {lean}`L`-point of {lean}`X` over
+a {lean}`Π i, V i`-point {lean}`b` of {lean}`Y` extends uniquely to a {lean}`Π i, V i`-point of
+{lean}`X` over {lean}`b`. -/
 theorem existsUnique_lift_isLocalization_pi (z : Spec (.of L) ⟶ X)
     (hz : z ≫ f = Spec.map (CommRingCat.ofHom (algebraMap (∀ i, V i) L)) ≫ b) :
     ∃! x : Spec (.of (∀ i, V i)) ⟶ X,
@@ -108,8 +115,9 @@ theorem existsUnique_lift_isLocalization_pi (z : Spec (.of L) ⟶ X)
     TauCeti.ext_of_isSchemeTheoreticallyDominant (Spec.map ιL) f (hy_f.trans hx_f.symm)
       (hy_z.trans hx_z.symm)⟩
 
-/-- Restriction along `Spec L ⟶ Spec (Π i, V i)` is a bijection from `X`-points over `b` to
-`X`-points over the restriction of `b`. -/
+/-- Restriction along $`\operatorname{Spec} L \longrightarrow \operatorname{Spec}(\Pi(i), V(i))` is
+a bijection from {lean}`X`-points over {lean}`b` to {lean}`X`-points over the restriction of
+{lean}`b`. -/
 theorem bijective_restrict_isLocalization_pi :
     Function.Bijective fun x : { x : Spec (.of (∀ i, V i)) ⟶ X // x ≫ f = b } ↦
       (⟨Spec.map (CommRingCat.ofHom (algebraMap (∀ i, V i) L)) ≫ x.val,

@@ -8,48 +8,57 @@ module
 public import TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Relative
 public import TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The suspension isomorphism of a cylinder in Alexander–Spanier cohomology
 
-Let `Y` be a topological space and `Λ` an algebra over a commutative ring `R`. The cylinder
-`Y × I` over `Y`, with `I = [0, 1]`, has the two ends `Y × {0, 1} = Y × ∂I`. The **suspension
-class** of the cylinder (`TauCeti.AlexanderSpanier.cylinderClass`) is
+Let $`Y` be a topological space and $`\Lambda` an algebra over a commutative ring $`R`. The cylinder
+$`Y \times I` over $`Y`, with $`I = [0, 1]`, has the two ends
+$`Y \times \{0, 1\} = Y \times \partial I`. The *suspension class* of the cylinder
+({forward}`TauCeti.AlexanderSpanier.cylinderClass`) is
 
-`u = δ e ∈ H¹(Y × I, Y × ∂I; Λ)`,
+$`u = \delta e \in H^1(Y \times I, Y \times \partial I; \Lambda)`,
 
-the image under the connecting morphism of the pair of the class `e ∈ H⁰(Y × ∂I; Λ)` of the
-locally constant function equal to `1` on the top `Y × {1}` and to `0` on the bottom `Y × {0}`.
+the image under the connecting morphism of the pair of the class
+$`e \in H^0(Y \times \partial I; \Lambda)` of the locally constant function equal to $`1` on the top
+$`Y \times \{1\}` and to $`0` on the bottom $`Y \times \{0\}`.
 
-For compact `Y`, cup product with `u` of the pullback along the projection `p : Y × I → Y` is the
-**suspension isomorphism**
+For compact $`Y`, cup product with $`u` of the pullback along the projection $`p : Y \times I \to Y`
+is the *suspension isomorphism*
 
-`Hʲ(Y; Λ) ≅ H^{j+1}(Y × I, Y × ∂I; Λ)`, `v ↦ p^* v ⌣ u`,
+$`H^j(Y; \Lambda) \cong H^{j+1}(Y \times I, Y \times \partial I; \Lambda)`,
+$`v \mapsto p^* v \smile u`,
 
-in every degree `j` (`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_cylinderClass`,
-packaged as `TauCeti.AlexanderSpanier.cylinderSuspensionEquiv`). The proof runs through the exact
-sequence of the pair `(Y × I, Y × ∂I)`:
+in every degree $`j`
+({forward}`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_cylinderClass`, packaged as
+{forward}`TauCeti.AlexanderSpanier.cylinderSuspensionEquiv`). The proof runs through the exact
+sequence of the pair $`(Y \times I, Y \times \partial I)`:
 
-* by homotopy invariance every class of the compact cylinder is pulled back from `Y`, through the
-  deformation of the cylinder onto its bottom (`ContinuousMap.HomotopyEquiv.prodIcc` and
-  `TauCeti.AlexanderSpanier.cohomologyIsoOfHomotopyEquiv`);
+* by homotopy invariance every class of the compact cylinder is pulled back from $`Y`, through the
+  deformation of the cylinder onto its bottom ({name}`ContinuousMap.HomotopyEquiv.prodIcc` and
+  {name}`TauCeti.AlexanderSpanier.cohomologyIsoOfHomotopyEquiv`);
 * a class on the ends is determined by its restrictions to the two ends, which are clopen
-  (`TauCeti.AlexanderSpanier.eq_zero_of_cohomologyMap_subtypeVal_eq_zero_of_isClopen`);
+  ({name}`TauCeti.AlexanderSpanier.eq_zero_of_cohomologyMap_subtypeVal_eq_zero_of_isClopen`);
 * the connecting morphism is linear over the cohomology of the cylinder up to sign
-  (`TauCeti.AlexanderSpanier.connectingHom_cohomologyCup`), so `p^* v ⌣ u = ± δ(p^* v ⌣ e)`, where
-  `p^* v ⌣ e` is `v` on the top and `0` on the bottom.
+  ({name}`TauCeti.AlexanderSpanier.connectingHom_cohomologyCup`), so
+  $`p^* v \smile u = \pm \delta(p^* v \smile e)`, where $`p^* v \smile e` is $`v` on the top and
+  $`0` on the bottom.
 
-So the classes on the ends are the sums of a class restricted from the cylinder, killed by `δ`,
-and a unique class `p^* v ⌣ e`; and the map to `H^{j+1}(Y × I; Λ)` vanishes, since the restriction
-`H^{j+1}(Y × I; Λ) → H^{j+1}(Y × ∂I; Λ)` is injective.
+So the classes on the ends are the sums of a class restricted from the cylinder, killed by
+$`\delta`, and a unique class $`p^* v \smile e`; and the map to $`H^{j+1}(Y \times I; \Lambda)`
+vanishes, since the restriction
+$`H^{j+1}(Y \times I; \Lambda) \to H^{j+1}(Y \times \partial I; \Lambda)` is injective.
 
-This is the case `K = 1` of the shifted cup module of the pair `(Y × [0, 1]^K, Y × ∂[0, 1]^K)` in
-the cup-length argument of Conley and Zehnder, for `Y` the circle of diagonal roots of a closing
-block.
+This is the case $`K = 1` of the shifted cup module of the pair
+$`(Y \times [0, 1]^K, Y \times \partial[0, 1]^K)` in the cup-length argument of Conley and Zehnder,
+for $`Y` the circle of diagonal roots of a closing block.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.5.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.5.
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
 -/
@@ -71,12 +80,13 @@ section Cylinder
 
 variable {Y : Type u} [TopologicalSpace Y]
 
-/-- The inclusion `y ↦ (y, t)` of `Y` onto an end `Y × {t}` of the cylinder, for `t ∈ {0, 1}`. -/
+/-- The inclusion $`y \mapsto (y, t)` of {lean}`Y` onto an end $`Y \times \{t\}` of the cylinder,
+for $`t \in \{0, 1\}`. -/
 private def endIncl (t : I) (ht : t = 0 ∨ t = 1) :
     C(Y, (Set.univ ×ˢ {0, 1} : Set (Y × I))) :=
   ⟨fun y ↦ ⟨(y, t), by simpa using ht⟩, by fun_prop⟩
 
-/-- The projection `Y × {0, 1} → Y`. -/
+/-- The projection $`Y \times \{0, 1\} \to Y`. -/
 private def endsFst : C((Set.univ ×ˢ {0, 1} : Set (Y × I)), Y) :=
   ContinuousMap.fst.comp (ContinuousMap.subtypeVal _)
 
@@ -90,12 +100,12 @@ private lemma cohomologyMap_endIncl_endsFst (t : I) (ht : t = 0 ∨ t = 1) {n : 
   rw [← cohomologyMap_comp_apply, endsFst_comp_endIncl, cohomologyMap_id, ModuleCat.id_apply]
 
 omit [TopologicalSpace Y] in
-/-- A point of the ends `Y × {0, 1}` lies on the bottom or on the top. -/
+/-- A point of the ends $`Y \times \{0, 1\}` lies on the bottom or on the top. -/
 private lemma snd_eq_zero_or_one (p : (Set.univ ×ˢ {0, 1} : Set (Y × I))) :
     (p : Y × I).2 = 0 ∨ (p : Y × I).2 = 1 := by
   simpa using p.property.2
 
-/-- The top end `Y × {1}`, as a subset of the ends `Y × {0, 1}`. -/
+/-- The top end $`Y \times \{1\}`, as a subset of the ends $`Y \times \{0, 1\}`. -/
 private def top : Set (Set.univ ×ˢ {0, 1} : Set (Y × I)) :=
   {p | (p : Y × I).2 = 1}
 
@@ -110,8 +120,8 @@ private lemma isClopen_top : IsClopen (top (Y := Y)) := by
     exact isOpen_ne_fun (by fun_prop) continuous_const
 
 variable (R Λ Y) in
-/-- The class in `H⁰(Y × {0, 1}; Λ)` of the function which is `1` on `Y × {1}` and `0` on
-`Y × {0}`. -/
+/-- The class in $`H^0(Y \times \{0, 1\}; \Lambda)` of the function which is $`1` on
+$`Y \times \{1\}` and $`0` on $`Y \times \{0\}`. -/
 private def endsClass : cohomology R (Set.univ ×ˢ {0, 1} : Set (Y × I)) Λ 0 :=
   (cohomologyZeroIso R _ Λ).inv.hom (LocallyConstant.charFn Λ isClopen_top)
 
@@ -130,7 +140,7 @@ private lemma cohomologyMap_endIncl_one_endsClass :
     exact Set.indicator_of_mem (by simp [endIncl, top]) _
   rw [endsClass, cohomologyMap_cohomologyZeroIso_inv_apply, this, cohomologyZeroIso_inv_one]
 
-/-- A class on the ends `Y × {0, 1}` vanishes as soon as it vanishes on both ends. -/
+/-- A class on the ends $`Y \times \{0, 1\}` vanishes as soon as it vanishes on both ends. -/
 private lemma eq_zero_of_cohomologyMap_endIncl_eq_zero {n : ℕ}
     {c : cohomology R (Set.univ ×ˢ {0, 1} : Set (Y × I)) Λ n}
     (h₀ : (cohomologyMap R Λ (endIncl 0 (.inl rfl)) n).hom c = 0)
@@ -150,16 +160,17 @@ private lemma eq_zero_of_cohomologyMap_endIncl_eq_zero {n : ℕ}
     rw [this, cohomologyMap_comp_apply, h₀, map_zero]
 
 variable (R Λ Y) in
-/-- The **suspension class** `u ∈ H¹(Y × I, Y × {0, 1}; Λ)` of the cylinder over `Y`: the image
-under the connecting morphism of the class in `H⁰(Y × {0, 1}; Λ)` of the function equal to `1` on
-the top `Y × {1}` and to `0` on the bottom `Y × {0}`
-(`connectingHom_cohomologyZeroIso_inv_eq_cylinderClass`). -/
+/-- The *suspension class* $`u \in H^1(Y \times I, Y \times \{0, 1\}; \Lambda)` of the cylinder over
+{lean}`Y`: the image under the connecting morphism of the class in
+$`H^0(Y \times \{0, 1\}; \Lambda)` of the function equal to $`1` on the top $`Y \times \{1\}` and to
+$`0` on the bottom $`Y \times \{0\}`
+({forward}`connectingHom_cohomologyZeroIso_inv_eq_cylinderClass`). -/
 def cylinderClass : relativeCohomology R Λ (Set.univ ×ˢ {0, 1} : Set (Y × I)) 1 :=
   (connectingHom R Λ _ 0).hom (endsClass R Λ Y)
 
 /-- The suspension class is the image under the connecting morphism of the class of any locally
-constant function on `Y × {0, 1}` which is `1` on the top `Y × {1}` and `0` on the bottom
-`Y × {0}`. -/
+constant function on $`Y \times \{0, 1\}` which is $`1` on the top $`Y \times \{1\}` and $`0` on the
+bottom $`Y \times \{0\}`. -/
 theorem connectingHom_cohomologyZeroIso_inv_eq_cylinderClass
     (ψ : LocallyConstant (Set.univ ×ˢ {0, 1} : Set (Y × I)) Λ)
     (hψ : ∀ p, ψ p = if (p : Y × I).2 = 1 then 1 else 0) :
@@ -177,7 +188,8 @@ section Suspension
 variable {Y : Type u} [TopologicalSpace Y]
 
 variable (R Λ Y) in
-/-- The class `v ⌣ e` on the ends `Y × {0, 1}`: `v` on the top and `0` on the bottom. -/
+/-- The class $`v \smile e` on the ends $`Y \times \{0, 1\}`: $`v` on the top and $`0` on the
+bottom. -/
 private def topCup (j : ℕ) :
     cohomology R Y Λ j →ₗ[R] cohomology R (Set.univ ×ˢ {0, 1} : Set (Y × I)) Λ j :=
   (cohomologyCup R _ Λ j 0 j (add_zero j)).flip (endsClass R Λ Y) ∘ₗ
@@ -194,8 +206,8 @@ private lemma cohomologyMap_endIncl_one_topCup {j : ℕ} (v : cohomology R Y Λ 
     cohomologyMap_endIncl_endsFst, cohomologyMap_endIncl_one_endsClass,
     cohomologyCup_cohomologyOne]
 
-/-- Cup product with the suspension class is, up to the sign `(-1) ^ j`, the connecting morphism
-applied to `topCup`. -/
+/-- Cup product with the suspension class is, up to the sign $`(-1)^j`, the connecting morphism
+applied to {name}`topCup`. -/
 private lemma relativeCohomologyCup_cylinderClass_eq (j : ℕ) (v : cohomology R Y Λ j) :
     relativeCohomologyCup R Λ (Set.univ ×ˢ {0, 1} : Set (Y × I)) j 1 (j + 1) rfl
         ((cohomologyMap R Λ ContinuousMap.fst j).hom v) (cylinderClass R Λ Y) =
@@ -204,22 +216,22 @@ private lemma relativeCohomologyCup_cylinderClass_eq (j : ℕ) (v : cohomology R
     connectingHom_cohomologyCup, cylinderClass]
   simp [smul_smul, ← mul_pow]
 
-/-- Restricting to the ends a class pulled back from `Y` is pulling it back along
-`Y × {0, 1} → Y`. -/
+/-- Restricting to the ends a class pulled back from {lean}`Y` is pulling it back along
+$`Y \times \{0, 1\} \to Y`. -/
 private lemma cohomologyMap_subtypeVal_cohomologyMap_fst {n : ℕ} (w : cohomology R Y Λ n) :
     (cohomologyMap R Λ (ContinuousMap.subtypeVal (Set.univ ×ˢ {0, 1} : Set (Y × I))) n).hom
       ((cohomologyMap R Λ ContinuousMap.fst n).hom w) = (cohomologyMap R Λ endsFst n).hom w :=
   (cohomologyMap_comp_apply _ _ _ _ _ w).symm
 
-/-- The pullback along `Y × {0, 1} → Y` kills no class: it is split by either end. -/
+/-- The pullback along $`Y \times \{0, 1\} \to Y` kills no class: it is split by either end. -/
 private lemma eq_zero_of_cohomologyMap_endsFst_eq_zero {n : ℕ} {w : cohomology R Y Λ n}
     (hw : (cohomologyMap R Λ (endsFst (Y := Y)) n).hom w = 0) : w = 0 := by
   rw [← cohomologyMap_endIncl_endsFst (R := R) 0 (.inl rfl) w, hw, map_zero]
 
 variable [CompactSpace Y]
 
-/-- Every class of the compact cylinder `Y × I` is pulled back from `Y` along the projection, by
-homotopy invariance for the deformation of the cylinder onto its bottom. -/
+/-- Every class of the compact cylinder $`Y \times I` is pulled back from {lean}`Y` along the
+projection, by homotopy invariance for the deformation of the cylinder onto its bottom. -/
 theorem cohomologyMap_fst_surjective (n : ℕ) :
     Function.Surjective (cohomologyMap R Λ (ContinuousMap.fst : C(Y × I, Y)) n).hom := by
   intro a
@@ -229,8 +241,8 @@ theorem cohomologyMap_fst_surjective (n : ℕ) :
   rw [cohomologyIsoOfHomotopyEquiv_inv, hinv] at h
   exact ⟨_, h⟩
 
-/-- If `δ (v ⌣ e) = 0`, then `v ⌣ e` is restricted from the cylinder, hence pulled back from `Y`,
-and comparing the two ends gives `v = 0`. -/
+/-- If $`\delta(v \smile e) = 0`, then $`v \smile e` is restricted from the cylinder, hence pulled
+back from {lean}`Y`, and comparing the two ends gives $`v = 0`. -/
 private lemma injective_connectingHom_topCup (j : ℕ) :
     Function.Injective ((connectingHom R Λ (Set.univ ×ˢ {0, 1} : Set (Y × I)) j).hom ∘ₗ
       topCup R Λ Y j) := by
@@ -245,9 +257,9 @@ private lemma injective_connectingHom_topCup (j : ℕ) :
   rw [cohomologyMap_endIncl_endsFst, cohomologyMap_endIncl_one_topCup] at h₁
   rw [← h₁, h₀]
 
-/-- The map `Hⁿ(Y × I, Y × {0, 1}; Λ) → Hⁿ(Y × I; Λ)` vanishes: the image of a relative class
-restricts to zero on the ends, and it is pulled back from `Y`, on which restriction to an end is
-injective. -/
+/-- The map $`H^n(Y \times I, Y \times \{0, 1\}; \Lambda) \to H^n(Y \times I; \Lambda)` vanishes:
+the image of a relative class restricts to zero on the ends, and it is pulled back from {lean}`Y`,
+on which restriction to an end is injective. -/
 private lemma relativeCohomologyMap_cylinder_apply_eq_zero {n : ℕ}
     (z : relativeCohomology R Λ (Set.univ ×ˢ {0, 1} : Set (Y × I)) n) :
     (relativeCohomologyMap R Λ _ n).hom z = 0 := by
@@ -257,9 +269,9 @@ private lemma relativeCohomologyMap_cylinder_apply_eq_zero {n : ℕ}
   rw [cohomologyMap_subtypeVal_cohomologyMap_fst] at hr
   rw [eq_zero_of_cohomologyMap_endsFst_eq_zero hr, map_zero]
 
-/-- Every relative class is `δ (v ⌣ e)`. By exactness it is `δ b` for a class `b` on the ends, and
-`b` is the sum of a class restricted from the cylinder, killed by `δ`, and of
-`(b|_top - b|_bottom) ⌣ e`. -/
+/-- Every relative class is $`\delta(v \smile e)`. By exactness it is $`\delta b` for a class
+{lean}`b` on the ends, and {lean}`b` is the sum of a class restricted from the cylinder, killed by
+$`\delta`, and of $`(b|_{\mathrm{top}} - b|_{\mathrm{bottom}}) \smile e`. -/
 private lemma surjective_connectingHom_topCup (j : ℕ) :
     Function.Surjective ((connectingHom R Λ (Set.univ ×ˢ {0, 1} : Set (Y × I)) j).hom ∘ₗ
       topCup R Λ Y j) := by
@@ -284,10 +296,10 @@ private lemma surjective_connectingHom_topCup (j : ℕ) :
     cohomologyMap_subtypeVal_comp_connectingHom]
   simp
 
-/-- **The suspension isomorphism of the cylinder.** For a compact space `Y`, cup product with the
-suspension class `u ∈ H¹(Y × I, Y × {0, 1}; Λ)` (`cylinderClass`) of the pullback along the
-projection `Y × I → Y` is a bijection `Hʲ(Y; Λ) → H^{j+1}(Y × I, Y × {0, 1}; Λ)` in every
-degree `j`. -/
+/-- *The suspension isomorphism of the cylinder.* For a compact space {lean}`Y`, cup product with
+the suspension class $`u \in H^1(Y \times I, Y \times \{0, 1\}; \Lambda)` ({name}`cylinderClass`) of
+the pullback along the projection $`Y \times I \to Y` is a bijection
+$`H^j(Y; \Lambda) \to H^{j+1}(Y \times I, Y \times \{0, 1\}; \Lambda)` in every degree {lean}`j`. -/
 theorem bijective_relativeCohomologyCup_cylinderClass (j : ℕ) :
     Function.Bijective fun v : cohomology R Y Λ j ↦
       relativeCohomologyCup R Λ (Set.univ ×ˢ {0, 1} : Set (Y × I)) j 1 (j + 1) rfl
@@ -305,9 +317,10 @@ theorem bijective_relativeCohomologyCup_cylinderClass (j : ℕ) :
     (Function.Involutive.bijective fun v ↦ by simp [smul_smul, ← mul_pow])
 
 variable (R Λ Y) in
-/-- **The suspension isomorphism of the cylinder** `Hʲ(Y; Λ) ≃ H^{j+1}(Y × I, Y × ∂I; Λ)`, for a
-compact space `Y`: cup product with the suspension class `cylinderClass` of the pullback along the
-projection `Y × I → Y`. -/
+/-- *The suspension isomorphism of the cylinder*
+$`H^j(Y; \Lambda) \simeq H^{j+1}(Y \times I, Y \times \partial I; \Lambda)`, for a compact space
+{lean}`Y`: cup product with the suspension class {name}`cylinderClass` of the pullback along the
+projection $`Y \times I \to Y`. -/
 def cylinderSuspensionEquiv (j : ℕ) :
     cohomology R Y Λ j ≃ₗ[R] relativeCohomology R Λ (Set.univ ×ˢ {0, 1} : Set (Y × I)) (j + 1) :=
   LinearEquiv.ofBijective
@@ -315,8 +328,8 @@ def cylinderSuspensionEquiv (j : ℕ) :
       (cohomologyMap R Λ ContinuousMap.fst j).hom)
     (bijective_relativeCohomologyCup_cylinderClass j)
 
-/-- The suspension isomorphism sends `v` to `p^* v ⌣ u`, for the projection `p : Y × I → Y` and the
-suspension class `u`. -/
+/-- The suspension isomorphism sends {lean}`v` to $`p^* v \smile u`, for the projection
+$`p : Y \times I \to Y` and the suspension class $`u`. -/
 @[simp]
 theorem cylinderSuspensionEquiv_apply (j : ℕ) (v : cohomology R Y Λ j) :
     cylinderSuspensionEquiv R Λ Y j v =

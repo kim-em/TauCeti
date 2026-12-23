@@ -14,19 +14,25 @@ set_option doc.verso true
 /-!
 # Sheafification on a localized small étale site
 
-For `U : S.Etale`, the localized site `(Over U, (smallEtaleTopology S).over U)` is identified with
-the small étale site of `U.left` through {name}`AlgebraicGeometry.Scheme.Etale.iteratedSliceEquiv`
+For $`U` an object of {name}`AlgebraicGeometry.Scheme.Etale` over $`S`, the localized site
+{name}`CategoryTheory.Over` $`U` with the topology
+{name (full := CategoryTheory.GrothendieckTopology.over)}`over` $`U` of
+{name (full := AlgebraicGeometry.Scheme.smallEtaleTopology)}`smallEtaleTopology` $`S` is identified
+with the small étale site of $`U.\mathrm{left}` through
+{name}`AlgebraicGeometry.Scheme.Etale.iteratedSliceEquiv`
 ({name}`AlgebraicGeometry.Scheme.Etale.isDenseSubsite_iteratedSliceEquiv_inverse`). Transporting
-Mathlib's results for small étale sites along this identification, sheaves with values in a
-concrete category $`A` with suitable limits and colimits (for instance `ModuleCat Λ`) admit a
-sheafification on the localized site, and a morphism of presheaves becomes an isomorphism after
-sheafification exactly when it is locally bijective.
+Mathlib's results for small étale sites along this identification, sheaves with values in a concrete
+category $`A` with suitable limits and colimits (for instance $`\operatorname{ModuleCat}(\Lambda)`)
+admit a sheafification on the localized site, and a morphism of presheaves becomes an isomorphism
+after sheafification exactly when it is locally bijective.
 
 ## Main declarations
 
-* {forward}`AlgebraicGeometry.Scheme.Etale.hasSheafify_over`: sheafification on `Over U`.
-* {forward}`AlgebraicGeometry.Scheme.Etale.wEqualsLocallyBijective_over`: on `Over U`, the morphisms
-  inverted by sheafification are the locally bijective ones.
+* {forward}`AlgebraicGeometry.Scheme.Etale.hasSheafify_over`: sheafification on
+  {name}`CategoryTheory.Over` $`U`.
+* {forward}`AlgebraicGeometry.Scheme.Etale.wEqualsLocallyBijective_over`: on
+  {name}`CategoryTheory.Over` $`U`, the morphisms inverted by sheafification are the locally
+  bijective ones.
 -/
 
 public section

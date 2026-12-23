@@ -10,46 +10,55 @@ public import TauCeti.AlgebraicGeometry.Sites.Big.Kummer
 public import TauCeti.AlgebraicGeometry.Sites.Big.Sheafify
 public import TauCeti.CategoryTheory.Sites.ComparableTopologies
 public import TauCeti.CategoryTheory.Sites.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting fpqc sheaves of abelian groups to fppf coefficients
 
-Let `S` be a scheme in `Type u`. The big fppf site `Over S` has objects in `Type (u + 1)` and
-morphisms in `Type u`. For presheaves with values in `AddCommGrpCat.{u}` on it, Mathlib's
-sheafification is not available, since the plus construction takes colimits over covering sieves,
-which are only `(u + 1)`-small; so abelian sheaves in `AddCommGrpCat.{u}` on it are not known to
-form an abelian category. With values in `AddCommGrpCat.{u + 1}` sheafification exists, and these
+Let $`S` be a scheme in {forward_lean}`Type u`. The big fppf site {name}`CategoryTheory.Over` $`S`
+has objects in {forward_lean}`Type (u + 1)` and morphisms in {forward_lean}`Type u`. For presheaves
+with values in {forward_lean}`AddCommGrpCat.{u}` on it, Mathlib's sheafification is not available,
+since the plus construction takes colimits over covering sieves, which are only $`(u + 1)`-small; so
+abelian sheaves in {forward_lean}`AddCommGrpCat.{u}` on it are not known to form an abelian
+category. With values in {forward_lean}`AddCommGrpCat.{u + 1}` sheafification exists, and these
 sheaves form a Grothendieck abelian category
-(`CategoryTheory.Sheaf.instIsGrothendieckAbelianAddCommGrpCat`), which has injective resolutions and
-`Ext` groups. They are the coefficients of fppf cohomology.
+({name}`CategoryTheory.Sheaf.instIsGrothendieckAbelianAddCommGrpCat`), which has injective
+resolutions and $`\operatorname{Ext}` groups. They are the coefficients of fppf cohomology.
 
-The sheaves of the big site in `TauCeti/AlgebraicGeometry/Sites/Big/StructureSheaf.lean`, such as
-`𝔾_a`, `𝔾_m` and `μ_n`, are sheaves of abelian groups in `AddCommGrpCat.{u}` for the fpqc topology.
-This file defines their lift `AlgebraicGeometry.Scheme.fppfSheafLift S` to fppf coefficients:
-restriction to the coarser fppf topology, followed by the universe lift
-`sheafCompose _ AddCommGrpCat.uliftFunctor.{u + 1}` (the lift Mathlib's
-`AlgebraicGeometry.Scheme.EllAdicCohomology` applies to pro-étale sheaves). On sheaves that are
-already fppf sheaves in `AddCommGrpCat.{u}`, such as the Kummer sequence of
-`AlgebraicGeometry.Scheme.kummerSequence`, the lift is the second step alone.
+The sheaves of the big site in {module}`TauCeti.AlgebraicGeometry.Sites.Big.StructureSheaf`, such as
+$`\mathbb{G}_a`, $`\mathbb{G}_m` and $`\mu_n`, are sheaves of abelian groups in
+{forward_lean}`AddCommGrpCat.{u}` for the fpqc topology. This file defines their lift
+{forward_lean}`AlgebraicGeometry.Scheme.fppfSheafLift S` to fppf coefficients: restriction to the
+coarser fppf topology, followed by the universe lift
+{forward_lean}`CategoryTheory.sheafCompose _ AddCommGrpCat.uliftFunctor.{u + 1}` (the lift Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.Sites.ElladicCohomology")}`AlgebraicGeometry.Scheme.EllAdicCohomology`
+applies to pro-étale sheaves). On sheaves that are already fppf sheaves in
+{forward_lean}`AddCommGrpCat.{u}`, such as the Kummer sequence of
+{name}`AlgebraicGeometry.Scheme.kummerSequence`, the lift is the second step alone.
 
 The lift is fully faithful and left exact, as both steps are. Since an epimorphism of fpqc sheaves
 need not be locally surjective for the fppf topology, exactness on the right needs that hypothesis:
-the lift carries a sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of fpqc sheaves whose first map is a kernel of
-the second to a short exact sequence of fppf sheaves as soon as the second map is fppf-locally
-surjective (`AlgebraicGeometry.Scheme.shortExact_map_fppfSheafLift`). This applies to
-the Kummer sequence `0 → μ_n → 𝔾_m → 𝔾_m → 0` for every positive `n`, since the `n`-th power map
-is fppf-locally surjective
-(`AlgebraicGeometry.Scheme.kummerSequence_map_fppfSheafLift_shortExact`).
+the lift carries a sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of fpqc sheaves
+whose first map is a kernel of the second to a short exact sequence of fppf sheaves as soon as the
+second map is fppf-locally surjective
+({forward}`AlgebraicGeometry.Scheme.shortExact_map_fppfSheafLift`). This applies to the Kummer
+sequence $`0 \to \mu_n \to \mathbb{G}_m \to \mathbb{G}_m \to 0` for every positive $`n`, since the
+$`n`-th power map is fppf-locally surjective
+({forward}`AlgebraicGeometry.Scheme.kummerSequence_map_fppfSheafLift_shortExact`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.fppfSheafLift`: the lift of abelian fpqc sheaves on `Over S` in
-  `AddCommGrpCat.{u}` to abelian fppf sheaves in `AddCommGrpCat.{u + 1}`.
-* `AlgebraicGeometry.Scheme.fullyFaithfulFppfSheafLift`: the lift is fully faithful.
-* `AlgebraicGeometry.Scheme.shortExact_map_fppfSheafLift`: it carries a kernel sequence with
-  fppf-locally surjective second map to a short exact sequence.
-* `AlgebraicGeometry.Scheme.kummerSequence_map_fppfSheafLift_shortExact`: the lift of the Kummer
-  sequence is short exact for every positive exponent.
+* {forward}`AlgebraicGeometry.Scheme.fppfSheafLift`: the lift of abelian fpqc sheaves on
+  {name}`CategoryTheory.Over` $`S` in {forward_lean}`AddCommGrpCat.{u}` to abelian fppf sheaves in
+  {forward_lean}`AddCommGrpCat.{u + 1}`.
+* {forward}`AlgebraicGeometry.Scheme.fullyFaithfulFppfSheafLift`: the lift is fully faithful.
+* {forward}`AlgebraicGeometry.Scheme.shortExact_map_fppfSheafLift`: it carries a kernel sequence
+  with fppf-locally surjective second map to a short exact sequence.
+* {forward}`AlgebraicGeometry.Scheme.kummerSequence_map_fppfSheafLift_shortExact`: the lift of the
+  Kummer sequence is short exact for every positive exponent.
 -/
 
 public section
@@ -62,10 +71,10 @@ namespace AlgebraicGeometry.Scheme
 
 variable (S : Scheme.{u})
 
-/-- The lift of abelian sheaves on the big fpqc site `Over S` to the coefficients of fppf
-cohomology: an fpqc sheaf with values in `AddCommGrpCat.{u}` is regarded as a sheaf for the coarser
-fppf topology, and its universe is then lifted to `AddCommGrpCat.{u + 1}`, where abelian fppf
-sheaves form a Grothendieck abelian category. -/
+/-- The lift of abelian sheaves on the big fpqc site {lean}`Over S` to the coefficients of fppf
+cohomology: an fpqc sheaf with values in {lean}`AddCommGrpCat.{u}` is regarded as a sheaf for the
+coarser fppf topology, and its universe is then lifted to {lean}`AddCommGrpCat.{u + 1}`, where
+abelian fppf sheaves form a Grothendieck abelian category. -/
 noncomputable abbrev fppfSheafLift :
     Sheaf (fpqcTopology.over S) AddCommGrpCat.{u} ⥤
       Sheaf (fppfTopology.over S) AddCommGrpCat.{u + 1} :=
@@ -137,9 +146,10 @@ example : PreservesFiniteLimits (fppfSheafLift S) :=
 
 variable {S}
 
-/-- **The fppf lift of a short exact sequence.** Let `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` be a complex of
-abelian fpqc sheaves on `Over S` whose first map is a kernel of the second. If the second map is
-locally surjective for the fppf topology, then its lift to fppf coefficients is a short exact
+/-- *The fppf lift of a short exact sequence.* Let
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` be a complex of
+abelian fpqc sheaves on {lean}`Over S` whose first map is a kernel of the second. If the second map
+is locally surjective for the fppf topology, then its lift to fppf coefficients is a short exact
 sequence of abelian fppf sheaves. -/
 theorem shortExact_map_fppfSheafLift
     {T : ShortComplex (Sheaf (fpqcTopology.over S) AddCommGrpCat.{u})}
@@ -155,10 +165,11 @@ theorem shortExact_map_fppfSheafLift
     (KernelFork.mapIsLimit _ hT R)
 
 variable (S) in
-/-- **The lifted Kummer sequence is exact.** For every positive integer `n`, the lift to fppf
-coefficients of the Kummer sequence `0 → μ_n → 𝔾_m → 𝔾_m → 0` of fpqc sheaves on `Over S` is a
-short exact sequence of abelian fppf sheaves, since the `n`-th power map of `𝔾_m` is fppf-locally
-surjective. This includes exponents divisible by a residue characteristic of `S`. -/
+/-- *The lifted Kummer sequence is exact.* For every positive integer {lean}`n`, the lift to fppf
+coefficients of the Kummer sequence $`0 \to \mu_n \to \mathbb{G}_m \to \mathbb{G}_m \to 0` of fpqc
+sheaves on {lean}`Over S` is a short exact sequence of abelian fppf sheaves, since the {lean}`n`-th
+power map of $`\mathbb{G}_m` is fppf-locally surjective. This includes exponents divisible by a
+residue characteristic of {lean}`S`. -/
 @[stacks 040N]
 theorem kummerSequence_map_fppfSheafLift_shortExact {n : ℕ} (hn : n ≠ 0) :
     ((kummerSequence S fpqcTopology n).map (fppfSheafLift S)).ShortExact :=

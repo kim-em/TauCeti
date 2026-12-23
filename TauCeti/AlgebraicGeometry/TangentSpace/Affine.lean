@@ -9,15 +9,20 @@ public import TauCeti.Algebra.Algebra.Hom
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 public import TauCeti.AlgebraicGeometry.TangentSpace.Basic
 public import TauCeti.RingTheory.Ideal.Cotangent.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Zariski cotangent space at an augmentation point
 
-For an augmented commutative algebra `f : H →ₐ[k] k`, the augmentation determines a `k`-rational
-point of `Spec H`. Its prime ideal is `ker f`. The stalk of `Spec H` at this point is the
-localization of `H` at `ker f`, so localization of cotangent spaces gives a canonical equivalence
+For an augmented commutative algebra
+{lean}`∀ {k H : Type} [Field k] [CommRing H] [Algebra k H] (f : H →ₐ[k] k), True`, the augmentation
+determines a $`k`-rational point of $`\operatorname{Spec} H`. Its prime ideal is $`\ker f`. The
+stalk of $`\operatorname{Spec} H` at this point is the localization of $`H` at $`\ker f`, so
+localization of cotangent spaces gives a canonical equivalence
 
-```text
+```
 ker(f) / ker(f)² ≃ₗ[k] 𝔪_f / 𝔪_f².
 ```
 
@@ -26,18 +31,18 @@ of a commutative bialgebra with the Zariski cotangent space at its augmentation 
 
 ## Main declarations
 
-* `AlgHom.isLocalization_atPrime_kernelStalk`: the stalk at the augmentation point is the
-  localization of `H` at `ker f`.
-* `AlgHom.kernelResidueFieldAlgEquiv`: the canonical identification of the residue field at the
-  augmentation point with `k`.
-* `AlgHom.kernelCotangentLinearEquivZariski`: the kernel cotangent space is the Zariski cotangent
-  space at the augmentation point.
-* `AlgHom.finrank_kernelCotangent_eq_finrank_zariskiCotangentSpace`: the two cotangent spaces have
-  the same dimension over `k`.
+* {forward}`AlgHom.isLocalization_atPrime_kernelStalk`: the stalk at the augmentation point is the
+  localization of $`H` at $`\ker f`.
+* {forward}`AlgHom.kernelResidueFieldAlgEquiv`: the canonical identification of the residue field at
+  the augmentation point with $`k`.
+* {forward}`AlgHom.kernelCotangentLinearEquivZariski`: the kernel cotangent space is the Zariski
+  cotangent space at the augmentation point.
+* {forward}`AlgHom.finrank_kernelCotangent_eq_finrank_zariskiCotangentSpace`: the two cotangent
+  spaces have the same dimension over $`k`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a.
 -/
 
 public section
@@ -52,22 +57,24 @@ variable {k : Type u} [Field k]
 variable {H : Type v} [CommRing H] [Algebra k H]
 variable (f : H →ₐ[k] k)
 
-/-- The stalk at an augmentation point is an `H`-algebra through the germ map. -/
+/-- The stalk at an augmentation point is an {lean}`H`-algebra through the germ map. -/
 noncomputable instance kernelStalkAlgebra :
     Algebra H ((Spec (CommRingCat.of H)).presheaf.stalk (kernelPoint f)) :=
   StructureSheaf.stalkAlgebra H (kernelPoint f)
 
-/-- The stalk at an augmentation point is a `k`-algebra through `k → H`. -/
+/-- The stalk at an augmentation point is a {lean}`k`-algebra through $`k \to H`. -/
 noncomputable instance kernelStalkBaseAlgebra :
     Algebra k ((Spec (CommRingCat.of H)).presheaf.stalk (kernelPoint f)) :=
   Algebra.restrictScalars k H _
 
-/-- Scalar extension from `k` through `H` to the stalk at an augmentation point is compatible. -/
+/-- Scalar extension from {lean}`k` through {lean}`H` to the stalk at an augmentation point is
+compatible. -/
 instance isScalarTower_kernelStalk :
     IsScalarTower k H ((Spec (CommRingCat.of H)).presheaf.stalk (kernelPoint f)) :=
   IsScalarTower.of_algebraMap_eq' rfl
 
-/-- The stalk at an augmentation point is the localization of `H` at the augmentation kernel. -/
+/-- The stalk at an augmentation point is the localization of {lean}`H` at the augmentation kernel.
+-/
 instance isLocalization_atPrime_kernelStalk :
     IsLocalization.AtPrime
       ((Spec (CommRingCat.of H)).presheaf.stalk (kernelPoint f))
@@ -82,7 +89,7 @@ instance isLocalization_atPrime_kernelStalk :
     (StructureSheaf.IsLocalization.to_stalk H (kernelPoint f))
 
 /-- The ground field is canonically the residue field at an augmentation point, as a
-`k`-algebra. -/
+{lean}`k`-algebra. -/
 noncomputable def kernelResidueFieldAlgEquiv :
     k ≃ₐ[k] IsLocalRing.ResidueField
       ((Spec (CommRingCat.of H)).presheaf.stalk (kernelPoint f)) :=

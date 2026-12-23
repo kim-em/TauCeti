@@ -12,44 +12,60 @@ import Mathlib.RingTheory.SimpleModule.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Stalk.Specializes
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.OrderOfVanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of rational functions at codimension-one points
 
-For a locally Noetherian integral scheme `X`, Mathlib defines the order of vanishing
-`Scheme.ord f x : ℤ` of a rational function at a point. This file packages its restriction to
-nonzero rational functions at a codimension-one point as an additive homomorphism
+For a locally Noetherian integral scheme $`X`, Mathlib defines the order of vanishing
+$`\operatorname{ord}(f, x) \in \mathbb{Z}` ({name}`AlgebraicGeometry.Scheme.ord`) of a rational
+function at a point. This file packages its restriction to nonzero rational functions at a
+codimension-one point as an additive homomorphism
 
-`SchemeWeilDivisor.orderAt x : Additive X.functionFieldˣ →+ ℤ`.
+$`\operatorname{orderAt}_x`, an additive homomorphism from the (additively written) group of units
+of the function field of $`X` to $`\mathbb{Z}`.
 
 This is the local algebraic input for the scheme-theoretic principal-divisor map. Constructing
 that map also requires the separate global theorem that a nonzero rational function has nonzero
 order at only finitely many codimension-one points; no finiteness assumption is hidden here.
 
-Elementary facts about `Scheme.ord` itself are recorded first, alongside Mathlib's
-`Scheme.ord_one` and `Scheme.ord_inv`: orders are invariant under compatible stalk isomorphisms
-(`AlgebraicGeometry.Scheme.ord_eq_of_stalkRingEquiv`), in particular under dominant morphisms
-inducing an isomorphism of local rings at the point
-(`AlgebraicGeometry.Scheme.Hom.ord_functionFieldMap_of_isIso_stalkMap`), such as dominant open
-immersions and isomorphisms.
-A rational function that restricts to a unit on an affine open has order zero there
-(`AlgebraicGeometry.Scheme.Hom.ord_eq_zero_of_functionFieldMap_eq_algebraMap`).
-A function regular on `U` has no poles there, so its order at every point of `U` is nonnegative
-(`Scheme.ord_germToFunctionField_nonneg`). On an element of the local ring at a codimension-one
-point, the order is the length `Ring.ord` of its quotient (`Scheme.ord_algebraMap_stalk`).
-More generally, at a codimension-one generization `η`
-of a point `x`, the order of a germ at `x` is the `Ring.ord` of its image in `𝒪_{X,η}`
-(`Scheme.ord_algebraMap_stalk_of_specializes`), and in particular it is nonnegative
-(`Scheme.ord_algebraMap_stalk_nonneg`). It vanishes exactly when the germ lies outside the prime
-of `𝒪_{X,x}` under the maximal ideal of `𝒪_{X,η}` (`Scheme.ord_algebraMap_stalk_eq_zero_iff`),
-and a generator of that prime has order one (`Scheme.ord_algebraMap_stalk_eq_one`).
+Elementary facts about {name (full := AlgebraicGeometry.Scheme.ord)}`Scheme.ord` itself are recorded
+first, alongside Mathlib's {name (full := AlgebraicGeometry.Scheme.ord_one)}`Scheme.ord_one` and
+{name (full := AlgebraicGeometry.Scheme.ord_inv)}`Scheme.ord_inv`: orders are invariant under
+compatible stalk isomorphisms ({forward}`AlgebraicGeometry.Scheme.ord_eq_of_stalkRingEquiv`), in
+particular under dominant morphisms inducing an isomorphism of local rings at the point
+({forward}`AlgebraicGeometry.Scheme.Hom.ord_functionFieldMap_of_isIso_stalkMap`), such as dominant
+open immersions and isomorphisms. A rational function that restricts to a unit on an affine open has
+order zero there
+({forward}`AlgebraicGeometry.Scheme.Hom.ord_eq_zero_of_functionFieldMap_eq_algebraMap`). A function
+regular on $`U` has no poles there, so its order at every point of $`U` is nonnegative
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.ord_germToFunctionField_nonneg)}`Scheme.ord_germToFunctionField_nonneg`).
+On an element of the local ring at a codimension-one point, the order is the length {name}`Ring.ord`
+of its quotient
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.ord_algebraMap_stalk)}`Scheme.ord_algebraMap_stalk`).
+More generally, at a codimension-one generization $`\eta` of a point $`x`, the order of a germ at
+$`x` is the {name}`Ring.ord` of its image in $`\mathcal{O}_{X,\eta}`
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.ord_algebraMap_stalk_of_specializes)}`Scheme.ord_algebraMap_stalk_of_specializes`),
+and in particular it is nonnegative
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.ord_algebraMap_stalk_nonneg)}`Scheme.ord_algebraMap_stalk_nonneg`).
+It vanishes exactly when the germ lies outside the prime of $`\mathcal{O}_{X,x}` under the maximal
+ideal of $`\mathcal{O}_{X,\eta}`
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.ord_algebraMap_stalk_eq_zero_iff)}`Scheme.ord_algebraMap_stalk_eq_zero_iff`),
+and a generator of that prime has order one
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.ord_algebraMap_stalk_eq_one)}`Scheme.ord_algebraMap_stalk_eq_one`).
 
-Where the local ring at a codimension-one point is a discrete valuation ring, `orderAt` is
-surjective onto `ℤ` (`SchemeWeilDivisor.exists_orderAt_eq`): the powers of a uniformizer supply
-a rational function of each prescribed order.
+Where the local ring at a codimension-one point is a discrete valuation ring,
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.orderAt)}`orderAt` is surjective onto
+$`\mathbb{Z}`
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_orderAt_eq)}`SchemeWeilDivisor.exists_orderAt_eq`):
+the powers of a uniformizer supply a rational function of each prescribed order.
 
-The construction reuses Mathlib's `AlgebraicGeometry.Scheme.ord`, `ordHom`, and
-`ord_eq_unzero_ordHom`; no external formalization is vendored.
+The construction reuses Mathlib's {name}`AlgebraicGeometry.Scheme.ord`,
+{name (full := AlgebraicGeometry.Scheme.ordHom)}`ordHom`, and
+{name (full := AlgebraicGeometry.Scheme.ord_eq_unzero_ordHom)}`ord_eq_unzero_ordHom`; no external
+formalization is vendored.
 -/
 
 public section
@@ -68,10 +84,11 @@ noncomputable section
 
 namespace Scheme
 
-/-- **Orders of vanishing are invariant under compatible stalk isomorphisms.** For points
-`x : X` and `y : Y` of locally Noetherian integral schemes, a ring isomorphism
-`σ : 𝒪_{X,x} ≃+* 𝒪_{Y,y}` compatible with a ring homomorphism `τ : K(X) →+* K(Y)` preserves
-orders of vanishing (`TauCeti.Ring.ordFrac_map_of_ringEquiv`). -/
+/-- *Orders of vanishing are invariant under compatible stalk isomorphisms.* For points $`x : X` and
+$`y : Y` of locally Noetherian integral schemes, a ring isomorphism
+$`\sigma : \mathcal{O}_{X,x} \simeq_{+*} \mathcal{O}_{Y,y}` compatible with a ring homomorphism
+{lean}`τ` from $`K(X)` to $`K(Y)` preserves orders of vanishing
+({name}`TauCeti.Ring.ordFrac_map_of_ringEquiv`). -/
 theorem _root_.AlgebraicGeometry.Scheme.ord_eq_of_stalkRingEquiv {Y : Scheme.{u}}
     [IsIntegral Y] [IsLocallyNoetherian Y] {x : X} {y : Y}
     (σ : X.presheaf.stalk x ≃+* Y.presheaf.stalk y) (τ : X.functionField →+* Y.functionField)
@@ -95,11 +112,13 @@ theorem _root_.AlgebraicGeometry.Scheme.ord_eq_of_stalkRingEquiv {Y : Scheme.{u}
       AlgebraicGeometry.Scheme.ord_eq_zero_of_coheight_neq_one hx]
 
 open CategoryTheory in
-/-- **Orders of vanishing are local.** Let `f : W ⟶ X` be a dominant morphism of locally
-Noetherian integral schemes inducing an isomorphism of local rings `𝒪_{X,f w} ⟶ 𝒪_{W,w}` at a
-point `w`. Then the order at `w` of the pullback `f^* g` of a rational function `g` is the order of
-`g` at `f w`: the isomorphism of local rings is compatible with `f^*`, and lengths are invariant
-under ring isomorphisms (`TauCeti.Ring.ordFrac_map_of_ringEquiv`). -/
+/-- *Orders of vanishing are local.* Let $`f : W \longrightarrow X` be a dominant morphism of
+locally Noetherian integral schemes inducing an isomorphism of local rings
+$`\mathcal{O}_{X,f w} \longrightarrow \mathcal{O}_{W,w}` at a point {lean}`w`. Then the order at
+{lean}`w` of the pullback $`f^* g` ({lean}`f.functionFieldMap g`) of a rational function {lean}`g`
+is the order of {lean}`g` at {lean}`f w`: the isomorphism of local rings is compatible with $`f^*`
+({lean}`f.functionFieldMap`), and lengths are invariant under ring isomorphisms
+({name}`TauCeti.Ring.ordFrac_map_of_ringEquiv`). -/
 @[simp]
 lemma _root_.AlgebraicGeometry.Scheme.Hom.ord_functionFieldMap_of_isIso_stalkMap
     {W : Scheme.{u}} [IsIntegral W] [IsLocallyNoetherian W] (f : W ⟶ X) [IsDominant f]
@@ -124,8 +143,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.ord_eq_zero_of_functionFieldMap_eq_a
   exact _root_.AlgebraicGeometry.Scheme.ord_of_isUnit
     (ha.map (_root_.AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom) (x := y) trivial
 
-/-- A regular function on `U` has nonnegative order at every point of `U`: it has no poles where
-it is defined. -/
+/-- A regular function on {lean}`U` has nonnegative order at every point of {lean}`U`: it has no
+poles where it is defined. -/
 lemma ord_germToFunctionField_nonneg {U : X.Opens} [Nonempty U] (a : Γ(X, U)) {x : X}
     (hx : x ∈ U) : 0 ≤ X.ord (X.germToFunctionField U a) x := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -134,9 +153,9 @@ lemma ord_germToFunctionField_nonneg {U : X.Opens} [Nonempty U] (a : Γ(X, U)) {
     rwa [Algebra.smul_def, mul_one, RingHom.algebraMap_toAlgebra,
       AlgebraicGeometry.Scheme.ord_one, Pi.zero_apply] at h
 
-/-- At a codimension-one point `x`, the order of the image in the function field of an element `c`
-of the local ring `𝒪_{X,x}` is its order of vanishing `Ring.ord`, the length of `𝒪_{X,x} ⧸ (c)`.
-Both sides are `0` for `c = 0`. -/
+/-- At a codimension-one point {lean}`x`, the order of the image in the function field of an element
+{lean}`c` of the local ring $`\mathcal{O}_{X,x}` is its order of vanishing {name}`Ring.ord`, the
+length of $`\mathcal{O}_{X,x} / (c)`. Both sides are $`0` for $`c = 0`. -/
 theorem ord_algebraMap_stalk {x : X} (hx : Order.coheight x = 1)
     (c : X.presheaf.stalk x) :
     X.ord (algebraMap (X.presheaf.stalk x) X.functionField c) x =
@@ -155,23 +174,25 @@ theorem ord_algebraMap_stalk {x : X} (hx : Order.coheight x = 1)
   simp only [_root_.AlgebraicGeometry.Scheme.ordHom]
   rw [Ring.ordFrac_eq_ord _, Ring.ordMonoidWithZeroHom_eq_coe _ hnz hn.symm]
 
-/-- At a codimension-one generization `η` of `x`, the order of a germ at `x` is the order of
-vanishing `Ring.ord` of its image in the one-dimensional local ring `𝒪_{X,η}`. -/
+/-- At a codimension-one generization {lean}`η` of {lean}`x`, the order of a germ at {lean}`x` is
+the order of vanishing {name}`Ring.ord` of its image in the one-dimensional local ring
+$`\mathcal{O}_{X,\eta}`. -/
 theorem ord_algebraMap_stalk_of_specializes {x η : X} (hη : Order.coheight η = 1) (h : η ⤳ x)
     (b : X.presheaf.stalk x) :
     X.ord (algebraMap (X.presheaf.stalk x) X.functionField b) η =
       (Ring.ord (X.presheaf.stalk η) ((X.presheaf.stalkSpecializes h).hom b)).toNat := by
   rw [← algebraMap_stalkSpecializes h, ord_algebraMap_stalk hη]
 
-/-- A germ at `x` has nonnegative order at every codimension-one generization of `x`. -/
+/-- A germ at {lean}`x` has nonnegative order at every codimension-one generization of {lean}`x`. -/
 theorem ord_algebraMap_stalk_nonneg {x η : X} (hη : Order.coheight η = 1) (h : η ⤳ x)
     (b : X.presheaf.stalk x) :
     0 ≤ X.ord (algebraMap (X.presheaf.stalk x) X.functionField b) η := by
   rw [ord_algebraMap_stalk_of_specializes hη h]
   exact Int.natCast_nonneg _
 
-/-- At a codimension-one generization `η` of `x`, a nonzero germ at `x` has order zero exactly
-when it lies outside the prime of `𝒪_{X,x}` lying under the maximal ideal of `𝒪_{X,η}`. -/
+/-- At a codimension-one generization {lean}`η` of {lean}`x`, a nonzero germ at {lean}`x` has order
+zero exactly when it lies outside the prime of $`\mathcal{O}_{X,x}` lying under the maximal ideal of
+$`\mathcal{O}_{X,\eta}`. -/
 theorem ord_algebraMap_stalk_eq_zero_iff {x η : X} (hη : Order.coheight η = 1) (h : η ⤳ x)
     {b : X.presheaf.stalk x} (hb : b ≠ 0) :
     X.ord (algebraMap (X.presheaf.stalk x) X.functionField b) η = 0 ↔
@@ -185,9 +206,9 @@ theorem ord_algebraMap_stalk_eq_zero_iff {x η : X} (hη : Order.coheight η = 1
     ENat.toNat_eq_zero]
   exact or_iff_left hnt
 
-/-- At a codimension-one generization `η` of `x`, a generator of the prime of `𝒪_{X,x}`
-lying under the maximal ideal of `𝒪_{X,η}` has order one at `η`: its image generates the maximal
-ideal of `𝒪_{X,η}`. -/
+/-- At a codimension-one generization {lean}`η` of {lean}`x`, a generator of the prime of
+$`\mathcal{O}_{X,x}` lying under the maximal ideal of $`\mathcal{O}_{X,\eta}` has order one at
+{lean}`η`: its image generates the maximal ideal of $`\mathcal{O}_{X,\eta}`. -/
 theorem ord_algebraMap_stalk_eq_one {x η : X} (hη : Order.coheight η = 1) (h : η ⤳ x)
     {p : X.presheaf.stalk x}
     (hp : (IsLocalRing.maximalIdeal (X.presheaf.stalk η)).comap
@@ -218,7 +239,7 @@ noncomputable def orderAt (x : CodimensionOnePoint X) :
     (WithZero.unitsWithZeroEquiv.toMonoidHom.comp
       (Units.map (X.ordHom x x.property).toMonoidHom))
 
-/-- Evaluating `orderAt` gives Mathlib's integer-valued order of vanishing. -/
+/-- Evaluating {name}`orderAt` gives Mathlib's integer-valued order of vanishing. -/
 @[simp]
 lemma orderAt_apply (x : CodimensionOnePoint X) (f : Additive X.functionFieldˣ) :
     orderAt x f = X.ord ((Additive.toMul f : X.functionFieldˣ) : X.functionField) x := by
@@ -228,7 +249,7 @@ lemma orderAt_apply (x : CodimensionOnePoint X) (f : Additive X.functionFieldˣ)
     MulEquiv.coe_toMonoidHom, Function.comp_apply, WithZero.unitsWithZeroEquiv_apply]
   congr 1
 
-/-- **Every integer is an order of vanishing.** At a codimension-one point whose local ring is a
+/-- *Every integer is an order of vanishing.* At a codimension-one point whose local ring is a
 discrete valuation ring, a uniformizer has order one, so its integer powers realize every integer
 as the order of a nonzero rational function. -/
 theorem exists_orderAt_eq (x : CodimensionOnePoint X)

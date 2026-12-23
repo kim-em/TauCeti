@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.BigZariski
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
 
+set_option doc.verso true
+
 /-!
 # Two-member Zariski covers
 

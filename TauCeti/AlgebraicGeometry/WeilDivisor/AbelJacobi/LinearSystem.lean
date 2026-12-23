@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.FixedDegree
 public import TauCeti.AlgebraicGeometry.WeilDivisor.LinearSystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abel-Jacobi fibers and complete linear systems
@@ -14,18 +17,19 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.LinearSystem.Basic
 This file records the formal fixed-degree fiber statement for the divisor-class shadow of the
 Abel-Jacobi map. The map
 
-`D ↦ [D - deg(D) • [x₀]] ∈ Pic⁰`
+$`D \mapsto [D - \deg(D) \cdot [x_0]] \in \operatorname{Pic}^0`
 
-is defined on all Weil divisors as `OrderSystem.weightedAbelJacobiDivisorClass`. On effective
-divisors of a fixed degree, two divisors have the same normalized Abel-Jacobi class exactly when
-they are linearly equivalent; equivalently, one lies in the complete linear system of the other. The
-same statement is restated for Mathlib's symmetric powers through the equivalence between `Sym X d`
-and effective divisors of degree `d`.
+is defined on all Weil divisors as
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedAbelJacobiDivisorClass)}`OrderSystem.weightedAbelJacobiDivisorClass`.
+On effective divisors of a fixed degree, two divisors have the same normalized Abel-Jacobi class
+exactly when they are linearly equivalent; equivalently, one lies in the complete linear system of
+the other. The same statement is restated for Mathlib's symmetric powers through the equivalence
+between {forward_lean}`Sym X d` and effective divisors of degree $`d`.
 
 This is the formal-divisor version of the classical fact that the fibers of the Abel map
-`Symᵈ X → Pic⁰ X`, `D ↦ 𝒪_X(D - d·x₀)`, are complete linear systems. It uses the abstract divisor
-class group, without line bundles, the Picard scheme or the Jacobian variety. No external
-mathematics is vendored.
+$`\operatorname{Sym}^d X \to \operatorname{Pic}^0 X`, $`D \mapsto \mathcal{O}_X(D - d\cdot x_0)`,
+are complete linear systems. It uses the abstract divisor class group, without line bundles, the
+Picard scheme or the Jacobian variety. No external mathematics is vendored.
 -/
 
 public section
@@ -44,7 +48,7 @@ variable (S : OrderSystem X G)
 
 noncomputable section
 
-/-! ### Fixed-degree effective divisors -/
+/-! ## Fixed-degree effective divisors -/
 
 variable {d : ℕ}
 
@@ -61,8 +65,8 @@ lemma weightedAbelJacobiDivisorClass_one_effectiveDivisorOfDegree_eq_iff_linearl
     h x₀ ?_
   rw [D.degree_eq, E.degree_eq]
 
-/-- The fixed-degree Abel-Jacobi fiber through `D` is the complete linear system `|D|`, restricted
-to effective divisors of the same degree. -/
+/-- The fixed-degree Abel-Jacobi fiber through {lean}`D` is the complete linear system $`|D|`,
+restricted to effective divisors of the same degree. -/
 lemma weightedAbelJacobiDivisorClass_one_effectiveDivisorOfDegree_eq_iff_mem_completeLinearSystem
     (h : S.IsUnweightedDegreeZero) (x₀ : X) (D E : EffectiveDivisorOfDegree X d) :
     S.weightedAbelJacobiDivisorClass (fun _ : X => (1 : ℤ)) h (x₀ := x₀) rfl
@@ -77,8 +81,8 @@ lemma weightedAbelJacobiDivisorClass_one_effectiveDivisorOfDegree_eq_iff_mem_com
     exact ⟨E.coe_nonneg, hlin.symm⟩
   · exact fun hE => hE.2.symm
 
-/-- As a set of fixed-degree effective divisors, the Abel-Jacobi fiber through `D` is the
-restriction of the complete linear system `|D|`. -/
+/-- As a set of fixed-degree effective divisors, the Abel-Jacobi fiber through {lean}`D` is the
+restriction of the complete linear system $`|D|`. -/
 lemma setOf_weightedAbelJacobiDivisorClass_one_effectiveDivisorOfDegree_eq
     (h : S.IsUnweightedDegreeZero) (x₀ : X) (D : EffectiveDivisorOfDegree X d) :
     {E : EffectiveDivisorOfDegree X d |
@@ -108,8 +112,9 @@ lemma weightedAbelJacobiDivisorClass_one_ofSym_eq_iff_mem_completeLinearSystem
   S.weightedAbelJacobiDivisorClass_one_effectiveDivisorOfDegree_eq_iff_mem_completeLinearSystem
     h x₀ (EffectiveDivisorOfDegree.ofSym s) (EffectiveDivisorOfDegree.ofSym t)
 
-/-- As a set of symmetric-power points, the Abel-Jacobi fiber through `s` is the preimage of the
-complete linear system `|ofSym s|`. -/
+/-- As a set of symmetric-power points, the Abel-Jacobi fiber through {lean}`s` is the preimage of
+the complete linear system $`|D|` with $`D` =
+{lean}`(EffectiveDivisorOfDegree.ofSym s : WeilDivisor X)`. -/
 lemma setOf_weightedAbelJacobiDivisorClass_one_ofSym_eq
     (h : S.IsUnweightedDegreeZero) (x₀ : X) (s : Sym X d) : {t : Sym X d |
         S.weightedAbelJacobiDivisorClass (fun _ : X => (1 : ℤ)) h (x₀ := x₀) rfl

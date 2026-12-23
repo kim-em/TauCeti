@@ -17,39 +17,45 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 import TauCeti.AlgebraicGeometry.Modules.Sections
 import TauCeti.AlgebraicGeometry.Modules.Stalk
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full-rank trivial subsheaves of twisted vector bundles on curves
 
-Let `X` be an integral Noetherian scheme all of whose points have codimension at most one, for
-instance a proper integral curve over a field, possibly singular, and let `E` be a vector bundle of
-constant rank `r` on `X`. This file shows that after twisting by a suitable line bundle `L`, the
-bundle `E ⊗ L` contains the trivial bundle `𝒪_X^r` with a quotient supported on finitely many
-points (`FiniteLocallyFreeSheaf.FixedRank.exists_mono_free_twist_finite_support`).
+Let $`X` be an integral Noetherian scheme all of whose points have codimension at most one, for
+instance a proper integral curve over a field, possibly singular, and let $`E` be a vector bundle of
+constant rank $`r` on $`X`. This file shows that after twisting by a suitable line bundle $`L`, the
+bundle $`E \otimes L` contains the trivial bundle $`\mathcal{O}_X^r` with a quotient supported on
+finitely many points
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.exists_mono_free_twist_finite_support)}`FiniteLocallyFreeSheaf.FixedRank.exists_mono_free_twist_finite_support`).
 
-Near the generic point, `E` has a local frame `t₁, …, t_r` over some open `V`
-(`FiniteLocallyFreeSheaf.exists_bijective_linearCombination`). Choose an effective Cartier divisor
-`D` whose canonical section `s` vanishes nowhere on an open `X_s ⊆ V` containing the generic point
-(`Scheme.CartierDivisor.exists_isEffective_nonvanishingLocus_le`). For `n` large, every
-`t_k ⊗ sⁿ` extends from `X_s` to a global section of `E ⊗ 𝒪_X(D)ⁿ` (Hartshorne, Lemma II.5.14),
-and these global sections define a morphism `𝒪_X^r ⟶ E ⊗ 𝒪_X(D)ⁿ` which is an isomorphism over
-`X_s`. It is therefore injective, as the sections of `𝒪_X^r` over a nonempty open are determined
-by their restrictions to `X_s`, and its cokernel vanishes at the generic point, hence has finite
-support on a scheme of dimension at most one.
+Near the generic point, $`E` has a local frame $`t_1, \ldots, t_r` over some open $`V`
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exists_bijective_linearCombination)}`FiniteLocallyFreeSheaf.exists_bijective_linearCombination`).
+Choose an effective Cartier divisor $`D` whose canonical section $`s` vanishes nowhere on an open
+$`X_s \subseteq V` containing the generic point
+({name (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_isEffective_nonvanishingLocus_le)}`Scheme.CartierDivisor.exists_isEffective_nonvanishingLocus_le`).
+For $`n` large, every $`t_k \otimes s^n` extends from $`X_s` to a global section of
+$`E \otimes \mathcal{O}_X(D)^n` (Hartshorne, Lemma II.5.14), and these global sections define a
+morphism $`\mathcal{O}_X^r \longrightarrow E \otimes \mathcal{O}_X(D)^n` which is an isomorphism
+over $`X_s`. It is therefore injective, as the sections of $`\mathcal{O}_X^r` over a nonempty open
+are determined by their restrictions to $`X_s`, and its cokernel vanishes at the generic point,
+hence has finite support on a scheme of dimension at most one.
 
 Comparing a vector bundle with a trivial one by such a modification reduces statements about the
 degree of vector bundles on curves to the trivial bundle, line bundles and finitely supported
 sheaves, as for the degree of a tensor product,
-`FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree_tensor_of_isCurveOver`.
+{name (scope := "TauCeti.AlgebraicGeometry.VectorBundle.Degree")}`FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree_tensor_of_isCurveOver`.
 
 ## Main results
 
-* `FiniteLocallyFreeSheaf.FixedRank.exists_mono_free_twist_finite_support`: some twist `E ⊗ L`
-  contains `𝒪_X^r` with finitely supported quotient.
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.exists_mono_free_twist_finite_support)}`FiniteLocallyFreeSheaf.FixedRank.exists_mono_free_twist_finite_support`:
+  some twist $`E \otimes L` contains $`\mathcal{O}_X^r` with finitely supported quotient.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Lemma II.5.14.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Lemma II.5.14.
 * [The Stacks Project, Section 33.44, Degrees on curves](https://stacks.math.columbia.edu/tag/0AYQ),
   Lemma 0AYX, the degree of a tensor product of vector bundles, which this comparison serves.
 -/
@@ -70,10 +76,11 @@ open _root_.AlgebraicGeometry
 
 variable {X : Scheme.{u}}
 
-/-- Let `t` be a local frame of `F` over `V`, `s` a global section of an invertible sheaf `L` whose
-nonvanishing locus `X_s` lies in `V`, and `t'` global sections of `F ⊗ Lⁿ` restricting to
-`t k ⊗ sⁿ` on `X_s`. Then the morphism `𝒪_X^ι ⟶ F ⊗ Lⁿ` defined by `t'` is bijective on sections
-over every open contained in `X_s`. -/
+/-- Let {lean}`t` be a local frame of {lean}`F` over {lean}`V`, {lean}`s` a global section of an
+invertible sheaf {lean}`L` whose nonvanishing locus $`X_s` lies in {lean}`V`, and {lean}`t'` global
+sections of $`F \otimes L^n` restricting to $`t k \otimes s^n` on $`X_s`. Then the morphism
+$`\mathcal{O}_X^{\iota} \longrightarrow F \otimes L^n` defined by {lean}`t'` is bijective on
+sections over every open contained in $`X_s`. -/
 private lemma bijective_app_freeHomEquiv_symm {F L : X.Modules}
     [SheafOfModules.isInvertible X L] {ι : Type u} [Fintype ι] {V : X.Opens} (s : Γ(L, ⊤))
     (j : L.nonvanishingLocus s ⟶ V) (t : ι → Γ(F, V))
@@ -126,12 +133,12 @@ namespace FiniteLocallyFreeSheaf.FixedRank
 
 variable [IsIntegral X] [IsNoetherian X] {r : ℕ}
 
-/-- **Vector bundles on curves contain twisted trivial bundles of full rank.** Let `X` be an
+/-- *Vector bundles on curves contain twisted trivial bundles of full rank.* Let {lean}`X` be an
 integral Noetherian scheme all of whose points have codimension at most one, for instance a proper
-integral curve over a field, possibly singular, and let `E` be a vector bundle of constant rank
-`r`. Then for some line bundle `L` there is a monomorphism `𝒪_X^r ⟶ E ⊗ L` whose cokernel is
-supported on finitely many points. Equivalently, `E` contains `(L⁻¹)^{⊕r}` with finitely supported
-quotient. -/
+integral curve over a field, possibly singular, and let {lean}`E` be a vector bundle of constant
+rank {lean}`r`. Then for some line bundle $`L` there is a monomorphism
+$`\mathcal{O}_X^r \longrightarrow E \otimes L` whose cokernel is supported on finitely many points.
+Equivalently, {lean}`E` contains $`(L^{-1})^{\oplus r}` with finitely supported quotient. -/
 theorem exists_mono_free_twist_finite_support (hX : ∀ x : X, Order.coheight x ≤ 1)
     (E : FixedRank X r) :
     ∃ (L : InvertibleSheaf X) (φ : (free X r).obj.obj ⟶ (E.twist L).obj.obj), Mono φ ∧

@@ -6,16 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Sites.Proetale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about the small pro-étale site
 
-Facts about the objects of Mathlib's small pro-étale site `X.ProEt` of weakly étale `X`-schemes.
+Facts about the objects of Mathlib's small pro-étale site
+{lean}`fun X : AlgebraicGeometry.Scheme => X.ProEt` of weakly étale $`X`-schemes.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.isEmpty_proEt_left`: a weakly étale scheme over an empty scheme is
-  empty, as Tau Ceti's `AlgebraicGeometry.Scheme.isEmpty_etale_left` says for étale schemes.
+* {forward}`AlgebraicGeometry.Scheme.isEmpty_proEt_left`: a weakly étale scheme over an empty scheme
+  is empty, as Tau Ceti's
+  {name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic")}`AlgebraicGeometry.Scheme.isEmpty_etale_left`
+  says for étale schemes.
 -/
 
 public section

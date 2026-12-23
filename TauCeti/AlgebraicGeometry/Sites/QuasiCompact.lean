@@ -6,20 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Sites.QuasiCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-compact cover pullback lemmas
 
-This file complements `Mathlib.AlgebraicGeometry.Sites.QuasiCompact` by showing that pulling back
-a cover with affine components over an affine target preserves affineness of components along a
-morphism from an affine scheme (`Cover.isAffine_pullback₂`) and yields quasi-compact covering
-morphisms along any morphism (`Cover.quasiCompact_pullback₂`).
+This file complements {module}`Mathlib.AlgebraicGeometry.Sites.QuasiCompact` by showing that pulling
+back a cover with affine components over an affine target preserves affineness of components along a
+morphism from an affine scheme
+({forward (full := AlgebraicGeometry.Scheme.Cover.isAffine_pullback₂)}`Cover.isAffine_pullback₂`)
+and yields quasi-compact covering morphisms along any morphism
+({forward (full := AlgebraicGeometry.Scheme.Cover.quasiCompact_pullback₂)}`Cover.quasiCompact_pullback₂`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Cover.isAffine_pullback₂`: pulling back a cover with affine components
-  over an affine target along a morphism from an affine scheme preserves affineness of components.
-* `AlgebraicGeometry.Scheme.Cover.quasiCompact_pullback₂`: pulling back a cover with affine
+* {forward}`AlgebraicGeometry.Scheme.Cover.isAffine_pullback₂`: pulling back a cover with affine
+  components over an affine target along a morphism from an affine scheme preserves affineness of
+  components.
+* {forward}`AlgebraicGeometry.Scheme.Cover.quasiCompact_pullback₂`: pulling back a cover with affine
   components over an affine target along any morphism yields quasi-compact covering morphisms.
 -/
 

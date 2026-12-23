@@ -11,86 +11,93 @@ public import Mathlib.RingTheory.DedekindDomain.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible components and multiplicities of the special fibre
 
-Let `R` be a local ring of Krull dimension at most one (`Ring.DimensionLEOne R`), for instance a
-discrete valuation ring, and let `X → Spec R` be a scheme over `R`. The special fibre of `X` is
-the fibre over the closed point of `Spec R`. For a nonzero element `π` of the maximal ideal of
-`R`, for instance a uniformizer, the special fibre is the zero locus of the pullback of `π` to
-`X`: a point of `X` lies over the closed point exactly when `π` vanishes there, because the only
-prime of `R` containing `π` is the maximal ideal.
+Let $`R` be a local ring of Krull dimension at most one ({name}`Ring.DimensionLEOne` $`R`), for
+instance a discrete valuation ring, and let $`X \to \operatorname{Spec} R` be a scheme over $`R`.
+The special fibre of $`X` is the fibre over the closed point of $`\operatorname{Spec} R`. For a
+nonzero element $`\pi` of the maximal ideal of $`R`, for instance a uniformizer, the special fibre
+is the zero locus of the pullback of $`\pi` to $`X`: a point of $`X` lies over the closed point
+exactly when $`\pi` vanishes there, because the only prime of $`R` containing $`\pi` is the maximal
+ideal.
 
-When `X` is integral and locally Noetherian and its generic point lies over the generic point of
-`Spec R`, as it does when `X → Spec R` is flat, the results of
-`TauCeti.AlgebraicGeometry.Scheme.ZeroLocusComponents` describe the special fibre: its
-irreducible components are the closures of the codimension-one points of `X` lying over the closed
-point, every point of the special fibre lies on such a component, and, for `X` Noetherian, there
-are finitely many components. The divisor of the pullback of `π` is an effective Weil divisor on
-`X` supported exactly on these components, so that
+When $`X` is integral and locally Noetherian and its generic point lies over the generic point of
+$`\operatorname{Spec} R`, as it does when $`X \to \operatorname{Spec} R` is flat, the results of
+{module}`TauCeti.AlgebraicGeometry.Scheme.ZeroLocusComponents` describe the special fibre: its
+irreducible components are the closures of the codimension-one points of $`X` lying over the closed
+point, every point of the special fibre lies on such a component, and, for $`X` Noetherian, there
+are finitely many components. The divisor of the pullback of $`\pi` is an effective Weil divisor on
+$`X` supported exactly on these components, so that
 
-`div_X(π) = ∑ᵢ mᵢ [Cᵢ]`, with `mᵢ = ord_{Cᵢ}(π) > 0`
+$`\operatorname{div}_X(\pi) = \sum_i m_i [C_i]`, with $`m_i = \operatorname{ord}_{C_i}(\pi) > 0`
 
-the coefficient of the component `Cᵢ` in the divisor of `π`. When `R` is a discrete valuation
-ring and `π` is a uniformizer, this divisor is the special fibre `X_s` and `mᵢ` is the
-multiplicity of `Cᵢ` in `X_s`; these multiplicities and the finite component set are the first
-invariants of the numerical type of a regular model of a curve over a discrete valuation ring.
-For a general nonzero `π` in the maximal ideal the coefficients depend on `π`: replacing `π` by
-`π ^ 2` doubles them.
+the coefficient of the component $`C_i` in the divisor of $`\pi`. When $`R` is a discrete valuation
+ring and $`\pi` is a uniformizer, this divisor is the special fibre $`X_s` and $`m_i` is the
+multiplicity of $`C_i` in $`X_s`; these multiplicities and the finite component set are the first
+invariants of the numerical type of a regular model of a curve over a discrete valuation ring. For a
+general nonzero $`\pi` in the maximal ideal the coefficients depend on $`\pi`: replacing $`\pi` by
+$`\pi^2` doubles them.
 
-The statements are phrased for an explicit structure morphism `toBase : X ⟶ Spec R` rather than
-for a bundled model, so that they apply to the total space `M.total` of any
-`TauCeti.Model` through `M.toBase`, whose flatness is an instance. For a discrete valuation
-ring the hypothesis `maximalIdeal R ≠ ⊥` is `IsDiscreteValuationRing.not_a_field R`, and the
-dimension hypothesis is the instance `Ring.DimensionLEOne.principal_ideal_ring`. The results about
-`toBase` are stated in the namespace `AlgebraicGeometry.Scheme.Hom`, so they are available by dot
-notation on the structure morphism.
+The statements are phrased for an explicit structure morphism
+$`\operatorname{toBase} \colon X \to \operatorname{Spec} R` rather than for a bundled model, so that
+they apply to the total space $`\operatorname{total}(M)` of any model $`M` through
+$`\operatorname{toBase}(M)`, whose flatness is an instance. For a discrete valuation ring the
+hypothesis $`\operatorname{maximalIdeal}(R) \ne \bot` is {name}`IsDiscreteValuationRing.not_a_field`
+applied to $`R`, and the dimension hypothesis is the instance
+{name}`Ring.DimensionLEOne.principal_ideal_ring`. The results about $`\operatorname{toBase}` are
+stated in the namespace {name}`AlgebraicGeometry.Scheme.Hom`, so they are available by dot notation
+on the structure morphism.
 
 ## Main results
 
-* `TauCeti.range_specialFiberι` and `TauCeti.specialFiberHomeomorph`: the special fibre of a
-  scheme over a local ring is homeomorphic to the preimage of the closed point, and is nonempty
-  whenever `X` is nonempty and universally closed over `R`
-  (`TauCeti.nonempty_specialFiber`, `TauCeti.connectedSpace_specialFiber_iff_isPreconnected`);
-* `TauCeti.ker_specialFiberι_le_vanishingIdeal_iff`: a closed subset lies in the special fibre
-  exactly when its reduced induced closed subscheme is a closed subscheme of the special fibre, as
-  for the closure of a point of the special fibre
-  (`AlgebraicGeometry.Scheme.Hom.ker_specialFiberι_le_vanishingIdeal_closure_singleton`);
-* `AlgebraicGeometry.Scheme.Hom.maximalIdeal_ne_bot_of_base_ne_closedPoint`: a local ring over
-  which some point of a scheme lies away from the closed point is not a field;
-* `AlgebraicGeometry.Scheme.Hom.ne_zero_of_base_ne_closedPoint`: under the same hypothesis, a
-  generator of the maximal ideal is nonzero;
-* `PrimeSpectrum.mem_asIdeal_iff_eq_closedPoint`: in a local ring of dimension at most one, a
-  nonzero element of the maximal ideal lies in a prime exactly when that prime is the maximal
+* {name}`TauCeti.range_specialFiberι` and {forward}`TauCeti.specialFiberHomeomorph`: the special
+  fibre of a scheme over a local ring is homeomorphic to the preimage of the closed point, and is
+  nonempty whenever $`X` is nonempty and universally closed over $`R`
+  ({forward}`TauCeti.nonempty_specialFiber`,
+  {forward}`TauCeti.connectedSpace_specialFiber_iff_isPreconnected`);
+* {forward}`TauCeti.ker_specialFiberι_le_vanishingIdeal_iff`: a closed subset lies in the special
+  fibre exactly when its reduced induced closed subscheme is a closed subscheme of the special
+  fibre, as for the closure of a point of the special fibre
+  ({forward}`AlgebraicGeometry.Scheme.Hom.ker_specialFiberι_le_vanishingIdeal_closure_singleton`);
+* {forward}`AlgebraicGeometry.Scheme.Hom.maximalIdeal_ne_bot_of_base_ne_closedPoint`: a local ring
+  over which some point of a scheme lies away from the closed point is not a field;
+* {forward}`AlgebraicGeometry.Scheme.Hom.ne_zero_of_base_ne_closedPoint`: under the same hypothesis,
+  a generator of the maximal ideal is nonzero;
+* {forward}`PrimeSpectrum.mem_asIdeal_iff_eq_closedPoint`: in a local ring of dimension at most one,
+  a nonzero element of the maximal ideal lies in a prime exactly when that prime is the maximal
   ideal;
-* `AlgebraicGeometry.Scheme.Hom.base_eq_closedPoint_iff_mem_zeroLocus` and
-  `AlgebraicGeometry.Scheme.Hom.preimage_closedPoint_eq_zeroLocus`: the special fibre is the zero
-  locus of the pullback of a nonzero element of the maximal ideal;
-* `AlgebraicGeometry.Scheme.Hom.base_genericPoint_ne_closedPoint`: the generic point of an
-  irreducible scheme flat over `R` does not lie in the special fibre;
-* `AlgebraicGeometry.Scheme.Hom.maximal_base_eq_closedPoint_iff`: the generic points of the
-  irreducible components of the special fibre are the codimension-one points of `X` lying in it;
-* `AlgebraicGeometry.Scheme.Hom.exists_maximal_base_eq_closedPoint_specializes`: every point of
-  the special fibre lies on an irreducible component of it;
-* `AlgebraicGeometry.Scheme.Hom.biUnion_closure_eq_preimage_closedPoint`: the special fibre is
-  the union of its irreducible components;
-* `AlgebraicGeometry.Scheme.Hom.nonempty_setOf_base_eq_closedPoint`: the special fibre of a
+* {forward}`AlgebraicGeometry.Scheme.Hom.base_eq_closedPoint_iff_mem_zeroLocus` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.preimage_closedPoint_eq_zeroLocus`: the special fibre is
+  the zero locus of the pullback of a nonzero element of the maximal ideal;
+* {forward}`AlgebraicGeometry.Scheme.Hom.base_genericPoint_ne_closedPoint`: the generic point of an
+  irreducible scheme flat over $`R` does not lie in the special fibre;
+* {forward}`AlgebraicGeometry.Scheme.Hom.maximal_base_eq_closedPoint_iff`: the generic points of the
+  irreducible components of the special fibre are the codimension-one points of $`X` lying in it;
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_maximal_base_eq_closedPoint_specializes`: every
+  point of the special fibre lies on an irreducible component of it;
+* {forward}`AlgebraicGeometry.Scheme.Hom.biUnion_closure_eq_preimage_closedPoint`: the special fibre
+  is the union of its irreducible components;
+* {forward}`AlgebraicGeometry.Scheme.Hom.nonempty_setOf_base_eq_closedPoint`: the special fibre of a
   universally closed scheme has an irreducible component;
-* `AlgebraicGeometry.Scheme.Hom.finite_setOf_base_eq_closedPoint`: the special fibre of a
+* {forward}`AlgebraicGeometry.Scheme.Hom.finite_setOf_base_eq_closedPoint`: the special fibre of a
   Noetherian integral scheme has finitely many irreducible components;
-* `AlgebraicGeometry.Scheme.Hom.ord_germToFunctionField_appTop_pos_iff`: the order of the
-  pullback of `π` at a codimension-one point is positive exactly when the point lies in the special
-  fibre;
-* `AlgebraicGeometry.Scheme.Hom.mem_support_principalDivisor_appTop`: the divisor of the pullback
-  of `π` is supported exactly on the components of the special fibre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ord_germToFunctionField_appTop_pos_iff`: the order of the
+  pullback of $`\pi` at a codimension-one point is positive exactly when the point lies in the
+  special fibre;
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_support_principalDivisor_appTop`: the divisor of the
+  pullback of $`\pi` is supported exactly on the components of the special fibre.
 
 ## References
 
 * [The Stacks Project, Section 55.9 (Tag 0C5Y)](https://stacks.math.columbia.edu/tag/0C5Y), the
   geometry of a regular model, in particular the description of the special fibre as the divisor of
   a uniformizer.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 8.3, on models of curves and the
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 8.3, on models of curves and the
   multiplicities of the components of their special fibres.
 -/
 
@@ -107,8 +114,9 @@ section LocalRing
 variable (R : Type u) [CommRing R] [IsLocalRing R] {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
 
 variable {R toBase} in
-/-- A closed subset of `X` lies in the special fibre exactly when its vanishing ideal, the ideal
-sheaf of its reduced induced closed subscheme, contains the ideal sheaf of the special fibre. -/
+/-- A closed subset of {lean}`X` lies in the special fibre exactly when its vanishing ideal, the
+ideal sheaf of its reduced induced closed subscheme, contains the ideal sheaf of the special fibre.
+-/
 theorem ker_specialFiberι_le_vanishingIdeal_iff {Z : TopologicalSpace.Closeds X} :
     (specialFiberι R toBase).ker ≤ Scheme.IdealSheafData.vanishingIdeal Z ↔
       (Z : Set X) ⊆ toBase ⁻¹' {closedPoint R} := by
@@ -143,13 +151,14 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.ne_zero_of_base_ne_closedPoint {x : 
     (by rw [hπ, h, Ideal.span_singleton_eq_bot])
 
 /-- The underlying topological space of the special fibre is homeomorphic to the preimage of the
-closed point, compatibly with the inclusion into `X` (`coe_specialFiberHomeomorph_apply`). -/
+closed point, compatibly with the inclusion into {lean}`X`
+({forward}`coe_specialFiberHomeomorph_apply`). -/
 noncomputable def specialFiberHomeomorph :
     (specialFiber R toBase).left ≃ₜ ↥(toBase ⁻¹' {closedPoint R}) :=
   (specialFiberIsoFiberClosedPoint (.of R) toBase).hom.homeomorph.trans
     (toBase.fiberHomeo (closedPoint R))
 
-/-- Under `specialFiberHomeomorph`, inclusion into `X` is `specialFiberι`. -/
+/-- Under {name}`specialFiberHomeomorph`, inclusion into {lean}`X` is {name}`specialFiberι`. -/
 lemma coe_specialFiberHomeomorph_apply (x : (specialFiber R toBase).left) :
     ((specialFiberHomeomorph R toBase x : ↥(toBase ⁻¹' {closedPoint R})) : X) =
       specialFiberι R toBase x := by
@@ -158,7 +167,8 @@ lemma coe_specialFiberHomeomorph_apply (x : (specialFiber R toBase).left) :
   rw [Scheme.Hom.homeomorph_apply, ← Scheme.Hom.comp_apply,
     specialFiberIsoFiberClosedPoint_hom_fiberι]
 
-/-- The special fibre is nonempty if and only if some point of `X` lies over the closed point. -/
+/-- The special fibre is nonempty if and only if some point of {lean}`X` lies over the closed point.
+-/
 theorem nonempty_specialFiber_iff :
     Nonempty (specialFiber R toBase).left ↔ (toBase ⁻¹' {closedPoint R}).Nonempty :=
   (specialFiberHomeomorph R toBase).nonempty_congr.trans Set.nonempty_coe_sort
@@ -223,7 +233,7 @@ theorem _root_.PrimeSpectrum.mem_asIdeal_iff_eq_closedPoint (p : PrimeSpectrum R
 variable {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
 
 /-- A point of a scheme over a local ring of dimension at most one lies over the closed point
-exactly when the pullback of a nonzero element `π` of the maximal ideal vanishes at it. -/
+exactly when the pullback of a nonzero element {lean}`π` of the maximal ideal vanishes at it. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.base_eq_closedPoint_iff_mem_zeroLocus {π : R}
     (hπ : π ∈ maximalIdeal R) (hπ0 : π ≠ 0) (x : X) :
     toBase x = closedPoint R ↔
@@ -281,10 +291,10 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.germToFunctionField_appTop_ne_zero
 
 variable [IsLocallyNoetherian X]
 
-/-- **The irreducible components of the special fibre.** For an integral locally Noetherian scheme
-over a local ring of dimension at most one which is not a field, whose generic point does not lie
-in the special fibre, the generic points of the irreducible components of the special fibre, that
-is, its points maximal for the specialization order, are exactly the codimension-one points of `X`
+/-- *The irreducible components of the special fibre.* For an integral locally Noetherian scheme
+over a local ring of dimension at most one which is not a field, whose generic point does not lie in
+the special fibre, the generic points of the irreducible components of the special fibre, that is,
+its points maximal for the specialization order, are exactly the codimension-one points of {lean}`X`
 lying in the special fibre. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.maximal_base_eq_closedPoint_iff
     (hR : maximalIdeal R ≠ ⊥) (hη : toBase (genericPoint X) ≠ closedPoint R) {x : X} :
@@ -304,10 +314,10 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.exists_maximal_base_eq_closedPoint_s
   simp only [toBase.base_eq_closedPoint_iff_mem_zeroLocus hπ hπ0] at hx ⊢
   exact Scheme.exists_maximal_mem_zeroLocus_specializes hx
 
-/-- **The special fibre is the union of its irreducible components.** For an integral locally
+/-- *The special fibre is the union of its irreducible components.* For an integral locally
 Noetherian scheme over a local ring of dimension at most one, whose generic point does not lie in
 the special fibre, the special fibre is the union of the closures of the codimension-one points of
-`X` lying in it. -/
+{lean}`X` lying in it. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.biUnion_closure_eq_preimage_closedPoint
     (hη : toBase (genericPoint X) ≠ closedPoint R) :
     ⋃ η ∈ {η : CodimensionOnePoint X | toBase η = closedPoint R}, closure {(η : X)} =
@@ -320,10 +330,11 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.biUnion_closure_eq_preimage_closedPo
   obtain ⟨hy', hcod⟩ := (toBase.maximal_base_eq_closedPoint_iff hR hη).mp hy
   exact Set.mem_biUnion (x := ⟨y, hcod⟩) hy' (specializes_iff_mem_closure.mp hyx)
 
-/-- **The special fibre has an irreducible component.** For an integral locally Noetherian scheme
+/-- *The special fibre has an irreducible component.* For an integral locally Noetherian scheme
 universally closed over a local ring of dimension at most one, whose generic point does not lie in
-the special fibre, some codimension-one point of `X` lies in the special fibre: the image of `X`
-is closed and contains a point of `Spec R`, hence contains the closed point. -/
+the special fibre, some codimension-one point of {lean}`X` lies in the special fibre: the image of
+{lean}`X` is closed and contains a point of $`\operatorname{Spec} R`, hence contains the closed
+point. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.nonempty_setOf_base_eq_closedPoint
     [UniversallyClosed toBase] (hη : toBase (genericPoint X) ≠ closedPoint R) :
     {η : CodimensionOnePoint X | toBase η = closedPoint R}.Nonempty := by
@@ -332,11 +343,11 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.nonempty_setOf_base_eq_closedPoint
   obtain ⟨η, hη', -⟩ := Set.mem_iUnion₂.mp hx'
   exact ⟨η, hη'⟩
 
-/-- At a codimension-one point of `X`, the order of vanishing of the pullback of a nonzero
-element `π` of the maximal ideal is positive exactly when the point lies in the special fibre.
-This order is the coefficient of the corresponding component of the special fibre in the divisor
-of the pullback of `π`; when `R` is a discrete valuation ring and `π` is a uniformizer, it is the
-multiplicity of that component in the special fibre. -/
+/-- At a codimension-one point of {lean}`X`, the order of vanishing of the pullback of a nonzero
+element {lean}`π` of the maximal ideal is positive exactly when the point lies in the special fibre.
+This order is the coefficient of the corresponding component of the special fibre in the divisor of
+the pullback of {lean}`π`; when {lean}`R` is a discrete valuation ring and {lean}`π` is a
+uniformizer, it is the multiplicity of that component in the special fibre. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.ord_germToFunctionField_appTop_pos_iff
     (hη : toBase (genericPoint X) ≠ closedPoint R) {π : R} (hπ : π ∈ maximalIdeal R) (hπ0 : π ≠ 0)
     {x : X} (hx : coheight x = 1) :
@@ -354,7 +365,7 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] [Ring.DimensionLEOne R]
 
 /-- The special fibre of a Noetherian integral scheme over a local ring of dimension at most one
 which is not a field, whose generic point does not lie in the special fibre, has finitely many
-irreducible components: only finitely many codimension-one points of `X` lie in it. -/
+irreducible components: only finitely many codimension-one points of {lean}`X` lie in it. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.finite_setOf_base_eq_closedPoint
     (hR : maximalIdeal R ≠ ⊥) (hη : toBase (genericPoint X) ≠ closedPoint R) :
     {x : CodimensionOnePoint X | toBase x = closedPoint R}.Finite := by
@@ -362,13 +373,13 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.finite_setOf_base_eq_closedPoint
   simp only [toBase.base_eq_closedPoint_iff_mem_zeroLocus hπ hπ0]
   exact SchemeWeilDivisor.finite_setOf_mem_zeroLocus (toBase.appTop_ΓSpecIso_inv_ne_zero hη hπ hπ0)
 
-/-- **The divisor of a uniformizer is supported on the special fibre.** The principal divisor of
-the pullback of a nonzero element `π` of the maximal ideal is supported exactly on the
+/-- *The divisor of a uniformizer is supported on the special fibre.* The principal divisor of the
+pullback of a nonzero element {lean}`π` of the maximal ideal is supported exactly on the
 codimension-one points of the special fibre, the generic points of its irreducible components.
-Together with `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalDivisor_ofMul_mk0_nonneg`
-this is the decomposition `div_X(π) = ∑ᵢ mᵢ [Cᵢ]` with positive coefficients `mᵢ`; when `R` is a
-discrete valuation ring and `π` is a uniformizer, these are the multiplicities of the components
-of the special fibre. -/
+Together with {name}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalDivisor_ofMul_mk0_nonneg`
+this is the decomposition $`\operatorname{div}_X(\pi) = \sum_i m_i [C_i]` with positive coefficients
+$`m_i`; when {lean}`R` is a discrete valuation ring and {lean}`π` is a uniformizer, these are the
+multiplicities of the components of the special fibre. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.mem_support_principalDivisor_appTop
     (hη : toBase (genericPoint X) ≠ closedPoint R) {π : R} (hπ : π ∈ maximalIdeal R) (hπ0 : π ≠ 0)
     (x : CodimensionOnePoint X) :

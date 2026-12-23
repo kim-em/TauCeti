@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting the divisor class group along the degree at a rational point
@@ -14,28 +17,38 @@ import Mathlib.Tactic.Abel
 This file records the structural consequence of having a weight-one base point for the abstract
 divisor class group of an order system.
 
-For an `OrderSystem S` on a type of points `X` whose principal divisors have weighted degree
-zero, `WeilDivisor.Principal` builds the descended weighted degree `weightedDegreeClass` on the
-class group `Cl(X)` and its kernel `picZero`, the abstract `Pic⁰`. Here we add the missing
-structural fact: a base point `x₀` with weight `w x₀ = 1` (the residue-field degree of a
-`k`-rational point is `1`) makes the descended weighted degree map split.
+For an {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`OrderSystem S` on a
+type of points $`X` whose principal divisors have weighted degree zero, the principal-divisor file
+of the Weil divisor development builds the descended weighted degree
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedDegreeClass)}`weightedDegreeClass`
+on the class group $`\operatorname{Cl}(X)` and its kernel
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.picZero)}`picZero`, the abstract
+$`\operatorname{Pic}^0`. Here we add the missing structural fact: a base point $`x_0` with weight
+$`w x_0 = 1` (the residue-field degree of a $`k`-rational point is $`1`) makes the descended
+weighted degree map split.
 
-Concretely the class `[x₀]` provides a degree-one element, so `n ↦ n • [x₀]` is a group-theoretic
-section `degreeSection` of `weightedDegreeClass w h`. The descended weighted degree map is
-therefore surjective, and the class group decomposes as the internal direct sum of `picZero` and
-the line spanned by `[x₀]`:
+Concretely the class $`[x_0]` provides a degree-one element, so $`n \mapsto n \cdot [x_0]` is a
+group-theoretic section
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.degreeSection)}`degreeSection`
+of $`\operatorname{weightedDegreeClass}(w, h)`. The descended weighted degree map is therefore
+surjective, and the class group decomposes as the internal direct sum of
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.picZero)}`picZero` and the line
+spanned by $`[x_0]`:
 
-`Cl(X) ≃+ picZero × ℤ`.
+$`\operatorname{Cl}(X) \simeq_{+} \operatorname{picZero} \times \mathbb{Z}`.
 
-This is the abstract shadow of the geometric statement that, once a `k`-rational point is chosen,
-the full Picard group `Pic(X)` of a smooth proper curve splits as `Pic⁰(X) ⊕ ℤ` by the degree.
-Without a rational point the weighted degree map need not be surjective (its image is `d·ℤ`
-for the index `d` of the residue degrees), so the weight-one hypothesis is essential and the
-construction is non-vacuous.
+This is the abstract shadow of the geometric statement that, once a $`k`-rational point is chosen,
+the full Picard group $`\operatorname{Pic}(X)` of a smooth proper curve splits as
+$`\operatorname{Pic}^0(X) \oplus \mathbb{Z}` by the degree. Without a rational point the weighted
+degree map need not be surjective (its image is $`d\cdot\mathbb{Z}` for the index $`d` of the
+residue degrees), so the weight-one hypothesis is essential and the construction is non-vacuous.
 
-This file exhibits `Cl(X)` as an extension of `ℤ` by `Pic⁰` that the rational point splits. It
-reuses Tau Ceti's `WeilDivisor` and `OrderSystem` API and Mathlib's `zmultiplesHom` and
-`AddMonoidHom`/`AddEquiv` machinery; no external mathematics is vendored.
+This file exhibits $`\operatorname{Cl}(X)` as an extension of $`\mathbb{Z}` by
+$`\operatorname{Pic}^0` that the rational point splits. It reuses Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`WeilDivisor` and
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`OrderSystem` API and
+Mathlib's {name}`zmultiplesHom` and {name}`AddMonoidHom`/{name}`AddEquiv` machinery; no external
+mathematics is vendored.
 -/
 
 @[expose] public section
@@ -50,11 +63,11 @@ namespace OrderSystem
 
 variable {X G : Type*} [AddCommGroup G] (S : OrderSystem X G)
 
-/-! ### The degree section at a base point -/
+/-! ## The degree section at a base point -/
 
-/-- The homomorphism `n ↦ n • [x₀]`, sending an integer `n` to the class of `n` copies of
-the base point `x₀`. When `w x₀ = 1`, it is a right inverse of `weightedDegreeClass`,
-splitting the degree map. -/
+/-- The homomorphism $`n \mapsto n \cdot [x_0]`, sending an integer $`n` to the class of $`n` copies
+of the base point {lean}`x₀`. When $`w x_0 = 1`, it is a right inverse of
+{name}`weightedDegreeClass`, splitting the degree map. -/
 noncomputable def degreeSection (x₀ : X) : ℤ →+ S.ClassGroup :=
   zmultiplesHom S.ClassGroup (S.divisorClass (ofPoint x₀))
 
@@ -72,15 +85,16 @@ lemma weightedDegreeClass_divisorClass_ofPoint (w : X → ℤ) (h : S.IsWeighted
     (x₀ : X) : weightedDegreeClass w h (S.divisorClass (ofPoint x₀)) = w x₀ := by
   rw [weightedDegreeClass_divisorClass, weightedDegree_ofPoint]
 
-/-- The descended weighted degree of the degree section at `n` is `n * w x₀`. -/
+/-- The descended weighted degree of the degree section at {lean}`n` is {lean}`n * w x₀`. -/
 lemma weightedDegreeClass_degreeSection (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     (x₀ : X) (n : ℤ) :
     weightedDegreeClass w h (S.degreeSection x₀ n) = n * w x₀ := by
   rw [degreeSection_apply, map_zsmul, weightedDegreeClass_divisorClass_ofPoint, zsmul_eq_mul,
     Int.cast_id]
 
-/-- With a weight-one base point, the degree section is a right inverse of the descended
-weighted degree: `weightedDegreeClass ∘ degreeSection = id`. -/
+/-- With a weight-one base point, the degree section is a right inverse of the descended weighted
+degree:
+$`\operatorname{weightedDegreeClass} \circ \operatorname{degreeSection} = \operatorname{id}`. -/
 lemma weightedDegreeClass_comp_degreeSection (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     {x₀ : X} (hx₀ : w x₀ = 1) :
     (weightedDegreeClass w h).comp (S.degreeSection x₀) = AddMonoidHom.id ℤ :=
@@ -91,7 +105,7 @@ lemma weightedDegreeClass_degreeSection_of_weight_one (w : X → ℤ)
     weightedDegreeClass w h (S.degreeSection x₀ n) = n := by
   rw [weightedDegreeClass_degreeSection, hx₀, mul_one]
 
-/-- With a weight-one base point, the descended weighted degree is surjective onto `ℤ`. -/
+/-- With a weight-one base point, the descended weighted degree is surjective onto $`\mathbb{Z}`. -/
 lemma weightedDegreeClass_surjective (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     {x₀ : X} (hx₀ : w x₀ = 1) : Function.Surjective (weightedDegreeClass w h) :=
   Function.RightInverse.surjective fun n =>
@@ -106,8 +120,9 @@ lemma degreeSection_injective (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
 /-! ### The product decomposition -/
 
 /-- The degree-correction homomorphism
-`c ↦ c - (weightedDegreeClass w h c) • [x₀]`. With a weight-one base point its image lands in
-`picZero`, and together with `degreeSection` it splits the class group as `picZero × ℤ`. -/
+$`c \mapsto c - \operatorname{weightedDegreeClass}(w, h, c) \cdot [x_0]`. With a weight-one base
+point its image lands in {name}`picZero`, and together with {name}`degreeSection` it splits the
+class group as {lean}`picZero w h × ℤ`. -/
 noncomputable def degreeCorrection (w : X → ℤ) (h : S.IsWeightedDegreeZero w) (x₀ : X) :
     S.ClassGroup →+ S.ClassGroup :=
   AddMonoidHom.id S.ClassGroup - (S.degreeSection x₀).comp (weightedDegreeClass w h)
@@ -129,8 +144,8 @@ lemma degreeCorrection_change_base (w : X → ℤ) (h : S.IsWeightedDegreeZero w
   rw [degreeCorrection_apply, degreeCorrection_apply, pointDifference, map_sub, zsmul_sub]
   abel_nf
 
-/-- The degree correction lands in `picZero`: the degree-corrected class has weighted degree zero,
-provided the base point has weight one. -/
+/-- The degree correction lands in {name}`picZero`: the degree-corrected class has weighted degree
+zero, provided the base point has weight one. -/
 lemma degreeCorrection_mem_picZero (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     {x₀ : X} (hx₀ : w x₀ = 1) (c : S.ClassGroup) :
     S.degreeCorrection w h x₀ c ∈ picZero w h := by
@@ -145,13 +160,13 @@ lemma degreeCorrection_divisorClass (w : X → ℤ) (h : S.IsWeightedDegreeZero 
       S.divisorClass (D - weightedDegree w D • ofPoint x₀) := by
   rw [degreeCorrection_apply, weightedDegreeClass_divisorClass, map_sub, map_zsmul]
 
-/-- A class already in `picZero` is unchanged by degree correction. -/
+/-- A class already in {name}`picZero` is unchanged by degree correction. -/
 lemma degreeCorrection_eq_self_of_mem_picZero (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     (x₀ : X) {c : S.ClassGroup} (hc : c ∈ picZero w h) :
     S.degreeCorrection w h x₀ c = c := by
   rw [degreeCorrection_apply, (mem_picZero w h).mp hc, zero_zsmul, sub_zero]
 
-/-- The degree correction of a coerced `picZero` class is the same class in the ambient class
+/-- The degree correction of a coerced {name}`picZero` class is the same class in the ambient class
 group. -/
 lemma degreeCorrection_coe_picZero (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     (x₀ : X) (p : picZero w h) :
@@ -159,11 +174,11 @@ lemma degreeCorrection_coe_picZero (w : X → ℤ) (h : S.IsWeightedDegreeZero w
   S.degreeCorrection_eq_self_of_mem_picZero w h x₀ p.property
 
 /-- The forward map
-`c ↦ (c - (weightedDegreeClass w h c) • [x₀], weightedDegreeClass w h c)` of the degree splitting
-at a weight-one base point `x₀`: the first component is the weighted-degree-corrected class,
-which lands in `picZero`, and the second is the descended weighted degree. Together with
-`degreeSplitInverse` this assembles the product decomposition
-`classGroupAddEquivPicZeroProdInt`. -/
+$`c \mapsto (c - \operatorname{weightedDegreeClass}(w, h, c) \cdot [x_0], \operatorname{weightedDegreeClass}(w, h, c))`
+of the degree splitting at a weight-one base point {lean}`x₀`: the first component is the
+weighted-degree-corrected class, which lands in {name}`picZero`, and the second is the descended
+weighted degree. Together with {forward}`degreeSplitInverse` this assembles the product
+decomposition {forward}`classGroupAddEquivPicZeroProdInt`. -/
 noncomputable def degreeSplitForward (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     {x₀ : X} (hx₀ : w x₀ = 1) : S.ClassGroup →+ picZero w h × ℤ :=
   ((S.degreeCorrection w h x₀).codRestrict (picZero w h)
@@ -177,8 +192,8 @@ private lemma degreeSplitForward_apply (w : X → ℤ) (h : S.IsWeightedDegreeZe
         weightedDegreeClass w h c) :=
   rfl
 
-/-- The inverse map `(p, n) ↦ p + n • [x₀]` of the degree splitting at a base point `x₀`:
-add `n` copies of the base-point class to a class of weighted degree zero. -/
+/-- The inverse map $`(p, n) \mapsto p + n \cdot [x_0]` of the degree splitting at a base point
+{lean}`x₀`: add $`n` copies of the base-point class to a class of weighted degree zero. -/
 noncomputable def degreeSplitInverse (w : X → ℤ) (h : S.IsWeightedDegreeZero w) (x₀ : X) :
     picZero w h × ℤ →+ S.ClassGroup :=
   (picZero w h).subtype.comp (AddMonoidHom.fst (picZero w h) ℤ) +
@@ -215,13 +230,15 @@ private lemma degreeSplitForward_degreeSplitInverse (w : X → ℤ) (h : S.IsWei
     change weightedDegreeClass w h (S.degreeSplitInverse w h x₀ (p, n)) = n
     exact key
 
-/-- The class group of an order system with weighted-degree-zero principal divisors and a
-weight-one base point splits as the direct product of the abstract `Pic⁰` and `ℤ`.
+/-- The class group of an order system with weighted-degree-zero principal divisors and a weight-one
+base point splits as the direct product of the abstract $`\operatorname{Pic}^0` and $`\mathbb{Z}`.
 
-The forward map sends a class `c` to its weighted-degree-corrected part
-`c - (weightedDegreeClass w h c) • [x₀]` in `picZero` together with
-`weightedDegreeClass w h c`; the inverse sends `(p, n)` to `p + n • [x₀]`. This is the abstract
-form of the splitting `Pic(X) ≃ Pic⁰(X) ⊕ ℤ` of a smooth proper curve with a rational point. -/
+The forward map sends a class $`c` to its weighted-degree-corrected part
+$`c - (\operatorname{weightedDegreeClass}(w, h, c)) \cdot [x_0]` in {name}`picZero` together with
+$`\operatorname{weightedDegreeClass}(w, h, c)`; the inverse sends $`(p, n)` to $`p + n \cdot [x_0]`.
+This is the abstract form of the splitting
+$`\operatorname{Pic}(X) \simeq \operatorname{Pic}^0(X) \oplus \mathbb{Z}` of a smooth proper curve
+with a rational point. -/
 noncomputable def classGroupAddEquivPicZeroProdInt (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     {x₀ : X} (hx₀ : w x₀ = 1) :
     S.ClassGroup ≃+ picZero w h × ℤ :=
@@ -246,8 +263,9 @@ lemma classGroupAddEquivPicZeroProdInt_symm_apply (w : X → ℤ) (h : S.IsWeigh
       (p : S.ClassGroup) + n • S.divisorClass (ofPoint x₀) :=
   S.degreeSplitInverse_apply w h x₀ p n
 
-/-- Under the splitting `Cl(X) ≃+ picZero × ℤ`, a coerced `picZero` class has `Pic⁰` component
-itself and degree component `0`. -/
+/-- Under the splitting $`\operatorname{Cl}(X) \simeq_{+} \operatorname{picZero} \times \mathbb{Z}`,
+a coerced {name}`picZero` class has $`\operatorname{Pic}^0` component itself and degree component
+$`0`. -/
 lemma classGroupAddEquivPicZeroProdInt_coe_picZero (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     {x₀ : X} (hx₀ : w x₀ = 1) (p : picZero w h) :
     S.classGroupAddEquivPicZeroProdInt w h hx₀ (p : S.ClassGroup) = (p, 0) := by

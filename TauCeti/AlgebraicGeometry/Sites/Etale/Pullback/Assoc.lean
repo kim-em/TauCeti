@@ -6,28 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity for inverse image on the small étale site
 
 The composition comparisons of inverse images on small étale sites along arbitrary factorizations,
-`Functor.sheafPullbackComp' (smallEtaleBaseChangeComp f g fg hfg).symm`, satisfy the associativity
-law of a pseudofunctor: for `W --f--> X --g--> Y --k--> Z` and factorizations `fg = f ≫ g`,
-`gk = g ≫ k`, `fgk = fg ≫ k = f ≫ gk`, the two identifications `k⁻¹ ⋙ g⁻¹ ⋙ f⁻¹ ≅ fgk⁻¹` agree.
-It is `Functor.sheafPullbackComp'_assoc` applied to the associativity
-`smallEtaleBaseChangeComp_associativity` of small étale base change. The square comparison
-`smallEtalePullbackSquareIso` of a commutative square is the composite of two such comparisons
-along the common diagonal. Consequently the square comparisons of two commutative squares paste
-to the square comparison of the pasted square.
+{name (full := CategoryTheory.Functor.sheafPullbackComp')}`Functor.sheafPullbackComp'` applied to
+the inverse (symm) of
+{name (full := AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeComp)}`smallEtaleBaseChangeComp` for
+$`f`, $`g`, $`fg` and $`hfg`, satisfy the associativity law of a pseudofunctor: for
+$`W --f-\to X --g-\to Y --k-\to Z` and factorizations $`fg = f \gg g`, $`gk = g \gg k`,
+$`fgk = fg \gg k = f \gg gk`, the two identifications
+$`k^{-1} \ggg g^{-1} \ggg f^{-1} \cong fgk^{-1}` agree. It is
+{name (full := CategoryTheory.Functor.sheafPullbackComp'_assoc)}`Functor.sheafPullbackComp'_assoc`
+applied to the associativity
+{name (full := AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeComp_associativity)}`smallEtaleBaseChangeComp_associativity`
+of small étale base change. The square comparison
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`smallEtalePullbackSquareIso` of a commutative
+square is the composite of two such comparisons along the common diagonal. Consequently the square
+comparisons of two commutative squares paste to the square comparison of the pasted square.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app`: the
+* {forward}`AlgebraicGeometry.Scheme.Hom.sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app`: the
   associativity law, on components.
-* `AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso_eq_sheafPullbackComp'`: the square
-  comparison through the diagonal of the square.
-* `AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso_hom_app_comp`: the square comparison
-  of a pasted square is the pasting of the square comparisons, on components.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso_eq_sheafPullbackComp'`: the
+  square comparison through the diagonal of the square.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso_hom_app_comp`: the square
+  comparison of a pasted square is the pasting of the square comparisons, on components.
 -/
 
 public section
@@ -40,9 +49,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable (A : Type*) [Category* A]
 
-/-- **Associativity of inverse image**, on components. For `W --f--> X --g--> Y --k--> Z` and
-factorizations `fg = f ≫ g`, `gk = g ≫ k` and `fgk = fg ≫ k = f ≫ gk`, the identifications
-`f⁻¹ g⁻¹ k⁻¹ F ≅ fg⁻¹ k⁻¹ F ≅ fgk⁻¹ F` and `f⁻¹ g⁻¹ k⁻¹ F ≅ f⁻¹ gk⁻¹ F ≅ fgk⁻¹ F` agree. -/
+/-- *Associativity of inverse image*, on components. For $`W --f-\to X --g-\to Y --k-\to Z` and
+factorizations $`fg = f \gg g`, $`gk = g \gg k` and $`fgk = fg \gg k = f \gg gk`, the
+identifications $`f^{-1} g^{-1} k^{-1} F \cong fg^{-1} k^{-1} F \cong fgk^{-1} F` and
+$`f^{-1} g^{-1} k^{-1} F \cong f^{-1} gk^{-1} F \cong fgk^{-1} F` agree. -/
 @[reassoc]
 theorem sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app {W X Y Z : Scheme.{u}}
     (f : W ⟶ X) (g : X ⟶ Y) (k : Y ⟶ Z) (fg : W ⟶ Y) (gk : X ⟶ Z) (fgk : W ⟶ Z)
@@ -65,9 +75,9 @@ theorem sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app {W X Y Z : Scheme.
   have := congrArg (fun e ↦ e.hom.app F) hc
   simpa using this
 
-/-- The square comparison `g⁻¹ ⋙ f'⁻¹ ≅ f⁻¹ ⋙ g'⁻¹` of a commutative square `f' ≫ g = g' ≫ f`
-is the composite of the composition comparisons along `f' ≫ g` and along `g' ≫ f`, both onto the
-inverse image along the diagonal `f' ≫ g`. -/
+/-- The square comparison $`g^{-1} \ggg f'^{-1} \cong f^{-1} \ggg g'^{-1}` of a commutative square
+$`f' \gg g = g' \gg f` is the composite of the composition comparisons along $`f' \gg g` and along
+$`g' \gg f`, both onto the inverse image along the diagonal $`f' \gg g`. -/
 theorem smallEtalePullbackSquareIso_eq_sheafPullbackComp' {X Y X' Y' : Scheme.{u}}
     (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
     [(f.smallEtalePushforward A).IsRightAdjoint] [(f'.smallEtalePushforward A).IsRightAdjoint]
@@ -91,10 +101,11 @@ variable {X Y X' Y' X'' Y'' : Scheme.{u}} (p : Y ⟶ X) (p' : Y' ⟶ X') (p'' : 
   (g' : X'' ⟶ X') (h' : Y'' ⟶ Y') (w' : h' ≫ p' = p'' ≫ g')
   (w'' : (h' ≫ h) ≫ p = p'' ≫ (g' ≫ g))
 
-/-- **Pasting the coefficient comparisons.** The comparison `(h ∘ h')⁻¹ p⁻¹ ≅ p''⁻¹ (g ∘ g')⁻¹`
-of the pasted square `(h' ≫ h) ≫ p = p'' ≫ (g' ≫ g)` is `(h ∘ h')⁻¹ ≅ h'⁻¹ h⁻¹`, followed by
-`h'⁻¹` of the comparison of `h ≫ p = p' ≫ g`, the comparison of `h' ≫ p' = p'' ≫ g'`, and
-`p''⁻¹` of `g'⁻¹ g⁻¹ ≅ (g ∘ g')⁻¹`. -/
+/-- *Pasting the coefficient comparisons.* The comparison
+$`(h \circ h')^{-1} p^{-1} \cong p''^{-1} (g \circ g')^{-1}` of the pasted square
+$`(h' \gg h) \gg p = p'' \gg (g' \gg g)` is $`(h \circ h')^{-1} \cong h'^{-1} h^{-1}`, followed by
+$`h'^{-1}` of the comparison of $`h \gg p = p' \gg g`, the comparison of $`h' \gg p' = p'' \gg g'`,
+and $`p''^{-1}` of $`g'^{-1} g^{-1} \cong (g \circ g')^{-1}`. -/
 @[reassoc]
 theorem smallEtalePullbackSquareIso_hom_app_comp
     [(p.smallEtalePushforward A).IsRightAdjoint] [(p'.smallEtalePushforward A).IsRightAdjoint]

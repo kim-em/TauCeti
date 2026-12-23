@@ -8,33 +8,38 @@ module
 public import TauCeti.Algebra.Category.CommAlgCat.Fppf
 public import TauCeti.AlgebraicGeometry.RationalPoint.Image
 import TauCeti.AlgebraicGeometry.Sites.Fppf.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fppf covers of an algebraically closed field
 
-Let `K` be an algebraically closed field. Every fppf covering of `Spec K` has a section: some
-member `Y ⟶ Spec K` of the covering family is nonempty and locally of finite type, so it has a
-closed point, and by the Nullstellensatz that closed point is a `K`-rational point of `Y`. Hence
-the only fppf covering sieve of `Spec K` is the maximal sieve.
+Let $`K` be an algebraically closed field. Every fppf covering of $`\operatorname{Spec} K` has a
+section: some member $`Y \longrightarrow \operatorname{Spec} K` of the covering family is nonempty
+and locally of finite type, so it has a closed point, and by the Nullstellensatz that closed point
+is a $`K`-rational point of $`Y`. Hence the only fppf covering sieve of $`\operatorname{Spec} K` is
+the maximal sieve.
 
-The same holds on the affine fppf site `(CommAlgCat K)ᵒᵖ`, whose object `K` is `Spec K`. In
-particular a section of an fppf sheafification over `K` is already a section of the original
-presheaf, and two sections of the presheaf over `K` are identified by sheafification only if
-they are equal. This identifies the `K`-points of fppf quotient sheaves, such as homogeneous
-spaces of affine groups, with the pointwise quotients.
+The same holds on the affine fppf site $`(\operatorname{CommAlgCat} K)^{\mathrm{op}}`, whose object
+$`K` is $`\operatorname{Spec} K`. In particular a section of an fppf sheafification over $`K` is
+already a section of the original presheaf, and two sections of the presheaf over $`K` are
+identified by sheafification only if they are equal. This identifies the $`K`-points of fppf
+quotient sheaves, such as homogeneous spaces of affine groups, with the pointwise quotients.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.eq_top_of_mem_fppfTopology_of_isAlgClosed`: the only fppf covering
-  sieve of `Spec K` is the maximal sieve.
-* `AlgebraicGeometry.Scheme.eq_top_of_mem_fppfTopology_over_of_isAlgClosed`: the same for a
-  geometric point `Spec K ⟶ S` in the fppf topology on schemes over `S`.
-* `TauCeti.CommAlgCat.eq_top_of_mem_fppfTopology_of_isAlgClosed`: the same statement on the
+* {forward}`AlgebraicGeometry.Scheme.eq_top_of_mem_fppfTopology_of_isAlgClosed`: the only fppf
+  covering sieve of $`\operatorname{Spec} K` is the maximal sieve.
+* {forward}`AlgebraicGeometry.Scheme.eq_top_of_mem_fppfTopology_over_of_isAlgClosed`: the same for a
+  geometric point $`\operatorname{Spec} K \longrightarrow S` in the fppf topology on schemes over
+  $`S`.
+* {forward}`TauCeti.CommAlgCat.eq_top_of_mem_fppfTopology_of_isAlgClosed`: the same statement on the
   affine fppf site.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 5, quotient sheaves of affine groups and
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 5, quotient sheaves of affine groups and
   their rational points.
 -/
 
@@ -48,8 +53,8 @@ namespace AlgebraicGeometry.Scheme
 
 variable (K : Type u) [Field K] [IsAlgClosed K]
 
-/-- **Fppf covers of an algebraically closed field split.** The only fppf covering sieve of
-`Spec K` is the maximal sieve. -/
+/-- *Fppf covers of an algebraically closed field split.* The only fppf covering sieve of
+$`\operatorname{Spec} K` is the maximal sieve. -/
 theorem eq_top_of_mem_fppfTopology_of_isAlgClosed (S : Sieve (Spec (.of K)))
     (hS : S ∈ fppfTopology (Spec (.of K))) : S = ⊤ := by
   rw [Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition] at hS
@@ -64,9 +69,10 @@ theorem eq_top_of_mem_fppfTopology_of_isAlgClosed (S : Sieve (Spec (.of K)))
   rw [← Sieve.id_mem_iff_eq_top, ← hp]
   exact S.downward_closed (hRS Y g hg) p
 
-/-- **Fppf covers of a geometric point split over any base.** For a morphism
-`g : Spec K ⟶ S` from the spectrum of an algebraically closed field, the only covering sieve of
-`g` in the fppf topology on schemes over `S` is the maximal sieve. -/
+/-- *Fppf covers of a geometric point split over any base.* For a morphism
+$`g : \operatorname{Spec} K \longrightarrow S` from the spectrum of an algebraically closed field,
+the only covering sieve of {lean}`g` in the fppf topology on schemes over {lean}`S` is the maximal
+sieve. -/
 theorem eq_top_of_mem_fppfTopology_over_of_isAlgClosed {S : Scheme.{u}} (g : Spec (.of K) ⟶ S)
     (R : Sieve (Over.mk g)) (hR : R ∈ (fppfTopology.over S) (Over.mk g)) : R = ⊤ := by
   rw [GrothendieckTopology.mem_over_iff] at hR
@@ -79,8 +85,8 @@ namespace TauCeti.CommAlgCat
 
 variable (K : Type u) [Field K] [IsAlgClosed K]
 
-/-- **Fppf covers of an algebraically closed field split, affine form.** On the affine fppf
-site over `K`, the only covering sieve of `K` itself is the maximal sieve. -/
+/-- *Fppf covers of an algebraically closed field split, affine form.* On the affine fppf
+site over {lean}`K`, the only covering sieve of {lean}`K` itself is the maximal sieve. -/
 theorem eq_top_of_mem_fppfTopology_of_isAlgClosed (S : Sieve (op (CommAlgCat.of K K)))
     (hS : S ∈ fppfTopology K (op (CommAlgCat.of K K))) : S = ⊤ := by
   let _ : (algSpec (CommRingCat.of K)).Full :=

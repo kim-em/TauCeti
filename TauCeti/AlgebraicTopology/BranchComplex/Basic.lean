@@ -14,31 +14,36 @@ public import Mathlib.Order.SuccPred.WithBot
 public import TauCeti.CategoryTheory.FiniteInjection
 import TauCeti.Data.ENat.Lattice
 
+set_option doc.verso true
+
 /-!
 # Branch complexes
 
-A **branch complex** `TauCeti.BranchComplex` is a contravariant functor from the category of finite
-sets and injections (`Fin m ↪ Fin n`) to types. In the geometric example, the rank-`n` cells
-index connected components of the space of ordered `n`-tuples of pairwise distinct branches
-through a common point. An injection induces
-restriction by forgetting branches. In particular, `Equiv.Perm (Fin n)` acts on rank-`n`
-cells via `BranchComplex.permAction`, with stabilizer `B.stabilizer c`. The action depends on
-the restriction maps of `B`, so it is supplied explicitly even when two complexes share a cell type.
+A *branch complex* {forward}`TauCeti.BranchComplex` is a contravariant functor from the category of
+finite sets and injections ($`\mathrm{Fin}\,m \hookrightarrow \mathrm{Fin}\,n`) to types. In the
+geometric example, the rank-$`n` cells index connected components of the space of ordered
+$`n`-tuples of pairwise distinct branches through a common point. An injection induces restriction
+by forgetting branches. In particular, $`\mathrm{Perm}(\mathrm{Fin}\,n)` acts on rank-$`n` cells via
+{forward}`TauCeti.BranchComplex.permAction`, with stabilizer
+{forward}`TauCeti.BranchComplex.stabilizer` at a cell $`c`. The action depends on the restriction
+maps of $`B`, so it is supplied explicitly even when two complexes share a cell type.
 
-A branch complex is an **augmented symmetric Δ-complex** in the sense of Chan, Galatius, and Payne
-(§3.2). Their indexing category includes `[-1] = ∅`. Their `p`-simplices are `B.cell (p + 1)`
-for `p ≥ 0`, and the augmentation `B.cell 0` indexes the vertices of the cone complex.
+A branch complex is an *augmented symmetric Δ-complex* in the sense of Chan, Galatius, and Payne
+(§3.2). Their indexing category includes $`[-1] = \emptyset`. Their $`p`-simplices are
+$`B.\mathrm{cell}(p + 1)` for $`p \ge 0`, and the augmentation $`B.\mathrm{cell}(0)` indexes the
+vertices of the cone complex.
 
-Maps of complexes are natural transformations. `coneDim` distinguishes the empty complex (`⊥`)
-from a complex with only rank-zero cells (`0`). `dualDim` is `⊥` in both cases.
+Maps of complexes are natural transformations. {forward}`TauCeti.BranchComplex.coneDim`
+distinguishes the empty complex ($`\bot`) from a complex with only rank-zero cells ($`0`).
+{forward}`TauCeti.BranchComplex.dualDim` is $`\bot` in both cases.
 
 ## References
 
-* P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), (3.1.4).
-* T. de Fernex, J. Kollár, C. Xu, *The dual complex of singularities*, arXiv:1212.1675, Def. 8.
-* P. Hacking, S. Keel, *Mirror symmetry and cluster algebras*, Proc. ICM 2018, Vol. 2, Def. 3-8.
-* M. Chan, S. Galatius, S. Payne, *Tropical curves, graph complexes, and top weight cohomology of
-  ℳ_g*, J. Amer. Math. Soc. 34 (2021), 565–594, §3.2.
+* P. Deligne, _Théorie de Hodge II_, Publ. Math. IHÉS 40 (1971), (3.1.4).
+* T. de Fernex, J. Kollár, C. Xu, _The dual complex of singularities_, arXiv:1212.1675, Def. 8.
+* P. Hacking, S. Keel, _Mirror symmetry and cluster algebras_, Proc. ICM 2018, Vol. 2, Def. 3-8.
+* M. Chan, S. Galatius, S. Payne, _Tropical curves, graph complexes, and top weight cohomology of
+  $`\mathcal{M}_g`_, J. Amer. Math. Soc. 34 (2021), 565–594, §3.2.
 -/
 
 public section
@@ -53,10 +58,10 @@ abbrev BranchComplex.{u} := FinInjᵒᵖ ⥤ Type u
 
 namespace BranchComplex
 
-/-- The type of rank-`n` cells of a branch complex. -/
+/-- The type of rank-{lean}`n` cells of a branch complex. -/
 abbrev cell (B : BranchComplex.{u}) (n : ℕ) : Type u := B.obj (op ⟨n⟩)
 
-/-- Restriction along an injection `Fin m ↪ Fin n`. -/
+/-- Restriction along an injection {lean}`Fin m ↪ Fin n`. -/
 abbrev restrict (B : BranchComplex.{u}) {m n : ℕ} (f : Fin m ↪ Fin n) (c : B.cell n) :
     B.cell m :=
   B.map (FinInj.homMk f).op c
@@ -127,26 +132,26 @@ theorem naturality_restrict {B₁ B₂ : BranchComplex.{u}} (φ : B₁ ⟶ B₂)
     φ.app (op ⟨m⟩) (B₁.restrict f c) = B₂.restrict f (φ.app (op ⟨n⟩) c) :=
   φ.naturality_apply (FinInj.homMk f).op c
 
-/-- The supremum of ranks with nonempty cells, or `⊥` for the empty complex.
+/-- The supremum of ranks with nonempty cells, or {lean}`(⊥ : WithBot ℕ∞)` for the empty complex.
 This is the intended dimension of the cone complex. -/
 noncomputable def coneDim (B : BranchComplex.{u}) : WithBot ℕ∞ :=
   ⨆ (n : ℕ) (_ : Nonempty (B.cell n)), (n : WithBot ℕ∞)
 
-/-- The supremum of `n` with `B.cell (n + 1)` nonempty, or `⊥` if there are no such cells.
-This is the intended dimension of the dual complex. -/
+/-- The supremum of $`n` with {lean}`B.cell` at $`n + 1` nonempty, or {lean}`(⊥ : WithBot ℕ∞)` if
+there are no such cells. This is the intended dimension of the dual complex. -/
 noncomputable def dualDim (B : BranchComplex.{u}) : WithBot ℕ∞ :=
   ⨆ (n : ℕ) (_ : Nonempty (B.cell (n + 1))), (n : WithBot ℕ∞)
 
-/-- Any rank with a nonempty cell bounds `coneDim` from below. -/
+/-- Any rank with a nonempty cell bounds {name}`coneDim` from below. -/
 theorem le_coneDim {n : ℕ} (h : Nonempty (B.cell n)) : (n : WithBot ℕ∞) ≤ B.coneDim :=
   le_iSup₂ (f := fun (n : ℕ) (_ : Nonempty (B.cell n)) ↦ (n : WithBot ℕ∞)) n h
 
-/-- Characterization of upper bounds on `coneDim`. -/
+/-- Characterization of upper bounds on {name}`coneDim`. -/
 theorem coneDim_le_iff {d : WithBot ℕ∞} :
     B.coneDim ≤ d ↔ ∀ n, Nonempty (B.cell n) → (n : WithBot ℕ∞) ≤ d := by
   simp only [coneDim, iSup_le_iff]
 
-/-- `coneDim` is `⊥` iff every cell type is empty. -/
+/-- {name}`coneDim` is {lean}`(⊥ : WithBot ℕ∞)` iff every cell type is empty. -/
 theorem coneDim_eq_bot_iff : B.coneDim = ⊥ ↔ ∀ n, IsEmpty (B.cell n) := by
   simp only [coneDim, iSup_eq_bot, WithBot.natCast_ne_bot, imp_false, not_nonempty_iff]
 
@@ -156,11 +161,12 @@ theorem coneDim_eq_bot_iff_isEmpty_cell_zero : B.coneDim = ⊥ ↔ IsEmpty (B.ce
   rw [coneDim_eq_bot_iff]
   exact ⟨fun h ↦ h 0, fun h n ↦ ⟨fun c ↦ h.false (B.restrict (Fin.castLEEmb (Nat.zero_le n)) c)⟩⟩
 
-/-- Any positive rank `n + 1` with a nonempty cell bounds `dualDim` from below by `n`. -/
+/-- Any positive rank $`n + 1` with a nonempty cell bounds {name}`dualDim` from below by {lean}`n`.
+-/
 theorem le_dualDim {n : ℕ} (h : Nonempty (B.cell (n + 1))) : (n : WithBot ℕ∞) ≤ B.dualDim :=
   le_iSup₂ (f := fun (n : ℕ) (_ : Nonempty (B.cell (n + 1))) ↦ (n : WithBot ℕ∞)) n h
 
-/-- Characterization of upper bounds on `dualDim`. -/
+/-- Characterization of upper bounds on {name}`dualDim`. -/
 theorem dualDim_le_iff {d : WithBot ℕ∞} :
     B.dualDim ≤ d ↔ ∀ n, Nonempty (B.cell (n + 1)) → (n : WithBot ℕ∞) ≤ d := by
   simp only [dualDim, iSup_le_iff]
@@ -173,11 +179,12 @@ theorem coneDim_le_of_hom {B₁ B₂ : BranchComplex.{u}} (φ : B₁ ⟶ B₂) :
 theorem dualDim_le_of_hom {B₁ B₂ : BranchComplex.{u}} (φ : B₁ ⟶ B₂) : B₁.dualDim ≤ B₂.dualDim :=
   dualDim_le_iff.mpr fun n hn ↦ le_dualDim (hn.map (φ.app (op ⟨n + 1⟩)))
 
-/-- `dualDim` is `⊥` iff every positive-rank cell type is empty. -/
+/-- {name}`dualDim` is {lean}`(⊥ : WithBot ℕ∞)` iff every positive-rank cell type is empty. -/
 theorem dualDim_eq_bot_iff : B.dualDim = ⊥ ↔ ∀ n, IsEmpty (B.cell (n + 1)) := by
   simp only [dualDim, iSup_eq_bot, WithBot.natCast_ne_bot, imp_false, not_nonempty_iff]
 
-/-- `dualDim` is `⊥` iff `coneDim ≤ 0` (covering both empty divisors and empty complexes). -/
+/-- {name}`dualDim` is {lean}`(⊥ : WithBot ℕ∞)` iff {lean}`coneDim ≤ 0` (covering both empty
+divisors and empty complexes). -/
 theorem dualDim_eq_bot_iff_coneDim_nonpos : B.dualDim = ⊥ ↔ B.coneDim ≤ 0 := by
   rw [dualDim_eq_bot_iff, coneDim_le_iff]
   refine ⟨fun h n hn ↦ ?_, fun h n ↦ not_nonempty_iff.mp fun hn ↦ ?_⟩
@@ -191,8 +198,8 @@ theorem dualDim_eq_bot_iff_coneDim_nonpos : B.dualDim = ⊥ ↔ B.coneDim ≤ 0 
 theorem coneDim_nonneg (h : Nonempty (B.cell 0)) : 0 ≤ B.coneDim := by
   simpa using le_coneDim h
 
-/-- `coneDim` equals `0` iff there is a `0`-cell and no cell of positive rank (the empty-divisor
-regime). -/
+/-- {name}`coneDim` equals $`0` iff there is a $`0`-cell and no cell of positive rank (the
+empty-divisor regime). -/
 theorem coneDim_eq_zero_iff :
     B.coneDim = 0 ↔ Nonempty (B.cell 0) ∧ ∀ n, IsEmpty (B.cell (n + 1)) := by
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h0, hpos⟩ ↦ ?_⟩
@@ -203,7 +210,7 @@ theorem coneDim_eq_zero_iff :
   · exact le_antisymm (dualDim_eq_bot_iff_coneDim_nonpos.mp (dualDim_eq_bot_iff.mpr hpos))
       (coneDim_nonneg h0)
 
-/-- `coneDim` is strictly positive iff `B` has a cell of positive rank. -/
+/-- {name}`coneDim` is strictly positive iff {lean}`B` has a cell of positive rank. -/
 theorem coneDim_pos_iff : 0 < B.coneDim ↔ ∃ n, Nonempty (B.cell (n + 1)) := by
   rw [← not_iff_not, not_lt, not_exists]
   simpa only [not_nonempty_iff] using
@@ -232,13 +239,13 @@ theorem dualDim_add_one_eq_coneDim_iff : B.dualDim + 1 = B.coneDim ↔ B.coneDim
     | succ k =>
       exact le_iSup_of_le k (by simp [hm, add_comm])
 
-/-- When `B` has a cell of positive rank, `B.dualDim + 1 = B.coneDim`. -/
+/-- When {lean}`B` has a cell of positive rank, {lean}`B.dualDim + 1 = B.coneDim`. -/
 theorem dualDim_add_one_eq_coneDim (h : ∃ n, Nonempty (B.cell (n + 1))) :
     B.dualDim + 1 = B.coneDim :=
   dualDim_add_one_eq_coneDim_iff.mpr (coneDim_pos_iff.mpr h).ne'
 
-/-- The order successor shifts the dual dimension to the cone dimension even when the
-dual complex is empty. In that case the successor of `⊥` (dimension minus one) is zero. -/
+/-- The order successor shifts the dual dimension to the cone dimension even when the dual complex
+is empty. In that case the successor of {lean}`(⊥ : WithBot ℕ∞)` (dimension minus one) is zero. -/
 theorem succ_dualDim_eq_coneDim (h : Nonempty (B.cell 0)) :
     Order.succ B.dualDim = B.coneDim := by
   by_cases hzero : B.coneDim = 0

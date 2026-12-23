@@ -7,15 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.Geometric.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.LinearScheme.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of geometric vector bundles
 
-Base change of a linear scheme preserves finite local freeness of its degree-one sheaf.
-It therefore restricts to `GeometricVectorBundle.pullback`, with no flatness or constant-rank
-assumption. Forgetting the grading identifies this construction with the actual fibre product
-of schemes. The restricted linear-spectrum anti-equivalence and the covariant total-space
-equivalence commute with this structured base change.
+Base change of a linear scheme preserves finite local freeness of its degree-one sheaf. It therefore
+restricts to
+{forward (full := TauCeti.AlgebraicGeometry.GeometricVectorBundle.pullback)}`GeometricVectorBundle.pullback`,
+with no flatness or constant-rank assumption. Forgetting the grading identifies this construction
+with the actual fibre product of schemes. The restricted linear-spectrum anti-equivalence and the
+covariant total-space equivalence commute with this structured base change.
 
 The comparisons use base change of linear spectra and the canonical comparison between
 pullback of a dual and the dual of a pullback.
@@ -23,7 +27,7 @@ pullback of a dual and the dual of a pullback.
 ## References
 
 * The Stacks Project, Section 27.6, Tag 01M1.
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.7.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.7.
 -/
 
 public section

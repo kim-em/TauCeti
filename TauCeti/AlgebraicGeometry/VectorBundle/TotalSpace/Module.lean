@@ -7,26 +7,33 @@ module
 
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Module
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar multiplication on vector-bundle total spaces
 
-The total space `𝕍(E) = Spec_X (Sym E^∨)` carries the scalar action of the affine line on a
-linear spectrum. Under the section correspondence, this action is multiplication of sections
-by regular functions on the test scheme. Together with `totalSpaceHomAddEquiv`, this identifies
-both linear operations on points with those on sections, not just their underlying sets.
-Bundle morphisms commute with the action.
+The total space $`\mathbb{V}(E) = \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` carries the
+scalar action of the affine line on a linear spectrum. Under the section correspondence, this action
+is multiplication of sections by regular functions on the test scheme. Together with
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceHomAddEquiv`, this identifies both linear
+operations on points with those on sections, not just their underlying sets. Bundle morphisms
+commute with the action.
 
 The action and its unitality and associativity are inherited from
-`modObjRelativeSpecSymmetricAlgebra`. Distributivity is inherited from
-`lift_add_right_comp_relativeSpecSymmetricAlgebraSMul` and
-`lift_add_left_comp_relativeSpecSymmetricAlgebraSMul`. Here `ModObj` denotes the action of the
-multiplicative monoid of the affine line; it does not itself assert distributivity.
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`modObjRelativeSpecSymmetricAlgebra`. Distributivity
+is inherited from
+{name (full := TauCeti.AlgebraicGeometry.lift_add_right_comp_relativeSpecSymmetricAlgebraSMul)}`lift_add_right_comp_relativeSpecSymmetricAlgebraSMul`
+and
+{name (full := TauCeti.AlgebraicGeometry.lift_add_left_comp_relativeSpecSymmetricAlgebraSMul)}`lift_add_left_comp_relativeSpecSymmetricAlgebraSMul`.
+Here {name}`CategoryTheory.ModObj` denotes the action of the multiplicative monoid of the affine
+line; it does not itself assert distributivity.
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 -/
 
 public section

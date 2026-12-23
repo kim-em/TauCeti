@@ -7,22 +7,24 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Common
 
+set_option doc.verso true
+
 /-!
 # The union of two fixed-degree effective Weil divisors
 
-This file packages the pointwise maximum of two effective fixed-degree Weil divisors as their
-union.  If `D` and `E` are effective divisors, `D ⊔ E` is the smallest divisor lying above both;
-its coefficient at a point is the larger of the two multiplicities.  This complements the common
-part `D ⊓ E` from `TauCeti.AlgebraicGeometry.WeilDivisor.Common`: the two are linked by the
-lattice-ordered-group inclusion–exclusion identity `(D ⊓ E) + (D ⊔ E) = D + E`, which at the
-level of degrees reads `deg (D ⊓ E) + deg (D ⊔ E) = deg D + deg E`.
+This file packages the pointwise maximum of two effective fixed-degree Weil divisors as their union.
+If $`D` and $`E` are effective divisors, $`D \sqcup E` is the smallest divisor lying above both; its
+coefficient at a point is the larger of the two multiplicities. This complements the common part
+$`D \sqcap E` from {module}`TauCeti.AlgebraicGeometry.WeilDivisor.Common`: the two are linked by the
+lattice-ordered-group inclusion–exclusion identity $`(D \sqcap E) + (D \sqcup E) = D + E`, which at
+the level of degrees reads $`\deg (D \sqcap E) + \deg (D \sqcup E) = \deg D + \deg E`.
 
-Where the common part `D ⊓ E` isolates the shared points, the union `D ⊔ E` records the combined
-support with the larger multiplicities, and the inclusion–exclusion identity converts between the
-two. This file supplies that operation for formal Weil divisors.
+Where the common part $`D \sqcap E` isolates the shared points, the union $`D \sqcup E` records the
+combined support with the larger multiplicities, and the inclusion–exclusion identity converts
+between the two. This file supplies that operation for formal Weil divisors.
 
-This reuses Mathlib's lattice-ordered commutative group identity `inf_add_sup`
-(`Mathlib.Algebra.Order.Group.Lattice`); no external mathematics is vendored.
+This reuses Mathlib's lattice-ordered commutative group identity {name}`inf_add_sup`
+({module}`Mathlib.Algebra.Order.Group.Lattice`); no external mathematics is vendored.
 -/
 
 public section
@@ -49,7 +51,7 @@ private lemma exists_sup (D : EffectiveDivisorOfDegree X d) (E : EffectiveDiviso
 
 /-- The union of two fixed-degree effective divisors.
 
-Its underlying Weil divisor is the pointwise maximum `D ⊔ E`; its degree index is the actual
+Its underlying Weil divisor is the pointwise maximum $`D \sqcup E`; its degree index is the actual
 degree of that maximum. -/
 def sup (D : EffectiveDivisorOfDegree X d) (E : EffectiveDivisorOfDegree X e) :
     EffectiveDivisorOfDegree X (degree ((D : WeilDivisor X) ⊔ E)).toNat :=
@@ -142,7 +144,7 @@ lemma right_le_degree_sup (D : EffectiveDivisorOfDegree X d) (E : EffectiveDivis
   EffectiveDivisorOfDegree.degree_le_of_le (le_sup_right D E)
 
 /-- Inclusion–exclusion on the degree indices: the degrees of the common part and the union
-sum to `d + e`. -/
+sum to $`d + e`. -/
 lemma degree_inf_toNat_add_degree_sup_toNat (D : EffectiveDivisorOfDegree X d)
     (E : EffectiveDivisorOfDegree X e) :
     (degree ((D : WeilDivisor X) ⊓ E)).toNat + (degree ((D : WeilDivisor X) ⊔ E)).toNat =
@@ -156,7 +158,7 @@ lemma degree_inf_toNat_add_degree_sup_toNat (D : EffectiveDivisorOfDegree X d)
     rw [WeilDivisor.degree_inf_add_degree_sup, D.degree_eq, E.degree_eq]
   omega
 
-/-- The degree of the union is `d + e` minus the degree of the common part. -/
+/-- The degree of the union is $`d + e` minus the degree of the common part. -/
 lemma degree_sup_toNat (D : EffectiveDivisorOfDegree X d) (E : EffectiveDivisorOfDegree X e) :
     (degree ((D : WeilDivisor X) ⊔ E)).toNat =
       d + e - (degree ((D : WeilDivisor X) ⊓ E)).toNat := by

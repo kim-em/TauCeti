@@ -8,39 +8,46 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PrincipalParts.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Picard
 public import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of the cohomology of line bundles on a curve above degree one
 
-On a Noetherian integral scheme whose codimension-one points are closed and have discrete
-valuation rings as local rings, the sheaf `𝒪_X(D)` of a Weil divisor has the flasque resolution
-`0 ⟶ 𝒪_X(D) ⟶ 𝒦_X ⟶ 𝒦_X / 𝒪_X(D) ⟶ 0` of
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/PrincipalParts/Basic.lean`. Flasque sheaves are
-acyclic, so the long exact cohomology sequence gives `Hⁱ(X, 𝒪_X(D)) = 0` for `i ≥ 2`. Since every
-line bundle on a curve is isomorphic to some `𝒪_X(D)`, the same holds for every line bundle.
+On a Noetherian integral scheme whose codimension-one points are closed and have discrete valuation
+rings as local rings, the sheaf $`\mathcal{O}_X(D)` of a Weil divisor has the flasque resolution
+$`0 \longrightarrow \mathcal{O}_X(D) \longrightarrow \mathcal{K}_X \longrightarrow \mathcal{K}_X / \mathcal{O}_X(D) \longrightarrow 0`
+of {module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PrincipalParts.Basic`. Flasque sheaves are
+acyclic, so the long exact cohomology sequence gives $`H^i(X, \mathcal{O}_X(D)) = 0` for $`i \ge 2`.
+Since every line bundle on a curve is isomorphic to some $`\mathcal{O}_X(D)`, the same holds for
+every line bundle.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.subsingleton_cohomology_sheaf_add_two`: `Hⁿ⁺²(X, 𝒪_X(D)) = 0` when the
-  codimension-one points are closed;
-* `SchemeWeilDivisor.subsingleton_cohomology_add_two_of_invertibleSheaf`: `Hⁿ⁺²(X, L) = 0` for
-  every invertible sheaf `L` on a Noetherian integral scheme of dimension at most one whose
-  codimension-one local rings are discrete valuation rings.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.subsingleton_cohomology_sheaf_add_two)}`SchemeWeilDivisor.subsingleton_cohomology_sheaf_add_two`:
+  $`H^{n+2}(X, \mathcal{O}_X(D)) = 0` when the codimension-one points are closed;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.subsingleton_cohomology_add_two_of_invertibleSheaf)}`SchemeWeilDivisor.subsingleton_cohomology_add_two_of_invertibleSheaf`:
+  $`H^{n+2}(X, L) = 0` for every invertible sheaf $`L` on a Noetherian integral scheme of dimension
+  at most one whose codimension-one local rings are discrete valuation rings.
 
-In degree one the same resolution identifies `H¹(X, 𝒪_X(D))` with the cokernel of
-`H⁰(X, 𝒦_X) ⟶ H⁰(X, 𝒦_X / 𝒪_X(D))`, by `Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque`
-applied to `SchemeWeilDivisor.principalPartsShortComplex_shortExact`.
+In degree one the same resolution identifies $`H^1(X, \mathcal{O}_X(D))` with the cokernel of
+$`H^0(X, \mathcal{K}_X) \longrightarrow H^0(X, \mathcal{K}_X / \mathcal{O}_X(D))`, by
+{name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque)}`Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque`
+applied to
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartsShortComplex_shortExact)}`SchemeWeilDivisor.principalPartsShortComplex_shortExact`.
 
 The acyclicity of flasque sheaves is
-`Scheme.Modules.subsingleton_cohomology_succ_of_isFlasque`, the long exact sequence is
-`TauCeti/AlgebraicGeometry/Cohomology/LongExactSequence.lean`, and the comparison of line bundles
-with divisor sheaves is `SchemeWeilDivisor.exists_nonempty_iso_sheaf`.
+{name (full := AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isFlasque)}`Scheme.Modules.subsingleton_cohomology_succ_of_isFlasque`,
+the long exact sequence is {module}`TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence`, and the
+comparison of line bundles with divisor sheaves is
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_nonempty_iso_sheaf)}`SchemeWeilDivisor.exists_nonempty_iso_sheaf`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Proposition 2.5 (flasque sheaves are acyclic) and
+* R. Hartshorne, _Algebraic Geometry_, III, Proposition 2.5 (flasque sheaves are acyclic) and
   Theorem 2.7 (Grothendieck vanishing, of which the statements here are a special case).
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, §5.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, §5.
 -/
 
 public section
@@ -58,9 +65,11 @@ namespace SchemeWeilDivisor
 variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
   [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))]
 
-/-- **The sheaf of a Weil divisor has no cohomology above degree one** on a Noetherian integral
-scheme whose codimension-one points are closed and have discrete valuation rings as local rings:
-the flasque resolution `0 ⟶ 𝒪_X(D) ⟶ 𝒦_X ⟶ 𝒦_X / 𝒪_X(D) ⟶ 0` has length one. -/
+/-- *The sheaf of a Weil divisor has no cohomology above degree one* on a Noetherian integral scheme
+whose codimension-one points are closed and have discrete valuation rings as local rings: the
+flasque resolution
+$`0 \longrightarrow \mathcal{O}_X(D) \longrightarrow \mathcal{K}_X \longrightarrow \mathcal{K}_X / \mathcal{O}_X(D) \longrightarrow 0`
+has length one. -/
 theorem subsingleton_cohomology_sheaf_add_two
     (hclosed : ∀ x : CodimensionOnePoint X, IsClosed ({(x : X)} : Set X))
     (D : SchemeWeilDivisor X) (n : ℕ) :
@@ -75,9 +84,9 @@ theorem subsingleton_cohomology_sheaf_add_two
     Scheme.Modules.subsingleton_cohomology_X₁ (principalPartsShortComplex_shortExact hclosed D)
       (n + 1) (n + 2) rfl inferInstance inferInstance
 
-/-- **Line bundles on a curve have no cohomology above degree one.** On a Noetherian integral
+/-- *Line bundles on a curve have no cohomology above degree one.* On a Noetherian integral
 scheme of dimension at most one whose codimension-one local rings are discrete valuation rings,
-`Hⁱ(X, L) = 0` for every invertible sheaf `L` and every `i ≥ 2`. -/
+$`H^i(X, L) = 0` for every invertible sheaf {lean}`L` and every $`i \ge 2`. -/
 theorem subsingleton_cohomology_add_two_of_invertibleSheaf (hX : ∀ y : X, coheight y ≤ 1)
     (L : InvertibleSheaf X) (n : ℕ) : Subsingleton (Scheme.Modules.Cohomology L.obj (n + 2)) := by
   obtain ⟨D, ⟨e⟩⟩ := exists_nonempty_iso_sheaf hX L

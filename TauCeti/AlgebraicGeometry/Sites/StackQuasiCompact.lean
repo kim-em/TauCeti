@@ -17,36 +17,53 @@ import TauCeti.CategoryTheory.Sites.Descent.IsStack
 import TauCeti.CategoryTheory.Sites.Descent.Precoverage
 import TauCeti.CategoryTheory.Sites.Hypercover.Zero
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stacks for the quasi-compact topology
 
-Let `P : MorphismProperty Scheme.{u}` be a multiplicative morphism property that is stable under
-base change and Zariski-local at the source (for example, `Flat` for the fpqc topology). This file
-shows that a pseudofunctor `F : LocallyDiscrete Scheme.{u}ᵒᵖ ⥤ᵖ Cat` is a prestack (resp. a
-stack) for `Scheme.propQCTopology P` if and only if it is a prestack (resp. a stack) for the big
-Zariski topology `Scheme.zariskiTopology` and satisfies `F.IsPrestackFor` (resp. `F.IsStackFor`)
-for every single-morphism `P`-covering `{Spec S ⟶ Spec R}` of affine schemes.
+Let $`P`, a {name}`CategoryTheory.MorphismProperty` on {name}`AlgebraicGeometry.Scheme` (in universe
+$`u`), be a multiplicative morphism property that is stable under base change and Zariski-local at
+the source (for example, $`\operatorname{Flat}` for the fpqc topology). This file shows that a
+pseudofunctor
+$`F \colon \operatorname{LocallyDiscrete}(\mathrm{Scheme}^{\mathrm{op}}) \to \mathrm{Cat}` is a
+prestack (resp. a stack) for
+{name (full := AlgebraicGeometry.Scheme.propQCTopology)}`Scheme.propQCTopology` $`P` if and only if
+it is a prestack (resp. a stack) for the big Zariski topology
+{name (full := AlgebraicGeometry.Scheme.zariskiTopology)}`Scheme.zariskiTopology` and satisfies
+{name (full := CategoryTheory.Pseudofunctor.IsPrestackFor)}`IsPrestackFor` of $`F` (resp.
+{name (full := CategoryTheory.Pseudofunctor.IsStackFor)}`IsStackFor` of $`F`) for every
+single-morphism $`P`-covering $`\{\operatorname{Spec} S \to \operatorname{Spec} R\}` of affine
+schemes.
 
-The statements and proof structure (reduction to affine targets via `affineOneHypercover` and
-`affineCover`, refinement to a finite affine covering via `QuasiCompactCover.exists_hom`, and
-consolidation into a single affine morphism via `Sigma.desc` and `isoSpec`) adapt Christian
-Merten's sheaf-of-types characterization `AlgebraicGeometry.isSheaf_type_propQCTopology_iff` in
-`Mathlib.AlgebraicGeometry.Sites.SheafQuasiCompact` to prestacks and stacks.
+The statements and proof structure (reduction to affine targets via
+{name (full := AlgebraicGeometry.Scheme.affineOneHypercover)}`affineOneHypercover` and
+{name (full := AlgebraicGeometry.Scheme.affineCover)}`affineCover`, refinement to a finite affine
+covering via
+{name (full := AlgebraicGeometry.QuasiCompactCover.exists_hom)}`QuasiCompactCover.exists_hom`, and
+consolidation into a single affine morphism via
+{name (full := CategoryTheory.Limits.Sigma.desc)}`Sigma.desc` and
+{name (full := AlgebraicGeometry.Scheme.isoSpec)}`isoSpec`) adapt Christian Merten's sheaf-of-types
+characterization
+{name (scope := "Mathlib.AlgebraicGeometry.Sites.SheafQuasiCompact")}`AlgebraicGeometry.isSheaf_type_propQCTopology_iff`
+in {module -checked}`Mathlib.AlgebraicGeometry.Sites.SheafQuasiCompact` to prestacks and stacks.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isPrestack_propQCTopology_iff`: characterization of prestacks for
-  `Scheme.propQCTopology P`.
-* `TauCeti.AlgebraicGeometry.isStack_propQCTopology_iff`: characterization of stacks for
-  `Scheme.propQCTopology P`.
+* {forward}`TauCeti.AlgebraicGeometry.isPrestack_propQCTopology_iff`: characterization of prestacks
+  for {name (full := AlgebraicGeometry.Scheme.propQCTopology)}`Scheme.propQCTopology` $`P`.
+* {forward}`TauCeti.AlgebraicGeometry.isStack_propQCTopology_iff`: characterization of stacks for
+  {name (full := AlgebraicGeometry.Scheme.propQCTopology)}`Scheme.propQCTopology` $`P`.
 
 ## References
 
-* Christian Merten, `AlgebraicGeometry.isSheaf_type_propQCTopology_iff` in
-  `Mathlib.AlgebraicGeometry.Sites.SheafQuasiCompact`.
-* The Stacks Project, Section 34.9, *The fpqc topology*, Tag 022H.
-* The Stacks Project, Section 35.5, *Descent of quasi-coherent modules*, Tag 023T.
+* Christian Merten,
+  {name (scope := "Mathlib.AlgebraicGeometry.Sites.SheafQuasiCompact")}`AlgebraicGeometry.isSheaf_type_propQCTopology_iff`
+  in {module -checked}`Mathlib.AlgebraicGeometry.Sites.SheafQuasiCompact`.
+* The Stacks Project, Section 34.9, _The fpqc topology_, Tag 022H.
+* The Stacks Project, Section 35.5, _Descent of quasi-coherent modules_, Tag 023T.
 -/
 
 public section
@@ -98,9 +115,10 @@ private lemma exists_finite_affine_refinement {P : MorphismProperty Scheme.{u}}
 variable {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
   [P.IsMultiplicative] [IsZariskiLocalAtSource P]
 
-/-- A pseudofunctor on schemes is a prestack for `Scheme.propQCTopology P` if and only if it is a
-prestack for the big Zariski topology and satisfies descent of morphisms for every single-morphism
-`P`-covering `Spec S ⟶ Spec R` of affine schemes. -/
+/-- A pseudofunctor on schemes is a prestack for {lean}`Scheme.propQCTopology P` if and only if it
+is a prestack for the big Zariski topology and satisfies descent of morphisms for every
+single-morphism {lean}`P`-covering $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` of
+affine schemes. -/
 theorem isPrestack_propQCTopology_iff (F : LocallyDiscrete Scheme.{u}ᵒᵖ ⥤ᵖ Cat.{v, w}) :
     F.IsPrestack (propQCTopology P) ↔
       F.IsPrestack Scheme.zariskiTopology ∧
@@ -157,9 +175,10 @@ theorem isPrestack_propQCTopology_iff (F : LocallyDiscrete Scheme.{u}ᵒᵖ ⥤�
     (fun _ ↦ (sigmaOpenCover 𝒰.X).mem_grothendieckTopology)
   rwa [Presieve.ofArrows_sigma_ι_comp_desc] at hcomp
 
-/-- A pseudofunctor on schemes is a stack for `Scheme.propQCTopology P` if and only if it is a
-stack for the big Zariski topology and has effective descent for every single-morphism `P`-covering
-`Spec S ⟶ Spec R` of affine schemes. -/
+/-- A pseudofunctor on schemes is a stack for {lean}`Scheme.propQCTopology P` if and only if it is a
+stack for the big Zariski topology and has effective descent for every single-morphism
+{lean}`P`-covering $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` of affine schemes.
+-/
 theorem isStack_propQCTopology_iff (F : LocallyDiscrete Scheme.{u}ᵒᵖ ⥤ᵖ Cat.{v, w}) :
     F.IsStack (propQCTopology P) ↔
       F.IsStack Scheme.zariskiTopology ∧

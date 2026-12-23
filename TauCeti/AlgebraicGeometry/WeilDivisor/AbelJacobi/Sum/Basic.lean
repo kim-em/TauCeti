@@ -7,26 +7,35 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Degree.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abel-Jacobi sums of Weil divisors
 
 This file extends the formal Abel-Jacobi API from points to arbitrary Weil divisors. Given an order
-system whose principal divisors have weighted degree zero and a weight-one base point `x₀`, the
+system whose principal divisors have weighted degree zero and a weight-one base point $`x_0`, the
 degree splitting
 
-`Cl(X) ≃+ Pic⁰(X) × ℤ`
+$`\operatorname{Cl}(X) \simeq_{+} \operatorname{Pic}^0(X) \times \mathbb{Z}`
 
-has first component `c ↦ c - (weightedDegreeClass w h c) · [x₀]`. Composing this component
-with the divisor-class map gives the additive Abel-Jacobi sum of a formal divisor:
+has first component $`c \mapsto c - \operatorname{weightedDegreeClass}(w, h, c) \cdot [x_0]`.
+Composing this component with the divisor-class map gives the additive Abel-Jacobi sum of a formal
+divisor:
 
-`D ↦ [D - weightedDegree w D · x₀] ∈ Pic⁰`.
+$`D \mapsto [D - \operatorname{weightedDegree}(w, D) \cdot x_0] \in \operatorname{Pic}^0`.
 
-For a divisor `D = ∑ nₓ[x]`, this is the finite sum `∑ nₓ AJ(x)`. This is the formal divisor-class
-shadow of the Abel maps `D ↦ 𝒪_X(D - d x₀)`.
+For a divisor $`D = \sum n_x [x]`, this is the finite sum $`\sum n_x \operatorname{AJ}(x)`. This is
+the formal divisor-class shadow of the Abel maps $`D \mapsto \mathcal{O}_X(D - d x_0)`.
 
-This file reuses Tau Ceti's `WeilDivisor`, `OrderSystem.picZero`, `degreeCorrection`, and
-`weightedAbelJacobiClass` APIs; no external mathematics is vendored.
+This file reuses Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`WeilDivisor`,
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.picZero)}`OrderSystem.picZero`,
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.degreeCorrection)}`degreeCorrection`,
+and
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedAbelJacobiClass)}`weightedAbelJacobiClass`
+APIs; no external mathematics is vendored.
 -/
 
 public section
@@ -43,20 +52,22 @@ namespace OrderSystem
 
 variable (S : OrderSystem X G)
 
-/-! ### Weighted Abel-Jacobi sums -/
+/-! ## Weighted Abel-Jacobi sums -/
 
 /-- The additive Abel-Jacobi sum of a Weil divisor.
 
-For a divisor `D`, this is the class of `D - weightedDegree w D • [x₀]` in the abstract
-weighted-degree-zero Picard group. On point divisors it recovers `weightedAbelJacobiClass`,
-and on finite sums it is the corresponding sum of point Abel-Jacobi classes. -/
+For a divisor $`D`, this is the class of $`D - \operatorname{weightedDegree}(w, D) \cdot [x_0]` in
+the abstract weighted-degree-zero Picard group. On point divisors it recovers
+{name}`weightedAbelJacobiClass`, and on finite sums it is the corresponding sum of point Abel-Jacobi
+classes. -/
 noncomputable def weightedAbelJacobiDivisorClass (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     {x₀ : X} (hx₀ : w x₀ = 1) : WeilDivisor X →+ picZero w h :=
   ((S.degreeCorrection w h x₀).comp S.divisorClass).codRestrict (picZero w h) fun D =>
     S.degreeCorrection_mem_picZero w h hx₀ (S.divisorClass D)
 
 /-- Coercing the weighted Abel-Jacobi sum to the class group gives the divisor class of
-`D - weightedDegree w D • [x₀]`. This is the canonical class-group form of the construction. -/
+$`D - \operatorname{weightedDegree}(w, D) \cdot [x_0]`. This is the canonical class-group form of
+the construction. -/
 @[simp]
 lemma coe_weightedAbelJacobiDivisorClass_apply (w : X → ℤ) (h : S.IsWeightedDegreeZero w)
     {x₀ : X} (hx₀ : w x₀ = 1) (D : WeilDivisor X) :
@@ -156,8 +167,9 @@ lemma weightedAbelJacobiDivisorClass_eq_iff_linearlyEquivalent
 /-- If two divisors have the same weighted degree, equality of their weighted Abel-Jacobi
 classes is exactly linear equivalence of the original divisors.
 
-The equal-degree hypothesis is essential: the Abel-Jacobi class only records the `Pic⁰`
-component of the divisor class after subtracting the same degree from the chosen base point. -/
+The equal-degree hypothesis is essential: the Abel-Jacobi class only records the
+$`\operatorname{Pic}^0` component of the divisor class after subtracting the same degree from the
+chosen base point. -/
 lemma weightedAbelJacobiDivisorClass_eq_iff_linearlyEquivalent_of_weightedDegree_eq
     (w : X → ℤ) (h : S.IsWeightedDegreeZero w) {x₀ : X} (hx₀ : w x₀ = 1)
     {D E : WeilDivisor X} (hDE : weightedDegree w D = weightedDegree w E) :
@@ -194,8 +206,9 @@ lemma weightedAbelJacobiDivisorClass_eq_of_linearlyEquivalent
     rw [linearlyEquivalent_iff, sub_sub_sub_cancel_right]
     exact (S.linearlyEquivalent_iff).mp hlin)
 
-/-- Under the splitting `Cl(X) ≃+ Pic⁰ × ℤ`, the class of a divisor has `Pic⁰` component
-its weighted Abel-Jacobi sum and degree component its weighted degree. -/
+/-- Under the splitting $`\operatorname{Cl}(X) \simeq_{+} \operatorname{Pic}^0 \times \mathbb{Z}`,
+the class of a divisor has $`\operatorname{Pic}^0` component its weighted Abel-Jacobi sum and degree
+component its weighted degree. -/
 lemma classGroupAddEquivPicZeroProdInt_divisorClass (w : X → ℤ)
     (h : S.IsWeightedDegreeZero w) {x₀ : X} (hx₀ : w x₀ = 1) (D : WeilDivisor X) :
     S.classGroupAddEquivPicZeroProdInt w h hx₀ (S.divisorClass D) =

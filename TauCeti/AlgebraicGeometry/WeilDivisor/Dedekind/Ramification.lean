@@ -9,30 +9,34 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Dedekind.Basic
 public import TauCeti.RingTheory.DedekindDomain.RamifiedResiduePullback
 import Mathlib.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of vanishing in an extension of Dedekind domains
 
-Let `B` be a Dedekind domain integral over a Dedekind domain `A`, with fraction fields `L` and
-`K`. For a height one prime `w` of `B` lying over `v = under A w`, the order of vanishing at `w`
-of a nonzero element of `K` is the ramification index `e(w/v)` times its order at `v`. This is
-the additive form of Mathlib's `IsDedekindDomain.HeightOneSpectrum.valuation_liesOver`, stated
-for `TauCeti.AlgebraicGeometry.WeilDivisor.adicOrd`. In terms of divisors, the
-ramification-weighted restriction `TauCeti.ramifiedResiduePullback` with identity residue maps
-carries principal divisors of `K` to principal divisors of `L`: this is the degree-one case of
-the boundary square for the localization sequences of `A` and `B`.
+Let $`B` be a Dedekind domain integral over a Dedekind domain $`A`, with fraction fields $`L` and
+$`K`. For a height one prime $`w` of $`B` lying over $`v = \operatorname{under}(A, w)`, the order of
+vanishing at $`w` of a nonzero element of $`K` is the ramification index $`e(w/v)` times its order
+at $`v`. This is the additive form of Mathlib's
+{name}`IsDedekindDomain.HeightOneSpectrum.valuation_liesOver`, stated for
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor.adicOrd`. In terms of divisors, the
+ramification-weighted restriction {name}`TauCeti.ramifiedResiduePullback` with identity residue maps
+carries principal divisors of $`K` to principal divisors of $`L`: this is the degree-one case of the
+boundary square for the localization sequences of $`A` and $`B`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.WeilDivisor.adicOrd_unitsMap_algebraMap`:
-  `ord_w(x) = e(w/v) · ord_v(x)`.
-* `TauCeti.ramifiedResiduePullback_principalDivisor`: in degree one with integer coefficients
-  the ramification-weighted restriction carries principal divisors of `K` to principal divisors
-  of `L`.
+* {forward}`TauCeti.AlgebraicGeometry.WeilDivisor.adicOrd_unitsMap_algebraMap`:
+  $`\operatorname{ord}_w(x) = e(w/v) \cdot \operatorname{ord}_v(x)`.
+* {forward}`TauCeti.ramifiedResiduePullback_principalDivisor`: in degree one with integer
+  coefficients the ramification-weighted restriction carries principal divisors of $`K` to principal
+  divisors of $`L`.
 
 ## References
 
-* C. A. Weibel, *The K-book*, Remark III.6.3.1.
+* C. A. Weibel, _The K-book_, Remark III.6.3.1.
 -/
 
 public section
@@ -46,8 +50,9 @@ variable {A B : Type*} [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekin
 
 namespace TauCeti.AlgebraicGeometry.WeilDivisor
 
-/-- The order of vanishing at a prime `w` of `B` of a nonzero element of `K`, viewed in `L`, is
-the ramification index of `w` over `A` times its order at the prime `under A w`. -/
+/-- The order of vanishing at a prime {lean}`w` of {lean}`B` of a nonzero element of {lean}`K`,
+viewed in {lean}`L`, is the ramification index of {lean}`w` over {lean}`A` times its order at the
+prime {lean}`under A w`. -/
 theorem adicOrd_unitsMap_algebraMap (x : Kˣ) (w : HeightOneSpectrum B) :
     adicOrd B L w (.ofMul (Units.map (algebraMap K L) x)) =
       w.asIdeal.ramificationIdx A * adicOrd A K (w.under A) (.ofMul x) := by
@@ -59,10 +64,10 @@ namespace TauCeti
 
 open AlgebraicGeometry.WeilDivisor
 
-/-- **The degree-one boundary square.** With integer coefficients and identity residue maps,
-`TauCeti.ramifiedResiduePullback` carries the principal divisor of a nonzero element `x` of `K`
-to the principal divisor of `x` in `L`: a uniformizer at `v` acquires order `e(w/v)` at each
-prime `w` over `v`. -/
+/-- *The degree-one boundary square.* With integer coefficients and identity residue maps,
+{name}`TauCeti.ramifiedResiduePullback` carries the principal divisor of a nonzero element {lean}`x`
+of {lean}`K` to the principal divisor of {lean}`x` in {lean}`L`: a uniformizer at $`v` acquires
+order $`e(w/v)` at each prime $`w` over $`v`. -/
 theorem ramifiedResiduePullback_principalDivisor (x : Kˣ) :
     ramifiedResiduePullback (fun _ : HeightOneSpectrum B ↦ AddMonoidHom.id ℤ)
         ((OrderSystem.ofDedekindDomain A K).principalDivisor (.ofMul x)).toDFinsupp =

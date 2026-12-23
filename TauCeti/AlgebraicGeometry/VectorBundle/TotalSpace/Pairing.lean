@@ -9,70 +9,97 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.FunctorOfPoints
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.Group
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.InternalHom
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The evaluation pairing between a vector bundle and its dual
 
-For a finite locally free sheaf `E` on a scheme `X`, let `𝕍(E) = Spec_X (Sym E^∨)` be its
-geometric total space and `𝕍(E^∨)` that of its dual. This file constructs the evaluation pairing
-`⟨ , ⟩ : 𝕍(E) ×_X 𝕍(E^∨) ⟶ 𝕍(𝒪_X)` over `X` (`totalSpacePairing`), with values in the total space
-of the trivial line bundle, the additive group scheme `𝔾_{a,X}`. On points it is evaluation: for a
-scheme `q : T ⟶ X` over `X`, a point `e` of `𝕍(E)` is a section `s : 𝒪_T ⟶ q^* E` and a point `e'`
-of `𝕍(E^∨)` is a linear functional `φ : q^* E ⟶ 𝒪_T` (`totalSpaceHomEquiv`,
-`totalSpaceDualHomEquiv`), and `⟨e, e'⟩` is the point of `𝕍(𝒪_X)` given by the function
-`φ ∘ s = e'(e)` (`totalSpaceHomEquiv_lift_comp_totalSpacePairing`).
+For a finite locally free sheaf $`E` on a scheme $`X`, let
+$`\mathbb{V}(E) = \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` be its geometric total space and
+$`\mathbb{V}(E^\vee)` that of its dual. This file constructs the evaluation pairing
+$`\langle\ ,\ \rangle : \mathbb{V}(E) \times_X \mathbb{V}(E^\vee) \longrightarrow \mathbb{V}(\mathcal{O}_X)`
+over $`X` ({forward (full := TauCeti.AlgebraicGeometry.totalSpacePairing)}`totalSpacePairing`), with
+values in the total space of the trivial line bundle, the additive group scheme $`\mathbb{G}_{a,X}`.
+On points it is evaluation: for a scheme $`q : T \longrightarrow X` over $`X`, a point $`e` of
+$`\mathbb{V}(E)` is a section $`s : \mathcal{O}_T \longrightarrow q^* E` and a point $`e'` of
+$`\mathbb{V}(E^\vee)` is a linear functional $`\varphi : q^* E \longrightarrow \mathcal{O}_T`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceHomEquiv`,
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceDualHomEquiv`), and
+$`\langle e, e'\rangle` is the point of $`\mathbb{V}(\mathcal{O}_X)` given by the function
+$`\varphi \circ s = e'(e)`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_lift_comp_totalSpacePairing)}`totalSpaceHomEquiv_lift_comp_totalSpacePairing`).
 
 The pairing is bilinear for the group and module structures of the total spaces over the affine
-line: it is additive in each variable (`lift_add_left_comp_totalSpacePairing`,
-`lift_add_right_comp_totalSpacePairing`), vanishes when either argument lies on the zero section
-(`lift_zero_left_comp_totalSpacePairing`, `lift_zero_right_comp_totalSpacePairing`) and commutes
-with multiplication by functions in each variable (`lift_smul_left_comp_totalSpacePairing`,
-`lift_smul_right_comp_totalSpacePairing`). It satisfies the transpose law
-`⟨f e₁, e₂'⟩ = ⟨e₁, f^∨ e₂'⟩` for a morphism `f : E₁ ⟶ E₂`, on points
-(`lift_comp_map_comp_totalSpacePairing`) and as an identity of morphisms
-`𝕍(E₁) ×_X 𝕍(E₂^∨) ⟶ 𝕍(𝒪_X)` (`map_whiskerRight_comp_totalSpacePairing`).
+line: it is additive in each variable
+({forward (full := TauCeti.AlgebraicGeometry.lift_add_left_comp_totalSpacePairing)}`lift_add_left_comp_totalSpacePairing`,
+{forward (full := TauCeti.AlgebraicGeometry.lift_add_right_comp_totalSpacePairing)}`lift_add_right_comp_totalSpacePairing`),
+vanishes when either argument lies on the zero section
+({forward (full := TauCeti.AlgebraicGeometry.lift_zero_left_comp_totalSpacePairing)}`lift_zero_left_comp_totalSpacePairing`,
+{forward (full := TauCeti.AlgebraicGeometry.lift_zero_right_comp_totalSpacePairing)}`lift_zero_right_comp_totalSpacePairing`)
+and commutes with multiplication by functions in each variable
+({forward (full := TauCeti.AlgebraicGeometry.lift_smul_left_comp_totalSpacePairing)}`lift_smul_left_comp_totalSpacePairing`,
+{forward (full := TauCeti.AlgebraicGeometry.lift_smul_right_comp_totalSpacePairing)}`lift_smul_right_comp_totalSpacePairing`).
+It satisfies the transpose law $`\langle f(e_1), e'_2\rangle = \langle e_1, f^\vee(e'_2)\rangle` for
+a morphism $`f : E_1 \longrightarrow E_2`, on points
+({forward (full := TauCeti.AlgebraicGeometry.lift_comp_map_comp_totalSpacePairing)}`lift_comp_map_comp_totalSpacePairing`)
+and as an identity of morphisms
+$`\mathbb{V}(E_1) \times_X \mathbb{V}(E_2^\vee) \longrightarrow \mathbb{V}(\mathcal{O}_X)`
+({forward (full := TauCeti.AlgebraicGeometry.map_whiskerRight_comp_totalSpacePairing)}`map_whiskerRight_comp_totalSpacePairing`).
 
-The pairing is symmetric under biduality: identifying `E` with its double dual `E^∨∨` by
-`FiniteLocallyFreeSheaf.evalIso`, the pairing `𝕍(E^∨) ×_X 𝕍(E^∨∨) ⟶ 𝕍(𝒪_X)` of `E^∨` is the
-pairing of `E` with its factors exchanged, `⟨e', e⟩ = ⟨e, e'⟩`, on points
-(`lift_comp_map_evalIso_hom_comp_totalSpacePairing`) and as an identity of morphisms
-(`braiding_hom_comp_whiskerLeft_map_evalIso_hom_comp_totalSpacePairing`).
+The pairing is symmetric under biduality: identifying $`E` with its double dual $`E^{\vee\vee}` by
+{name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.evalIso)}`FiniteLocallyFreeSheaf.evalIso`,
+the pairing
+$`\mathbb{V}(E^\vee) \times_X \mathbb{V}(E^{\vee\vee}) \longrightarrow \mathbb{V}(\mathcal{O}_X)` of
+$`E^\vee` is the pairing of $`E` with its factors exchanged,
+$`\langle e', e\rangle = \langle e, e'\rangle`, on points
+({forward (full := TauCeti.AlgebraicGeometry.lift_comp_map_evalIso_hom_comp_totalSpacePairing)}`lift_comp_map_evalIso_hom_comp_totalSpacePairing`)
+and as an identity of morphisms
+({forward (full := TauCeti.AlgebraicGeometry.braiding_hom_comp_whiskerLeft_map_evalIso_hom_comp_totalSpacePairing)}`braiding_hom_comp_whiskerLeft_map_evalIso_hom_comp_totalSpacePairing`).
 
-The pairing commutes with base change along `f : Y ⟶ X`: the pairing of the pulled-back bundle
-`f^* E`, followed by the projection `𝕍(𝒪_Y) ≅ 𝕍(f^* 𝒪_X) ⟶ 𝕍(𝒪_X)`, is the pairing of `E` at the
-projections `𝕍(f^* E) ⟶ 𝕍(E)` and `𝕍((f^* E)^∨) ≅ 𝕍(f^* E^∨) ⟶ 𝕍(E^∨)`, on points
-(`lift_totalSpacePullbackFst_comp_totalSpacePairing`) and as an identity of morphisms
-(`map_totalSpacePairing_comp_totalSpacePullbackFst`).
+The pairing commutes with base change along $`f : Y \longrightarrow X`: the pairing of the
+pulled-back bundle $`f^* E`, followed by the projection
+$`\mathbb{V}(\mathcal{O}_Y) \cong \mathbb{V}(f^* \mathcal{O}_X) \longrightarrow \mathbb{V}(\mathcal{O}_X)`,
+is the pairing of $`E` at the projections $`\mathbb{V}(f^* E) \longrightarrow \mathbb{V}(E)` and
+$`\mathbb{V}((f^* E)^\vee) \cong \mathbb{V}(f^* E^\vee) \longrightarrow \mathbb{V}(E^\vee)`, on
+points
+({forward (full := TauCeti.AlgebraicGeometry.lift_totalSpacePullbackFst_comp_totalSpacePairing)}`lift_totalSpacePullbackFst_comp_totalSpacePairing`)
+and as an identity of morphisms
+({forward (full := TauCeti.AlgebraicGeometry.map_totalSpacePairing_comp_totalSpacePullbackFst)}`map_totalSpacePairing_comp_totalSpacePullbackFst`).
 
-The pairing defines the kernel `⟨ , ⟩^*ℒ_ψ` of the Fourier–Deligne transform on the vector
-bundle `𝕍(E)`: the transform pulls a complex back along the projections of `𝕍(E) ×_X 𝕍(E^∨)`
-and twists it by the pullback `⟨ , ⟩^*ℒ_ψ` along the pairing of an Artin–Schreier sheaf `ℒ_ψ`
-on `𝔾_a`. The bilinearity and transpose laws are what make that kernel multiplicative and
-compatible with linear maps, the symmetry under biduality makes the kernel of the dual
-bundle `𝕍(E^∨)` the transpose of the kernel of `𝕍(E)`, and the base change of the pairing makes
-the kernel compatible with base change of the bundle.
+The pairing defines the kernel $`\langle\ ,\ \rangle^* \mathcal{L}_{\psi}` of the Fourier–Deligne
+transform on the vector bundle $`\mathbb{V}(E)`: the transform pulls a complex back along the
+projections of $`\mathbb{V}(E) \times_X \mathbb{V}(E^\vee)` and twists it by the pullback
+$`\langle\ ,\ \rangle^* \mathcal{L}_{\psi}` along the pairing of an Artin–Schreier sheaf
+$`\mathcal{L}_{\psi}` on $`\mathbb{G}_a`. The bilinearity and transpose laws are what make that
+kernel multiplicative and compatible with linear maps, the symmetry under biduality makes the kernel
+of the dual bundle $`\mathbb{V}(E^\vee)` the transpose of the kernel of $`\mathbb{V}(E)`, and the
+base change of the pairing makes the kernel compatible with base change of the bundle.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.totalSpacePairing`: the pairing `𝕍(E) ×_X 𝕍(E^∨) ⟶ 𝕍(𝒪_X)`;
-* `TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_lift_comp_totalSpacePairing`: on points it is
-  evaluation of a linear functional at a section;
-* `TauCeti.AlgebraicGeometry.lift_add_left_comp_totalSpacePairing`,
-  `TauCeti.AlgebraicGeometry.lift_add_right_comp_totalSpacePairing`,
-  `TauCeti.AlgebraicGeometry.lift_smul_left_comp_totalSpacePairing` and
-  `TauCeti.AlgebraicGeometry.lift_smul_right_comp_totalSpacePairing`: bilinearity;
-* `TauCeti.AlgebraicGeometry.map_whiskerRight_comp_totalSpacePairing`: the transpose law;
-* `TauCeti.AlgebraicGeometry.braiding_hom_comp_whiskerLeft_map_evalIso_hom_comp_totalSpacePairing`:
+* {forward}`TauCeti.AlgebraicGeometry.totalSpacePairing`: the pairing
+  $`\mathbb{V}(E) \times_X \mathbb{V}(E^\vee) \longrightarrow \mathbb{V}(\mathcal{O}_X)`;
+* {forward}`TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_lift_comp_totalSpacePairing`: on points it
+  is evaluation of a linear functional at a section;
+* {forward}`TauCeti.AlgebraicGeometry.lift_add_left_comp_totalSpacePairing`,
+  {forward}`TauCeti.AlgebraicGeometry.lift_add_right_comp_totalSpacePairing`,
+  {forward}`TauCeti.AlgebraicGeometry.lift_smul_left_comp_totalSpacePairing` and
+  {forward}`TauCeti.AlgebraicGeometry.lift_smul_right_comp_totalSpacePairing`: bilinearity;
+* {forward}`TauCeti.AlgebraicGeometry.map_whiskerRight_comp_totalSpacePairing`: the transpose law;
+* {forward}`TauCeti.AlgebraicGeometry.braiding_hom_comp_whiskerLeft_map_evalIso_hom_comp_totalSpacePairing`:
   symmetry under biduality;
-* `TauCeti.AlgebraicGeometry.lift_totalSpacePullbackFst_comp_totalSpacePairing` and
-  `TauCeti.AlgebraicGeometry.map_totalSpacePairing_comp_totalSpacePullbackFst`: base change.
+* {forward}`TauCeti.AlgebraicGeometry.lift_totalSpacePullbackFst_comp_totalSpacePairing` and
+  {forward}`TauCeti.AlgebraicGeometry.map_totalSpacePairing_comp_totalSpacePullbackFst`: base
+  change.
 
 ## References
 
 * G. Laumon, *Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de
   Weil*, Publ. Math. IHÉS 65 (1987), (1.2.1): the pairing and the Fourier kernel.
-* N. Katz, G. Laumon, *Transformation de Fourier et majoration de sommes exponentielles*,
-  Publ. Math. IHÉS 62 (1985), (2.1.1): the pairing, written `Σᵢ xᵢ x'ᵢ` in coordinates.
+* N. Katz, G. Laumon, _Transformation de Fourier et majoration de sommes exponentielles_,
+  Publ. Math. IHÉS 62 (1985), (2.1.1): the pairing, written $`\Sigma_i x_i x'_i` in coordinates.
 -/
 
 public section
@@ -89,11 +116,13 @@ noncomputable section
 
 variable {X : Scheme.{u}} (E : FiniteLocallyFreeSheaf X)
 
-/-- **The evaluation pairing of a vector bundle with its dual.** The morphism
-`⟨ , ⟩ : 𝕍(E) ×_X 𝕍(E^∨) ⟶ 𝕍(𝒪_X)` over `X` sending a pair of points, a section `s` of `q^* E` and
-a linear functional `φ` on `q^* E`, to the function `φ ∘ s`
-(`totalSpaceHomEquiv_lift_comp_totalSpacePairing`). It is the point of `𝕍(𝒪_X)` over the product
-given by the universal pair of points, the two projections. -/
+/-- *The evaluation pairing of a vector bundle with its dual.* The morphism
+$`\langle\ ,\ \rangle : \mathbb{V}(E) \times_X \mathbb{V}(E^\vee) \longrightarrow \mathbb{V}(\mathcal{O}_X)`
+over {lean}`X` sending a pair of points, a section $`s` of $`q^* E` and a linear functional
+$`\varphi` on $`q^* E`, to the function $`\varphi \circ s`
+({forward}`totalSpaceHomEquiv_lift_comp_totalSpacePairing`). It is the point of
+$`\mathbb{V}(\mathcal{O}_X)` over the product given by the universal pair of points, the two
+projections. -/
 def totalSpacePairing :
     (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E) ⊗
         (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (dual E)) ⟶
@@ -103,11 +132,13 @@ def totalSpacePairing :
     (totalSpaceHomEquiv E _ (fst _ _) ≫ totalSpaceDualHomEquiv E _ (snd _ _) ≫
       (Scheme.Modules.pullbackObjUnitIso _).inv)
 
-/-- **The pairing on points is evaluation.** For a scheme `q : T ⟶ X` over `X`, a point `e` of
-`𝕍(E)` and a point `e'` of `𝕍(E^∨)`, the point `⟨e, e'⟩` of `𝕍(𝒪_X)` has section
-`φ ∘ s : 𝒪_T ⟶ 𝒪_T ≅ q^* 𝒪_X`, where `s` is the section of `q^* E` of `e` and `φ` the linear
-functional on `q^* E` of `e'`. Not a `simp` lemma: `simp` rewrites the unit object of finite
-locally free sheaves in the type of the section, so the left-hand side is not in normal form. -/
+/-- *The pairing on points is evaluation.* For a scheme $`q : T \longrightarrow X` over {lean}`X`, a
+point {lean}`e` of $`\mathbb{V}(E)` and a point {lean}`e'` of $`\mathbb{V}(E^\vee)`, the point
+$`\langle e, e'\rangle` of $`\mathbb{V}(\mathcal{O}_X)` has section
+$`\varphi \circ s : \mathcal{O}_T \longrightarrow \mathcal{O}_T \cong q^* \mathcal{O}_X`, where $`s`
+is the section of $`q^* E` of {lean}`e` and $`\varphi` the linear functional on $`q^* E` of
+{lean}`e'`. Not a {tactic}`simp` lemma: {tactic}`simp` rewrites the unit object of finite locally
+free sheaves in the type of the section, so the left-hand side is not in normal form. -/
 theorem totalSpaceHomEquiv_lift_comp_totalSpacePairing {T : Over X}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E))
     (e' : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (dual E))) :
@@ -131,8 +162,8 @@ theorem totalSpaceHomEquiv_lift_comp_totalSpacePairing {T : Over X}
     ← totalSpaceHomEquiv_dual_comp_functional_assoc, h₁, h₂]
   exact Scheme.Modules.pullbackObjUnitIso_inv_conj_comp _ _ _ _ _ _
 
-/-- The pairing on points, through the section of `e'` and the linear functional of `e` on
-`q^* E^∨`; this is the form used for the second variable. -/
+/-- The pairing on points, through the section of {lean}`e'` and the linear functional of {lean}`e`
+on $`q^* E^\vee`; this is the form used for the second variable. -/
 private theorem totalSpaceHomEquiv_lift_comp_totalSpacePairing' {T : Over X}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E))
     (e' : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (dual E))) :
@@ -142,8 +173,9 @@ private theorem totalSpaceHomEquiv_lift_comp_totalSpacePairing' {T : Over X}
           (Scheme.Modules.pullbackObjUnitIso T.hom).inv := by
   rw [totalSpaceHomEquiv_lift_comp_totalSpacePairing, totalSpaceHomEquiv_dual_comp_functional_assoc]
 
-/-- **The pairing is additive in the first variable**: `⟨e₁ + e₂, e'⟩ = ⟨e₁, e'⟩ + ⟨e₂, e'⟩` for
-the fibrewise additions of `𝕍(E)` and of `𝕍(𝒪_X)`. -/
+/-- *The pairing is additive in the first variable*:
+$`\langle e_1 + e_2, e'\rangle = \langle e_1, e'\rangle + \langle e_2, e'\rangle` for the fibrewise
+additions of $`\mathbb{V}(E)` and of $`\mathbb{V}(\mathcal{O}_X)`. -/
 theorem lift_add_left_comp_totalSpacePairing {T : Over X}
     (e₁ e₂ : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E))
     (e' : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (dual E))) :
@@ -155,8 +187,9 @@ theorem lift_add_left_comp_totalSpacePairing {T : Over X}
   rw [← totalSpaceHomAddEquiv_apply E, map_add, Preadditive.add_comp, totalSpaceHomAddEquiv_apply,
     totalSpaceHomAddEquiv_apply]
 
-/-- **The pairing is additive in the second variable**: `⟨e, e'₁ + e'₂⟩ = ⟨e, e'₁⟩ + ⟨e, e'₂⟩`
-for the fibrewise additions of `𝕍(E^∨)` and of `𝕍(𝒪_X)`. -/
+/-- *The pairing is additive in the second variable*:
+$`\langle e, e'_1 + e'_2\rangle = \langle e, e'_1\rangle + \langle e, e'_2\rangle` for the fibrewise
+additions of $`\mathbb{V}(E^\vee)` and of $`\mathbb{V}(\mathcal{O}_X)`. -/
 theorem lift_add_right_comp_totalSpacePairing {T : Over X}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E))
     (e'₁ e'₂ : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (dual E))) :
@@ -168,8 +201,10 @@ theorem lift_add_right_comp_totalSpacePairing {T : Over X}
   rw [← totalSpaceHomAddEquiv_apply (dual E), map_add, Preadditive.add_comp,
     totalSpaceHomAddEquiv_apply, totalSpaceHomAddEquiv_apply]
 
-/-- **The pairing is linear in the first variable**: `⟨a • e, e'⟩ = a • ⟨e, e'⟩` for a function
-`a : T ⟶ 𝔸¹_X`, with the scalar actions of the affine line on `𝕍(E)` and on `𝕍(𝒪_X)`. -/
+/-- *The pairing is linear in the first variable*:
+$`\langle a \cdot e, e'\rangle = a \cdot \langle e, e'\rangle` for a function
+$`a : T \longrightarrow \mathbb{A}^1_X`, with the scalar actions of the affine line on
+$`\mathbb{V}(E)` and on $`\mathbb{V}(\mathcal{O}_X)`. -/
 theorem lift_smul_left_comp_totalSpacePairing {T : Over X}
     (a : T ⟶ 𝔸(PUnit.{u + 1}; X).asOver X)
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E))
@@ -188,8 +223,10 @@ theorem lift_smul_left_comp_totalSpacePairing {T : Over X}
   -- the two sides differ only in writing `𝒪_X` as the unit of finite locally free sheaves
   rfl
 
-/-- **The pairing is linear in the second variable**: `⟨e, a • e'⟩ = a • ⟨e, e'⟩` for a function
-`a : T ⟶ 𝔸¹_X`, with the scalar actions of the affine line on `𝕍(E^∨)` and on `𝕍(𝒪_X)`. -/
+/-- *The pairing is linear in the second variable*:
+$`\langle e, a \cdot e'\rangle = a \cdot \langle e, e'\rangle` for a function
+$`a : T \longrightarrow \mathbb{A}^1_X`, with the scalar actions of the affine line on
+$`\mathbb{V}(E^\vee)` and on $`\mathbb{V}(\mathcal{O}_X)`. -/
 theorem lift_smul_right_comp_totalSpacePairing {T : Over X}
     (a : T ⟶ 𝔸(PUnit.{u + 1}; X).asOver X)
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E))
@@ -209,9 +246,12 @@ theorem lift_smul_right_comp_totalSpacePairing {T : Over X}
   -- the two sides differ only in writing `𝒪_X` as the unit of finite locally free sheaves
   rfl
 
-/-- **The transpose law on points.** For a morphism `f : E₁ ⟶ E₂`, a point `e` of `𝕍(E₁)` and a
-point `e'` of `𝕍(E₂^∨)`, `⟨f e, e'⟩ = ⟨e, f^∨ e'⟩`, where `f` and its dual `f^∨ : E₂^∨ ⟶ E₁^∨` act
-on points through the induced maps of total spaces. -/
+/-- *The transpose law on points.* For a morphism $`f : E_1 \longrightarrow E_2`, a point {lean}`e`
+of $`\mathbb{V}(E_1)` and a point {lean}`e'` of $`\mathbb{V}(E_2^\vee)`,
+$`\langle f(e), e'\rangle = \langle e, f^\vee(e')\rangle`, where {lean}`f` and its dual
+$`f^\vee : E_2^\vee \longrightarrow E_1^\vee` act on points through the induced maps of total
+spaces.
+-/
 theorem lift_comp_map_comp_totalSpacePairing {E₁ E₂ : FiniteLocallyFreeSheaf X} (f : E₁ ⟶ E₂)
     {T : Over X}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E₁))
@@ -227,9 +267,11 @@ theorem lift_comp_map_comp_totalSpacePairing {E₁ E₂ : FiniteLocallyFreeSheaf
   exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ((Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ _) (totalSpaceDualHomEquiv_comp_map f T e').symm)))
 
-/-- **The transpose law.** For a morphism `f : E₁ ⟶ E₂`, the two morphisms
-`𝕍(E₁) ×_X 𝕍(E₂^∨) ⟶ 𝕍(𝒪_X)` obtained by applying `f` to the first factor and pairing on `E₂`,
-or applying the dual `f^∨ : E₂^∨ ⟶ E₁^∨` to the second factor and pairing on `E₁`, agree. -/
+/-- *The transpose law.* For a morphism $`f : E_1 \longrightarrow E_2`, the two morphisms
+$`\mathbb{V}(E_1) \times_X \mathbb{V}(E_2^\vee) \longrightarrow \mathbb{V}(\mathcal{O}_X)` obtained
+by applying {lean}`f` to the first factor and pairing on {lean}`E₂`, or applying the dual
+$`f^\vee : E_2^\vee \longrightarrow E_1^\vee` to the second factor and pairing on {lean}`E₁`, agree.
+-/
 theorem map_whiskerRight_comp_totalSpacePairing {E₁ E₂ : FiniteLocallyFreeSheaf X}
     (f : E₁ ⟶ E₂) :
     (MorphismProperty.Over.forget _ _ X).map ((totalSpaceScheme X).map f) ▷
@@ -242,7 +284,7 @@ theorem map_whiskerRight_comp_totalSpacePairing {E₁ E₂ : FiniteLocallyFreeSh
   rwa [← lift_whiskerRight, ← lift_whiskerLeft, lift_fst_snd, Category.id_comp,
     Category.id_comp] at h
 
-/-- The pairing vanishes on the zero section of `𝕍(E)`: `⟨0, e'⟩ = 0`. -/
+/-- The pairing vanishes on the zero section of $`\mathbb{V}(E)`: $`\langle0, e'\rangle = 0`. -/
 @[simp]
 theorem lift_zero_left_comp_totalSpacePairing {T : Over X}
     (e' : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (dual E))) :
@@ -251,7 +293,8 @@ theorem lift_zero_left_comp_totalSpacePairing {T : Over X}
   rw [map_zero, totalSpaceHomAddEquiv_apply, totalSpaceHomEquiv_lift_comp_totalSpacePairing,
     ← totalSpaceHomAddEquiv_apply E, map_zero, Limits.zero_comp]
 
-/-- The pairing vanishes on the zero section of `𝕍(E^∨)`: `⟨e, 0⟩ = 0`. -/
+/-- The pairing vanishes on the zero section of $`\mathbb{V}(E^\vee)`: $`\langle e, 0\rangle = 0`.
+-/
 @[simp]
 theorem lift_zero_right_comp_totalSpacePairing {T : Over X}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E)) :
@@ -260,9 +303,10 @@ theorem lift_zero_right_comp_totalSpacePairing {T : Over X}
   rw [map_zero, totalSpaceHomAddEquiv_apply, totalSpaceHomEquiv_lift_comp_totalSpacePairing',
     ← totalSpaceHomAddEquiv_apply (dual E), map_zero, Limits.zero_comp]
 
-/-- **Symmetry of the pairing under biduality, on points.** For a point `e` of `𝕍(E)` and a point
-`e'` of `𝕍(E^∨)`, pairing `e'` with the image of `e` in `𝕍(E^∨∨)` under the biduality
-`E ≅ E^∨∨` is pairing `e` with `e'`: `⟨e', e⟩ = ⟨e, e'⟩`. -/
+/-- *Symmetry of the pairing under biduality, on points.* For a point {lean}`e` of $`\mathbb{V}(E)`
+and a point {lean}`e'` of $`\mathbb{V}(E^\vee)`, pairing {lean}`e'` with the image of {lean}`e` in
+$`\mathbb{V}(E^{\vee\vee})` under the biduality $`E \cong E^{\vee\vee}` is pairing {lean}`e` with
+{lean}`e'`: $`\langle e', e\rangle = \langle e, e'\rangle`. -/
 theorem lift_comp_map_evalIso_hom_comp_totalSpacePairing {T : Over X}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E))
     (e' : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (dual E))) :
@@ -276,9 +320,10 @@ theorem lift_comp_map_evalIso_hom_comp_totalSpacePairing {T : Over X}
   refine Eq.trans ?_ (totalSpaceHomEquiv_dual_comp_functional_assoc E e e' _)
   exact congrArg (_ ≫ · ≫ _) (totalSpaceDualHomEquiv_comp_map_evalIso_hom E e)
 
-/-- **Symmetry of the pairing under biduality.** Exchanging the factors of `𝕍(E) ×_X 𝕍(E^∨)`,
-identifying `𝕍(E)` with `𝕍(E^∨∨)` by the biduality `E ≅ E^∨∨` and pairing on `E^∨` is the pairing
-on `E`. -/
+/-- *Symmetry of the pairing under biduality.* Exchanging the factors of
+$`\mathbb{V}(E) \times_X \mathbb{V}(E^\vee)`, identifying $`\mathbb{V}(E)` with
+$`\mathbb{V}(E^{\vee\vee})` by the biduality $`E \cong E^{\vee\vee}` and pairing on $`E^\vee` is the
+pairing on {lean}`E`. -/
 theorem braiding_hom_comp_whiskerLeft_map_evalIso_hom_comp_totalSpacePairing :
     (β_ ((MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E))
           ((MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (dual E)))).hom ≫
@@ -289,9 +334,11 @@ theorem braiding_hom_comp_whiskerLeft_map_evalIso_hom_comp_totalSpacePairing :
   have h := lift_comp_map_evalIso_hom_comp_totalSpacePairing E (fst _ _) (snd _ _)
   rwa [← lift_whiskerLeft, lift_snd_fst, lift_fst_snd, Category.id_comp, Category.assoc] at h
 
-/-- For `q : T ⟶ Y`, the section of `(q ≫ f)^* 𝒪_X` of the pairing of `E` at the projections to
-`𝕍(E)` and `𝕍(E^∨)` of a point `e` of `𝕍(f^* E)` and a point `e'` of `𝕍((f^* E)^∨)` is the linear
-functional of `e'` applied to the section of `e`, read through `𝒪_T ≅ (q ≫ f)^* 𝒪_X`. -/
+/-- For $`q : T \longrightarrow Y`, the section of $`(q \gg f)^* \mathcal{O}_X` of the pairing of
+{lean}`E` at the projections to $`\mathbb{V}(E)` and $`\mathbb{V}(E^\vee)` of a point {lean}`e` of
+$`\mathbb{V}(f^* E)` and a point {lean}`e'` of $`\mathbb{V}((f^* E)^\vee)` is the linear functional
+of {lean}`e'` applied to the section of {lean}`e`, read through
+$`\mathcal{O}_T \cong (q \gg f)^* \mathcal{O}_X`. -/
 private theorem totalSpaceHomEquiv_lift_totalSpacePullbackFst_comp_totalSpacePairing
     {Y : Scheme.{u}} (f : Y ⟶ X) {T : Over Y}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ Y).obj
@@ -336,9 +383,10 @@ private theorem totalSpaceHomEquiv_lift_totalSpacePullbackFst_comp_totalSpacePai
   rw [totalSpaceHomEquiv_lift_comp_totalSpacePairing']
   exact ((reassoc_of% hA) _).trans (totalSpaceHomEquiv_dual_comp_functional_assoc _ e e' _)
 
-/-- For `q : T ⟶ Y`, the section of `(q ≫ f)^* 𝒪_X` of the projection to `𝕍(𝒪_X)` of the pairing
-of `f^* E` at `(e, e')` is the linear functional of `e'` applied to the section of `e`, read through
-`𝒪_T ≅ (q ≫ f)^* 𝒪_X`. -/
+/-- For $`q : T \longrightarrow Y`, the section of $`(q \gg f)^* \mathcal{O}_X` of the projection to
+$`\mathbb{V}(\mathcal{O}_X)` of the pairing of $`f^* E` at $`(e, e')` is the linear functional of
+{lean}`e'` applied to the section of {lean}`e`, read through
+$`\mathcal{O}_T \cong (q \gg f)^* \mathcal{O}_X`. -/
 private theorem totalSpaceHomEquiv_map_totalSpacePairing_comp_totalSpacePullbackFst
     {Y : Scheme.{u}} (f : Y ⟶ X) {T : Over Y}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ Y).obj
@@ -365,10 +413,12 @@ section BaseChange
 
 variable {Y : Scheme.{u}} (f : Y ⟶ X)
 
-/-- **Base change of the pairing, on points.** For `f : Y ⟶ X`, a scheme `q : T ⟶ Y` over `Y`, a
-point `e` of `𝕍(f^* E)` and a point `e'` of `𝕍((f^* E)^∨)`, project `e` to `𝕍(E)` and `e'`, through
-`(f^* E)^∨ ≅ f^* E^∨`, to `𝕍(E^∨)`. The pairing of `E` at the projected points is the projection
-to `𝕍(𝒪_X)` of the pairing of `f^* E` at `(e, e')`, through `𝒪_Y ≅ f^* 𝒪_X`. -/
+/-- *Base change of the pairing, on points.* For $`f : Y \longrightarrow X`, a scheme
+$`q : T \longrightarrow Y` over {lean}`Y`, a point {lean}`e` of $`\mathbb{V}(f^* E)` and a point
+{lean}`e'` of $`\mathbb{V}((f^* E)^\vee)`, project {lean}`e` to $`\mathbb{V}(E)` and {lean}`e'`,
+through $`(f^* E)^\vee \cong f^* E^\vee`, to $`\mathbb{V}(E^\vee)`. The pairing of {lean}`E` at the
+projected points is the projection to $`\mathbb{V}(\mathcal{O}_X)` of the pairing of $`f^* E` at
+$`(e, e')`, through $`\mathcal{O}_Y \cong f^* \mathcal{O}_X`. -/
 theorem lift_totalSpacePullbackFst_comp_totalSpacePairing {T : Over Y}
     (e : T ⟶ (MorphismProperty.Over.forget _ _ Y).obj
       ((totalSpaceScheme Y).obj ((FiniteLocallyFreeSheaf.pullback f).obj E)))
@@ -387,10 +437,14 @@ theorem lift_totalSpacePullbackFst_comp_totalSpacePairing {T : Over Y}
     ((totalSpaceHomEquiv_lift_totalSpacePullbackFst_comp_totalSpacePairing E f e e').trans
       (totalSpaceHomEquiv_map_totalSpacePairing_comp_totalSpacePullbackFst E f e e').symm)
 
-/-- **Base change of the pairing.** For `f : Y ⟶ X`, the pairing
-`𝕍(f^* E) ×_Y 𝕍((f^* E)^∨) ⟶ 𝕍(𝒪_Y)` of the pulled-back bundle, followed by the projection
-`𝕍(𝒪_Y) ≅ 𝕍(f^* 𝒪_X) ⟶ 𝕍(𝒪_X)`, is the pairing of `E` composed with the projections
-`𝕍(f^* E) ⟶ 𝕍(E)` and `𝕍((f^* E)^∨) ≅ 𝕍(f^* E^∨) ⟶ 𝕍(E^∨)` of the two factors. -/
+/-- *Base change of the pairing.* For $`f : Y \longrightarrow X`, the pairing
+$`\mathbb{V}(f^* E) \times_Y \mathbb{V}((f^* E)^\vee) \longrightarrow \mathbb{V}(\mathcal{O}_Y)` of
+the pulled-back bundle, followed by the projection
+$`\mathbb{V}(\mathcal{O}_Y) \cong \mathbb{V}(f^* \mathcal{O}_X) \longrightarrow \mathbb{V}(\mathcal{O}_X)`,
+is the pairing of {lean}`E` composed with the projections
+$`\mathbb{V}(f^* E) \longrightarrow \mathbb{V}(E)` and
+$`\mathbb{V}((f^* E)^\vee) \cong \mathbb{V}(f^* E^\vee) \longrightarrow \mathbb{V}(E^\vee)` of the
+two factors. -/
 theorem map_totalSpacePairing_comp_totalSpacePullbackFst :
     (Over.map f).map (totalSpacePairing ((FiniteLocallyFreeSheaf.pullback f).obj E) ≫
         (MorphismProperty.Over.forget _ _ Y).map

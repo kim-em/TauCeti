@@ -9,50 +9,63 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Sites.Subcanonical
 public import TauCeti.AlgebraicGeometry.Stack.StackInGroupoids
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete.TwoFiberProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stack in setoids of an fppf sheaf
 
-An fppf sheaf of sets `F` on schemes defines a stack in groupoids `StackInGroupoids.ofSheaf F`
-(defined in `TauCeti.AlgebraicGeometry.Stack.StackInGroupoids`): its fibre over a scheme `T` is
-the discrete groupoid on `F(T)`, with pullback given by the restriction maps of `F`. It is a stack
-because `F` is a sheaf (`CategoryTheory.Pseudofunctor.isStack_ofPresheaf_iff`). This file
-develops its API. This is how fppf sheaves, and in
-particular algebraic spaces and schemes, are regarded as stacks in groupoids, so that 2-fibre
-products and representability by algebraic spaces can be phrased inside the 2-category of stacks.
+An fppf sheaf of sets $`F` on schemes defines a stack in groupoids
+{forward_lean (ns := TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf)}`StackInGroupoids.ofSheaf F`
+(defined in {module}`TauCeti.AlgebraicGeometry.Stack.StackInGroupoids`): its fibre over a scheme
+$`T` is the discrete groupoid on $`F(T)`, with pullback given by the restriction maps of $`F`. It is
+a stack because $`F` is a sheaf ({name}`CategoryTheory.Pseudofunctor.isStack_ofPresheaf_iff`). This
+file develops its API. This is how fppf sheaves, and in particular algebraic spaces and schemes, are
+regarded as stacks in groupoids, so that 2-fibre products and representability by algebraic spaces
+can be phrased inside the 2-category of stacks.
 
 A morphism of fppf sheaves gives a morphism of the associated stacks
-(`StackInGroupoids.ofSheafMap`). Since the fppf topology is subcanonical, every scheme `X`
-defines the stack `StackInGroupoids.ofScheme X`, whose fibre over `T` is the discrete groupoid on
-the set of morphisms `T ⟶ X`.
+({forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheafMap)}`StackInGroupoids.ofSheafMap`).
+Since the fppf topology is subcanonical, every scheme $`X` defines the stack
+{forward_lean (ns := TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf)}`StackInGroupoids.ofScheme X`,
+whose fibre over $`T` is the discrete groupoid on the set of morphisms $`T \longrightarrow X`.
 
 The 2-fibre product of stacks in setoids of fppf sheaves is the stack in setoids of their fibre
-product (`StackInGroupoids.isPullback_iff_isEquivalence_lift_ofSheafMap_app`); in particular,
-for schemes the 2-fibre product of represented stacks is represented by the fibre product of
-schemes (`StackInGroupoids.isEquivalence_lift_ofSheafMap_yoneda_map_app`).
+product
+({forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.isPullback_iff_isEquivalence_lift_ofSheafMap_app)}`StackInGroupoids.isPullback_iff_isEquivalence_lift_ofSheafMap_app`);
+in particular, for schemes the 2-fibre product of represented stacks is represented by the fibre
+product of schemes
+({forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.isEquivalence_lift_ofSheafMap_yoneda_map_app)}`StackInGroupoids.isEquivalence_lift_ofSheafMap_yoneda_map_app`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf.objEquiv`: the objects of the fibre over
-  `T` of the stack in setoids of an fppf sheaf `F` are the elements of `F(T)`.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheafMap`: the morphism of stacks induced by a
-  morphism of fppf sheaves, with `ofSheafMapId` and `ofSheafMapComp` comparing it with identities
-  and composites.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.exists_ofSheafMap_eq`,
-  `TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheafMap_injective`: every morphism between stacks
-  in setoids of fppf sheaves is induced by a unique morphism of sheaves.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.isIso_of_isEquivalence_ofSheafMap_app`: a morphism of
-  fppf sheaves inducing a morphism of stacks with equivalence components is an isomorphism.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.exists_ofSheafMap_yoneda_map_eq`: every morphism
-  between represented stacks is induced by a morphism of schemes.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme`: the stack represented by a scheme, with
-  `ofScheme.objEquiv` identifying the objects of its fibre over `T` with the morphisms `T ⟶ X`.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheafMapCompIsoOfEq`: the invertible modification
-  between composites of induced morphisms attached to a commutative square of fppf sheaves.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.isPullback_iff_isEquivalence_lift_ofSheafMap_app`:
-  a commutative square of fppf sheaves is a pullback exactly when the comparison from the stack
-  of its corner to the 2-fibre product of stacks is an equivalence on every fibre.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.isEquivalence_lift_ofSheafMap_yoneda_map_app`:
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf.objEquiv`: the objects of the fibre
+  over $`T` of the stack in setoids of an fppf sheaf $`F` are the elements of $`F(T)`.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheafMap`: the morphism of stacks induced
+  by a morphism of fppf sheaves, with
+  {forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheafMapId)}`ofSheafMapId` and
+  {forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheafMapComp)}`ofSheafMapComp`
+  comparing it with identities and composites.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.exists_ofSheafMap_eq`,
+  {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheafMap_injective`: every morphism between
+  stacks in setoids of fppf sheaves is induced by a unique morphism of sheaves.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.isIso_of_isEquivalence_ofSheafMap_app`: a
+  morphism of fppf sheaves inducing a morphism of stacks with equivalence components is an
+  isomorphism.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.exists_ofSheafMap_yoneda_map_eq`: every
+  morphism between represented stacks is induced by a morphism of schemes.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme`: the stack represented by a scheme,
+  with
+  {forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme.objEquiv)}`ofScheme.objEquiv`
+  identifying the objects of its fibre over $`T` with the morphisms $`T \longrightarrow X`.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheafMapCompIsoOfEq`: the invertible
+  modification between composites of induced morphisms attached to a commutative square of fppf
+  sheaves.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.isPullback_iff_isEquivalence_lift_ofSheafMap_app`:
+  a commutative square of fppf sheaves is a pullback exactly when the comparison from the stack of
+  its corner to the 2-fibre product of stacks is an equivalence on every fibre.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.isEquivalence_lift_ofSheafMap_yoneda_map_app`:
   for a pullback square of schemes, the stack represented by the corner is the 2-fibre product of
   the represented stacks.
 
@@ -72,14 +85,14 @@ open _root_.AlgebraicGeometry
 
 universe u
 
-/-- The objects of the fibre of the stack in setoids of `F` over `T` are the elements of
-`F(T)`. -/
+/-- The objects of the fibre of the stack in setoids of {lean}`F` over {lean}`T` are the elements of
+$`F(T)`. -/
 def ofSheaf.objEquiv (F : Sheaf Scheme.fppfTopology (Type u)) (T : Scheme.{u}) :
     (ofSheaf F).toSchPseudofunctor.obj (.mk (op T)) ≃ F.obj.obj (op T) :=
   Pseudofunctor.ofPresheaf.objEquiv (op T)
 
-/-- Pulling back an object of the stack in setoids of `F` along `f` applies the restriction map
-`F.map f.op`. -/
+/-- Pulling back an object of the stack in setoids of {lean}`F` along {lean}`f` applies the
+restriction map {lean}`F.obj.map f.op`. -/
 @[simp]
 lemma ofSheaf.objEquiv_map_toFunctor_obj (F : Sheaf Scheme.fppfTopology (Type u))
     {T T' : Scheme.{u}} (f : T' ⟶ T) (M : (ofSheaf F).toSchPseudofunctor.obj (.mk (op T))) :
@@ -88,7 +101,7 @@ lemma ofSheaf.objEquiv_map_toFunctor_obj (F : Sheaf Scheme.fppfTopology (Type u)
   Pseudofunctor.ofPresheaf.objEquiv_map_toFunctor_obj f.op.toLoc M
 
 /-- The morphism of stacks in setoids induced by a morphism of fppf sheaves: on the fibre over
-`T` it applies `α` at `T`. -/
+$`T` it applies {lean}`α` at $`T`. -/
 def ofSheafMap {F G : Sheaf Scheme.fppfTopology (Type u)} (α : F ⟶ G) :
     (ofSheaf F).Hom (ofSheaf G) :=
   Pseudofunctor.ofPresheafMap α.hom
@@ -99,7 +112,7 @@ lemma ofSheafMap_def {F G : Sheaf Scheme.fppfTopology (Type u)} (α : F ⟶ G) :
   unfold ofSheafMap
   rfl
 
-/-- The morphism of stacks induced by `α` applies `α` to the underlying elements. -/
+/-- The morphism of stacks induced by {lean}`α` applies {lean}`α` to the underlying elements. -/
 @[simp]
 lemma ofSheaf.objEquiv_ofSheafMap_app_toFunctor_obj {F G : Sheaf Scheme.fppfTopology (Type u)}
     (α : F ⟶ G) (T : Scheme.{u}) (M : (ofSheaf F).toSchPseudofunctor.obj (.mk (op T))) :
@@ -107,9 +120,10 @@ lemma ofSheaf.objEquiv_ofSheafMap_app_toFunctor_obj {F G : Sheaf Scheme.fppfTopo
       α.hom.app (op T) (ofSheaf.objEquiv F T M) :=
   Pseudofunctor.ofPresheaf.objEquiv_ofPresheafMap_app_toFunctor_obj α.hom M
 
-/-- Over any `T`, the morphism of stacks induced by `α` sends the object of the section `x` to
-that of `α.app T x`. Unlike `ofSheaf.objEquiv_ofSheafMap_app_toFunctor_obj`, this describes the
-object itself, which lets lifts in the fibres of `ofSheaf` be built directly from sections. -/
+/-- Over any {lean}`T`, the morphism of stacks induced by {lean}`α` sends the object of the section
+{lean}`x` to that of {lean}`α.hom.app T.as x.down.as`. Unlike
+{name}`ofSheaf.objEquiv_ofSheafMap_app_toFunctor_obj`, this describes the object itself, which lets
+lifts in the fibres of {name}`ofSheaf` be built directly from sections. -/
 lemma ofSheafMap_app_toFunctor_obj {F G : Sheaf Scheme.fppfTopology (Type u)} (α : F ⟶ G)
     (T : LocallyDiscrete Scheme.{u}ᵒᵖ) (x : (ofSheaf F).toSchPseudofunctor.obj T) :
     ((ofSheafMap α).app T).toFunctor.obj x = ⟨⟨α.hom.app T.as x.down.as⟩⟩ :=
@@ -154,8 +168,8 @@ theorem isIso_of_isEquivalence_ofSheafMap_app {F G : Sheaf Scheme.fppfTopology (
   have : IsIso ((sheafToPresheaf _ _).map β) := NatIso.isIso_of_isIso_app β.hom
   exact isIso_of_fully_faithful (sheafToPresheaf _ _) β
 
-/-- The stack represented by a scheme `X`: the stack in setoids of the fppf sheaf
-`T ↦ (T ⟶ X)`, which is a sheaf because the fppf topology is subcanonical. -/
+/-- The stack represented by a scheme {lean}`X`: the stack in setoids of the fppf sheaf
+$`T \mapsto (T \longrightarrow X)`, which is a sheaf because the fppf topology is subcanonical. -/
 @[expose, simps! toSchPseudofunctor]
 def ofScheme (X : Scheme.{u}) : StackInGroupoids.{u} :=
   ofSheaf (Scheme.fppfTopology.yoneda.obj X)
@@ -165,14 +179,14 @@ instance isDiscrete_ofScheme_obj (X : Scheme.{u}) (S : LocallyDiscrete Scheme.{u
     IsDiscrete ((ofScheme X).toSchPseudofunctor.obj S) :=
   isDiscrete_ofSheaf_obj _ S
 
-/-- The objects of the fibre of the stack represented by `X` over `T` are the morphisms
-`T ⟶ X`. -/
+/-- The objects of the fibre of the stack represented by {lean}`X` over {lean}`T` are the morphisms
+$`T \longrightarrow X`. -/
 def ofScheme.objEquiv (X T : Scheme.{u}) :
     (ofScheme X).toSchPseudofunctor.obj (.mk (op T)) ≃ (T ⟶ X) :=
   ofSheaf.objEquiv _ T
 
-/-- Pulling back an object `T ⟶ X` of the stack represented by `X` along `f` is composition with
-`f`. -/
+/-- Pulling back an object $`T \longrightarrow X` of the stack represented by {lean}`X` along
+{lean}`f` is composition with {lean}`f`. -/
 @[simp]
 lemma ofScheme.objEquiv_map_toFunctor_obj (X : Scheme.{u}) {T T' : Scheme.{u}} (f : T' ⟶ T)
     (M : (ofScheme X).toSchPseudofunctor.obj (.mk (op T))) :
@@ -196,8 +210,8 @@ theorem exists_ofSheafMap_yoneda_map_eq {T Y : Scheme.{u}}
   exact ⟨t, rfl⟩
 
 open scoped Pseudofunctor.StrongTrans in
-/-- A commutative square `f ≫ α = g ≫ β` of fppf sheaves gives an invertible modification
-between the composites of the induced morphisms of stacks. -/
+/-- A commutative square $`f \gg \alpha = g \gg \beta` of fppf sheaves gives an invertible
+modification between the composites of the induced morphisms of stacks. -/
 def ofSheafMapCompIsoOfEq {P F G H : Sheaf Scheme.fppfTopology (Type u)} {f : P ⟶ F} {g : P ⟶ G}
     {α : F ⟶ H} {β : G ⟶ H} (w : f ≫ α = g ≫ β) :
     Iso (C := (ofSheaf P).toSchPseudofunctor ⟶ (ofSheaf H).toSchPseudofunctor)
@@ -205,10 +219,11 @@ def ofSheafMapCompIsoOfEq {P F G H : Sheaf Scheme.fppfTopology (Type u)} {f : P 
   Pseudofunctor.ofPresheafMapCompIsoOfEq (Sheaf.hom_ext_iff.1 w)
 
 open scoped Pseudofunctor.StrongTrans in
-/-- The 2-fibre product of stacks in setoids of fppf sheaves is the stack in setoids of their
-fibre product: a commutative square `f ≫ α = g ≫ β` of fppf sheaves, witnessed by an invertible
-modification `e`, is a pullback exactly when the comparison from `ofSheaf P` to the 2-fibre
-product of `ofSheafMap α` and `ofSheafMap β` is an equivalence on the fibre over every scheme. -/
+/-- The 2-fibre product of stacks in setoids of fppf sheaves is the stack in setoids of their fibre
+product: a commutative square $`f \gg \alpha = g \gg \beta` of fppf sheaves, witnessed by an
+invertible modification {lean}`e`, is a pullback exactly when the comparison from {lean}`ofSheaf P`
+to the 2-fibre product of {lean}`ofSheafMap α` and {lean}`ofSheafMap β` is an equivalence on the
+fibre over every scheme. -/
 theorem isPullback_iff_isEquivalence_lift_ofSheafMap_app
     {P F G H : Sheaf Scheme.fppfTopology (Type u)} {f : P ⟶ F} {g : P ⟶ G} {α : F ⟶ H}
     {β : G ⟶ H} (e : Iso (C := (ofSheaf P).toSchPseudofunctor ⟶ (ofSheaf H).toSchPseudofunctor)
@@ -223,10 +238,9 @@ theorem isPullback_iff_isEquivalence_lift_ofSheafMap_app
       fun X ↦ h X.as.unop).of_map_of_faithful (sheafToPresheaf _ _)
 
 open scoped Pseudofunctor.StrongTrans in
-/-- For a pullback square of schemes, the 2-fibre product of the represented stacks is the
-stack represented by the fibre product: the comparison from `ofScheme P` to the 2-fibre product
-of the induced morphisms of represented stacks is an equivalence on the fibre over every
-scheme. -/
+/-- For a pullback square of schemes, the 2-fibre product of the represented stacks is the stack
+represented by the fibre product: the comparison from {lean}`ofScheme P` to the 2-fibre product of
+the induced morphisms of represented stacks is an equivalence on the fibre over every scheme. -/
 theorem isEquivalence_lift_ofSheafMap_yoneda_map_app {P X Y Z : Scheme.{u}} {f : P ⟶ X}
     {g : P ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z} (H : IsPullback f g h i)
     (e : Iso (C := (ofScheme P).toSchPseudofunctor ⟶ (ofScheme Z).toSchPseudofunctor)

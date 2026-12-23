@@ -7,55 +7,59 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.Incidence
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cube.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic cubes and the cellular basis
 
-Let `C` be a relative CW complex with skeleta `Xⁿ`. The characteristic map of an `n`-cell `j`,
-read on the cube `Iⁿ` through the homeomorphism `TauCeti.cubeHomeomorphClosedBall` of the cube
-onto the closed unit ball of the sup norm, is a singular `n`-cube `χⱼ` of the `n`-skeleton
-(`TauCeti.characteristicCube`) sending the boundary of the cube into the `(n - 1)`-skeleton
-(`TauCeti.mapsTo_characteristicCube_boundary`). So `χⱼ` is a relative cycle of the normalized
-cubical chains of the skeletal pair `(Xⁿ, Xⁿ⁻¹)`, and it has a class in relative cubical homology
-(`TauCeti.exists_isCubicalRepresentative_characteristicCube`).
+Let $`C` be a relative CW complex with skeleta $`X^n`. The characteristic map of an $`n`-cell $`j`,
+read on the cube $`I^n` through the homeomorphism {name}`TauCeti.cubeHomeomorphClosedBall` of the
+cube onto the closed unit ball of the sup norm, is a singular $`n`-cube $`\chi_j` of the
+$`n`-skeleton ({forward}`TauCeti.characteristicCube`) sending the boundary of the cube into the
+$`(n - 1)`-skeleton ({forward}`TauCeti.mapsTo_characteristicCube_boundary`). So $`\chi_j` is a
+relative cycle of the normalized cubical chains of the skeletal pair $`(X^n, X^{n-1})`, and it has a
+class in relative cubical homology
+({forward}`TauCeti.exists_isCubicalRepresentative_characteristicCube`).
 
-Read in relative singular homology, this class is the cellular basis vector of `j`
-(`TauCeti.cellularChainBasis`) up to a sign depending only on `n`
-(`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis`):
+Read in relative singular homology, this class is the cellular basis vector of $`j`
+({name}`TauCeti.cellularChainBasis`) up to a sign depending only on $`n`
+({forward}`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis`):
 
-`[χⱼ] = (-1) ^ (n choose 2) • eⱼ`.
+$`[\chi_j] = (-1)^{\binom{n}{2}} \cdot e_j`.
 
-The cellular basis vector `eⱼ` is the image under the characteristic map of the generator of
-`Hₙ(Dⁿ, Sⁿ⁻¹)`, and `χⱼ` is the image of the identity cube, so the comparison reduces to the cube
-pair `(Iⁿ, ∂Iⁿ)`, where the identity cube is `(-1) ^ (n choose 2)` times the generator
-`TauCeti.singularHomologyCubeBoundaryPairIso` transported from the disk
-(`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_of_isCubicalRepresentative_upCube`).
+The cellular basis vector $`e_j` is the image under the characteristic map of the generator of
+$`H_n(D^n, S^{n-1})`, and $`\chi_j` is the image of the identity cube, so the comparison reduces to
+the cube pair $`(I^n, \partial I^n)`, where the identity cube is $`(-1)^{\binom{n}{2}}` times the
+generator {name}`TauCeti.singularHomologyCubeBoundaryPairIso` transported from the disk
+({name}`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_of_isCubicalRepresentative_upCube`).
 
 So the characteristic cubes of the cells form a basis of the cellular chain groups, and a cellular
 chain can be computed on normalized cubical chains, for instance from chains on a path space
 pushed to the base.
 
 Read in relative singular homology, the cellular differential is the cubical connecting morphism
-of `(Xⁿ⁺¹, Xⁿ)` followed by the map to the relative cubical homology of `(Xⁿ, Xⁿ⁻¹)`
-(`TauCeti.cellularDifferential_singularCubicalHomologyIso_inv`).
+of $`(X^{n+1}, X^n)` followed by the map to the relative cubical homology of $`(X^n, X^{n-1})`
+({forward}`TauCeti.cellularDifferential_singularCubicalHomologyIso_inv`).
 
 ## Main results
 
-* `TauCeti.characteristicCube`: the characteristic cube of an `n`-cell, a singular `n`-cube of the
-  `n`-skeleton.
-* `TauCeti.mapsTo_characteristicCube_boundary`: the characteristic cube of a cell sends the
-  boundary of the cube into the `(n - 1)`-skeleton.
-* `TauCeti.exists_isCubicalRepresentative_characteristicCube`: it represents a class of the
+* {forward}`TauCeti.characteristicCube`: the characteristic cube of an $`n`-cell, a singular
+  $`n`-cube of the $`n`-skeleton.
+* {forward}`TauCeti.mapsTo_characteristicCube_boundary`: the characteristic cube of a cell sends the
+  boundary of the cube into the $`(n - 1)`-skeleton.
+* {forward}`TauCeti.exists_isCubicalRepresentative_characteristicCube`: it represents a class of the
   relative cubical homology of the skeletal pair.
-* `TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis`: that class is
-  `(-1) ^ (n choose 2)` times the cellular basis vector of the cell.
-* `TauCeti.cellularDifferential_singularCubicalHomologyIso_inv`: the cellular differential is the
-  cubical connecting morphism.
+* {forward}`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis`: that
+  class is $`(-1)^{\binom{n}{2}}` times the cellular basis vector of the cell.
+* {forward}`TauCeti.cellularDifferential_singularCubicalHomologyIso_inv`: the cellular differential
+  is the cubical connecting morphism.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the cellular chain complex.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the cellular chain complex.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -72,8 +76,9 @@ namespace TauCeti
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X}
   (C : Set X) [RelCWComplex C D] (R : Type w) [Ring R]
 
-/-- The **characteristic cube** of an `n`-cell `j`: its characteristic map, read on the cube `Iⁿ`
-through `TauCeti.cubeHomeomorphClosedBall`, as a singular `n`-cube of the `n`-skeleton. -/
+/-- The *characteristic cube* of an {lean}`n`-cell {lean}`j`: its characteristic map, read on the
+cube $`I^n` through {name}`TauCeti.cubeHomeomorphClosedBall`, as a singular {lean}`n`-cube of the
+{lean}`n`-skeleton. -/
 def characteristicCube (n : ℕ) (j : cell C n) : SingularCube (skeletonPair C n).fst n :=
   ⟨fun d ↦ ⟨map n j (cubeHomeomorphClosedBall (Fin n) d),
       map_mem_skeletonLT_succ j
@@ -83,38 +88,39 @@ def characteristicCube (n : ℕ) (j : cell C n) : SingularCube (skeletonPair C n
       fun d ↦ (cubeHomeomorphClosedBall (Fin n) d).property).subtype_mk _⟩
 
 variable {C} in
-/-- Read in `X`, the characteristic cube is the characteristic map of the cell on the cube. -/
+/-- Read in {lean}`X`, the characteristic cube is the characteristic map of the cell on the cube. -/
 lemma coe_characteristicCube_apply (n : ℕ) (j : cell C n) (d : Fin n → I) :
     (characteristicCube C n j d).val = map n j (cubeHomeomorphClosedBall (Fin n) d) :=
   (rfl)
 
 variable {C} in
 /-- The characteristic cube of a cell sends the point of the cube over the centre of the disk to
-the centre `map n j 0` of the cell. -/
+the centre {lean}`map n j 0` of the cell. -/
 lemma coe_characteristicCube_diskHomeomorphCube_diskCenter (n : ℕ) (j : cell C n) :
     (characteristicCube C n j (diskHomeomorphCube.{w} n (diskCenter.{w} n))).val = map n j 0 := by
   rw [coe_characteristicCube_apply, diskHomeomorphCube_apply, Homeomorph.apply_symm_apply,
     coe_diskHomeomorphClosedBall_diskCenter]
 
 variable {C} in
-/-- The characteristic cube of an `n`-cell sends the boundary of the cube into the
-`(n - 1)`-skeleton, the subspace of the skeletal pair. -/
+/-- The characteristic cube of an {lean}`n`-cell sends the boundary of the cube into the
+$`(n - 1)`-skeleton, the subspace of the skeletal pair. -/
 lemma mapsTo_characteristicCube_boundary (n : ℕ) (j : cell C n) :
     MapsTo (characteristicCube C n j) (Cube.boundary (Fin n)) (range (skeletonPair C n).map) :=
   fun d hd ↦ ⟨⟨_, map_mem_skeletonLT_of_norm_eq_one j
     ((norm_cubeHomeomorphClosedBall_eq_one_iff d).2 hd)⟩, rfl⟩
 
 variable {C} in
-/-- **The characteristic cube of a cell is a relative cycle**: it represents a class of the
-relative cubical homology `Hₙ(Xⁿ, Xⁿ⁻¹)` of the skeletal pair. -/
+/-- *The characteristic cube of a cell is a relative cycle*: it represents a class of the
+relative cubical homology $`H_n(X^n, X^{n-1})` of the skeletal pair. -/
 theorem exists_isCubicalRepresentative_characteristicCube (n : ℕ) (j : cell C n) :
     ∃ μ, (skeletonPair C n).IsCubicalRepresentative R
       (NormalizedCubicalChain.ofCube (skeletonPair C n).fst R (characteristicCube C n j)) μ :=
   TopPair.exists_isCubicalRepresentative_ofCube R _ (mapsTo_characteristicCube_boundary n j)
 
 variable {C} in
-/-- Read on the Euclidean disk pair, the map of pairs `(Iⁿ, ∂Iⁿ) ⟶ (Xⁿ, Xⁿ⁻¹)` of the
-characteristic cube of the cell `j` is the characteristic map of `j`. -/
+/-- Read on the Euclidean disk pair, the map of pairs
+$`(I^n, \partial I^n) \longrightarrow (X^n, X^{n-1})` of the characteristic cube of the cell
+{lean}`j` is the characteristic map of {lean}`j`. -/
 lemma diskBoundaryPairToCube_comp_cubeBoundaryPairHom (n : ℕ) (j : cell C n) :
     diskBoundaryPairToCube.{w} n ≫
         cubeBoundaryPairHom (characteristicCube C n j) (mapsTo_characteristicCube_boundary n j) =
@@ -132,10 +138,10 @@ lemma diskBoundaryPairToCube_comp_cubeBoundaryPairHom (n : ℕ) (j : cell C n) :
   exact (congrArg (fun y ↦ map n j y.val) (hz z)).trans (coe_cellDiskHom_apply j z).symm
 
 variable {C} in
-/-- **The characteristic cube of a cell is a signed cellular basis vector.** The class of the
-characteristic cube of the `n`-cell `j` in the relative cubical homology of the skeletal pair
-`(Xⁿ, Xⁿ⁻¹)`, read in relative singular homology, is `(-1) ^ (n choose 2)` times the cellular basis
-vector of `j`. -/
+/-- *The characteristic cube of a cell is a signed cellular basis vector.* The class of the
+characteristic cube of the {lean}`n`-cell {lean}`j` in the relative cubical homology of the skeletal
+pair $`(X^n, X^{n-1})`, read in relative singular homology, is $`(-1)^{\binom{n}{2}}` times the
+cellular basis vector of {lean}`j`. -/
 theorem singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis {n : ℕ}
     {j : cell C n} {μ : ((skeletonPair C n).cubicalChainComplex R).homology n}
     (hμ : (skeletonPair C n).IsCubicalRepresentative R
@@ -177,10 +183,10 @@ theorem singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis {n
   rw [h₁, h₂]
 
 variable {C} in
-/-- **The cellular differential is the cubical connecting morphism.** Read in relative singular
-homology through `TopPair.singularCubicalHomologyIso`, the cellular differential of the class of a
-relative cubical cycle of `(Xⁿ⁺¹, Xⁿ)` is the image of its cubical connecting class in the relative
-cubical homology of `(Xⁿ, Xⁿ⁻¹)`. -/
+/-- *The cellular differential is the cubical connecting morphism.* Read in relative singular
+homology through {name}`TopPair.singularCubicalHomologyIso`, the cellular differential of the class
+of a relative cubical cycle of $`(X^{n+1}, X^n)` is the image of its cubical connecting class in the
+relative cubical homology of $`(X^n, X^{n-1})`. -/
 lemma cellularDifferential_singularCubicalHomologyIso_inv (n : ℕ)
     (μ : ((skeletonPair C (n + 1)).cubicalChainComplex R).homology (n + 1)) :
     cellularDifferential C (ModuleCat.of R R) n

@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the base point in the abstract Abel-Jacobi class
 
 This file adds the base-point-change calculus for the formal divisor-class shadow of the
-Abel-Jacobi map from `TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Basic`.
+Abel-Jacobi map from {module}`TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Basic`.
 
-For a weight `w : X → ℤ`, a weight-one base point `x₀`, and another weight-one base point `y₀`,
-the degree-corrected point divisors satisfy
+For a weight $`w : X \to \mathbb{Z}`, a weight-one base point $`x_0`, and another weight-one base
+point $`y_0`, the degree-corrected point divisors satisfy
 
-`[x] - w(x)[y₀] = ([x] - w(x)[x₀]) + w(x)([x₀] - [y₀])`.
+$`[x] - w(x)[y_0] = ([x] - w(x)[x_0]) + w(x)([x_0] - [y_0])`.
 
-Passing to divisor classes gives the corresponding formula in the abstract `Pic⁰` subgroup:
-changing the Abel-Jacobi base point translates the class by the weight `w x` times the
-degree-zero class `[x₀] - [y₀]`.  For the geometric weight by residue-field degree, this is
-translation by the degree of the point.  In the unweighted/algebraically closed specialization,
-this is
-the familiar identity
+Passing to divisor classes gives the corresponding formula in the abstract $`\operatorname{Pic}^0`
+subgroup: changing the Abel-Jacobi base point translates the class by the weight $`w(x)` times the
+degree-zero class $`[x_0] - [y_0]`. For the geometric weight by residue-field degree, this is
+translation by the degree of the point. In the unweighted/algebraically closed specialization, this
+is the familiar identity
 
-`AJ_{y₀}(x) = AJ_{x₀}(x) + AJ_{y₀}(x₀)`.
+$`\operatorname{AJ}_{y_0}(x) = \operatorname{AJ}_{x_0}(x) + \operatorname{AJ}_{y_0}(x_0)`.
 
-For the normalized Abel-Jacobi morphism `aj : X ⟶ Jac X`, choosing a rational base point forces
-`x₀ ↦ 0`, and changing that choice is a translation. No external mathematics is vendored; the proofs
-use only the `WeilDivisor`, `OrderSystem.divisorClass`, and abstract Abel-Jacobi API.
+For the normalized Abel-Jacobi morphism $`aj : X \longrightarrow \operatorname{Jac} X`, choosing a
+rational base point forces $`x_0 \mapsto 0`, and changing that choice is a translation. No external
+mathematics is vendored; the proofs use only the
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`WeilDivisor`,
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.divisorClass)}`OrderSystem.divisorClass`,
+and abstract Abel-Jacobi API.
 -/
 
 @[expose] public section
@@ -42,13 +47,13 @@ namespace WeilDivisor
 
 variable {X G : Type*} [AddCommGroup G]
 
-/-! ### Class-level base-point changes -/
+/-! ## Class-level base-point changes -/
 
 namespace OrderSystem
 
 variable (S : OrderSystem X G)
 
-/-- The degree-zero class `[x₀] - [y₀]` measuring the translation between two equal-weight
+/-- The degree-zero class $`[x_0] - [y_0]` measuring the translation between two equal-weight
 base points. -/
 noncomputable def weightedBasepointChangeClass (w : X → ℤ) (hdeg : S.IsWeightedDegreeZero w)
     {x₀ y₀ : X} (hxy : w x₀ = w y₀) : picZero w hdeg :=
@@ -77,8 +82,8 @@ lemma weightedBasepointChangeClass_swap (w : X → ℤ) (hdeg : S.IsWeightedDegr
   simp only [coe_weightedBasepointChangeClass, NegMemClass.coe_neg]
   rw [← map_neg, ← pointDifference_swap]
 
-/-- Base-point-change classes compose: the translation from `x₀` to `z₀` is the sum of the
-translations from `x₀` to `y₀` and from `y₀` to `z₀`. -/
+/-- Base-point-change classes compose: the translation from {lean}`x₀` to {lean}`z₀` is the sum of
+the translations from {lean}`x₀` to {lean}`y₀` and from {lean}`y₀` to {lean}`z₀`. -/
 lemma weightedBasepointChangeClass_add (w : X → ℤ) (hdeg : S.IsWeightedDegreeZero w)
     {x₀ y₀ z₀ : X} (hxy : w x₀ = w y₀) (hyz : w y₀ = w z₀) :
     S.weightedBasepointChangeClass w hdeg hxy +
@@ -88,8 +93,9 @@ lemma weightedBasepointChangeClass_add (w : X → ℤ) (hdeg : S.IsWeightedDegre
   simp only [coe_weightedBasepointChangeClass, AddMemClass.coe_add]
   rw [← map_add, pointDifference_add_pointDifference_cancel]
 
-/-- Changing the Abel-Jacobi base point from `x₀` to `y₀` adds `w x` times the class
-`[x₀] - [y₀]`. For the geometric specialization, `w x` is the residue-field degree. -/
+/-- Changing the Abel-Jacobi base point from {lean}`x₀` to {lean}`y₀` adds {lean}`w x` times the
+class $`[x_0] - [y_0]`. For the geometric specialization, {lean}`w x` is the residue-field degree.
+-/
 lemma weightedAbelJacobiClass_change_base (w : X → ℤ) (hdeg : S.IsWeightedDegreeZero w)
     {x₀ y₀ : X} (hx₀ : w x₀ = 1) (hy₀ : w y₀ = 1) (x : X) :
     S.weightedAbelJacobiClass w hdeg hy₀ x =
@@ -118,7 +124,7 @@ lemma weightedBasepointChangeClass_eq_abelJacobiClass (w : X → ℤ)
   rw [S.weightedAbelJacobiClass_oldBase_eq_basepointChangeClass w hdeg hx₀ hy₀]
 
 /-- In the class group, the difference between two weighted Abel-Jacobi classes with different
-base points is `w(x)` times the class `[x₀] - [y₀]`. -/
+base points is $`w(x)` times the class $`[x_0] - [y_0]`. -/
 lemma weightedAbelJacobiClass_sub_change_base_coe (w : X → ℤ)
     (hdeg : S.IsWeightedDegreeZero w) {x₀ y₀ : X} (hx₀ : w x₀ = 1) (hy₀ : w y₀ = 1) (x : X) :
     (S.weightedAbelJacobiClass w hdeg hy₀ x : S.ClassGroup) -
@@ -128,7 +134,7 @@ lemma weightedAbelJacobiClass_sub_change_base_coe (w : X → ℤ)
     weightedPointBaseDifference_sub_change_base]
 
 /-- The difference between two weighted Abel-Jacobi classes with the same base point is the
-class `[x] - [y]` when the two points have equal weight. -/
+class $`[x] - [y]` when the two points have equal weight. -/
 lemma weightedAbelJacobiClass_sub_coe (w : X → ℤ) (hdeg : S.IsWeightedDegreeZero w)
     {x₀ x y : X} (hx₀ : w x₀ = 1) (hxy : w x = w y) :
     (S.weightedAbelJacobiClass w hdeg hx₀ x : S.ClassGroup) -

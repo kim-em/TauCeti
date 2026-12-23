@@ -10,59 +10,66 @@ public import TauCeti.AlgebraicTopology.AlexanderSpanier.Reverse
 
 import all TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Basic
 import TauCeti.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded commutativity of the Alexander–Spanier cup product
 
-Let `X` be a topological space and `Λ` a commutative algebra over a commutative ring `R`. The cup
-product on Alexander–Spanier cohomology (`TauCeti.AlexanderSpanier.cohomologyCup`) is **graded
-commutative**:
+Let $`X` be a topological space and $`\Lambda` a commutative algebra over a commutative ring $`R`.
+The cup product on Alexander–Spanier cohomology ({name}`TauCeti.AlexanderSpanier.cohomologyCup`) is
+*graded commutative*:
 
-`β ⌣ α = (-1) ^ (p q) α ⌣ β`
+$`\beta \smile \alpha = (-1)^{p q} \alpha \smile \beta`
 
-for classes `α ∈ Hᵖ(X; Λ)` and `β ∈ H^q(X; Λ)`
-(`TauCeti.AlexanderSpanier.cohomologyCup_comm`). Together with associativity and the unit of
-`TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Basic`, this makes `⊕ₚ Hᵖ(X; Λ)` a
-graded-commutative graded `R`-algebra. In particular a class of odd degree anticommutes with
-itself, so its square vanishes when `2` is invertible in `R`
-(`TauCeti.AlexanderSpanier.cohomologyCup_self_eq_zero_of_odd`), for instance over `ℝ`.
+for classes $`\alpha \in H^p(X; \Lambda)` and $`\beta \in H^q(X; \Lambda)`
+({forward}`TauCeti.AlexanderSpanier.cohomologyCup_comm`). Together with associativity and the unit
+of {module}`TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Basic`, this makes
+$`\bigoplus_p H^p(X; \Lambda)` a graded-commutative graded $`R`-algebra. In particular a class of
+odd degree anticommutes with itself, so its square vanishes when $`2` is invertible in $`R`
+({forward}`TauCeti.AlexanderSpanier.cohomologyCup_self_eq_zero_of_odd`), for instance over
+$`\mathbb{R}`.
 
-The cup product is not graded commutative on cochains: it multiplies the value of one cochain on
-the front face of a tuple with the value of the other on the back face. The order-reversing
-operator `ρ` of `TauCeti.AlgebraicTopology.AlexanderSpanier.Reverse` exchanges front and back
-faces, `ρ (ρ b ⌣ ρ a) = (-1) ^ (p q) a ⌣ b` (`TauCeti.AlexanderSpanier.reverse_f_cup_reverse`),
-and it fixes the class of every cocycle
-(`TauCeti.AlexanderSpanier.homologyπ_cyclesMap_reverse`). These two facts give graded
-commutativity on cohomology. The sign `(-1) ^ (p q)` is the Koszul sign of exchanging a class of
-degree `p` with one of degree `q`.
+The cup product is not graded commutative on cochains: it multiplies the value of one cochain on the
+front face of a tuple with the value of the other on the back face. The order-reversing operator
+$`\rho` of {module}`TauCeti.AlgebraicTopology.AlexanderSpanier.Reverse` exchanges front and back
+faces, $`\rho(\rho(b) \smile \rho(a)) = (-1)^{p q} a \smile b`
+({forward}`TauCeti.AlexanderSpanier.reverse_f_cup_reverse`), and it fixes the class of every cocycle
+({name}`TauCeti.AlexanderSpanier.homologyπ_cyclesMap_reverse`). These two facts give graded
+commutativity on cohomology. The sign $`(-1)^{p q}` is the Koszul sign of exchanging a class of
+degree $`p` with one of degree $`q`.
 
-The same argument applies to a pair `(X, A)`. The order-reversing operator preserves relative
+The same argument applies to a pair $`(X, A)`. The order-reversing operator preserves relative
 cochains and fixes relative classes
-(`TauCeti.AlexanderSpanier.homologyπ_cyclesMap_relativeReverse`), so the product `β ⌣ α` of a
-relative class `β ∈ H^q(X, A; Λ)` with a class `α ∈ Hᵖ(X; Λ)`
-(`TauCeti.AlexanderSpanier.relativeCohomologyCupRight`) is `(-1) ^ (p q) α ⌣ β`, for the relative
-cup product `α ⌣ β` of `TauCeti.AlexanderSpanier.relativeCohomologyCup`
-(`TauCeti.AlexanderSpanier.relativeCohomologyCupRight_comm`).
+({name}`TauCeti.AlexanderSpanier.homologyπ_cyclesMap_relativeReverse`), so the product
+$`\beta \smile \alpha` of a relative class $`\beta \in H^q(X, A; \Lambda)` with a class
+$`\alpha \in H^p(X; \Lambda)` ({name}`TauCeti.AlexanderSpanier.relativeCohomologyCupRight`) is
+$`(-1)^{p q} \alpha \smile \beta`, for the relative cup product $`\alpha \smile \beta` of
+{name}`TauCeti.AlexanderSpanier.relativeCohomologyCup`
+({forward}`TauCeti.AlexanderSpanier.relativeCohomologyCupRight_comm`).
 
 The argument and the shape of the statements follow the Čech version,
-`TauCeti.CategoryTheory.cechReverse_cechCup_cechReverse` and
-`TauCeti.CategoryTheory.cechCupHomology_comm`.
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Reverse")}`TauCeti.CategoryTheory.cechReverse_cechCup_cechReverse`
+and
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cup.Commutativity")}`TauCeti.CategoryTheory.cechCupHomology_comm`.
 
 ## Main results
 
-* `TauCeti.AlexanderSpanier.reverse_f_cup_reverse`: `ρ (ρ b ⌣ ρ a) = (-1) ^ (p q) a ⌣ b` on
-  cochains.
-* `TauCeti.AlexanderSpanier.cohomologyCup_comm`: graded commutativity of the cup product on
+* {forward}`TauCeti.AlexanderSpanier.reverse_f_cup_reverse`:
+  $`\rho(\rho(b) \smile \rho(a)) = (-1)^{p q} a \smile b` on cochains.
+* {forward}`TauCeti.AlexanderSpanier.cohomologyCup_comm`: graded commutativity of the cup product on
   Alexander–Spanier cohomology.
-* `TauCeti.AlexanderSpanier.cohomologyCup_self_eq_zero_of_odd`: when `2` is invertible, the cup
-  square of a class of odd degree vanishes.
-* `TauCeti.AlexanderSpanier.relativeCohomologyCupRight_comm`: the two relative cup products
-  `Hᵖ(X; Λ) × H^q(X, A; Λ) → Hⁿ(X, A; Λ)` and `H^q(X, A; Λ) × Hᵖ(X; Λ) → Hⁿ(X, A; Λ)` differ by
-  the Koszul sign `(-1) ^ (p q)`.
+* {forward}`TauCeti.AlexanderSpanier.cohomologyCup_self_eq_zero_of_odd`: when $`2` is invertible,
+  the cup square of a class of odd degree vanishes.
+* {forward}`TauCeti.AlexanderSpanier.relativeCohomologyCupRight_comm`: the two relative cup products
+  $`H^p(X; \Lambda) \times H^q(X, A; \Lambda) \to H^n(X, A; \Lambda)` and
+  $`H^q(X, A; \Lambda) \times H^p(X; \Lambda) \to H^n(X, A; \Lambda)` differ by the Koszul sign
+  $`(-1)^{p q}`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Section 6.5.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Section 6.5.
 -/
 
 public section
@@ -78,10 +85,11 @@ namespace TauCeti.AlexanderSpanier
 variable {R : Type w} [CommRing R] {X : Type u} [TopologicalSpace X] {Λ : Type v} [CommRing Λ]
   [Algebra R Λ]
 
-/-- **The order-reversing operator reverses cup products.** For commutative coefficients,
-`ρ (ρ b ⌣ ρ a) = (-1) ^ (p q) a ⌣ b` for Alexander–Spanier cochains `a` of degree `p` and `b` of
-degree `q`. The cup product is not graded commutative on cochains; this identity, together with
-the fact that `ρ` fixes the class of every cocycle, makes it graded commutative on cohomology. -/
+/-- *The order-reversing operator reverses cup products.* For commutative coefficients,
+$`\rho(\rho(b) \smile \rho(a)) = (-1)^{p q} a \smile b` for Alexander–Spanier cochains {lean}`a` of
+degree {lean}`p` and {lean}`b` of degree {lean}`q`. The cup product is not graded commutative on
+cochains; this identity, together with the fact that $`\rho` fixes the class of every cocycle, makes
+it graded commutative on cohomology. -/
 theorem reverse_f_cup_reverse {p q n : ℕ} (h : p + q = n) (a : (cochainComplex R X Λ).X p)
     (b : (cochainComplex R X Λ).X q) :
     ((reverse R X Λ).f n).hom (cup R X Λ q p n (by omega) (((reverse R X Λ).f q).hom b)
@@ -97,8 +105,9 @@ theorem reverse_f_cup_reverse {p q n : ℕ} (h : p + q = n) (a : (cochainComplex
     Nat.neg_one_pow_add_add_one_choose_two_mul]
   congr 2 <;> exact apply_comp_eq_of_val _ y fun i ↦ by simp [Fin.val_rev]; omega
 
-/-- **Graded commutativity** of the cup product in Alexander–Spanier cohomology: for commutative
-coefficients, `β ⌣ α = (-1) ^ (p q) α ⌣ β` for classes `α` of degree `p` and `β` of degree `q`. -/
+/-- *Graded commutativity* of the cup product in Alexander–Spanier cohomology: for commutative
+coefficients, $`\beta \smile \alpha = (-1)^{p q} \alpha \smile \beta` for classes {lean}`α` of
+degree {lean}`p` and {lean}`β` of degree {lean}`q`. -/
 theorem cohomologyCup_comm {p q n : ℕ} (h : p + q = n) (h' : q + p = n)
     (α : cohomology R X Λ p) (β : cohomology R X Λ q) :
     cohomologyCup R X Λ q p n h' β α = (-1 : ℤ) ^ (p * q) • cohomologyCup R X Λ p q n h α β := by
@@ -112,8 +121,9 @@ theorem cohomologyCup_comm {p q n : ℕ} (h : p + q = n) (h' : q + p = n)
   apply moduleCat_iCycles_injective
   simp [reverse_f_cup_reverse h', smul_smul, mul_comm q p, ← pow_add]
 
-/-- **Odd classes square to zero** when `2` is invertible: by graded commutativity a class `α` of
-odd degree anticommutes with itself, `α ⌣ α = -(α ⌣ α)`, so `α ⌣ α = 0`. -/
+/-- *Odd classes square to zero* when $`2` is invertible: by graded commutativity a class {lean}`α`
+of odd degree anticommutes with itself, $`\alpha \smile \alpha = -(\alpha \smile \alpha)`, so
+$`\alpha \smile \alpha = 0`. -/
 theorem cohomologyCup_self_eq_zero_of_odd (h2 : IsUnit (2 : R)) {p n : ℕ} (hp : Odd p)
     (h : p + p = n) (α : cohomology R X Λ p) : cohomologyCup R X Λ p p n h α α = 0 := by
   have hα := cohomologyCup_comm h h α α
@@ -126,12 +136,12 @@ section Relative
 
 variable (A : Set X)
 
-/-- **The order-reversing operator exchanges the two relative cup products.** For commutative
-coefficients, `ρ (ρ b ⌣ ρ a) = (-1) ^ (p q) a ⌣ b` for a cochain `a` of `X` of degree `p` and a
-relative cochain `b` of `(X, A)` of degree `q`, where on the left `ρ b ⌣ ρ a` is the product with
-the relative cochain on the left (`TauCeti.AlexanderSpanier.relativeCupRight`) and on the right
-`a ⌣ b` is the product with the relative cochain on the right
-(`TauCeti.AlexanderSpanier.relativeCup`). -/
+/-- *The order-reversing operator exchanges the two relative cup products.* For commutative
+coefficients, $`\rho(\rho(b) \smile \rho(a)) = (-1)^{p q} a \smile b` for a cochain {lean}`a` of
+{name}`X` of degree {lean}`p` and a relative cochain {lean}`b` of $`(X, A)` of degree {lean}`q`,
+where on the left $`\rho(b) \smile \rho(a)` is the product with the relative cochain on the left
+({name}`TauCeti.AlexanderSpanier.relativeCupRight`) and on the right $`a \smile b` is the product
+with the relative cochain on the right ({name}`TauCeti.AlexanderSpanier.relativeCup`). -/
 theorem relativeReverse_f_relativeCupRight_relativeReverse {p q n : ℕ} (h : p + q = n)
     (a : (cochainComplex R X Λ).X p) (b : (relativeCochainComplex R Λ A).X q) :
     ((relativeReverse R Λ A).f n).hom (relativeCupRight R Λ A q p n (by omega)
@@ -140,11 +150,12 @@ theorem relativeReverse_f_relativeCupRight_relativeReverse {p q n : ℕ} (h : p 
   apply relativeCochainComplexι_f_injective R Λ A n
   simp [reverse_f_cup_reverse h]
 
-/-- **Graded commutativity of the relative cup product**: for commutative coefficients,
-`β ⌣ α = (-1) ^ (p q) α ⌣ β` for `α ∈ Hᵖ(X; Λ)` and `β ∈ H^q(X, A; Λ)`, where `β ⌣ α` is the
-product with the relative class on the left (`TauCeti.AlexanderSpanier.relativeCohomologyCupRight`)
-and `α ⌣ β` the product with the relative class on the right
-(`TauCeti.AlexanderSpanier.relativeCohomologyCup`). -/
+/-- *Graded commutativity of the relative cup product*: for commutative coefficients,
+$`\beta \smile \alpha = (-1)^{p q} \alpha \smile \beta` for $`\alpha \in H^p(X; \Lambda)` and
+$`\beta \in H^q(X, A; \Lambda)`, where $`\beta \smile \alpha` is the product with the relative class
+on the left ({name}`TauCeti.AlexanderSpanier.relativeCohomologyCupRight`) and $`\alpha \smile \beta`
+the product with the relative class on the right
+({name}`TauCeti.AlexanderSpanier.relativeCohomologyCup`). -/
 theorem relativeCohomologyCupRight_comm {p q n : ℕ} (h : p + q = n) (h' : q + p = n)
     (α : cohomology R X Λ p) (β : relativeCohomology R Λ A q) :
     relativeCohomologyCupRight R Λ A q p n h' β α =

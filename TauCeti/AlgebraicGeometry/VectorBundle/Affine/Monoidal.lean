@@ -8,21 +8,24 @@ module
 public import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Monoidal
 
+set_option doc.verso true
+
 /-!
 # Tensor compatibility of the affine vector-bundle equivalence
 
-The equivalence between finite projective `R`-modules and finite locally free sheaves on
-`Spec R` is monoidal. Its tensor and unit comparisons are the restrictions of the comparisons
-of `AlgebraicGeometry.tilde.functor`, and the inverse functor of global sections carries the
-compatible monoidal structure. The existing unit and counit are monoidal transformations.
+The equivalence between finite projective $`R`-modules and finite locally free sheaves on
+$`\operatorname{Spec} R` is monoidal. Its tensor and unit comparisons are the restrictions of the
+comparisons of {name}`AlgebraicGeometry.tilde.functor`, and the inverse functor of global sections
+carries the compatible monoidal structure. The existing unit and counit are monoidal
+transformations.
 
-We use `TauCeti.AlgebraicGeometry.tildeMonoidal` and Mathlib's
-`CategoryTheory.Equivalence.inverseMonoidal`, so the tensor operations on both full
+We use {name}`TauCeti.AlgebraicGeometry.tildeMonoidal` and Mathlib's
+{name}`CategoryTheory.Equivalence.inverseMonoidal`, so the tensor operations on both full
 subcategories remain those of modules and sheaves, respectively.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 (b).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 (b).
 -/
 
 public section

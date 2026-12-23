@@ -11,25 +11,34 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.ExteriorPower.Basic
 import TauCeti.Algebra.Category.ModuleCat.ExteriorPower.Mul
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
 import TauCeti.AlgebraicGeometry.Modules.Tensor.AffineSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms out of tensor products of exterior powers of finite locally free sheaves
 
-A morphism of `𝒪_X`-modules out of `⋀ᵃ A ⊗ ⋀ᵇ B`, for finite locally free `A` and `B`, is
-determined by its values on the sections `(v₁ ∧ ⋯ ∧ vₐ) ⊗ (w₁ ∧ ⋯ ∧ w_b)` over the affine opens of
-`X`, and likewise for three tensor factors. Over an affine open `U`, the sections of `⋀ᵃ A ⊗ ⋀ᵇ B`
-are the image of `⋀ᵃ Γ(A, U) ⊗ ⋀ᵇ Γ(B, U)`, because the sections functor is compatible with
-exterior powers (`Scheme.Modules.bijective_exteriorPowerSections`) and tensor products
-(`Scheme.Modules.bijective_μ_sectionsFunctor`) of quasi-coherent modules. This reduces the
-two-factor statement to the module-level `ModuleCat.exteriorPower.tensor_hom_ext`, and the
-three-factor one to `TensorProduct.ext` together with `exteriorPower.linearMap_ext`.
+A morphism of $`\mathcal{O}_X`-modules out of $`\bigwedge^a A \otimes \bigwedge^b B`, for finite
+locally free $`A` and $`B`, is determined by its values on the sections
+$`(v_1 \land \cdots \land v_a) \otimes (w_1 \land \cdots \land w_b)` over the affine opens of $`X`,
+and likewise for three tensor factors. Over an affine open $`U`, the sections of
+$`\bigwedge^a A \otimes \bigwedge^b B` are the image of
+$`\bigwedge^a \Gamma(A, U) \otimes \bigwedge^b \Gamma(B, U)`, because the sections functor is
+compatible with exterior powers
+({name (full := AlgebraicGeometry.Scheme.Modules.bijective_exteriorPowerSections)}`Scheme.Modules.bijective_exteriorPowerSections`)
+and tensor products
+({name (full := AlgebraicGeometry.Scheme.Modules.bijective_μ_sectionsFunctor)}`Scheme.Modules.bijective_μ_sectionsFunctor`)
+of quasi-coherent modules. This reduces the two-factor statement to the module-level
+{name}`ModuleCat.exteriorPower.tensor_hom_ext`, and the three-factor one to
+{name}`TensorProduct.ext` together with {name}`exteriorPower.linearMap_ext`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPower_tensor_hom_ext`: morphisms out
-  of `⋀ᵃ A ⊗ ⋀ᵇ B` agreeing on tensors of wedges over the affine opens are equal;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPower_tensor_tensor_hom_ext`: the same
-  for `(⋀ᵃ A ⊗ ⋀ᵖ P) ⊗ ⋀^q Q`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPower_tensor_hom_ext`:
+  morphisms out of $`\bigwedge^a A \otimes \bigwedge^b B` agreeing on tensors of wedges over the
+  affine opens are equal;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPower_tensor_tensor_hom_ext`:
+  the same for $`(\bigwedge^a A \otimes \bigwedge^p P) \otimes \bigwedge^q Q`.
 -/
 
 public section
@@ -49,8 +58,8 @@ variable {X : Scheme.{u}}
 local notation "D[" d "," A "]" =>
   (Functor.obj (_root_.SheafOfModules.exteriorPower X.sheaf d) A : X.Modules)
 
-/-- Over an affine open `U`, the sections of `⋀ᵃ A ⊗ ⋀ᵇ B` are the image of
-`⋀ᵃ Γ(A, U) ⊗ ⋀ᵇ Γ(B, U)`. -/
+/-- Over an affine open {lean}`U`, the sections of $`\bigwedge^a A \otimes \bigwedge^b B` are the
+image of $`\bigwedge^a \Gamma(A, U) \otimes \bigwedge^b \Gamma(B, U)`. -/
 private lemma epi_exteriorPowerSections_tensorHom_μ {A B : X.Modules} [A.IsLocallyFree]
     [A.IsFinitePresentation] [B.IsLocallyFree] [B.IsFinitePresentation] {U : X.Opens}
     (hU : IsAffineOpen U) (a b : ℕ) :
@@ -60,8 +69,9 @@ private lemma epi_exteriorPowerSections_tensorHom_μ {A B : X.Modules} [A.IsLoca
     (TensorProduct.map_surjective (A.bijective_exteriorPowerSections hU a).2
       (B.bijective_exteriorPowerSections hU b).2))
 
-/-- A morphism out of `⋀ᵃ A ⊗ ⋀ᵇ B`, for finite locally free `A` and `B`, is determined by its
-values on the sections `(v₁ ∧ ⋯ ∧ vₐ) ⊗ (w₁ ∧ ⋯ ∧ w_b)` over the affine opens. -/
+/-- A morphism out of $`\bigwedge^a A \otimes \bigwedge^b B`, for finite locally free {lean}`A` and
+{lean}`B`, is determined by its values on the sections
+$`(v_1 \land \cdots \land v_a) \otimes (w_1 \land \cdots \land w_b)` over the affine opens. -/
 theorem exteriorPower_tensor_hom_ext {A B : X.Modules} [A.IsLocallyFree]
     [A.IsFinitePresentation] [B.IsLocallyFree] [B.IsFinitePresentation] {a b : ℕ}
     {T : X.Modules} {φ ψ : D[a,A] ⊗ D[b,B] ⟶ T}
@@ -82,8 +92,9 @@ theorem exteriorPower_tensor_hom_ext {A B : X.Modules} [A.IsLocallyFree]
     exact (congrArg (Hom.app φ U) (tmulRight_apply _ _ _)).symm.trans
       ((h U hU v w).trans (congrArg (Hom.app ψ U) (tmulRight_apply _ _ _)))
 
-/-- A morphism out of `(⋀ᵃ A ⊗ ⋀ᵖ P) ⊗ ⋀^q Q`, for finite locally free `A`, `P` and `Q`, is
-determined by its values on the sections `((v₁ ∧ ⋯ ∧ vₐ) ⊗ (w₁ ∧ ⋯ ∧ wₚ)) ⊗ (w'₁ ∧ ⋯ ∧ w'_q)`
+/-- A morphism out of $`(\bigwedge^a A \otimes \bigwedge^p P) \otimes \bigwedge^q Q`, for finite
+locally free {lean}`A`, {lean}`P` and {lean}`Q`, is determined by its values on the sections
+$`((v_1 \land \cdots \land v_a) \otimes (w_1 \land \cdots \land w_p)) \otimes (w'_1 \land \cdots \land w'_q)`
 over the affine opens. -/
 theorem exteriorPower_tensor_tensor_hom_ext {A P Q : X.Modules} [A.IsLocallyFree]
     [A.IsFinitePresentation] [P.IsLocallyFree] [P.IsFinitePresentation] [Q.IsLocallyFree]

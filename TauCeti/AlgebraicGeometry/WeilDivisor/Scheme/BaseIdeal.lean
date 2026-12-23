@@ -16,43 +16,56 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Colon
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.Topology.KrullDimension.Basic
 import TauCeti.Topology.NoetherianSpace.ClosedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base ideals of systems of effective Weil divisors
 
-Let `X` be a Noetherian integral scheme whose local rings are unique factorization domains, and
-let `S` be a set of effective Weil divisors on `X`. The **base ideal** `baseIdeal S hS` is the sum
-of the ideal sheaves of the members of `S`; it cuts out the **base scheme** of the system, whose
-underlying set is the set of points lying on every member (`mem_support_baseIdeal_iff`). Its order
-at a point is the infimum of the orders of the members there (`stalkOrder_baseIdeal`). For a
-nonempty system, this order is finite and attained (`exists_stalkOrder_eq_stalkOrder_baseIdeal`),
+Let $`X` be a Noetherian integral scheme whose local rings are unique factorization domains, and let
+$`S` be a set of effective Weil divisors on $`X`. The *base ideal* of $`S`
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.baseIdeal)}`baseIdeal`) is the sum
+of the ideal sheaves of the members of $`S`; it cuts out the *base scheme* of the system, whose
+underlying set is the set of points lying on every member
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.mem_support_baseIdeal_iff)}`mem_support_baseIdeal_iff`).
+Its order at a point is the infimum of the orders of the members there
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.stalkOrder_baseIdeal)}`stalkOrder_baseIdeal`).
+For a nonempty system, this order is finite and attained
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_stalkOrder_eq_stalkOrder_baseIdeal)}`exists_stalkOrder_eq_stalkOrder_baseIdeal`),
 so the least order of a member gives the multiplicity at a base point. For the empty system the
-order is `⊤`.
+order is $`\top`.
 
-The fixed part `F` of the system contributes the invertible factor `𝒪(-F)`: the base ideal is the
-product of the ideal sheaf of `F` and the base ideal of the moving part
-(`baseIdeal_eq_mul_baseIdeal_movingPart`). For a nonempty system, the base locus of the moving
-part contains no prime divisor (`notMem_support_baseIdeal_movingPart`), so on a scheme of
-dimension at most two it is a finite set of closed points (`finite_support_baseIdeal_movingPart`).
-On an open subscheme the base ideal is an effective Cartier divisor exactly when the open misses
-the base locus of the moving part (`isEffectiveCartier_comap_baseIdeal_iff`).
-When every member of `S` has the same line-bundle class `a`, every member of the moving part has
-class `a / [F]` (`weilToLineBundleClassHom_toMul_of_mem_movingPart`).
-The blowup that resolves the rational map of a linear system is taken along the
-scheme-theoretic base ideal of its moving part.
+The fixed part $`F` of the system contributes the invertible factor $`\mathcal{O}(-F)`: the base
+ideal is the product of the ideal sheaf of $`F` and the base ideal of the moving part
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.baseIdeal_eq_mul_baseIdeal_movingPart)}`baseIdeal_eq_mul_baseIdeal_movingPart`).
+For a nonempty system, the base locus of the moving part contains no prime divisor
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.notMem_support_baseIdeal_movingPart)}`notMem_support_baseIdeal_movingPart`),
+so on a scheme of dimension at most two it is a finite set of closed points
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finite_support_baseIdeal_movingPart)}`finite_support_baseIdeal_movingPart`).
+On an open subscheme the base ideal is an effective Cartier divisor exactly when the open misses the
+base locus of the moving part
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isEffectiveCartier_comap_baseIdeal_iff)}`isEffectiveCartier_comap_baseIdeal_iff`).
+When every member of $`S` has the same line-bundle class $`a`, every member of the moving part has
+class $`a / [F]`
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.weilToLineBundleClassHom_toMul_of_mem_movingPart)}`weilToLineBundleClassHom_toMul_of_mem_movingPart`).
+The blowup that resolves the rational map of a linear system is taken along the scheme-theoretic
+base ideal of its moving part.
 
 The systems here are sets of divisors, such as the complete linear systems
-`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.completeLinearSystem`. The base ideal of a
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.completeLinearSystem`. The base ideal of a
 family of sections of a line bundle, defined from their zero ideal sheaves, is
-`TauCeti.AlgebraicGeometry.InvertibleSheaf.baseIdeal`.
+{name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.baseIdeal`.
 
 ## References
 
-* P. Hacking, *583C Lecture notes*, §7.2 and Proposition 7.3.
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, §7 and Chapter V, §1.
+* P. Hacking, _583C Lecture notes_, §7.2 and Proposition 7.3.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, §7 and Chapter V, §1.
 
-The definitions and proofs adapt `QPainleve/AlgebraicGeometry/WeilDivisor/LinearSystem/BaseIdeal`
-and `QPainleve/AlgebraicGeometry/WeilDivisor/LinearSystem/CartierLocus`
+The definitions and proofs adapt
+[QPainleve/AlgebraicGeometry/WeilDivisor/LinearSystem/BaseIdeal](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/WeilDivisor/LinearSystem/BaseIdeal.lean)
+and
+[QPainleve/AlgebraicGeometry/WeilDivisor/LinearSystem/CartierLocus](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/WeilDivisor/LinearSystem/CartierLocus.lean)
 from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
@@ -70,7 +83,7 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
   [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
   {S : Set (SchemeWeilDivisor X)} (hS : ∀ D ∈ S, 0 ≤ D)
 
-/-- The **base ideal** of a system of effective Weil divisors: the sum of the ideal sheaves of its
+/-- The *base ideal* of a system of effective Weil divisors: the sum of the ideal sheaves of its
 members. It cuts out the base scheme of the system. -/
 def baseIdeal (S : Set (SchemeWeilDivisor X)) (hS : ∀ D ∈ S, 0 ≤ D) : X.IdealSheafData :=
   ⨆ D : S, D.val.idealSheaf (hS D D.property)
@@ -91,7 +104,7 @@ theorem idealSheaf_le_baseIdeal {D : SchemeWeilDivisor X} (hD : D ∈ S) :
     D.idealSheaf (hS D hD) ≤ baseIdeal S hS :=
   (baseIdeal_le_iff hS).mp le_rfl D hD
 
-/-- The empty system has the zero base ideal: its base scheme is all of `X`. -/
+/-- The empty system has the zero base ideal: its base scheme is all of {lean}`X`. -/
 @[simp]
 theorem baseIdeal_empty (hS : ∀ D ∈ (∅ : Set (SchemeWeilDivisor X)), 0 ≤ D) :
     baseIdeal ∅ hS = ⊥ :=
@@ -198,8 +211,8 @@ theorem finite_support_baseIdeal_movingPart (hne : S.Nonempty) (hX : topological
   (Closeds.isClosed _).finite_of_subset_closedPoints
     (support_baseIdeal_movingPart_subset_closedPoints hS hne hX)
 
-/-- **The Cartier locus of a base ideal.** For a nonempty system, the restriction of the base
-ideal to an open subscheme `U` is an effective Cartier divisor exactly when `U` misses the base
+/-- *The Cartier locus of a base ideal.* For a nonempty system, the restriction of the base ideal to
+an open subscheme {lean}`U` is an effective Cartier divisor exactly when {lean}`U` misses the base
 locus of the moving part. -/
 theorem isEffectiveCartier_comap_baseIdeal_iff (hne : S.Nonempty) (U : X.Opens) :
     ((baseIdeal S hS).comap U.ι).IsEffectiveCartier ↔
@@ -226,8 +239,8 @@ theorem isEffectiveCartier_comap_baseIdeal_iff (hne : S.Nonempty) (U : X.Opens) 
       top_unique fun x _ ↦ Set.disjoint_left.mp h x.property
     rwa [hM, ← Scheme.IdealSheafData.one_eq_top, mul_one]
 
-/-- The members of the moving part of a system whose members all have line-bundle class `a` have
-class `a / [F]`, where `F` is the fixed part. -/
+/-- The members of the moving part of a system whose members all have line-bundle class {lean}`a`
+have class $`a / [F]`, where $`F` is the fixed part. -/
 theorem weilToLineBundleClassHom_toMul_of_mem_movingPart {a : LineBundleClass X}
     (hclass : ∀ D ∈ S, (Scheme.CartierDivisor.weilToLineBundleClassHom X D).toMul = a)
     {E : SchemeWeilDivisor X} (hE : E ∈ WeilDivisor.movingPart S hS) :

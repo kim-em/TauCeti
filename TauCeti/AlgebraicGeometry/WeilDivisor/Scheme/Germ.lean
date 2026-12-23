@@ -6,63 +6,74 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Germs of sections of the sheaf of a Weil divisor
 
-The sections of `𝒪_X(D)` over an open subset `U` are the zero rational function together with the
-rational functions whose order at every codimension-one point of `U` is at least `-D`. Shrinking
-`U` around a point `x` weakens that condition, and this file identifies what survives in the limit:
-a rational function is a section of `𝒪_X(D)` on *some* neighbourhood of `x` exactly when it is
-zero or satisfies the order bound at the codimension-one points which generize `x`.
+The sections of $`\mathcal{O}_X(D)` over an open subset $`U` are the zero rational function together
+with the rational functions whose order at every codimension-one point of $`U` is at least $`-D`.
+Shrinking $`U` around a point $`x` weakens that condition, and this file identifies what survives in
+the limit: a rational function is a section of $`\mathcal{O}_X(D)` on _some_ neighbourhood of $`x`
+exactly when it is zero or satisfies the order bound at the codimension-one points which generize
+$`x`.
 
 Only finitely many codimension-one points can obstruct the bound, because a nonzero rational
-function has nonzero order at finitely many of them and `D` has finite support; deleting the
-closures of the obstructing points leaves an open neighbourhood of `x` on which the bound holds
+function has nonzero order at finitely many of them and $`D` has finite support; deleting the
+closures of the obstructing points leaves an open neighbourhood of $`x` on which the bound holds
 at every codimension-one point.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.finite_setOf_ord_lt`: the codimension-one points at which a rational function
-  violates the bound imposed by `D` are finite in number;
-* `SchemeWeilDivisor.exists_map_mem_sections_of_forall_specializes` and
-  `SchemeWeilDivisor.exists_map_mem_sections_iff`: the germ criterion, that a section of `𝒦_X`
-  becomes a section of `𝒪_X(D)` near `x` exactly when its rational function is zero or satisfies
-  the order bound at every codimension-one generization of `x`;
-* `SchemeWeilDivisor.exists_map_mem_sections_iff_codimensionOne`: at a codimension-one point `x₀`
-  the only codimension-one generization is `x₀` itself, so near `x₀` a section belongs to `𝒪_X(D)`
-  exactly when its rational function is zero or obeys the bound from the single valuation there, and
-  `SchemeWeilDivisor.exists_map_mem_sections_ord_eq`: every order allowed by that valuation is
-  attained;
-* `SchemeWeilDivisor.exists_algebraMap_eq_mul` and
-  `SchemeWeilDivisor.mem_sections_iff_mem_maximalIdeal`: on an integral locally Noetherian scheme
-  whose codimension-one local rings are discrete valuation rings, if a rational function
-  `g` has order at least `D(y)` at a codimension-one point `y` and `s` is a section of `𝒪_X(D)`
-  over an open subset containing `y`, then `g s` lies in the local ring at `y`; when `g` is a
-  nonzero rational function of order `D(y) + 1` at `y` and `s` is a section of `𝒪_X(D + y)`, `s`
-  is a section of `𝒪_X(D)` exactly when `g s` lies in the maximal ideal of the stalk at `y`.
-  They feed the residue maps in
-  `TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/ResidueSequence/Basic.lean` and
-  `TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/RiemannRoch/Space.lean`.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finite_setOf_ord_lt)}`SchemeWeilDivisor.finite_setOf_ord_lt`:
+  the codimension-one points at which a rational function violates the bound imposed by $`D` are
+  finite in number;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_map_mem_sections_of_forall_specializes)}`SchemeWeilDivisor.exists_map_mem_sections_of_forall_specializes`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_map_mem_sections_iff)}`SchemeWeilDivisor.exists_map_mem_sections_iff`:
+  the germ criterion, that a section of $`\mathcal{K}_X` becomes a section of $`\mathcal{O}_X(D)`
+  near $`x` exactly when its rational function is zero or satisfies the order bound at every
+  codimension-one generization of $`x`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_map_mem_sections_iff_codimensionOne)}`SchemeWeilDivisor.exists_map_mem_sections_iff_codimensionOne`:
+  at a codimension-one point $`x_0` the only codimension-one generization is $`x_0` itself, so near
+  $`x_0` a section belongs to $`\mathcal{O}_X(D)` exactly when its rational function is zero or
+  obeys the bound from the single valuation there, and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_map_mem_sections_ord_eq)}`SchemeWeilDivisor.exists_map_mem_sections_ord_eq`:
+  every order allowed by that valuation is attained;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_algebraMap_eq_mul)}`SchemeWeilDivisor.exists_algebraMap_eq_mul`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.mem_sections_iff_mem_maximalIdeal)}`SchemeWeilDivisor.mem_sections_iff_mem_maximalIdeal`:
+  on an integral locally Noetherian scheme whose codimension-one local rings are discrete valuation
+  rings, if a rational function $`g` has order at least $`D(y)` at a codimension-one point $`y` and
+  $`s` is a section of $`\mathcal{O}_X(D)` over an open subset containing $`y`, then $`g s` lies in
+  the local ring at $`y`; when $`g` is a nonzero rational function of order $`D(y) + 1` at $`y` and
+  $`s` is a section of $`\mathcal{O}_X(D + y)`, $`s` is a section of $`\mathcal{O}_X(D)` exactly
+  when $`g s` lies in the maximal ideal of the stalk at $`y`. They feed the residue maps in
+  {module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.ResidueSequence.Basic` and
+  {module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Space`.
 
 Together with the comparison-map results in
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Sheaf.lean`, the germ results show that the
-comparison `𝒪_X(D) ⟶ 𝒪_X(D + x₀)` is an isomorphism on sections away from `closure {x₀}` and
-compute the sections of both sheaves near `x₀`. They are the local input for the later construction
-of the exact sequence `0 ⟶ 𝒪_X(D) ⟶ 𝒪_X(D + x₀) ⟶ 𝒮 ⟶ 0` with `𝒮` a skyscraper sheaf at `x₀`,
-along which the Euler characteristic of a divisor sheaf is computed by induction on the divisor.
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf`, the germ results show that the
+comparison $`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D + x_0)` is an isomorphism on sections
+away from $`\operatorname{closure}(\{x_0\})` and compute the sections of both sheaves near $`x_0`.
+They are the local input for the later construction of the exact sequence
+$`0 \longrightarrow \mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D + x_0) \longrightarrow \mathcal{S} \longrightarrow 0`
+with $`\mathcal{S}` a skyscraper sheaf at $`x_0`, along which the Euler characteristic of a divisor
+sheaf is computed by induction on the divisor.
 
 The finiteness input is
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Principal.lean`, the sections are
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Sheaf.lean`, the surjectivity of the order at a
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Principal`, the sections are
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf`, the surjectivity of the order at a
 codimension-one point with a discrete valuation ring as local ring is
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Order.lean`, and the topological input is Mathlib's
-specialization order (`Specializes.mem_open`, `specializes_iff_mem_closure`).
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order`, and the topological input is Mathlib's
+specialization order ({name}`Specializes.mem_open`, {name}`specializes_iff_mem_closure`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II.6.
-* The Stacks Project, *Divisors*, Tag 0BE0.
+* R. Hartshorne, _Algebraic Geometry_, II.6.
+* The Stacks Project, _Divisors_, Tag 0BE0.
 -/
 
 public section
@@ -88,8 +99,9 @@ variable [IsNoetherian X]
 
 omit [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))] in
 /-- The codimension-one points at which a rational function violates the order bound imposed by
-`D` form a finite set: away from the support of `D` and from the finitely many points where the
-function has nonzero order, that bound reads `0 ≤ 0`. The zero function has order `0` everywhere. -/
+{lean}`D` form a finite set: away from the support of {lean}`D` and from the finitely many points
+where the function has nonzero order, that bound reads $`0 \le 0`. The zero function has order $`0`
+everywhere. -/
 lemma finite_setOf_ord_lt (D : SchemeWeilDivisor X) (f : X.functionField) :
     {y : CodimensionOnePoint X | X.ord f y < -WeilDivisor.coeff D y}.Finite := by
   have hfin : (Function.support fun y : CodimensionOnePoint X ↦ X.ord f y).Finite := by
@@ -103,10 +115,11 @@ lemma finite_setOf_ord_lt (D : SchemeWeilDivisor X) (f : X.functionField) :
   rw [Set.mem_ofPred_eq, hcon.1, hcon.2] at hy
   simp at hy
 
-/-- **A section of `𝒦_X` whose rational function is zero or is bounded at the codimension-one
-generizations of `x` is a section of `𝒪_X(D)` near `x`.** In the nonzero case, the finitely many
-codimension-one points where the bound fails are deleted together with their closures, which leaves
-a neighbourhood of `x` because none of them generizes `x`. -/
+/-- *A section of $`\mathcal{K}_X` whose rational function is zero or is bounded at the
+codimension-one generizations of {lean}`x` is a section of $`\mathcal{O}_X(D)` near {lean}`x`.* In
+the nonzero case, the finitely many codimension-one points where the bound fails are deleted
+together with their closures, which leaves a neighbourhood of {lean}`x` because none of them
+generizes {lean}`x`. -/
 theorem exists_map_mem_sections_of_forall_specializes (D : SchemeWeilDivisor X)
     {V : X.Opens} [Nonempty V] {x : X} (hxV : x ∈ V) (s : Γ(Scheme.rationalFunctions X, V))
     (h : ∀ y : CodimensionOnePoint X, (y : X) ⤳ x →
@@ -142,10 +155,10 @@ theorem exists_map_mem_sections_of_forall_specializes (D : SchemeWeilDivisor X)
   exact Or.inr (not_lt.mp fun hlt ↦
     hyZ (Set.mem_biUnion ((hmemB y).mpr hlt) (subset_closure rfl)))
 
-/-- **The germ criterion for the sheaf of a Weil divisor.** A section of `𝒦_X` defined near `x`
-restricts to a section of `𝒪_X(D)` on some neighbourhood of `x` exactly when its rational
-function is zero or satisfies the order bound imposed by `D` at every codimension-one point
-generizing `x`. -/
+/-- *The germ criterion for the sheaf of a Weil divisor.* A section of $`\mathcal{K}_X` defined near
+{lean}`x` restricts to a section of $`\mathcal{O}_X(D)` on some neighbourhood of {lean}`x` exactly
+when its rational function is zero or satisfies the order bound imposed by {lean}`D` at every
+codimension-one point generizing {lean}`x`. -/
 theorem exists_map_mem_sections_iff (D : SchemeWeilDivisor X) {V : X.Opens} [Nonempty V] {x : X}
     (hxV : x ∈ V) (s : Γ(Scheme.rationalFunctions X, V)) :
     (∃ (U : X.Opens) (i : U ⟶ V), x ∈ U ∧
@@ -159,9 +172,10 @@ theorem exists_map_mem_sections_iff (D : SchemeWeilDivisor X) {V : X.Opens} [Non
   rw [← Scheme.rationalFunctionsEquiv_map i s]
   exact mem_sections.mp hU y (hy.mem_open U.isOpen hxU)
 
-/-- **The local model of `𝒪_X(D)` at a codimension-one point.** A codimension-one point `x₀` has
-no codimension-one generization but itself, so a section of `𝒦_X` is a section of `𝒪_X(D)` near
-`x₀` exactly when its rational function is zero or its order at `x₀` is at least `-D x₀`. -/
+/-- *The local model of $`\mathcal{O}_X(D)` at a codimension-one point.* A codimension-one point
+{lean}`x₀` has no codimension-one generization but itself, so a section of $`\mathcal{K}_X` is a
+section of $`\mathcal{O}_X(D)` near {lean}`x₀` exactly when its rational function is zero or its
+order at {lean}`x₀` is at least $`-D x_0`. -/
 theorem exists_map_mem_sections_iff_codimensionOne (D : SchemeWeilDivisor X) {V : X.Opens}
     [Nonempty V] (x₀ : CodimensionOnePoint X) (hx₀ : (x₀ : X) ∈ V)
     (s : Γ(Scheme.rationalFunctions X, V)) :
@@ -174,8 +188,9 @@ theorem exists_map_mem_sections_iff_codimensionOne (D : SchemeWeilDivisor X) {V 
   rw [CodimensionOnePoint.eq_of_specializes hy]
   exact h
 
-/-- Every order the local ring at a codimension-one point `x₀` allows is attained by a section of
-`𝒪_X(D)` near `x₀`: the bound of `exists_map_mem_sections_iff_codimensionOne` is sharp. -/
+/-- Every order the local ring at a codimension-one point {lean}`x₀` allows is attained by a section
+of $`\mathcal{O}_X(D)` near {lean}`x₀`: the bound of
+{name}`exists_map_mem_sections_iff_codimensionOne` is sharp. -/
 theorem exists_map_mem_sections_ord_eq (D : SchemeWeilDivisor X) {V : X.Opens} [Nonempty V]
     (x₀ : CodimensionOnePoint X) (hx₀ : (x₀ : X) ∈ V) {n : ℤ}
     (hn : -WeilDivisor.coeff D x₀ ≤ n) :
@@ -198,8 +213,9 @@ section LocallyNoetherian
 
 variable [IsLocallyNoetherian X] {D : SchemeWeilDivisor X} {y : CodimensionOnePoint X}
 
-/-- If `g` is a rational function of order at least `D(y)` at `y`, then `g` times a
-section of `𝒪_X(D)` over an open subset containing `y` lies in the local ring at `y`. -/
+/-- If {lean}`g` is a rational function of order at least $`D(y)` at {lean}`y`, then {lean}`g` times
+a section of $`\mathcal{O}_X(D)` over an open subset containing {lean}`y` lies in the local ring at
+{lean}`y`. -/
 lemma exists_algebraMap_eq_mul {g : X.functionField}
     (hg : WeilDivisor.coeff D y ≤ X.ord g y) {U : X.Opens} [Nonempty U]
     (hy : (y : X) ∈ U) {s : Γ(Scheme.rationalFunctions X, U)}
@@ -215,9 +231,9 @@ lemma exists_algebraMap_eq_mul {g : X.functionField}
     rw [Scheme.ord_mul hg0 hf]
     omega
 
-/-- A section `s` of `𝒪_X(D + y)` over an open subset containing `y` is a section of `𝒪_X(D)`
-exactly when the regular function `g s` at `y` vanishes at `y`, where `g` is a nonzero rational
-function of order `D(y) + 1` at `y`. -/
+/-- A section {lean}`s` of $`\mathcal{O}_X(D + y)` over an open subset containing {lean}`y` is a
+section of $`\mathcal{O}_X(D)` exactly when the regular function $`g s` at {lean}`y` vanishes at
+{lean}`y`, where {lean}`g` is a nonzero rational function of order $`D(y) + 1` at {lean}`y`. -/
 lemma mem_sections_iff_mem_maximalIdeal {g : X.functionFieldˣ}
     (hg : X.ord (g : X.functionField) y = WeilDivisor.coeff D y + 1) {U : X.Opens} [Nonempty U]
     (hy : (y : X) ∈ U) {s : Γ(Scheme.rationalFunctions X, U)}

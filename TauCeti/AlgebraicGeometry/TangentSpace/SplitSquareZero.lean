@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Thickening
 import TauCeti.AlgebraicGeometry.Morphisms.Epi
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+set_option doc.verso true
+
 /-!
 # Spectra of split square-zero extensions
 
@@ -30,7 +32,8 @@ noncomputable section
 
 variable (K : Type u) [CommRing K]
 
-/-- The spectrum of the split square-zero extension of `K` by `M`, over `Spec K`. -/
+/-- The spectrum of the split square-zero extension of {lean}`K` by {lean}`M`, over
+$`\operatorname{Spec} K`. -/
 abbrev tangentTest (M : Type u) [AddCommGroup M] [Module K M]
     [Module Kᵐᵒᵖ M] [IsCentralScalar K M] : Over (Spec (.of K)) :=
   Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K (TrivSqZeroExt K M))))
@@ -119,7 +122,7 @@ variable {k : Type u} [CommRing k] {L N : Type u}
   [AddCommGroup L] [Module k L] [Module kᵐᵒᵖ L] [IsCentralScalar k L]
   [AddCommGroup N] [Module k N] [Module kᵐᵒᵖ N] [IsCentralScalar k N]
 
-/-- Two maps out of the split thickening of `Spec k` by `L × N` agree if their
+/-- Two maps out of the split thickening of $`\operatorname{Spec} k` by $`L \times N` agree if their
 restrictions to both summands agree. -/
 lemma tangentTest_hom_ext {X : Over (Spec (.of k))}
     {f g : tangentTest k (L × N) ⟶ X}

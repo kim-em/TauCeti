@@ -8,36 +8,44 @@ module
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Excision
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Components
 import Mathlib.LinearAlgebra.Finsupp.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertical Cartier homomorphism on special-fibre components
 
-Let `R` be a local ring of dimension at most one and `toBase : X ⟶ Spec R` a Noetherian locally
-factorial integral scheme over `R` whose generic point lies outside the special fibre. The special
-fibre has finitely many irreducible components `Cᵢ = closure {ηᵢ}` indexed by the codimension-one
-points `ηᵢ` over the closed point (`AlgebraicGeometry.Scheme.Hom.finite_setOf_base_eq_closedPoint`).
+Let $`R` be a local ring of dimension at most one and
+$`\operatorname{toBase} : X \to \operatorname{Spec} R` a Noetherian locally factorial integral
+scheme over $`R` whose generic point lies outside the special fibre. The special fibre has finitely
+many irreducible components $`C_i = \operatorname{closure}\{\eta_i\}` indexed by the codimension-one
+points $`\eta_i` over the closed point
+({name}`AlgebraicGeometry.Scheme.Hom.finite_setOf_base_eq_closedPoint`).
 
 By converting component tuples to finitely supported Weil divisors via
-`Finsupp.linearEquivFunOnFinite` and `Finsupp.lmapDomain`, and composing with
-`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.weilToLineBundleClassHom`, this file defines the
-`ℤ`-linear vertical Cartier homomorphism
-`AlgebraicGeometry.Scheme.Hom.verticalLineBundleLinear` from `(Component → ℤ)` to
-`Additive (LineBundleClass X)` sending `v ↦ ∏ᵢ [𝒪_X(Cᵢ)] ^ vᵢ`.
+{name}`Finsupp.linearEquivFunOnFinite` and {name}`Finsupp.lmapDomain`, and composing with
+{name}`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.weilToLineBundleClassHom`, this file defines
+the $`\mathbb{Z}`-linear vertical Cartier homomorphism
+{forward}`AlgebraicGeometry.Scheme.Hom.verticalLineBundleLinear` from
+$`(\operatorname{Component} \to \mathbb{Z})` to
+$`\operatorname{Additive}(\operatorname{LineBundleClass}(X))` sending
+$`v \mapsto \prod_i [\mathcal{O}_X(C_i)]^{v_i}`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.verticalLineBundleLinear`: the `ℤ`-linear vertical Cartier
-  homomorphism `v ↦ ∏ᵢ [𝒪_X(Cᵢ)] ^ vᵢ` on special-fibre component tuples.
-* `AlgebraicGeometry.Scheme.Hom.toMul_verticalLineBundleLinear_apply`: multiplicative expansion as
-  a product of prime-divisor line-bundle powers.
-* `AlgebraicGeometry.Scheme.Hom.verticalLineBundleLinear_single`: evaluation on a basis vector
-  `Pi.single i 1`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.verticalLineBundleLinear`: the $`\mathbb{Z}`-linear
+  vertical Cartier homomorphism $`v \mapsto \prod_i [\mathcal{O}_X(C_i)]^{v_i}` on special-fibre
+  component tuples.
+* {forward}`AlgebraicGeometry.Scheme.Hom.toMul_verticalLineBundleLinear_apply`: multiplicative
+  expansion as a product of prime-divisor line-bundle powers.
+* {forward}`AlgebraicGeometry.Scheme.Hom.verticalLineBundleLinear_single`: evaluation on a basis
+  vector {name}`Pi.single` applied to $`i` and $`1`.
 
 ## References
 
 * [The Stacks Project, Section 55.9](https://stacks.math.columbia.edu/tag/0C5Y), vertical divisors
   on a regular model.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1.
 -/
 
 public section
@@ -56,8 +64,8 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] [Ring.DimensionLEOne R]
   {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) [IsIntegral X] [IsNoetherian X]
   [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- **Vertical Cartier homomorphism**, sending a tuple `v` on the special-fibre components to
-`∏ᵢ [𝒪_X(Cᵢ)] ^ vᵢ` in `Additive (LineBundleClass X)`. -/
+/-- *Vertical Cartier homomorphism*, sending a tuple $`v` on the special-fibre components to
+$`\prod_i [\mathcal{O}_X(C_i)]^{v_i}` in {lean}`Additive (LineBundleClass X)`. -/
 def verticalLineBundleLinear (hη : toBase (genericPoint X) ≠ closedPoint R) :
     ((toBase.finite_setOf_base_eq_closedPoint
         (toBase.maximalIdeal_ne_bot_of_base_ne_closedPoint hη) hη).toFinset → ℤ) →ₗ[ℤ]
@@ -66,7 +74,8 @@ def verticalLineBundleLinear (hη : toBase (genericPoint X) ≠ closedPoint R) :
     Finsupp.lmapDomain ℤ ℤ Subtype.val ∘ₗ
     (Finsupp.linearEquivFunOnFinite ℤ ℤ _).symm.toLinearMap
 
-/-- Multiplicative expansion of `verticalLineBundleLinear v` as `∏ᵢ [𝒪_X(Cᵢ)] ^ vᵢ`. -/
+/-- Multiplicative expansion of {name}`verticalLineBundleLinear` applied to $`v` as
+$`\prod_i [\mathcal{O}_X(C_i)]^{v_i}`. -/
 @[simp]
 lemma toMul_verticalLineBundleLinear_apply (hη : toBase (genericPoint X) ≠ closedPoint R)
     (v : (toBase.finite_setOf_base_eq_closedPoint
@@ -84,7 +93,9 @@ lemma toMul_verticalLineBundleLinear_apply (hη : toBase (genericPoint X) ≠ cl
   · simp [LineBundleClass.primeDivisorClass_def]
   · simp
 
-/-- Evaluating `verticalLineBundleLinear` at `Pi.single i 1` yields `[𝒪_X(Cᵢ)]`. -/
+/-- Evaluating {name}`verticalLineBundleLinear` at {name}`Pi.single` applied to $`i` and $`1` yields
+$`[\mathcal{O}_X(C_i)]`.
+-/
 @[simp]
 lemma verticalLineBundleLinear_single (hη : toBase (genericPoint X) ≠ closedPoint R)
     [DecidableEq (toBase.finite_setOf_base_eq_closedPoint

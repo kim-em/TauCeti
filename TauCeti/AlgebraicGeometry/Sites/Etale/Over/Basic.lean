@@ -17,17 +17,27 @@ set_option doc.verso true
 # Functoriality and localization of the small étale site
 
 For a morphism of schemes $`f : X \longrightarrow Y`, base change defines
-`f.smallEtaleBaseChange : Y.Etale ⥤ X.Etale`
+{forward_lean (ns := AlgebraicGeometry)}`((f : (X : Scheme) ⟶ Y).smallEtaleBaseChange : CategoryTheory.Functor Y.Etale X.Etale)`
 ({forward (full := AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeId)}`smallEtaleBaseChangeId`,
 {forward (full := AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeComp)}`smallEtaleBaseChangeComp`).
-For étale $`j : X \longrightarrow Y`, postcomposition `j.smallEtaleMap : X.Etale ⥤ Y.Etale` is left
-adjoint to `j.smallEtaleBaseChange` (`j.smallEtaleMapBaseChangeAdj`) and is both continuous and
-cocontinuous.
+For étale $`j : X \longrightarrow Y`, postcomposition along $`j`,
+{forward (full := AlgebraicGeometry.Scheme.Hom.smallEtaleMap)}`smallEtaleMap`, a functor
+{forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.Functor (Scheme.Etale (X : Scheme))
+(Scheme.Etale (Y : Scheme))`,
+is left adjoint to
+{forward_lean (ns := AlgebraicGeometry)}`(j : (X : Scheme) ⟶ Y).smallEtaleBaseChange`
+({forward (full := AlgebraicGeometry.Scheme.Hom.smallEtaleMapBaseChangeAdj)}`smallEtaleMapBaseChangeAdj`)
+and is both continuous and cocontinuous.
 
-For `U : S.Etale`, `AlgebraicGeometry.Scheme.Etale.iteratedSliceEquiv : Over U ≌ U.left.Etale`
+For {forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale (S : Scheme))`,
+{name}`AlgebraicGeometry.Scheme.Etale.iteratedSliceEquiv`, an equivalence
+{forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.Over (U : Scheme.Etale (S : Scheme)) ≌ U.left.Etale`
 identifies {forward_lean (ns := AlgebraicGeometry.Scheme.Etale)}`(smallEtaleTopology S).over U` with
-`smallEtaleTopology U.left`, inducing {forward}`AlgebraicGeometry.Scheme.Etale.overSheafEquiv` and
-identifying restriction to `Over U` with `U.hom.smallEtaleMap.sheafPushforwardContinuous`
+{forward_lean (ns := AlgebraicGeometry.Scheme.Etale)}`smallEtaleTopology (U : Scheme.Etale (S : Scheme)).left`,
+inducing {forward}`AlgebraicGeometry.Scheme.Etale.overSheafEquiv` and identifying restriction to
+{forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.Over (U : Scheme.Etale (S : Scheme))` with
+the sheaf pushforward ({name}`CategoryTheory.Functor.sheafPushforwardContinuous`) along
+{forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleMap` of the structure morphism of $`U`
 ({forward}`AlgebraicGeometry.Scheme.Etale.overPullbackCompOverSheafEquivIso`).
 
 ## References
@@ -141,7 +151,7 @@ section BaseChange
 variable (f : X ⟶ Y)
 
 /-- Base change along $`f : X \longrightarrow Y`, from schemes étale over {lean}`Y` to schemes étale
-over {lean}`X`: an étale $`V \longrightarrow Y` is sent to `V ×_Y X ⟶ X`. -/
+over {lean}`X`: an étale $`V \longrightarrow Y` is sent to $`V \times_Y X \longrightarrow X`. -/
 -- Exposed so `(f.smallEtaleBaseChange.obj V).left` and `.hom` reduce in dependent types.
 @[expose]
 noncomputable def smallEtaleBaseChange : Y.Etale ⥤ X.Etale :=
@@ -501,7 +511,8 @@ lemma overPullbackCompOverSheafEquivIso_inv_app_hom_app
 
 /-- On an étale sheaf {lean}`F` on {lean}`S`, transporting {lean}`F.over U` across
 {lean}`U.overSheafEquiv A` identifies with
-`((U.hom : U.left ⟶ S).smallEtaleMap.sheafPushforwardContinuous A _ _).obj F`. -/
+{lean}`((U.hom : U.left ⟶ S).smallEtaleMap.sheafPushforwardContinuous A
+(smallEtaleTopology U.left) (smallEtaleTopology S)).obj F`. -/
 noncomputable abbrev overSheafEquivObjOverIso (F : Sheaf (smallEtaleTopology S) A) :
     (U.overSheafEquiv A).functor.obj (F.over U) ≅
       ((U.hom : U.left ⟶ S).smallEtaleMap.sheafPushforwardContinuous A

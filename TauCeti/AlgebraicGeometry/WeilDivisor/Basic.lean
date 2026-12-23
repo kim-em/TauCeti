@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil divisors as finite integer combinations of points
@@ -19,33 +22,50 @@ part of this file.
 
 The API here records the free-abelian-group operations: point divisors, effectivity, pushforward of
 formal sums along a map of point sets, and both the unweighted degree and the weighted degree used
-for curves over a field. It also packages the degree-zero subgroups of `WeilDivisor X`, which are
-the codomains of the degree-corrected representatives and of the restricted pushforwards. When the
-points form a `T1` space, a divisor vanishes on a punctured neighbourhood of every point, since its
-support is finite.
+for curves over a field. It also packages the degree-zero subgroups of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor X`, which are the codomains
+of the degree-corrected representatives and of the restricted pushforwards. When the points form a
+$`T_1` space, a divisor vanishes on a punctured neighbourhood of every point, since its support is
+finite.
 
 ## Main definitions
 
-* `WeilDivisor X`: finite formal integer sums of points of `X`, with `coeff` and `ofPoint`.
-* Effective divisors are those with `0 ≤ D` in the coefficientwise order (`nonneg_iff`); they
-  form the submonoid `AddSubmonoid.nonneg (WeilDivisor X)`.
-* `pushforward`, `pullback`: change of the point set along a map, respectively an injective map.
-  `coeff_pushforward_of_injective` gives the coefficient at each image point for an injective map.
-  `pushforward_pullback_of_support_subset` recovers divisors supported in the range of the map.
-* `degree`, `weightedDegree`, `degreeZeroSubgroup`, `weightedDegreeZeroSubgroup`: the degrees and
-  their kernels.
-* `pointDifference`, `weightedPointBaseDifference`: the divisors `[x] - [y]` and
-  `[x] - w x • [x₀]`. The first has degree zero; the second has weighted degree zero when
-  `w x₀ = 1`.
-* `weightedAbelJacobiDegreeZeroDivisor`: the degree-corrected representative of a divisor, as an
-  additive map to `weightedDegreeZeroSubgroup w` (not to `WeilDivisor X`), for a base point with
-  `w x₀ = 1`.
-* `pushforwardDegreeZero`, `pushforwardWeightedDegreeZero`: pushforward restricted to the
-  degree-zero subgroups.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor X`: finite formal integer
+  sums of points of $`X`, with
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.coeff)}`coeff` and
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.ofPoint)}`ofPoint`.
+* Effective divisors are those with $`0 \le D` in the coefficientwise order
+  ({forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.nonneg_iff)}`nonneg_iff`); they form the
+  submonoid
+  {name (scope := "Mathlib.Algebra.Order.Monoid.Submonoid")}`AddSubmonoid.nonneg` of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor X`.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.pushforward)}`pushforward`,
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.pullback)}`pullback`: change of the point
+  set along a map, respectively an injective map.
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.coeff_pushforward_of_injective)}`coeff_pushforward_of_injective`
+  gives the coefficient at each image point for an injective map.
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.pushforward_pullback_of_support_subset)}`pushforward_pullback_of_support_subset`
+  recovers divisors supported in the range of the map.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.degree)}`degree`,
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.weightedDegree)}`weightedDegree`,
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.degreeZeroSubgroup)}`degreeZeroSubgroup`,
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.weightedDegreeZeroSubgroup)}`weightedDegreeZeroSubgroup`:
+  the degrees and their kernels.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.pointDifference)}`pointDifference`,
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.weightedPointBaseDifference)}`weightedPointBaseDifference`:
+  the divisors $`[x] - [y]` and $`[x] - w x \cdot [x_0]`. The first has degree zero; the second has
+  weighted degree zero when $`w x_0 = 1`.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.weightedAbelJacobiDegreeZeroDivisor)}`weightedAbelJacobiDegreeZeroDivisor`:
+  the degree-corrected representative of a divisor, as an additive map to
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`weightedDegreeZeroSubgroup w` (not to
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor X`), for a base point
+  with $`w x_0 = 1`.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.pushforwardDegreeZero)}`pushforwardDegreeZero`,
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.pushforwardWeightedDegreeZero)}`pushforwardWeightedDegreeZero`:
+  pushforward restricted to the degree-zero subgroups.
 
-For a curve over `k`, the intended weighted degree has weight
-`x ↦ [κ(x) : k]`; this file only supplies the formal finite-sum operation against an arbitrary
-integer-valued weight.
+For a curve over $`k`, the intended weighted degree has weight $`x \mapsto [\kappa(x) : k]`; this
+file only supplies the formal finite-sum operation against an arbitrary integer-valued weight.
 -/
 
 public section
@@ -54,7 +74,8 @@ namespace TauCeti
 
 namespace AlgebraicGeometry
 
-/-- A Weil divisor on a type of points `X` is a finite formal integer sum of points of `X`. -/
+/-- A Weil divisor on a type of points {lean}`X` is a finite formal integer sum of points of
+{lean}`X`. -/
 abbrev WeilDivisor (X : Type*) : Type _ :=
   X →₀ ℤ
 
@@ -68,8 +89,8 @@ noncomputable section
 @[expose] def coeff (D : WeilDivisor X) (x : X) : ℤ :=
   D x
 
-/-- The coefficient of `x` is the underlying finitely supported function evaluated at `x`.
-Use this equation to transfer evaluation lemmas from `Finsupp`. -/
+/-- The coefficient of {lean}`x` is the underlying finitely supported function evaluated at
+{lean}`x`. Use this equation to transfer evaluation lemmas from {name}`Finsupp`. -/
 lemma coeff_eq_apply (D : WeilDivisor X) (x : X) : D.coeff x = D x :=
   (rfl)
 
@@ -108,24 +129,24 @@ lemma ext {D E : WeilDivisor X} (h : ∀ x, coeff D x = coeff E x) : D = E :=
   Finsupp.ext h
 
 /-- A point lies in the support of a Weil divisor exactly when its coefficient is nonzero. This
-is the `coeff`-level restatement of `Finsupp.mem_support_iff`. -/
+is the {name}`coeff`-level restatement of {name}`Finsupp.mem_support_iff`. -/
 @[grind =]
 lemma mem_support_iff {D : WeilDivisor X} {x : X} : x ∈ D.support ↔ coeff D x ≠ 0 :=
   Finsupp.mem_support_iff
 
 open scoped Topology in
-/-- A Weil divisor on a `T1` space vanishes on a punctured neighbourhood of every point, since
+/-- A Weil divisor on a $`T_1` space vanishes on a punctured neighbourhood of every point, since
 its support is finite. -/
 lemma eventually_eq_zero_nhdsNE [TopologicalSpace X] [T1Space X] (D : WeilDivisor X) (x : X) :
     ∀ᶠ y in 𝓝[≠] x, D y = 0 :=
   (D.support.eventually_cofinite_notMem.filter_mono (nhdsNE_le_cofinite x)).mono
     fun _ hy ↦ Finsupp.notMem_support_iff.1 hy
 
-/-- The prime/point divisor supported at a single point with coefficient `1`. -/
+/-- The prime/point divisor supported at a single point with coefficient $`1`. -/
 noncomputable def ofPoint (x : X) : WeilDivisor X :=
   Finsupp.single x 1
 
-/-- The Abel sum of the point divisor `ofPoint x` is `x`. -/
+/-- The Abel sum of the point divisor {lean}`ofPoint x` is {lean}`x`. -/
 @[simp]
 lemma linearCombination_ofPoint [AddCommGroup X] (x : X) :
     Finsupp.linearCombination ℤ (id : X → X) (ofPoint x) = x := by
@@ -151,22 +172,23 @@ lemma ofPoint_injective : Function.Injective (ofPoint : X → WeilDivisor X) :=
 lemma ofPoint_inj {x y : X} : ofPoint x = ofPoint y ↔ x = y :=
   ofPoint_injective.eq_iff
 
-/-- The scaled point divisor `b • ofPoint a` is the single spike `Finsupp.single a b`. This is the
-`ofPoint`/`Finsupp.single` bridge in its integer-scaled form, shared by the divisor files that
-expand a divisor into its point contributions. -/
+/-- The scaled point divisor {lean}`b • ofPoint a` is the single spike {lean}`Finsupp.single a b`.
+This is the {name}`ofPoint`/{name}`Finsupp.single` bridge in its integer-scaled form, shared by the
+divisor files that expand a divisor into its point contributions. -/
 lemma single_eq_zsmul_ofPoint (a : X) (b : ℤ) :
     (Finsupp.single a b : WeilDivisor X) = b • ofPoint a :=
   (Finsupp.smul_single_one a b).symm
 
-/-- The sum of the points of a finite set has coefficient `1` on the set and `0` off it. -/
+/-- The sum of the points of a finite set has coefficient $`1` on the set and $`0` off it. -/
 @[simp]
 lemma coeff_sum_ofPoint [DecidableEq X] (s : Finset X) (x : X) :
     coeff (∑ y ∈ s, ofPoint y) x = if x ∈ s then 1 else 0 := by
   simp [coeff, ofPoint, sum_apply, Finsupp.single_apply]
 
-/-- A divisor is effective when it is nonnegative in the coefficientwise order, `0 ≤ D`, that is,
+/-- A divisor is effective when it is nonnegative in the coefficientwise order, $`0 \le D`, that is,
 when every coefficient is nonnegative. Effective divisors form the submonoid
-`AddSubmonoid.nonneg (WeilDivisor X)`. -/
+{name (scope := "Mathlib.Algebra.Order.Monoid.Submonoid")}`AddSubmonoid.nonneg` of
+{lean}`WeilDivisor X`. -/
 lemma nonneg_iff (D : WeilDivisor X) : 0 ≤ D ↔ ∀ x, 0 ≤ coeff D x :=
   Iff.rfl
 
@@ -195,20 +217,20 @@ fibres. -/
 noncomputable def pushforward (f : X → Y) : WeilDivisor X →+ WeilDivisor Y :=
   Finsupp.mapDomain.addMonoidHom f
 
-/-- The pushforward is Mathlib's `Finsupp.mapDomain.addMonoidHom`: rewrite with this lemma to use
-the `Finsupp.mapDomain` API. -/
+/-- The pushforward is Mathlib's {name}`Finsupp.mapDomain.addMonoidHom`: rewrite with this lemma to
+use the {name}`Finsupp.mapDomain` API. -/
 lemma pushforward_eq_mapDomainAddMonoidHom (f : X → Y) :
     pushforward f = Finsupp.mapDomain.addMonoidHom f :=
   (rfl)
 
-/-- The explicit unfolding equation for formal pushforward: `pushforward f D` is `D.mapDomain f`.
-Use this for manual rewriting rather than as a simp normal form. -/
+/-- The explicit unfolding equation for formal pushforward: {lean}`pushforward f D` is
+{lean}`D.mapDomain f`. Use this for manual rewriting rather than as a simp normal form. -/
 lemma pushforward_apply (f : X → Y) (D : WeilDivisor X) :
     pushforward f D = D.mapDomain f :=
   (rfl)
 
-/-- The coefficient of the pushed-forward divisor at `y` is the sum of the coefficients over
-the fibre of `f` above `y`. -/
+/-- The coefficient of the pushed-forward divisor at {lean}`y` is the sum of the coefficients over
+the fibre of {lean}`f` above {lean}`y`. -/
 lemma coeff_pushforward [DecidableEq Y] (f : X → Y) (D : WeilDivisor X) (y : Y) :
     coeff (pushforward f D) y = ∑ x ∈ D.support with f x = y, coeff D x := by
   simp [coeff, pushforward_apply, Finsupp.mapDomain, Finsupp.sum, Finsupp.single_apply,
@@ -291,8 +313,8 @@ lemma pullback_pushforward {f : X → Y} (hf : Function.Injective f) (D : WeilDi
     pullback hf (pushforward f D) = D := by
   simp [pullback, pushforward_apply, Finsupp.comapDomain_mapDomain f hf]
 
-/-- Pulling back a divisor supported in the range of an injective map `f` and pushing it
-forward along `f` recovers the divisor. -/
+/-- Pulling back a divisor supported in the range of an injective map {lean}`f` and pushing it
+forward along {lean}`f` recovers the divisor. -/
 lemma pushforward_pullback_of_support_subset {f : X → Y} (hf : Function.Injective f)
     (D : WeilDivisor Y) (hD : ↑D.support ⊆ Set.range f) :
     pushforward f (pullback hf D) = D := by
@@ -304,7 +326,7 @@ lemma pullback_ofPoint {f : X → Y} (hf : Function.Injective f) (x : X) :
     pullback hf (ofPoint (f x)) = ofPoint x := by
   rw [← pushforward_ofPoint f x, pullback_pushforward]
 
-/-- A point divisor outside the image of `f` restricts to zero. -/
+/-- A point divisor outside the image of {lean}`f` restricts to zero. -/
 lemma pullback_ofPoint_of_notMem_range {f : X → Y} (hf : Function.Injective f) {y : Y}
     (hy : y ∉ Set.range f) : pullback hf (ofPoint y) = 0 :=
   ext fun x => by
@@ -319,8 +341,8 @@ lemma mem_closure_ofPoint_image_of_support_subset {S : Set X} {D : WeilDivisor X
   have : D ∈ Finsupp.supported ℤ ℤ S := hD
   rwa [Finsupp.supported_eq_span_single] at this
 
-/-- A property of divisors that holds for `0` and is unchanged by adding a point holds for every
-divisor. Divisors are finitely supported, so each is reached from `0` by adding and removing
+/-- A property of divisors that holds for $`0` and is unchanged by adding a point holds for every
+divisor. Divisors are finitely supported, so each is reached from $`0` by adding and removing
 points. -/
 lemma induction_add_ofPoint {P : WeilDivisor X → Prop} (zero : P 0)
     (add_ofPoint : ∀ D x, P (D + ofPoint x) ↔ P D) (D : WeilDivisor X) : P D := by
@@ -335,14 +357,15 @@ lemma induction_add_ofPoint {P : WeilDivisor X → Prop} (zero : P 0)
     | pred n ihn => rwa [← add_ofPoint, add_assoc, ← add_one_zsmul, sub_add_cancel]
 
 /-- The unweighted degree of a Weil divisor, summing its coefficients.  On a curve over a
-non-algebraically-closed field, use `weightedDegree` with residue-field degrees instead. -/
+non-algebraically-closed field, use {forward}`weightedDegree` with residue-field degrees instead. -/
 @[expose] noncomputable def degree : WeilDivisor X →+ ℤ :=
   Finsupp.degree
 
 lemma degree_apply (D : WeilDivisor X) : degree D = ∑ x ∈ D.support, D x :=
   rfl
 
-/-- The degree of the divisor of a finitely supported function `f : X → ℤ` is `∑ᶠ x, f x`. -/
+/-- The degree of the divisor of a finitely supported function $`f : X \to \mathbb{Z}` is
+{lean}`∑ᶠ x, f x`. -/
 lemma degree_ofSupportFinite {f : X → ℤ} (hf : (Function.support f).Finite) :
     degree (Finsupp.ofSupportFinite f hf) = ∑ᶠ x, f x := by
   rw [degree_apply, Finsupp.ofSupportFinite_support, Finsupp.ofSupportFinite_coe,
@@ -358,24 +381,24 @@ lemma degree_pushforward (f : X → Y) (D : WeilDivisor X) :
   simp [degree, pushforward_apply, Finsupp.degree_mapDomain]
 
 /-- On a nonempty point type the unweighted degree map is surjective: a single point has degree
-`1`, so its integer multiples realise every degree. -/
+$`1`, so its integer multiples realise every degree. -/
 lemma degree_surjective [Nonempty X] : Function.Surjective (degree : WeilDivisor X →+ ℤ) := by
   intro n
   obtain ⟨x⟩ := ‹Nonempty X›
   exact ⟨n • ofPoint x, by simp [map_zsmul, degree_ofPoint]⟩
 
-/-- On a nonempty point type the unweighted degree map hits all of `ℤ`. -/
+/-- On a nonempty point type the unweighted degree map hits all of $`\mathbb{Z}`. -/
 lemma degree_range_eq_top [Nonempty X] : (degree : WeilDivisor X →+ ℤ).range = ⊤ :=
   AddMonoidHom.range_eq_top.mpr degree_surjective
 
 /-- The weighted degree of a Weil divisor against an integer-valued weight on points.
 
-For a curve over `k`, the intended weight is `x ↦ [κ(x) : k]`. -/
+For a curve over $`k`, the intended weight is $`x \mapsto [\kappa(x) : k]`. -/
 noncomputable def weightedDegree (w : X → ℤ) : WeilDivisor X →+ ℤ :=
   Finsupp.weight w
 
-/-- The weighted degree is Mathlib's `Finsupp.weight`: rewrite with this lemma to use the
-`Finsupp.weight` API. -/
+/-- The weighted degree is Mathlib's {name}`Finsupp.weight`: rewrite with this lemma to use the
+{name}`Finsupp.weight` API. -/
 lemma weightedDegree_eq_weight (w : X → ℤ) : weightedDegree w = Finsupp.weight w :=
   (rfl)
 
@@ -393,10 +416,11 @@ lemma weightedDegree_pushforward (wY : Y → ℤ) (f : X → Y) (D : WeilDivisor
     weightedDegree wY (pushforward f D) = weightedDegree (wY ∘ f) D := by
   simp [weightedDegree, Finsupp.weight, pushforward_apply]
 
-/-- The image of the weighted degree homomorphism is the subgroup of `ℤ` generated by the
+/-- The image of the weighted degree homomorphism is the subgroup of $`\mathbb{Z}` generated by the
 weights. The point divisors generate the free abelian group of Weil divisors and
-`weightedDegree w (ofPoint x) = w x`, so the image is `AddSubgroup.closure (Set.range w)`; being
-a subgroup of `ℤ`, it is `d·ℤ` for a unique `d ≥ 0`, the index of the weights. -/
+{forward_lean}`weightedDegree w (ofPoint x) = w x`, so the image is
+{lean}`AddSubgroup.closure (Set.range w)`; being a subgroup of $`\mathbb{Z}`, it is
+$`d\cdot\mathbb{Z}` for a unique $`d \ge 0`, the index of the weights. -/
 lemma weightedDegree_range (w : X → ℤ) :
     (weightedDegree w : WeilDivisor X →+ ℤ).range = AddSubgroup.closure (Set.range w) := by
   rw [weightedDegree_eq_weight, Finsupp.weight, ← LinearMap.range_toAddSubgroup,
@@ -477,7 +501,7 @@ lemma degree_pos {D : WeilDivisor X} (hD : 0 ≤ D) (hD0 : D ≠ 0) : 0 < degree
 
 For a smooth proper curve over an algebraically closed field this is the formal divisor group
 whose quotient by principal divisors gives the abstract degree-zero Picard group. Over a
-general field, use `weightedDegreeZeroSubgroup` with residue-field degrees as weights. -/
+general field, use {forward}`weightedDegreeZeroSubgroup` with residue-field degrees as weights. -/
 @[expose] noncomputable def degreeZeroSubgroup (X : Type*) : AddSubgroup (WeilDivisor X) :=
   (degree : WeilDivisor X →+ ℤ).ker
 
@@ -496,7 +520,7 @@ lemma coe_degreeZeroSubgroup_eq_zero_of_nonneg {D : degreeZeroSubgroup X}
     (hD : 0 ≤ (D : WeilDivisor X)) : (D : WeilDivisor X) = 0 :=
   eq_zero_of_degree_eq_zero hD (degree_coe_degreeZeroSubgroup D)
 
-/-- The formal divisor `[x] - [y]`, a basic source of degree-zero divisors. -/
+/-- The formal divisor $`[x] - [y]`, a basic source of degree-zero divisors. -/
 @[expose] noncomputable def pointDifference (x y : X) : WeilDivisor X :=
   ofPoint x - ofPoint y
 
@@ -504,7 +528,7 @@ lemma coe_degreeZeroSubgroup_eq_zero_of_nonneg {D : degreeZeroSubgroup X}
 lemma pointDifference_self (x : X) : pointDifference x x = 0 := by
   simp [pointDifference]
 
-/-- Point differences telescope additively: `[x] - [y] + ([y] - [z]) = [x] - [z]`. -/
+/-- Point differences telescope additively: $`[x] - [y] + ([y] - [z]) = [x] - [z]`. -/
 @[simp]
 lemma pointDifference_add_pointDifference_cancel (x y z : X) :
     pointDifference x y + pointDifference y z = pointDifference x z := by
@@ -539,7 +563,7 @@ lemma support_pointDifference_subset [DecidableEq X] (x y : X) :
 lemma degree_pointDifference (x y : X) : degree (pointDifference x y) = 0 := by
   simp [pointDifference]
 
-/-- The Abel sum of `pointDifference x y` is the group difference `x - y`. -/
+/-- The Abel sum of {lean}`pointDifference x y` is the group difference $`x - y`. -/
 @[simp]
 lemma linearCombination_pointDifference [AddCommGroup X] (x y : X) :
     Finsupp.linearCombination ℤ (id : X → X) (pointDifference x y) = x - y := by
@@ -587,8 +611,8 @@ lemma pushforwardDegreeZero_comp (g : Y → Z) (f : X → Y) :
 
 /-- The subgroup of divisors of weighted degree zero for a weight function on points.
 
-For a curve over a field `k`, the intended weight is `x ↦ [κ(x) : k]`, giving the formal
-degree-zero divisor group before principal divisors are introduced. -/
+For a curve over a field $`k`, the intended weight is $`x \mapsto [\kappa(x) : k]`, giving the
+formal degree-zero divisor group before principal divisors are introduced. -/
 @[expose] noncomputable def weightedDegreeZeroSubgroup (w : X → ℤ) : AddSubgroup (WeilDivisor X) :=
   (weightedDegree w).ker
 
@@ -604,8 +628,8 @@ lemma weightedDegree_coe_weightedDegreeZeroSubgroup (w : X → ℤ)
 
 /-- The degree-corrected representative of a divisor in the weighted degree-zero divisor group.
 
-For a weight-one base point `x₀`, this is `D - weightedDegree(D) • [x₀]`, viewed as a
-weighted-degree-zero divisor. -/
+For a weight-one base point {lean}`x₀`, this is $`D - \operatorname{weightedDegree}(D) \cdot [x_0]`,
+viewed as a weighted-degree-zero divisor. -/
 noncomputable def weightedAbelJacobiDegreeZeroDivisor (w : X → ℤ) {x₀ : X} (hx₀ : w x₀ = 1) :
     WeilDivisor X →+ weightedDegreeZeroSubgroup w where
   toFun D := ⟨D - weightedDegree w D • ofPoint x₀, by
@@ -637,21 +661,22 @@ lemma pointDifference_mem_weightedDegreeZeroSubgroup {w : X → ℤ} {x y : X}
 
 /-! ### Degree-corrected point divisors -/
 
-/-- The divisor `[x] - w(x)[x₀]`.
+/-- The divisor $`[x] - w(x)[x_0]`.
 
-For the geometric weight `w x = [κ(x) : k]` and a rational base point `x₀` with `w x₀ = 1`,
-this is the degree-zero divisor underlying the Abel-Jacobi class of the closed point `x`.
-In the algebraically closed/unweighted specialization, this recovers `pointDifference x x₀`. -/
+For the geometric weight $`w x = [\kappa(x) : k]` and a rational base point {lean}`x₀` with
+{lean}`w x₀ = 1`, this is the degree-zero divisor underlying the Abel-Jacobi class of the closed
+point {lean}`x`. In the algebraically closed/unweighted specialization, this recovers
+{lean}`pointDifference x x₀`. -/
 noncomputable def weightedPointBaseDifference (w : X → ℤ) (x₀ x : X) : WeilDivisor X :=
   ofPoint x - w x • ofPoint x₀
 
-/-- The degree-corrected point divisor is `[x]` minus `w x` copies of the base point `[x₀]`.
-This exposes the definition as a public equation for use across modules. -/
+/-- The degree-corrected point divisor is $`[x]` minus {lean}`w x` copies of the base point
+$`[x_0]`. This exposes the definition as a public equation for use across modules. -/
 lemma weightedPointBaseDifference_eq_ofPoint_sub_zsmul (w : X → ℤ) (x₀ x : X) :
     weightedPointBaseDifference w x₀ x = ofPoint x - w x • ofPoint x₀ := by
   rfl
 
-/-- If the point has weight `1`, the degree-corrected point divisor is the usual point
+/-- If the point has weight $`1`, the degree-corrected point divisor is the usual point
 difference. -/
 @[simp]
 lemma weightedPointBaseDifference_eq_pointDifference_of_weight_eq_one {w : X → ℤ} {x₀ x : X}
@@ -659,39 +684,39 @@ lemma weightedPointBaseDifference_eq_pointDifference_of_weight_eq_one {w : X →
   simp [weightedPointBaseDifference, pointDifference, hx]
 
 /-- Coefficients of the degree-corrected point divisor, used as the pointwise simp form of
-`weightedPointBaseDifference`. -/
+{name}`weightedPointBaseDifference`. -/
 @[simp]
 lemma coeff_weightedPointBaseDifference [DecidableEq X] (w : X → ℤ) (x₀ x y : X) :
     coeff (weightedPointBaseDifference w x₀ x) y =
       (if y = x then 1 else 0) - if y = x₀ then w x else 0 := by
   simp [weightedPointBaseDifference, ofPoint, coeff, Finsupp.single_apply, eq_comm]
 
-/-- The support of `[x] - w(x)[x₀]` is contained in `{x, x₀}`. -/
+/-- The support of $`[x] - w(x)[x_0]` is contained in {lean}`({x, x₀} : Finset X)`. -/
 lemma support_weightedPointBaseDifference_subset [DecidableEq X] (w : X → ℤ) (x₀ x : X) :
     (weightedPointBaseDifference w x₀ x).support ⊆ {x, x₀} := by
   refine Finsupp.support_sub.trans ?_
   rw [support_ofPoint, Finset.insert_eq]
   exact Finset.union_subset_union_right (Finsupp.support_smul.trans (support_ofPoint x₀).subset)
 
-/-- If the base point has weight `1`, the divisor `[x₀] - w(x₀)[x₀]` is zero. -/
+/-- If the base point has weight $`1`, the divisor $`[x_0] - w(x_0)[x_0]` is zero. -/
 lemma weightedPointBaseDifference_self {w : X → ℤ} {x₀ : X} (hx₀ : w x₀ = 1) :
     weightedPointBaseDifference w x₀ x₀ = 0 := by
   simp [weightedPointBaseDifference, hx₀]
 
-/-- The weighted degree of `[x] - w(x)[x₀]` is `w(x) * (1 - w(x₀))`. -/
+/-- The weighted degree of $`[x] - w(x)[x_0]` is $`w(x) \cdot (1 - w(x_0))`. -/
 @[simp]
 lemma weightedDegree_weightedPointBaseDifference (w : X → ℤ) (x₀ x : X) :
     weightedDegree w (weightedPointBaseDifference w x₀ x) = w x * (1 - w x₀) := by
   simp [weightedPointBaseDifference, mul_sub]
 
-/-- If the base point has weight `1`, then `[x] - w(x)[x₀]` has weighted degree zero. -/
+/-- If the base point has weight $`1`, then $`[x] - w(x)[x_0]` has weighted degree zero. -/
 lemma weightedPointBaseDifference_mem_weightedDegreeZeroSubgroup {w : X → ℤ} {x₀ : X}
     (hx₀ : w x₀ = 1) (x : X) :
     weightedPointBaseDifference w x₀ x ∈ weightedDegreeZeroSubgroup w := by
   simp [hx₀]
 
 /-- Changing the base point in the weighted point-base divisor translates it by
-`w(x) • ([x₀] - [y₀])`. -/
+$`w(x) \cdot ([x_0] - [y_0])`. -/
 lemma weightedPointBaseDifference_change_base (w : X → ℤ) (x₀ y₀ x : X) :
     weightedPointBaseDifference w y₀ x =
       weightedPointBaseDifference w x₀ x + w x • pointDifference x₀ y₀ := by
@@ -699,7 +724,7 @@ lemma weightedPointBaseDifference_change_base (w : X → ℤ) (x₀ y₀ x : X) 
     add_left_comm, add_comm]
 
 /-- The difference between the weighted point-base divisors for two base points is
-`w(x) • ([x₀] - [y₀])`. -/
+$`w(x) \cdot ([x_0] - [y_0])`. -/
 lemma weightedPointBaseDifference_sub_change_base (w : X → ℤ) (x₀ y₀ x : X) :
     weightedPointBaseDifference w y₀ x - weightedPointBaseDifference w x₀ x =
       w x • pointDifference x₀ y₀ := by

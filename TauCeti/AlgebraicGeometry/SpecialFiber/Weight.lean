@@ -8,53 +8,59 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.ConstantField
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Components
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Subscheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights and genera of the components of the special fibre
 
-Let `R` be a local ring with residue field `k`, let `X → Spec R` be proper, and let `C` be the
-closure of a point of the special fibre, with its reduced structure, for instance an irreducible
-component of the special fibre of a proper regular model of a curve. Then `C` is an integral
-scheme proper over `k`, so its global functions form a field
-`κ_C = H⁰(C, 𝒪_C)`, the **constant field** of `C`
-(`AlgebraicGeometry.Scheme.isField_globalSections_of_isReduced_of_connectedSpace`). The numerical
-type of a regular model ([Stacks, Tag 0C6Z](https://stacks.math.columbia.edu/tag/0C6Z) and
-[Section 55.9](https://stacks.math.columbia.edu/tag/0C5Y)) attaches to the component `C` its
-**weight** and its **genus**,
+Let $`R` be a local ring with residue field $`k`, let $`X \to \operatorname{Spec} R` be proper, and
+let $`C` be the closure of a point of the special fibre, with its reduced structure, for instance an
+irreducible component of the special fibre of a proper regular model of a curve. Then $`C` is an
+integral scheme proper over $`k`, so its global functions form a field
+$`\kappa_C = H^0(C, \mathcal{O}_C)`, the *constant field* of $`C`
+({name}`AlgebraicGeometry.Scheme.isField_globalSections_of_isReduced_of_connectedSpace`). The
+numerical type of a regular model ([Stacks, Tag 0C6Z](https://stacks.math.columbia.edu/tag/0C6Z) and
+[Section 55.9](https://stacks.math.columbia.edu/tag/0C5Y)) attaches to the component $`C` its
+*weight* and its *genus*,
 
-`w_C = [κ_C : k] = dim_k H⁰(C, 𝒪_C)` and `g_C = dim_{κ_C} H¹(C, 𝒪_C)`,
+$`w_C = [\kappa_C : k] = \dim_k H^0(C, \mathcal{O}_C)` and
+$`g_C = \dim_{\kappa_C} H^1(C, \mathcal{O}_C)`,
 
-the genus being taken over the constant field rather than over `k`.
+the genus being taken over the constant field rather than over $`k`.
 
-This file defines the weight (`AlgebraicGeometry.Scheme.Hom.specialFiberWeight`) and proves that
-it is positive when `H⁰(C, 𝒪_C)` is finite-dimensional over `k`, and that the dimension of
-`H¹(C, 𝒪_C)` over `k` is `w_C g_C`. Both reduce to the tower law for cohomology over the constant
-field, `AlgebraicGeometry.Scheme.Modules.finrank_cohomology_eq_finrank_cohomology_zero_trivial_mul`.
-That the weight `wᵢ` of the `i`-th component divides the `i`-th row of the intersection matrix is
-`AlgebraicGeometry.Scheme.Hom.specialFiberWeight_dvd_specialFiberIntersectionMatrix`, in
-`TauCeti.AlgebraicGeometry.IntersectionNumber.Weight.Matrix`.
+This file defines the weight ({forward}`AlgebraicGeometry.Scheme.Hom.specialFiberWeight`) and proves
+that it is positive when $`H^0(C, \mathcal{O}_C)` is finite-dimensional over $`k`, and that the
+dimension of $`H^1(C, \mathcal{O}_C)` over $`k` is $`w_C g_C`. Both reduce to the tower law for
+cohomology over the constant field,
+{name}`AlgebraicGeometry.Scheme.Modules.finrank_cohomology_eq_finrank_cohomology_zero_trivial_mul`.
+That the weight $`w_i` of the $`i`-th component divides the $`i`-th row of the intersection matrix
+is
+{name (scope := "TauCeti.AlgebraicGeometry.IntersectionNumber.Weight.Matrix")}`AlgebraicGeometry.Scheme.Hom.specialFiberWeight_dvd_specialFiberIntersectionMatrix`,
+in {module -checked}`TauCeti.AlgebraicGeometry.IntersectionNumber.Weight.Matrix`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.specialFiberWeight`: the weight `dim_k H⁰(C, 𝒪_C)` of the closure
-  `C` of a point of the special fibre.
-* `AlgebraicGeometry.Scheme.Hom.isField_globalSections_subscheme_closure_singleton`: the global
-  functions on `C` form a field.
-* `AlgebraicGeometry.Scheme.Hom.specialFiberWeight_pos`: the weight is positive.
-* `AlgebraicGeometry.Scheme.Hom.finiteDimensional_cohomology_zero_subscheme_closure_singleton`:
-  `H⁰` of the structure sheaf of a reduced point closure is finite-dimensional under universal
+* {forward}`AlgebraicGeometry.Scheme.Hom.specialFiberWeight`: the weight
+  $`\dim_k H^0(C, \mathcal{O}_C)` of the closure $`C` of a point of the special fibre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isField_globalSections_subscheme_closure_singleton`: the
+  global functions on $`C` form a field.
+* {forward}`AlgebraicGeometry.Scheme.Hom.specialFiberWeight_pos`: the weight is positive.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finiteDimensional_cohomology_zero_subscheme_closure_singleton`:
+  $`H^0` of the structure sheaf of a reduced point closure is finite-dimensional under universal
   closedness and local finite type.
-* `AlgebraicGeometry.Scheme.Hom.HasFiniteDimensionalSpecialFiberComponentTrivialCohomologyOne`:
-  the components of the special fibre have finite-dimensional `H¹` of their structure sheaves.
-* `AlgebraicGeometry.Scheme.Hom.specialFiberWeight_mul_finrank_cohomology_one`:
-  `w_C · dim_{κ_C} H¹(C, 𝒪_C) = dim_k H¹(C, 𝒪_C)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.HasFiniteDimensionalSpecialFiberComponentTrivialCohomologyOne`:
+  the components of the special fibre have finite-dimensional $`H^1` of their structure sheaves.
+* {forward}`AlgebraicGeometry.Scheme.Hom.specialFiberWeight_mul_finrank_cohomology_one`:
+  $`w_C \cdot \dim_{\kappa_C} H^1(C, \mathcal{O}_C) = \dim_k H^1(C, \mathcal{O}_C)`.
 
 ## References
 
 * [The Stacks Project, Section 55.3](https://stacks.math.columbia.edu/tag/0C6Y) and
   [Section 55.9](https://stacks.math.columbia.edu/tag/0C5Y), for the weights and genera of the
   components of the numerical type of a regular model.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1.
 -/
 
 public section
@@ -71,19 +77,21 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
 
-/-- The **weight** of the closure `C` of a point `x` of the special fibre of a scheme over a local
-ring `R`: the dimension `dim_k H⁰(C, 𝒪_C)` over the residue field `k` of `R`, where `C` carries its
-reduced structure and its structure over `k` through the special fibre. When `X` is proper over
-`R`, the global functions on `C` form a field `κ_C`
-(`AlgebraicGeometry.Scheme.Hom.isField_globalSections_subscheme_closure_singleton`), and the weight
-is the degree `[κ_C : k]` of this constant field. -/
+/-- The *weight* of the closure $`C` of a point {lean}`x` of the special fibre of a scheme over a
+local ring {lean}`R`: the dimension $`\dim_k H^0(C, \mathcal{O}_C)` over the residue field $`k` of
+{lean}`R`, where $`C` carries its reduced structure and its structure over $`k` through the special
+fibre. When {lean}`X` is proper over {lean}`R`, the global functions on $`C` form a field
+$`\kappa_C`
+({forward}`AlgebraicGeometry.Scheme.Hom.isField_globalSections_subscheme_closure_singleton`), and
+the weight is the degree $`[\kappa_C : k]` of this constant field. -/
 def specialFiberWeight {x : X} (hx : toBase x = closedPoint R) : ℕ :=
   letI := subschemeOverResidueField
     (toBase.ker_specialFiberι_le_vanishingIdeal_closure_singleton hx)
   Module.finrank (ResidueField R) (Cohomology (InvertibleSheaf.trivial
     (vanishingIdeal ⟨closure {x}, isClosed_closure⟩).subscheme).obj 0)
 
-/-- The weight of the closure `C` of a point of the special fibre is `dim_k H⁰(C, 𝒪_C)`. -/
+/-- The weight of the closure $`C` of a point of the special fibre is
+$`\dim_k H^0(C, \mathcal{O}_C)`. -/
 theorem specialFiberWeight_def {x : X} (hx : toBase x = closedPoint R) :
     toBase.specialFiberWeight hx =
       letI := subschemeOverResidueField
@@ -92,9 +100,10 @@ theorem specialFiberWeight_def {x : X} (hx : toBase x = closedPoint R) :
         (vanishingIdeal ⟨closure {x}, isClosed_closure⟩).subscheme).obj 0) := by
   rw [specialFiberWeight]
 
-/-- **The weight of a component of the special fibre is positive.** The closure `C` of a point
-of the special fibre of a scheme over a local ring `R` has positive weight `dim_k H⁰(C, 𝒪_C)` as
-soon as `H⁰(C, 𝒪_C)` is finite-dimensional over the residue field `k`. -/
+/-- *The weight of a component of the special fibre is positive.* The closure $`C` of a point of the
+special fibre of a scheme over a local ring {lean}`R` has positive weight
+$`\dim_k H^0(C, \mathcal{O}_C)` as soon as $`H^0(C, \mathcal{O}_C)` is finite-dimensional over the
+residue field $`k`. -/
 theorem specialFiberWeight_pos {x : X} (hx : toBase x = closedPoint R)
     (h₀ :
       letI := subschemeOverResidueField
@@ -111,12 +120,13 @@ theorem specialFiberWeight_pos {x : X} (hx : toBase x = closedPoint R)
       Scheme.Modules.finrank_globalSections_cohomology_zero_trivial_eq_one
   exact Module.finrank_pos
 
-/-- For every codimension-one point `η` of `X` in the special fibre, the closure `C` of `η`,
-with its reduced structure, has `H¹(C, 𝒪_C)` finite-dimensional over the residue field of `R`.
-Together with properness, which supplies finiteness of `H⁰(C, 𝒪_C)`, this gives the cohomological
-finiteness hypotheses for the intersection matrix of the special fibre. -/
+/-- For every codimension-one point $`\eta` of {lean}`X` in the special fibre, the closure $`C` of
+$`\eta`, with its reduced structure, has $`H^1(C, \mathcal{O}_C)` finite-dimensional over the
+residue field of {lean}`R`. Together with properness, which supplies finiteness of
+$`H^0(C, \mathcal{O}_C)`, this gives the cohomological finiteness hypotheses for the intersection
+matrix of the special fibre. -/
 structure HasFiniteDimensionalSpecialFiberComponentTrivialCohomologyOne : Prop where
-  /-- `H¹` of the structure sheaf of every component is finite-dimensional. -/
+  /-- $`H^1` of the structure sheaf of every component is finite-dimensional. -/
   finiteDimensional_one : ∀ (η : CodimensionOnePoint X) (hc : toBase η = closedPoint R),
     letI := subschemeOverResidueField
       (toBase.ker_specialFiberι_le_vanishingIdeal_closure_singleton hc)
@@ -147,8 +157,8 @@ theorem finiteDimensional_cohomology_zero_subscheme_closure_singleton
 
 variable [IsProper toBase]
 
-/-- **The constant field of a component of the special fibre.** For `X` proper over a local ring
-`R`, the global functions on the closure of a point of the special fibre, with its reduced
+/-- *The constant field of a component of the special fibre.* For {lean}`X` proper over a local ring
+{lean}`R`, the global functions on the closure of a point of the special fibre, with its reduced
 structure, form a field: this closure is an integral scheme proper over the residue field. -/
 theorem isField_globalSections_subscheme_closure_singleton {x : X}
     (hx : toBase x = closedPoint R) :
@@ -158,10 +168,11 @@ theorem isField_globalSections_subscheme_closure_singleton {x : X}
     (toBase.ker_specialFiberι_le_vanishingIdeal_closure_singleton hx)
   exact Scheme.isField_globalSections_of_isReduced_of_connectedSpace _ (ResidueField R)
 
-/-- **The genus of a component of the special fibre over its constant field.** For `X` proper over
-a local ring `R` and the closure `C` of a point of the special fibre, with constant field
-`κ_C = H⁰(C, 𝒪_C)`, the weight `w_C = [κ_C : k]` and the genus `g_C = dim_{κ_C} H¹(C, 𝒪_C)` satisfy
-`w_C g_C = dim_k H¹(C, 𝒪_C)`, where `k` is the residue field of `R`. -/
+/-- *The genus of a component of the special fibre over its constant field.* For {lean}`X` proper
+over a local ring {lean}`R` and the closure $`C` of a point of the special fibre, with constant
+field $`\kappa_C = H^0(C, \mathcal{O}_C)`, the weight $`w_C = [\kappa_C : k]` and the genus
+$`g_C = \dim_{\kappa_C} H^1(C, \mathcal{O}_C)` satisfy $`w_C g_C = \dim_k H^1(C, \mathcal{O}_C)`,
+where $`k` is the residue field of {lean}`R`. -/
 theorem specialFiberWeight_mul_finrank_cohomology_one {x : X}
     (hx : toBase x = closedPoint R) :
     letI := subschemeOverResidueField

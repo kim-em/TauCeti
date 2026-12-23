@@ -7,19 +7,25 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Order
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FixedDegree.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-degree positive and negative parts of a Weil divisor
 
 This file packages the positive and negative parts of a formal Weil divisor as fixed-degree
-effective divisors.  The order file proves that every formal divisor decomposes as
-`D = D⁺ - D⁻`, with both parts effective and with disjoint support.  The fixed-degree divisor
-API, in turn, is the formal model for symmetric powers.  The declarations here bridge those two
-layers by turning `D⁺` and `D⁻` into `EffectiveDivisorOfDegree` terms with their actual degrees
-as indices.
+effective divisors. The order file proves that every formal divisor decomposes as $`D = D^+ - D^-`,
+with both parts effective and with disjoint support. The fixed-degree divisor API, in turn, is the
+formal model for symmetric powers. The declarations here bridge those two layers by turning $`D^+`
+and $`D^-` into
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.EffectiveDivisorOfDegree)}`EffectiveDivisorOfDegree`
+terms with their actual degrees as indices.
 
-No external mathematics is vendored; the proofs reuse Tau Ceti's `WeilDivisor.Order`
-positive/negative-part API and the `EffectiveDivisorOfDegree` packaging.
+No external mathematics is vendored; the proofs reuse Tau Ceti's
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Order` positive/negative-part API and the
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.EffectiveDivisorOfDegree)}`EffectiveDivisorOfDegree`
+packaging.
 -/
 
 public section
@@ -36,7 +42,7 @@ variable {X : Type*} {d : ℕ}
 
 noncomputable section
 
-/-! ### Positive and negative parts -/
+/-! ## Positive and negative parts -/
 
 /-- The positive part of a Weil divisor, packaged as an effective divisor of its own degree. -/
 abbrev posPart (D : WeilDivisor X) :
@@ -48,12 +54,12 @@ abbrev negPart (D : WeilDivisor X) :
     EffectiveDivisorOfDegree X (degree D⁻).toNat :=
   ⟨D⁻, negPart_nonneg D, (Int.toNat_of_nonneg (degree_nonneg (negPart_nonneg D))).symm⟩
 
-/-- The underlying Weil divisor of the packaged positive part is `D⁺`. -/
+/-- The underlying Weil divisor of the packaged positive part is $`D^+`. -/
 @[simp]
 lemma coe_posPart (D : WeilDivisor X) : (posPart D : WeilDivisor X) = D⁺ :=
   rfl
 
-/-- The underlying Weil divisor of the packaged negative part is `D⁻`. -/
+/-- The underlying Weil divisor of the packaged negative part is $`D^-`. -/
 @[simp]
 lemma coe_negPart (D : WeilDivisor X) : (negPart D : WeilDivisor X) = D⁻ :=
   rfl
@@ -79,7 +85,7 @@ lemma negPart_coe_eq_cast_zero (D : EffectiveDivisorOfDegree X d) :
 
 /-! ### Point differences -/
 
-/-- For distinct points, the packaged positive part of `[x] - [y]` is `[x]`. -/
+/-- For distinct points, the packaged positive part of $`[x] - [y]` is $`[x]`. -/
 lemma posPart_pointDifference {x y : X} (h : x ≠ y) :
     posPart (WeilDivisor.pointDifference x y) =
       EffectiveDivisorOfDegree.cast (by
@@ -91,7 +97,7 @@ lemma posPart_pointDifference {x y : X} (h : x ≠ y) :
   · simp
   · simp [hzx]
 
-/-- For distinct points, the packaged negative part of `[x] - [y]` is `[y]`. -/
+/-- For distinct points, the packaged negative part of $`[x] - [y]` is $`[y]`. -/
 lemma negPart_pointDifference {x y : X} (h : x ≠ y) :
     negPart (WeilDivisor.pointDifference x y) =
       EffectiveDivisorOfDegree.cast (by

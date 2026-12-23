@@ -11,49 +11,66 @@ public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.Data.DFinsupp.Basic
 public import Mathlib.Topology.Sheaves.LocallySurjective
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of principal parts of a Weil divisor
 
-Let `X` be a Noetherian integral scheme whose local rings at codimension-one points are discrete
-valuation rings, and let `D` be a Weil divisor on `X`. This file builds the sheaf of principal
-parts of `D` concretely, as the direct sum of the skyscraper sheaves `K(X) / 𝒪_X(D)_x` at the
-codimension-one points `x`: its sections over `U` are the finitely supported families of principal
-parts at the codimension-one points of `U`. When the codimension-one points are closed, as on a
-curve, it is the quotient `𝒦_X / 𝒪_X(D)`, that is, it sits in a short exact sequence
+Let $`X` be a Noetherian integral scheme whose local rings at codimension-one points are discrete
+valuation rings, and let $`D` be a Weil divisor on $`X`. This file builds the sheaf of principal
+parts of $`D` concretely, as the direct sum of the skyscraper sheaves $`K(X) / \mathcal{O}_X(D)_x`
+at the codimension-one points $`x`: its sections over $`U` are the finitely supported families of
+principal parts at the codimension-one points of $`U`. When the codimension-one points are closed,
+as on a curve, it is the quotient $`\mathcal{K}_X / \mathcal{O}_X(D)`, that is, it sits in a short
+exact sequence
 
-`0 ⟶ 𝒪_X(D) ⟶ 𝒦_X ⟶ 𝒦_X / 𝒪_X(D) ⟶ 0`
+$`0 \longrightarrow \mathcal{O}_X(D) \longrightarrow \mathcal{K}_X \longrightarrow \mathcal{K}_X / \mathcal{O}_X(D) \longrightarrow 0`
 
-of `𝒪_X`-modules whose last two terms are flasque. This is the flasque resolution of `𝒪_X(D)`
-through which its cohomology on a curve is computed.
+of $`\mathcal{O}_X`-modules whose last two terms are flasque. This is the flasque resolution of
+$`\mathcal{O}_X(D)` through which its cohomology on a curve is computed.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.stalkSubmodule D x`, the stalk `𝒪_X(D)_x ⊆ K(X)` at a codimension-one
-  point, and `SchemeWeilDivisor.PrincipalPart D x`, the quotient `K(X) / 𝒪_X(D)_x`;
-* `SchemeWeilDivisor.principalParts D`, the sheaf of principal parts, together with the
-  description `principalParts_presheaf_map_apply` of its restriction maps and the instance saying
-  that it is flasque;
-* `SchemeWeilDivisor.toPrincipalParts D : 𝒦_X ⟶ principalParts D`, taking a rational function to
-  its principal parts `SchemeWeilDivisor.principalPartAt`, with kernel `𝒪_X(D)`
-  (`toPrincipalParts_app_eq_zero_iff`, `isLimitKernelForkSheafι`);
-* `SchemeWeilDivisor.exists_toPrincipalParts_app_eq` and `SchemeWeilDivisor.epi_toPrincipalParts`:
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.stalkSubmodule` $`D` $`x`, the stalk
+  $`\mathcal{O}_X(D)_x \subseteq K(X)` at a codimension-one point, and
+  {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.PrincipalPart` $`D` $`x`, the quotient
+  $`K(X) / \mathcal{O}_X(D)_x`;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalParts` $`D`, the sheaf of principal
+  parts, together with the description
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalParts_presheaf_map_apply)}`principalParts_presheaf_map_apply`
+  of its restriction maps and the instance saying that it is flasque;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toPrincipalParts)}`SchemeWeilDivisor.toPrincipalParts`
+  $`D : \mathcal{K}_X \to \operatorname{principalParts}(D)`, taking a rational function to its
+  principal parts
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartAt)}`SchemeWeilDivisor.principalPartAt`,
+  with kernel $`\mathcal{O}_X(D)`
+  ({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toPrincipalParts_app_eq_zero_iff)}`toPrincipalParts_app_eq_zero_iff`,
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isLimitKernelForkSheafι)}`isLimitKernelForkSheafι`);
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_toPrincipalParts_app_eq)}`SchemeWeilDivisor.exists_toPrincipalParts_app_eq`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.epi_toPrincipalParts)}`SchemeWeilDivisor.epi_toPrincipalParts`:
   if the codimension-one points are closed, principal parts can be prescribed locally, so
-  `toPrincipalParts D` is an epimorphism;
-* `SchemeWeilDivisor.principalPartsShortComplex_shortExact`, the resulting short exact sequence.
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toPrincipalParts)}`toPrincipalParts`
+  $`D` is an epimorphism;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalPartsShortComplex_shortExact)}`SchemeWeilDivisor.principalPartsShortComplex_shortExact`,
+  the resulting short exact sequence.
 
-The sheaf `𝒪_X(D)` and its inclusion into `𝒦_X` are
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Sheaf.lean`, the finiteness of the points at which a
-rational function violates the order bound is `SchemeWeilDivisor.finite_setOf_ord_lt`, the sheaf
-condition is checked through Mathlib's `TopCat.Presheaf.isSheaf_iff_isSheafUniqueGluing`, and
-surjectivity through `TopCat.Sheaf.isLocallySurjective_iff_epi`.
+The sheaf $`\mathcal{O}_X(D)` and its inclusion into $`\mathcal{K}_X` are
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf`, the finiteness of the points at which
+a rational function violates the order bound is
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finite_setOf_ord_lt)}`SchemeWeilDivisor.finite_setOf_ord_lt`,
+the sheaf condition is checked through Mathlib's
+{name}`TopCat.Presheaf.isSheaf_iff_isSheafUniqueGluing`, and surjectivity through
+{name}`TopCat.Sheaf.isLocallySurjective_iff_epi`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II, Exercise 1.21 (the sheaf `𝒦 / 𝒪` on a curve as a sum
-  of skyscraper sheaves).
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, §5 (répartitions and the
-  cohomology of `𝒪_X(D)`).
+* R. Hartshorne, _Algebraic Geometry_, II, Exercise 1.21 (the sheaf $`\mathcal{K} / \mathcal{O}` on
+  a curve as a sum of skyscraper sheaves).
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, §5 (répartitions and the
+  cohomology of $`\mathcal{O}_X(D)`).
 -/
 
 public section
@@ -72,7 +89,7 @@ namespace SchemeWeilDivisor
 
 noncomputable section
 
-/-- The germs at the codimension-one points of `U` of a function on `U`. -/
+/-- The germs at the codimension-one points of {lean}`U` of a function on {lean}`U`. -/
 private def codimensionOneGerms (U : X.Opens) :
     Γ(X, U) →+* ∀ x : {x : CodimensionOnePoint X // (x : X) ∈ U}, X.presheaf.stalk (x.val : X) :=
   RingHom.pi fun x ↦ (X.presheaf.germ U x.val x.property).hom
@@ -90,9 +107,9 @@ section LocallyNoetherian
 
 variable [IsLocallyNoetherian X]
 
-/-- The stalk of `𝒪_X(D)` at a codimension-one point `x`, as a submodule of the function field
-over the local ring at `x`: the rational functions which vanish or have order at least `-D(x)`
-at `x`. -/
+/-- The stalk of $`\mathcal{O}_X(D)` at a codimension-one point {lean}`x`, as a submodule of the
+function field over the local ring at {lean}`x`: the rational functions which vanish or have order
+at least $`-D(x)` at {lean}`x`. -/
 def stalkSubmodule (D : SchemeWeilDivisor X) (x : CodimensionOnePoint X) :
     Submodule (X.presheaf.stalk (x : X)) X.functionField where
   carrier := {f | f = 0 ∨ -WeilDivisor.coeff D x ≤ X.ord f x}
@@ -123,8 +140,8 @@ lemma mem_stalkSubmodule {D : SchemeWeilDivisor X} {x : CodimensionOnePoint X}
     f ∈ stalkSubmodule D x ↔ f = 0 ∨ -WeilDivisor.coeff D x ≤ X.ord f x :=
   Iff.rfl
 
-/-- The module of principal parts of `D` at a codimension-one point `x`: the quotient of the
-function field by the stalk of `𝒪_X(D)` at `x`. -/
+/-- The module of principal parts of {lean}`D` at a codimension-one point {lean}`x`: the quotient of
+the function field by the stalk of $`\mathcal{O}_X(D)` at {lean}`x`. -/
 abbrev PrincipalPart (D : SchemeWeilDivisor X) (x : CodimensionOnePoint X) : Type u :=
   X.functionField ⧸ stalkSubmodule D x
 
@@ -169,8 +186,8 @@ lemma principalPartMapOfLE_comp_apply {D E F : SchemeWeilDivisor X} (h : D ≤ E
       principalPartMapOfLE (h.trans h') x q :=
   Submodule.factor_comp_apply (stalkSubmodule_mono h x) (stalkSubmodule_mono h' x) q
 
-/-- The finitely supported families of principal parts of `D` at the codimension-one points of
-`U`. -/
+/-- The finitely supported families of principal parts of {lean}`D` at the codimension-one points of
+{lean}`U`. -/
 abbrev principalPartsSections (D : SchemeWeilDivisor X) (U : X.Opens) :=
   Π₀ x : {x : CodimensionOnePoint X // (x : X) ∈ U}, PrincipalPart D x.val
 
@@ -209,20 +226,20 @@ private lemma principalPartsSections_smul_apply (D : SchemeWeilDivisor X) (U : X
   change DFinsupp.mapRange _ _ s x = _
   rfl
 
-/-- The `Γ(X, U)`-module of finitely supported families of principal parts of `D` at the
-codimension-one points of `U`, the ring acting through its germs. -/
+/-- The $`\Gamma(X, U)`-module of finitely supported families of principal parts of {lean}`D` at the
+codimension-one points of {lean}`U`, the ring acting through its germs. -/
 private abbrev principalPartsObj (D : SchemeWeilDivisor X) (U : X.Opens) :
     ModuleCat.{u} (X.ringCatSheaf.obj.obj (op U)) :=
   (ModuleCat.restrictScalars (codimensionOneGerms U)).obj
     (ModuleCat.of _ (principalPartsSections D U))
 
-/-- The underlying additive group of `principalPartsObj D U` is the group of finitely supported
-families of principal parts. -/
+/-- The underlying additive group of {lean}`principalPartsObj D U` is the group of finitely
+supported families of principal parts. -/
 private def principalPartsObjSectionsEquiv (D : SchemeWeilDivisor X) (U : X.Opens) :
     (principalPartsObj D U : Type u) ≃+ principalPartsSections D U :=
   AddEquiv.refl _
 
-/-- A function on `U` acts on a family of principal parts through its germs. -/
+/-- A function on {lean}`U` acts on a family of principal parts through its germs. -/
 private lemma principalPartsObj_smul_apply (D : SchemeWeilDivisor X) (U : X.Opens) (r : Γ(X, U))
     (s : principalPartsObj D U) (x : {x : CodimensionOnePoint X // (x : X) ∈ U}) :
     principalPartsObjSectionsEquiv D U (r • s) x =
@@ -233,7 +250,7 @@ private lemma principalPartsObj_smul_apply (D : SchemeWeilDivisor X) (U : X.Open
     principalPartsObjSectionsEquiv D U s) x = _
   rw [principalPartsSections_smul_apply, codimensionOneGerms_apply]
 
-/-- The presheaf of `𝒪_X`-modules of principal parts of `D`. -/
+/-- The presheaf of $`\mathcal{O}_X`-modules of principal parts of {lean}`D`. -/
 private def principalPartsPresheaf (D : SchemeWeilDivisor X) :
     PresheafOfModules X.ringCatSheaf.obj where
   obj U := principalPartsObj D U.unop
@@ -267,8 +284,8 @@ private def principalPartsPresheafSectionsEquiv (D : SchemeWeilDivisor X) (U : X
       principalPartsSections D U :=
   principalPartsObjSectionsEquiv D U
 
-/-- Under `principalPartsPresheafSectionsEquiv`, restriction forgets the points outside the smaller
-open subset. -/
+/-- Under {name}`principalPartsPresheafSectionsEquiv`, restriction forgets the points outside the
+smaller open subset. -/
 private lemma principalPartsPresheafSectionsEquiv_map_apply (D : SchemeWeilDivisor X)
     {U V : X.Opens} (i : V ⟶ U) (s : (principalPartsPresheaf D).presheaf.obj (op U))
     (y : {x : CodimensionOnePoint X // (x : X) ∈ V}) :
@@ -315,10 +332,11 @@ private theorem isSheaf_principalPartsPresheaf (D : SchemeWeilDivisor X) :
   · simp only [AddEquiv.apply_symm_apply, DFinsupp.ofSupportFinite_apply, hg x (hj x), ← hs (j x),
       principalPartsPresheafSectionsEquiv_map_apply]
 
-/-- The sheaf of `𝒪_X`-modules of principal parts of a Weil divisor `D` on a Noetherian integral
-scheme: its sections over `U` are the finitely supported families of principal parts
-`K(X) / 𝒪_X(D)_x` at the codimension-one points `x` of `U`. When the codimension-one points are
-closed it is the quotient `𝒦_X / 𝒪_X(D)`, by `principalPartsShortComplex_shortExact`. -/
+/-- The sheaf of $`\mathcal{O}_X`-modules of principal parts of a Weil divisor {lean}`D` on a
+Noetherian integral scheme: its sections over $`U` are the finitely supported families of principal
+parts $`K(X) / \mathcal{O}_X(D)_x` at the codimension-one points $`x` of $`U`. When the
+codimension-one points are closed it is the quotient $`\mathcal{K}_X / \mathcal{O}_X(D)`, by
+{forward}`principalPartsShortComplex_shortExact`. -/
 def principalParts (D : SchemeWeilDivisor X) : X.Modules :=
   ⟨principalPartsPresheaf D, isSheaf_principalPartsPresheaf D⟩
 
@@ -328,7 +346,7 @@ def principalPartsSectionsEquiv (D : SchemeWeilDivisor X) (U : X.Opens) :
     (Γ(principalParts D, U) : Type u) ≃+ principalPartsSections D U :=
   principalPartsPresheafSectionsEquiv D U
 
-/-- Under `principalPartsSectionsEquiv`, restriction is `principalPartsRestrict`. -/
+/-- Under {name}`principalPartsSectionsEquiv`, restriction is {name}`principalPartsRestrict`. -/
 @[simp]
 lemma principalPartsSectionsEquiv_map (D : SchemeWeilDivisor X) {U V : X.Opens}
     (i : V ⟶ U) (s : Γ(principalParts D, U)) :
@@ -336,7 +354,7 @@ lemma principalPartsSectionsEquiv_map (D : SchemeWeilDivisor X) {U V : X.Opens}
       principalPartsRestrict D i (principalPartsSectionsEquiv D U s) :=
   (rfl)
 
-/-- A function on `U` acts on a section of `principalParts D` through its germs at the
+/-- A function on {lean}`U` acts on a section of {lean}`principalParts D` through its germs at the
 codimension-one points. -/
 @[simp]
 lemma principalPartsSectionsEquiv_smul_apply (D : SchemeWeilDivisor X) (U : X.Opens)
@@ -348,7 +366,7 @@ lemma principalPartsSectionsEquiv_smul_apply (D : SchemeWeilDivisor X) (U : X.Op
 
 /-- The restriction maps of the sheaf of principal parts forget the points outside the smaller
 open subset. This pointwise form complements the whole-section simp lemma
-`principalPartsSectionsEquiv_map`. -/
+{name}`principalPartsSectionsEquiv_map`. -/
 lemma principalParts_presheaf_map_apply (D : SchemeWeilDivisor X) {U V : X.Opens} (i : V ⟶ U)
     (s : Γ(principalParts D, U)) (y : {x : CodimensionOnePoint X // (x : X) ∈ V}) :
     principalPartsSectionsEquiv D V ((principalParts D).presheaf.map i.op s) y =
@@ -371,21 +389,22 @@ instance (D : SchemeWeilDivisor X) : (principalParts D).presheaf.IsFlasque where
     · refine (principalParts_presheaf_map_apply D i.unop _ y).trans ?_
       rw [AddEquiv.apply_symm_apply, DFinsupp.ofSupportFinite_apply, dite_eq_left y.property]
 
-/-- The principal part at a codimension-one point `x` of `U` of a section of `𝒦_X` over `U`. -/
+/-- The principal part at a codimension-one point {lean}`x` of {lean}`U` of a section of
+$`\mathcal{K}_X` over {lean}`U`. -/
 def principalPartAt (D : SchemeWeilDivisor X) {U : X.Opens} (s : Γ(Scheme.rationalFunctions X, U))
     (x : {x : CodimensionOnePoint X // (x : X) ∈ U}) : PrincipalPart D x.val :=
   haveI : Nonempty U := ⟨⟨x.val, x.property⟩⟩
   Submodule.Quotient.mk (Scheme.rationalFunctionsEquiv U s)
 
-/-- Over a nonempty open subset, the principal part at `x` is the class of the rational function
-in `K(X) / 𝒪_X(D)_x`. -/
+/-- Over a nonempty open subset, the principal part at {lean}`x` is the class of the rational
+function in $`K(X) / \mathcal{O}_X(D)_x`. -/
 lemma principalPartAt_eq (D : SchemeWeilDivisor X) {U : X.Opens} [Nonempty U]
     (s : Γ(Scheme.rationalFunctions X, U)) (x : {x : CodimensionOnePoint X // (x : X) ∈ U}) :
     principalPartAt D s x = Submodule.Quotient.mk (Scheme.rationalFunctionsEquiv U s) :=
   (rfl)
 
-/-- The principal part of a section of `𝒦_X` at a codimension-one point vanishes exactly when the
-rational function lies in the stalk of `𝒪_X(D)` there. -/
+/-- The principal part of a section of $`\mathcal{K}_X` at a codimension-one point vanishes exactly
+when the rational function lies in the stalk of $`\mathcal{O}_X(D)` there. -/
 lemma principalPartAt_eq_zero_iff (D : SchemeWeilDivisor X) {U : X.Opens}
     (s : Γ(Scheme.rationalFunctions X, U)) (x : {x : CodimensionOnePoint X // (x : X) ∈ U}) :
     principalPartAt D s x = 0 ↔
@@ -402,9 +421,9 @@ lemma finite_setOf_mk_ne_zero (D : SchemeWeilDivisor X) (f : X.functionField) :
     not_le] at hx
   exact hx.2
 
-/-- The principal parts of a section of `𝒦_X` over `U` at the codimension-one points of `U` are
-finitely supported: a nonzero rational function violates the order bound imposed by `D` at
-finitely many codimension-one points only. -/
+/-- The principal parts of a section of $`\mathcal{K}_X` over {lean}`U` at the codimension-one
+points of {lean}`U` are finitely supported: a nonzero rational function violates the order bound
+imposed by {lean}`D` at finitely many codimension-one points only. -/
 lemma finite_setOf_principalPartAt_ne_zero (D : SchemeWeilDivisor X) {U : X.Opens}
     (s : Γ(Scheme.rationalFunctions X, U)) : {x | principalPartAt D s x ≠ 0}.Finite := by
   rcases isEmpty_or_nonempty U with hU | hU
@@ -430,8 +449,8 @@ private def toPrincipalPartsFamily (D : SchemeWeilDivisor X) (U : X.Opens) :
     have : Nonempty U := ⟨⟨x.val, x.property⟩⟩
     simp [principalPartAt_eq]
 
-/-- The principal parts of the sections of `𝒦_X` over `U`, as an additive map into the
-sections of the principal-parts sheaf. -/
+/-- The principal parts of the sections of $`\mathcal{K}_X` over {lean}`U`, as an additive map into
+the sections of the principal-parts sheaf. -/
 def toPrincipalPartsApp (D : SchemeWeilDivisor X) (U : X.Opens) :
     Γ(Scheme.rationalFunctions X, U) →+ Γ(principalParts D, U) :=
   (principalPartsSectionsEquiv D U).symm.toAddMonoidHom.comp (toPrincipalPartsFamily D U)
@@ -443,7 +462,8 @@ private lemma toPrincipalPartsApp_apply (D : SchemeWeilDivisor X) (U : X.Opens)
   simp only [toPrincipalPartsApp, AddMonoidHom.comp_apply]
   exact DFinsupp.ofSupportFinite_apply _ _ _
 
-/-- The principal parts of `r • s` are those of `s` multiplied by the germs of `r`. -/
+/-- The principal parts of $`r \cdot s` are those of {lean}`s` multiplied by the germs of {lean}`r`.
+-/
 lemma principalPartAt_smul (D : SchemeWeilDivisor X) {U : X.Opens} (r : Γ(X, U))
     (s : Γ(Scheme.rationalFunctions X, U)) (x : {x : CodimensionOnePoint X // (x : X) ∈ U}) :
     principalPartAt D (r • s) x = X.presheaf.germ U x.val x.property r • principalPartAt D s x := by
@@ -481,8 +501,8 @@ private lemma toPrincipalPartsApp_smul (D : SchemeWeilDivisor X) (U : X.Opens)
     toPrincipalPartsApp_apply]
   exact principalPartAt_smul D r s x
 
-/-- The morphism from `𝒦_X` to the sheaf of principal parts of `D`, taking a rational function to
-its principal parts at the codimension-one points. -/
+/-- The morphism from $`\mathcal{K}_X` to the sheaf of principal parts of {lean}`D`, taking a
+rational function to its principal parts at the codimension-one points. -/
 def toPrincipalParts (D : SchemeWeilDivisor X) :
     Scheme.rationalFunctions X ⟶ principalParts D :=
   ⟨PresheafOfModules.homMk
@@ -501,9 +521,9 @@ lemma toPrincipalParts_app_apply (D : SchemeWeilDivisor X) (U : X.Opens)
       principalPartAt D s x :=
   toPrincipalPartsApp_apply _ _ _ _
 
-/-- **The kernel of `toPrincipalParts D` is `𝒪_X(D)`**, on sections: a rational function on `U`
-has vanishing principal parts at every codimension-one point of `U` exactly when it is a section
-of `𝒪_X(D)` over `U`. -/
+/-- *The kernel of {lean}`toPrincipalParts D` is $`\mathcal{O}_X(D)`*, on sections: a rational
+function on {lean}`U` has vanishing principal parts at every codimension-one point of {lean}`U`
+exactly when it is a section of $`\mathcal{O}_X(D)` over {lean}`U`. -/
 lemma toPrincipalParts_app_eq_zero_iff (D : SchemeWeilDivisor X) (U : X.Opens)
     (s : Γ(Scheme.rationalFunctions X, U)) :
     Scheme.Modules.Hom.app (toPrincipalParts D) U s = 0 ↔ s ∈ sections D U := by
@@ -526,13 +546,15 @@ lemma sheafι_toPrincipalParts (D : SchemeWeilDivisor X) :
   ext t
   exact (toPrincipalParts_app_eq_zero_iff D U _).mpr (sheafι_app_mem D U t)
 
-/-- The sequence `𝒪_X(D) ⟶ 𝒦_X ⟶ principalParts D` of `𝒪_X`-modules. It is exact in the middle
-(`principalPartsShortComplex_exact`), and short exact when the codimension-one points are closed
-(`principalPartsShortComplex_shortExact`). -/
+/-- The sequence
+$`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X \longrightarrow \operatorname{principalParts}(D)`
+of $`\mathcal{O}_X`-modules. It is exact in the middle
+({forward}`principalPartsShortComplex_exact`), and short exact when the codimension-one points are
+closed ({forward}`principalPartsShortComplex_shortExact`). -/
 @[expose] def principalPartsShortComplex (D : SchemeWeilDivisor X) : ShortComplex X.Modules :=
   ShortComplex.mk (sheafι D) (toPrincipalParts D) (sheafι_toPrincipalParts D)
 
-/-- The first object of the principal-parts short complex is `𝒪_X(D)`. -/
+/-- The first object of the principal-parts short complex is $`\mathcal{O}_X(D)`. -/
 @[simp]
 lemma principalPartsShortComplex_X₁ (D : SchemeWeilDivisor X) :
     (principalPartsShortComplex D).X₁ = sheaf D :=
@@ -568,7 +590,8 @@ lemma principalPartsShortComplex_g (D : SchemeWeilDivisor X) :
     unfold principalPartsShortComplex
     rfl
 
-/-- `𝒪_X(D)` is the kernel of `toPrincipalParts D : 𝒦_X ⟶ principalParts D`. -/
+/-- $`\mathcal{O}_X(D)` is the kernel of {lean}`toPrincipalParts D`, a morphism from $`𝒦_X` to
+{lean}`principalParts D`. -/
 def isLimitKernelForkSheafι (D : SchemeWeilDivisor X) :
     IsLimit (KernelFork.ofι (sheafι D) (sheafι_toPrincipalParts D)) :=
   KernelFork.IsLimit.ofι _ _
@@ -580,7 +603,9 @@ def isLimitKernelForkSheafι (D : SchemeWeilDivisor X) :
       rw [← cancel_mono (sheafι D), sheafLift_ι]
       exact hm)
 
-/-- The sequence `𝒪_X(D) ⟶ 𝒦_X ⟶ principalParts D` is exact in the middle. -/
+/-- The sequence
+$`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X \longrightarrow \operatorname{principalParts}(D)`
+is exact in the middle. -/
 lemma principalPartsShortComplex_exact (D : SchemeWeilDivisor X) :
     (principalPartsShortComplex D).Exact :=
   ShortComplex.exact_of_f_is_kernel _ (isLimitKernelForkSheafι D)
@@ -591,9 +616,10 @@ variable (hclosed : ∀ x : CodimensionOnePoint X, IsClosed ({(x : X)} : Set X))
 
 include hclosed
 
-/-- **Principal parts can be prescribed locally.** If the codimension-one points are closed, a
-finitely supported family of principal parts on `U` is, near any point `y` of `U`, the family of
-principal parts of a single rational function: `toPrincipalParts D` is locally surjective. -/
+/-- *Principal parts can be prescribed locally.* If the codimension-one points are closed, a
+finitely supported family of principal parts on {lean}`U` is, near any point {lean}`y` of {lean}`U`,
+the family of principal parts of a single rational function: {lean}`toPrincipalParts D` is locally
+surjective. -/
 theorem exists_toPrincipalParts_app_eq (D : SchemeWeilDivisor X) {U : X.Opens}
     (t : Γ(principalParts D, U)) {y : X} (hy : y ∈ U) :
     ∃ (V : X.Opens) (i : V ⟶ U), y ∈ V ∧ ∃ s : Γ(Scheme.rationalFunctions X, V),
@@ -626,7 +652,7 @@ theorem exists_toPrincipalParts_app_eq (D : SchemeWeilDivisor X) {U : X.Opens}
     have hzE : z.val ∉ E := fun hzE ↦ (Opens.mem_inf.mp z.property).2 (Set.mem_biUnion hzE rfl)
     rw [not_ne_iff.mp fun h ↦ hzE ⟨hz, .inr h⟩, not_ne_iff.mp fun h ↦ hzE ⟨hz, .inl ⟨_, h⟩⟩]
 
-/-- **`toPrincipalParts D` is an epimorphism** when the codimension-one points are closed. -/
+/-- *{lean}`toPrincipalParts D` is an epimorphism* when the codimension-one points are closed. -/
 theorem epi_toPrincipalParts (D : SchemeWeilDivisor X) : Epi (toPrincipalParts D) := by
   have hepi : Epi ((Scheme.Modules.toSheaf X).map (toPrincipalParts D)) := by
     refine (TopCat.Sheaf.isLocallySurjective_iff_epi
@@ -636,8 +662,9 @@ theorem epi_toPrincipalParts (D : SchemeWeilDivisor X) : Epi (toPrincipalParts D
     exact ⟨V, i.le, ⟨s, hs⟩, hyV⟩
   exact (Scheme.Modules.toSheaf X).epi_of_epi_map hepi
 
-/-- **The short exact sequence of principal parts** `0 ⟶ 𝒪_X(D) ⟶ 𝒦_X ⟶ principalParts D ⟶ 0`, on
-a Noetherian integral scheme whose codimension-one points are closed and have discrete valuation
+/-- *The short exact sequence of principal parts*
+$`0 \longrightarrow \mathcal{O}_X(D) \longrightarrow \mathcal{K}_X \longrightarrow \operatorname{principalParts}(D) \longrightarrow 0`,
+on a Noetherian integral scheme whose codimension-one points are closed and have discrete valuation
 rings as local rings. -/
 theorem principalPartsShortComplex_shortExact (D : SchemeWeilDivisor X) :
     (principalPartsShortComplex D).ShortExact :=

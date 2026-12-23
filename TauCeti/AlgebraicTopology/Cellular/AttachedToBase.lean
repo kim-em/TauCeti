@@ -8,52 +8,59 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.Boundary
 public import TauCeti.AlgebraicTopology.Cellular.Comparison
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative CW complexes with all cells attached along the base
 
-Suppose each cell of a relative CW complex `(C, D)` is attached directly along the base,
-`∂eᵢ ⊆ D`. Such a complex is `D` with a family of discs glued on independently, as happens across
-a critical level of a Morse function, where one disc is attached along the lower sublevel at each
-critical point. All of its cellular differentials vanish
-(`TauCeti.cellularChainComplex_d_eq_zero_of_cellFrontier_subset`), so its relative
-homology is the cellular chain group: `Hₙ(C, D; R)` is the coproduct of one copy of `R` for each
-`n`-cell (`TauCeti.nonempty_singularHomology_complexBasePair_iso_sigma`), and for free coefficients
-over a ring with the strong rank condition its `finrank` is the number of `n`-cells times the
-`finrank` of the coefficients
-(`TauCeti.finrank_singularHomology_complexBasePair_of_cellFrontier_subset`). This sharpens the
-weak Morse inequality `TauCeti.finrank_singularHomology_complexBasePair_le` of a general CW pair
-to an equality.
+Suppose each cell of a relative CW complex $`(C, D)` is attached directly along the base,
+$`\partial e_i \subseteq D`. Such a complex is $`D` with a family of discs glued on independently,
+as happens across a critical level of a Morse function, where one disc is attached along the lower
+sublevel at each critical point. All of its cellular differentials vanish
+({name}`TauCeti.cellularChainComplex_d_eq_zero_of_cellFrontier_subset`), so its relative homology is
+the cellular chain group: $`H_n(C, D; R)` is the coproduct of one copy of $`R` for each $`n`-cell
+({forward}`TauCeti.nonempty_singularHomology_complexBasePair_iso_sigma`), and for free coefficients
+over a ring with the strong rank condition its {name (full := Module.finrank)}`finrank` is the
+number of $`n`-cells times the {name (full := Module.finrank)}`finrank` of the coefficients
+({forward}`TauCeti.finrank_singularHomology_complexBasePair_of_cellFrontier_subset`). This sharpens
+the weak Morse inequality
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.MorseInequalities")}`TauCeti.finrank_singularHomology_complexBasePair_le`
+of a general CW pair to an equality.
 
-The free generators are induced by maps. The characteristic map of a cell attached along the base
-is a map of pairs `(Dⁿ, Sⁿ⁻¹) ⟶ (C, D)` (`TauCeti.characteristicCellBasePairMap`), and these maps
-induce an isomorphism `∐ⱼ Hₙ(Dⁿ, Sⁿ⁻¹; R) ≅ Hₙ(C, D; R)`
-(`TauCeti.isIso_sigmaDesc_singularHomologyMap_characteristicCellBasePairMap`). The same holds for
-a space `T` which strong deformation retracts onto `C`: maps `(Dⁿ, Sⁿ⁻¹) ⟶ (T, D)` given on the
-disk by the characteristic maps induce `∐ⱼ Hₙ(Dⁿ, Sⁿ⁻¹; R) ≅ Hₙ(T, D; R)`
-(`TauCeti.isIso_sigmaDesc_singularHomologyMap_of_homotopyRel`). Across a critical level of a Morse
-function this identifies each summand of the relative homology with the cell of one critical point.
+The free generators are induced by maps. The characteristic map of a cell attached along the base is
+a map of pairs $`(D^n, S^{n-1}) \longrightarrow (C, D)`
+({forward}`TauCeti.characteristicCellBasePairMap`), and these maps induce an isomorphism
+$`\coprod_j H_n(D^n, S^{n-1}; R) \cong H_n(C, D; R)`
+({forward}`TauCeti.isIso_sigmaDesc_singularHomologyMap_characteristicCellBasePairMap`). The same
+holds for a space $`T` which strong deformation retracts onto $`C`: maps
+$`(D^n, S^{n-1}) \longrightarrow (T, D)` given on the disk by the characteristic maps induce
+$`\coprod_j H_n(D^n, S^{n-1}; R) \cong H_n(T, D; R)`
+({forward}`TauCeti.isIso_sigmaDesc_singularHomologyMap_of_homotopyRel`). Across a critical level of
+a Morse function this identifies each summand of the relative homology with the cell of one critical
+point.
 
 ## Main definitions
 
-* `TauCeti.characteristicCellBasePairMap`: the characteristic map of a cell attached along the
-  base, as a map of pairs `(Dⁿ, Sⁿ⁻¹) ⟶ (C, D)`.
+* {forward}`TauCeti.characteristicCellBasePairMap`: the characteristic map of a cell attached along
+  the base, as a map of pairs $`(D^n, S^{n-1}) \longrightarrow (C, D)`.
 
 ## Main results
 
-* `TauCeti.nonempty_singularHomology_complexBasePair_iso_sigma` and
-  `TauCeti.finrank_singularHomology_complexBasePair_of_cellFrontier_subset`: the relative homology
-  of such a complex is free on its cells.
-* `TauCeti.isIso_sigmaDesc_singularHomologyMap_characteristicCellBasePairMap`: the characteristic
-  maps of the `n`-cells induce an isomorphism onto `Hₙ(C, D)`.
-* `TauCeti.isIso_sigmaDesc_singularHomologyMap_of_homotopyRel`: the same for a space strong
+* {forward}`TauCeti.nonempty_singularHomology_complexBasePair_iso_sigma` and
+  {forward}`TauCeti.finrank_singularHomology_complexBasePair_of_cellFrontier_subset`: the relative
+  homology of such a complex is free on its cells.
+* {forward}`TauCeti.isIso_sigmaDesc_singularHomologyMap_characteristicCellBasePairMap`: the
+  characteristic maps of the $`n`-cells induce an isomorphism onto $`H_n(C, D)`.
+* {forward}`TauCeti.isIso_sigmaDesc_singularHomologyMap_of_homotopyRel`: the same for a space strong
   deformation retracting onto the complex.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, the cellular boundary formula and Theorem 2.35.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5, for the homology of a space with cells attached along a subspace.
 -/
 
@@ -71,8 +78,8 @@ variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X} (C : Set X) [
   {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
   [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A]
 
-/-- If every cell is attached along the base, the cellular homology in degree `n` is the cellular
-chain group. -/
+/-- If every cell is attached along the base, the cellular homology in degree {lean}`n` is the
+cellular chain group. -/
 private def cellularHomologyIsoXOfCellFrontierSubset
     (h : ∀ m (j : cell C m), cellFrontier m j ⊆ D) (n : ℕ) :
     (cellularChainComplex C R).homology n ≅ (cellularChainComplex C R).X n :=
@@ -81,11 +88,13 @@ private def cellularHomologyIsoXOfCellFrontierSubset
     (cellularChainComplex C R).iCyclesIso n _ rfl
       (cellularChainComplex_d_eq_zero_of_cellFrontier_subset C R h n _)
 
-/-- **The relative homology of a complex attached along its base.** If the boundary sphere of
-every cell of the relative CW complex `(C, D)` lies in `D`, then `Hₙ(C, D; R)` is the coproduct of
-one copy of `R` for each `n`-cell. As for `TauCeti.cellularSingularHomologyIso`, the inclusion of
-the `(n + 1)`-skeleton must induce an isomorphism on `Hₙ`, which holds for every
-finite-dimensional complex and, when sequential colimits are exact in `A`, for every complex. -/
+/-- *The relative homology of a complex attached along its base.* If the boundary sphere of every
+cell of the relative CW complex $`(C, D)` lies in {lean}`D`, then $`H_n(C, D; R)` is the coproduct
+of one copy of {lean}`R` for each {lean}`n`-cell. As for
+{name}`TauCeti.cellularSingularHomologyIso`, the inclusion of the $`(n + 1)`-skeleton must induce an
+isomorphism on $`H_n`, which holds for every finite-dimensional complex and, when sequential
+colimits are exact in {lean}`A`, for every complex.
+-/
 theorem nonempty_singularHomology_complexBasePair_iso_sigma
     (h : ∀ m (j : cell C m), cellFrontier m j ⊆ D) (n : ℕ)
     [IsIso ((skeletonBasePair C (n + 1)).singularHomologyMap
@@ -94,11 +103,11 @@ theorem nonempty_singularHomology_complexBasePair_iso_sigma
   ⟨(cellularSingularHomologyIso C R n).symm ≪≫ cellularHomologyIsoXOfCellFrontierSubset C R h n ≪≫
     eqToIso (cellularChainComplex_X C R n) ≪≫ cellularChainGroupIso C R n⟩
 
-/-- **The relative homology of a complex attached along its base is free on its cells.** If the
-boundary sphere of every cell of the relative CW complex `(C, D)` lies in `D`, then
-`finrank Hₙ(C, D; M) = #(n-cells) · finrank M` for a free module `M` over a ring with the strong
-rank condition. This is meaningful when `M` is finite-dimensional and there are finitely many
-`n`-cells; otherwise both sides are `0`. -/
+/-- *The relative homology of a complex attached along its base is free on its cells.* If the
+boundary sphere of every cell of the relative CW complex $`(C, D)` lies in {lean}`D`, then
+$`\operatorname{finrank} H_n(C, D; M) = \#(n\text{-cells}) \cdot \operatorname{finrank} M` for a
+free module {lean}`M` over a ring with the strong rank condition. This is meaningful when {lean}`M`
+is finite-dimensional and there are finitely many {lean}`n`-cells; otherwise both sides are $`0`. -/
 theorem finrank_singularHomology_complexBasePair_of_cellFrontier_subset {k : Type w}
     [Ring k] [StrongRankCondition k] (M : ModuleCat.{w} k) [Module.Free k M]
     (h : ∀ m (j : cell C m), cellFrontier m j ⊆ D) (n : ℕ) :
@@ -121,8 +130,8 @@ private lemma coe_cellAttachingMap_mem_skeletonLT_zero {n : ℕ} (j : cell C n)
   rw [Nat.cast_zero, skeletonLT_zero_eq_base]
   exact hj (range_cellAttachingMap j ▸ Set.mem_range_self z)
 
-/-- The characteristic map of an `n`-cell attached along the base, as a map of pairs
-`(Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, X⁻¹)` to the `n`-skeleton relative to the base. -/
+/-- The characteristic map of an {lean}`n`-cell attached along the base, as a map of pairs
+$`(D^n, S^{n-1}) \longrightarrow (X^n, X^{-1})` to the {lean}`n`-skeleton relative to the base. -/
 private def characteristicCellSkeletonBasePairMap {n : ℕ} (j : cell C n)
     (hj : cellFrontier n j ⊆ D) : diskBoundaryPair.{w} n ⟶ skeletonBasePair C n :=
   TopPair.ofHom (cellDiskHom j)
@@ -136,7 +145,7 @@ private def characteristicCellSkeletonBasePairMap {n : ℕ} (j : cell C n)
       exact Subtype.ext ((coe_cellAttachingMap_apply j z).trans (coe_cellDiskHom_apply j _).symm))
 
 /-- Read in the pair of consecutive skeleta, the characteristic map of a cell attached along the
-base is its characteristic map `TauCeti.characteristicCellPairMap`. -/
+base is its characteristic map {name}`TauCeti.characteristicCellPairMap`. -/
 private lemma characteristicCellSkeletonBasePairMap_comp_skeletonBasePairToSkeletonPair {n : ℕ}
     (j : cell C n) (hj : cellFrontier n j ⊆ D) :
     characteristicCellSkeletonBasePairMap j hj ≫ skeletonBasePairToSkeletonPair C n =
@@ -147,16 +156,17 @@ private lemma characteristicCellSkeletonBasePairMap_comp_skeletonBasePairToSkele
       (skeletonBasePairToSkeletonPair_fst C n)).trans (Category.comp_id (cellDiskHom j))
 
 variable (C) in
-/-- **The characteristic map of a cell attached along the base**, as a map of pairs
-`(Dⁿ, Sⁿ⁻¹) ⟶ (C, D)` from the Euclidean disk pair to the complex relative to its base: the
-characteristic map of the cell, read on the Euclidean disk through `TauCeti.cellDiskHom`, which
-sends the boundary sphere into the base `D` because the cell is attached along `D`. -/
+/-- *The characteristic map of a cell attached along the base*, as a map of pairs
+$`(D^n, S^{n-1}) \longrightarrow (C, D)` from the Euclidean disk pair to the complex relative to its
+base: the characteristic map of the cell, read on the Euclidean disk through
+{name}`TauCeti.cellDiskHom`, which sends the boundary sphere into the base {lean}`D` because the
+cell is attached along {lean}`D`. -/
 def characteristicCellBasePairMap {n : ℕ} (j : cell C n) (hj : cellFrontier n j ⊆ D) :
     diskBoundaryPair.{w} n ⟶ complexBasePair C :=
   characteristicCellSkeletonBasePairMap j hj ≫ skeletonBasePairToComplex C n
 
-/-- On the ambient spaces, `TauCeti.characteristicCellBasePairMap` is the characteristic map of the
-cell, read on the Euclidean disk through `TauCeti.diskHomeomorphClosedBall`. -/
+/-- On the ambient spaces, {name}`TauCeti.characteristicCellBasePairMap` is the characteristic map
+of the cell, read on the Euclidean disk through {name}`TauCeti.diskHomeomorphClosedBall`. -/
 @[simp]
 lemma coe_characteristicCellBasePairMap_fst_apply {n : ℕ} (j : cell C n)
     (hj : cellFrontier n j ⊆ D) (z : TopCat.disk.{w} n) :
@@ -166,16 +176,16 @@ lemma coe_characteristicCellBasePairMap_fst_apply {n : ℕ} (j : cell C n)
   rw [characteristicCellBasePairMap, TopPair.Hom.fst_comp, skeletonBasePairToComplex_fst]
   exact coe_cellDiskHom_apply j z
 
-/-- On the ambient spaces, `TauCeti.characteristicCellBasePairMap` is the characteristic map
-`TauCeti.cellDiskHom` of the cell followed by the inclusion of the `n`-skeleton. -/
+/-- On the ambient spaces, {name}`TauCeti.characteristicCellBasePairMap` is the characteristic map
+{name}`TauCeti.cellDiskHom` of the cell followed by the inclusion of the {lean}`n`-skeleton. -/
 lemma characteristicCellBasePairMap_fst {n : ℕ} (j : cell C n) (hj : cellFrontier n j ⊆ D) :
     TopPair.Hom.fst (characteristicCellBasePairMap C j hj) =
       cellDiskHom j ≫ TopCat.ofHom (ContinuousMap.inclusion (skeletonLT C _).subset_complex) := by
   rw [characteristicCellBasePairMap, TopPair.Hom.fst_comp, skeletonBasePairToComplex_fst]
   rfl
 
-/-- On the boundary sphere, `TauCeti.characteristicCellBasePairMap` is the attaching map
-`TauCeti.cellAttachingMap` of the cell, with values in the base. -/
+/-- On the boundary sphere, {name}`TauCeti.characteristicCellBasePairMap` is the attaching map
+{name}`TauCeti.cellAttachingMap` of the cell, with values in the base. -/
 @[simp]
 lemma coe_characteristicCellBasePairMap_snd_apply {n : ℕ} (j : cell C n)
     (hj : cellFrontier n j ⊆ D) (z : TopCat.diskBoundary.{w} n) :
@@ -188,15 +198,15 @@ lemma coe_characteristicCellBasePairMap_snd_apply {n : ℕ} (j : cell C n)
 
 variable (C)
 
-/-- **The characteristic maps of a complex attached along its base give its relative homology.**
-If the boundary sphere of every `n`-cell of the relative CW complex `(C, D)` lies in `D`, and that
-of every `(n + 1)`-cell lies in the `(n - 1)`-skeleton (for instance in `D`), then the
-characteristic maps `(Dⁿ, Sⁿ⁻¹) ⟶ (C, D)` of the `n`-cells
-(`TauCeti.characteristicCellBasePairMap`) induce an isomorphism
-`∐ⱼ Hₙ(Dⁿ, Sⁿ⁻¹; R) ≅ Hₙ(C, D; R)`. As for
-`TauCeti.nonempty_singularHomology_complexBasePair_iso_sigma`, the inclusion of the
-`(n + 1)`-skeleton must induce an isomorphism on `Hₙ`, which holds for every finite-dimensional
-complex and, when sequential colimits are exact in `A`, for every complex. -/
+/-- *The characteristic maps of a complex attached along its base give its relative homology.* If
+the boundary sphere of every {lean}`n`-cell of the relative CW complex $`(C, D)` lies in {lean}`D`,
+and that of every $`(n + 1)`-cell lies in the $`(n - 1)`-skeleton (for instance in {lean}`D`), then
+the characteristic maps $`(D^n, S^{n-1}) \longrightarrow (C, D)` of the {lean}`n`-cells
+({name}`TauCeti.characteristicCellBasePairMap`) induce an isomorphism
+$`\coprod_j H_n(D^n, S^{n-1}; R) \cong H_n(C, D; R)`. As for
+{name}`TauCeti.nonempty_singularHomology_complexBasePair_iso_sigma`, the inclusion of the
+$`(n + 1)`-skeleton must induce an isomorphism on $`H_n`, which holds for every finite-dimensional
+complex and, when sequential colimits are exact in {lean}`A`, for every complex. -/
 theorem isIso_sigmaDesc_singularHomologyMap_characteristicCellBasePairMap {n : ℕ}
     (h : ∀ j : cell C n, cellFrontier n j ⊆ D)
     (h' : ∀ j : cell C (n + 1), cellFrontier (n + 1) j ⊆ skeletonLT C n)
@@ -242,9 +252,9 @@ theorem isIso_sigmaDesc_singularHomologyMap_characteristicCellBasePairMap {n : �
   infer_instance
 
 omit [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] in
-/-- If `T` strong deformation retracts onto a relative CW complex `C` over `D ⊆ T`, the inclusion of
-`(C, D)`, with `D` read as the base `skeletonLT C 0` of the complex, into `(T, D)` induces
-isomorphisms on relative homology. -/
+/-- If {lean}`T` strong deformation retracts onto a relative CW complex {lean}`C` over
+$`D \subseteq T`, the inclusion of $`(C, D)`, with {lean}`D` read as the base {lean}`skeletonLT C 0`
+of the complex, into $`(T, D)` induces isomorphisms on relative homology. -/
 private theorem isIso_singularHomologyMap_complexBasePair_ofInclusionMap {T : Set X}
     (hDT : D ⊆ T) (hCT : C ⊆ T) (r : C(T, C))
     (G : ((ContinuousMap.inclusion hCT).comp r).HomotopyRel (ContinuousMap.id T)
@@ -283,14 +293,16 @@ private theorem isIso_singularHomologyMap_complexBasePair_ofInclusionMap {T : Se
   rw [← hfac] at hcomp
   exact hcomp
 
-/-- **A space deformation retracting onto a complex attached along its base.** Let `(C, D)` be a
-relative CW complex, and let `T ⊇ C` strong deformation retract onto `C`. Let `χ j` be maps of
-pairs `(Dⁿ, Sⁿ⁻¹) ⟶ (T, D)` which on the disk are the characteristic maps of the `n`-cells `j`,
-read on the Euclidean disk through `TauCeti.diskHomeomorphClosedBall`; so the `n`-cells are
-attached along `D`. If the boundary sphere of every `(n + 1)`-cell lies in the `(n - 1)`-skeleton
-(for instance in `D`), then the `χ j` induce an isomorphism `∐ⱼ Hₙ(Dⁿ, Sⁿ⁻¹; R) ≅ Hₙ(T, D; R)`.
-As in `TauCeti.isIso_sigmaDesc_singularHomologyMap_characteristicCellBasePairMap`, the inclusion
-of the `(n + 1)`-skeleton must induce an isomorphism on `Hₙ`. -/
+/-- *A space deformation retracting onto a complex attached along its base.* Let $`(C, D)` be a
+relative CW complex, and let $`T \supseteq C` strong deformation retract onto {lean}`C`. Let
+$`\chi j` be maps of pairs $`(D^n, S^{n-1}) \longrightarrow (T, D)` which on the disk are the
+characteristic maps of the {lean}`n`-cells $`j`, read on the Euclidean disk through
+{name}`TauCeti.diskHomeomorphClosedBall`; so the {lean}`n`-cells are attached along {lean}`D`. If
+the boundary sphere of every $`(n + 1)`-cell lies in the $`(n - 1)`-skeleton (for instance in
+{lean}`D`), then the $`\chi j` induce an isomorphism
+$`\coprod_j H_n(D^n, S^{n-1}; R) \cong H_n(T, D; R)`. As in
+{name}`TauCeti.isIso_sigmaDesc_singularHomologyMap_characteristicCellBasePairMap`, the inclusion of
+the $`(n + 1)`-skeleton must induce an isomorphism on $`H_n`. -/
 theorem isIso_sigmaDesc_singularHomologyMap_of_homotopyRel {n : ℕ}
     (h' : ∀ j : cell C (n + 1), cellFrontier (n + 1) j ⊆ skeletonLT C n) {T : Set X}
     (hDT : D ⊆ T) (hCT : C ⊆ T) (r : C(T, C))

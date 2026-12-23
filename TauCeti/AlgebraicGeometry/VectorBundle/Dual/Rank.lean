@@ -8,21 +8,30 @@ module
 public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Pullback
 public import TauCeti.AlgebraicGeometry.VectorBundle.FixedRank
 public import TauCeti.AlgebraicGeometry.VectorBundle.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of the dual of a vector bundle
 
-The dual `E^∨ = 𝓗om(E, 𝒪_X)` of a finite locally free sheaf `E` has the same rank as `E` at every
-point (`FiniteLocallyFreeSheaf.rank_dual`). Near a point, `E` pulls back to a free sheaf `𝒪^I` on
-an open subscheme; pulling back commutes with taking duals (`pullbackDualIso`), and the dual of
-`𝒪^I` is `𝒪^I` again (`freeIsoDual`). Consequently the dual of a finite locally free sheaf of
-constant rank `r` has constant rank `r` (`FiniteLocallyFreeSheaf.FixedRank.dual`).
+The dual $`E^\vee = \mathcal{H}om(E, \mathcal{O}_X)` of a finite locally free sheaf $`E` has the
+same rank as $`E` at every point
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_dual)}`FiniteLocallyFreeSheaf.rank_dual`).
+Near a point, $`E` pulls back to a free sheaf $`\mathcal{O}^I` on an open subscheme; pulling back
+commutes with taking duals
+({forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank)}`pullbackDualIso`),
+and the dual of $`\mathcal{O}^I` is $`\mathcal{O}^I` again
+({forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank)}`freeIsoDual`).
+Consequently the dual of a finite locally free sheaf of constant rank $`r` has constant rank $`r`
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.dual)}`FiniteLocallyFreeSheaf.FixedRank.dual`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_dual`: `rank E^∨ = rank E`.
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.dual`: the dual of a finite locally
-  free sheaf of constant rank `r`, of constant rank `r`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_dual`:
+  $`\operatorname{rank} E^\vee = \operatorname{rank} E`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.dual`: the dual of a finite
+  locally free sheaf of constant rank $`r`, of constant rank $`r`.
 -/
 
 public section
@@ -66,8 +75,8 @@ namespace FixedRank
 
 variable {r : ℕ}
 
-/-- The dual `E^∨ = 𝓗om(E, 𝒪_X)` of a finite locally free sheaf of constant rank `r`, of constant
-rank `r` (`rank_dual_apply`). -/
+/-- The dual $`E^\vee = \mathcal{H}om(E, \mathcal{O}_X)` of a finite locally free sheaf of constant
+rank {lean}`r`, of constant rank {lean}`r` ({name}`rank_dual_apply`). -/
 def dual (E : FixedRank X r) : FixedRank X r :=
   ⟨FiniteLocallyFreeSheaf.dual E.obj,
     (isConstantRank_iff _ _).mpr fun x ↦ by rw [rank_dual_apply, rank_apply]⟩

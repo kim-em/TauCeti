@@ -9,31 +9,40 @@ public import TauCeti.AlgebraicGeometry.CartierDivisor.Factorial
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Dimension
 import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal sheaves of effective Weil divisors
 
-At a codimension-one point `x` of an integral Noetherian scheme, the Weil divisor of an effective
-Cartier ideal sheaf `I` has coefficient zero exactly when `x` lies outside the support of `I`
-(`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.coeff_toWeilDivisor_eq_zero_iff`).
+At a codimension-one point $`x` of an integral Noetherian scheme, the Weil divisor of an effective
+Cartier ideal sheaf $`I` has coefficient zero exactly when $`x` lies outside the support of $`I`
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.coeff_toWeilDivisor_eq_zero_iff`).
 
-On a Noetherian integral scheme whose local rings are unique factorization domains, Weil and
-Cartier divisors agree (`SchemeWeilDivisor.equivCartierDivisorOfUniqueFactorizationMonoid`), so an
-effective Weil divisor `D` has an ideal sheaf `D.idealSheaf hD`: the ideal sheaf of the effective
-Cartier divisor it corresponds to. It is an effective Cartier ideal sheaf, it turns sums of
-divisors into products of ideals, and its support contains the generic point of a prime divisor
-exactly when that prime divisor has nonzero coefficient in `D`. Its support is the union of the
-closures of the prime divisors of `D` (`SchemeWeilDivisor.mem_support_idealSheaf_iff`). These are
-the ideals whose sums are the base ideals of systems of effective divisors
-(`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.baseIdeal`).
+On a Noetherian integral scheme whose local rings are unique factorization domains, Weil and Cartier
+divisors agree
+({name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.equivCartierDivisorOfUniqueFactorizationMonoid)}`SchemeWeilDivisor.equivCartierDivisorOfUniqueFactorizationMonoid`),
+so an effective Weil divisor $`D` has an ideal sheaf
+{forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.idealSheaf` of $`D` and a proof hD that $`D`
+is effective (written D.idealSheaf hD): the ideal sheaf of the effective Cartier divisor it
+corresponds to. It is an effective Cartier ideal sheaf, it turns sums of divisors into products of
+ideals, and its support contains the generic point of a prime divisor exactly when that prime
+divisor has nonzero coefficient in $`D`. Its support is the union of the closures of the prime
+divisors of $`D`
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.mem_support_idealSheaf_iff)}`SchemeWeilDivisor.mem_support_idealSheaf_iff`).
+These are the ideals whose sums are the base ideals of systems of effective divisors
+({name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.BaseIdeal")}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.baseIdeal`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II.6.11 and II.6.13.
+* R. Hartshorne, _Algebraic Geometry_, II.6.11 and II.6.13.
 
-The definitions and proofs adapt `QPainleve/AlgebraicGeometry/WeilDivisor/IdealSheaf` and
-`QPainleve/AlgebraicGeometry/CartierDivisor/Support` from
-[QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+The definitions and proofs adapt
+[QPainleve/AlgebraicGeometry/WeilDivisor/IdealSheaf](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/WeilDivisor/IdealSheaf.lean)
+and
+[QPainleve/AlgebraicGeometry/CartierDivisor/Support](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/CartierDivisor/Support.lean)
+from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
 public section
@@ -74,7 +83,7 @@ noncomputable section
 variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
   [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- The **ideal sheaf of an effective Weil divisor** on a Noetherian integral scheme with factorial
+/-- The *ideal sheaf of an effective Weil divisor* on a Noetherian integral scheme with factorial
 local rings: the ideal sheaf of the effective Cartier divisor corresponding to it. -/
 def idealSheaf (D : SchemeWeilDivisor X) (hD : 0 ≤ D) : X.IdealSheafData :=
   ((isEffective_equivCartierDivisorOfUniqueFactorizationMonoid_iff D).mpr hD).idealSheaf

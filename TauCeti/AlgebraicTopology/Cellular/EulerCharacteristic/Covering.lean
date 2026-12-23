@@ -11,56 +11,61 @@ import TauCeti.Data.Set.Card
 public import TauCeti.Topology.CWComplex.Classical.Covering
 import TauCeti.Topology.CWComplex.Comparison
 public import TauCeti.Topology.Covering.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicativity of the Euler characteristic for finite covers
 
-Let `p : E → B` be a covering map with finite fibres and let `C` be a finite CW complex in `B`.
-Lifting the characteristic maps of `C` through `p` makes `p ⁻¹' C` a finite CW complex whose
-`n`-cells are the pairs of an `n`-cell of `C` and a point over its centre
-(`TauCeti.cwComplexPreimage`). When every fibre over `C` has `d` points, `p ⁻¹' C` therefore has
-`d` times as many cells as `C` in every dimension, and its Euler characteristic is `d` times that
-of `C`:
+Let $`p : E \to B` be a covering map with finite fibres and let $`C` be a finite CW complex in $`B`.
+Lifting the characteristic maps of $`C` through $`p` makes {forward_lean}`p ⁻¹' C` a finite CW
+complex whose $`n`-cells are the pairs of an $`n`-cell of $`C` and a point over its centre
+({name}`TauCeti.cwComplexPreimage`). When every fibre over $`C` has $`d` points,
+{forward_lean}`p ⁻¹' C` therefore has $`d` times as many cells as $`C` in every dimension, and its
+Euler characteristic is $`d` times that of $`C`:
 
-```text
+```
 χ(p⁻¹(C)) = d · χ(C).
 ```
 
 Over a disconnected base the number of sheets need not be constant; the cell count
-`TauCeti.nat_card_cell_preimage` is stated cellwise, through the number of points over the centre
-of each cell, and the alternating count of cells of `p ⁻¹' C` is the corresponding alternating sum
-(`TauCeti.cwEulerChar_preimage`).
+{name}`TauCeti.nat_card_cell_preimage` is stated cellwise, through the number of points over the
+centre of each cell, and the alternating count of cells of {forward_lean}`p ⁻¹' C` is the
+corresponding alternating sum ({forward}`TauCeti.cwEulerChar_preimage`).
 
-The base of a finite cover need not carry a CW structure: when `B` only has finite CW type, the
-cover pulls back along a homotopy equivalence with a finite CW complex to a `d`-sheeted cover of
-that complex, and the total space of the pullback is homotopy equivalent to `E`
-(`IsCoveringMap.pullbackHomotopyEquiv`). Hence `χ(E) = d · χ(B)` for every `d`-sheeted cover of a
-space of finite CW type.
+The base of a finite cover need not carry a CW structure: when $`B` only has finite CW type, the
+cover pulls back along a homotopy equivalence with a finite CW complex to a $`d`-sheeted cover of
+that complex, and the total space of the pullback is homotopy equivalent to $`E`
+({name}`IsCoveringMap.pullbackHomotopyEquiv`). Hence $`\chi(E) = d \cdot \chi(B)` for every
+$`d`-sheeted cover of a space of finite CW type.
 
-If `X` has finite CW type, `f : X → B` is continuous, and `p` is a covering over the image of
-`f` with finite fibres all of cardinality `d`, then the pullback has Euler characteristic
-`d * eulerChar X` (`IsCoveringMapOn.eulerChar_pullback`). The image of `f` may meet several
-connected components.
+If $`X` has finite CW type, $`f : X \to B` is continuous, and $`p` is a covering over the image of
+$`f` with finite fibres all of cardinality $`d`, then the pullback has Euler characteristic
+$`d \cdot \operatorname{eulerChar}(X)` ({forward}`IsCoveringMapOn.eulerChar_pullback`). The image of
+$`f` may meet several connected components.
 
 ## Main results
 
-* `TauCeti.cwEulerChar_preimage`: the alternating count of the cells of the lifted complex, summed
-  cell by cell over the fibres of the centres.
-* `TauCeti.cwEulerChar_preimage_of_card_fiber`: `χ(p⁻¹(C)) = d · χ(C)` for the alternating cell
-  counts (with `Nat.card`, which is `0` on infinite types), when every fibre over `C` has `Nat.card`
-  equal to `d`; for finite fibres this is the count for a `d`-sheeted cover.
-* `TauCeti.eulerChar_preimage_of_card_fiber`: the same for the Euler characteristics of the spaces.
-* `TauCeti.eulerChar_eq_mul_of_isCoveringMap`: **finite-cover multiplicativity**, `χ(E) = d · χ(B)`
-  for a `d`-sheeted cover of a space `B` of finite CW type.
-* `IsCoveringMap.genus_sub_one_eq_mul_add_emod`: when `χ(E) ≤ 2`, the exact formula
-  `g(E) - 1 = d · (g(B) - 1) + d · (χ(B) % 2) / 2`, with integer division. The correction
-  vanishes for even `χ(B)` and records the effect of rounding for odd `χ(B)`.
+* {forward}`TauCeti.cwEulerChar_preimage`: the alternating count of the cells of the lifted complex,
+  summed cell by cell over the fibres of the centres.
+* {forward}`TauCeti.cwEulerChar_preimage_of_card_fiber`: $`\chi(p^{-1}(C)) = d \cdot \chi(C)` for
+  the alternating cell counts (with {name}`Nat.card`, which is $`0` on infinite types), when every
+  fibre over $`C` has {name}`Nat.card` equal to $`d`; for finite fibres this is the count for a
+  $`d`-sheeted cover.
+* {forward}`TauCeti.eulerChar_preimage_of_card_fiber`: the same for the Euler characteristics of the
+  spaces.
+* {forward}`TauCeti.eulerChar_eq_mul_of_isCoveringMap`: *finite-cover multiplicativity*,
+  $`\chi(E) = d \cdot \chi(B)` for a $`d`-sheeted cover of a space $`B` of finite CW type.
+* {forward}`IsCoveringMap.genus_sub_one_eq_mul_add_emod`: when $`\chi(E) \le 2`, the exact formula
+  $`g(E) - 1 = d \cdot (g(B) - 1) + d \cdot (\chi(B) \bmod 2) / 2`, with integer division. The
+  correction vanishes for even $`\chi(B)` and records the effect of rounding for odd $`\chi(B)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, the Euler characteristic after Theorem 2.44, and the exercise of that section on
-  the Euler characteristic of an `n`-sheeted covering space.
+  the Euler characteristic of an $`n`-sheeted covering space.
 -/
 
 public section
@@ -81,8 +86,8 @@ variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {p
 
 include hp hfin
 
-/-- The alternating count of the cells of the lift of `C` along `p` is the alternating sum, over the
-cells of `C`, of the number of points over their centres. -/
+/-- The alternating count of the cells of the lift of {lean}`C` along {lean}`p` is the alternating
+sum, over the cells of {lean}`C`, of the number of points over their centres. -/
 theorem cwEulerChar_preimage :
     letI := cwComplexPreimage C hp
     cwEulerChar (p ⁻¹' C) =
@@ -94,10 +99,11 @@ theorem cwEulerChar_preimage :
   rw [nat_card_cell_preimage C hp hfin, Nat.cast_finsum]
 
 omit [RelCWComplex.Finite C] hfin in
-/-- **The cells of a cover with fibres of cardinality `d`.** If every fibre of `p` over `C` has
-`Nat.card` equal to `d`, the alternating count of the cells of the lift of `C` along `p` is `d`
-times that of `C`. The counts use `Nat.card`, which is `0` on infinite types, so no finiteness of
-`C` is needed; for finite fibres and a finite `C` this is the count for a `d`-sheeted cover. -/
+/-- *The cells of a cover with fibres of cardinality {lean}`d`.* If every fibre of {lean}`p` over
+{lean}`C` has {name}`Nat.card` equal to {lean}`d`, the alternating count of the cells of the lift of
+{lean}`C` along {lean}`p` is {lean}`d` times that of {lean}`C`. The counts use {name}`Nat.card`,
+which is $`0` on infinite types, so no finiteness of {lean}`C` is needed; for finite fibres and a
+finite {lean}`C` this is the count for a {lean}`d`-sheeted cover. -/
 theorem cwEulerChar_preimage_of_card_fiber {d : ℕ} (hd : ∀ b ∈ C, Nat.card ↥(p ⁻¹' {b}) = d) :
     letI := cwComplexPreimage C hp
     cwEulerChar (p ⁻¹' C) = d * cwEulerChar C := by
@@ -107,8 +113,8 @@ theorem cwEulerChar_preimage_of_card_fiber {d : ℕ} (hd : ∀ b ∈ C, Nat.card
   rw [nat_card_cell_preimage_of_card_fiber C hp hd, Nat.cast_mul]
   ring
 
-/-- If every fibre of `p` over the finite CW complex `C` has `d` points, then
-`χ(p⁻¹(C)) = d · χ(C)`. -/
+/-- If every fibre of {lean}`p` over the finite CW complex {lean}`C` has {lean}`d` points, then
+$`\chi(p^{-1}(C)) = d \cdot \chi(C)`. -/
 theorem eulerChar_preimage_of_card_fiber {d : ℕ} (hd : ∀ b ∈ C, Nat.card ↥(p ⁻¹' {b}) = d) :
     letI := cwComplexPreimage C hp
     haveI := finite_cwComplexPreimage C hp hfin
@@ -120,7 +126,7 @@ theorem eulerChar_preimage_of_card_fiber {d : ℕ} (hd : ∀ b ∈ C, Nat.card �
   rw [eulerChar_cwComplex, eulerChar_cwComplex, cwEulerChar_preimage_of_card_fiber C hp hd]
 
 /-- Finite-cover multiplicativity over a finite CW complex, the case of
-`eulerChar_eq_mul_of_isCoveringMap` with a CW structure on the base itself. -/
+{forward}`eulerChar_eq_mul_of_isCoveringMap` with a CW structure on the base itself. -/
 private theorem eulerChar_eq_mul_of_isCoveringMap_of_cwComplex [CWComplex (univ : Set B)]
     [RelCWComplex.Finite (univ : Set B)] [FiniteCWType B] {d : ℕ}
     (hd : ∀ b, Nat.card ↥(p ⁻¹' {b}) = d) :
@@ -144,9 +150,10 @@ variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
 
 include hp hfin
 
-/-- **Finite-cover multiplicativity of the Euler characteristic.** If `B` has finite CW type and
-`p : E → B` is a covering map all of whose fibres have `d` points, then `χ(E) = d · χ(B)`.
-The space `E` has finite CW type by `IsCoveringMap.finiteCWType`, which the statement installs. -/
+/-- *Finite-cover multiplicativity of the Euler characteristic.* If {lean}`B` has finite CW type and
+$`p : E \to B` is a covering map all of whose fibres have {lean}`d` points, then
+$`\chi(E) = d \cdot \chi(B)`. The space {lean}`E` has finite CW type by
+{name}`IsCoveringMap.finiteCWType`, which the statement installs. -/
 theorem eulerChar_eq_mul_of_isCoveringMap [FiniteCWType B] {d : ℕ}
     (hd : ∀ b, Nat.card ↥(p ⁻¹' {b}) = d) :
     haveI := hp.finiteCWType hfin
@@ -166,9 +173,9 @@ theorem eulerChar_eq_mul_of_isCoveringMap [FiniteCWType B] {d : ℕ}
 
 end FiniteCWType
 
-/-- If `X` has finite CW type, `f` is continuous, and `p` is a covering over the image of `f`
-with finite fibres of cardinality `d`, the Euler characteristic of the pullback is `d` times
-`eulerChar X`. -/
+/-- If {lean}`X` has finite CW type, {lean}`f` is continuous, and {lean}`p` is a covering over the
+image of {lean}`f` with finite fibres of cardinality {lean}`d`, the Euler characteristic of the
+pullback is {lean}`d` times {lean}`eulerChar X`. -/
 theorem _root_.IsCoveringMapOn.eulerChar_pullback {X Z : Type u} {Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [FiniteCWType X]
     {f : X → Y} {p : Z → Y} (hp : IsCoveringMapOn p (Set.range f)) (hf : Continuous f)
@@ -190,9 +197,9 @@ open TauCeti
 
 variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
 
-/-- **The genus formula with its parity correction.** For a `d`-sheeted finite cover with
-total-space Euler characteristic at most two, the discrepancy from `g(E) - 1 = d * (g(B) - 1)`
-is `d * (χ(B) % 2) / 2`. In particular the discrepancy vanishes when `χ(B)` is even.
+/-- *The genus formula with its parity correction.* For a {lean}`d`-sheeted finite cover with
+total-space Euler characteristic at most two, the discrepancy from $`g(E) - 1 = d \cdot (g(B) - 1)`
+is $`d \cdot (\chi(B) \bmod 2) / 2`. In particular the discrepancy vanishes when $`\chi(B)` is even.
 No orientability or cap-duality hypothesis is needed for this corrected formula. -/
 theorem genus_sub_one_eq_mul_add_emod [FiniteCWType B] (hp : IsCoveringMap p)
     (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) {d : ℕ}

@@ -7,75 +7,87 @@ module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.LinearScheme
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric vector bundles
 
-A geometric vector bundle over a scheme `X` is a linear scheme over `X`, that is an affine scheme
-`p : V ⟶ X` with a grading `p_* 𝒪_V ≅ ⨁ₙ Aₙ` freely generated in degree one, whose degree-one
-component `A₁` is finite locally free. This is the definition of a vector bundle in the Stacks
-Project ([Tag 062M](https://stacks.math.columbia.edu/tag/062M): `A₀ = 𝒪_X` and the maps
-`Symⁿ A₁ ⟶ Aₙ` are isomorphisms), restricted to finite locally free `A₁`; no rank is fixed.
-Geometric vector bundles form the full subcategory `GeometricVectorBundle X` of
-`QuasicoherentLinearScheme X`, so, as in the Stacks Project, their morphisms are the morphisms of
-schemes over `X` that preserve the gradings. Over an open set where the degree-one components of
-source and target are free, such a morphism is given in linear coordinates by a matrix of
-functions on `X`. Over a non-reduced base this is stronger than being linear on every fibre: over
-`ℚ[ε]/(ε²)`, the automorphism `t ↦ t + εt²` of the affine line is the identity on the only fibre
-but does not preserve the grading.
+A geometric vector bundle over a scheme $`X` is a linear scheme over $`X`, that is an affine scheme
+$`p : V \longrightarrow X` with a grading $`p_* \mathcal{O}_V \cong \bigoplus_n A_n` freely
+generated in degree one, whose degree-one component $`A_1` is finite locally free. This is the
+definition of a vector bundle in the Stacks Project ([Tag
+062M](https://stacks.math.columbia.edu/tag/062M): $`A_0 = \mathcal{O}_X` and the maps
+$`\operatorname{Sym}^n A_1 \longrightarrow A_n` are isomorphisms), restricted to finite locally free
+$`A_1`; no rank is fixed. Geometric vector bundles form the full subcategory
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`GeometricVectorBundle X` of
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`QuasicoherentLinearScheme X`, so, as in the Stacks
+Project, their morphisms are the morphisms of schemes over $`X` that preserve the gradings. Over an
+open set where the degree-one components of source and target are free, such a morphism is given in
+linear coordinates by a matrix of functions on $`X`. Over a non-reduced base this is stronger than
+being linear on every fibre: over $`\mathbb{Q}[\varepsilon]/(\varepsilon^2)`, the automorphism
+$`t \mapsto t + \varepsilon t^2` of the affine line is the identity on the only fibre but does not
+preserve the grading.
 
-Hartshorne (Exercise II.5.18) instead defines a geometric vector bundle of rank `n` by local
-trivialisations `p⁻¹(Uᵢ) ≅ 𝔸ⁿ_{Uᵢ}` whose transition automorphisms are linear. The geometric
-vector bundles of constant rank `n` here are the same objects: locally, a trivialisation of `A₁`
-identifies `Sym A₁` with a polynomial algebra over `𝒪_X`, and the graded automorphisms of a
-polynomial algebra are exactly its linear changes of coordinates. This comparison with the chart
-definition is not formalised.
+Hartshorne (Exercise II.5.18) instead defines a geometric vector bundle of rank $`n` by local
+trivialisations $`p^{-1}(U_i) \cong \mathbb{A}^n_{U_i}` whose transition automorphisms are linear.
+The geometric vector bundles of constant rank $`n` here are the same objects: locally, a
+trivialisation of $`A_1` identifies $`\operatorname{Sym} A_1` with a polynomial algebra over
+$`\mathcal{O}_X`, and the graded automorphisms of a polynomial algebra are exactly its linear
+changes of coordinates. This comparison with the chart definition is not formalised.
 
-Restricting the anti-equivalence `linearSpecEquiv X` between quasicoherent sheaves and linear
-schemes to finite locally free sheaves gives an anti-equivalence
-`linearSpecFiniteLocallyFreeEquiv X : (FiniteLocallyFreeSheaf X)ᵒᵖ ≌ GeometricVectorBundle X`.
-Composing it with the duality anti-equivalence `E ↦ E^∨` of finite locally free sheaves gives the
-equivalence
-
-```text
-totalSpaceEquiv X : FiniteLocallyFreeSheaf X ≌ GeometricVectorBundle X
-```
-
-whose functor is the geometric total space `totalSpace X`, sending a finite locally free sheaf
-`E` to the linear scheme `𝕍(E) = Spec_X (Sym E^∨)`, and whose inverse sends a geometric vector
-bundle to the dual of its degree-one component. Forgetting the grading, `totalSpace X` is the
-total-space functor `totalSpaceScheme X` to affine schemes over `X` (`totalSpaceForgetIso X`),
-whose points are the sections of `E` (`totalSpaceHomEquiv`).
+Restricting the anti-equivalence {forward_lean (ns := TauCeti.AlgebraicGeometry)}`linearSpecEquiv X`
+between quasicoherent sheaves and linear schemes to finite locally free sheaves gives an
+anti-equivalence
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`(linearSpecFiniteLocallyFreeEquiv X : (FiniteLocallyFreeSheaf X)ᵒᵖ ≌ GeometricVectorBundle X)`.
+Composing it with the duality anti-equivalence $`E \mapsto E^\vee` of finite locally free sheaves
+gives the equivalence
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`(totalSpaceEquiv X : FiniteLocallyFreeSheaf X ≌ GeometricVectorBundle X)`,
+whose functor is the geometric total space
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpace X`, sending a finite locally free sheaf
+$`E` to the linear scheme $`\mathbb{V}(E) = \operatorname{Spec}_X(\operatorname{Sym} E^\vee)`, and
+whose inverse sends a geometric vector bundle to the dual of its degree-one component. Forgetting
+the grading, {forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpace X` is the total-space
+functor {forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceScheme X` to affine schemes over
+$`X` ({forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceForgetIso X`), whose points are the
+sections of $`E` ({forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceHomEquiv`).
 
 ## Notation
 
-In this file, as for `totalSpaceScheme X`, `𝕍(E)` denotes the total space `Spec_X (Sym E^∨)` of a
-finite locally free sheaf `E`, which is covariant in `E`. Following the Stacks Project
-([Tag 01M2](https://stacks.math.columbia.edu/tag/01M2)) and EGA II, the docstrings of
-`linearSpec X` instead write `𝕍(F) = Spec_X (Sym F)`, which is contravariant in `F`. In that
-notation the total space of `E` is `𝕍(E^∨)`, and `linearSpecFiniteLocallyFreeEquiv X` sends `E`
-to `𝕍(E)`.
+In this file, as for {forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceScheme X`,
+$`\mathbb{V}(E)` denotes the total space $`\operatorname{Spec}_X(\operatorname{Sym} E^\vee)` of a
+finite locally free sheaf $`E`, which is covariant in $`E`. Following the Stacks Project ([Tag
+01M2](https://stacks.math.columbia.edu/tag/01M2)) and EGA II, the docstrings of
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`linearSpec X` instead write
+$`\mathbb{V}(F) = \operatorname{Spec}_X(\operatorname{Sym} F)`, which is contravariant in $`F`. In
+that notation the total space of $`E` is $`\mathbb{V}(E^\vee)`, and
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`linearSpecFiniteLocallyFreeEquiv X` sends $`E` to
+$`\mathbb{V}(E)`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.GeometricVectorBundle X`: linear schemes over `X` whose degree-one
-  component is finite locally free;
-* `TauCeti.AlgebraicGeometry.linearSpecFiniteLocallyFreeEquiv X`: the anti-equivalence
-  `E ↦ Spec_X (Sym E)` between finite locally free sheaves and geometric vector bundles;
-* `TauCeti.AlgebraicGeometry.totalSpace X`: the covariant total-space functor
-  `E ↦ Spec_X (Sym E^∨)` to geometric vector bundles;
-* `TauCeti.AlgebraicGeometry.totalSpaceEquiv X`: the equivalence
-  `FiniteLocallyFreeSheaf X ≌ GeometricVectorBundle X` with functor `totalSpace X`;
-* `TauCeti.AlgebraicGeometry.totalSpaceForgetIso X`: forgetting the grading of `totalSpace X`
-  gives `totalSpaceScheme X`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.GeometricVectorBundle X`: linear schemes over $`X` whose
+  degree-one component is finite locally free;
+* {forward_lean}`TauCeti.AlgebraicGeometry.linearSpecFiniteLocallyFreeEquiv X`: the anti-equivalence
+  $`E \mapsto \operatorname{Spec}_X(\operatorname{Sym} E)` between finite locally free sheaves and
+  geometric vector bundles;
+* {forward_lean}`TauCeti.AlgebraicGeometry.totalSpace X`: the covariant total-space functor
+  $`E \mapsto \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` to geometric vector bundles;
+* {forward_lean}`TauCeti.AlgebraicGeometry.totalSpaceEquiv X`: the equivalence
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`FiniteLocallyFreeSheaf X ≌ GeometricVectorBundle X`
+  with functor {forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpace X`;
+* {forward_lean}`TauCeti.AlgebraicGeometry.totalSpaceForgetIso X`: forgetting the grading of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpace X` gives
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceScheme X`.
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1) (vector bundles);
   the definition used here is [Tag 062M](https://stacks.math.columbia.edu/tag/062M).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.7.
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.18 (geometric vector bundles of rank `n`
-  defined by linear transition maps, and their bijection with locally free sheaves of rank `n` on
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.7.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.18 (geometric vector bundles of rank $`n`
+  defined by linear transition maps, and their bijection with locally free sheaves of rank $`n` on
   isomorphism classes; this chart definition is not the one used here).
 -/
 
@@ -91,7 +103,7 @@ noncomputable section
 
 variable (X : Scheme.{u})
 
-/-- A linear scheme over `X` is a geometric vector bundle when the degree-one component of its
+/-- A linear scheme over {lean}`X` is a geometric vector bundle when the degree-one component of its
 grading is finite locally free. -/
 def isGeometricVectorBundle : ObjectProperty (QuasicoherentLinearScheme X) :=
   (QuasicoherentSheaf.isFiniteLocallyFree X).op.inverseImage (QuasicoherentLinearScheme.degreeOne X)
@@ -110,26 +122,28 @@ instance : (isGeometricVectorBundle X).IsClosedUnderIsomorphisms :=
   inferInstanceAs ((QuasicoherentSheaf.isFiniteLocallyFree X).op.inverseImage
     (QuasicoherentLinearScheme.degreeOne X)).IsClosedUnderIsomorphisms
 
-/-- The category of geometric vector bundles over `X`: linear schemes over `X` (the vector
-bundles of the Stacks Project, [Tag 062M](https://stacks.math.columbia.edu/tag/062M)) whose
-degree-one component is finite locally free. Morphisms are the morphisms of linear schemes, that
-is the morphisms of schemes over `X` preserving the gradings. The comparison with Hartshorne's
+/-- The category of geometric vector bundles over {lean}`X`: linear schemes over {lean}`X` (the
+vector bundles of the Stacks Project, [Tag 062M](https://stacks.math.columbia.edu/tag/062M)) whose
+degree-one component is finite locally free. Morphisms are the morphisms of linear schemes, that is
+the morphisms of schemes over {lean}`X` preserving the gradings. The comparison with Hartshorne's
 definition by local trivialisations with linear transition maps is not formalised. -/
 abbrev GeometricVectorBundle : Type (u + 1) :=
   (isGeometricVectorBundle X).FullSubcategory
 
 variable {X} in
-/-- The linear scheme `Spec_X (Sym F)` of a quasicoherent sheaf `F` is a geometric vector bundle
-exactly when `F` is finite locally free, since its degree-one component recovers `F`. -/
+/-- The linear scheme $`\operatorname{Spec}_X(\operatorname{Sym} F)` of a quasicoherent sheaf
+{lean}`F` is a geometric vector bundle exactly when {lean}`F` is finite locally free, since its
+degree-one component recovers {lean}`F`. -/
 theorem isGeometricVectorBundle_linearSpec_obj_iff (F : (QuasicoherentSheaf X)ᵒᵖ) :
     isGeometricVectorBundle X ((linearSpec X).obj F) ↔
       Scheme.Modules.isFiniteLocallyFree X F.unop.obj :=
   (QuasicoherentSheaf.isFiniteLocallyFree X).op.prop_iff_of_iso (degreeOneLinearSpecIso F)
 
-/-- **Finite locally free sheaves are anti-equivalent to geometric vector bundles.** The
-restriction of `linearSpecEquiv X` to finite locally free sheaves: the functor sends `E` to the
-linear scheme `Spec_X (Sym E)` and the inverse reads off the degree-one component. The unit is
-the identification `Sym¹ E ≅ E` and the counit is `linearSpecDegreeOneIso`. -/
+/-- *Finite locally free sheaves are anti-equivalent to geometric vector bundles.* The restriction
+of {lean}`linearSpecEquiv X` to finite locally free sheaves: the functor sends $`E` to the linear
+scheme $`\operatorname{Spec}_X(\operatorname{Sym} E)` and the inverse reads off the degree-one
+component. The unit is the identification $`\operatorname{Sym}^1 E \cong E` and the counit is
+{name}`linearSpecDegreeOneIso`. -/
 -- Exposed so that the functor, inverse, unit and counit lemmas below typecheck by unfolding.
 @[expose]
 def linearSpecFiniteLocallyFreeEquiv :
@@ -159,15 +173,16 @@ def linearSpecFiniteLocallyFreeEquiv :
 
 variable {X}
 
-/-- The linear scheme underlying the geometric vector bundle of `E` under
-`linearSpecFiniteLocallyFreeEquiv X` is `Spec_X (Sym E)`. -/
+/-- The linear scheme underlying the geometric vector bundle of {lean}`E` under
+{lean}`linearSpecFiniteLocallyFreeEquiv X` is $`\operatorname{Spec}_X(\operatorname{Sym} E)`. -/
 @[simp]
 theorem linearSpecFiniteLocallyFreeEquiv_functor_obj_obj (E : (FiniteLocallyFreeSheaf X)ᵒᵖ) :
     ((linearSpecFiniteLocallyFreeEquiv X).functor.obj E).obj =
       (linearSpec X).obj (op ((FiniteLocallyFreeSheaf.toQuasicoherent X).obj E.unop)) :=
   (rfl)
 
-/-- On morphisms, the functor of `linearSpecFiniteLocallyFreeEquiv X` is `linearSpec X`. -/
+/-- On morphisms, the functor of {lean}`linearSpecFiniteLocallyFreeEquiv X` is {lean}`linearSpec X`.
+-/
 @[simp]
 theorem linearSpecFiniteLocallyFreeEquiv_functor_map_hom {E F : (FiniteLocallyFreeSheaf X)ᵒᵖ}
     (f : E ⟶ F) :
@@ -175,7 +190,7 @@ theorem linearSpecFiniteLocallyFreeEquiv_functor_map_hom {E F : (FiniteLocallyFr
       (linearSpec X).map ((FiniteLocallyFreeSheaf.toQuasicoherent X).map f.unop).op :=
   (rfl)
 
-/-- The inverse of `linearSpecFiniteLocallyFreeEquiv X` sends a geometric vector bundle to its
+/-- The inverse of {lean}`linearSpecFiniteLocallyFreeEquiv X` sends a geometric vector bundle to its
 degree-one component. -/
 @[simp]
 theorem linearSpecFiniteLocallyFreeEquiv_inverse_obj (V : GeometricVectorBundle X) :
@@ -184,7 +199,8 @@ theorem linearSpecFiniteLocallyFreeEquiv_inverse_obj (V : GeometricVectorBundle 
         (isGeometricVectorBundle_iff _).1 V.property⟩ :=
   (rfl)
 
-/-- On morphisms, the inverse of `linearSpecFiniteLocallyFreeEquiv X` is the degree-one functor. -/
+/-- On morphisms, the inverse of {lean}`linearSpecFiniteLocallyFreeEquiv X` is the degree-one
+functor. -/
 @[simp]
 theorem linearSpecFiniteLocallyFreeEquiv_inverse_map_unop_hom {V W : GeometricVectorBundle X}
     (f : V ⟶ W) :
@@ -192,8 +208,9 @@ theorem linearSpecFiniteLocallyFreeEquiv_inverse_map_unop_hom {V W : GeometricVe
       ((QuasicoherentLinearScheme.degreeOne X).map f.hom).unop.hom :=
   (rfl)
 
-/-- The unit of `linearSpecFiniteLocallyFreeEquiv X` at `E` is the identification `Sym¹ E ≅ E` of
-the degree-one component of `Spec_X (Sym E)` with `E`. -/
+/-- The unit of {lean}`linearSpecFiniteLocallyFreeEquiv X` at {lean}`E` is the identification
+$`\operatorname{Sym}^1 E \cong E` of the degree-one component of
+$`\operatorname{Spec}_X(\operatorname{Sym} E)` with {lean}`E`. -/
 @[simp]
 theorem linearSpecFiniteLocallyFreeEquiv_unit_app_unop_hom (E : (FiniteLocallyFreeSheaf X)ᵒᵖ) :
     ((linearSpecFiniteLocallyFreeEquiv X).unit.app E).unop.hom =
@@ -203,8 +220,8 @@ theorem linearSpecFiniteLocallyFreeEquiv_unit_app_unop_hom (E : (FiniteLocallyFr
     E.unop))).trans (degreeOneLinearSpecIso_inv _)
   exact congrArg (fun g ↦ g.unop.hom) h
 
-/-- The counit of `linearSpecFiniteLocallyFreeEquiv X` at `V` is the isomorphism
-`Spec_X (Sym A₁) ≅ V` of `linearSpecDegreeOneIso`. -/
+/-- The counit of {lean}`linearSpecFiniteLocallyFreeEquiv X` at {lean}`V` is the isomorphism
+$`\operatorname{Spec}_X(\operatorname{Sym} A_1) \cong V` of {name}`linearSpecDegreeOneIso`. -/
 @[simp]
 theorem linearSpecFiniteLocallyFreeEquiv_counit_app_hom (V : GeometricVectorBundle X) :
     ((linearSpecFiniteLocallyFreeEquiv X).counit.app V).hom =
@@ -213,9 +230,11 @@ theorem linearSpecFiniteLocallyFreeEquiv_counit_app_hom (V : GeometricVectorBund
 
 variable (X)
 
-/-- The geometric total space `𝕍(E) = Spec_X (Sym E^∨)` of a finite locally free sheaf `E`, as a
-geometric vector bundle: the linear scheme of the dual `E^∨ = 𝓗om(E, 𝒪_X)`. It is covariant in
-`E`. In the notation `𝕍(F) = Spec_X (Sym F)` of `linearSpec X`, it is `𝕍(E^∨)`. -/
+/-- The geometric total space $`\mathbb{V}(E) = \operatorname{Spec}_X(\operatorname{Sym} E^\vee)` of
+a finite locally free sheaf $`E`, as a geometric vector bundle: the linear scheme of the dual
+$`E^\vee = \mathcal{H}om(E, \mathcal{O}_X)`. It is covariant in $`E`. In the notation
+$`\mathbb{V}(F) = \operatorname{Spec}_X(\operatorname{Sym} F)` of {lean}`linearSpec X`, it is
+$`\mathbb{V}(E^\vee)`. -/
 -- Exposed, like `linearSpec`, so that its objects and morphisms are computed by unfolding.
 @[expose]
 def totalSpace : FiniteLocallyFreeSheaf X ⥤ GeometricVectorBundle X :=
@@ -223,7 +242,8 @@ def totalSpace : FiniteLocallyFreeSheaf X ⥤ GeometricVectorBundle X :=
 
 variable {X}
 
-/-- The linear scheme underlying the total space of `E` is `Spec_X (Sym E^∨)`. -/
+/-- The linear scheme underlying the total space of {lean}`E` is
+$`\operatorname{Spec}_X(\operatorname{Sym} E^\vee)`. -/
 @[simp]
 theorem totalSpace_obj_obj (E : FiniteLocallyFreeSheaf X) :
     ((totalSpace X).obj E).obj =
@@ -231,8 +251,8 @@ theorem totalSpace_obj_obj (E : FiniteLocallyFreeSheaf X) :
         (op ((FiniteLocallyFreeSheaf.toQuasicoherent X).obj (FiniteLocallyFreeSheaf.dual E))) :=
   (rfl)
 
-/-- A morphism `a : E ⟶ F` acts on total spaces through `linearSpec X` of its dual
-`F^∨ ⟶ E^∨`. -/
+/-- A morphism $`a : E \longrightarrow F` acts on total spaces through {lean}`linearSpec X` of its
+dual $`F^\vee \longrightarrow E^\vee`. -/
 @[simp]
 theorem totalSpace_map_hom {E F : FiniteLocallyFreeSheaf X} (a : E ⟶ F) :
     ((totalSpace X).map a).hom =
@@ -243,40 +263,41 @@ theorem totalSpace_map_hom {E F : FiniteLocallyFreeSheaf X} (a : E ⟶ F) :
 
 variable (X)
 
-/-- Forgetting the grading of the total space `totalSpace X` gives the total space
-`totalSpaceScheme X` as an affine scheme over `X`. -/
+/-- Forgetting the grading of the total space {lean}`totalSpace X` gives the total space
+{lean}`totalSpaceScheme X` as an affine scheme over {lean}`X`. -/
 def totalSpaceForgetIso :
     totalSpace X ⋙ (isGeometricVectorBundle X).ι ⋙ QuasicoherentLinearScheme.forget X ≅
       totalSpaceScheme X :=
   Iso.refl _
 
-/-- The comparison `totalSpaceForgetIso` is the identity on each object. -/
+/-- The comparison {name}`totalSpaceForgetIso` is the identity on each object. -/
 @[simp]
 theorem totalSpaceForgetIso_hom_app (E : FiniteLocallyFreeSheaf X) :
     (totalSpaceForgetIso X).hom.app E = 𝟙 _ :=
   (rfl)
 
-/-- The comparison `totalSpaceForgetIso` is the identity on each object. -/
+/-- The comparison {name}`totalSpaceForgetIso` is the identity on each object. -/
 @[simp]
 theorem totalSpaceForgetIso_inv_app (E : FiniteLocallyFreeSheaf X) :
     (totalSpaceForgetIso X).inv.app E = 𝟙 _ :=
   (rfl)
 
-/-- **Finite locally free sheaves are equivalent to geometric vector bundles.** The functor is the
-geometric total space `totalSpace X`, sending `E` to `Spec_X (Sym E^∨)`, and the inverse sends a
-geometric vector bundle to the dual of its degree-one component. It is the duality
-anti-equivalence `E ↦ E^∨` followed by `linearSpecFiniteLocallyFreeEquiv X`. -/
+/-- *Finite locally free sheaves are equivalent to geometric vector bundles.* The functor is the
+geometric total space {lean}`totalSpace X`, sending $`E` to
+$`\operatorname{Spec}_X(\operatorname{Sym} E^\vee)`, and the inverse sends a geometric vector bundle
+to the dual of its degree-one component. It is the duality anti-equivalence $`E \mapsto E^\vee`
+followed by {lean}`linearSpecFiniteLocallyFreeEquiv X`. -/
 -- Exposed so that the functor, unit and counit lemmas below typecheck by unfolding.
 @[expose]
 def totalSpaceEquiv : FiniteLocallyFreeSheaf X ≌ GeometricVectorBundle X :=
   FiniteLocallyFreeSheaf.dualEquiv.trans (linearSpecFiniteLocallyFreeEquiv X)
 
-/-- The functor of `totalSpaceEquiv X` is the total space. -/
+/-- The functor of {lean}`totalSpaceEquiv X` is the total space. -/
 @[simp]
 theorem totalSpaceEquiv_functor : (totalSpaceEquiv X).functor = totalSpace X :=
   (rfl)
 
-/-- The inverse of `totalSpaceEquiv X` is the degree-one functor followed by dualization. -/
+/-- The inverse of {lean}`totalSpaceEquiv X` is the degree-one functor followed by dualization. -/
 @[simp]
 theorem totalSpaceEquiv_inverse :
     (totalSpaceEquiv X).inverse =
@@ -285,8 +306,10 @@ theorem totalSpaceEquiv_inverse :
 
 variable {X}
 
-/-- The unit of `totalSpaceEquiv X` at `E` is the bidual isomorphism `E ≅ E^∨∨` followed by the
-dual of the identification `Sym¹ E^∨ ≅ E^∨` of the degree-one component of `Spec_X (Sym E^∨)`. -/
+/-- The unit of {lean}`totalSpaceEquiv X` at {lean}`E` is the bidual isomorphism
+$`E \cong E^{\vee\vee}` followed by the dual of the identification
+$`\operatorname{Sym}^1 E^\vee \cong E^\vee` of the degree-one component of
+$`\operatorname{Spec}_X(\operatorname{Sym} E^\vee)`. -/
 @[simp]
 theorem totalSpaceEquiv_unit_app (E : FiniteLocallyFreeSheaf X) :
     (totalSpaceEquiv X).unit.app E =
@@ -301,9 +324,10 @@ theorem totalSpaceEquiv_unit_app (E : FiniteLocallyFreeSheaf X) :
   -- by definition (`dualEquiv_inverse`, `dualEquiv_functor`).
   rfl
 
-/-- The counit of `totalSpaceEquiv X` at `V`, with degree-one component `A₁`, is `linearSpec X` of
-the bidual isomorphism `A₁ ≅ A₁^∨∨`, followed by the counit `Spec_X (Sym A₁) ≅ V` of
-`linearSpecFiniteLocallyFreeEquiv X`. -/
+/-- The counit of {lean}`totalSpaceEquiv X` at {lean}`V`, with degree-one component $`A_1`, is
+{lean}`linearSpec X` of the bidual isomorphism $`A_1 \cong A_1^{\vee\vee}`, followed by the counit
+$`\operatorname{Spec}_X(\operatorname{Sym} A_1) \cong V` of
+{lean}`linearSpecFiniteLocallyFreeEquiv X`. -/
 @[simp]
 theorem totalSpaceEquiv_counit_app (V : GeometricVectorBundle X) :
     (totalSpaceEquiv X).counit.app V =

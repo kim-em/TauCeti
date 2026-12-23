@@ -6,42 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite local freeness is local on the scheme
 
-An `𝒪_X`-module `M` on a scheme `X` is finite locally free exactly when it is trivialized by an
-open cover of `X`: for some open cover `fᵢ : Uᵢ ⟶ X`, each pullback `fᵢ^* M` is isomorphic to the
-free `𝒪_{Uᵢ}`-module on a finite type
-(`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_exists_openCover`). Consequently
+An $`\mathcal{O}_X`-module $`M` on a scheme $`X` is finite locally free exactly when it is
+trivialized by an open cover of $`X`: for some open cover $`f_i : U_i \longrightarrow X`, each
+pullback $`f_i^* M` is isomorphic to the free $`\mathcal{O}_{U_i}`-module on a finite type
+({forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_exists_openCover`). Consequently
 finite local freeness can be checked on any open cover
-(`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_pullback`): `M` is finite locally
-free if and only if every `fᵢ^* M` is.
+({forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_pullback`): $`M` is
+finite locally free if and only if every $`f_i^* M` is.
 
-Finite local freeness of `𝒪_X`-modules is defined on the site of opens of `X`, through finite
-local bases over the slices at a cover of `X` by opens
-(`SheafOfModules.isFiniteLocallyFree_iff_exists_isLocallyFreeData_isFiniteType`). The
-characterization by open covers states it instead through the modules on the open subschemes
-`Uᵢ`. The slice at an open `U` and the open subscheme `U` carry equivalent categories of modules
-(`AlgebraicGeometry.Scheme.Modules.overEquiv`), restriction along `U.ι` corresponds to restriction
-to the slice (`AlgebraicGeometry.Scheme.Modules.overFunctorEquiv`), and these identifications, as
-well as pullback along an isomorphism of schemes, preserve free modules. An arbitrary open
-immersion `f` is identified with the inclusion of its open image `f.opensRange` through the
-isomorphism `f.isoOpensRange`.
+Finite local freeness of $`\mathcal{O}_X`-modules is defined on the site of opens of $`X`, through
+finite local bases over the slices at a cover of $`X` by opens
+({name}`SheafOfModules.isFiniteLocallyFree_iff_exists_isLocallyFreeData_isFiniteType`). The
+characterization by open covers states it instead through the modules on the open subschemes $`U_i`.
+The slice at an open $`U` and the open subscheme $`U` carry equivalent categories of modules
+({name}`AlgebraicGeometry.Scheme.Modules.overEquiv`), restriction along
+{name}`AlgebraicGeometry.Scheme.Opens.ι` of $`U` corresponds to restriction to the slice
+({name}`AlgebraicGeometry.Scheme.Modules.overFunctorEquiv`), and these identifications, as well as
+pullback along an isomorphism of schemes, preserve free modules. An arbitrary open immersion $`f` is
+identified with the inclusion of its open image {name}`AlgebraicGeometry.Scheme.Hom.opensRange` of
+$`f` through the isomorphism {name}`AlgebraicGeometry.Scheme.Hom.isoOpensRange` of $`f`.
 
 Checking on an open cover is how statements about modules on affine schemes, where they are
 modules over a ring, extend to modules on arbitrary schemes, along an affine open cover.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_exists_openCover`: a module is finite
-  locally free if and only if some open cover trivializes it with finite free modules;
-* `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_pullback`: a module is finite
-  locally free if and only if its pullback to each member of a given open cover is;
-* `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_forall_exists_open`: finite local
-  freeness on an open neighborhood of every point implies finite local freeness on the scheme;
-* `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_exists_iso_free`: finite local
-  freeness is equivalent to being finite free on an open neighborhood of each point.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_exists_openCover`: a module is
+  finite locally free if and only if some open cover trivializes it with finite free modules;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_pullback`: a module is
+  finite locally free if and only if its pullback to each member of a given open cover is;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_forall_exists_open`: finite
+  local freeness on an open neighborhood of every point implies finite local freeness on the scheme;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_exists_iso_free`: finite
+  local freeness is equivalent to being finite free on an open neighborhood of each point.
 
 ## References
 
@@ -60,9 +64,9 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- An `𝒪_X`-module is finite locally free if and only if it is trivialized by an open cover:
-for some open cover `fᵢ : Uᵢ ⟶ X`, each pullback `fᵢ^* M` is isomorphic to the free
-`𝒪_{Uᵢ}`-module on a finite type. -/
+/-- An $`\mathcal{O}_X`-module is finite locally free if and only if it is trivialized by an open
+cover: for some open cover $`f_i : U_i \longrightarrow X`, each pullback $`f_i^* M` is isomorphic to
+the free $`\mathcal{O}_{U_i}`-module on a finite type. -/
 theorem isFiniteLocallyFree_iff_exists_openCover (M : X.Modules) :
     isFiniteLocallyFree X M ↔ ∃ 𝒰 : X.OpenCover.{u}, ∀ i, ∃ I : Type u, Finite I ∧
       Nonempty ((pullback (𝒰.f i)).obj M ≅ SheafOfModules.free I) := by
@@ -95,9 +99,9 @@ theorem isFiniteLocallyFree_iff_exists_openCover (M : X.Modules) :
       intro i
       exact ⟨hI i⟩
 
-/-- Finite local freeness of `𝒪_X`-modules can be checked on an open cover: an `𝒪_X`-module `M`
-is finite locally free if and only if its pullback `fᵢ^* M` to each member `fᵢ : Uᵢ ⟶ X` of an
-open cover is. -/
+/-- Finite local freeness of $`\mathcal{O}_X`-modules can be checked on an open cover: an
+$`\mathcal{O}_X`-module {lean}`M` is finite locally free if and only if its pullback $`f_i^* M` to
+each member $`f_i : U_i \longrightarrow X` of an open cover is. -/
 theorem isFiniteLocallyFree_iff_forall_pullback (𝒰 : X.OpenCover) (M : X.Modules) :
     isFiniteLocallyFree X M ↔ ∀ i, isFiniteLocallyFree (𝒰.X i) ((pullback (𝒰.f i)).obj M) := by
   refine ⟨fun hM i ↦ isFiniteLocallyFree_pullback (𝒰.f i) hM, fun h ↦ ?_⟩
@@ -115,8 +119,8 @@ theorem isFiniteLocallyFree_iff_forall_pullback (𝒰 : X.OpenCover) (M : X.Modu
   · obtain ⟨I, hI, ⟨e⟩⟩ := h𝒱 (𝒰.idx x) (k x)
     exact ⟨I, hI, ⟨((pullbackComp _ _).app M).symm ≪≫ e⟩⟩
 
-/-- An `𝒪_X`-module is finite locally free if every point of `X` has an open neighborhood over
-which its restriction is finite locally free. -/
+/-- An $`\mathcal{O}_X`-module is finite locally free if every point of {lean}`X` has an open
+neighborhood over which its restriction is finite locally free. -/
 theorem isFiniteLocallyFree_of_forall_exists_open (M : X.Modules)
     (h : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ isFiniteLocallyFree U.toScheme (M.restrict U.ι)) :
     isFiniteLocallyFree X M := by
@@ -127,8 +131,8 @@ theorem isFiniteLocallyFree_of_forall_exists_open (M : X.Modules)
   exact (isFiniteLocallyFree (U x).toScheme).prop_of_iso
     ((restrictFunctorIsoPullback (U x).ι).app M) (hU x)
 
-/-- An `𝒪_X`-module is finite locally free if and only if every point of `X` has an open
-neighborhood over which it is isomorphic to a finite free sheaf. -/
+/-- An $`\mathcal{O}_X`-module is finite locally free if and only if every point of {lean}`X` has an
+open neighborhood over which it is isomorphic to a finite free sheaf. -/
 theorem isFiniteLocallyFree_iff_forall_exists_iso_free (M : X.Modules) :
     isFiniteLocallyFree X M ↔
       ∀ x : X, ∃ U : X.Opens, x ∈ U ∧

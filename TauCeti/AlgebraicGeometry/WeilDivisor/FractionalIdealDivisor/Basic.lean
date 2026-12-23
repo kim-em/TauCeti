@@ -6,43 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Dedekind.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil divisor of an invertible fractional ideal
 
-For a Dedekind domain `R` with fraction field `K`,
-`TauCeti.AlgebraicGeometry.WeilDivisor.Dedekind.Basic` turns the height-one spectrum of `R` into the
-points of an affine curve and packages the order of vanishing of a rational function as the order
-system `OrderSystem.ofDedekindDomain R K`. This basic module adds the *Cartier* side of that
-picture: invertible fractional ideals of `R` are the Cartier divisors of the affine curve, and this
-file identifies them with Weil divisors.
+For a Dedekind domain $`R` with fraction field $`K`,
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Dedekind.Basic` turns the height-one spectrum of $`R`
+into the points of an affine curve and packages the order of vanishing of a rational function as the
+order system
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ofDedekindDomain)}`OrderSystem.ofDedekindDomain`
+applied to $`R` and $`K`. This basic module adds the _Cartier_ side of that picture: invertible
+fractional ideals of $`R` are the Cartier divisors of the affine curve, and this file identifies
+them with Weil divisors.
 
-Concretely, a nonzero fractional ideal `I` has a well-defined `v`-adic multiplicity
-`FractionalIdeal.count K v I` at each height-one prime `v`, zero for all but finitely many `v`, so
-the assignment `v ↦ count K v I` is a Weil divisor. Because `count` is additive on products, this
-gives a homomorphism
+Concretely, a nonzero fractional ideal $`I` has a well-defined $`v`-adic multiplicity
+{name}`FractionalIdeal.count` (with $`K`, $`v`, $`I`) at each height-one prime $`v`, zero for all
+but finitely many $`v`, so the assignment $`v \mapsto \operatorname{count}(K, v, I)` is a Weil
+divisor. Because {name (full := FractionalIdeal.count)}`count` is additive on products, this gives a
+homomorphism
 
-`fractionalIdealDivisor : Additive (FractionalIdeal R⁰ K)ˣ →+ WeilDivisor (HeightOneSpectrum R)`
+{forward}`TauCeti.AlgebraicGeometry.WeilDivisor.fractionalIdealDivisor`, an additive homomorphism
+$`\operatorname{Additive}((\operatorname{FractionalIdeal}(R^0, K))^\times) \to_{+} \operatorname{WeilDivisor}(\operatorname{HeightOneSpectrum}(R))`
 
 from the group of invertible fractional ideals (every nonzero fractional ideal of a Dedekind domain
-is invertible, `FractionalIdeal R⁰ K` being a semifield) to the free Weil-divisor group. This
-homomorphism is an **isomorphism**: a fractional ideal is recovered from its multiplicities by the
-factorization `I = ∏_v v^(count K v I)` (injectivity), and every finite integer combination of
-primes is the divisor of the corresponding product of prime ideals (surjectivity). This is the
-scheme-free, affine-chart form of the **`Weil ≃ Cartier` dictionary**. Injectivity is also recorded
-coefficientwise by `FractionalIdeal.units_ext_count`: to prove two invertible fractional ideals
-equal, compare `count` at each prime.
+is invertible, the fractional ideals of $`R` in $`K` being a semifield) to the free Weil-divisor
+group. This homomorphism is an *isomorphism*: a fractional ideal is recovered from its
+multiplicities by the factorization $`I = \prod_v v^{\operatorname{count}(K, v, I)}` (injectivity),
+and every finite integer combination of primes is the divisor of the corresponding product of prime
+ideals (surjectivity). This is the scheme-free, affine-chart form of the
+*$`\text{Weil} \simeq \text{Cartier}` dictionary*. Injectivity is also recorded coefficientwise by
+{name}`FractionalIdeal.units_ext_count`: to prove two invertible fractional ideals equal, compare
+{name (full := FractionalIdeal.count)}`count` at each prime.
 
 We also connect it to the order system already built: the divisor of the principal fractional ideal
-`(x)` is exactly the principal divisor of the rational function `x`, so the isomorphism carries the
-principal fractional ideals to the principal divisors. This is the compatibility on principal
-elements needed before passing to quotient-level statements, which are not proved in this file.
-The divisor of a prime `v` is the point divisor `[v]`, the sanity check that rules out a
-vacuous map.
+$`(x)` is exactly the principal divisor of the rational function $`x`, so the isomorphism carries
+the principal fractional ideals to the principal divisors. This is the compatibility on principal
+elements needed before passing to quotient-level statements, which are not proved in this file. The
+divisor of a prime $`v` is the point divisor $`[v]`, the sanity check that rules out a vacuous map.
 
-This file reuses Mathlib's `FractionalIdeal.count` factorization API (`count_mul`,
-`count_finsuppProd`, `finprod_heightOneSpectrum_factorization'`, `count_maximal_coprime`) and Tau
-Ceti's `WeilDivisor` and `OrderSystem.ofDedekindDomain` API; no external mathematics is vendored.
+This file reuses Mathlib's {name}`FractionalIdeal.count` factorization API
+({name (full := FractionalIdeal.count_mul)}`count_mul`,
+{name (full := FractionalIdeal.count_finsuppProd)}`count_finsuppProd`,
+{name (full := FractionalIdeal.finprod_heightOneSpectrum_factorization')}`finprod_heightOneSpectrum_factorization'`,
+{name (full := FractionalIdeal.count_maximal_coprime)}`count_maximal_coprime`) and Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor` and
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ofDedekindDomain)}`OrderSystem.ofDedekindDomain`
+API; no external mathematics is vendored.
 -/
 
 public section
@@ -59,11 +71,12 @@ namespace WeilDivisor
 variable (R : Type*) [CommRing R] [IsDedekindDomain R]
 variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- The **Weil divisor of an invertible fractional ideal**: the formal sum `Σ_v count K v I · [v]`
-of the `v`-adic multiplicities of `I` over the height-one primes `v` of `R`, as a homomorphism from
-the group of invertible fractional ideals to the free Weil-divisor group. The multiplicity is zero
-for all but finitely many `v` (`FractionalIdeal.finite_factors`), and the multiplicativity of
-`FractionalIdeal.count` makes this additive. -/
+/-- The *Weil divisor of an invertible fractional ideal*: the formal sum
+$`\sum_v \operatorname{count}(K, v, I) \cdot [v]` of the $`v`-adic multiplicities of $`I` over the
+height-one primes $`v` of {lean}`R`, as a homomorphism from the group of invertible fractional
+ideals to the free Weil-divisor group. The multiplicity is zero for all but finitely many $`v`
+({name}`FractionalIdeal.finite_factors`), and the multiplicativity of {name}`FractionalIdeal.count`
+makes this additive. -/
 noncomputable def fractionalIdealDivisor :
     Additive (FractionalIdeal R⁰ K)ˣ →+ WeilDivisor (HeightOneSpectrum R) where
   toFun I := Finsupp.ofSupportFinite
@@ -85,8 +98,9 @@ noncomputable def fractionalIdealDivisor :
     simp only [toMul_add, Units.val_mul]
     exact FractionalIdeal.count_mul K v (Units.ne_zero _) (Units.ne_zero _)
 
-/-- The coefficient of `fractionalIdealDivisor R K I` at a height-one prime `v` is the
-`v`-adic multiplicity `FractionalIdeal.count K v I` of the invertible fractional ideal `I`. -/
+/-- The coefficient of {lean}`fractionalIdealDivisor R K I` at a height-one prime {lean}`v` is the
+{lean}`v`-adic multiplicity {name}`FractionalIdeal.count` (with $`K`, $`v`, $`I`) of the invertible
+fractional ideal {lean}`I`. -/
 @[simp]
 lemma coeff_fractionalIdealDivisor (I : Additive (FractionalIdeal R⁰ K)ˣ)
     (v : HeightOneSpectrum R) :
@@ -96,7 +110,7 @@ lemma coeff_fractionalIdealDivisor (I : Additive (FractionalIdeal R⁰ K)ˣ)
     Finsupp.ofSupportFinite_coe]
 
 /-- The divisor map is injective: an invertible fractional ideal is recovered from its
-multiplicities through the factorization `I = ∏_v v^(count K v I)`. -/
+multiplicities through the factorization $`I = \prod_v v^{\operatorname{count}(K, v, I)}`. -/
 lemma fractionalIdealDivisor_injective :
     Function.Injective (fractionalIdealDivisor R K) := by
   intro I J h
@@ -113,17 +127,18 @@ lemma fractionalIdealDivisor_injective :
     exact finprod_congr fun v => by rw [hcount v]
   exact Additive.toMul.injective (Units.ext key)
 
-/-- The product `∏_v v^(D v)` of prime fractional ideals `v.asIdeal` raised to the multiplicities
-`D v` of a Weil divisor `D` is nonzero, hence an invertible fractional ideal. This is the value of
-the inverse of `fractionalIdealDivisor`. -/
+/-- The product $`\prod_v v^{D v}` of prime fractional ideals
+{name (full := IsDedekindDomain.HeightOneSpectrum.asIdeal)}`asIdeal` of $`v` raised to the
+multiplicities $`D(v)` of a Weil divisor {lean}`D` is nonzero, hence an invertible fractional ideal.
+This is the value of the inverse of {name}`fractionalIdealDivisor`. -/
 lemma prod_asIdeal_zpow_ne_zero (D : WeilDivisor (HeightOneSpectrum R)) :
     (D.prod fun v e => (v.asIdeal : FractionalIdeal R⁰ K) ^ e) ≠ 0 := by
   rw [Finsupp.prod]
   exact Finset.prod_ne_zero_iff.mpr fun v _ =>
     zpow_ne_zero _ (FractionalIdeal.coeIdeal_ne_zero.mpr v.ne_bot)
 
-/-- The divisor map is surjective: a Weil divisor `D` is the divisor of the invertible fractional
-ideal `∏_v v^(D v)`. -/
+/-- The divisor map is surjective: a Weil divisor $`D` is the divisor of the invertible fractional
+ideal $`\prod_v v^{D v}`. -/
 lemma fractionalIdealDivisor_surjective :
     Function.Surjective (fractionalIdealDivisor R K) := by
   intro D
@@ -135,17 +150,17 @@ lemma fractionalIdealDivisor_surjective :
   rw [FractionalIdeal.count_finsuppProd]
   rfl
 
-/-- **The Weil ≃ Cartier dictionary for the affine Dedekind chart.** The group of invertible
-fractional ideals of a Dedekind domain `R` is isomorphic to the free Weil-divisor group on the
-height-one primes of `R`, by taking `v`-adic multiplicities. The inverse sends a divisor `D` to the
-fractional ideal `∏_v v^(D v)`. -/
+/-- *The Weil ≃ Cartier dictionary for the affine Dedekind chart.* The group of invertible
+fractional ideals of a Dedekind domain {lean}`R` is isomorphic to the free Weil-divisor group on the
+height-one primes of {lean}`R`, by taking $`v`-adic multiplicities. The inverse sends a divisor $`D`
+to the fractional ideal $`\prod_v v^{D v}`. -/
 noncomputable def fractionalIdealDivisorAddEquiv :
     Additive (FractionalIdeal R⁰ K)ˣ ≃+ WeilDivisor (HeightOneSpectrum R) :=
   AddEquiv.ofBijective (fractionalIdealDivisor R K)
     ⟨fractionalIdealDivisor_injective R K, fractionalIdealDivisor_surjective R K⟩
 
-/-- On forward application the packaged equivalence `fractionalIdealDivisorAddEquiv` agrees with the
-underlying homomorphism `fractionalIdealDivisor`. -/
+/-- On forward application the packaged equivalence {name}`fractionalIdealDivisorAddEquiv` agrees
+with the underlying homomorphism {name}`fractionalIdealDivisor`. -/
 @[simp]
 lemma fractionalIdealDivisorAddEquiv_apply (I : Additive (FractionalIdeal R⁰ K)ˣ) :
     fractionalIdealDivisorAddEquiv R K I = fractionalIdealDivisor R K I := by
@@ -154,10 +169,11 @@ lemma fractionalIdealDivisorAddEquiv_apply (I : Additive (FractionalIdeal R⁰ K
   -- coercion appearing here, so take the definitional step.
   rfl
 
-/-- The inverse of `fractionalIdealDivisorAddEquiv` sends a Weil divisor `D` to the invertible
-fractional ideal `∏_v v^(D v)`: the product of the prime ideals `v.asIdeal` raised to the
-multiplicities `D v`. This gives the canonical formula for the inverse, which
-`AddEquiv.ofBijective` otherwise leaves as an unspecified choice inverse. -/
+/-- The inverse of {name}`fractionalIdealDivisorAddEquiv` sends a Weil divisor {lean}`D` to the
+invertible fractional ideal $`\prod_v v^{D v}`: the product of the prime ideals
+{name (full := IsDedekindDomain.HeightOneSpectrum.asIdeal)}`asIdeal` of $`v` raised to the
+multiplicities $`D(v)`. This gives the canonical formula for the inverse, which
+{name}`AddEquiv.ofBijective` otherwise leaves as an unspecified choice inverse. -/
 @[simp]
 lemma fractionalIdealDivisorAddEquiv_symm_apply (D : WeilDivisor (HeightOneSpectrum R)) :
     (fractionalIdealDivisorAddEquiv R K).symm D =
@@ -172,10 +188,11 @@ lemma fractionalIdealDivisorAddEquiv_symm_apply (D : WeilDivisor (HeightOneSpect
 
 variable {R K}
 
-/-- The divisor of the principal fractional ideal `(x)` of a nonzero rational function `x` is the
-principal divisor of `x`: the isomorphism carries principal fractional ideals to principal divisors.
-It is the compatibility on principal elements used to identify the ideal class group with the
-divisor class group `Cl(X)` in `TauCeti.AlgebraicGeometry.WeilDivisor.Dedekind.ClassGroup`. -/
+/-- The divisor of the principal fractional ideal $`(x)` of a nonzero rational function {lean}`x` is
+the principal divisor of {lean}`x`: the isomorphism carries principal fractional ideals to principal
+divisors. It is the compatibility on principal elements used to identify the ideal class group with
+the divisor class group $`\operatorname{Cl}(X)` in
+{module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Dedekind.ClassGroup`. -/
 @[simp]
 lemma fractionalIdealDivisor_toPrincipalIdeal (x : Kˣ) :
     fractionalIdealDivisor R K (Additive.ofMul (toPrincipalIdeal R K x)) =
@@ -184,16 +201,16 @@ lemma fractionalIdealDivisor_toPrincipalIdeal (x : Kˣ) :
   rw [coeff_fractionalIdealDivisor, coeff_principalDivisor_eq_fractionalIdeal_count]
   simp only [toMul_ofMul]
 
-/-- Applying the isomorphism `fractionalIdealDivisorAddEquiv` to the principal fractional ideal
-`(x)` of a nonzero rational function `x` yields the principal divisor of `x`, restating
-`fractionalIdealDivisor_toPrincipalIdeal` for the packaged equivalence. -/
+/-- Applying the isomorphism {name}`fractionalIdealDivisorAddEquiv` to the principal fractional
+ideal $`(x)` of a nonzero rational function {lean}`x` yields the principal divisor of {lean}`x`,
+restating {name}`fractionalIdealDivisor_toPrincipalIdeal` for the packaged equivalence. -/
 lemma fractionalIdealDivisorAddEquiv_toPrincipalIdeal (x : Kˣ) :
     fractionalIdealDivisorAddEquiv R K (Additive.ofMul (toPrincipalIdeal R K x)) =
       (OrderSystem.ofDedekindDomain R K).principalDivisor (Additive.ofMul x) :=
   fractionalIdealDivisor_toPrincipalIdeal x
 
-/-- The divisor of a prime `v`, regarded as an invertible fractional ideal, is the point divisor
-`[v]`. This is the non-vacuity check identifying the divisor map on generators. -/
+/-- The divisor of a prime {lean}`v`, regarded as an invertible fractional ideal, is the point
+divisor $`[v]`. This is the non-vacuity check identifying the divisor map on generators. -/
 @[simp]
 lemma fractionalIdealDivisor_asIdeal (v : HeightOneSpectrum R) :
     fractionalIdealDivisor R K

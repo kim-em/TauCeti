@@ -9,12 +9,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Over
 
+set_option doc.verso true
+
 /-!
 # Zariski refinements by finite-type schemes
 
 Over a quasi-separated base, a Zariski covering family of a finite-type scheme admits an
 affine refinement whose members remain finite type over the base. The refinement is stated in
-`Over S` and does not depend on any larger topology.
+{name}`CategoryTheory.Over` $`S` and does not depend on any larger topology.
 -/
 
 public section

@@ -7,41 +7,51 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.SmallAffineZariski
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The small affine Zariski site
 
-This file records that the affine opens of a scheme `X`, indexed by its small affine Zariski site
-`X.AffineZariskiSite`, form an open cover of `X`, together with the transition maps of the
-pulled-back directed affine cover. For a morphism `g : X ⟶ Y` it also constructs the cover of `X`
-by the affine opens lying over affine opens of `Y`.
+This file records that the affine opens of a scheme $`X`, indexed by its small affine Zariski site
+{name}`AlgebraicGeometry.Scheme.AffineZariskiSite` of $`X`, form an open cover of $`X`, together
+with the transition maps of the pulled-back directed affine cover. For a morphism
+$`g : X \longrightarrow Y` it also constructs the cover of $`X` by the affine opens lying over
+affine opens of $`Y`.
 
 ## Transition maps of the pulled-back directed affine cover
 
-Let `q : T ⟶ X` be a morphism of schemes. Pulling back Mathlib's directed cover of `X` by its
-affine opens (`AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover`) along `q` gives a
-locally directed cover of `T`, whose member over an affine open `U` is identified with the inverse
-image `q⁻¹ U` by `AlgebraicGeometry.pullbackRestrictIsoRestrict`. This file records that, under
-these identifications, the transition maps of the pulled-back cover are the inclusions of inverse
-images. This is the compatibility needed to glue morphisms out of `T` along this cover with
-`AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected`.
+Let $`q : T \longrightarrow X` be a morphism of schemes. Pulling back Mathlib's directed cover of
+$`X` by its affine opens ({name}`AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover`) along
+$`q` gives a locally directed cover of $`T`, whose member over an affine open $`U` is identified
+with the inverse image $`q^{-1} U` by {name}`AlgebraicGeometry.pullbackRestrictIsoRestrict`. This
+file records that, under these identifications, the transition maps of the pulled-back cover are the
+inclusions of inverse images. This is the compatibility needed to glue morphisms out of $`T` along
+this cover with {name}`AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected`.
 
 ## Main results
 
-* `Scheme.affineAlgebraSheafEquiv`: restriction and extension for sheaves of commutative algebras
-  under the structure sheaf, via `Scheme.AffineZariskiSite.sheafEquiv` and `Under.postEquiv`.
-* `Scheme.AffineZariskiSite.isOpenCover_toOpens`: the affine opens of `X`, indexed by the small
-  affine Zariski site, form an open cover of `X`.
-* `Scheme.AffineZariskiSite.le_basicOpen_iff`: a basic open of an affine open `U` lies below the
-  basic open `D(f)` of `U` in the small affine Zariski site exactly when it is contained in it.
-* `Scheme.Hom.affinePairCover`: for a morphism `g : X ⟶ Y`, the affine open cover
-  of `X` by the spectra of the affine opens `V` of `X` lying over an affine open `U` of `Y`,
-  indexed by the pairs `(V, U)` with `V ≤ g⁻¹ U`.
-* `Scheme.Hom.exists_affinePair_le`: below two such pairs, every point of a common
-  affine open lies in a smaller pair below both, in the order of the small affine Zariski sites.
-* `Scheme.AffineZariskiSite.directedCover_pullback₁_trans_pullbackRestrictIsoRestrict_hom`: the
-  transition map of `(directedCover X).pullback₁ q` along `U ⟶ V` is the inclusion
-  `q⁻¹ U ⟶ q⁻¹ V`.
+* {forward (full := AlgebraicGeometry.Scheme.affineAlgebraSheafEquiv)}`Scheme.affineAlgebraSheafEquiv`:
+  restriction and extension for sheaves of commutative algebras under the structure sheaf, via
+  {name (full := AlgebraicGeometry.Scheme.AffineZariskiSite.sheafEquiv)}`Scheme.AffineZariskiSite.sheafEquiv`
+  and {name (full := CategoryTheory.Under.postEquiv)}`Under.postEquiv`.
+* {forward (full := AlgebraicGeometry.Scheme.AffineZariskiSite.isOpenCover_toOpens)}`Scheme.AffineZariskiSite.isOpenCover_toOpens`:
+  the affine opens of $`X`, indexed by the small affine Zariski site, form an open cover of $`X`.
+* {forward (full := AlgebraicGeometry.Scheme.AffineZariskiSite.le_basicOpen_iff)}`Scheme.AffineZariskiSite.le_basicOpen_iff`:
+  a basic open of an affine open $`U` lies below the basic open $`D(f)` of $`U` in the small affine
+  Zariski site exactly when it is contained in it.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.affinePairCover)}`Scheme.Hom.affinePairCover`: for
+  a morphism $`g : X \longrightarrow Y`, the affine open cover of $`X` by the spectra of the affine
+  opens $`V` of $`X` lying over an affine open $`U` of $`Y`, indexed by the pairs $`(V, U)` with
+  $`V \le g^{-1} U`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_affinePair_le)}`Scheme.Hom.exists_affinePair_le`:
+  below two such pairs, every point of a common affine open lies in a smaller pair below both, in
+  the order of the small affine Zariski sites.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover_pullback₁_trans_pullbackRestrictIsoRestrict_hom)}`Scheme.AffineZariskiSite.directedCover_pullback₁_trans_pullbackRestrictIsoRestrict_hom`:
+  the transition map of
+  {forward_lean (ns := AlgebraicGeometry.Scheme.AffineZariskiSite)}`(directedCover X).pullback₁ q`
+  along $`U \longrightarrow V` is the inclusion $`q^{-1} U \longrightarrow q^{-1} V`.
 -/
 
 public section
@@ -60,15 +70,15 @@ noncomputable abbrev AlgebraicGeometry.Scheme.affineAlgebraSheafEquiv (X : Schem
 
 namespace AlgebraicGeometry.Scheme.AffineZariskiSite
 
-/-- The affine opens of `X` cover `X`, indexed by the small affine Zariski site. -/
+/-- The affine opens of {lean}`X` cover {lean}`X`, indexed by the small affine Zariski site. -/
 theorem isOpenCover_toOpens (X : Scheme.{u}) :
     TopologicalSpace.IsOpenCover fun U : X.AffineZariskiSite ↦ U.toOpens := by
   simpa only [Scheme.Opens.opensRange_ι] using
     (directedCover X).isOpenCover_opensRange
 
-/-- A basic open `W` of an affine open `U` lies below the basic open `D(f)` of `U` in the small
-affine Zariski site exactly when it is contained in `D(f)`: it is then the basic open of `D(f)`
-cut out by the restriction of its own equation. -/
+/-- A basic open {lean}`W` of an affine open {lean}`U` lies below the basic open $`D(f)` of
+{lean}`U` in the small affine Zariski site exactly when it is contained in $`D(f)`: it is then the
+basic open of $`D(f)` cut out by the restriction of its own equation. -/
 theorem le_basicOpen_iff {X : Scheme.{u}} {U W : X.AffineZariskiSite} (hWU : W ≤ U)
     {f : Γ(X, U.toOpens)} : W ≤ U.basicOpen f ↔ W.toOpens ≤ X.basicOpen f := by
   refine ⟨fun h ↦ toOpens_mono h, fun hW ↦ ?_⟩
@@ -85,40 +95,43 @@ section AffinePair
 
 variable {X Y : Scheme.{u}} (g : X ⟶ Y)
 
-/-- The affine opens `V` of `X` lying over an affine open `U` of `Y`, in the sense that
-`V ≤ g⁻¹ U`, cover `X`; the cover is indexed by such pairs `(V, U)`. -/
+/-- The affine opens $`V` of {lean}`X` lying over an affine open $`U` of {lean}`Y`, in the sense
+that $`V \le g^{-1} U`, cover {lean}`X`; the cover is indexed by such pairs $`(V, U)`. -/
 theorem isOpenCover_affinePair :
     TopologicalSpace.IsOpenCover fun p : {p : X.AffineZariskiSite × Y.AffineZariskiSite //
       p.1.toOpens ≤ g ⁻¹ᵁ p.2.toOpens} ↦ p.val.1.toOpens :=
   .mk <| (iSup_range' (fun V ↦ V) _).symm.trans
     g.isBasis_range_affineOpens_le_preimage.isOpenCover
 
-/-- The affine open cover of `X` by the spectra `Spec Γ(X, V)` of the affine opens `V` of `X`
-lying over an affine open `U` of `Y`, indexed by the pairs `(V, U)` with `V ≤ g⁻¹ U`. -/
+/-- The affine open cover of {lean}`X` by the spectra $`\operatorname{Spec} \Gamma(X, V)` of the
+affine opens $`V` of {lean}`X` lying over an affine open $`U` of {lean}`Y`, indexed by the pairs
+$`(V, U)` with $`V \le g^{-1} U`. -/
 @[expose]
 noncomputable def affinePairCover : X.AffineOpenCover :=
   _root_.AlgebraicGeometry.Scheme.AffineOpenCover.ofIsOpenCover _ (isOpenCover_affinePair g)
     fun p ↦ p.val.1.property
 
-/-- The member of `affinePairCover g` over a pair `(V, U)` is the spectrum of `Γ(X, V)`. -/
+/-- The member of {lean}`affinePairCover g` over a pair $`(V, U)` is the spectrum of
+$`\Gamma(X, V)`. -/
 @[simp]
 theorem affinePairCover_X
     (p : {p : X.AffineZariskiSite × Y.AffineZariskiSite // p.1.toOpens ≤ g ⁻¹ᵁ p.2.toOpens}) :
     (affinePairCover g).X p = Γ(X, p.val.1.toOpens) :=
   rfl
 
-/-- The member of `affinePairCover g` over a pair `(V, U)` maps to `X` by the canonical open
-immersion `Spec Γ(X, V) ⟶ X`. -/
+/-- The member of {lean}`affinePairCover g` over a pair $`(V, U)` maps to {lean}`X` by the canonical
+open immersion $`\operatorname{Spec} \Gamma(X, V) \longrightarrow X`. -/
 @[simp]
 theorem affinePairCover_f
     (p : {p : X.AffineZariskiSite × Y.AffineZariskiSite // p.1.toOpens ≤ g ⁻¹ᵁ p.2.toOpens}) :
     (affinePairCover g).f p = p.val.1.property.fromSpec :=
   rfl
 
-/-- **Refinement of affine pairs.** Let `i = (Vᵢ, Uᵢ)` and `j = (Vⱼ, Uⱼ)` be affine pairs, and `k`
-an affine open of `X` below both `Vᵢ` and `Vⱼ` in the small affine Zariski site. Every point of `k`
-lies in an affine pair `l` whose affine open of `X` is below `k`, and which is below both `i`
-and `j`; here `l` consists of basic opens of `k` and of `Uᵢ`. -/
+/-- *Refinement of affine pairs.* Let $`i = (V_i, U_i)` and $`j = (V_j, U_j)` be affine pairs, and
+{lean}`k` an affine open of {lean}`X` below both $`V_i` and $`V_j` in the small affine Zariski site.
+Every point of {lean}`k` lies in an affine pair $`l` whose affine open of {lean}`X` is below
+{lean}`k`, and which is below both {lean}`i` and {lean}`j`; here $`l` consists of basic opens of
+{lean}`k` and of $`U_i`. -/
 theorem exists_affinePair_le
     {i j : {p : X.AffineZariskiSite × Y.AffineZariskiSite // p.1.toOpens ≤ g ⁻¹ᵁ p.2.toOpens}}
     {k : X.AffineZariskiSite} (hki : k ≤ i.val.1) (hkj : k ≤ j.val.1) {x : X}
@@ -142,12 +155,13 @@ namespace TauCeti.AlgebraicGeometry.Scheme.AffineZariskiSite
 variable {X T : Scheme.{u}} (q : T ⟶ X)
 
 /-- Under the identification of the members of the pulled-back directed affine cover with inverse
-images of affine opens, its transition map along `U ⟶ V` is the inclusion `q⁻¹ U ⟶ q⁻¹ V`.
+images of affine opens, its transition map along $`U \longrightarrow V` is the inclusion
+$`q^{-1} U \longrightarrow q^{-1} V`.
 
-Up to moving the isomorphism `pullbackRestrictIsoRestrict q U.toOpens` to the other side, this is
-the transition fact proved inline, in a `have`, in Mathlib's
-`AlgebraicGeometry.Scheme.Hom.toNormalization` (`Mathlib/AlgebraicGeometry/Normalization.lean`),
-stated here as a named lemma. -/
+Up to moving the isomorphism {lean}`pullbackRestrictIsoRestrict q U.toOpens` to the other side, this
+is the transition fact proved inline, in a {tactic}`have`, in Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.Normalization")}`AlgebraicGeometry.Scheme.Hom.toNormalization`
+({module -checked}`Mathlib.AlgebraicGeometry.Normalization`), stated here as a named lemma. -/
 @[reassoc]
 theorem directedCover_pullback₁_trans_pullbackRestrictIsoRestrict_hom
     {U V : X.AffineZariskiSite} (i : U ⟶ V) :

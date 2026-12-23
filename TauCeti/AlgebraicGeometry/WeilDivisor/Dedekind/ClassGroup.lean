@@ -7,38 +7,56 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FractionalIdealDivisor.Basic
 public import TauCeti.RingTheory.ClassGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor class group of a Dedekind domain is its ideal class group
 
-For a Dedekind domain `R` with fraction field `K`,
-`TauCeti.AlgebraicGeometry.WeilDivisor.Dedekind.Basic` packages the height-one spectrum of `R` as
-the points of an affine curve and the order of vanishing of a rational function as the order system
-`OrderSystem.ofDedekindDomain R K`; its class group `(OrderSystem.ofDedekindDomain R K).ClassGroup`
-is the free Weil-divisor group on the height-one primes modulo principal divisors.
-`TauCeti.AlgebraicGeometry.WeilDivisor.FractionalIdealDivisor.Basic` adds the Cartier side, the
-isomorphism `fractionalIdealDivisorAddEquiv` between invertible fractional ideals and Weil divisors,
-and records that it carries principal fractional ideals to principal divisors. Both files explicitly
-leave the **quotient-level** comparison open. This file supplies it.
+For a Dedekind domain $`R` with fraction field $`K`,
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Dedekind.Basic` packages the height-one spectrum of
+$`R` as the points of an affine curve and the order of vanishing of a rational function as the order
+system
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ofDedekindDomain)}`OrderSystem.ofDedekindDomain`
+applied to $`R` and $`K`; its class group
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ClassGroup)}`OrderSystem.ClassGroup`
+of
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ofDedekindDomain)}`OrderSystem.ofDedekindDomain`
+applied to $`R` and $`K` is the free Weil-divisor group on the height-one primes modulo principal
+divisors. {module}`TauCeti.AlgebraicGeometry.WeilDivisor.FractionalIdealDivisor.Basic` adds the
+Cartier side, the isomorphism
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`fractionalIdealDivisorAddEquiv` between
+invertible fractional ideals and Weil divisors, and records that it carries principal fractional
+ideals to principal divisors. Both files explicitly leave the *quotient-level* comparison open. This
+file supplies it.
 
-The isomorphism `fractionalIdealDivisorAddEquiv R K` sends the subgroup of principal fractional
-ideals `(toPrincipalIdeal R K).range` onto the subgroup of principal divisors, so it descends to
-an isomorphism of quotients
+The isomorphism $`\operatorname{fractionalIdealDivisorAddEquiv}(R, K)` sends the subgroup of
+principal fractional ideals the range ({name}`MonoidHom.range`) of {name}`toPrincipalIdeal` applied
+to $`R` and $`K` onto the subgroup of principal divisors, so it descends to an isomorphism of
+quotients
 
-`classGroupAddEquiv : (OrderSystem.ofDedekindDomain R K).ClassGroup ≃+ Additive (ClassGroup R)`,
+{forward}`TauCeti.AlgebraicGeometry.WeilDivisor.classGroupAddEquiv`, an additive isomorphism from
+the class group
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ClassGroup)}`OrderSystem.ClassGroup`
+of
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ofDedekindDomain)}`OrderSystem.ofDedekindDomain`
+applied to $`R` and $`K` to {name}`Additive` of {name}`ClassGroup` of $`R`,
 
 the Weil-divisor divisor class group of the affine Dedekind curve identified with Mathlib's ideal
-class group `ClassGroup R`. It is characterized by sending the class of the Weil divisor of an
-invertible fractional ideal `I` to the ideal class of `I`, and its inverse sends the ideal class
-of `I` back to the divisor class of the divisor of `I`; in particular the class of the point
-divisor `[v]` of a height-one prime `v` is the ideal class of `v`.
+class group {name}`ClassGroup` of $`R`. It is characterized by sending the class of the Weil divisor
+of an invertible fractional ideal $`I` to the ideal class of $`I`, and its inverse sends the ideal
+class of $`I` back to the divisor class of the divisor of $`I`; in particular the class of the point
+divisor $`[v]` of a height-one prime $`v` is the ideal class of $`v`.
 
-This is the affine, scheme-free form of the dictionary `Cl(X) ≅ Pic X`, for the Dedekind model. It
-reuses Tau Ceti's `fractionalIdealDivisorAddEquiv` and `OrderSystem.ofDedekindDomain` API, the class
-`IsDedekindDomain.HeightOneSpectrum.classGroupMk v` of a height one prime from
-`TauCeti.RingTheory.ClassGroup.Basic`, and Mathlib's `ClassGroup R`, `ClassGroup.equiv`
-(independence of the fraction field) and `QuotientAddGroup.congr`; no external mathematics is
-vendored.
+This is the affine, scheme-free form of the dictionary
+$`\operatorname{Cl}(X) \cong \operatorname{Pic} X`, for the Dedekind model. It reuses Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor)}`fractionalIdealDivisorAddEquiv` and
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ofDedekindDomain)}`OrderSystem.ofDedekindDomain`
+API, the class {name}`IsDedekindDomain.HeightOneSpectrum.classGroupMk` of a height one prime $`v`
+from {module}`TauCeti.RingTheory.ClassGroup.Basic`, and Mathlib's {name}`ClassGroup` of $`R`,
+{name}`ClassGroup.equiv` (independence of the fraction field) and {name}`QuotientAddGroup.congr`; no
+external mathematics is vendored.
 -/
 
 public section
@@ -55,10 +73,10 @@ namespace WeilDivisor
 variable (R K : Type*) [CommRing R] [IsDedekindDomain R]
     [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- The isomorphism `fractionalIdealDivisorAddEquiv R K` between invertible fractional ideals and
-Weil divisors carries the subgroup of principal fractional ideals onto the subgroup of principal
-divisors: this is `fractionalIdealDivisorAddEquiv_toPrincipalIdeal` at the level of subgroups, and
-it is exactly the compatibility needed to descend the isomorphism to the class groups. -/
+/-- The isomorphism {lean}`fractionalIdealDivisorAddEquiv R K` between invertible fractional ideals
+and Weil divisors carries the subgroup of principal fractional ideals onto the subgroup of principal
+divisors: this is {name}`fractionalIdealDivisorAddEquiv_toPrincipalIdeal` at the level of subgroups,
+and it is exactly the compatibility needed to descend the isomorphism to the class groups. -/
 private lemma map_toPrincipalIdeal_range :
     AddSubgroup.map (fractionalIdealDivisorAddEquiv R K).toAddMonoidHom
         (Subgroup.toAddSubgroup (toPrincipalIdeal R K).range) =
@@ -69,15 +87,16 @@ private lemma map_toPrincipalIdeal_range :
   rw [AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom]
   exact fractionalIdealDivisorAddEquiv_toPrincipalIdeal (Additive.toMul x)
 
-/-- **The divisor class group of the affine Dedekind curve is the ideal class group.**
+/-- *The divisor class group of the affine Dedekind curve is the ideal class group.*
 
-For a Dedekind domain `R` with fraction field `K`, the Weil-divisor divisor class group
-`(OrderSystem.ofDedekindDomain R K).ClassGroup` of the height-one spectrum is isomorphic to the
-ideal class group `ClassGroup R`, via the isomorphism `fractionalIdealDivisorAddEquiv R K` of
-invertible fractional ideals with Weil divisors descended to the quotient by principal
-divisors/ideals. This is the affine form of `Cl(X) ≅ Pic X`. See
-`classGroupAddEquiv_divisorClass_fractionalIdealDivisor` and `classGroupAddEquiv_symm_ofMul_mk` for
-the characterizing formulas. -/
+For a Dedekind domain {lean}`R` with fraction field {lean}`K`, the Weil-divisor divisor class group
+{lean}`(OrderSystem.ofDedekindDomain R K).ClassGroup` of the height-one spectrum is isomorphic to
+the ideal class group {lean}`ClassGroup R`, via the isomorphism
+{lean}`fractionalIdealDivisorAddEquiv R K` of invertible fractional ideals with Weil divisors
+descended to the quotient by principal divisors/ideals. This is the affine form of
+$`\operatorname{Cl}(X) \cong \operatorname{Pic} X`. See
+{forward}`classGroupAddEquiv_divisorClass_fractionalIdealDivisor` and
+{forward}`classGroupAddEquiv_symm_ofMul_mk` for the characterizing formulas. -/
 noncomputable def classGroupAddEquiv :
     (OrderSystem.ofDedekindDomain R K).ClassGroup ≃+ Additive (ClassGroup R) :=
   (QuotientAddGroup.congr _ _ (fractionalIdealDivisorAddEquiv R K)
@@ -87,8 +106,10 @@ noncomputable def classGroupAddEquiv :
 variable {R K}
 
 /-- The class group isomorphism sends the class of the Weil divisor of an invertible fractional
-ideal `I` to the ideal class of `I`. Together with the surjectivity of `fractionalIdealDivisor`
-and of `divisorClass` this pins down `classGroupAddEquiv` on every element. -/
+ideal {lean}`I` to the ideal class of {lean}`I`. Together with the surjectivity of
+{name}`fractionalIdealDivisor` and of
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.divisorClass)}`divisorClass` this
+pins down {name}`classGroupAddEquiv` on every element. -/
 @[simp]
 lemma classGroupAddEquiv_divisorClass_fractionalIdealDivisor (I : (FractionalIdeal R⁰ K)ˣ) :
     classGroupAddEquiv R K
@@ -127,8 +148,8 @@ lemma classGroupAddEquiv_divisorClass_fractionalIdealDivisor (I : (FractionalIde
   simp [Units.coe_mapEquiv, FractionalIdeal.canonicalEquiv_self]
 
 /-- The inverse of the class group isomorphism sends the ideal class of an invertible fractional
-ideal `I` to the divisor class of the Weil divisor of `I`. This is the canonical inverse formula,
-dual to `classGroupAddEquiv_divisorClass_fractionalIdealDivisor`. -/
+ideal {lean}`I` to the divisor class of the Weil divisor of {lean}`I`. This is the canonical inverse
+formula, dual to {name}`classGroupAddEquiv_divisorClass_fractionalIdealDivisor`. -/
 @[simp]
 lemma classGroupAddEquiv_symm_ofMul_mk (I : (FractionalIdeal R⁰ K)ˣ) :
     (classGroupAddEquiv R K).symm (Additive.ofMul (ClassGroup.mk K I)) =
@@ -137,8 +158,9 @@ lemma classGroupAddEquiv_symm_ofMul_mk (I : (FractionalIdeal R⁰ K)ˣ) :
   (classGroupAddEquiv R K).symm_apply_eq.mpr
     (classGroupAddEquiv_divisorClass_fractionalIdealDivisor I).symm
 
-/-- The class group isomorphism on a general divisor class: the class of a Weil divisor `D` maps to
-the ideal class of the invertible fractional ideal `∏_v v ^ (D v)` recovered from `D`. -/
+/-- The class group isomorphism on a general divisor class: the class of a Weil divisor {lean}`D`
+maps to the ideal class of the invertible fractional ideal $`\prod_v v^{D v}` recovered from
+{lean}`D`. -/
 lemma classGroupAddEquiv_divisorClass (D : WeilDivisor (HeightOneSpectrum R)) :
     classGroupAddEquiv R K ((OrderSystem.ofDedekindDomain R K).divisorClass D) =
       Additive.ofMul (ClassGroup.mk K (Additive.toMul
@@ -149,8 +171,8 @@ lemma classGroupAddEquiv_divisorClass (D : WeilDivisor (HeightOneSpectrum R)) :
   conv_lhs => rw [← hD]
   rw [classGroupAddEquiv_divisorClass_fractionalIdealDivisor]
 
-/-- Non-vacuity: the class group isomorphism sends the class of the point divisor `[v]` of a
-height-one prime `v` to the ideal class `v.classGroupMk` of `v`. -/
+/-- Non-vacuity: the class group isomorphism sends the class of the point divisor $`[v]` of a
+height-one prime {lean}`v` to the ideal class {lean}`v.classGroupMk` of {lean}`v`. -/
 lemma classGroupAddEquiv_divisorClass_ofPoint (v : HeightOneSpectrum R) :
     classGroupAddEquiv R K ((OrderSystem.ofDedekindDomain R K).divisorClass (ofPoint v)) =
       Additive.ofMul v.classGroupMk := by

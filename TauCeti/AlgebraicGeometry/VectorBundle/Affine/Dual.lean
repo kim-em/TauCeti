@@ -8,25 +8,27 @@ module
 public import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Monoidal
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.InternalHom
 
+set_option doc.verso true
+
 /-!
 # Dual compatibility of the affine vector-bundle equivalence
 
-The equivalence between finite projective `R`-modules and finite locally free sheaves on
-`Spec R` identifies the linear dual of a module with the internal-Hom dual of its associated
-sheaf. The comparison is the canonical internal-Hom comparison of the strong monoidal
+The equivalence between finite projective $`R`-modules and finite locally free sheaves on
+$`\operatorname{Spec} R` identifies the linear dual of a module with the internal-Hom dual of its
+associated sheaf. The comparison is the canonical internal-Hom comparison of the strong monoidal
 associated-sheaf functor, after identifying linear duals with module internal Homs.
 
 Its component formula is exposed, and the comparison is contravariantly natural in the finite
 projective module. Together with the tensor compatibility of
-`FiniteLocallyFreeSheaf.finiteProjectiveEquiv`, this completes the affine comparison of tensor
-products and duals.
+{name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finiteProjectiveEquiv)}`FiniteLocallyFreeSheaf.finiteProjectiveEquiv`,
+this completes the affine comparison of tensor products and duals.
 
-The construction uses Mathlib's `ModuleCat.homLinearEquiv` and the internal-Hom comparison for
+The construction uses Mathlib's {name}`ModuleCat.homLinearEquiv` and the internal-Hom comparison for
 strong monoidal functors.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 (b).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 (b).
 -/
 
 public section

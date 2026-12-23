@@ -8,55 +8,62 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.Proetale
 public import TauCeti.AlgebraicGeometry.ResidueField
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Subcanonical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nisnevich coverings and the Nisnevich topology
 
-A family of étale morphisms `{pᵢ : Xᵢ ⟶ S}` is a *Nisnevich covering* if every point `s` of `S`
-has a preimage `x` in some `Xᵢ` at which `pᵢ` induces an isomorphism of residue fields
-`κ(s) ≅ κ(x)`. Nisnevich coverings are stable under base change and composition, and contain the
-isomorphisms, so they form a precoverage on the category of schemes; the *Nisnevich topology* is
-the Grothendieck topology it generates. It lies between the Zariski and the étale topologies, and
-it is subcanonical.
+A family of étale morphisms $`\{p_i \colon X_i \longrightarrow S\}` is a _Nisnevich covering_ if
+every point $`s` of $`S` has a preimage $`x` in some $`X_i` at which $`p_i` induces an isomorphism
+of residue fields $`\kappa(s) \cong \kappa(x)`. Nisnevich coverings are stable under base change and
+composition, and contain the isomorphisms, so they form a precoverage on the category of schemes;
+the _Nisnevich topology_ is the Grothendieck topology it generates. It lies between the Zariski and
+the étale topologies, and it is subcanonical.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering f`: the family `f` of morphisms into `S`
-  is a Nisnevich covering.
-* `TauCeti.AlgebraicGeometry.Scheme.nisnevichPrecoverage`: the Nisnevich precoverage on schemes.
-* `TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology`: the big Nisnevich topology.
-* `AlgebraicGeometry.Scheme.smallNisnevichTopology X`: the small Nisnevich site of `X`, on the
-  category `X.Etale` of schemes étale over `X`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering f`: the family $`f` of
+  morphisms into $`S` is a Nisnevich covering.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.nisnevichPrecoverage`: the Nisnevich precoverage on
+  schemes.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology`: the big Nisnevich topology.
+* {forward_lean}`AlgebraicGeometry.Scheme.smallNisnevichTopology X`: the small Nisnevich site of
+  $`X`, on the category {name}`AlgebraicGeometry.Scheme.Etale` of schemes étale over
+  $`X`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Scheme.isNisnevichCovering_of_zariski`: Zariski coverings are
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.isNisnevichCovering_of_zariski`: Zariski coverings are
   Nisnevich coverings.
-* `TauCeti.AlgebraicGeometry.Scheme.not_isNisnevichCovering_specMap_algebraMap_of_finrank_ne_one`:
-  a field extension of degree other than `1` does not give a Nisnevich covering.
-* `TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering.of_isPullback`,
-  `TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering.pullback` and
-  `TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering.comp`: stability under base change and
-  composition.
-* `TauCeti.AlgebraicGeometry.Scheme.zariskiTopology_le_nisnevichTopology` and
-  `TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology_le_etaleTopology`: the Nisnevich topology is
-  finer than the Zariski topology and coarser than the étale topology.
-* `TauCeti.AlgebraicGeometry.Scheme.ofArrows_mem_nisnevichPrecoverage_iff`: a family generates a
-  covering presieve of the Nisnevich precoverage if and only if it is a Nisnevich covering.
-* `TauCeti.AlgebraicGeometry.Scheme.mem_nisnevichTopology_iff`: a sieve is a Nisnevich covering
-  sieve if and only if it contains a Nisnevich covering family.
-* `AlgebraicGeometry.Scheme.ofArrows_mem_smallNisnevichTopology_iff` and
-  `AlgebraicGeometry.Scheme.mem_smallNisnevichTopology_iff`: a family in `X.Etale` generates a
-  covering sieve of the small Nisnevich site if and only if its underlying morphisms of schemes
-  form a Nisnevich covering, and a sieve covers if and only if it contains such a family.
-* `AlgebraicGeometry.Scheme.smallNisnevichTopology_le_smallEtaleTopology`: the small Nisnevich
-  topology is coarser than the small étale topology.
-* `AlgebraicGeometry.Scheme.smallNisnevichTopology_subcanonical`: the small Nisnevich topology is
-  subcanonical.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.not_isNisnevichCovering_specMap_algebraMap_of_finrank_ne_one`:
+  a field extension of degree other than $`1` does not give a Nisnevich covering.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering.of_isPullback`,
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering.pullback` and
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering.comp`: stability under base change
+  and composition.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.zariskiTopology_le_nisnevichTopology` and
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology_le_etaleTopology`: the Nisnevich
+  topology is finer than the Zariski topology and coarser than the étale topology.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ofArrows_mem_nisnevichPrecoverage_iff`: a family
+  generates a covering presieve of the Nisnevich precoverage if and only if it is a Nisnevich
+  covering.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.mem_nisnevichTopology_iff`: a sieve is a Nisnevich
+  covering sieve if and only if it contains a Nisnevich covering family.
+* {forward}`AlgebraicGeometry.Scheme.ofArrows_mem_smallNisnevichTopology_iff` and
+  {forward}`AlgebraicGeometry.Scheme.mem_smallNisnevichTopology_iff`: a family in
+  {name}`AlgebraicGeometry.Scheme.Etale` of $`X` generates a covering sieve of the small Nisnevich
+  site if and only if its underlying morphisms of schemes form a Nisnevich covering, and a sieve
+  covers if and only if it contains such a family.
+* {forward}`AlgebraicGeometry.Scheme.smallNisnevichTopology_le_smallEtaleTopology`: the small
+  Nisnevich topology is coarser than the small étale topology.
+* {forward}`AlgebraicGeometry.Scheme.smallNisnevichTopology_subcanonical`: the small Nisnevich
+  topology is subcanonical.
 
 ## References
 
-* F. Morel and V. Voevodsky, *𝔸¹-homotopy theory of schemes*, Publ. Math. IHÉS 90 (1999),
+* F. Morel and V. Voevodsky, _𝔸¹-homotopy theory of schemes_, Publ. Math. IHÉS 90 (1999),
   §3.1, Proposition 1.1 and Definition 1.2.
 -/
 
@@ -70,9 +77,10 @@ namespace TauCeti.AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}}
 
-/-- A family `{pᵢ : Xᵢ ⟶ S}` of morphisms of schemes is a *Nisnevich covering* if every `pᵢ` is
-étale and every point `s` of `S` has a preimage `x` in some `Xᵢ` at which `pᵢ` induces an
-isomorphism of residue fields `κ(s) ≅ κ(x)`. Morel–Voevodsky, §3.1, Definition 1.2. -/
+/-- A family $`\{p_i \colon X_i \longrightarrow S\}` of morphisms of schemes is a _Nisnevich
+covering_ if every $`p_i` is étale and every point $`s` of {lean}`S` has a preimage $`x` in some
+$`X_i` at which $`p_i` induces an isomorphism of residue fields $`\kappa(s) \cong \kappa(x)`.
+Morel–Voevodsky, §3.1, Definition 1.2. -/
 structure IsNisnevichCovering {ι : Type*} {X : ι → Scheme.{u}} (f : ∀ i, X i ⟶ S) : Prop where
   /-- Every morphism of a Nisnevich covering is étale. -/
   etale (i : ι) : Etale (f i)
@@ -88,9 +96,9 @@ theorem exists_eq (hf : IsNisnevichCovering f) (s : S) : ∃ i, ∃ x : X i, f i
   obtain ⟨i, x, hx, -⟩ := hf.exists_isIso s
   exact ⟨i, x, hx⟩
 
-/-- Nisnevich coverings are stable under base change: if `{pᵢ : Xᵢ ⟶ S}` is a Nisnevich covering
-and each `Pᵢ` is the fibre product of `Xᵢ` and `Y` over `S`, then `{Pᵢ ⟶ Y}` is a Nisnevich
-covering. -/
+/-- Nisnevich coverings are stable under base change: if $`\{p_i \colon X_i \longrightarrow S\}` is
+a Nisnevich covering and each $`P_i` is the fibre product of $`X_i` and {lean}`Y` over {lean}`S`,
+then $`\{P_i \longrightarrow Y\}` is a Nisnevich covering. -/
 theorem of_isPullback (hf : IsNisnevichCovering f) {Y : Scheme.{u}} (g : Y ⟶ S)
     {P : ι → Scheme.{u}} (p₁ : ∀ i, P i ⟶ Y) (p₂ : ∀ i, P i ⟶ X i)
     (h : ∀ i, IsPullback (p₁ i) (p₂ i) g (f i)) : IsNisnevichCovering p₁ where
@@ -111,8 +119,8 @@ theorem of_isPullback (hf : IsNisnevichCovering f) {Y : Scheme.{u}} (g : Y ⟶ S
       rw [← he, Scheme.residueFieldMap_comp]
       exact IsIso.comp_isIso' hfst inferInstance
 
-/-- The base change of a Nisnevich covering of `S` along `g : Y ⟶ S` is a Nisnevich covering
-of `Y`. -/
+/-- The base change of a Nisnevich covering of {lean}`S` along $`g : Y \longrightarrow S` is a
+Nisnevich covering of {lean}`Y`. -/
 theorem pullback (hf : IsNisnevichCovering f) {Y : Scheme.{u}} (g : Y ⟶ S) :
     IsNisnevichCovering (fun i ↦ Limits.pullback.fst g (f i)) :=
   hf.of_isPullback g _ (fun i ↦ Limits.pullback.snd g (f i)) fun i ↦ .of_hasPullback g (f i)
@@ -139,7 +147,7 @@ theorem isNisnevichCovering_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] 
   etale _ := inferInstance
   exists_isIso y := ⟨.unit, inv f y, by simp [← Scheme.Hom.comp_apply], inferInstance⟩
 
-/-- **Zariski coverings are Nisnevich coverings**: a jointly surjective family of open
+/-- *Zariski coverings are Nisnevich coverings*: a jointly surjective family of open
 immersions is a Nisnevich covering, since open immersions are étale and preserve residue
 fields. -/
 theorem isNisnevichCovering_of_zariski {ι : Type*} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
@@ -151,9 +159,9 @@ theorem isNisnevichCovering_of_zariski {ι : Type*} {X : ι → Scheme.{u}} {f :
   have := hf.2 i
   exact ⟨i, x, hx, inferInstance⟩
 
-/-- The spectrum of a field extension `k → K` of degree other than `1` is not a Nisnevich covering
-of `Spec k`, even by several copies: the residue field extension at the closed point is
-`k → K`, which is not an isomorphism. -/
+/-- The spectrum of a field extension $`k \to K` of degree other than $`1` is not a Nisnevich
+covering of $`\operatorname{Spec} k`, even by several copies: the residue field extension at the
+closed point is $`k \to K`, which is not an isomorphism. -/
 theorem not_isNisnevichCovering_specMap_algebraMap_of_finrank_ne_one (k K : Type u) [Field k]
     [Field K] [Algebra k K] (h : Module.finrank k K ≠ 1) {ι : Type*} :
     ¬ IsNisnevichCovering (fun _ : ι ↦ Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
@@ -162,15 +170,15 @@ theorem not_isNisnevichCovering_specMap_algebraMap_of_finrank_ne_one (k K : Type
   rw [RingHom.isIso_SpecMap_residueFieldMap_iff_surjective] at hx
   exact h (Module.finrank_of_bijective_algebraMap ⟨(algebraMap k K).injective, hx⟩)
 
-/-- The Nisnevich precoverage on the category of schemes: a presieve on `S` is covering if its
-morphisms are étale and every point of `S` has a preimage under one of them with the same
+/-- The Nisnevich precoverage on the category of schemes: a presieve on $`S` is covering if its
+morphisms are étale and every point of $`S` has a preimage under one of them with the same
 residue field. -/
 def nisnevichPrecoverage : Precoverage Scheme.{u} where
   coverings S := {R | (∀ ⦃Y : Scheme.{u}⦄ (g : Y ⟶ S), R g → Etale g) ∧
     ∀ s : S, ∃ (Y : Scheme.{u}) (g : Y ⟶ S), R g ∧ ∃ y : Y, g y = s ∧ IsIso (g.residueFieldMap y)}
 
-/-- A presieve on `S` is a Nisnevich covering presieve exactly when its morphisms are étale and
-every point of `S` has a preimage under one of them with the same residue field. -/
+/-- A presieve on {lean}`S` is a Nisnevich covering presieve exactly when its morphisms are étale
+and every point of {lean}`S` has a preimage under one of them with the same residue field. -/
 theorem mem_nisnevichPrecoverage_iff {R : Presieve S} :
     R ∈ nisnevichPrecoverage S ↔ (∀ ⦃Y : Scheme.{u}⦄ (g : Y ⟶ S), R g → Etale g) ∧
       ∀ s : S, ∃ (Y : Scheme.{u}) (g : Y ⟶ S), R g ∧ ∃ y : Y, g y = s ∧
@@ -258,8 +266,8 @@ namespace AlgebraicGeometry.Scheme
 
 open TauCeti.AlgebraicGeometry.Scheme
 
-/-- The small Nisnevich site of a scheme `X`: the topology on the category `X.Etale` of schemes
-étale over `X` induced from the big Nisnevich topology. -/
+/-- The small Nisnevich site of a scheme {lean}`X`: the topology on the category {lean}`X.Etale` of
+schemes étale over {lean}`X` induced from the big Nisnevich topology. -/
 def smallNisnevichTopology (X : Scheme.{u}) : GrothendieckTopology X.Etale :=
   (Scheme.Etale.forget X).restrictedTopology (nisnevichTopology.over X)
 
@@ -273,7 +281,7 @@ theorem smallNisnevichTopology_eq_toGrothendieck (X : Scheme.{u}) :
   (MorphismProperty.toGrothendieck_comap_forget_eq_restrictedTopology _
     (nisnevichPrecoverage_le_etalePrecoverage.trans inf_le_right)).symm
 
-/-- A family of morphisms in `X.Etale` generates a covering sieve of the small Nisnevich site
+/-- A family of morphisms in {lean}`X.Etale` generates a covering sieve of the small Nisnevich site
 exactly when the underlying morphisms of schemes form a Nisnevich covering. -/
 theorem ofArrows_mem_smallNisnevichTopology_iff {X : Scheme.{u}} {W : X.Etale} {ι : Type*}
     {Z : ι → X.Etale} (f : ∀ i, Z i ⟶ W) :
@@ -300,8 +308,8 @@ theorem ofArrows_mem_smallNisnevichTopology_iff {X : Scheme.{u}} {W : X.Etale} {
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
     exact ofArrows_mem_nisnevichPrecoverage_iff.mpr hf
 
-/-- A sieve on `W` in `X.Etale` is a covering sieve of the small Nisnevich site exactly when it
-contains a family whose underlying morphisms of schemes form a Nisnevich covering. -/
+/-- A sieve on {lean}`W` in {lean}`X.Etale` is a covering sieve of the small Nisnevich site exactly
+when it contains a family whose underlying morphisms of schemes form a Nisnevich covering. -/
 theorem mem_smallNisnevichTopology_iff {X : Scheme.{u}} {W : X.Etale} {R : Sieve W} :
     R ∈ X.smallNisnevichTopology W ↔ ∃ (ι : Type (u + 1)) (Z : ι → X.Etale) (f : ∀ i, Z i ⟶ W),
       IsNisnevichCovering (fun i ↦ (f i).left) ∧ Sieve.ofArrows Z f ≤ R := by

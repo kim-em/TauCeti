@@ -10,62 +10,70 @@ public import TauCeti.AlgebraicTopology.Cellular.Homology
 public import TauCeti.AlgebraicTopology.Cellular.Incidence
 public import TauCeti.Topology.CWComplex.Abstract.AttachCells
 public import TauCeti.Topology.CWComplex.Abstract.CellAttachment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of a cell attachment in the dimension of the cells and the one below
 
-Let `Y` be obtained from a Hausdorff space `X` by attaching `(n + 1)`-cells along maps
-`φ i : Sⁿ → X`, and let `f : X → Y` be the inclusion. With coefficients in a ring `R`, the map
-`f_* : Hₙ(X; R) → Hₙ(Y; R)` is surjective
-(`TauCeti.surjective_singularHomologyMap_cellAttachmentIncl`), and its kernel is the submodule
-spanned by the classes `(φ i)_*[Sⁿ]` of the attaching spheres
-(`TauCeti.ker_singularHomologyMap_cellAttachmentIncl`). Here `[Sⁿ]` is the standard generator of
-the reduced homology of the sphere, included in its ordinary homology. So
-`Hₙ(Y; R) ≅ Hₙ(X; R) ⧸ ⟨(φ i)_*[Sⁿ]⟩`: attaching cells kills exactly the homology classes of their
-attaching spheres.
+Let $`Y` be obtained from a Hausdorff space $`X` by attaching $`(n + 1)`-cells along maps
+$`\varphi i : S^n \to X`, and let $`f : X \to Y` be the inclusion. With coefficients in a ring $`R`,
+the map $`f_* : H_n(X; R) \to H_n(Y; R)` is surjective
+({forward}`TauCeti.surjective_singularHomologyMap_cellAttachmentIncl`), and its kernel is the
+submodule spanned by the classes $`(\varphi i)_*[S^n]` of the attaching spheres
+({forward}`TauCeti.ker_singularHomologyMap_cellAttachmentIncl`). Here $`[S^n]` is the standard
+generator of the reduced homology of the sphere, included in its ordinary homology. So
+$`H_n(Y; R) \cong H_n(X; R) / \langle (\varphi i)_*[S^n] \rangle`: attaching cells kills exactly the
+homology classes of their attaching spheres.
 
-In the dimension `n + 1` of the cells, for a module `N` of coefficients, if `Hₙ₊₁(X; N)` and
-`Hₙ(X; N)` vanish, then `Hₙ₊₁(Y; N)` is the coproduct of one copy of `N` for each attached cell
-(`TauCeti.nonempty_singularHomology_cellAttachment_iso_sigma`); for `N = R` it is free on the
-cells. If only `Hₙ₊₁(X; N)` vanishes, `Hₙ₊₁(Y; N)` still embeds into that coproduct
-(`TauCeti.exists_mono_singularHomology_cellAttachment_sigma`). So, still assuming that
-`Hₙ₊₁(X; N)` vanishes, for finitely many cells and Noetherian `N` the module `Hₙ₊₁(Y; N)` is
-Noetherian (`TauCeti.isNoetherian_singularHomology_cellAttachment`). Under the same vanishing
-hypothesis, for a free module `N` over a ring `R` with the strong rank condition, the rank of
-`Hₙ₊₁(Y; N)` is at most the cardinality of the set of cells times the rank of `N`
-(`TauCeti.rank_singularHomology_cellAttachment_le`), and for finitely many cells and finite free
-`N` its `finrank` is at most their number times the `finrank` of `N`
-(`TauCeti.finrank_singularHomology_cellAttachment_le`).
+In the dimension $`n + 1` of the cells, for a module $`N` of coefficients, if $`H_{n+1}(X; N)` and
+$`H_n(X; N)` vanish, then $`H_{n+1}(Y; N)` is the coproduct of one copy of $`N` for each attached
+cell ({forward}`TauCeti.nonempty_singularHomology_cellAttachment_iso_sigma`); for $`N = R` it is
+free on the cells. If only $`H_{n+1}(X; N)` vanishes, $`H_{n+1}(Y; N)` still embeds into that
+coproduct ({forward}`TauCeti.exists_mono_singularHomology_cellAttachment_sigma`). So, still assuming
+that $`H_{n+1}(X; N)` vanishes, for finitely many cells and Noetherian $`N` the module
+$`H_{n+1}(Y; N)` is Noetherian ({forward}`TauCeti.isNoetherian_singularHomology_cellAttachment`).
+Under the same vanishing hypothesis, for a free module $`N` over a ring $`R` with the strong rank
+condition, the rank of $`H_{n+1}(Y; N)` is at most the cardinality of the set of cells times the
+rank of $`N` ({forward}`TauCeti.rank_singularHomology_cellAttachment_le`), and for finitely many
+cells and finite free $`N` its {name (full := Module.finrank)}`finrank` is at most their number
+times the {name (full := Module.finrank)}`finrank` of $`N`
+({forward}`TauCeti.finrank_singularHomology_cellAttachment_le`).
 
-The proof reads the attachment as a relative CW complex whose cells all have dimension `n + 1`.
-Its `n`-skeleton is `X` and its `(n + 1)`-skeleton is `Y`, so the long exact sequence of the pair
-`(Y, X)` is the one of the skeletal pair. The relative homology `Hₙ(Y, X)` vanishes, and the image
-of the connecting morphism `Hₙ₊₁(Y, X) → Hₙ(X)` is spanned by the attaching spheres
-(`TauCeti.range_skeletonPairδ`). In degree `n + 1`, the same sequence maps `Hₙ₊₁(Y)` to the
-relative homology `Hₙ₊₁(Y, X)`, the cellular chain group of the cells: vanishing of `Hₙ₊₁(X)`
-makes this map an embedding, and vanishing of `Hₙ(X)` as well makes it an isomorphism.
+The proof reads the attachment as a relative CW complex whose cells all have dimension $`n + 1`. Its
+$`n`-skeleton is $`X` and its $`(n + 1)`-skeleton is $`Y`, so the long exact sequence of the pair
+$`(Y, X)` is the one of the skeletal pair. The relative homology $`H_n(Y, X)` vanishes, and the
+image of the connecting morphism $`H_{n+1}(Y, X) \to H_n(X)` is spanned by the attaching spheres
+({name}`TauCeti.range_skeletonPairδ`). In degree $`n + 1`, the same sequence maps $`H_{n+1}(Y)` to
+the relative homology $`H_{n+1}(Y, X)`, the cellular chain group of the cells: vanishing of
+$`H_{n+1}(X)` makes this map an embedding, and vanishing of $`H_n(X)` as well makes it an
+isomorphism.
 
 ## Main results
 
-* `TauCeti.surjective_singularHomologyMap_cellAttachmentIncl`: `Hₙ(X) → Hₙ(Y)` is onto.
-* `TauCeti.ker_singularHomologyMap_cellAttachmentIncl`: its kernel is spanned by the classes of
-  the attaching spheres.
-* `TauCeti.nonempty_singularHomology_cellAttachment_iso_sigma`: if `Hₙ₊₁(X; N)` and `Hₙ(X; N)`
-  vanish, `Hₙ₊₁(Y; N)` is the coproduct of one copy of `N` for each cell.
-* `TauCeti.exists_mono_singularHomology_cellAttachment_sigma`: if `Hₙ₊₁(X; N)` vanishes,
-  `Hₙ₊₁(Y; N)` embeds into the coproduct of one copy of `N` for each cell.
-* `TauCeti.isNoetherian_singularHomology_cellAttachment`: for finitely many attached cells and
-  Noetherian coefficients `N`, if `Hₙ₊₁(X; N)` vanishes, `Hₙ₊₁(Y; N)` is a Noetherian module.
-* `TauCeti.rank_singularHomology_cellAttachment_le`: for a free module `N` over a ring with the
-  strong rank condition, if `Hₙ₊₁(X; N)` vanishes, the rank of `Hₙ₊₁(Y; N)` is at most the
-  cardinality of the set of cells times the rank of `N`.
-* `TauCeti.finrank_singularHomology_cellAttachment_le`: for finitely many attached cells and a
-  finite free module `N` over a ring with the strong rank condition, if `Hₙ₊₁(X; N)` vanishes,
-  the `finrank` of `Hₙ₊₁(Y; N)` is at most the number of cells times the `finrank` of `N`.
+* {forward}`TauCeti.surjective_singularHomologyMap_cellAttachmentIncl`: $`H_n(X) \to H_n(Y)` is
+  onto.
+* {forward}`TauCeti.ker_singularHomologyMap_cellAttachmentIncl`: its kernel is spanned by the
+  classes of the attaching spheres.
+* {forward}`TauCeti.nonempty_singularHomology_cellAttachment_iso_sigma`: if $`H_{n+1}(X; N)` and
+  $`H_n(X; N)` vanish, $`H_{n+1}(Y; N)` is the coproduct of one copy of $`N` for each cell.
+* {forward}`TauCeti.exists_mono_singularHomology_cellAttachment_sigma`: if $`H_{n+1}(X; N)`
+  vanishes, $`H_{n+1}(Y; N)` embeds into the coproduct of one copy of $`N` for each cell.
+* {forward}`TauCeti.isNoetherian_singularHomology_cellAttachment`: for finitely many attached cells
+  and Noetherian coefficients $`N`, if $`H_{n+1}(X; N)` vanishes, $`H_{n+1}(Y; N)` is a Noetherian
+  module.
+* {forward}`TauCeti.rank_singularHomology_cellAttachment_le`: for a free module $`N` over a ring
+  with the strong rank condition, if $`H_{n+1}(X; N)` vanishes, the rank of $`H_{n+1}(Y; N)` is at
+  most the cardinality of the set of cells times the rank of $`N`.
+* {forward}`TauCeti.finrank_singularHomology_cellAttachment_le`: for finitely many attached cells
+  and a finite free module $`N` over a ring with the strong rank condition, if $`H_{n+1}(X; N)`
+  vanishes, the {name (full := Module.finrank)}`finrank` of $`H_{n+1}(Y; N)` is at most the number
+  of cells times the {name (full := Module.finrank)}`finrank` of $`N`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Lemma 2.34 and the cellular boundary formula.
 -/
 
@@ -94,31 +102,31 @@ private def relCWComplex :
 
 attribute [local instance] relCWComplex
 
-/-- The `n`-skeleton of the cell attachment is the old space. -/
+/-- The {lean}`n`-skeleton of the cell attachment is the old space. -/
 private lemma skeletonLT_eq_range :
     (skeletonLT (univ : Set (cellAttachment φ)) ((n + 1 : ℕ) : ℕ∞) : Set (cellAttachment φ)) =
       range (cellAttachmentIncl φ) :=
   (cellAttachmentAttachCells φ).skeletonLT_toRelCWComplex le_rfl
 
-/-- The `(n + 1)`-skeleton of the cell attachment is the whole space. -/
+/-- The $`(n + 1)`-skeleton of the cell attachment is the whole space. -/
 private lemma skeletonLT_eq_univ :
     (skeletonLT (univ : Set (cellAttachment φ)) ((n + 2 : ℕ) : ℕ∞) : Set (cellAttachment φ)) =
       univ :=
   skeletonLT_eq_complex_of_isEmpty_cell _ (n + 2) fun _ hm ↦
     (cellAttachmentAttachCells φ).isEmpty_cell_toRelCWComplex (by omega)
 
-/-- The old space as the `n`-skeleton of the cell attachment, through the inclusion. -/
+/-- The old space as the {lean}`n`-skeleton of the cell attachment, through the inclusion. -/
 private abbrev toSkeletonIso : X ≅ skeletonObj (univ : Set (cellAttachment φ)) (n + 1) :=
   skeletonObjIsoOfRangeEq (f := (cellAttachmentIncl φ).hom)
     (isClosedEmbedding_cellAttachmentIncl φ).isEmbedding (skeletonLT_eq_range φ).symm
 
-/-- The `(n + 1)`-skeleton of the cell attachment as the whole space. -/
+/-- The $`(n + 1)`-skeleton of the cell attachment as the whole space. -/
 private abbrev skeletonIso :
     skeletonObj (univ : Set (cellAttachment φ)) (n + 2) ≅ cellAttachment φ :=
   skeletonObjIsoOfEqUniv (skeletonLT_eq_univ φ)
 
 /-- Through the two identifications, the inclusion of the old space is the inclusion of the
-`n`-skeleton into the `(n + 1)`-skeleton. -/
+{lean}`n`-skeleton into the $`(n + 1)`-skeleton. -/
 private lemma cellAttachmentIncl_eq_comp :
     cellAttachmentIncl φ = (toSkeletonIso φ).hom ≫
       (skeletonPair (univ : Set (cellAttachment φ)) (n + 1)).map ≫ (skeletonIso φ).hom :=
@@ -126,12 +134,12 @@ private lemma cellAttachmentIncl_eq_comp :
   (skeletonObjIsoOfRangeEq_hom_comp_map_comp (isClosedEmbedding_cellAttachmentIncl φ).isEmbedding
     (skeletonLT_eq_range φ).symm (skeletonLT_eq_univ φ)).symm
 
-/-- The `(n + 1)`-cells of the classical structure are the attached cells. -/
+/-- The $`(n + 1)`-cells of the classical structure are the attached cells. -/
 private def cellEquiv : cell (univ : Set (cellAttachment φ)) (n + 1) ≃ ι :=
   (cellAttachmentAttachCells φ).cellToRelCWComplexEquiv
 
-/-- The attaching map of an `(n + 1)`-cell of the classical structure is the prescribed attaching
-map, followed by the identification of the old space with the `n`-skeleton. -/
+/-- The attaching map of an $`(n + 1)`-cell of the classical structure is the prescribed attaching
+map, followed by the identification of the old space with the {lean}`n`-skeleton. -/
 private lemma cellAttachingMap_eq (j : cell (univ : Set (cellAttachment φ)) (n + 1)) :
     cellAttachingMap j = φ (cellEquiv φ j) ≫
       (toSkeletonIso φ).hom := by
@@ -153,8 +161,8 @@ open AlgebraicTopology CellAttachment
 
 attribute [local instance] CellAttachment.relCWComplex
 
-/-- **Attaching `(n + 1)`-cells is onto on `Hₙ`.** The inclusion `X → Y` of a Hausdorff space into
-the space obtained by attaching `(n + 1)`-cells induces a surjection on `Hₙ(-; R)`. -/
+/-- *Attaching $`(n + 1)`-cells is onto on $`H_n`.* The inclusion $`X \to Y` of a Hausdorff space
+into the space obtained by attaching $`(n + 1)`-cells induces a surjection on $`H_n(-; R)`. -/
 theorem surjective_singularHomologyMap_cellAttachmentIncl :
     Function.Surjective
       (((singularHomologyFunctor (ModuleCat.{w} R) n).obj (ModuleCat.of R R)).map
@@ -173,10 +181,10 @@ theorem surjective_singularHomologyMap_cellAttachmentIncl :
     (((ModuleCat.epi_iff_surjective _).1 this).comp
       (H.mapIso (toSkeletonIso φ)).toLinearEquiv.surjective)
 
-/-- **Attaching `(n + 1)`-cells kills exactly the attaching spheres in `Hₙ`.** The kernel of the
-map `Hₙ(X; R) → Hₙ(Y; R)` induced by attaching `(n + 1)`-cells along the maps `φ i` to a
-Hausdorff space `X` is the submodule spanned by the images `(φ i)_*[Sⁿ]` of the standard generator
-of the homology of the sphere. -/
+/-- *Attaching $`(n + 1)`-cells kills exactly the attaching spheres in $`H_n`.* The kernel of the
+map $`H_n(X; R) \to H_n(Y; R)` induced by attaching $`(n + 1)`-cells along the maps $`\varphi i` to
+a Hausdorff space {lean}`X` is the submodule spanned by the images $`(\varphi i)_*[S^n]` of the
+standard generator of the homology of the sphere. -/
 theorem ker_singularHomologyMap_cellAttachmentIncl :
     LinearMap.ker (((singularHomologyFunctor (ModuleCat.{w} R) n).obj (ModuleCat.of R R)).map
         (cellAttachmentIncl φ)).hom =
@@ -217,8 +225,8 @@ theorem ker_singularHomologyMap_cellAttachmentIncl :
 
 /-! ### Homology in the dimension of the cells -/
 
-/-- The comparison morphism from `Hₙ₊₁(Y; N)` to the relative homology `Hₙ₊₁(Y, X; N)` of the
-cell attachment, read as the coproduct of one copy of `N` for each attached cell. -/
+/-- The comparison morphism from $`H_{n+1}(Y; N)` to the relative homology $`H_{n+1}(Y, X; N)` of
+the cell attachment, read as the coproduct of one copy of {lean}`N` for each attached cell. -/
 private def singularHomologyToSigma (N : ModuleCat.{w} R) :
     ((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj (cellAttachment φ) ⟶
       ∐ fun _ : ι ↦ N :=
@@ -227,8 +235,8 @@ private def singularHomologyToSigma (N : ModuleCat.{w} R) :
       (cellularChainGroupIso (univ : Set (cellAttachment φ)) N (n + 1) ≪≫
         Sigma.reindex (cellEquiv φ) (fun _ : ι ↦ N)).hom
 
-/-- If `Hₙ₊₁(X; N)` vanishes, the comparison morphism from `Hₙ₊₁(Y; N)` to the coproduct of one
-copy of `N` for each cell is a monomorphism. -/
+/-- If $`H_{n+1}(X; N)` vanishes, the comparison morphism from $`H_{n+1}(Y; N)` to the coproduct of
+one copy of {lean}`N` for each cell is a monomorphism. -/
 private lemma mono_singularHomologyToSigma (N : ModuleCat.{w} R)
     (h₁ : IsZero (((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj X)) :
     Mono (singularHomologyToSigma φ R N) := by
@@ -243,10 +251,11 @@ private lemma mono_singularHomologyToSigma (N : ModuleCat.{w} R)
   -- The two outer factors are isomorphisms.
   exact mono_comp' inferInstance (mono_comp' hmono inferInstance)
 
-/-- **Attaching `(n + 1)`-cells to a space without homology in degrees `n` and `n + 1`.** For
-every module `N` of coefficients, if `Hₙ₊₁(X; N)` and `Hₙ(X; N)` vanish, for instance if `X` is a
-point and `n ≥ 1`, then `Hₙ₊₁(Y; N)` is the coproduct of one copy of `N` for each attached cell.
-For `N = R` this says that `Hₙ₊₁(Y; R)` is free on the attached cells. -/
+/-- *Attaching $`(n + 1)`-cells to a space without homology in degrees {lean}`n` and $`n + 1`.* For
+every module {lean}`N` of coefficients, if $`H_{n+1}(X; N)` and $`H_n(X; N)` vanish, for instance if
+{lean}`X` is a point and $`n \ge 1`, then $`H_{n+1}(Y; N)` is the coproduct of one copy of {lean}`N`
+for each attached cell. For $`N = R` this says that $`H_{n+1}(Y; R)` is free on the attached cells.
+-/
 theorem nonempty_singularHomology_cellAttachment_iso_sigma (N : ModuleCat.{w} R)
     (h₁ : IsZero (((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj X))
     (h₀ : IsZero (((singularHomologyFunctor (ModuleCat.{w} R) n).obj N).obj X)) :
@@ -266,25 +275,25 @@ theorem nonempty_singularHomology_cellAttachment_iso_sigma (N : ModuleCat.{w} R)
   have : IsIso (singularHomologyToSigma φ R N) := isIso_of_mono_of_epi _
   exact ⟨asIso (singularHomologyToSigma φ R N)⟩
 
-/-- **Attaching `(n + 1)`-cells to a space without homology in degree `n + 1`.** For every module
-`N` of coefficients, if `Hₙ₊₁(X; N)` vanishes, then `Hₙ₊₁(Y; N)` embeds into the coproduct of one
-copy of `N` for each attached cell: its map to the relative homology `Hₙ₊₁(Y, X; N)`, which is
-that coproduct, is a monomorphism. -/
+/-- *Attaching $`(n + 1)`-cells to a space without homology in degree $`n + 1`.* For every module
+{lean}`N` of coefficients, if $`H_{n+1}(X; N)` vanishes, then $`H_{n+1}(Y; N)` embeds into the
+coproduct of one copy of {lean}`N` for each attached cell: its map to the relative homology
+$`H_{n+1}(Y, X; N)`, which is that coproduct, is a monomorphism. -/
 theorem exists_mono_singularHomology_cellAttachment_sigma (N : ModuleCat.{w} R)
     (h₁ : IsZero (((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj X)) :
     ∃ f : ((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj (cellAttachment φ) ⟶
       ∐ fun _ : ι ↦ N, Mono f :=
   ⟨_, mono_singularHomologyToSigma φ R N h₁⟩
 
-/-- The comparison morphism from `Hₙ₊₁(Y; N)` to the relative homology of the cell attachment,
-read as the module `ι →₀ N` of finitely supported families indexed by the attached cells. -/
+/-- The comparison morphism from $`H_{n+1}(Y; N)` to the relative homology of the cell attachment,
+read as the module {lean}`ι →₀ N` of finitely supported families indexed by the attached cells. -/
 private def singularHomologyToFinsupp (N : ModuleCat.{w} R) :
     ((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj (cellAttachment φ) →ₗ[R]
       (ι →₀ N) :=
   (ModuleCat.coprodLinearEquivFinsupp.{w, w, w} N ι).toLinearMap ∘ₗ
     (singularHomologyToSigma φ R N).hom
 
-/-- If `Hₙ₊₁(X; N)` vanishes, then `Hₙ₊₁(Y; N)` embeds linearly into `ι →₀ N`. -/
+/-- If $`H_{n+1}(X; N)` vanishes, then $`H_{n+1}(Y; N)` embeds linearly into {lean}`ι →₀ N`. -/
 private lemma injective_singularHomologyToFinsupp (N : ModuleCat.{w} R)
     (h₁ : IsZero (((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj X)) :
     Function.Injective (singularHomologyToFinsupp φ R N) := by
@@ -292,10 +301,10 @@ private lemma injective_singularHomologyToFinsupp (N : ModuleCat.{w} R)
   exact (ModuleCat.coprodLinearEquivFinsupp.{w, w, w} N ι).injective.comp
     ((ModuleCat.mono_iff_injective _).1 inferInstance)
 
-/-- **Attaching finitely many `(n + 1)`-cells to a space without homology in degree `n + 1`.**
-With coefficients in a Noetherian module `N`, for instance a Noetherian ring such as `ℤ` or a
-field, if `Hₙ₊₁(X; N)` vanishes, then `Hₙ₊₁(Y; N)` is a Noetherian `R`-module; in particular it
-is finitely generated, and so are all its submodules. -/
+/-- *Attaching finitely many $`(n + 1)`-cells to a space without homology in degree $`n + 1`.* With
+coefficients in a Noetherian module {lean}`N`, for instance a Noetherian ring such as $`\mathbb{Z}`
+or a field, if $`H_{n+1}(X; N)` vanishes, then $`H_{n+1}(Y; N)` is a Noetherian {lean}`R`-module; in
+particular it is finitely generated, and so are all its submodules. -/
 theorem isNoetherian_singularHomology_cellAttachment [Finite ι] (N : ModuleCat.{w} R)
     [IsNoetherian R N]
     (h₁ : IsZero (((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj X)) :
@@ -306,10 +315,12 @@ theorem isNoetherian_singularHomology_cellAttachment [Finite ι] (N : ModuleCat.
     ((Finsupp.linearEquivFunOnFinite R N ι).injective.comp
       (injective_singularHomologyToFinsupp φ R N h₁))
 
-/-- **Attaching `(n + 1)`-cells to a space without homology in degree `n + 1`.** With coefficients
-in a free module `N` over a ring `R` with the strong rank condition, for instance `R` itself for
-`R = ℤ` or a division ring, if `Hₙ₊₁(X; N)` vanishes, then the rank of `Hₙ₊₁(Y; N)` is at most
-the cardinality of the set of attached cells times the rank of `N`. -/
+/-- *Attaching $`(n + 1)`-cells to a space without homology in degree $`n + 1`.* With coefficients
+in a free module {lean}`N` over a ring {lean}`R` with the strong rank condition, for instance
+{lean}`R` itself for $`R = \mathbb{Z}` or a division ring, if $`H_{n+1}(X; N)` vanishes, then the
+rank of $`H_{n+1}(Y; N)` is at most the cardinality of the set of attached cells times the rank of
+{lean}`N`.
+-/
 theorem rank_singularHomology_cellAttachment_le [StrongRankCondition R] (N : ModuleCat.{w} R)
     [Module.Free R N]
     (h₁ : IsZero (((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj X)) :
@@ -318,10 +329,11 @@ theorem rank_singularHomology_cellAttachment_le [StrongRankCondition R] (N : Mod
   (LinearMap.rank_le_of_injective _ (injective_singularHomologyToFinsupp φ R N h₁)).trans_eq
     (rank_finsupp' R N ι)
 
-/-- **Attaching finitely many `(n + 1)`-cells to a space without homology in degree `n + 1`.**
-With coefficients in a finite free module `N` over a ring `R` with the strong rank condition, for
-instance `R` itself for `R = ℤ` or a division ring, if `Hₙ₊₁(X; N)` vanishes, then the `finrank`
-of `Hₙ₊₁(Y; N)` is at most the number of attached cells times the `finrank` of `N`. -/
+/-- *Attaching finitely many $`(n + 1)`-cells to a space without homology in degree $`n + 1`.* With
+coefficients in a finite free module {lean}`N` over a ring {lean}`R` with the strong rank condition,
+for instance {lean}`R` itself for $`R = \mathbb{Z}` or a division ring, if $`H_{n+1}(X; N)`
+vanishes, then the {name (full := Set.finrank)}`finrank` of $`H_{n+1}(Y; N)` is at most the number
+of attached cells times the {name (full := Set.finrank)}`finrank` of {lean}`N`. -/
 theorem finrank_singularHomology_cellAttachment_le [Finite ι] [StrongRankCondition R]
     (N : ModuleCat.{w} R) [Module.Free R N] [Module.Finite R N]
     (h₁ : IsZero (((singularHomologyFunctor (ModuleCat.{w} R) (n + 1)).obj N).obj X)) :

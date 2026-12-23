@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.SmoothPair.AlgebraicChart.StrictNormalCr
 public import TauCeti.AlgebraicGeometry.AffineSpace.RelativeNormalCrossings
 import TauCeti.AlgebraicGeometry.IdealSheaf.OfIdealTop
 
+set_option doc.verso true
+
 /-!
 # Relative transversality of the branches of an algebraic chart
 
@@ -19,7 +21,7 @@ specified components and all their intersections with the coordinate strata of a
 
 ## References
 
-* A. J. de Jong, *Smoothness, semi-stability and alterations*, Publ. Math. IHÉS 83 (1996), 2.4.
+* A. J. de Jong, _Smoothness, semi-stability and alterations_, Publ. Math. IHÉS 83 (1996), 2.4.
 -/
 
 public section
@@ -54,7 +56,7 @@ instance : Etale (Spec.map (CommRingCat.ofHom c.coord)) :=
   rw [comap_ofIdealSpec, Ideal.map_span, Set.image_singleton, c.boundaryCoord_def]
   simp only [CommRingCat.hom_ofHom, ofIdealSpec]
 
-/-- **The coordinate hyperplanes of a chart are relatively transverse over the ground field.** -/
+/-- *The coordinate hyperplanes of a chart are relatively transverse over the ground field.* -/
 theorem isRelativeTransverse_sncData :
     c.sncData.IsRelativeTransverse (Spec.map (CommRingCat.ofHom σ)) := by
   have h := (AffineSpace.isRelativeTransverse_modelSNCData K c.n c.r c.le).comap

@@ -9,37 +9,44 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.RegularLocalRing.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski tangent spaces of schemes
 
-For a point `x` of a scheme `X`, the Zariski cotangent space is
-`𝔪ₓ / 𝔪ₓ²`, where `𝔪ₓ` is the maximal ideal of the local ring `𝒪_{X,x}`. The Zariski tangent
-space is its dual over the residue field `κ(x)`.
+For a point $`x` of a scheme $`X`, the Zariski cotangent space is
+$`\mathfrak{m}_x / \mathfrak{m}_x^2`, where $`\mathfrak{m}_x` is the maximal ideal of the local ring
+$`\mathcal{O}_{X,x}`. The Zariski tangent space is its dual over the residue field $`\kappa(x)`.
 
-Mathlib supplies the local-ring cotangent space as `IsLocalRing.CotangentSpace`; this file gives
-it a scheme-level interface:
+Mathlib supplies the local-ring cotangent space as {name}`IsLocalRing.CotangentSpace`; this file
+gives it a scheme-level interface:
 
-* `ZariskiCotangentSpace X x` is `𝔪ₓ / 𝔪ₓ²` over `κ(x)`;
-* `ZariskiTangentSpace X x` is its `κ(x)`-linear dual;
+* {forward_lean (ns := TauCeti.AlgebraicGeometry)}`ZariskiCotangentSpace X x` is
+  $`\mathfrak{m}_x / \mathfrak{m}_x^2` over $`\kappa(x)`;
+* {forward_lean (ns := TauCeti.AlgebraicGeometry)}`ZariskiTangentSpace X x` is its
+  $`\kappa(x)`-linear dual;
 * Mathlib's existing instances make both spaces finite-dimensional when the stalk is Noetherian;
 * a point with Noetherian stalk is regular exactly when the dimension of the tangent space is the
   coheight of the point.
 
 The last statement combines Mathlib's cotangent-space criterion for regular local rings with its
-identification of the Krull dimension of `𝒪_{X,x}` and the coheight of `x`.
+identification of the Krull dimension of $`\mathcal{O}_{X,x}` and the coheight of $`x`.
 
-This is the tangent space of a scheme at a point, over the residue field there. For an affine
-group scheme the library also carries a Hopf-algebra description of the tangent space at the
-identity: `TauCeti.Bialgebra.CotangentSpace` in
-`TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent` is the augmentation ideal modulo its square,
-and `TauCeti.Algebra.AlgebraicGroup.Tangent.Basic` describes that tangent space by counit-valued
-derivations. The two interfaces are independent here; no comparison between them is made.
+This is the tangent space of a scheme at a point, over the residue field there. For an affine group
+scheme the library also carries a Hopf-algebra description of the tangent space at the identity:
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent")}`TauCeti.Bialgebra.CotangentSpace`
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent` is the augmentation ideal
+modulo its square, and {module -checked}`TauCeti.Algebra.AlgebraicGroup.Tangent.Basic` describes
+that tangent space by counit-valued derivations. The two interfaces are independent here; no
+comparison between them is made.
 
-This file does not construct `Pic⁰` or prove the comparison `T₀ Pic⁰ ≅ H¹(X, 𝒪_X)`. No
-formalization is vendored; the construction reuses Mathlib's
-`IsLocalRing.CotangentSpace`, `Module.Dual`, `IsRegularLocalRing.iff_finrank_cotangentSpace`, and
-`ringKrullDim_stalk_eq_coheight`.
+This file does not construct $`\operatorname{Pic}^0` or prove the comparison
+$`T_0 \operatorname{Pic}^0 \cong H^1(X, \mathcal{O}_X)`. No formalization is vendored; the
+construction reuses Mathlib's {name}`IsLocalRing.CotangentSpace`, {name}`Module.Dual`,
+{name}`IsRegularLocalRing.iff_finrank_cotangentSpace`, and
+{name (full := AlgebraicGeometry.ringKrullDim_stalk_eq_coheight)}`ringKrullDim_stalk_eq_coheight`.
 -/
 
 public section
@@ -54,13 +61,13 @@ universe u
 
 noncomputable section
 
-/-- The Zariski cotangent space `𝔪ₓ / 𝔪ₓ²` of a scheme `X` at a point `x`, as a vector space
-over the residue field `κ(x)`. -/
+/-- The Zariski cotangent space $`\mathfrak{m}_x / \mathfrak{m}_x^2` of a scheme {lean}`X` at a
+point {lean}`x`, as a vector space over the residue field $`\kappa(x)`. -/
 abbrev ZariskiCotangentSpace (X : Scheme.{u}) (x : X) : Type u :=
   IsLocalRing.CotangentSpace (X.presheaf.stalk x)
 
-/-- The Zariski tangent space of a scheme `X` at a point `x`: the dual over `κ(x)` of the
-cotangent space `𝔪ₓ / 𝔪ₓ²`. -/
+/-- The Zariski tangent space of a scheme {lean}`X` at a point {lean}`x`: the dual over $`\kappa(x)`
+of the cotangent space $`\mathfrak{m}_x / \mathfrak{m}_x^2`. -/
 abbrev ZariskiTangentSpace (X : Scheme.{u}) (x : X) : Type u :=
   Module.Dual (IsLocalRing.ResidueField (X.presheaf.stalk x))
     (ZariskiCotangentSpace X x)

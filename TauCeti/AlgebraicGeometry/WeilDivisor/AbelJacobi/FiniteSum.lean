@@ -8,22 +8,25 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Sum.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FiniteSum
 
+set_option doc.verso true
+
 /-!
 # Abel-Jacobi sums of finite effective divisors
 
 This file connects the formal finite effective divisor constructors from
-`TauCeti.AlgebraicGeometry.WeilDivisor.FiniteSum` with the divisor-level Abel-Jacobi sum from
-`TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Sum.Basic`.
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.FiniteSum` with the divisor-level Abel-Jacobi sum
+from {module}`TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Sum.Basic`.
 
 For an order system whose principal divisors have weighted degree zero and a weight-one base
-point `x₀`, the Abel-Jacobi sum of a finite effective divisor is the corresponding finite sum
+point $`x_0`, the Abel-Jacobi sum of a finite effective divisor is the corresponding finite sum
 of point Abel-Jacobi classes:
 
-`AJ(Σ nₓ[x]) = Σ nₓ • AJ(x)`.
+$`\operatorname{AJ}\left(\sum n_x [x]\right) = \sum n_x \cdot \operatorname{AJ}(x)`.
 
 The same statements are provided for finitely supported multiplicities, for a finite set with
 external multiplicity function, and for the coefficient-one divisor attached to a finite set. These
-are the formal divisor-class normal forms of the symmetric-power Abel maps `D ↦ 𝒪_X(D - d·x₀)`.
+are the formal divisor-class normal forms of the symmetric-power Abel maps
+$`D \mapsto \mathcal{O}_X(D - d\cdot x_0)`.
 
 No external mathematics is vendored; the proofs reuse Tau Ceti's finite divisor constructors and
 Abel-Jacobi homomorphism API.
@@ -43,7 +46,7 @@ namespace OrderSystem
 
 variable (S : OrderSystem X G)
 
-/-! ### Weighted finite effective divisors -/
+/-! ## Weighted finite effective divisors -/
 
 /-- The weighted Abel-Jacobi sum of a divisor from finitely supported natural multiplicities is
 the finite sum of the point Abel-Jacobi classes with those multiplicities. -/

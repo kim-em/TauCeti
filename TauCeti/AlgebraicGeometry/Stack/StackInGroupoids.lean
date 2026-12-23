@@ -13,32 +13,39 @@ public import TauCeti.AlgebraicGeometry.Stack.Basic
 public import TauCeti.CategoryTheory.FiberedCategory.Grothendieck
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stacks in groupoids over schemes
 
-A stack in groupoids over schemes is a `Cat`-valued pseudofunctor on schemes
-(a `SchPseudofunctor`) whose fibre categories are groupoids and which is a stack, in the sense of
-Mathlib's `Pseudofunctor.IsStack`, for the fppf topology (Stacks, Definitions 026F and 02ZI).
-Morphisms of stacks in groupoids are strong transformations of the underlying pseudofunctors.
+A stack in groupoids over schemes is a {name (full := CategoryTheory.Cat)}`Cat`-valued pseudofunctor
+on schemes (a
+{forward_lean (ns := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseEquiv)}`SchPseudofunctor`)
+whose fibre categories are groupoids and which is a stack, in the sense of Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.IsStack)}`Pseudofunctor.IsStack`, for the fppf topology
+(Stacks, Definitions 026F and 02ZI). Morphisms of stacks in groupoids are strong transformations of
+the underlying pseudofunctors.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.StackInGroupoids`: stacks in groupoids over schemes for the fppf
-  topology.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom`: morphisms of stacks in groupoids, the strong
-  transformations of the underlying pseudofunctors. Identities and composites are Mathlib's
-  `Pseudofunctor.StrongTrans.id` and `Pseudofunctor.StrongTrans.vcomp`.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.isGroupoid_obj`: every fibre is a groupoid, so by
-  `Pseudofunctor.isGroupoid_hom` the morphisms between two stacks in groupoids, with
-  modifications as morphisms, form a groupoid.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.isFiberedInGroupoids`: the Grothendieck construction
-  of a stack in groupoids is a category fibred in groupoids over schemes.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseEquiv`: a morphism whose component
-  on every scheme is an equivalence of fibre groupoids. It holds for identities, is closed under
-  composition, and satisfies two-out-of-three.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf`: the stack in setoids of an fppf sheaf of
-  sets, whose fibre over `T` is the discrete groupoid on its sections over `T` (Stacks,
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids`: stacks in groupoids over schemes for the
+  fppf topology.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom`: morphisms of stacks in groupoids, the
+  strong transformations of the underlying pseudofunctors. Identities and composites are Mathlib's
+  {name (full := CategoryTheory.Pseudofunctor.StrongTrans.id)}`Pseudofunctor.StrongTrans.id` and
+  {name (full := CategoryTheory.Pseudofunctor.StrongTrans.vcomp)}`Pseudofunctor.StrongTrans.vcomp`.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.isGroupoid_obj`: every fibre is a groupoid,
+  so by {name (full := CategoryTheory.Pseudofunctor.isGroupoid_hom)}`Pseudofunctor.isGroupoid_hom`
+  the morphisms between two stacks in groupoids, with modifications as morphisms, form a groupoid.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.isFiberedInGroupoids`: the Grothendieck
+  construction of a stack in groupoids is a category fibred in groupoids over schemes.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseEquiv`: a morphism whose
+  component on every scheme is an equivalence of fibre groupoids. It holds for identities, is closed
+  under composition, and satisfies two-out-of-three.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf`: the stack in setoids of an fppf
+  sheaf of sets, whose fibre over $`T` is the discrete groupoid on its sections over $`T` (Stacks,
   Lemma 0432).
 
 ## References
@@ -59,7 +66,7 @@ open _root_.AlgebraicGeometry
 
 universe u
 
-/-- A stack in groupoids over schemes: a `Cat`-valued pseudofunctor on schemes whose fibre
+/-- A stack in groupoids over schemes: a {name}`Cat`-valued pseudofunctor on schemes whose fibre
 categories are groupoids and which is a stack for the fppf topology (Stacks, Definitions 026F
 and 02ZI). -/
 @[stacks 02ZI]
@@ -80,17 +87,18 @@ abbrev Hom (X Y : StackInGroupoids.{u}) : Type (u + 1) :=
   Pseudofunctor.StrongTrans X.toSchPseudofunctor Y.toSchPseudofunctor
 
 /-- Every fibre of a stack in groupoids is a groupoid, also over a point of
-`LocallyDiscrete Scheme.{u}ᵒᵖ` not written as `.mk (op T)`. With `Pseudofunctor.isGroupoid_hom`,
-this makes the morphisms between two stacks in groupoids, with modifications as morphisms, a
-groupoid. -/
+{lean}`LocallyDiscrete Scheme.{u}ᵒᵖ` not written as {name}`LocallyDiscrete.mk` applied to
+$`\operatorname{op}(T)`. With {name}`Pseudofunctor.isGroupoid_hom`, this makes the morphisms between
+two stacks in groupoids, with modifications as morphisms, a groupoid. -/
 instance isGroupoid_obj (X : StackInGroupoids.{u}) (a : LocallyDiscrete Scheme.{u}ᵒᵖ) :
     IsGroupoid (X.toSchPseudofunctor.obj a) :=
   X.isGroupoid a.as.unop
 
-/-- The Grothendieck construction `∫ᶜ X` of a stack in groupoids `X`, with its projection to
-schemes, is a category fibred in groupoids (Stacks, Lemma 4.35.2 (003V)). This is not an instance:
-`inferInstance` already finds it through
-`CategoryTheory.Pseudofunctor.CoGrothendieck.isFiberedInGroupoids_forget` and `isGroupoid_obj`. -/
+/-- The Grothendieck construction $`\int^{c} X` of a stack in groupoids {lean}`X`, with its
+projection to schemes, is a category fibred in groupoids (Stacks, Lemma 4.35.2 (003V)). This is not
+an instance: {name}`inferInstance` already finds it through
+{name}`CategoryTheory.Pseudofunctor.CoGrothendieck.isFiberedInGroupoids_forget` and
+{name}`isGroupoid_obj`. -/
 theorem isFiberedInGroupoids (X : StackInGroupoids.{u}) :
     (Pseudofunctor.CoGrothendieck.forget X.toSchPseudofunctor).IsFiberedInGroupoids :=
   inferInstance
@@ -119,8 +127,8 @@ lemma IsFiberwiseEquiv.comp (hf : f.IsFiberwiseEquiv) (hg : g.IsFiberwiseEquiv) 
   have := hg T
   inferInstanceAs ((f.app (.mk (op T))).toFunctor ⋙ (g.app (.mk (op T))).toFunctor).IsEquivalence
 
-/-- If `g` and the composite `Pseudofunctor.StrongTrans.vcomp f g` are fiberwise equivalences,
-so is `f`. -/
+/-- If {lean}`g` and the composite {lean}`Pseudofunctor.StrongTrans.vcomp f g` are fiberwise
+equivalences, so is {lean}`f`. -/
 lemma IsFiberwiseEquiv.of_comp_right (hg : g.IsFiberwiseEquiv)
     (hfg : IsFiberwiseEquiv (Pseudofunctor.StrongTrans.vcomp f g)) : f.IsFiberwiseEquiv := fun T ↦
   have := hg T
@@ -128,8 +136,8 @@ lemma IsFiberwiseEquiv.of_comp_right (hg : g.IsFiberwiseEquiv)
     hfg T
   Functor.isEquivalence_of_comp_right _ (g.app (.mk (op T))).toFunctor
 
-/-- If `f` and the composite `Pseudofunctor.StrongTrans.vcomp f g` are fiberwise equivalences,
-so is `g`. -/
+/-- If {lean}`f` and the composite {lean}`Pseudofunctor.StrongTrans.vcomp f g` are fiberwise
+equivalences, so is {lean}`g`. -/
 lemma IsFiberwiseEquiv.of_comp_left (hf : f.IsFiberwiseEquiv)
     (hfg : IsFiberwiseEquiv (Pseudofunctor.StrongTrans.vcomp f g)) : g.IsFiberwiseEquiv := fun T ↦
   have := hf T
@@ -139,9 +147,9 @@ lemma IsFiberwiseEquiv.of_comp_left (hf : f.IsFiberwiseEquiv)
 
 end Hom
 
-/-- The stack in setoids of an fppf sheaf of sets `F` (Stacks, Lemma 0432): the discrete
-pseudofunctor `Pseudofunctor.ofPresheaf` of `F`, whose fibre over `T` is the discrete groupoid on
-`F(T)`. -/
+/-- The stack in setoids of an fppf sheaf of sets {lean}`F` (Stacks, Lemma 0432): the discrete
+pseudofunctor {name}`Pseudofunctor.ofPresheaf` of {lean}`F`, whose fibre over $`T` is the discrete
+groupoid on $`F(T)`. -/
 @[expose, stacks 0432]
 def ofSheaf (F : Sheaf Scheme.fppfTopology.{u} (Type u)) : StackInGroupoids.{u} where
   toSchPseudofunctor := Pseudofunctor.ofPresheaf.{u + 1} F.obj

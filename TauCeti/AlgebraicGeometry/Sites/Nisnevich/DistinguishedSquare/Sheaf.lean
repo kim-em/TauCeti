@@ -9,34 +9,39 @@ public import TauCeti.AlgebraicGeometry.Sites.Nisnevich.DistinguishedSquare
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Diagonal
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nisnevich sheaves on elementary distinguished squares
 
-Every sheaf of sets `F` for the Nisnevich topology sends an elementary distinguished square
-`U ×_X V → U, V → X` to a pullback square: the map `F(X) → F(U) ×_{F(U ×_X V)} F(V)` is bijective
-(Morel–Voevodsky, §3.1, the only-if direction of Proposition 1.4). This is the sheaf condition for
-the Nisnevich covering `{j, p}`, and needs no sheafification.
+Every sheaf of sets $`F` for the Nisnevich topology sends an elementary distinguished square
+$`U \times_X V \to U,\ V \to X` to a pullback square: the map
+$`F(X) \to F(U) \times_{F(U \times_X V)} F(V)` is bijective (Morel–Voevodsky, §3.1, the only-if
+direction of Proposition 1.4). This is the sheaf condition for the Nisnevich covering $`\{j, p\}`,
+and needs no sheafification.
 
-The only point beyond the definition of a sheaf is the compatibility of a section `b ∈ F(V)` with
-itself on `V ×_X V`. The scheme `V ×_X V` is covered by the diagonal `V ⟶ V ×_X V`, an open
-immersion because `p` is étale, and by its open part over `U`
-(`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isNisnevichCovering_diagonal`):
-over the reduced closed complement `Z` of `U`, the base change of `p` is an isomorphism, so
-`V ×_X V` restricted to `Z` lies in the diagonal. The two pullbacks of `b` agree on the diagonal
-trivially, and on the part over `U` both are the pullback of the section `a ∈ F(U)` that agrees
-with `b` on `U ×_X V`.
+The only point beyond the definition of a sheaf is the compatibility of a section $`b \in F(V)` with
+itself on $`V \times_X V`. The scheme $`V \times_X V` is covered by the diagonal
+$`V \longrightarrow V \times_X V`, an open immersion because $`p` is étale, and by its open part
+over $`U`
+({forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isNisnevichCovering_diagonal`):
+over the reduced closed complement $`Z` of $`U`, the base change of $`p` is an isomorphism, so
+$`V \times_X V` restricted to $`Z` lies in the diagonal. The two pullbacks of $`b` agree on the
+diagonal trivially, and on the part over $`U` both are the pullback of the section $`a \in F(U)`
+that agrees with $`b` on $`U \times_X V`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isNisnevichCovering_diagonal`:
-  the diagonal of `p` and the base change of `j` to `V ×_X V` form a Nisnevich covering.
-* `TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isPullback_of_isSheaf`:
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isNisnevichCovering_diagonal`:
+  the diagonal of $`p` and the base change of $`j` to $`V \times_X V` form a Nisnevich covering.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isPullback_of_isSheaf`:
   a Nisnevich sheaf of sets sends an elementary distinguished square to a pullback square.
 
 ## References
 
-* F. Morel and V. Voevodsky, *𝔸¹-homotopy theory of schemes*, Publ. Math. IHÉS 90 (1999),
+* F. Morel and V. Voevodsky, _𝔸¹-homotopy theory of schemes_, Publ. Math. IHÉS 90 (1999),
   §3.1, Proposition 1.4.
 -/
 
@@ -54,8 +59,9 @@ namespace ElementaryDistinguishedSquare
 
 variable {X : AlgebraicGeometry.Scheme.{u}} (Q : ElementaryDistinguishedSquare X)
 
-/-- The two morphisms covering `V ×_X V`, indexed by `Bool`: the diagonal of `p`
-(`true`) and the base change of `j` along `V ×_X V ⟶ X` (`false`). -/
+/-- The two morphisms covering $`V \times_X V`, indexed by {name}`Bool`: the diagonal of {name}`p`
+({name}`true`) and the base change of {name}`j` along $`V \times_X V \longrightarrow X`
+({name}`false`). -/
 noncomputable abbrev diagonalArrows : ∀ b : Bool,
     (Bool.rec (Limits.pullback (Limits.pullback.fst Q.p Q.p ≫ Q.p) Q.j) Q.V b :
       AlgebraicGeometry.Scheme.{u}) ⟶ Limits.pullback Q.p Q.p :=
@@ -63,14 +69,15 @@ noncomputable abbrev diagonalArrows : ∀ b : Bool,
       Q.V b : AlgebraicGeometry.Scheme.{u}) ⟶ Limits.pullback Q.p Q.p)
     (Limits.pullback.fst _ _) (Limits.pullback.diagonal Q.p)
 
-/-- Both morphisms covering `V ×_X V` are open immersions: the diagonal because `p` is étale,
-and the base change of the open immersion `j`. -/
+/-- Both morphisms covering $`V \times_X V` are open immersions: the diagonal because {name}`p` is
+étale, and the base change of the open immersion {name}`j`. -/
 instance isOpenImmersion_diagonalArrows (c : Bool) : IsOpenImmersion (Q.diagonalArrows c) := by
   cases c <;> dsimp <;> infer_instance
 
-/-- **The diagonal of `p` and the part of `V ×_X V` over `U` cover `V ×_X V`**: both are open
-immersions, and every point of `V ×_X V` over the reduced closed complement of `U` lies in the
-diagonal, since the base change of `p` to that complement is an isomorphism. -/
+/-- *The diagonal of {name}`p` and the part of $`V \times_X V` over {name}`U` cover
+$`V \times_X V`*: both are open immersions, and every point of $`V \times_X V` over the reduced
+closed complement of {name}`U` lies in the diagonal, since the base change of {name}`p` to that
+complement is an isomorphism. -/
 theorem isNisnevichCovering_diagonal : IsNisnevichCovering Q.diagonalArrows := by
   apply isNisnevichCovering_of_zariski
   rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
@@ -95,8 +102,8 @@ theorem isNisnevichCovering_diagonal : IsNisnevichCovering Q.diagonalArrows := b
 variable {F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type v} (hF : Presieve.IsSheaf nisnevichTopology F)
 include hF
 
-/-- A Nisnevich sheaf is separated for the covering `{j, p}`: sections over `X` agreeing on `U` and
-on `V` are equal. -/
+/-- A Nisnevich sheaf is separated for the covering $`\{j, p\}`: sections over {lean}`X` agreeing on
+{name}`U` and on {name}`V` are equal. -/
 theorem ext_of_isSheaf {s t : F.obj (op X)} (hj : F.map Q.j.op s = F.map Q.j.op t)
     (hp : F.map Q.p.op s = F.map Q.p.op t) : s = t := by
   refine ((Presieve.isSheafFor_iff_generate _).2
@@ -106,8 +113,9 @@ theorem ext_of_isSheaf {s t : F.obj (op X)} (hj : F.map Q.j.op s = F.map Q.j.op 
   · exact hp
   · exact hj
 
-/-- A section `b` of a Nisnevich sheaf over `V` that agrees on `U ×_X V` with a section over `U`
-has equal pullbacks along the two projections `V ×_X V ⟶ V`. -/
+/-- A section {lean}`b` of a Nisnevich sheaf over {name}`V` that agrees on $`U \times_X V` with a
+section over {name}`U` has equal pullbacks along the two projections
+$`V \times_X V \longrightarrow V`. -/
 theorem map_fst_eq_map_snd_of_isSheaf {a : F.obj (op Q.U)} {b : F.obj (op Q.V)}
     (hab : F.map (Limits.pullback.fst Q.j Q.p).op a = F.map (Limits.pullback.snd Q.j Q.p).op b) :
     F.map (Limits.pullback.fst Q.p Q.p).op b = F.map (Limits.pullback.snd Q.p Q.p).op b := by
@@ -138,10 +146,10 @@ theorem map_fst_eq_map_snd_of_isSheaf {a : F.obj (op Q.U)} {b : F.obj (op Q.V)}
     rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp, ← op_comp,
       Limits.pullback.diagonal_fst, Limits.pullback.diagonal_snd]
 
-/-- **Nisnevich sheaves on elementary distinguished squares** (Morel–Voevodsky, §3.1, the
-only-if direction of Proposition 1.4): a sheaf of sets `F` for the Nisnevich topology sends an
+/-- *Nisnevich sheaves on elementary distinguished squares* (Morel–Voevodsky, §3.1, the
+only-if direction of Proposition 1.4): a sheaf of sets {lean}`F` for the Nisnevich topology sends an
 elementary distinguished square to a pullback square, so
-`F(X) → F(U) ×_{F(U ×_X V)} F(V)` is bijective. -/
+$`F(X) \to F(U) \times_{F(U \times_X V)} F(V)` is bijective. -/
 theorem isPullback_of_isSheaf :
     IsPullback (F.map Q.j.op) (F.map Q.p.op) (F.map (Limits.pullback.fst Q.j Q.p).op)
       (F.map (Limits.pullback.snd Q.j Q.p).op) := by

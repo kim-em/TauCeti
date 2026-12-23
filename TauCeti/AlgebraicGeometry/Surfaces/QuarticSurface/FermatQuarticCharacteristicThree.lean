@@ -8,15 +8,18 @@ module
 public import Mathlib.Algebra.CharP.Defs
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.Basic
 
+set_option doc.verso true
+
 /-!
 # The Fermat quartic in characteristic three
 
-The Fermat quartic is the power sum `MvPolynomial.psum (Fin 4) R 4`, which is
-homogeneous of degree four by `TauCeti.isHomogeneous_psum`. Using
-`TauCeti.pderiv_psum`, we show that in characteristic three the evaluated partial
-derivatives of the quartic power sum are the coordinate cubes for any finite variable
-type. Over a reduced coefficient semiring, they do not vanish simultaneously at a nonzero
-vector. Taking the variable type to be `Fin 4` gives the Fermat quartic case.
+The Fermat quartic is the power sum {name}`MvPolynomial.psum` over the variable type {lean}`Fin 4`
+with coefficients in $`R` and exponent $`4`, which is homogeneous of degree four by
+{name}`TauCeti.isHomogeneous_psum`. Using {name}`TauCeti.pderiv_psum`, we show that in
+characteristic three the evaluated partial derivatives of the quartic power sum are the coordinate
+cubes for any finite variable type. Over a reduced coefficient semiring, they do not vanish
+simultaneously at a nonzero vector. Taking the variable type to be {lean}`Fin 4` gives the Fermat
+quartic case.
 -/
 
 public section
@@ -25,8 +28,8 @@ open MvPolynomial
 
 namespace TauCeti
 
-/-- In characteristic three, the `i`-th partial derivative of the quartic power sum
-evaluates to `v i ^ 3`. -/
+/-- In characteristic three, the {lean}`i`-th partial derivative of the quartic power sum
+evaluates to {lean}`v i ^ 3`. -/
 @[simp↓]
 theorem eval_pderiv_psum_four_of_char_three {σ R : Type*} [Fintype σ]
     [CommSemiring R] [CharP R 3] (v : σ → R) (i : σ) :

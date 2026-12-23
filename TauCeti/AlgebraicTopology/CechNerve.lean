@@ -10,46 +10,61 @@ public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 
 import TauCeti.Data.Fin.SuccAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies between maps of Čech nerves, and maps into a Čech nerve
 
-Let `F G : f ⟶ g` be two morphisms of arrows with the same component `F.right = G.right` on the
-targets. The induced maps of Čech nerves `Arrow.mapCechNerve F` and `Arrow.mapCechNerve G` are
-simplicially homotopic. In degree `n` the `i`-th component of the homotopy
-`f.cechNerve _⦋n⦌ ⟶ g.cechNerve _⦋n + 1⦌` repeats the `i`-th factor of the wide pullback and
-applies `F.left` to the factors in positions `≤ i` and `G.left` to the others.
+Let $`F G : f \longrightarrow g` be two morphisms of arrows with the same component
+{lean}`∀ {C : Type} [CategoryTheory.Category.{0} C] {f g : CategoryTheory.Arrow C} (F G : f ⟶ g), F.right = G.right`
+on the targets. The induced maps of Čech nerves
+{name (full := CategoryTheory.Arrow.mapCechNerve)}`Arrow.mapCechNerve` $`F` and
+{name (full := CategoryTheory.Arrow.mapCechNerve)}`Arrow.mapCechNerve` $`G` are simplicially
+homotopic. In degree $`n` the $`i`-th component of the homotopy
+$`\operatorname{cechNerve}(f)_{[n]} \longrightarrow \operatorname{cechNerve}(g)_{[n+1]}` repeats the
+$`i`-th factor of the wide pullback and applies $`F_{\mathrm{left}}` to the factors in positions
+$`\le i` and $`G_{\mathrm{left}}` to the others.
 
 Applied to the Čech nerve of a family of objects over a terminal object, this says that the map
-induced on Čech nerves by a refinement of covers does not depend on the chosen refinement map, up
-to homotopy. This is the input for `TauCeti.CategoryTheory.cechComplexMapHomotopy`, which shows
-that the maps induced on Čech complexes by two refinement maps are homotopic.
+induced on Čech nerves by a refinement of covers does not depend on the chosen refinement map, up to
+homotopy. This is the input for
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Basic")}`TauCeti.CategoryTheory.cechComplexMapHomotopy`,
+which shows that the maps induced on Čech complexes by two refinement maps are homotopic.
 
-The simplices of `cechNerveTerminalFrom U`, the Čech nerve of `U ⟶ ⊤_ C` with `⦋n⦌ ↦ Uⁿ⁺¹`, are
-determined by their vertices, and every family of vertices is the family of vertices of a simplex
-(`CategoryTheory.cechNerveTerminalFrom.hom_ext` and `CategoryTheory.cechNerveTerminalFrom.lift`).
+The simplices of $`\operatorname{cechNerveTerminalFrom}(U)`, the Čech nerve of
+$`U \longrightarrow \top_C` with $`[n] \mapsto U^{n+1}`, are determined by their vertices, and every
+family of vertices is the family of vertices of a simplex
+({forward}`CategoryTheory.cechNerveTerminalFrom.hom_ext` and
+{forward}`CategoryTheory.cechNerveTerminalFrom.lift`).
 
-For an object `T`, the morphisms from `T` into the Čech nerve of `f` form an augmented simplicial
-set over the morphisms `T ⟶ f.right` which lift along `f.hom`. It has an extra degeneracy, which
-inserts a chosen lift of the base as a new first factor; this is Mathlib's extra degeneracy of the
-Čech nerve of a split epimorphism, `Arrow.AugmentedCechNerve.extraDegeneracy`, with the section
-chosen separately over each morphism. For the map from the disjoint union of a family of open sets
-and `T` a topological simplex, it shows that the rows of the Čech--singular double complex resolve
-the singular chains subordinate to the family.
+For an object $`T`, the morphisms from $`T` into the Čech nerve of $`f` form an augmented simplicial
+set over the morphisms
+{lean}`∀ {C : Type} [CategoryTheory.Category.{0} C] (f : CategoryTheory.Arrow C) (T : C), T ⟶ f.right`
+which lift along the underlying morphism of $`f`. It has an extra degeneracy, which inserts a chosen
+lift of the base as a new first factor; this is Mathlib's extra degeneracy of the Čech nerve of a
+split epimorphism,
+{name (full := CategoryTheory.Arrow.AugmentedCechNerve.extraDegeneracy)}`Arrow.AugmentedCechNerve.extraDegeneracy`,
+with the section chosen separately over each morphism. For the map from the disjoint union of a
+family of open sets and $`T` a topological simplex, it shows that the rows of the Čech--singular
+double complex resolve the singular chains subordinate to the family.
 
 ## Main definitions
 
-* `CategoryTheory.Arrow.mapCechNerveHomotopy`: the simplicial homotopy between
-  `Arrow.mapCechNerve F` and `Arrow.mapCechNerve G` for `F.right = G.right`.
-* `CategoryTheory.Arrow.augmentedCechNerveMapsFrom`: the morphisms from `T` into the Čech nerve,
-  augmented over the morphisms which lift along `f.hom`.
-* `CategoryTheory.Arrow.AugmentedCechNerveMapsFrom.extraDegeneracy`: its extra degeneracy.
-* `CategoryTheory.cechNerveTerminalFrom.lift`: the simplex of `cechNerveTerminalFrom U` with given
-  vertices.
+* {forward}`CategoryTheory.Arrow.mapCechNerveHomotopy`: the simplicial homotopy between
+  {name (full := CategoryTheory.Arrow.mapCechNerve)}`Arrow.mapCechNerve` $`F` and
+  {name (full := CategoryTheory.Arrow.mapCechNerve)}`Arrow.mapCechNerve` $`G` for
+  {lean}`∀ {C : Type} [CategoryTheory.Category.{0} C] {f g : CategoryTheory.Arrow C} (F G : f ⟶ g), F.right = G.right`.
+* {forward}`CategoryTheory.Arrow.augmentedCechNerveMapsFrom`: the morphisms from $`T` into the Čech
+  nerve, augmented over the morphisms which lift along the underlying morphism of $`f`.
+* {forward}`CategoryTheory.Arrow.AugmentedCechNerveMapsFrom.extraDegeneracy`: its extra degeneracy.
+* {forward}`CategoryTheory.cechNerveTerminalFrom.lift`: the simplex of
+  $`\operatorname{cechNerveTerminalFrom}(U)` with given vertices.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977,
+* R. Hartshorne, _Algebraic Geometry_, Graduate Texts in Mathematics 52, Springer, 1977,
   Exercise III.4.4, for the independence of the map induced on Čech cohomology by a refinement
   from the refinement map.
 -/
@@ -68,9 +83,10 @@ variable {C : Type u} [Category.{v} C] {f g : Arrow C}
   [∀ n : ℕ, HasWidePullback f.right (fun _ : Fin (n + 1) ↦ f.left) fun _ ↦ f.hom]
   [∀ n : ℕ, HasWidePullback g.right (fun _ : Fin (n + 1) ↦ g.left) fun _ ↦ g.hom]
 
-/-- The `i`-th component `f.cechNerve _⦋n⦌ ⟶ g.cechNerve _⦋n + 1⦌` of the homotopy between
-`mapCechNerve F` and `mapCechNerve G`: its `j`-th factor is the `i.predAbove j`-th factor of the
-source followed by `F.left` if `j ≤ i` and by `G.left` otherwise. -/
+/-- The {lean}`i`-th component {lean}`f.cechNerve _⦋n⦌ ⟶ g.cechNerve _⦋n + 1⦌` of the homotopy
+between {lean}`mapCechNerve F` and {lean}`mapCechNerve G`: its $`j`-th factor is the
+{name}`Fin.predAbove` of $`i` and $`j`-th factor of the source followed by {lean}`F.left` if
+$`j \le i` and by {lean}`G.left` otherwise. -/
 private noncomputable def mapCechNerveHomotopyApp (F G : f ⟶ g) (h : F.right = G.right) {n : ℕ}
     (i : Fin (n + 1)) : f.cechNerve _⦋n⦌ ⟶ g.cechNerve _⦋n + 1⦌ :=
   WidePullback.lift (WidePullback.base _ ≫ F.right)
@@ -91,8 +107,10 @@ private theorem mapCechNerveHomotopyApp_base {n : ℕ} (i : Fin (n + 1)) :
   WidePullback.lift_base _ _ _ _
 
 omit [∀ n : ℕ, HasWidePullback g.right (fun _ : Fin (n + 1) ↦ g.left) fun _ ↦ g.hom] in
-/-- Two composites `π a ≫ (if p then F.left else G.left)` out of a wide pullback agree when the
-factors `a`, `b` and the conditions `p`, `q` do. -/
+/-- Two composites
+{lean}`WidePullback.π (fun _ : Fin (n + 1) ↦ f.hom) a ≫ (if p then F.left else G.left)` out of a
+wide pullback agree when the factors {lean}`a`, {lean}`b` and the conditions {lean}`p`, {lean}`q`
+do. -/
 private theorem π_comp_ite_congr {n : ℕ} {a b : Fin (n + 1)} {p q : Prop} [Decidable p]
     [Decidable q] (hab : a = b) (hpq : p ↔ q) :
     (WidePullback.π (fun _ : Fin (n + 1) ↦ f.hom) a ≫ if p then F.left else G.left) =
@@ -116,8 +134,8 @@ local macro "cech_nerve_homotopy_ext" : tactic => `(tactic| (
       split_ifs at * <;> omega
   · simp [SimplicialObject.δ, SimplicialObject.σ]))
 
-/-- **Morphisms of arrows with the same target component induce homotopic maps of Čech
-nerves.** If `F.right = G.right`, then `Arrow.mapCechNerve F` and `Arrow.mapCechNerve G` are
+/-- *Morphisms of arrows with the same target component induce homotopic maps of Čech nerves.* If
+{lean}`F.right = G.right`, then {lean}`Arrow.mapCechNerve F` and {lean}`Arrow.mapCechNerve G` are
 simplicially homotopic. -/
 noncomputable def mapCechNerveHomotopy :
     SimplicialObject.Homotopy (mapCechNerve F) (mapCechNerve G) where
@@ -138,16 +156,16 @@ noncomputable def mapCechNerveHomotopy :
   h_comp_σ_castSucc_of_le i j hij := by cech_nerve_homotopy_ext
   h_comp_σ_succ_of_lt i j hji := by cech_nerve_homotopy_ext
 
-/-- The `j`-th factor of the `i`-th component of `mapCechNerveHomotopy F G h` is the
-`i.predAbove j`-th factor of the source followed by `F.left` if `j ≤ i` and by `G.left`
-otherwise. -/
+/-- The {lean}`j`-th factor of the {lean}`i`-th component of {lean}`mapCechNerveHomotopy F G h` is
+the {lean}`i.predAbove j`-th factor of the source followed by {lean}`F.left` if $`j \le i` and by
+{lean}`G.left` otherwise. -/
 @[reassoc (attr := simp)]
 theorem mapCechNerveHomotopy_h_π {n : ℕ} (i : Fin (n + 1)) (j : Fin (n + 2)) :
     (mapCechNerveHomotopy F G h).h i ≫ WidePullback.π _ j =
       WidePullback.π _ (i.predAbove j) ≫ if j ≤ i.castSucc then F.left else G.left :=
   mapCechNerveHomotopyApp_π F G h i j
 
-/-- Every component of `mapCechNerveHomotopy F G h` lies over `F.right = G.right`. -/
+/-- Every component of {lean}`mapCechNerveHomotopy F G h` lies over {lean}`F.right = G.right`. -/
 @[reassoc (attr := simp)]
 theorem mapCechNerveHomotopy_h_base {n : ℕ} (i : Fin (n + 1)) :
     (mapCechNerveHomotopy F G h).h i ≫ WidePullback.base _ = WidePullback.base _ ≫ F.right :=
@@ -160,9 +178,9 @@ namespace CategoryTheory.Arrow
 variable {C : Type u} [Category.{v} C] (f : Arrow C)
   [∀ n : ℕ, HasWidePullback f.right (fun _ : Fin (n + 1) ↦ f.left) fun _ ↦ f.hom]
 
-/-- The morphisms from `T` into the Čech nerve of `f`, augmented over the morphisms
-`T ⟶ f.right` which lift along `f.hom`. The augmentation composes with the projection
-`WidePullback.base`. -/
+/-- The morphisms from {lean}`T` into the Čech nerve of {lean}`f`, augmented over the morphisms
+{lean}`T ⟶ f.right` which lift along {lean}`f.hom`. The augmentation composes with the projection
+{name}`WidePullback.base`. -/
 @[expose] noncomputable def augmentedCechNerveMapsFrom (T : C) :
     SimplicialObject.Augmented (Type v) where
   left := f.cechNerve ⋙ coyoneda.obj (op T)
@@ -182,9 +200,12 @@ theorem augmentedCechNerveMapsFrom_left_map (T : C) {n m : SimplexCategoryᵒᵖ
 
 /-- The augmentation sends a map into the Čech nerve to its composite with the base.
 
-The source and target of `ConcreteCategory.hom` are given explicitly, as `left.obj n` and
-`right`, so that the left-hand side is in simp normal form: elaborated directly they would be
-`(𝟭 _).obj left` and `(const.obj right).obj n`, which simp rewrites first. -/
+The source and target of {name}`ConcreteCategory.hom` are given explicitly, as
+{lean}`(f.augmentedCechNerveMapsFrom T).left.obj n` and {name}`right`, so that the left-hand side is
+in simp normal form: elaborated directly they would be
+{lean}`(𝟭 _).obj (f.augmentedCechNerveMapsFrom T).left` and
+{lean}`((Functor.const _).obj (f.augmentedCechNerveMapsFrom T).right).obj n`, which simp rewrites
+first. -/
 @[simp]
 theorem augmentedCechNerveMapsFrom_hom_app_coe (T : C) (n : SimplexCategoryᵒᵖ)
     (σ : T ⟶ f.cechNerve.obj n) :
@@ -198,7 +219,7 @@ namespace AugmentedCechNerveMapsFrom
 variable {f} {T : C}
 
 omit [∀ n : ℕ, HasWidePullback f.right (fun _ : Fin (n + 1) ↦ f.left) fun _ ↦ f.hom] in
-/-- A chosen lift along `f.hom` of a morphism which admits one. -/
+/-- A chosen lift along {lean}`f.hom` of a morphism which admits one. -/
 private noncomputable def lift (g : {g : T ⟶ f.right // ∃ l : T ⟶ f.left, l ≫ f.hom = g}) :
     T ⟶ f.left :=
   g.property.choose
@@ -209,13 +230,13 @@ private theorem lift_comp (g : {g : T ⟶ f.right // ∃ l : T ⟶ f.left, l ≫
     lift g ≫ f.hom = g.val :=
   g.property.choose_spec
 
-/-- The section of the augmentation in degree `0`: a liftable morphism goes to its chosen lift. -/
+/-- The section of the augmentation in degree $`0`: a liftable morphism goes to its chosen lift. -/
 private noncomputable def sectionFun (g : {g : T ⟶ f.right // ∃ l : T ⟶ f.left, l ≫ f.hom = g}) :
     T ⟶ f.cechNerve _⦋0⦌ :=
   WidePullback.lift g.val (fun _ ↦ lift g) (by simp)
 
 /-- The extra degeneracy on maps into the Čech nerve: it inserts the chosen lift of the base
-as the new `0`-th factor. -/
+as the new $`0`-th factor. -/
 private noncomputable def sFun {n : ℕ} (σ : T ⟶ f.cechNerve _⦋n⦌) : T ⟶ f.cechNerve _⦋n + 1⦌ :=
   WidePullback.lift (σ ≫ WidePullback.base _)
     (Fin.cases (lift ⟨σ ≫ WidePullback.base _, σ ≫ WidePullback.π _ 0, by simp⟩)
@@ -282,7 +303,7 @@ private theorem sFun_comp_σ_succ {n : ℕ} (i : Fin (n + 1)) (σ : T ⟶ f.cech
 end AugmentedCechNerveMapsFrom
 
 open AugmentedCechNerveMapsFrom in
-/-- **Maps into a Čech nerve over liftable maps have an extra degeneracy.** -/
+/-- *Maps into a Čech nerve over liftable maps have an extra degeneracy.* -/
 noncomputable def AugmentedCechNerveMapsFrom.extraDegeneracy (T : C) :
     SimplicialObject.Augmented.ExtraDegeneracy (f.augmentedCechNerveMapsFrom T) where
   s' := ↾sectionFun
@@ -312,14 +333,16 @@ namespace CategoryTheory.cechNerveTerminalFrom
 
 variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] (U : C)
 
-/-- The `i`-th vertex of a simplex of `cechNerveTerminalFrom U` is its `i`-th factor. -/
+/-- The {lean}`i`-th vertex of a simplex of {lean}`cechNerveTerminalFrom U` is its {lean}`i`-th
+factor. -/
 @[simp]
 theorem map_const_π {m : ℕ} (i : Fin (⦋m⦌.len + 1)) :
     (cechNerveTerminalFrom U).map (SimplexCategory.const ⦋0⦌ ⦋m⦌ i).op ≫
       Pi.π (fun _ : Fin (⦋0⦌.len + 1) ↦ U) 0 = Pi.π (fun _ : Fin (⦋m⦌.len + 1) ↦ U) i := by
   simp [cechNerveTerminalFrom]
 
-/-- Two morphisms into `(cechNerveTerminalFrom U) _⦋m⦌` agree if they have the same vertices. -/
+/-- Two morphisms into {lean}`(cechNerveTerminalFrom U) _⦋m⦌` agree if they have the same vertices.
+-/
 theorem hom_ext {Z : C} {m : ℕ} {a b : Z ⟶ (cechNerveTerminalFrom U) _⦋m⦌}
     (h : ∀ i, a ≫ (cechNerveTerminalFrom U).map (SimplexCategory.const ⦋0⦌ ⦋m⦌ i).op =
       b ≫ (cechNerveTerminalFrom U).map (SimplexCategory.const ⦋0⦌ ⦋m⦌ i).op) : a = b :=
@@ -330,12 +353,12 @@ theorem hom_ext {Z : C} {m : ℕ} {a b : Z ⟶ (cechNerveTerminalFrom U) _⦋m�
     exact (congrArg (a ≫ ·) e.symm).trans <| (Category.assoc _ _ _).symm.trans <|
       (congrArg (· ≫ _) (h i)).trans <| (Category.assoc _ _ _).trans (congrArg (b ≫ ·) e)
 
-/-- The morphism into `(cechNerveTerminalFrom U) _⦋m⦌` with prescribed vertices `a i`. -/
+/-- The morphism into {lean}`(cechNerveTerminalFrom U) _⦋m⦌` with prescribed vertices $`a(i)`. -/
 noncomputable def lift {Z : C} {m : ℕ} (a : Fin (m + 1) → (Z ⟶ (cechNerveTerminalFrom U) _⦋0⦌)) :
     Z ⟶ (cechNerveTerminalFrom U) _⦋m⦌ :=
   Pi.lift fun i ↦ a i ≫ Pi.π (fun _ : Fin 1 ↦ U) 0
 
-/-- The `i`-th vertex of `lift U a` is `a i`. -/
+/-- The {lean}`i`-th vertex of {lean}`lift U a` is {lean}`a i`. -/
 @[reassoc (attr := simp)]
 theorem lift_map_const {Z : C} {m : ℕ} (a : Fin (m + 1) → (Z ⟶ (cechNerveTerminalFrom U) _⦋0⦌))
     (i : Fin (m + 1)) :

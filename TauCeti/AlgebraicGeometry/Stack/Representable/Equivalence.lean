@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Stack.Representable
 public import TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct.RightEquiv
 
+set_option doc.verso true
+
 /-!
 # Representability under equivalence of the source
 

@@ -22,15 +22,15 @@ Let $`S` be a scheme and $`\Lambda` a ring. This file studies sheaves of $`\Lamb
 small étale site of $`S` through their stalks at geometric points, and defines finite lisse sheaves.
 
 A geometric point $`s : \operatorname{Spec} \Omega \longrightarrow S`, with $`\Omega` a separably
-closed field, is a point {forward_lean}`AlgebraicGeometry.Scheme.pointSmallEtale s` of the small étale site
-(Mathlib). Its fibre functor on sheaves of $`\Lambda`-modules is the stalk functor
+closed field, is a point {forward_lean}`AlgebraicGeometry.Scheme.pointSmallEtale s` of the small
+étale site (Mathlib). Its fibre functor on sheaves of $`\Lambda`-modules is the stalk functor
 {forward_lean}`TauCeti.AlgebraicGeometry.Scheme.etaleStalk Λ s`, with values in
-$`\Lambda`-modules. Its underlying set is the stalk of the underlying sheaf of sets. The stalk functor is exact, and the stalks at a
-family of geometric points meeting every point of $`S` are jointly conservative, because the
-corresponding points of the étale site form a conservative family (Mathlib's
-{name}`AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`). Hence exactness of a sequence of
-étale sheaves of modules can be tested on stalks. For a morphism of schemes
-$`f : X \longrightarrow Y`, the inverse image functor
+$`\Lambda`-modules. Its underlying set is the stalk of the underlying sheaf of sets. The stalk
+functor is exact, and the stalks at a family of geometric points meeting every point of $`S` are
+jointly conservative, because the corresponding points of the étale site form a conservative
+family (Mathlib's {name}`AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`). Hence
+exactness of a sequence of étale sheaves of modules can be tested on stalks. For a morphism of
+schemes $`f : X \longrightarrow Y`, the inverse image functor
 {name}`AlgebraicGeometry.Scheme.Hom.smallEtalePullback` of f with values in {name}`ModuleCat` Λ (in
 universe u) commutes with
 {forward (full := TauCeti.AlgebraicGeometry.Scheme.etaleStalk)}`etaleStalk` up to natural
@@ -192,8 +192,8 @@ namespace AlgebraicGeometry.Scheme.Hom
 open TauCeti.AlgebraicGeometry.Scheme
 
 /-- At a geometric point $`s : \operatorname{Spec} \Omega \longrightarrow X`, the stalk of
-{lean}`(f.smallEtalePullback (ModuleCat.{u} Λ)).obj (F : Sheaf (smallEtaleTopology Y) _)` as a
-{lean}`Λ`-module identifies naturally with the stalk of $`F` at $`s \gg f`. -/
+the image of a sheaf $`F` under {lean}`f.smallEtalePullback (ModuleCat.{u} Λ)`, as a
+{lean}`Λ`-module, identifies naturally with the stalk of $`F` at $`s \gg f`. -/
 noncomputable abbrev smallEtalePullbackCompEtaleStalkIso {X Y : Scheme.{u}} (f : X ⟶ Y)
     (Λ : Type u) [Ring Λ] {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ X) :
     f.smallEtalePullback (ModuleCat.{u} Λ) ⋙ etaleStalk Λ s ≅ etaleStalk Λ (s ≫ f) :=

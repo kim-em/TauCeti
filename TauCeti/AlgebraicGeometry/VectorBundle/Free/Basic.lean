@@ -10,31 +10,41 @@ public import Mathlib.Data.Matrix.Mul
 public import TauCeti.AlgebraicGeometry.LineBundle.Endomorphisms
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates and matrices for finite free sheaves of modules
 
-Let `I` be a finite type and `X` a scheme. The free sheaf `𝒪_X^I` is the biproduct of `I`
-copies of `𝒪_X` (`FiniteLocallyFreeSheaf.freeBicone`), so a global section `𝒪_X ⟶ 𝒪_X^I` is
-the same as an `I`-indexed vector of global functions on `X`
-(`FiniteLocallyFreeSheaf.unitHomFreeEquiv`): the `i`-th coordinate of a section is the global
-function by which its `i`-th component, an endomorphism of `𝒪_X`, multiplies.
+Let $`I` be a finite type and $`X` a scheme. The free sheaf $`\mathcal{O}_X^I` is the biproduct of
+$`I` copies of $`\mathcal{O}_X`
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.freeBicone)}`FiniteLocallyFreeSheaf.freeBicone`),
+so a global section $`\mathcal{O}_X \longrightarrow \mathcal{O}_X^I` is the same as an $`I`-indexed
+vector of global functions on $`X`
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.unitHomFreeEquiv)}`FiniteLocallyFreeSheaf.unitHomFreeEquiv`):
+the $`i`-th coordinate of a section is the global function by which its $`i`-th component, an
+endomorphism of $`\mathcal{O}_X`, multiplies.
 
-A matrix `A : Matrix J I Γ(X, ⊤)` defines the morphism `𝒪_X^I ⟶ 𝒪_X^J` sending the `i`-th basis
-vector to the `i`-th column of `A` (`FiniteLocallyFreeSheaf.freeMatrixHom`). It acts on
-coordinate vectors of global sections by `Matrix.mulVec`
-(`FiniteLocallyFreeSheaf.unitHomFreeEquiv_comp_freeMatrixHom`), it turns matrix products into
-composites (`FiniteLocallyFreeSheaf.freeMatrixHom_mul`), and its pullback along a morphism of
-schemes `f : Y ⟶ X` is, through the identification `f^* 𝒪_X^I ≅ 𝒪_Y^I`, the morphism of the
-matrix obtained by pulling back every entry of `A` along `f`
-(`FiniteLocallyFreeSheaf.pullback_map_freeMatrixHom_comp_pullbackObjFreeIso_hom`).
+A matrix $`A \in \operatorname{Matrix}(J, I, \Gamma(X, \top))` defines the morphism
+$`\mathcal{O}_X^I \longrightarrow \mathcal{O}_X^J` sending the $`i`-th basis vector to the $`i`-th
+column of $`A`
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.freeMatrixHom)}`FiniteLocallyFreeSheaf.freeMatrixHom`).
+It acts on coordinate vectors of global sections by {name}`Matrix.mulVec`
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.unitHomFreeEquiv_comp_freeMatrixHom)}`FiniteLocallyFreeSheaf.unitHomFreeEquiv_comp_freeMatrixHom`),
+it turns matrix products into composites
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.freeMatrixHom_mul)}`FiniteLocallyFreeSheaf.freeMatrixHom_mul`),
+and its pullback along a morphism of schemes $`f : Y \longrightarrow X` is, through the
+identification $`f^* \mathcal{O}_X^I \cong \mathcal{O}_Y^I`, the morphism of the matrix obtained by
+pulling back every entry of $`A` along $`f`
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullback_map_freeMatrixHom_comp_pullbackObjFreeIso_hom)}`FiniteLocallyFreeSheaf.pullback_map_freeMatrixHom_comp_pullbackObjFreeIso_hom`).
 
 These are the coordinate descriptions used for the geometric vector bundles of free sheaves,
 which are affine spaces.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 5.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 5.
 -/
 
 public section
@@ -55,13 +65,15 @@ section Extensionality
 
 variable {I : Type u} [Finite I]
 
-/-- Morphisms out of the free sheaf `𝒪_X^I` agree when they agree on every basis section. -/
+/-- Morphisms out of the free sheaf $`\mathcal{O}_X^I` agree when they agree on every basis section.
+-/
 @[ext]
 lemma free_obj_hom_ext {M : X.Modules} {f g : (free X I).obj ⟶ M}
     (h : ∀ i, SheafOfModules.ιFree i ≫ f = SheafOfModules.ιFree i ≫ g) : f = g :=
   Cofan.IsColimit.hom_ext (SheafOfModules.isColimitFreeCofan I) _ _ h
 
-/-- Morphisms out of the free bundle `𝒪_X^I` agree when they agree on every basis section. -/
+/-- Morphisms out of the free bundle $`\mathcal{O}_X^I` agree when they agree on every basis
+section. -/
 @[ext]
 lemma free_hom_ext {E : FiniteLocallyFreeSheaf X} {f g : free X I ⟶ E}
     (h : ∀ i, SheafOfModules.ιFree i ≫ f.hom = SheafOfModules.ιFree i ≫ g.hom) : f = g :=
@@ -77,21 +89,23 @@ variable (X) (I : Type u) [Fintype I]
 -- sheaf `𝒪_X^I` itself and its inclusions are the basis inclusions, also for rewriting.
 -- `TauCeti.SheafOfModules.biproductIsoFree` is stated over the site-level `ringCatSheaf X.sheaf`,
 -- which is not reducibly `X.ringCatSheaf`, so its biproduct does not live in `X.Modules`.
-/-- The free sheaf `𝒪_X^I` on a finite type `I`, as a bicone over `I` copies of `𝒪_X`: its
-inclusions are the basis inclusions `SheafOfModules.ιFree` and its projections are the coordinate
-projections. It is a biproduct (`FiniteLocallyFreeSheaf.isBilimitFreeBicone`). -/
+/-- The free sheaf $`\mathcal{O}_X^I` on a finite type {lean}`I`, as a bicone over {lean}`I` copies
+of $`\mathcal{O}_X`: its inclusions are the basis inclusions {name}`SheafOfModules.ιFree` and its
+projections are the coordinate projections. It is a biproduct
+({forward}`FiniteLocallyFreeSheaf.isBilimitFreeBicone`). -/
 abbrev freeBicone : Bicone (C := X.Modules) fun _ : I ↦ 𝟙_ X.Modules :=
   { Bicone.ofColimitCocone (C := X.Modules) (SheafOfModules.isColimitFreeCofan I) with
     pt := (free X I).obj
     ι := SheafOfModules.ιFree }
 
-/-- The free sheaf on a finite type is the biproduct of copies of `𝒪_X`. -/
+/-- The free sheaf on a finite type is the biproduct of copies of $`\mathcal{O}_X`. -/
 def isBilimitFreeBicone : (freeBicone X I).IsBilimit :=
   biconeIsBilimitOfColimitCoconeOfIsColimit (SheafOfModules.isColimitFreeCofan I)
 
 variable {X} {I}
 
-/-- The `j`-th component of `∑ i, v i • ιFree i` is multiplication by `v j`. -/
+/-- The {lean}`j`-th component of $`\sum_i v(i) \bullet \operatorname{\iota Free}(i)` is
+multiplication by {lean}`v j`. -/
 private lemma sum_comp_freeBicone_π (v : I → Γ(X, ⊤)) (j : I) :
     (∑ i, globalSectionsSmul (𝟙_ X.Modules) (v i) ≫ (freeBicone X I).ι i) ≫
         (freeBicone X I).π j =
@@ -104,11 +118,11 @@ private lemma sum_comp_freeBicone_π (v : I → Γ(X, ⊤)) (j : I) :
   · exact absurd rfl ‹_›
 
 variable (X I) in
-/-- **Coordinates of a global section of a free sheaf.** For a finite type `I`, global sections
-`𝒪_X ⟶ 𝒪_X^I` of the free sheaf correspond additively to `I`-indexed vectors of global
-functions. The `i`-th coordinate of a section `s` is the global function by which the endomorphism
-`s ≫ π_i` of `𝒪_X` multiplies, and the vector `v` corresponds to the section
-`∑ i, v i • ιFree i`. -/
+/-- *Coordinates of a global section of a free sheaf.* For a finite type {lean}`I`, global sections
+$`\mathcal{O}_X \longrightarrow \mathcal{O}_X^I` of the free sheaf correspond additively to
+{lean}`I`-indexed vectors of global functions. The $`i`-th coordinate of a section $`s` is the
+global function by which the endomorphism $`s \gg \pi_i` of $`\mathcal{O}_X` multiplies, and the
+vector $`v` corresponds to the section $`\sum_i v(i) \bullet \operatorname{\iota Free}(i)`. -/
 def unitHomFreeEquiv : (𝟙_ X.Modules ⟶ (free X I).obj) ≃+ (I → Γ(X, ⊤)) where
   toFun s i := (globalSectionsActionRingEquiv (𝟙_ X.Modules)).symm
     (End.of (s ≫ (freeBicone X I).π i))
@@ -122,20 +136,22 @@ def unitHomFreeEquiv : (𝟙_ X.Modules ⟶ (free X I).obj) ≃+ (I → Γ(X, �
     rw [Pi.add_apply, Preadditive.add_comp]
     exact map_add (globalSectionsActionRingEquiv (𝟙_ X.Modules)).symm _ _
 
-/-- The `i`-th coordinate of a global section `s` of `𝒪_X^I` is the global function by which the
-`i`-th component `s ≫ π_i` multiplies. -/
+/-- The {lean}`i`-th coordinate of a global section {lean}`s` of $`\mathcal{O}_X^I` is the global
+function by which the {lean}`i`-th component $`s \gg \pi_i` multiplies. -/
 lemma globalSectionsSmul_unitHomFreeEquiv_apply (s : 𝟙_ X.Modules ⟶ (free X I).obj) (i : I) :
     globalSectionsSmul _ (unitHomFreeEquiv X I s i) =
       s ≫ (freeBicone X I).π i :=
   globalSectionsSmul_globalSectionsActionRingEquiv_symm _ _
 
-/-- The global section of `𝒪_X^I` with coordinate vector `v` is `∑ i, v i • ιFree i`. -/
+/-- The global section of $`\mathcal{O}_X^I` with coordinate vector {lean}`v` is
+$`\sum_i v(i) \bullet \operatorname{\iota Free}(i)`. -/
 lemma unitHomFreeEquiv_symm_apply (v : I → Γ(X, ⊤)) :
     (unitHomFreeEquiv X I).symm v =
       ∑ i, globalSectionsSmul (𝟙_ X.Modules) (v i) ≫ (freeBicone X I).ι i :=
   (rfl)
 
-/-- The basis section `ιFree i` of `𝒪_X^I` has coordinate vector `Pi.single i 1`. -/
+/-- The basis section {name (full := SheafOfModules.ιFree)}`ιFree` $`i` of $`\mathcal{O}_X^I` has
+coordinate vector {lean}`(Pi.single i 1 : I → Γ(X, ⊤))`. -/
 @[simp]
 lemma unitHomFreeEquiv_ιFree [DecidableEq I] (i : I) :
     unitHomFreeEquiv X I (SheafOfModules.ιFree i) = Pi.single i 1 := by
@@ -147,8 +163,8 @@ lemma unitHomFreeEquiv_ιFree [DecidableEq I] (i : I) :
     (fun h ↦ absurd (Finset.mem_univ i) h), Pi.single_eq_same, globalSectionsSmul_one,
     Category.id_comp]
 
-/-- Multiplying a global section of `𝒪_X^I` by a global function `r` multiplies its coordinate
-vector by `r`. -/
+/-- Multiplying a global section of $`\mathcal{O}_X^I` by a global function {lean}`r` multiplies its
+coordinate vector by {lean}`r`. -/
 @[simp]
 lemma unitHomFreeEquiv_globalSectionsSmul_comp (r : Γ(X, ⊤))
     (s : 𝟙_ X.Modules ⟶ (free X I).obj) :
@@ -166,21 +182,23 @@ section Matrix
 
 variable {I J : Type u} [Fintype I] [Fintype J]
 
-/-- The morphism of free sheaves `𝒪_X^I ⟶ 𝒪_X^J` with matrix `A : Matrix J I Γ(X, ⊤)`: it sends
-the `i`-th basis vector `ιFree i` to the global section of `𝒪_X^J` whose coordinates are the
-`i`-th column of `A`. -/
+/-- The morphism of free sheaves $`\mathcal{O}_X^I \longrightarrow \mathcal{O}_X^J` with matrix
+{lean}`A : Matrix J I Γ(X, ⊤)`: it sends the $`i`-th basis vector
+{name (full := SheafOfModules.ιFree)}`ιFree` $`i` to the global section of $`\mathcal{O}_X^J` whose
+coordinates are the $`i`-th column of {lean}`A`. -/
 def freeMatrixHom (A : Matrix J I Γ(X, ⊤)) : free X I ⟶ free X J :=
   ObjectProperty.homMk <| Cofan.IsColimit.desc (SheafOfModules.isColimitFreeCofan I) fun i ↦
     (unitHomFreeEquiv X J).symm fun j ↦ A j i
 
-/-- The morphism with matrix `A` sends the `i`-th basis vector to the `i`-th column of `A`. -/
+/-- The morphism with matrix {lean}`A` sends the {lean}`i`-th basis vector to the {lean}`i`-th
+column of {lean}`A`. -/
 @[simp, reassoc]
 lemma ιFree_freeMatrixHom (A : Matrix J I Γ(X, ⊤)) (i : I) :
     SheafOfModules.ιFree i ≫ (freeMatrixHom A).hom = (unitHomFreeEquiv X J).symm fun j ↦ A j i :=
   Cofan.IsColimit.fac _ _ i
 
-/-- **Matrices act on coordinates.** Composing a global section of `𝒪_X^I` with the morphism of
-matrix `A` multiplies its coordinate vector by `A`. -/
+/-- *Matrices act on coordinates.* Composing a global section of $`\mathcal{O}_X^I` with the
+morphism of matrix {lean}`A` multiplies its coordinate vector by {lean}`A`. -/
 @[simp]
 lemma unitHomFreeEquiv_comp_freeMatrixHom (A : Matrix J I Γ(X, ⊤))
     (s : 𝟙_ X.Modules ⟶ (free X I).obj) :
@@ -209,8 +227,8 @@ lemma freeMatrixHom_one [DecidableEq I] :
     (funext fun j ↦ by simp [Matrix.one_apply, Pi.single_apply, eq_comm]).trans
       (unitHomFreeEquiv_ιFree i).symm).trans (Category.comp_id _).symm
 
-/-- The morphism of free sheaves with matrix `A * B` is the composite of those with matrices `B`
-and `A`. -/
+/-- The morphism of free sheaves with matrix $`A \cdot B` is the composite of those with matrices
+{lean}`B` and {lean}`A`. -/
 lemma freeMatrixHom_mul {K : Type u} [Fintype K] (A : Matrix K J Γ(X, ⊤))
     (B : Matrix J I Γ(X, ⊤)) :
     freeMatrixHom (A * B) = freeMatrixHom B ≫ freeMatrixHom A :=
@@ -229,10 +247,10 @@ section Pullback
 
 variable {Y : Scheme.{u}} (f : Y ⟶ X) {I J : Type u}
 
-/-- **Pullback of a morphism of free sheaves with a matrix.** Through the identifications
-`f^* 𝒪_X^I ≅ 𝒪_Y^I` and `f^* 𝒪_X^J ≅ 𝒪_Y^J`, the pullback along `f : Y ⟶ X` of the morphism with
-matrix `A` is the morphism whose matrix is obtained by pulling back every entry of `A` along
-`f`. -/
+/-- *Pullback of a morphism of free sheaves with a matrix.* Through the identifications
+$`f^* \mathcal{O}_X^I \cong \mathcal{O}_Y^I` and $`f^* \mathcal{O}_X^J \cong \mathcal{O}_Y^J`, the
+pullback along $`f : Y \longrightarrow X` of the morphism with matrix {lean}`A` is the morphism
+whose matrix is obtained by pulling back every entry of {lean}`A` along {lean}`f`. -/
 lemma pullback_map_freeMatrixHom_comp_pullbackObjFreeIso_hom [Fintype I] [Fintype J]
     (A : Matrix J I Γ(X, ⊤)) :
     (Scheme.Modules.pullback f).map (freeMatrixHom A).hom ≫

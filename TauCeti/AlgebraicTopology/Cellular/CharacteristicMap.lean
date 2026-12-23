@@ -10,53 +10,58 @@ public import TauCeti.AlgebraicTopology.Singular.Excision
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Excision
 public import TauCeti.Analysis.Normed.Module.Ball.Radial.Push
 public import TauCeti.Topology.CWComplex.Classical.OpenCells
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The characteristic maps of the `n`-cells induce isomorphisms on relative homology
+# The characteristic maps of the $`n`-cells induce isomorphisms on relative homology
 
-For a relative CW complex, the characteristic maps of the `n`-cells assemble into a map of pairs
-`TauCeti.characteristicPairMap C n : ∐ⱼ (Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, Xⁿ⁻¹)` from the disjoint union, over
-the `n`-cells `j`, of copies of the closed unit ball of `Fin n → ℝ` relative to their boundary
-spheres (`TauCeti.sigmaDiskPair`) to the skeletal pair.  This map induces isomorphisms on relative
-singular homology in every degree; in degree `n` it identifies the cellular chain group
-`Hₙ(Xⁿ, Xⁿ⁻¹)` with the relative homology of the disjoint union of the disk pairs, through maps
-of pairs rather than abstract isomorphisms.
+For a relative CW complex, the characteristic maps of the $`n`-cells assemble into a map of pairs
+{forward}`TauCeti.characteristicPairMap` $`\coprod_j (D^n, S^{n-1}) \to (X^n, X^{n-1})` from the
+disjoint union, over the $`n`-cells $`j`, of copies of the closed unit ball of
+{forward_lean}`Fin n → ℝ` relative to their boundary spheres ({forward}`TauCeti.sigmaDiskPair`)
+to the skeletal pair. This map induces isomorphisms on relative singular homology in every degree;
+in degree $`n` it identifies the cellular chain group $`H_n(X^n, X^{n-1})` with the relative
+homology of the disjoint union of the disk pairs, through maps of pairs rather than abstract
+isomorphisms.
 
-The proof compares both pairs with their versions in which the subspace has been thickened.
-On the side of the complex, `TauCeti.isIso_singularHomologyMap_skeletonPairToNeighborhood`
-replaces `Xⁿ⁻¹` by its neighbourhood `TauCeti.skeletonNeighborhood C n`, obtained by removing the
-inner half of every open `n`-cell.  On the side of the disks, the radial deformation
-`TauCeti.radialPush 2⁻¹` replaces the boundary spheres by the shells `2⁻¹ ≤ ‖y‖ ≤ 1`.  The
-characteristic maps carry the thickened disk pairs to the thickened skeletal pair, and both
-thickened pairs contain the disjoint union of the open balls relative to their open shells: in the
-disks this is excision of the boundary spheres, and in the complex, where the open balls map
-homeomorphically onto the open `n`-cells (`TauCeti.iUnionOpenCellHomeomorph`), it is excision of
-`Xⁿ⁻¹`.
+The proof compares both pairs with their versions in which the subspace has been thickened. On the
+side of the complex, {name}`TauCeti.isIso_singularHomologyMap_skeletonPairToNeighborhood` replaces
+$`X^{n-1}` by its neighbourhood {name}`TauCeti.skeletonNeighborhood` of $`C` and $`n`, obtained by
+removing the inner half of every open $`n`-cell. On the side of the disks, the radial deformation
+{forward_lean}`TauCeti.radialPush (E := Fin n → ℝ) 2⁻¹` replaces the boundary spheres by the
+shells $`2^{-1} \le \|y\| \le 1`. The characteristic maps carry the thickened disk pairs to the
+thickened skeletal pair, and both thickened pairs contain the disjoint union of the open balls
+relative to their open shells: in the disks this is excision of the boundary spheres, and in the
+complex, where the open balls map homeomorphically onto the open $`n`-cells
+({name}`TauCeti.iUnionOpenCellHomeomorph`), it is excision of $`X^{n-1}`.
 
 The same argument applies to relative homology with local coefficients: the thickenings are
 homotopy equivalences of pairs and excision holds with local coefficients, so for every local
-coefficient system `L` on `Xⁿ` the characteristic maps induce isomorphisms
-`Hₖ(∐ⱼ (Dⁿ, Sⁿ⁻¹); χ*L) ≅ Hₖ(Xⁿ, Xⁿ⁻¹; L)`
-(`TauCeti.isIso_twistedHomologyMap_characteristicPairMap`).
+coefficient system $`L` on $`X^n` the characteristic maps induce isomorphisms
+$`H_k(\coprod_j (D^n, S^{n-1}); \chi^* L) \cong H_k(X^n, X^{n-1}; L)`
+({forward}`TauCeti.isIso_twistedHomologyMap_characteristicPairMap`).
 
 ## Main definitions and results
 
-* `TauCeti.sigmaDiskPair ι n`: the pair `∐ᵢ (Dⁿ, Sⁿ⁻¹)`.
-* `TauCeti.sigmaRadialHomotopy ι n`: the radial deformation of `∐ᵢ Dⁿ`, which fixes the boundary
-  spheres and pushes the shells `2⁻¹ ≤ ‖y‖ ≤ 1` onto them.
-* `TauCeti.sigmaCellMap C n`: the characteristic maps of the `n`-cells, as one map `∐ⱼ Dⁿ ⟶ X`.
-* `TauCeti.characteristicPairMap C n`: the characteristic maps of the `n`-cells, as a map of pairs
-  `∐ⱼ (Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, Xⁿ⁻¹)`.
-* `TauCeti.isIso_singularHomologyMap_characteristicPairMap`: it induces isomorphisms on relative
-  singular homology in every degree.
-* `TauCeti.cellularChainGroupIsoSigmaDiskPair`: the resulting isomorphism from the cellular chain
-  group `Hₙ(Xⁿ, Xⁿ⁻¹)` to the relative homology of `∐ⱼ (Dⁿ, Sⁿ⁻¹)`.
-* `TauCeti.isIso_twistedHomologyMap_characteristicPairMap`: the characteristic maps induce
+* {forward_lean}`TauCeti.sigmaDiskPair ι n`: the pair $`\coprod_i (D^n, S^{n-1})`.
+* {forward_lean}`TauCeti.sigmaRadialHomotopy ι n`: the radial deformation of $`\coprod_i D^n`, which
+  fixes the boundary spheres and pushes the shells $`2^{-1} \le \|y\| \le 1` onto them.
+* {forward}`TauCeti.sigmaCellMap` of $`C` and $`n`: the characteristic maps of the $`n`-cells, as
+  one map $`\coprod_j D^n \to X`.
+* {forward}`TauCeti.characteristicPairMap` of $`C` and $`n`: the characteristic maps of the
+  $`n`-cells, as a map of pairs $`\coprod_j (D^n, S^{n-1}) \to (X^n, X^{n-1})`.
+* {forward}`TauCeti.isIso_singularHomologyMap_characteristicPairMap`: it induces isomorphisms on
+  relative singular homology in every degree.
+* {forward}`TauCeti.cellularChainGroupIsoSigmaDiskPair`: the resulting isomorphism from the cellular
+  chain group $`H_n(X^n, X^{n-1})` to the relative homology of $`\coprod_j (D^n, S^{n-1})`.
+* {forward}`TauCeti.isIso_twistedHomologyMap_characteristicPairMap`: the characteristic maps induce
   isomorphisms on relative homology with local coefficients in every degree.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Lemma 2.34 and its proof, and Proposition 2.22 for the comparison through good
   pairs; Section 3.H for homology with local coefficients.
 -/
@@ -75,20 +80,20 @@ section DiskPair
 
 variable (ι : Type w) (n : ℕ)
 
-/-- The pair `∐ᵢ (Dⁿ, Sⁿ⁻¹)`: the disjoint union, over `i : ι`, of copies of the closed unit
-ball of `Fin n → ℝ`, relative to the disjoint union of their boundary spheres.  The closed unit
-ball is the domain of the characteristic maps of the `n`-cells of a CW complex. -/
+/-- The pair $`\coprod_i (D^n, S^{n-1})`: the disjoint union, over $`i : \iota`, of copies of the
+closed unit ball of {lean}`Fin n → ℝ`, relative to the disjoint union of their boundary spheres. The
+closed unit ball is the domain of the characteristic maps of the {lean}`n`-cells of a CW complex. -/
 abbrev sigmaDiskPair : TopPair.{w} :=
   TopPair.ofSubset (X := TopCat.of (Σ _ : ι, closedBall (0 : Fin n → ℝ) 1))
     {p | ‖(p.2 : Fin n → ℝ)‖ = 1}
 
-/-- The disks of `TauCeti.sigmaDiskPair` relative to the shells `2⁻¹ ≤ ‖y‖ ≤ 1`. -/
+/-- The disks of {name}`TauCeti.sigmaDiskPair` relative to the shells $`2^{-1} \le \|y\| \le 1`. -/
 private abbrev sigmaShellPair : TopPair.{w} :=
   TopPair.ofSubset (X := TopCat.of (Σ _ : ι, closedBall (0 : Fin n → ℝ) 1))
     {p | 2⁻¹ ≤ ‖(p.2 : Fin n → ℝ)‖}
 
-/-- The open balls inside the disks of `TauCeti.sigmaDiskPair`, relative to the open shells
-`2⁻¹ ≤ ‖y‖ < 1`. -/
+/-- The open balls inside the disks of {name}`TauCeti.sigmaDiskPair`, relative to the open shells
+$`2^{-1} \le \|y\| < 1`. -/
 private abbrev sigmaOpenShellPair : TopPair.{w} :=
   TopPair.ofSubset (X := TopCat.of (Σ _ : ι, ball (0 : Fin n → ℝ) 1))
     {p | 2⁻¹ ≤ ‖(p.2 : Fin n → ℝ)‖}
@@ -102,7 +107,8 @@ private lemma radialPush_mem_closedBall (t : I) (y : closedBall (0 : Fin n → �
   mem_closedBall_zero_iff.2 <|
     norm_radialPush_le_one t (mem_closedBall_zero_iff.1 y.property)
 
-/-- The radial deformation `TauCeti.radialPush 2⁻¹`, applied in every disk of `∐ᵢ Dⁿ`. -/
+/-- The radial deformation {lean}`TauCeti.radialPush (E := Fin n → ℝ) 2⁻¹`, applied in every disk
+of $`\coprod_i D^n`. -/
 def sigmaRadialPush :
     C(I × (Σ _ : ι, closedBall (0 : Fin n → ℝ) 1), Σ _ : ι, closedBall (0 : Fin n → ℝ) 1) where
   toFun q := ⟨q.2.1, radialPush 2⁻¹ q.1 q.2.2, radialPush_mem_closedBall n q.1 q.2.2⟩
@@ -125,36 +131,37 @@ def sigmaRadialHomotopy :
   map_zero_left _ := Sigma.ext rfl (heq_of_eq (Subtype.ext (radialPush_zero _ _)))
   map_one_left _ := rfl
 
-/-- In every disk, `TauCeti.sigmaRadialHomotopy` is the radial deformation
-`TauCeti.radialPush 2⁻¹`. -/
+/-- In every disk, {name}`TauCeti.sigmaRadialHomotopy` is the radial deformation
+{lean}`TauCeti.radialPush (E := Fin n → ℝ) 2⁻¹`. -/
 lemma coe_sigmaRadialHomotopy_apply (t : I) (p : Σ _ : ι, closedBall (0 : Fin n → ℝ) 1) :
     ((sigmaRadialHomotopy ι n (t, p)).2 : Fin n → ℝ) = radialPush 2⁻¹ t (p.2 : Fin n → ℝ) :=
   (rfl)
 
-/-- `TauCeti.sigmaRadialHomotopy` keeps every point in its disk. -/
+/-- {name}`TauCeti.sigmaRadialHomotopy` keeps every point in its disk. -/
 @[simp]
 lemma sigmaRadialHomotopy_apply_fst (t : I) (p : Σ _ : ι, closedBall (0 : Fin n → ℝ) 1) :
     (sigmaRadialHomotopy ι n (t, p)).1 = p.1 :=
   (rfl)
 
-/-- `TauCeti.sigmaRadialHomotopy` fixes the boundary spheres of the disks. -/
+/-- {name}`TauCeti.sigmaRadialHomotopy` fixes the boundary spheres of the disks. -/
 lemma sigmaRadialHomotopy_apply_of_norm_eq_one (t : I) {p : Σ _ : ι, closedBall (0 : Fin n → ℝ) 1}
     (hp : ‖(p.2 : Fin n → ℝ)‖ = 1) : sigmaRadialHomotopy ι n (t, p) = p :=
   Sigma.ext rfl (heq_of_eq (Subtype.ext
     (radialPush_of_norm_eq_one (by norm_num) (by norm_num) _ hp)))
 
-/-- `TauCeti.sigmaRadialHomotopy` does not decrease the norm of the disk coordinate. -/
+/-- {name}`TauCeti.sigmaRadialHomotopy` does not decrease the norm of the disk coordinate. -/
 lemma norm_le_norm_sigmaRadialHomotopy (t : I) (p : Σ _ : ι, closedBall (0 : Fin n → ℝ) 1) :
     ‖(p.2 : Fin n → ℝ)‖ ≤ ‖((sigmaRadialHomotopy ι n (t, p)).2 : Fin n → ℝ)‖ :=
   norm_le_norm_radialPush (by norm_num) (by norm_num) _ (mem_closedBall_zero_iff.1 p.2.property)
 
-/-- At time `1`, `TauCeti.sigmaRadialHomotopy` pushes the shells `2⁻¹ ≤ ‖y‖ ≤ 1` onto the
-boundary spheres. -/
+/-- At time $`1`, {name}`TauCeti.sigmaRadialHomotopy` pushes the shells $`2^{-1} \le \|y\| \le 1`
+onto the boundary spheres. -/
 lemma norm_sigmaRadialHomotopy_one {p : Σ _ : ι, closedBall (0 : Fin n → ℝ) 1}
     (hp : 2⁻¹ ≤ ‖(p.2 : Fin n → ℝ)‖) : ‖((sigmaRadialHomotopy ι n (1, p)).2 : Fin n → ℝ)‖ = 1 :=
   norm_radialPush_one (by norm_num) hp
 
-/-- The boundary spheres of the disks of `∐ᵢ Dⁿ` lie in the shells `2⁻¹ ≤ ‖y‖ ≤ 1`. -/
+/-- The boundary spheres of the disks of $`\coprod_i D^n` lie in the shells
+$`2^{-1} \le \|y\| \le 1`. -/
 lemma sigma_sphere_subset_shell :
     {p : Σ _ : ι, closedBall (0 : Fin n → ℝ) 1 | ‖(p.2 : Fin n → ℝ)‖ = 1} ⊆
       {p | 2⁻¹ ≤ ‖(p.2 : Fin n → ℝ)‖} :=
@@ -171,16 +178,17 @@ private lemma mapsTo_shell_sphere :
       {p | 2⁻¹ ≤ ‖(p.2 : Fin n → ℝ)‖} {p | ‖(p.2 : Fin n → ℝ)‖ = 1} :=
   fun _ hp ↦ norm_sigmaRadialHomotopy_one ι n hp
 
-/-- The inclusion of pairs `∐ᵢ (Dⁿ, Sⁿ⁻¹) ⟶ ∐ᵢ (Dⁿ, shell)`. -/
+/-- The inclusion of pairs $`\coprod_i (D^n, S^{n-1}) \to \coprod_i (D^n, \text{shell})`. -/
 private def sigmaDiskPairToShellPair : sigmaDiskPair ι n ⟶ sigmaShellPair ι n :=
   TopPair.ofSubsetMap _ (mapsTo_sphere_shell ι n)
 
-/-- The end of the radial deformation, as a map of pairs `∐ᵢ (Dⁿ, shell) ⟶ ∐ᵢ (Dⁿ, Sⁿ⁻¹)`. -/
+/-- The end of the radial deformation, as a map of pairs
+$`\coprod_i (D^n, \text{shell}) \to \coprod_i (D^n, S^{n-1})`. -/
 private def sigmaShellPairToDiskPair : sigmaShellPair ι n ⟶ sigmaDiskPair ι n :=
   TopPair.ofSubsetMap _ (mapsTo_shell_sphere ι n)
 
 /-- The radial deformation, run backwards, is a homotopy from the end of the deformation to the
-identity of `∐ᵢ (Dⁿ, Sⁿ⁻¹)`: it fixes the boundary spheres. -/
+identity of $`\coprod_i (D^n, S^{n-1})`: it fixes the boundary spheres. -/
 private def sigmaDiskPairToShellPairHomotopy :
     TopPair.Homotopy (sigmaDiskPairToShellPair ι n ≫ sigmaShellPairToDiskPair ι n)
       (𝟙 (sigmaDiskPair ι n)) := by
@@ -198,8 +206,8 @@ private def sigmaDiskPairToShellPairHomotopy :
   exact hp
 
 /-- The radial deformation, run backwards, is a homotopy from the end of the deformation to the
-identity of `∐ᵢ (Dⁿ, shell)`: it does not decrease norms, so it keeps the shells inside
-themselves. -/
+identity of $`\coprod_i (D^n, \text{shell})`: it does not decrease norms, so it keeps the shells
+inside themselves. -/
 private def sigmaShellPairToDiskPairHomotopy :
     TopPair.Homotopy (sigmaShellPairToDiskPair ι n ≫ sigmaDiskPairToShellPair ι n)
       (𝟙 (sigmaShellPair ι n)) := by
@@ -223,7 +231,7 @@ private lemma isIso_singularHomologyMap_sigmaDiskPairToShellPair
     (sigmaDiskPairToShellPairHomotopy ι n) (sigmaShellPairToDiskPairHomotopy ι n) R k
 
 /-- The inclusion of the open balls into the disks, as a map of pairs
-`∐ᵢ (open ball, open shell) ⟶ ∐ᵢ (Dⁿ, shell)`. -/
+$`\coprod_i (\text{open ball}, \text{open shell}) \to \coprod_i (D^n, \text{shell})`. -/
 private def sigmaOpenShellPairToShellPair : sigmaOpenShellPair ι n ⟶ sigmaShellPair ι n :=
   TopPair.ofHom (TopCat.ofHom ⟨Sigma.map id fun _ ↦ inclusion ball_subset_closedBall,
       continuous_sigma_map.2 fun _ ↦ continuous_inclusion ball_subset_closedBall⟩)
@@ -233,14 +241,15 @@ private def sigmaOpenShellPairToShellPair : sigmaOpenShellPair ι n ⟶ sigmaShe
         continuous_subtypeVal |>.subtype_mk _⟩)
     rfl
 
-/-- The open cover of `∐ᵢ Dⁿ` by the open balls `‖y‖ < 1` and the open shells `2⁻¹ < ‖y‖`, along
-which the boundary spheres are excised. -/
+/-- The open cover of $`\coprod_i D^n` by the open balls $`\|y\| < 1` and the open shells
+$`2^{-1} < \|y\|`, along which the boundary spheres are excised. -/
 private def sigmaShellCover (b : Bool) : Set (Σ _ : ι, closedBall (0 : Fin n → ℝ) 1) :=
   bif b then {p | ‖(p.2 : Fin n → ℝ)‖ < 1} else {p | 2⁻¹ < ‖(p.2 : Fin n → ℝ)‖}
 
-/-- The hypotheses of excision for `∐ᵢ (open ball, open shell) ⟶ ∐ᵢ (Dⁿ, shell)` along the cover
-`sigmaShellCover`: the map is an embedding whose subspace is the full preimage of the shells, and
-each member of the cover lies in the shells or in the open balls. -/
+/-- The hypotheses of excision for
+$`\coprod_i (\text{open ball}, \text{open shell}) \to \coprod_i (D^n, \text{shell})` along the cover
+{name}`sigmaShellCover`: the map is an embedding whose subspace is the full preimage of the shells,
+and each member of the cover lies in the shells or in the open balls. -/
 private lemma excisive_sigmaOpenShellPairToShellPair :
     IsEmbedding (TopPair.Hom.fst (sigmaOpenShellPairToShellPair ι n)) ∧
       (∀ x, TopPair.Hom.fst (sigmaOpenShellPairToShellPair ι n) x ∈
@@ -275,7 +284,7 @@ private lemma excisive_sigmaOpenShellPairToShellPair :
     · exact Or.inr fun p (hp : ‖(p.2 : Fin n → ℝ)‖ < 1) ↦
         ⟨⟨p.1, (p.2 : Fin n → ℝ), mem_ball_zero_iff.2 hp⟩, rfl⟩
 
-/-- **Excision of the boundary spheres** from `∐ᵢ (Dⁿ, shell)`. -/
+/-- *Excision of the boundary spheres* from $`\coprod_i (D^n, \text{shell})`. -/
 private lemma isIso_singularHomologyMap_sigmaOpenShellPairToShellPair
     {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A) (k : ℕ) :
     IsIso ((sigmaOpenShellPair ι n).singularHomologyMap
@@ -287,9 +296,9 @@ end DiskPair
 
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X} (C : Set X) [RelCWComplex C D]
 
-/-- The characteristic maps of the `n`-cells of a relative CW complex, assembled into one map
-`∐ⱼ Dⁿ ⟶ X` from the disjoint union of the closed unit balls of `Fin n → ℝ`, one for each
-`n`-cell. -/
+/-- The characteristic maps of the {lean}`n`-cells of a relative CW complex, assembled into one map
+$`\coprod_j D^n \to X` from the disjoint union of the closed unit balls of {lean}`Fin n → ℝ`, one
+for each {lean}`n`-cell. -/
 def sigmaCellMap (n : ℕ) : C(Σ _ : cell C n, closedBall (0 : Fin n → ℝ) 1, X) where
   toFun q := map n q.1 q.2
   continuous_toFun := continuous_sigma fun i ↦ (continuousOn n i).domRestrict
@@ -300,16 +309,18 @@ lemma sigmaCellMap_apply (n : ℕ) (q : Σ _ : cell C n, closedBall (0 : Fin n �
     sigmaCellMap C n q = map n q.1 q.2 :=
   (rfl)
 
-/-- `TauCeti.sigmaCellMap`, with its values in the `n`-skeleton `Xⁿ = skeletonLT C (n + 1)`. -/
+/-- {name}`TauCeti.sigmaCellMap`, with its values in the {lean}`n`-skeleton
+$`X^n = \operatorname{skeletonLT}(C, n + 1)`. -/
 private def sigmaCharacteristicMap (n : ℕ) :
     C(Σ _ : cell C n, closedBall (0 : Fin n → ℝ) 1, skeletonLT C ((n + 1 : ℕ) : ℕ∞)) where
   toFun p := ⟨sigmaCellMap C n p, map_mem_skeletonLT_succ p.1
       (mem_closedBall_zero_iff.1 p.2.property)⟩
   continuous_toFun := (sigmaCellMap C n).continuous.subtype_mk _
 
-/-- **The characteristic maps of the `n`-cells, as a map of pairs** `∐ⱼ (Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, Xⁿ⁻¹)`
-from `TauCeti.sigmaDiskPair` to the skeletal pair `TauCeti.skeletonPair C n`.  The boundary
-sphere of each disk lands in `Xⁿ⁻¹ = skeletonLT C n` because the frontier of an `n`-cell does. -/
+/-- *The characteristic maps of the {lean}`n`-cells, as a map of pairs*
+$`\coprod_j (D^n, S^{n-1}) \to (X^n, X^{n-1})` from {name}`TauCeti.sigmaDiskPair` to the skeletal
+pair {lean}`TauCeti.skeletonPair C n`. The boundary sphere of each disk lands in
+$`X^{n-1} = \operatorname{skeletonLT}(C, n)` because the frontier of an {lean}`n`-cell does. -/
 def characteristicPairMap (n : ℕ) : sigmaDiskPair (cell C n) n ⟶ skeletonPair C n :=
   TopPair.ofHom (TopCat.ofHom (sigmaCharacteristicMap C n))
     (TopCat.ofHom ⟨fun p ↦ ⟨map n p.val.1 p.val.2, cellFrontier_subset_skeletonLT n p.val.1
@@ -332,7 +343,7 @@ lemma characteristicPairMap_snd_apply (n : ℕ)
   (rfl)
 
 /-- The characteristic maps, as a map of pairs from the disks relative to their shells to the
-`n`-skeleton relative to `TauCeti.skeletonNeighborhood C n`. -/
+{lean}`n`-skeleton relative to {lean}`TauCeti.skeletonNeighborhood C n`. -/
 private def sigmaShellPairToNeighborhoodPair (n : ℕ) :
     sigmaShellPair (cell C n) n ⟶ skeletonNeighborhoodPair C n :=
   TopPair.ofHom (TopCat.ofHom (sigmaCharacteristicMap C n))
@@ -342,15 +353,16 @@ private def sigmaShellPairToNeighborhoodPair (n : ℕ) :
         continuous_subtypeVal)).subtype_mk _⟩)
     rfl
 
-/-- The open cover of `Xⁿ` by the complement of `Xⁿ⁻¹` and the interior of
-`TauCeti.skeletonNeighborhood C n`, along which `Xⁿ⁻¹` is excised. -/
+/-- The open cover of $`X^n` by the complement of $`X^{n-1}` and the interior of
+{lean}`TauCeti.skeletonNeighborhood C n`, along which $`X^{n-1}` is excised. -/
 private def skeletonNeighborhoodCover (n : ℕ) (b : Bool) :
     Set (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) :=
   bif b then (Subtype.val ⁻¹' (skeletonLT C n : Set X))ᶜ else
     interior (Subtype.val ⁻¹' skeletonNeighborhood C n)
 
-/-- The hypotheses of excision of `Xⁿ⁻¹` from `(Xⁿ, TauCeti.skeletonNeighborhood C n)`, read through
-the characteristic maps of the open `n`-cells, along the cover `skeletonNeighborhoodCover`. -/
+/-- The hypotheses of excision of $`X^{n-1}` from the pair $`X^n` relative to
+{lean}`TauCeti.skeletonNeighborhood C n`, read through the characteristic maps of the open
+{lean}`n`-cells, along the cover {name}`skeletonNeighborhoodCover`. -/
 private lemma excisive_sigmaOpenShellPairToNeighborhoodPair (n : ℕ) :
     IsEmbedding (TopPair.Hom.fst
         (sigmaOpenShellPairToShellPair (cell C n) n ≫ sigmaShellPairToNeighborhoodPair C n)) ∧
@@ -400,8 +412,9 @@ private lemma excisive_sigmaOpenShellPairToNeighborhoodPair (n : ℕ) :
       · exact (hx hx').elim
       · exact ⟨⟨j, y, mem_ball_zero_iff.2 hy⟩, Subtype.ext hxy⟩
 
-/-- **Excision of `Xⁿ⁻¹`** from `(Xⁿ, TauCeti.skeletonNeighborhood C n)`, read through the
-characteristic maps of the open `n`-cells. -/
+/-- *Excision of $`X^{n-1}`* from the pair $`X^n` relative to
+{lean}`TauCeti.skeletonNeighborhood C n`, read through the characteristic maps of the open
+{lean}`n`-cells. -/
 private lemma isIso_singularHomologyMap_sigmaOpenShellPairToNeighborhoodPair
     {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A) (n k : ℕ) :
     IsIso ((sigmaOpenShellPair (cell C n) n).singularHomologyMap
@@ -431,8 +444,9 @@ section
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
 
-/-- **The characteristic maps of the `n`-cells induce isomorphisms
-`Hₖ(∐ⱼ (Dⁿ, Sⁿ⁻¹)) ≅ Hₖ(Xⁿ, Xⁿ⁻¹)` on relative singular homology**, in every degree `k`. -/
+/-- *The characteristic maps of the {lean}`n`-cells induce isomorphisms
+$`H_k(\coprod_j (D^n, S^{n-1})) \cong H_k(X^n, X^{n-1})` on relative singular homology*, in every
+degree {lean}`k`. -/
 instance isIso_singularHomologyMap_characteristicPairMap (n k : ℕ) :
     IsIso ((sigmaDiskPair (cell C n) n).singularHomologyMap (characteristicPairMap C n) R k) := by
   -- Thicken the subspaces on both sides: the square of pairs commutes, the thickening of the
@@ -456,9 +470,9 @@ instance isIso_singularHomologyMap_characteristicPairMap (n k : ℕ) :
   exact IsIso.of_isIso_comp_right _
     ((skeletonPair C n).singularHomologyMap (skeletonPairToNeighborhood C n) R k)
 
-/-- The cellular chain group `Hₙ(Xⁿ, Xⁿ⁻¹)` is the relative singular homology of the disjoint
-union `∐ⱼ (Dⁿ, Sⁿ⁻¹)` of one disk pair for each `n`-cell; the inverse is induced by the
-characteristic maps `TauCeti.characteristicPairMap C n`. -/
+/-- The cellular chain group $`H_n(X^n, X^{n-1})` is the relative singular homology of the disjoint
+union $`\coprod_j (D^n, S^{n-1})` of one disk pair for each {lean}`n`-cell; the inverse is induced
+by the characteristic maps {lean}`TauCeti.characteristicPairMap C n`. -/
 def cellularChainGroupIsoSigmaDiskPair (n : ℕ) :
     cellularChainGroup C R n ≅ (sigmaDiskPair (cell C n) n).singularHomology R n :=
   (asIso ((sigmaDiskPair (cell C n) n).singularHomologyMap (characteristicPairMap C n) R n)).symm
@@ -477,23 +491,26 @@ open LocalCoefficientSystem
 
 variable {R : Type u} [Ring R]
 
-/-- The thickening `∐ᵢ (Dⁿ, Sⁿ⁻¹) ⟶ ∐ᵢ (Dⁿ, shell)` induces isomorphisms on relative homology with
-local coefficients: the radial deformation supplies a homotopy inverse. -/
+/-- The thickening $`\coprod_i (D^n, S^{n-1}) \to \coprod_i (D^n, \text{shell})` induces
+isomorphisms on relative homology with local coefficients: the radial deformation supplies a
+homotopy inverse. -/
 private lemma isIso_twistedHomologyMap_sigmaDiskPairToShellPair (ι : Type w) (n k : ℕ)
     (L : LocalCoefficientSystem.{u, w, max w v} R (sigmaShellPair ι n).fst) :
     IsIso (TopPair.twistedHomologyMap (sigmaDiskPairToShellPair ι n) L k) :=
   isIso_relativeTwistedHomologyMap_of_homotopyInverse L _ (sigmaShellPairToDiskPair ι n)
     ⟨sigmaDiskPairToShellPairHomotopy ι n⟩ ⟨sigmaShellPairToDiskPairHomotopy ι n⟩ k
 
-/-- **Excision of the boundary spheres** from `∐ᵢ (Dⁿ, shell)`, with local coefficients. -/
+/-- *Excision of the boundary spheres* from $`\coprod_i (D^n, \text{shell})`, with local
+coefficients. -/
 private lemma isIso_twistedHomologyMap_sigmaOpenShellPairToShellPair (ι : Type w) (n k : ℕ)
     (L : LocalCoefficientSystem.{u, w, max w v} R (sigmaShellPair ι n).fst) :
     IsIso (TopPair.twistedHomologyMap (sigmaOpenShellPairToShellPair ι n) L k) :=
   have ⟨hemb, hsnd, hU, hcov, hUf⟩ := excisive_sigmaOpenShellPairToShellPair ι n
   TopPair.isIso_twistedHomologyMap_of_open_cover _ L hemb hsnd _ hU hcov hUf k
 
-/-- **Excision of `Xⁿ⁻¹`** from `(Xⁿ, TauCeti.skeletonNeighborhood C n)`, read through the
-characteristic maps of the open `n`-cells, with local coefficients. -/
+/-- *Excision of $`X^{n-1}`* from the pair $`X^n` relative to
+{lean}`TauCeti.skeletonNeighborhood C n`, read through the characteristic maps of the open
+{lean}`n`-cells, with local coefficients. -/
 private lemma isIso_twistedHomologyMap_sigmaOpenShellPairToNeighborhoodPair (n k : ℕ)
     (L : LocalCoefficientSystem.{u, w, max w v} R (skeletonNeighborhoodPair C n).fst) :
     IsIso (TopPair.twistedHomologyMap
@@ -501,10 +518,10 @@ private lemma isIso_twistedHomologyMap_sigmaOpenShellPairToNeighborhoodPair (n k
   have ⟨hemb, hsnd, hU, hcov, hUf⟩ := excisive_sigmaOpenShellPairToNeighborhoodPair C n
   TopPair.isIso_twistedHomologyMap_of_open_cover _ L hemb hsnd _ hU hcov hUf k
 
-/-- **The characteristic maps of the `n`-cells induce isomorphisms on relative homology with local
-coefficients**: for every local coefficient system `L` on the `n`-skeleton `Xⁿ`, the map
-`Hₖ(∐ⱼ (Dⁿ, Sⁿ⁻¹); χ*L) ⟶ Hₖ(Xⁿ, Xⁿ⁻¹; L)` induced by the characteristic maps `χ` is an
-isomorphism in every degree `k`. -/
+/-- *The characteristic maps of the {lean}`n`-cells induce isomorphisms on relative homology with
+local coefficients*: for every local coefficient system {lean}`L` on the {lean}`n`-skeleton $`X^n`,
+the map $`H_k(\coprod_j (D^n, S^{n-1}); \chi^* L) \to H_k(X^n, X^{n-1}; L)` induced by the
+characteristic maps $`\chi` is an isomorphism in every degree {lean}`k`. -/
 instance isIso_twistedHomologyMap_characteristicPairMap (n k : ℕ)
     (L : LocalCoefficientSystem.{u, w, max w v} R (skeletonPair C n).fst) :
     IsIso (TopPair.twistedHomologyMap (characteristicPairMap C n) L k) := by

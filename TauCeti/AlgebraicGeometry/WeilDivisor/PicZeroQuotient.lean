@@ -7,27 +7,34 @@ module
 
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The degree-zero divisor quotient model of abstract `Pic⁰`
+# The degree-zero divisor quotient model of abstract $`\operatorname{Pic}^0`
 
-The file `TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic` defines the abstract divisor class
-group `Cl(X)` of an order system and defines `Pic⁰` as the kernel of the descended weighted degree
-on `Cl(X)`. Classically, the same group is also described as degree-zero divisors modulo principal
-divisors. This file identifies those two descriptions.
+The file {module}`TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic` defines the abstract
+divisor class group $`\operatorname{Cl}(X)` of an order system and defines $`\operatorname{Pic}^0`
+as the kernel of the descended weighted degree on $`\operatorname{Cl}(X)`. Classically, the same
+group is also described as degree-zero divisors modulo principal divisors. This file identifies
+those two descriptions.
 
-For an order system `S` whose principal divisors have weighted degree zero, the natural map from
-weighted-degree-zero divisors to `S.picZero w h`,
+For an order system $`S` whose principal divisors have weighted degree zero, the natural map from
+weighted-degree-zero divisors to {forward}`OrderSystem.picZero` of $`S` (with arguments $`w` and
+$`h`),
 
-`D ↦ [D]`,
+$`D \mapsto [D]`,
 
 is surjective, and its kernel is the subgroup of weighted-degree-zero divisors whose underlying
 divisor is principal.  The first isomorphism theorem then gives
 
-`(weighted-degree-zero divisors) / (principal divisors) ≃+ Pic⁰`.
+$`(\text{weighted-degree-zero divisors}) / (\text{principal divisors}) \simeq_{+} \operatorname{Pic}^0`.
 
-No external mathematics is vendored; the proof uses Tau Ceti's `WeilDivisor`/`OrderSystem` API and
-Mathlib's quotient-group first isomorphism theorem.
+No external mathematics is vendored; the proof uses Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`WeilDivisor` and
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`OrderSystem`
+APIs and Mathlib's quotient-group first isomorphism theorem.
 -/
 
 public section
@@ -44,7 +51,7 @@ variable {X G : Type*} [AddCommGroup G] (S : OrderSystem X G)
 
 noncomputable section
 
-/-! ### Weighted degree-zero divisors modulo principal divisors -/
+/-! ## Weighted degree-zero divisors modulo principal divisors -/
 
 /-- Principal divisors inside the weighted-degree-zero divisor group: a degree-zero
 divisor belongs to this subgroup exactly when its underlying divisor is principal. -/
@@ -59,7 +66,7 @@ lemma mem_principalSubgroupOfWeightedDegreeZero {w : X → ℤ} {D : weightedDeg
   Iff.rfl
 
 /-- The natural map from weighted-degree-zero divisors to the abstract degree-zero divisor
-class group `Pic⁰`, sending a divisor to its divisor class. -/
+class group $`\operatorname{Pic}^0`, sending a divisor to its divisor class. -/
 @[expose]
 def weightedDegreeZeroClassHom (w : X → ℤ) (h : S.IsWeightedDegreeZero w) :
     weightedDegreeZeroSubgroup w →+ S.picZero w h where
@@ -88,8 +95,8 @@ lemma weightedDegreeZeroClassHom_apply {w : X → ℤ} (h : S.IsWeightedDegreeZe
         exact weightedDegree_coe_weightedDegreeZeroSubgroup w D⟩ :=
   rfl
 
-/-- The natural map from weighted-degree-zero divisors to `Pic⁰` is surjective: every
-degree-zero divisor class has a weighted-degree-zero representative. -/
+/-- The natural map from weighted-degree-zero divisors to $`\operatorname{Pic}^0` is surjective:
+every degree-zero divisor class has a weighted-degree-zero representative. -/
 lemma weightedDegreeZeroClassHom_surjective {w : X → ℤ} (h : S.IsWeightedDegreeZero w) :
     Function.Surjective (S.weightedDegreeZeroClassHom w h) := by
   rintro ⟨c, hc⟩
@@ -107,8 +114,8 @@ lemma weightedDegreeZeroClassHom_eq_zero_iff {w : X → ℤ}
   rw [Subtype.ext_iff]
   exact S.divisorClass_eq_zero_iff
 
-/-- The kernel of the map from weighted-degree-zero divisors to `Pic⁰` is exactly the subgroup
-of principal divisors inside the weighted-degree-zero divisor group. -/
+/-- The kernel of the map from weighted-degree-zero divisors to $`\operatorname{Pic}^0` is exactly
+the subgroup of principal divisors inside the weighted-degree-zero divisor group. -/
 lemma weightedDegreeZeroClassHom_ker {w : X → ℤ} (h : S.IsWeightedDegreeZero w) :
     (S.weightedDegreeZeroClassHom w h).ker =
       S.principalSubgroupOfWeightedDegreeZero w := by
@@ -117,7 +124,7 @@ lemma weightedDegreeZeroClassHom_ker {w : X → ℤ} (h : S.IsWeightedDegreeZero
     weightedDegreeZeroClassHom_eq_zero_iff]
 
 /-- The quotient of weighted-degree-zero divisors by principal divisors is the abstract
-degree-zero divisor class group `Pic⁰`. -/
+degree-zero divisor class group $`\operatorname{Pic}^0`. -/
 @[expose]
 def weightedDegreeZeroQuotientEquivPicZero (w : X → ℤ) (h : S.IsWeightedDegreeZero w) :
     weightedDegreeZeroSubgroup w ⧸ S.principalSubgroupOfWeightedDegreeZero w ≃+

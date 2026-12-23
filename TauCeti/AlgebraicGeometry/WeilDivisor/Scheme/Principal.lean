@@ -9,34 +9,44 @@ public import TauCeti.AlgebraicGeometry.Noetherian
 public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal divisors on Noetherian integral schemes
 
-For a Noetherian integral scheme `X`, this file combines Mathlib's local orders of vanishing into
-the global order system on the codimension-one points of `X`. The only global issue is finite
-support. A nonzero rational function is a unit on some nonempty affine open `U`; its order
-therefore vanishes on `U`. The codimension-one points outside `U` are finite, by
-`CodimensionOnePoint.finite_setOfPred_notMem`.
+For a Noetherian integral scheme $`X`, this file combines Mathlib's local orders of vanishing into
+the global order system on the codimension-one points of $`X`. The only global issue is finite
+support. A nonzero rational function is a unit on some nonempty affine open $`U`; its order
+therefore vanishes on $`U`. The codimension-one points outside $`U` are finite, by
+{name (full := TauCeti.AlgebraicGeometry.CodimensionOnePoint.finite_setOfPred_notMem)}`CodimensionOnePoint.finite_setOfPred_notMem`.
 
 The main results are:
 
-* `SchemeWeilDivisor.finite_support_orderAt`: the orders of a nonzero rational function have
-  finite support;
-* `WeilDivisor.OrderSystem.ofScheme`: the resulting order system, whose generic
-  `OrderSystem.principalDivisor` is the scheme-theoretic principal divisor;
-* `SchemeWeilDivisor.coeff_principalDivisor`: the coefficient of `div g` at `x` is `X.ord g x`;
-* `SchemeWeilDivisor.principalDivisor_unitsMap_baseRingToFunctionField`: base-ring units have
-  zero principal divisor;
-* `SchemeWeilDivisor.add_principalDivisor_nonneg_iff`: the coefficientwise criterion for a
-  divisor plus a principal divisor to be effective;
-* `AlgebraicGeometry.Scheme.Hom.pullback_principalDivisor_of_isOpenImmersion`: pulling back a
-  principal Weil divisor along a dominant open immersion corresponds to pulling back the defining
-  rational function along `functionFieldMap`.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finite_support_orderAt)}`SchemeWeilDivisor.finite_support_orderAt`:
+  the orders of a nonzero rational function have finite support;
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ofScheme)}`WeilDivisor.OrderSystem.ofScheme`:
+  the resulting order system, whose generic
+  {name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.principalDivisor)}`OrderSystem.principalDivisor`
+  is the scheme-theoretic principal divisor;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.coeff_principalDivisor)}`SchemeWeilDivisor.coeff_principalDivisor`:
+  the coefficient of $`\operatorname{div}(g)` at $`x` is {name}`AlgebraicGeometry.Scheme.ord`
+  applied to $`X`, $`g` and $`x`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalDivisor_unitsMap_baseRingToFunctionField)}`SchemeWeilDivisor.principalDivisor_unitsMap_baseRingToFunctionField`:
+  base-ring units have zero principal divisor;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.add_principalDivisor_nonneg_iff)}`SchemeWeilDivisor.add_principalDivisor_nonneg_iff`:
+  the coefficientwise criterion for a divisor plus a principal divisor to be effective;
+* {forward}`AlgebraicGeometry.Scheme.Hom.pullback_principalDivisor_of_isOpenImmersion`: pulling back
+  a principal Weil divisor along a dominant open immersion corresponds to pulling back the defining
+  rational function along
+  {name (full := AlgebraicGeometry.Scheme.Hom.functionFieldMap)}`functionFieldMap`.
 
 This file completes the global step left open by
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Order.lean`. The proof reuses Mathlib's
-`exists_isUnit_germ_eq` and `Scheme.ord_of_isUnit`. No formalization is vendored.
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order`. The proof reuses Mathlib's
+{name (full := AlgebraicGeometry.exists_isUnit_germ_eq)}`exists_isUnit_germ_eq` and
+{name (full := AlgebraicGeometry.Scheme.ord_of_isUnit)}`Scheme.ord_of_isUnit`. No formalization is
+vendored.
 -/
 
 public section
@@ -98,15 +108,16 @@ namespace SchemeWeilDivisor
 
 variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
 
-/-- The coefficient of `div g` at a codimension-one point `x` is the order of vanishing of `g`
-at `x`. -/
+/-- The coefficient of $`\operatorname{div}(g)` at a codimension-one point {lean}`x` is the order of
+vanishing of {lean}`g` at {lean}`x`. -/
 lemma coeff_principalDivisor (g : Additive X.functionFieldˣ) (x : CodimensionOnePoint X) :
     WeilDivisor.coeff ((WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) x =
       X.ord ((Additive.toMul g : X.functionFieldˣ) : X.functionField) x := by
   rw [WeilDivisor.OrderSystem.coeff_principalDivisor, WeilDivisor.OrderSystem.ofScheme_ord,
     orderAt_apply]
 
-/-- On a Noetherian integral scheme over `Spec R`, a unit of `R` has zero principal divisor. -/
+/-- On a Noetherian integral scheme over $`\operatorname{Spec} R`, a unit of {lean}`R` has zero
+principal divisor. -/
 @[simp]
 theorem principalDivisor_unitsMap_baseRingToFunctionField (R : Type u) [CommRing R]
     (X : Scheme.{u}) [X.Over (Spec (.of R))] [IsIntegral X] [IsNoetherian X] (c : Rˣ) :
@@ -134,8 +145,8 @@ lemma add_principalDivisor_nonneg_iff
   rw [WeilDivisor.coeff_add, coeff_principalDivisor]
   omega
 
-/-- The coefficient of `D - div g` at a codimension-one point `x` is the coefficient of `D` minus
-the order of vanishing of `g` at `x`. -/
+/-- The coefficient of $`D - \operatorname{div}(g)` at a codimension-one point {lean}`x` is the
+coefficient of {lean}`D` minus the order of vanishing of {lean}`g` at {lean}`x`. -/
 lemma coeff_sub_principalDivisor (D : SchemeWeilDivisor X) (g : Additive X.functionFieldˣ)
     (x : CodimensionOnePoint X) :
     WeilDivisor.coeff (D - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) x =
@@ -143,8 +154,8 @@ lemma coeff_sub_principalDivisor (D : SchemeWeilDivisor X) (g : Additive X.funct
         X.ord ((Additive.toMul g : X.functionFieldˣ) : X.functionField) x := by
   rw [WeilDivisor.coeff_sub, coeff_principalDivisor]
 
-/-- Restricting a principal Weil divisor on `X` along a nonempty open immersion `j : U ⟶ X` gives
-the principal Weil divisor of the pulled-back rational function. -/
+/-- Restricting a principal Weil divisor on {lean}`X` along a nonempty open immersion
+$`j : U \longrightarrow X` gives the principal Weil divisor of the pulled-back rational function. -/
 theorem pullback_principalDivisor_of_isOpenImmersion {U : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] [Nonempty U] (f : Additive X.functionFieldˣ) :
     letI : IsIntegral U := isIntegral_of_isOpenImmersion j
@@ -170,8 +181,8 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 open CategoryTheory TauCeti.AlgebraicGeometry
 
-/-- Pulling back a principal Weil divisor along a dominant open immersion `j : U ⟶ X`
-corresponds to pulling back the defining rational function along `j.functionFieldMap`. -/
+/-- Pulling back a principal Weil divisor along a dominant open immersion $`j : U \longrightarrow X`
+corresponds to pulling back the defining rational function along {lean}`j.functionFieldMap`. -/
 theorem pullback_principalDivisor_of_isOpenImmersion {U X : Scheme.{u}}
     [IsIntegral U] [IsNoetherian U] [IsIntegral X] [IsNoetherian X]
     (j : U ⟶ X) [IsOpenImmersion j] [IsDominant j] (g : Additive X.functionFieldˣ) :

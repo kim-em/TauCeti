@@ -23,62 +23,85 @@ import TauCeti.AlgebraicGeometry.Morphisms.Integral.TargetLocal
 import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 import TauCeti.AlgebraicGeometry.VectorBundle.OpenCover
 import TauCeti.AlgebraicGeometry.VectorBundle.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of finite locally free sheaves along finite locally free morphisms
 
-A morphism of schemes `f : X ⟶ Y` is *finite locally free* (Stacks, Lemma 29.48.2 (02KB)) if it is
-finite, flat, and locally of finite presentation. This file shows that direct image `f_*` along such
-a morphism preserves finite locally free sheaves, and proves the characterization of Stacks 02KB:
-`f` is finite, flat, and locally of finite presentation if and only if `f` is affine and `f_* 𝒪_X`
-is a finite locally free `𝒪_Y`-module.
+A morphism of schemes $`f : X \longrightarrow Y` is _finite locally free_ (Stacks, Lemma 29.48.2
+(02KB)) if it is finite, flat, and locally of finite presentation. This file shows that direct image
+$`f_*` along such a morphism preserves finite locally free sheaves, and proves the characterization
+of Stacks 02KB: $`f` is finite, flat, and locally of finite presentation if and only if $`f` is
+affine and $`f_* \mathcal{O}_X` is a finite locally free $`\mathcal{O}_Y`-module.
 
-Both directions reduce by flat base change (`Scheme.Modules.isIso_pushforwardBaseChange_app`) along
-an affine open cover of `Y` (`Scheme.Modules.isFiniteLocallyFree_iff_forall_pullback`), and then
-along `X.isoSpec.inv` for the affine source `X`, to a morphism `Spec φ : Spec S ⟶ Spec R` of
+Both directions reduce by flat base change
+({name (full := AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app)}`Scheme.Modules.isIso_pushforwardBaseChange_app`)
+along an affine open cover of $`Y`
+({name (full := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_forall_pullback)}`Scheme.Modules.isFiniteLocallyFree_iff_forall_pullback`),
+and then along the inverse of
+{name (full := AlgebraicGeometry.Scheme.isoSpec)}`Scheme.isoSpec` for the affine source $`X`, to a
+morphism
+$`\operatorname{Spec} \varphi : \operatorname{Spec} S \longrightarrow \operatorname{Spec} R` of
 spectra of commutative rings:
 
-* When `Spec φ` is finite, flat, and locally of finite presentation, `S` is a finite, flat, and
-  finitely presented `R`-algebra, hence finitely presented and projective as an `R`-module
-  (`Module.Flat.projective_of_finitePresentation`). A finite locally free sheaf on `Spec S` is `M~`
-  for a finitely generated projective `S`-module `M`
-  (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finite_projective_moduleSpecΓ`), whose
-  restriction of scalars to `R` remains finitely generated and projective
-  (`RingHom.finite_restrictScalars_iff_of_finite`,
-  `RingHom.projective_restrictScalars_of_projective`);
-  its associated sheaf on `Spec R` is finite locally free and agrees with `(Spec φ)_* (M~)`
-  (`TauCeti.AlgebraicGeometry.tildeRestrictScalarsIsoPushforward`).
-* Conversely, when `(Spec φ)_* 𝒪_{Spec S} ≅ (S|_R)~` is finite locally free on `Spec R`, `S` is a
-  finitely generated projective `R`-module
-  (`TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde_iff`), hence flat and finitely presented as
-  an `R`-module, and therefore finitely presented as an `R`-algebra
-  (`Algebra.FinitePresentation.of_finitePresentation`).
+* When $`\operatorname{Spec} \varphi` is finite, flat, and locally of finite presentation, $`S` is a
+  finite, flat, and finitely presented $`R`-algebra, hence finitely presented and projective as an
+  $`R`-module ({name}`Module.Flat.projective_of_finitePresentation`). A finite locally free sheaf on
+  $`\operatorname{Spec} S` is $`\widetilde{M}` for a finitely generated projective $`S`-module $`M`
+  ({name}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finite_projective_moduleSpecΓ`), whose
+  restriction of scalars to $`R` remains finitely generated and projective
+  ({name}`RingHom.finite_restrictScalars_iff_of_finite`,
+  {name}`RingHom.projective_restrictScalars_of_projective`); its associated sheaf on
+  $`\operatorname{Spec} R` is finite locally free and agrees with
+  $`(\operatorname{Spec} \varphi)_* (\widetilde{M})`
+  ({name}`TauCeti.AlgebraicGeometry.tildeRestrictScalarsIsoPushforward`).
+* Conversely, when
+  $`(\operatorname{Spec} \varphi)_* \mathcal{O}_{\operatorname{Spec} S} \cong \widetilde{(S|_R)}` is
+  finite locally free on $`\operatorname{Spec} R`, $`S` is a finitely generated projective
+  $`R`-module ({name}`TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde_iff`), hence flat and
+  finitely presented as an $`R`-module, and therefore finitely presented as an $`R`-algebra
+  ({name}`Algebra.FinitePresentation.of_finitePresentation`).
 
-Packaging stability under `f_*` on the full subcategory `FiniteLocallyFreeSheaf` gives the direct
-image functor `FiniteLocallyFreeSheaf.pushforward f`, its adjunction
-`FiniteLocallyFreeSheaf.pullbackPushforwardAdjunction f` with `FiniteLocallyFreeSheaf.pullback f`,
+Packaging stability under $`f_*` on the full subcategory
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`FiniteLocallyFreeSheaf`
+gives the direct image functor
+{forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pushforward` applied to $`f`, its
+adjunction {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackPushforwardAdjunction`
+applied to $`f` with
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`FiniteLocallyFreeSheaf.pullback f`,
 and its additivity and identity and composition comparisons.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isLocallyFree_pushforward` and
-  `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward`: direct image along a finite,
-  flat, locally finitely presented morphism preserves finite local freeness (combining local
-  freeness with `isFinitePresentation_pushforward_of_isFinite_of_locallyOfFinitePresentation`);
-* `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward_unit`: for such `f : X ⟶ Y`,
-  `f_* 𝒪_X` is finite locally free;
-* `AlgebraicGeometry.Scheme.Hom.isFinite_and_flat_and_locallyOfFinitePresentation_iff`:
-  `f` is finite, flat, and locally of finite presentation if and only if `f` is affine and
-  `f_* 𝒪_X` is finite locally free (Stacks 02KB);
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pushforward`: the direct image functor
-  `FiniteLocallyFreeSheaf X ⥤ FiniteLocallyFreeSheaf Y`, with `pushforwardCompιIso`,
-  `pullbackPushforwardAdjunction`, `pushforwardId`, and `pushforwardComp`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_pushforward_unit_apply`: the rank of
-  `f_* 𝒪_X` at `y` is Mathlib's rank `Scheme.Hom.finrank f y` of `f`, which is defined through
-  the rank of the coordinate ring of `f⁻¹ U` over that of an affine open `U ∋ y`
-  (`Scheme.Hom.finrank_fromSpec_eq_finrank_SpecMap_appLE`); that coordinate ring is the module of
-  sections of `f_* 𝒪_X` over `U`, whose rank is that of `f_* 𝒪_X`
-  (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rankAtStalk_sections`).
+* {forward}`AlgebraicGeometry.Scheme.Modules.isLocallyFree_pushforward` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward`: direct image along a
+  finite, flat, locally finitely presented morphism preserves finite local freeness (combining local
+  freeness with
+  {name (full := AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pushforward_of_isFinite_of_locallyOfFinitePresentation)}`isFinitePresentation_pushforward_of_isFinite_of_locallyOfFinitePresentation`);
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward_unit`: for such
+  $`f : X \longrightarrow Y`, $`f_* \mathcal{O}_X` is finite locally free;
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFinite_and_flat_and_locallyOfFinitePresentation_iff`:
+  $`f` is finite, flat, and locally of finite presentation if and only if $`f` is affine and
+  $`f_* \mathcal{O}_X` is finite locally free (Stacks 02KB);
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pushforward`: the direct image functor
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`CategoryTheory.Functor (FiniteLocallyFreeSheaf X) (FiniteLocallyFreeSheaf Y)`,
+  with
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pushforwardCompιIso)}`pushforwardCompιIso`,
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackPushforwardAdjunction)}`pullbackPushforwardAdjunction`,
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pushforwardId)}`pushforwardId`,
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pushforwardComp)}`pushforwardComp`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_pushforward_unit_apply`: the rank
+  of $`f_* \mathcal{O}_X` at $`y` is Mathlib's rank
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`Scheme.Hom.finrank f y` of $`f`, which is
+  defined through the rank of the coordinate ring of $`f^{-1} U` over that of an affine open
+  $`U \ni y`
+  ({name (full := AlgebraicGeometry.Scheme.Hom.finrank_fromSpec_eq_finrank_SpecMap_appLE)}`Scheme.Hom.finrank_fromSpec_eq_finrank_SpecMap_appLE`);
+  that coordinate ring is the module of sections of $`f_* \mathcal{O}_X` over $`U`, whose rank is
+  that of $`f_* \mathcal{O}_X`
+  ({name}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rankAtStalk_sections`).
 
 ## References
 
@@ -150,10 +173,11 @@ section AffineTarget
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- Between affine schemes, any morphism `f : X ⟶ Y` factors through `X.isoSpec` and `Y.isoSpec` as
-`Spec.map φ`, identifying `(Y.isoSpec.inv)^* (f_* M)` with
-`(Spec.map φ)_* ((X.isoSpec.inv)^* M)` for quasi-coherent `M` by flat base change along
-`Y.isoSpec.inv`. -/
+/-- Between affine schemes, any morphism $`f : X \longrightarrow Y` factors through
+{lean}`X.isoSpec` and {lean}`Y.isoSpec` as {forward_lean}`Spec.map φ`, identifying the pullback of
+$`f_* M` along the inverse of {lean}`Y.isoSpec` with the pushforward along
+{forward_lean}`Spec.map φ` of the pullback of {lean}`M` along {lean}`X.isoSpec.inv` for
+quasi-coherent {lean}`M` by flat base change along {lean}`Y.isoSpec.inv`. -/
 private def pushforwardIsoSpecMap [IsAffine X] [IsAffine Y] (M : X.Modules)
     [M.IsQuasicoherent] :
     (pullback Y.isoSpec.inv).obj ((pushforward f).obj M) ≅
@@ -215,7 +239,7 @@ section General
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- Direct image along a finite, flat, locally finitely presented morphism preserves local freeness
-of finitely presented `𝒪_X`-modules. -/
+of finitely presented $`\mathcal{O}_X`-modules. -/
 instance isLocallyFree_pushforward [IsFinite f] [Flat f] [LocallyOfFinitePresentation f]
     (M : X.Modules) [M.IsLocallyFree] [M.IsFinitePresentation] :
     ((pushforward f).obj M).IsLocallyFree := by
@@ -230,25 +254,26 @@ instance isLocallyFree_pushforward [IsFinite f] [Flat f] [LocallyOfFinitePresent
     (isFiniteLocallyFree_pushforward_affine (Limits.pullback.snd f (𝒰.f i))
       ⟨inferInstance, inferInstance⟩)
 
-/-- **Pushforward preserves finite locally free sheaves.** If `f : X ⟶ Y` is finite, flat, and
-locally of finite presentation, then the direct image `f_* M` of every finite locally free
-`𝒪_X`-module `M` is a finite locally free `𝒪_Y`-module. -/
+/-- *Pushforward preserves finite locally free sheaves.* If $`f : X \longrightarrow Y` is finite,
+flat, and locally of finite presentation, then the direct image $`f_* M` of every finite locally
+free $`\mathcal{O}_X`-module {lean}`M` is a finite locally free $`\mathcal{O}_Y`-module. -/
 theorem isFiniteLocallyFree_pushforward [IsFinite f] [Flat f] [LocallyOfFinitePresentation f]
     {M : X.Modules} (hM : isFiniteLocallyFree X M) :
     isFiniteLocallyFree Y ((pushforward f).obj M) := by
   have ⟨_, _⟩ := hM
   exact ⟨inferInstance, inferInstance⟩
 
-/-- If `f : X ⟶ Y` is finite, flat, and locally of finite presentation, then `f_* 𝒪_X` is a finite
-locally free `𝒪_Y`-module. -/
+/-- If $`f : X \longrightarrow Y` is finite, flat, and locally of finite presentation, then
+$`f_* \mathcal{O}_X` is a finite locally free $`\mathcal{O}_Y`-module. -/
 theorem isFiniteLocallyFree_pushforward_unit [IsFinite f] [Flat f]
     [LocallyOfFinitePresentation f] :
     isFiniteLocallyFree Y ((pushforward f).obj (𝟙_ X.Modules)) :=
   isFiniteLocallyFree_pushforward f (isMonoidal_isFiniteLocallyFree X).prop_unit
 
-/-- **Characterization of finite locally free morphisms (Stacks, Lemma 29.48.2 (02KB)).** A
-morphism of schemes `f : X ⟶ Y` is finite, flat, and locally of finite presentation if and only if
-`f` is affine and `f_* 𝒪_X` is a finite locally free `𝒪_Y`-module. -/
+/-- *Characterization of finite locally free morphisms (Stacks, Lemma 29.48.2 (02KB)).* A morphism
+of schemes $`f : X \longrightarrow Y` is finite, flat, and locally of finite presentation if and
+only if {lean}`f` is affine and $`f_* \mathcal{O}_X` is a finite locally free
+$`\mathcal{O}_Y`-module. -/
 @[stacks 02KB]
 theorem _root_.AlgebraicGeometry.Scheme.Hom.isFinite_and_flat_and_locallyOfFinitePresentation_iff :
     IsFinite f ∧ Flat f ∧ LocallyOfFinitePresentation f ↔
@@ -308,7 +333,7 @@ open _root_.AlgebraicGeometry
 variable {X Y Z : Scheme.{u}}
 
 /-- Direct image of finite locally free sheaves along a finite, flat, locally finitely presented
-morphism `f : X ⟶ Y`. -/
+morphism $`f : X \longrightarrow Y`. -/
 def pushforward (f : X ⟶ Y) [IsFinite f] [Flat f] [LocallyOfFinitePresentation f] :
     FiniteLocallyFreeSheaf X ⥤ FiniteLocallyFreeSheaf Y :=
   (Scheme.Modules.isFiniteLocallyFree Y).lift
@@ -323,7 +348,7 @@ theorem pushforward_def (f : X ⟶ Y) [IsFinite f] [Flat f] [LocallyOfFinitePres
       (fun E ↦ Scheme.Modules.isFiniteLocallyFree_pushforward f E.property) :=
   (rfl)
 
-/-- The underlying `𝒪_Y`-module of `f_* E` is the module-level pushforward. -/
+/-- The underlying $`\mathcal{O}_Y`-module of $`f_* E` is the module-level pushforward. -/
 @[simp]
 lemma pushforward_obj_obj (f : X ⟶ Y) [IsFinite f] [Flat f] [LocallyOfFinitePresentation f]
     (E : FiniteLocallyFreeSheaf X) :
@@ -362,8 +387,8 @@ lemma pushforwardCompιIso_inv_app (f : X ⟶ Y) [IsFinite f] [Flat f]
   (rfl)
 
 /-- Pullback of finite locally free sheaves along a finite, flat, locally finitely presented
-morphism `f : X ⟶ Y` is left adjoint to direct image, restricting Mathlib's
-`Scheme.Modules.pullbackPushforwardAdjunction`. -/
+morphism $`f : X \longrightarrow Y` is left adjoint to direct image, restricting Mathlib's
+{name}`Scheme.Modules.pullbackPushforwardAdjunction`. -/
 def pullbackPushforwardAdjunction (f : X ⟶ Y) [IsFinite f] [Flat f]
     [LocallyOfFinitePresentation f] :
     pullback f ⊣ pushforward f :=
@@ -384,8 +409,8 @@ instance (f : X ⟶ Y) [IsFinite f] [Flat f] [LocallyOfFinitePresentation f] :
     (pushforward f).IsRightAdjoint :=
   (pullbackPushforwardAdjunction f).isRightAdjoint
 
-/-- On underlying modules, the unit of `pullbackPushforwardAdjunction` is the unit of Mathlib's
-`Scheme.Modules.pullbackPushforwardAdjunction`. -/
+/-- On underlying modules, the unit of {name}`pullbackPushforwardAdjunction` is the unit of
+Mathlib's {name}`Scheme.Modules.pullbackPushforwardAdjunction`. -/
 @[simp]
 theorem pullbackPushforwardAdjunction_unit_app_hom (f : X ⟶ Y) [IsFinite f] [Flat f]
     [LocallyOfFinitePresentation f] (E : FiniteLocallyFreeSheaf Y) :
@@ -401,8 +426,8 @@ theorem pullbackPushforwardAdjunction_unit_app_hom (f : X ⟶ Y) [IsFinite f] [F
       (pullbackCompιIso f).symm (pushforwardCompιIso f).symm E
   exact h.trans (by simp [eqToHom_map])
 
-/-- On underlying modules, the counit of `pullbackPushforwardAdjunction` is the counit of Mathlib's
-`Scheme.Modules.pullbackPushforwardAdjunction`. -/
+/-- On underlying modules, the counit of {name}`pullbackPushforwardAdjunction` is the counit of
+Mathlib's {name}`Scheme.Modules.pullbackPushforwardAdjunction`. -/
 @[simp]
 theorem pullbackPushforwardAdjunction_counit_app_hom (f : X ⟶ Y) [IsFinite f] [Flat f]
     [LocallyOfFinitePresentation f] (E : FiniteLocallyFreeSheaf X) :
@@ -452,7 +477,8 @@ theorem pushforwardId_inv_app_hom (X : Scheme.{u}) (E : FiniteLocallyFreeSheaf X
   simp only [pushforwardId, NatIso.ofComponents_inv_app, ObjectProperty.isoMk_inv,
     Iso.trans_inv, eqToIso.inv, ObjectProperty.homMk_hom, Iso.app_inv]
 
-/-- The underlying `𝒪_Z`-module of successive direct images is the composite module pushforward. -/
+/-- The underlying $`\mathcal{O}_Z`-module of successive direct images is the composite module
+pushforward. -/
 lemma pushforwardComp_obj_obj (f : X ⟶ Y) (g : Y ⟶ Z) [IsFinite f] [Flat f]
     [LocallyOfFinitePresentation f] [IsFinite g] [Flat g] [LocallyOfFinitePresentation g]
     (E : FiniteLocallyFreeSheaf X) :
@@ -510,9 +536,11 @@ theorem pushforwardComp_inv_app_hom (f : X ⟶ Y) (g : Y ⟶ Z) [IsFinite f] [Fl
   simp only [pushforwardComp, NatIso.ofComponents_inv_app, ObjectProperty.isoMk_inv,
     Iso.trans_inv, eqToIso.inv, ObjectProperty.homMk_hom, Iso.app_inv, Category.assoc]
 
-/-- **The rank of `f_* 𝒪_X` is the rank of `f`.** For a finite, flat, locally finitely presented
-morphism `f : X ⟶ Y`, the rank of the finite locally free sheaf `f_* 𝒪_X` at `y` is Mathlib's rank
-`Scheme.Hom.finrank f y` of the morphism `f` at `y`. -/
+/-- *The rank of $`f_* \mathcal{O}_X` is the rank of {lean}`f`.* For a finite, flat, locally
+finitely presented morphism $`f : X \longrightarrow Y`, the rank of the finite locally free sheaf
+$`f_* \mathcal{O}_X` at {lean}`y` is Mathlib's rank {lean}`Scheme.Hom.finrank f y` of the morphism
+{lean}`f` at {lean}`y`.
+-/
 @[simp]
 theorem rank_pushforward_unit_apply (f : X ⟶ Y) [IsFinite f] [Flat f]
     [LocallyOfFinitePresentation f] (y : Y) :

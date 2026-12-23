@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
 import TauCeti.AlgebraicGeometry.Modules.StructureSheafSequence
 import TauCeti.AlgebraicGeometry.VectorBundle.OpenCover
 
+set_option doc.verso true
+
 /-!
 # Faithfulness of pullback for finite locally free sheaves
 
@@ -34,8 +36,8 @@ universe u
 
 noncomputable section
 
-/-- Morphisms into a finite locally free `𝒪_X`-module are uniquely determined by their pullback
-along a quasi-compact, scheme-theoretically dominant morphism. -/
+/-- Morphisms into a finite locally free $`\mathcal{O}_X`-module are uniquely determined by their
+pullback along a quasi-compact, scheme-theoretically dominant morphism. -/
 theorem hom_ext_of_pullback_map_eq {U X : Scheme.{u}} (j : U ⟶ X)
     [IsSchemeTheoreticallyDominant j] [QuasiCompact j]
     {M N : X.Modules} (hN : isFiniteLocallyFree X N) {φ₁ φ₂ : M ⟶ N}

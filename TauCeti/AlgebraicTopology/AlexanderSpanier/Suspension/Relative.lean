@@ -7,57 +7,67 @@ module
 
 public import TauCeti.AlgebraicTopology.AlexanderSpanier.Excision
 public import TauCeti.AlgebraicTopology.AlexanderSpanier.Suspension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative suspension isomorphism in Alexander–Spanier cohomology
 
-Let `W` be a compact uniform space, for instance a compact metric space, and `D ⊆ W` a closed
-subspace. The **relative cylinder** over `(W, D)` is the pair `(W × I, ∂)`, `I = [0, 1]`, whose
-boundary is
+Let $`W` be a compact uniform space, for instance a compact metric space, and $`D \subseteq W` a
+closed subspace. The *relative cylinder* over $`(W, D)` is the pair $`(W \times I, \partial)`,
+$`I = [0, 1]`, whose boundary is
 
-`∂ = W × {0, 1} ∪ D × I` (`TauCeti.AlexanderSpanier.relativeCylinderBoundary`).
+$`\partial = W \times \{0, 1\} \cup D \times I`
+({forward}`TauCeti.AlexanderSpanier.relativeCylinderBoundary`).
 
-This file proves the **relative suspension isomorphism** of Alexander–Spanier cohomology
+This file proves the *relative suspension isomorphism* of Alexander–Spanier cohomology
 
-`Σ : Hⁿ(W, D; Λ) ≅ H^{n+1}(W × I, ∂; Λ)`
+$`\Sigma : H^n(W, D; \Lambda) \cong H^{n+1}(W \times I, \partial; \Lambda)`
 
-(`TauCeti.AlexanderSpanier.relativeSuspension`,
-`TauCeti.AlexanderSpanier.bijective_relativeSuspension` and
-`TauCeti.AlexanderSpanier.relativeSuspensionEquiv`). For `D = ∅` the relative cylinder is the
-cylinder pair `(W × I, W × {0, 1})` of `TauCeti.AlexanderSpanier.cylinderSuspensionEquiv`. Write
-`L = W × {0} ∪ D × I` for the bottom and the sides, a closed subset of `∂`. The suspension is the
-composite
+({forward}`TauCeti.AlexanderSpanier.relativeSuspension`,
+{forward}`TauCeti.AlexanderSpanier.bijective_relativeSuspension` and
+{forward}`TauCeti.AlexanderSpanier.relativeSuspensionEquiv`). For $`D = \emptyset` the relative
+cylinder is the cylinder pair $`(W \times I, W \times \{0, 1\})` of
+{name}`TauCeti.AlexanderSpanier.cylinderSuspensionEquiv`. Write
+$`L = W \times \{0\} \cup D \times I` for the bottom and the sides, a closed subset of $`\partial`.
+The suspension is the composite
 
-`Hⁿ(W, D; Λ) ≅ Hⁿ(∂, L; Λ) → Hⁿ(∂; Λ) → H^{n+1}(W × I, ∂; Λ)`
+$`H^n(W, D; \Lambda) \cong H^n(\partial, L; \Lambda) \to H^n(\partial; \Lambda) \to H^{n+1}(W \times I, \partial; \Lambda)`
 
-of the inverse of restriction to the top `(W × {1}, D × {1})`, the map of the pair `(∂, L)` and
-the connecting morphism of the pair `(W × I, ∂)`:
+of the inverse of restriction to the top $`(W \times \{1\}, D \times \{1\})`, the map of the pair
+$`(\partial, L)` and the connecting morphism of the pair $`(W \times I, \partial)`:
 
-* restriction to the top is an isomorphism by excision for the closed cover `∂ = L ∪ W × {1}`
-  (`TauCeti.AlexanderSpanier.excisionIsoOfIsClosed`), whose pieces meet in `D × {1}`;
-* the cylinder `W × I` and the bottom and the sides `L` both deform onto `W × {0}`, the latter
-  through `(w, t) ↦ (w, (1 - s) t)`, so every class of `W × I` is pulled back from `W`
-  (`TauCeti.AlexanderSpanier.cohomologyMap_fst_surjective`) and restriction from `∂` to `L` is
-  split surjective. The exact sequences of the two pairs then make the composite bijective.
+* restriction to the top is an isomorphism by excision for the closed cover
+  $`\partial = L \cup W \times \{1\}` ({name}`TauCeti.AlexanderSpanier.excisionIsoOfIsClosed`),
+  whose pieces meet in $`D \times \{1\}`;
+* the cylinder $`W \times I` and the bottom and the sides $`L` both deform onto $`W \times \{0\}`,
+  the latter through $`(w, t) \mapsto (w, (1 - s) t)`, so every class of $`W \times I` is pulled
+  back from $`W` ({name}`TauCeti.AlexanderSpanier.cohomologyMap_fst_surjective`) and restriction
+  from $`\partial` to $`L` is split surjective. The exact sequences of the two pairs then make the
+  composite bijective.
 
-The suspension is linear over the cohomology of `W` up to the Koszul sign,
-`Σ (α ⌣ c) = (-1) ^ p p^* α ⌣ Σ c` for `α ∈ Hᵖ(W; Λ)` and the projection `p : W × I → W`
-(`TauCeti.AlexanderSpanier.relativeSuspension_relativeCohomologyCup`). So if `π : W → Y` is
-continuous and `u ∈ H^K(W, D; Λ)` makes `v ↦ π^* v ⌣ u` a bijection
-`Hʲ(Y; Λ) → H^{j+K}(W, D; Λ)` in degree `j`, then `Σ u` has the same property in degree `j`
-with shift `K + 1`, as a map `Hʲ(Y; Λ) → H^{j+(K+1)}(W × I, ∂; Λ)` through `π ∘ p`
-(`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_relativeSuspension`).
+The suspension is linear over the cohomology of $`W` up to the Koszul sign,
+$`\Sigma(\alpha \smile c) = (-1)^p \, p^* \alpha \smile \Sigma c` for $`\alpha \in H^p(W; \Lambda)`
+and the projection $`p : W \times I \to W`
+({forward}`TauCeti.AlexanderSpanier.relativeSuspension_relativeCohomologyCup`). So if
+$`\pi : W \to Y` is continuous and $`u \in H^K(W, D; \Lambda)` makes $`v \mapsto \pi^* v \smile u` a
+bijection $`H^j(Y; \Lambda) \to H^{j+K}(W, D; \Lambda)` in degree $`j`, then $`\Sigma u` has the
+same property in degree $`j` with shift $`K + 1`, as a map
+$`H^j(Y; \Lambda) \to H^{j+(K+1)}(W \times I, \partial; \Lambda)` through $`\pi \circ p`
+({forward}`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_relativeSuspension`).
 
 ## Main results
 
-* `TauCeti.AlexanderSpanier.bijective_relativeSuspension`: the relative suspension
-  `Hⁿ(W, D; Λ) → H^{n+1}(W × I, W × {0, 1} ∪ D × I; Λ)` is bijective.
-* `TauCeti.AlexanderSpanier.relativeSuspension_relativeCohomologyCup`: it is linear over the
-  cohomology of `W`, up to sign.
+* {forward}`TauCeti.AlexanderSpanier.bijective_relativeSuspension`: the relative suspension
+  $`H^n(W, D; \Lambda) \to H^{n+1}(W \times I, W \times \{0, 1\} \cup D \times I; \Lambda)` is
+  bijective.
+* {forward}`TauCeti.AlexanderSpanier.relativeSuspension_relativeCohomologyCup`: it is linear over
+  the cohomology of $`W`, up to sign.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Sections 6.4–6.6.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Sections 6.4–6.6.
 -/
 
 public section
@@ -79,8 +89,8 @@ section RelativeCylinderBoundary
 
 variable {W : Type u}
 
-/-- The **boundary of the relative cylinder** over a pair `(W, D)`: the subset
-`W × {0, 1} ∪ D × I` of the cylinder `W × I`. -/
+/-- The *boundary of the relative cylinder* over a pair $`(W, D)`: the subset
+$`W \times \{0, 1\} \cup D \times I` of the cylinder $`W \times I`. -/
 def relativeCylinderBoundary (D : Set W) : Set (W × I) :=
   {p | p.2 = 0 ∨ p.2 = 1 ∨ p.1 ∈ D}
 
@@ -104,21 +114,21 @@ section RelativeSuspension
 
 variable {W : Type u} [UniformSpace W] (D : Set W)
 
-/-- The bottom and the sides `W × {0} ∪ D × I`, as a subset of the boundary of the relative
-cylinder. -/
+/-- The bottom and the sides $`W \times \{0\} \cup D \times I`, as a subset of the boundary of the
+relative cylinder. -/
 private def lower : Set (relativeCylinderBoundary D) :=
   {e | e.val.2 = 0 ∨ e.val.1 ∈ D}
 
-/-- The top `W × {1}`, as a subset of the boundary of the relative cylinder. -/
+/-- The top $`W \times \{1\}`, as a subset of the boundary of the relative cylinder. -/
 private def upper : Set (relativeCylinderBoundary D) :=
   {e | e.val.2 = 1}
 
-/-- The inclusion `w ↦ (w, t)` of `W` into the boundary of the relative cylinder, at an end
-`t ∈ {0, 1}`. -/
+/-- The inclusion $`w \mapsto (w, t)` of {lean}`W` into the boundary of the relative cylinder, at an
+end $`t \in \{0, 1\}`. -/
 private def endMap (t : I) (ht : t = 0 ∨ t = 1) : C(W, relativeCylinderBoundary D) :=
   ⟨fun w ↦ ⟨(w, t), by rcases ht with rfl | rfl <;> simp⟩, by fun_prop⟩
 
-/-- The projection of the boundary of the relative cylinder to `W`. -/
+/-- The projection of the boundary of the relative cylinder to {lean}`W`. -/
 private def bdFst : C(relativeCylinderBoundary D, W) :=
   ContinuousMap.fst.comp (ContinuousMap.subtypeVal _)
 
@@ -137,7 +147,7 @@ private lemma cohomologyMap_endMap_bdFst (t : I) (ht : t = 0 ∨ t = 1) {n : ℕ
     (cohomologyMap R Λ (endMap D t ht) n).hom ((cohomologyMap R Λ (bdFst D) n).hom α) = α := by
   rw [← cohomologyMap_comp_apply, bdFst_comp_endMap, cohomologyMap_id, ModuleCat.id_apply]
 
-/-- The inclusion `w ↦ (w, 0)` of `W` into the bottom and the sides. -/
+/-- The inclusion $`w \mapsto (w, 0)` of {lean}`W` into the bottom and the sides. -/
 private def bottomMap : C(W, lower D) :=
   ⟨fun w ↦ ⟨endMap D 0 (.inl rfl) w, .inl rfl⟩, by fun_prop⟩
 
@@ -145,7 +155,7 @@ private lemma subtypeVal_comp_bottomMap :
     (ContinuousMap.subtypeVal (lower D)).comp (bottomMap D) = endMap D 0 (.inl rfl) :=
   rfl
 
-/-- The point `(w, (1 - s) t)` of the bottom and the sides, for `(w, t)` in it. -/
+/-- The point $`(w, (1 - s) t)` of the bottom and the sides, for $`(w, t)` in it. -/
 private def squeeze (s : I) (e : lower D) : lower D :=
   ⟨⟨(e.val.val.1, ⟨(σ s : ℝ) * e.val.val.2, unitInterval.mul_mem (σ s).property
       e.val.val.2.property⟩), by
@@ -156,7 +166,8 @@ private def squeeze (s : I) (e : lower D) : lower D :=
     · exact .inl (Subtype.ext (by simp [h]))
     · exact .inr h⟩
 
-/-- The deformation `(s, (w, t)) ↦ (w, (1 - s) t)` of the bottom and the sides onto the bottom. -/
+/-- The deformation $`(s, (w, t)) \mapsto (w, (1 - s) t)` of the bottom and the sides onto the
+bottom. -/
 private def lowerHomotopy :
     ContinuousMap.Homotopy (ContinuousMap.id (lower D))
       ((bottomMap D).comp ((bdFst D).comp (ContinuousMap.subtypeVal _))) where
@@ -183,12 +194,12 @@ private lemma isClosed_upper : IsClosed (upper D) :=
   isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const
 
 variable (D) in
-/-- The inclusion `w ↦ (w, 1)` of `W` onto the top. -/
+/-- The inclusion $`w \mapsto (w, 1)` of {lean}`W` onto the top. -/
 private def topMap : C(W, upper D) :=
   ⟨fun w ↦ ⟨endMap D 1 (.inr rfl) w, rfl⟩, by fun_prop⟩
 
 variable (D) in
-/-- The projection of the top onto `W`. -/
+/-- The projection of the top onto {lean}`W`. -/
 private def topFst : C(upper D, W) :=
   (bdFst D).comp (ContinuousMap.subtypeVal _)
 
@@ -224,7 +235,7 @@ private lemma compactSpace_upper (hD : IsClosed D) : CompactSpace (upper D) :=
   isCompact_iff_compactSpace.1 isClosed_upper.isCompact
 
 /-- Every class of the bottom and the sides is restricted from the boundary of the cylinder, where
-it is pulled back from `W`: the bottom and the sides deform onto the bottom. -/
+it is pulled back from {lean}`W`: the bottom and the sides deform onto the bottom. -/
 private lemma cohomologyMap_subtypeVal_lower_bdFst (hD : IsClosed D) {n : ℕ}
     (c : cohomology R (lower D) Λ n) :
     (cohomologyMap R Λ (ContinuousMap.subtypeVal (lower D)) n).hom
@@ -243,9 +254,9 @@ private lemma cohomologyMap_bottomMap_injective (hD : IsClosed D) (n : ℕ) :
     (cohomologyMap R Λ (ContinuousMap.subtypeVal (lower D)) n).hom
       ((cohomologyMap R Λ (bdFst D) n).hom b)) (cohomologyMap_subtypeVal_lower_bdFst hD)
 
-/-- The map `Hⁿ(∂, W × {0} ∪ D × I; Λ) → Hⁿ(∂; Λ)` of the boundary `∂` of the relative cylinder
-is injective: the connecting morphism of this pair vanishes, since every class of the bottom and
-the sides is restricted from `∂`. -/
+/-- The map $`H^n(\partial, W \times \{0\} \cup D \times I; \Lambda) \to H^n(\partial; \Lambda)` of
+the boundary $`\partial` of the relative cylinder is injective: the connecting morphism of this pair
+vanishes, since every class of the bottom and the sides is restricted from $`\partial`. -/
 private lemma relativeCohomologyMap_lower_injective (hD : IsClosed D) (n : ℕ) :
     Function.Injective (relativeCohomologyMap R Λ (lower D) n).hom := by
   cases n with
@@ -259,9 +270,9 @@ private lemma relativeCohomologyMap_lower_injective (hD : IsClosed D) (n : ℕ) 
     simp
 
 variable (R Λ) in
-/-- Restriction to the top `(W × {1}, D × {1})` of the boundary of the relative cylinder, relative
-to the bottom and the sides, is an isomorphism, by excision for the closed cover of the boundary
-by the top and by the bottom and the sides. -/
+/-- Restriction to the top $`(W \times \{1\}, D \times \{1\})` of the boundary of the relative
+cylinder, relative to the bottom and the sides, is an isomorphism, by excision for the closed cover
+of the boundary by the top and by the bottom and the sides. -/
 private def topIso (hD : IsClosed D) (n : ℕ) :
     relativeCohomology R Λ (lower D) n ≅ relativeCohomology R Λ D n :=
   have := compactSpace_relativeCylinderBoundary hD
@@ -301,9 +312,11 @@ private lemma cohomologyMap_endMap_zero_relativeCohomologyMap {n : ℕ}
   rw [← subtypeVal_comp_bottomMap, cohomologyMap_comp_apply,
     cohomologyMap_subtypeVal_relativeCohomologyMap_apply_eq_zero, map_zero]
 
-/-- The composite `Hⁿ(∂, W × {0} ∪ D × I; Λ) → Hⁿ(∂; Λ) → H^{n+1}(W × I, ∂; Λ)` is bijective, for
-the boundary `∂` of the relative cylinder. Both pairs have the cylinder, respectively the bottom
-and the sides, deforming onto `W`, so their exact sequences reduce to short exact pieces. -/
+/-- The composite
+$`H^n(\partial, W \times \{0\} \cup D \times I; \Lambda) \to H^n(\partial; \Lambda) \to H^{n+1}(W \times I, \partial; \Lambda)`
+is bijective, for the boundary $`\partial` of the relative cylinder. Both pairs have the cylinder,
+respectively the bottom and the sides, deforming onto {lean}`W`, so their exact sequences reduce to
+short exact pieces. -/
 private lemma bijective_connectingHom_comp_relativeCohomologyMap (hD : IsClosed D) (n : ℕ) :
     Function.Bijective ((connectingHom R Λ (relativeCylinderBoundary D) n).hom ∘ₗ
       (relativeCohomologyMap R Λ (lower D) n).hom) := by
@@ -344,8 +357,9 @@ private lemma bijective_connectingHom_comp_relativeCohomologyMap (hD : IsClosed 
       cohomologyMap_subtypeVal_comp_connectingHom]
     simp
 
-/-- Lifting a relative class of `(W, D)` along restriction to the top is linear over the cohomology
-of `W`, acting on the boundary of the relative cylinder through the projection to `W`. -/
+/-- Lifting a relative class of $`(W, D)` along restriction to the top is linear over the cohomology
+of {lean}`W`, acting on the boundary of the relative cylinder through the projection to {lean}`W`.
+-/
 private lemma topIso_inv_relativeCohomologyCup (hD : IsClosed D) {p q n : ℕ} (h : p + q = n)
     (α : cohomology R W Λ p) (c : relativeCohomology R Λ D q) :
     (topIso R Λ hD n).inv.hom (relativeCohomologyCup R Λ D p q n h α c) =
@@ -359,27 +373,30 @@ private lemma topIso_inv_relativeCohomologyCup (hD : IsClosed D) {p q n : ℕ} (
     Iso.hom_inv_id_apply]
 
 variable (R Λ) in
-/-- **The relative suspension** `Hⁿ(W, D; Λ) → H^{n+1}(W × I, W × {0, 1} ∪ D × I; Λ)` of a compact
-uniform space `W` and a closed subspace `D`. A class `c` lifts uniquely along restriction to the
-top `(W × {1}, D × {1})` to a class of the boundary `∂ = W × {0, 1} ∪ D × I` relative to the bottom
-and the sides `W × {0} ∪ D × I`; the suspension of `c` is the image of this lift under the
-connecting morphism `Hⁿ(∂; Λ) → H^{n+1}(W × I, ∂; Λ)`. It is bijective
-(`TauCeti.AlexanderSpanier.bijective_relativeSuspension`). -/
+/-- *The relative suspension*
+$`H^n(W, D; \Lambda) \to H^{n+1}(W \times I, W \times \{0, 1\} \cup D \times I; \Lambda)` of a
+compact uniform space {lean}`W` and a closed subspace {lean}`D`. A class $`c` lifts uniquely along
+restriction to the top $`(W \times \{1\}, D \times \{1\})` to a class of the boundary
+$`\partial = W \times \{0, 1\} \cup D \times I` relative to the bottom and the sides
+$`W \times \{0\} \cup D \times I`; the suspension of $`c` is the image of this lift under the
+connecting morphism $`H^n(\partial; \Lambda) \to H^{n+1}(W \times I, \partial; \Lambda)`. It is
+bijective ({forward}`TauCeti.AlexanderSpanier.bijective_relativeSuspension`). -/
 def relativeSuspension (hD : IsClosed D) (n : ℕ) :
     relativeCohomology R Λ D n →ₗ[R] relativeCohomology R Λ (relativeCylinderBoundary D) (n + 1) :=
   (connectingHom R Λ (relativeCylinderBoundary D) n).hom ∘ₗ
     (relativeCohomologyMap R Λ (lower D) n).hom ∘ₗ (topIso R Λ hD n).inv.hom
 
-/-- **The relative suspension isomorphism.** The relative suspension
-`Hⁿ(W, D; Λ) → H^{n+1}(W × I, W × {0, 1} ∪ D × I; Λ)` of a compact uniform space `W` and a closed
-subspace `D` is bijective. -/
+/-- *The relative suspension isomorphism.* The relative suspension
+$`H^n(W, D; \Lambda) \to H^{n+1}(W \times I, W \times \{0, 1\} \cup D \times I; \Lambda)` of a
+compact uniform space {lean}`W` and a closed subspace {lean}`D` is bijective. -/
 theorem bijective_relativeSuspension (hD : IsClosed D) (n : ℕ) :
     Function.Bijective (relativeSuspension R Λ hD n) :=
   (bijective_connectingHom_comp_relativeCohomologyMap hD n).comp
     (topIso R Λ hD n).symm.toLinearEquiv.bijective
 
-/-- **The relative suspension is linear over the cohomology of `W`**, up to the Koszul sign:
-`Σ (α ⌣ c) = (-1) ^ p p^* α ⌣ Σ c` for `α ∈ Hᵖ(W; Λ)`, where `p : W × I → W` is the projection. -/
+/-- *The relative suspension is linear over the cohomology of {lean}`W`*, up to the Koszul sign:
+$`\Sigma(\alpha \smile c) = (-1)^p \, p^* \alpha \smile \Sigma c` for $`\alpha \in H^p(W; \Lambda)`,
+where $`p : W \times I \to W` is the projection. -/
 theorem relativeSuspension_relativeCohomologyCup (hD : IsClosed D) {p q n : ℕ} (h : p + q = n)
     (α : cohomology R W Λ p) (c : relativeCohomology R Λ D q) :
     relativeSuspension R Λ hD n (relativeCohomologyCup R Λ D p q n h α c) =
@@ -391,8 +408,9 @@ theorem relativeSuspension_relativeCohomologyCup (hD : IsClosed D) {p q n : ℕ}
     cohomologyMap_bdFst_apply, connectingHom_cohomologyCup]
 
 variable (R Λ) in
-/-- **The relative suspension isomorphism** `Hⁿ(W, D; Λ) ≃ H^{n+1}(W × I, W × {0, 1} ∪ D × I; Λ)`
-of a compact uniform space `W` and a closed subspace `D`. -/
+/-- *The relative suspension isomorphism*
+$`H^n(W, D; \Lambda) \simeq H^{n+1}(W \times I, W \times \{0, 1\} \cup D \times I; \Lambda)` of a
+compact uniform space {lean}`W` and a closed subspace {lean}`D`. -/
 def relativeSuspensionEquiv (hD : IsClosed D) (n : ℕ) :
     relativeCohomology R Λ D n ≃ₗ[R] relativeCohomology R Λ (relativeCylinderBoundary D) (n + 1) :=
   LinearEquiv.ofBijective (relativeSuspension R Λ hD n) (bijective_relativeSuspension hD n)
@@ -403,11 +421,12 @@ theorem relativeSuspensionEquiv_apply (hD : IsClosed D) (n : ℕ)
     relativeSuspensionEquiv R Λ hD n c = relativeSuspension R Λ hD n c :=
   (rfl)
 
-/-- **Suspension raises the shift of a cup module by one.** Let `π : W → Y` be continuous and let
-`u ∈ H^K(W, D; Λ)` be such that `v ↦ π^* v ⌣ u` is a bijection `Hʲ(Y; Λ) → H^{j+K}(W, D; Λ)` in
-degree `j`. Then the suspension of `u` has the same property with the shift `K + 1`, as a map
-`Hʲ(Y; Λ) → H^{j+(K+1)}(W × I, W × {0, 1} ∪ D × I; Λ)` through the composite of `π` with the
-projection to `W`. -/
+/-- *Suspension raises the shift of a cup module by one.* Let $`\pi : W \to Y` be continuous and let
+$`u \in H^K(W, D; \Lambda)` be such that $`v \mapsto \pi^* v \smile u` is a bijection
+$`H^j(Y; \Lambda) \to H^{j+K}(W, D; \Lambda)` in degree {lean}`j`. Then the suspension of {lean}`u`
+has the same property with the shift $`K + 1`, as a map
+$`H^j(Y; \Lambda) \to H^{j+(K+1)}(W \times I, W \times \{0, 1\} \cup D \times I; \Lambda)` through
+the composite of {lean}`π` with the projection to {lean}`W`. -/
 theorem bijective_relativeCohomologyCup_relativeSuspension (hD : IsClosed D) {Y : Type u}
     [TopologicalSpace Y] (π : C(W, Y)) {K : ℕ} (u : relativeCohomology R Λ D K) {j : ℕ}
     (hu : Function.Bijective fun v : cohomology R Y Λ j ↦

@@ -8,21 +8,23 @@ module
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FractionalIdealDivisor.Basic
 
+set_option doc.verso true
+
 /-!
 # Effective divisors and integral fractional ideals
 
-For a Dedekind domain `R` with fraction field `K`,
-`fractionalIdealDivisorAddEquiv R K` identifies invertible fractional ideals with Weil divisors
-on the height-one spectrum of `R`. This file proves that the equivalence respects the positive
-parts on both sides: a fractional ideal is contained in `R` exactly when all of its
+For a Dedekind domain $`R` with fraction field $`K`,
+$`\operatorname{fractionalIdealDivisorAddEquiv}(R, K)` identifies invertible fractional ideals with
+Weil divisors on the height-one spectrum of $`R`. This file proves that the equivalence respects the
+positive parts on both sides: a fractional ideal is contained in $`R` exactly when all of its
 height-one multiplicities are nonnegative.
 
 Thus the affine Weil--Cartier dictionary restricts to an additive equivalence between integral
 invertible fractional ideals and effective Weil divisors.
 
-The reverse implication is `FractionalIdeal.le_one_of_forall_count_nonneg`, which uses Mathlib's
-factorization of a nonzero fractional ideal as the finite product of its height-one prime powers.
-No external formalization is copied.
+The reverse implication is {name}`FractionalIdeal.le_one_of_forall_count_nonneg`, which uses
+Mathlib's factorization of a nonzero fractional ideal as the finite product of its height-one prime
+powers. No external formalization is copied.
 -/
 
 public section
@@ -41,7 +43,7 @@ section
 variable (R : Type*) [CommRing R]
 variable (K : Type*) [CommRing K] [Algebra R K]
 
-/-- The additive submonoid of invertible fractional ideals contained in `R`. -/
+/-- The additive submonoid of invertible fractional ideals contained in {lean}`R`. -/
 def integralFractionalIdealSubmonoid :
     AddSubmonoid (Additive (FractionalIdeal R⁰ K)ˣ) where
   carrier := {I | Units.val (Additive.toMul I) ≤ 1}
@@ -49,8 +51,8 @@ def integralFractionalIdealSubmonoid :
   add_mem' {I J} hI hJ := by
     simpa only [Set.mem_ofPred_eq, toMul_add, Units.val_mul] using mul_le_one hI hJ
 
-/-- Membership in `integralFractionalIdealSubmonoid` means that the fractional ideal is contained
-in the base ring. -/
+/-- Membership in {name}`integralFractionalIdealSubmonoid` means that the fractional ideal is
+contained in the base ring. -/
 @[simp]
 lemma mem_integralFractionalIdealSubmonoid (I : Additive (FractionalIdeal R⁰ K)ˣ) :
     I ∈ integralFractionalIdealSubmonoid R K ↔
@@ -64,9 +66,9 @@ variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
 variable {R K}
 
-/-- The divisor of an integral fractional ideal (one contained in `R`, i.e. `≤ 1`) is effective:
-integral ideals have no poles, only zeros. This is the affine "effective divisor ↔ integral ideal"
-half of the dictionary. -/
+/-- The divisor of an integral fractional ideal (one contained in {lean}`R`, i.e. $`\le 1`) is
+effective: integral ideals have no poles, only zeros. This is the affine "effective divisor ↔
+integral ideal" half of the dictionary. -/
 lemma fractionalIdealDivisor_nonneg_of_le_one (I : Additive (FractionalIdeal R⁰ K)ˣ)
     (hI : Units.val (Additive.toMul I) ≤ 1) :
     0 ≤ fractionalIdealDivisor R K I := by
@@ -78,7 +80,7 @@ lemma fractionalIdealDivisor_nonneg_of_le_one (I : Additive (FractionalIdeal R�
   exact FractionalIdeal.count_coeIdeal_nonneg K v J
 
 /-- If the divisor of an invertible fractional ideal is effective, then the fractional ideal is
-integral. This is the converse of `fractionalIdealDivisor_nonneg_of_le_one`. -/
+integral. This is the converse of {name}`fractionalIdealDivisor_nonneg_of_le_one`. -/
 lemma le_one_of_fractionalIdealDivisor_nonneg (I : Additive (FractionalIdeal R⁰ K)ˣ)
     (hI : 0 ≤ fractionalIdealDivisor R K I) :
     Units.val (Additive.toMul I) ≤ 1 :=
@@ -128,7 +130,7 @@ noncomputable def integralFractionalIdealDivisorAddEquiv :
                     AddSubmonoid.mem_nonneg.mp hD
           · exact (fractionalIdealDivisorAddEquiv R K).apply_symm_apply D)
 
-/-- The restricted equivalence agrees with `fractionalIdealDivisor` after forgetting
+/-- The restricted equivalence agrees with {name}`fractionalIdealDivisor` after forgetting
 effectivity. -/
 @[simp]
 lemma coe_integralFractionalIdealDivisorAddEquiv (I : integralFractionalIdealSubmonoid R K) :

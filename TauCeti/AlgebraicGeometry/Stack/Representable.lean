@@ -9,42 +9,51 @@ public import TauCeti.AlgebraicGeometry.AlgebraicSpace.Basic
 public import TauCeti.AlgebraicGeometry.Stack.OfSheaf
 public import TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms representable by algebraic spaces
 
-A pseudofunctor `P` on schemes is *representable by an algebraic space* if it is equivalent to the
-stack in setoids `StackInGroupoids.ofSheaf F` of an algebraic space `F`: there is a strong
-transformation `ofSheaf F ⟶ P` whose components are equivalences of categories. A morphism
-`f : X ⟶ Y` of pseudofunctors on schemes is *representable by algebraic spaces* if for every
-scheme `T` and every morphism `y : h_T ⟶ Y` from the stack of `T`, the 2-fiber product
-`T ×_Y X = twoFiberProduct y f` is representable by an algebraic space (Stacks, Definition 94.9.1
-(02ZW)).
+A pseudofunctor $`P` on schemes is _representable by an algebraic space_ if it is equivalent to the
+stack in setoids
+{forward_lean (ns := TauCeti.AlgebraicGeometry.IsRepresentableBySpace)}`StackInGroupoids.ofSheaf F`
+of an algebraic space $`F`: there is a strong transformation
+$`\operatorname{ofSheaf}(F) \longrightarrow P` whose components are equivalences of categories. A
+morphism $`f : X \longrightarrow Y` of pseudofunctors on schemes is _representable by algebraic
+spaces_ if for every scheme $`T` and every morphism $`y : h_T \longrightarrow Y` from the stack of
+$`T`, the 2-fiber product $`T \times_Y X` $`=`
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`twoFiberProduct y f` is representable by an
+algebraic space (Stacks, Definition 94.9.1 (02ZW)).
 
-Stacks phrases the condition with objects `y` of the fiber `Y(T)`; by the 2-Yoneda lemma these are
-the morphisms `h_T ⟶ Y` up to isomorphism, so the two formulations agree. This notion underlies
-the definition of algebraic stacks (the diagonal is representable by algebraic spaces) and of the
-properties of morphisms of stacks defined by base change to algebraic spaces.
+Stacks phrases the condition with objects $`y` of the fiber $`Y(T)`; by the 2-Yoneda lemma these are
+the morphisms $`h_T \longrightarrow Y` up to isomorphism, so the two formulations agree. This notion
+underlies the definition of algebraic stacks (the diagonal is representable by algebraic spaces) and
+of the properties of morphisms of stacks defined by base change to algebraic spaces.
 
-The definitions make sense for arbitrary `Cat`-valued pseudofunctors on schemes; morphisms of
-stacks in groupoids (`StackInGroupoids.Hom`) are a special case.
+The definitions make sense for arbitrary {name (full := CategoryTheory.Cat)}`Cat`-valued
+pseudofunctors on schemes; morphisms of stacks in groupoids
+({name (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom)}`StackInGroupoids.Hom`) are a
+special case.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.IsRepresentableBySpace`: a pseudofunctor on schemes equivalent to the
-  stack in setoids of an algebraic space.
-* `TauCeti.AlgebraicGeometry.isRepresentableBySpace_ofSheaf_iff`: the stack in setoids of an fppf
-  sheaf is representable by an algebraic space exactly when the sheaf is an algebraic space.
-* `TauCeti.AlgebraicGeometry.isRepresentableBySpace_iff_of_isEquivalence`: being representable by
-  an algebraic space is invariant under strong transformations whose components are equivalences.
-* `TauCeti.AlgebraicGeometry.IsRepresentableBySpaces`: morphisms representable by algebraic
+* {forward}`TauCeti.AlgebraicGeometry.IsRepresentableBySpace`: a pseudofunctor on schemes equivalent
+  to the stack in setoids of an algebraic space.
+* {forward}`TauCeti.AlgebraicGeometry.isRepresentableBySpace_ofSheaf_iff`: the stack in setoids of
+  an fppf sheaf is representable by an algebraic space exactly when the sheaf is an algebraic space.
+* {forward}`TauCeti.AlgebraicGeometry.isRepresentableBySpace_iff_of_isEquivalence`: being
+  representable by an algebraic space is invariant under strong transformations whose components are
+  equivalences.
+* {forward}`TauCeti.AlgebraicGeometry.IsRepresentableBySpaces`: morphisms representable by algebraic
   spaces.
-* `TauCeti.AlgebraicGeometry.IsRepresentableBySpaces.of_isEquivalence`: a morphism whose
+* {forward}`TauCeti.AlgebraicGeometry.IsRepresentableBySpaces.of_isEquivalence`: a morphism whose
   components are equivalences, in particular an identity, is representable by algebraic spaces.
-* `TauCeti.AlgebraicGeometry.IsRepresentableBySpaces.baseChange`: representability by
+* {forward}`TauCeti.AlgebraicGeometry.IsRepresentableBySpaces.baseChange`: representability by
   algebraic spaces is stable under base change.
 
-* `TauCeti.AlgebraicGeometry.IsRepresentableBySpaces.ofScheme`: morphisms of schemes are
+* {forward}`TauCeti.AlgebraicGeometry.IsRepresentableBySpaces.ofScheme`: morphisms of schemes are
   representable by algebraic spaces, with scheme pullbacks computing their 2-fibre products.
 
 ## References
@@ -64,17 +73,17 @@ open _root_.AlgebraicGeometry TauCeti.Stack
 
 universe u
 
-/-- A pseudofunctor `P` on schemes is *representable by an algebraic space* if it is equivalent to
-the stack in setoids of an algebraic space: there are an fppf sheaf `F` which is an algebraic
-space and a strong transformation `StackInGroupoids.ofSheaf F ⟶ P` whose components are
-equivalences of categories. -/
+/-- A pseudofunctor {lean}`P` on schemes is _representable by an algebraic space_ if it is
+equivalent to the stack in setoids of an algebraic space: there are an fppf sheaf $`F` which is an
+algebraic space and a strong transformation from {name}`StackInGroupoids.ofSheaf` of $`F` to
+{lean}`P` whose components are equivalences of categories. -/
 def IsRepresentableBySpace (P : SchPseudofunctor.{u}) : Prop :=
   ∃ (F : Sheaf Scheme.fppfTopology.{u} (Type u))
     (φ : (StackInGroupoids.ofSheaf F).toSchPseudofunctor ⟶ P),
     Spaces.IsAlgebraicSpace F.obj ∧ ∀ S, (φ.app S).toFunctor.IsEquivalence
 
-/-- Unfolding `IsRepresentableBySpace`: the witnessing algebraic space `F` and strong
-transformation `ofSheaf F ⟶ P` with equivalence components. -/
+/-- Unfolding {name}`IsRepresentableBySpace`: the witnessing algebraic space $`F` and strong
+transformation $`\operatorname{ofSheaf}(F) \longrightarrow P` with equivalence components. -/
 lemma isRepresentableBySpace_iff (P : SchPseudofunctor.{u}) :
     IsRepresentableBySpace P ↔
       ∃ (F : Sheaf Scheme.fppfTopology.{u} (Type u))
@@ -90,9 +99,9 @@ lemma isRepresentableBySpace_ofSheaf (F : Sheaf Scheme.fppfTopology.{u} (Type u)
     rw [Pseudofunctor.StrongTrans.categoryStruct_id_app, Cat.Hom.id_toFunctor]
     infer_instance⟩
 
-/-- The stack in setoids of an fppf sheaf `F` is representable by an algebraic space exactly when
-`F` is an algebraic space: a strong transformation between stacks in setoids of sheaves with
-equivalence components is induced by an isomorphism of sheaves. -/
+/-- The stack in setoids of an fppf sheaf {lean}`F` is representable by an algebraic space exactly
+when {lean}`F` is an algebraic space: a strong transformation between stacks in setoids of sheaves
+with equivalence components is induced by an isomorphism of sheaves. -/
 theorem isRepresentableBySpace_ofSheaf_iff (F : Sheaf Scheme.fppfTopology.{u} (Type u)) :
     IsRepresentableBySpace (StackInGroupoids.ofSheaf F).toSchPseudofunctor ↔
       Spaces.IsAlgebraicSpace F.obj := by
@@ -130,10 +139,10 @@ lemma isRepresentableBySpace_iff_of_isEquivalence {P Q : SchPseudofunctor.{u}} (
     infer_instance
   exact hQ.of_isEquivalence ψ.equivalenceOfIsEquivalence.inv
 
-/-- A morphism `f : X ⟶ Y` of pseudofunctors on schemes is *representable by algebraic spaces* if
-for every scheme `T` and every morphism `y : h_T ⟶ Y` from the stack of `T`, the 2-fiber product
-`T ×_Y X` of `y` and `f` is representable by an algebraic space (Stacks, Definition 94.9.1
-(02ZW)). -/
+/-- A morphism $`f : X \longrightarrow Y` of pseudofunctors on schemes is _representable by
+algebraic spaces_ if for every scheme $`T` and every morphism $`y : h_T \longrightarrow Y` from the
+stack of $`T`, the 2-fiber product $`T \times_Y X` of $`y` and {lean}`f` is representable by an
+algebraic space (Stacks, Definition 94.9.1 (02ZW)). -/
 @[stacks 02ZW]
 def IsRepresentableBySpaces {X Y : SchPseudofunctor.{u}} (f : X ⟶ Y) : Prop :=
   ∀ ⦃T : Scheme.{u}⦄ (y : (StackInGroupoids.ofScheme T).toSchPseudofunctor ⟶ Y),
@@ -148,7 +157,7 @@ lemma isRepresentableBySpaces_iff {X Y : SchPseudofunctor.{u}} (f : X ⟶ Y) :
 namespace IsRepresentableBySpaces
 
 /-- A morphism whose components are equivalences of categories is representable by algebraic
-spaces: its 2-fiber product with `h_T ⟶ Y` is equivalent to `h_T` through the first
+spaces: its 2-fiber product with $`h_T \longrightarrow Y` is equivalent to $`h_T` through the first
 projection. -/
 lemma of_isEquivalence {X Y : SchPseudofunctor.{u}} (f : X ⟶ Y)
     [∀ S, (f.app S).toFunctor.IsEquivalence] : IsRepresentableBySpaces f := fun T y ↦
@@ -162,10 +171,11 @@ lemma id (X : SchPseudofunctor.{u}) : IsRepresentableBySpaces (𝟙 X) :=
     infer_instance
   of_isEquivalence _
 
-/-- Representability by algebraic spaces is stable under base change: if `f : X ⟶ Y` is
-representable by algebraic spaces, so is the projection `Y' ×_Y X ⟶ Y'` of its 2-fiber product
-with any `g : Y' ⟶ Y` (Stacks, Lemma 94.9.7 (0300)). The 2-fiber product of `y : h_T ⟶ Y'` with
-the projection is that of `y ≫ g` with `f`, by the pasting law. -/
+/-- Representability by algebraic spaces is stable under base change: if $`f : X \longrightarrow Y`
+is representable by algebraic spaces, so is the projection $`Y' \times_Y X \longrightarrow Y'` of
+its 2-fiber product with any $`g : Y' \longrightarrow Y` (Stacks, Lemma 94.9.7 (0300)). The 2-fiber
+product of $`y : h_T \longrightarrow Y'` with the projection is that of $`y \gg g` with {lean}`f`,
+by the pasting law. -/
 @[stacks 0300]
 lemma baseChange {X Y Y' : SchPseudofunctor.{u}} {f : X ⟶ Y}
     (hf : IsRepresentableBySpaces f) (g : Y' ⟶ Y) :

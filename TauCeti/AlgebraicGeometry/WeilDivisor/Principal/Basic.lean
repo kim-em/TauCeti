@@ -8,45 +8,66 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal divisors and the divisor class group of an order system
 
-This file adds, on top of the formal Weil divisor group, **principal divisors**, the **divisor class
-group** `Cl(X)`, and the abstract degree-zero subgroup `Pic⁰`.
+This file adds, on top of the formal Weil divisor group, *principal divisors*, the *divisor class
+group* $`\operatorname{Cl}(X)`, and the abstract degree-zero subgroup $`\operatorname{Pic}^0`.
 
-The geometric input is packaged as an `OrderSystem`: a family of `ℤ`-valued order-of-vanishing
-homomorphisms `ord x : G →+ ℤ` indexed by the points `X`, with the finiteness condition that
-each `g : G` has nonzero order at only finitely many points. Instantiating `G` with
-`Additive Kˣ` for the multiplicative group of a function field, `ord x` is the order of
-vanishing `ord_x(f)` of a rational function `f` at the point `x`, and the principal divisor of
-`f` is the finite formal sum `Σ_x ord_x(f) · [x]`. The finiteness condition is exactly the
-statement that a rational function has zeros and poles at only finitely many points.
+The geometric input is packaged as an
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`OrderSystem`: a family of
+$`\mathbb{Z}`-valued order-of-vanishing homomorphisms $`\operatorname{ord} x` from $`G` to
+$`\mathbb{Z}` indexed by the points $`X`, with the finiteness condition that each $`g : G` has
+nonzero order at only finitely many points. Instantiating $`G` with
+$`\operatorname{Additive}(K^\times)` for the multiplicative group of a function field,
+$`\operatorname{ord} x` is the order of vanishing $`\operatorname{ord}_x(f)` of a rational function
+$`f` at the point $`x`, and the principal divisor of $`f` is the finite formal sum
+$`\Sigma_x \operatorname{ord}_x(f) \cdot [x]`. The finiteness condition is exactly the statement
+that a rational function has zeros and poles at only finitely many points.
 
 From this data we build:
 
-* `OrderSystem.principalDivisor`, the principal divisor of a function, as a homomorphism
-  `G →+ WeilDivisor X`;
-* `OrderSystem.principalSubgroup`, the subgroup of principal divisors, and
-  `OrderSystem.LinearlyEquivalent`, the equivalence relation "differ by a principal divisor";
-* `OrderSystem.ClassGroup`, the divisor class group `WeilDivisor X ⧸ principal`, with its
-  quotient map `OrderSystem.divisorClass` and the characterization of equal classes;
-* `OrderSystem.weightedDegreeClass` and `OrderSystem.picZero`: when principal divisors have
-  weighted degree zero (the geometric fact that a rational function has as many zeros as poles,
-  counted with residue-field degrees on a curve over a non-algebraically-closed field, recorded
-  here as the hypothesis `IsWeightedDegreeZero`), the weighted degree descends to the class
-  group, and `Pic⁰` is the kernel of that descended weighted degree.
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.principalDivisor)}`OrderSystem.principalDivisor`,
+  the principal divisor of a function, as a homomorphism from $`G` to
+  {name (full := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor` $`X`;
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.principalSubgroup)}`OrderSystem.principalSubgroup`,
+  the subgroup of principal divisors, and
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.LinearlyEquivalent)}`OrderSystem.LinearlyEquivalent`,
+  the equivalence relation "differ by a principal divisor";
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.ClassGroup)}`OrderSystem.ClassGroup`,
+  the divisor class group {name (full := TauCeti.AlgebraicGeometry.WeilDivisor)}`WeilDivisor` $`X`
+  modulo the principal divisors, with its quotient map
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.divisorClass)}`OrderSystem.divisorClass`
+  and the characterization of equal classes;
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedDegreeClass)}`OrderSystem.weightedDegreeClass`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.picZero)}`OrderSystem.picZero`:
+  when principal divisors have weighted degree zero (the geometric fact that a rational function has
+  as many zeros as poles, counted with residue-field degrees on a curve over a
+  non-algebraically-closed field, recorded here as the hypothesis
+  {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.IsWeightedDegreeZero)}`IsWeightedDegreeZero`),
+  the weighted degree descends to the class group, and $`\operatorname{Pic}^0` is the kernel of that
+  descended weighted degree.
 
-The abstract `Pic⁰` is the kernel of the degree, with the geometric degree supplied as a weight.
-This file builds only the divisor-class side `Cl(X)` of the comparison `Cl(X) ≅ Pic X`: the Picard
-group and the equivalence to it are not constructed here. Nor are the geometric `ord_x`
-(residue-field valuations of a function field) and the proof that a principal divisor has weighted
-degree zero; both are abstracted to the data of an `OrderSystem`, a weight function, and the
-predicate `IsWeightedDegreeZero`.
+The abstract $`\operatorname{Pic}^0` is the kernel of the degree, with the geometric degree supplied
+as a weight. This file builds only the divisor-class side $`\operatorname{Cl}(X)` of the comparison
+$`\operatorname{Cl}(X) \cong \operatorname{Pic} X`: the Picard group and the equivalence to it are
+not constructed here. Nor are the geometric $`\operatorname{ord}_x` (residue-field valuations of a
+function field) and the proof that a principal divisor has weighted degree zero; both are abstracted
+to the data of an
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem)}`OrderSystem`, a weight
+function, and the predicate
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.IsWeightedDegreeZero)}`IsWeightedDegreeZero`.
 
-No external mathematics is vendored. This reuses Tau Ceti's `WeilDivisor` API and Mathlib's
-`Finsupp.ofSupportFinite` (to assemble a finitely supported function from coordinatewise data) and
-`QuotientAddGroup` quotient machinery.
+No external mathematics is vendored. This reuses Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.IsWeightedDegreeZero)}`WeilDivisor`
+API and Mathlib's {name}`Finsupp.ofSupportFinite` (to assemble a finitely supported function from
+coordinatewise data) and quotient-group machinery ({name}`QuotientAddGroup.mk'` and
+{name}`QuotientAddGroup.lift`).
 -/
 
 public section
@@ -57,16 +78,18 @@ namespace AlgebraicGeometry
 
 namespace WeilDivisor
 
-/-- An *order system* on a type of points `X` with values in a group `G`: a family of
-`ℤ`-valued homomorphisms `ord x : G →+ ℤ`, the orders of vanishing at each point, such that
-every `g : G` vanishes to nonzero order at only finitely many points.
+/-- An _order system_ on a type of points {lean}`X` with values in a group {lean}`G`: a family of
+$`\mathbb{Z}`-valued homomorphisms $`\operatorname{ord} x` from $`G` to $`\mathbb{Z}`, the orders of
+vanishing at each point, such that every $`g : G` vanishes to nonzero order at only finitely many
+points.
 
-Instantiate `G` with `Additive Kˣ` for the multiplicative group of a function field `K`: then
-`ord x` is the order of vanishing `ord_x(f)` of a rational function at the point `x`, and the
-finiteness condition records that a rational function has zeros and poles at only finitely many
-points. The principal divisor of `f` is `Σ_x ord_x(f) · [x]`. -/
+Instantiate {lean}`G` with $`\operatorname{Additive}(K^\times)` for the multiplicative group of a
+function field $`K`: then $`\operatorname{ord} x` is the order of vanishing
+$`\operatorname{ord}_x(f)` of a rational function at the point $`x`, and the finiteness condition
+records that a rational function has zeros and poles at only finitely many points. The principal
+divisor of $`f` is $`\Sigma_x \operatorname{ord}_x(f) \cdot [x]`. -/
 structure OrderSystem (X G : Type*) [AddCommGroup G] where
-  /-- The order of vanishing at each point, as a homomorphism `G →+ ℤ`. -/
+  /-- The order of vanishing at each point, as a homomorphism {lean}`G →+ ℤ`. -/
   ord : X → G →+ ℤ
   /-- Each group element has nonzero order at only finitely many points. -/
   finite_support : ∀ g, (Function.support fun x => ord x g).Finite
@@ -75,8 +98,8 @@ namespace OrderSystem
 
 variable {X G : Type*} [AddCommGroup G] (S : OrderSystem X G)
 
-/-- The principal divisor `Σ_x ord_x(g) · [x]` attached to `g : G`, as a homomorphism
-`G →+ WeilDivisor X`. -/
+/-- The principal divisor $`\Sigma_x \operatorname{ord}_x(g) \cdot [x]` attached to $`g : G`, as a
+homomorphism {lean}`G →+ WeilDivisor X`. -/
 noncomputable def principalDivisor : G →+ WeilDivisor X where
   toFun g := Finsupp.ofSupportFinite (fun x => S.ord x g) (S.finite_support g)
   map_zero' := by ext x; simp [coeff, Finsupp.ofSupportFinite_coe]
@@ -104,8 +127,8 @@ lemma principalDivisor_mem_principalSubgroup (g : G) :
     S.principalDivisor g ∈ S.principalSubgroup :=
   ⟨g, rfl⟩
 
-/-- The *divisor class group* `Cl(X) = WeilDivisor X ⧸ (principal divisors)` of an order
-system `S`. -/
+/-- The _divisor class group_ $`\operatorname{Cl}(X)` = {lean}`WeilDivisor X ⧸ S.principalSubgroup`
+of an order system {lean}`S`. -/
 abbrev ClassGroup : Type _ :=
   WeilDivisor X ⧸ S.principalSubgroup
 
@@ -113,17 +136,17 @@ abbrev ClassGroup : Type _ :=
 noncomputable def divisorClass : WeilDivisor X →+ S.ClassGroup :=
   QuotientAddGroup.mk' S.principalSubgroup
 
-/-- The divisor-class map is the canonical additive quotient projection
-`WeilDivisor X → Cl(X)`. This is the definitional equation, exposed so that downstream files can
-rewrite between `divisorClass` and `QuotientAddGroup.mk'`. -/
+/-- The divisor-class map is the canonical additive quotient projection from {lean}`WeilDivisor X`
+to $`\operatorname{Cl}(X)`. This is the definitional equation, exposed so that downstream files can
+rewrite between {name}`divisorClass` and {name}`QuotientAddGroup.mk'`. -/
 lemma divisorClass_eq_mk' (D : WeilDivisor X) :
     S.divisorClass D = QuotientAddGroup.mk' S.principalSubgroup D := by
   unfold OrderSystem.divisorClass
   rfl
 
-/-- Two Weil divisors are *linearly equivalent* with respect to `S` when they have the same
+/-- Two Weil divisors are _linearly equivalent_ with respect to {lean}`S` when they have the same
 divisor class, that is, when their difference is a principal divisor
-(`linearlyEquivalent_iff`). -/
+({forward}`linearlyEquivalent_iff`). -/
 def LinearlyEquivalent (D E : WeilDivisor X) : Prop :=
   S.divisorClass D = S.divisorClass E
 
@@ -163,8 +186,8 @@ lemma equivalence_linearlyEquivalent : Equivalence S.LinearlyEquivalent :=
   ⟨LinearlyEquivalent.refl S, LinearlyEquivalent.symm, LinearlyEquivalent.trans⟩
 
 /-- Two Weil divisors are linearly equivalent exactly when their difference is the principal
-divisor of some `g : G`. This is the direct introduction/elimination form of
-`LinearlyEquivalent`, exposing the witnessing function. -/
+divisor of some $`g : G`. This is the direct introduction/elimination form of
+{name}`LinearlyEquivalent`, exposing the witnessing function. -/
 lemma linearlyEquivalent_iff_exists_principalDivisor {D E : WeilDivisor X} :
     S.LinearlyEquivalent D E ↔ ∃ g, S.principalDivisor g = D - E :=
   S.linearlyEquivalent_iff.trans S.mem_principalSubgroup
@@ -199,8 +222,9 @@ lemma divisorClass_eq_zero_iff {D : WeilDivisor X} :
     S.divisorClass D = 0 ↔ D ∈ S.principalSubgroup :=
   QuotientAddGroup.eq_zero_iff D
 
-/-- The universal property of the divisor class group: a homomorphism `φ : WeilDivisor X →+ H`
-that sends every principal divisor to `0` descends to a homomorphism `Cl(X) →+ H`. -/
+/-- The universal property of the divisor class group: a homomorphism {lean}`φ : WeilDivisor X →+ H`
+that sends every principal divisor to $`0` descends to a homomorphism from $`\operatorname{Cl}(X)`
+to {lean}`H`. -/
 noncomputable def ClassGroup.lift {H : Type*} [AddCommGroup H] (φ : WeilDivisor X →+ H)
     (hφ : ∀ g, φ (S.principalDivisor g) = 0) : S.ClassGroup →+ H :=
   QuotientAddGroup.lift S.principalSubgroup φ (by
@@ -214,12 +238,12 @@ lemma ClassGroup.lift_divisorClass {H : Type*} [AddCommGroup H] (φ : WeilDiviso
     ClassGroup.lift S φ hφ (S.divisorClass D) = φ D :=
   QuotientAddGroup.lift_mk' S.principalSubgroup _ D
 
-/-- An order system has *weighted-degree-zero principal divisors* for a weight `w : X → ℤ` when
-every principal divisor has weighted degree zero.
+/-- An order system has _weighted-degree-zero principal divisors_ for a weight
+$`w : X \to \mathbb{Z}` when every principal divisor has weighted degree zero.
 
-For a smooth proper curve over a field `k`, the intended weight is the residue-field degree
-`x ↦ [κ(x) : k]`; this is the geometric fact that a rational function has as many zeros as
-poles, counted with residue-field degrees. -/
+For a smooth proper curve over a field $`k`, the intended weight is the residue-field degree
+$`x \mapsto [\kappa(x) : k]`; this is the geometric fact that a rational function has as many zeros
+as poles, counted with residue-field degrees. -/
 @[expose] def IsWeightedDegreeZero (w : X → ℤ) : Prop :=
   ∀ g, weightedDegree w (S.principalDivisor g) = 0
 
@@ -253,8 +277,8 @@ lemma weightedDegree_eq_of_linearlyEquivalent (w : X → ℤ) (h : S.IsWeightedD
   rw [← weightedDegreeClass_divisorClass w h D,
     S.divisorClass_eq_iff.mpr hDE, weightedDegreeClass_divisorClass]
 
-/-- The weighted-degree-zero part of the divisor class group, the abstract `Pic⁰`: the kernel of the
-weighted degree map on divisor classes. -/
+/-- The weighted-degree-zero part of the divisor class group, the abstract $`\operatorname{Pic}^0`:
+the kernel of the weighted degree map on divisor classes. -/
 @[expose] noncomputable def picZero (w : X → ℤ) (h : S.IsWeightedDegreeZero w) :
     AddSubgroup S.ClassGroup :=
   (weightedDegreeClass w h).ker
@@ -263,16 +287,17 @@ lemma mem_picZero (w : X → ℤ) (h : S.IsWeightedDegreeZero w) {c : S.ClassGro
     c ∈ picZero w h ↔ weightedDegreeClass w h c = 0 :=
   AddMonoidHom.mem_ker
 
-/-- The class of a Weil divisor lies in `picZero` exactly when that representative has weighted
-degree zero; the value is well defined because the weighted degree descends to the class. -/
+/-- The class of a Weil divisor lies in {name}`picZero` exactly when that representative has
+weighted degree zero; the value is well defined because the weighted degree descends to the class.
+-/
 @[simp]
 lemma divisorClass_mem_picZero (w : X → ℤ) (h : S.IsWeightedDegreeZero w) {D : WeilDivisor X} :
     S.divisorClass D ∈ picZero w h ↔ weightedDegree w D = 0 := by
   rw [mem_picZero, weightedDegreeClass_divisorClass]
 
-/-- An order system has *unweighted-degree-zero principal divisors* when every principal
-divisor has unweighted degree zero. This is the specialization of `IsWeightedDegreeZero` to the
-constant weight `1`, appropriate for the algebraically closed/unweighted formal setting. -/
+/-- An order system has _unweighted-degree-zero principal divisors_ when every principal divisor has
+unweighted degree zero. This is the specialization of {name}`IsWeightedDegreeZero` to the constant
+weight $`1`, appropriate for the algebraically closed/unweighted formal setting. -/
 @[expose] def IsUnweightedDegreeZero : Prop :=
   S.IsWeightedDegreeZero fun _ => (1 : ℤ)
 
@@ -283,8 +308,8 @@ lemma IsUnweightedDegreeZero.principalSubgroup_le_ker (h : S.IsUnweightedDegreeZ
   exact h.principalSubgroup_le_weightedDegree_ker hD
 
 /-- The unweighted degree map on divisor classes, for the algebraically closed/unweighted
-specialization: the descended degree `weightedDegreeClass` at the constant weight `1`. For
-curves over a general field, use `weightedDegreeClass`. -/
+specialization: the descended degree {name}`weightedDegreeClass` at the constant weight $`1`. For
+curves over a general field, use {name}`weightedDegreeClass`. -/
 @[expose]
 noncomputable def unweightedDegreeClass (h : S.IsUnweightedDegreeZero) : S.ClassGroup →+ ℤ :=
   weightedDegreeClass (fun _ => (1 : ℤ)) h

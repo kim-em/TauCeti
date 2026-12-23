@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.SpecialFiber.Subscheme
 import TauCeti.AlgebraicGeometry.Scheme.FixedStalkMap
 import TauCeti.RingTheory.Filtration.FinitePeriod
 
+set_option doc.verso true
+
 /-!
 # Invariance of sections under finite-order endomorphisms
 
@@ -23,7 +25,7 @@ ideal-adic filtration argument.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, proof of Theorem IV.3.5,
+* J. S. Milne, _Abelian Varieties_, proof of Theorem IV.3.5,
   for the related torsion reduction result.
 -/
 
@@ -61,8 +63,9 @@ private theorem fixedStalkAlgHom_congruent (t : X ⟶ X) (hbase : t ≫ f = f)
 
 end OverBase
 
-/-- If an endomorphism over `Spec R` fixes the special fibre and its period `n` is a unit in the
-local ring `R` separated for its maximal-ideal-adic topology, it fixes every section over `R`. -/
+/-- If an endomorphism over $`\operatorname{Spec} R` fixes the special fibre and its period
+{lean}`n` is a unit in the local ring {lean}`R` separated for its maximal-ideal-adic topology, it
+fixes every section over {lean}`R`. -/
 theorem section_comp_eq_of_pow_eq_one_of_specialFiber
     [IsHausdorff (IsLocalRing.maximalIdeal R) R]
     (f : X ⟶ Spec (.of R)) (t : End X) (hbase : t.asHom ≫ f = f)

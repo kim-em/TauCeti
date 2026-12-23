@@ -16,39 +16,43 @@ import TauCeti.Algebra.Category.ModuleCat.AB
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.AlgebraicTopology.Singular.Coefficients.MapCoefficients
 import TauCeti.RingTheory.Noetherian.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of a space of finite CW type
 
 The Euler characteristic of a finite CW complex is the alternating count of its cells
-(`TauCeti.cwEulerChar`).  By singular Euler--Poincaré it is the alternating sum of the dimensions
-of the singular homology over any division ring, and singular homology is a homotopy invariant, so
-it depends only on the homotopy type of the complex.  This file transports it to spaces of finite
-CW type.
+({name}`TauCeti.cwEulerChar`). By singular Euler--Poincaré it is the alternating sum of the
+dimensions of the singular homology over any division ring, and singular homology is a homotopy
+invariant, so it depends only on the homotopy type of the complex. This file transports it to spaces
+of finite CW type.
 
-* `TauCeti.finite_singularHomology_of_finiteCWType` and
-  `TauCeti.eventually_isZero_singularHomology_of_finiteCWType`: the singular homology of a space of
-  finite CW type is finitely generated in every degree over a noetherian ring, and vanishes in all
-  large degrees; over a field it is finite-dimensional
-  (`TauCeti.finiteDimensional_singularChains_homology`). Integral homology, with the integers lifted
-  to the universe of the space, is finitely generated
-  (`TauCeti.finite_singularHomology_int_of_finiteCWType`).
-* `TauCeti.eulerChar X`: the Euler characteristic of a space `X` of finite CW type, the
-  alternating cell count of a finite CW complex homotopy equivalent to `X`.
-* `TauCeti.eulerChar_eq_cwEulerChar`: **independence of the model**; every finite CW complex
-  homotopy equivalent to `X` has alternating cell count `eulerChar X`.
-* `TauCeti.eulerChar_eq_finsum_finrank_singularHomology`: `eulerChar X` is the alternating sum of
-  the dimensions of the singular homology of `X` over any division ring.
-* `ContinuousMap.HomotopyEquiv.eulerChar_eq`: **homotopy invariance** of the Euler characteristic.
-* `TauCeti.eulerChar_ulift`: the Euler characteristic does not change under `ULift`, so it is the
-  same for homeomorphic spaces in different universes.
-* `TauCeti.eulerChar_of_discreteTopology` and `TauCeti.eulerChar_of_contractibleSpace`: a finite
-  discrete space has Euler characteristic its cardinality, and a contractible space has Euler
-  characteristic one.
+* {forward}`TauCeti.finite_singularHomology_of_finiteCWType` and
+  {forward}`TauCeti.eventually_isZero_singularHomology_of_finiteCWType`: the singular homology of a
+  space of finite CW type is finitely generated in every degree over a noetherian ring, and vanishes
+  in all large degrees; over a field it is finite-dimensional
+  ({forward}`TauCeti.finiteDimensional_singularChains_homology`). Integral homology, with the
+  integers lifted to the universe of the space, is finitely generated
+  ({forward}`TauCeti.finite_singularHomology_int_of_finiteCWType`).
+* {forward}`TauCeti.eulerChar` $`X`: the Euler characteristic of a space $`X` of finite CW type, the
+  alternating cell count of a finite CW complex homotopy equivalent to $`X`.
+* {forward}`TauCeti.eulerChar_eq_cwEulerChar`: *independence of the model*; every finite CW complex
+  homotopy equivalent to $`X` has alternating cell count $`\operatorname{eulerChar}(X)`.
+* {forward}`TauCeti.eulerChar_eq_finsum_finrank_singularHomology`: $`\operatorname{eulerChar}(X)` is
+  the alternating sum of the dimensions of the singular homology of $`X` over any division ring.
+* {forward}`ContinuousMap.HomotopyEquiv.eulerChar_eq`: *homotopy invariance* of the Euler
+  characteristic.
+* {forward}`TauCeti.eulerChar_ulift`: the Euler characteristic does not change under {name}`ULift`,
+  so it is the same for homeomorphic spaces in different universes.
+* {forward}`TauCeti.eulerChar_of_discreteTopology` and
+  {forward}`TauCeti.eulerChar_of_contractibleSpace`: a finite discrete space has Euler
+  characteristic its cardinality, and a contractible space has Euler characteristic one.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Theorem 2.44.
 -/
 
@@ -118,7 +122,7 @@ theorem eventually_isZero_singularHomology_of_finiteCWType :
     (hn.of_iso (asIso ((complexBasePair C).singularHomologyπ M n))).of_iso
       (e.singularHomologyIso M n)
 
-/-- **Integral homology of a space of finite CW type is finitely generated** in every degree, for a
+/-- *Integral homology of a space of finite CW type is finitely generated* in every degree, for a
 space in any universe, with the integers lifted to that universe as coefficients. -/
 theorem finite_singularHomology_int_of_finiteCWType (n : ℕ) :
     Module.Finite ℤ (((singularHomologyFunctor (ModuleCat.{w} ℤ) n).obj
@@ -157,8 +161,8 @@ instance finiteDimensional_singularChains_homology (X : Type w) [TopologicalSpac
   rw [← singularHomologyFunctor_obj_obj]
   exact finite_singularHomology_of_finiteCWType X (ModuleCat.of k k) n
 
-/-- Some finite CW complex homotopy equivalent to `X` has alternating cell count equal to a given
-integer. -/
+/-- Some finite CW complex homotopy equivalent to {lean}`X` has alternating cell count equal to a
+given integer. -/
 private theorem exists_cwEulerChar_eq (X : Type w) [TopologicalSpace X] [h : FiniteCWType X] :
     ∃ n : ℤ, ∃ (Y : Type w) (_ : TopologicalSpace Y) (_ : T2Space Y) (C : Set Y)
       (_ : CWComplex C) (_ : RelCWComplex.Finite C),
@@ -166,9 +170,9 @@ private theorem exists_cwEulerChar_eq (X : Type w) [TopologicalSpace X] [h : Fin
   obtain ⟨Y, _, _, C, _, _, he⟩ := h.exists_homotopyEquiv
   exact ⟨_, Y, _, ‹_›, C, ‹_›, ‹_›, he, rfl⟩
 
-/-- The **Euler characteristic** of a space of finite CW type: the alternating count of the cells
+/-- The *Euler characteristic* of a space of finite CW type: the alternating count of the cells
 of a finite CW complex homotopy equivalent to it.  It does not depend on the chosen complex
-(`TauCeti.eulerChar_eq_cwEulerChar`). -/
+({forward}`TauCeti.eulerChar_eq_cwEulerChar`). -/
 def eulerChar (X : Type w) [TopologicalSpace X] [FiniteCWType X] : ℤ :=
   (exists_cwEulerChar_eq X).choose
 
@@ -177,7 +181,7 @@ section
 variable {X : Type w} [TopologicalSpace X] [FiniteCWType X]
 
 variable (X) in
-/-- **Euler--Poincaré** for a space of finite CW type: its Euler characteristic is the alternating
+/-- *Euler--Poincaré* for a space of finite CW type: its Euler characteristic is the alternating
 sum of the dimensions of its singular homology over any division ring. -/
 theorem eulerChar_eq_finsum_finrank_singularHomology (k : Type w) [DivisionRing k] :
     eulerChar X = ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * finrank k
@@ -187,7 +191,7 @@ theorem eulerChar_eq_finsum_finrank_singularHomology (k : Type w) [DivisionRing 
   rw [eulerChar, ← h]
   exact cwEulerChar_eq_finsum_finrank_singularHomology C e k
 
-/-- **Independence of the model.**  Every finite CW complex homotopy equivalent to a space has
+/-- *Independence of the model.*  Every finite CW complex homotopy equivalent to a space has
 alternating cell count equal to the Euler characteristic of the space. -/
 theorem eulerChar_eq_cwEulerChar {Y : Type w} [TopologicalSpace Y] [T2Space Y] {C : Set Y}
     [CWComplex C] [RelCWComplex.Finite C] (e : ContinuousMap.HomotopyEquiv X C) :
@@ -201,7 +205,7 @@ theorem eulerChar_cwComplex {Y : Type w} [TopologicalSpace Y] [T2Space Y] (C : S
     [CWComplex C] [RelCWComplex.Finite C] : eulerChar C = cwEulerChar C :=
   eulerChar_eq_cwEulerChar (.refl C)
 
-/-- **Homotopy invariance** of the Euler characteristic: homotopy equivalent spaces of finite CW
+/-- *Homotopy invariance* of the Euler characteristic: homotopy equivalent spaces of finite CW
 type have the same Euler characteristic. -/
 theorem _root_.ContinuousMap.HomotopyEquiv.eulerChar_eq {Y : Type w} [TopologicalSpace Y]
     [h : FiniteCWType Y] (e : ContinuousMap.HomotopyEquiv X Y) : eulerChar X = eulerChar Y := by
@@ -214,8 +218,9 @@ theorem _root_.Homeomorph.eulerChar_eq {Y : Type w} [TopologicalSpace Y] [Finite
   e.toHomotopyEquiv.eulerChar_eq
 
 variable (X) in
-/-- **The Euler characteristic in a higher universe.** `ULift.{v} X` has the Euler characteristic
-of `X`: lifting a finite CW model of `X` along `ULift` keeps its cells. -/
+/-- *The Euler characteristic in a higher universe.* {lean}`ULift.{v} X` has the Euler
+characteristic of {lean}`X`: lifting a finite CW model of {lean}`X` along {name}`ULift` keeps its
+cells. -/
 @[simp]
 theorem eulerChar_ulift : eulerChar (ULift.{v} X) = eulerChar X := by
   obtain ⟨Y, _, _, C, _, _, ⟨e⟩⟩ := ‹FiniteCWType X›.exists_homotopyEquiv

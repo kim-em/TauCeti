@@ -11,37 +11,45 @@ public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 import TauCeti.AlgebraicGeometry.Sites.Etale.Localization
 import TauCeti.AlgebraicGeometry.Sites.Etale.Over.Basic
 import TauCeti.CategoryTheory.Sites.Subcanonical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The étale topologies are subcanonical
 
-The big étale topology on schemes is coarser than the fpqc topology, through the pro-étale
-topology, so every representable presheaf is an étale sheaf. The same holds on the small étale
-site `S.Etale` of a scheme `S`: its topology is induced along the fully faithful forgetful functor
-to `Over S`, which is continuous for the étale topology localized at `S`.
+The big étale topology on schemes is coarser than the fpqc topology, through the pro-étale topology,
+so every representable presheaf is an étale sheaf. The same holds on the small étale site
+$`\operatorname{Etale}(S)` of a scheme $`S`: its topology is induced along the fully faithful
+forgetful functor to {name (full := CategoryTheory.Over)}`Over` $`S`, which is continuous for the
+étale topology localized at $`S`.
 
-Consequently `(Scheme.smallEtaleTopology S).yoneda` is a fully faithful functor from schemes
-étale over `S` to étale sheaves of sets on `S`. This is how an étale `S`-scheme, for example a
-finite étale cover, is regarded as an étale sheaf.
+Consequently
+{forward_lean (ns := AlgebraicGeometry.Scheme.Etale)}`(Scheme.smallEtaleTopology S).yoneda` is a
+fully faithful functor from schemes étale over $`S` to étale sheaves of sets on $`S`. This is how an
+étale $`S`-scheme, for example a finite étale cover, is regarded as an étale sheaf.
 
-In particular, every surjective morphism in `S.Etale` generates a covering sieve and is therefore
-an effective epimorphism (`AlgebraicGeometry.Scheme.Etale.effectiveEpi_of_surjective`).
+In particular, every surjective morphism in {name}`AlgebraicGeometry.Scheme.Etale` of $`S` (written
+S.Etale) generates a covering sieve and is therefore an effective epimorphism
+({forward}`AlgebraicGeometry.Scheme.Etale.effectiveEpi_of_surjective`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.etaleTopology.Subcanonical`: the big étale topology is subcanonical.
-* `(AlgebraicGeometry.Scheme.Etale.forget S).IsContinuous`: the forgetful functor from the small
-  étale site of `S` to `Over S` is continuous.
-* `(AlgebraicGeometry.Scheme.smallEtaleTopology S).Subcanonical`: the small étale topology is
+* {lean}`AlgebraicGeometry.Scheme.etaleTopology.Subcanonical`: the big étale topology is
   subcanonical.
-* `AlgebraicGeometry.Scheme.Etale.effectiveEpi_of_surjective`: surjective morphisms in `S.Etale`
-  are effective epimorphisms.
-* `AlgebraicGeometry.Scheme.Etale.effectiveEpi_pullback_fst_of_surjective`: base changes of
-  surjective morphisms in `S.Etale` are effective epimorphisms.
+* {forward_lean}`(AlgebraicGeometry.Scheme.Etale.forget S).IsContinuous`: the forgetful functor from
+  the small étale site of $`S` to {name (full := CategoryTheory.Over)}`Over` $`S` is continuous.
+* {forward_lean}`(AlgebraicGeometry.Scheme.smallEtaleTopology S).Subcanonical`: the small étale
+  topology is subcanonical.
+* {forward}`AlgebraicGeometry.Scheme.Etale.effectiveEpi_of_surjective`: surjective morphisms in
+  {name}`AlgebraicGeometry.Scheme.Etale` of $`S` (written S.Etale) are effective epimorphisms.
+* {forward}`AlgebraicGeometry.Scheme.Etale.effectiveEpi_pullback_fst_of_surjective`: base changes of
+  surjective morphisms in {name}`AlgebraicGeometry.Scheme.Etale` of $`S` (written S.Etale) are
+  effective epimorphisms.
 
 ## References
 
-* J. S. Milne, *Étale cohomology*, Chapter II, §1 (representable functors are sheaves for the
+* J. S. Milne, _Étale cohomology_, Chapter II, §1 (representable functors are sheaves for the
   fpqc and étale topologies).
 -/
 
@@ -58,8 +66,8 @@ than the fpqc topology. -/
 instance : etaleTopology.{u}.Subcanonical :=
   .of_le etaleTopology_le_proetaleTopology
 
-/-- The forgetful functor from schemes étale over `S` to schemes over `S` is continuous for the
-small étale topology and the étale topology localized at `S`. -/
+/-- The forgetful functor from schemes étale over {lean}`S` to schemes over {lean}`S` is continuous
+for the small étale topology and the étale topology localized at {lean}`S`. -/
 instance (S : Scheme.{u}) :
     (Etale.forget S).IsContinuous (smallEtaleTopology S) (etaleTopology.over S) := by
   have : RepresentablyFlat (Etale.forget S) := flat_of_preservesFiniteLimits _
@@ -76,14 +84,15 @@ instance (S : Scheme.{u}) :
 instance (S : Scheme.{u}) : (smallEtaleTopology S).Subcanonical :=
   GrothendieckTopology.subcanonical_of_full_of_faithful (Etale.forget S) _ (etaleTopology.over S)
 
-/-- A surjective morphism in the small étale site of `S` is an effective epimorphism, because it
-generates a covering sieve for the subcanonical small étale topology. -/
+/-- A surjective morphism in the small étale site of {lean}`S` is an effective epimorphism, because
+it generates a covering sieve for the subcanonical small étale topology. -/
 theorem Etale.effectiveEpi_of_surjective {S : Scheme.{u}} {U V : S.Etale} (f : U ⟶ V)
     [Surjective f.left] : EffectiveEpi f :=
   (smallEtaleTopology S).effectiveEpi_of_generate_singleton_mem f
     (generate_singleton_mem_smallEtaleTopology_of_surjective f)
 
-/-- Base change in `S.Etale` preserves effective epimorphisms coming from surjective morphisms. -/
+/-- Base change in {lean}`S.Etale` preserves effective epimorphisms coming from surjective
+morphisms. -/
 theorem Etale.effectiveEpi_pullback_fst_of_surjective {S : Scheme.{u}} {U V W : S.Etale}
     (f : U ⟶ W) (g : V ⟶ W) [Surjective g.left] :
     EffectiveEpi (Limits.pullback.fst f g) :=

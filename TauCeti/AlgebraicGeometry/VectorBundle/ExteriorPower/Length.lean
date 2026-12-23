@@ -14,14 +14,16 @@ import TauCeti.AlgebraicGeometry.VectorBundle.Stalk
 import TauCeti.RingTheory.FittingIdeal.Length
 import Mathlib.AlgebraicGeometry.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Cokernel lengths and top exterior powers on curves
 
-For a map of vector bundles of equal rank at a point where it is injective, passing to
-the top exterior power preserves the length of the cokernel stalk whenever the local ring is
-a Noetherian domain of dimension at most one. This transports the algebraic comparison
-`LinearMap.length_quotient_range_exteriorPower_top` along the stalk descriptions of cokernels and
-exterior powers. This works at singular points as well as regular ones.
+For a map of vector bundles of equal rank at a point where it is injective, passing to the top
+exterior power preserves the length of the cokernel stalk whenever the local ring is a Noetherian
+domain of dimension at most one. This transports the algebraic comparison
+{name}`LinearMap.length_quotient_range_exteriorPower_top` along the stalk descriptions of cokernels
+and exterior powers. This works at singular points as well as regular ones.
 
 For a monomorphism between vector bundles of the same constant rank on a scheme locally of
 finite type over a field, of dimension at most one, whose local rings are domains and whose
@@ -32,7 +34,7 @@ determinant.
 ## References
 
 * The Stacks Project, Lemma 33.44.8, Tag 0DJ5 (degree and determinant).
-* W. Fulton, *Intersection Theory*, Appendix A.2 (cokernel length and determinant).
+* W. Fulton, _Intersection Theory_, Appendix A.2 (cokernel length and determinant).
 -/
 
 public section

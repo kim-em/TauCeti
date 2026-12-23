@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.LocallyFree
 public import TauCeti.AlgebraicGeometry.VectorBundle.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of finite locally free sheaves on a scheme
 
-The `n`-th exterior power of `𝒪_X`-modules (`SheafOfModules.exteriorPower X.sheaf n`) preserves
-finite local freeness (`SheafOfModules.isFiniteLocallyFree_exteriorPower`), so it restricts to an
-endofunctor `FiniteLocallyFreeSheaf.exteriorPower X n` of the category of finite locally free
-sheaves on `X`. A basis of `E` with `r` elements over an open `U` induces a basis of `⋀ⁿ E` over
-`U` indexed by the `n`-element subsets of the basis, so the rank of `⋀ⁿ E` at `x` is
-`(E.rank x).choose n`. In particular, if `E` has constant rank `r`, then `⋀ʳ E` has rank one
-at every point.
+The $`n`-th exterior power of $`\mathcal{O}_X`-modules ({name}`SheafOfModules.exteriorPower` applied
+to {name}`AlgebraicGeometry.Scheme.sheaf` of $`X` and to $`n`) preserves finite local freeness
+({name}`SheafOfModules.isFiniteLocallyFree_exteriorPower`), so it restricts to an endofunctor
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`FiniteLocallyFreeSheaf.exteriorPower X n`
+of the category of finite locally free sheaves on $`X`. A basis of $`E` with $`r` elements over an
+open $`U` induces a basis of $`\bigwedge^n E` over $`U` indexed by the $`n`-element subsets of the
+basis, so the rank of $`\bigwedge^n E` at $`x` is $`\binom{\operatorname{rank}(E, x)}{n}`. In
+particular, if $`E` has constant rank $`r`, then $`\bigwedge^r E` has rank one at every point.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPower X n`: the `n`-th exterior power
-  of finite locally free sheaves on `X`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerFreeIso`: the exterior power of
-  a finite free sheaf as the free sheaf on subsets of its basis;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_exteriorPower_apply`: the rank of
-  `⋀ⁿ E` at `x` is `(E.rank x).choose n`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPower X n`: the $`n`-th
+  exterior power of finite locally free sheaves on $`X`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerFreeIso`: the exterior
+  power of a finite free sheaf as the free sheaf on subsets of its basis;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_exteriorPower_apply`: the rank of
+  $`\bigwedge^n E` at $`x` is $`\binom{\operatorname{rank}(E, x)}{n}`.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 5.16
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 5.16
 -/
 
 public section
@@ -51,8 +55,8 @@ namespace FiniteLocallyFreeSheaf
 
 variable (X : Scheme.{u})
 
-/-- The `n`-th exterior power of finite locally free sheaves on a scheme `X`, computed as the
-exterior power of the underlying `𝒪_X`-modules. -/
+/-- The {lean}`n`-th exterior power of finite locally free sheaves on a scheme {lean}`X`, computed
+as the exterior power of the underlying $`\mathcal{O}_X`-modules. -/
 def exteriorPower (n : ℕ) : FiniteLocallyFreeSheaf X ⥤ FiniteLocallyFreeSheaf X :=
   (Scheme.Modules.isFiniteLocallyFree X).lift
     ((Scheme.Modules.isFiniteLocallyFree X).ι ⋙ SheafOfModules.exteriorPower X.sheaf n)
@@ -60,21 +64,21 @@ def exteriorPower (n : ℕ) : FiniteLocallyFreeSheaf X ⥤ FiniteLocallyFreeShea
 
 variable {X}
 
-/-- The underlying sheaf of the `n`-th exterior power of a finite locally free sheaf is the `n`-th
-exterior power of its underlying `𝒪_X`-module. -/
+/-- The underlying sheaf of the {lean}`n`-th exterior power of a finite locally free sheaf is the
+{lean}`n`-th exterior power of its underlying $`\mathcal{O}_X`-module. -/
 @[simp]
 lemma exteriorPower_obj_obj (n : ℕ) (E : FiniteLocallyFreeSheaf X) :
     ((exteriorPower X n).obj E).obj = (SheafOfModules.exteriorPower X.sheaf n).obj E.obj :=
   (rfl)
 
-/-- The exterior power of a finite locally free `𝒪_X`-module is quasi-coherent. -/
+/-- The exterior power of a finite locally free $`\mathcal{O}_X`-module is quasi-coherent. -/
 instance isQuasicoherent_exteriorPower (n : ℕ) (M : X.Modules) [M.IsLocallyFree]
     [M.IsFinitePresentation] :
     ((SheafOfModules.exteriorPower X.sheaf n).obj M : X.Modules).IsQuasicoherent :=
   inferInstanceAs
     (((exteriorPower X n).obj ⟨M, inferInstance, inferInstance⟩).obj.IsQuasicoherent)
 
-/-- The exterior power of a finite locally free `𝒪_X`-module is of finite type. -/
+/-- The exterior power of a finite locally free $`\mathcal{O}_X`-module is of finite type. -/
 instance isFiniteType_exteriorPower (n : ℕ) (M : X.Modules) [M.IsLocallyFree]
     [M.IsFinitePresentation] :
     ((SheafOfModules.exteriorPower X.sheaf n).obj M : X.Modules).IsFiniteType :=
@@ -89,8 +93,8 @@ noncomputable def exteriorPowerFreeIso (X : Scheme.{u}) (I : Type u) [LinearOrde
       SheafOfModules.exteriorPowerFreeIso (R := X.sheaf) I n ≪≫
       eqToIso (free_obj X (Set.powersetCard I n)).symm)
 
-/-- The `n`-th exterior power acts on morphisms of finite locally free sheaves through the `n`-th
-exterior power of the underlying morphisms of `𝒪_X`-modules. -/
+/-- The {lean}`n`-th exterior power acts on morphisms of finite locally free sheaves through the
+{lean}`n`-th exterior power of the underlying morphisms of $`\mathcal{O}_X`-modules. -/
 @[simp]
 lemma exteriorPower_map_hom (n : ℕ) {E F : FiniteLocallyFreeSheaf X} (φ : E ⟶ F) :
     ((exteriorPower X n).map φ).hom =
@@ -100,8 +104,8 @@ lemma exteriorPower_map_hom (n : ℕ) {E F : FiniteLocallyFreeSheaf X} (φ : E �
   -- `X.sheaf` is that of `X.Modules` only after unfolding `Scheme.sheaf`.
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- The rank of the `n`-th exterior power of a finite locally free sheaf `E` at `x` is
-`(E.rank x).choose n`. -/
+/-- The rank of the {lean}`n`-th exterior power of a finite locally free sheaf {lean}`E` at
+{lean}`x` is {lean}`(E.rank x).choose n`. -/
 @[simp]
 theorem rank_exteriorPower_apply (n : ℕ) (E : FiniteLocallyFreeSheaf X) (x : X) :
     ((exteriorPower X n).obj E).rank x = (E.rank x).choose n := by

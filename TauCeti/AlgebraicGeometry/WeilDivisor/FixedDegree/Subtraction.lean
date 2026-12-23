@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Degree.Order
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FixedDegree.Addition
 
+set_option doc.verso true
+
 /-!
 # Subtraction of fixed-degree effective Weil divisors
 
 This file records the residual effective divisor obtained by subtracting an effective
-sub-divisor from a fixed-degree effective Weil divisor. If `E ≤ D`, with `D` of degree `e`
-and `E` of degree `d`, then `D - E` is effective of degree `e - d`. The cancellation lemmas
+sub-divisor from a fixed-degree effective Weil divisor. If $`E \le D`, with $`D` of degree $`e`
+and $`E` of degree $`d`, then $`D - E` is effective of degree $`e - d`. The cancellation lemmas
 show that adding the residual back recovers the original divisor, up to the unavoidable casts
 in the natural-number degree index.
 
@@ -35,9 +37,10 @@ variable {X : Type*} {d e : ℕ}
 
 noncomputable section
 
-/-- The residual fixed-degree effective divisor `D - E`, defined when `E ≤ D`.
+/-- The residual fixed-degree effective divisor $`D - E`, defined when $`E \le D`.
 
-If `D` has degree `e` and `E` has degree `d`, the residual has degree `e - d`. -/
+If {lean}`D` has degree {lean}`e` and {lean}`E` has degree {lean}`d`, the residual has degree
+$`e - d`. -/
 @[expose]
 def subOfLe (D : EffectiveDivisorOfDegree X e) (E : EffectiveDivisorOfDegree X d)
     (hED : (E : WeilDivisor X) ≤ D) : EffectiveDivisorOfDegree X (e - d) :=
@@ -111,7 +114,7 @@ lemma degree_subOfLe (D : EffectiveDivisorOfDegree X e) (E : EffectiveDivisorOfD
   (subOfLe D E hED).degree_eq
 
 /-- Adding a sub-divisor back to its residual recovers the original divisor, up to the cast
-identifying `d + (e - d)` with `e`. -/
+identifying $`d + (e - d)` with {lean}`e`. -/
 @[simp]
 lemma add_subOfLe (D : EffectiveDivisorOfDegree X e) (E : EffectiveDivisorOfDegree X d)
     (hED : (E : WeilDivisor X) ≤ D) :
@@ -122,7 +125,7 @@ lemma add_subOfLe (D : EffectiveDivisorOfDegree X e) (E : EffectiveDivisorOfDegr
   simp
 
 /-- Adding the residual on the left also recovers the original divisor, up to the cast
-identifying `(e - d) + d` with `e`. -/
+identifying $`(e - d) + d` with {lean}`e`. -/
 @[simp]
 lemma subOfLe_add (D : EffectiveDivisorOfDegree X e) (E : EffectiveDivisorOfDegree X d)
     (hED : (E : WeilDivisor X) ≤ D) :
@@ -133,7 +136,7 @@ lemma subOfLe_add (D : EffectiveDivisorOfDegree X e) (E : EffectiveDivisorOfDegr
   simp [sub_add_cancel]
 
 /-- Subtracting the zero fixed-degree divisor leaves the original divisor, up to the cast
-identifying `d - 0` with `d`. -/
+identifying $`d - 0` with {lean}`d`. -/
 @[simp]
 lemma subOfLe_zero (D : EffectiveDivisorOfDegree X d) :
     subOfLe D (zero X) D.coe_nonneg =

@@ -7,29 +7,38 @@ module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.LinearScheme
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of linear schemes
 
-A linear scheme is recovered from its degree-one sheaf by the graded symmetric algebra.
-Consequently its base change along `f : Y ⟶ X` can be constructed by pulling back that sheaf
-and taking its linear spectrum. This retains the grading, not just the underlying scheme.
+A linear scheme is recovered from its degree-one sheaf by the graded symmetric algebra. Consequently
+its base change along $`f : Y \longrightarrow X` can be constructed by pulling back that sheaf and
+taking its linear spectrum. This retains the grading, not just the underlying scheme.
 
-`QuasicoherentLinearScheme.pullback` implements this construction. The natural isomorphisms
-`linearSpecPullbackIso` and `pullbackDegreeOneIso` identify its action under the equivalence
-between quasicoherent sheaves (opposite) and linear schemes. Most importantly,
-`pullbackForgetIso` identifies its underlying affine scheme with the actual fibre product
-`Y ×_X V`: it uses base change of the relative spectrum of a symmetric algebra, followed by
-the reconstruction isomorphism `Spec_X (Sym A₁) ≅ V`.
+{forward (full := TauCeti.AlgebraicGeometry.QuasicoherentLinearScheme.pullback)}`QuasicoherentLinearScheme.pullback`
+implements this construction. The natural isomorphisms
+{forward (full := TauCeti.AlgebraicGeometry.QuasicoherentLinearScheme.linearSpecPullbackIso)}`linearSpecPullbackIso`
+and
+{forward (full := TauCeti.AlgebraicGeometry.QuasicoherentLinearScheme.pullbackDegreeOneIso)}`pullbackDegreeOneIso`
+identify its action under the equivalence between quasicoherent sheaves (opposite) and linear
+schemes. Most importantly,
+{forward (full := TauCeti.AlgebraicGeometry.QuasicoherentLinearScheme.pullbackForgetIso)}`pullbackForgetIso`
+identifies its underlying affine scheme with the actual fibre product $`Y \times_X V`: it uses base
+change of the relative spectrum of a symmetric algebra, followed by the reconstruction isomorphism
+$`\operatorname{Spec}_X(\operatorname{Sym} A_1) \cong V`.
 
-The identity and composition comparisons are induced by those of quasicoherent pullback and
-by the unit and counit of `linearSpecEquiv`. No flatness, finite rank, or affineness assumption
-is needed.
+The identity and composition comparisons are induced by those of quasicoherent pullback and by the
+unit and counit of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentLinearScheme)}`linearSpecEquiv`. No
+flatness, finite rank, or affineness assumption is needed.
 
 ## References
 
 * The Stacks Project, Section 27.6, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.7.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.7.
 -/
 
 public section
@@ -45,14 +54,14 @@ noncomputable section
 
 variable {X Y Z : Scheme.{u}} (f : Y ⟶ X)
 
-/-- Base change of linear schemes: pull back the degree-one sheaf and reconstruct its graded
-linear spectrum. Its underlying affine scheme is the fibre product (`pullbackForgetIso`). -/
+/-- Base change of linear schemes: pull back the degree-one sheaf and reconstruct its graded linear
+spectrum. Its underlying affine scheme is the fibre product ({forward}`pullbackForgetIso`). -/
 -- Exposed so that the comparison components below can be typed at the reconstructed objects.
 @[expose]
 def pullback : QuasicoherentLinearScheme X ⥤ QuasicoherentLinearScheme Y :=
   degreeOne X ⋙ (QuasicoherentSheaf.pullback f).op ⋙ linearSpec Y
 
-/-- Base change sends `V` to the linear spectrum of the pullback of its degree-one sheaf. -/
+/-- Base change sends {lean}`V` to the linear spectrum of the pullback of its degree-one sheaf. -/
 @[simp]
 theorem pullback_obj (V : QuasicoherentLinearScheme X) :
     (pullback f).obj V =
@@ -74,7 +83,8 @@ def pullbackDegreeOneIso :
   Functor.isoWhiskerLeft (degreeOne X ⋙ (QuasicoherentSheaf.pullback f).op)
     (linearSpecEquiv Y).unitIso.symm
 
-/-- The degree-one comparison is the identification `Sym¹(f^* A₁) ≅ f^* A₁`. -/
+/-- The degree-one comparison is the identification $`\operatorname{Sym}^1(f^* A_1) \cong f^* A_1`.
+-/
 @[simp]
 theorem pullbackDegreeOneIso_hom_app (V : QuasicoherentLinearScheme X) :
     (pullbackDegreeOneIso f).hom.app V =
@@ -84,7 +94,8 @@ theorem pullbackDegreeOneIso_hom_app (V : QuasicoherentLinearScheme X) :
   change (linearSpecEquiv Y).unitInv.app _ = _
   exact linearSpecEquiv_unitInv_app _
 
-/-- The inverse degree-one comparison is the inverse of `Sym¹(f^* A₁) ≅ f^* A₁`. -/
+/-- The inverse degree-one comparison is the inverse of
+$`\operatorname{Sym}^1(f^* A_1) \cong f^* A_1`. -/
 @[simp]
 theorem pullbackDegreeOneIso_inv_app (V : QuasicoherentLinearScheme X) :
     (pullbackDegreeOneIso f).inv.app V =
@@ -100,7 +111,8 @@ def linearSpecPullbackIso :
     linearSpec X ⋙ pullback f ≅ (QuasicoherentSheaf.pullback f).op ⋙ linearSpec Y :=
   (linearSpecEquiv X).funInvIdAssoc ((QuasicoherentSheaf.pullback f).op ⋙ linearSpec Y)
 
-/-- The base-change comparison for linear spectrum is induced by `Sym¹ F ≅ F`. -/
+/-- The base-change comparison for linear spectrum is induced by $`\operatorname{Sym}^1 F \cong F`.
+-/
 @[simp]
 theorem linearSpecPullbackIso_hom_app (F : (QuasicoherentSheaf X)ᵒᵖ) :
     (linearSpecPullbackIso f).hom.app F =
@@ -110,7 +122,8 @@ theorem linearSpecPullbackIso_hom_app (F : (QuasicoherentSheaf X)ᵒᵖ) :
   -- Mapping by a composite functor is definitionally successive mapping.
   rfl
 
-/-- The inverse base-change comparison for linear spectrum is induced by `F ≅ Sym¹ F`. -/
+/-- The inverse base-change comparison for linear spectrum is induced by
+$`F \cong \operatorname{Sym}^1 F`. -/
 @[simp]
 theorem linearSpecPullbackIso_inv_app (F : (QuasicoherentSheaf X)ᵒᵖ) :
     (linearSpecPullbackIso f).inv.app F =
@@ -119,9 +132,10 @@ theorem linearSpecPullbackIso_inv_app (F : (QuasicoherentSheaf X)ᵒᵖ) :
   rw [linearSpecPullbackIso, Equivalence.funInvIdAssoc_inv_app, linearSpecEquiv_unit_app]
   rfl
 
-/-- **Base change of the underlying scheme.** Forgetting the grading after base change of a
-linear scheme gives the base change of its underlying affine scheme. The comparison first uses
-base change of `Spec (Sym A₁)` and then `Spec (Sym A₁) ≅ V`. -/
+/-- *Base change of the underlying scheme.* Forgetting the grading after base change of a linear
+scheme gives the base change of its underlying affine scheme. The comparison first uses base change
+of $`\operatorname{Spec}(\operatorname{Sym} A_1)` and then
+$`\operatorname{Spec}(\operatorname{Sym} A_1) \cong V`. -/
 def pullbackForgetIso :
     pullback f ⋙ forget Y ≅ forget X ⋙ baseChangeAffineSchemeOver f :=
   Functor.isoWhiskerLeft (degreeOne X)
@@ -193,7 +207,7 @@ def pullbackFst (V : QuasicoherentLinearScheme X) :
   ((pullbackForgetIso f).hom.app V).left ≫ Limits.pullback.fst V.obj.fst.hom f
 
 /-- The underlying-scheme comparison carries the first fibre-product projection to
-`pullbackFst`. -/
+{name}`pullbackFst`. -/
 @[simp, reassoc]
 theorem pullbackForgetIso_hom_left_fst (V : QuasicoherentLinearScheme X) :
     ((pullbackForgetIso f).hom.app V).left ≫ Limits.pullback.fst V.obj.fst.hom f =
@@ -301,8 +315,8 @@ def pullbackComp (f : X ⟶ Y) (g : Y ⟶ Z) :
     (Functor.isoWhiskerRight (NatIso.op (QuasicoherentSheaf.pullbackComp f g)).symm
       (linearSpec X))
 
-/-- The composition comparison uses `Sym¹(g^* A₁) ≅ g^* A₁` and the composition comparison for
-quasicoherent pullback. -/
+/-- The composition comparison uses $`\operatorname{Sym}^1(g^* A_1) \cong g^* A_1` and the
+composition comparison for quasicoherent pullback. -/
 @[simp]
 theorem pullbackComp_hom_app (f : X ⟶ Y) (g : Y ⟶ Z)
     (V : QuasicoherentLinearScheme Z) :

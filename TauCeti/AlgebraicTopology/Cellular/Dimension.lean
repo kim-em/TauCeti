@@ -10,60 +10,69 @@ public import TauCeti.AlgebraicTopology.Cellular.TopHomology
 public import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
 public import TauCeti.Topology.CWComplex.Classical.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology vanishing and dimension bounds for CW complexes and CW models
 
-Let `(C, D)` be a relative CW complex in a Hausdorff space `X`. Building on the projectivity and
-freeness of degree-`d` homology when there are no `(d + 1)`-cells
-(`TauCeti.AlgebraicTopology.Cellular.TopHomology`) and the vanishing of homology in empty cell
-degrees (`TauCeti.isZero_singularHomology_complexBasePair_of_isEmpty_cell`), this file establishes
-cohomology vanishing at missing cells, dimension-bound vanishing above `d`, and the transfers to
-CW homotopy models and whole-space CW structures:
+Let $`(C, D)` be a relative CW complex in a Hausdorff space $`X`. Building on the projectivity and
+freeness of degree-$`d` homology when there are no $`(d + 1)`-cells
+({module}`TauCeti.AlgebraicTopology.Cellular.TopHomology`) and the vanishing of homology in empty
+cell degrees ({name}`TauCeti.isZero_singularHomology_complexBasePair_of_isEmpty_cell`), this file
+establishes cohomology vanishing at missing cells, dimension-bound vanishing above $`d`, and the
+transfers to CW homotopy models and whole-space CW structures:
 
-* When `(C, D)` has **no `(d + 1)`-cells** (`[IsEmpty (cell C (d + 1))]`), with no finiteness
-  assumption on cell counts and no assumption above degree `d + 1`, both terms of the universal
-  coefficient sequence
-  `0 ⟶ Ext¹_k(H_d(C, D; R), M) ⟶ H^{d+1}(C, D; R, M) ⟶ Hom_k(H_{d+1}(C, D; R), M) ⟶ 0` vanish
-  over a hereditary commutative ring `k` (in any universe, including `ℤ`) when `R` is projective:
-  `H_d(C, D; R)` is projective so `Ext¹_k(H_d(C, D; R), M) = 0`, and `H_{d+1}(C, D; R) = 0` so
-  `Hom_k(H_{d+1}(C, D; R), M) = 0`. Thus `H^{d+1}(C, D; R, M)` vanishes
-  (`TauCeti.isZero_singularCohomology_complexBasePair_succ_of_isEmpty_cell`). When `C` carries an
-  absolute CW structure (`[CWComplex C]`, i.e. `D = ∅`) with no `(d + 1)`-cells, the same gives
-  vanishing of `H^{d+1}(C; R, M)` (`TauCeti.isZero_singularCohomology_succ_of_isEmpty_cell`) and
-  of `H^{d+1}(Y; R, M)` for any space `Y` homotopy equivalent to `C`
-  (`ContinuousMap.HomotopyEquiv.isZero_singularCohomology_succ_of_isEmpty_cell`).
-* Note that even for an absolute `d`-dimensional CW complex `C`, degree-`d` integral cohomology
-  `H^d(C; ℤ)` need **not** be torsion-free: the universal coefficient sequence in degree `d`
-  contains `Ext¹_ℤ(H_{d-1}(C; ℤ), ℤ)`, which carries the torsion of `H_{d-1}` (for instance
-  `H^2(ℝP²; ℤ) ≅ ℤ/2ℤ`).
-* For a **CW homotopy model** `e : ContinuousMap.HomotopyEquiv Y C` with an absolute CW structure on
-  `C` (`[CWComplex C]`, `D = ∅`), projectivity and freeness of `H_d(Y; -)` when that CW structure
-  on `C` has no `(d + 1)`-cells, as well as vanishing of homology and cohomology above `d` when it
-  has no cells in dimensions strictly above `d`, transfer directly across `e`
-  (`ContinuousMap.HomotopyEquiv.projective_singularHomology_of_isEmpty_cell_succ`,
-  `ContinuousMap.HomotopyEquiv.free_singularHomology_of_isEmpty_cell_succ`,
-  `ContinuousMap.HomotopyEquiv.isZero_singularHomology_of_isEmpty_cell_gt`,
-  `ContinuousMap.HomotopyEquiv.isZero_singularCohomology_of_isEmpty_cell_gt`).
-* When `(C, D)` has **no cells in dimensions strictly above `d`**
-  (`∀ m, d < m → IsEmpty (cell C m)`), it is finite-dimensional
-  (`Topology.RelCWComplex.finiteDimensional_of_isEmpty_cell_gt`), and both relative singular
-  homology `Hₙ(C, D; R)` and relative singular cohomology `Hⁿ(C, D; R, M)` vanish in every degree
-  `n > d` (`TauCeti.isZero_singularHomology_complexBasePair_of_isEmpty_cell_gt`,
-  `TauCeti.isZero_singularCohomology_complexBasePair_of_isEmpty_cell_gt`). When `C` carries an
-  absolute CW structure (`[CWComplex C]`, i.e. `D = ∅`) with no cells in dimensions strictly above
-  `d`, ordinary singular homology and cohomology vanish in every degree `n > d` — for `C`
-  (`TauCeti.isZero_singularHomology_of_isEmpty_cell_gt`,
-  `TauCeti.isZero_singularCohomology_of_isEmpty_cell_gt`), for any space homotopy equivalent to `C`,
-  and for a space `X` carrying such an absolute CW structure on `Set.univ`
-  (`TauCeti.isZero_singularHomology_univ_of_isEmpty_cell_gt`,
-  `TauCeti.isZero_singularCohomology_univ_of_isEmpty_cell_gt`).
+* When $`(C, D)` has *no $`(d + 1)`-cells*
+  ($`\operatorname{IsEmpty}(\operatorname{cell}(C, d + 1))`), with no finiteness assumption on cell
+  counts and no assumption above degree $`d + 1`, both terms of the universal coefficient sequence
+  $`0 \to \operatorname{Ext}^1_k(H_d(C, D; R), M) \to H^{d+1}(C, D; R, M) \to \operatorname{Hom}_k(H_{d+1}(C, D; R), M) \to 0`
+  vanish over a hereditary commutative ring $`k` (in any universe, including $`\mathbb{Z}`) when
+  $`R` is projective: $`H_d(C, D; R)` is projective so
+  $`\operatorname{Ext}^1_k(H_d(C, D; R), M) = 0`, and $`H_{d+1}(C, D; R) = 0` so
+  $`\operatorname{Hom}_k(H_{d+1}(C, D; R), M) = 0`. Thus $`H^{d+1}(C, D; R, M)` vanishes
+  ({forward}`TauCeti.isZero_singularCohomology_complexBasePair_succ_of_isEmpty_cell`). When $`C`
+  carries an absolute CW structure ({name}`Topology.CWComplex` on $`C`, i.e. $`D = \emptyset`) with
+  no $`(d + 1)`-cells, the same gives vanishing of $`H^{d+1}(C; R, M)`
+  ({forward}`TauCeti.isZero_singularCohomology_succ_of_isEmpty_cell`) and of $`H^{d+1}(Y; R, M)` for
+  any space $`Y` homotopy equivalent to $`C`
+  ({forward}`ContinuousMap.HomotopyEquiv.isZero_singularCohomology_succ_of_isEmpty_cell`).
+* Note that even for an absolute $`d`-dimensional CW complex $`C`, degree-$`d` integral cohomology
+  $`H^d(C; \mathbb{Z})` need *not* be torsion-free: the universal coefficient sequence in degree
+  $`d` contains $`\operatorname{Ext}^1_{\mathbb{Z}}(H_{d-1}(C; \mathbb{Z}), \mathbb{Z})`, which
+  carries the torsion of $`H_{d-1}` (for instance
+  $`H^2(\mathbb{R}P^2; \mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}`).
+* For a *CW homotopy model* $`e`, a {name}`ContinuousMap.HomotopyEquiv` between $`Y` and $`C` with
+  an absolute CW structure on $`C` ({name}`Topology.CWComplex` on $`C`, $`D = \emptyset`),
+  projectivity and freeness of $`H_d(Y; -)` when that CW structure on $`C` has no $`(d + 1)`-cells,
+  as well as vanishing of homology and cohomology above $`d` when it has no cells in dimensions
+  strictly above $`d`,
+  transfer directly across $`e`
+  ({forward}`ContinuousMap.HomotopyEquiv.projective_singularHomology_of_isEmpty_cell_succ`,
+  {forward}`ContinuousMap.HomotopyEquiv.free_singularHomology_of_isEmpty_cell_succ`,
+  {forward}`ContinuousMap.HomotopyEquiv.isZero_singularHomology_of_isEmpty_cell_gt`,
+  {forward}`ContinuousMap.HomotopyEquiv.isZero_singularCohomology_of_isEmpty_cell_gt`).
+* When $`(C, D)` has *no cells in dimensions strictly above $`d`*
+  ($`\forall m,\ d < m \to \operatorname{IsEmpty}(\operatorname{cell}(C, m))`), it is
+  finite-dimensional ({name}`Topology.RelCWComplex.finiteDimensional_of_isEmpty_cell_gt`), and both
+  relative singular homology $`H_n(C, D; R)` and relative singular cohomology $`H^n(C, D; R, M)`
+  vanish in every degree $`n > d`
+  ({forward}`TauCeti.isZero_singularHomology_complexBasePair_of_isEmpty_cell_gt`,
+  {forward}`TauCeti.isZero_singularCohomology_complexBasePair_of_isEmpty_cell_gt`). When $`C`
+  carries an absolute CW structure ({name}`Topology.CWComplex` on $`C`, i.e. $`D = \emptyset`) with
+  no cells in dimensions strictly above $`d`, ordinary singular homology and cohomology vanish in
+  every degree $`n > d` — for $`C` ({forward}`TauCeti.isZero_singularHomology_of_isEmpty_cell_gt`,
+  {forward}`TauCeti.isZero_singularCohomology_of_isEmpty_cell_gt`), for any space homotopy
+  equivalent to $`C`, and for a space $`X` carrying such an absolute CW structure on
+  {name}`Set.univ` ({forward}`TauCeti.isZero_singularHomology_univ_of_isEmpty_cell_gt`,
+  {forward}`TauCeti.isZero_singularCohomology_univ_of_isEmpty_cell_gt`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2 (Theorem 2.35) and Section 3.1 (Theorem 3.2).
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
 -/
 
@@ -83,10 +92,11 @@ variable {X : Type w} [TopologicalSpace X] [T2Space X]
   {k : Type u} [CommRing k] [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1]
   (R M : ModuleCat.{w} k) [Module.Projective k R]
 
-/-- **Relative singular cohomology of a CW pair vanishes in degree `d + 1` when there are no
-`(d + 1)`-cells**, over any hereditary commutative ring `k` (in any universe, including `ℤ`), with
-no finiteness assumption on cell counts and no dimension bound on `C`: `H_d(C, D; R)` is projective
-so `Ext¹_k(H_d, M) = 0`, and `H_{d+1}(C, D; R) = 0` so `Hom_k(H_{d+1}, M) = 0`. -/
+/-- *Relative singular cohomology of a CW pair vanishes in degree $`d + 1` when there are no
+$`(d + 1)`-cells*, over any hereditary commutative ring {lean}`k` (in any universe, including
+$`\mathbb{Z}`), with no finiteness assumption on cell counts and no dimension bound on {lean}`C`:
+$`H_d(C, D; R)` is projective so $`\operatorname{Ext}^1_k(H_d, M) = 0`, and $`H_{d+1}(C, D; R) = 0`
+so $`\operatorname{Hom}_k(H_{d+1}, M) = 0`. -/
 theorem isZero_singularCohomology_complexBasePair_succ_of_isEmpty_cell {D : Set X} (C : Set X)
     [RelCWComplex C D] (d : ℕ) [IsEmpty (cell C (d + 1))] :
     IsZero ((complexBasePair C).singularCohomology R k M (d + 1)) := by
@@ -95,9 +105,9 @@ theorem isZero_singularCohomology_complexBasePair_succ_of_isEmpty_cell {D : Set 
   exact (complexBasePair C).isZero_singularCohomology_succ_of_projective_homology R M d
     (isZero_singularHomology_complexBasePair_of_isEmpty_cell C R (d + 1))
 
-/-- **Singular cohomology of a CW complex vanishes in degree `d + 1` when there are no
-`(d + 1)`-cells**, over any hereditary commutative ring `k` (in any universe, including `ℤ`), with
-no finiteness assumption on cell counts and no dimension bound on `C`. -/
+/-- *Singular cohomology of a CW complex vanishes in degree $`d + 1` when there are no
+$`(d + 1)`-cells*, over any hereditary commutative ring {lean}`k` (in any universe, including
+$`\mathbb{Z}`), with no finiteness assumption on cell counts and no dimension bound on {lean}`C`. -/
 theorem isZero_singularCohomology_succ_of_isEmpty_cell (C : Set X) [CWComplex C] (d : ℕ)
     [IsEmpty (cell C (d + 1))] :
     IsZero ((TopCat.of C).singularCohomology R k M (d + 1)) := by
@@ -118,9 +128,10 @@ variable {Y X : Type w} [TopologicalSpace Y] [TopologicalSpace X] [T2Space X]
   {C : Set X} [CWComplex C] (e : ContinuousMap.HomotopyEquiv Y C)
 include e
 
-/-- Singular homology of a space homotopy equivalent to a CW complex `C` vanishes in any degree `n`
-in which `C` has no `n`-cells, whenever the `(n + 1)`-skeleton comparison map is an isomorphism on
-`Hₙ` (in particular for finite-dimensional `C` and for modules over any ring). -/
+/-- Singular homology of a space homotopy equivalent to a CW complex {name}`C` vanishes in any
+degree {lean}`n` in which {name}`C` has no {lean}`n`-cells, whenever the $`(n + 1)`-skeleton
+comparison map is an isomorphism on $`H_n` (in particular for finite-dimensional {name}`C` and for
+modules over any ring). -/
 theorem isZero_singularHomology_of_isEmpty_cell {A : Type u} [Category.{v} A]
     [HasCoproducts.{w} A] [Abelian A]
     [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] (R : A) (n : ℕ)
@@ -130,8 +141,8 @@ theorem isZero_singularHomology_of_isEmpty_cell {A : Type u} [Category.{v} A]
     IsZero (((AlgebraicTopology.singularHomologyFunctor.{w} A n).obj R).obj (TopCat.of Y)) :=
   (TauCeti.isZero_singularHomology_of_isEmpty_cell C R n).of_iso (e.singularHomologyIso R n)
 
-/-- Over a hereditary abelian category, `H_d(Y; R)` of a space homotopy equivalent to a CW complex
-`C` with no `(d + 1)`-cells is projective, with no finiteness assumption on cell counts. -/
+/-- Over a hereditary abelian category, $`H_d(Y; R)` of a space homotopy equivalent to a CW complex
+{name}`C` with no $`(d + 1)`-cells is projective, with no finiteness assumption on cell counts. -/
 theorem projective_singularHomology_of_isEmpty_cell_succ {A : Type u} [Category.{v} A]
     [HasCoproducts.{w} A] [Abelian A] [∀ V : A, HasProjectiveDimensionLE V 1]
     [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] (R : A) [Projective R] (d : ℕ)
@@ -142,10 +153,11 @@ theorem projective_singularHomology_of_isEmpty_cell_succ {A : Type u} [Category.
   Projective.of_iso (e.singularHomologyIso R d).symm
     (TauCeti.projective_singularHomology_of_isEmpty_cell_succ C R d)
 
-/-- **Top singular homology of a CW model is free over a PID.** If `Y` is homotopy equivalent to a
-CW complex `C` having no `(d + 1)`-cells (for instance a `d`-dimensional CW model with arbitrarily
-many `d`-cells), then `H_d(Y; M)` is a free `k`-module over any principal ideal ring `k` without
-zero divisors (in any universe, including `ℤ`), for any projective `k`-module `M`. -/
+/-- *Top singular homology of a CW model is free over a PID.* If {lean}`Y` is homotopy equivalent to
+a CW complex {name}`C` having no $`(d + 1)`-cells (for instance a {lean}`d`-dimensional CW model
+with arbitrarily many {lean}`d`-cells), then $`H_d(Y; M)` is a free {lean}`k`-module over any
+principal ideal ring {lean}`k` without zero divisors (in any universe, including $`\mathbb{Z}`), for
+any projective {lean}`k`-module {lean}`M`. -/
 theorem free_singularHomology_of_isEmpty_cell_succ {k : Type u} [CommRing k] [NoZeroDivisors k]
     [IsPrincipalIdealRing k] (M : ModuleCat.{w} k) [Module.Projective k M] (d : ℕ)
     [IsEmpty (cell C (d + 1))] :
@@ -155,9 +167,9 @@ theorem free_singularHomology_of_isEmpty_cell_succ {k : Type u} [CommRing k] [No
   have := TauCeti.free_singularHomology_of_isEmpty_cell_succ C M d
   .of_equiv (e.singularHomologyIso M d).symm.toLinearEquiv
 
-/-- **Singular cohomology of a CW model vanishes in degree `d + 1` when the model has no
-`(d + 1)`-cells**, over any hereditary commutative ring `k` (in any universe, including `ℤ`), with
-no finiteness assumption on cell counts. -/
+/-- *Singular cohomology of a CW model vanishes in degree $`d + 1` when the model has no
+$`(d + 1)`-cells*, over any hereditary commutative ring {lean}`k` (in any universe, including
+$`\mathbb{Z}`), with no finiteness assumption on cell counts. -/
 theorem isZero_singularCohomology_succ_of_isEmpty_cell {k : Type u} [CommRing k]
     [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1] (R M : ModuleCat.{w} k)
     [Module.Projective k R] (d : ℕ) [IsEmpty (cell C (d + 1))] :
@@ -165,10 +177,11 @@ theorem isZero_singularCohomology_succ_of_isEmpty_cell {k : Type u} [CommRing k]
   (TauCeti.isZero_singularCohomology_succ_of_isEmpty_cell R M C d).of_iso
     (e.singularCohomologyIso R k M (d + 1)).symm
 
-/-- **Singular homology vanishes above the CW dimension of a homotopy model.** If `Y` is homotopy
-equivalent to a CW complex `C` with no cells in dimensions strictly above `d` (with arbitrary cell
-counts in dimensions at most `d`), then `Hₙ(Y; R) = 0` for every `n > d` and every coefficient
-object `R` in an abelian category with exact cell coproducts. -/
+/-- *Singular homology vanishes above the CW dimension of a homotopy model.* If {lean}`Y` is
+homotopy equivalent to a CW complex {name}`C` with no cells in dimensions strictly above {lean}`d`
+(with arbitrary cell counts in dimensions at most {lean}`d`), then $`H_n(Y; R) = 0` for every
+$`n > d` and every coefficient object {lean}`R` in an abelian category with exact cell coproducts.
+-/
 theorem isZero_singularHomology_of_isEmpty_cell_gt {A : Type u} [Category.{v} A]
     [HasCoproducts.{w} A] [Abelian A]
     [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] (R : A) {d n : ℕ}
@@ -178,11 +191,11 @@ theorem isZero_singularHomology_of_isEmpty_cell_gt {A : Type u} [Category.{v} A]
   have := h n hn
   e.isZero_singularHomology_of_isEmpty_cell R n
 
-/-- **Singular cohomology vanishes above the CW dimension of a homotopy model.** If `Y` is homotopy
-equivalent to a CW complex `C` with no cells in dimensions strictly above `d` (with arbitrary cell
-counts in dimensions at most `d`), then `Hⁿ(Y; R, M) = 0` for every `n > d` over any hereditary
-commutative ring `k` (in any universe, including `ℤ`), for any projective `R` and any `k`-module
-`M`. -/
+/-- *Singular cohomology vanishes above the CW dimension of a homotopy model.* If {lean}`Y` is
+homotopy equivalent to a CW complex {name}`C` with no cells in dimensions strictly above {lean}`d`
+(with arbitrary cell counts in dimensions at most {lean}`d`), then $`H^n(Y; R, M) = 0` for every
+$`n > d` over any hereditary commutative ring {lean}`k` (in any universe, including $`\mathbb{Z}`),
+for any projective {lean}`R` and any {lean}`k`-module {lean}`M`. -/
 theorem isZero_singularCohomology_of_isEmpty_cell_gt {k : Type u} [CommRing k]
     [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1] (R M : ModuleCat.{w} k)
     [Module.Projective k R] {d n : ℕ} (h : ∀ m, d < m → IsEmpty (cell C m)) (hn : d < n) :
@@ -199,8 +212,8 @@ section DimensionBound
 
 variable {X : Type w} [TopologicalSpace X] [T2Space X]
 
-/-- **Relative singular homology of a `d`-dimensional CW pair vanishes above `d`**, in any abelian
-category with exact cell coproducts, with no finiteness assumption on cell counts. -/
+/-- *Relative singular homology of a {lean}`d`-dimensional CW pair vanishes above {lean}`d`*, in any
+abelian category with exact cell coproducts, with no finiteness assumption on cell counts. -/
 theorem isZero_singularHomology_complexBasePair_of_isEmpty_cell_gt {D : Set X} (C : Set X)
     [RelCWComplex C D] {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A]
     [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] (R : A) {d n : ℕ}
@@ -210,9 +223,9 @@ theorem isZero_singularHomology_complexBasePair_of_isEmpty_cell_gt {D : Set X} (
   have := h n hn
   isZero_singularHomology_complexBasePair_of_isEmpty_cell C R n
 
-/-- **Relative singular cohomology of a `d`-dimensional CW pair vanishes above `d`**, over any
-hereditary commutative ring `k` (in any universe, including `ℤ`), with no finiteness assumption on
-cell counts. -/
+/-- *Relative singular cohomology of a {lean}`d`-dimensional CW pair vanishes above {lean}`d`*, over
+any hereditary commutative ring {lean}`k` (in any universe, including $`\mathbb{Z}`), with no
+finiteness assumption on cell counts. -/
 theorem isZero_singularCohomology_complexBasePair_of_isEmpty_cell_gt {D : Set X} (C : Set X)
     [RelCWComplex C D] {k : Type u} [CommRing k]
     [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1] (R M : ModuleCat.{w} k)
@@ -222,8 +235,8 @@ theorem isZero_singularCohomology_complexBasePair_of_isEmpty_cell_gt {D : Set X}
   have := h (m + 1) hn
   exact isZero_singularCohomology_complexBasePair_succ_of_isEmpty_cell R M C m
 
-/-- **Singular homology of a `d`-dimensional CW complex vanishes above `d`**, in any abelian
-category with exact cell coproducts, with no finiteness assumption on cell counts. -/
+/-- *Singular homology of a {lean}`d`-dimensional CW complex vanishes above {lean}`d`*, in any
+abelian category with exact cell coproducts, with no finiteness assumption on cell counts. -/
 theorem isZero_singularHomology_of_isEmpty_cell_gt (C : Set X) [CWComplex C] {A : Type u}
     [Category.{v} A] [HasCoproducts.{w} A] [Abelian A]
     [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] (R : A) {d n : ℕ}
@@ -231,9 +244,9 @@ theorem isZero_singularHomology_of_isEmpty_cell_gt (C : Set X) [CWComplex C] {A 
     IsZero (((AlgebraicTopology.singularHomologyFunctor.{w} A n).obj R).obj (TopCat.of C)) :=
   (ContinuousMap.HomotopyEquiv.refl C).isZero_singularHomology_of_isEmpty_cell_gt R h hn
 
-/-- **Singular cohomology of a `d`-dimensional CW complex vanishes above `d`**, over any hereditary
-commutative ring `k` (in any universe, including `ℤ`), with no finiteness assumption on cell
-counts. -/
+/-- *Singular cohomology of a {lean}`d`-dimensional CW complex vanishes above {lean}`d`*, over any
+hereditary commutative ring {lean}`k` (in any universe, including $`\mathbb{Z}`), with no finiteness
+assumption on cell counts. -/
 theorem isZero_singularCohomology_of_isEmpty_cell_gt (C : Set X) [CWComplex C] {k : Type u}
     [CommRing k] [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1] (R M : ModuleCat.{w} k)
     [Module.Projective k R] {d n : ℕ} (h : ∀ m, d < m → IsEmpty (cell C m)) (hn : d < n) :
@@ -244,8 +257,8 @@ section WholeSpace
 
 variable (X) [CWComplex (univ : Set X)]
 
-/-- Top singular homology `H_d(X; R)` of a space with a CW structure on `Set.univ` having no
-`(d + 1)`-cells is projective over any hereditary abelian category. -/
+/-- Top singular homology $`H_d(X; R)` of a space with a CW structure on {name}`Set.univ` having no
+$`(d + 1)`-cells is projective over any hereditary abelian category. -/
 theorem projective_singularHomology_univ_of_isEmpty_cell_succ {A : Type u} [Category.{v} A]
     [HasCoproducts.{w} A] [Abelian A] [∀ V : A, HasProjectiveDimensionLE V 1]
     [∀ m, HasExactColimitsOfShape (Discrete (cell (univ : Set X) m)) A] (R : A) [Projective R]
@@ -256,9 +269,9 @@ theorem projective_singularHomology_univ_of_isEmpty_cell_succ {A : Type u} [Cate
   ((Homeomorph.Set.univ X).symm.toHomotopyEquiv).projective_singularHomology_of_isEmpty_cell_succ
     R d
 
-/-- Top singular homology `H_d(X; M)` of a space with a CW structure on `Set.univ` having no
-`(d + 1)`-cells is free over any principal ideal ring without zero divisors (in any universe,
-including `ℤ`), regardless of cell counts. -/
+/-- Top singular homology $`H_d(X; M)` of a space with a CW structure on {name}`Set.univ` having no
+$`(d + 1)`-cells is free over any principal ideal ring without zero divisors (in any universe,
+including $`\mathbb{Z}`), regardless of cell counts. -/
 theorem free_singularHomology_univ_of_isEmpty_cell_succ {k : Type u} [CommRing k]
     [NoZeroDivisors k] [IsPrincipalIdealRing k] (M : ModuleCat.{w} k) [Module.Projective k M]
     (d : ℕ) [IsEmpty (cell (univ : Set X) (d + 1))] :
@@ -267,8 +280,9 @@ theorem free_singularHomology_univ_of_isEmpty_cell_succ {k : Type u} [CommRing k
         (TopCat.of X)) :=
   ((Homeomorph.Set.univ X).symm.toHomotopyEquiv).free_singularHomology_of_isEmpty_cell_succ M d
 
-/-- Singular cohomology `H^{d+1}(X; R, M)` of a space with a CW structure on `Set.univ` vanishes
-whenever there are no `(d + 1)`-cells, over any hereditary commutative ring `k` (including `ℤ`). -/
+/-- Singular cohomology $`H^{d+1}(X; R, M)` of a space with a CW structure on {name}`Set.univ`
+vanishes whenever there are no $`(d + 1)`-cells, over any hereditary commutative ring {lean}`k`
+(including $`\mathbb{Z}`). -/
 theorem isZero_singularCohomology_univ_succ_of_isEmpty_cell {k : Type u} [CommRing k]
     [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1] (R M : ModuleCat.{w} k)
     [Module.Projective k R] (d : ℕ) [IsEmpty (cell (univ : Set X) (d + 1))] :
@@ -276,8 +290,8 @@ theorem isZero_singularCohomology_univ_succ_of_isEmpty_cell {k : Type u} [CommRi
   ((Homeomorph.Set.univ X).symm.toHomotopyEquiv).isZero_singularCohomology_succ_of_isEmpty_cell
     R M d
 
-/-- Singular homology `Hₙ(X; R)` of a space with a `d`-dimensional CW structure on `Set.univ`
-vanishes for all `n > d`. -/
+/-- Singular homology $`H_n(X; R)` of a space with a {lean}`d`-dimensional CW structure on
+{name}`Set.univ` vanishes for all $`n > d`. -/
 theorem isZero_singularHomology_univ_of_isEmpty_cell_gt {A : Type u} [Category.{v} A]
     [HasCoproducts.{w} A] [Abelian A]
     [∀ m, HasExactColimitsOfShape (Discrete (cell (univ : Set X) m)) A] (R : A) {d n : ℕ}
@@ -285,8 +299,9 @@ theorem isZero_singularHomology_univ_of_isEmpty_cell_gt {A : Type u} [Category.{
     IsZero (((AlgebraicTopology.singularHomologyFunctor.{w} A n).obj R).obj (TopCat.of X)) :=
   ((Homeomorph.Set.univ X).symm.toHomotopyEquiv).isZero_singularHomology_of_isEmpty_cell_gt R h hn
 
-/-- Singular cohomology `Hⁿ(X; R, M)` of a space with a `d`-dimensional CW structure on `Set.univ`
-vanishes for all `n > d` over any hereditary commutative ring `k` (including `ℤ`). -/
+/-- Singular cohomology $`H^n(X; R, M)` of a space with a {lean}`d`-dimensional CW structure on
+{name}`Set.univ` vanishes for all $`n > d` over any hereditary commutative ring {lean}`k` (including
+$`\mathbb{Z}`). -/
 theorem isZero_singularCohomology_univ_of_isEmpty_cell_gt {k : Type u} [CommRing k]
     [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1] (R M : ModuleCat.{w} k)
     [Module.Projective k R] {d n : ℕ} (h : ∀ m, d < m → IsEmpty (cell (univ : Set X) m))

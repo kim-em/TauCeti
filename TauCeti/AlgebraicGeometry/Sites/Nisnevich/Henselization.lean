@@ -8,34 +8,40 @@ module
 public import TauCeti.AlgebraicGeometry.Scheme.Henselization
 public import TauCeti.AlgebraicGeometry.Sites.Nisnevich.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nisnevich coverings and henselizations of local rings
 
-A family of étale morphisms is a Nisnevich covering exactly when, for every point `x` of the
-base, the morphism `Spec 𝒪ʰ_{X,x} ⟶ X` from the spectrum of the henselization of the local ring
-at `x` lifts to one of its members. One direction lifts `Spec 𝒪ʰ_{X,x} ⟶ X` along an étale
-morphism through a point with unchanged residue field, using that `𝒪ʰ_{X,x}` is henselian
-(`AlgebraicGeometry.Scheme.Hom.exists_lift_of_isIso_residueFieldMap`). Conversely, a lift sends
-the closed point to such a point, since `𝒪_{X,x} → 𝒪ʰ_{X,x}` induces an isomorphism of residue
-fields (`AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_lift`).
+A family of étale morphisms is a Nisnevich covering exactly when, for every point $`x` of the base,
+the morphism $`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X` from the spectrum of the
+henselization of the local ring at $`x` lifts to one of its members. One direction lifts
+$`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X` along an étale morphism through a point
+with unchanged residue field, using that $`\mathcal{O}^h_{X,x}` is henselian
+({name}`AlgebraicGeometry.Scheme.Hom.exists_lift_of_isIso_residueFieldMap`). Conversely, a lift
+sends the closed point to such a point, since $`\mathcal{O}_{X,x} \to \mathcal{O}^h_{X,x}` induces
+an isomorphism of residue fields
+({name}`AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_lift`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Scheme.isNisnevichCovering_iff_henselization`: a family of étale
-  morphisms is a Nisnevich covering if and only if, for every point `x`, the morphism
-  `Spec 𝒪ʰ_{X,x} ⟶ X` lifts to one of its members, that is, the base change of one member to
-  `Spec 𝒪ʰ_{X,x}` has a section.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.isNisnevichCovering_iff_henselization`: a family of
+  étale morphisms is a Nisnevich covering if and only if, for every point $`x`, the morphism
+  $`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X` lifts to one of its members, that is,
+  the base change of one member to $`\operatorname{Spec} \mathcal{O}^h_{X,x}` has a section.
 
 ## Implementation notes
 
-The criterion holds for arbitrary families over an arbitrary base: neither finiteness of the
-family nor a Noetherian base is needed. A section of the base change of one member to
-`Spec 𝒪ʰ_{X,x}` is recorded as the equivalent datum of a lift of `Spec 𝒪ʰ_{X,x} ⟶ X`.
+The criterion holds for arbitrary families over an arbitrary base: neither finiteness of the family
+nor a Noetherian base is needed. A section of the base change of one member to
+$`\operatorname{Spec} \mathcal{O}^h_{X,x}` is recorded as the equivalent datum of a lift of
+$`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X`.
 
 ## References
 
-* F. Morel and V. Voevodsky, *𝔸¹-homotopy theory of schemes*, Publ. Math. IHÉS 90 (1999),
+* F. Morel and V. Voevodsky, _𝔸¹-homotopy theory of schemes_, Publ. Math. IHÉS 90 (1999),
   §3.1, Proposition 1.1.
 -/
 
@@ -47,10 +53,11 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry.Scheme
 
-/-- **The henselization criterion for Nisnevich coverings.** A family of étale morphisms
-`{fᵢ : Xᵢ ⟶ S}` is a Nisnevich covering if and only if, for every point `s` of `S`, the morphism
-`Spec 𝒪ʰ_{S,s} ⟶ S` lifts to some `Xᵢ`; equivalently, the base change of some `fᵢ` to
-`Spec 𝒪ʰ_{S,s}` has a section. Morel–Voevodsky, §3.1, Proposition 1.1. -/
+/-- *The henselization criterion for Nisnevich coverings.* A family of étale morphisms
+$`\{f_i : X_i \longrightarrow S\}` is a Nisnevich covering if and only if, for every point $`s` of
+{lean}`S`, the morphism $`\operatorname{Spec} \mathcal{O}^h_{S,s} \longrightarrow S` lifts to some
+$`X_i`; equivalently, the base change of some $`f_i` to $`\operatorname{Spec} \mathcal{O}^h_{S,s}`
+has a section. Morel–Voevodsky, §3.1, Proposition 1.1. -/
 theorem isNisnevichCovering_iff_henselization {S : Scheme.{u}} {ι : Type*} {X : ι → Scheme.{u}}
     (f : ∀ i, X i ⟶ S) :
     IsNisnevichCovering f ↔ (∀ i, Etale (f i)) ∧

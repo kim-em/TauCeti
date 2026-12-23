@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Tilde.Dual
 public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.OpenCover
 
+set_option doc.verso true
+
 /-!
 # Dualizable quasicoherent sheaves are finite locally free
 
@@ -24,7 +26,7 @@ the internal-Hom dual of a finite locally free sheaf supplies its categorical du
 
 ## References
 
-* The Stacks Project, *Sheaves of Modules*, finite locally free modules and duality.
+* The Stacks Project, _Sheaves of Modules_, finite locally free modules and duality.
 -/
 
 public section
@@ -39,8 +41,8 @@ universe u
 
 noncomputable section
 
-/-- A quasicoherent sheaf on an affine scheme `X` is dualizable in `QuasicoherentSheaf X` if and
-only if it is finite locally free. -/
+/-- A quasicoherent sheaf on an affine scheme {lean}`X` is dualizable in
+{lean}`QuasicoherentSheaf X` if and only if it is finite locally free. -/
 private theorem nonempty_hasLeftDual_iff_isFiniteLocallyFree_of_isAffine
     {X : Scheme.{u}} [IsAffine X] (E : QuasicoherentSheaf X) :
     Nonempty (HasLeftDual E) ↔ Scheme.Modules.isFiniteLocallyFree X E.obj := by
@@ -68,7 +70,7 @@ private theorem nonempty_hasLeftDual_iff_isFiniteLocallyFree_of_isAffine
 
 variable {X : Scheme.{u}}
 
-/-- A quasicoherent sheaf on any scheme has a left dual in `QuasicoherentSheaf X` if and only
+/-- A quasicoherent sheaf on any scheme has a left dual in {lean}`QuasicoherentSheaf X` if and only
 if it is finite locally free. -/
 theorem nonempty_hasLeftDual_iff_isFiniteLocallyFree (E : QuasicoherentSheaf X) :
     Nonempty (HasLeftDual E) ↔ Scheme.Modules.isFiniteLocallyFree X E.obj := by
@@ -81,7 +83,7 @@ theorem nonempty_hasLeftDual_iff_isFiniteLocallyFree (E : QuasicoherentSheaf X) 
   exact (Scheme.Modules.isFiniteLocallyFree _).prop_of_iso
     (eqToIso (C := (X.affineCover.X i).Modules) (pullback_obj_obj (X.affineCover.f i) E)) hF
 
-/-- A quasicoherent sheaf on any scheme has a right dual in `QuasicoherentSheaf X` if and only
+/-- A quasicoherent sheaf on any scheme has a right dual in {lean}`QuasicoherentSheaf X` if and only
 if it is finite locally free. -/
 theorem nonempty_hasRightDual_iff_isFiniteLocallyFree (E : QuasicoherentSheaf X) :
     Nonempty (HasRightDual E) ↔ Scheme.Modules.isFiniteLocallyFree X E.obj := by

@@ -12,45 +12,59 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
 public import TauCeti.Topology.LocallyConstant.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a finite locally free sheaf
 
-A finite locally free sheaf `E` on a scheme `X` is free on a finite basis over an open
-neighbourhood of every point. Its rank at `x` is the number of elements of such a basis around
-`x`. This does not depend on the neighbourhood or on the basis: two bases around `x` restrict to
-bases of `E` over their common neighbourhood `W`, and since `Γ(X, W)` is a nonzero commutative
-ring, isomorphic finite free sheaves over `W` have bases of the same cardinality. As the same
-basis computes the rank at every point of its neighbourhood, the rank is a locally constant
-function `X → ℕ`. It need not be constant: on a disconnected scheme the rank may differ between
-components.
+A finite locally free sheaf $`E` on a scheme $`X` is free on a finite basis over an open
+neighbourhood of every point. Its rank at $`x` is the number of elements of such a basis around
+$`x`. This does not depend on the neighbourhood or on the basis: two bases around $`x` restrict to
+bases of $`E` over their common neighbourhood $`W`, and since $`\Gamma(X, W)` is a nonzero
+commutative ring, isomorphic finite free sheaves over $`W` have bases of the same cardinality. As
+the same basis computes the rank at every point of its neighbourhood, the rank is a locally constant
+function $`X \to \mathbb{N}`. It need not be constant: on a disconnected scheme the rank may differ
+between components.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank`: the rank of a finite locally free
-  sheaf, as a locally constant function on `X`, computed on any local basis by
-  `FiniteLocallyFreeSheaf.rank_apply_eq_natCard`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rankLocus`: the clopen locus where the rank
-  takes a given value;
-* `FiniteLocallyFreeSheaf.exists_bijective_linearCombination`: near every point `x` there is a
-  local frame of `rank E x` sections, a basis of the sections over every smaller open;
-* `FiniteLocallyFreeSheaf.rank_eq_of_iso`, `FiniteLocallyFreeSheaf.rank_free_apply`,
-  `FiniteLocallyFreeSheaf.rank_pullback_apply` and `FiniteLocallyFreeSheaf.rank_pullback`: the
-  rank is invariant under isomorphism, is `|I|` for the free sheaf on `I`, and is preserved by
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank`: the rank of a finite locally
+  free sheaf, as a locally constant function on $`X`, computed on any local basis by
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_apply_eq_natCard)}`FiniteLocallyFreeSheaf.rank_apply_eq_natCard`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rankLocus`: the clopen locus where the
+  rank takes a given value;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exists_bijective_linearCombination)}`FiniteLocallyFreeSheaf.exists_bijective_linearCombination`:
+  near every point $`x` there is a local frame of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`rank E x` sections, a
+  basis of the sections over every smaller open;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_eq_of_iso)}`FiniteLocallyFreeSheaf.rank_eq_of_iso`,
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_free_apply)}`FiniteLocallyFreeSheaf.rank_free_apply`,
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_pullback_apply)}`FiniteLocallyFreeSheaf.rank_pullback_apply`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_pullback)}`FiniteLocallyFreeSheaf.rank_pullback`:
+  the rank is invariant under isomorphism, is $`|I|` for the free sheaf on $`I`, and is preserved by
   pullback;
-* `FiniteLocallyFreeSheaf.isZero_obj_iff_forall_rank_eq_zero`: the finite locally free sheaves
-  of rank zero at every point are exactly the zero sheaves;
-* `FiniteLocallyFreeSheaf.rank_biprod_apply` and `FiniteLocallyFreeSheaf.rank_tensor_apply`: rank
-  is additive under direct sums and multiplicative under tensor products;
-* `FiniteLocallyFreeSheaf.isInvertible_iff_forall_rank_eq_one`: the invertible sheaves are exactly
-  the finite locally free sheaves of rank one at every point, so that the fully faithful inclusion
-  `InvertibleSheaf.toFiniteLocallyFree` identifies `InvertibleSheaf X` with the rank-one objects
-  (`InvertibleSheaf.rank_toFiniteLocallyFree_apply`).
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isZero_obj_iff_forall_rank_eq_zero)}`FiniteLocallyFreeSheaf.isZero_obj_iff_forall_rank_eq_zero`:
+  the finite locally free sheaves of rank zero at every point are exactly the zero sheaves;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_biprod_apply)}`FiniteLocallyFreeSheaf.rank_biprod_apply`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_tensor_apply)}`FiniteLocallyFreeSheaf.rank_tensor_apply`:
+  rank is additive under direct sums and multiplicative under tensor products;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isInvertible_iff_forall_rank_eq_one)}`FiniteLocallyFreeSheaf.isInvertible_iff_forall_rank_eq_one`:
+  the invertible sheaves are exactly the finite locally free sheaves of rank one at every point, so
+  that the fully faithful inclusion
+  {name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.toFiniteLocallyFree)}`InvertibleSheaf.toFiniteLocallyFree`
+  identifies
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`InvertibleSheaf X` with
+  the rank-one objects
+  ({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.rank_toFiniteLocallyFree_apply)}`InvertibleSheaf.rank_toFiniteLocallyFree_apply`).
 
 ## References
 
 * [The Stacks Project, Tag 01C9](https://stacks.math.columbia.edu/tag/01C9)
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Section 5
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Section 5
 -/
 
 public section
@@ -69,8 +83,8 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- Two bases of an `𝒪_X`-module over open neighbourhoods of a common point have the same number of
-elements, as soon as the first is finite (the second is then finite too). -/
+/-- Two bases of an $`\mathcal{O}_X`-module over open neighbourhoods of a common point have the same
+number of elements, as soon as the first is finite (the second is then finite too). -/
 theorem natCard_generatingSections_eq_of_mem
     {M : X.Modules} {U V : X.Opens} {x : X} (hU : x ∈ U) (hV : x ∈ V)
     (σ : (M.over U).GeneratingSections) (τ : (M.over V).GeneratingSections)
@@ -110,8 +124,8 @@ theorem exists_generatingSections (E : FiniteLocallyFreeSheaf X) (x : X) :
   obtain ⟨i, hi⟩ := ((Opens.coversTop_iff _ _).1 q.coversTop).exists_mem x
   exact ⟨q.X i, hi, q.generators i, hq.isIso i, (hq'.isFiniteType i).finite⟩
 
-/-- The number of elements of a finite basis of `E` over a neighbourhood of `x`, for the basis
-chosen by `exists_generatingSections`. -/
+/-- The number of elements of a finite basis of {lean}`E` over a neighbourhood of {lean}`x`, for the
+basis chosen by {name}`exists_generatingSections`. -/
 private def rankAt (E : FiniteLocallyFreeSheaf X) (x : X) : ℕ :=
   Nat.card (E.exists_generatingSections x).choose_spec.choose_spec.choose.I
 
@@ -122,9 +136,9 @@ private theorem rankAt_eq (E : FiniteLocallyFreeSheaf X) {U : X.Opens} {x : X} (
   exact natCard_generatingSections_eq_of_mem
     (E.exists_generatingSections x).choose_spec.choose hx _ σ
 
-/-- The rank of a finite locally free sheaf `E` on `X`, as a locally constant function on `X`.
-Its value at `x` is the number of elements of a basis of `E` over any open neighbourhood of `x`
-on which `E` is free (`rank_apply_eq_natCard`). -/
+/-- The rank of a finite locally free sheaf {lean}`E` on {lean}`X`, as a locally constant function
+on {lean}`X`. Its value at $`x` is the number of elements of a basis of {lean}`E` over any open
+neighbourhood of $`x` on which {lean}`E` is free ({forward}`rank_apply_eq_natCard`). -/
 def rank (E : FiniteLocallyFreeSheaf X) : LocallyConstant X ℕ where
   toFun := E.rankAt
   isLocallyConstant := by
@@ -132,17 +146,17 @@ def rank (E : FiniteLocallyFreeSheaf X) : LocallyConstant X ℕ where
     obtain ⟨U, hx, σ, _, _⟩ := E.exists_generatingSections x
     exact ⟨U, U.isOpen, hx, fun y hy ↦ by rw [E.rankAt_eq hy σ, E.rankAt_eq hx σ]⟩
 
-/-- The rank of `E` at `x` is the number of elements of any basis of `E` over an open
-neighbourhood of `x`. -/
+/-- The rank of {lean}`E` at {lean}`x` is the number of elements of any basis of {lean}`E` over an
+open neighbourhood of {lean}`x`. -/
 theorem rank_apply_eq_natCard (E : FiniteLocallyFreeSheaf X) {U : X.Opens} {x : X}
     (hx : x ∈ U) (σ : (E.obj.over U).GeneratingSections) [IsIso σ.π] :
     E.rank x = Nat.card σ.I :=
   E.rankAt_eq hx σ
 
-/-- **Local frames.** A finite locally free sheaf `E` has a local frame of `rank E x` sections
-near every point `x`: there are an open neighbourhood `V` of `x` and sections `t i` of `E` over `V`,
-indexed by a type with `rank E x` elements, whose restrictions to every open `W ⊆ V` form a basis
-of the sections of `E` over `W`. -/
+/-- *Local frames.* A finite locally free sheaf {lean}`E` has a local frame of {lean}`rank E x`
+sections near every point {lean}`x`: there are an open neighbourhood $`V` of {lean}`x` and sections
+$`t(i)` of {lean}`E` over $`V`, indexed by a type with {lean}`rank E x` elements, whose restrictions
+to every open $`W \subseteq V` form a basis of the sections of {lean}`E` over $`W`. -/
 theorem exists_bijective_linearCombination (E : FiniteLocallyFreeSheaf X) (x : X) :
     ∃ (ι : Type u) (_ : Fintype ι), Fintype.card ι = E.rank x ∧
       ∃ (V : X.Opens) (_ : x ∈ V) (t : ι → Γ(E.obj, V)), ∀ (W : X.Opens) (i : W ⟶ V),
@@ -162,9 +176,9 @@ theorem exists_bijective_linearCombination (E : FiniteLocallyFreeSheaf X) (x : X
   rw [hfun]
   exact hb
 
-/-- The characteristic equation of `rank`, for a basis of a module equal to the underlying module
-and with the instance arguments passed explicitly. It is used where the underlying module is only
-propositionally equal to the module the basis is given on, or where instance search does not
+/-- The characteristic equation of {name}`rank`, for a basis of a module equal to the underlying
+module and with the instance arguments passed explicitly. It is used where the underlying module is
+only propositionally equal to the module the basis is given on, or where instance search does not
 recognize the hypotheses on the basis. -/
 private theorem rank_apply_eq_natCard_of_obj_eq (E : FiniteLocallyFreeSheaf X) {M : X.Modules}
     (h : E.obj = M) {U : X.Opens} {x : X} (hx : x ∈ U) (σ : (M.over U).GeneratingSections)
@@ -182,7 +196,7 @@ theorem rank_eq_of_iso {E F : FiniteLocallyFreeSheaf X} (e : E.obj ≅ F.obj) :
     (SheafOfModules.GeneratingSections.isIso_ofEpi_π σ p hσ),
     SheafOfModules.GeneratingSections.ofEpi_I]
 
-/-- The free sheaf on a finite type `I` has rank `|I|` at every point. -/
+/-- The free sheaf on a finite type {lean}`I` has rank $`|I|` at every point. -/
 @[simp]
 theorem rank_free_apply (I : Type u) [Finite I] (x : X) :
     (free X I).rank x = Nat.card I :=
@@ -192,8 +206,8 @@ theorem rank_free_apply (I : Type u) [Finite I] (x : X) :
     (σ.generators (⊤ : X.Opens))
     (SheafOfModules.LocalGeneratorsData.IsLocallyFreeData.isIso (q := σ) (⊤ : X.Opens))
 
-/-- The rank of the pullback of a finite locally free sheaf `E` along `f : X ⟶ Y` at `x` is the
-rank of `E` at `f x`. -/
+/-- The rank of the pullback of a finite locally free sheaf {lean}`E` along
+$`f : X \longrightarrow Y` at {lean}`x` is the rank of {lean}`E` at {lean}`f x`. -/
 @[simp]
 theorem rank_pullback_apply {Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLocallyFreeSheaf Y)
     (x : X) : ((pullback f).obj E).rank x = E.rank (f x) := by
@@ -206,8 +220,8 @@ theorem rank_pullback_apply {Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLocallyFre
   exact ((pullback f).obj E).rank_apply_eq_natCard_of_obj_eq (pullback_obj_obj f E)
     (U := f ⁻¹ᵁ U) hx τ (SheafOfModules.GeneratingSections.isIso_mapIso_π _ _ _ _)
 
-/-- The rank at `x` of the pullback of `E` along `f`, given as the pullback sheaf of modules with a
-proof that it is finite locally free, is the rank of `E` at `f x`. -/
+/-- The rank at {lean}`x` of the pullback of {lean}`E` along {lean}`f`, given as the pullback sheaf
+of modules with a proof that it is finite locally free, is the rank of {lean}`E` at {lean}`f x`. -/
 @[simp]
 theorem rank_mk_pullback_obj_apply {Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLocallyFreeSheaf Y)
     (h : Scheme.Modules.isFiniteLocallyFree X ((Scheme.Modules.pullback f).obj E.obj)) (x : X) :
@@ -215,8 +229,8 @@ theorem rank_mk_pullback_obj_apply {Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLoc
   rw [rank_eq_of_iso (E := ⟨_, h⟩) (F := (pullback f).obj E) (eqToIso (pullback_obj_obj f E).symm),
     rank_pullback_apply]
 
-/-- The rank of the pullback of a finite locally free sheaf `E` along `f : X ⟶ Y` is the rank of
-`E` composed with `f`. -/
+/-- The rank of the pullback of a finite locally free sheaf {lean}`E` along
+$`f : X \longrightarrow Y` is the rank of {lean}`E` composed with {lean}`f`. -/
 theorem rank_pullback {Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLocallyFreeSheaf Y) :
     ((pullback f).obj E).rank = E.rank.comap f.base.hom :=
   LocallyConstant.ext fun x ↦ by simp
@@ -303,17 +317,20 @@ theorem rank_tensor_apply (E F : FiniteLocallyFreeSheaf X) (x : X) :
     F.rank_apply_eq_natCard hx τ, SheafOfModules.GeneratingSections.equivOfIso_apply_I,
     _root_.SheafOfModules.free.generatingSections_I, Nat.card_prod]
 
-/-- The rank locus of `E` in rank `n`: the clopen set of points at which `E` has rank `n`. -/
+/-- The rank locus of {lean}`E` in rank {lean}`n`: the clopen set of points at which {lean}`E` has
+rank {lean}`n`. -/
 def rankLocus (E : FiniteLocallyFreeSheaf X) (n : ℕ) : TopologicalSpace.Clopens X :=
   E.rank.fiberClopens n
 
-/-- A point lies in the rank locus of `E` in rank `n` exactly when `E` has rank `n` there. -/
+/-- A point lies in the rank locus of {lean}`E` in rank {lean}`n` exactly when {lean}`E` has rank
+{lean}`n` there. -/
 @[simp]
 theorem mem_rankLocus {E : FiniteLocallyFreeSheaf X} {n : ℕ} {x : X} :
     x ∈ E.rankLocus n ↔ E.rank x = n :=
   LocallyConstant.mem_fiberClopens
 
-/-- The loci `{rank E = a} ∩ {rank G = b}`, over all pairs `(a, b)`, cover `X`. -/
+/-- The loci $`\{\operatorname{rank} E = a\} \cap \{\operatorname{rank} G = b\}`, over all pairs
+$`(a, b)`, cover {lean}`X`. -/
 theorem iSup_toOpens_rankLocus_inf_toOpens_rankLocus (E G : FiniteLocallyFreeSheaf X) :
     ⨆ p : ℕ × ℕ, (E.rankLocus p.1).toOpens ⊓ (G.rankLocus p.2).toOpens = ⊤ :=
   top_unique fun x _ ↦ Opens.mem_iSup.2 ⟨(E.rank x, G.rank x), mem_rankLocus.2 rfl,

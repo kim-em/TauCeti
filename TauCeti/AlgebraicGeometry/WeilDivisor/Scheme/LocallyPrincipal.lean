@@ -8,63 +8,74 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf
 import Mathlib.Tactic.Abel
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally principal Weil divisors on a scheme
 
-Let `X` be a locally Noetherian integral scheme. A Weil divisor `D` on `X` is locally principal when
-every point has an open neighbourhood on which the coefficients of `D` agree with the orders of one
-nonzero rational function. On a scheme regular in codimension one (expressed in
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Sheaf.lean` by the codimension-one stalks being
+Let $`X` be a locally Noetherian integral scheme. A Weil divisor $`D` on $`X` is locally principal
+when every point has an open neighbourhood on which the coefficients of $`D` agree with the orders
+of one nonzero rational function. On a scheme regular in codimension one (expressed in
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf` by the codimension-one stalks being
 discrete valuation rings), this is the local condition used to compare Weil divisors with the
-Cartier divisors defined in `TauCeti/AlgebraicGeometry/CartierDivisor/Basic.lean`.
+Cartier divisors defined in {module -checked}`TauCeti.AlgebraicGeometry.CartierDivisor.Basic`.
 
-The predicate and its additive subgroup require only `IsLocallyNoetherian X`. Results involving
-the globally assembled principal Weil divisors and linear equivalence require `IsNoetherian X`,
-which supplies the finite-support condition for `orderAt`. The local triviality of `𝒪_X(D)`
-additionally requires the codimension-one stalks to be discrete valuation rings, which is the
-hypothesis under which that sheaf is built.
+The predicate and its additive subgroup require only
+{forward_lean (ns := AlgebraicGeometry)}`IsLocallyNoetherian X`. Results involving the globally
+assembled principal Weil divisors and linear equivalence require {forward_lean}`IsNoetherian X`,
+which supplies the finite-support condition for
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.orderAt)}`orderAt`. The local triviality
+of $`\mathcal{O}_X(D)` additionally requires the codimension-one stalks to be discrete valuation
+rings, which is the hypothesis under which that sheaf is built.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.IsLocallyPrincipal D` is the local-principality predicate;
-* `SchemeWeilDivisor.locallyPrincipalSubgroup X` is the subgroup of locally principal Weil
-  divisors;
-* `SchemeWeilDivisor.inv_localEquation_mem_sections` and
-  `SchemeWeilDivisor.coeff_eq_of_sections_eq`: the inverse of a local equation is a section of
-  `𝒪_X(D)`, and locally principal divisors with the same sections have the same coefficients;
-* `SchemeWeilDivisor.le_of_sections_le`: a locally principal divisor whose sections are sections
-  of `𝒪_X(E)` is at most `E`;
-* `SchemeWeilDivisor.principalSubgroup_le_locallyPrincipalSubgroup` records that principal
-  divisors are locally principal;
-* `WeilDivisor.OrderSystem.LinearlyEquivalent.isLocallyPrincipal_iff` shows that local
-  principality depends only on the divisor class;
-* `SchemeWeilDivisor.IsLocallyPrincipal.exists_sections_sub_principalDivisor_eq_sections_zero`
-  and `SchemeWeilDivisor.IsLocallyPrincipal.exists_iso_sheaf_sections_eq_sections_zero` consume
-  the predicate: the sheaf `𝒪_X(D)` of
-  `TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Sheaf.lean` is isomorphic, near every point, to
-  the sheaf of a divisor whose sections there are those of `𝒪_X(0)`;
-* `SchemeWeilDivisor.isLocallyPrincipal_of_forall_isClosed_singleton` establishes the predicate
-  whenever the codimension-one points of `X` are closed and their local rings are discrete
-  valuation rings: then *every* Weil divisor is locally principal, equivalently
-  `SchemeWeilDivisor.locallyPrincipalSubgroup_eq_top_of_forall_isClosed_singleton`;
-* `SchemeWeilDivisor.isLocallyPrincipal_of_forall_coheight_le_one` and
-  `SchemeWeilDivisor.locallyPrincipalSubgroup_eq_top` specialize this to a curve, where every
-  point has codimension at most one and codimension-one points are therefore closed.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal)}`SchemeWeilDivisor.IsLocallyPrincipal`
+  of $`D` is the local-principality predicate;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.locallyPrincipalSubgroup)}`SchemeWeilDivisor.locallyPrincipalSubgroup`
+  of $`X` is the subgroup of locally principal Weil divisors;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.inv_localEquation_mem_sections)}`SchemeWeilDivisor.inv_localEquation_mem_sections`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.coeff_eq_of_sections_eq)}`SchemeWeilDivisor.coeff_eq_of_sections_eq`:
+  the inverse of a local equation is a section of $`\mathcal{O}_X(D)`, and locally principal
+  divisors with the same sections have the same coefficients;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.le_of_sections_le)}`SchemeWeilDivisor.le_of_sections_le`:
+  a locally principal divisor whose sections are sections of $`\mathcal{O}_X(E)` is at most $`E`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.principalSubgroup_le_locallyPrincipalSubgroup)}`SchemeWeilDivisor.principalSubgroup_le_locallyPrincipalSubgroup`
+  records that principal divisors are locally principal;
+* {forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.LinearlyEquivalent.isLocallyPrincipal_iff)}`WeilDivisor.OrderSystem.LinearlyEquivalent.isLocallyPrincipal_iff`
+  shows that local principality depends only on the divisor class;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.exists_sections_sub_principalDivisor_eq_sections_zero)}`SchemeWeilDivisor.IsLocallyPrincipal.exists_sections_sub_principalDivisor_eq_sections_zero`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.exists_iso_sheaf_sections_eq_sections_zero)}`SchemeWeilDivisor.IsLocallyPrincipal.exists_iso_sheaf_sections_eq_sections_zero`
+  consume the predicate: the sheaf $`\mathcal{O}_X(D)` of
+  {module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf` is isomorphic, near every point, to
+  the sheaf of a divisor whose sections there are those of $`\mathcal{O}_X(0)`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isLocallyPrincipal_of_forall_isClosed_singleton)}`SchemeWeilDivisor.isLocallyPrincipal_of_forall_isClosed_singleton`
+  establishes the predicate whenever the codimension-one points of $`X` are closed and their local
+  rings are discrete valuation rings: then _every_ Weil divisor is locally principal, equivalently
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.locallyPrincipalSubgroup_eq_top_of_forall_isClosed_singleton)}`SchemeWeilDivisor.locallyPrincipalSubgroup_eq_top_of_forall_isClosed_singleton`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.isLocallyPrincipal_of_forall_coheight_le_one)}`SchemeWeilDivisor.isLocallyPrincipal_of_forall_coheight_le_one`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.locallyPrincipalSubgroup_eq_top)}`SchemeWeilDivisor.locallyPrincipalSubgroup_eq_top`
+  specialize this to a curve, where every point has codimension at most one and codimension-one
+  points are therefore closed.
 
 Existence of local equations is the first half of the local comparison of Weil and Cartier
 divisors: near each point a divisor is the divisor of a nonzero rational function. The matching
 uniqueness half — that such a function is determined up to a regular unit, so that its class in
-`𝒦_X^× / 𝒪_X^×` is well defined — is in
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Cartier/Basic.lean`.
+$`\mathcal{K}_X^\times / \mathcal{O}_X^\times` is well defined — is in
+{module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Cartier.Basic`.
 
-In higher dimension the same conclusion needs the local rings of `X` to be unique factorization
+In higher dimension the same conclusion needs the local rings of $`X` to be unique factorization
 domains rather than merely one-dimensional; without such a hypothesis a Weil divisor need not be
-locally principal, and it is that failure which separates the divisor class group of `X` from its
+locally principal, and it is that failure which separates the divisor class group of $`X` from its
 Picard group.
 
-The local-equation formulation follows Hartshorne, *Algebraic Geometry*, II.6. The Stacks
-Project, *Divisors*, Tags 0BE0 and 0BE9, supplies the principal-Weil-divisor and Picard/class-group
+The local-equation formulation follows Hartshorne, _Algebraic Geometry_, II.6. The Stacks
+Project, _Divisors_, Tags 0BE0 and 0BE9, supplies the principal-Weil-divisor and Picard/class-group
 comparison context. No formalization is vendored. The proofs reuse Tau Ceti's scheme-theoretic
 principal-divisor and linear-equivalence API.
 -/
@@ -93,17 +104,17 @@ variable [IsLocallyNoetherian X]
 has an open neighbourhood on which its coefficients agree with a principal divisor.
 
 The local equation is allowed to vary with the point. It is a nonzero rational function, encoded
-as an element of the additive group `Additive X.functionFieldˣ`. -/
+as an element of the additive group {lean}`Additive X.functionFieldˣ`. -/
 def IsLocallyPrincipal (D : SchemeWeilDivisor X) : Prop :=
   ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ∃ g : Additive X.functionFieldˣ,
     ∀ y : CodimensionOnePoint X, (y : X) ∈ U →
       WeilDivisor.coeff D y = orderAt y g
 
-/-- The defining characterization of local principality: every point of `X` has an open
-neighbourhood on which the coefficients of `D` are the orders of a single nonzero rational
+/-- The defining characterization of local principality: every point of {lean}`X` has an open
+neighbourhood on which the coefficients of {lean}`D` are the orders of a single nonzero rational
 function.
 
-This is the convenient introduction and elimination rule for `IsLocallyPrincipal`. -/
+This is the convenient introduction and elimination rule for {name}`IsLocallyPrincipal`. -/
 lemma isLocallyPrincipal_iff {D : SchemeWeilDivisor X} :
     IsLocallyPrincipal D ↔ ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ∃ g : Additive X.functionFieldˣ,
       ∀ y : CodimensionOnePoint X, (y : X) ∈ U →
@@ -164,7 +175,7 @@ lemma isLocallyPrincipal_neg {D : SchemeWeilDivisor X} :
     IsLocallyPrincipal (-D) ↔ IsLocallyPrincipal D :=
   ⟨fun hD ↦ by simpa using hD.neg, IsLocallyPrincipal.neg⟩
 
-/-- The additive subgroup of locally principal Weil divisors on `X`. -/
+/-- The additive subgroup of locally principal Weil divisors on {lean}`X`. -/
 def locallyPrincipalSubgroup (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] :
     AddSubgroup (SchemeWeilDivisor X) where
   carrier := {D | IsLocallyPrincipal D}
@@ -180,8 +191,8 @@ lemma mem_locallyPrincipalSubgroup {D : SchemeWeilDivisor X} :
 
 variable [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
 
-/-- The inverse of a local equation for `D` on `U` is a section of `𝒪_X(D)` over `U`: its order
-at a codimension-one point of `U` is exactly `-D`. -/
+/-- The inverse of a local equation for {lean}`D` on {lean}`U` is a section of $`\mathcal{O}_X(D)`
+over {lean}`U`: its order at a codimension-one point of {lean}`U` is exactly $`-D`. -/
 lemma inv_localEquation_mem_sections {D : SchemeWeilDivisor X} {U : X.Opens} [Nonempty U]
     {f : Additive X.functionFieldˣ}
     (hf : ∀ y : CodimensionOnePoint X, (y : X) ∈ U → WeilDivisor.coeff D y = orderAt y f) :
@@ -190,10 +201,10 @@ lemma inv_localEquation_mem_sections {D : SchemeWeilDivisor X} {U : X.Opens} [No
   refine mem_sections.mpr fun y hy ↦ Or.inr ?_
   rw [LinearEquiv.apply_symm_apply, AlgebraicGeometry.Scheme.ord_inv, hf y hy, orderAt_apply]
 
-/-- A locally principal divisor `D` whose sections over every open subset are sections of
-`𝒪_X(E)` is at most `E`: near a codimension-one point `y`, the inverse of a local equation of `D`
-is a section of `𝒪_X(D)` of order exactly `-D(y)` at `y`, so `-D(y) ≥ -E(y)`. The converse is
-`SchemeWeilDivisor.sections_mono`. -/
+/-- A locally principal divisor {lean}`D` whose sections over every open subset are sections of
+$`\mathcal{O}_X(E)` is at most {lean}`E`: near a codimension-one point $`y`, the inverse of a local
+equation of {lean}`D` is a section of $`\mathcal{O}_X(D)` of order exactly $`-D(y)` at $`y`, so
+$`-D(y) \ge -E(y)`. The converse is {name}`SchemeWeilDivisor.sections_mono`. -/
 lemma le_of_sections_le {D E : SchemeWeilDivisor X} (hD : IsLocallyPrincipal D)
     (h : ∀ U : X.Opens, sections D U ≤ sections E U) : D ≤ E := by
   refine WeilDivisor.le_iff.mpr fun y ↦ ?_
@@ -208,7 +219,7 @@ lemma le_of_sections_le {D E : SchemeWeilDivisor X} (hD : IsLocallyPrincipal D)
 
 /-- Locally principal divisors with the same sections over every open subset have the same
 coefficient at every codimension-one point: each is at most the other by
-`SchemeWeilDivisor.le_of_sections_le`. -/
+{name}`SchemeWeilDivisor.le_of_sections_le`. -/
 lemma coeff_eq_of_sections_eq {F E : SchemeWeilDivisor X}
     (hF : IsLocallyPrincipal F) (hE : IsLocallyPrincipal E)
     (hsec : ∀ U : X.Opens, sections F U = sections E U) (y : CodimensionOnePoint X) :
@@ -263,7 +274,7 @@ variable [IsNoetherian X]
 
 include hclosed
 
-/-- **The divisor of a single codimension-one point with closed points is locally principal.**
+/-- *The divisor of a single codimension-one point with closed points is locally principal.*
 On a scheme whose codimension-one points are closed, the prime divisor of a codimension-one
 point whose local ring is a discrete valuation ring has a local equation near every point. -/
 theorem isLocallyPrincipal_ofPoint (x : CodimensionOnePoint X)
@@ -301,12 +312,12 @@ theorem isLocallyPrincipal_ofPoint (x : CodimensionOnePoint X)
     have hyx : y ≠ x := fun h ↦ hy (by rw [h]; exact rfl)
     rw [WeilDivisor.coeff_ofPoint_of_ne hyx, map_zero]
 
-/-- **Every Weil divisor with closed codimension-one points is locally principal.** Let `X` be a
+/-- *Every Weil divisor with closed codimension-one points is locally principal.* Let {lean}`X` be a
 Noetherian integral scheme whose codimension-one points are closed and whose codimension-one
-local rings are discrete valuation rings. Then every Weil divisor on `X` is locally principal.
+local rings are discrete valuation rings. Then every Weil divisor on {lean}`X` is locally principal.
 
-This is the local half of the comparison of Weil with Cartier divisors: near every point of `X`
-the divisor is cut out by a single nonzero rational function. -/
+This is the local half of the comparison of Weil with Cartier divisors: near every point of
+{lean}`X` the divisor is cut out by a single nonzero rational function. -/
 theorem isLocallyPrincipal_of_forall_isClosed_singleton
     [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
     (D : SchemeWeilDivisor X) : IsLocallyPrincipal D := by
@@ -319,7 +330,7 @@ theorem isLocallyPrincipal_of_forall_isClosed_singleton
       exact (locallyPrincipalSubgroup X).zsmul_mem
         (mem_locallyPrincipalSubgroup.mpr (isLocallyPrincipal_ofPoint hclosed a)) b
 
-/-- When the codimension-one points of `X` are closed and their local rings are discrete
+/-- When the codimension-one points of {lean}`X` are closed and their local rings are discrete
 valuation rings, the locally principal divisors are all of them. -/
 theorem locallyPrincipalSubgroup_eq_top_of_forall_isClosed_singleton
     [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))] :
@@ -334,15 +345,15 @@ variable [IsNoetherian X] (hdim : ∀ y : X, Order.coheight y ≤ 1)
 
 include hdim
 
-/-- **Every Weil divisor on a curve is locally principal.** Let `X` be a Noetherian integral
+/-- *Every Weil divisor on a curve is locally principal.* Let {lean}`X` be a Noetherian integral
 scheme all of whose points have codimension at most one and whose codimension-one local rings are
-discrete valuation rings. Then every Weil divisor on `X` is locally principal, so
-`locallyPrincipalSubgroup X` is the whole divisor group.
+discrete valuation rings. Then every Weil divisor on {lean}`X` is locally principal, so
+{lean}`locallyPrincipalSubgroup X` is the whole divisor group.
 
-On such a scheme a codimension-one point is closed, since a proper specialization of it would
-have codimension at least two; this is the special case of
-`SchemeWeilDivisor.isLocallyPrincipal_of_forall_isClosed_singleton` that the comparison of Weil
-with Cartier divisors on a curve uses. -/
+On such a scheme a codimension-one point is closed, since a proper specialization of it would have
+codimension at least two; this is the special case of
+{name}`SchemeWeilDivisor.isLocallyPrincipal_of_forall_isClosed_singleton` that the comparison of
+Weil with Cartier divisors on a curve uses. -/
 theorem isLocallyPrincipal_of_forall_coheight_le_one
     [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
     (D : SchemeWeilDivisor X) : IsLocallyPrincipal D :=
@@ -364,12 +375,14 @@ variable [IsNoetherian X]
   [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
   {D : SchemeWeilDivisor X}
 
-/-- **A local equation trivializes the divisor near its point.** If `D` is locally principal then
-every point of `X` has an open neighbourhood `U` and a local equation `g` such that, over every
-open subset of `U`, the sheaf `𝒪_X(D - div g)` has the same sections as `𝒪_X(0)`.
+/-- *A local equation trivializes the divisor near its point.* If {lean}`D` is locally principal
+then every point of {lean}`X` has an open neighbourhood $`U` and a local equation $`g` such that,
+over every open subset of $`U`, the sheaf $`\mathcal{O}_X(D - \operatorname{div}(g))` has the same
+sections as $`\mathcal{O}_X(0)`.
 
-Together with `SchemeWeilDivisor.sheafMulIso g D : 𝒪_X(D) ≅ 𝒪_X(D - div g)` this is the local
-triviality of `𝒪_X(D)`, which is what invertibility of `𝒪_X(D)` needs. -/
+Together with the isomorphism {name}`SchemeWeilDivisor.sheafMulIso` of sheaves
+$`\mathcal{O}_X(D) \cong \mathcal{O}_X(D - \operatorname{div}(g))` this is the local triviality of
+$`\mathcal{O}_X(D)`, which is what invertibility of $`\mathcal{O}_X(D)` needs. -/
 theorem IsLocallyPrincipal.exists_sections_sub_principalDivisor_eq_sections_zero
     (hD : IsLocallyPrincipal D) (x : X) :
     ∃ (U : X.Opens) (g : Additive X.functionFieldˣ), x ∈ U ∧ ∀ V ≤ U,
@@ -383,9 +396,10 @@ theorem IsLocallyPrincipal.exists_sections_sub_principalDivisor_eq_sections_zero
   rw [WeilDivisor.coeff_sub, WeilDivisor.OrderSystem.coeff_principalDivisor,
     WeilDivisor.OrderSystem.ofScheme_ord, hg y (hV hy), sub_self, WeilDivisor.coeff_zero]
 
-/-- **The sheaf of a locally principal Weil divisor is locally trivial.** Every point of `X` has
-an open neighbourhood `U` together with a divisor `E` such that `𝒪_X(D) ≅ 𝒪_X(E)` and the sections
-of `𝒪_X(E)` over every open subset of `U` are those of `𝒪_X(0)`. -/
+/-- *The sheaf of a locally principal Weil divisor is locally trivial.* Every point of {lean}`X` has
+an open neighbourhood $`U` together with a divisor $`E` such that
+$`\mathcal{O}_X(D) \cong \mathcal{O}_X(E)` and the sections of $`\mathcal{O}_X(E)` over every open
+subset of $`U` are those of $`\mathcal{O}_X(0)`. -/
 theorem IsLocallyPrincipal.exists_iso_sheaf_sections_eq_sections_zero
     (hD : IsLocallyPrincipal D) (x : X) :
     ∃ (U : X.Opens) (E : SchemeWeilDivisor X), x ∈ U ∧ Nonempty (sheaf D ≅ sheaf E) ∧

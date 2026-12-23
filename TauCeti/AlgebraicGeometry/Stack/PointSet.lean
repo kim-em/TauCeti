@@ -12,6 +12,9 @@ public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 import TauCeti.Algebra.TensorProduct.CommonOverfield
 import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Field-valued objects and the point set of a stack
@@ -24,15 +27,17 @@ invertible modifications induce equal functions. A strong transformation which i
 over the spectrum of every field is injective on point sets. For stacks this is the carrier of the
 underlying topological space.
 
-For a fixed field `k`, sending the isomorphism class of an object over `Spec k` to the point it
-represents gives the map `π₀ X(Spec k) → |X|`, `SchPseudofunctor.pointOfObject`, where
-`π₀ X(Spec k)` is the value at `Spec k` of the functor of fibre isomorphism classes
-`CategoryTheory.Pseudofunctor.moduliFunctor`. It is natural in `X` and compatible with pullback
-along field extensions; its image consists of the points with a representative defined over `k`,
-and two objects have the same image exactly when their pullbacks along two field homomorphisms
-`k → Ω` into a common field are isomorphic. The map is in general neither injective nor
-surjective: two non-isomorphic objects over `Spec k` can become isomorphic over an extension, and
-a point need not have a representative defined over `k`.
+For a fixed field $`k`, sending the isomorphism class of an object over $`\operatorname{Spec} k` to
+the point it represents gives the map $`\pi_0 X(\operatorname{Spec} k) \to |X|`,
+{forward (full := TauCeti.AlgebraicGeometry.SchPseudofunctor.pointOfObject)}`SchPseudofunctor.pointOfObject`,
+where $`\pi_0 X(\operatorname{Spec} k)` is the value at $`\operatorname{Spec} k` of the functor of
+fibre isomorphism classes {name}`CategoryTheory.Pseudofunctor.moduliFunctor`. It is natural in $`X`
+and compatible with pullback along field extensions; its image consists of the points with a
+representative defined over $`k`, and two objects have the same image exactly when their pullbacks
+along two field homomorphisms $`k \to \Omega` into a common field are isomorphic. The map is in
+general neither injective nor surjective: two non-isomorphic objects over $`\operatorname{Spec} k`
+can become isomorphic over an extension, and a point need not have a representative defined over
+$`k`.
 
 ## References
 
@@ -51,7 +56,7 @@ open _root_.AlgebraicGeometry
 
 universe u v
 
-/-- A field together with an object of `X` over its spectrum. -/
+/-- A field together with an object of {lean}`X` over its spectrum. -/
 structure FieldValuedObject (X : SchPseudofunctor.{u}) where
   /-- The field of definition of the object. -/
   K : Type u
@@ -234,7 +239,7 @@ theorem pointSetMap_toPoint (f : X ⟶ Y) (x : X.FieldValuedObject) :
 
 /-- A strong transformation which is fully faithful over the spectrum of every field is injective
 on point sets: if the images of two field-valued objects become isomorphic over a common field
-extension `L`, then so do the objects themselves (Stacks, Lemma 100.8.5). -/
+extension $`L`, then so do the objects themselves (Stacks, Lemma 100.8.5). -/
 theorem pointSetMap_injective (f : X ⟶ Y)
     (hf : ∀ (L : Type u) [Field L], (f.app (.mk (op (Spec (CommRingCat.of L))))).toFunctor.Full ∧
       (f.app (.mk (op (Spec (CommRingCat.of L))))).toFunctor.Faithful) :
@@ -291,9 +296,10 @@ section PointOfObject
 
 open Pseudofunctor
 
-/-- The map `π₀ X(Spec k) → |X|` sending the isomorphism class of an object of `X` over the
-spectrum of a field `k` to the point it represents (Stacks, discussion after Definition 100.4.2).
-Isomorphic objects represent the same point, the identity of `k` witnessing the relation. -/
+/-- The map $`\pi_0 X(\operatorname{Spec} k) \to |X|` sending the isomorphism class of an object of
+{lean}`X` over the spectrum of a field {lean}`k` to the point it represents (Stacks, discussion
+after Definition 100.4.2). Isomorphic objects represent the same point, the identity of {lean}`k`
+witnessing the relation. -/
 def pointOfObject (X : SchPseudofunctor.{u}) (k : Type u) [Field k] :
     X.moduliFunctor.obj (op (Spec (CommRingCat.of k))) → X.pointSet :=
   X.moduliLift (fun x ↦ FieldValuedObject.toPoint ⟨k, x⟩) fun x y ⟨e⟩ ↦
@@ -303,15 +309,15 @@ def pointOfObject (X : SchPseudofunctor.{u}) (k : Type u) [Field k] :
 
 variable (k : Type u) [Field k]
 
-/-- The isomorphism class of an object `x` over `Spec k` maps to the point represented by the
-field-valued object `(k, x)`. -/
+/-- The isomorphism class of an object {lean}`x` over $`\operatorname{Spec} k` maps to the point
+represented by the field-valued object $`(k, x)`. -/
 @[simp]
 theorem pointOfObject_moduliClass (x : X.obj (.mk (op (Spec (CommRingCat.of k))))) :
     X.pointOfObject k (X.moduliClass x) = FieldValuedObject.toPoint ⟨k, x⟩ :=
   moduliLift_moduliClass _ _ _ x
 
-/-- Every point of `X` is the image of an isomorphism class of objects over the spectrum of some
-field. -/
+/-- Every point of {lean}`X` is the image of an isomorphism class of objects over the spectrum of
+some field. -/
 theorem exists_pointOfObject_eq (p : X.pointSet) :
     ∃ (K : Type u) (_ : Field K) (c : X.moduliFunctor.obj (op (Spec (CommRingCat.of K)))),
       X.pointOfObject K c = p := by
@@ -320,17 +326,19 @@ theorem exists_pointOfObject_eq (p : X.pointSet) :
 
 variable {k}
 
-/-- **Compatibility with field extensions.** Pulling a field-valued object `x` back along a field
-homomorphism `i : x.K →+* k` gives an object over `Spec k` representing the same point as `x`. -/
+/-- *Compatibility with field extensions.* Pulling a field-valued object {lean}`x` back along a
+field homomorphism {lean}`i : x.K →+* k` gives an object over $`\operatorname{Spec} k` representing
+the same point as {lean}`x`. -/
 theorem FieldValuedObject.pointOfObject_moduliClass_restrict (x : X.FieldValuedObject)
     (i : x.K →+* k) : X.pointOfObject k (X.moduliClass (x.restrict i)) = x.toPoint := by
   rw [pointOfObject_moduliClass]
   -- The field-valued object `(k, x.restrict i)` is `x.extend i` by definition.
   exact x.toPoint_extend i
 
-/-- **Compatibility with field extensions.** For a field homomorphism `i : k →+* k'`, the map
-`π₀ X(Spec k) → π₀ X(Spec k')` given by pullback along `Spec k' ⟶ Spec k` commutes with the maps
-to the point set. -/
+/-- *Compatibility with field extensions.* For a field homomorphism {lean}`i : k →+* k'`, the map
+$`\pi_0 X(\operatorname{Spec} k) \to \pi_0 X(\operatorname{Spec} k')` given by pullback along
+$`\operatorname{Spec} k' \longrightarrow \operatorname{Spec} k` commutes with the maps to the point
+set. -/
 @[simp]
 theorem pointOfObject_moduliFunctor_map {k' : Type u} [Field k'] (i : k →+* k')
     (c : X.moduliFunctor.obj (op (Spec (CommRingCat.of k)))) :
@@ -340,8 +348,9 @@ theorem pointOfObject_moduliFunctor_map {k' : Type u} [Field k'] (i : k →+* k'
   rw [moduliFunctor_map_moduliClass, pointOfObject_moduliClass k x]
   exact FieldValuedObject.pointOfObject_moduliClass_restrict (X := X) ⟨k, x⟩ i
 
-/-- **Naturality.** For a strong transformation `f : X ⟶ Y`, the map on isomorphism classes of
-objects over `Spec k` induced by `f` commutes with the maps to point sets. -/
+/-- *Naturality.* For a strong transformation $`f : X \longrightarrow Y`, the map on isomorphism
+classes of objects over $`\operatorname{Spec} k` induced by {lean}`f` commutes with the maps to
+point sets. -/
 @[simp]
 theorem pointSetMap_pointOfObject {Y : SchPseudofunctor.{u}} (f : X ⟶ Y)
     (c : X.moduliFunctor.obj (op (Spec (CommRingCat.of k)))) :
@@ -351,9 +360,9 @@ theorem pointSetMap_pointOfObject {Y : SchPseudofunctor.{u}} (f : X ⟶ Y)
   rw [StrongTrans.moduliFunctorMap_app_moduliClass, pointOfObject_moduliClass,
     pointOfObject_moduliClass, pointSetMap_toPoint]
 
-/-- **The image.** A point of `X` is the image of an isomorphism class of objects over `Spec k`
-exactly when it has a field-valued representative whose field of definition is isomorphic to
-`k`. -/
+/-- *The image.* A point of {lean}`X` is the image of an isomorphism class of objects over
+$`\operatorname{Spec} k` exactly when it has a field-valued representative whose field of definition
+is isomorphic to {lean}`k`. -/
 theorem mem_range_pointOfObject_iff {p : X.pointSet} :
     p ∈ Set.range (X.pointOfObject k) ↔
       ∃ x : X.FieldValuedObject, x.toPoint = p ∧ Nonempty (x.K ≃+* k) := by
@@ -363,11 +372,13 @@ theorem mem_range_pointOfObject_iff {p : X.pointSet} :
     exact ⟨⟨k, x⟩, (pointOfObject_moduliClass k x).symm, ⟨RingEquiv.refl k⟩⟩
   · rw [FieldValuedObject.pointOfObject_moduliClass_restrict, hx]
 
-/-- **The fibres.** Two objects `x` and `y` of `X` over `Spec k` represent the same point exactly
-when there are a field `Ω` and field homomorphisms `a b : k →+* Ω` such that the pullbacks of `x`
-along `Spec a` and of `y` along `Spec b` are isomorphic. The two homomorphisms may differ: for
-an automorphism `σ` of `k`, the object `x` and its pullback along `Spec σ` always represent the
-same point, by `pointOfObject_moduliFunctor_map`. -/
+/-- *The fibres.* Two objects {lean}`x` and {lean}`y` of {lean}`X` over $`\operatorname{Spec} k`
+represent the same point exactly when there are a field $`\Omega` and field homomorphisms $`a` and
+$`b` from $`k` to $`\Omega` such that the pullbacks of {lean}`x` along $`\operatorname{Spec} a` and
+of {lean}`y` along $`\operatorname{Spec} b` are isomorphic. The two homomorphisms may differ: for an
+automorphism $`\sigma` of {lean}`k`, the object {lean}`x` and its pullback along
+$`\operatorname{Spec} \sigma` always represent the same point, by
+{name}`pointOfObject_moduliFunctor_map`. -/
 theorem pointOfObject_moduliClass_eq_pointOfObject_moduliClass_iff
     {x y : X.obj (.mk (op (Spec (CommRingCat.of k))))} :
     X.pointOfObject k (X.moduliClass x) = X.pointOfObject k (X.moduliClass y) ↔
@@ -377,8 +388,8 @@ theorem pointOfObject_moduliClass_eq_pointOfObject_moduliClass_iff
   rw [pointOfObject_moduliClass, pointOfObject_moduliClass, FieldValuedObject.toPoint_eq_iff,
     FieldValuedObject.related_iff]
 
-/-- Two objects of `X` over `Spec k` which become isomorphic after pullback along a single field
-extension `i : k →+* k'` represent the same point. -/
+/-- Two objects of {lean}`X` over $`\operatorname{Spec} k` which become isomorphic after pullback
+along a single field extension {lean}`i : k →+* k'` represent the same point. -/
 theorem pointOfObject_moduliClass_eq_of_iso {k' : Type u} [Field k'] (i : k →+* k')
     {x y : X.obj (.mk (op (Spec (CommRingCat.of k))))}
     (e : (FieldValuedObject.restrictFunctor X i).obj x ≅

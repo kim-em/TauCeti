@@ -8,14 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.ResidueDegree
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative degrees of scheme-theoretic Weil divisors
 
-This file specializes `WeilDivisor.weightedDegree` to the residue-degree weights associated to a
-scheme morphism. For a curve over a field, applied to its structure morphism, this is the divisor
-degree `Σ_x [κ(x) : k] · ord_x`. The lemma `degree_toAlgebraicCycle` compares it with the degree
-of the associated cycle.
+This file specializes
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.weightedDegree)}`WeilDivisor.weightedDegree` to
+the residue-degree weights associated to a scheme morphism. For a curve over a field, applied to its
+structure morphism, this is the divisor degree
+$`\Sigma_x [\kappa(x) : k] \cdot \operatorname{ord}_x`. The lemma
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.degree_toAlgebraicCycle)}`degree_toAlgebraicCycle`
+compares it with the degree of the associated cycle.
 
 The composition formula records how these weights change through successive scheme morphisms. This
 supplies the residue-field-weighted divisor degree.
@@ -37,7 +43,7 @@ variable {X Y Z : Scheme.{u}}
 
 noncomputable section
 
-/-- The degree of a scheme-theoretic Weil divisor weighted by the residue degrees of `f`. -/
+/-- The degree of a scheme-theoretic Weil divisor weighted by the residue degrees of {lean}`f`. -/
 def relativeDegree (f : X ⟶ Y) : SchemeWeilDivisor X →+ ℤ :=
   WeilDivisor.weightedDegree fun x : CodimensionOnePoint X ↦ (f.residueDegree x : ℤ)
 
@@ -58,8 +64,8 @@ lemma relativeDegree_ofFinsupp (f : X ⟶ Y) (m : CodimensionOnePoint X →₀ �
 abbrev EffectiveDivisorOfRelativeDegree (f : X ⟶ Y) (d : ℕ) : Type _ :=
   {D : SchemeWeilDivisor X // 0 ≤ D ∧ relativeDegree f D = d}
 
-/-- An effective divisor of relative degree `d` is a finitely supported multiplicity
-function whose residue-degree-weighted sum is `d`. -/
+/-- An effective divisor of relative degree {lean}`d` is a finitely supported multiplicity
+function whose residue-degree-weighted sum is {lean}`d`. -/
 def EffectiveDivisorOfRelativeDegree.equivFinsupp (f : X ⟶ Y) (d : ℕ) :
     EffectiveDivisorOfRelativeDegree f d ≃
       {m : CodimensionOnePoint X →₀ ℕ // m.sum (fun x n ↦ f.residueDegree x * n) = d} :=

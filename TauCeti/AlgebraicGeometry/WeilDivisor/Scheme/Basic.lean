@@ -9,34 +9,45 @@ public import TauCeti.AlgebraicGeometry.Scheme.CodimensionOnePoint
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Basic
 public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import TauCeti.Topology.LocallyFinsupp.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil divisors on schemes
 
-This file specializes the combinatorial type `WeilDivisor` to schemes. A prime divisor is
-represented by its generic point, which is a point of codimension one, and a scheme-theoretic
-Weil divisor is a finite formal integer sum of such points. This is the usual group `Div X` of
-Hartshorne II.6 (the free abelian group on the prime divisors) for Noetherian `X`, and it agrees
-with Stacks 0BE2 when `X` is quasi-compact. In general the Stacks Project allows locally finite,
-possibly infinite, sums of prime divisors, and these finite sums form a subgroup of that group,
-which can be proper.
+This file specializes the combinatorial type
+{forward_lean (ns := TauCeti.AlgebraicGeometry.SchemeWeilDivisor)}`WeilDivisor` to schemes. A prime
+divisor is represented by its generic point, which is a point of codimension one, and a
+scheme-theoretic Weil divisor is a finite formal integer sum of such points. This is the usual group
+$`\operatorname{Div} X` of Hartshorne II.6 (the free abelian group on the prime divisors) for
+Noetherian $`X`, and it agrees with Stacks 0BE2 when $`X` is quasi-compact. In general the Stacks
+Project allows locally finite, possibly infinite, sums of prime divisors, and these finite sums form
+a subgroup of that group, which can be proper.
 
-Mathlib's `AlgebraicCycle X ℤ` allows locally finite support in every codimension, and its
-Weil divisors `AlgebraicCycle.weilDivisors X ℤ` are the cycles supported in codimension one
-(`AlgebraicCycle.IsWeilDivisor`), with locally finite support. The map
-`SchemeWeilDivisor.toAlgebraicCycle` extends a Weil divisor by zero away from codimension one.
-Its image is characterized by `finiteCodimensionOneCycles`, the subgroup of Weil divisors in
-Mathlib's sense with finite support, and `SchemeWeilDivisor.equivFiniteCodimensionOneCycles`
-identifies the two descriptions. On a quasi-compact scheme every cycle has finite support, so
-there `finiteCodimensionOneCycles X` is all of `AlgebraicCycle.weilDivisors X ℤ`.
+Mathlib's {forward_lean (ns := AlgebraicGeometry)}`AlgebraicCycle X ℤ` allows locally finite
+support in every codimension, and its Weil divisors
+{forward_lean (ns := AlgebraicGeometry)}`AlgebraicCycle.weilDivisors X ℤ` are the cycles supported
+in codimension one
+({name (full := AlgebraicGeometry.AlgebraicCycle.IsWeilDivisor)}`AlgebraicCycle.IsWeilDivisor`),
+with locally finite support. The map
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toAlgebraicCycle)}`SchemeWeilDivisor.toAlgebraicCycle`
+extends a Weil divisor by zero away from codimension one. Its image is characterized by
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finiteCodimensionOneCycles)}`finiteCodimensionOneCycles`,
+the subgroup of Weil divisors in Mathlib's sense with finite support, and
+{forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.equivFiniteCodimensionOneCycles)}`SchemeWeilDivisor.equivFiniteCodimensionOneCycles`
+identifies the two descriptions. On a quasi-compact scheme every cycle has finite support, so there
+{forward_lean (ns := TauCeti.AlgebraicGeometry.SchemeWeilDivisor)}`finiteCodimensionOneCycles X` is
+all of {forward_lean (ns := AlgebraicGeometry)}`AlgebraicCycle.weilDivisors X ℤ`.
 
 The coefficient, support, effectivity, and point-divisor API is inherited directly from
-`WeilDivisor`; no scheme-specific copies of those declarations are introduced. The
-codimension-one points themselves are supplied by
-`TauCeti.AlgebraicGeometry.CodimensionOnePoint`.
+{forward_lean (ns := TauCeti.AlgebraicGeometry.SchemeWeilDivisor)}`WeilDivisor`; no scheme-specific
+copies of those declarations are introduced. The codimension-one points themselves are supplied by
+{name}`TauCeti.AlgebraicGeometry.CodimensionOnePoint`.
 
 This supplies the scheme-theoretic codimension-one specialization used to construct principal
-divisors from `Scheme.ord`.
+divisors from
+{name (scope := "Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic")}`AlgebraicGeometry.Scheme.ord`.
 -/
 
 public section
@@ -128,7 +139,7 @@ lemma toAlgebraicCycle_inj {D E : SchemeWeilDivisor X} :
   toAlgebraicCycle_injective.eq_iff
 
 /-- Algebraic cycles with finite support contained in codimension one: the Weil divisors in
-Mathlib's sense (`AlgebraicCycle.IsWeilDivisor`) with finite support. -/
+Mathlib's sense ({name}`AlgebraicCycle.IsWeilDivisor`) with finite support. -/
 def finiteCodimensionOneCycles (X : Scheme.{u}) : AddSubgroup (AlgebraicCycle X ℤ) where
   carrier := {C | C.support.Finite ∧ C.IsWeilDivisor}
   zero_mem' :=
@@ -138,7 +149,7 @@ def finiteCodimensionOneCycles (X : Scheme.{u}) : AddSubgroup (AlgebraicCycle X 
   neg_mem' {C} hC :=
     ⟨by simpa only [Function.locallyFinsuppWithin.support_neg] using hC.1, hC.2.neg⟩
 
-/-- Membership in `finiteCodimensionOneCycles` means finite support and support contained in
+/-- Membership in {name}`finiteCodimensionOneCycles` means finite support and support contained in
 codimension one. -/
 @[simp]
 lemma mem_finiteCodimensionOneCycles_iff {C : AlgebraicCycle X ℤ} :
@@ -193,7 +204,7 @@ def equivFiniteCodimensionOneCycles :
     apply Subtype.ext
     exact (toAlgebraicCycle : SchemeWeilDivisor X →+ AlgebraicCycle X ℤ).map_add D E
 
-/-- The forward direction of `equivFiniteCodimensionOneCycles` is extension by zero. -/
+/-- The forward direction of {name}`equivFiniteCodimensionOneCycles` is extension by zero. -/
 @[simp]
 lemma coe_equivFiniteCodimensionOneCycles_apply (D : SchemeWeilDivisor X) :
     ((equivFiniteCodimensionOneCycles D : finiteCodimensionOneCycles X) :
@@ -201,7 +212,7 @@ lemma coe_equivFiniteCodimensionOneCycles_apply (D : SchemeWeilDivisor X) :
       toAlgebraicCycle D :=
   (rfl)
 
-/-- The inverse of `equivFiniteCodimensionOneCycles` recovers coefficients by restriction to
+/-- The inverse of {name}`equivFiniteCodimensionOneCycles` recovers coefficients by restriction to
 codimension-one points. -/
 @[simp]
 lemma equivFiniteCodimensionOneCycles_symm_apply_apply

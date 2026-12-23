@@ -9,23 +9,34 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.InternalHom.Quasicoherent
 public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Basic
 public import TauCeti.CategoryTheory.Monoidal.Subcategory
 public import Mathlib.CategoryTheory.Adjunction.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal Hom from a finite locally free sheaf in quasicoherent sheaves
 
-For a finite locally free sheaf `E` on a scheme `X`, the ordinary sheaf internal Hom
-`𝓗om(E, -)` preserves quasicoherence and is right adjoint to tensoring with `E` inside
-`QuasicoherentSheaf X`. It is naturally isomorphic to tensoring with the internal-Hom dual
-`𝓗om(E, 𝒪_X)`. Evaluation and coevaluation are those of the ambient tensor--Hom adjunction;
-the target sheaf is arbitrary quasicoherent, without a finiteness hypothesis.
+For a finite locally free sheaf $`E` on a scheme $`X`, the ordinary sheaf internal Hom
+$`\mathcal{H}\mathit{om}(E, -)` preserves quasicoherence and is right adjoint to tensoring with $`E`
+inside
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`QuasicoherentSheaf X`. It is
+naturally isomorphic to tensoring with the internal-Hom dual
+$`\mathcal{H}\mathit{om}(E, \mathcal{O}_X)`. Evaluation and coevaluation are those of the ambient
+tensor--Hom adjunction; the target sheaf is arbitrary quasicoherent, without a finiteness
+hypothesis.
 
-The adjunction is restricted using Mathlib's `Adjunction.restrictFullyFaithful`. The dual-tensor
-isomorphism lifts `TauCeti.dualTensorIhom`, retaining its canonical evaluation equation.
+The adjunction is restricted using Mathlib's
+{name (full := CategoryTheory.Adjunction.restrictFullyFaithful)}`Adjunction.restrictFullyFaithful`.
+The dual-tensor isomorphism lifts {name}`TauCeti.dualTensorIhom`, retaining its canonical evaluation
+equation.
 
-When the target is also finite locally free, so is `𝓗om(E, F)`. Hence `FiniteLocallyFreeSheaf X`
-is itself closed monoidal, with internal Homs, evaluation and precomposition computed in
-`X.Modules` (`CategoryTheory.ObjectProperty.fullMonoidalClosedSubcategory`); its internal Hom into
-`𝒪_X` is the dual `FiniteLocallyFreeSheaf.dual E`.
+When the target is also finite locally free, so is $`\mathcal{H}\mathit{om}(E, F)`. Hence
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`FiniteLocallyFreeSheaf X` is
+itself closed monoidal, with internal Homs, evaluation and precomposition computed in
+{name}`AlgebraicGeometry.Scheme.Modules` of $`X`
+({name}`CategoryTheory.ObjectProperty.fullMonoidalClosedSubcategory`); its internal Hom into
+$`\mathcal{O}_X` is the dual
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`FiniteLocallyFreeSheaf.dual E`.
 -/
 
 public section
@@ -40,20 +51,21 @@ universe u
 
 noncomputable section
 
-/-- Finite locally free sheaves are closed under internal Hom in `X.Modules`. With this instance,
-`FiniteLocallyFreeSheaf X` is closed monoidal, with internal Homs computed in `X.Modules`. -/
+/-- Finite locally free sheaves are closed under internal Hom in {lean}`X.Modules`. With this
+instance, {lean}`FiniteLocallyFreeSheaf X` is closed monoidal, with internal Homs computed in
+{lean}`X.Modules`. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isMonoidalClosed_isFiniteLocallyFree
     (X : Scheme.{u}) : (Scheme.Modules.isFiniteLocallyFree X).IsMonoidalClosed where
   prop_ihom _ _ hE hF := _root_.SheafOfModules.isFiniteLocallyFree_ihom (R := X.sheaf) _ hE hF
 
 variable {X : Scheme.{u}} (E : FiniteLocallyFreeSheaf X)
 
-/-- The internal Hom from `E` into the structure sheaf in `FiniteLocallyFreeSheaf X` is the dual
-`𝓗om(E, 𝒪_X)`. -/
+/-- The internal Hom from {lean}`E` into the structure sheaf in {lean}`FiniteLocallyFreeSheaf X` is
+the dual $`\mathcal{H}\mathit{om}(E, \mathcal{O}_X)`. -/
 theorem ihom_obj_unit_eq_dual : (ihom E).obj (𝟙_ (FiniteLocallyFreeSheaf X)) = dual E :=
   (rfl)
 
-/-- Internal Hom from `E`, restricted to quasicoherent target sheaves. -/
+/-- Internal Hom from {lean}`E`, restricted to quasicoherent target sheaves. -/
 def internalHom : QuasicoherentSheaf X ⥤ QuasicoherentSheaf X :=
   (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf).lift
     ((ObjectProperty.ι _ : QuasicoherentSheaf X ⥤ X.Modules) ⋙ ihom (C := X.Modules) E.obj)
@@ -78,7 +90,7 @@ theorem internalHom_map_hom {F G : QuasicoherentSheaf X} (f : F ⟶ G) :
   cases internalHom_obj_obj E G
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- Tensoring with `E` is left adjoint to the ordinary internal Hom from `E`, within
+/-- Tensoring with {lean}`E` is left adjoint to the ordinary internal Hom from {lean}`E`, within
 quasicoherent sheaves. -/
 def tensorInternalHomAdjunction :
     tensorLeft ((toQuasicoherent X).obj E) ⊣ internalHom E :=
@@ -142,8 +154,8 @@ theorem ihom_ev_toQuasicoherent_app_hom (F : QuasicoherentSheaf X) :
 local instance : IsIso (dualTensorIhom (C := X.Modules) E.obj) :=
   Scheme.Modules.isIso_dualTensorIhom_of_isLocallyFree E.obj
 
-/-- Tensoring with the internal-Hom dual of `E` is naturally isomorphic to internal Hom
-from `E`, on arbitrary quasicoherent target sheaves. -/
+/-- Tensoring with the internal-Hom dual of {lean}`E` is naturally isomorphic to internal Hom
+from {lean}`E`, on arbitrary quasicoherent target sheaves. -/
 def dualTensorInternalHomIso :
     tensorLeft ((toQuasicoherent X).obj (dual E)) ≅ internalHom E :=
   NatIso.ofComponents

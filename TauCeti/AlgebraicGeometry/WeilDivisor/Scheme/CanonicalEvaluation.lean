@@ -10,18 +10,20 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.SerreDuality
 import TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence.FiniteDimensional
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PointSeparation
 
+set_option doc.verso true
+
 /-!
 # Canonical divisor evaluation at a rational point
 
-On a proper regular integral curve of positive genus, the global sections of a canonical
-divisor sheaf surject onto its fibre at every rational point. By Serre duality, the dimensions
-of `H¹(𝒪(K - p))` and `H¹(𝒪(K))` are the dimensions of `H⁰(𝒪(p))` and `H⁰(𝒪)`, respectively.
-Both are one, so the surjection between the first cohomology groups is also injective.
-The long exact sequence then gives the surjectivity of the evaluation map.
+On a proper regular integral curve of positive genus, the global sections of a canonical divisor
+sheaf surject onto its fibre at every rational point. By Serre duality, the dimensions of
+$`H^1(\mathcal{O}(K - p))` and $`H^1(\mathcal{O}(K))` are the dimensions of $`H^0(\mathcal{O}(p))`
+and $`H^0(\mathcal{O})`, respectively. Both are one, so the surjection between the first cohomology
+groups is also injective. The long exact sequence then gives the surjectivity of the evaluation map.
 
 ## References
 
-* J. S. Milne, *Jacobian Varieties*, Proposition 2.3.
+* J. S. Milne, _Jacobian Varieties_, Proposition 2.3.
 -/
 
 public section

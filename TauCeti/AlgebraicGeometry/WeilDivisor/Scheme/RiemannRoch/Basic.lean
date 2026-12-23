@@ -7,57 +7,65 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.Genus
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.EulerCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann–Roch theorem for a proper curve
 
-Let `X` be a proper integral curve over a field `k` whose codimension-one local rings are
-discrete valuation rings, with a `k`-rational point and with `H¹(X, 𝒪_X)` finite-dimensional.
-For every Weil divisor `D` on `X`,
+Let $`X` be a proper integral curve over a field $`k` whose codimension-one local rings are discrete
+valuation rings, with a $`k`-rational point and with $`H^1(X, \mathcal{O}_X)` finite-dimensional.
+For every Weil divisor $`D` on $`X`,
 
-`χ(𝒪_X(D)) = dim_k H⁰(X, 𝒪_X(D)) - dim_k H¹(X, 𝒪_X(D)) = deg D + 1 - g`,
+$`\chi(\mathcal{O}_X(D)) = \dim_k H^0(X, \mathcal{O}_X(D)) - \dim_k H^1(X, \mathcal{O}_X(D)) = \deg D + 1 - g`,
 
-where `deg D = Σ_y D(y) [κ(y) : k]` is `SchemeWeilDivisor.relativeDegree (X ↘ Spec k)` and
-`g = dim_k H¹(X, 𝒪_X)` is the genus. This is the combination of `χ(𝒪_X(D)) = deg D + χ(𝒪_X)`
-with `χ(𝒪_X) = 1 - g`, the latter being where the rational point enters: it forces the global
-functions to be the constants.
+where $`\deg D = \Sigma_y D(y) [\kappa(y) : k]` is
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.relativeDegree)}`SchemeWeilDivisor.relativeDegree`
+applied to the structure morphism $`X \to \operatorname{Spec} k`, and
+$`g = \dim_k H^1(X, \mathcal{O}_X)` is the genus. This is the combination of
+$`\chi(\mathcal{O}_X(D)) = \deg D + \chi(\mathcal{O}_X)` with $`\chi(\mathcal{O}_X) = 1 - g`, the
+latter being where the rational point enters: it forces the global functions to be the constants.
 
-Two consequences are recorded. The first is Riemann's inequality `deg D + 1 - g ≤ dim_k H⁰(𝒪_X(D))`,
-obtained by discarding `H¹`. The second is that a divisor of negative degree has no nonzero global
-sections, so that its `H¹` has dimension exactly `g - 1 - deg D`: a nonzero global section of
-`𝒪_X(D)` is a rational function `f` with `div f + D ≥ 0`, and the degree of that effective divisor
-is `deg D`, because degree is a linear-equivalence invariant.
+Two consequences are recorded. The first is Riemann's inequality
+$`\deg D + 1 - g \le \dim_k H^0(\mathcal{O}_X(D))`, obtained by discarding $`H^1`. The second is
+that a divisor of negative degree has no nonzero global sections, so that its $`H^1` has dimension
+exactly $`g - 1 - \deg D`: a nonzero global section of $`\mathcal{O}_X(D)` is a rational function
+$`f` with $`\operatorname{div}(f) + D \ge 0`, and the degree of that effective divisor is $`\deg D`,
+because degree is a linear-equivalence invariant.
 
 Riemann's inequality also makes the Riemann–Roch space of a divisor of degree at least the genus
 nonzero, so such a divisor is linearly equivalent to an effective divisor: nonemptiness of a
 complete linear system is the existence of a nonzero global section, by
-`SchemeWeilDivisor.nonempty_completeLinearSystem_iff_nontrivial_globalSections_sheaf`.
-The inequality and effectivity statements require only that all global functions are constant,
-so they also apply without a rational point.
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_completeLinearSystem_iff_nontrivial_globalSections_sheaf)}`SchemeWeilDivisor.nonempty_completeLinearSystem_iff_nontrivial_globalSections_sheaf`.
+The inequality and effectivity statements require only that all global functions are constant, so
+they also apply without a rational point.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add_one_sub_genus` and
-  `SchemeWeilDivisor.finrank_cohomology_zero_sheaf_sub_finrank_cohomology_one_sheaf`: the
-  Riemann–Roch theorem, for the Euler characteristic and in terms of the two dimensions;
-* `InvertibleSheaf.eulerCharBelow_eq_relativeDegree_add_one_sub_genus`: Riemann–Roch for a line
-  bundle presented as `𝒪_X(D)`;
-* `InvertibleSheaf.eulerCharBelow_eq_eulerDegree_add_one_sub_genus_of_surjective`: Riemann–Roch
-  `χ(L) = deg L + 1 - g` for every line bundle, with the Euler-characteristic degree, when all
-  global functions are constants;
-* `SchemeWeilDivisor.relativeDegree_add_one_sub_genus_le_finrank_cohomology_zero_sheaf`:
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add_one_sub_genus)}`SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add_one_sub_genus`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finrank_cohomology_zero_sheaf_sub_finrank_cohomology_one_sheaf)}`SchemeWeilDivisor.finrank_cohomology_zero_sheaf_sub_finrank_cohomology_one_sheaf`:
+  the Riemann–Roch theorem, for the Euler characteristic and in terms of the two dimensions;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerCharBelow_eq_relativeDegree_add_one_sub_genus)}`InvertibleSheaf.eulerCharBelow_eq_relativeDegree_add_one_sub_genus`:
+  Riemann–Roch for a line bundle presented as $`\mathcal{O}_X(D)`;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerCharBelow_eq_eulerDegree_add_one_sub_genus_of_surjective)}`InvertibleSheaf.eulerCharBelow_eq_eulerDegree_add_one_sub_genus_of_surjective`:
+  Riemann–Roch $`\chi(L) = \deg L + 1 - g` for every line bundle, with the Euler-characteristic
+  degree, when all global functions are constants;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.relativeDegree_add_one_sub_genus_le_finrank_cohomology_zero_sheaf)}`SchemeWeilDivisor.relativeDegree_add_one_sub_genus_le_finrank_cohomology_zero_sheaf`:
   Riemann's inequality;
-* `SchemeWeilDivisor.nonempty_completeLinearSystem_of_genus_le_relativeDegree`: a divisor of
-  degree at least the genus is linearly equivalent to an effective divisor;
-* `SchemeWeilDivisor.sections_top_eq_bot_of_relativeDegree_neg`,
-  `SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_zero_of_relativeDegree_neg` and
-  `SchemeWeilDivisor.finrank_cohomology_one_sheaf_eq_of_relativeDegree_neg`: a divisor of
-  negative degree has no global sections, and the resulting value of `dim H¹`.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_completeLinearSystem_of_genus_le_relativeDegree)}`SchemeWeilDivisor.nonempty_completeLinearSystem_of_genus_le_relativeDegree`:
+  a divisor of degree at least the genus is linearly equivalent to an effective divisor;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sections_top_eq_bot_of_relativeDegree_neg)}`SchemeWeilDivisor.sections_top_eq_bot_of_relativeDegree_neg`,
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_zero_of_relativeDegree_neg)}`SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_zero_of_relativeDegree_neg`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finrank_cohomology_one_sheaf_eq_of_relativeDegree_neg)}`SchemeWeilDivisor.finrank_cohomology_one_sheaf_eq_of_relativeDegree_neg`:
+  a divisor of negative degree has no global sections, and the resulting value of $`\dim H^1`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Theorem 1.3 and Corollary 1.3.2.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Chapter 7, Theorem 3.17.
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Theorem 1.3 and Corollary 1.3.2.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Chapter 7, Theorem 3.17.
 -/
 
 public section
@@ -84,10 +92,10 @@ variable {X : Scheme.{u}} [IsIntegral X]
 
 include hX
 
-/-- **A divisor of negative degree has no nonzero global sections.** On a proper integral curve
-over a field `k` whose codimension-one local rings are discrete valuation rings, with
-`H¹(X, 𝒪_X)` finite-dimensional, the Riemann–Roch space `Γ(X, 𝒪_X(D))` of a divisor of negative
-degree is zero. -/
+/-- *A divisor of negative degree has no nonzero global sections.* On a proper integral curve over a
+field {lean}`k` whose codimension-one local rings are discrete valuation rings, with
+$`H^1(X, \mathcal{O}_X)` finite-dimensional, the Riemann–Roch space $`\Gamma(X, \mathcal{O}_X(D))`
+of a divisor of negative degree is zero. -/
 theorem sections_top_eq_bot_of_relativeDegree_neg {D : SchemeWeilDivisor X}
     (hD : relativeDegree (X ↘ Spec (.of k)) D < 0) :
     letI : IsLocallyNoetherian X :=
@@ -121,14 +129,14 @@ theorem sections_top_eq_bot_of_relativeDegree_neg {D : SchemeWeilDivisor X}
 
 include hs
 
-/-- **The Riemann–Roch theorem.** On a proper integral curve over a field `k` whose
-codimension-one local rings are discrete valuation rings, with a `k`-rational point and with
-`H¹(X, 𝒪_X)` finite-dimensional, every Weil divisor `D` satisfies
+/-- *The Riemann–Roch theorem.* On a proper integral curve over a field {lean}`k` whose
+codimension-one local rings are discrete valuation rings, with a {lean}`k`-rational point and with
+$`H^1(X, \mathcal{O}_X)` finite-dimensional, every Weil divisor {lean}`D` satisfies
 
-`χ(𝒪_X(D)) = deg D + 1 - g`,
+$`\chi(\mathcal{O}_X(D)) = \deg D + 1 - g`,
 
-where `χ(M) = dim H⁰(X, M) - dim H¹(X, M)`, `deg D = Σ_y D(y) [κ(y) : k]` and `g` is the
-genus. -/
+where $`\chi(M) = \dim H^0(X, M) - \dim H^1(X, M)`, $`\deg D = \Sigma_y D(y) [\kappa(y) : k]` and
+$`g` is the genus. -/
 theorem eulerCharBelow_sheaf_eq_relativeDegree_add_one_sub_genus (D : SchemeWeilDivisor X) :
     letI : IsLocallyNoetherian X :=
       LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
@@ -140,11 +148,11 @@ theorem eulerCharBelow_sheaf_eq_relativeDegree_add_one_sub_genus (D : SchemeWeil
     eulerCharBelow_trivial_eq_one_sub_genus k hs]
   ring
 
-/-- **The Riemann–Roch theorem, in terms of the two cohomology dimensions.** On a proper integral
-curve over a field `k` whose codimension-one local rings are discrete valuation rings, with a
-`k`-rational point and with `H¹(X, 𝒪_X)` finite-dimensional,
+/-- *The Riemann–Roch theorem, in terms of the two cohomology dimensions.* On a proper integral
+curve over a field {lean}`k` whose codimension-one local rings are discrete valuation rings, with a
+{lean}`k`-rational point and with $`H^1(X, \mathcal{O}_X)` finite-dimensional,
 
-`dim_k H⁰(X, 𝒪_X(D)) - dim_k H¹(X, 𝒪_X(D)) = deg D + 1 - g`. -/
+$`\dim_k H^0(X, \mathcal{O}_X(D)) - \dim_k H^1(X, \mathcal{O}_X(D)) = \deg D + 1 - g`. -/
 theorem finrank_cohomology_zero_sheaf_sub_finrank_cohomology_one_sheaf (D : SchemeWeilDivisor X) :
     letI : IsLocallyNoetherian X :=
       LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
@@ -157,9 +165,10 @@ theorem finrank_cohomology_zero_sheaf_sub_finrank_cohomology_one_sheaf (D : Sche
     eulerCharBelow_sheaf_eq_relativeDegree_add_one_sub_genus k hX hs D]
 
 omit hs in
-/-- **Riemann's inequality.** On a proper integral curve over a field `k` whose codimension-one
+/-- *Riemann's inequality.* On a proper integral curve over a field {lean}`k` whose codimension-one
 local rings are discrete valuation rings, with all global functions constant and with
-`H¹(X, 𝒪_X)` finite-dimensional, `dim_k H⁰(X, 𝒪_X(D)) ≥ deg D + 1 - g`. -/
+$`H^1(X, \mathcal{O}_X)` finite-dimensional, $`\dim_k H^0(X, \mathcal{O}_X(D)) \ge \deg D + 1 - g`.
+-/
 theorem relativeDegree_add_one_sub_genus_le_finrank_cohomology_zero_sheaf
     (hφ : Function.Surjective (Scheme.Modules.baseRingToGlobalSections k X))
     (D : SchemeWeilDivisor X) :
@@ -176,9 +185,9 @@ theorem relativeDegree_add_one_sub_genus_le_finrank_cohomology_zero_sheaf
   omega
 
 omit hs in
-/-- On a proper integral curve over a field `k` whose codimension-one local rings are discrete
-valuation rings, with `H¹(X, 𝒪_X)` finite-dimensional, `H⁰(X, 𝒪_X(D))` vanishes for a divisor
-`D` of negative degree. -/
+/-- On a proper integral curve over a field {lean}`k` whose codimension-one local rings are discrete
+valuation rings, with $`H^1(X, \mathcal{O}_X)` finite-dimensional, $`H^0(X, \mathcal{O}_X(D))`
+vanishes for a divisor {lean}`D` of negative degree. -/
 theorem finrank_cohomology_zero_sheaf_eq_zero_of_relativeDegree_neg {D : SchemeWeilDivisor X}
     (hD : relativeDegree (X ↘ Spec (.of k)) D < 0) :
     letI : IsLocallyNoetherian X :=
@@ -197,9 +206,10 @@ theorem finrank_cohomology_zero_sheaf_eq_zero_of_relativeDegree_neg {D : SchemeW
   rw [Scheme.Modules.finrank_cohomology_zero_eq_finrank_globalSections,
     Module.finrank_zero_of_subsingleton]
 
-/-- On a proper integral curve over a field `k` whose codimension-one local rings are discrete
-valuation rings, with a `k`-rational point and with `H¹(X, 𝒪_X)` finite-dimensional, a divisor of
-negative degree has `dim_k H¹(X, 𝒪_X(D)) = g - 1 - deg D`. -/
+/-- On a proper integral curve over a field {lean}`k` whose codimension-one local rings are discrete
+valuation rings, with a {lean}`k`-rational point and with $`H^1(X, \mathcal{O}_X)`
+finite-dimensional, a divisor of negative degree has
+$`\dim_k H^1(X, \mathcal{O}_X(D)) = g - 1 - \deg D`. -/
 theorem finrank_cohomology_one_sheaf_eq_of_relativeDegree_neg {D : SchemeWeilDivisor X}
     (hD : relativeDegree (X ↘ Spec (.of k)) D < 0) :
     letI : IsLocallyNoetherian X :=
@@ -225,9 +235,10 @@ variable {X : Scheme.{u}} [IsIntegral X]
 
 include hX hφ
 
-/-- **A divisor of degree at least the genus is linearly equivalent to an effective divisor.**
-On a proper integral curve with discrete valuation stalks, constant global functions and
-finite-dimensional `H¹(X, 𝒪_X)`, the complete linear system of such a divisor is nonempty. -/
+/-- *A divisor of degree at least the genus is linearly equivalent to an effective divisor.* On a
+proper integral curve with discrete valuation stalks, constant global functions and
+finite-dimensional $`H^1(X, \mathcal{O}_X)`, the complete linear system of such a divisor is
+nonempty. -/
 theorem nonempty_completeLinearSystem_of_genus_le_relativeDegree {D : SchemeWeilDivisor X}
     (hD : (X.genus k : ℤ) ≤ relativeDegree (X ↘ Spec (.of k)) D) :
     letI : IsNoetherian X :=
@@ -256,10 +267,11 @@ section Surjective
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
-/-- **The Riemann–Roch theorem for line bundles.** On a nonempty scheme over a field `k` all of
-whose global functions are constants, with finite-dimensional `H¹(X, 𝒪_X)`, every line bundle `L`
-satisfies `χ(L) = deg L + 1 - g`. Here `χ(L) = dim H⁰(X, L) - dim H¹(X, L)`,
-`deg L = χ(L) - χ(𝒪_X)` is the Euler-characteristic degree and `g` is the genus. -/
+/-- *The Riemann–Roch theorem for line bundles.* On a nonempty scheme over a field {lean}`k` all of
+whose global functions are constants, with finite-dimensional $`H^1(X, \mathcal{O}_X)`, every line
+bundle {lean}`L` satisfies $`\chi(L) = \deg L + 1 - g`. Here
+$`\chi(L) = \dim H^0(X, L) - \dim H^1(X, L)`, $`\deg L = \chi(L) - \chi(\mathcal{O}_X)` is the
+Euler-characteristic degree and $`g` is the genus. -/
 theorem eulerCharBelow_eq_eulerDegree_add_one_sub_genus_of_surjective [Nonempty X]
     [FiniteDimensional k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
     (hφ : Function.Surjective (Scheme.Modules.baseRingToGlobalSections k X))
@@ -275,10 +287,10 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
   (k : Type u) [Field k] [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
   [FiniteDimensional k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
 
-/-- **The Riemann–Roch theorem for a line bundle.** On a proper integral curve over a field `k`
-whose codimension-one local rings are discrete valuation rings, with a `k`-rational point and with
-`H¹(X, 𝒪_X)` finite-dimensional, a line bundle `L ≅ 𝒪_X(D)` satisfies
-`χ(L) = deg D + 1 - g`. -/
+/-- *The Riemann–Roch theorem for a line bundle.* On a proper integral curve over a field {lean}`k`
+whose codimension-one local rings are discrete valuation rings, with a {lean}`k`-rational point and
+with $`H^1(X, \mathcal{O}_X)` finite-dimensional, a line bundle $`L \cong \mathcal{O}_X(D)`
+satisfies $`\chi(L) = \deg D + 1 - g`. -/
 theorem eulerCharBelow_eq_relativeDegree_add_one_sub_genus (hX : ∀ y : X, coheight y ≤ 1)
     {s : Spec (.of k) ⟶ X} (hs : s ≫ X ↘ Spec (.of k) = 𝟙 (Spec (.of k)))
     {L : InvertibleSheaf X} {D : SchemeWeilDivisor X} (e : L.obj ≅ SchemeWeilDivisor.sheaf D) :

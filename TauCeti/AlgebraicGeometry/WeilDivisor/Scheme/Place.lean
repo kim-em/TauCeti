@@ -7,30 +7,34 @@ module
 
 public import TauCeti.AlgebraicGeometry.Scheme.Place.Injective
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of vanishing at codimension-one points as orders at places
 
-Let `X` be a locally Noetherian integral scheme over a field `k` and let `x` be a codimension-one
+Let $`X` be a locally Noetherian integral scheme over a field $`k` and let $`x` be a codimension-one
 point whose local ring is a discrete valuation ring. This file identifies the order at the place
-`Scheme.toPlace` attached to `x` with the scheme-theoretic order of vanishing at `x`, both as a
-function on rational functions and as an additive homomorphism on `Additive X.functionFieldˣ`.
+{name (full := AlgebraicGeometry.Scheme.toPlace)}`Scheme.toPlace` attached to $`x` with the
+scheme-theoretic order of vanishing at $`x`, both as a function on rational functions and as an
+additive homomorphism on $`\operatorname{Additive}(\operatorname{functionField}(X)^\times)`.
 
 This is the local bridge used to transport divisor and differential constructions between
 scheme-theoretic codimension-one points and abstract function-field places.
 
 ## Main results
 
-* `CodimensionOnePoint.toPlace_ord`: the order at the place is the scheme-theoretic order of
-  vanishing.
-* `CodimensionOnePoint.toPlace_ordAddMonoidHom`: the corresponding additive order homomorphisms
-  agree.
+* {forward (full := TauCeti.AlgebraicGeometry.CodimensionOnePoint.toPlace_ord)}`CodimensionOnePoint.toPlace_ord`:
+  the order at the place is the scheme-theoretic order of vanishing.
+* {forward (full := TauCeti.AlgebraicGeometry.CodimensionOnePoint.toPlace_ordAddMonoidHom)}`CodimensionOnePoint.toPlace_ordAddMonoidHom`:
+  the corresponding additive order homomorphisms agree.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter I, Section 6, and Chapter II, Section 6.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Chapter 7.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, Chapter I, Section 6, and Chapter II, Section 6.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Chapter 7.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Appendix B.
 -/
 
@@ -67,8 +71,8 @@ theorem toPlace_ord (x : CodimensionOnePoint X)
     rw [← inv_inj, hord]
     rw [WithZero.exp_neg, inv_inv, WithZero.exp_eq_coe_ofAdd]
 
-/-- The additive order homomorphism of the place attached to `x` is the scheme-theoretic order
-homomorphism at `x`. -/
+/-- The additive order homomorphism of the place attached to {lean}`x` is the scheme-theoretic order
+homomorphism at {lean}`x`. -/
 theorem toPlace_ordAddMonoidHom (x : CodimensionOnePoint X)
     [IsDiscreteValuationRing (X.presheaf.stalk (x : X))] :
     (X.toPlace (k := k) (x : X)).ordAddMonoidHom = SchemeWeilDivisor.orderAt x := by

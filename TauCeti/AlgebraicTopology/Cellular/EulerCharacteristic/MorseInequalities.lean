@@ -9,37 +9,40 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.MorseInequalities
 public import TauCeti.Algebra.Homology.ModuleCat.Finrank
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Singular
 public import TauCeti.AlgebraicTopology.Singular.BettiNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse inequalities for CW complexes
 
-Let `(C, D)` be a relative CW complex with `cᵢ` relative `i`-cells, and let `bᵢ` be the rank of
-the relative singular homology `Hᵢ(C, D; M)` with coefficients in a finitely generated module `M`
-over a ring `k` with rank--nullity and the strong rank condition, such as a division ring or
-`ℤ`.  Applying the Morse inequalities for chain complexes to the cellular chain complex, and the
-cellular--singular comparison, gives:
+Let $`(C, D)` be a relative CW complex with $`c_i` relative $`i`-cells, and let $`b_i` be the rank
+of the relative singular homology $`H_i(C, D; M)` with coefficients in a finitely generated module
+$`M` over a ring $`k` with rank--nullity and the strong rank condition, such as a division ring or
+$`\mathbb{Z}`. Applying the Morse inequalities for chain complexes to the cellular chain complex,
+and the cellular--singular comparison, gives:
 
-* **weak inequalities** `bᵢ ≤ cᵢ · rank M`
-  (`TauCeti.finrank_singularHomology_complexBasePair_le`);
-* **strong inequalities**
-  `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ (cₙ - cₙ₋₁ + ⋯ ± c₀) · rank M`, which need only finitely many cells
-  through degree `n`
-  (`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_complexBasePair_le`);
-* **the Morse polynomial identity**
-  `∑ᵢ₌₀ⁿ cᵢ rank M · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` in `ℕ[t]` when there are no
-  `(n + 1)`-cells, where the coefficient of `tⁱ` in `Q` is the rank of the cellular differential
-  in degree `i + 1` for `i < n`, and zero otherwise
-  (`TauCeti.sum_range_monomial_natCard_cell_mul_finrank_eq`).
+* *weak inequalities* $`b_i \le c_i \cdot \operatorname{rank} M`
+  ({forward}`TauCeti.finrank_singularHomology_complexBasePair_le`);
+* *strong inequalities*
+  $`b_n - b_{n-1} + \cdots \pm b_0 \le (c_n - c_{n-1} + \cdots \pm c_0) \cdot \operatorname{rank} M`,
+  which need only finitely many cells through degree $`n`
+  ({forward}`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_complexBasePair_le`);
+* *the Morse polynomial identity*
+  $`\sum_{i=0}^{n} c_i \operatorname{rank} M \cdot t^i = \sum_{i=0}^{n} b_i t^i + (1 + t) Q(t)` in
+  $`\mathbb{N}[t]` when there are no $`(n + 1)`-cells, where the coefficient of $`t^i` in $`Q` is
+  the rank of the cellular differential in degree $`i + 1` for $`i < n`, and zero otherwise
+  ({forward}`TauCeti.sum_range_monomial_natCard_cell_mul_finrank_eq`).
 
 The same statements for the ordinary singular homology of an absolute CW complex are obtained
 through the quotient map for the empty subspace.  When the cells of a CW model of a manifold
-correspond to the critical points of a Morse function, with an `i`-cell for each critical point of
-index `i`, these are the Morse inequalities for that function.
+correspond to the critical points of a Morse function, with an $`i`-cell for each critical point of
+index $`i`, these are the Morse inequalities for that function.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Section 5.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* J. Milnor, _Morse Theory_, Section 5.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Theorem 2.35.
 -/
 
@@ -61,8 +64,8 @@ section Relative
 
 variable {D : Set X} (C : Set X) [RelCWComplex C D] (M : ModuleCat.{w} k) [Module.Finite k M]
 
-/-- **The weak Morse inequality for a CW pair.**  In a degree with finitely many relative cells,
-the relative singular homology has rank at most the number of cells times `rank M`. -/
+/-- *The weak Morse inequality for a CW pair.* In a degree with finitely many relative cells, the
+relative singular homology has rank at most the number of cells times $`\operatorname{rank} M`. -/
 theorem finrank_singularHomology_complexBasePair_le (n : ℕ) [Finite (cell C n)] :
     finrank k ((complexBasePair C).singularHomology M n : ModuleCat k) ≤
       Nat.card (cell C n) * finrank k M := by
@@ -71,9 +74,11 @@ theorem finrank_singularHomology_complexBasePair_le (n : ℕ) [Finite (cell C n)
     ← finrank_cellularChainComplex_X_of_hasRankNullity]
   exact (cellularChainComplex C M).finrank_homology_le_finrank_X n
 
-/-- **The strong Morse inequalities for a CW pair.**  If there are finitely many relative cells
-through degree `n`, then `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ (cₙ - cₙ₋₁ + ⋯ ± c₀) · rank M`, where `bᵢ` is the
-rank of the relative singular homology and `cᵢ` the number of relative `i`-cells. -/
+/-- *The strong Morse inequalities for a CW pair.* If there are finitely many relative cells through
+degree {lean}`n`, then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le (c_n - c_{n-1} + \cdots \pm c_0) \cdot \operatorname{rank} M`,
+where $`b_i` is the rank of the relative singular homology and $`c_i` the number of relative
+$`i`-cells. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_complexBasePair_le {n : ℕ}
     (hfinite : ∀ i ≤ n, Finite (cell C i)) :
     ∑ i ∈ Finset.range (n + 1),
@@ -90,11 +95,12 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_complexBasePair_le {n
   push_cast
   ring
 
-/-- **The Morse polynomial identity for a CW pair.**  If there are finitely many relative cells
-through degree `n` and none in degree `n + 1`, then in `ℕ[X]`
-`∑ᵢ₌₀ⁿ cᵢ rank M · Xⁱ = ∑ᵢ₌₀ⁿ bᵢ Xⁱ + (1 + X) Q`, where `cᵢ` is the number of relative `i`-cells,
-`bᵢ` the rank of the relative singular homology, and the coefficient of `Xⁱ` in `Q` is the
-rank of the cellular differential in degree `i + 1` for `i < n`, and zero otherwise. -/
+/-- *The Morse polynomial identity for a CW pair.* If there are finitely many relative cells through
+degree {lean}`n` and none in degree $`n + 1`, then in $`\mathbb{N}[X]`
+$`\sum_{i=0}^{n} c_i \operatorname{rank} M \cdot X^i = \sum_{i=0}^{n} b_i X^i + (1 + X) Q`, where
+$`c_i` is the number of relative $`i`-cells, $`b_i` the rank of the relative singular homology, and
+the coefficient of $`X^i` in $`Q` is the rank of the cellular differential in degree $`i + 1` for
+$`i < n`, and zero otherwise. -/
 theorem sum_range_monomial_natCard_cell_mul_finrank_eq {n : ℕ}
     (hfinite : ∀ i ≤ n, Finite (cell C i)) (hn : IsEmpty (cell C (n + 1))) :
     ∑ i ∈ Finset.range (n + 1), monomial i (Nat.card (cell C i) * finrank k M) =
@@ -122,8 +128,8 @@ section Absolute
 
 variable (C : Set X) [CWComplex C] (M : ModuleCat.{w} k) [Module.Finite k M]
 
-/-- **The weak Morse inequality for a CW complex.**  In a degree with finitely many cells, the
-singular homology has rank at most the number of cells times `rank M`. -/
+/-- *The weak Morse inequality for a CW complex.*  In a degree with finitely many cells, the
+singular homology has rank at most the number of cells times $`\operatorname{rank} M`. -/
 theorem finrank_singularHomology_le_of_cwComplex (n : ℕ) [Finite (cell C n)] :
     finrank k (((AlgebraicTopology.singularHomologyFunctor.{w} (ModuleCat.{w} k) n).obj M).obj
         (TopCat.of C)) ≤
@@ -131,9 +137,10 @@ theorem finrank_singularHomology_le_of_cwComplex (n : ℕ) [Finite (cell C n)] :
   rw [finrank_singularHomology_eq_complexBasePair]
   exact finrank_singularHomology_complexBasePair_le C M n
 
-/-- **The strong Morse inequalities for a CW complex.**  If there are finitely many cells through
-degree `n`, then `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ (cₙ - cₙ₋₁ + ⋯ ± c₀) · rank M`, where `bᵢ` is the rank
-of the singular homology and `cᵢ` the number of `i`-cells. -/
+/-- *The strong Morse inequalities for a CW complex.* If there are finitely many cells through
+degree {lean}`n`, then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le (c_n - c_{n-1} + \cdots \pm c_0) \cdot \operatorname{rank} M`,
+where $`b_i` is the rank of the singular homology and $`c_i` the number of $`i`-cells. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_le_of_cwComplex {n : ℕ}
     (hfinite : ∀ i ≤ n, Finite (cell C i)) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - i) *
@@ -143,11 +150,12 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_le_of_cwComplex {n : 
   simp_rw [finrank_singularHomology_eq_complexBasePair]
   exact sum_range_neg_one_pow_mul_finrank_singularHomology_complexBasePair_le C M hfinite
 
-/-- **The Morse polynomial identity for a CW complex.**  If there are finitely many cells through
-degree `n` and none in degree `n + 1`, then in `ℕ[X]`
-`∑ᵢ₌₀ⁿ cᵢ rank M · Xⁱ = ∑ᵢ₌₀ⁿ bᵢ Xⁱ + (1 + X) Q`, where `cᵢ` is the number of `i`-cells, `bᵢ` the
-rank of the singular homology, and the coefficient of `Xⁱ` in `Q` is the rank of the cellular
-differential in degree `i + 1` for `i < n`, and zero otherwise. -/
+/-- *The Morse polynomial identity for a CW complex.* If there are finitely many cells through
+degree {lean}`n` and none in degree $`n + 1`, then in $`\mathbb{N}[X]`
+$`\sum_{i=0}^{n} c_i \operatorname{rank} M \cdot X^i = \sum_{i=0}^{n} b_i X^i + (1 + X) Q`, where
+$`c_i` is the number of $`i`-cells, $`b_i` the rank of the singular homology, and the coefficient of
+$`X^i` in $`Q` is the rank of the cellular differential in degree $`i + 1` for $`i < n`, and zero
+otherwise. -/
 theorem sum_range_monomial_natCard_cell_mul_finrank_eq_of_cwComplex {n : ℕ}
     (hfinite : ∀ i ≤ n, Finite (cell C i)) (hn : IsEmpty (cell C (n + 1))) :
     ∑ i ∈ Finset.range (n + 1), monomial i (Nat.card (cell C i) * finrank k M) =
@@ -160,11 +168,11 @@ theorem sum_range_monomial_natCard_cell_mul_finrank_eq_of_cwComplex {n : ℕ}
   simp_rw [finrank_singularHomology_eq_complexBasePair]
   exact sum_range_monomial_natCard_cell_mul_finrank_eq C M hfinite hn
 
-/-- **The Morse polynomial identity for a CW complex, coefficientwise.**  If there are finitely
-many cells through degree `n` and none above it, then in every degree `j` the number `cⱼ` of
-`j`-cells is the Betti number `bⱼ` over `k` plus the coefficient of `Xʲ` in `(1 + X) Q`, where the
-coefficient of `Xⁱ` in `Q` is the rank of the cellular differential in degree `i + 1` for `i < n`,
-and zero otherwise.  Above `n` all three terms vanish. -/
+/-- *The Morse polynomial identity for a CW complex, coefficientwise.* If there are finitely many
+cells through degree {lean}`n` and none above it, then in every degree {lean}`j` the number $`c_j`
+of {lean}`j`-cells is the Betti number $`b_j` over {lean}`k` plus the coefficient of $`X^j` in
+$`(1 + X) Q`, where the coefficient of $`X^i` in $`Q` is the rank of the cellular differential in
+degree $`i + 1` for $`i < n`, and zero otherwise. Above {lean}`n` all three terms vanish. -/
 theorem natCard_cell_eq_bettiNumber_add_coeff_of_cwComplex {n : ℕ}
     (hfinite : ∀ i ≤ n, Finite (cell C i)) (hn : ∀ i, n < i → IsEmpty (cell C i)) (j : ℕ) :
     Nat.card (cell C j) = bettiNumber k C j +

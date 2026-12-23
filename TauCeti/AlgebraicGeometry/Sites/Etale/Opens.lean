@@ -17,7 +17,8 @@ set_option doc.verso true
 # Open subschemes as étale schemes
 
 Let $`X` be a scheme. An open subscheme $`U \subseteq X` is étale over $`X`, which gives the functor
-`AlgebraicGeometry.Scheme.opensToEtale X : X.Opens ⥤ X.Etale`. It has a left adjoint
+{forward_lean}`(AlgebraicGeometry.Scheme.opensToEtale X : CategoryTheory.Functor X.Opens X.Etale)`.
+It has a left adjoint
 {forward_lean}`AlgebraicGeometry.Scheme.etaleToOpens X`, sending an étale $`X`-scheme $`V` to its
 image, which is open because étale morphisms are open maps; a morphism $`V \longrightarrow U` over
 $`X` exists exactly when the image of $`V` lies in $`U`. The counit of this adjunction is an

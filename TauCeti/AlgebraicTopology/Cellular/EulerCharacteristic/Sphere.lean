@@ -7,25 +7,30 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.Topology.CWComplex.Classical.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of a sphere
 
-The unit sphere `Sⁿ` of an `(n + 1)`-dimensional real normed space has Euler characteristic
-`1 + (-1)ⁿ`: its minimal CW structure (`TauCeti.sphereCWComplex`) has one cell in dimension `0`
-and one in dimension `n`.  In particular `χ(S⁰) = 2`, and the Euler characteristic of a sphere is
-`2` in even dimensions and `0` in odd ones.
+The unit sphere $`S^n` of an $`(n + 1)`-dimensional real normed space has Euler characteristic
+$`1 + (-1)^n`: its minimal CW structure ({name}`TauCeti.sphereCWComplex`) has one cell in dimension
+$`0` and one in dimension $`n`. In particular $`\chi(S^0) = 2`, and the Euler characteristic of a
+sphere is $`2` in even dimensions and $`0` in odd ones.
 
-* `TauCeti.cwEulerChar_sphereCWComplex`: the alternating cell count of the CW structure on `Sⁿ`.
-* `TauCeti.eulerChar_sphere`: `χ(Sⁿ) = 1 + (-1)ⁿ`.
-* `TauCeti.eulerChar_sphere_eq_one_sub`: the unit sphere of a `d`-dimensional space has
-  `χ = 1 - (-1)ᵈ`, including the empty sphere in dimension zero.
-* `TauCeti.eulerChar_onePoint`: the one-point compactification of a `d`-dimensional real vector
-  space, a `d`-sphere, has `χ = 1 + (-1)ᵈ`. For the Riemann sphere `OnePoint ℂ` this is `2`.
+* {forward}`TauCeti.cwEulerChar_sphereCWComplex`: the alternating cell count of the CW structure on
+  $`S^n`.
+* {forward}`TauCeti.eulerChar_sphere`: $`\chi(S^n) = 1 + (-1)^n`.
+* {forward}`TauCeti.eulerChar_sphere_eq_one_sub`: the unit sphere of a $`d`-dimensional space has
+  $`\chi = 1 - (-1)^d`, including the empty sphere in dimension zero.
+* {forward}`TauCeti.eulerChar_onePoint`: the one-point compactification of a $`d`-dimensional real
+  vector space, a $`d`-sphere, has $`\chi = 1 + (-1)^d`. For the Riemann sphere {lean}`OnePoint ℂ`
+  this is $`2`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, the Euler characteristic after Theorem 2.44.
 -/
 
@@ -37,8 +42,8 @@ universe u
 
 namespace TauCeti
 
-/-- The CW structure on the unit sphere `Sⁿ` of `EuclideanSpace ℝ ι`, with one cell in dimension
-`0` and one in dimension `n`, has alternating cell count `1 + (-1)ⁿ`. -/
+/-- The CW structure on the unit sphere $`S^n` of {lean}`EuclideanSpace ℝ ι`, with one cell in
+dimension $`0` and one in dimension {lean}`n`, has alternating cell count $`1 + (-1)^n`. -/
 theorem cwEulerChar_sphereCWComplex {ι : Type u} [Fintype ι] {n : ℕ}
     (h : Fintype.card ι = n + 1) :
     letI := sphereCWComplex h
@@ -57,8 +62,8 @@ theorem cwEulerChar_sphereCWComplex {ι : Type u} [Fintype ι] {n : ℕ}
         finsum_eq_single _ n fun m hm ↦ ite_eq_right hm]
       simp
 
-/-- **The Euler characteristic of a sphere.**  The unit sphere of an `(n + 1)`-dimensional real
-normed space has Euler characteristic `1 + (-1)ⁿ`. -/
+/-- *The Euler characteristic of a sphere.*  The unit sphere of an $`(n + 1)`-dimensional real
+normed space has Euler characteristic $`1 + (-1)^n`. -/
 theorem eulerChar_sphere {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {n : ℕ} (hn : finrank ℝ E = n + 1) :
     eulerChar (sphere (0 : E) 1) = 1 + (-1) ^ n := by
@@ -69,9 +74,9 @@ theorem eulerChar_sphere {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
       (F := EuclideanSpace ℝ (ULift.{u} (Fin (n + 1)))) (by simp [hn])).toHomotopyEquiv,
     cwEulerChar_sphereCWComplex h]
 
-/-- **The Euler characteristic of a sphere, in every dimension.** The unit sphere of a
-finite-dimensional real normed space `E` has Euler characteristic `1 - (-1) ^ dim E`. In dimension
-zero the sphere is empty, of Euler characteristic zero. -/
+/-- *The Euler characteristic of a sphere, in every dimension.* The unit sphere of a
+finite-dimensional real normed space {lean}`E` has Euler characteristic $`1 - (-1)^{\dim E}`. In
+dimension zero the sphere is empty, of Euler characteristic zero. -/
 theorem eulerChar_sphere_eq_one_sub {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : eulerChar (sphere (0 : E) 1) = 1 - (-1) ^ finrank ℝ E := by
   rcases (finrank ℝ E).eq_zero_or_pos with hE | hE
@@ -82,9 +87,9 @@ theorem eulerChar_sphere_eq_one_sub {E : Type u} [NormedAddCommGroup E] [NormedS
     rw [eulerChar_sphere hn, hn, pow_succ]
     ring
 
-/-- **The Euler characteristic of a one-point compactification.** The one-point compactification
-of a `d`-dimensional real vector space is homeomorphic to the `d`-sphere, so it has Euler
-characteristic `1 + (-1) ^ d`. For the Riemann sphere `OnePoint ℂ` this is `2`. -/
+/-- *The Euler characteristic of a one-point compactification.* The one-point compactification
+of a $`d`-dimensional real vector space is homeomorphic to the $`d`-sphere, so it has Euler
+characteristic $`1 + (-1)^d`. For the Riemann sphere {lean}`OnePoint ℂ` this is $`2`. -/
 @[simp]
 theorem eulerChar_onePoint {V : Type u} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
     [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T2Space V] :

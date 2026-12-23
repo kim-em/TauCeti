@@ -12,6 +12,8 @@ import TauCeti.RingTheory.FittingIdeal.ExteriorPower
 import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Basic
 import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 
+set_option doc.verso true
+
 /-!
 # The Fitting ideal of the determinant of a bundle map
 

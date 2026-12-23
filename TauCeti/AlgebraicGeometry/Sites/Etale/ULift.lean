@@ -7,21 +7,26 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
 public import TauCeti.CategoryTheory.Sites.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting the universe of abelian group and module coefficients on the small étale site
 
-For a scheme `X`, the universe lift `AddCommGrpCat.uliftFunctor : AddCommGrpCat.{u} ⥤
-AddCommGrpCat.{max u w}` preserves sheafification on the small affine étale site, which is
-essentially small
-(`Scheme.AffineEtale.preservesSheafification_topology_addCommGrpCat_uliftFunctor`), and hence
-on the small étale site, of which the small affine étale site is a dense subsite
-(`Scheme.preservesSheafification_smallEtaleTopology_addCommGrpCat_uliftFunctor`). Both follow
-from the small-site case
-`CategoryTheory.GrothendieckTopology.preservesSheafification_addCommGrpCat_uliftFunctor` through
-Mathlib's `CategoryTheory.GrothendieckTopology.PreservesSheafification.transport`. The same holds
-for modules over a ring `Λ : Type u` with `ModuleCat.uliftFunctor Λ`
-(`Scheme.preservesSheafification_smallEtaleTopology_moduleCat_uliftFunctor`).
+For a scheme $`X`, the universe lift
+{name}`AddCommGrpCat.uliftFunctor`, a functor
+$`\mathrm{AddCommGrpCat}_{u} \to \mathrm{AddCommGrpCat}_{\max(u, w)}`, preserves sheafification
+on the small affine étale site, which is essentially small
+({forward (full := AlgebraicGeometry.Scheme.AffineEtale.preservesSheafification_topology_addCommGrpCat_uliftFunctor)}`Scheme.AffineEtale.preservesSheafification_topology_addCommGrpCat_uliftFunctor`),
+and hence on the small étale site, of which the small affine étale site is a dense subsite
+({forward (full := AlgebraicGeometry.Scheme.preservesSheafification_smallEtaleTopology_addCommGrpCat_uliftFunctor)}`Scheme.preservesSheafification_smallEtaleTopology_addCommGrpCat_uliftFunctor`).
+Both follow from the small-site case
+{name}`CategoryTheory.GrothendieckTopology.preservesSheafification_addCommGrpCat_uliftFunctor`
+through Mathlib's {name}`CategoryTheory.GrothendieckTopology.PreservesSheafification.transport`. The
+same holds for modules over a ring $`\Lambda : \operatorname{Type} u` with
+{name}`ModuleCat.uliftFunctor` applied to $`\Lambda`
+({forward (full := AlgebraicGeometry.Scheme.preservesSheafification_smallEtaleTopology_moduleCat_uliftFunctor)}`Scheme.preservesSheafification_smallEtaleTopology_moduleCat_uliftFunctor`).
 -/
 
 public section

@@ -11,48 +11,54 @@ public import TauCeti.AlgebraicTopology.AlexanderSpanier.Cup.Length
 import TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy
 import TauCeti.Dynamics.Flow.Basic
 import TauCeti.Dynamics.Flow.LusternikSchnirelmann
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup-length bound for flows in Alexander–Spanier cohomology
 
-Let `ϕ` be a flow of `ℝ` on a nonempty compact space `α`, and let `W : α → ℝ` be a continuous
-**Lyapunov function**, strictly decreasing along every nonconstant orbit. Then `ϕ` has at least
-`cl + 1` rest points, where `cl` is the cup length of the Alexander–Spanier cohomology `H*(α; Λ)`
-with coefficients in any algebra `Λ` over a commutative ring (`Flow.cupLength_add_one_le_encard`).
-An infinite set of rest points has count `⊤`.
+Let $`\phi` be a flow of $`\mathbb{R}` on a nonempty compact space $`\alpha`, and let
+$`W : \alpha \to \mathbb{R}` be a continuous *Lyapunov function*, strictly decreasing along every
+nonconstant orbit. Then $`\phi` has at least $`\mathrm{cl} + 1` rest points, where $`\mathrm{cl}` is
+the cup length of the Alexander–Spanier cohomology $`H^*(\alpha; \Lambda)` with coefficients in any
+algebra $`\Lambda` over a commutative ring ({forward}`Flow.cupLength_add_one_le_encard`). An
+infinite set of rest points has count $`\top`.
 
-Unlike the bound for singular cohomology `Flow.lsCupLength_add_one_le_encard`, which uses the
-Lusternik–Schnirelmann category and therefore needs a locally contractible space, this bound holds
-on every compact space, for instance every compact metric space. This is the generality in which
-Conley and Zehnder use it, for the maximal invariant set of an isolating block, which is in general
-not locally contractible.
+Unlike the bound for singular cohomology
+{name (scope := "TauCeti.Topology.Homotopy.LusternikSchnirelmann.Flow")}`Flow.lsCupLength_add_one_le_encard`,
+which uses the Lusternik–Schnirelmann category and therefore needs a locally contractible space,
+this bound holds on every compact space, for instance every compact metric space. This is the
+generality in which Conley and Zehnder use it, for the maximal invariant set of an isolating block,
+which is in general not locally contractible.
 
-The proof applies the abstract Lusternik–Schnirelmann bound `Flow.index_univ_le_encard` to an
-index built from a nonzero product `x = a₁ ⌣ ⋯ ⌣ aₙ` of positive-degree classes: the index of a set
-`A` is the least number of open sets covering `A` on each of which every factor `aⱼ` restricts to
-zero.
+The proof applies the abstract Lusternik–Schnirelmann bound {name}`Flow.index_univ_le_encard` to an
+index built from a nonzero product $`x = a_1 \smile \cdots \smile a_n` of positive-degree classes:
+the index of a set $`A` is the least number of open sets covering $`A` on each of which every factor
+$`a_j` restricts to zero.
 
-* It is monotone, vanishes on `∅` and is subadditive, since covers can be concatenated.
-* It does not increase under the time-`t` maps of the flow, which are homotopic to the identity
-  and therefore act trivially on Alexander–Spanier cohomology of the compact space `α`.
-* It is at most `1` on a neighbourhood of each point, since each of the finitely many factors, of
+* It is monotone, vanishes on $`\emptyset` and is subadditive, since covers can be concatenated.
+* It does not increase under the time-$`t` maps of the flow, which are homotopic to the identity
+  and therefore act trivially on Alexander–Spanier cohomology of the compact space $`\alpha`.
+* It is at most $`1` on a neighbourhood of each point, since each of the finitely many factors, of
   positive degree, restricts to zero near every point
-  (`TauCeti.AlexanderSpanier.exists_mem_nhds_cohomologyMap_subtypeVal_apply_eq_zero`). Only
+  ({name}`TauCeti.AlexanderSpanier.exists_mem_nhds_cohomologyMap_subtypeVal_apply_eq_zero`). Only
   finitely many classes enter, which is why no local contractibility is needed.
-* The index of `α` is at least `n + 1`: a cover of `α` by `n` such open sets would make
-  `x = a₁ ⌣ ⋯ ⌣ aₙ` vanish on their union
-  (`TauCeti.AlexanderSpanier.IsPositiveDegreeCupProduct.exists_factors`), that is, `x = 0`.
+* The index of $`\alpha` is at least $`n + 1`: a cover of $`\alpha` by $`n` such open sets would
+  make $`x = a_1 \smile \cdots \smile a_n` vanish on their union
+  ({name}`TauCeti.AlexanderSpanier.IsPositiveDegreeCupProduct.exists_factors`), that is, $`x = 0`.
 
 ## Main results
 
-* `Flow.cupLength_add_one_le_encard`: a flow with a Lyapunov function on a nonempty compact space
-  has at least `cl + 1` rest points, for the cup length `cl` of Alexander–Spanier cohomology.
+* {forward}`Flow.cupLength_add_one_le_encard`: a flow with a Lyapunov function on a nonempty compact
+  space has at least $`\mathrm{cl} + 1` rest points, for the cup length $`\mathrm{cl}` of
+  Alexander–Spanier cohomology.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6.
 -/
 
 public section
@@ -67,22 +73,24 @@ variable {α : Type u} [TopologicalSpace α] {ϕ : Flow ℝ α} {W : α → ℝ}
 
 variable (R : Type w) [CommRing R] (Λ : Type v) [Ring Λ] [Algebra R Λ]
 
-/-- A family `a` of cohomology classes restricts to zero on an open cover of `A` by `k` sets. -/
+/-- A family {lean}`a` of cohomology classes restricts to zero on an open cover of {lean}`A` by
+{lean}`k` sets. -/
 private def HasVanishingCover {ι : Type*} (a : ι → Σ p, cohomology R α Λ p) (A : Set α) (k : ℕ) :
     Prop :=
   ∃ U : Fin k → Set α, (∀ i, IsOpen (U i)) ∧ A ⊆ ⋃ i, U i ∧
     ∀ i j, (cohomologyMap R Λ (ContinuousMap.subtypeVal (U i)) (a j).1).hom (a j).2 = 0
 
-/-- The time-`t` map of the flow acts trivially on the Alexander–Spanier cohomology of the
-compact space `α`: it is homotopic to the identity through the time-`u t` maps, `u ∈ [0, 1]`. -/
+/-- The time-{lean}`t` map of the flow acts trivially on the Alexander–Spanier cohomology of the
+compact space {lean}`α`: it is homotopic to the identity through the time-$`u t` maps,
+$`u \in [0, 1]`. -/
 private lemma cohomologyMap_apply_eq_self [CompactSpace α] (t : ℝ) {p : ℕ}
     (c : cohomology R α Λ p) :
     (cohomologyMap R Λ ⟨ϕ t, ϕ.continuous_toFun t⟩ p).hom c = c := by
   rw [cohomologyMap_eq_of_homotopic R Λ (ϕ.homotopic_id t), cohomologyMap_id,
     CategoryTheory.ConcreteCategory.id_apply]
 
-/-- A class which restricts to zero on `U` restricts to zero on the preimage of `U` under every
-time-`t` map of the flow. -/
+/-- A class which restricts to zero on {lean}`U` restricts to zero on the preimage of {lean}`U`
+under every time-{lean}`t` map of the flow. -/
 private lemma cohomologyMap_subtypeVal_preimage_eq_zero [CompactSpace α] (t : ℝ) {U : Set α} {p : ℕ}
     {c : cohomology R α Λ p}
     (hc : (cohomologyMap R Λ (ContinuousMap.subtypeVal U) p).hom c = 0) :
@@ -96,8 +104,8 @@ private lemma cohomologyMap_subtypeVal_preimage_eq_zero [CompactSpace α] (t : �
   rw [← cohomologyMap_apply_eq_self R Λ (ϕ := ϕ) t c, ← cohomologyMap_comp_apply, ← hcomp,
     cohomologyMap_comp_apply, hc, _root_.map_zero]
 
-/-- The index of a set `A` for a family `a` of cohomology classes: the least size of an open cover
-of `A` on whose members every class of the family restricts to zero. -/
+/-- The index of a set {lean}`A` for a family {lean}`a` of cohomology classes: the least size of an
+open cover of {lean}`A` on whose members every class of the family restricts to zero. -/
 private noncomputable def vanishingCoverIndex {ι : Type*} (a : ι → Σ p, cohomology R α Λ p)
     (A : Set α) : ℕ∞ :=
   ⨅ (k : ℕ) (_ : HasVanishingCover R Λ a A k), (k : ℕ∞)
@@ -116,7 +124,8 @@ private lemma vanishingCoverIndex_empty : vanishingCoverIndex R Λ a ∅ = 0 :=
   nonpos_iff_eq_zero.1
     (vanishingCoverIndex_le ⟨Fin.elim0, fun i ↦ i.elim0, empty_subset _, fun i ↦ i.elim0⟩)
 
-/-- The index is subadditive: covers of `A` and `B` concatenate to a cover of `A ∪ B`. -/
+/-- The index is subadditive: covers of {lean}`A` and {lean}`B` concatenate to a cover of
+$`A \cup B`. -/
 private lemma vanishingCoverIndex_union_le (A B : Set α) :
     vanishingCoverIndex R Λ a (A ∪ B) ≤ vanishingCoverIndex R Λ a A + vanishingCoverIndex R Λ a B :=
   ENat.le_iInf₂_add_iInf₂ fun k₁ ⟨U, hUo, hAU, hU⟩ k₂ ⟨V, hVo, hBV, hV⟩ ↦ by
@@ -134,7 +143,7 @@ private lemma vanishingCoverIndex_union_le (A B : Set α) :
       Fin.addCases (by simpa using hUo) (by simpa using hVo), hsub, hUV⟩).trans_eq
         (Nat.cast_add k₁ k₂)
 
-/-- The index does not increase under the time-`t` maps of the flow. -/
+/-- The index does not increase under the time-{lean}`t` maps of the flow. -/
 private lemma vanishingCoverIndex_preimage_le [CompactSpace α] (t : ℝ) (A : Set α) :
     vanishingCoverIndex R Λ a (ϕ t ⁻¹' A) ≤ vanishingCoverIndex R Λ a A :=
   le_iInf₂ fun _ ⟨U, hUo, hAU, hU⟩ ↦ vanishingCoverIndex_le ⟨fun i ↦ ϕ t ⁻¹' U i,
@@ -142,7 +151,7 @@ private lemma vanishingCoverIndex_preimage_le [CompactSpace α] (t : ℝ) (A : S
     (preimage_mono hAU).trans preimage_iUnion.subset,
     fun i j ↦ cohomologyMap_subtypeVal_preimage_eq_zero R Λ t (hU i j)⟩
 
-/-- A finite family of positive-degree classes has index at most `1` on a neighbourhood of every
+/-- A finite family of positive-degree classes has index at most $`1` on a neighbourhood of every
 point, since each class restricts to zero near every point. -/
 private lemma exists_mem_nhds_vanishingCoverIndex_le_one [Finite ι] (ha : ∀ j, (a j).1 ≠ 0)
     (x : α) : ∃ V ∈ 𝓝 x, vanishingCoverIndex R Λ a V ≤ 1 := by
@@ -154,9 +163,9 @@ private lemma exists_mem_nhds_vanishingCoverIndex_le_one [Finite ι] (ha : ∀ j
   exact cohomologyMap_subtypeVal_apply_eq_zero_of_subset R Λ (hVN.trans (iInter_subset N j))
     (hNa j)
 
-/-- If a nonzero class `x` vanishes on every union `U₁ ∪ ⋯ ∪ Uₙ` of open sets on which the
-positive-degree classes `a₁, …, aₙ` vanish, then the index of the whole space for the family `a` is
-at least `n + 1`. -/
+/-- If a nonzero class {lean}`x` vanishes on every union $`U_1 \cup \cdots \cup U_n` of open sets on
+which the positive-degree classes $`a_1, \ldots, a_n` vanish, then the index of the whole space for
+the family {lean}`a` is at least $`n + 1`. -/
 private lemma natCast_add_one_le_vanishingCoverIndex_univ {n d : ℕ}
     {a : Fin n → Σ p, cohomology R α Λ p} (ha : ∀ i, (a i).1 ≠ 0) {x : cohomology R α Λ d}
     (hx0 : x ≠ 0)
@@ -184,10 +193,11 @@ private lemma natCast_add_one_le_vanishingCoverIndex_univ {n d : ℕ}
   exact hx0 ((cohomologyMap_subtypeVal_univ_apply_eq_zero_iff R Λ).1
     (cohomologyMap_subtypeVal_apply_eq_zero_of_subset R Λ hsub hx'))
 
-/-- **The cup-length bound for flows.** On a nonempty compact space, such as a compact metric
-space, a flow with a continuous function `W` strictly decreasing along every nonconstant orbit has
-at least `cl + 1` rest points, where `cl` is the cup length of the Alexander–Spanier cohomology of
-the space with coefficients in the `R`-algebra `Λ`. No local contractibility is assumed. -/
+/-- *The cup-length bound for flows.* On a nonempty compact space, such as a compact metric space, a
+flow with a continuous function {lean}`W` strictly decreasing along every nonconstant orbit has at
+least $`\mathrm{cl} + 1` rest points, where $`\mathrm{cl}` is the cup length of the
+Alexander–Spanier cohomology of the space with coefficients in the {lean}`R`-algebra {lean}`Λ`. No
+local contractibility is assumed. -/
 theorem cupLength_add_one_le_encard [CompactSpace α] [Nonempty α] (hWc : Continuous W)
     (hW : ∀ x t, 0 < t → ϕ t x ≠ x → W (ϕ t x) < W x) :
     cupLength R α Λ + 1 ≤ {x | ∀ t, ϕ t x = x}.encard := by

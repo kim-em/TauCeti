@@ -9,26 +9,28 @@ public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
 public import TauCeti.AlgebraicTopology.Cellular.Comparison
 public import TauCeti.AlgebraicTopology.Singular.Empty
 
+set_option doc.verso true
+
 /-!
 # Singular Euler--Poincaré for finite CW pairs
 
 The cellular--singular comparison transfers finite generation and Euler--Poincaré from
-cellular chains to relative singular homology. For a finite relative CW complex `(C, D)`
-and a finite-dimensional coefficient module `M` over a division ring `k`, the alternating
-sum of the dimensions of `Hₙ(C, D; M)` is `dim M` times the alternating count of relative
+cellular chains to relative singular homology. For a finite relative CW complex $`(C, D)`
+and a finite-dimensional coefficient module $`M` over a division ring $`k`, the alternating
+sum of the dimensions of $`H_n(C, D; M)` is $`\dim M` times the alternating count of relative
 cells. The singular homology groups are finite-dimensional and vanish in all sufficiently
 large degrees, so the sum has finite support.
 
 Finite generation over a noetherian ring needs only finitely many cells in the degree in
 question, and no dimension bound: sequential colimits of modules are exact, so the comparison
-holds for every CW pair. Vanishing in a degree `n` with no cells works whenever the inclusion of
-the `(n + 1)`-skeleton induces an isomorphism on `Hₙ` (in particular for every finite-dimensional
+holds for every CW pair. Vanishing in a degree $`n` with no cells works whenever the inclusion of
+the $`(n + 1)`-skeleton induces an isomorphism on $`H_n` (in particular for every finite-dimensional
 CW pair, and for every CW pair when sequential colimits are exact in the coefficient category, such
 as modules over any ring), for any coefficient object in an abelian category with coproducts exact
 for the cell sets. The ordinary singular homology statements are obtained from the quotient map for
 the empty subspace, not from a separate comparison.
 
-The source is A. Hatcher, *Algebraic Topology*, Section 2.2, Theorems 2.35 and 2.44.
+The source is A. Hatcher, _Algebraic Topology_, Section 2.2, Theorems 2.35 and 2.44.
 -/
 
 public section
@@ -51,10 +53,10 @@ section Vanishing
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A]
   [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] (R : A)
 
-/-- Relative singular homology of a CW pair vanishes in any degree `n` in which the relative CW
-structure has no cells, provided the `(n + 1)`-skeleton comparison map is an isomorphism on `Hₙ`
-(as holds for every finite-dimensional CW pair and whenever sequential colimits are exact in `A`,
-for instance for modules over any ring). -/
+/-- Relative singular homology of a CW pair vanishes in any degree {lean}`n` in which the relative
+CW structure has no cells, provided the $`(n + 1)`-skeleton comparison map is an isomorphism on
+$`H_n` (as holds for every finite-dimensional CW pair and whenever sequential colimits are exact in
+{lean}`A`, for instance for modules over any ring). -/
 theorem isZero_singularHomology_complexBasePair_of_isEmpty_cell (n : ℕ)
     [IsIso ((skeletonBasePair C (n + 1)).singularHomologyMap
       (skeletonBasePairToComplex C (n + 1)) R n)]
@@ -88,9 +90,9 @@ theorem finite_singularHomology_complexBasePair [IsNoetherianRing k] [Module.Fin
   Module.Finite.equiv (cellularSingularHomologyIso C M n).toLinearEquiv
 
 /-- The truncated singular Euler--Poincaré formula, over a ring with rank--nullity and the strong
-rank condition, such as a division ring or `ℤ`, for finitely generated coefficients. Only the cells
-through degree `n` need be finite; absence of `(n + 1)`-cells makes the truncated alternating sums
-agree. -/
+rank condition, such as a division ring or $`\mathbb{Z}`, for finitely generated coefficients. Only
+the cells through degree {lean}`n` need be finite; absence of $`(n + 1)`-cells makes the truncated
+alternating sums agree. -/
 theorem sum_range_finrank_singularHomology_complexBasePair [StrongRankCondition k]
     [HasRankNullity.{w} k] [Module.Finite k M] {n : ℕ}
     (hfinite : ∀ i ≤ n, Finite (cell C i)) (hn : IsEmpty (cell C (n + 1))) :
@@ -106,7 +108,7 @@ section DivisionRing
 
 variable {k : Type w} [DivisionRing k] (M : ModuleCat.{w} k) [Module.Finite k M]
 
-/-- **Euler--Poincaré for relative singular homology.** For a finite relative CW complex,
+/-- *Euler--Poincaré for relative singular homology.* For a finite relative CW complex,
 the alternating sum of the dimensions of relative singular homology is the coefficient
 dimension times the alternating count of relative cells. Both sums have finite support. -/
 theorem finsum_finrank_singularHomology_complexBasePair [RelCWComplex.Finite C] :
@@ -124,10 +126,10 @@ section Absolute
 
 variable {X : Type w} [TopologicalSpace X] [T2Space X] (C : Set X) [CWComplex C]
 
-/-- Ordinary singular homology of a CW complex vanishes in any degree `n` in which it has no cells,
-provided the `(n + 1)`-skeleton comparison map is an isomorphism on `Hₙ` (as holds for every
-finite-dimensional CW complex and whenever sequential colimits are exact in `A`, for instance for
-modules over any ring). -/
+/-- Ordinary singular homology of a CW complex vanishes in any degree {lean}`n` in which it has no
+cells, provided the $`(n + 1)`-skeleton comparison map is an isomorphism on $`H_n` (as holds for
+every finite-dimensional CW complex and whenever sequential colimits are exact in {lean}`A`, for
+instance for modules over any ring). -/
 theorem isZero_singularHomology_of_isEmpty_cell {A : Type u}
     [Category.{v} A] [HasCoproducts.{w} A] [Abelian A]
     [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] (R : A) (n : ℕ)
@@ -166,7 +168,7 @@ end Ring
 
 variable {k : Type w} [DivisionRing k] (M : ModuleCat.{w} k) [Module.Finite k M]
 
-/-- **Euler--Poincaré for ordinary singular homology.** For a finite CW complex with
+/-- *Euler--Poincaré for ordinary singular homology.* For a finite CW complex with
 finite-dimensional coefficients over a division ring, the alternating homology dimensions
 equal the coefficient dimension times the alternating cell count. -/
 theorem finsum_finrank_singularHomology_of_finite_cwComplex [RelCWComplex.Finite C] :

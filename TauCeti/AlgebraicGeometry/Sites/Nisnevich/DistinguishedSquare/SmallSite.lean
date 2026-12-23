@@ -9,37 +9,44 @@ public import Mathlib.CategoryTheory.Sites.MayerVietorisSquare
 public import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Nisnevich.Affine
 public import TauCeti.AlgebraicGeometry.Sites.Nisnevich.DistinguishedSquare.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary distinguished squares on the small Nisnevich site
 
-Let `W` be an étale `X`-scheme and `Q` an elementary distinguished square over `W`, with
-`j : U ⟶ W` and `p : V ⟶ W`. The schemes `U`, `V` and `U ×_W V` are étale over `X`, so the square
-is a square in the small étale site `X.Etale`
-(`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.etaleSquare`). Every sheaf of sets
-on the small Nisnevich site sends it to a pullback square: as on the big site
-(`ElementaryDistinguishedSquare.isPullback_of_isSheaf`), this is the sheaf condition for the
-covering `{j, p}` of `W`, and compatibility of a section over `V` with itself is checked on the
-covering of `V ×_W V` by the diagonal and its part over `U`. Since the base change
-`U ×_W V ⟶ V` of `j` is a monomorphism, the square is a Mayer–Vietoris square for the small
-Nisnevich topology (`ElementaryDistinguishedSquare.mayerVietorisSquare`; Morel–Voevodsky, §3.1,
-Lemma 1.6), so Mathlib's `GrothendieckTopology.MayerVietorisSquare` gives every abelian sheaf on
-the small Nisnevich site a long exact Mayer–Vietoris sequence.
+Let $`W` be an étale $`X`-scheme and $`Q` an elementary distinguished square over $`W`, with
+$`j : U \longrightarrow W` and $`p : V \longrightarrow W`. The schemes $`U`, $`V` and
+$`U \times_W V` are étale over $`X`, so the square is a square in the small étale site
+{name}`AlgebraicGeometry.Scheme.Etale` of $`X`
+({forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.etaleSquare`). Every sheaf
+of sets on the small Nisnevich site sends it to a pullback square: as on the big site
+({name (full := TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isPullback_of_isSheaf)}`ElementaryDistinguishedSquare.isPullback_of_isSheaf`),
+this is the sheaf condition for the covering $`\{j, p\}` of $`W`, and compatibility of a section
+over $`V` with itself is checked on the covering of $`V \times_W V` by the diagonal and its part
+over $`U`. Since the base change $`U \times_W V \longrightarrow V` of $`j` is a monomorphism, the
+square is a Mayer–Vietoris square for the small Nisnevich topology
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.mayerVietorisSquare)}`ElementaryDistinguishedSquare.mayerVietorisSquare`;
+Morel–Voevodsky, §3.1, Lemma 1.6), so Mathlib's
+{name (full := CategoryTheory.GrothendieckTopology.MayerVietorisSquare)}`GrothendieckTopology.MayerVietorisSquare`
+gives every abelian sheaf on the small Nisnevich site a long exact Mayer–Vietoris sequence.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.etaleSquare`: the square
-  `U ×_W V ⟶ U, V ⟶ W` in `X.Etale`.
-* `ElementaryDistinguishedSquare.ofArrows_mem_smallNisnevichTopology`: `{j, p}` covers `W` in the
-  small Nisnevich topology.
-* `TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isPullback_of_isSheaf_small`:
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.etaleSquare`: the square
+  $`U \times_W V \longrightarrow U, V \longrightarrow W` in {name}`AlgebraicGeometry.Scheme.Etale`
+  of $`X`.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.ofArrows_mem_smallNisnevichTopology)}`ElementaryDistinguishedSquare.ofArrows_mem_smallNisnevichTopology`:
+  $`\{j, p\}` covers $`W` in the small Nisnevich topology.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.isPullback_of_isSheaf_small`:
   a small Nisnevich sheaf of sets sends the square to a pullback square.
-* `TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.mayerVietorisSquare`: the square
-  as a Mayer–Vietoris square of the small Nisnevich site.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ElementaryDistinguishedSquare.mayerVietorisSquare`: the
+  square as a Mayer–Vietoris square of the small Nisnevich site.
 
 ## References
 
-* F. Morel and V. Voevodsky, *𝔸¹-homotopy theory of schemes*, Publ. Math. IHÉS 90 (1999),
+* F. Morel and V. Voevodsky, _𝔸¹-homotopy theory of schemes_, Publ. Math. IHÉS 90 (1999),
   §3.1, Proposition 1.4 and Lemma 1.6.
 -/
 
@@ -57,36 +64,36 @@ namespace ElementaryDistinguishedSquare
 variable {X : AlgebraicGeometry.Scheme.{u}} {W : X.Etale}
   (Q : ElementaryDistinguishedSquare W.left)
 
-/-- The open part `U` of an elementary distinguished square over an étale `X`-scheme `W`, as an
-étale `X`-scheme. -/
+/-- The open part {name}`U` of an elementary distinguished square over an étale {lean}`X`-scheme
+{lean}`W`, as an étale {lean}`X`-scheme. -/
 noncomputable abbrev etaleU : X.Etale :=
   AlgebraicGeometry.Scheme.Etale.mk (Q.j ≫ W.hom)
 
-/-- The étale neighbourhood `V` of an elementary distinguished square over an étale `X`-scheme
-`W`, as an étale `X`-scheme. -/
+/-- The étale neighbourhood {name}`V` of an elementary distinguished square over an étale
+{lean}`X`-scheme {lean}`W`, as an étale {lean}`X`-scheme. -/
 noncomputable abbrev etaleV : X.Etale :=
   AlgebraicGeometry.Scheme.Etale.mk (Q.p ≫ W.hom)
 
-/-- The fibre product `U ×_W V` of an elementary distinguished square over an étale `X`-scheme
-`W`, as an étale `X`-scheme. -/
+/-- The fibre product $`U \times_W V` of an elementary distinguished square over an étale
+{lean}`X`-scheme {lean}`W`, as an étale {lean}`X`-scheme. -/
 noncomputable abbrev etaleUV : X.Etale :=
   AlgebraicGeometry.Scheme.Etale.mk (Limits.pullback.snd Q.j Q.p ≫ Q.p ≫ W.hom)
 
-/-- The open immersion `j : U ⟶ W`, as a morphism of the small étale site. -/
+/-- The open immersion $`j : U \longrightarrow W`, as a morphism of the small étale site. -/
 noncomputable abbrev etaleJ : Q.etaleU ⟶ W :=
   MorphismProperty.Over.homMk Q.j
 
-/-- The étale morphism `p : V ⟶ W`, as a morphism of the small étale site. -/
+/-- The étale morphism $`p : V \longrightarrow W`, as a morphism of the small étale site. -/
 noncomputable abbrev etaleP : Q.etaleV ⟶ W :=
   MorphismProperty.Over.homMk Q.p
 
-/-- The projection `U ×_W V ⟶ U`, as a morphism of the small étale site. -/
+/-- The projection $`U \times_W V \longrightarrow U`, as a morphism of the small étale site. -/
 noncomputable abbrev etaleFst : Q.etaleUV ⟶ Q.etaleU :=
   MorphismProperty.Over.homMk (Limits.pullback.fst Q.j Q.p)
     -- The structure morphisms of `Etale.mk` objects are their defining composites.
     (show _ ≫ Q.j ≫ W.hom = _ ≫ Q.p ≫ W.hom from Limits.pullback.condition_assoc _)
 
-/-- The projection `U ×_W V ⟶ V`, as a morphism of the small étale site. -/
+/-- The projection $`U \times_W V \longrightarrow V`, as a morphism of the small étale site. -/
 noncomputable abbrev etaleSnd : Q.etaleUV ⟶ Q.etaleV :=
   MorphismProperty.Over.homMk (Limits.pullback.snd Q.j Q.p)
 
@@ -98,8 +105,8 @@ noncomputable abbrev etaleSnd : Q.etaleUV ⟶ Q.etaleV :=
 @[simp] lemma etaleFst_left : Q.etaleFst.left = Limits.pullback.fst Q.j Q.p := (rfl)
 @[simp] lemma etaleSnd_left : Q.etaleSnd.left = Limits.pullback.snd Q.j Q.p := (rfl)
 
-/-- The square `U ×_W V ⟶ U, V ⟶ W` of an elementary distinguished square over `W`, in the small
-étale site of `X`. -/
+/-- The square $`U \times_W V \longrightarrow U, V \longrightarrow W` of an elementary distinguished
+square over {lean}`W`, in the small étale site of {lean}`X`. -/
 @[expose, simps]
 noncomputable def etaleSquare : Square X.Etale where
   f₁₂ := Q.etaleFst
@@ -117,13 +124,13 @@ instance mono_etaleSnd : Mono Q.etaleSnd where
 instance mono_etaleSquare_f₁₃ : Mono Q.etaleSquare.f₁₃ :=
   Q.mono_etaleSnd
 
-/-- The morphisms `j` and `p` in the small étale site, indexed by `Bool`
-(`true ↦ j`, `false ↦ p`). -/
+/-- The morphisms {name}`j` and {name}`p` in the small étale site, indexed by {name}`Bool`
+($`\operatorname{true} \mapsto j`, $`\operatorname{false} \mapsto p`). -/
 noncomputable abbrev etaleArrows :
     ∀ b : Bool, (Bool.rec Q.etaleV Q.etaleU b : X.Etale) ⟶ W :=
   Bool.rec (motive := fun b ↦ (Bool.rec Q.etaleV Q.etaleU b : X.Etale) ⟶ W) Q.etaleP Q.etaleJ
 
-/-- `{j, p}` covers `W` in the small Nisnevich topology. -/
+/-- $`\{j, p\}` covers {lean}`W` in the small Nisnevich topology. -/
 theorem ofArrows_mem_smallNisnevichTopology :
     Sieve.ofArrows _ Q.etaleArrows ∈ X.smallNisnevichTopology W := by
   rw [AlgebraicGeometry.Scheme.ofArrows_mem_smallNisnevichTopology_iff]
@@ -133,19 +140,20 @@ theorem ofArrows_mem_smallNisnevichTopology :
   · exact ⟨false, x, hx, hiso⟩
   · exact ⟨true, x, hx, hiso⟩
 
-/-- For a morphism `g : T ⟶ V ×_W V` from an étale `X`-scheme, the pullback along `g` of the
-diagonal (`true`) or of the part of `V ×_W V` over `U` (`false`), as an étale `X`-scheme. -/
+/-- For a morphism $`g : T \longrightarrow V \times_W V` from an étale {lean}`X`-scheme, the
+pullback along {lean}`g` of the diagonal ({name}`true`) or of the part of $`V \times_W V` over
+{name}`U` ({name}`false`), as an étale {lean}`X`-scheme. -/
 private noncomputable abbrev diagonalCoverObj {T : X.Etale}
     (g : T.left ⟶ Limits.pullback Q.p Q.p) (c : Bool) : X.Etale :=
   AlgebraicGeometry.Scheme.Etale.mk (Limits.pullback.fst g (Q.diagonalArrows c) ≫ T.hom)
 
-/-- The open immersion of `diagonalCoverObj g c` into `T`. -/
+/-- The open immersion of {lean}`Q.diagonalCoverObj g c` into {lean}`T`. -/
 private noncomputable abbrev diagonalCoverHom {T : X.Etale}
     (g : T.left ⟶ Limits.pullback Q.p Q.p) (c : Bool) : Q.diagonalCoverObj g c ⟶ T :=
   MorphismProperty.Over.homMk (Limits.pullback.fst g (Q.diagonalArrows c))
 
-/-- The pullbacks along `g : T ⟶ V ×_W V` of the diagonal and of the part over `U` cover `T` in
-the small Nisnevich topology. -/
+/-- The pullbacks along $`g : T \longrightarrow V \times_W V` of the diagonal and of the part over
+{name}`U` cover {lean}`T` in the small Nisnevich topology. -/
 private theorem ofArrows_diagonalCoverHom_mem {T : X.Etale} (g : T.left ⟶ Limits.pullback Q.p Q.p) :
     Sieve.ofArrows _ (Q.diagonalCoverHom g) ∈ X.smallNisnevichTopology T := by
   rw [AlgebraicGeometry.Scheme.ofArrows_mem_smallNisnevichTopology_iff]
@@ -153,8 +161,9 @@ private theorem ofArrows_diagonalCoverHom_mem {T : X.Etale} (g : T.left ⟶ Limi
 
 variable {F : X.Etaleᵒᵖ ⥤ Type v}
 
-/-- If a section `a` over `U` and a section `b` over `V` agree on `U ×_W V`, then their pullbacks
-along morphisms `T ⟶ U` and `T ⟶ V` that agree over `W` are equal. -/
+/-- If a section {lean}`a` over {name}`U` and a section {lean}`b` over {name}`V` agree on
+$`U \times_W V`, then their pullbacks along morphisms $`T \longrightarrow U` and
+$`T \longrightarrow V` that agree over {lean}`W` are equal. -/
 theorem map_eq_map_of_comp_eq {a : F.obj (op Q.etaleU)} {b : F.obj (op Q.etaleV)}
     (hab : F.map Q.etaleFst.op a = F.map Q.etaleSnd.op b) {T : X.Etale} (gu : T ⟶ Q.etaleU)
     (gv : T ⟶ Q.etaleV) (h : gu ≫ Q.etaleJ = gv ≫ Q.etaleP) :
@@ -172,7 +181,7 @@ theorem map_eq_map_of_comp_eq {a : F.obj (op Q.etaleU)} {b : F.obj (op Q.etaleV)
 variable (hF : Presieve.IsSheaf X.smallNisnevichTopology F)
 include hF
 
-/-- A sheaf on the small Nisnevich site is separated for the covering `{j, p}`. -/
+/-- A sheaf on the small Nisnevich site is separated for the covering $`\{j, p\}`. -/
 theorem ext_of_isSheaf_small {s t : F.obj (op W)}
     (hj : F.map Q.etaleJ.op s = F.map Q.etaleJ.op t)
     (hp : F.map Q.etaleP.op s = F.map Q.etaleP.op t) : s = t := by
@@ -183,8 +192,9 @@ theorem ext_of_isSheaf_small {s t : F.obj (op W)}
   · exact hp
   · exact hj
 
-/-- A section `b` over `V` of a sheaf on the small Nisnevich site that agrees on `U ×_W V` with a
-section over `U` has equal pullbacks along any two morphisms `T ⟶ V` that agree over `W`. -/
+/-- A section {lean}`b` over {name}`V` of a sheaf on the small Nisnevich site that agrees on
+$`U \times_W V` with a section over {name}`U` has equal pullbacks along any two morphisms
+$`T \longrightarrow V` that agree over {lean}`W`. -/
 private theorem map_eq_map_of_isSheaf_small {a : F.obj (op Q.etaleU)} {b : F.obj (op Q.etaleV)}
     (hab : F.map Q.etaleFst.op a = F.map Q.etaleSnd.op b) {T : X.Etale} (b₁ b₂ : T ⟶ Q.etaleV)
     (h : b₁ ≫ Q.etaleP = b₂ ≫ Q.etaleP) : F.map b₁.op b = F.map b₂.op b := by
@@ -232,10 +242,10 @@ private theorem map_eq_map_of_isSheaf_small {a : F.obj (op Q.etaleU)} {b : F.obj
             (hg true (Limits.pullback.lift_snd _ _ hw)).symm))
     rw [this]
 
-/-- **Small Nisnevich sheaves on elementary distinguished squares** (Morel–Voevodsky, §3.1,
-the only-if direction of Proposition 1.4): a sheaf of sets on the small Nisnevich site of `X`
-sends an elementary distinguished square over an étale `X`-scheme `W` to a pullback square, so
-`F(W) → F(U) ×_{F(U ×_W V)} F(V)` is bijective. -/
+/-- *Small Nisnevich sheaves on elementary distinguished squares* (Morel–Voevodsky, §3.1, the
+only-if direction of Proposition 1.4): a sheaf of sets on the small Nisnevich site of {lean}`X`
+sends an elementary distinguished square over an étale {lean}`X`-scheme {lean}`W` to a pullback
+square, so $`F(W) \to F(U) \times_{F(U \times_W V)} F(V)` is bijective. -/
 theorem isPullback_of_isSheaf_small :
     IsPullback (F.map Q.etaleJ.op) (F.map Q.etaleP.op) (F.map Q.etaleFst.op)
       (F.map Q.etaleSnd.op) := by
@@ -259,10 +269,11 @@ theorem isPullback_of_isSheaf_small :
     exact ⟨t, ht true, ht false⟩
 
 omit hF in
-/-- **Elementary distinguished squares are Mayer–Vietoris squares** of the small Nisnevich site
-(Morel–Voevodsky, §3.1, Lemma 1.6): the square `U ×_W V ⟶ U, V ⟶ W` becomes a pushout square in
-sheaves of sets, so every abelian sheaf on the small Nisnevich site has a long exact
-Mayer–Vietoris sequence for it. -/
+/-- *Elementary distinguished squares are Mayer–Vietoris squares* of the small Nisnevich site
+(Morel–Voevodsky, §3.1, Lemma 1.6): the square
+$`U \times_W V \longrightarrow U, V \longrightarrow W` becomes a pushout square in sheaves of sets,
+so every abelian sheaf on the small Nisnevich site has a long exact Mayer–Vietoris sequence for it.
+-/
 @[expose, simps! toSquare]
 noncomputable def mayerVietorisSquare : X.smallNisnevichTopology.MayerVietorisSquare :=
   -- `(Q.etaleSquare.op.map F.obj).IsPullback` unfolds, through the projections of

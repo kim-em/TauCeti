@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.InternalHom.Evaluation
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.InternalHom
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.FunctorOfPoints
 
+set_option doc.verso true
+
 /-!
 # Pullback of points of the internal-Hom bundle
 

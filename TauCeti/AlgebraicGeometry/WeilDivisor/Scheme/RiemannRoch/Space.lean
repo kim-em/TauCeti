@@ -13,54 +13,67 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Germ
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Picard
 public import TauCeti.Topology.KrullDimension.Basic
 import TauCeti.AlgebraicGeometry.Modules.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann–Roch spaces on a proper curve
 
-For a Weil divisor `D` on an integral scheme whose codimension-one local rings are discrete
-valuation rings, the global sections of the sheaf `𝒪_X(D)` form the Riemann–Roch space
+For a Weil divisor $`D` on an integral scheme whose codimension-one local rings are discrete
+valuation rings, the global sections of the sheaf $`\mathcal{O}_X(D)` form the Riemann–Roch space
 
-`L(D) = {f ∈ K(X) | f = 0 or ord_y f ≥ -D(y) for every codimension-one point y}`.
+$`L(D) = \{f \in K(X) \mid f = 0 \text{ or } \operatorname{ord}_y(f) \ge -D(y) \text{ for every codimension-one point } y\}`.
 
-This file proves that `L(D)` is finite-dimensional over `k` when `X` is a proper curve over a
-field `k`, and deduces that `H⁰(X, L)` is finite-dimensional for every line bundle `L` on such a
-curve. This is the degree-zero half of the finiteness needed to read `dim H⁰ - dim H¹` as the
+This file proves that $`L(D)` is finite-dimensional over $`k` when $`X` is a proper curve over a
+field $`k`, and deduces that $`H^0(X, L)` is finite-dimensional for every line bundle $`L` on such a
+curve. This is the degree-zero half of the finiteness needed to read $`\dim H^0 - \dim H^1` as the
 Euler characteristic of a line bundle on a proper curve.
 
-It also records what makes `L(D)` worth measuring: `L(D)` is nonzero exactly when the complete
-linear system `|D|` of `TauCeti.AlgebraicGeometry.WeilDivisor.LinearSystem.Basic` is nonempty,
-since a nonzero `f ∈ L(D)` is the same thing as an effective divisor `D + div f` in the class of
-`D`. This part needs no properness and no curve hypothesis.
+It also records what makes $`L(D)` worth measuring: $`L(D)` is nonzero exactly when the complete
+linear system $`|D|` of {module}`TauCeti.AlgebraicGeometry.WeilDivisor.LinearSystem.Basic` is
+nonempty, since a nonzero $`f \in L(D)` is the same thing as an effective divisor
+$`D + \operatorname{div}(f)` in the class of $`D`. This part needs no properness and no curve
+hypothesis.
 
-The argument is the classical one. Adding a codimension-one point `y` to `D` enlarges `L(D)` by at
-most a copy of the residue field `κ(y)`: if `g` has order `D(y) + 1` at `y`, then `f ↦ g f`
-sends `L(D + y)` into the local ring at `y`, and composing with the residue map gives a linear
-map `L(D + y) ⟶ κ(y)` whose kernel is exactly `L(D)`. Starting from `L(0) = Γ(X, 𝒪_X)`, every
-`L(D)` is reached by adding and removing points one at a time.
+The argument is the classical one. Adding a codimension-one point $`y` to $`D` enlarges $`L(D)` by
+at most a copy of the residue field $`\kappa(y)`: if $`g` has order $`D(y) + 1` at $`y`, then
+$`f \mapsto g f` sends $`L(D + y)` into the local ring at $`y`, and composing with the residue map
+gives a linear map $`L(D + y) \longrightarrow \kappa(y)` whose kernel is exactly $`L(D)`. Starting
+from $`L(0) = \Gamma(X, \mathcal{O}_X)`, every $`L(D)` is reached by adding and removing points one
+at a time.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.residueMap` and `SchemeWeilDivisor.residueMap_eq_zero_iff`: the residue
-  linear map from `L(D + y)` to `κ(y)` and the characterization of its kernel as `L(D)`;
-* `SchemeWeilDivisor.fg_sections_add_ofPoint`: if `L(D)` is finitely generated over `Γ(X, ⊤)` and
-  `κ(y)` is finite over `Γ(X, ⊤)`, then `L(D + y)` is finitely generated;
-* `SchemeWeilDivisor.fg_sections_of_le`: over a Noetherian ring of global functions, `L(D)` is
-  finitely generated as soon as `L(E)` is for some `E ≥ D`;
-* `SchemeWeilDivisor.fg_sections_top`: on a curve whose ring of global functions is Noetherian and
-  whose residue fields at codimension-one points are finite over it, every `L(D)` is finitely
-  generated;
-* `SchemeWeilDivisor.finiteDimensional_globalSections_sheaf` and
-  `SchemeWeilDivisor.finiteDimensional_cohomology_zero_sheaf`: on a proper curve over a field `k`,
-  `Γ(X, 𝒪_X(D)) = H⁰(X, 𝒪_X(D))` is finite-dimensional over `k`;
-* `InvertibleSheaf.finiteDimensional_cohomology_zero`: on a proper curve over `k`, `H⁰(X, L)` is
-  finite-dimensional for every line bundle `L`;
-* `SchemeWeilDivisor.nonempty_completeLinearSystem_iff_nontrivial_globalSections_sheaf`: the
-  complete linear system of `D` is nonempty exactly when `Γ(X, 𝒪_X(D))` is nonzero.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.residueMap)}`SchemeWeilDivisor.residueMap`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.residueMap_eq_zero_iff)}`SchemeWeilDivisor.residueMap_eq_zero_iff`:
+  the residue linear map from $`L(D + y)` to $`\kappa(y)` and the characterization of its kernel as
+  $`L(D)`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.fg_sections_add_ofPoint)}`SchemeWeilDivisor.fg_sections_add_ofPoint`:
+  if $`L(D)` is finitely generated over $`\Gamma(X, \top)` and $`\kappa(y)` is finite over
+  $`\Gamma(X, \top)`, then $`L(D + y)` is finitely generated;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.fg_sections_of_le)}`SchemeWeilDivisor.fg_sections_of_le`:
+  over a Noetherian ring of global functions, $`L(D)` is finitely generated as soon as $`L(E)` is
+  for some $`E \ge D`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.fg_sections_top)}`SchemeWeilDivisor.fg_sections_top`:
+  on a curve whose ring of global functions is Noetherian and whose residue fields at
+  codimension-one points are finite over it, every $`L(D)` is finitely generated;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finiteDimensional_globalSections_sheaf)}`SchemeWeilDivisor.finiteDimensional_globalSections_sheaf`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finiteDimensional_cohomology_zero_sheaf)}`SchemeWeilDivisor.finiteDimensional_cohomology_zero_sheaf`:
+  on a proper curve over a field $`k`, $`\Gamma(X, \mathcal{O}_X(D)) = H^0(X, \mathcal{O}_X(D))` is
+  finite-dimensional over $`k`;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.finiteDimensional_cohomology_zero)}`InvertibleSheaf.finiteDimensional_cohomology_zero`:
+  on a proper curve over $`k`, $`H^0(X, L)` is finite-dimensional for every line bundle $`L`;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_completeLinearSystem_iff_nontrivial_globalSections_sheaf)}`SchemeWeilDivisor.nonempty_completeLinearSystem_iff_nontrivial_globalSections_sheaf`:
+  the complete linear system of $`D` is nonempty exactly when $`\Gamma(X, \mathcal{O}_X(D))` is
+  nonzero.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Lemma IV.1.2 and Theorem III.5.2(a).
-* W. Fulton, *Algebraic Curves*, Chapter 8, Proposition 2.
+* R. Hartshorne, _Algebraic Geometry_, Lemma IV.1.2 and Theorem III.5.2(a).
+* W. Fulton, _Algebraic Curves_, Chapter 8, Proposition 2.
 -/
 
 public section
@@ -84,8 +97,8 @@ section Step
 
 variable {D : SchemeWeilDivisor X} {y : CodimensionOnePoint X}
 
-/-- The global-section form of `exists_algebraMap_eq_mul` for a rational function `g` of order
-`D(y) + 1` at `y`. -/
+/-- The global-section form of {name}`exists_algebraMap_eq_mul` for a rational function {lean}`g` of
+order $`D(y) + 1` at {lean}`y`. -/
 private lemma exists_algebraMap_eq_mul_top {g : X.functionField}
     (hg : X.ord g y = WeilDivisor.coeff D y + 1) {s : Γ(Scheme.rationalFunctions X, ⊤)}
     (hs : s ∈ sections (D + WeilDivisor.ofPoint y) ⊤) :
@@ -95,8 +108,9 @@ private lemma exists_algebraMap_eq_mul_top {g : X.functionField}
     (by rw [WeilDivisor.coeff_add, WeilDivisor.coeff_ofPoint_self, hg]) trivial hs
 
 variable (D y) in
-/-- The residue at `y` of `g s`, for a global section `s` of `𝒪_X(D + y)` and a rational function
-`g` of order `D(y) + 1` at `y`, as a `Γ(X, ⊤)`-linear map to `κ(y)`. -/
+/-- The residue at {lean}`y` of $`g s`, for a global section $`s` of $`\mathcal{O}_X(D + y)` and a
+rational function {lean}`g` of order $`D(y) + 1` at {lean}`y`, as a $`\Gamma(X, \top)`-linear map to
+$`\kappa(y)`. -/
 def residueMap {g : X.functionField}
     (hg : X.ord g y = WeilDivisor.coeff D y + 1) :
     letI := (X.Γevaluation y).hom.toAlgebra
@@ -128,7 +142,7 @@ def residueMap {g : X.functionField}
       -- `X.Γevaluation y` is by definition the germ at `y` followed by the residue map.
       rfl }
 
-/-- The residue map takes the residue of any stalk element representing `g` times the given
+/-- The residue map takes the residue of any stalk element representing {lean}`g` times the given
 global rational section. This equation is independent of the choice of that representative. -/
 lemma residueMap_eq_residue {g : X.functionField}
     (hg : X.ord g y = WeilDivisor.coeff D y + 1)
@@ -139,9 +153,9 @@ lemma residueMap_eq_residue {g : X.functionField}
   exact congrArg (X.residue y) (IsFractionRing.injective _ X.functionField
     ((exists_algebraMap_eq_mul_top hg s.property).choose_spec.trans hr.symm))
 
-/-- For a nonzero rational function `g` of order `D(y) + 1` at `y`, the kernel of
-`residueMap D y hg` consists exactly of the sections of `𝒪_X(D)` inside the sections of
-`𝒪_X(D + y)`. -/
+/-- For a nonzero rational function {lean}`g` of order $`D(y) + 1` at {lean}`y`, the kernel of
+{lean}`residueMap D y hg` consists exactly of the sections of $`\mathcal{O}_X(D)` inside the
+sections of $`\mathcal{O}_X(D + y)`. -/
 @[simp]
 lemma residueMap_eq_zero_iff {g : X.functionField} (hg0 : g ≠ 0)
     (hg : X.ord g y = WeilDivisor.coeff D y + 1) (s : sections (D + WeilDivisor.ofPoint y) ⊤) :
@@ -159,10 +173,11 @@ lemma residueMap_eq_zero_iff {g : X.functionField} (hg0 : g ≠ 0)
   -- `X.residue y` is by definition the residue map of the local ring `𝒪_{X,y}`.
   exact IsLocalRing.residue_eq_zero_iff _
 
-/-- **Adding a point to a divisor preserves finite generation of global sections.** If the global
-sections of `𝒪_X(D)` are finitely generated over a Noetherian ring `Γ(X, ⊤)`, and the residue
-field at `y` is a finite `Γ(X, ⊤)`-algebra, then the global sections of `𝒪_X(D + y)` are finitely
-generated: they are an extension of a submodule of `κ(y)` by those of `𝒪_X(D)`. -/
+/-- *Adding a point to a divisor preserves finite generation of global sections.* If the global
+sections of $`\mathcal{O}_X(D)` are finitely generated over a Noetherian ring $`\Gamma(X, \top)`,
+and the residue field at {lean}`y` is a finite $`\Gamma(X, \top)`-algebra, then the global sections
+of $`\mathcal{O}_X(D + y)` are finitely generated: they are an extension of a submodule of
+$`\kappa(y)` by those of $`\mathcal{O}_X(D)`. -/
 theorem fg_sections_add_ofPoint [IsNoetherianRing Γ(X, ⊤)] (hy : (X.Γevaluation y).hom.Finite)
     (hD : (sections D ⊤).FG) : (sections (D + WeilDivisor.ofPoint y) ⊤).FG := by
   let := (X.Γevaluation y).hom.toAlgebra
@@ -182,8 +197,8 @@ theorem fg_sections_add_ofPoint [IsNoetherianRing Γ(X, ⊤)] (hy : (X.Γevaluat
 
 end Step
 
-/-- On a scheme of dimension at most one, the global sections of `𝒪_X(0)` are the multiples of the
-constant function `1` by global regular functions. -/
+/-- On a scheme of dimension at most one, the global sections of $`\mathcal{O}_X(0)` are the
+multiples of the constant function $`1` by global regular functions. -/
 private lemma sections_zero_top_eq_span (hX : ∀ y : X, coheight y ≤ 1) :
     sections (0 : SchemeWeilDivisor X) ⊤ =
       Submodule.span Γ(X, ⊤) {(Scheme.rationalFunctionsEquiv ⊤).symm 1} := by
@@ -195,18 +210,19 @@ private lemma sections_zero_top_eq_span (hX : ∀ y : X, coheight y ≤ 1) :
   · rw [Submodule.span_le, Set.singleton_subset_iff]
     exact rationalFunctionsEquiv_symm_mem_sections fun y _ ↦ by simp
 
-/-- Over a Noetherian ring of global functions, the global sections of `𝒪_X(D)` are finitely
-generated as soon as those of `𝒪_X(E)` are for some `E ≥ D`. -/
+/-- Over a Noetherian ring of global functions, the global sections of $`\mathcal{O}_X(D)` are
+finitely generated as soon as those of $`\mathcal{O}_X(E)` are for some $`E \ge D`. -/
 theorem fg_sections_of_le [IsNoetherianRing Γ(X, ⊤)] {D E : SchemeWeilDivisor X} (h : D ≤ E)
     (hE : (sections E ⊤).FG) : (sections D ⊤).FG := by
   have : Module.Finite Γ(X, ⊤) (sections E ⊤) := Module.Finite.iff_fg.mpr hE
   exact isNoetherian_submodule.mp inferInstance _ (sections_mono h ⊤)
 
-/-- **Global sections of `𝒪_X(D)` are finitely generated.** On a locally Noetherian integral scheme
-of dimension at most one whose codimension-one local rings are discrete valuation rings, whose ring
-`Γ(X, ⊤)` of global functions is Noetherian, and whose residue fields at codimension-one points
-are finite `Γ(X, ⊤)`-algebras, the global sections of `𝒪_X(D)` are a finitely generated
-`Γ(X, ⊤)`-module for every Weil divisor `D`. -/
+/-- *Global sections of $`\mathcal{O}_X(D)` are finitely generated.* On a locally Noetherian
+integral scheme of dimension at most one whose codimension-one local rings are discrete valuation
+rings, whose ring $`\Gamma(X, \top)` of global functions is Noetherian, and whose residue fields at
+codimension-one points are finite $`\Gamma(X, \top)`-algebras, the global sections of
+$`\mathcal{O}_X(D)` are a finitely generated $`\Gamma(X, \top)`-module for every Weil divisor
+{lean}`D`. -/
 theorem fg_sections_top [IsNoetherianRing Γ(X, ⊤)] (hX : ∀ y : X, coheight y ≤ 1)
     (hfin : ∀ y : CodimensionOnePoint X, (X.Γevaluation y).hom.Finite)
     (D : SchemeWeilDivisor X) : (sections D ⊤).FG := by
@@ -235,9 +251,10 @@ section Field
 
 variable (k : Type u) [Field k] [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
 
-/-- **Riemann–Roch spaces are finite-dimensional.** On a proper integral curve over a field `k`
-whose codimension-one local rings are discrete valuation rings, the space `Γ(X, 𝒪_X(D))` of global
-sections of the sheaf of a Weil divisor `D` is finite-dimensional over `k`. -/
+/-- *Riemann–Roch spaces are finite-dimensional.* On a proper integral curve over a field {lean}`k`
+whose codimension-one local rings are discrete valuation rings, the space
+$`\Gamma(X, \mathcal{O}_X(D))` of global sections of the sheaf of a Weil divisor {lean}`D` is
+finite-dimensional over {lean}`k`. -/
 theorem finiteDimensional_globalSections_sheaf (hX : ∀ y : X, coheight y ≤ 1)
     (D : SchemeWeilDivisor X) : FiniteDimensional k Γ(sheaf D, ⊤) := by
   let := (Scheme.Modules.baseRingToGlobalSections k X).toAlgebra
@@ -263,8 +280,9 @@ theorem finiteDimensional_globalSections_sheaf (hX : ∀ y : X, coheight y ≤ 1
     (Scheme.Modules.base_smul_globalSections k X (sheaf D) r x).symm
   exact Module.Finite.trans Γ(X, ⊤) _
 
-/-- On a proper integral curve over a field `k` whose codimension-one local rings are discrete
-valuation rings, `H⁰(X, 𝒪_X(D))` is finite-dimensional over `k` for every Weil divisor `D`. -/
+/-- On a proper integral curve over a field {lean}`k` whose codimension-one local rings are discrete
+valuation rings, $`H^0(X, \mathcal{O}_X(D))` is finite-dimensional over {lean}`k` for every Weil
+divisor {lean}`D`. -/
 theorem finiteDimensional_cohomology_zero_sheaf (hX : ∀ y : X, coheight y ≤ 1)
     (D : SchemeWeilDivisor X) : FiniteDimensional k (Scheme.Modules.Cohomology (sheaf D) 0) :=
   have := finiteDimensional_globalSections_sheaf k hX D
@@ -279,10 +297,11 @@ section LinearSystem
 variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
   [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
 
-/-- **The complete linear system of `D` is nonempty exactly when `𝒪_X(D)` has a nonzero global
-section.** On a Noetherian integral scheme whose codimension-one local rings are discrete
-valuation rings, a global section of `𝒪_X(D)` is a rational function `f` with `D + div f ≥ 0`, so
-a nonzero one names an effective divisor linearly equivalent to `D`, and conversely. -/
+/-- *The complete linear system of {lean}`D` is nonempty exactly when $`\mathcal{O}_X(D)` has a
+nonzero global section.* On a Noetherian integral scheme whose codimension-one local rings are
+discrete valuation rings, a global section of $`\mathcal{O}_X(D)` is a rational function $`f` with
+$`D + \operatorname{div}(f) \ge 0`, so a nonzero one names an effective divisor linearly equivalent
+to {lean}`D`, and conversely. -/
 @[simp]
 theorem nonempty_completeLinearSystem_iff_nontrivial_globalSections_sheaf
     (D : SchemeWeilDivisor X) :
@@ -330,10 +349,10 @@ variable {X : Scheme.{u}} [IsIntegral X]
   (k : Type u) [Field k] [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
 
 open Scheme.Modules in
-/-- **`H⁰` of a line bundle on a proper curve is finite-dimensional.** On a proper integral curve
-over a field `k` whose codimension-one local rings are discrete valuation rings, `H⁰(X, L)` is
-finite-dimensional over `k` for every line bundle `L`: `L` is isomorphic to the sheaf `𝒪_X(D)` of a
-Weil divisor. -/
+/-- *$`H^0` of a line bundle on a proper curve is finite-dimensional.* On a proper integral curve
+over a field {lean}`k` whose codimension-one local rings are discrete valuation rings, $`H^0(X, L)`
+is finite-dimensional over {lean}`k` for every line bundle {lean}`L`: {lean}`L` is isomorphic to the
+sheaf $`\mathcal{O}_X(D)` of a Weil divisor. -/
 theorem finiteDimensional_cohomology_zero (hX : ∀ y : X, coheight y ≤ 1) (L : InvertibleSheaf X) :
     FiniteDimensional k (Cohomology L.obj 0) := by
   -- `X` is Noetherian, being proper over a field.

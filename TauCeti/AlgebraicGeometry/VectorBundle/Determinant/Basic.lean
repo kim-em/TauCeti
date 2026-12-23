@@ -7,32 +7,39 @@ module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.ExteriorPower.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.FixedRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a vector bundle of fixed rank
 
-If `E` is a finite locally free sheaf on a scheme `X` of constant rank `r`, its top exterior power
-`det E = ⋀ʳ E` has rank `r.choose r = 1` at every point, so it is an invertible sheaf. This file
-packages the top exterior power as the determinant functor
-`FiniteLocallyFreeSheaf.determinant X r : FixedRank X r ⥤ InvertibleSheaf X`, and computes it in
-the basic cases: the determinant of the free sheaf of rank `r` is the trivial line bundle, the
-determinant of a sheaf of constant rank one is the sheaf itself, and every sheaf of rank zero has
-trivial determinant.
+If $`E` is a finite locally free sheaf on a scheme $`X` of constant rank $`r`, its top exterior
+power $`\det E = \bigwedge^r E` has rank $`\binom{r}{r} = 1` at every point, so it is an invertible
+sheaf. This file packages the top exterior power as the determinant functor
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`FiniteLocallyFreeSheaf.determinant X r`
+from {name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank)}`FixedRank`
+(at $`X` and $`r`) to {name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf)}`InvertibleSheaf`
+(at $`X`), and computes it in the basic cases: the determinant of the free sheaf of rank $`r` is
+the trivial line bundle, the determinant of a sheaf of constant rank one is the sheaf itself, and
+every sheaf of rank zero has trivial determinant.
 
 ## Main declarations
 
-* `FiniteLocallyFreeSheaf.determinant X r`: the determinant `E ↦ ⋀ʳ E` of finite locally free
-  sheaves of constant rank `r`, with values in invertible sheaves;
-* `FiniteLocallyFreeSheaf.determinantFreeIso`: the determinant of the free sheaf of rank `r` is
-  the trivial invertible sheaf;
-* `FiniteLocallyFreeSheaf.determinantOneIso`: on sheaves of constant rank one, the determinant is
-  naturally the sheaf itself, as a finite locally free sheaf;
-* `FiniteLocallyFreeSheaf.determinantZeroIso`: in rank zero, the determinant is naturally the
-  trivial invertible sheaf.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`FiniteLocallyFreeSheaf.determinant X r`:
+  the determinant $`E \mapsto \bigwedge^r E` of finite locally free sheaves of constant rank $`r`,
+  with values in invertible sheaves;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinantFreeIso)}`FiniteLocallyFreeSheaf.determinantFreeIso`:
+  the determinant of the free sheaf of rank $`r` is the trivial invertible sheaf;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinantOneIso)}`FiniteLocallyFreeSheaf.determinantOneIso`:
+  on sheaves of constant rank one, the determinant is naturally the sheaf itself, as a finite
+  locally free sheaf;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinantZeroIso)}`FiniteLocallyFreeSheaf.determinantZeroIso`:
+  in rank zero, the determinant is naturally the trivial invertible sheaf.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 5.16
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 5.16
 -/
 
 public section
@@ -53,9 +60,9 @@ namespace FiniteLocallyFreeSheaf
 
 variable (X : Scheme.{u})
 
-/-- The determinant of finite locally free sheaves of constant rank `r` on `X`: the top exterior
-power `E ↦ ⋀ʳ E` of the underlying `𝒪_X`-modules, which has rank `r.choose r = 1` everywhere and
-so is an invertible sheaf. -/
+/-- The determinant of finite locally free sheaves of constant rank {lean}`r` on {lean}`X`: the top
+exterior power $`E \mapsto \bigwedge^r E` of the underlying $`\mathcal{O}_X`-modules, which has rank
+{lean}`r.choose r = 1` everywhere and so is an invertible sheaf. -/
 def determinant (r : ℕ) : FixedRank X r ⥤ InvertibleSheaf X :=
   (SheafOfModules.isInvertible X).lift
     (FixedRank.toFiniteLocallyFree X r ⋙ (Scheme.Modules.isFiniteLocallyFree X).ι ⋙
@@ -66,15 +73,15 @@ def determinant (r : ℕ) : FixedRank X r ⥤ InvertibleSheaf X :=
 
 variable {X}
 
-/-- The underlying sheaf of the determinant of a sheaf `E` of constant rank `r` is the `r`-th
-exterior power of the underlying `𝒪_X`-module of `E`. -/
+/-- The underlying sheaf of the determinant of a sheaf {lean}`E` of constant rank {lean}`r` is the
+{lean}`r`-th exterior power of the underlying $`\mathcal{O}_X`-module of {lean}`E`. -/
 @[simp]
 theorem determinant_obj_obj {r : ℕ} (E : FixedRank X r) :
     ((determinant X r).obj E).obj = (SheafOfModules.exteriorPower X.sheaf r).obj E.obj.obj :=
   (rfl)
 
-/-- The determinant acts on a morphism of sheaves of constant rank `r` by the `r`-th exterior
-power of the underlying morphism of `𝒪_X`-modules. -/
+/-- The determinant acts on a morphism of sheaves of constant rank {lean}`r` by the {lean}`r`-th
+exterior power of the underlying morphism of $`\mathcal{O}_X`-modules. -/
 @[simp]
 theorem determinant_map_hom {r : ℕ} {E F : FixedRank X r} (φ : E ⟶ F) :
     ((determinant X r).map φ).hom =
@@ -85,8 +92,8 @@ theorem determinant_map_hom {r : ℕ} {E F : FixedRank X r} (φ : E ⟶ F) :
   ((Category.id_comp _).trans (Category.comp_id _)).symm
 
 variable (X) in
-/-- The determinant of the free sheaf of rank `r` is the trivial invertible sheaf: the top
-exterior power of the free sheaf on `Fin r` is free on its single `r`-element subset. -/
+/-- The determinant of the free sheaf of rank {lean}`r` is the trivial invertible sheaf: the top
+exterior power of the free sheaf on {lean}`Fin r` is free on its single {lean}`r`-element subset. -/
 def determinantFreeIso (r : ℕ) :
     (determinant X r).obj (FixedRank.free X r) ≅ InvertibleSheaf.trivial X :=
   -- `Fin r` has exactly one `r`-element subset, so the free sheaf on these subsets is the free
@@ -101,9 +108,11 @@ def determinantFreeIso (r : ℕ) :
       (equivOfSubsingletonOfSubsingleton (fun _ ↦ PUnit.unit) fun _ ↦ h.2.some).toIso ≪≫
     eqToIso (InvertibleSheaf.trivial_obj X).symm)
 
-/-- On underlying sheaves, `determinantFreeIso` is the identification
-`⋀ʳ (free (Fin r)) ≅ free (Set.powersetCard (Fin r) r)` of `exteriorPowerFreeIso`, followed by the
-map of free sheaves collapsing the single `r`-element subset of `Fin r` to a point. -/
+/-- On underlying sheaves, {name}`determinantFreeIso` is the identification
+$`\bigwedge^r \operatorname{free}(\operatorname{Fin}(r)) \cong \operatorname{free}(\operatorname{powersetCard}(\operatorname{Fin}(r), r))`
+of {name}`exteriorPowerFreeIso`, followed by the map of free sheaves collapsing the single
+{lean}`r`-element subset of {lean}`Fin r` to a point.
+-/
 theorem determinantFreeIso_hom_hom (r : ℕ) :
     (determinantFreeIso X r).hom.hom =
       eqToHom (by rw [determinant_obj_obj, FixedRank.free_obj, free_obj]) ≫
@@ -117,7 +126,7 @@ theorem determinantFreeIso_hom_hom (r : ℕ) :
 
 variable (X) in
 /-- The determinant of a finite locally free sheaf of constant rank one is naturally the sheaf
-itself: `⋀¹ E ≅ E`. -/
+itself: $`\bigwedge^1 E \cong E`. -/
 def determinantOneIso :
     determinant X 1 ⋙ InvertibleSheaf.toFiniteLocallyFree X ≅ FixedRank.toFiniteLocallyFree X 1 :=
   NatIso.ofComponents
@@ -128,8 +137,8 @@ def determinantOneIso :
       ext1
       exact (SheafOfModules.exteriorPowerOneIso X.sheaf).hom.naturality f.hom.hom)
 
-/-- On underlying sheaves, the components of `determinantOneIso` are those of
-`SheafOfModules.exteriorPowerOneIso`. -/
+/-- On underlying sheaves, the components of {name}`determinantOneIso` are those of
+{name}`SheafOfModules.exteriorPowerOneIso`. -/
 @[simp]
 theorem determinantOneIso_hom_app_hom (E : FixedRank X 1) :
     ((determinantOneIso X).hom.app E).hom =
@@ -138,7 +147,8 @@ theorem determinantOneIso_hom_app_hom (E : FixedRank X 1) :
   (Category.id_comp _).symm
 
 variable (X) in
-/-- In rank zero the determinant is naturally the trivial invertible sheaf: `⋀⁰ E ≅ 𝒪_X`. -/
+/-- In rank zero the determinant is naturally the trivial invertible sheaf:
+$`\bigwedge^0 E \cong \mathcal{O}_X`. -/
 def determinantZeroIso :
     determinant X 0 ≅ (Functor.const _).obj (InvertibleSheaf.trivial X) :=
   NatIso.ofComponents
@@ -153,9 +163,9 @@ def determinantZeroIso :
       exact ((SheafOfModules.exteriorPowerZeroIso X.sheaf).hom.naturality_assoc f.hom.hom _).trans
         (Category.comp_id _).symm)
 
-/-- On underlying sheaves, the components of `determinantZeroIso` are those of
-`SheafOfModules.exteriorPowerZeroIso`, followed by the identification of the structure sheaf with
-the free sheaf on one generator. -/
+/-- On underlying sheaves, the components of {name}`determinantZeroIso` are those of
+{name}`SheafOfModules.exteriorPowerZeroIso`, followed by the identification of the structure sheaf
+with the free sheaf on one generator. -/
 @[simp]
 theorem determinantZeroIso_hom_app_hom (E : FixedRank X 0) :
     ((determinantZeroIso X).hom.app E).hom =

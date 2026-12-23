@@ -7,27 +7,32 @@ module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace
 
+set_option doc.verso true
+
 /-!
 # Global sections of a geometric vector bundle
 
-Sections of the structure morphism `𝕍(E) → X` correspond to global sections of the finite
-locally free sheaf `E`, expressed as maps `𝒪_X → E`. A geometric section is a morphism from
-`Over.mk (𝟙 X)` in `Over X`, so its defining equation is part of its type. The correspondence
-is natural in `E`: a bundle map acts on geometric sections by composition and on sheaf
-sections by its underlying morphism of sheaves.
+Sections of the structure morphism $`\mathbb{V}(E) \to X` correspond to global sections of the
+finite locally free sheaf $`E`, expressed as maps $`\mathcal{O}_X \to E`. A geometric section is a
+morphism from {name}`CategoryTheory.Over.mk` applied to the identity of $`X` in
+{lean}`fun (X : AlgebraicGeometry.Scheme) => CategoryTheory.Over X`, so its defining equation is
+part of its type. The correspondence is natural in $`E`: a bundle map acts on geometric sections by
+composition and on sheaf sections by its underlying morphism of sheaves.
 
-The construction specializes the section-valued universal property of the total space to
-`X → X` and removes the identity pullback using `Scheme.Modules.pullbackId`.
-The forward and inverse formulas identify this normalization explicitly.
+The construction specializes the section-valued universal property of the total space to $`X \to X`
+and removes the identity pullback using
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackId)}`Scheme.Modules.pullbackId`. The forward
+and inverse formulas identify this normalization explicitly.
 
-Here `𝕍(E)` means `Spec_X (Sym E^∨)`, covariantly in the sheaf of sections `E`.
-The references instead write `V(F) = Spec_X (Sym F)`, so this is their `V(E^∨)`;
-its sections are `E^∨∨ ≅ E`.
+Here $`\mathbb{V}(E)` means $`\operatorname{Spec}_X(\operatorname{Sym} E^\vee)`, covariantly in the
+sheaf of sections $`E`. The references instead write
+$`V(F) = \operatorname{Spec}_X(\operatorname{Sym} F)`, so this is their $`V(E^\vee)`; its sections
+are $`E^{\vee\vee} \cong E`.
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.18.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.18.
 -/
 
 public section
@@ -44,8 +49,8 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- Sections of `𝕍(E) → X` are global sections `𝒪_X → E`. A section of the scheme morphism
-is represented by a morphism in `Over X` from the identity of `X`. -/
+/-- Sections of $`\mathbb{V}(E) \to X` are global sections $`\mathcal{O}_X \to E`. A section of the
+scheme morphism is represented by a morphism in {lean}`Over X` from the identity of {lean}`X`. -/
 def totalSpaceSectionEquiv (E : FiniteLocallyFreeSheaf X) :
     (Over.mk (𝟙 X) ⟶
       (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E)) ≃
@@ -54,7 +59,7 @@ def totalSpaceSectionEquiv (E : FiniteLocallyFreeSheaf X) :
     ((Iso.refl (𝟙_ X.Modules)).homCongr ((Scheme.Modules.pullbackId X).app E.obj))
 
 /-- The sheaf section of a geometric section is obtained by identifying the identity
-pullback of `E` with `E`. -/
+pullback of {lean}`E` with {lean}`E`. -/
 theorem totalSpaceSectionEquiv_apply (E : FiniteLocallyFreeSheaf X)
     (s : Over.mk (𝟙 X) ⟶
       (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj E)) :
@@ -64,7 +69,7 @@ theorem totalSpaceSectionEquiv_apply (E : FiniteLocallyFreeSheaf X)
     Iso.refl_inv, Category.id_comp, Iso.app_hom]
 
 /-- A global sheaf section gives a point of the total space after transporting it to the
-identity pullback of `E`. -/
+identity pullback of {lean}`E`. -/
 theorem totalSpaceSectionEquiv_symm_apply (E : FiniteLocallyFreeSheaf X)
     (s : 𝟙_ X.Modules ⟶ E.obj) :
     (totalSpaceSectionEquiv E).symm s =

@@ -7,25 +7,34 @@ module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.Free.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free-bundle maps act on section vectors by matrices
 
-For a finite type `I` and a scheme `q : T ⟶ X` over `X`, a point `t : T ⟶ 𝕍(𝒪_X^I)` over `X`
-of the geometric total space `𝕍(𝒪_X^I) = Spec_X (Sym (𝒪_X^I)^∨)` of the free bundle has a section
-`𝒪_T ⟶ q^* 𝒪_X^I` (`totalSpaceHomEquiv`), and through Mathlib's identification
-`q^* 𝒪_X^I ≅ 𝒪_T^I` (`SheafOfModules.pullbackObjFreeIso`) this section has a coordinate vector
-`I → Γ(T, ⊤)` (`FiniteLocallyFreeSheaf.unitHomFreeEquiv`).
+For a finite type $`I` and a scheme $`q : T \longrightarrow X` over $`X`, a point
+$`t : T \longrightarrow \mathbb{V}(\mathcal{O}_X^I)` over $`X` of the geometric total space
+$`\mathbb{V}(\mathcal{O}_X^I) = \operatorname{Spec}_X(\operatorname{Sym}((\mathcal{O}_X^I)^\vee))`
+of the free bundle has a section $`\mathcal{O}_T \longrightarrow q^* \mathcal{O}_X^I`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceHomEquiv`), and through Mathlib's
+identification $`q^* \mathcal{O}_X^I \cong \mathcal{O}_T^I`
+({name}`SheafOfModules.pullbackObjFreeIso`) this section has a coordinate vector
+$`I \to \Gamma(T, \top)`
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.unitHomFreeEquiv)}`FiniteLocallyFreeSheaf.unitHomFreeEquiv`).
 
-A morphism of free bundles `𝒪_X^I ⟶ 𝒪_X^J` with matrix `A` over `Γ(X, 𝒪_X)`
-(`FiniteLocallyFreeSheaf.freeMatrixHom`) acts on these section vectors over `T` by the matrix
-obtained by pulling back every entry of `A` along `q`
-(`unitHomFreeEquiv_totalSpaceHomEquiv_comp_map`).
+A morphism of free bundles $`\mathcal{O}_X^I \longrightarrow \mathcal{O}_X^J` with matrix $`A` over
+$`\Gamma(X, \mathcal{O}_X)`
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.freeMatrixHom)}`FiniteLocallyFreeSheaf.freeMatrixHom`)
+acts on these section vectors over $`T` by the matrix obtained by pulling back every entry of $`A`
+along $`q`
+({forward (full := TauCeti.AlgebraicGeometry.unitHomFreeEquiv_totalSpaceHomEquiv_comp_map)}`unitHomFreeEquiv_totalSpaceHomEquiv_comp_map`).
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 -/
 
 public section
@@ -42,11 +51,12 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- **Free-bundle maps act on section vectors by matrices.** For a matrix `A` over `Γ(X, 𝒪_X)`
-and a scheme `q : T ⟶ X` over `X`, composing a point of `𝕍(𝒪_X^I)` with the map of total spaces
-induced by the morphism `𝒪_X^I ⟶ 𝒪_X^J` of matrix `A` multiplies the coordinate vector of its
-section of `q^* 𝒪_X^I ≅ 𝒪_T^I` by the matrix obtained by pulling back every entry of `A` along
-`q`. -/
+/-- *Free-bundle maps act on section vectors by matrices.* For a matrix {lean}`A` over
+$`\Gamma(X, \mathcal{O}_X)` and a scheme $`q : T \longrightarrow X` over {lean}`X`, composing a
+point of $`\mathbb{V}(\mathcal{O}_X^I)` with the map of total spaces induced by the morphism
+$`\mathcal{O}_X^I \longrightarrow \mathcal{O}_X^J` of matrix {lean}`A` multiplies the coordinate
+vector of its section of $`q^* \mathcal{O}_X^I \cong \mathcal{O}_T^I` by the matrix obtained by
+pulling back every entry of {lean}`A` along $`q`. -/
 theorem unitHomFreeEquiv_totalSpaceHomEquiv_comp_map {I J : Type u} [Fintype I] [Fintype J]
     (A : Matrix J I Γ(X, ⊤)) (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (free X I))) :

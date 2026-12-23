@@ -8,24 +8,30 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Sum.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.PicZeroQuotient
 
+set_option doc.verso true
+
 /-!
 # Abel-Jacobi sums through the weighted-degree-zero quotient
 
-This file connects two models of `Pic⁰`. The file `WeilDivisor.AbelJacobi.Sum.Basic` defines the
-formal Abel-Jacobi sum of a divisor as an element of the abstract `Pic⁰`, while
-`WeilDivisor.PicZeroQuotient` identifies `Pic⁰` with weighted-degree-zero divisors modulo principal
-divisors of weighted degree zero. Here we record the corresponding quotient representative:
+This file connects two models of $`\operatorname{Pic}^0`. The file
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Sum.Basic` defines the formal Abel-Jacobi
+sum of a divisor as an element of the abstract $`\operatorname{Pic}^0`, while
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.PicZeroQuotient` identifies $`\operatorname{Pic}^0`
+with weighted-degree-zero divisors modulo principal divisors of weighted degree zero. Here we record
+the corresponding quotient representative:
 
-`D ↦ [D - weightedDegree w D • x₀]` in
-`(weighted-degree-zero divisors) / (principal divisors)`.
+$`D \mapsto [D - \operatorname{weightedDegree}(w, D) \cdot x_0]` in
+$`(\text{weighted-degree-zero divisors}) / (\text{principal divisors})`.
 
 Under the quotient equivalence, this representative maps to the Abel-Jacobi divisor class. For point
 divisors this recovers the point Abel-Jacobi class. This is the quotient-level form of the Abel map
-`D ↦ 𝒪_X(D - d·x₀)`, with the ordinary degree formula recovered from the constant-weight-one
-specialization.
+$`D \mapsto \mathcal{O}_X(D - d\cdot x_0)`, with the ordinary degree formula recovered from the
+constant-weight-one specialization.
 
-No external mathematics is vendored; the proofs reuse Tau Ceti's `weightedAbelJacobiDivisorClass`
-and quotient equivalence `weightedDegreeZeroQuotientEquivPicZero`.
+No external mathematics is vendored; the proofs reuse Tau Ceti's
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedAbelJacobiDivisorClass` and
+quotient equivalence
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedDegreeZeroQuotientEquivPicZero`.
 -/
 
 public section
@@ -42,10 +48,10 @@ variable {X G : Type*} [AddCommGroup G] (S : OrderSystem X G)
 
 noncomputable section
 
-/-! ### Weighted quotient representatives -/
+/-! ## Weighted quotient representatives -/
 
 /-- The quotient class of the degree-corrected representative
-`D - weightedDegree(D) • [x₀]`. -/
+$`D - \operatorname{weightedDegree}(D) \cdot [x_0]`. -/
 def weightedAbelJacobiQuotientClass (w : X → ℤ) {x₀ : X} (hx₀ : w x₀ = 1) :
     WeilDivisor X →+ weightedDegreeZeroSubgroup w ⧸ S.principalSubgroupOfWeightedDegreeZero w :=
   (QuotientAddGroup.mk' _).comp (weightedAbelJacobiDegreeZeroDivisor w hx₀)

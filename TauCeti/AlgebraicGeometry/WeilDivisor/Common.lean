@@ -7,13 +7,15 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FixedDegree.Subtraction
 
+set_option doc.verso true
+
 /-!
 # Common parts of fixed-degree effective Weil divisors
 
-This file packages the pointwise minimum of two effective fixed-degree Weil divisors as their
-common effective part.  If `D` and `E` are effective divisors, `D ⊓ E` is the largest divisor
-lying below both.  Removing it from `D` and from `E` gives two residual effective divisors with
-disjoint support.
+This file packages the pointwise minimum of two effective fixed-degree Weil divisors as their common
+effective part. If $`D` and $`E` are effective divisors, $`D \sqcap E` is the largest divisor lying
+below both. Removing it from $`D` and from $`E` gives two residual effective divisors with disjoint
+support.
 
 This file splits unordered effective divisors into their common sub-divisor and the two remaining
 parts, at the level of formal Weil divisors.
@@ -43,7 +45,7 @@ private lemma exists_inf (D : EffectiveDivisorOfDegree X d) (E : EffectiveDiviso
 
 /-- The common effective part of two fixed-degree effective divisors.
 
-Its underlying Weil divisor is the pointwise minimum `D ⊓ E`; its degree index is the actual
+Its underlying Weil divisor is the pointwise minimum $`D \sqcap E`; its degree index is the actual
 degree of that minimum. -/
 def inf (D : EffectiveDivisorOfDegree X d) (E : EffectiveDivisorOfDegree X e) :
     EffectiveDivisorOfDegree X (degree ((D : WeilDivisor X) ⊓ E)).toNat :=
@@ -132,14 +134,16 @@ lemma degree_inf_le_right (D : EffectiveDivisorOfDegree X d) (E : EffectiveDivis
 
 /-- The residual part of the left divisor after removing the common part.
 
-It is the fixed-degree difference `D - (D ⊓ E)`, available since the common part lies below `D`. -/
+It is the fixed-degree difference $`D - (D \sqcap E)`, available since the common part lies below
+{lean}`D`. -/
 def leftResidual (D : EffectiveDivisorOfDegree X d) (E : EffectiveDivisorOfDegree X e) :
     EffectiveDivisorOfDegree X (d - (degree ((D : WeilDivisor X) ⊓ E)).toNat) :=
   subOfLe D (inf D E) (inf_le_left D E)
 
 /-- The residual part of the right divisor after removing the common part.
 
-It is the fixed-degree difference `E - (D ⊓ E)`, available since the common part lies below `E`. -/
+It is the fixed-degree difference $`E - (D \sqcap E)`, available since the common part lies below
+{lean}`E`. -/
 def rightResidual (D : EffectiveDivisorOfDegree X d) (E : EffectiveDivisorOfDegree X e) :
     EffectiveDivisorOfDegree X (e - (degree ((D : WeilDivisor X) ⊓ E)).toNat) :=
   subOfLe E (inf D E) (inf_le_right D E)
@@ -154,7 +158,7 @@ lemma coe_rightResidual (D : EffectiveDivisorOfDegree X d) (E : EffectiveDivisor
     (rightResidual D E : WeilDivisor X) = (E : WeilDivisor X) - inf D E :=
   coe_subOfLe E (inf D E) (inf_le_right D E)
 
-/-- The coefficient of the left residual is `coeff D x - min (coeff D x) (coeff E x)`. -/
+/-- The coefficient of the left residual is {lean}`coeff D x - min (coeff D x) (coeff E x)`. -/
 lemma coeff_leftResidual (D : EffectiveDivisorOfDegree X d)
     (E : EffectiveDivisorOfDegree X e) (x : X) :
     coeff (leftResidual D E : WeilDivisor X) x =
@@ -162,7 +166,7 @@ lemma coeff_leftResidual (D : EffectiveDivisorOfDegree X d)
         (coeff (D : WeilDivisor X) x ⊓ coeff (E : WeilDivisor X) x) := by
   rw [coe_leftResidual, WeilDivisor.coeff_sub, coeff_inf]
 
-/-- The coefficient of the right residual is `coeff E x - min (coeff D x) (coeff E x)`. -/
+/-- The coefficient of the right residual is {lean}`coeff E x - min (coeff D x) (coeff E x)`. -/
 lemma coeff_rightResidual (D : EffectiveDivisorOfDegree X d)
     (E : EffectiveDivisorOfDegree X e) (x : X) :
     coeff (rightResidual D E : WeilDivisor X) x =

@@ -11,48 +11,58 @@ public import TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Biprod
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally free sheaves on a scheme
 
-A sheaf of `𝒪_X`-modules on a scheme `X` is finite locally free if it is locally free and finitely
-presented (`SheafOfModules.isFiniteLocallyFree`). These are the sheaves of sections of algebraic
-vector bundles of finite rank. This file packages them as the full subcategory
-`FiniteLocallyFreeSheaf X` of `X.Modules` and equips it with the structure inherited from
-`X.Modules`:
+A sheaf of $`\mathcal{O}_X`-modules on a scheme $`X` is finite locally free if it is locally free
+and finitely presented ({name}`SheafOfModules.isFiniteLocallyFree`). These are the sheaves of
+sections of algebraic vector bundles of finite rank. This file packages them as the full subcategory
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`FiniteLocallyFreeSheaf X` of
+{forward_lean}`AlgebraicGeometry.Scheme.Modules X` and equips it with the structure inherited from
+{name}`AlgebraicGeometry.Scheme.Modules` of $`X`:
 
 * it is closed under isomorphisms, and its objects are quasi-coherent;
-* it is a symmetric monoidal category, with the tensor product and unit `𝒪_X` of `X.Modules`, and
-  its inclusion into `X.Modules` is braided monoidal;
+* it is a symmetric monoidal category, with the tensor product and unit $`\mathcal{O}_X` of
+  {forward_lean}`AlgebraicGeometry.Scheme.Modules X`, and its inclusion into
+  {name}`AlgebraicGeometry.Scheme.Modules` of $`X` is braided monoidal;
 * it is an additive category: it contains the zero sheaf and is closed under direct sums, so it
-  has finite biproducts, computed in `X.Modules`;
-* it is stable under pullback along an arbitrary morphism of schemes `f : X ⟶ Y`, giving the
-  pullback functor `FiniteLocallyFreeSheaf Y ⥤ FiniteLocallyFreeSheaf X`.
+  has finite biproducts, computed in {name}`AlgebraicGeometry.Scheme.Modules` of $`X`;
+* it is stable under pullback along an arbitrary morphism of schemes $`f : X \longrightarrow Y`,
+  giving the pullback functor
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`CategoryTheory.Functor (FiniteLocallyFreeSheaf Y) (FiniteLocallyFreeSheaf X)`.
 
 Invertible sheaves are finite locally free, and finite locally free sheaves are finitely
 presented; the corresponding inclusions of full subcategories are fully faithful.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree X`: finite local freeness as a property
-  of `𝒪_X`-modules;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf X`: the full subcategory of finite locally
-  free sheaves in `X.Modules`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.free X I`: the free sheaf on a finite type
-  `I`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullback f`: the pullback of finite locally
-  free sheaves along a morphism of schemes `f`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackFreeIso f I`: pullback of a finite
-  free sheaf as a free sheaf on the same basis;
-* `AlgebraicGeometry.Scheme.Modules.isMonoidal_isFiniteLocallyFree`: finite local freeness is a
-  monoidal property of `𝒪_X`-modules;
-* `AlgebraicGeometry.Scheme.Modules.containsZero_isFiniteLocallyFree` and
-  `AlgebraicGeometry.Scheme.Modules.isClosedUnderFiniteProducts_isFiniteLocallyFree`, from which
-  `FiniteLocallyFreeSheaf X` has finite biproducts;
-* `FiniteLocallyFreeSheaf.toFinitelyPresented` and `InvertibleSheaf.toFiniteLocallyFree`: the
-  fully faithful inclusions;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.trivialIsoFree X`: the trivial invertible sheaf is the
-  free sheaf on `PUnit`.
+* {forward_lean}`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree X`: finite local freeness as a
+  property of $`\mathcal{O}_X`-modules;
+* {forward_lean}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf X`: the full subcategory of finite
+  locally free sheaves in {name}`AlgebraicGeometry.Scheme.Modules` of $`X`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.free` applied to $`X` and $`I`: the
+  free sheaf on a finite type $`I`;
+* {forward_lean}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullback f`: the pullback of
+  finite locally free sheaves along a morphism of schemes $`f`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackFreeIso` applied to $`f` and
+  $`I`: pullback of a finite free sheaf as a free sheaf on the same basis;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isMonoidal_isFiniteLocallyFree`: finite local freeness
+  is a monoidal property of $`\mathcal{O}_X`-modules;
+* {forward}`AlgebraicGeometry.Scheme.Modules.containsZero_isFiniteLocallyFree` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.isClosedUnderFiniteProducts_isFiniteLocallyFree`, from
+  which
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf)}`FiniteLocallyFreeSheaf X`
+  has finite biproducts;
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.toFinitelyPresented)}`FiniteLocallyFreeSheaf.toFinitelyPresented`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.toFiniteLocallyFree)}`InvertibleSheaf.toFiniteLocallyFree`:
+  the fully faithful inclusions;
+* {forward_lean}`TauCeti.AlgebraicGeometry.InvertibleSheaf.trivialIsoFree X`: the trivial invertible
+  sheaf is the free sheaf on {name}`PUnit`.
 
 ## References
 
@@ -75,13 +85,14 @@ noncomputable section
 
 variable (X : Scheme.{u})
 
-/-- Finite local freeness of `𝒪_X`-modules, as a property of objects of `X.Modules`: an
-`𝒪_X`-module is finite locally free if it is locally free and finitely presented. -/
+/-- Finite local freeness of $`\mathcal{O}_X`-modules, as a property of objects of
+{lean}`X.Modules`: an $`\mathcal{O}_X`-module is finite locally free if it is locally free and
+finitely presented. -/
 abbrev _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree : ObjectProperty X.Modules :=
   _root_.SheafOfModules.isFiniteLocallyFree X.ringCatSheaf
 
 variable {X} in
-/-- A finite locally free `𝒪_X`-module is quasi-coherent. -/
+/-- A finite locally free $`\mathcal{O}_X`-module is quasi-coherent. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isFiniteLocallyFree
     (E : X.Modules) (hE : Scheme.Modules.isFiniteLocallyFree X E) : E.IsQuasicoherent :=
   -- Instance search uses the underlying category of sheaves of modules here.
@@ -89,46 +100,46 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isFiniteLocal
   have : F.IsLocallyFree := hE.1
   inferInstanceAs F.IsQuasicoherent
 
-/-- Finite local freeness of `𝒪_X`-modules is invariant under isomorphism. -/
+/-- Finite local freeness of $`\mathcal{O}_X`-modules is invariant under isomorphism. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isClosedUnderIsomorphisms_isFiniteLocallyFree :
     (Scheme.Modules.isFiniteLocallyFree X).IsClosedUnderIsomorphisms :=
   inferInstanceAs
     (_root_.SheafOfModules.isFiniteLocallyFree X.ringCatSheaf).IsClosedUnderIsomorphisms
 
-/-- Finite local freeness is a monoidal property of `𝒪_X`-modules: the structure sheaf is finite
-locally free, and finite locally free sheaves are closed under tensor products. -/
+/-- Finite local freeness is a monoidal property of $`\mathcal{O}_X`-modules: the structure sheaf is
+finite locally free, and finite locally free sheaves are closed under tensor products. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isMonoidal_isFiniteLocallyFree :
     (Scheme.Modules.isFiniteLocallyFree X).IsMonoidal :=
   SheafOfModules.isMonoidal_isFiniteLocallyFree (R := X.sheaf)
 
-/-- The zero `𝒪_X`-module is finite locally free. -/
+/-- The zero $`\mathcal{O}_X`-module is finite locally free. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.containsZero_isFiniteLocallyFree :
     (Scheme.Modules.isFiniteLocallyFree X).ContainsZero :=
   SheafOfModules.containsZero_isFiniteLocallyFree (R := X.ringCatSheaf)
 
-/-- Finite locally free `𝒪_X`-modules are closed under finite products, which are the finite
-direct sums in `X.Modules`. -/
+/-- Finite locally free $`\mathcal{O}_X`-modules are closed under finite products, which are the
+finite direct sums in {lean}`X.Modules`. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isClosedUnderFiniteProducts_isFiniteLocallyFree :
     (Scheme.Modules.isFiniteLocallyFree X).IsClosedUnderFiniteProducts :=
   SheafOfModules.isClosedUnderFiniteProducts_isFiniteLocallyFree (R := X.ringCatSheaf)
 
 variable {X} in
-/-- An `𝒪_X`-module is finite locally free (locally free and finitely presented) if and only if it
-is locally free and of finite type. -/
+/-- An $`\mathcal{O}_X`-module is finite locally free (locally free and finitely presented) if and
+only if it is locally free and of finite type. -/
 theorem
     _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff_isLocallyFree_and_isFiniteType
     (M : X.Modules) :
     Scheme.Modules.isFiniteLocallyFree X M ↔ M.IsLocallyFree ∧ M.IsFiniteType :=
   _root_.SheafOfModules.isFiniteLocallyFree_iff_isLocallyFree_and_isFiniteType (R := X.sheaf) M
 
-/-- The free `𝒪_X`-module on a finite index type is finite locally free. -/
+/-- The free $`\mathcal{O}_X`-module on a finite index type is finite locally free. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_free (I : Type u) [Finite I] :
     Scheme.Modules.isFiniteLocallyFree X (_root_.SheafOfModules.free I) :=
   SheafOfModules.isFiniteLocallyFree_free (R := X.ringCatSheaf) I
 
 variable {X} in
-/-- Pulling back a finite locally free `𝒪_X`-module along an arbitrary morphism of schemes produces
-a finite locally free sheaf. -/
+/-- Pulling back a finite locally free $`\mathcal{O}_X`-module along an arbitrary morphism of
+schemes produces a finite locally free sheaf. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pullback {Y : Scheme.{u}}
     (f : Y ⟶ X) {M : X.Modules} (hM : Scheme.Modules.isFiniteLocallyFree X M) :
     Scheme.Modules.isFiniteLocallyFree Y ((Scheme.Modules.pullback f).obj M) :=
@@ -137,8 +148,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pullback {Y 
   ⟨Scheme.Modules.isLocallyFree_pullback f M, Scheme.Modules.isFinitePresentation_pullback f M⟩
 
 variable {X} in
-/-- Restricting a finite locally free `𝒪_X`-module along an open immersion produces a finite
-locally free sheaf. -/
+/-- Restricting a finite locally free $`\mathcal{O}_X`-module along an open immersion produces a
+finite locally free sheaf. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_restrict {U : Scheme.{u}}
     (j : U ⟶ X) [IsOpenImmersion j] {M : X.Modules}
     (hM : Scheme.Modules.isFiniteLocallyFree X M) :
@@ -148,7 +159,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_restrict {U 
     (Scheme.Modules.isFiniteLocallyFree_pullback j hM)
 
 /-- The full category of finite locally free sheaves on a scheme, that is, of locally free and
-finitely presented `𝒪_X`-modules. Its morphisms are morphisms of `𝒪_X`-modules. -/
+finitely presented $`\mathcal{O}_X`-modules. Its morphisms are morphisms of
+$`\mathcal{O}_X`-modules. -/
 abbrev FiniteLocallyFreeSheaf : Type _ :=
   (Scheme.Modules.isFiniteLocallyFree X).FullSubcategory
 
@@ -174,12 +186,12 @@ instance (E : FiniteLocallyFreeSheaf X) : E.obj.IsQuasicoherent :=
   E.obj.isQuasicoherent_of_isFiniteLocallyFree E.property
 
 /-- The category of finite locally free sheaves has finite biproducts, computed in
-`X.Modules`; together with its preadditive structure this makes it an additive category. -/
+{lean}`X.Modules`; together with its preadditive structure this makes it an additive category. -/
 instance : HasFiniteBiproducts (FiniteLocallyFreeSheaf X) :=
   HasFiniteBiproducts.of_hasFiniteProducts
 
-/-- The category of finite locally free sheaves has binary biproducts `E ⊞ F`, computed in
-`X.Modules`. -/
+/-- The category of finite locally free sheaves has binary biproducts $`E \boxplus F`, computed in
+{lean}`X.Modules`. -/
 instance : HasBinaryBiproducts (FiniteLocallyFreeSheaf X) :=
   hasBinaryBiproducts_of_finite_biproducts _
 
@@ -199,9 +211,9 @@ lemma free_obj (I : Type u) [Finite I] :
   (rfl)
 
 variable {X} in
-/-- The pullback of finite locally free sheaves along a morphism of schemes `f : X ⟶ Y`: the
-pullback of a locally free and finitely presented `𝒪_Y`-module is a locally free and finitely
-presented `𝒪_X`-module. -/
+/-- The pullback of finite locally free sheaves along a morphism of schemes
+$`f : X \longrightarrow Y`: the pullback of a locally free and finitely presented
+$`\mathcal{O}_Y`-module is a locally free and finitely presented $`\mathcal{O}_X`-module. -/
 def pullback {Y : Scheme.{u}} (f : X ⟶ Y) : FiniteLocallyFreeSheaf Y ⥤ FiniteLocallyFreeSheaf X :=
   (Scheme.Modules.isFiniteLocallyFree X).lift
     ((Scheme.Modules.isFiniteLocallyFree Y).ι ⋙ Scheme.Modules.pullback f)
@@ -209,7 +221,7 @@ def pullback {Y : Scheme.{u}} (f : X ⟶ Y) : FiniteLocallyFreeSheaf Y ⥤ Finit
 
 variable {X} in
 /-- The underlying sheaf of the pullback of a finite locally free sheaf is its pullback as an
-`𝒪_Y`-module. -/
+$`\mathcal{O}_Y`-module. -/
 @[simp]
 lemma pullback_obj_obj {Y : Scheme.{u}} (f : X ⟶ Y) (E : FiniteLocallyFreeSheaf Y) :
     ((pullback f).obj E).obj = (Scheme.Modules.pullback f).obj E.obj :=
@@ -302,7 +314,8 @@ instance : (InvertibleSheaf.toFiniteLocallyFree X).Full :=
 instance : (InvertibleSheaf.toFiniteLocallyFree X).Faithful :=
   ObjectProperty.faithful_ιOfLE _
 
-/-- The trivial invertible sheaf, as a finite locally free sheaf, is the free sheaf on `PUnit`. -/
+/-- The trivial invertible sheaf, as a finite locally free sheaf, is the free sheaf on
+{name}`PUnit`. -/
 def InvertibleSheaf.trivialIsoFree :
     (InvertibleSheaf.toFiniteLocallyFree X).obj (InvertibleSheaf.trivial X) ≅
       FiniteLocallyFreeSheaf.free X PUnit :=

@@ -6,22 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comap maps of structure sheaves and restriction
 
-For a ring homomorphism `f : R →+* S`, Mathlib's `AlgebraicGeometry.StructureSheaf.comap f U V`
-is the ring map from the sections of the structure sheaf of `Spec R` on `U` to those of `Spec S`
-on `V`, for opens with `V ⊆ (Spec f)⁻¹ U`. This file records that these maps commute with the
-restriction maps of both structure sheaves, which makes the family of comap maps a morphism of
-sheaves from the structure sheaf of `Spec R` to the pushforward of that of `Spec S`, and that
-`comap f U V` depends on `f` only up to equality.
+For a ring homomorphism $`f \colon R \to S`, Mathlib's
+{name}`AlgebraicGeometry.StructureSheaf.comap` applied to $`f`, $`U` and $`V` is the ring map from
+the sections of the structure sheaf of $`\operatorname{Spec} R` on $`U` to those of
+$`\operatorname{Spec} S` on $`V`, for opens with $`V \subseteq (\operatorname{Spec} f)^{-1} U`. This
+file records that these maps commute with the restriction maps of both structure sheaves, which
+makes the family of comap maps a morphism of sheaves from the structure sheaf of
+$`\operatorname{Spec} R` to the pushforward of that of $`\operatorname{Spec} S`, and that
+{name (full := AlgebraicGeometry.StructureSheaf.comap)}`comap` applied to $`f`, $`U` and $`V`
+depends on $`f` only up to equality.
 
 ## Main results
 
-* `AlgebraicGeometry.StructureSheaf.map_comp_comap`: restricting after a comap map is a comap map.
-* `AlgebraicGeometry.StructureSheaf.comap_comp_map`: a comap map after restricting is a comap map.
-* `AlgebraicGeometry.StructureSheaf.comap_congr`: equal ring homomorphisms have equal comap maps.
+* {forward}`AlgebraicGeometry.StructureSheaf.map_comp_comap`: restricting after a comap map is a
+  comap map.
+* {forward}`AlgebraicGeometry.StructureSheaf.comap_comp_map`: a comap map after restricting is a
+  comap map.
+* {forward}`AlgebraicGeometry.StructureSheaf.comap_congr`: equal ring homomorphisms have equal comap
+  maps.
 -/
 
 public section
@@ -34,8 +43,9 @@ namespace AlgebraicGeometry.StructureSheaf
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
-/-- Restricting from `V` to `W ⊆ V` after the comap map `Γ(Spec R, U) → Γ(Spec S, V)` gives the
-comap map `Γ(Spec R, U) → Γ(Spec S, W)`. -/
+/-- Restricting from {lean}`V` to $`W \subseteq V` after the comap map
+$`\Gamma(\operatorname{Spec} R, U) \to \Gamma(\operatorname{Spec} S, V)` gives the comap map
+$`\Gamma(\operatorname{Spec} R, U) \to \Gamma(\operatorname{Spec} S, W)`. -/
 theorem map_comp_comap (f : R →+* S) (U : Opens (PrimeSpectrum.Top R))
     {V W : Opens (PrimeSpectrum.Top S)} (h : V.carrier ⊆ PrimeSpectrum.comap f ⁻¹' U.carrier)
         (i : W ⟶ V) :
@@ -44,8 +54,9 @@ theorem map_comp_comap (f : R →+* S) (U : Opens (PrimeSpectrum.Top R))
   rw [← comap_id_eq_map]
   exact (comap_comp f (RingHom.id S) U V W _ _).symm
 
-/-- Restricting from `U` to `U' ⊆ U` before the comap map `Γ(Spec R, U') → Γ(Spec S, W)` gives
-the comap map `Γ(Spec R, U) → Γ(Spec S, W)`. -/
+/-- Restricting from {lean}`U` to $`U' \subseteq U` before the comap map
+$`\Gamma(\operatorname{Spec} R, U') \to \Gamma(\operatorname{Spec} S, W)` gives the comap map
+$`\Gamma(\operatorname{Spec} R, U) \to \Gamma(\operatorname{Spec} S, W)`. -/
 theorem comap_comp_map (f : R →+* S) {U U' : Opens (PrimeSpectrum.Top R)}
     (W : Opens (PrimeSpectrum.Top S)) (h : W.carrier ⊆ PrimeSpectrum.comap f ⁻¹' U'.carrier)
         (i : U' ⟶ U) :

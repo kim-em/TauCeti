@@ -8,25 +8,28 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Sum.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FixedDegree.Addition
 
+set_option doc.verso true
+
 /-!
 # Fixed-degree compatibility for Abel-Jacobi divisor classes
 
 This file records fixed-degree effective-divisor and symmetric-power compatibility for the
-formal Abel-Jacobi divisor class map.  For an effective divisor `D`, the underlying weighted
+formal Abel-Jacobi divisor class map.  For an effective divisor $`D`, the underlying weighted
 divisor-level map sends
 
-`D ↦ [D - weightedDegree w D • [x₀]] ∈ Pic⁰`.
+$`D \mapsto [D - \operatorname{weightedDegree}(w, D) \cdot [x_0]] \in \operatorname{Pic}^0`.
 
-At the constant weight `1` this specializes to `D ↦ [D - deg(D) • [x₀]] ∈ Pic⁰`, and for
-ordinary degree-`d` divisors therefore models the divisor-class shadow of the Abel map on
-symmetric powers `Symᵈ X → Pic⁰ X`, `D ↦ 𝒪_X(D - d·x₀)`.
+At the constant weight $`1` this specializes to
+$`D \mapsto [D - \deg(D) \cdot [x_0]] \in \operatorname{Pic}^0`, and for ordinary degree-$`d`
+divisors therefore models the divisor-class shadow of the Abel map on symmetric powers
+$`\operatorname{Sym}^d X \to \operatorname{Pic}^0 X`, $`D \mapsto \mathcal{O}_X(D - d\cdot x_0)`.
 
 The file does not introduce a parallel fixed-degree Abel-map API. It states the required
-fixed-degree and `Sym.append` facts directly in terms of the divisor-level homomorphism
-`weightedAbelJacobiDivisorClass`.
+fixed-degree and {name}`Sym.append` facts directly in terms of the divisor-level homomorphism
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedAbelJacobiDivisorClass`.
 
-This file uses the abstract `Pic⁰` quotient rather than a Picard scheme. No external mathematics is
-vendored.
+This file uses the abstract $`\operatorname{Pic}^0` quotient rather than a Picard scheme. No
+external mathematics is vendored.
 -/
 
 public section
@@ -47,7 +50,7 @@ variable {d e : ℕ}
 
 noncomputable section
 
-/-! ### Weighted fixed-degree Abel-Jacobi classes -/
+/-! ## Weighted fixed-degree Abel-Jacobi classes -/
 
 /-- Changing only the degree index of a fixed-degree divisor does not change its weighted
 Abel-Jacobi class. -/

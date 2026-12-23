@@ -7,25 +7,33 @@ module
 
 public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.DoubleDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functorial duality and biduality of finite locally free sheaves
 
 Internal Hom into the structure sheaf gives a contravariant endofunctor on finite locally free
-sheaves. Its action on morphisms is precomposition, not an arbitrary choice of categorical dual.
-The canonical map to the double dual is a natural isomorphism. It is the existing
-`TauCeti.doubleDualMap`, whose evaluation equation pairs a local functional with the original
+sheaves. Its action on morphisms is precomposition, not an arbitrary choice of categorical dual. The
+canonical map to the double dual is a natural isomorphism. It is the existing
+{name}`TauCeti.doubleDualMap`, whose evaluation equation pairs a local functional with the original
 section. Thus dualization loses no information about the sheaf or its morphisms: together with the
-triangle identity relating the bidual isomorphisms of `E` and of `E^∨`, biduality makes
-dualization an anti-autoequivalence `dualEquiv` of finite locally free sheaves. An isomorphism
-`e : E ≅ F` dualizes to `dualIsoOfIso e : F^∨ ≅ E^∨`.
+triangle identity relating the bidual isomorphisms of $`E` and of $`E^\vee`, biduality makes
+dualization an anti-autoequivalence
+{forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.dualEquiv)}`dualEquiv` of finite
+locally free sheaves. An isomorphism $`e : E \cong F` dualizes to
+{forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.dualIsoOfIso)}`dualIsoOfIso`
+$`e : F^\vee \cong E^\vee`.
 
 The functor and natural isomorphism follow the finite-projective module formalization in
-`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Monoidal` as their template.
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Monoidal` as their template.
 
-The construction lifts Mathlib's `MonoidalClosed.internalHom`, evaluated at the structure sheaf,
-using `ObjectProperty.lift`. Biduality uses `TauCeti.doubleDualMap`; invertibility follows from the
-exact pairing with the internal-Hom dual.
+The construction lifts Mathlib's
+{name (full := CategoryTheory.MonoidalClosed.internalHom)}`MonoidalClosed.internalHom`, evaluated at
+the structure sheaf, using {name (full := CategoryTheory.ObjectProperty.lift)}`ObjectProperty.lift`.
+Biduality uses {name}`TauCeti.doubleDualMap`; invertibility follows from the exact pairing with the
+internal-Hom dual.
 -/
 
 public section
@@ -104,8 +112,8 @@ theorem evalNatIso_inv_app (E : FiniteLocallyFreeSheaf X) :
     evalNatIso.inv.app E = (evalIso E).inv :=
   (rfl)
 
-/-- **Triangle identity of biduality.** The bidual isomorphism of `E^∨` followed by the dual of
-the bidual isomorphism of `E` is the identity of `E^∨`. -/
+/-- *Triangle identity of biduality.* The bidual isomorphism of $`E^\vee` followed by the dual of
+the bidual isomorphism of {lean}`E` is the identity of $`E^\vee`. -/
 @[simp, reassoc]
 theorem evalIso_hom_dual_comp_dualFunctor_map (E : FiniteLocallyFreeSheaf X) :
     (evalIso (dual E)).hom ≫
@@ -114,9 +122,10 @@ theorem evalIso_hom_dual_comp_dualFunctor_map (E : FiniteLocallyFreeSheaf X) :
   apply ObjectProperty.hom_ext
   exact doubleDualMap_comp_pre_doubleDualMap E.obj
 
-/-- Internal-Hom dualization is an anti-autoequivalence of finite locally free sheaves. Its
-functor sends `E` to `E^∨` in the opposite category, its inverse is `dualFunctor`, its unit is
-the bidual isomorphism `evalNatIso` and its counit is the opposite of the bidual isomorphism. -/
+/-- Internal-Hom dualization is an anti-autoequivalence of finite locally free sheaves. Its functor
+sends $`E` to $`E^\vee` in the opposite category, its inverse is {name}`dualFunctor`, its unit is
+the bidual isomorphism {name}`evalNatIso` and its counit is the opposite of the bidual isomorphism.
+-/
 -- Exposed so that the functor, inverse, unit and counit lemmas below typecheck by unfolding.
 @[expose]
 def dualEquiv : FiniteLocallyFreeSheaf X ≌ (FiniteLocallyFreeSheaf X)ᵒᵖ where
@@ -129,22 +138,23 @@ def dualEquiv : FiniteLocallyFreeSheaf X ≌ (FiniteLocallyFreeSheaf X)ᵒᵖ wh
     rw [evalNatIso_hom_app]
     exact Quiver.Hom.unop_inj (evalIso_hom_dual_comp_dualFunctor_map E)
 
-/-- The functor of `dualEquiv` is dualization into the opposite category. -/
+/-- The functor of {name}`dualEquiv` is dualization into the opposite category. -/
 @[simp]
 theorem dualEquiv_functor : (dualEquiv (X := X)).functor = dualFunctor.rightOp :=
   (rfl)
 
-/-- The inverse of `dualEquiv` is dualization out of the opposite category. -/
+/-- The inverse of {name}`dualEquiv` is dualization out of the opposite category. -/
 @[simp]
 theorem dualEquiv_inverse : (dualEquiv (X := X)).inverse = dualFunctor :=
   (rfl)
 
-/-- The unit of `dualEquiv` is the bidual isomorphism. -/
+/-- The unit of {name}`dualEquiv` is the bidual isomorphism. -/
 @[simp]
 theorem dualEquiv_unitIso : (dualEquiv (X := X)).unitIso = evalNatIso :=
   (rfl)
 
-/-- The counit of `dualEquiv` at `E` is the opposite of the bidual isomorphism of `E`. -/
+/-- The counit of {name}`dualEquiv` at {lean}`E` is the opposite of the bidual isomorphism of
+{lean}`E`. -/
 @[simp]
 theorem dualEquiv_counitIso_app (E : (FiniteLocallyFreeSheaf X)ᵒᵖ) :
     (dualEquiv (X := X)).counitIso.app E = (evalIso E.unop).op :=
@@ -154,13 +164,13 @@ theorem dualEquiv_counitIso_app (E : (FiniteLocallyFreeSheaf X)ᵒᵖ) :
 def dualIsoOfIso {E F : FiniteLocallyFreeSheaf X} (e : E ≅ F) : dual F ≅ dual E :=
   dualFunctor.mapIso e.op
 
-/-- The forward map of `dualIsoOfIso e` is the dual of `e.hom`. -/
+/-- The forward map of {lean}`dualIsoOfIso e` is the dual of {lean}`e.hom`. -/
 @[simp]
 theorem dualIsoOfIso_hom {E F : FiniteLocallyFreeSheaf X} (e : E ≅ F) :
     (dualIsoOfIso e).hom = dualFunctor.map e.hom.op :=
   (rfl)
 
-/-- The inverse map of `dualIsoOfIso e` is the dual of `e.inv`. -/
+/-- The inverse map of {lean}`dualIsoOfIso e` is the dual of {lean}`e.inv`. -/
 @[simp]
 theorem dualIsoOfIso_inv {E F : FiniteLocallyFreeSheaf X} (e : E ≅ F) :
     (dualIsoOfIso e).inv = dualFunctor.map e.inv.op :=

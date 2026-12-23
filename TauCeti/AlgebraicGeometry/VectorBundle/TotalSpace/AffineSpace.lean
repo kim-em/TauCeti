@@ -8,56 +8,79 @@ module
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.AffineSpace
 public import TauCeti.AlgebraicGeometry.VectorBundle.Free.Sections
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total space of a free vector bundle is affine space
 
-For a finite type `I`, the geometric total space `𝕍(𝒪_X^I) = Spec_X (Sym (𝒪_X^I)^∨)` of the free
-sheaf on `I` is the affine space `𝔸(I; X)` over `X` (`totalSpaceFreeIso`). It is the relative
-spectrum of the symmetric algebra of the self-duality `𝒪_X^I ≅ (𝒪_X^I)^∨`
-(`FiniteLocallyFreeSheaf.freeIsoDual`), followed by the identification
-`Spec_X (Sym 𝒪_X^I) ≅ 𝔸(I; X)` (`relativeSpecSymmetricAlgebraFreeIso`).
+For a finite type $`I`, the geometric total space
+$`\mathbb{V}(\mathcal{O}_X^I) = \operatorname{Spec}_X(\operatorname{Sym}((\mathcal{O}_X^I)^\vee))`
+of the free sheaf on $`I` is the affine space $`\mathbb{A}(I; X)` over $`X`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceFreeIso)}`totalSpaceFreeIso`). It is the
+relative spectrum of the symmetric algebra of the self-duality
+$`\mathcal{O}_X^I \cong (\mathcal{O}_X^I)^\vee`
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.freeIsoDual)}`FiniteLocallyFreeSheaf.freeIsoDual`),
+followed by the identification
+$`\operatorname{Spec}_X(\operatorname{Sym}(\mathcal{O}_X^I)) \cong \mathbb{A}(I; X)`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpecSymmetricAlgebraFreeIso`).
 
-Both sides represent `I`-tuples of global functions. For a scheme `q : T ⟶ X` over `X`, the
-points `T ⟶ 𝕍(𝒪_X^I)` over `X` correspond to families `I → Γ(T, ⊤)`, naturally in `T`
-(`totalSpaceFreeHomEquiv`, `totalSpaceFreeHomEquiv_comp`), and the isomorphism sends a point to the
-point `AffineSpace.homOfVector` of `𝔸(I; X)` with the same coordinates
-(`comp_totalSpaceFreeIso_hom_left`, `homOfVector_comp_totalSpaceFreeIso_inv_left`).
+Both sides represent $`I`-tuples of global functions. For a scheme $`q : T \longrightarrow X` over
+$`X`, the points $`T \longrightarrow \mathbb{V}(\mathcal{O}_X^I)` over $`X` correspond to families
+$`I \to \Gamma(T, \top)`, naturally in $`T`
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceFreeHomEquiv)}`totalSpaceFreeHomEquiv`,
+{forward (full := TauCeti.AlgebraicGeometry.totalSpaceFreeHomEquiv_comp)}`totalSpaceFreeHomEquiv_comp`),
+and the isomorphism sends a point to the point
+{name (full := AlgebraicGeometry.AffineSpace.homOfVector)}`AffineSpace.homOfVector` of
+$`\mathbb{A}(I; X)` with the same coordinates
+({forward (full := TauCeti.AlgebraicGeometry.comp_totalSpaceFreeIso_hom_left)}`comp_totalSpaceFreeIso_hom_left`,
+{forward (full := TauCeti.AlgebraicGeometry.homOfVector_comp_totalSpaceFreeIso_inv_left)}`homOfVector_comp_totalSpaceFreeIso_inv_left`).
 
 These coordinates are those of the section of the point. The section-valued universal property
-`totalSpaceHomEquiv` identifies the points of `𝕍(𝒪_X^I)` over `T` with the global sections
-`𝒪_T ⟶ q^* 𝒪_X^I`, and such a section `s` has coordinates `I → Γ(T, ⊤)`
-(`pullbackFreeSectionsEquiv`, in `TauCeti.AlgebraicGeometry.VectorBundle.Free.Sections`): the
-values on the basis sections of `𝒪_X^I` of the transpose of the linear functional
-`q^* 𝒪_X^I ≅ q^* 𝓗om(𝒪_X^I, 𝒪_X) ≅ 𝓗om(q^* 𝒪_X^I, 𝒪_T) ⟶ 𝒪_T` given by evaluation at `s`.
-Taking the section of a point and then its coordinates gives the coordinates of
-the point (`totalSpaceHomEquiv_trans_pullbackFreeSectionsEquiv`). Hence `𝕍(𝒪_X^I)` represents
-`I`-tuples of sections, compatibly with Mathlib's description of the points of `𝔸(I; X)`.
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`totalSpaceHomEquiv` identifies the points of
+$`\mathbb{V}(\mathcal{O}_X^I)` over $`T` with the global sections
+$`\mathcal{O}_T \longrightarrow q^* \mathcal{O}_X^I`, and such a section $`s` has coordinates
+$`I \to \Gamma(T, \top)`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`pullbackFreeSectionsEquiv`, in
+{module}`TauCeti.AlgebraicGeometry.VectorBundle.Free.Sections`): the values on the basis sections of
+$`\mathcal{O}_X^I` of the transpose of the linear functional
+$`q^* \mathcal{O}_X^I \cong q^* \mathcal{H}om(\mathcal{O}_X^I, \mathcal{O}_X) \cong \mathcal{H}om(q^* \mathcal{O}_X^I, \mathcal{O}_T) \longrightarrow \mathcal{O}_T`
+given by evaluation at $`s`. Taking the section of a point and then its coordinates gives the
+coordinates of the point
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_trans_pullbackFreeSectionsEquiv)}`totalSpaceHomEquiv_trans_pullbackFreeSectionsEquiv`).
+Hence $`\mathbb{V}(\mathcal{O}_X^I)` represents $`I`-tuples of sections, compatibly with Mathlib's
+description of the points of $`\mathbb{A}(I; X)`.
 
-The isomorphism `𝕍(𝒪_X^I) ≅ 𝔸(I; X)` is an isomorphism of additive group schemes over `X`
-(`isAddMonHom_totalSpaceFreeIso_hom`), for the group structure of the total space given by
-addition of sections (`addGrpObjTotalSpaceScheme`) and the additive group of the ring scheme
-`𝔸(I; X)`: the coordinates of a sum of points are the sums of their coordinates
-(`totalSpaceFreeHomEquiv_add`).
+The isomorphism $`\mathbb{V}(\mathcal{O}_X^I) \cong \mathbb{A}(I; X)` is an isomorphism of additive
+group schemes over $`X`
+({forward (full := TauCeti.AlgebraicGeometry.isAddMonHom_totalSpaceFreeIso_hom)}`isAddMonHom_totalSpaceFreeIso_hom`),
+for the group structure of the total space given by addition of sections
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`addGrpObjTotalSpaceScheme`) and the additive group
+of the ring scheme $`\mathbb{A}(I; X)`: the coordinates of a sum of points are the sums of their
+coordinates
+({forward (full := TauCeti.AlgebraicGeometry.totalSpaceFreeHomEquiv_add)}`totalSpaceFreeHomEquiv_add`).
 
-Taking `I = ULift (Fin r)` gives the affine space of rank `r`, whose points are `r`-tuples of
-global functions; taking `I = PUnit` gives the affine line `𝔸(PUnit; X)`.
+Taking {forward_lean}`I = ULift (Fin r)` gives the affine space of rank $`r`, whose points are
+$`r`-tuples of global functions; taking {forward_lean}`I = PUnit` gives the affine line
+$`\mathbb{A}(\operatorname{PUnit}; X)`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.totalSpaceFreeIso`: the isomorphism `𝕍(𝒪_X^I) ≅ 𝔸(I; X)` of affine
-  schemes over `X`;
-* `TauCeti.AlgebraicGeometry.totalSpaceFreeHomEquiv`: points of `𝕍(𝒪_X^I)` over `T` are
-  `I`-indexed families of global functions on `T`;
-* `TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_trans_pullbackFreeSectionsEquiv`: the coordinates
-  of a point are the coordinates of its section;
-* `TauCeti.AlgebraicGeometry.isAddMonHom_totalSpaceFreeIso_hom`: `𝕍(𝒪_X^I) ≅ 𝔸(I; X)` is an
-  isomorphism of additive group schemes over `X`.
+* {forward}`TauCeti.AlgebraicGeometry.totalSpaceFreeIso`: the isomorphism
+  $`\mathbb{V}(\mathcal{O}_X^I) \cong \mathbb{A}(I; X)` of affine schemes over $`X`;
+* {forward}`TauCeti.AlgebraicGeometry.totalSpaceFreeHomEquiv`: points of
+  $`\mathbb{V}(\mathcal{O}_X^I)` over $`T` are $`I`-indexed families of global functions on $`T`;
+* {forward}`TauCeti.AlgebraicGeometry.totalSpaceHomEquiv_trans_pullbackFreeSectionsEquiv`: the
+  coordinates of a point are the coordinates of its section;
+* {forward}`TauCeti.AlgebraicGeometry.isAddMonHom_totalSpaceFreeIso_hom`:
+  $`\mathbb{V}(\mathcal{O}_X^I) \cong \mathbb{A}(I; X)` is an isomorphism of additive group schemes
+  over $`X`.
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 -/
 
 public section
@@ -75,27 +98,31 @@ noncomputable section
 variable {X : Scheme.{u}} (I : Type u) [Finite I]
 
 variable (X) in
-/-- The self-duality `𝒪_X^I ≅ (𝒪_X^I)^∨` as an isomorphism of quasicoherent sheaves, with source
-the free quasicoherent sheaf whose relative spectrum of the symmetric algebra is `𝔸(I; X)`. -/
+/-- The self-duality $`\mathcal{O}_X^I \cong (\mathcal{O}_X^I)^\vee` as an isomorphism of
+quasicoherent sheaves, with source the free quasicoherent sheaf whose relative spectrum of the
+symmetric algebra is {lean}`𝔸(I; X)`. -/
 private def freeIsoDualFree :
     QuasicoherentSheaf.free X I ≅ (toQuasicoherent X).obj (dual (free X I)) :=
   ObjectProperty.isoMk _ (eqToIso (free_obj X I).symm) ≪≫
     (toQuasicoherent X).mapIso (freeIsoDual X I)
 
 variable (X) in
-/-- **The total space of a free vector bundle is affine space.** For a finite type `I`, the
-geometric total space `𝕍(𝒪_X^I) = Spec_X (Sym (𝒪_X^I)^∨)` of the free sheaf on `I` is isomorphic
-over `X` to the affine space `𝔸(I; X)`, compatibly with the descriptions of the points of both as
-`I`-tuples of global functions (`comp_totalSpaceFreeIso_hom_left` and
-`homOfVector_comp_totalSpaceFreeIso_inv_left`). -/
+/-- *The total space of a free vector bundle is affine space.* For a finite type {lean}`I`, the
+geometric total space
+$`\mathbb{V}(\mathcal{O}_X^I) = \operatorname{Spec}_X(\operatorname{Sym}((\mathcal{O}_X^I)^\vee))`
+of the free sheaf on {lean}`I` is isomorphic over {lean}`X` to the affine space {lean}`𝔸(I; X)`,
+compatibly with the descriptions of the points of both as {lean}`I`-tuples of global functions
+({forward}`comp_totalSpaceFreeIso_hom_left` and
+{forward}`homOfVector_comp_totalSpaceFreeIso_inv_left`). -/
 def totalSpaceFreeIso : (totalSpaceScheme X).obj (free X I) ≅ affineSpaceOver X I :=
   (relativeSpec X).mapIso ((symmetricAlgebra X).mapIso (freeIsoDualFree X I)).op ≪≫
     relativeSpecSymmetricAlgebraFreeIso X I
 
-/-- **Points of the total space of a free vector bundle.** For a finite type `I` and a scheme
-`q : T ⟶ X` over `X`, morphisms `T ⟶ 𝕍(𝒪_X^I)` over `X` correspond to `I`-indexed families of
-global functions on `T`. These are the coordinates of the section of the point
-(`totalSpaceHomEquiv_trans_pullbackFreeSectionsEquiv`). -/
+/-- *Points of the total space of a free vector bundle.* For a finite type {lean}`I` and a scheme
+$`q : T \longrightarrow X` over {lean}`X`, morphisms
+$`T \longrightarrow \mathbb{V}(\mathcal{O}_X^I)` over {lean}`X` correspond to {lean}`I`-indexed
+families of global functions on {lean}`T`. These are the coordinates of the section of the point
+({forward}`totalSpaceHomEquiv_trans_pullbackFreeSectionsEquiv`). -/
 def totalSpaceFreeHomEquiv (T : Over X) :
     (T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (free X I))) ≃
       (I → Γ(T.left, ⊤)) :=
@@ -103,8 +130,8 @@ def totalSpaceFreeHomEquiv (T : Over X) :
       ((symmetricAlgebra X).mapIso (freeIsoDualFree X I)).op)).homToEquiv.trans
     (relativeSpecSymmetricAlgebraFreeHomEquiv I T)
 
-/-- The coordinates of a point of `𝕍(𝒪_X^I)` are those of the corresponding point of
-`Spec_X (Sym 𝒪_X^I)`. -/
+/-- The coordinates of a point of $`\mathbb{V}(\mathcal{O}_X^I)` are those of the corresponding
+point of $`\operatorname{Spec}_X(\operatorname{Sym} \mathcal{O}_X^I)`. -/
 private lemma totalSpaceFreeHomEquiv_eq (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (free X I))) :
     totalSpaceFreeHomEquiv I T t = relativeSpecSymmetricAlgebraFreeHomEquiv I T
@@ -112,16 +139,18 @@ private lemma totalSpaceFreeHomEquiv_eq (T : Over X)
         ((relativeSpec X).map ((symmetricAlgebra X).map (freeIsoDualFree X I).hom).op)) :=
   (rfl)
 
-/-- The bijection `totalSpaceFreeHomEquiv` is natural in the scheme over `X`: composing a point
-with `g : T' ⟶ T` over `X` pulls back its global functions along `g`. -/
+/-- The bijection {name}`totalSpaceFreeHomEquiv` is natural in the scheme over {lean}`X`: composing
+a point with $`g : T' \longrightarrow T` over {lean}`X` pulls back its global functions along
+{lean}`g`. -/
 lemma totalSpaceFreeHomEquiv_comp {T' T : Over X} (g : T' ⟶ T)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (free X I))) :
     totalSpaceFreeHomEquiv I T' (g ≫ t) = g.left.appTop ∘ totalSpaceFreeHomEquiv I T t := by
   rw [totalSpaceFreeHomEquiv_eq, totalSpaceFreeHomEquiv_eq, Category.assoc,
     relativeSpecSymmetricAlgebraFreeHomEquiv_comp]
 
-/-- The isomorphism `𝕍(𝒪_X^I) ≅ 𝔸(I; X)` sends a point `t` of `𝕍(𝒪_X^I)` over `X` to the point of
-`𝔸(I; X)` with the same coordinates. -/
+/-- The isomorphism $`\mathbb{V}(\mathcal{O}_X^I) \cong \mathbb{A}(I; X)` sends a point {lean}`t` of
+$`\mathbb{V}(\mathcal{O}_X^I)` over {lean}`X` to the point of {lean}`𝔸(I; X)` with the same
+coordinates. -/
 lemma comp_totalSpaceFreeIso_hom_left (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (free X I))) :
     t.left ≫ (totalSpaceFreeIso X I).hom.left =
@@ -131,18 +160,21 @@ lemma comp_totalSpaceFreeIso_hom_left (T : Over X)
   -- underlying morphisms, by definition of composition in `Over X`.
   rfl
 
-/-- The inverse isomorphism `𝔸(I; X) ≅ 𝕍(𝒪_X^I)` sends the point of `𝔸(I; X)` with coordinates
-`v` to the point of `𝕍(𝒪_X^I)` with coordinates `v`. -/
+/-- The inverse isomorphism $`\mathbb{A}(I; X) \cong \mathbb{V}(\mathcal{O}_X^I)` sends the point of
+{lean}`𝔸(I; X)` with coordinates {lean}`v` to the point of $`\mathbb{V}(\mathcal{O}_X^I)` with
+coordinates {lean}`v`. -/
 lemma homOfVector_comp_totalSpaceFreeIso_inv_left (T : Over X) (v : I → Γ(T.left, ⊤)) :
     AffineSpace.homOfVector T.hom v ≫ (totalSpaceFreeIso X I).inv.left =
       ((totalSpaceFreeHomEquiv I T).symm v).left :=
   (Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ _) (homOfVector_comp_relativeSpecSymmetricAlgebraFreeIso_inv_left I T v))
 
-/-- **The coordinates of a point of `𝕍(𝒪_X^I)` are those of its section.** Taking the section
-`𝒪_T ⟶ q^* 𝒪_X^I` of a point `T ⟶ 𝕍(𝒪_X^I)` over `X` (`totalSpaceHomEquiv`) and then its
-coordinates (`pullbackFreeSectionsEquiv`) gives the coordinates of the point
-(`totalSpaceFreeHomEquiv`), which `totalSpaceFreeIso` matches with the coordinates of `𝔸(I; X)`. -/
+/-- *The coordinates of a point of $`\mathbb{V}(\mathcal{O}_X^I)` are those of its section.* Taking
+the section $`\mathcal{O}_T \longrightarrow q^* \mathcal{O}_X^I` of a point
+$`T \longrightarrow \mathbb{V}(\mathcal{O}_X^I)` over {lean}`X` ({name}`totalSpaceHomEquiv`) and
+then its coordinates ({name}`pullbackFreeSectionsEquiv`) gives the coordinates of the point
+({name}`totalSpaceFreeHomEquiv`), which {name}`totalSpaceFreeIso` matches with the coordinates of
+{lean}`𝔸(I; X)`. -/
 theorem totalSpaceHomEquiv_trans_pullbackFreeSectionsEquiv (T : Over X) :
     (totalSpaceHomEquiv (free X I) T).trans (pullbackFreeSectionsEquiv I T) =
       totalSpaceFreeHomEquiv I T := by
@@ -171,8 +203,9 @@ section Group
 
 open AddMonObj
 
-/-- The point of `𝔸(I; X)` corresponding to a point `t` of `𝕍(𝒪_X^I)` under the isomorphism
-`totalSpaceFreeIso` has the coordinates of `t`. -/
+/-- The point of {lean}`𝔸(I; X)` corresponding to a point {lean}`t` of
+$`\mathbb{V}(\mathcal{O}_X^I)` under the isomorphism {name}`totalSpaceFreeIso` has the coordinates
+of {lean}`t`. -/
 lemma homAsOverEquiv_comp_totalSpaceFreeIso_hom (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (free X I))) :
     AffineSpace.homAsOverEquiv (S := X) T
@@ -183,10 +216,11 @@ lemma homAsOverEquiv_comp_totalSpaceFreeIso_hom (T : Over X)
       (comp_totalSpaceFreeIso_hom_left I T t)).trans
         (AffineSpace.homOfVector_appTop_coord _ _ i)
 
-/-- **`𝕍(𝒪_X^I) ≅ 𝔸(I; X)` is an isomorphism of additive group schemes.** The isomorphism
-`totalSpaceFreeIso` respects the zero sections and the fibrewise additions, for the group
-structure of the total space (`addGrpObjTotalSpaceScheme`) and the additive group of the ring
-scheme `𝔸(I; X)` (`AlgebraicGeometry.AffineSpace.commRingObjAsOver`). -/
+/-- *$`\mathbb{V}(\mathcal{O}_X^I) \cong \mathbb{A}(I; X)` is an isomorphism of additive group
+schemes.* The isomorphism {name}`totalSpaceFreeIso` respects the zero sections and the fibrewise
+additions, for the group structure of the total space ({name}`addGrpObjTotalSpaceScheme`) and the
+additive group of the ring scheme {lean}`𝔸(I; X)`
+({name}`AlgebraicGeometry.AffineSpace.commRingObjAsOver`). -/
 instance isAddMonHom_totalSpaceFreeIso_hom :
     IsAddMonHom (N' := 𝔸(I; X).asOver X)
       ((MorphismProperty.Over.forget _ _ X).map (totalSpaceFreeIso X I).hom) := by
@@ -205,7 +239,8 @@ instance isAddMonHom_totalSpaceFreeIso_hom :
   -- group structure that `instIsAddMonHomComp` needs.
   exact h
 
-/-- The coordinates of a sum of points of `𝕍(𝒪_X^I)` are the sums of their coordinates. -/
+/-- The coordinates of a sum of points of $`\mathbb{V}(\mathcal{O}_X^I)` are the sums of their
+coordinates. -/
 @[simp]
 lemma totalSpaceFreeHomEquiv_add (T : Over X)
     (t₁ t₂ : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((totalSpaceScheme X).obj (free X I))) :

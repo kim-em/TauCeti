@@ -15,27 +15,36 @@ import Mathlib.CategoryTheory.MorphismProperty.CommaSites
 import TauCeti.AlgebraicGeometry.Sites.Zariski.FiniteType
 import TauCeti.CategoryTheory.Comma.Over
 import TauCeti.CategoryTheory.Sites.CoverPreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-type h-site
 
-The finite-type h-site of a scheme `S` has finite-type `S`-schemes as objects and is generated
-by Zariski covering families and proper surjections whose sources are finite type over `S`.
+The finite-type h-site of a scheme $`S` has finite-type $`S`-schemes as objects and is generated
+by Zariski covering families and proper surjections whose sources are finite type over $`S`.
 For a quasi-separated base this generated topology agrees with the topology restricted from
 the big h-site. The comparison uses affine refinements of Zariski covering families.
 
 Finite type refers to quasi-compact morphisms locally of finite type.
 
-The family-level comparison is `ofArrows_mem_finiteTypeHTopology_iff`.
-`ofArrows_mem_finiteTypeHPrecoverage_iff` and `singleton_mem_finiteTypeHPrecoverage_iff`
+The family-level comparison is
+{forward (full := AlgebraicGeometry.Scheme.ofArrows_mem_finiteTypeHTopology_iff)}`ofArrows_mem_finiteTypeHTopology_iff`.
+{forward (full := AlgebraicGeometry.Scheme.ofArrows_mem_finiteTypeHPrecoverage_iff)}`ofArrows_mem_finiteTypeHPrecoverage_iff`
+and
+{forward (full := AlgebraicGeometry.Scheme.singleton_mem_finiteTypeHPrecoverage_iff)}`singleton_mem_finiteTypeHPrecoverage_iff`
 characterize the generators.
-`ofArrows_mem_finiteTypeHTopology_of_isOpenImmersion` introduces Zariski
-covering families without assuming that the base is quasi-separated, and
-`generate_singleton_mem_finiteTypeHTopology` introduces proper surjections.
-`finiteTypeHCoverage` presents the topology over a quasi-separated base by coverage saturation.
-`Hom.pullback_map_mem_finiteTypeHPrecoverage` preserves generating families under change of base.
-`Hom.coverPreserving_finiteTypeHTopology_pullback` preserves all covers when changing base
-from a quasi-separated scheme.
+{forward (full := AlgebraicGeometry.Scheme.ofArrows_mem_finiteTypeHTopology_of_isOpenImmersion)}`ofArrows_mem_finiteTypeHTopology_of_isOpenImmersion`
+introduces Zariski covering families without assuming that the base is quasi-separated, and
+{forward (full := AlgebraicGeometry.Scheme.generate_singleton_mem_finiteTypeHTopology)}`generate_singleton_mem_finiteTypeHTopology`
+introduces proper surjections.
+{forward (full := AlgebraicGeometry.Scheme.finiteTypeHCoverage)}`finiteTypeHCoverage` presents the
+topology over a quasi-separated base by coverage saturation.
+{forward (full := AlgebraicGeometry.Scheme.Hom.pullback_map_mem_finiteTypeHPrecoverage)}`Hom.pullback_map_mem_finiteTypeHPrecoverage`
+preserves generating families under change of base.
+{forward (full := AlgebraicGeometry.Scheme.Hom.coverPreserving_finiteTypeHTopology_pullback)}`Hom.coverPreserving_finiteTypeHTopology_pullback`
+preserves all covers when changing base from a quasi-separated scheme.
 -/
 
 public section
@@ -324,8 +333,8 @@ lemma finiteTypeHTopology_eq_finiteTypeHCoverage_toGrothendieck
   rw [finiteTypeHTopology_eq_toGrothendieck, ← finiteTypeHCoverage_toPrecoverage,
     Coverage.toGrothendieck_toPrecoverage]
 
-/-- Change of base along any scheme morphism `f : S ⟶ T` with quasi-separated target
-`T` preserves finite-type h-covers. -/
+/-- Change of base along any scheme morphism $`f : S \longrightarrow T` with quasi-separated target
+{lean}`T` preserves finite-type h-covers. -/
 theorem Hom.coverPreserving_finiteTypeHTopology_pullback {S T : Scheme.{u}}
     [QuasiSeparatedSpace T] (f : S ⟶ T) :
     CoverPreserving (finiteTypeHTopology T) (finiteTypeHTopology S)

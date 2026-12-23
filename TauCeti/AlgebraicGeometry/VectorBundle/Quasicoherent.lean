@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally free sheaves as quasicoherent sheaves
@@ -16,11 +19,11 @@ category of quasicoherent sheaves by a symmetric monoidal functor, compatibly wi
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.toQuasicoherent`: the fully faithful
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.toQuasicoherent`: the fully faithful
   symmetric monoidal inclusion;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackToQuasicoherentIso`: the inclusion
-  commutes with pullback;
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.isFiniteLocallyFree`: the property of a
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackToQuasicoherentIso`: the
+  inclusion commutes with pullback;
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.isFiniteLocallyFree`: the property of a
   quasicoherent sheaf of being finite locally free;
 -/
 
@@ -101,7 +104,7 @@ def pullbackToQuasicoherentIso {Y : Scheme.{u}} (f : X ⟶ Y) :
           (QuasicoherentSheaf.pullback_obj_obj f ((toQuasicoherent Y).obj E)).symm) _ _ _
 
 variable {X} in
-/-- The components of `pullbackToQuasicoherentIso` are identities of underlying sheaves, up to
+/-- The components of {name}`pullbackToQuasicoherentIso` are identities of underlying sheaves, up to
 the identifications of both pullbacks with the pullback of modules. -/
 @[simp]
 theorem pullbackToQuasicoherentIso_hom_app_hom {Y : Scheme.{u}} (f : X ⟶ Y)
@@ -112,7 +115,7 @@ theorem pullbackToQuasicoherentIso_hom_app_hom {Y : Scheme.{u}} (f : X ⟶ Y)
   (rfl)
 
 variable {X} in
-/-- The inverse components of `pullbackToQuasicoherentIso` are identities of underlying
+/-- The inverse components of {name}`pullbackToQuasicoherentIso` are identities of underlying
 sheaves, up to the identifications of both pullbacks with the pullback of modules. -/
 @[simp]
 theorem pullbackToQuasicoherentIso_inv_app_hom {Y : Scheme.{u}} (f : X ⟶ Y)
@@ -124,8 +127,8 @@ theorem pullbackToQuasicoherentIso_inv_app_hom {Y : Scheme.{u}} (f : X ⟶ Y)
 
 end FiniteLocallyFreeSheaf
 
-/-- A quasicoherent sheaf is finite locally free when its underlying `𝒪_X`-module is locally free
-and finitely presented. -/
+/-- A quasicoherent sheaf is finite locally free when its underlying $`\mathcal{O}_X`-module is
+locally free and finitely presented. -/
 abbrev QuasicoherentSheaf.isFiniteLocallyFree : ObjectProperty (QuasicoherentSheaf X) :=
   (SheafOfModules.isFiniteLocallyFree X.ringCatSheaf).inverseImage (ObjectProperty.ι _)
 

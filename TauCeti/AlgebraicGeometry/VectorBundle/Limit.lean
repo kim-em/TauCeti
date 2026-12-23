@@ -9,14 +9,18 @@ public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.FinitePres
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.PullbackHom
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 
+set_option doc.verso true
+
 /-!
 # Descent of bundle maps through inverse limits
 
 Morphisms between pullbacks of finite locally free modules descend along cofiltered limits of
 quasi-compact quasi-separated schemes with affine transitions. The geometric argument applies
-Mathlib's `Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation` to the total space
-representing bundle maps (`totalSpaceIhomHomEquiv`). See the Stacks Project, Lemma 32.10.2
-(Tag 01ZR), part (2).
+Mathlib's
+{name (full := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation)}`Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation`
+to the total space representing bundle maps
+({name (full := TauCeti.AlgebraicGeometry.totalSpaceIhomHomEquiv)}`totalSpaceIhomHomEquiv`). See the
+Stacks Project, Lemma 32.10.2 (Tag 01ZR), part (2).
 -/
 
 public section

@@ -8,27 +8,31 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Basic
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Order.Preorder.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order on Weil divisors and the positive/negative part decomposition
 
-This file extends the formal Weil divisor API (`TauCeti.AlgebraicGeometry.WeilDivisor.Basic`) by
-recording the lattice-ordered-group structure of formal divisors and the canonical decomposition of
-a divisor into its effective positive and negative parts.
+This file extends the formal Weil divisor API
+({module}`TauCeti.AlgebraicGeometry.WeilDivisor.Basic`) by recording the lattice-ordered-group
+structure of formal divisors and the canonical decomposition of a divisor into its effective
+positive and negative parts.
 
-The point set `X →₀ ℤ` already carries the coefficientwise partial order, the lattice
-operations `⊔`/`⊓`, and (because `ℤ` is an ordered group) the lattice-ordered-group positive and
-negative parts `D⁺` and `D⁻` from Mathlib. The contribution here is to connect that order with
-the divisor vocabulary already in place: the coefficientwise reading of `D ≤ E`, and the
-decomposition of every divisor as `D = D⁺ - D⁻` with `D⁺`, `D⁻` effective (nonnegative) of
-disjoint support. We read off
-the consequences for the unweighted and weighted degree maps and compute the decomposition of
-the basic degree-zero divisors `[x] - [y]`.
+The point set {forward_lean}`X →₀ ℤ` already carries the coefficientwise partial order, the lattice
+operations $`\sqcup`/$`\sqcap`, and (because $`\mathbb{Z}` is an ordered group) the
+lattice-ordered-group positive and negative parts $`D^+` and $`D^-` from Mathlib. The contribution
+here is to connect that order with the divisor vocabulary already in place: the coefficientwise
+reading of $`D \le E`, and the decomposition of every divisor as $`D = D^+ - D^-` with $`D^+`,
+$`D^-` effective (nonnegative) of disjoint support. We read off the consequences for the unweighted
+and weighted degree maps and compute the decomposition of the basic degree-zero divisors
+$`[x] - [y]`.
 
-This reuses Mathlib's lattice-ordered-group `posPart`/`negPart` API
-(`Mathlib.Algebra.Order.Group.PosPart`) and the coefficientwise order and lattice on finitely
-supported functions (`Mathlib.Order.Preorder.Finsupp`, `Mathlib.Data.Finsupp.Order`); no
-external mathematics is vendored.
+This reuses Mathlib's lattice-ordered-group {name}`posPart`/{name}`negPart` API
+({module}`Mathlib.Algebra.Order.Group.PosPart`) and the coefficientwise order and lattice on
+finitely supported functions ({module}`Mathlib.Order.Preorder.Finsupp`,
+{module}`Mathlib.Data.Finsupp.Order`); no external mathematics is vendored.
 -/
 
 public section
@@ -41,13 +45,14 @@ namespace WeilDivisor
 
 variable {X Y : Type*}
 
-/-! ### The coefficientwise order -/
+/-! ## The coefficientwise order -/
 
-/-- One Weil divisor is `≤` another exactly when it is so coefficientwise. -/
+/-- One Weil divisor is $`\le` another exactly when it is so coefficientwise. -/
 lemma le_iff {D E : WeilDivisor X} : D ≤ E ↔ ∀ x, coeff D x ≤ coeff E x :=
   Finsupp.le_def
 
-/-- The coefficientwise order projects to coefficients: `D ≤ E` gives `coeff D x ≤ coeff E x`. -/
+/-- The coefficientwise order projects to coefficients: $`D \le E` gives
+{lean}`coeff D x ≤ coeff E x`. -/
 lemma coeff_le_coeff {D E : WeilDivisor X} (h : D ≤ E) (x : X) : coeff D x ≤ coeff E x :=
   le_iff.mp h x
 
@@ -61,7 +66,8 @@ lemma zsmul_ofPoint_lt_zero (x : X) {n : ℤ} (hn : n < 0) : n • ofPoint x < 0
 lemma le_add_ofPoint (D : WeilDivisor X) (x : X) : D ≤ D + ofPoint x :=
   le_add_of_nonneg_right (ofPoint_nonneg x)
 
-/-- Adding a point at which `D` is strictly below `E` keeps `D` below `E`. -/
+/-- Adding a point at which {lean}`D` is strictly below {lean}`E` keeps {lean}`D` below {lean}`E`.
+-/
 lemma add_ofPoint_le_of_coeff_lt {D E : WeilDivisor X} (h : D ≤ E) {x : X}
     (hx : coeff D x < coeff E x) : D + ofPoint x ≤ E :=
   le_iff.mpr fun y ↦ by
@@ -143,7 +149,7 @@ lemma degree_posPart_sub_degree_negPart (D : WeilDivisor X) :
 
 /-! ### The decomposition of a point difference -/
 
-/-- For distinct points the positive part of `[x] - [y]` is the point divisor `[x]`. -/
+/-- For distinct points the positive part of $`[x] - [y]` is the point divisor $`[x]`. -/
 lemma posPart_pointDifference {x y : X} (h : x ≠ y) : (pointDifference x y)⁺ = ofPoint x := by
   classical
   ext z
@@ -158,7 +164,7 @@ lemma posPart_pointDifference {x y : X} (h : x ≠ y) : (pointDifference x y)⁺
     · rw [ite_eq_right hzy, sub_zero]
       exact sup_idem 0
 
-/-- For distinct points the negative part of `[x] - [y]` is the point divisor `[y]`. -/
+/-- For distinct points the negative part of $`[x] - [y]` is the point divisor $`[y]`. -/
 lemma negPart_pointDifference {x y : X} (h : x ≠ y) : (pointDifference x y)⁻ = ofPoint y := by
   have hneg : -pointDifference x y = pointDifference y x := by
     rw [pointDifference, pointDifference, neg_sub]

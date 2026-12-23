@@ -8,17 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Interpolation
 
+set_option doc.verso true
+
 /-!
 # Generation of divisor sheaves at closed points
 
-On a proper regular integral curve with exact constant field, global sections of `𝒪_X(D)`
-generate at a closed point `y` as soon as `deg D - [κ(y) : k] > 2g - 2`. This statement allows
-closed points of arbitrary residue degree. It follows from the surjectivity of the restriction
-map to the residue skyscraper, using the nonvanishing criterion for line-bundle sections.
+On a proper regular integral curve with exact constant field, global sections of $`\mathcal{O}_X(D)`
+generate at a closed point $`y` as soon as $`\deg D - [\kappa(y) : k] > 2g - 2`. This statement
+allows closed points of arbitrary residue degree. It follows from the surjectivity of the
+restriction map to the residue skyscraper, using the nonvanishing criterion for line-bundle
+sections.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Corollary 3.2.
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Corollary 3.2.
 -/
 
 public section

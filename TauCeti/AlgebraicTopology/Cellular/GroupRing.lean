@@ -8,69 +8,77 @@ module
 public import TauCeti.Algebra.Homology.ModuleCat.Extend
 public import TauCeti.AlgebraicTopology.Cellular.Covering
 public import TauCeti.RepresentationTheory.Rep.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The based cellular chain complex of a regular cover over the group ring
 
-Let `p : E → B` be the quotient covering map of a free action of a group `G` on `E`
-(`IsQuotientCoveringMap p G`), and let `C` be a CW complex in the Hausdorff space `B`, lifted to
-the CW complex `p ⁻¹' C`. The cellular chain complex of the lift is a chain complex of
-representations of `G` (`TauCeti.cellularChainComplexRep`), each term free on chosen lifts of the
-cells of `C` (`TauCeti.cellularChainRepIsoFree`).
+Let $`p : E \to B` be the quotient covering map of a free action of a group $`G` on $`E`
+({name}`IsQuotientCoveringMap` for $`p` and $`G`), and let $`C` be a CW complex in the Hausdorff
+space $`B`, lifted to the CW complex {forward_lean}`p ⁻¹' C`. The cellular chain complex of the
+lift is a chain complex of representations of $`G` ({name}`TauCeti.cellularChainComplexRep`), each
+term free on chosen lifts of the cells of $`C` ({name}`TauCeti.cellularChainRepIsoFree`).
 
-This file turns it into a based chain complex of modules over the group ring `R[G]`, indexed by
-`ℤ`. When `G` is commutative, so that `R[G]` is a commutative ring, this is the form taken by the
-based-complex constructions on chain complexes of modules, such as the coordinate base change
-`HomologicalComplex.matrixBaseChange` along a ring homomorphism out of `R[G]` and the Reidemeister
-torsion of the resulting complex. The complex
-`TauCeti.cellularChainComplexGroupRing` is the image of the equivariant cellular chain complex
-under `Rep.toModuleMonoidAlgebra`, extended by zero to negative degrees. Given lifts `s n i` of the
-`n`-cells `i` of `C`, numbered by `e n : cell C n ≃ Fin (k n)`, its term in degree `n` has the
-basis `TauCeti.cellularChainComplexGroupRingBasis` whose `j`-th vector corresponds to the cellular
-basis vector of the lifted cell `s n ((e n).symm j)`.
+This file turns it into a based chain complex of modules over the group ring $`R[G]`, indexed by
+$`\mathbb{Z}`. When $`G` is commutative, so that $`R[G]` is a commutative ring, this is the form
+taken by the based-complex constructions on chain complexes of modules, such as the coordinate base
+change
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.MatrixBaseChange")}`HomologicalComplex.matrixBaseChange`
+along a ring homomorphism out of $`R[G]` and the Reidemeister torsion of the resulting complex. The
+complex {forward}`TauCeti.cellularChainComplexGroupRing` is the image of the equivariant cellular
+chain complex under {name}`Rep.toModuleMonoidAlgebra`, extended by zero to negative degrees. Given
+lifts $`s(n, i)` of the $`n`-cells $`i` of $`C`, numbered by
+$`e(n) : \operatorname{cell}(C, n) \simeq \operatorname{Fin}(k(n))`, its term in degree $`n` has the
+basis {forward}`TauCeti.cellularChainComplexGroupRingBasis` whose $`j`-th vector corresponds to the
+cellular basis vector of the lifted cell $`s(n, e(n)^{-1}(j))`.
 
 In these bases the differentials are the equivariant cellular incidence matrices
-(`TauCeti.cellularChainComplexGroupRingBasis_repr_d`): the coefficient of `g` in the entry at
-`(j, i)` of the differential from degree `n + 1` to degree `n` is the cellular incidence number of
-the lifted cells `s (n + 1) ((e (n + 1)).symm i)` and `g • s n ((e n).symm j)`. For a commutative
-group this is the matrix of the differential (`TauCeti.toMatrix_cellularChainComplexGroupRing_d`),
-so the coordinate base change along `φ : R[G] →+* K` has as differentials the images under `φ` of
-these group-ring incidence matrices (`HomologicalComplex.toMatrix_matrixBaseChange_d`).
+({forward}`TauCeti.cellularChainComplexGroupRingBasis_repr_d`): the coefficient of $`g` in the entry
+at $`(j, i)` of the differential from degree $`n + 1` to degree $`n` is the cellular incidence
+number of the lifted cells $`s(n + 1, e(n + 1)^{-1}(i))` and $`g \cdot s(n, e(n)^{-1}(j))`. For a
+commutative group this is the matrix of the differential
+({forward}`TauCeti.toMatrix_cellularChainComplexGroupRing_d`), so the coordinate base change along
+$`\varphi`, a ring homomorphism from $`R[G]` to $`K`, has as differentials the images under
+$`\varphi` of these group-ring incidence matrices
+({name (scope := "TauCeti.Algebra.Homology.ModuleCat.MatrixBaseChange")}`HomologicalComplex.toMatrix_matrixBaseChange_d`).
 
-The lifts are determined only up to the action of `G`: if the lifts `s'` are the translates
-`g n i • s n i` of the lifts `s`, the basis vector of a cell `i` for `s'` is the deck monomial
-`[g n i]` times its basis vector for `s`, whatever the numberings of the cells
-(`TauCeti.cellularChainComplexGroupRingBasis_natCast_apply_of_eq_smul`).
+The lifts are determined only up to the action of $`G`: if the lifts $`s'` are the translates
+$`g n i \cdot s n i` of the lifts $`s`, the basis vector of a cell $`i` for $`s'` is the deck
+monomial $`[g(n, i)]` times its basis vector for $`s`, whatever the numberings of the cells
+({forward}`TauCeti.cellularChainComplexGroupRingBasis_natCast_apply_of_eq_smul`).
 
 ## Main definitions
 
-* `TauCeti.cellularChainComplexGroupRing`: the cellular chain complex of the lift, as a chain
-  complex of `R[G]`-modules indexed by `ℤ`.
-* `TauCeti.cellularChainComplexGroupRingXIso`: its term in degree `n ≥ 0` is the `R[G]`-module of
-  the `n`-th equivariant cellular chain group.
-* `TauCeti.cellularChainComplexGroupRingBasis`: its bases given by numbered lifts of the cells.
+* {forward}`TauCeti.cellularChainComplexGroupRing`: the cellular chain complex of the lift, as a
+  chain complex of $`R[G]`-modules indexed by $`\mathbb{Z}`.
+* {forward}`TauCeti.cellularChainComplexGroupRingXIso`: its term in degree $`n \ge 0` is the
+  $`R[G]`-module of the $`n`-th equivariant cellular chain group.
+* {forward}`TauCeti.cellularChainComplexGroupRingBasis`: its bases given by numbered lifts of the
+  cells.
 
 ## Main results
 
-* `TauCeti.cellularChainComplexGroupRing_d`, `TauCeti.isZero_cellularChainComplexGroupRing_X`: its
-  differentials in nonnegative degrees are the equivariant cellular differentials, and it vanishes
-  in negative degrees.
-* `TauCeti.cellularChainComplexGroupRingBasis_natCast_apply`: the basis vectors are the cellular
-  basis vectors of the chosen lifts.
-* `TauCeti.coeff_cellularChainComplexGroupRingBasis_repr`: the coordinates of a chain are its
-  cellular coefficients on the translates of the chosen lifts.
-* `TauCeti.cellularChainComplexGroupRingBasis_repr_d`: the coordinates of the differential of a
-  basis vector are the cellular incidence numbers of the lifted cells.
-* `TauCeti.toMatrix_cellularChainComplexGroupRing_d`: for a commutative group, the matrices of the
-  differentials are the equivariant cellular incidence matrices.
-* `TauCeti.cellularChainComplexGroupRingBasis_natCast_apply_of_eq_smul`: translating the lifts
-  multiplies the basis vectors by deck monomials.
+* {forward}`TauCeti.cellularChainComplexGroupRing_d`,
+  {forward}`TauCeti.isZero_cellularChainComplexGroupRing_X`: its differentials in nonnegative
+  degrees are the equivariant cellular differentials, and it vanishes in negative degrees.
+* {forward}`TauCeti.cellularChainComplexGroupRingBasis_natCast_apply`: the basis vectors are the
+  cellular basis vectors of the chosen lifts.
+* {forward}`TauCeti.coeff_cellularChainComplexGroupRingBasis_repr`: the coordinates of a chain are
+  its cellular coefficients on the translates of the chosen lifts.
+* {forward}`TauCeti.cellularChainComplexGroupRingBasis_repr_d`: the coordinates of the differential
+  of a basis vector are the cellular incidence numbers of the lifted cells.
+* {forward}`TauCeti.toMatrix_cellularChainComplexGroupRing_d`: for a commutative group, the matrices
+  of the differentials are the equivariant cellular incidence matrices.
+* {forward}`TauCeti.cellularChainComplexGroupRingBasis_natCast_apply_of_eq_smul`: translating the
+  lifts multiplies the basis vectors by deck monomials.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section I.4, free `G`-complexes
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section I.4, free $`G`-complexes
   and their cellular chains.
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), 358–426: the cellular chain
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), 358–426: the cellular chain
   complex of a covering as a based free complex over the group ring.
 -/
 
@@ -88,27 +96,28 @@ variable {E B : Type w} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
   (C : Set B) {G : Type w} [Group G] [MulAction G E] (hG : IsQuotientCoveringMap p G)
   [T2Space B] [CWComplex C] (R : Type w) [CommRing R]
 
-/-- **The cellular chain complex of a regular cover over the group ring**: the cellular chain
-complex of the lift `p ⁻¹' C` of `C`, as a chain complex of modules over `R[G]` through the action
-of `G` by covering translations, extended by zero to negative degrees. -/
+/-- *The cellular chain complex of a regular cover over the group ring*: the cellular chain complex
+of the lift {lean}`p ⁻¹' C` of {lean}`C`, as a chain complex of modules over $`R[G]` through the
+action of {lean}`G` by covering translations, extended by zero to negative degrees. -/
 def cellularChainComplexGroupRing : ChainComplex (ModuleCat.{w} (MonoidAlgebra R G)) ℤ :=
   ((Rep.toModuleMonoidAlgebra.{w, w, w}.mapHomologicalComplex _).obj
     (cellularChainComplexRep C hG R)).extend ComplexShape.embeddingDownNatDownInt
 
-/-- In degree `n ≥ 0`, the term of `TauCeti.cellularChainComplexGroupRing` is the `R[G]`-module of
-the `n`-th term of the equivariant cellular chain complex `TauCeti.cellularChainComplexRep`. -/
+/-- In degree $`n \ge 0`, the term of {name}`TauCeti.cellularChainComplexGroupRing` is the
+$`R[G]`-module of the {lean}`n`-th term of the equivariant cellular chain complex
+{name}`TauCeti.cellularChainComplexRep`. -/
 def cellularChainComplexGroupRingXIso (n : ℕ) :
     (cellularChainComplexGroupRing C hG R).X n ≅
       Rep.toModuleMonoidAlgebra.obj ((cellularChainComplexRep C hG R).X n) :=
   HomologicalComplex.extendXIso _ _ (ComplexShape.embeddingDownNatDownInt_f n)
 
-/-- In negative degrees, `TauCeti.cellularChainComplexGroupRing` is zero. -/
+/-- In negative degrees, {name}`TauCeti.cellularChainComplexGroupRing` is zero. -/
 lemma isZero_cellularChainComplexGroupRing_X {i : ℤ} (hi : i < 0) :
     IsZero ((cellularChainComplexGroupRing C hG R).X i) :=
   HomologicalComplex.isZero_extend_embeddingDownNatDownInt_X _ hi
 
-/-- Between nonnegative degrees, the differential of `TauCeti.cellularChainComplexGroupRing` is the
-`R[G]`-linear map attached to the equivariant cellular differential. -/
+/-- Between nonnegative degrees, the differential of {name}`TauCeti.cellularChainComplexGroupRing`
+is the $`R[G]`-linear map attached to the equivariant cellular differential. -/
 lemma cellularChainComplexGroupRing_d (i j : ℕ) :
     (cellularChainComplexGroupRing C hG R).d i j =
       (cellularChainComplexGroupRingXIso C hG R i).hom ≫
@@ -121,9 +130,10 @@ variable (s : ∀ n, cell C n → letI := cwComplexPreimage C hG.isCoveringMap; 
 
 variable {k : ℕ → ℕ} (e : ∀ n, cell C n ≃ Fin (k n))
 
-/-- The basis of `TauCeti.cellularChainComplexGroupRing` given by lifts `s n i` of the cells of
-`C`, numbered by `e n`: in degree `n ≥ 0` its `j`-th vector corresponds to the cellular basis
-vector of the lifted cell `s n ((e n).symm j)`, and it is empty in negative degrees. -/
+/-- The basis of {name}`TauCeti.cellularChainComplexGroupRing` given by lifts $`s(n, i)` of the
+cells of {lean}`C`, numbered by $`e(n)`: in degree $`n \ge 0` its $`j`-th vector corresponds to the
+cellular basis vector of the lifted cell $`s(n, e(n)^{-1}(j))`, and it is empty in negative degrees.
+-/
 def cellularChainComplexGroupRingBasis (i : ℤ) :
     Basis (Fin (extendRank k i)) (MonoidAlgebra R G)
       ((cellularChainComplexGroupRing C hG R).X i) :=
@@ -131,10 +141,10 @@ def cellularChainComplexGroupRingBasis (i : ℤ) :
     (fun n ↦ (Rep.asModuleBasisOfIsoFree
       (cellularChainComplexRepXIsoFree C hG R s hs n)).reindex (e n)) i
 
-/-- The `j`-th basis vector of `TauCeti.cellularChainComplexGroupRingBasis` in degree `n ≥ 0` is
-the cellular basis vector of the lifted cell `s n ((e n).symm j)`, read in the cellular chain
-group of the lift through `TauCeti.cellularChainComplexGroupRingXIso` and
-`TauCeti.cellularChainComplexRep_X`. -/
+/-- The {lean}`j`-th basis vector of {name}`TauCeti.cellularChainComplexGroupRingBasis` in degree
+$`n \ge 0` is the cellular basis vector of the lifted cell {lean}`s n ((e n).symm j)`, read in the
+cellular chain group of the lift through {name}`TauCeti.cellularChainComplexGroupRingXIso` and
+{name}`TauCeti.cellularChainComplexRep_X`. -/
 theorem cellularChainComplexGroupRingBasis_natCast_apply (n : ℕ)
     (j : Fin (extendRank k n)) :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -159,11 +169,11 @@ theorem cellularChainComplexGroupRingBasis_natCast_apply (n : ℕ)
   simp only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply] at h
   rw [h, cellularChainRepIsoFree_inv_hom_single, one_smul]
 
-/-- **The coordinates in the based cellular chain complex over the group ring are the cellular
-coefficients of the lifts**: the coefficient of `g` in the coordinate at `j` of a chain `x` in
-degree `n ≥ 0` is the coefficient of `x`, read in the cellular chain group of the lift through
-`TauCeti.cellularChainComplexGroupRingXIso` and `TauCeti.cellularChainComplexRep_X`, on the lifted
-cell `g • s n ((e n).symm j)`. -/
+/-- *The coordinates in the based cellular chain complex over the group ring are the cellular
+coefficients of the lifts*: the coefficient of {lean}`g` in the coordinate at {lean}`j` of a chain
+{lean}`x` in degree $`n \ge 0` is the coefficient of {lean}`x`, read in the cellular chain group of
+the lift through {name}`TauCeti.cellularChainComplexGroupRingXIso` and
+{name}`TauCeti.cellularChainComplexRep_X`, on the lifted cell $`g \cdot s(n, e(n)^{-1}(j))`. -/
 theorem coeff_cellularChainComplexGroupRingBasis_repr (n : ℕ)
     (x : (cellularChainComplexGroupRing C hG R).X n) (j : Fin (extendRank k n)) (g : G) :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -189,11 +199,11 @@ theorem coeff_cellularChainComplexGroupRingBasis_repr (n : ℕ)
     Representation.IntertwiningMap.comp_apply]
   exact coeff_cellularChainRepIsoFree_hom_hom_apply C hG R (s n) (hs n) _ _ g
 
-/-- **The differentials of the based cellular chain complex over the group ring are the
-equivariant cellular incidence numbers**: the coefficient of `g` in the coordinate at `j` of the
-differential of the `i`-th basis vector in degree `n + 1` is the coefficient, in the cellular
-boundary of the lifted cell `s (n + 1) ((e (n + 1)).symm i)`, of the lifted cell
-`g • s n ((e n).symm j)`. -/
+/-- *The differentials of the based cellular chain complex over the group ring are the equivariant
+cellular incidence numbers*: the coefficient of {lean}`g` in the coordinate at {lean}`j` of the
+differential of the {lean}`i`-th basis vector in degree $`n + 1` is the coefficient, in the cellular
+boundary of the lifted cell {lean}`s (n + 1) ((e (n + 1)).symm i)`, of the lifted cell
+$`g \cdot s(n, e(n)^{-1}(j))`. -/
 theorem cellularChainComplexGroupRingBasis_repr_d (n : ℕ)
     (i : Fin (extendRank k (n + 1 : ℕ))) (j : Fin (extendRank k n))
     (g : G) :
@@ -230,10 +240,11 @@ theorem cellularChainComplexGroupRingBasis_repr_d (n : ℕ)
   exact congrArg (fun x ↦ (cellularChainBasis (p ⁻¹' C) R n).repr x (g • s n ((e n).symm j)))
     (LinearMap.congr_fun (cellularDifferentialRep_hom_toLinearMap C hG R n) _)
 
-/-- **Translating the lifts multiplies the cellular basis vectors by deck monomials.** If the
-lifts `s'` are the translates `g n i • s n i` of the lifts `s`, then in degree `n ≥ 0` the basis
-vector of `TauCeti.cellularChainComplexGroupRingBasis` for `s'` and the numbering `e'` is the deck
-monomial `[g n i]` times the basis vector for `s` and `e` of the same cell `i`. -/
+/-- *Translating the lifts multiplies the cellular basis vectors by deck monomials.* If the lifts
+{lean}`s'` are the translates $`g n i \cdot s n i` of the lifts {lean}`s`, then in degree $`n \ge 0`
+the basis vector of {name}`TauCeti.cellularChainComplexGroupRingBasis` for {lean}`s'` and the
+numbering {lean}`e'` is the deck monomial $`[g(n, i)]` times the basis vector for {lean}`s` and
+{lean}`e` of the same cell $`i`. -/
 theorem cellularChainComplexGroupRingBasis_natCast_apply_of_eq_smul
     {s' : ∀ n, cell C n → letI := cwComplexPreimage C hG.isCoveringMap; cell (p ⁻¹' C) n}
     {hs' : ∀ n i, (cellPreimageEquiv C hG.isCoveringMap n (s' n i)).1 = i}
@@ -272,11 +283,11 @@ theorem cellularChainComplexGroupRingBasis_natCast_apply_of_eq_smul
     rintro ⟨hii', -⟩
     exact hj (by rw [hii', Equiv.apply_symm_apply])
 
-/-- **The matrices of the differentials of the based cellular chain complex over the group ring
-are the equivariant cellular incidence matrices.** For a commutative group `G`, the coefficient of
-`g` in the entry at `(j, i)` of the matrix of the differential from degree `n + 1` to degree `n`
-is the coefficient, in the cellular boundary of the lifted cell `s (n + 1) ((e (n + 1)).symm i)`,
-of the lifted cell `g • s n ((e n).symm j)`. -/
+/-- *The matrices of the differentials of the based cellular chain complex over the group ring are
+the equivariant cellular incidence matrices.* For a commutative group {lean}`G`, the coefficient of
+{lean}`g` in the entry at $`(j, i)` of the matrix of the differential from degree $`n + 1` to degree
+{lean}`n` is the coefficient, in the cellular boundary of the lifted cell
+{lean}`s (n + 1) ((e (n + 1)).symm i)`, of the lifted cell $`g \cdot s(n, e(n)^{-1}(j))`. -/
 theorem toMatrix_cellularChainComplexGroupRing_d {E B : Type w} [TopologicalSpace E]
     [TopologicalSpace B] {p : E → B} (C : Set B) {G : Type w} [CommGroup G] [MulAction G E]
     (hG : IsQuotientCoveringMap p G) [T2Space B] [CWComplex C] (R : Type w) [CommRing R]

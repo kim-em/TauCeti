@@ -11,29 +11,34 @@ public import TauCeti.AlgebraicGeometry.Sites.Nisnevich.Basic
 
 import TauCeti.AlgebraicGeometry.Sites.Etale.Over.Basic
 
+set_option doc.verso true
+
 /-!
 # The small Nisnevich site of a henselian local spectrum
 
-A Nisnevich covering of the identity neighbourhood has a point with the same residue field
-above the closed point. Henselian lifting, in the form of
-`AlgebraicGeometry.Scheme.Hom.exists_lift_of_isIso_residueFieldMap`, extends that point to a
+A Nisnevich covering of the identity neighbourhood has a point with the same residue field above the
+closed point. Henselian lifting, in the form of
+{name}`AlgebraicGeometry.Scheme.Hom.exists_lift_of_isIso_residueFieldMap`, extends that point to a
 section, making the site local; the stalk at the closed point is identified with the ring through
-Mathlib's `AlgebraicGeometry.stalkClosedPointIso` and `AlgebraicGeometry.Spec_stalkClosedPointIso`.
-In particular every abelian sheaf on it, for instance on the small Nisnevich site of a field, has
-zero cohomology in positive degrees, by the local-site instance
-`CategoryTheory.Sheaf.subsingleton_H_succ_of_isLocalSite`. That instance needs more than this
-module: `TauCeti.CategoryTheory.Sites.SheafCohomology.LocalSite` for the instance itself,
-`TauCeti.AlgebraicGeometry.Sites.Nisnevich.Affine` for sheafification on the small Nisnevich
-site, and `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt` for `Ext`. The module
-`TauCeti.Examples.AlgebraicGeometry.Sites.Nisnevich.Cohomology` imports all of them and checks the
-henselian local and field cases.
+Mathlib's {name}`AlgebraicGeometry.stalkClosedPointIso` and
+{name}`AlgebraicGeometry.Spec_stalkClosedPointIso`. In particular every abelian sheaf on it, for
+instance on the small Nisnevich site of a field, has zero cohomology in positive degrees, by the
+local-site instance
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.LocalSite")}`CategoryTheory.Sheaf.subsingleton_H_succ_of_isLocalSite`.
+That instance needs more than this module:
+{module -checked}`TauCeti.CategoryTheory.Sites.SheafCohomology.LocalSite` for the instance itself,
+{module -checked}`TauCeti.AlgebraicGeometry.Sites.Nisnevich.Affine` for sheafification on the small
+Nisnevich site, and {module -checked}`Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt`
+for $`\operatorname{Ext}`. The module
+{module -checked}`TauCeti.Examples.AlgebraicGeometry.Sites.Nisnevich.Cohomology` imports all of them
+and checks the henselian local and field cases.
 
 ## References
 
-* Morel and Voevodsky, *A¹-homotopy theory of schemes*, §3.1, for Nisnevich coverings. Their
-  §3.1, Proposition 1.8, bounds Nisnevich cohomological dimension by Krull dimension on the smooth
-  Nisnevich site `(Sm/S)_Nis`; its dimension-zero case is the corresponding vanishing for a field
-  on that big site, not on the small site treated here.
+* Morel and Voevodsky, _A¹-homotopy theory of schemes_, §3.1, for Nisnevich coverings. Their §3.1,
+  Proposition 1.8, bounds Nisnevich cohomological dimension by Krull dimension on the smooth
+  Nisnevich site $`(\mathrm{Sm}/S)_{\mathrm{Nis}}`; its dimension-zero case is the corresponding
+  vanishing for a field on that big site, not on the small site treated here.
 * [Stacks Project, Lemma 15.11.6](https://stacks.math.columbia.edu/tag/09XI), for henselian lifting.
 -/
 

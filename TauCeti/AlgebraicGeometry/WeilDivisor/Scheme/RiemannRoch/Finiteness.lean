@@ -16,36 +16,42 @@ public import TauCeti.AlgebraicGeometry.Curves.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.FunctionField
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.EulerCharacteristic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PrincipalParts.RepartitionCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the first cohomology of a proper curve
 
-Let `X` be an integral scheme of dimension one, proper over a field `k`, whose codimension-one
-local rings are discrete valuation rings. Then `H¹(X, 𝒪_X)` is finite-dimensional over `k`.
+Let $`X` be an integral scheme of dimension one, proper over a field $`k`, whose codimension-one
+local rings are discrete valuation rings. Then $`H^1(X, \mathcal{O}_X)` is finite-dimensional over
+$`k`.
 
-This is the finiteness hypothesis under which the genus `g = dim_k H¹(X, 𝒪_X)`
-(`AlgebraicGeometry.Scheme.genus`) and the Riemann–Roch theorem
-(`SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add_one_sub_genus`) are stated, so
-both apply to every such curve.
+This is the finiteness hypothesis under which the genus $`g = \dim_k H^1(X, \mathcal{O}_X)`
+({name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Genus")}`AlgebraicGeometry.Scheme.genus`) and
+the Riemann–Roch theorem
+({name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Basic")}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eulerCharBelow_sheaf_eq_relativeDegree_add_one_sub_genus`)
+are stated, so both apply to every such curve.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_one_trivial_of_isProper`:
-  `H¹(X, 𝒪_X)` is finite-dimensional for a proper integral curve over `k` whose codimension-one
-  local rings are discrete valuation rings.
-* `TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_one_trivial_of_isCurveOver`: the same
-  finiteness, as an instance, for a curve over `k` (`AlgebraicGeometry.Scheme.IsCurveOver`) whose
+* {forward}`TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_one_trivial_of_isProper`:
+  $`H^1(X, \mathcal{O}_X)` is finite-dimensional for a proper integral curve over $`k` whose
   codimension-one local rings are discrete valuation rings.
-* `TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_one_trivial_of_smooth`:
-  the same finiteness holds for a smooth proper connected curve over `k`.
-* `TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_one_trivial_of_geometricallyConnected`:
-  the instance form for a smooth proper geometrically connected curve over `k`, which makes its
+* {forward}`TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_one_trivial_of_isCurveOver`: the
+  same finiteness, as an instance, for a curve over $`k`
+  ({name}`AlgebraicGeometry.Scheme.IsCurveOver`) whose codimension-one local rings are discrete
+  valuation rings.
+* {forward}`TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_one_trivial_of_smooth`:
+  the same finiteness holds for a smooth proper connected curve over $`k`.
+* {forward}`TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_one_trivial_of_geometricallyConnected`:
+  the instance form for a smooth proper geometrically connected curve over $`k`, which makes its
   genus available with no further hypothesis.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, §5, Proposition 3.
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Theorem 5.2.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, §5, Proposition 3.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Theorem 5.2.
 -/
 
 public section
@@ -62,9 +68,10 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsInte
   [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
   [IsProper (X ↘ Spec (.of k))]
 
-/-- **The first cohomology of the structure sheaf of a proper curve is finite-dimensional.** Let
-`X` be an integral scheme of dimension one, proper over a field `k`, whose codimension-one local
-rings are discrete valuation rings. Then `H¹(X, 𝒪_X)` is finite-dimensional over `k`. -/
+/-- *The first cohomology of the structure sheaf of a proper curve is finite-dimensional.* Let
+{lean}`X` be an integral scheme of dimension one, proper over a field {lean}`k`, whose
+codimension-one local rings are discrete valuation rings. Then $`H^1(X, \mathcal{O}_X)` is
+finite-dimensional over {lean}`k`. -/
 theorem finiteDimensional_cohomology_one_trivial_of_isProper (hX : topologicalKrullDim X = 1) :
     FiniteDimensional k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) := by
   have hdim (x : X) : coheight x ≤ 1 := by
@@ -94,9 +101,10 @@ theorem finiteDimensional_cohomology_one_trivial_of_smooth
   have := isDiscreteValuationRing_stalk_of_smooth k (X := X)
   exact finiteDimensional_cohomology_one_trivial_of_isProper k hcurve.topologicalKrullDim_eq_one
 
-/-- The first cohomology of the structure sheaf of a curve over `k` whose codimension-one local
-rings are discrete valuation rings is finite-dimensional, so that its genus
-`AlgebraicGeometry.Scheme.genus` is defined. -/
+/-- The first cohomology of the structure sheaf of a curve over {lean}`k` whose codimension-one
+local rings are discrete valuation rings is finite-dimensional, so that its genus
+{name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Genus")}`AlgebraicGeometry.Scheme.genus` is
+defined. -/
 instance finiteDimensional_cohomology_one_trivial_of_isCurveOver
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))] [X.IsCurveOver k]
     [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))] :
@@ -105,7 +113,9 @@ instance finiteDimensional_cohomology_one_trivial_of_isCurveOver
     (Scheme.IsCurveOver.topologicalKrullDim_eq_one k)
 
 /-- The first structure-sheaf cohomology of a smooth proper geometrically connected curve is
-finite-dimensional, so that its genus `X.genus k` is defined. -/
+finite-dimensional, so that its genus
+{name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Genus")}`AlgebraicGeometry.Scheme.genus` is
+defined. -/
 instance finiteDimensional_cohomology_one_trivial_of_geometricallyConnected
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]

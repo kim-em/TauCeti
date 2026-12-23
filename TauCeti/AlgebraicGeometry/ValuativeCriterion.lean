@@ -8,55 +8,60 @@ module
 public import Mathlib.AlgebraicGeometry.ValuativeCriterion
 
 import TauCeti.Algebra.Ring.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting valuative squares through charts
 
-Let `f : X ⟶ Y` be a morphism to a separated scheme, for instance an affine one, and let `R` be a
-valuation ring with fraction field `K`. To verify the existence part of the valuative criterion
-for `f`, one extends `K`-points of `X` to `R`-points. When the `K`-point comes from a ring map
-`φ : A → K` through some morphism `Spec A ⟶ X`, for instance an affine chart of `X`, it extends as
-soon as `φ` takes values in `R`: compose `Spec R ⟶ Spec A` with the chart. The resulting `R`-point
-lies over the given `R`-point of `Y` automatically, because both are morphisms `Spec R ⟶ Y` that
-agree on `Spec K`, and such morphisms are equal when `Y` is separated (the uniqueness part of the
-valuative criterion).
+Let $`f : X \longrightarrow Y` be a morphism to a separated scheme, for instance an affine one, and
+let $`R` be a valuation ring with fraction field $`K`. To verify the existence part of the valuative
+criterion for $`f`, one extends $`K`-points of $`X` to $`R`-points. When the $`K`-point comes from a
+ring map $`\varphi : A \to K` through some morphism $`\operatorname{Spec} A \longrightarrow X`, for
+instance an affine chart of $`X`, it extends as soon as $`\varphi` takes values in $`R`: compose
+$`\operatorname{Spec} R \longrightarrow \operatorname{Spec} A` with the chart. The resulting
+$`R`-point lies over the given $`R`-point of $`Y` automatically, because both are morphisms
+$`\operatorname{Spec} R \longrightarrow Y` that agree on $`\operatorname{Spec} K`, and such
+morphisms are equal when $`Y` is separated (the uniqueness part of the valuative criterion).
 
 This reduces the valuative criterion for a scheme covered by affine charts to a statement about
 ring maps out of the chart rings. For two charts glued as in the projective line, along the
 localizations away from a function and its inverse, a valuation ring contains the value of that
-function or of its inverse, so it suffices to extend the `K`-points at which the chosen function
-on the chart takes a value in `R`.
+function or of its inverse, so it suffices to extend the $`K`-points at which the chosen function
+on the chart takes a value in $`R`.
 
 Without any separatedness, the existence part of the valuative criterion can be checked on an
-open cover of the source: a `K`-point is a single point, so it factors through any open subscheme
-containing its image, and an `R`-point of that open subscheme is one of the whole scheme. Hence a
+open cover of the source: a $`K`-point is a single point, so it factors through any open subscheme
+containing its image, and an $`R`-point of that open subscheme is one of the whole scheme. Hence a
 quasi-compact morphism is universally closed as soon as its restrictions to the members of an
 open cover are, for instance the structure morphism of a scheme glued from two universally
 closed pieces.
 
 ## Main results
 
-* `AlgebraicGeometry.ValuativeCommSq.hasLift_of_specMap_comp`: a valuative square over a morphism
-  to a separated scheme has a lift as soon as its `K`-point factors through some `Spec A` by a
-  ring map `A → K` with image in `R`.
-* `AlgebraicGeometry.ValuativeCommSq.isInteger_algebraMap_of_specMap_comp`: such a ring map
-  `A → K` sends the image of `R₀` in `A` into `R`, when `Spec A ⟶ X` lies over a base
-  `Spec R₀`.
-* `AlgebraicGeometry.exists_specMap_comp_eq_of_isLocalizationAway`: a `K`-point of one chart
-  `Spec A₁` at which `s` does not vanish is a `K`-point of any second chart overlapping the first
-  in `Spec A₁[1/s]`.
-* `AlgebraicGeometry.ValuativeCommSq.hasLift_of_twoCharts`: for a scheme covered by two charts
-  overlapping in the localizations away from `s₁` and `s₂ = s₁⁻¹`, a valuative square lifts once it
-  lifts from each chart whenever its `K`-point sends `s₁`, respectively `s₂`, into `R`.
-* `AlgebraicGeometry.ValuativeCriterion.Existence.of_openCover`: the existence part of the
+* {forward}`AlgebraicGeometry.ValuativeCommSq.hasLift_of_specMap_comp`: a valuative square over a
+  morphism to a separated scheme has a lift as soon as its $`K`-point factors through some
+  $`\operatorname{Spec} A` by a ring map $`A \to K` with image in $`R`.
+* {forward}`AlgebraicGeometry.ValuativeCommSq.isInteger_algebraMap_of_specMap_comp`: such a ring map
+  $`A \to K` sends the image of $`R_0` in $`A` into $`R`, when
+  $`\operatorname{Spec} A \longrightarrow X` lies over a base $`\operatorname{Spec} R_0`.
+* {forward}`AlgebraicGeometry.exists_specMap_comp_eq_of_isLocalizationAway`: a $`K`-point of one
+  chart $`\operatorname{Spec} A_1` at which $`s` does not vanish is a $`K`-point of any second chart
+  overlapping the first in $`\operatorname{Spec} A_1[1/s]`.
+* {forward}`AlgebraicGeometry.ValuativeCommSq.hasLift_of_twoCharts`: for a scheme covered by two
+  charts overlapping in the localizations away from $`s_1` and $`s_2 = s_1^{-1}`, a valuative square
+  lifts once it lifts from each chart whenever its $`K`-point sends $`s_1`, respectively $`s_2`,
+  into $`R`.
+* {forward}`AlgebraicGeometry.ValuativeCriterion.Existence.of_openCover`: the existence part of the
   valuative criterion holds for a morphism once it holds on each member of an open cover of the
-  source, since the `K`-point of a valuative square factors through one of them.
-* `AlgebraicGeometry.UniversallyClosed.of_openCover`: hence a quasi-compact morphism is universally
-  closed once its restriction to each member of an open cover of the source is.
+  source, since the $`K`-point of a valuative square factors through one of them.
+* {forward}`AlgebraicGeometry.UniversallyClosed.of_openCover`: hence a quasi-compact morphism is
+  universally closed once its restriction to each member of an open cover of the source is.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem II.4.7.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem II.4.7.
 * The Stacks Project, Tag 01KF, the valuative criterion for universal closedness.
 -/
 
@@ -68,9 +73,11 @@ namespace AlgebraicGeometry.ValuativeCommSq
 
 universe u
 
-/-- **A valuative square over a morphism to a separated scheme lifts once its `K`-point factors
-through `R`**: if the `K`-point `S.i₁` of `X` is `Spec φ` followed by a morphism `Spec A ⟶ X`, and
-`φ : A ⟶ K` takes values in the valuation ring `R`, then the square has a lift. -/
+/-- *A valuative square over a morphism to a separated scheme lifts once its {name}`K`-point factors
+through {name}`R`*: if the {name}`K`-point {lean}`S.i₁` of {lean}`X` is
+$`\operatorname{Spec} \varphi` followed by a morphism {lean}`Spec A ⟶ X`, and
+$`\varphi : A \longrightarrow K` takes values in the valuation ring {name}`R`, then the square has a
+lift. -/
 theorem hasLift_of_specMap_comp {X Y : Scheme.{u}} [Y.IsSeparated] {f : X ⟶ Y}
     (S : ValuativeCommSq f) {A : CommRingCat.{u}} (c : Spec A ⟶ X) (φ : A ⟶ .of S.K)
     (hφ : Spec.map φ ≫ c = S.i₁) (hR : ∀ a, IsLocalization.IsInteger S.R (φ a)) :
@@ -94,11 +101,14 @@ theorem hasLift_of_specMap_comp {X Y : Scheme.{u}} [Y.IsSeparated] {f : X ⟶ Y}
     ⟨(Spec.map σ ≫ c) ≫ f, by simpa using h₁ =≫ f, terminal.hom_ext _ _⟩
     ⟨S.i₂, S.commSq.w.symm, terminal.hom_ext _ _⟩)
 
-/-- **A `K`-point over `Spec R₀` sends the functions pulled back from `R₀` into the valuation
-ring `R`.** Let `f : X ⟶ Spec R₀`, and let the `K`-point `S.i₁` of `X` be `Spec φ` followed by a
-morphism `c : Spec A ⟶ X` lying over `Spec R₀` through the structure map of the `R₀`-algebra `A`.
-Then `φ` sends the image of `R₀` in `A` into `R`: both induce the composite `Spec K ⟶ Spec R₀`
-around the valuative square, which factors through the `R`-point `S.i₂` of `Spec R₀`. -/
+/-- *A {name}`K`-point over $`\operatorname{Spec} R_0` sends the functions pulled back from
+{lean}`R₀` into the valuation ring {name}`R`.* Let $`f : X \longrightarrow \operatorname{Spec} R_0`,
+and let the {name}`K`-point {lean}`S.i₁` of {lean}`X` be $`\operatorname{Spec} \varphi` followed by
+a morphism $`c : \operatorname{Spec} A \longrightarrow X` lying over $`\operatorname{Spec} R_0`
+through the structure map of the {lean}`R₀`-algebra {lean}`A`. Then {lean}`φ` sends the image of
+{lean}`R₀` in {lean}`A` into {name}`R`: both induce the composite
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} R_0` around the valuative square, which
+factors through the {name}`R`-point {lean}`S.i₂` of $`\operatorname{Spec} R_0`. -/
 theorem isInteger_algebraMap_of_specMap_comp {R₀ : Type u} [CommRing R₀] {X : Scheme.{u}}
     {f : X ⟶ Spec (.of R₀)} (S : ValuativeCommSq f) {A : Type u} [CommRing A] [Algebra R₀ A]
     (c : Spec (.of A) ⟶ X) (hc : c ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R₀ A)))
@@ -112,11 +122,12 @@ theorem isInteger_algebraMap_of_specMap_comp {R₀ : Type u} [CommRing R₀] {X 
     simpa [hκ, ← hc, h] using S.commSq.w
   exact ⟨κ r, congr($hκφ r).symm⟩
 
-/-- **Moving a point between two charts through their overlap**: let `Spec A₁₂` be the overlap
-of charts `Spec A₁` and `Spec A₂` of `X`, where `A₁ → A₁₂` is the localization away from `s`, and
-let `s' ∈ A₂` restrict to the inverse of `s`. A `K`-point `Spec φ` of the first chart with
-`φ s ≠ 0` lies in the overlap, so it is a `K`-point `Spec ψ` of the second chart, and
-`ψ s' = (φ s)⁻¹`. -/
+/-- *Moving a point between two charts through their overlap*: let {lean}`Spec A₁₂` be the overlap
+of charts {lean}`Spec A₁` and {lean}`Spec A₂` of {lean}`X`, where $`A_1 \to A_{12}` is the
+localization away from {lean}`s`, and let $`s' \in A_2` restrict to the inverse of {lean}`s`. A
+{name}`K`-point $`\operatorname{Spec} \varphi` of the first chart with {lean}`φ s ≠ 0` lies in the
+overlap, so it is a {name}`K`-point $`\operatorname{Spec} \psi` of the second chart, and
+$`\psi s' = (\varphi s)^{-1}`. -/
 theorem _root_.AlgebraicGeometry.exists_specMap_comp_eq_of_isLocalizationAway {X : Scheme.{u}}
     {A₁ A₂ A₁₂ : CommRingCat.{u}} (r₁ : A₁ ⟶ A₁₂) (r₂ : A₂ ⟶ A₁₂) (c₁ : Spec A₁ ⟶ X)
     (c₂ : Spec A₂ ⟶ X) (w : Spec.map r₁ ≫ c₁ = Spec.map r₂ ≫ c₂) (s : A₁) (s' : A₂)
@@ -135,8 +146,8 @@ theorem _root_.AlgebraicGeometry.exists_specMap_comp_eq_of_isLocalizationAway {X
   refine ⟨r₂ ≫ CommRingCat.ofHom l, ?_, eq_inv_of_mul_eq_one_left hls⟩
   rw [Spec.map_comp_assoc, ← w, ← Spec.map_comp_assoc, hl]
 
-/-- One half of `AlgebraicGeometry.ValuativeCommSq.hasLift_of_twoCharts`: the case where the
-`K`-point lies on the first chart. -/
+/-- One half of {forward}`AlgebraicGeometry.ValuativeCommSq.hasLift_of_twoCharts`: the case where
+the {name}`K`-point lies on the first chart. -/
 private theorem hasLift_of_twoCharts_of_mem_range {X Y : Scheme.{u}} {f : X ⟶ Y}
     (S : ValuativeCommSq f) {A₁ A₂ A₁₂ : CommRingCat.{u}} (r₁ : A₁ ⟶ A₁₂) (r₂ : A₂ ⟶ A₁₂)
     (c₁ : Spec A₁ ⟶ X) (c₂ : Spec A₂ ⟶ X) [IsOpenImmersion c₁]
@@ -160,14 +171,16 @@ private theorem hasLift_of_twoCharts_of_mem_range {X Y : Scheme.{u}} {f : X ⟶ 
   exact h₂ ψ (hψ.trans hφ) <|
     hψs ▸ (ValuationRing.isInteger_or_isInteger S.R (φ s₁)).resolve_left hV
 
-/-- **A valuative square over a scheme glued from two charts lifts once it lifts on each chart
-where the chosen function is integral.** Let `X` be covered by open charts `Spec A₁` and
-`Spec A₂`, overlapping in `Spec A₁₂`, where `A₁₂` is the localization of `A₁` away from `s₁` and
-of `A₂` away from `s₂`, and `s₁ s₂ = 1` on the overlap. If every `K`-point `Spec φ` of the first
-chart with `φ s₁ ∈ R` extends to an `R`-point, and likewise on the second chart for `s₂`, then
-every valuative square over `X` has a lift: a `K`-point with `φ s₁ ∉ R` has `(φ s₁)⁻¹ ∈ R`,
-because `R` is a valuation ring, and lies on the second chart with `ψ s₂ = (φ s₁)⁻¹`. This is
-the argument showing that the projective line is universally closed. -/
+/-- *A valuative square over a scheme glued from two charts lifts once it lifts on each chart where
+the chosen function is integral.* Let {lean}`X` be covered by open charts {lean}`Spec A₁` and
+{lean}`Spec A₂`, overlapping in {lean}`Spec A₁₂`, where {lean}`A₁₂` is the localization of
+{lean}`A₁` away from {lean}`s₁` and of {lean}`A₂` away from {lean}`s₂`, and $`s_1 s_2 = 1` on the
+overlap. If every {name}`K`-point $`\operatorname{Spec} \varphi` of the first chart with
+$`\varphi s_1 \in R` extends to an {name}`R`-point, and likewise on the second chart for {lean}`s₂`,
+then every valuative square over {lean}`X` has a lift: a {name}`K`-point with
+$`\varphi s_1 \notin R` has $`(\varphi s_1)^{-1} \in R`, because {name}`R` is a valuation ring, and
+lies on the second chart with $`\psi s_2 = (\varphi s_1)^{-1}`. This is the argument showing that
+the projective line is universally closed. -/
 theorem hasLift_of_twoCharts {X Y : Scheme.{u}} {f : X ⟶ Y} (S : ValuativeCommSq f)
     {A₁ A₂ A₁₂ : CommRingCat.{u}} (r₁ : A₁ ⟶ A₁₂) (r₂ : A₂ ⟶ A₁₂) (c₁ : Spec A₁ ⟶ X)
     (c₂ : Spec A₂ ⟶ X) [IsOpenImmersion c₁] [IsOpenImmersion c₂]
@@ -197,10 +210,10 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- **The existence part of the valuative criterion can be checked on an open cover of the
-source**: if the restriction of `f : X ⟶ Y` to each member of an open cover of `X` satisfies the
-existence part of the valuative criterion, so does `f`. The `K`-point of a valuative square is a
-single point, so it factors through a member of the cover, where it lifts. -/
+/-- *The existence part of the valuative criterion can be checked on an open cover of the source*:
+if the restriction of $`f : X \longrightarrow Y` to each member of an open cover of {lean}`X`
+satisfies the existence part of the valuative criterion, so does {lean}`f`. The $`K`-point of a
+valuative square is a single point, so it factors through a member of the cover, where it lifts. -/
 theorem ValuativeCriterion.Existence.of_openCover {X Y : Scheme.{u}} {f : X ⟶ Y}
     (𝒰 : X.OpenCover) (h : ∀ i, ValuativeCriterion.Existence (𝒰.f i ≫ f)) :
     ValuativeCriterion.Existence f := by
@@ -224,12 +237,11 @@ theorem UniversallyClosed.valuativeCriterion_existence {X Y : Scheme.{u}} (f : X
   rw [UniversallyClosed.eq_valuativeCriterion] at h
   exact h.1
 
-/-- A quasi-compact morphism `f : X ⟶ Y` is universally closed if its restriction to each member
-of an open cover of `X` is. The converse fails: an open subscheme of a universally closed scheme
-need not be universally closed over the base.
-Quasi-compactness cannot be dropped, since universally closed morphisms are quasi-compact:
-the disjoint union of infinitely many copies of a point is not universally closed over that
-point. -/
+/-- A quasi-compact morphism $`f : X \longrightarrow Y` is universally closed if its restriction to
+each member of an open cover of {lean}`X` is. The converse fails: an open subscheme of a universally
+closed scheme need not be universally closed over the base. Quasi-compactness cannot be dropped,
+since universally closed morphisms are quasi-compact: the disjoint union of infinitely many copies
+of a point is not universally closed over that point. -/
 theorem UniversallyClosed.of_openCover {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
     (𝒰 : X.OpenCover) (h : ∀ i, UniversallyClosed (𝒰.f i ≫ f)) : UniversallyClosed f := by
   apply UniversallyClosed.of_valuativeCriterion f

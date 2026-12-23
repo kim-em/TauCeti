@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.Stack.FullyFaithful
 public import TauCeti.AlgebraicGeometry.Stack.Pi
 public import TauCeti.AlgebraicGeometry.Stack.Representable
 public import TauCeti.AlgebraicGeometry.Stack.TwoFiberProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inertia of a stack in groupoids
@@ -17,26 +20,27 @@ The inertia of a stack in groupoids is the 2-fibre product of its diagonal with 
 The projection to the original stack is representable by algebraic spaces whenever the
 diagonal is representable by algebraic spaces.
 
-An object of the inertia `I_X` over a scheme `T` is a triple `(x, x', φ)` of objects `x, x'` of
-`X` over `T` and two isomorphisms `φ i : x ≅ x'`, indexed by `i : ULift (Fin 2)`; up to
-isomorphism, it is an object `x` with the automorphism `(φ 0)⁻¹ ∘ φ 1`. A morphism
-`f : X ⟶ Y` induces `inertia.map f : I_X ⟶ I_Y`, sending `(x, x', φ)` to `(f x, f x', f φ)`,
-over `f`.
+An object of the inertia $`I_X` over a scheme $`T` is a triple $`(x, x', \varphi)` of objects
+$`x, x'` of $`X` over $`T` and two isomorphisms $`\varphi i : x \cong x'`, indexed by $`i` in
+{lean}`ULift (Fin 2)`; up to isomorphism, it is an object $`x` with the automorphism
+$`(\varphi 0)^{-1} \circ \varphi 1`. A morphism $`f : X \longrightarrow Y` induces
+{forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.inertia.map)}`inertia.map`
+$`f : I_X \longrightarrow I_Y`, sending $`(x, x', \varphi)` to $`(f x, f x', f \varphi)`, over $`f`.
 
-The main result compares the inertia along `f` with the base change of the inertia of `Y`: when
-`f` is fully faithful on every fibre, for instance a monomorphism, the induced morphism
-`I_X ⟶ I_Y ×_Y X` is a fiberwise equivalence (Stacks, Lemma 101.5.6). Thus the automorphisms of
-an object `x` of `X` are those of `f x`.
+The main result compares the inertia along $`f` with the base change of the inertia of $`Y`: when
+$`f` is fully faithful on every fibre, for instance a monomorphism, the induced morphism
+$`I_X \longrightarrow I_Y \times_Y X` is a fiberwise equivalence (Stacks, Lemma 101.5.6). Thus the
+automorphisms of an object $`x` of $`X` are those of $`f(x)`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.inertia.map`: the morphism of inertias induced by a
-  morphism of stacks in groupoids.
-* `TauCeti.AlgebraicGeometry.StackInGroupoids.inertia.toTwoFiberProduct`: the comparison morphism
-  `I_X ⟶ I_Y ×_Y X`.
-* `StackInGroupoids.Hom.IsFiberwiseFullyFaithful.isFiberwiseEquiv_inertia_toTwoFiberProduct`:
-  for a fiberwise fully faithful `f`, the comparison `I_X ⟶ I_Y ×_Y X` is a fiberwise
-  equivalence.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.inertia.map`: the morphism of inertias
+  induced by a morphism of stacks in groupoids.
+* {forward}`TauCeti.AlgebraicGeometry.StackInGroupoids.inertia.toTwoFiberProduct`: the comparison
+  morphism $`I_X \longrightarrow I_Y \times_Y X`.
+* {forward (full := TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseFullyFaithful.isFiberwiseEquiv_inertia_toTwoFiberProduct)}`StackInGroupoids.Hom.IsFiberwiseFullyFaithful.isFiberwiseEquiv_inertia_toTwoFiberProduct`:
+  for a fiberwise fully faithful $`f`, the comparison $`I_X \longrightarrow I_Y \times_Y X` is a
+  fiberwise equivalence.
 
 ## References
 
@@ -83,15 +87,17 @@ section Fibre
 
 variable {X} {T : LocallyDiscrete AlgebraicGeometry.Scheme.{u}ᵒᵖ}
 
-/-- A morphism `(x, x', φ) ⟶ (y, y', ψ)` in a fibre of the inertia is a pair of morphisms
-`a : x ⟶ y` and `b : x' ⟶ y'` intertwining each of the two isomorphisms. -/
+/-- A morphism $`(x, x', \varphi) \longrightarrow (y, y', \psi)` in a fibre of the inertia is a pair
+of morphisms $`a : x \longrightarrow y` and $`b : x' \longrightarrow y'` intertwining each of the
+two isomorphisms. -/
 @[reassoc]
 lemma hom_w_apply {k l : (inertia X).toSchPseudofunctor.obj T} (m : k ⟶ l)
     (i : ULift.{u} (Fin 2)) : m.fst ≫ l.iso.hom i = k.iso.hom i ≫ m.snd :=
   congrFun m.w i
 
-/-- The morphism `(x, x', φ) ⟶ (y, y', ψ)` in a fibre of the inertia given by morphisms
-`a : x ⟶ y` and `b : x' ⟶ y'` with `a ≫ ψ i = φ i ≫ b` for both `i`. -/
+/-- The morphism $`(x, x', \varphi) \longrightarrow (y, y', \psi)` in a fibre of the inertia given
+by morphisms $`a : x \longrightarrow y` and $`b : x' \longrightarrow y'` with
+$`a \gg \psi i = \varphi i \gg b` for both $`i`. -/
 def homMk {k l : (inertia X).toSchPseudofunctor.obj T} (a : k.fst ⟶ l.fst) (b : k.snd ⟶ l.snd)
     (w : ∀ i, a ≫ l.iso.hom i = k.iso.hom i ≫ b) : k ⟶ l :=
   ⟨a, b, funext w⟩
@@ -112,8 +118,8 @@ end Fibre
 
 variable {X} {Y : StackInGroupoids.{u}}
 
-/-- The `i`-th isomorphism between the two projections of the inertia: over a scheme its
-component at `(x, x', φ)` is `φ i : x ≅ x'`. -/
+/-- The {lean}`i`-th isomorphism between the two projections of the inertia: over a scheme its
+component at $`(x, x', \varphi)` is $`\varphi i : x \cong x'`. -/
 def fstIsoSnd (X : StackInGroupoids.{u}) (i : ULift.{u} (Fin 2)) :
     Stack.twoFiberProduct.fst.{u + 1, u} (diagonal X) (diagonal X) ≅
       Stack.twoFiberProduct.snd.{u + 1, u} (diagonal X) (diagonal X) :=
@@ -121,7 +127,7 @@ def fstIsoSnd (X : StackInGroupoids.{u}) (i : ULift.{u} (Fin 2)) :
     (α_ _ _ _).symm ≪≫ whiskerRightIso (Stack.twoFiberProduct.iso _ _) (Stack.pi.π _ i) ≪≫
     α_ _ _ _ ≪≫ whiskerLeftIso _ (Stack.pi.liftCompπ (fun _ ↦ 𝟙 X.toSchPseudofunctor) i) ≪≫ ρ_ _
 
-/-- The component of `inertia.fstIsoSnd X i` at `(x, x', φ)` is `φ i`. -/
+/-- The component of {lean}`inertia.fstIsoSnd X i` at $`(x, x', \varphi)` is $`\varphi i`. -/
 @[simp]
 lemma fstIsoSnd_hom_as_app_toNatTrans_app (X : StackInGroupoids.{u})
     (i : ULift.{u} (Fin 2)) (T : LocallyDiscrete AlgebraicGeometry.Scheme.{u}ᵒᵖ)
@@ -133,7 +139,8 @@ lemma fstIsoSnd_hom_as_app_toNatTrans_app (X : StackInGroupoids.{u})
   change 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ ≫ k.iso.hom i ≫ 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ = _
   simp
 
-/-- The component of the inverse of `inertia.fstIsoSnd X i` at `(x, x', φ)` is `(φ i)⁻¹`. -/
+/-- The component of the inverse of {lean}`inertia.fstIsoSnd X i` at $`(x, x', \varphi)` is
+$`(\varphi i)^{-1}`. -/
 @[simp]
 lemma fstIsoSnd_inv_as_app_toNatTrans_app (X : StackInGroupoids.{u})
     (i : ULift.{u} (Fin 2)) (T : LocallyDiscrete AlgebraicGeometry.Scheme.{u}ᵒᵖ)
@@ -148,8 +155,10 @@ lemma fstIsoSnd_inv_as_app_toNatTrans_app (X : StackInGroupoids.{u})
 
 variable (f : X.Hom Y)
 
-/-- The 2-cell `(fst ≫ f) ≫ Δ_Y ≅ (snd ≫ f) ≫ Δ_Y` defining `inertia.map f`, with components
-`f φ i` at `(x, x', φ)` (`inertia.map_obj_iso_hom_apply`). -/
+/-- The 2-cell
+$`(\operatorname{fst} \gg f) \gg \Delta_Y \cong (\operatorname{snd} \gg f) \gg \Delta_Y` defining
+{lean}`inertia.map f`, with components $`f \varphi i` at $`(x, x', \varphi)`
+({forward}`inertia.map_obj_iso_hom_apply`). -/
 def mapIso :
     (Stack.twoFiberProduct.fst.{u + 1, u} (diagonal X) (diagonal X) ≫ f) ≫ diagonal Y ≅
       (Stack.twoFiberProduct.snd.{u + 1, u} (diagonal X) (diagonal X) ≫ f) ≫ diagonal Y :=
@@ -158,8 +167,8 @@ def mapIso :
     whiskerRightIso (fstIsoSnd X i) f ≪≫ (ρ_ _).symm ≪≫
     whiskerLeftIso _ (Stack.pi.liftCompπ (fun _ ↦ 𝟙 Y.toSchPseudofunctor) i).symm ≪≫ (α_ _ _ _).symm
 
-/-- The morphism of inertias induced by a morphism `f : X ⟶ Y` of stacks in groupoids: over a
-scheme it sends `(x, x', φ)` to `(f x, f x', f φ)`. -/
+/-- The morphism of inertias induced by a morphism $`f : X \longrightarrow Y` of stacks in
+groupoids: over a scheme it sends $`(x, x', \varphi)` to $`(f x, f x', f \varphi)`. -/
 @[expose]
 def map : (inertia X).Hom (inertia Y) :=
   Stack.twoFiberProduct.lift.{u + 1, u} (diagonal Y) (diagonal Y) _ _ (mapIso f)
@@ -175,7 +184,8 @@ lemma map_obj_fst : (((map f).app T).toFunctor.obj k).fst = (f.app T).toFunctor.
 lemma map_obj_snd : (((map f).app T).toFunctor.obj k).snd = (f.app T).toFunctor.obj k.snd :=
   (rfl)
 
-/-- The isomorphisms of the image of `(x, x', φ)` under `inertia.map f` are the `f φ i`. -/
+/-- The isomorphisms of the image of $`(x, x', \varphi)` under {lean}`inertia.map f` are the
+$`f \varphi i`. -/
 @[simp]
 lemma map_obj_iso_hom_apply (i : ULift.{u} (Fin 2)) :
     (((map f).app T).toFunctor.obj k).iso.hom i = (f.app T).toFunctor.map (k.iso.hom i) := by
@@ -187,8 +197,8 @@ lemma map_obj_iso_hom_apply (i : ULift.{u} (Fin 2)) :
   -- The two sides differ in how the fibre of the product of copies of `X` is presented.
   rfl
 
-/-- The inverse isomorphisms of the image of `(x, x', φ)` under `inertia.map f` are the
-`f (φ i)⁻¹`. -/
+/-- The inverse isomorphisms of the image of $`(x, x', \varphi)` under {lean}`inertia.map f` are the
+$`f (\varphi i)^{-1}`. -/
 @[simp]
 lemma map_obj_iso_inv_apply (i : ULift.{u} (Fin 2)) :
     (((map f).app T).toFunctor.obj k).iso.inv i = (f.app T).toFunctor.map (k.iso.inv i) :=
@@ -207,19 +217,19 @@ lemma map_map_snd {k l : (inertia X).toSchPseudofunctor.obj T} (m : k ⟶ l) :
     (((map f).app T).toFunctor.map m).snd = (f.app T).toFunctor.map m.snd :=
   (rfl)
 
-/-- The morphism of inertias induced by `f` lies over `f`. -/
+/-- The morphism of inertias induced by {lean}`f` lies over {lean}`f`. -/
 def mapCompπ :
     (map f ≫ π Y : (inertia X).toSchPseudofunctor ⟶ Y.toSchPseudofunctor) ≅
       (π X ≫ f : (inertia X).toSchPseudofunctor ⟶ Y.toSchPseudofunctor) :=
   Stack.twoFiberProduct.liftCompFst.{u + 1, u} (diagonal Y) (diagonal Y) _ _ (mapIso f)
 
-/-- The components of `inertia.mapCompπ f` are identities. -/
+/-- The components of {lean}`inertia.mapCompπ f` are identities. -/
 @[simp]
 lemma mapCompπ_hom_as_app_toNatTrans_app :
     ((mapCompπ f).hom.as.app T).toNatTrans.app k = 𝟙 ((f.app T).toFunctor.obj k.fst) :=
   (rfl)
 
-/-- The components of the inverse of `inertia.mapCompπ f` are identities. -/
+/-- The components of the inverse of {lean}`inertia.mapCompπ f` are identities. -/
 @[simp]
 lemma mapCompπ_inv_as_app_toNatTrans_app :
     ((mapCompπ f).inv.as.app T).toNatTrans.app k = 𝟙 ((f.app T).toFunctor.obj k.fst) :=
@@ -227,9 +237,10 @@ lemma mapCompπ_inv_as_app_toNatTrans_app :
 
 /-! ### Comparison with the base change of the inertia -/
 
-/-- The comparison morphism `I_X ⟶ I_Y ×_Y X` from the inertia of `X` to the base change along
-`f : X ⟶ Y` of the inertia of `Y`, induced by `inertia.map f` and the projection `I_X ⟶ X`:
-over a scheme it sends `(x, x', φ)` to `((f x, f x', f φ), x)`. -/
+/-- The comparison morphism $`I_X \longrightarrow I_Y \times_Y X` from the inertia of {lean}`X` to
+the base change along $`f : X \longrightarrow Y` of the inertia of {lean}`Y`, induced by
+{lean}`inertia.map f` and the projection $`I_X \longrightarrow X`: over a scheme it sends
+$`(x, x', \varphi)` to $`((f x, f x', f \varphi), x)`. -/
 @[expose]
 def toTwoFiberProduct : (inertia X).Hom (twoFiberProduct (π Y) f) :=
   Stack.twoFiberProduct.lift.{u + 1, u} (π Y) f (map f) (π X) (mapCompπ f)
@@ -243,15 +254,15 @@ lemma toTwoFiberProduct_obj_fst :
 lemma toTwoFiberProduct_obj_snd : (((toTwoFiberProduct f).app T).toFunctor.obj k).snd = k.fst :=
   (rfl)
 
-/-- The image of an object of `I_X` under the comparison lies over its image in `X` through the
-identity of its image in `Y`. -/
+/-- The image of an object of $`I_X` under the comparison lies over its image in {lean}`X` through
+the identity of its image in {lean}`Y`. -/
 @[simp]
 lemma toTwoFiberProduct_obj_iso_hom :
     (((toTwoFiberProduct f).app T).toFunctor.obj k).iso.hom = 𝟙 ((f.app T).toFunctor.obj k.fst) :=
   (rfl)
 
-/-- The inverse of the structure isomorphism of the image of an object of `I_X` under the
-comparison is the identity of its image in `Y`. -/
+/-- The inverse of the structure isomorphism of the image of an object of $`I_X` under the
+comparison is the identity of its image in {lean}`Y`. -/
 @[simp]
 lemma toTwoFiberProduct_obj_iso_inv :
     (((toTwoFiberProduct f).app T).toFunctor.obj k).iso.inv = 𝟙 ((f.app T).toFunctor.obj k.fst) :=
@@ -267,52 +278,55 @@ lemma toTwoFiberProduct_map_snd {k l : (inertia X).toSchPseudofunctor.obj T} (m 
     (((toTwoFiberProduct f).app T).toFunctor.map m).snd = m.fst :=
   (rfl)
 
-/-- The first projection of `inertia.toTwoFiberProduct f` is `inertia.map f`. -/
+/-- The first projection of {lean}`inertia.toTwoFiberProduct f` is {lean}`inertia.map f`. -/
 def toTwoFiberProductCompFst :
     (toTwoFiberProduct f ≫ Stack.twoFiberProduct.fst.{u + 1, u} (π Y) f :
         (inertia X).toSchPseudofunctor ⟶ (inertia Y).toSchPseudofunctor) ≅ map f :=
   Stack.twoFiberProduct.liftCompFst.{u + 1, u} (π Y) f (map f) (π X) (mapCompπ f)
 
-/-- The second projection of `inertia.toTwoFiberProduct f` is the projection `I_X ⟶ X`. -/
+/-- The second projection of {lean}`inertia.toTwoFiberProduct f` is the projection
+$`I_X \longrightarrow X`. -/
 def toTwoFiberProductCompSnd :
     (toTwoFiberProduct f ≫ Stack.twoFiberProduct.snd.{u + 1, u} (π Y) f :
         (inertia X).toSchPseudofunctor ⟶ X.toSchPseudofunctor) ≅ π X :=
   Stack.twoFiberProduct.liftCompSnd.{u + 1, u} (π Y) f (map f) (π X) (mapCompπ f)
 
-/-- The components of `inertia.toTwoFiberProductCompFst f` are identities. -/
+/-- The components of {lean}`inertia.toTwoFiberProductCompFst f` are identities. -/
 @[simp]
 lemma toTwoFiberProductCompFst_hom_as_app_toNatTrans_app :
     ((toTwoFiberProductCompFst f).hom.as.app T).toNatTrans.app k =
       𝟙 (((map f).app T).toFunctor.obj k) :=
   (rfl)
 
-/-- The components of the inverse of `inertia.toTwoFiberProductCompFst f` are identities. -/
+/-- The components of the inverse of {lean}`inertia.toTwoFiberProductCompFst f` are identities. -/
 @[simp]
 lemma toTwoFiberProductCompFst_inv_as_app_toNatTrans_app :
     ((toTwoFiberProductCompFst f).inv.as.app T).toNatTrans.app k =
       𝟙 (((map f).app T).toFunctor.obj k) :=
   (rfl)
 
-/-- The components of `inertia.toTwoFiberProductCompSnd f` are identities. -/
+/-- The components of {lean}`inertia.toTwoFiberProductCompSnd f` are identities. -/
 @[simp]
 lemma toTwoFiberProductCompSnd_hom_as_app_toNatTrans_app :
     ((toTwoFiberProductCompSnd f).hom.as.app T).toNatTrans.app k = 𝟙 k.fst :=
   (rfl)
 
-/-- The components of the inverse of `inertia.toTwoFiberProductCompSnd f` are identities. -/
+/-- The components of the inverse of {lean}`inertia.toTwoFiberProductCompSnd f` are identities. -/
 @[simp]
 lemma toTwoFiberProductCompSnd_inv_as_app_toNatTrans_app :
     ((toTwoFiberProductCompSnd f).inv.as.app T).toNatTrans.app k = 𝟙 k.fst :=
   (rfl)
 
-/-- Over a scheme where `f` is faithful, so is the comparison `I_X ⟶ I_Y ×_Y X`. -/
+/-- Over a scheme where {lean}`f` is faithful, so is the comparison
+$`I_X \longrightarrow I_Y \times_Y X`. -/
 instance faithful_toTwoFiberProduct_app [(f.app T).toFunctor.Faithful] :
     ((toTwoFiberProduct f).app T).toFunctor.Faithful where
   map_injective {_ _} _ _ h :=
     CategoricalPullback.hom_ext (congrArg (fun m ↦ m.snd) h)
       ((f.app T).toFunctor.map_injective (congrArg (fun m ↦ m.fst.snd) h))
 
-/-- Over a scheme where `f` is fully faithful, the comparison `I_X ⟶ I_Y ×_Y X` is full. -/
+/-- Over a scheme where {lean}`f` is fully faithful, the comparison
+$`I_X \longrightarrow I_Y \times_Y X` is full. -/
 instance full_toTwoFiberProduct_app [(f.app T).toFunctor.Full] [(f.app T).toFunctor.Faithful] :
     ((toTwoFiberProduct f).app T).toFunctor.Full where
   map_surjective {k l} m := by
@@ -344,8 +358,8 @@ instance full_toTwoFiberProduct_app [(f.app T).toFunctor.Full] [(f.app T).toFunc
     · exact CategoricalPullback.hom_ext
         (CategoricalPullback.hom_ext rfl ((f.app T).toFunctor.map_preimage b)) rfl
 
-/-- Over a scheme where `f` is fully faithful, the comparison `I_X ⟶ I_Y ×_Y X` is essentially
-surjective. -/
+/-- Over a scheme where {lean}`f` is fully faithful, the comparison
+$`I_X \longrightarrow I_Y \times_Y X` is essentially surjective. -/
 instance essSurj_toTwoFiberProduct_app [(f.app T).toFunctor.Full]
     [(f.app T).toFunctor.Faithful] : ((toTwoFiberProduct f).app T).toFunctor.EssSurj where
   mem_essImage z := by
@@ -374,10 +388,10 @@ instance essSurj_toTwoFiberProduct_app [(f.app T).toFunctor.Full]
 
 end inertia
 
-/-- **Inertia of a fully faithful morphism.** For a fiberwise fully faithful morphism
-`f : X ⟶ Y` of stacks in groupoids, in particular a monomorphism, the comparison morphism
-`I_X ⟶ I_Y ×_Y X` is a fiberwise equivalence: the inertia of `X` is the base change of the inertia
-of `Y` (Stacks, Lemma 101.5.6). -/
+/-- *Inertia of a fully faithful morphism.* For a fiberwise fully faithful morphism
+$`f : X \longrightarrow Y` of stacks in groupoids, in particular a monomorphism, the comparison
+morphism $`I_X \longrightarrow I_Y \times_Y X` is a fiberwise equivalence: the inertia of {lean}`X`
+is the base change of the inertia of {lean}`Y` (Stacks, Lemma 101.5.6). -/
 theorem Hom.IsFiberwiseFullyFaithful.isFiberwiseEquiv_inertia_toTwoFiberProduct
     {X Y : StackInGroupoids.{u}} {f : X.Hom Y} (hf : f.IsFiberwiseFullyFaithful) :
     Hom.IsFiberwiseEquiv (Y := twoFiberProduct (inertia.π Y) f) (inertia.toTwoFiberProduct f) :=

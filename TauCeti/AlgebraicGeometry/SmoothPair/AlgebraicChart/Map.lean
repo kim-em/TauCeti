@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.SmoothPair.AlgebraicChart.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import TauCeti.RingTheory.RingHom.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale pullback of algebraic normal crossings charts
@@ -17,15 +20,16 @@ extending its boundary ideal, without taking a radical. In particular, charts re
 to principal open subsets. This is needed to refine affine normal crossings charts
 when constructing smooth pairs on schemes.
 
-`AlgebraicChart.map` allows the target ideal to be specified with an equality to the
-extended ideal. This avoids transporting charts between equal ideal types when composing
-pullbacks. `AlgebraicChart.localize` is the principal-open restriction. Its coordinates
-and boundary equation are the images of the original ones. Inverting the boundary
-equation gives the unit ideal, as required on the boundary complement.
+{forward (full := TauCeti.SmoothPair.AlgebraicChart.map)}`AlgebraicChart.map` allows the target
+ideal to be specified with an equality to the extended ideal. This avoids transporting charts
+between equal ideal types when composing pullbacks.
+{forward (full := TauCeti.SmoothPair.AlgebraicChart.localize)}`AlgebraicChart.localize` is the
+principal-open restriction. Its coordinates and boundary equation are the images of the original
+ones. Inverting the boundary equation gives the unit ideal, as required on the boundary complement.
 
 ## References
 
-* H. Diao, K.-W. Lan, R. Liu, X. Zhu, *Logarithmic adic spaces: some foundational results*,
+* H. Diao, K.-W. Lan, R. Liu, X. Zhu, _Logarithmic adic spaces: some foundational results_,
   §2.3, Example 2.3.17, for the coordinate-boundary description.
 -/
 
@@ -101,8 +105,8 @@ section Localization
 
 variable (c : AlgebraicChart K σ I) (s : R)
 
-/-- Restrict a relative normal crossings chart to the principal open `D(s)`.
-The boundary ideal is its extension to `R[1/s]`, including on the empty open. -/
+/-- Restrict a relative normal crossings chart to the principal open $`D(s)`.
+The boundary ideal is its extension to $`R[1/s]`, including on the empty open. -/
 -- As for `map`, expose the coordinate dimension for polynomial arguments after import.
 @[expose] noncomputable def localize :
     AlgebraicChart K ((algebraMap R (Localization.Away s)).comp σ)

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Scheme.Stalk.DivisorialValuation
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
 
+set_option doc.verso true
+
 /-!
 # Comparing orders at divisorial valuations
 
@@ -25,8 +27,9 @@ universe u
 variable {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
   (f : Y ⟶ X) [IsDominant f] [IsIso f.functionFieldMap]
 
-/-- An isomorphism `e : 𝒪_{Z,z} ≃+* divisorialValuationSubring f η` compatible with the
-embeddings into the base function field identifies orders at `z` and `η`. -/
+/-- An isomorphism
+$`e : \mathcal{O}_{Z,z} \simeq_{+*} \operatorname{divisorialValuationSubring}(f, \eta)` compatible
+with the embeddings into the base function field identifies orders at {lean}`z` and {lean}`η`. -/
 theorem ord_functionFieldMap_eq_of_ringEquiv_divisorialValuationSubring
     [IsLocallyNoetherian Y] (η : Y)
     [IsDiscreteValuationRing (Y.presheaf.stalk η)] {Z : Scheme.{u}} [IsIntegral Z]

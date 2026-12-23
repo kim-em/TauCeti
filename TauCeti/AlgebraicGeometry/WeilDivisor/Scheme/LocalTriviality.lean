@@ -8,28 +8,31 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.LocalTriviality
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Invertible
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LocallyPrincipal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line bundles from locally principal Weil divisors
 
-Let `X` be a locally Noetherian integral scheme of dimension at most one whose codimension-one
+Let $`X` be a locally Noetherian integral scheme of dimension at most one whose codimension-one
 local rings are discrete valuation rings. This file proves that a locally principal Weil divisor
-`D` defines a line bundle `𝒪_X(D)`.
+$`D` defines a line bundle $`\mathcal{O}_X(D)`.
 
 The local-principality API supplies, around every point, a nonzero rational function whose order
-agrees with `D`. Multiplication by this local equation identifies the restriction of `𝒪_X(D)`
-with that of `𝒪_X(0)`. Since `𝒪_X(0) ≅ 𝒪_X`, these local isomorphisms form a rank-one
-trivialization atlas.
+agrees with $`D`. Multiplication by this local equation identifies the restriction of
+$`\mathcal{O}_X(D)` with that of $`\mathcal{O}_X(0)`. Since $`\mathcal{O}_X(0) \cong \mathcal{O}_X`,
+these local isomorphisms form a rank-one trivialization atlas.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.IsLocallyPrincipal.isInvertible_sheaf` proves that the sheaf of a locally
-  principal Weil divisor is invertible;
-* `SchemeWeilDivisor.IsLocallyPrincipal.toInvertibleSheaf` packages it as an object of the
-  category of invertible sheaves on `X`.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.isInvertible_sheaf)}`SchemeWeilDivisor.IsLocallyPrincipal.isInvertible_sheaf`
+  proves that the sheaf of a locally principal Weil divisor is invertible;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.toInvertibleSheaf)}`SchemeWeilDivisor.IsLocallyPrincipal.toInvertibleSheaf`
+  packages it as an object of the category of invertible sheaves on $`X`.
 
-The construction follows Hartshorne, *Algebraic Geometry*, II.6.11 and the Stacks Project,
-*Divisors*, Tags 0BE0 and 0BE9.
+The construction follows Hartshorne, _Algebraic Geometry_, II.6.11 and the Stacks Project,
+_Divisors_, Tags 0BE0 and 0BE9.
 -/
 
 public section
@@ -59,9 +62,9 @@ variable {D : SchemeWeilDivisor X}
 
 /-- A rank-one local trivialization atlas for the sheaf of a locally principal Weil divisor.
 
-The cover is indexed by the points of `X`: at `x`, choose a neighbourhood `U` and a local equation
-`g`. Multiplication by `g` identifies `𝒪_X(D)|_U` with `𝒪_X(0)|_U`; composing with
-`𝒪_X(0) ≅ 𝒪_X` gives the required trivialization. -/
+The cover is indexed by the points of {lean}`X`: at $`x`, choose a neighbourhood $`U` and a local
+equation $`g`. Multiplication by $`g` identifies $`\mathcal{O}_X(D)|_U` with $`\mathcal{O}_X(0)|_U`;
+composing with $`\mathcal{O}_X(0) \cong \mathcal{O}_X` gives the required trivialization. -/
 private def localTrivializations (hD : IsLocallyPrincipal D) (hX : ∀ y : X, coheight y ≤ 1) :
     TauCeti.SheafOfModules.LocalTrivializations.{u, u, u} (sheaf D) := by
   classical
@@ -79,19 +82,19 @@ private def localTrivializations (hD : IsLocallyPrincipal D) (hX : ∀ y : X, co
         intro y hy
         simpa using hg x y hy)).symm
 
-/-- **The sheaf of a locally principal Weil divisor is a line bundle.** On a locally Noetherian
-integral scheme of dimension at most one whose codimension-one local rings are discrete
-valuation rings, local equations for `D` trivialize `𝒪_X(D)` as a rank-one module sheaf. -/
+/-- *The sheaf of a locally principal Weil divisor is a line bundle.* On a locally Noetherian
+integral scheme of dimension at most one whose codimension-one local rings are discrete valuation
+rings, local equations for {lean}`D` trivialize $`\mathcal{O}_X(D)` as a rank-one module sheaf. -/
 theorem isInvertible_sheaf (hD : IsLocallyPrincipal D) (hX : ∀ y : X, coheight y ≤ 1) :
     SheafOfModules.isInvertible X (sheaf D) :=
   (hD.localTrivializations hX).isInvertible
 
-/-- The invertible sheaf `𝒪_X(D)` attached to a locally principal Weil divisor. -/
+/-- The invertible sheaf $`\mathcal{O}_X(D)` attached to a locally principal Weil divisor. -/
 def toInvertibleSheaf (hD : IsLocallyPrincipal D) (hX : ∀ y : X, coheight y ≤ 1) :
     InvertibleSheaf X :=
   ⟨sheaf D, hD.isInvertible_sheaf hX⟩
 
-/-- The underlying sheaf of the line bundle attached to `D` is `𝒪_X(D)`. -/
+/-- The underlying sheaf of the line bundle attached to {lean}`D` is $`\mathcal{O}_X(D)`. -/
 @[simp]
 lemma toInvertibleSheaf_obj (hD : IsLocallyPrincipal D) (hX : ∀ y : X, coheight y ≤ 1) :
     (hD.toInvertibleSheaf hX).obj = sheaf D :=

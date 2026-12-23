@@ -9,57 +9,76 @@ public import TauCeti.AlgebraicGeometry.Modules.RationalFunctions
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Order
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Principal
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sheaf `𝒪_X(D)` of a Weil divisor
+# The sheaf $`\mathcal{O}_X(D)` of a Weil divisor
 
-For a Weil divisor `D` on an integral locally Noetherian scheme `X` which is regular in
-codimension one, this file builds the sheaf of `𝒪_X`-modules
+For a Weil divisor $`D` on an integral locally Noetherian scheme $`X` which is regular in
+codimension one, this file builds the sheaf of $`\mathcal{O}_X`-modules
 
-`Γ(U, 𝒪_X(D)) = {f ∈ K(X) | f = 0 or ord_x f ≥ -D(x) for every codimension-one x ∈ U}`,
+$`\Gamma(U, \mathcal{O}_X(D)) = \{f \in K(X) \mid f = 0 \text{ or } \operatorname{ord}_x(f) \ge -D(x) \text{ for every codimension-one } x \in U\}`,
 
-as an `𝒪_X`-submodule of the sheaf `𝒦_X` of rational functions of
-`TauCeti/AlgebraicGeometry/Modules/RationalFunctions.lean`. Regularity in codimension one enters
+as an $`\mathcal{O}_X`-submodule of the sheaf $`\mathcal{K}_X` of rational functions of
+{module}`TauCeti.AlgebraicGeometry.Modules.RationalFunctions`. Regularity in codimension one enters
 as the hypothesis that the local ring at every codimension-one point is a discrete valuation
 ring. Under this hypothesis, the nonarchimedean order inequality makes the displayed set a
 submodule.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sections D U`, the displayed `Γ(X, U)`-submodule of
-  `Γ(𝒦_X, U)`, with `mem_sections_iff` its description over a nonempty open subset and
-  `rationalFunctionsEquiv_symm_mem_sections` its membership criterion for a rational function;
-  `nonneg_iff_one_mem_sections` detects effectivity using the rational section `1`, while
-  `sections_congr` and `sections_add_zsmul_ofPoint_eq` describe its dependence on the divisor's
-  coefficients inside `U`;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.submodule D`, the same data as a submodule of the
-  *sheaf* `𝒦_X` — the membership condition is local — and
-  `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheaf D`, the resulting sheaf `𝒪_X(D)` of
-  `𝒪_X`-modules, together with its monomorphism `sheafι D : 𝒪_X(D) ⟶ 𝒦_X`, which is described on
-  sections by `sheafι_app_injective`, `sheafι_app_mem` and `range_sheafι_app`, and the construction
-  `sectionMk` of a section from a rational function satisfying the order bound, and
-  `sheafLift`, the factorization through `𝒪_X(D)` of a morphism to `𝒦_X` satisfying that bound;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafHomOfLE`, the inclusion
-  `𝒪_X(D) ⟶ 𝒪_X(E)` for `D ≤ E`, with `sheafHomOfLE_app_bijective_of_coeff_eq` showing that it is
-  bijective on sections wherever the divisors' coefficients agree, and
-  `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.unitToSheaf`, the factorization of `𝒪_X ⟶ 𝒦_X`
-  through `𝒪_X(D)` for an effective `D`;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafOverMulIsoOfCoeffEq`, multiplication by a
-  local equation as an isomorphism between restricted divisor sheaves;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafHomOfMul`, multiplication by a global section
-  `f` of `𝒪_X(E - D)` as a morphism `𝒪_X(D) ⟶ 𝒪_X(E)`;
-* `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafMulIso`, multiplication by a nonzero rational
-  function as an isomorphism `𝒪_X(D) ≅ 𝒪_X(D - div g)`, and
-  `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent`: linearly
-  equivalent divisors have isomorphic sheaves.
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sections` applied to $`D` and $`U`, the
+  displayed $`\Gamma(X, U)`-submodule of $`\Gamma(\mathcal{K}_X, U)`, with
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.mem_sections_iff)}`mem_sections_iff`
+  its description over a nonempty open subset and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.rationalFunctionsEquiv_symm_mem_sections)}`rationalFunctionsEquiv_symm_mem_sections`
+  its membership criterion for a rational function;
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonneg_iff_one_mem_sections)}`nonneg_iff_one_mem_sections`
+  detects effectivity using the rational section $`1`, while
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sections_congr)}`sections_congr` and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sections_add_zsmul_ofPoint_eq)}`sections_add_zsmul_ofPoint_eq`
+  describe its dependence on the divisor's coefficients inside $`U`;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.submodule` applied to $`D`, the same data as
+  a submodule of the _sheaf_ $`\mathcal{K}_X` — the membership condition is local — and
+  {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheaf` applied to $`D`, the resulting sheaf
+  $`\mathcal{O}_X(D)` of $`\mathcal{O}_X`-modules, together with its monomorphism
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafι)}`sheafι`
+  $`D : \mathcal{O}_X(D) \longrightarrow \mathcal{K}_X`, which is described on sections by
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafι_app_injective)}`sheafι_app_injective`,
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafι_app_mem)}`sheafι_app_mem` and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.range_sheafι_app)}`range_sheafι_app`,
+  and the construction
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sectionMk)}`sectionMk` of a section
+  from a rational function satisfying the order bound, and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafLift)}`sheafLift`, the
+  factorization through $`\mathcal{O}_X(D)` of a morphism to $`\mathcal{K}_X` satisfying that bound;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafHomOfLE`, the inclusion
+  $`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(E)` for $`D \le E`, with
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafHomOfLE_app_bijective_of_coeff_eq)}`sheafHomOfLE_app_bijective_of_coeff_eq`
+  showing that it is bijective on sections wherever the divisors' coefficients agree, and
+  {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.unitToSheaf`, the factorization of
+  $`\mathcal{O}_X \longrightarrow \mathcal{K}_X` through $`\mathcal{O}_X(D)` for an effective $`D`;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafOverMulIsoOfCoeffEq`, multiplication by
+  a local equation as an isomorphism between restricted divisor sheaves;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafHomOfMul`, multiplication by a global
+  section $`f` of $`\mathcal{O}_X(E - D)` as a morphism
+  $`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(E)`;
+* {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafMulIso`, multiplication by a nonzero
+  rational function as an isomorphism
+  $`\mathcal{O}_X(D) \cong \mathcal{O}_X(D - \operatorname{div}(g))`, and
+  {forward}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent`:
+  linearly equivalent divisors have isomorphic sheaves.
 
 For a locally principal divisor, the resulting sheaf is invertible; see
-`SchemeWeilDivisor.IsLocallyPrincipal.isInvertible_sheaf` in
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/LocalTriviality.lean`.
+{name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LocalTriviality")}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.isInvertible_sheaf`
+in {module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LocalTriviality`.
 
-No formalization is vendored. The construction reuses Mathlib's `AlgebraicGeometry.Scheme.ord`
-with its order-of-vanishing lemmas, `SheafOfModules.Submodule`, and the sheaf `𝒦_X` and its
-multiplication endomorphisms from `TauCeti/AlgebraicGeometry/Modules/RationalFunctions.lean`.
+No formalization is vendored. The construction reuses Mathlib's {name}`AlgebraicGeometry.Scheme.ord`
+with its order-of-vanishing lemmas, {name}`SheafOfModules.Submodule`, and the sheaf $`\mathcal{K}_X`
+and its multiplication endomorphisms from
+{module}`TauCeti.AlgebraicGeometry.Modules.RationalFunctions`.
 -/
 
 public section
@@ -84,12 +103,12 @@ section LocallyNoetherian
 variable [IsLocallyNoetherian X]
 
 open Scheme in
-/-- The sections of `𝒪_X(D)` over an open subset `U`: the rational functions vanishing, or with
-order at least `-D(x)`, at every codimension-one point `x` of `U`.
+/-- The sections of $`\mathcal{O}_X(D)` over an open subset {lean}`U`: the rational functions
+vanishing, or with order at least $`-D(x)`, at every codimension-one point $`x` of {lean}`U`.
 
 Closure under addition uses the nonarchimedean order inequality available when the codimension-one
 local rings are discrete valuation rings; closure under multiplication by a regular function is
-`Scheme.ord_le_smul`. -/
+{name}`Scheme.ord_le_smul`. -/
 def sections (D : SchemeWeilDivisor X) (U : X.Opens) :
     Submodule Γ(X, U) Γ(rationalFunctions X, U) where
   carrier := {s | ∀ (x : CodimensionOnePoint X) (hx : (x : X) ∈ U),
@@ -127,7 +146,7 @@ def sections (D : SchemeWeilDivisor X) (U : X.Opens) :
       · exact Or.inl (by rw [h₁, smul_zero])
       · exact Or.inr <| h₁.trans (Scheme.ord_le_smul hx hr _)
 
-/-- Membership in `SchemeWeilDivisor.sections`, unfolded: the condition is imposed one
+/-- Membership in {name}`SchemeWeilDivisor.sections`, unfolded: the condition is imposed one
 codimension-one point at a time, so it makes sense over an open subset not known to be
 nonempty. -/
 @[simp]
@@ -139,7 +158,7 @@ lemma mem_sections {D : SchemeWeilDivisor X} {U : X.Opens}
         -WeilDivisor.coeff D x ≤ X.ord (Scheme.rationalFunctionsEquiv U s) x :=
   (Iff.rfl)
 
-/-- A Weil divisor is effective exactly when the rational section `1` belongs to its divisor
+/-- A Weil divisor is effective exactly when the rational section $`1` belongs to its divisor
 sheaf over the whole scheme. -/
 theorem nonneg_iff_one_mem_sections (D : SchemeWeilDivisor X) :
     0 ≤ D ↔
@@ -157,8 +176,8 @@ theorem nonneg_iff_one_mem_sections (D : SchemeWeilDivisor X) :
     have hx := h x trivial
     omega
 
-/-- The sections of `𝒪_X(D)` over `U` depend only on the coefficients of `D` at the
-codimension-one points of `U`. -/
+/-- The sections of $`\mathcal{O}_X(D)` over {lean}`U` depend only on the coefficients of {lean}`D`
+at the codimension-one points of {lean}`U`. -/
 lemma sections_congr {D E : SchemeWeilDivisor X} {U : X.Opens}
     (h : ∀ y : CodimensionOnePoint X, (y : X) ∈ U →
       WeilDivisor.coeff D y = WeilDivisor.coeff E y) :
@@ -167,9 +186,9 @@ lemma sections_congr {D E : SchemeWeilDivisor X} {U : X.Opens}
   simp only [mem_sections]
   exact forall_congr' fun y ↦ forall_congr' fun hy ↦ by rw [h y hy]
 
-/-- Altering a divisor at a codimension-one point `x₀` leaves the sections of its sheaf unchanged
-over every open subset missing `x₀`: the two divisor sheaves agree away from the closure of
-`x₀`. -/
+/-- Altering a divisor at a codimension-one point {lean}`x₀` leaves the sections of its sheaf
+unchanged over every open subset missing {lean}`x₀`: the two divisor sheaves agree away from the
+closure of {lean}`x₀`. -/
 lemma sections_add_zsmul_ofPoint_eq (D : SchemeWeilDivisor X) (x₀ : CodimensionOnePoint X)
     (n : ℤ) {U : X.Opens} (hU : (x₀ : X) ∉ U) :
     sections (D + n • WeilDivisor.ofPoint x₀) U = sections D U :=
@@ -178,12 +197,14 @@ lemma sections_add_zsmul_ofPoint_eq (D : SchemeWeilDivisor X) (x₀ : Codimensio
     simp [hne]
 
 open Scheme in
-/-- Over a nonempty open subset, a section of `𝒦_X` lies in `𝒪_X(D)` exactly when it vanishes or
-has order at least `-D` at every codimension-one point of that subset.
+/-- Over a nonempty open subset, a section of $`\mathcal{K}_X` lies in $`\mathcal{O}_X(D)` exactly
+when it vanishes or has order at least $`-D` at every codimension-one point of that subset.
 
-This is deliberately not tagged `@[simp]`: the general `mem_sections` above already rewrites
-`s ∈ sections D U`, for an arbitrary open subset, so tagging this specialization as well is a
-`simpNF` failure. Use it through `rw` or `simp [mem_sections_iff]`. -/
+This is deliberately not tagged {attr}`@[simp]`: the general {name}`mem_sections` above already
+rewrites {lean}`s ∈ sections D U`, for an arbitrary open subset, so tagging this specialization as
+well is a
+{name (full := Batteries.Linter.simpNF)}`simpNF` failure. Use it through {tactic}`rw` or
+{tactic}`simp [mem_sections_iff]`. -/
 lemma mem_sections_iff {D : SchemeWeilDivisor X} {U : X.Opens} [Nonempty U]
     {s : Γ(rationalFunctions X, U)} :
     s ∈ sections D U ↔ rationalFunctionsEquiv U s = 0 ∨
@@ -199,8 +220,8 @@ lemma mem_sections_iff {D : SchemeWeilDivisor X} {U : X.Opens} [Nonempty U]
     · exact Or.inl h0
     · exact Or.inr (h x hx)
 
-/-- A rational function whose order is at least `-D` at every codimension-one point of a nonempty
-open subset `U` is a section of `𝒪_X(D)` over `U`. -/
+/-- A rational function whose order is at least $`-D` at every codimension-one point of a nonempty
+open subset {lean}`U` is a section of $`\mathcal{O}_X(D)` over {lean}`U`. -/
 lemma rationalFunctionsEquiv_symm_mem_sections {D : SchemeWeilDivisor X} {U : X.Opens}
     [Nonempty U] {c : X.functionField}
     (h : ∀ x : CodimensionOnePoint X, (x : X) ∈ U → -WeilDivisor.coeff D x ≤ X.ord c x) :
@@ -208,12 +229,13 @@ lemma rationalFunctionsEquiv_symm_mem_sections {D : SchemeWeilDivisor X} {U : X.
   rw [mem_sections_iff]
   exact Or.inr fun x hx ↦ by rw [LinearEquiv.apply_symm_apply]; exact h x hx
 
-/-- Over an empty open subset, `𝒪_X(D)` has all of the (zero) sections of `𝒦_X`. -/
+/-- Over an empty open subset, $`\mathcal{O}_X(D)` has all of the (zero) sections of
+$`\mathcal{K}_X`. -/
 lemma sections_eq_top_of_eq_bot (D : SchemeWeilDivisor X) {U : X.Opens} (hU : U = ⊥) :
     sections D U = ⊤ :=
   eq_top_iff.mpr fun s _ ↦ mem_sections.mpr fun x hx ↦ absurd (hU ▸ hx) (by simp)
 
-/-- Restricting to a smaller open subset preserves the bound imposed by `D`. -/
+/-- Restricting to a smaller open subset preserves the bound imposed by {lean}`D`. -/
 lemma sections_map {D : SchemeWeilDivisor X} {U V : X.Opens} (i : V ⟶ U)
     {s : Γ(Scheme.rationalFunctions X, U)} (hs : s ∈ sections D U) :
     (Scheme.rationalFunctions X).presheaf.map i.op s ∈ sections D V := by
@@ -223,10 +245,11 @@ lemma sections_map {D : SchemeWeilDivisor X} {U V : X.Opens} (i : V ⟶ U)
   rw [Scheme.rationalFunctionsEquiv_map]
   exact mem_sections.mp hs x (i.le hx)
 
-/-- The `𝒪_X`-submodule `𝒪_X(D)` of the sheaf `𝒦_X` of rational functions: over `U` it consists
-of the rational functions whose divisor is at least `-D` at every codimension-one point of `U`.
+/-- The $`\mathcal{O}_X`-submodule $`\mathcal{O}_X(D)` of the sheaf $`\mathcal{K}_X` of rational
+functions: over $`U` it consists of the rational functions whose divisor is at least $`-D` at every
+codimension-one point of $`U`.
 
-The membership condition is local, so this really is a submodule of the *sheaf* `𝒦_X`. -/
+The membership condition is local, so this really is a submodule of the _sheaf_ $`\mathcal{K}_X`. -/
 def submodule (D : SchemeWeilDivisor X) : (Scheme.rationalFunctions X).Submodule where
   obj U := sections D U.unop
   map i := fun {_} hs ↦ sections_map i.unop hs
@@ -241,76 +264,81 @@ def submodule (D : SchemeWeilDivisor X) : (Scheme.rationalFunctions X).Submodule
     rw [← key]
     exact h
 
-/-- The component of the submodule `𝒪_X(D) ⊆ 𝒦_X` at an object of the opposite category. -/
+/-- The component of the submodule $`\mathcal{O}_X(D) \subseteq \mathcal{K}_X` at an object of the
+opposite category. -/
 @[simp]
 lemma submodule_obj_unop (D : SchemeWeilDivisor X) (U : (Opens X)ᵒᵖ) :
     (submodule D).toSubmodule.obj U = sections D U.unop := by
   induction U using Opposite.rec
   rfl
 
-/-- The sheaf `𝒪_X(D)` of `𝒪_X`-modules attached to a Weil divisor `D`. -/
+/-- The sheaf $`\mathcal{O}_X(D)` of $`\mathcal{O}_X`-modules attached to a Weil divisor {lean}`D`.
+-/
 def sheaf (D : SchemeWeilDivisor X) : X.Modules :=
   (submodule D).toSheafOfModules
 
-/-- The sections of `𝒪_X(D)` over `U` are the subtype cut out by `sections D U`. -/
+/-- The sections of $`\mathcal{O}_X(D)` over {lean}`U` are the subtype cut out by
+{lean}`sections D U`. -/
 @[simp]
 lemma sheaf_val_obj (D : SchemeWeilDivisor X) (U : X.Opens) :
     (sheaf D).val.obj (op U) = ModuleCat.of Γ(X, U) (sections D U) :=
   (rfl)
 
-/-- The inclusion `𝒪_X(D) ⟶ 𝒦_X`. -/
+/-- The inclusion $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X`. -/
 def sheafι (D : SchemeWeilDivisor X) : sheaf D ⟶ Scheme.rationalFunctions X :=
   (submodule D).ι
 
-/-- A rational function on `U` satisfying the order bound imposed by `D`, viewed as a section of
-`𝒪_X(D)` over `U`.
+/-- A rational function on {lean}`U` satisfying the order bound imposed by {lean}`D`, viewed as a
+section of $`\mathcal{O}_X(D)` over {lean}`U`.
 
-Together with `sheafι_app_mem` and `sheafι_app_injective` this describes the sections of `𝒪_X(D)`
-completely: they are exactly the rational functions satisfying the bound. -/
+Together with {forward}`sheafι_app_mem` and {forward}`sheafι_app_injective` this describes the
+sections of $`\mathcal{O}_X(D)` completely: they are exactly the rational functions satisfying the
+bound. -/
 def sectionMk {D : SchemeWeilDivisor X} {U : X.Opens} (s : Γ(Scheme.rationalFunctions X, U))
     (hs : s ∈ sections D U) : Γ(sheaf D, U) :=
   ⟨s, hs⟩
 
-/-- The inclusion `𝒪_X(D) ⟶ 𝒦_X` is injective on sections over every open subset. -/
+/-- The inclusion $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X` is injective on sections over
+every open subset. -/
 lemma sheafι_app_injective (D : SchemeWeilDivisor X) (U : X.Opens) :
     Function.Injective (Scheme.Modules.Hom.app (sheafι D) U) :=
   PresheafOfModules.injective_of_mono (submodule D).toSubmodule.ι (op U)
 
-/-- The section of `𝒪_X(D)` built from a rational function includes back into `𝒦_X` as that
-rational function. -/
+/-- The section of $`\mathcal{O}_X(D)` built from a rational function includes back into
+$`\mathcal{K}_X` as that rational function. -/
 @[simp]
 lemma sheafι_app_sectionMk {D : SchemeWeilDivisor X} {U : X.Opens}
     (s : Γ(Scheme.rationalFunctions X, U)) (hs : s ∈ sections D U) :
     Scheme.Modules.Hom.app (sheafι D) U (sectionMk s hs) = s :=
   (rfl)
 
-/-- A section of `𝒪_X(D)` over `U`, viewed as a rational function, satisfies the order bound
-imposed by `D`. -/
+/-- A section of $`\mathcal{O}_X(D)` over {lean}`U`, viewed as a rational function, satisfies the
+order bound imposed by {lean}`D`. -/
 lemma sheafι_app_mem (D : SchemeWeilDivisor X) (U : X.Opens) (t : Γ(sheaf D, U)) :
     Scheme.Modules.Hom.app (sheafι D) U t ∈ sections D U :=
   (submodule D).toSubmodule.ι_app_mem (op U) t
 
-/-- **The sections of `𝒪_X(D)` over `U` are exactly `sections D U`.** Together with
-`SchemeWeilDivisor.sheafι_app_injective` this identifies the sections of `𝒪_X(D)` with the
-submodule of `Γ(𝒦_X, U)` which defines it. -/
+/-- *The sections of $`\mathcal{O}_X(D)` over {lean}`U` are exactly {lean}`sections D U`.* Together
+with {name}`SchemeWeilDivisor.sheafι_app_injective` this identifies the sections of
+$`\mathcal{O}_X(D)` with the submodule of $`\Gamma(\mathcal{K}_X, U)` which defines it. -/
 @[simp]
 lemma range_sheafι_app (D : SchemeWeilDivisor X) (U : X.Opens) :
     Set.range (Scheme.Modules.Hom.app (sheafι D) U) = sections D U :=
   (submodule D).toSubmodule.range_ι_app (op U)
 
-/-- The canonical inclusion `𝒪_X(D) ⟶ 𝒦_X` is a monomorphism. -/
+/-- The canonical inclusion $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X` is a monomorphism. -/
 instance (D : SchemeWeilDivisor X) : Mono (sheafι D) :=
   SheafOfModules.Submodule.instMonoι (submodule D)
 
-/-- A morphism to `𝒦_X` whose sections all satisfy the order bound imposed by `D` factors through
-`𝒪_X(D)`. -/
+/-- A morphism to $`\mathcal{K}_X` whose sections all satisfy the order bound imposed by {lean}`D`
+factors through $`\mathcal{O}_X(D)`. -/
 def sheafLift {M : X.Modules} (D : SchemeWeilDivisor X) (φ : M ⟶ Scheme.rationalFunctions X)
     (hφ : ∀ (U : X.Opens) (s : Γ(M, U)), Scheme.Modules.Hom.app φ U s ∈ sections D U) :
     M ⟶ sheaf D :=
   (submodule D).lift φ fun U s ↦ hφ U.unop s
 
-/-- A factorization through `𝒪_X(D)` is an isomorphism if its map into rational functions is
-injective on sections and has image exactly the sections of `𝒪_X(D)`. -/
+/-- A factorization through $`\mathcal{O}_X(D)` is an isomorphism if its map into rational functions
+is injective on sections and has image exactly the sections of $`\mathcal{O}_X(D)`. -/
 theorem isIso_sheafLift {M : X.Modules} (D : SchemeWeilDivisor X)
     (φ : M ⟶ Scheme.rationalFunctions X)
     (hφ : ∀ (U : X.Opens) (s : Γ(M, U)), Scheme.Modules.Hom.app φ U s ∈ sections D U)
@@ -321,15 +349,17 @@ theorem isIso_sheafLift {M : X.Modules} (D : SchemeWeilDivisor X)
   exact SheafOfModules.Submodule.isIso_lift _ _ _
     (fun U ↦ hinj U.unop) (fun U s hs ↦ hsurj U.unop s ((submodule_obj_unop D U) ▸ hs))
 
-/-- `sheafLift` factors `φ` through `𝒪_X(D)`: composing it with the canonical inclusion
-`sheafι D : 𝒪_X(D) ⟶ 𝒦_X` recovers the original morphism `φ`. -/
+/-- {name}`sheafLift` factors {lean}`φ` through $`\mathcal{O}_X(D)`: composing it with the canonical
+inclusion {lean}`sheafι D` $`: \mathcal{O}_X(D) \longrightarrow \mathcal{K}_X` recovers the
+original morphism {lean}`φ`. -/
 @[reassoc (attr := simp)]
 lemma sheafLift_ι {M : X.Modules} (D : SchemeWeilDivisor X) (φ : M ⟶ Scheme.rationalFunctions X)
     (hφ : ∀ (U : X.Opens) (s : Γ(M, U)), Scheme.Modules.Hom.app φ U s ∈ sections D U) :
     sheafLift D φ hφ ≫ sheafι D = φ :=
   SheafOfModules.Submodule.lift_ι _ _ _
 
-/-- On sections, `sheafLift` followed by the inclusion into `𝒦_X` is the original morphism. -/
+/-- On sections, {name}`sheafLift` followed by the inclusion into $`\mathcal{K}_X` is the original
+morphism. -/
 @[simp]
 lemma sheafι_app_sheafLift {M : X.Modules} (D : SchemeWeilDivisor X)
     (φ : M ⟶ Scheme.rationalFunctions X)
@@ -350,12 +380,13 @@ lemma sections_mono {D E : SchemeWeilDivisor X} (h : D ≤ E) (U : X.Opens) :
   exact (mem_sections.mp hs x hx).imp id
     (le_trans (neg_le_neg (WeilDivisor.coeff_le_coeff h x)))
 
-/-- A larger divisor allows more sections, as submodules of `𝒦_X`. -/
+/-- A larger divisor allows more sections, as submodules of $`\mathcal{K}_X`. -/
 lemma submodule_mono {D E : SchemeWeilDivisor X} (h : D ≤ E) :
     (submodule D).toSubmodule ≤ (submodule E).toSubmodule :=
   fun U ↦ sections_mono h U.unop
 
-/-- The inclusion `𝒪_X(D) ⟶ 𝒪_X(E)` of the sheaf of a divisor into the sheaf of a larger one. -/
+/-- The inclusion $`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(E)` of the sheaf of a divisor
+into the sheaf of a larger one. -/
 def sheafHomOfLE {D E : SchemeWeilDivisor X} (h : D ≤ E) : sheaf D ⟶ sheaf E :=
   SheafOfModules.Submodule.homOfLE (SheafOfModules.Submodule.le_iff.mpr (submodule_mono h))
 
@@ -364,26 +395,28 @@ lemma sheafHomOfLE_ι {D E : SchemeWeilDivisor X} (h : D ≤ E) :
     sheafHomOfLE h ≫ sheafι E = sheafι D :=
   SheafOfModules.Submodule.homOfLE_ι (SheafOfModules.Submodule.le_iff.mpr (submodule_mono h))
 
-/-- The inclusion of divisor sheaves attached to `D ≤ E` is a monomorphism. -/
+/-- The inclusion of divisor sheaves attached to $`D \le E` is a monomorphism. -/
 instance {D E : SchemeWeilDivisor X} (h : D ≤ E) : Mono (sheafHomOfLE h) := by
   have : Mono (sheafHomOfLE h ≫ sheafι E) := by
     rw [sheafHomOfLE_ι]
     infer_instance
   exact mono_of_mono (sheafHomOfLE h) (sheafι E)
 
-/-- The inclusion attached to `le_refl D` is the identity of `𝒪_X(D)`. -/
+/-- The inclusion attached to {lean}`le_refl D` is the identity of $`\mathcal{O}_X(D)`. -/
 @[simp]
 lemma sheafHomOfLE_refl (D : SchemeWeilDivisor X) : sheafHomOfLE (le_refl D) = 𝟙 (sheaf D) := by
   rw [← cancel_mono (sheafι D), sheafHomOfLE_ι, Category.id_comp]
 
-/-- The inclusions attached to `D ≤ E` and `E ≤ F` compose to the one attached to `D ≤ F`. -/
+/-- The inclusions attached to $`D \le E` and $`E \le F` compose to the one attached to $`D \le F`.
+-/
 @[reassoc (attr := simp)]
 lemma sheafHomOfLE_comp {D E F : SchemeWeilDivisor X} (h : D ≤ E) (h' : E ≤ F) :
     sheafHomOfLE h ≫ sheafHomOfLE h' = sheafHomOfLE (h.trans h') := by
   rw [← cancel_mono (sheafι F), Category.assoc, sheafHomOfLE_ι, sheafHomOfLE_ι, sheafHomOfLE_ι]
 
-/-- The comparison map `𝒪_X(D) ⟶ 𝒪_X(E)` of a pair `D ≤ E` is bijective on sections over an open
-subset on which the larger sheaf has no more sections than the smaller one. -/
+/-- The comparison map $`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(E)` of a pair $`D \le E` is
+bijective on sections over an open subset on which the larger sheaf has no more sections than the
+smaller one. -/
 lemma sheafHomOfLE_app_bijective {D E : SchemeWeilDivisor X} (h : D ≤ E) (U : X.Opens)
     (hDE : sections E U ≤ sections D U) :
     Function.Bijective (Scheme.Modules.Hom.app (sheafHomOfLE h) U) := by
@@ -403,15 +436,16 @@ lemma sheafHomOfLE_app_bijective {D E : SchemeWeilDivisor X} (h : D ≤ E) (U : 
     exact hDE (sheafι_app_mem E U t)
   exact ⟨a, sheafι_app_injective E U (by rw [hcomp a, ha])⟩
 
-/-- The comparison map `𝒪_X(D) ⟶ 𝒪_X(E)` of a pair `D ≤ E` is bijective on sections over an open
-subset at whose codimension-one points the two divisors agree. -/
+/-- The comparison map $`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(E)` of a pair $`D \le E` is
+bijective on sections over an open subset at whose codimension-one points the two divisors agree. -/
 lemma sheafHomOfLE_app_bijective_of_coeff_eq {D E : SchemeWeilDivisor X} (h : D ≤ E)
     {U : X.Opens} (hcoeff : ∀ y : CodimensionOnePoint X, (y : X) ∈ U →
       WeilDivisor.coeff D y = WeilDivisor.coeff E y) :
     Function.Bijective (Scheme.Modules.Hom.app (sheafHomOfLE h) U) :=
   sheafHomOfLE_app_bijective h U (sections_congr hcoeff).ge
 
-/-- For an effective divisor `D`, every regular function on `U` is a section of `𝒪_X(D)`. -/
+/-- For an effective divisor {lean}`D`, every regular function on {lean}`U` is a section of
+$`\mathcal{O}_X(D)`. -/
 lemma toRationalFunctions_app_mem_sections {D : SchemeWeilDivisor X}
     (hD : 0 ≤ D) (U : X.Opens) (a : Γ(X, U)) :
     Scheme.Modules.Hom.app (Scheme.toRationalFunctions X) U a ∈ sections D U := by
@@ -421,14 +455,15 @@ lemma toRationalFunctions_app_mem_sections {D : SchemeWeilDivisor X}
   exact Or.inr <| (neg_nonpos.mpr (WeilDivisor.coeff_nonneg hD x)).trans
     (Scheme.ord_germToFunctionField_nonneg a hx)
 
-/-- For an effective divisor `D`, the inclusion `𝒪_X ⟶ 𝒦_X` factors through `𝒪_X(D)`. -/
+/-- For an effective divisor {lean}`D`, the inclusion $`\mathcal{O}_X \longrightarrow \mathcal{K}_X`
+factors through $`\mathcal{O}_X(D)`. -/
 def unitToSheaf {D : SchemeWeilDivisor X} (hD : 0 ≤ D) :
     @Quiver.Hom X.Modules _ (SheafOfModules.unit X.ringCatSheaf) (sheaf D) :=
   (submodule D).lift (Scheme.toRationalFunctions X)
     fun U a ↦ toRationalFunctions_app_mem_sections hD U.unop a
 
-/-- The canonical map `𝒪_X ⟶ 𝒪_X(D)` is an isomorphism if every section of `𝒪_X(D)` is
-regular. -/
+/-- The canonical map $`\mathcal{O}_X \longrightarrow \mathcal{O}_X(D)` is an isomorphism if every
+section of $`\mathcal{O}_X(D)` is regular. -/
 theorem isIso_unitToSheaf {D : SchemeWeilDivisor X} (hD : 0 ≤ D)
     (hsurj : ∀ (U : X.Opens) (s : Γ(Scheme.rationalFunctions X, U)),
       s ∈ sections D U → ∃ t, Scheme.Modules.Hom.app (Scheme.toRationalFunctions X) U t = s) :
@@ -442,16 +477,17 @@ lemma unitToSheaf_ι {D : SchemeWeilDivisor X} (hD : 0 ≤ D) :
     unitToSheaf hD ≫ sheafι D = Scheme.toRationalFunctions X :=
   SheafOfModules.Submodule.lift_ι _ _ _
 
-/-- Transporting `𝒪_X(D)` along an equality of divisors. -/
+/-- Transporting $`\mathcal{O}_X(D)` along an equality of divisors. -/
 @[reassoc]
 lemma eqToHom_sheafι {D E : SchemeWeilDivisor X} (h : D = E) :
     eqToHom (congrArg sheaf h) ≫ sheafι E = sheafι D := by
   subst h
   simp
 
-/-- Multiplying a section of `𝒪_X(D)` over `U` by a rational function `f` which is a section of
-`𝒪_X(E - D)` over `U`, that is, `f = 0` or `ord_y f ≥ D(y) - E(y)` at every codimension-one point
-`y ∈ U`, gives a section of `𝒪_X(E)` over `U`. -/
+/-- Multiplying a section of $`\mathcal{O}_X(D)` over {lean}`U` by a rational function {lean}`f`
+which is a section of $`\mathcal{O}_X(E - D)` over {lean}`U`, that is, $`f = 0` or
+$`\operatorname{ord}_y f \ge D(y) - E(y)` at every codimension-one point $`y \in U`, gives a section
+of $`\mathcal{O}_X(E)` over {lean}`U`. -/
 lemma rationalFunctionsMul_mem_sections_of_le_ord {D E : SchemeWeilDivisor X}
     {f : X.functionField} {U : X.Opens}
     (hf : ∀ y : CodimensionOnePoint X, (y : X) ∈ U →
@@ -490,8 +526,9 @@ private lemma rationalFunctionsMul_over_mem_sections_of_coeffEq
       omega) hs
   exact hE.symm ▸ key
 
-/-- If the coefficients of `D` and `E` differ on `U` by the orders of a nonzero rational
-function `g`, then multiplication by `g` identifies their divisor sheaves over `U`. -/
+/-- If the coefficients of {lean}`D` and {lean}`E` differ on {lean}`U` by the orders of a nonzero
+rational function {lean}`g`, then multiplication by {lean}`g` identifies their divisor sheaves over
+{lean}`U`. -/
 def sheafOverMulIsoOfCoeffEq
     (D E : SchemeWeilDivisor X) (U : X.Opens) (g : Additive X.functionFieldˣ)
     (h : ∀ y : CodimensionOnePoint X, (y : X) ∈ U →
@@ -549,7 +586,7 @@ def sheafOverMulIsoOfCoeffEq
           ((Scheme.rationalFunctionsMul X
             ((Additive.toMul g : X.functionFieldˣ) : X.functionField)).over U).val f s.val)
 
-/-- The forward map of the restricted multiplication isomorphism is multiplication by `g`. -/
+/-- The forward map of the restricted multiplication isomorphism is multiplication by {lean}`g`. -/
 @[reassoc (attr := simp)]
 lemma sheafOverMulIsoOfCoeffEq_hom_ι
     (D E : SchemeWeilDivisor X) (U : X.Opens) (g : Additive X.functionFieldˣ)
@@ -561,7 +598,7 @@ lemma sheafOverMulIsoOfCoeffEq_hom_ι
   ext V s
   rfl
 
-/-- The inverse map of the restricted multiplication isomorphism is multiplication by `g⁻¹`. -/
+/-- The inverse map of the restricted multiplication isomorphism is multiplication by $`g^{-1}`. -/
 @[reassoc (attr := simp)]
 lemma sheafOverMulIsoOfCoeffEq_inv_ι
     (D E : SchemeWeilDivisor X) (U : X.Opens) (g : Additive X.functionFieldˣ)
@@ -573,9 +610,10 @@ lemma sheafOverMulIsoOfCoeffEq_inv_ι
   ext V s
   rfl
 
-/-- Multiplication by a rational function `f` which is a global section of `𝒪_X(E - D)`, as a
-morphism `𝒪_X(D) ⟶ 𝒪_X(E)`. Unlike `SchemeWeilDivisor.sheafMul`, the multiplier may vanish and
-the target need not be `𝒪_X(D - div f)`. -/
+/-- Multiplication by a rational function {lean}`f` which is a global section of
+$`\mathcal{O}_X(E - D)`, as a morphism $`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(E)`. Unlike
+{forward}`SchemeWeilDivisor.sheafMul`, the multiplier may vanish and the target need not be
+$`\mathcal{O}_X(D - \operatorname{div}(f))`. -/
 def sheafHomOfMul {D E : SchemeWeilDivisor X} (f : X.functionField)
     (hf : ∀ y : CodimensionOnePoint X, f = 0 ∨ -WeilDivisor.coeff (E - D) y ≤ X.ord f y) :
     sheaf D ⟶ sheaf E :=
@@ -583,15 +621,17 @@ def sheafHomOfMul {D E : SchemeWeilDivisor X} (f : X.functionField)
     rw [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply]
     exact rationalFunctionsMul_mem_sections_of_le_ord (fun y _ ↦ hf y) (sheafι_app_mem D U s)
 
-/-- `SchemeWeilDivisor.sheafHomOfMul f` is multiplication by `f` inside `𝒦_X`. -/
+/-- {lean}`SchemeWeilDivisor.sheafHomOfMul f` is multiplication by {lean}`f` inside
+$`\mathcal{K}_X`. -/
 @[reassoc (attr := simp)]
 lemma sheafHomOfMul_ι {D E : SchemeWeilDivisor X} (f : X.functionField)
     (hf : ∀ y : CodimensionOnePoint X, f = 0 ∨ -WeilDivisor.coeff (E - D) y ≤ X.ord f y) :
     sheafHomOfMul f hf ≫ sheafι E = sheafι D ≫ Scheme.rationalFunctionsMul X f :=
   sheafLift_ι _ _ _
 
-/-- If the inclusion of `𝒪_X(D)` into `𝒦_X` followed by multiplication by `c` factors through
-`𝒪_X(E)`, then multiplication by `c` carries the sections of `𝒪_X(D)` into those of `𝒪_X(E)`. -/
+/-- If the inclusion of $`\mathcal{O}_X(D)` into $`\mathcal{K}_X` followed by multiplication by
+{lean}`c` factors through $`\mathcal{O}_X(E)`, then multiplication by {lean}`c` carries the sections
+of $`\mathcal{O}_X(D)` into those of $`\mathcal{O}_X(E)`. -/
 lemma rationalFunctionsMul_app_mem_sections_of_comp_sheafι_eq {D E : SchemeWeilDivisor X}
     {c : X.functionField} {χ : sheaf D ⟶ sheaf E}
     (hχ : χ ≫ sheafι E = sheafι D ≫ Scheme.rationalFunctionsMul X c)
@@ -611,8 +651,9 @@ variable [IsNoetherian X]
 variable (g : Additive X.functionFieldˣ)
 
 omit [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))] in
-/-- The order bound behind multiplying `𝒪_X(D)` into `𝒪_X(D - div g)`: the coefficient of
-`(D - div g) - D` at `y` is `-ord g y`, so the bound holds with equality. -/
+/-- The order bound behind multiplying $`\mathcal{O}_X(D)` into
+$`\mathcal{O}_X(D - \operatorname{div}(g))`: the coefficient of $`(D - \operatorname{div}(g)) - D`
+at {lean}`y` is $`-\operatorname{ord}(g, y)`, so the bound holds with equality. -/
 private lemma ord_bound_sheafMul (D : SchemeWeilDivisor X) (y : CodimensionOnePoint X) :
     ((Additive.toMul g : X.functionFieldˣ) : X.functionField) = 0 ∨
       -WeilDivisor.coeff ((D - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) - D) y ≤
@@ -622,8 +663,9 @@ private lemma ord_bound_sheafMul (D : SchemeWeilDivisor X) (y : CodimensionOnePo
     WeilDivisor.OrderSystem.ofScheme_ord, orderAt_apply]
   omega
 
-/-- Multiplying a section of `𝒪_X(D)` by a nonzero rational function `g` gives a section of
-`𝒪_X(D - div g)`: multiplying by `g` shifts every order of vanishing by `ord g`. -/
+/-- Multiplying a section of $`\mathcal{O}_X(D)` by a nonzero rational function {lean}`g` gives a
+section of $`\mathcal{O}_X(D - \operatorname{div}(g))`: multiplying by {lean}`g` shifts every order
+of vanishing by $`\operatorname{ord} g`. -/
 lemma rationalFunctionsMul_mem_sections {D : SchemeWeilDivisor X} {U : X.Opens}
     {s : Γ(Scheme.rationalFunctions X, U)} (hs : s ∈ sections D U) :
     Scheme.Modules.Hom.app
@@ -631,7 +673,8 @@ lemma rationalFunctionsMul_mem_sections {D : SchemeWeilDivisor X} {U : X.Opens}
         U s ∈ sections (D - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) U :=
   rationalFunctionsMul_mem_sections_of_le_ord (fun y _ ↦ ord_bound_sheafMul g D y) hs
 
-/-- Multiplication by `g`, as a morphism `𝒪_X(D) ⟶ 𝒪_X(D - div g)`. -/
+/-- Multiplication by {lean}`g`, as a morphism
+$`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D - \operatorname{div}(g))`. -/
 def sheafMul (D : SchemeWeilDivisor X) :
     sheaf D ⟶ sheaf (D - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) :=
   sheafHomOfMul ((Additive.toMul g : X.functionFieldˣ) : X.functionField)
@@ -645,15 +688,16 @@ lemma sheafMul_ι (D : SchemeWeilDivisor X) :
   rw [sheafMul, sheafHomOfMul_ι]
 
 omit [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))] in
-/-- The divisor bookkeeping behind `SchemeWeilDivisor.sheafMulIso`. -/
+/-- The divisor bookkeeping behind {forward}`SchemeWeilDivisor.sheafMulIso`. -/
 private lemma sub_principalDivisor_sub_principalDivisor_neg (D : SchemeWeilDivisor X) :
     D - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor g -
         (WeilDivisor.OrderSystem.ofScheme X).principalDivisor (-g) = D := by
   rw [map_neg]
   abel
 
-/-- **Multiplication by a nonzero rational function is an isomorphism**
-`𝒪_X(D) ≅ 𝒪_X(D - div g)`: linearly equivalent divisors have isomorphic sheaves. -/
+/-- *Multiplication by a nonzero rational function is an isomorphism*
+$`\mathcal{O}_X(D) \cong \mathcal{O}_X(D - \operatorname{div}(g))`: linearly equivalent divisors
+have isomorphic sheaves. -/
 def sheafMulIso (D : SchemeWeilDivisor X) :
     sheaf D ≅ sheaf (D - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) :=
   have hg := sub_principalDivisor_sub_principalDivisor_neg g D
@@ -668,13 +712,14 @@ def sheafMulIso (D : SchemeWeilDivisor X) :
         eqToHom_sheafι_assoc hg, sheafMul_ι_assoc, toMul_neg,
         Scheme.rationalFunctionsMul_inv_comp, Category.comp_id, Category.id_comp] }
 
-/-- The forward morphism of `sheafMulIso` is multiplication by `g`. -/
+/-- The forward morphism of {name}`sheafMulIso` is multiplication by {lean}`g`. -/
 @[simp]
 lemma sheafMulIso_hom (D : SchemeWeilDivisor X) :
     (sheafMulIso g D).hom = sheafMul g D := by
   rw [sheafMulIso]
 
-/-- The inverse morphism of `sheafMulIso`, included into `𝒦_X`, is multiplication by `g⁻¹`. -/
+/-- The inverse morphism of {name}`sheafMulIso`, included into $`\mathcal{K}_X`, is multiplication
+by $`g^{-1}`. -/
 @[reassoc (attr := simp)]
 lemma sheafMulIso_inv_ι (D : SchemeWeilDivisor X) :
     (sheafMulIso g D).inv ≫ sheafι D =
@@ -686,9 +731,9 @@ lemma sheafMulIso_inv_ι (D : SchemeWeilDivisor X) :
 
 variable {g}
 
-/-- **Linearly equivalent Weil divisors have isomorphic sheaves.** This is the sheaf-level form
-of the fact that `𝒪_X(D)` depends only on the divisor class of `D`, and the reason the divisor
-class group maps to isomorphism classes of `𝒪_X`-modules. -/
+/-- *Linearly equivalent Weil divisors have isomorphic sheaves.* This is the sheaf-level form of the
+fact that $`\mathcal{O}_X(D)` depends only on the divisor class of {lean}`D`, and the reason the
+divisor class group maps to isomorphism classes of $`\mathcal{O}_X`-modules. -/
 theorem nonempty_iso_sheaf_of_linearlyEquivalent {D E : SchemeWeilDivisor X}
     (h : (WeilDivisor.OrderSystem.ofScheme X).LinearlyEquivalent D E) :
     Nonempty (sheaf D ≅ sheaf E) := by

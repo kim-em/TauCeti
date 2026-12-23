@@ -7,35 +7,38 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of the Euler characteristic along open covers
 
-If a space `X` is covered by two open subsets `U` and `V`, and `X`, `U`, `V` and `U ∩ V` all have
-finite CW type, then
+If a space $`X` is covered by two open subsets $`U` and $`V`, and $`X`, $`U`, $`V` and $`U \cap V`
+all have finite CW type, then
 
-```text
+```
 χ(X) + χ(U ∩ V) = χ(U) + χ(V).
 ```
 
 The proof reads the Mayer--Vietoris long exact sequence
-`⋯ ⟶ Hₙ(U ∩ V) ⟶ Hₙ(U) ⊞ Hₙ(V) ⟶ Hₙ(X) ⟶ Hₙ₋₁(U ∩ V) ⟶ ⋯ ⟶ H₀(X) ⟶ 0`
-with rational coefficients, whose terms are finite-dimensional and vanish in large degrees, and
-uses that the alternating sum of the dimensions along such a sequence vanishes
-(`TauCeti.finsum_finrank_singularHomology_mayerVietoris`).  The Euler characteristics are then the
-alternating sums of the dimensions of rational homology
-(`TauCeti.eulerChar_eq_finsum_finrank_singularHomology`).
+$`\cdots \to H_n(U \cap V) \to H_n(U) \oplus H_n(V) \to H_n(X) \to H_{n-1}(U \cap V) \to \cdots \to H_0(X) \to 0`
+with rational coefficients, whose terms are finite-dimensional and vanish in large degrees, and uses
+that the alternating sum of the dimensions along such a sequence vanishes
+({name}`TauCeti.finsum_finrank_singularHomology_mayerVietoris`). The Euler characteristics are then
+the alternating sums of the dimensions of rational homology
+({name}`TauCeti.eulerChar_eq_finsum_finrank_singularHomology`).
 
 ## Main results
 
-* `TauCeti.eulerChar_add_eulerChar_inter_of_union_eq_univ`: additivity for a cover of `X` by two
-  open subsets.
-* `TauCeti.eulerChar_union_add_eulerChar_inter`: the same for two open subsets `U` and `V` of a
-  space, read as `χ(U ∪ V) + χ(U ∩ V) = χ(U) + χ(V)`.
+* {forward}`TauCeti.eulerChar_add_eulerChar_inter_of_union_eq_univ`: additivity for a cover of $`X`
+  by two open subsets.
+* {forward}`TauCeti.eulerChar_union_add_eulerChar_inter`: the same for two open subsets $`U` and
+  $`V` of a space, read as $`\chi(U \cup V) + \chi(U \cap V) = \chi(U) + \chi(V)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, the Mayer--Vietoris sequences and Theorem 2.44.
 -/
 
@@ -49,9 +52,9 @@ universe w
 
 namespace TauCeti
 
-/-- **Additivity of the Euler characteristic along an open cover.**  If `X` is covered by two
-open subsets `U` and `V`, and `X`, `U`, `V` and `U ∩ V` have finite CW type, then
-`χ(X) + χ(U ∩ V) = χ(U) + χ(V)`. -/
+/-- *Additivity of the Euler characteristic along an open cover.* If {lean}`X` is covered by two
+open subsets {lean}`U` and {lean}`V`, and {lean}`X`, {lean}`U`, {lean}`V` and $`U \cap V` have
+finite CW type, then $`\chi(X) + \chi(U \cap V) = \chi(U) + \chi(V)`. -/
 theorem eulerChar_add_eulerChar_inter_of_union_eq_univ {X : Type w} [TopologicalSpace X]
     {U V : Set X} (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ) [FiniteCWType X]
     [FiniteCWType U] [FiniteCWType V] [FiniteCWType ↥(U ∩ V)] :
@@ -87,9 +90,9 @@ theorem eulerChar_add_eulerChar_inter_of_union_eq_univ {X : Type w} [Topological
     at key
   linarith
 
-/-- **Additivity of the Euler characteristic for open subsets.**  If `U` and `V` are open subsets
-of a space, and `U ∪ V`, `U`, `V` and `U ∩ V` have finite CW type, then
-`χ(U ∪ V) + χ(U ∩ V) = χ(U) + χ(V)`. -/
+/-- *Additivity of the Euler characteristic for open subsets.* If {lean}`U` and {lean}`V` are open
+subsets of a space, and $`U \cup V`, {lean}`U`, {lean}`V` and $`U \cap V` have finite CW type, then
+$`\chi(U \cup V) + \chi(U \cap V) = \chi(U) + \chi(V)`. -/
 theorem eulerChar_union_add_eulerChar_inter {X : Type w} [TopologicalSpace X] {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) [FiniteCWType ↥(U ∪ V)] [FiniteCWType U] [FiniteCWType V]
     [FiniteCWType ↥(U ∩ V)] :

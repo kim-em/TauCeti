@@ -11,53 +11,57 @@ public import TauCeti.AlgebraicTopology.AlexanderSpanier.Basic
 public import TauCeti.Topology.Sheaves.Cech.Colimit
 public import TauCeti.Topology.Sheaves.Cech.ConstantSection
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From Alexander–Spanier cohomology to Čech cohomology
 
-Let `X` be a paracompact normal space, for instance a compact Hausdorff space, and `A` a module
-over a ring `R`. This file constructs the comparison map
+Let $`X` be a paracompact normal space, for instance a compact Hausdorff space, and $`A` a module
+over a ring $`R`. This file constructs the comparison map
 
-`H^n(X; A) ⟶ H^n_Č(X; A_X)`
+$`H^n(X; A) \longrightarrow H^n_{\check{C}}(X; A_X)`
 
-from the Alexander–Spanier cohomology of `X` (`TauCeti.AlexanderSpanier.cohomology`) to the Čech
-cohomology of the constant sheaf `A_X` (`TauCeti.Topology.cechCohomology`), the colimit over the
-point-neighbourhood covers `W` of `X` of the cohomology of the Čech complexes `Č(W; A_X)`
-(`TauCeti.AlexanderSpanier.cohomologyToCech`).
+from the Alexander–Spanier cohomology of $`X` ({name}`TauCeti.AlexanderSpanier.cohomology`) to the
+Čech cohomology of the constant sheaf $`A_X` ({name}`TauCeti.Topology.cechCohomology`), the colimit
+over the point-neighbourhood covers $`W` of $`X` of the cohomology of the Čech complexes
+$`\check{C}(W; A_X)` ({forward}`TauCeti.AlexanderSpanier.cohomologyToCech`).
 
-**Coordinates.** A point-neighbourhood cover `W` assigns to each point `x` an open neighbourhood
-`W x`, so it is indexed by the points of `X`, and an ordered `(n + 1)`-tuple of its indices is an
-`(n + 1)`-tuple of points. A function `φ` on `(n + 1)`-tuples of points, the raw form of an
-Alexander–Spanier cochain, is therefore also a coordinate function of a Čech cochain of `A_X` for
-`W`: its factor at a tuple `a` is the constant section `φ a` over `W (a 0) ∩ ⋯ ∩ W (a n)`
-(`TauCeti.Topology.cechConstantCochain`). Both differentials are the alternating sum over the faces
-of a tuple, so this assignment commutes with the differentials, and refining `W` inside each
-member does not change the coordinates (`TauCeti.Topology.cechComplexMap_f_cechConstantCochain`).
+*Coordinates.* A point-neighbourhood cover $`W` assigns to each point $`x` an open neighbourhood
+$`W(x)`, so it is indexed by the points of $`X`, and an ordered $`(n + 1)`-tuple of its indices is
+an $`(n + 1)`-tuple of points. A function $`\varphi` on $`(n + 1)`-tuples of points, the raw form of
+an Alexander–Spanier cochain, is therefore also a coordinate function of a Čech cochain of $`A_X`
+for $`W`: its factor at a tuple $`a` is the constant section $`\varphi a` over
+$`W(a(0)) \cap \cdots \cap W(a(n))` ({name}`TauCeti.Topology.cechConstantCochain`). Both
+differentials are the alternating sum over the faces of a tuple, so this assignment commutes with
+the differentials, and refining $`W` inside each member does not change the coordinates
+({name}`TauCeti.Topology.cechComplexMap_f_cechConstantCochain`).
 
-**Locally zero functions die.** If `φ` vanishes on all tuples of points of a neighbourhood `N x`
-of each point `x`, there is a point-neighbourhood cover `V` with `V x ⊆ W x` such that every tuple
-of points whose members of `V` have a common point lies in a single `N z`. So the coordinate
-cochain of `φ` on `V` vanishes
-(`TauCeti.AlexanderSpanier.exists_cechConstantCochain_eq_zero_of_isLocallyZero`). This is the
-shrinking argument for locally finite covers of a normal space
-(`TauCeti.Topology.PointOpenCover.exists_refinement_mem_of_mem_of_mem`), applied to a locally
-finite refinement of the cover by the interiors of the `N x`, which paracompactness provides.
+*Locally zero functions die.* If $`\varphi` vanishes on all tuples of points of a neighbourhood
+$`N(x)` of each point $`x`, there is a point-neighbourhood cover $`V` with $`V x \subseteq W x` such
+that every tuple of points whose members of $`V` have a common point lies in a single $`N(z)`. So
+the coordinate cochain of $`\varphi` on $`V` vanishes
+({forward}`TauCeti.AlexanderSpanier.exists_cechConstantCochain_eq_zero_of_isLocallyZero`). This is
+the shrinking argument for locally finite covers of a normal space
+({name}`TauCeti.Topology.PointOpenCover.exists_refinement_mem_of_mem_of_mem`), applied to a locally
+finite refinement of the cover by the interiors of the $`N(x)`, which paracompactness provides.
 
-**The map.** Let `φ` represent an Alexander–Spanier cocycle, so that its coboundary is locally
-zero. On a suitable point-neighbourhood cover `W` the coordinate cochain of its coboundary vanishes,
-so the coordinate cochain of `φ` is a Čech cocycle of `W`
-(`TauCeti.AlexanderSpanier.exists_d_cechConstantCochain_eq_zero`). Its class in `H^n_Č(X; A_X)` does
-not depend on `W`, since two covers have a common refinement inside each member, and it vanishes
-when `φ` is the coboundary of a function up to a locally zero function, since the coordinate
-cochain of a locally zero function dies on some cover. This defines the comparison map on
-Alexander–Spanier cohomology, characterized by
-`TauCeti.AlexanderSpanier.cohomologyToCech_homologyπ`: the class of `φ` goes to the Čech class of
-the coordinate cochain of `φ` on any cover on which it is a cocycle.
+*The map.* Let $`\varphi` represent an Alexander–Spanier cocycle, so that its coboundary is locally
+zero. On a suitable point-neighbourhood cover $`W` the coordinate cochain of its coboundary
+vanishes, so the coordinate cochain of $`\varphi` is a Čech cocycle of $`W`
+({forward}`TauCeti.AlexanderSpanier.exists_d_cechConstantCochain_eq_zero`). Its class in
+$`H^n_{\check{C}}(X; A_X)` does not depend on $`W`, since two covers have a common refinement inside
+each member, and it vanishes when $`\varphi` is the coboundary of a function up to a locally zero
+function, since the coordinate cochain of a locally zero function dies on some cover. This defines
+the comparison map on Alexander–Spanier cohomology, characterized by
+{forward}`TauCeti.AlexanderSpanier.cohomologyToCech_homologyπ`: the class of $`\varphi` goes to the
+Čech class of the coordinate cochain of $`\varphi` on any cover on which it is a cocycle.
 
-In degree `0` the map is injective (`TauCeti.AlexanderSpanier.injective_cohomologyToCech_zero`): a
-degree `0` class is a function on points, and if its coordinate cochain on some cover is a Čech
-coboundary, hence zero, then so is its value at every point `x`, its coordinate over the nonempty
-member `V x`.
+In degree $`0` the map is injective
+({forward}`TauCeti.AlexanderSpanier.injective_cohomologyToCech_zero`): a degree $`0` class is a
+function on points, and if its coordinate cochain on some cover is a Čech coboundary, hence zero,
+then so is its value at every point $`x`, its coordinate over the nonempty member $`V(x)`.
 
 Spanier proves that this map is an isomorphism on paracompact Hausdorff spaces, which is how the
 compact-pair theorems proved for Alexander–Spanier cohomology, such as continuity and the cup-length
@@ -65,29 +69,30 @@ estimates, transfer to Čech cohomology. That comparison theorem is not proved h
 
 ## Main definitions
 
-* `TauCeti.AlexanderSpanier.cohomologyToCech A n`: the comparison map from the degree `n`
-  Alexander–Spanier cohomology of `X` with coefficients in `A` to the degree `n` Čech cohomology of
-  the constant sheaf `A_X`.
+* {forward}`TauCeti.AlexanderSpanier.cohomologyToCech` applied to $`A` and $`n`: the comparison map
+  from the degree $`n` Alexander–Spanier cohomology of $`X` with coefficients in $`A` to the degree
+  $`n` Čech cohomology of the constant sheaf $`A_X`.
 
 ## Main results
 
-* `TauCeti.AlexanderSpanier.exists_cechConstantCochain_eq_zero_of_isLocallyZero`: on a paracompact
-  normal space, the coordinate cochain of a locally zero function vanishes on a point-neighbourhood
-  cover inside any given one.
-* `TauCeti.AlexanderSpanier.exists_d_cechConstantCochain_eq_zero`: the coordinate cochain of an
-  Alexander–Spanier cocycle is a Čech cocycle on a point-neighbourhood cover inside any given one.
-* `TauCeti.AlexanderSpanier.cohomologyToCech_homologyπ`: the comparison map sends the class of an
-  Alexander–Spanier cocycle `φ` to the Čech class of its coordinate cochain on any
+* {forward}`TauCeti.AlexanderSpanier.exists_cechConstantCochain_eq_zero_of_isLocallyZero`: on a
+  paracompact normal space, the coordinate cochain of a locally zero function vanishes on a
+  point-neighbourhood cover inside any given one.
+* {forward}`TauCeti.AlexanderSpanier.exists_d_cechConstantCochain_eq_zero`: the coordinate cochain
+  of an Alexander–Spanier cocycle is a Čech cocycle on a point-neighbourhood cover inside any given
+  one.
+* {forward}`TauCeti.AlexanderSpanier.cohomologyToCech_homologyπ`: the comparison map sends the class
+  of an Alexander–Spanier cocycle $`\varphi` to the Čech class of its coordinate cochain on any
   point-neighbourhood cover on which that cochain is a cocycle.
-* `TauCeti.AlexanderSpanier.injective_cohomologyToCech_zero`: the comparison map is injective in
-  degree `0`.
+* {forward}`TauCeti.AlexanderSpanier.injective_cohomologyToCech_zero`: the comparison map is
+  injective in degree $`0`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.8
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Sections 6.4 and 6.8
   (Alexander–Spanier cochains as functions on tuples of points, and their comparison with Čech
   cochains of covers).
-* G. E. Bredon, *Sheaf Theory*, second edition, Graduate Texts in Mathematics 170, Springer, 1997,
+* G. E. Bredon, _Sheaf Theory_, second edition, Graduate Texts in Mathematics 170, Springer, 1997,
   Chapter III, Section 2 (Alexander–Spanier cohomology as the cohomology of the constant sheaf).
 -/
 
@@ -107,10 +112,11 @@ variable {X : TopCat.{u}} {R : Type u} [Ring R] (A : ModuleCat.{u} R)
 
 /-! ### Locally zero functions on point-neighbourhood covers -/
 
-/-- **The coordinate cochain of a locally zero function dies on a smaller cover.** Let `X` be a
-paracompact normal space and `φ` a locally zero function on `(n + 1)`-tuples of points of `X`.
-Then inside every point-neighbourhood cover `U` there is a point-neighbourhood cover `V`,
-`V x ⊆ U x`, on which the Čech cochain of the constant sheaf `A_X` with coordinates `φ` is zero. -/
+/-- *The coordinate cochain of a locally zero function dies on a smaller cover.* Let {lean}`X` be a
+paracompact normal space and {lean}`φ` a locally zero function on $`(n + 1)`-tuples of points of
+{lean}`X`. Then inside every point-neighbourhood cover {lean}`U` there is a point-neighbourhood
+cover $`V`, $`V x \subseteq U x`, on which the Čech cochain of the constant sheaf $`A_X` with
+coordinates {lean}`φ` is zero. -/
 theorem exists_cechConstantCochain_eq_zero_of_isLocallyZero [ParacompactSpace X] [NormalSpace X]
     {n : ℕ} {φ : (Fin (n + 1) → X) → A} (hφ : IsLocallyZero φ) (U : PointOpenCover X) :
     ∃ V : PointOpenCover X, (∀ x, V.opens x ≤ U.opens x) ∧
@@ -131,11 +137,11 @@ theorem exists_cechConstantCochain_eq_zero_of_isLocallyZero [ParacompactSpace X]
   rw [Opens.coe_piObj, Set.mem_iInter] at hy
   exact interior_subset (hvN _ (hVV (a j) y (a 0) (hy j) (hy 0)))
 
-/-- **Alexander–Spanier cocycles give Čech cocycles.** Let `X` be a paracompact normal space and
-`φ` a function on `(n + 1)`-tuples of points of `X` whose Alexander–Spanier class is a cocycle.
-Then inside every point-neighbourhood cover `U` there is a point-neighbourhood cover `V`,
-`V x ⊆ U x`, on which the Čech cochain of the constant sheaf `A_X` with coordinates `φ` is a
-cocycle. -/
+/-- *Alexander–Spanier cocycles give Čech cocycles.* Let {lean}`X` be a paracompact normal space and
+{lean}`φ` a function on $`(n + 1)`-tuples of points of {lean}`X` whose Alexander–Spanier class is a
+cocycle. Then inside every point-neighbourhood cover {lean}`U` there is a point-neighbourhood cover
+$`V`, $`V x \subseteq U x`, on which the Čech cochain of the constant sheaf $`A_X` with coordinates
+{lean}`φ` is a cocycle. -/
 theorem exists_d_cechConstantCochain_eq_zero [ParacompactSpace X] [NormalSpace X] {n : ℕ}
     {φ : (Fin (n + 1) → X) → A}
     (hφ : ((cochainComplex R X A).d n (n + 1)).hom (cochainClass R X A n φ) = 0)
@@ -152,28 +158,28 @@ theorem exists_d_cechConstantCochain_eq_zero [ParacompactSpace X] [NormalSpace X
 
 /-! ### Čech classes of coordinate cochains -/
 
-/-- The constant sheaf `A_X`, as a presheaf of modules on the opens of `X`. -/
+/-- The constant sheaf $`A_X`, as a presheaf of modules on the opens of {lean}`X`. -/
 private abbrev constPresheaf (X : TopCat.{u}) : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R :=
   ((constantSheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)).obj A).obj
 
-/-- The Čech complex `Č(W; A_X)` of the constant sheaf on the point cover `W`. -/
+/-- The Čech complex $`\check{C}(W; A_X)` of the constant sheaf on the point cover {lean}`W`. -/
 private abbrev cechCx (W : PointOpenCover X) : CochainComplex (ModuleCat.{u} R) ℕ :=
   (cechComplexFunctor W.opens).obj (constPresheaf A X)
 
-/-- The functions on `(n + 1)`-tuples of points whose coordinate cochain on the point cover `W` is
-a Čech cocycle of the constant sheaf. -/
+/-- The functions on $`(n + 1)`-tuples of points whose coordinate cochain on the point cover
+{lean}`W` is a Čech cocycle of the constant sheaf. -/
 private def cechCocycleFunctions (W : PointOpenCover X) (n : ℕ) :
     Submodule R ((Fin (n + 1) → X) → A) :=
   LinearMap.ker (((cechCx A W).d n (n + 1)).hom ∘ₗ cechConstantCochain W.opens A n)
 
-/-- The coordinate cochain of a function in `cechCocycleFunctions` is a Čech cocycle. -/
+/-- The coordinate cochain of a function in {name}`cechCocycleFunctions` is a Čech cocycle. -/
 private lemma d_cechConstantCochain_of_mem {W : PointOpenCover X} {n : ℕ}
     (φ : cechCocycleFunctions A W n) :
     ((cechCx A W).d n (n + 1)).hom ((cechConstantCochain W.opens A n ∘ₗ Submodule.subtype _) φ) =
       0 :=
   LinearMap.mem_ker.1 φ.property
 
-/-- The class in the Čech cohomology of the point cover `W` of the coordinate cocycle of a
+/-- The class in the Čech cohomology of the point cover {lean}`W` of the coordinate cocycle of a
 function. -/
 private def coverClass (W : PointOpenCover X) (n : ℕ) :
     cechCocycleFunctions A W n →ₗ[R] (cechCx A W).homology n :=
@@ -188,8 +194,8 @@ private lemma coverClass_apply (W : PointOpenCover X) {n : ℕ} (φ : cechCocycl
         (d_cechConstantCochain_of_mem A) φ :=
   (rfl)
 
-/-- The class in the Čech cohomology of `X` of the coordinate cocycle of a function on the point
-cover `W`. -/
+/-- The class in the Čech cohomology of {lean}`X` of the coordinate cocycle of a function on the
+point cover {lean}`W`. -/
 private def cechClass (W : PointOpenCover X) (n : ℕ) :
     cechCocycleFunctions A W n →ₗ[R]
       (TauCeti.Topology.cechCohomology X (ModuleCat.{u} R) n).obj (constPresheaf A X) :=
@@ -203,14 +209,16 @@ private lemma cechClass_apply (W : PointOpenCover X) {n : ℕ} (φ : cechCocycle
         (constPresheaf A X)).hom (coverClass A W n φ) :=
   (rfl)
 
-/-- Passing to a point cover `V` with `V x ⊆ W x` does not change coordinate cochains. -/
+/-- Passing to a point cover {lean}`V` with $`V x \subseteq W x` does not change coordinate
+cochains. -/
 private lemma cechComplexMap_homOfOpensLE_cechConstantCochain {V W : PointOpenCover X}
     (hVW : ∀ x, V.opens x ≤ W.opens x) {n : ℕ} (φ : (Fin (n + 1) → X) → A) :
     ((cechComplexMap (constPresheaf A X) (PointOpenCover.homOfOpensLE hVW)).f n).hom
       (cechConstantCochain W.opens A n φ) = cechConstantCochain V.opens A n φ := by
   simp
 
-/-- A coordinate cocycle on `W` is a coordinate cocycle on every `V` with `V x ⊆ W x`. -/
+/-- A coordinate cocycle on {lean}`W` is a coordinate cocycle on every {lean}`V` with
+$`V x \subseteq W x`. -/
 private lemma cechCocycleFunctions_mono {V W : PointOpenCover X}
     (hVW : ∀ x, V.opens x ≤ W.opens x) (n : ℕ) :
     cechCocycleFunctions A W n ≤ cechCocycleFunctions A V n := fun φ hφ ↦ by
@@ -218,8 +226,8 @@ private lemma cechCocycleFunctions_mono {V W : PointOpenCover X}
   rw [← cechComplexMap_homOfOpensLE_cechConstantCochain A hVW,
     HomologicalComplex.Hom.comm_apply, hφ, map_zero]
 
-/-- The refinement map from `W` to a point cover `V` with `V x ⊆ W x` carries the class of a
-coordinate cocycle on `W` to its class on `V`. -/
+/-- The refinement map from {lean}`W` to a point cover {lean}`V` with $`V x \subseteq W x` carries
+the class of a coordinate cocycle on {lean}`W` to its class on {lean}`V`. -/
 private lemma homologyMap_coverClass {V W : PointOpenCover X} (hVW : ∀ x, V.opens x ≤ W.opens x)
     {n : ℕ} (φ : cechCocycleFunctions A W n) :
     HomologicalComplex.homologyMap
@@ -230,8 +238,8 @@ private lemma homologyMap_coverClass {V W : PointOpenCover X} (hVW : ∀ x, V.op
     (d_cechConstantCochain_of_mem A) _
     (fun z ↦ cechComplexMap_homOfOpensLE_cechConstantCochain A hVW z.val) φ
 
-/-- The Čech class of a coordinate cocycle does not change on passing to a point cover `V` with
-`V x ⊆ W x`. -/
+/-- The Čech class of a coordinate cocycle does not change on passing to a point cover {lean}`V`
+with $`V x \subseteq W x`. -/
 private lemma cechClass_of_le {V W : PointOpenCover X} (hVW : ∀ x, V.opens x ≤ W.opens x) {n : ℕ}
     (φ : cechCocycleFunctions A W n) :
     cechClass A V n (Submodule.inclusion (cechCocycleFunctions_mono A hVW n) φ) =
@@ -254,7 +262,7 @@ private lemma cechClass_eq_cechClass {n : ℕ} {φ : (Fin (n + 1) → X) → A} 
 
 /-! ### The comparison map -/
 
-/-- The functions on `(n + 1)`-tuples of points whose Alexander–Spanier class is a cocycle. -/
+/-- The functions on $`(n + 1)`-tuples of points whose Alexander–Spanier class is a cocycle. -/
 private def cocycleFunctions (n : ℕ) : Submodule R ((Fin (n + 1) → X) → A) :=
   LinearMap.ker (((cochainComplex R X A).d n (n + 1)).hom ∘ₗ cochainClass R X A n)
 
@@ -288,13 +296,13 @@ variable [ParacompactSpace X] [NormalSpace X]
 private def cocycleCover {n : ℕ} (φ : cocycleFunctions A (X := X) n) : PointOpenCover X :=
   (exists_d_cechConstantCochain_eq_zero A (d_cochainClass_of_mem A φ) default).choose
 
-/-- A cocycle function is a coordinate cocycle on its cover `cocycleCover`. -/
+/-- A cocycle function is a coordinate cocycle on its cover {name}`cocycleCover`. -/
 private lemma mem_cechCocycleFunctions_cocycleCover {n : ℕ} (φ : cocycleFunctions A (X := X) n) :
     φ.val ∈ cechCocycleFunctions A (cocycleCover A φ) n :=
   LinearMap.mem_ker.2
     (exists_d_cechConstantCochain_eq_zero A (d_cochainClass_of_mem A φ) default).choose_spec.2
 
-/-- The Čech class of a cocycle function, on the point cover `cocycleCover`. -/
+/-- The Čech class of a cocycle function, on the point cover {name}`cocycleCover`. -/
 private def toCechFun {n : ℕ} (φ : cocycleFunctions A (X := X) n) :
     (TauCeti.Topology.cechCohomology X (ModuleCat.{u} R) n).obj (constPresheaf A X) :=
   cechClass A (cocycleCover A φ) n ⟨φ, mem_cechCocycleFunctions_cocycleCover A φ⟩
@@ -326,13 +334,13 @@ private def toCechAux (n : ℕ) : cocycleFunctions A (X := X) n →ₗ[R]
       ← map_smul]
     exact congrArg _ (Subtype.ext (Submodule.coe_smul r φ))
 
-/-- `toCechAux` is the Čech class `toCechFun`. -/
+/-- {name}`toCechAux` is the Čech class {name}`toCechFun`. -/
 private lemma toCechAux_apply {n : ℕ} (φ : cocycleFunctions A (X := X) n) :
     toCechAux A n φ = toCechFun A φ :=
   (rfl)
 
-/-- The Čech class of a cocycle function vanishes when, on some point cover `V` inside its cover
-`cocycleCover`, its coordinate cocycle is a Čech coboundary. -/
+/-- The Čech class of a cocycle function vanishes when, on some point cover {lean}`V` inside its
+cover {name}`cocycleCover`, its coordinate cocycle is a Čech coboundary. -/
 private lemma toCechAux_eq_zero {n p : ℕ} (hp : (ComplexShape.up ℕ).prev n = p)
     (φ : cocycleFunctions A (X := X) n) {V : PointOpenCover X}
     (hV : ∀ x, V.opens x ≤ (cocycleCover A φ).opens x)
@@ -378,28 +386,29 @@ private lemma ker_cocycleClass_le (n : ℕ) :
     rw [TauCeti.Topology.cechComplexFunctor_obj_d_cechConstantCochain, ← sub_eq_zero, ← map_sub,
       hφV]
 
-/-- **The comparison map from Alexander–Spanier to Čech cohomology.** On a paracompact normal
-space `X`, the map `H^n(X; A) ⟶ H^n_Č(X; A_X)` from the Alexander–Spanier cohomology with
-coefficients in the module `A` to the Čech cohomology of the constant sheaf `A_X`. It sends the
-class of a function `φ` on `(n + 1)`-tuples of points to the Čech class of the cochain with
-coordinates `φ` on any point-neighbourhood cover on which this cochain is a cocycle
-(`TauCeti.AlexanderSpanier.cohomologyToCech_homologyπ`). -/
+/-- *The comparison map from Alexander–Spanier to Čech cohomology.* On a paracompact normal space
+{lean}`X`, the map $`H^n(X; A) \longrightarrow H^n_{\check{C}}(X; A_X)` from the Alexander–Spanier
+cohomology with coefficients in the module {lean}`A` to the Čech cohomology of the constant sheaf
+$`A_X`. It sends the class of a function $`\varphi` on $`(n + 1)`-tuples of points to the Čech class
+of the cochain with coordinates $`\varphi` on any point-neighbourhood cover on which this cochain is
+a cocycle ({forward}`TauCeti.AlexanderSpanier.cohomologyToCech_homologyπ`). -/
 def cohomologyToCech (n : ℕ) :
     cohomology R X A n ⟶ (TauCeti.Topology.cechCohomology X (ModuleCat.{u} R) n).obj
       ((constantSheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)).obj A).obj :=
   ModuleCat.ofHom ((cocycleClass A n).liftOfSurjective (cocycleClass_surjective A n)
     ⟨toCechAux A n, ker_cocycleClass_le A n⟩)
 
-/-- The comparison map sends the class of a cocycle function to its Čech class `toCechAux`. -/
+/-- The comparison map sends the class of a cocycle function to its Čech class {name}`toCechAux`. -/
 private lemma cohomologyToCech_cocycleClass {n : ℕ} (φ : cocycleFunctions A (X := X) n) :
     (cohomologyToCech A n).hom (cocycleClass A n φ) = toCechAux A n φ :=
   LinearMap.equivOfSurjective_apply (cocycleClass_surjective A n) (ker_cocycleClass_le A n)
 
-/-- **The comparison map on classes.** Let `φ` be a function on `(n + 1)`-tuples of points of `X`
-whose Alexander–Spanier class is a cocycle, and `W` a point-neighbourhood cover on which the
-cochain of the constant sheaf with coordinates `φ` is a Čech cocycle; such covers exist inside
-every point-neighbourhood cover (`TauCeti.AlexanderSpanier.exists_d_cechConstantCochain_eq_zero`).
-The comparison map sends the class of `φ` to the class of this Čech cocycle. -/
+/-- *The comparison map on classes.* Let {lean}`φ` be a function on $`(n + 1)`-tuples of points of
+{lean}`X` whose Alexander–Spanier class is a cocycle, and {lean}`W` a point-neighbourhood cover on
+which the cochain of the constant sheaf with coordinates {lean}`φ` is a Čech cocycle; such covers
+exist inside every point-neighbourhood cover
+({name}`TauCeti.AlexanderSpanier.exists_d_cechConstantCochain_eq_zero`). The comparison map sends
+the class of {lean}`φ` to the class of this Čech cocycle. -/
 theorem cohomologyToCech_homologyπ {n : ℕ} (φ : (Fin (n + 1) → X) → A)
     (hφ : ((cochainComplex R X A).d n (n + 1)).hom (cochainClass R X A n φ) = 0)
     (W : PointOpenCover X)
@@ -422,11 +431,11 @@ theorem cohomologyToCech_homologyπ {n : ℕ} (φ : (Fin (n + 1) → X) → A)
     coverClass_apply, HomologicalComplex.moduleCatHomologyClass_apply] at h
   simpa only [LinearMap.comp_apply, Submodule.subtype_apply] using h
 
-/-- **The comparison map is injective in degree `0`.** A degree `0` Alexander–Spanier class is the
-class of a function `φ` on points. If its Čech class vanishes, then on some point-neighbourhood
-cover `V` the cochain with coordinates `φ` is a coboundary, hence zero, since no differential
-enters degree `0`. Its coordinate at a point `x` is the constant section `φ x` over the nonempty
-member `V x`, so `φ` vanishes. -/
+/-- *The comparison map is injective in degree $`0`.* A degree $`0` Alexander–Spanier class is the
+class of a function $`\varphi` on points. If its Čech class vanishes, then on some
+point-neighbourhood cover $`V` the cochain with coordinates $`\varphi` is a coboundary, hence zero,
+since no differential enters degree $`0`. Its coordinate at a point $`x` is the constant section
+$`\varphi x` over the nonempty member $`V(x)`, so $`\varphi` vanishes. -/
 theorem injective_cohomologyToCech_zero :
     Function.Injective (cohomologyToCech A (X := X) 0).hom := by
   refine (injective_iff_map_eq_zero _).2 fun c hc ↦ ?_

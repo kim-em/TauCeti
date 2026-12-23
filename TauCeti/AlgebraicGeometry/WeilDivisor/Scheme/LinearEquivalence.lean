@@ -7,44 +7,53 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LocallyPrincipal
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphic divisor sheaves come from linearly equivalent divisors
 
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Sheaf.lean` attaches to a Weil divisor `D` on an
-integral scheme the subsheaf `𝒪_X(D)` of the sheaf `𝒦_X` of rational functions, and shows in
-`SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent` that linearly equivalent divisors
-have isomorphic sheaves. This file proves the converse for locally principal divisors: the
-isomorphism class of `𝒪_X(D)` determines the class of `D` in the divisor class group.
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf` attaches to a Weil divisor $`D` on an
+integral scheme the subsheaf $`\mathcal{O}_X(D)` of the sheaf $`\mathcal{K}_X` of rational
+functions, and shows in
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent)}`SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent`
+that linearly equivalent divisors have isomorphic sheaves. This file proves the converse for locally
+principal divisors: the isomorphism class of $`\mathcal{O}_X(D)` determines the class of $`D` in the
+divisor class group.
 
-The mechanism is that an `𝒪_X`-linear map from `𝒪_X(D)` to `𝒦_X` is multiplication by a rational
-function. A local equation for `D` near the generic point exhibits `𝒪_X(D)` as generated there by
-one rational function, and `𝒦_X` is the constant sheaf with value `K(X)`, so the multiplier read
-off near the generic point already computes the map over every open subset. An isomorphism
-`𝒪_X(D) ≅ 𝒪_X(E)` is therefore multiplication by a unit `g` of `K(X)`, and comparing the local
-equations of `D - div g` and of `E` at each codimension-one point gives `E = D - div g`.
+The mechanism is that an $`\mathcal{O}_X`-linear map from $`\mathcal{O}_X(D)` to $`\mathcal{K}_X` is
+multiplication by a rational function. A local equation for $`D` near the generic point exhibits
+$`\mathcal{O}_X(D)` as generated there by one rational function, and $`\mathcal{K}_X` is the
+constant sheaf with value $`K(X)`, so the multiplier read off near the generic point already
+computes the map over every open subset. An isomorphism $`\mathcal{O}_X(D) \cong \mathcal{O}_X(E)`
+is therefore multiplication by a unit $`g` of $`K(X)`, and comparing the local equations of
+$`D - \operatorname{div}(g)` and of $`E` at each codimension-one point gives
+$`E = D - \operatorname{div}(g)`.
 
 ## Main declarations
 
-* `SchemeWeilDivisor.IsLocallyPrincipal.exists_rationalFunctionsMul_eq`: every `𝒪_X`-linear map
-  `𝒪_X(D) ⟶ 𝒦_X` is the inclusion followed by multiplication by a rational function;
-* `SchemeWeilDivisor.IsLocallyPrincipal.exists_sheafι_app_ne_zero`: `𝒪_X(D)` has a section which
-  is a nonzero rational function;
-* `SchemeWeilDivisor.linearlyEquivalent_of_nonempty_iso_sheaf` and
-  `SchemeWeilDivisor.nonempty_iso_sheaf_iff_linearlyEquivalent`: locally principal divisors with
-  isomorphic sheaves are linearly equivalent, and conversely.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.exists_rationalFunctionsMul_eq)}`SchemeWeilDivisor.IsLocallyPrincipal.exists_rationalFunctionsMul_eq`:
+  every $`\mathcal{O}_X`-linear map $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X` is the
+  inclusion followed by multiplication by a rational function;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.IsLocallyPrincipal.exists_sheafι_app_ne_zero)}`SchemeWeilDivisor.IsLocallyPrincipal.exists_sheafι_app_ne_zero`:
+  $`\mathcal{O}_X(D)` has a section which is a nonzero rational function;
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.linearlyEquivalent_of_nonempty_iso_sheaf)}`SchemeWeilDivisor.linearlyEquivalent_of_nonempty_iso_sheaf`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_iso_sheaf_iff_linearlyEquivalent)}`SchemeWeilDivisor.nonempty_iso_sheaf_iff_linearlyEquivalent`:
+  locally principal divisors with isomorphic sheaves are linearly equivalent, and conversely.
 
 On a curve every Weil divisor is locally principal, so this makes the comparison map
-`SchemeWeilDivisor.classGroupToLineBundleClass` of
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/LineBundle.lean` injective: that is the injectivity
-half of `Cl(X) ≅ Pic X`.
+{name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LineBundle")}`AlgebraicGeometry.SchemeWeilDivisor.classGroupToLineBundleClass`
+of {module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LineBundle` injective: that is the
+injectivity half of $`\operatorname{Cl}(X) \cong \operatorname{Pic} X`.
 
-The statement is Hartshorne, *Algebraic Geometry*, II, Proposition 6.13; the argument given here
-is the standard one, run through the constant sheaf `𝒦_X` rather than through stalks at the
+The statement is Hartshorne, _Algebraic Geometry_, II, Proposition 6.13; the argument given here is
+the standard one, run through the constant sheaf $`\mathcal{K}_X` rather than through stalks at the
 generic point. The proofs reuse the divisor sheaf and its multiplication isomorphisms from
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Sheaf.lean`, the local equations of
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/LocallyPrincipal.lean`, and Mathlib's
-`TopCat.Presheaf.exists_le_germ_eq` and `AlgebraicGeometry.Scheme.ord`.
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf`, the local equations of
+{module}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LocallyPrincipal`, and Mathlib's
+{name}`TopCat.Presheaf.exists_le_germ_eq` and {name}`AlgebraicGeometry.Scheme.ord`.
 -/
 
 public section
@@ -68,11 +77,12 @@ section LocallyNoetherian
 
 variable [IsLocallyNoetherian X]
 
-/-- Let `ψ` be an `𝒪_X`-linear map from `𝒪_X(D)` to the rational functions, and `s₀` a section
-over a neighbourhood `U₀` of the generic point which `𝒪_X(D) → 𝒦_X` sends to `fK⁻¹`. Then over any
-open subset the image of a section `s` is the image of `s` in `𝒦_X` times the rational function
-`fK` times the image of `s₀` under `ψ`: the sections `s` and `s₀` differ near the generic point by
-a regular function. -/
+/-- Let {lean}`ψ` be an $`\mathcal{O}_X`-linear map from $`\mathcal{O}_X(D)` to the rational
+functions, and {lean}`s₀` a section over a neighbourhood {lean}`U₀` of the generic point which
+$`\mathcal{O}_X(D) \to \mathcal{K}_X` sends to {lean}`fK⁻¹`. Then over any open subset the image of
+a section {lean}`s` is the image of {lean}`s` in $`\mathcal{K}_X` times the rational function
+{lean}`fK` times the image of {lean}`s₀` under {lean}`ψ`: the sections {lean}`s` and {lean}`s₀`
+differ near the generic point by a regular function. -/
 private lemma rationalFunctionsEquiv_app_eq_mul {D : SchemeWeilDivisor X}
     {ψ : sheaf D ⟶ Scheme.rationalFunctions X} {U₀ U : X.Opens} [Nonempty U₀] [Nonempty U]
     (hU₀ : genericPoint X ∈ U₀) {fK : X.functionField} (hfK : fK ≠ 0) {s₀ : Γ(sheaf D, U₀)}
@@ -115,9 +125,10 @@ end LocallyNoetherian
 
 variable [IsNoetherian X]
 
-/-- **An `𝒪_X`-linear map from `𝒪_X(D)` to the rational functions is multiplication by a rational
-function.** A local equation for `D` near the generic point trivializes `𝒪_X(D)` there, and the
-resulting multiplier is independent of the open subset because `𝒦_X` is the constant sheaf. -/
+/-- *An $`\mathcal{O}_X`-linear map from $`\mathcal{O}_X(D)` to the rational functions is
+multiplication by a rational function.* A local equation for {lean}`D` near the generic point
+trivializes $`\mathcal{O}_X(D)` there, and the resulting multiplier is independent of the open
+subset because $`\mathcal{K}_X` is the constant sheaf. -/
 theorem IsLocallyPrincipal.exists_rationalFunctionsMul_eq {D : SchemeWeilDivisor X}
     (hD : IsLocallyPrincipal D) (ψ : sheaf D ⟶ Scheme.rationalFunctions X) :
     ∃ g : X.functionField, ψ = sheafι D ≫ Scheme.rationalFunctionsMul X g := by
@@ -141,8 +152,8 @@ theorem IsLocallyPrincipal.exists_rationalFunctionsMul_eq {D : SchemeWeilDivisor
   · have := Scheme.subsingleton_rationalFunctions U (Opens.eq_bot_of_not_nonempty hU)
     exact Subsingleton.elim _ _
 
-/-- A local equation near the generic point exhibits a section of `𝒪_X(D)` which is a nonzero
-rational function. -/
+/-- A local equation near the generic point exhibits a section of $`\mathcal{O}_X(D)` which is a
+nonzero rational function. -/
 theorem IsLocallyPrincipal.exists_sheafι_app_ne_zero {D : SchemeWeilDivisor X}
     (hD : IsLocallyPrincipal D) :
     ∃ (U : X.Opens) (s : Γ(sheaf D, U)), Scheme.Modules.Hom.app (sheafι D) U s ≠ 0 := by
@@ -154,7 +165,8 @@ theorem IsLocallyPrincipal.exists_sheafι_app_ne_zero {D : SchemeWeilDivisor X}
   simp only [ne_eq, EmbeddingLike.map_eq_zero_iff, inv_eq_zero]
   exact Units.ne_zero _
 
-/-- Only multiplication by `1` fixes the inclusion of `𝒪_X(D)` into the rational functions. -/
+/-- Only multiplication by $`1` fixes the inclusion of $`\mathcal{O}_X(D)` into the rational
+functions. -/
 private lemma eq_one_of_sheafι_comp_eq {D : SchemeWeilDivisor X} (hD : IsLocallyPrincipal D)
     {c : X.functionField} (h : sheafι D ≫ Scheme.rationalFunctionsMul X c = sheafι D) :
     c = 1 := by
@@ -171,8 +183,8 @@ private lemma eq_one_of_sheafι_comp_eq {D : SchemeWeilDivisor X} (hD : IsLocall
   rw [Scheme.rationalFunctionsEquiv_rationalFunctionsMul_app] at this
   exact mul_right_cancel₀ hne (by rw [this, one_mul])
 
-/-- **Isomorphic divisor sheaves come from linearly equivalent divisors.** This is the converse of
-`SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent`. -/
+/-- *Isomorphic divisor sheaves come from linearly equivalent divisors.* This is the converse of
+{name}`SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent`. -/
 theorem linearlyEquivalent_of_nonempty_iso_sheaf {D E : SchemeWeilDivisor X}
     (hD : IsLocallyPrincipal D) (hE : IsLocallyPrincipal E)
     (h : Nonempty (sheaf D ≅ sheaf E)) :
@@ -221,7 +233,7 @@ theorem linearlyEquivalent_of_nonempty_iso_sheaf {D E : SchemeWeilDivisor X}
   rw [← WeilDivisor.ext hcoeff, hFdef]
   abel
 
-/-- **Two divisor sheaves are isomorphic exactly when the divisors are linearly equivalent.** -/
+/-- *Two divisor sheaves are isomorphic exactly when the divisors are linearly equivalent.* -/
 theorem nonempty_iso_sheaf_iff_linearlyEquivalent {D E : SchemeWeilDivisor X}
     (hD : IsLocallyPrincipal D) (hE : IsLocallyPrincipal E) :
     Nonempty (sheaf D ≅ sheaf E) ↔

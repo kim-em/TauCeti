@@ -10,52 +10,58 @@ public import TauCeti.Topology.Homotopy.Cube.Basic
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Pair
 import Mathlib.Data.Fintype.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of cube pairs
 
-Let `Y` be a compact uniform space, for instance a compact metric space, and `N` a finite type with
-`K` elements. Since `Y × [0, 1]^{Option N}` with its boundary is the relative cylinder over
-`(Y × [0, 1]^N, Y × ∂[0, 1]^N)` (`TauCeti.AlexanderSpanier.relativeCylinderBoundary`),
-induction on the number `K` of coordinates, using the relative suspension isomorphism
-(`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_relativeSuspension`) and the transport
-of shifted cup modules along homotopy equivalences of pairs, here homeomorphisms
-(`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_homologyMap_of_homotopicWith`), gives
-the **shifted cup module of the cube pair**: there is a class
-`u ∈ H^K(Y × [0, 1]^N, Y × ∂[0, 1]^N; Λ)` such that
+Let $`Y` be a compact uniform space, for instance a compact metric space, and $`N` a finite type
+with $`K` elements. Since $`Y \times [0, 1]^{\operatorname{Option} N}` with its boundary is the
+relative cylinder over $`(Y \times [0, 1]^N, Y \times \partial[0, 1]^N)`
+({name}`TauCeti.AlexanderSpanier.relativeCylinderBoundary`), induction on the number $`K` of
+coordinates, using the relative suspension isomorphism
+({name}`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_relativeSuspension`) and the
+transport of shifted cup modules along homotopy equivalences of pairs, here homeomorphisms
+({name}`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_homologyMap_of_homotopicWith`),
+gives the *shifted cup module of the cube pair*: there is a class
+$`u \in H^K(Y \times [0, 1]^N, Y \times \partial[0, 1]^N; \Lambda)` such that
 
-`Hʲ(Y; Λ) → H^{j+K}(Y × [0, 1]^N, Y × ∂[0, 1]^N; Λ)`, `v ↦ p^* v ⌣ u`,
+$`H^j(Y; \Lambda) \to H^{j+K}(Y \times [0, 1]^N, Y \times \partial[0, 1]^N; \Lambda)`,
+$`v \mapsto p^* v \smile u`,
 
-is bijective in every degree `j`, for the projection `p` to `Y`
-(`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_cubeBoundary`). For `N` with one
-element this is the suspension isomorphism of the cylinder
-(`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_cylinderClass`), which needs no uniform
-structure. For `Y` a circle, the cube pair is the model of the closing block of a chain of twist
-maps and its exit set in the cup-length argument of Conley and Zehnder, where the class `u` shifts
-the cohomology of the circle of diagonal roots into the relative cohomology of the block.
+is bijective in every degree $`j`, for the projection $`p` to $`Y`
+({forward}`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_cubeBoundary`). For $`N`
+with one element this is the suspension isomorphism of the cylinder
+({name}`TauCeti.AlexanderSpanier.bijective_relativeCohomologyCup_cylinderClass`), which needs no
+uniform structure. For $`Y` a circle, the cube pair is the model of the closing block of a chain of
+twist maps and its exit set in the cup-length argument of Conley and Zehnder, where the class $`u`
+shifts the cohomology of the circle of diagonal roots into the relative cohomology of the block.
 
-The class transports to every compact space `E` with a map `p : E → Y × [0, 1]^N` fibre homotopy
-equivalent to the identity, relative to `L = p⁻¹(Y × ∂[0, 1]^N)`
-(`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_preimage_cubeBoundary`): cup
-product with the pulled-back class is bijective from `Hʲ(Y; Λ)` and from `Hʲ(E; Λ)` onto
-`H^{j+K}(E, L; Λ)`. A fibre homotopy equivalence over `Y × [0, 1]^N` is a homotopy equivalence
-of pairs relative to the preimages of `Y × ∂[0, 1]^N`, since its homotopies stay over the base.
-Without the relative subspace, `E` simply has the cohomology of `Y`
-(`TauCeti.AlexanderSpanier.bijective_cohomologyMap_fst_comp_of_fiberHomotopyEquiv`).
+The class transports to every compact space $`E` with a map $`p : E \to Y \times [0, 1]^N` fibre
+homotopy equivalent to the identity, relative to $`L = p^{-1}(Y \times \partial[0, 1]^N)`
+({forward}`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_preimage_cubeBoundary`):
+cup product with the pulled-back class is bijective from $`H^j(Y; \Lambda)` and from
+$`H^j(E; \Lambda)` onto $`H^{j+K}(E, L; \Lambda)`. A fibre homotopy equivalence over
+$`Y \times [0, 1]^N` is a homotopy equivalence of pairs relative to the preimages of
+$`Y \times \partial[0, 1]^N`, since its homotopies stay over the base. Without the relative
+subspace, $`E` simply has the cohomology of $`Y`
+({forward}`TauCeti.AlexanderSpanier.bijective_cohomologyMap_fst_comp_of_fiberHomotopyEquiv`).
 
 ## Main results
 
-* `TauCeti.AlexanderSpanier.bijective_cohomologyMap_fst_comp_of_fiberHomotopyEquiv`: a space fibre
-  homotopy equivalent to `Y × [0, 1]^N` has the cohomology of `Y`.
-* `TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_cubeBoundary`: the shifted cup
-  module of the cube pair `(Y × [0, 1]^N, Y × ∂[0, 1]^N)`.
-* `TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_preimage_cubeBoundary`: the
-  shifted cup module of a space fibre homotopy equivalent to `Y × [0, 1]^N`, relative to the
-  preimage of `Y × ∂[0, 1]^N`.
+* {forward}`TauCeti.AlexanderSpanier.bijective_cohomologyMap_fst_comp_of_fiberHomotopyEquiv`: a
+  space fibre homotopy equivalent to $`Y \times [0, 1]^N` has the cohomology of $`Y`.
+* {forward}`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_cubeBoundary`: the
+  shifted cup module of the cube pair $`(Y \times [0, 1]^N, Y \times \partial[0, 1]^N)`.
+* {forward}`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_preimage_cubeBoundary`:
+  the shifted cup module of a space fibre homotopy equivalent to $`Y \times [0, 1]^N`, relative to
+  the preimage of $`Y \times \partial[0, 1]^N`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6, Sections 6.4–6.6.
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6, Sections 6.4–6.6.
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
 -/
@@ -81,11 +87,13 @@ variable {Y : Type u} [TopologicalSpace Y] [CompactSpace Y] {E : Type u} [Topolo
   [CompactSpace E] {N : Type} {p : C(E, Y × (N → I))}
 
 variable (R M) in
-/-- **A space fibre homotopy equivalent to `Y × [0, 1]^N` has the cohomology of `Y`.** Let
-`p : E → Y × [0, 1]^N` be a map between compact spaces which is fibre homotopy equivalent over
-`Y × [0, 1]^N` to the identity. Then pullback along `pr₁ ∘ p : E → Y` is bijective,
-`Hʲ(Y; M) ≅ Hʲ(E; M)`, in every degree `j`: `p` is a homotopy equivalence, and the cube is
-contractible (`TauCeti.AlexanderSpanier.bijective_cohomologyMap_fst_comp_of_homotopyEquiv`). -/
+/-- *A space fibre homotopy equivalent to $`Y \times [0, 1]^N` has the cohomology of {lean}`Y`.* Let
+$`p : E \to Y \times [0, 1]^N` be a map between compact spaces which is fibre homotopy equivalent
+over $`Y \times [0, 1]^N` to the identity. Then pullback along $`pr_1 \circ p : E \to Y` is
+bijective, $`H^j(Y; M) \cong H^j(E; M)`, in every degree {lean}`j`: {lean}`p` is a homotopy
+equivalence,
+and the cube is contractible
+({name}`TauCeti.AlexanderSpanier.bijective_cohomologyMap_fst_comp_of_homotopyEquiv`). -/
 theorem bijective_cohomologyMap_fst_comp_of_fiberHomotopyEquiv
     (Φ : FiberHomotopyEquiv p (ContinuousMap.id (Y × (N → I)))) (j : ℕ) :
     Function.Bijective (cohomologyMap R M (ContinuousMap.fst.comp p) j).hom := by
@@ -104,8 +112,8 @@ variable {R : Type w} [CommRing R] {Λ : Type v} [Ring Λ] [Algebra R Λ]
 variable {Y : Type u} [UniformSpace Y] [CompactSpace Y]
 
 omit [CompactSpace Y] in
-/-- The cohomology of a compact space `Y` is the cohomology of the product of `Y` with a point,
-here the cube `[0, 1]^∅`, through the projection. -/
+/-- The cohomology of a compact space {lean}`Y` is the cohomology of the product of {lean}`Y` with a
+point, here the cube $`[0, 1]^{\emptyset}`, through the projection. -/
 private lemma bijective_cohomologyMap_fst_pempty (j : ℕ) :
     Function.Bijective
       (cohomologyMap R Λ (ContinuousMap.fst : C(Y × (PEmpty.{1} → I), Y)) j).hom := by
@@ -118,8 +126,8 @@ private lemma bijective_cohomologyMap_fst_pempty (j : ℕ) :
   · rw [← cohomologyMap_comp_apply, h₂, cohomologyMap_id, ModuleCat.id_apply]
 
 omit [CompactSpace Y] in
-/-- Over the empty subspace, cup product with the class corresponding to the unit class is
-pullback along `π`, read in relative cohomology: it is bijective when pullback along `π` is. -/
+/-- Over the empty subspace, cup product with the class corresponding to the unit class is pullback
+along {lean}`π`, read in relative cohomology: it is bijective when pullback along {lean}`π` is. -/
 private lemma bijective_relativeCohomologyCup_empty {X : Type u} [TopologicalSpace X]
     (π : C(X, Y)) (hπ : ∀ j, Function.Bijective (cohomologyMap R Λ π j).hom) (j : ℕ) :
     Function.Bijective fun v : cohomology R Y Λ j ↦
@@ -133,8 +141,9 @@ private lemma bijective_relativeCohomologyCup_empty {X : Type u} [TopologicalSpa
   exact cohomologyCup_cohomologyOne _
 
 variable (R Λ Y) in
-/-- The cube pair `(Y × [0, 1]^N, Y × ∂[0, 1]^N)` has a class of degree `K` such that cup product
-with it of pullbacks along the projection to `Y` is bijective in every degree. -/
+/-- The cube pair $`(Y \times [0, 1]^N, Y \times \partial[0, 1]^N)` has a class of degree {lean}`K`
+such that cup product with it of pullbacks along the projection to {lean}`Y` is bijective in every
+degree. -/
 private def HasCubeClass (N : Type) (K : ℕ) : Prop :=
   ∃ u : relativeCohomology R Λ (Set.univ ×ˢ Cube.boundary N : Set (Y × (N → I))) K,
     ∀ j, Function.Bijective fun v : cohomology R Y Λ j ↦
@@ -183,8 +192,8 @@ private lemma HasCubeClass.of_equiv {α β : Type} [Finite α] (e : α ≃ β) {
     (isClosed_univ.prod Cube.isClosed_boundary) (isClosed_univ.prod Cube.isClosed_boundary) H hf
     hg ContinuousMap.fst u (hu j)⟩
 
-/-- One more coordinate: suspend the cube class, and identify `[0, 1]^{Option α}` with
-`[0, 1]^α × [0, 1]`. -/
+/-- One more coordinate: suspend the cube class, and identify
+$`[0, 1]^{\operatorname{Option} \alpha}` with $`[0, 1]^{\alpha} \times [0, 1]`. -/
 private lemma HasCubeClass.option {α : Type} [Finite α] {K : ℕ} (h : HasCubeClass R Λ Y α K) :
     HasCubeClass R Λ Y (Option α) (K + 1) := by
   obtain ⟨u, hu⟩ := h
@@ -206,14 +215,15 @@ private lemma HasCubeClass.option {α : Type} [Finite α] {K : ℕ} (h : HasCube
     (ContinuousMap.fst.comp ContinuousMap.fst) (relativeSuspension R Λ hD _ u)
     (bijective_relativeCohomologyCup_relativeSuspension hD ContinuousMap.fst u (hu j))⟩
 
-/-- **The shifted cup module of the cube pair.** Let `Y` be a compact uniform space, for instance a
-compact metric space, and let `N` be a finite type with `K` elements. There is a class
-`u ∈ H^K(Y × [0, 1]^N, Y × ∂[0, 1]^N; Λ)` such that cup product with `u` of the pullback along the
-projection `p : Y × [0, 1]^N → Y` is a bijection
+/-- *The shifted cup module of the cube pair.* Let {lean}`Y` be a compact uniform space, for
+instance a compact metric space, and let {lean}`N` be a finite type with $`K` elements. There is a
+class $`u \in H^K(Y \times [0, 1]^N, Y \times \partial[0, 1]^N; \Lambda)` such that cup product
+with $`u` of the pullback along the projection $`p : Y \times [0, 1]^N \to Y` is a bijection
 
-`Hʲ(Y; Λ) → H^{j+K}(Y × [0, 1]^N, Y × ∂[0, 1]^N; Λ)`, `v ↦ p^* v ⌣ u`,
+$`H^j(Y; \Lambda) \to H^{j+K}(Y \times [0, 1]^N, Y \times \partial[0, 1]^N; \Lambda)`,
+$`v \mapsto p^* v \smile u`,
 
-in every degree `j`. -/
+in every degree $`j`. -/
 theorem exists_bijective_relativeCohomologyCup_cubeBoundary (N : Type) [Fintype N] :
     ∃ u : relativeCohomology R Λ (Set.univ ×ˢ Cube.boundary N : Set (Y × (N → I)))
         (Fintype.card N),
@@ -239,17 +249,18 @@ theorem exists_bijective_relativeCohomologyCup_cubeBoundary (N : Type) [Fintype 
 variable {E : Type u} [TopologicalSpace E] [CompactSpace E] {N : Type} [Fintype N]
   {p : C(E, Y × (N → I))}
 
-/-- **The shifted cup module of a space fibre homotopy equivalent to a cube pair.** Let `Y` be a
-compact uniform space, `N` a finite type with `K` elements, and `p : E → Y × [0, 1]^N` a map from
-a compact space which is fibre homotopy equivalent over `Y × [0, 1]^N` to the identity. Put
-`L = p⁻¹(Y × ∂[0, 1]^N)`. There is a class `u ∈ H^K(E, L; Λ)` such that in every degree `j`, cup
-product with `u` is bijective both on pullbacks along `pr₁ ∘ p : E → Y` and on all of `Hʲ(E; Λ)`:
+/-- *The shifted cup module of a space fibre homotopy equivalent to a cube pair.* Let {lean}`Y` be a
+compact uniform space, {lean}`N` a finite type with $`K` elements, and
+$`p : E \to Y \times [0, 1]^N` a map from a compact space which is fibre homotopy equivalent over
+$`Y \times [0, 1]^N` to the identity. Put $`L = p^{-1}(Y \times \partial[0, 1]^N)`. There is a class
+$`u \in H^K(E, L; \Lambda)` such that in every degree $`j`, cup product with $`u` is bijective both
+on pullbacks along $`pr_1 \circ p : E \to Y` and on all of $`H^j(E; \Lambda)`:
 
-`Hʲ(Y; Λ) → H^{j+K}(E, L; Λ)`, `v ↦ (pr₁ ∘ p)^* v ⌣ u`, and
-`Hʲ(E; Λ) → H^{j+K}(E, L; Λ)`, `w ↦ w ⌣ u`.
+$`H^j(Y; \Lambda) \to H^{j+K}(E, L; \Lambda)`, $`v \mapsto (pr_1 \circ p)^* v \smile u`, and
+$`H^j(E; \Lambda) \to H^{j+K}(E, L; \Lambda)`, $`w \mapsto w \smile u`.
 
-The class `u` is the pullback along `p` of the class of the cube pair
-(`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_cubeBoundary`). -/
+The class $`u` is the pullback along {lean}`p` of the class of the cube pair
+({name}`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_cubeBoundary`). -/
 theorem exists_bijective_relativeCohomologyCup_preimage_cubeBoundary
     (Φ : FiberHomotopyEquiv p (ContinuousMap.id (Y × (N → I)))) :
     ∃ u : relativeCohomology R Λ (p ⁻¹' (Set.univ ×ˢ Cube.boundary N)) (Fintype.card N),

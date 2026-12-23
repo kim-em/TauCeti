@@ -9,19 +9,21 @@ public import TauCeti.AlgebraicGeometry.TangentSpace.Affine
 import Mathlib.Algebra.Module.SpanRankOperations
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
+set_option doc.verso true
+
 /-!
 # Dimension and regularity at a rational point
 
-For an augmentation `f : A →ₐ[k] k`, the `Module.finrank` of `ker(f) / ker(f)²` over `k`
-equals the `Module.finrank` of the local ring's cotangent space over its native residue field.
-When this local ring is Noetherian, this common value is its embedding dimension and bounds
-its Krull dimension, with equality exactly when the local ring is regular. These statements
-allow tangent-space calculations in the coordinate algebra to detect regularity of the affine
-scheme.
+For an augmentation $`f`, a $`k`-algebra homomorphism from $`A` to $`k`, the {name}`Module.finrank`
+of $`\ker(f) / \ker(f)^2` over $`k` equals the {name}`Module.finrank` of the local ring's cotangent
+space over its native residue field. When this local ring is Noetherian, this common value is its
+embedding dimension and bounds its Krull dimension, with equality exactly when the local ring is
+regular. These statements allow tangent-space calculations in the coordinate algebra to detect
+regularity of the affine scheme.
 
 ## References
 
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Chapter 11.
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Chapter 11.
 -/
 
 public section
@@ -32,8 +34,8 @@ namespace AlgHom
 
 variable {k A : Type*} [Field k] [CommRing A] [Algebra k A] (f : A →ₐ[k] k)
 
-/-- The `Module.finrank` of the augmentation cotangent space over the ground field equals
-the `Module.finrank` of the local cotangent space over the native residue field. -/
+/-- The {name}`Module.finrank` of the augmentation cotangent space over the ground field equals
+the {name}`Module.finrank` of the local cotangent space over the native residue field. -/
 @[simp]
 theorem finrank_kernelCotangent_eq_finrank_residueFieldCotangent :
     Module.finrank k (RingHom.ker (f : A →+* k)).Cotangent =

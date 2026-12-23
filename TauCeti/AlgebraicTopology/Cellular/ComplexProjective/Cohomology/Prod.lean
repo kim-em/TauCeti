@@ -7,41 +7,48 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Cohomology.Ring
 public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even cohomology ring of a product with complex projective space
 
-Let `K` be a commutative ring, `X` a space and `c` a class spanning `H²(CPⁿ; K)`. Write `pr₁` and
-`pr₂` for the projections of `X × CPⁿ`. This file proves that the even cohomology ring
-`⨁ i, H²ⁱ(X × CPⁿ; K)` (`TopCat.evenSingularCohomologyGCommRing`) is a free module over the even
-cohomology ring of `X`, pulled back along `pr₁`, with basis `1, pr₂^* c, …, (pr₂^* c)ⁿ`:
+Let $`K` be a commutative ring, $`X` a space and $`c` a class spanning $`H^2(\mathrm{CP}^n; K)`.
+Write $`pr_1` and $`pr_2` for the projections of $`X \times \mathrm{CP}^n`. This file proves that
+the even cohomology ring $`\bigoplus_i H^{2i}(X \times \mathrm{CP}^n; K)`
+({name}`TopCat.evenSingularCohomologyGCommRing`) is a free module over the even cohomology ring of
+$`X`, pulled back along $`pr_1`, with basis $`1, \mathrm{pr}_2^* c, \ldots, (\mathrm{pr}_2^* c)^n`:
 
-`(a₀, …, aₙ) ↦ ∑ᵢ pr₁^* aᵢ · (pr₂^* c)ⁱ`
+$`(a_0, \ldots, a_n) \mapsto \sum_i \mathrm{pr}_1^* a_i \cdot (\mathrm{pr}_2^* c)^i`
 
-is a bijection from `(⨁ i, H²ⁱ(X; K))ⁿ⁺¹` onto `⨁ i, H²ⁱ(X × CPⁿ; K)`
-(`TauCeti.ComplexProjectiveSpace.bijective_sum_evenSingularCohomologyAlgHom_fst_mul_pow`). This
-is the Leray–Hirsch theorem for the product `X × CPⁿ`
-(`TopCat.lerayHirsch_fst_bijective`), read in the even cohomology ring: the powers `cⁱ`, `i ≤ n`,
-are a basis of the cohomology of `CPⁿ`
-(`TauCeti.ComplexProjectiveSpace.span_of_one_pow_apply_eq_top`,
-`TauCeti.ComplexProjectiveSpace.smul_left_injective_of_one_pow_apply`), which vanishes in odd
-degrees and above the dimension. Only the even cohomology of `X` enters, since a class of degree
-`2d` on `X × CPⁿ` is a sum of products of classes of degrees `2d - 2i` on `X` with `cⁱ`.
+is a bijection from $`\left(\bigoplus_i H^{2i}(X; K)\right)^{n+1}` onto
+$`\bigoplus_i H^{2i}(X \times \mathrm{CP}^n; K)`
+({forward}`TauCeti.ComplexProjectiveSpace.bijective_sum_evenSingularCohomologyAlgHom_fst_mul_pow`).
+This is the Leray–Hirsch theorem for the product $`X \times \mathrm{CP}^n`
+({name}`TopCat.lerayHirsch_fst_bijective`), read in the even cohomology ring: the powers $`c^i`,
+$`i \le n`, are a basis of the cohomology of $`\mathrm{CP}^n`
+({name}`TauCeti.ComplexProjectiveSpace.span_of_one_pow_apply_eq_top`,
+{name}`TauCeti.ComplexProjectiveSpace.smul_left_injective_of_one_pow_apply`), which vanishes in odd
+degrees and above the dimension. Only the even cohomology of $`X` enters, since a class of degree
+$`2d` on $`X \times \mathrm{CP}^n` is a sum of products of classes of degrees $`2d - 2i` on $`X`
+with $`c^i`.
 
-Iterating over the factors computes the cohomology ring of the finite models `(CPⁿ)^m` of the
-classifying space of a torus.
+Iterating over the factors computes the cohomology ring of the finite models $`(\mathrm{CP}^n)^m` of
+the classifying space of a torus.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.bijective_sum_evenSingularCohomologyAlgHom_fst_mul_pow`: the
-  even cohomology ring of `X × CPⁿ` is free over that of `X` on `1, pr₂^* c, …, (pr₂^* c)ⁿ`.
-* `TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_prod_of_odd`: if `X` has no
-  cohomology in odd degrees, neither has `X × CPⁿ`.
+* {forward}`TauCeti.ComplexProjectiveSpace.bijective_sum_evenSingularCohomologyAlgHom_fst_mul_pow`:
+  the even cohomology ring of $`X \times \mathrm{CP}^n` is free over that of $`X` on
+  $`1, \mathrm{pr}_2^* c, \ldots, (\mathrm{pr}_2^* c)^n`.
+* {forward}`TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_prod_of_odd`: if $`X` has no
+  cohomology in odd degrees, neither has $`X \times \mathrm{CP}^n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Theorem 3.12 (the cohomology ring of `CPⁿ`) and Theorem 4D.1 (Leray–Hirsch).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Theorem 3.12 (the cohomology ring of $`\mathrm{CP}^n`) and Theorem 4D.1 (Leray–Hirsch).
 -/
 
 public section
@@ -58,22 +65,23 @@ variable {n : ℕ} {K : Type} [CommRing K]
 local notation "H" K:max n:max i:max => TopCat.singularCohomology (𝟙_ (ModuleCat K)) K
   (𝟙_ (ModuleCat K)) (TopCat.of (ComplexProjectiveSpace n)) (2 * i)
 
-/-- The powers `cⁱ`, `i ≤ n`, of a class `c ∈ H²(CPⁿ; K)`, as a family of classes of `Hᵖ(CPⁿ; K)`
-indexed degreewise: in degree `p` by the `i ≤ n` with `2 i = p`. -/
+/-- The powers $`c^i`, $`i \le n`, of a class $`c \in H^2(\mathrm{CP}^n; K)`, as a family of classes
+of $`H^p(\mathrm{CP}^n; K)` indexed degreewise: in degree {lean}`p` by the $`i \le n` with
+$`2 i = p`. -/
 private def powFamily (c : H K n 1) (p : ℕ) :
     {i : Fin (n + 1) // 2 * (i : ℕ) = p} →
       (TopCat.of (ComplexProjectiveSpace n)).singularCohomology (𝟙_ (ModuleCat K)) K
         (𝟙_ (ModuleCat K)) p :=
   fun i ↦ i.property ▸ (DirectSum.of (fun i ↦ (H K n i : Type)) 1 c ^ (i : ℕ)) i
 
-/-- In degree `2 i`, the family `powFamily c` is the power `cⁱ`, read in its summand of the even
-cohomology ring. -/
+/-- In degree $`2 i`, the family {lean}`powFamily c` is the power $`c^i`, read in its summand of the
+even cohomology ring. -/
 private theorem powFamily_mk (c : H K n 1) (i : Fin (n + 1)) :
     powFamily c (2 * i) ⟨i, rfl⟩ = (DirectSum.of (fun i ↦ (H K n i : Type)) 1 c ^ (i : ℕ)) i :=
   rfl
 
-/-- If `c` spans `H²(CPⁿ; K)`, the powers `cⁱ` are a basis of the cohomology of `CPⁿ` in every
-degree. -/
+/-- If {lean}`c` spans $`H^2(\mathrm{CP}^n; K)`, the powers $`c^i` are a basis of the cohomology of
+$`\mathrm{CP}^n` in every degree. -/
 private theorem powFamily_basis {c : H K n 1} (hc : Submodule.span K {c} = ⊤) (p : ℕ) :
     LinearIndependent K (powFamily c p) ∧ ⊤ ≤ Submodule.span K (Set.range (powFamily c p)) := by
   by_cases hp : ∃ i : Fin (n + 1), 2 * (i : ℕ) = p
@@ -107,35 +115,37 @@ variable (X : TopCat.{0})
 local notation "Hev" X:max => ⨁ i, (TopCat.singularCohomology (𝟙_ (ModuleCat K)) K
   (𝟙_ (ModuleCat K)) X (2 * i) : Type)
 
-/-- The summands of the source of the Leray–Hirsch map of `X × CPⁿ` in degree `2 d`, for the
-powers of a class of `H²(CPⁿ; K)`: a fibre degree `p = 2 i` and a base degree `q`, with
-`p + q = 2 d`. -/
+/-- The summands of the source of the Leray–Hirsch map of $`X \times \mathrm{CP}^n` in degree
+$`2 d`, for the powers of a class of $`H^2(\mathrm{CP}^n; K)`: a fibre degree $`p = 2 i` and a base
+degree $`q`, with $`p + q = 2 d`. -/
 private abbrev LHIndex (n d : ℕ) :=
   Σ pq : {pq : ℕ × ℕ // pq.fst + pq.snd = 2 * d},
     {i : Fin (n + 1) // 2 * (i : ℕ) = pq.val.fst}
 
-/-- The summand `H^q(X; K)` of the source of the Leray–Hirsch map at an index of `LHIndex`. -/
+/-- The summand $`H^q(X; K)` of the source of the Leray–Hirsch map at an index of {name}`LHIndex`.
+-/
 private abbrev LHSummand (n d : ℕ) (j : LHIndex n d) : Type :=
   X.singularCohomology (𝟙_ (ModuleCat K)) K (𝟙_ (ModuleCat K)) j.fst.val.snd
 
-/-- The index of `LHIndex` holding the coefficient of `cⁱ` in base degree `2 j`, where
-`j + i = d`. -/
+/-- The index of {name}`LHIndex` holding the coefficient of $`c^i` in base degree $`2 j`, where
+$`j + i = d`. -/
 private abbrev lhIndex {d : ℕ} (i : Fin (n + 1)) {j : ℕ} (h : j + i = d) : LHIndex n d :=
   ⟨⟨(2 * i, 2 * j), by omega⟩, ⟨i, rfl⟩⟩
 
-/-- The Leray–Hirsch map of `X × CPⁿ` for the powers of `c`, in degree `2 d`. -/
+/-- The Leray–Hirsch map of $`X \times \mathrm{CP}^n` for the powers of {lean}`c`, in degree $`2 d`.
+-/
 private abbrev lerayHirschPow (c : H K n 1) (d : ℕ) :=
   TopCat.lerayHirsch (fst X (TopCat.of (ComplexProjectiveSpace n))) (2 * d)
     fun p i ↦ TopCat.singularCohomologyMap (snd X (TopCat.of (ComplexProjectiveSpace n))) p
       (powFamily c p i)
 
-/-- The summand of the source of `lerayHirschPow` holding the coefficient of `cⁱ` in base degree
-`2 j`, where `j + i = d`. -/
+/-- The summand of the source of {name}`lerayHirschPow` holding the coefficient of $`c^i` in base
+degree $`2 j`, where $`j + i = d`. -/
 private abbrev lofPow (d : ℕ) (i : Fin (n + 1)) {j : ℕ} (h : j + i = d) :=
   DirectSum.lof K (LHIndex n d) (LHSummand (K := K) X n d) (lhIndex i h)
 
-/-- The Leray–Hirsch isomorphism of `X × CPⁿ` for the powers of a class `c` spanning
-`H²(CPⁿ; K)`, in degree `q`. -/
+/-- The Leray–Hirsch isomorphism of $`X \times \mathrm{CP}^n` for the powers of a class {lean}`c`
+spanning $`H^2(\mathrm{CP}^n; K)`, in degree {lean}`q`. -/
 private def lerayHirschPowEquiv {c : H K n 1} (hc : Submodule.span K {c} = ⊤) (q : ℕ) :=
   TopCat.lerayHirschProdEquiv X (F := TopCat.of (ComplexProjectiveSpace n)) (n := q)
     (powFamily c) (fun p _ ↦ powFamily_basis hc p) fun _ _ ↦ inferInstance
@@ -145,9 +155,9 @@ private theorem lerayHirschPowEquiv_apply {c : H K n 1} (hc : Submodule.span K {
     lerayHirschPowEquiv X hc (2 * d) t = lerayHirschPow X c d t :=
   TopCat.lerayHirschProdEquiv_apply ..
 
-/-- **A product `pr₁^* a · (pr₂^* c)ⁱ` is a value of the Leray–Hirsch map**: for `a` of degree
-`2 j` and `j + i = d`, it is the Leray–Hirsch image, in degree `2 d`, of `a` placed in the summand
-of `cⁱ`. -/
+/-- *A product $`\mathrm{pr}_1^* a \cdot (\mathrm{pr}_2^* c)^i` is a value of the Leray–Hirsch map*:
+for {lean}`a` of degree $`2 j` and $`j + i = d`, it is the Leray–Hirsch image, in degree $`2 d`, of
+{lean}`a` placed in the summand of $`c^i`. -/
 private theorem of_mul_pow_eq_of_lerayHirschPow (c : H K n 1) {j d : ℕ} (i : Fin (n + 1))
     (h : j + i = d) (a : X.singularCohomology (𝟙_ (ModuleCat K)) K (𝟙_ (ModuleCat K)) (2 * j)) :
     TopCat.evenSingularCohomologyAlgHom (fst X (TopCat.of (ComplexProjectiveSpace n)))
@@ -162,8 +172,9 @@ private theorem of_mul_pow_eq_of_lerayHirschPow (c : H K n 1) {j d : ℕ} (i : F
     TopCat.evenSingularCohomologyAlgHom_of, TopCat.of_mul_of_evenSingularCohomology,
     TopCat.lerayHirsch_lof, powFamily_mk]
 
-/-- The coefficient of `cⁱ` in base degree `2 j` of a class of degree `2 (j + i)` on `X × CPⁿ`:
-its component in the summand of `cⁱ` under the inverse of the Leray–Hirsch isomorphism. -/
+/-- The coefficient of $`c^i` in base degree $`2 j` of a class of degree $`2 (j + i)` on
+$`X \times \mathrm{CP}^n`: its component in the summand of $`c^i` under the inverse of the
+Leray–Hirsch isomorphism. -/
 private def coeffPow {c : H K n 1} (hc : Submodule.span K {c} = ⊤) (i : Fin (n + 1)) (j : ℕ) :
     (X ⊗ TopCat.of (ComplexProjectiveSpace n)).singularCohomology (𝟙_ (ModuleCat K)) K
         (𝟙_ (ModuleCat K)) (2 * (j + (i : ℕ))) →ₗ[K]
@@ -171,8 +182,9 @@ private def coeffPow {c : H K n 1} (hc : Submodule.span K {c} = ⊤) (i : Fin (n
   DirectSum.component K (LHIndex n (j + i)) (LHSummand X n (j + i)) (lhIndex i rfl) ∘ₗ
     (lerayHirschPowEquiv X hc (2 * (j + (i : ℕ)))).symm.toLinearMap
 
-/-- The coefficient of `cⁱ` in base degree `2 j` of `pr₁^* a · (pr₂^* c)^{i'}`, for `a` of degree
-`2 j'`, is `a` when `(i', j') = (i, j)` and `0` otherwise. -/
+/-- The coefficient of $`c^i` in base degree $`2 j` of
+$`\mathrm{pr}_1^* a \cdot (\mathrm{pr}_2^* c)^{i'}`, for {lean}`a` of degree $`2 j'`, is {lean}`a`
+when $`(i', j') = (i, j)` and $`0` otherwise. -/
 private theorem coeffPow_of_mul_pow {c : H K n 1} (hc : Submodule.span K {c} = ⊤)
     (i i' : Fin (n + 1)) (j j' : ℕ)
     (a : X.singularCohomology (𝟙_ (ModuleCat K)) K (𝟙_ (ModuleCat K)) (2 * j')) :
@@ -199,7 +211,8 @@ private theorem coeffPow_of_mul_pow {c : H K n 1} (hc : Submodule.span K {c} = �
       rw [Pi.single_eq_same, DirectSum.of_eq_of_ne _ _ _ (by omega)]
     · rw [Pi.single_eq_of_ne' hi, DirectSum.zero_apply]
 
-/-- The map `(a₀, …, aₙ) ↦ ∑ᵢ pr₁^* aᵢ · (pr₂^* c)ⁱ`, as a `K`-linear map. -/
+/-- The map $`(a_0, \ldots, a_n) \mapsto \sum_i \mathrm{pr}_1^* a_i \cdot (\mathrm{pr}_2^* c)^i`, as
+a {lean}`K`-linear map. -/
 private def mulPowSum (c : H K n 1) :
     (Fin (n + 1) → Hev X) →ₗ[K] Hev (X ⊗ TopCat.of (ComplexProjectiveSpace n)) :=
   ∑ i : Fin (n + 1), LinearMap.mulRight K (TopCat.evenSingularCohomologyAlgHom
@@ -224,8 +237,9 @@ private theorem mulPowSum_single (c : H K n 1) (i : Fin (n + 1)) (x : Hev X) :
   rw [mulPowSum_apply, Finset.sum_eq_single i (fun i' _ hi' ↦ by simp [Pi.single_eq_of_ne hi'])
     (by simp), Pi.single_eq_same]
 
-/-- `coeffPow` reads off the coefficients of `∑ᵢ pr₁^* aᵢ · (pr₂^* c)ⁱ`: the coefficient of `cⁱ`
-in base degree `2 j` is the component of `aᵢ` of degree `2 j`. -/
+/-- {name}`coeffPow` reads off the coefficients of
+$`\sum_i \mathrm{pr}_1^* a_i \cdot (\mathrm{pr}_2^* c)^i`: the coefficient of $`c^i` in base degree
+$`2 j` is the component of $`a_i` of degree $`2 j`. -/
 private theorem coeffPow_mulPowSum {c : H K n 1} (hc : Submodule.span K {c} = ⊤)
     (a : Fin (n + 1) → Hev X) (i : Fin (n + 1)) (j : ℕ) :
     coeffPow X hc i j (mulPowSum X c a (j + i)) = a i j := by
@@ -239,8 +253,8 @@ private theorem coeffPow_mulPowSum {c : H K n 1} (hc : Submodule.span K {c} = �
   simpa only [LinearMap.comp_apply, LinearMap.proj_apply, ← DirectSum.apply_eq_component]
     using h.symm
 
-/-- Every class of `X × CPⁿ` of degree `2 d` is a sum of Leray–Hirsch images, hence of the form
-`∑ᵢ pr₁^* aᵢ · (pr₂^* c)ⁱ`. -/
+/-- Every class of $`X \times \mathrm{CP}^n` of degree $`2 d` is a sum of Leray–Hirsch images, hence
+of the form $`\sum_i \mathrm{pr}_1^* a_i \cdot (\mathrm{pr}_2^* c)^i`. -/
 private theorem of_mem_range_mulPowSum {c : H K n 1} (hc : Submodule.span K {c} = ⊤) (d : ℕ)
     (z : (X ⊗ TopCat.of (ComplexProjectiveSpace n)).singularCohomology
       (𝟙_ (ModuleCat K)) K (𝟙_ (ModuleCat K)) (2 * d)) :
@@ -259,9 +273,11 @@ private theorem of_mem_range_mulPowSum {c : H K n 1} (hc : Submodule.span K {c} 
       lofPow, DirectSum.lof_eq_of]
   | add t t' ht ht' => rw [map_add, map_add]; exact Submodule.add_mem _ ht ht'
 
-/-- **The even cohomology ring of `X × CPⁿ` is free over that of `X`**: for a class `c` spanning
-`H²(CPⁿ; K)`, every element of `⨁ i, H²ⁱ(X × CPⁿ; K)` is uniquely `∑ᵢ pr₁^* aᵢ · (pr₂^* c)ⁱ` with
-`aᵢ ∈ ⨁ i, H²ⁱ(X; K)`, for `i ≤ n`. -/
+/-- *The even cohomology ring of $`X \times \mathrm{CP}^n` is free over that of {lean}`X`*: for a
+class {lean}`c` spanning $`H^2(\mathrm{CP}^n; K)`, every element of
+$`\bigoplus_i H^{2i}(X \times \mathrm{CP}^n; K)` is uniquely
+$`\sum_i \mathrm{pr}_1^* a_i \cdot (\mathrm{pr}_2^* c)^i` with $`a_i \in \bigoplus_i H^{2i}(X; K)`,
+for $`i \le n`. -/
 theorem bijective_sum_evenSingularCohomologyAlgHom_fst_mul_pow {c : H K n 1}
     (hc : Submodule.span K {c} = ⊤) :
     Function.Bijective fun a : Fin (n + 1) → Hev X ↦
@@ -279,10 +295,11 @@ theorem bijective_sum_evenSingularCohomologyAlgHom_fst_mul_pow {c : H K n 1}
     | of d z => exact of_mem_range_mulPowSum X hc d z
     | add y y' hy hy' => exact Submodule.add_mem _ hy hy'
 
-/-- **A product with `CPⁿ` has no odd cohomology if the other factor has none**: if
-`H^q(X; K) = 0` for every odd `q`, then `H^q(X × CPⁿ; K) = 0` for every odd `q`. By the Leray–Hirsch
-theorem a class of odd degree on `X × CPⁿ` is a sum of products of classes of odd degree on `X`
-with powers of a generator of `H²(CPⁿ; K)`. -/
+/-- *A product with $`\mathrm{CP}^n` has no odd cohomology if the other factor has none*: if
+$`H^q(X; K) = 0` for every odd {lean}`q`, then $`H^q(X \times \mathrm{CP}^n; K) = 0` for every odd
+{lean}`q`. By the Leray–Hirsch theorem a class of odd degree on $`X \times \mathrm{CP}^n` is a sum
+of products of classes of odd degree on {lean}`X` with powers of a generator of
+$`H^2(\mathrm{CP}^n; K)`. -/
 theorem isZero_singularCohomology_prod_of_odd
     (hX : ∀ q, Odd q → IsZero (X.singularCohomology (𝟙_ (ModuleCat K)) K (𝟙_ (ModuleCat K)) q))
     {q : ℕ} (hq : Odd q) :
